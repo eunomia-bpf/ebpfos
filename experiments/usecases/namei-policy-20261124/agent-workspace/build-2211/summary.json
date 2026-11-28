@@ -1,0 +1,49 @@
+{
+  "job": 2211,
+  "trial": "1795851374357487390",
+  "queue_state": {
+    "Done": {
+      "enqueued_at": "2026-11-28T07:36:14.820935482Z",
+      "start": "2026-11-28T07:36:14.943857771Z",
+      "end": "2026-11-28T07:39:21.506091028Z",
+      "result": "Success"
+    }
+  },
+  "pairs": 5,
+  "arms": 10,
+  "same_guest_per_pair": true,
+  "same_cgroup": [
+    "0::/agent-build"
+  ],
+  "paired_differences_seconds": [
+    10.003348127,
+    -10.346316036,
+    10.579012439,
+    -6.068234969,
+    5.768835522
+  ],
+  "median_difference_seconds": 5.768835522,
+  "decision": "WITHDRAW",
+  "required_outcomes_passed": true,
+  "ebpfos_faster_pairs": 2,
+  "first_arm_slower_pairs": 5,
+  "unique_library_sha256": [
+    "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+  ],
+  "unique_source_input_sha256": [
+    "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738"
+  ],
+  "host_samples_min": 7,
+  "host_samples_max": 18,
+  "resource": {
+    "budget_bytes": 12884901888,
+    "returncode": 0,
+    "sampled_tree_rss_peak_bytes": 747499520,
+    "sampled_tree_pss_peak_bytes": 714967040,
+    "pss_fallback_processes": 5,
+    "aggregate_budget_exceeded": false,
+    "owned_live_members": 0
+  },
+  "rule": "median(eBPFOS minus Overlay build wall_ns)<0 and existing successful build/ELF/view/lower/publication/restoration; no all-five gate",
+  "causal_limit": "first arm slower in every pair; label difference and order association do not isolate view cost; no rerun"
+}

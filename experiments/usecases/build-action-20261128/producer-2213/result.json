@@ -1,0 +1,10 @@
+{
+  "job": 2213,
+  "trial": "1795851859396337063",
+  "returncode": 0,
+  "entries": 2,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/bazel-action-view-r1-20261128/package",
+  "image_build": false,
+  "runtime_publication": false,
+  "workload_executed": false
+}

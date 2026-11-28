@@ -1,0 +1,27 @@
+[
+  {
+    "path": "pair-00.raw.tar.gz",
+    "bytes": 6075434,
+    "sha256": "8f498419b84b677d5fe203537f5c2cfdf386eb743283429a571dcadc556089f5"
+  },
+  {
+    "path": "pair-01.raw.tar.gz",
+    "bytes": 6077016,
+    "sha256": "4c869f003ef002a52fe00530d2869c4ea48d4024bcdb10a8ef74b49cf97cc99d"
+  },
+  {
+    "path": "pair-02.raw.tar.gz",
+    "bytes": 6077255,
+    "sha256": "e196014356a1f7c72427bf3120b5c9f33eea33d130071a3cd2ec985e53192ef9"
+  },
+  {
+    "path": "pair-03.raw.tar.gz",
+    "bytes": 6075774,
+    "sha256": "b74da75e29bd6f7c47d76acf5b7a4229acf0de1473529014684cd5f666062648"
+  },
+  {
+    "path": "pair-04.raw.tar.gz",
+    "bytes": 6075852,
+    "sha256": "a6705f32398e31fe1fc67960bd0a4308ed45584b728e55cf6675177d336eabd0"
+  }
+]

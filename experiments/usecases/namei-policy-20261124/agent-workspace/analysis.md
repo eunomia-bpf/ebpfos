@@ -54,3 +54,17 @@ The authorized namespace/OverlayFS substitution completed the one original five-
 Paired build-time differences (eBPFOS−Overlay) are +10.003348127, −10.346316036, +10.579012439, −6.068234969, +5.768835522 seconds. The median is +5.768835522 seconds: WITHDRAW under the rule written first. Two of five eBPFOS labels are faster; this count is descriptive and is not an added acceptance gate. Every pair's first arm is slower than its second, irrespective of view label. Preserve that order association and the full raw timings; this does not isolate a causal view cost, and neither order effects nor contention justify a repeat.
 
 The existing observer is now active: every arm has boundary-bracketed host samples (7–18), load1 maxima3.71–5.71 and separate vCPU runqueue spans, plus its guest CPU counters. Those spans include recorded console-boundary padding/ELF validation and are not claimed to be the exact make-only interval. Primary timing is unchanged compilation.guest_build wall_ns. W2's real-task step is now completed with a negative keep decision; FUSE remains absent but no longer blocks this authorized substitute. Proceed to the selected W3 preparation without changing the frozen image or rerunning2208/2211.
+
+### Final real-task artifacts
+
+| Pair | First | eBPFOS s | Overlay s | Difference s |
+| --- | --- | ---: | ---: | ---: |
+| 0 | ebpfos | 16.066509929 | 6.063161802 | +10.003348127 |
+| 1 | overlay | 6.513915198 | 16.860231234 | -10.346316036 |
+| 2 | ebpfos | 17.488897437 | 6.909884998 | +10.579012439 |
+| 3 | overlay | 8.193462190 | 14.261697159 | -6.068234969 |
+| 4 | ebpfos | 14.276198098 | 8.507362576 | +5.768835522 |
+
+build-2211 contains all five complete raw pair archives (ten ELF products), SHA manifests, arms.csv/pairs.csv/source-result.json and the final summary. All ten ELF SHA256 values equal 3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228. All source-input fingerprints equal 2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738. This equivalence is reported separately from the original ELF validation; it adds no new acceptance gate.
+
+2212 is posthoc reporting only. The parent2211 resource sample records RSS747499520B/PSS714967040B with five RSS fallback processes, budget12GiB not exceeded, recorded owned live members0. Host per-arm sample bounds and guest counters remain in the raw/CSV. WITHDRAW is the recorded decision; it did not revert source or change the frozen image.

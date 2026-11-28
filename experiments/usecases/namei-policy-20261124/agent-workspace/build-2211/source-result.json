@@ -1,0 +1,4295 @@
+{
+  "protocol": "five pairs, two arms same guest and exact cgroup; fixed alternating order; original libbpf command",
+  "rows": [
+    {
+      "pair": 0,
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-build-cohort-20261128/pair-00",
+      "arms": {
+        "ebpfos": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  702,
+                  0,
+                  239,
+                  534,
+                  42,
+                  0,
+                  17,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  2719,
+                  0,
+                  1254,
+                  1979,
+                  118,
+                  0,
+                  23,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  572,
+                  0,
+                  309,
+                  594,
+                  51,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  510,
+                  0,
+                  338,
+                  655,
+                  8,
+                  0,
+                  2,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  933,
+                  0,
+                  366,
+                  197,
+                  16,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 16,
+            "host_load1_max": 3.83,
+            "host_window_seconds": 16.741571161,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3930943,
+                "runtime_ns": 7553534688,
+                "runqueue_wait_ns": 3749199840,
+                "timeslices": 98743,
+                "sampled_span_seconds": 16.741571161,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 16.741571161,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3930944,
+                "runtime_ns": 14078499248,
+                "runqueue_wait_ns": 313077490,
+                "timeslices": 6918,
+                "sampled_span_seconds": 16.741571161,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 16.741571161,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3930945,
+                "runtime_ns": 10373557928,
+                "runqueue_wait_ns": 237916530,
+                "timeslices": 9452,
+                "sampled_span_seconds": 16.741571161,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 16.741571161,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3930946,
+                "runtime_ns": 10312559668,
+                "runqueue_wait_ns": 218555210,
+                "timeslices": 9690,
+                "sampled_span_seconds": 16.741571161,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 16.741571161,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 4518.74907,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 5433588214,
+                "host_monotonic_ns": 10326704761245406,
+                "host_wall_ns": 1795851385667112547
+              },
+              "end": {
+                "event": "END",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 21657678686,
+                "host_monotonic_ns": 10326720796045959,
+                "host_wall_ns": 1795851401701924730
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -500631733,
+              "last_sample_minus_end_ns": 206138875
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 16066509929,
+            "child_user_seconds": 27.997328,
+            "child_system_seconds": 12.955445,
+            "maximum_child_rss_kib": 145104,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "ebpfos",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 405714017,
+            "total_ns": 16965002912,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "parents released",
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "target released"
+            ],
+            "monotonic_ns": 21814488002
+          },
+          "publication": {
+            "linked_operations": 0,
+            "restored_operations": 0,
+            "returncode": 0,
+            "linked_entries": 2,
+            "restored_entries": 2,
+            "loaded_programs": {
+              "verified": 0,
+              "trusted": 2
+            },
+            "publication_attempted": true,
+            "publication_error": 0,
+            "restoration_error": 0,
+            "functions": [
+              {
+                "function": "iterate_dir",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "iterate_dir",
+                      "object": "object-1.o",
+                      "load_error": 0,
+                      "program": "iterate_dir",
+                      "program_id": 5,
+                      "target_btf_id": 88536,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 8121 usec\nstack depth 64+32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "iterate_dir": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/readdir.c",
+                            "line": 89,
+                            "linkage_name": "",
+                            "name": "iterate_dir",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                              "line": 13,
+                              "linkage_name": "",
+                              "name": "arch_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                              "line": 2581,
+                              "linkage_name": "",
+                              "name": "raw_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                              "line": 3186,
+                              "linkage_name": "",
+                              "name": "atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "raw_atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1056,
+                              "linkage_name": "",
+                              "name": "inode_unlock_shared",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1358,
+                              "linkage_name": "",
+                              "name": "file_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 2268,
+                              "linkage_name": "",
+                              "name": "file_accessed",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 21,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_priority_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 34,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 76,
+                              "linkage_name": "",
+                              "name": "fsnotify_parent",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 111,
+                              "linkage_name": "",
+                              "name": "fsnotify_path",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 116,
+                              "linkage_name": "",
+                              "name": "fsnotify_file",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 423,
+                              "linkage_name": "",
+                              "name": "fsnotify_access",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify_backend.h",
+                              "line": 579,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_info",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 7,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        },
+                        "aw_actor": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                            "line": 55,
+                            "linkage_name": "",
+                            "name": "aw_actor",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 12,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "lookup_fast",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "lookup_fast",
+                      "object": "object-0.o",
+                      "load_error": 0,
+                      "program": "lookup_fast",
+                      "program_id": 7,
+                      "target_btf_id": 90031,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 5682 usec\nstack depth 32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "lookup_fast": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/namei.c",
+                            "line": 1826,
+                            "linkage_name": "",
+                            "name": "lookup_fast",
+                            "unit": "/ebpfos/source/fs/namei.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 715,
+                              "linkage_name": "",
+                              "name": "path_put",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 1026,
+                              "linkage_name": "",
+                              "name": "d_revalidate",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 362,
+                              "linkage_name": "",
+                              "name": "dget",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 427,
+                              "linkage_name": "",
+                              "name": "__d_entry_type",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 442,
+                              "linkage_name": "",
+                              "name": "d_can_lookup",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 452,
+                              "linkage_name": "",
+                              "name": "d_is_dir",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/err.h",
+                              "line": 39,
+                              "linkage_name": "",
+                              "name": "ERR_PTR",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 389,
+                              "linkage_name": "",
+                              "name": "do___read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 409,
+                              "linkage_name": "",
+                              "name": "do_read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            }
+                          ],
+                          "instructions_without_location": 26,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "function_counts": {
+              "verified": 2,
+              "trusted": 0,
+              "native": 0
+            },
+            "refused": 0,
+            "pipeline_bugs": 0
+          }
+        },
+        "overlay": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  344,
+                  0,
+                  23,
+                  239,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  1448,
+                  0,
+                  164,
+                  812,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  299,
+                  0,
+                  43,
+                  264,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  481,
+                  0,
+                  59,
+                  65,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  324,
+                  0,
+                  39,
+                  243,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 7,
+            "host_load1_max": 3.71,
+            "host_window_seconds": 7.159597623,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3930943,
+                "runtime_ns": 3099821739,
+                "runqueue_wait_ns": 1141331930,
+                "timeslices": 56299,
+                "sampled_span_seconds": 7.159597623,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 7.159597623,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3930944,
+                "runtime_ns": 3843602380,
+                "runqueue_wait_ns": 121788459,
+                "timeslices": 4782,
+                "sampled_span_seconds": 7.159597623,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 7.159597623,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3930945,
+                "runtime_ns": 3701402840,
+                "runqueue_wait_ns": 98802230,
+                "timeslices": 5257,
+                "sampled_span_seconds": 7.159597623,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 7.159597623,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3930946,
+                "runtime_ns": 5958820010,
+                "runqueue_wait_ns": 130437060,
+                "timeslices": 3873,
+                "sampled_span_seconds": 7.159597623,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 7.159597623,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 1492.359679,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "overlay",
+                "guest_monotonic_ns": 22496732689,
+                "host_monotonic_ns": 10326721798696583,
+                "host_wall_ns": 1795851402704563644
+              },
+              "end": {
+                "event": "END",
+                "condition": "overlay",
+                "guest_monotonic_ns": 28569836694,
+                "host_monotonic_ns": 10326727810634210,
+                "host_wall_ns": 1795851408716501251
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -796511749,
+              "last_sample_minus_end_ns": 351148247
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 6063161802,
+            "child_user_seconds": 14.293691,
+            "child_system_seconds": 1.615002,
+            "maximum_child_rss_kib": 145380,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "overlay",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 101871314,
+            "total_ns": 6310990741,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "overlay unmounted"
+            ],
+            "monotonic_ns": 28632137293
+          },
+          "publication": null
+        }
+      },
+      "guest": {
+        "pair": 0,
+        "order": [
+          "ebpfos",
+          "overlay"
+        ],
+        "rows": [
+          {
+            "condition": "ebpfos",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          },
+          {
+            "condition": "overlay",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          }
+        ]
+      },
+      "controller_rc": "0\n",
+      "delta_ns": 10003348127,
+      "required_outcomes_passed": true
+    },
+    {
+      "pair": 1,
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-build-cohort-20261128/pair-01",
+      "arms": {
+        "ebpfos": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  299,
+                  0,
+                  45,
+                  300,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  1445,
+                  0,
+                  240,
+                  910,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  510,
+                  0,
+                  97,
+                  42,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  303,
+                  0,
+                  55,
+                  296,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  331,
+                  0,
+                  43,
+                  272,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 8,
+            "host_load1_max": 4.95,
+            "host_window_seconds": 6.617118794,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3931786,
+                "runtime_ns": 2693793910,
+                "runqueue_wait_ns": 1088695070,
+                "timeslices": 46273,
+                "sampled_span_seconds": 6.617118794,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 6.617118794,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3931787,
+                "runtime_ns": 3765745220,
+                "runqueue_wait_ns": 148022950,
+                "timeslices": 4274,
+                "sampled_span_seconds": 6.617118794,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 6.617118794,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3931788,
+                "runtime_ns": 6323426059,
+                "runqueue_wait_ns": 172510720,
+                "timeslices": 3032,
+                "sampled_span_seconds": 6.617118794,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 6.617118794,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3931789,
+                "runtime_ns": 3729096140,
+                "runqueue_wait_ns": 84000200,
+                "timeslices": 4444,
+                "sampled_span_seconds": 6.617118794,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 6.617118794,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 1493.22894,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 24553939319,
+                "host_monotonic_ns": 10326759685751735,
+                "host_wall_ns": 1795851440591619196
+              },
+              "end": {
+                "event": "END",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 31082764410,
+                "host_monotonic_ns": 10326766199309036,
+                "host_wall_ns": 1795851447105176397
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -103479371,
+              "last_sample_minus_end_ns": 82122
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 6513915198,
+            "child_user_seconds": 14.392314,
+            "child_system_seconds": 2.391627,
+            "maximum_child_rss_kib": 145276,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "ebpfos",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 759358134,
+            "total_ns": 7409940795,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "parents released",
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "target released"
+            ],
+            "monotonic_ns": 31118161901
+          },
+          "publication": {
+            "linked_operations": 0,
+            "restored_operations": 0,
+            "returncode": 0,
+            "linked_entries": 2,
+            "restored_entries": 2,
+            "loaded_programs": {
+              "verified": 0,
+              "trusted": 2
+            },
+            "publication_attempted": true,
+            "publication_error": 0,
+            "restoration_error": 0,
+            "functions": [
+              {
+                "function": "iterate_dir",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "iterate_dir",
+                      "object": "object-1.o",
+                      "load_error": 0,
+                      "program": "iterate_dir",
+                      "program_id": 5,
+                      "target_btf_id": 88536,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 9991 usec\nstack depth 64+32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "iterate_dir": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/readdir.c",
+                            "line": 89,
+                            "linkage_name": "",
+                            "name": "iterate_dir",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                              "line": 13,
+                              "linkage_name": "",
+                              "name": "arch_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                              "line": 2581,
+                              "linkage_name": "",
+                              "name": "raw_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                              "line": 3186,
+                              "linkage_name": "",
+                              "name": "atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "raw_atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1056,
+                              "linkage_name": "",
+                              "name": "inode_unlock_shared",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1358,
+                              "linkage_name": "",
+                              "name": "file_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 2268,
+                              "linkage_name": "",
+                              "name": "file_accessed",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 21,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_priority_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 34,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 76,
+                              "linkage_name": "",
+                              "name": "fsnotify_parent",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 111,
+                              "linkage_name": "",
+                              "name": "fsnotify_path",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 116,
+                              "linkage_name": "",
+                              "name": "fsnotify_file",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 423,
+                              "linkage_name": "",
+                              "name": "fsnotify_access",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify_backend.h",
+                              "line": 579,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_info",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 7,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        },
+                        "aw_actor": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                            "line": 55,
+                            "linkage_name": "",
+                            "name": "aw_actor",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 12,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "lookup_fast",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "lookup_fast",
+                      "object": "object-0.o",
+                      "load_error": 0,
+                      "program": "lookup_fast",
+                      "program_id": 7,
+                      "target_btf_id": 90031,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 5200 usec\nstack depth 32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "lookup_fast": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/namei.c",
+                            "line": 1826,
+                            "linkage_name": "",
+                            "name": "lookup_fast",
+                            "unit": "/ebpfos/source/fs/namei.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 715,
+                              "linkage_name": "",
+                              "name": "path_put",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 1026,
+                              "linkage_name": "",
+                              "name": "d_revalidate",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 362,
+                              "linkage_name": "",
+                              "name": "dget",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 427,
+                              "linkage_name": "",
+                              "name": "__d_entry_type",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 442,
+                              "linkage_name": "",
+                              "name": "d_can_lookup",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 452,
+                              "linkage_name": "",
+                              "name": "d_is_dir",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/err.h",
+                              "line": 39,
+                              "linkage_name": "",
+                              "name": "ERR_PTR",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 389,
+                              "linkage_name": "",
+                              "name": "do___read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 409,
+                              "linkage_name": "",
+                              "name": "do_read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            }
+                          ],
+                          "instructions_without_location": 26,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "function_counts": {
+              "verified": 2,
+              "trusted": 0,
+              "native": 0
+            },
+            "refused": 0,
+            "pipeline_bugs": 0
+          }
+        },
+        "overlay": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  1054,
+                  0,
+                  310,
+                  202,
+                  32,
+                  0,
+                  7,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  2432,
+                  0,
+                  1243,
+                  2619,
+                  80,
+                  0,
+                  8,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  408,
+                  0,
+                  413,
+                  811,
+                  6,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  384,
+                  0,
+                  226,
+                  824,
+                  18,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  586,
+                  0,
+                  295,
+                  782,
+                  23,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 17,
+            "host_load1_max": 4.68,
+            "host_window_seconds": 18.434376921,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3931786,
+                "runtime_ns": 11571939800,
+                "runqueue_wait_ns": 4356274698,
+                "timeslices": 143565,
+                "sampled_span_seconds": 18.434376921,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 18.434376921,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3931787,
+                "runtime_ns": 9833632139,
+                "runqueue_wait_ns": 236384840,
+                "timeslices": 12135,
+                "sampled_span_seconds": 18.434376921,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 18.434376921,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3931788,
+                "runtime_ns": 10226594638,
+                "runqueue_wait_ns": 224920490,
+                "timeslices": 12142,
+                "sampled_span_seconds": 18.434376921,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 18.434376921,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3931789,
+                "runtime_ns": 9763687328,
+                "runqueue_wait_ns": 207987270,
+                "timeslices": 12067,
+                "sampled_span_seconds": 18.434376921,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 18.434376921,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 5025.567298,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "overlay",
+                "guest_monotonic_ns": 6015428686,
+                "host_monotonic_ns": 10326741148647009,
+                "host_wall_ns": 1795851422054514310
+              },
+              "end": {
+                "event": "END",
+                "condition": "overlay",
+                "guest_monotonic_ns": 23080247265,
+                "host_monotonic_ns": 10326758182593218,
+                "host_wall_ns": 1795851439088460219
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -1001491592,
+              "last_sample_minus_end_ns": 398939120
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 16860231234,
+            "child_user_seconds": 25.120726,
+            "child_system_seconds": 13.642842,
+            "maximum_child_rss_kib": 145112,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "overlay",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 204641387,
+            "total_ns": 17795946832,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "overlay unmounted"
+            ],
+            "monotonic_ns": 23283370039
+          },
+          "publication": null
+        }
+      },
+      "guest": {
+        "pair": 1,
+        "order": [
+          "overlay",
+          "ebpfos"
+        ],
+        "rows": [
+          {
+            "condition": "overlay",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          },
+          {
+            "condition": "ebpfos",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          }
+        ]
+      },
+      "controller_rc": "0\n",
+      "delta_ns": -10346316036,
+      "required_outcomes_passed": true
+    },
+    {
+      "pair": 2,
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-build-cohort-20261128/pair-02",
+      "arms": {
+        "ebpfos": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  1036,
+                  0,
+                  355,
+                  108,
+                  35,
+                  0,
+                  14,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  2555,
+                  0,
+                  1193,
+                  2263,
+                  113,
+                  0,
+                  18,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  497,
+                  0,
+                  296,
+                  715,
+                  14,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  600,
+                  0,
+                  277,
+                  709,
+                  52,
+                  0,
+                  2,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  422,
+                  0,
+                  265,
+                  730,
+                  11,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 18,
+            "host_load1_max": 5.31,
+            "host_window_seconds": 19.458288261,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3932628,
+                "runtime_ns": 12403163097,
+                "runqueue_wait_ns": 4747688540,
+                "timeslices": 152826,
+                "sampled_span_seconds": 19.458288261,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 19.458288261,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3932629,
+                "runtime_ns": 11610119679,
+                "runqueue_wait_ns": 288478590,
+                "timeslices": 11288,
+                "sampled_span_seconds": 19.458288261,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 19.458288261,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3932630,
+                "runtime_ns": 11503250688,
+                "runqueue_wait_ns": 220733570,
+                "timeslices": 11097,
+                "sampled_span_seconds": 19.458288261,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 19.458288261,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3932631,
+                "runtime_ns": 11005507018,
+                "runqueue_wait_ns": 235546440,
+                "timeslices": 11356,
+                "sampled_span_seconds": 19.458288261,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 19.458288261,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 5492.44714,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 6419422141,
+                "host_monotonic_ns": 10326779722862698,
+                "host_wall_ns": 1795851460628730229
+              },
+              "end": {
+                "event": "END",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 24116269024,
+                "host_monotonic_ns": 10326797260383147,
+                "host_wall_ns": 1795851478166250248
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -1502675379,
+              "last_sample_minus_end_ns": 418092433
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 17488897437,
+            "child_user_seconds": 29.701062,
+            "child_system_seconds": 14.259852,
+            "maximum_child_rss_kib": 145128,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "ebpfos",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 1115527589,
+            "total_ns": 19214031843,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "parents released",
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "target released"
+            ],
+            "monotonic_ns": 24252263121
+          },
+          "publication": {
+            "linked_operations": 0,
+            "restored_operations": 0,
+            "returncode": 0,
+            "linked_entries": 2,
+            "restored_entries": 2,
+            "loaded_programs": {
+              "verified": 0,
+              "trusted": 2
+            },
+            "publication_attempted": true,
+            "publication_error": 0,
+            "restoration_error": 0,
+            "functions": [
+              {
+                "function": "iterate_dir",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "iterate_dir",
+                      "object": "object-1.o",
+                      "load_error": 0,
+                      "program": "iterate_dir",
+                      "program_id": 5,
+                      "target_btf_id": 88536,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 48488 usec\nstack depth 64+32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "iterate_dir": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/readdir.c",
+                            "line": 89,
+                            "linkage_name": "",
+                            "name": "iterate_dir",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                              "line": 13,
+                              "linkage_name": "",
+                              "name": "arch_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                              "line": 2581,
+                              "linkage_name": "",
+                              "name": "raw_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                              "line": 3186,
+                              "linkage_name": "",
+                              "name": "atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "raw_atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1056,
+                              "linkage_name": "",
+                              "name": "inode_unlock_shared",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1358,
+                              "linkage_name": "",
+                              "name": "file_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 2268,
+                              "linkage_name": "",
+                              "name": "file_accessed",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 21,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_priority_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 34,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 76,
+                              "linkage_name": "",
+                              "name": "fsnotify_parent",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 111,
+                              "linkage_name": "",
+                              "name": "fsnotify_path",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 116,
+                              "linkage_name": "",
+                              "name": "fsnotify_file",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 423,
+                              "linkage_name": "",
+                              "name": "fsnotify_access",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify_backend.h",
+                              "line": 579,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_info",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 7,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        },
+                        "aw_actor": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                            "line": 55,
+                            "linkage_name": "",
+                            "name": "aw_actor",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 12,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "lookup_fast",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "lookup_fast",
+                      "object": "object-0.o",
+                      "load_error": 0,
+                      "program": "lookup_fast",
+                      "program_id": 7,
+                      "target_btf_id": 90031,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 7214 usec\nstack depth 32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "lookup_fast": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/namei.c",
+                            "line": 1826,
+                            "linkage_name": "",
+                            "name": "lookup_fast",
+                            "unit": "/ebpfos/source/fs/namei.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 715,
+                              "linkage_name": "",
+                              "name": "path_put",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 1026,
+                              "linkage_name": "",
+                              "name": "d_revalidate",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 362,
+                              "linkage_name": "",
+                              "name": "dget",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 427,
+                              "linkage_name": "",
+                              "name": "__d_entry_type",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 442,
+                              "linkage_name": "",
+                              "name": "d_can_lookup",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 452,
+                              "linkage_name": "",
+                              "name": "d_is_dir",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/err.h",
+                              "line": 39,
+                              "linkage_name": "",
+                              "name": "ERR_PTR",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 389,
+                              "linkage_name": "",
+                              "name": "do___read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 409,
+                              "linkage_name": "",
+                              "name": "do_read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            }
+                          ],
+                          "instructions_without_location": 26,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "function_counts": {
+              "verified": 2,
+              "trusted": 0,
+              "native": 0
+            },
+            "refused": 0,
+            "pipeline_bugs": 0
+          }
+        },
+        "overlay": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  499,
+                  0,
+                  36,
+                  152,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  1495,
+                  0,
+                  129,
+                  1096,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  297,
+                  0,
+                  29,
+                  363,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  407,
+                  0,
+                  37,
+                  213,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  292,
+                  0,
+                  27,
+                  367,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 8,
+            "host_load1_max": 5.42,
+            "host_window_seconds": 7.097287308,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3932628,
+                "runtime_ns": 4316430009,
+                "runqueue_wait_ns": 1329505190,
+                "timeslices": 70143,
+                "sampled_span_seconds": 7.097287308,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 7.097287308,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3932629,
+                "runtime_ns": 3635356429,
+                "runqueue_wait_ns": 90024160,
+                "timeslices": 5238,
+                "sampled_span_seconds": 7.097287308,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 7.097287308,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3932630,
+                "runtime_ns": 3591067829,
+                "runqueue_wait_ns": 65413500,
+                "timeslices": 4971,
+                "sampled_span_seconds": 7.097287308,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 7.097287308,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3932631,
+                "runtime_ns": 4826749329,
+                "runqueue_wait_ns": 125590510,
+                "timeslices": 4205,
+                "sampled_span_seconds": 7.097287308,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 7.097287308,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 1610.53336,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "overlay",
+                "guest_monotonic_ns": 24736675013,
+                "host_monotonic_ns": 10326797761406760,
+                "host_wall_ns": 1795851478667274181
+              },
+              "end": {
+                "event": "END",
+                "condition": "overlay",
+                "guest_monotonic_ns": 31672532661,
+                "host_monotonic_ns": 10326804775640185,
+                "host_wall_ns": 1795851485681507546
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -82931180,
+              "last_sample_minus_end_ns": 122703
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 6909884998,
+            "child_user_seconds": 14.717806,
+            "child_system_seconds": 1.193923,
+            "maximum_child_rss_kib": 145308,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "overlay",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 101395210,
+            "total_ns": 7212420525,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "overlay unmounted"
+            ],
+            "monotonic_ns": 31790223744
+          },
+          "publication": null
+        }
+      },
+      "guest": {
+        "pair": 2,
+        "order": [
+          "ebpfos",
+          "overlay"
+        ],
+        "rows": [
+          {
+            "condition": "ebpfos",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          },
+          {
+            "condition": "overlay",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          }
+        ]
+      },
+      "controller_rc": "0\n",
+      "delta_ns": 10579012439,
+      "required_outcomes_passed": true
+    },
+    {
+      "pair": 3,
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-build-cohort-20261128/pair-03",
+      "arms": {
+        "ebpfos": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  338,
+                  0,
+                  38,
+                  428,
+                  0,
+                  0,
+                  3,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  1559,
+                  0,
+                  238,
+                  1394,
+                  0,
+                  0,
+                  6,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  375,
+                  0,
+                  97,
+                  343,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  331,
+                  0,
+                  30,
+                  452,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  516,
+                  0,
+                  74,
+                  172,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 9,
+            "host_load1_max": 5.62,
+            "host_window_seconds": 9.038143373,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3933485,
+                "runtime_ns": 3696842450,
+                "runqueue_wait_ns": 1304535760,
+                "timeslices": 57171,
+                "sampled_span_seconds": 9.038143373,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 9.038143373,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3933486,
+                "runtime_ns": 6812977079,
+                "runqueue_wait_ns": 176124290,
+                "timeslices": 4887,
+                "sampled_span_seconds": 9.038143373,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 9.038143373,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3933487,
+                "runtime_ns": 5577765850,
+                "runqueue_wait_ns": 121038170,
+                "timeslices": 5858,
+                "sampled_span_seconds": 9.038143373,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 9.038143373,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3933488,
+                "runtime_ns": 4318912940,
+                "runqueue_wait_ns": 114331980,
+                "timeslices": 6811,
+                "sampled_span_seconds": 9.038143373,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 9.038143373,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 1716.0302,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 21293682246,
+                "host_monotonic_ns": 10326833514464900,
+                "host_wall_ns": 1795851514420332311
+              },
+              "end": {
+                "event": "END",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 29602284789,
+                "host_monotonic_ns": 10326841530625158,
+                "host_wall_ns": 1795851522436492119
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -521075934,
+              "last_sample_minus_end_ns": 500907181
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 8193462190,
+            "child_user_seconds": 15.186267,
+            "child_system_seconds": 2.40555,
+            "maximum_child_rss_kib": 145552,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "ebpfos",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 353686751,
+            "total_ns": 8942820803,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "parents released",
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "target released"
+            ],
+            "monotonic_ns": 29770117713
+          },
+          "publication": {
+            "linked_operations": 0,
+            "restored_operations": 0,
+            "returncode": 0,
+            "linked_entries": 2,
+            "restored_entries": 2,
+            "loaded_programs": {
+              "verified": 0,
+              "trusted": 2
+            },
+            "publication_attempted": true,
+            "publication_error": 0,
+            "restoration_error": 0,
+            "functions": [
+              {
+                "function": "iterate_dir",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "iterate_dir",
+                      "object": "object-1.o",
+                      "load_error": 0,
+                      "program": "iterate_dir",
+                      "program_id": 5,
+                      "target_btf_id": 88536,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 45229 usec\nstack depth 64+32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "iterate_dir": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/readdir.c",
+                            "line": 89,
+                            "linkage_name": "",
+                            "name": "iterate_dir",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                              "line": 13,
+                              "linkage_name": "",
+                              "name": "arch_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                              "line": 2581,
+                              "linkage_name": "",
+                              "name": "raw_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                              "line": 3186,
+                              "linkage_name": "",
+                              "name": "atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "raw_atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1056,
+                              "linkage_name": "",
+                              "name": "inode_unlock_shared",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1358,
+                              "linkage_name": "",
+                              "name": "file_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 2268,
+                              "linkage_name": "",
+                              "name": "file_accessed",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 21,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_priority_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 34,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 76,
+                              "linkage_name": "",
+                              "name": "fsnotify_parent",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 111,
+                              "linkage_name": "",
+                              "name": "fsnotify_path",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 116,
+                              "linkage_name": "",
+                              "name": "fsnotify_file",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 423,
+                              "linkage_name": "",
+                              "name": "fsnotify_access",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify_backend.h",
+                              "line": 579,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_info",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 7,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        },
+                        "aw_actor": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                            "line": 55,
+                            "linkage_name": "",
+                            "name": "aw_actor",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 12,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "lookup_fast",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "lookup_fast",
+                      "object": "object-0.o",
+                      "load_error": 0,
+                      "program": "lookup_fast",
+                      "program_id": 7,
+                      "target_btf_id": 90031,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 5712 usec\nstack depth 32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "lookup_fast": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/namei.c",
+                            "line": 1826,
+                            "linkage_name": "",
+                            "name": "lookup_fast",
+                            "unit": "/ebpfos/source/fs/namei.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 715,
+                              "linkage_name": "",
+                              "name": "path_put",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 1026,
+                              "linkage_name": "",
+                              "name": "d_revalidate",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 362,
+                              "linkage_name": "",
+                              "name": "dget",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 427,
+                              "linkage_name": "",
+                              "name": "__d_entry_type",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 442,
+                              "linkage_name": "",
+                              "name": "d_can_lookup",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 452,
+                              "linkage_name": "",
+                              "name": "d_is_dir",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/err.h",
+                              "line": 39,
+                              "linkage_name": "",
+                              "name": "ERR_PTR",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 389,
+                              "linkage_name": "",
+                              "name": "do___read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 409,
+                              "linkage_name": "",
+                              "name": "do_read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            }
+                          ],
+                          "instructions_without_location": 26,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "function_counts": {
+              "verified": 2,
+              "trusted": 0,
+              "native": 0
+            },
+            "refused": 0,
+            "pipeline_bugs": 0
+          }
+        },
+        "overlay": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  631,
+                  0,
+                  267,
+                  428,
+                  3,
+                  0,
+                  14,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  2494,
+                  0,
+                  1232,
+                  1344,
+                  60,
+                  0,
+                  16,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  673,
+                  0,
+                  311,
+                  277,
+                  40,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  741,
+                  0,
+                  317,
+                  189,
+                  14,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  448,
+                  0,
+                  338,
+                  450,
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 15,
+            "host_load1_max": 5.71,
+            "host_window_seconds": 16.013623666,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3933485,
+                "runtime_ns": 7505025360,
+                "runqueue_wait_ns": 3670065799,
+                "timeslices": 96407,
+                "sampled_span_seconds": 16.013623666,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 16.013623666,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3933486,
+                "runtime_ns": 10606038859,
+                "runqueue_wait_ns": 223556670,
+                "timeslices": 8434,
+                "sampled_span_seconds": 16.013623666,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 16.013623666,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3933487,
+                "runtime_ns": 11955886238,
+                "runqueue_wait_ns": 216318390,
+                "timeslices": 7370,
+                "sampled_span_seconds": 16.013623666,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 16.013623666,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3933488,
+                "runtime_ns": 12709714268,
+                "runqueue_wait_ns": 280934620,
+                "timeslices": 6912,
+                "sampled_span_seconds": 16.013623666,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 16.013623666,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 4390.875479,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "overlay",
+                "guest_monotonic_ns": 5844203381,
+                "host_monotonic_ns": 10326817981543500,
+                "host_wall_ns": 1795851498887411241
+              },
+              "end": {
+                "event": "END",
+                "condition": "overlay",
+                "guest_monotonic_ns": 20328777850,
+                "host_monotonic_ns": 10326832512364012,
+                "host_wall_ns": 1795851513418230913
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -1001778200,
+              "last_sample_minus_end_ns": 481024954
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 14261697159,
+            "child_user_seconds": 26.863581,
+            "child_system_seconds": 13.585764,
+            "maximum_child_rss_kib": 144952,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "overlay",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 203410341,
+            "total_ns": 15328139492,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "overlay unmounted"
+            ],
+            "monotonic_ns": 20517270281
+          },
+          "publication": null
+        }
+      },
+      "guest": {
+        "pair": 3,
+        "order": [
+          "overlay",
+          "ebpfos"
+        ],
+        "rows": [
+          {
+            "condition": "overlay",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          },
+          {
+            "condition": "ebpfos",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          }
+        ]
+      },
+      "controller_rc": "0\n",
+      "delta_ns": -6068234969,
+      "required_outcomes_passed": true
+    },
+    {
+      "pair": 4,
+      "out": "/workspaces/store/trees/edit-loop-native/raw/agent-workspace-build-cohort-20261128/pair-04",
+      "arms": {
+        "ebpfos": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  513,
+                  0,
+                  214,
+                  541,
+                  4,
+                  0,
+                  7,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  2253,
+                  0,
+                  1040,
+                  1832,
+                  127,
+                  0,
+                  10,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  389,
+                  0,
+                  279,
+                  571,
+                  6,
+                  0,
+                  0,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  863,
+                  0,
+                  289,
+                  117,
+                  103,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  487,
+                  0,
+                  258,
+                  603,
+                  13,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 15,
+            "host_load1_max": 5.43,
+            "host_window_seconds": 15.766151662,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3934337,
+                "runtime_ns": 7055460738,
+                "runqueue_wait_ns": 3274851650,
+                "timeslices": 93664,
+                "sampled_span_seconds": 15.766151662,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 15.766151662,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3934338,
+                "runtime_ns": 8986492009,
+                "runqueue_wait_ns": 263148110,
+                "timeslices": 9681,
+                "sampled_span_seconds": 15.766151662,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 15.766151662,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3934339,
+                "runtime_ns": 9573074708,
+                "runqueue_wait_ns": 286615420,
+                "timeslices": 9348,
+                "sampled_span_seconds": 15.766151662,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 15.766151662,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3934340,
+                "runtime_ns": 12897492557,
+                "runqueue_wait_ns": 296031440,
+                "timeslices": 7600,
+                "sampled_span_seconds": 15.766151662,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 15.766151662,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 4120.64662,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 6212550980,
+                "host_monotonic_ns": 10326855181725351,
+                "host_wall_ns": 1795851536087593262
+              },
+              "end": {
+                "event": "END",
+                "condition": "ebpfos",
+                "guest_monotonic_ns": 20696927470,
+                "host_monotonic_ns": 10326869713957160,
+                "host_wall_ns": 1795851550619824271
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -1002091558,
+              "last_sample_minus_end_ns": 231828295
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 14276198098,
+            "child_user_seconds": 24.017319,
+            "child_system_seconds": 11.593469,
+            "maximum_child_rss_kib": 145552,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "ebpfos",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 707827554,
+            "total_ns": 15777434191,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "parents released",
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "target released"
+            ],
+            "monotonic_ns": 20886991766
+          },
+          "publication": {
+            "linked_operations": 0,
+            "restored_operations": 0,
+            "returncode": 0,
+            "linked_entries": 2,
+            "restored_entries": 2,
+            "loaded_programs": {
+              "verified": 0,
+              "trusted": 2
+            },
+            "publication_attempted": true,
+            "publication_error": 0,
+            "restoration_error": 0,
+            "functions": [
+              {
+                "function": "iterate_dir",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "iterate_dir",
+                      "object": "object-1.o",
+                      "load_error": 0,
+                      "program": "iterate_dir",
+                      "program_id": 5,
+                      "target_btf_id": 88536,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 46692 usec\nstack depth 64+32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "iterate_dir": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/readdir.c",
+                            "line": 89,
+                            "linkage_name": "",
+                            "name": "iterate_dir",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/arch/x86/include/asm/atomic64_64.h",
+                              "line": 13,
+                              "linkage_name": "",
+                              "name": "arch_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h",
+                              "line": 2581,
+                              "linkage_name": "",
+                              "name": "raw_atomic64_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-instrumented.h",
+                              "line": 3186,
+                              "linkage_name": "",
+                              "name": "atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/atomic/atomic-long.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "raw_atomic_long_read",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1056,
+                              "linkage_name": "",
+                              "name": "inode_unlock_shared",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 1358,
+                              "linkage_name": "",
+                              "name": "file_inode",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fs.h",
+                              "line": 2268,
+                              "linkage_name": "",
+                              "name": "file_accessed",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 21,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_priority_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 34,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_has_watchers",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 76,
+                              "linkage_name": "",
+                              "name": "fsnotify_parent",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 111,
+                              "linkage_name": "",
+                              "name": "fsnotify_path",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 116,
+                              "linkage_name": "",
+                              "name": "fsnotify_file",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify.h",
+                              "line": 423,
+                              "linkage_name": "",
+                              "name": "fsnotify_access",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/fsnotify_backend.h",
+                              "line": 579,
+                              "linkage_name": "",
+                              "name": "fsnotify_sb_info",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 7,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        },
+                        "aw_actor": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                            "line": 55,
+                            "linkage_name": "",
+                            "name": "aw_actor",
+                            "unit": "/ebpfos/source/fs/readdir.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/readdir.c"
+                            }
+                          ],
+                          "instructions_without_location": 12,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "function": "lookup_fast",
+                "tier": "verified",
+                "copies": [
+                  {
+                    "load": {
+                      "target": "lookup_fast",
+                      "object": "object-0.o",
+                      "load_error": 0,
+                      "program": "lookup_fast",
+                      "program_id": 7,
+                      "target_btf_id": 90031,
+                      "target_binding": {
+                        "error": 0
+                      },
+                      "publication": {
+                        "mechanism": "kernel_rule",
+                        "published": true,
+                        "restored": true
+                      },
+                      "tier": "verified",
+                      "execution_tier": "trusted",
+                      "context": {
+                        "program_type": 26,
+                        "attach_type": 59,
+                        "flags": 3072,
+                        "attach_btf_id": 0
+                      },
+                      "verified_error": 0,
+                      "rejection": null,
+                      "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 5804 usec\nstack depth 32\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                      "native_error": 0,
+                      "native_rejection": null
+                    },
+                    "scope_record": {
+                      "source_origins": {
+                        "lookup_fast": {
+                          "compiler_generated": false,
+                          "definition": {
+                            "file": "/ebpfos/source/fs/namei.c",
+                            "line": 1826,
+                            "linkage_name": "",
+                            "name": "lookup_fast",
+                            "unit": "/ebpfos/source/fs/namei.c"
+                          },
+                          "inlined": [
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 715,
+                              "linkage_name": "",
+                              "name": "path_put",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/fs/namei.c",
+                              "line": 1026,
+                              "linkage_name": "",
+                              "name": "d_revalidate",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 362,
+                              "linkage_name": "",
+                              "name": "dget",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 427,
+                              "linkage_name": "",
+                              "name": "__d_entry_type",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 442,
+                              "linkage_name": "",
+                              "name": "d_can_lookup",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 452,
+                              "linkage_name": "",
+                              "name": "d_is_dir",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/dcache.h",
+                              "line": 545,
+                              "linkage_name": "",
+                              "name": "d_inode",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/err.h",
+                              "line": 39,
+                              "linkage_name": "",
+                              "name": "ERR_PTR",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 389,
+                              "linkage_name": "",
+                              "name": "do___read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/ebpfos/source/include/linux/seqlock.h",
+                              "line": 409,
+                              "linkage_name": "",
+                              "name": "do_read_seqcount_retry",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 23,
+                              "linkage_name": "",
+                              "name": "aw_count",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 29,
+                              "linkage_name": "",
+                              "name": "aw_targets",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 35,
+                              "linkage_name": "",
+                              "name": "aw_scope",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            },
+                            {
+                              "file": "/workspaces/repository/experiments/usecases/namei-policy-20261124/agent-workspace/state.h",
+                              "line": 48,
+                              "linkage_name": "",
+                              "name": "aw_hidden",
+                              "unit": "/ebpfos/source/fs/namei.c"
+                            }
+                          ],
+                          "instructions_without_location": 26,
+                          "locations_without_source_scope": 0,
+                          "outlined_source_gaps": null,
+                          "source_owners": []
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "function_counts": {
+              "verified": 2,
+              "trusted": 0,
+              "native": 0
+            },
+            "refused": 0,
+            "pipeline_bugs": 0
+          }
+        },
+        "overlay": {
+          "host": {
+            "scope": "host-received arm boundaries bracketed by original observer samples; build invocation includes ELF validation",
+            "guest_cpu_counters": {
+              "cpu0": {
+                "delta_ticks": [
+                  343,
+                  0,
+                  37,
+                  454,
+                  0,
+                  0,
+                  4,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu": {
+                "delta_ticks": [
+                  1727,
+                  0,
+                  185,
+                  1466,
+                  0,
+                  0,
+                  6,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu2": {
+                "delta_ticks": [
+                  701,
+                  0,
+                  58,
+                  91,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu3": {
+                "delta_ticks": [
+                  319,
+                  0,
+                  59,
+                  473,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              },
+              "cpu1": {
+                "delta_ticks": [
+                  363,
+                  0,
+                  31,
+                  449,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "steal_ticks": 0,
+                "steal_fraction": 0.0
+              }
+            },
+            "host_samples": 9,
+            "host_load1_max": 5.47,
+            "host_window_seconds": 9.137975029,
+            "host_vcpu_scheduler_deltas": [
+              {
+                "vcpu": 0,
+                "tid": 3934337,
+                "runtime_ns": 3719596500,
+                "runqueue_wait_ns": 1384997340,
+                "timeslices": 61703,
+                "sampled_span_seconds": 9.137975029,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 9.137975029,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 1,
+                "tid": 3934338,
+                "runtime_ns": 4439220869,
+                "runqueue_wait_ns": 174281730,
+                "timeslices": 6556,
+                "sampled_span_seconds": 9.137975029,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 9.137975029,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 2,
+                "tid": 3934339,
+                "runtime_ns": 7605876129,
+                "runqueue_wait_ns": 232200670,
+                "timeslices": 4419,
+                "sampled_span_seconds": 9.137975029,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 9.137975029,
+                "final_window_sample_readable": true
+              },
+              {
+                "vcpu": 3,
+                "tid": 3934340,
+                "runtime_ns": 4642034730,
+                "runqueue_wait_ns": 114716790,
+                "timeslices": 7089,
+                "sampled_span_seconds": 9.137975029,
+                "first_sample_offset_seconds": 0.0,
+                "last_sample_offset_seconds": 9.137975029,
+                "final_window_sample_readable": true
+              }
+            ],
+            "host_vcpu_runqueue_wait_ms": 1906.19653,
+            "boundaries": {
+              "start": {
+                "event": "START",
+                "condition": "overlay",
+                "guest_monotonic_ns": 21459618984,
+                "host_monotonic_ns": 10326870214733549,
+                "host_wall_ns": 1795851551120600950
+              },
+              "end": {
+                "event": "END",
+                "condition": "overlay",
+                "guest_monotonic_ns": 29993858594,
+                "host_monotonic_ns": 10326878731205596,
+                "host_wall_ns": 1795851559637072857
+              },
+              "has_sample_before_start": true,
+              "has_sample_after_end": true,
+              "first_sample_minus_start_ns": -268948094,
+              "last_sample_minus_end_ns": 352554888
+            }
+          },
+          "build": {
+            "command": [
+              "/bin/busybox",
+              "chroot",
+              "/guestroot",
+              "/usr/bin/make",
+              "--output-sync=target",
+              "-j4",
+              "-C",
+              "/src/kernel-tools/tools/lib/bpf",
+              "OUTPUT=/build/",
+              "/build/libbpf.so"
+            ],
+            "workload": "libbpf",
+            "lease_ms": null,
+            "lease_result": null,
+            "returncode": 0,
+            "wall_ns": 8507362576,
+            "child_user_seconds": 16.445729,
+            "child_system_seconds": 1.6904759999999999,
+            "maximum_child_rss_kib": 145188,
+            "library_bytes": 1975704,
+            "elf_returncode": 0,
+            "validation_returncode": 0
+          },
+          "worker": {
+            "returncode": 0,
+            "cgroup": "0::/agent-build\n",
+            "inside_before": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "inside_after": {
+              "names": [
+                "build",
+                "src",
+                "view-id.txt"
+              ],
+              "view_id": "workspace-build\n",
+              "hidden": true,
+              "pass_": true
+            },
+            "product": {
+              "bytes": 1975704,
+              "sha256": "3360723dfed17dd039bc0df2a2655db88b9d13449c4ab4efb015caec86909228"
+            }
+          },
+          "lifecycle": {
+            "condition": "overlay",
+            "worker_returncode": 0,
+            "holder_returncode": 0,
+            "errors": [],
+            "setup_ns": 51162782,
+            "total_ns": 8741864670,
+            "remaining_build_cgroup_pids": [],
+            "namespace": "mnt:[4026532130]"
+          },
+          "lease": {
+            "errors": [],
+            "cleanup": [
+              "unmounted /guestroot/build",
+              "unmounted /guestroot/src/kernel-tools",
+              "overlay unmounted"
+            ],
+            "monotonic_ns": 30074668798
+          },
+          "publication": null
+        }
+      },
+      "guest": {
+        "pair": 4,
+        "order": [
+          "ebpfos",
+          "overlay"
+        ],
+        "rows": [
+          {
+            "condition": "ebpfos",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          },
+          {
+            "condition": "overlay",
+            "returncode": 0,
+            "source_input_sha256": "2bb91d5b7373ed0cd00d3a03be0fb6c595a00e1896f02da68f13356e8453b738",
+            "lower_before": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298",
+            "lower_after": "52709a375ae09e51f007cac3f29a5e7a712790ae5da59f069ed2642e9e2f0298"
+          }
+        ]
+      },
+      "controller_rc": "0\n",
+      "delta_ns": 5768835522,
+      "required_outcomes_passed": true
+    }
+  ],
+  "paired_differences_ns": [
+    10003348127,
+    -10346316036,
+    10579012439,
+    -6068234969,
+    5768835522
+  ],
+  "median_difference_ns": 5768835522,
+  "complete": true,
+  "decision": "WITHDRAW"
+}

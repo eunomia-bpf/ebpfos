@@ -1,0 +1,6 @@
+pair,first_condition,ebpfos_seconds,overlay_seconds,delta_ebpfos_minus_overlay_seconds,ratio_ebpfos_over_overlay,required_outcomes_passed,first_arm_slower
+0,ebpfos,16.066509929,6.063161802,10.003348127,2.6498567007893943,True,True
+1,overlay,6.513915198,16.860231234,-10.346316036,0.386347915849705,True,True
+2,ebpfos,17.488897437,6.909884998,10.579012439,2.530996889537524,True,True
+3,overlay,8.19346219,14.261697159,-6.068234969,0.5745082158633151,True,True
+4,ebpfos,14.276198098,8.507362576,5.768835522,1.6780991723891467,True,True

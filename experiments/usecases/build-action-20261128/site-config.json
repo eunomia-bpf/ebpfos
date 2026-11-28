@@ -1,0 +1,45 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "lookup_fast-original",
+      "baseline": "lookup_fast-original",
+      "family": "bazel-action",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "lookup_fast"
+      ]
+    },
+    {
+      "id": "lookup_fast-action",
+      "baseline": "lookup_fast-original",
+      "family": "bazel-action",
+      "files": "{tree}/raw/bazel-action-view-r1-20261128/package/files.json",
+      "functions": [
+        "lookup_fast"
+      ]
+    },
+    {
+      "id": "iterate_dir-original",
+      "baseline": "iterate_dir-original",
+      "family": "bazel-action",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": [
+        "iterate_dir"
+      ]
+    },
+    {
+      "id": "iterate_dir-action",
+      "baseline": "iterate_dir-original",
+      "family": "bazel-action",
+      "files": "{tree}/raw/bazel-action-view-r1-20261128/package/files.json",
+      "functions": [
+        "iterate_dir"
+      ]
+    }
+  ],
+  "log_level": 15,
+  "log_bytes": 301989888,
+  "mount_bpffs": true,
+  "retain_live_log": true
+}
