@@ -1,0 +1,47 @@
+# Function versions and final verdicts
+
+2026-11-28, DEFECT. Item 11/12. Images, Native, kernel
+`c6426300d83284b1a41d6fc039ca20944912e017`, producer and verifier are unchanged.
+Paper files are untouched. This record distinguishes pair outcomes, version
+slots and entry variants; these denominators are not interchangeable.
+
+## Retained outcomes
+
+The 103-pair record cited by the task (`8e06b96e1e`) is retained in
+`../real-bugs/final-isolation-20261122/{pairs,slots,entries}.csv`.
+`causes.csv` records all groups. Of 103 pairs, 26 were rejected on both sides
+and 11 verified on both sides. The remaining 66 pairs have at least one
+undecided side: 28 infrastructure/infrastructure, 22 unrecorded/unrecorded,
+5 incomplete/incomplete, 9 rejected/infrastructure, 1 infrastructure/rejected,
+and 1 incomplete/rejected. There is no observed rejected/verified pair.
+
+Of 206 version slots, 63 are rejected, 22 verified, 66 infrastructure,
+44 unrecorded and 11 incomplete. Thus 121 slots lack a terminal verifier
+decision. The 168 entry variants separately record 52 pointer-provenance
+refusals, 6 call-structure refusals, 2 each memory-bounds, offset-bounds,
+stack and other refusals, 22 acceptances, 69 infrastructure outcomes and
+11 incomplete outcomes. Multiple variants explain why entry counts cannot
+be substituted for slot counts. All 103 retained pair attributions are
+`unestablished`; a refusal family alone does not identify the upstream defect.
+
+The 40-pair record (`292a673a6e`) is retained in
+`../memory-safety-fixes-20261127/paired-verdicts.csv` and
+`ordinary-verdicts.csv`: 32 both rejected, 4 both verified, 1 both
+infrastructure, 1 rejected/producer_failure, 1 both producer_failure,
+1 rejected/verified. All 32 both-rejected records say `fault_site_refusal=no`.
+The four both-verified functions are `dup_task_struct`, `inet_csk_accept`,
+`ext4_find_inline_entry`, and `ext4_group_desc_csum`.
+
+The differing pair is `647b81ddefc6364290e67bf33c89d54971f8995e`,
+`tcp_sk_exit_batch`: old `rejected/-13`, new `verified/0`. The old first
+diagnostic is at instruction 8, `tcp_ipv4.c:3559`; the retained correspondence
+is `no`. This is an observed verdict difference, not evidence of detection
+of that repair. The 3 undecided pairs retain their producer/infrastructure
+outcomes rather than being counted as verifier refusals.
+
+## Selection and replay
+
+Selection is being made from repair semantics and retained complete original
+loads, before any new replay. Results will name both verdict codes and the
+old diagnostic's correspondence to the changed line. No positive detection
+claim follows from an unrelated diagnostic or an incomplete load.
