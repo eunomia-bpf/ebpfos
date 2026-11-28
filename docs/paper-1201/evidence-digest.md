@@ -315,14 +315,14 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 7. **RQ3 的"还缺"写成"—"。** 但 2400 原文写明 "No peer instruction-body hit is claimed"，没有穷尽地证明 peer 零执行；两组合都是 trusted、不计时。
 8. **"match native Linux" 的 native 是自己的 Native 构建。** LTP/kselftest 比的是带补丁的 Native 和 AOT，不是原版 Linux，eval.tex Setup 也只写了一台共享主机。will 上的新运行（stock、第 8 项、退役、第 24 项）在另一台主机上，和 phobos 上的表混用时，主机不同这一点没有在论文里说明。
 9. **摘要说"a switch takes effect at one instant"。** Native virtio 冷发布中位 17.8 s，AOT 52.6 ms；第 8 项观察到进行中的操作跨更新保持旧版本。后者和"每个逻辑操作只在一个版本下运行"一致，但"一瞬间"需要说清楚是策略切换（约 0.04–0.23 ms），不包括冷发布。
-10. **摘要的主张缺证据。**
-    - "from file systems and drivers to policies and system calls"：策略没有证据；系统调用只有 case 4 的 map_create 版本和 per-task 系统调用表。
+10. **摘要的主张缺证据（11-27/28 后部分补齐）。**
+    - "from file systems and drivers to policies and system calls"：策略现在有两条真实构建并计时——W2 namei（2211，中位 +5.769 s）与 W3 Bazel action（2228，+10.45%），都 WITHDRAW（8e8b6431d1、14f169a4f8）；系统调用仍只有 case 4 的 map_create 版本和 per-task 系统调用表，namei select_portal 未做。所以这句可以写"策略已跑、代价为负"，不能写"策略可用"。
     - "zero run-time checks on ordinary calls"：只有 5 个命名位置的静态反汇编。
     - 摘要本身还有两个 \todo：组件级替换、用例的测量结果。
-11. **case study 缺计划里的决定性数字：**
-    - case 3：延迟对周期，以及共享和作用域对比；
-    - case 5：漏洞结果（gVisor/VM 对照已跑，见 `gvisor-vm-20261124`（048ec1cdf0））；
-    - case 2：真实 agent 的任务时间，以及第一次保留的收益；
+11. **case study 缺计划里的决定性数字（11-27/28 后只剩漏洞与作用域臂）：**
+    - case 3：已有 PREEMPT_RT 对照（`will-20261127/preempt-rt.md`，4c0229a235），缺"共享 vs 作用域"的对比（2152 超时、per-process 臂被 `ebpfos_ptview_bind` 发布故障阻塞）；
+    - case 5：漏洞复现结果仍缺；gVisor/VM 对照已跑（`gvisor-vm-20261124`，048ec1cdf0）；
+    - case 2：真实 agent 的任务时间与第一次保留的收益**都有**了（5 个 kept 组，首个 1623 距 producer 1452 共 25,777.788270558 s，78289b0587）；
     - case 4：收益（测出来是代价）。
 
 ---
@@ -331,11 +331,12 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 - ext4 692 个最终 IR：Native 2470 的 runtime-inputs 里 IR 为 0，README 说 IR 留在 phobos-vt；完整的回调和别名普查因此做不了。
 - 2396/2397 的完整原始 guest 归档。CSV、receipt 已进 Git。
-- 执行计数 996 的原始 perf 数据（2303）。
+- 执行计数 996 的原始 perf 数据（2303）。11-26 起在同一最终镜像上补的计数臂（`retirement-20261125.md` 第 4 节，nginx/Redis/PostgreSQL/ROS 2）把集合并到 1,286 个不同入口，其中 1,165 个在镜像的 31,692 个定义内（3.68%）；原始在 will。
 - LTP 1975、kselftest 1976、真实应用 1950–1952、编译 2094、M10 1812、case 1/2/4、ROS2 2153、case 5 2360–2362 都是 phobos 时期的作业。Git 里有汇总和小 CSV，完整原始归档在 phobos 的 raw 目录。
 - case 5 phobos 三臂的单窗口服务吞吐和尾延迟只在 phobos exports 里。
+- **2472 的 producer 包**：producer 2474/2475 已在 Git（2,442 个成员、842 个运行时对象），但**0 个最终 IR**，所以 2472 的调用面无法从 Git 重新读出（`callback-release-20261124/analysis.md`，184a700a5d）。
 
-will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1416、第 24 项 1312–1338/1386、第 21 项、W1、case 2 agent、case 5 视图外臂。
+will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1416、第 24 项 1312–1338/1386、第 21 项（2317）、W1、W2（2211）、W3（2228）、case 2 agent、case 3 PREEMPT_RT（2009）、case 5 视图外臂与 gVisor/VM（1540–1590）。
 
 ---
 
