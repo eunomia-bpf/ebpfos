@@ -1730,3 +1730,12 @@ registration and allocation/release correspondence remain to be observed.
 This is an untimed continuation for the named EINVAL observer defect;the
 recording package,first-arm command,RAW filters and600s diagnostic remain
 unchanged. No scoped timed run is submitted on the failed retention body.
+
+
+2309/trial1795882188354924750 selects VERIFY/kvm/8GiB reference with
+20GiB available at preflight. It runs the corrected execute descriptor
+from f9e42a7db1 with the same recording component and original untimed
+first-arm command. The selected actual request and startup resource files
+are compressed in recording-results/execute-length-prepare-2309. Actual
+registrations,loss,pointer correspondence and allocator outcome remain
+pending. Compressed streaming remains;no timed cohort is submitted.

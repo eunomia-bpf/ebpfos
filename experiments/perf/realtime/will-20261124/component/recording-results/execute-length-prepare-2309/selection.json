@@ -1,0 +1,14 @@
+{
+  "job": "2309",
+  "selected_trial": "1795882188354924750",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-28T16:09:48.825379870Z",
+      "start": "2026-11-28T16:09:49.086261927Z"
+    }
+  },
+  "code": "f9e42a7db1",
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0
+}
