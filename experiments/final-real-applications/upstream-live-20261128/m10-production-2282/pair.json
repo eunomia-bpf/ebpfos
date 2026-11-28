@@ -1,0 +1,84 @@
+{
+  "components": [
+    {
+      "family": "scheduler",
+      "holder": "function:alloc_pid",
+      "versions": [
+        {
+          "release": "image",
+          "functions": [
+            "alloc_pid"
+          ],
+          "candidate": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/alloc_pid/image/package"
+        },
+        {
+          "release": "changed",
+          "functions": [
+            "alloc_pid"
+          ],
+          "candidate": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/alloc_pid/changed/package"
+        }
+      ]
+    },
+    {
+      "family": "file_systems",
+      "holder": "function:filemap_get_entry",
+      "versions": [
+        {
+          "release": "image",
+          "functions": [
+            "filemap_get_entry"
+          ],
+          "candidate": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/filemap_get_entry/image/package"
+        },
+        {
+          "release": "changed",
+          "functions": [
+            "filemap_get_entry"
+          ],
+          "candidate": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/filemap_get_entry/changed/package"
+        }
+      ]
+    },
+    {
+      "family": "network",
+      "holder": "function:inet_hash_connect",
+      "versions": [
+        {
+          "release": "image",
+          "functions": [
+            "inet_hash_connect"
+          ],
+          "candidate": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/inet_hash_connect/image/package"
+        },
+        {
+          "release": "changed",
+          "functions": [
+            "inet_hash_connect"
+          ],
+          "candidate": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/inet_hash_connect/changed/package"
+        }
+      ]
+    },
+    {
+      "family": "drivers",
+      "holder": "function:loop_add",
+      "versions": [
+        {
+          "release": "image",
+          "functions": [
+            "loop_add"
+          ],
+          "candidate": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/loop_add/image/package"
+        },
+        {
+          "release": "changed",
+          "functions": [
+            "loop_add"
+          ],
+          "candidate": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/loop_add/changed/package"
+        }
+      ]
+    }
+  ]
+}

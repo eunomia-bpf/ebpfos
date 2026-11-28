@@ -1,0 +1,50 @@
+[
+  {
+    "function": "alloc_pid",
+    "version": "image",
+    "returncode": 0,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/alloc_pid/image/package"
+  },
+  {
+    "function": "alloc_pid",
+    "version": "changed",
+    "returncode": 0,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/alloc_pid/changed/package"
+  },
+  {
+    "function": "filemap_get_entry",
+    "version": "image",
+    "returncode": 0,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/filemap_get_entry/image/package"
+  },
+  {
+    "function": "filemap_get_entry",
+    "version": "changed",
+    "returncode": 0,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/filemap_get_entry/changed/package"
+  },
+  {
+    "function": "inet_hash_connect",
+    "version": "image",
+    "returncode": 0,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/inet_hash_connect/image/package"
+  },
+  {
+    "function": "inet_hash_connect",
+    "version": "changed",
+    "returncode": 0,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/inet_hash_connect/changed/package"
+  },
+  {
+    "function": "loop_add",
+    "version": "image",
+    "returncode": 0,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/loop_add/image/package"
+  },
+  {
+    "function": "loop_add",
+    "version": "changed",
+    "returncode": 0,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/loop_add/changed/package"
+  }
+]

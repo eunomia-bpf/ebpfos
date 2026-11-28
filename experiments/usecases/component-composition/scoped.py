@@ -900,9 +900,9 @@ def network_files(a, out, files):
     for name,text in [('workload.sh',WORKLOAD),('start.sh',START),('snap.sh',SNAP)]:
         target=out/name;target.write_text(text);files[name]=target
     witness=WITNESS.replace('read -r reply < /dev/ttyS0 || reply=none',
-        'while [ ! -f /output/m10-go-$phase ]; do $bb sleep .01; done; reply=COMPOSE_WITNESS_GO',1)
+        'while [ ! -f /output/m10-go-$phase-$ordinal ]; do $bb sleep .01; done; reply=COMPOSE_WITNESS_GO',1)
     witness=witness.replace('read -r reply < /dev/ttyS0 || reply=none',
-        'while [ ! -f /output/m10-release-$phase ]; do $bb sleep .01; done; reply=COMPOSE_WITNESS_RELEASE',1)
+        'while [ ! -f /output/m10-release-$phase-$ordinal ]; do $bb sleep .01; done; reply=COMPOSE_WITNESS_RELEASE',1)
     target=out/'w.sh';target.write_text(witness);files['w.sh']=target
     for name,source in [('tcp-inq','tcp-inq.c'),('loop-ctl64','loop_ctl64.S')]:
         target=out/name

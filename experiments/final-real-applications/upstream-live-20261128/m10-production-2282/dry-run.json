@@ -1,0 +1,13 @@
+{
+  "image": "native",
+  "applications": "/workspaces/store/apps/static",
+  "package": "None",
+  "peer_package": "None",
+  "workload_disk": "None",
+  "scope_pair": false,
+  "rules": 1,
+  "switch_rounds": 3,
+  "seconds": 1800,
+  "compile": false,
+  "guest": false
+}

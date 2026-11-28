@@ -707,7 +707,7 @@ done
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',m10.network_launch(a)+'echo CS2_NETWORK_READY > /dev/console')
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
         script=script.replace(' CS2_WORKLOAD_START)',
-            ' COMPOSE_WITNESS_GO) $bb touch /output/m10-go-$2 ;;\n COMPOSE_WITNESS_RELEASE) $bb touch /output/m10-release-$2 ;;\n COMPOSE_WITNESS_CLOSED) $bb touch /output/m10-closed ;;\n CS2_WORKLOAD_START)')
+            ' COMPOSE_WITNESS_GO) $bb touch /output/m10-go-$2-$3 ;;\n COMPOSE_WITNESS_RELEASE) $bb touch /output/m10-release-$2-$3 ;;\n COMPOSE_WITNESS_CLOSED) $bb touch /output/m10-closed ;;\n CS2_WORKLOAD_START)')
         return observed_launch(script)
     if a.package:
         captures=None
@@ -1069,11 +1069,11 @@ def main():
                     diagnostic_worker.start()
             if observer_jit and line.startswith(b'COMPOSE_WITNESS_BEGIN '):
                 fields=line.decode().split()[1:];observer_jit.begin(fields)
-                observer_jit.row['composition_phase']=fields[1]
-                process.stdin.write(('COMPOSE_WITNESS_GO '+fields[1]+'\n').encode());process.stdin.flush()
+                observer_jit.row['composition_phase']=fields[1];observer_jit.row['m10_ordinal']=fields[0]
+                process.stdin.write(('COMPOSE_WITNESS_GO '+fields[1]+' '+fields[0]+'\n').encode());process.stdin.flush()
             elif observer_jit and line==b'COMPOSE_WITNESS_DONE':
-                phase=observer_jit.row['composition_phase'];observer_jit.end()
-                process.stdin.write(('COMPOSE_WITNESS_RELEASE '+phase+'\n').encode());process.stdin.flush()
+                phase=observer_jit.row['composition_phase'];ordinal=observer_jit.row['m10_ordinal'];observer_jit.end()
+                process.stdin.write(('COMPOSE_WITNESS_RELEASE '+phase+' '+ordinal+'\n').encode());process.stdin.flush()
             elif observer_jit and line==b'COMPOSE_WITNESS_CLOSE':
                 if observer_jit.sock is not None:observer_jit.close()
                 process.stdin.write(b'COMPOSE_WITNESS_CLOSED\n');process.stdin.flush()
