@@ -138,7 +138,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | 应用起来、释放 461 个后 | 499,160 KiB | 608,964 KiB | 750,712 KiB |
 | 第 10 段末 | 6,796 KiB | — | — |
 
-  同一记录给出的对照：整版本 holder（`native-held-01`）slab 803,076 KiB，只保留 381 个后 608,964 KiB，**约还回 194 MiB**；剩的 381 程序 memlock 只有 9.5 MB，说明大部分 slab 是共享 maps、BTF 和分配器开销，**不与保留程序数成比例**。holder 自身 RSS 15,523,840 B。这条臂最后仍被 `cc1` OOM 杀掉（第 9 段，MemAvailable 6.8 MiB），所以"减持有者"不解决发布图集带来的内存压力。
+  同一记录给出的对照：整版本 holder（`native-held-01`）slab 803,076 KiB，只保留 381 个后 608,964 KiB，**约还回 194,112 KiB**（记录原文写"about 194 MiB"，但 803,076−608,964 = 194,112 KiB = **189.6 MiB**，差 4.4 MiB；194,112 这个数的千位读起来像 194 MB，是记录里的单位笔误，数字本身对得上）；剩的 381 程序 memlock 只有 9.5 MB，说明大部分 slab 是共享 maps、BTF 和分配器开销，**不与保留程序数成比例**。holder 自身 RSS 15,523,840 B。这条臂最后仍被 `cc1` OOM 杀掉（第 9 段，MemAvailable 6.8 MiB），所以"减持有者"不解决发布图集带来的内存压力。
 
 还缺：
 - 三个版本（AOT/Native/stock）启动后**同一负载下**的 Slab 与 MemAvailable **三方**汇总——现有 AOT/Native 两方各十臂中位（上一段），stock 侧没有同一张 meminfo 表，所以还差第三方；
