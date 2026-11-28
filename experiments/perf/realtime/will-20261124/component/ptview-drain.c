@@ -66,3 +66,52 @@ void ebpfos_ptview_mm_free(struct mm_struct *mm)
 	on_each_cpu_mask(mm_cpumask(mm), evict_lazy_borrower, mm, true);
 	free_mapping(old);
 }
+
+static __always_inline void *copy_table(struct ptview_mm *binding, void *source)
+{
+ struct ptview_table *table;
+ /* Reuse a previously copied path when changes share a page-table page. */
+ list_for_each_entry(table, &binding->tables, node) if (table->page == source) return source;
+ table = kmalloc(sizeof(*table), GFP_KERNEL);
+ if (!table) return NULL;
+ table->page = (void *)__get_free_page(GFP_KERNEL);
+ if (!table->page) {kfree(table);return NULL;}
+ memcpy(table->page, source, PAGE_SIZE);list_add(&table->node, &binding->tables);
+ return table->page;
+}
+
+
+static __always_inline int map_page(struct ptview_mm *binding, const struct ptview_page *page)
+{
+ unsigned long address = page->address;
+ pgd_t *pgd = binding->root + pgd_index(address);
+ pud_t *pud;
+ pmd_t *pmd;
+ pte_t *pte;
+ void *copy;
+ /* Four levels, folded p4d. Upper permission bits stay exactly as before. */
+ copy = copy_table(binding, (void *)pgd_page_vaddr(*pgd));
+ if (!copy) return -ENOMEM;
+ set_pgd(pgd, __pgd(__pa(copy) | (pgd_val(*pgd) & ~PTE_PFN_MASK)));
+ pud = (pud_t *)copy + pud_index(address);
+ copy = copy_table(binding, (void *)pud_pgtable(*pud));
+ if (!copy) return -ENOMEM;
+ set_pud(pud, __pud(__pa(copy) | (pud_val(*pud) & ~PTE_PFN_MASK)));
+ pmd = (pmd_t *)copy + pmd_index(address);
+ copy = copy_table(binding, (void *)pmd_page_vaddr(*pmd));
+ if (!copy) return -ENOMEM;
+ set_pmd(pmd, __pmd(__pa(copy) | (pmd_val(*pmd) & ~PTE_PFN_MASK)));
+ pte = (pte_t *)copy + pte_index(address);
+ set_pte(pte, pfn_pte(page_to_pfn(page->copy),
+  __pgprot(pte_val(*pte) & ~(PTE_PFN_MASK | _PAGE_GLOBAL))));
+ __set_bit(pgd_index(address), binding->changed);
+ return 0;
+}
+
+/* The caller already acquired the decision reference. Keep that reference
+ * through guest shutdown, as with the mapping graph, without releasing a
+ * previous binding's lease after the mapping-selection lock was dropped. */
+void ebpfos_ptview_mm_retain(struct mm_struct *mm, void (*release)(void *), void *lease)
+{
+ (void)mm;(void)release;(void)lease;
+}
