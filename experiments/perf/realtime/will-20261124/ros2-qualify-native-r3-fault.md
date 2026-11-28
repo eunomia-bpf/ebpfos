@@ -1985,3 +1985,14 @@ and joins their pages to the existing decision allocation/free records.
 The frozen struct page places pcp_list after its flags word,matching the
 existing Native page+8 node correspondence. No image or component is
 recompiled for these two observation sources.
+
+2336/trial1795896668382887288 starts20:11:09UTC,VERIFY/kvm/8GiB
+reference,12GiB address-space limit,27GiB available before submission.
+The selected request retains the original recording component,first
+Native/workloads arm and600s untimed bound. Both observation sources and
+the reader are committed in d144c59980/b52a1c0b60. The four actual shells
+pass sh-n and the staged observer parses. Preparation and15startup files
+are retained in recording-results/filtered-unlink-prepare and
+filtered-unlink-start-2336. Actual probe/filter registration and earlier
+writer attribution require the final raw output; startup snapshots are
+not final evidence. No scoped timed arm or corrected component is claimed.
