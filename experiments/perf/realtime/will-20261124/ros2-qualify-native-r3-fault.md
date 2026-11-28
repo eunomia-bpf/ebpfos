@@ -2211,3 +2211,30 @@ __rmqueue_pcplist+0x7f2 through ebpfos_rule_resolve+0x3f and
 ebpfos_operations_for_object+0x8c;the preceding decision-put release path
 does not establish a double free. No corrected publication or new scoped
 deadline,execution p99,completion-interval p99/max or TPS is claimed.
+
+## Seeded observation2358: failure before unlink coverage
+
+2358/trial1795901335894513187 ended21:38:13UTC,return1 after555.262s.
+The6926-line serial reports __rmqueue_pcplist+0x7eb and no component
+completion. Eight decision RAW descriptors opened successfully and eight
+head seeds were printed. The unlink probe definition registered0, but no
+unlink perf descriptor/filter completion, free probe registration, ready
+marker or actual head notification was delivered. The observer had not
+established the intended seeded coverage before the allocator fault.
+
+2359/trial1795902560738011189 returned0 in0.707s on this retained input.
+All3160stream bytes decode to10decision allocations,0decision frees,
+0unlink samples and0loss records. Collector error is null and the1GiB
+compressed bound was not reached. Zero invalid-unlink samples are a
+coverage failure, not evidence that the malformed queue disappeared.
+All32finalraw/report/selected-trial files are retained in
+component/recording-results/seeded-invalid-run-2358.
+
+This diagnostic again fails before the intended ownership observation;
+another interpretation of its zero samples cannot identify the earlier
+writer. The observed earlier invalid new_slab unlink remains
+__rmqueue_pcplist+0x7f2 through rule_resolve+0x3f and
+operations_for_object+0x8c. The put+0xe4/kfree+0x47 path still does not
+prove a double free. No corrected component publication or new1640 scoped
+metric exists. Frozen images,Native,kernel,benchmark commands and paper
+remain unchanged.
