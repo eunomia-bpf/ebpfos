@@ -74,7 +74,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 ### 6. 执行计数（bpf_stats）超过"running" —— 部分
 
 - bpf_stats 两臂都启用，但登记程序名为 0。这个接口不覆盖静态 AOT 定义，所以执行总数记为 unknown。
-- 宿主 perf kvm 作业 2303（restore-wait-20261123/item7，10c8e95a68）：95.7 s 内 1,599,204 个 guest RIP，映射到 996 个不同函数起址。这是偏向 VM exit 的下界，和 31,691 个 running 定义相比约 3%。
+- 宿主 perf kvm 作业 2303（restore-wait-20261123/item7，10c8e95a68）：95.71302034 s 内 1,599,204 条 guest RIP（698,780 条落在 ELF 函数范围内、900,424 条在外），映射到 996 个不同函数起址。这是偏向 VM exit 的下界，和 31,692 个 running 定义相比约 3.14%。
 
 11-26 补充（`retirement-20261125.md` §4，b6d4eaf4eb）：**最终 AOT 镜像上按负载的计数已有**——QMP `info registers -a` 停全部 vCPU 采样，nginx 10 轮 13,048 样本 / 495 个不同定义，Redis 14,640 / 254，PostgreSQL 14,640 / 200，ROS 2 单臂 744 / 24；三者并集 614，加 ROS 2 的 pollwake 共 615。与 2303 的 996 起址并集 **1,286 个不同入口，其中 1,165 个属于镜像的 31,692 个定义（3.68%）**。记录同时写明取样偏置：停 vCPU 读寄存器会把等锁方的自旋慢路径算进采样（nginx cycle 1 的 `queued_spin_lock_slowpath` 占 in-definition 样本 53.1%），所以**集合可用、频率不可用**。
 
