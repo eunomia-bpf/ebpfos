@@ -25,6 +25,16 @@ def guest_head_watch():
     libc = ctypes.CDLL(None, use_errno=True)
     port = os.open('/dev/vport0p1', os.O_WRONLY)
     lock, seen, streams = threading.Lock(), set(), []
+    raw_filters = {}
+    def exclude_observers():
+        tids = [t.native_id for t in threading.enumerate() if t.native_id]
+        exclude = ' && '.join('common_pid != '+str(tid) for tid in tids)
+        errors = []
+        for descriptor, base in raw_filters.items():
+            expression = (base+' && ' if base else '')+exclude
+            try: fcntl.ioctl(descriptor,0x40082406,expression.encode()+b'\0')
+            except OSError as error: errors.append(error.errno)
+        report(dict(event='observer_filter',threads=len(tids),events=len(raw_filters),errors=errors))
     def report(row):
         print('PTVIEW_PERF '+json.dumps(row), flush=True)
     def drain(fd, ring, identity):
@@ -64,14 +74,15 @@ def guest_head_watch():
                 struct.pack_into('<IIQQQQQ',attr,0,2,128,int((event/'id').read_text()),1,0x104a6,0,4|16|64)
                 fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
                 if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
-                if site is not None:
-                    fcntl.ioctl(fd,0x40082406,('call_site == '+hex(site)).encode()+b'\0')
+                raw_filters[fd] = 'call_site == '+hex(site) if site is not None else ''
+                exclude_observers()
                 identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
                 ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
                 streams.append((fd,ring))
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
                     sample_type=0x104a6,format=(event/'format').read_text()))
                 threading.Thread(target=drain,args=(fd,ring,identity[0]),daemon=True).start()
+                exclude_observers()
             except OSError as error:
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
@@ -101,6 +112,7 @@ def guest_head_watch():
         streams.append((fd,ring))
         report(dict(event='register', zone=zone, cpu=cpu, address=address, errno=0, id=identity[0]))
         threading.Thread(target=drain, args=(fd,ring,identity[0]), daemon=True).start()
+        exclude_observers()
 
 
 class CompressedPerfStream:
@@ -667,7 +679,10 @@ def perf_stream_records(stream, registrations, initial_offset=0):
             yield 'pcp', dict(id=identity,ip=ip,pid=pid,tid=tid,time=time,
                 address=address,cpu=cpu,misc=misc,chain=chain,abi=abi,registers=registers)
         elif kind in (2,5,6):
-            yield 'lost', dict(kind=kind,offset=initial_offset+at,bytes=size)
+            loss = dict(kind=kind,offset=initial_offset+at,bytes=size)
+            if kind == 2:
+                loss['id'],loss['lost_events'] = struct.unpack_from('<QQ',data)
+            yield 'lost', loss
         at += size
     stream.close()
     yield 'metadata', dict(counts=dict(counts),decoded_bytes=at,total_bytes=consumed,registrations=registrations)
