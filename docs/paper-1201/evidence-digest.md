@@ -343,7 +343,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 5. **A–F 两套数，以及 C、D 为何总成对（已解释）。** census-option-reliance-20261122/analysis.md 的表是统计级日志，很多记 0/unknown；04-log15 是逐条 verbose（log level 15）记录，给出 A 306 等，两者口径不同，用 04-log15。C 与 D 在入口级（1,484）与程序级（1,529）完全相同不是巧合：**冻结 verifier 在同一个 KOperation 站点连续发这两条**——verifier.c:14773–14778 里 `if (string.call)` 才发 C，紧接着无条件发 D；而 `native_seq_string_kop` 末尾把 `operation->fault = exceptions || called; operation->call = called;`，即能走到这个站点的 string KOp 必有 fault，故 D ⊇ C。04-log15/combinations.csv 的 22 行、2,098 条里 C 无 D 与 D 无 C 各 0 行，实测与此一致：C+D 778、B+C+D 364、A+B+C+D 121，没有只含其一者。所以在本样本里两者不可区分，是同一处发出的一对记录。现状：draft/sections 里目前只泛称 "verifier options"（eval.tex:86），没有任何按 A–F 分列的计数表，306/1529 这类数还没进论文；故此条当前是写作时的注意事项：一旦把 A–F 写成六个独立选项并各给计数，C 与 D 会同数，必须说明二者同点发出，或合并为一条。
 6. **"修复"的说法不准确（正文已改，标题残留）。** evaluation.md 原写"退役缺口修复首次启动 Native 1303、AOT 1306 通过"；callback-release-20261124/analysis.md（1e91dc0e71）明确说冻结释放路径的缺口仍在，2494/2498 的成功 "do not repair that gap"。现在的做法是实验侧 opt-in holder，把 842 个程序保活到 guest 退出，内存一直占着。a7f67f6ddc 已把 RQ4 状态改成"零次跳进已释放代码，靠持有者保留旧版本"，RQ2 正文也改成同一说法；**但实验列的标题仍写"退役缺口修复"**，且 RQ4 的"13 次重复启动 8 次整轮失败"没有并列 `retirement-20261125.md` 的十次不替换组件对照（10/10 通过、0 条 guest OOM，a21368e553）——所以"8 次失败"应读成"带已发布图集的启动失败"，不是取件机制本身。
    另：`retirement-20261125.md` 的 stored-address holder 臂（1721）把保留量从 842 减到 381 个程序、释放 461 个、约还回 194 MiB slab，但**仍以同一个 cc1 OOM 失败**，所以减少保留量没消除构建环 OOM。
-7. **RQ3 的"还缺"写成"—"。** 但 2400 原文写明 "No peer instruction-body hit is claimed"，没有穷尽地证明 peer 零执行；两组合都是 trusted、不计时。
+7. **RQ3 的"还缺"写成"—"（本条已解决）。** 2400 原文写明 "No peer instruction-body hit is claimed"，没有穷尽地证明 peer 零执行；两组合都是 trusted、不计时。§三 RQ3 行与 §七 RQ3 行现在都带这句，状态写成"完成（功能）"而不是"完成"。2235 同向：peer 是同一全局驱动版本下的第二个被观测接口，所以"peer 零执行"本来就不成立。
 8. **"match native Linux" 的 native 是自己的 Native 构建。** LTP/kselftest 比的是带补丁的 Native 和 AOT，不是原版 Linux，eval.tex Setup 也只写了一台共享主机。will 上的新运行（stock、第 8 项、退役、第 24 项）在另一台主机上，和 phobos 上的表混用时，主机不同这一点没有在论文里说明。
 9. **摘要说"a switch takes effect at one instant"。** Native virtio 冷发布中位 17.8 s，AOT 52.6 ms；第 8 项观察到进行中的操作跨更新保持旧版本。后者和"每个逻辑操作只在一个版本下运行"一致，但"一瞬间"需要说清楚是策略切换（约 0.04–0.23 ms），不包括冷发布。
 10. **摘要的主张缺证据（11-27/28 后部分补齐）。**
@@ -389,7 +389,7 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | 12 103 对修复 | 缺失（负） | 0 对"修复前拒、修复后收"；102/103 open；重核后 121/206 槽无终局判定（defect-pairs-20261128） | 751766b3f0，41ddf9dc73，11398c714f |
 | RQ1 | 部分 | 同 4、5、6 | — |
 | RQ2 | 部分 | 同 1；策略和更新流 0 个运行时结果 | 2214b99ea4，7508b77419 |
-| RQ3 | 完成（功能） | M10 16 阶段；2385/2400 | efaa31d86b，d54572b111 |
+| RQ3 | 完成（功能） | M10 16 阶段；2385/2400；都是 trusted、不计时，2400 写明没有证明 peer 零执行（2235 的 peer 是同一全局版本下的第二个接口，同向） | efaa31d86b，d54572b111 |
 | RQ4 | 部分 | 混用 0；退役 13 次启动 5 过 8 败，释放代码派发 0 | will-20261124/*-held-*（9fa0b56076） |
 | RQ5 | 部分 | ext4 12.6%，virtio 20.8%；误拒 11/28 | upstream-packages-20261124（d4929335bb，523c73225d） |
 | RQ6 | 部分 | 真实应用代价 1.014–1.142 | numbers.tex |
