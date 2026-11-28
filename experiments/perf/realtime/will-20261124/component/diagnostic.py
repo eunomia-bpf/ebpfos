@@ -19,6 +19,7 @@ def main():
     p.add_argument('--prepare-only', action='store_true')
     p.add_argument('--wall-seconds', type=float, default=600, help='wall-clock bound for this untimed diagnostic')
     p.add_argument('--watch-pcp', action='store_true', help='untimed frozen Native PCP insertion and removal instructions')
+    p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded RCU stall')
     a = p.parse_args()
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
@@ -29,6 +30,7 @@ def main():
         '-device', 'virtio-serial-pci,id=ptviewserial',
         '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
     record = dict(untimed=True, image_build=False, original_first_arm=True,
+                  stopped_cpu_observation=a.observe_stall,
                   question='Which retained ptview page is returned before the PCP unlink fails?',
                   sequence='existing printk ring sequence from /dev/kmsg', config=config)
     (a.out/'diagnostic.json').write_text(json.dumps(record, indent=2)+'\n')
@@ -43,10 +45,10 @@ def main():
     signal.signal(signal.SIGALRM, wall_expired)
     signal.setitimer(signal.ITIMER_REAL, a.wall_seconds)
     try:
-        if a.watch_pcp and not a.prepare_only:
+        if (a.watch_pcp or a.observe_stall) and not a.prepare_only:
             import tempfile
             with tempfile.TemporaryDirectory(prefix='ptview-watch-') as tmp:
-                observer = PageWriteObservation(Path(tmp)/'gdb', a.out, a.tree/'inputs/native.vmlinux')
+                observer = PageWriteObservation(Path(tmp)/'gdb', a.out, a.tree/'inputs/native.vmlinux', stall_only=a.observe_stall)
                 config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
                     '-gdb', 'unix:'+str(observer.path)+',server=on,wait=off']
                 try:
@@ -146,8 +148,8 @@ def lifecycle_report(out):
 
 
 class PageWriteObservation:
-    """Observe frozen Native PCP mutations across every CPU and zone."""
-    def __init__(self, path, out, native):
+    """Observe frozen PCP mutations or snapshot all vCPUs at a recorded stall."""
+    def __init__(self, path, out, native, *, stall_only=False):
         import subprocess
         from threading import Event
         symbols = {}
@@ -158,6 +160,7 @@ class PageWriteObservation:
         # Offsets from the retained Native disassembly, before either list store.
         self.points = {symbols['__rmqueue_pcplist'] + 0x7eb: 'unlink',
                        symbols['free_frozen_page_commit'] + 0x55: 'free'}
+        self.stall_only = stall_only
         self.path, self.out = path, out
         self.stopping = Event()
         self.buffer, self.latest, self.worker = b'', None, None
@@ -168,6 +171,11 @@ class PageWriteObservation:
         self.buffer += data
         lines = self.buffer.split(b'\n'); self.buffer = lines.pop()
         for raw in lines:
+            if self.stall_only:
+                if b'rcu: INFO' in raw and self.worker is None:
+                    self.worker = threading.Thread(target=self.observe, daemon=True)
+                    self.worker.start()
+                continue
             m = re.search(rb'PTVIEW ebpfos_ptview_bind.root pfn=([0-9a-f]+) page=([0-9a-f]+) cpu=(\d+) owner=([0-9a-f]+)', raw)
             if m:
                 pfn, page, cpu, owner = m.groups()
@@ -188,6 +196,9 @@ class PageWriteObservation:
                 engine.sock.connect(str(self.path))
                 record(dict(event='initial_stop', stop=engine.request('?')))
                 engine.register_number('rip')
+                if self.stall_only:
+                    self.capture_stall(engine, record)
+                    return
                 for address, event in self.points.items():
                     record(dict(event='arm', mutation=event, address=address,
                                 reply=engine.request(f'Z1,{address:x},1')))
@@ -228,10 +239,43 @@ class PageWriteObservation:
                 record(dict(event='observer_error',error=str(error)))
             finally:
                 try:
-                    for address in self.points:engine.request(f'z1,{address:x},1')
+                    for address in (() if self.stall_only else self.points):engine.request(f'z1,{address:x},1')
                     engine.request('D')
                 except Exception as error:record(dict(event='detach_error',error=str(error)))
                 if engine.sock:engine.sock.close()
+
+    def capture_stall(self, engine, record):
+        """Read all stopped vCPUs once; arm no instruction or write breakpoint."""
+        threads = []
+        reply = engine.request('qfThreadInfo')
+        while reply.startswith('m'):
+            threads.extend(reply[1:].split(','))
+            reply = engine.request('qsThreadInfo')
+        record(dict(event='stall_threads', threads=threads, terminal_reply=reply))
+        for thread in threads:
+            selected = engine.request('Hg'+thread)
+            row = engine.read_stop(dict(address=0, length=0), '')
+            row['snapshot_context'] = 'selected vCPU after the recorded initial stop'
+            blob = bytes.fromhex(row['registers_reply'])
+            registers = {name:int.from_bytes(blob[offset:offset+size], 'little')
+                for name,(offset,size) in engine.offsets.items()}
+            rsp, rbp = registers['rsp'], registers['rbp']
+            end = (rsp | 16383)+1  # Frozen x86 THREAD_SIZE is 16 KiB.
+            chunks = []
+            for address in range(rsp, end, 1024):
+                chunks.append(dict(address=address, reply=engine.request(
+                    f'm{address:x},{min(1024,end-address):x}')))
+            frames, seen = [], set()
+            while rsp <= rbp < end-16 and rbp not in seen:
+                seen.add(rbp)
+                reply = engine.request(f'm{rbp:x},10')
+                frame = dict(address=rbp, reply=reply);frames.append(frame)
+                if len(reply)!=32 or any(c not in '0123456789abcdefABCDEF' for c in reply):break
+                raw = bytes.fromhex(reply)
+                frame['return_address'] = int.from_bytes(raw[8:16], 'little')
+                rbp = int.from_bytes(raw[:8], 'little')
+            record(dict(event='stall_cpu', thread=thread, selected=selected,
+                registers=registers, stack_chunks=chunks, frames=frames, **row))
 
     def finish(self):
         self.stopping.set()
