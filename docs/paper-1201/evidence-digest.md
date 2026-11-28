@@ -141,7 +141,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
   同一记录给出的对照：整版本 holder（`native-held-01`）slab 803,076 KiB，只保留 381 个后 608,964 KiB，**约还回 194 MiB**；剩的 381 程序 memlock 只有 9.5 MB，说明大部分 slab 是共享 maps、BTF 和分配器开销，**不与保留程序数成比例**。holder 自身 RSS 15,523,840 B。这条臂最后仍被 `cc1` OOM 杀掉（第 9 段，MemAvailable 6.8 MiB），所以"减持有者"不解决发布图集带来的内存压力。
 
 还缺：
-- 三个版本（AOT/Native/stock）启动后**同一负载下**的 Slab 与 MemAvailable 三方汇总——现有只有 Native holder 臂的时序四点；
+- 三个版本（AOT/Native/stock）启动后**同一负载下**的 Slab 与 MemAvailable **三方**汇总——现有 AOT/Native 两方各十臂中位（上一段），stock 侧没有同一张 meminfo 表，所以还差第三方；
 - 每多一个组合、多一个作用域的内存；
 - holder 保留旧版本以后的**跨 boot 累计**内存（现在只有单 boot 峰值）。
 
