@@ -2250,3 +2250,5 @@ Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster
 - 2026-11-27 ~19:15 UTC，operator：「BMC、Electrode、XRP、DINT、Syrup、KFlex 这些都当作反面例子 因为是 ebpf 的」。收益候选调研中，这些 eBPF 工作只作为"eBPF 已能做到"的对照，不作为候选或候选来源；候选必须是 eBPF 挂钩做不到的内核改动。
 
 - 2026-11-27 ~19:16 UTC，operator：「只要有 ebpf 的都是反面例子」。收益候选调研中，凡是用 eBPF 实现的工作（论文、补丁、项目）都只作对照，不作候选。
+
+- 2026-11-28 ~05:45 UTC，operator：「你看看还能不能找更多的 case? 说起来 nameext 那种 agent sandbox 场景? 看看我们的记录?」
