@@ -2434,3 +2434,13 @@ do not demonstrate missing post-store execution or double insertion.
 The earlier malformed465.589171unlink and the later poisoned unlink remain
 the observed failure sequence;the responsible earlier writer is unresolved.
 No component repair or new1640scoped measurement is claimed by this change.
+
+2371/trial1795907113400579182 starts23:05:14UTC on057bbc49b1,
+selected VERIFY/kvm with8GiB memory reference and12GiB address-space
+bound;18GiB is available at preflight. The actual queue task resolves to
+that request and the same original recording package,untimed first arm
+and600s bound. Prepare returns0,all four generated shells pass sh-n,and
+the staged observer parses. Selection and preparation are recorded in
+refill-inclusive-start-2371/selection.json;actual event delivery and the
+earlier writer remain pending. No corrected publication or scoped timing
+result is inferred from preparation.
