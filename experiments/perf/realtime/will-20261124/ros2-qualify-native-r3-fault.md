@@ -243,3 +243,11 @@ reclamation in the failed drain-only version. A result that still faults
 will refute reclamation as a sufficient repair. No allocator, timing, image
 or admission policy is changed. Only this changed component can justify a
 new scoped attempt;2138 remains a failed observation.
+
+Producer2145 completed0 and emitted the three retention roots in one trusted
+component at raw/ptview-retain-20261128/package. The next original scoped set
+uses that component before the first bind; period, workload, placement and
+forty-arm commands are unchanged. The retention change removes immediate
+mapping-graph reclamation, the named defect under investigation after2138.
+No root-cause or successful-publication claim follows from production.
+Normal/site diagnostics use the new component and remain beside publication.
