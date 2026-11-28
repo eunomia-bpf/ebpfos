@@ -760,7 +760,7 @@ def perf_report(out):
     out = Path(out)
     samples, trace_samples, lost, targets = [], [], [], set()
     counts = Counter()
-    decoded = total = sample_count = unlink_count = 0
+    decoded = total = sample_count = unlink_count = trace_count = linked_free_count = 0
     for part in parallel_page_records(out, None, worker=decision_record_slice):
         samples.extend(part['samples']);trace_samples.extend(part['trace_samples'])
         lost.extend(part['lost']);targets.update(part['targets'])
@@ -768,6 +768,8 @@ def perf_report(out):
         decoded += part['metadata']['decoded_bytes'];total += part['metadata']['total_bytes']
         sample_count += part['sample_count']
         unlink_count += part['unlink_count']
+        trace_count += part['trace_count']
+        linked_free_count += part['linked_free_count']
     # The first pass keeps all head writes and invalid unlinks. Recover the
     # preceding valid unlinks for those same pages without retaining every
     # allocator execution sample in memory.
@@ -778,7 +780,8 @@ def perf_report(out):
         registrations=perf_registrations(out),samples=samples,
         trace_samples=trace_samples,lost=lost,total_pcp_samples=sample_count,
         unlink_samples=unlink_count,
-        selection='All head writes, invalid unlinks and decision boundaries; valid unlinks for selected pages. Full input remains retained.')
+        trace_sample_count=trace_count,linked_free_observations=linked_free_count,
+        selection='All head writes, invalid unlinks and decision boundaries; free candidates whose old links name a notified order0 head; valid unlinks for selected pages. Other direct-map free candidates are counted and remain in the full compressed input.')
     with gzip.open(out/'perf-analysis.json.gz','wt',compresslevel=1) as stream:
         json.dump(result,stream)
     return result
@@ -789,8 +792,21 @@ def decision_record_slice(spec):
     import io
     data, offset, registrations, targets = spec
     samples, traces, lost, discovered = [], [], [], set()
-    sample_count = unlink_count = 0
+    sample_count = unlink_count = trace_count = linked_free_count = 0
+    heads = {r['address'] + 16 * index for r in registrations
+             if r.get('event') == 'register' and r.get('errno') == 0
+             for index in range(3)}
     for kind, row in perf_stream_records(io.BytesIO(data), registrations, offset):
+        if kind == 'trace':
+            trace_count += 1
+            if row['kind'] == 'ptview_free_linked':
+                linked_free_count += 1
+                # The old broad direct-map predicate also samples ordinary
+                # page reuse. Do not expand the ownership join to every such
+                # page: retain actual head-linked candidates in this report.
+                # All observations remain in allocator.trace.gz.
+                if not ({row['fields']['next'], row['fields']['prev']} & heads):
+                    continue
         if kind == 'trace' and row['kind'] == 'ptview_unlink_before':
             fields = row['fields']
             row = dict(time=row['time_ns'],pid=row['pid'],cpu=row['cpu'],
@@ -820,7 +836,8 @@ def decision_record_slice(spec):
         elif kind == 'lost' and targets is None:lost.append(row)
         elif kind == 'metadata':metadata = row
     return dict(samples=samples,trace_samples=traces,lost=lost,targets=discovered,
-        sample_count=sample_count,unlink_count=unlink_count,metadata=metadata)
+        sample_count=sample_count,unlink_count=unlink_count,
+        trace_count=trace_count,linked_free_count=linked_free_count,metadata=metadata)
 
 
 def decision_report(out):
@@ -919,7 +936,9 @@ def decision_report(out):
         linked_free_candidates=linked_frees,
         unlink_probe_registrations=[r for r in perf['registrations'] if r.get('event') in
                                     ('unlink_probe','unlink_filter','linked_free_probe','linked_free_filter')],
-        raw_tracepoint_samples=len(perf['trace_samples']),pointer_rendering='raw' if perf['trace_samples'] else 'hashed',
+        raw_tracepoint_samples=perf['trace_sample_count'],
+        linked_free_observations=perf['linked_free_observations'],
+        pointer_rendering='raw' if perf['trace_sample_count'] else 'hashed',
         samples=perf['total_pcp_samples'],selected_samples=len(perf['samples']),
         decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
         lost_records=len(perf['lost']),joined=joined,
