@@ -127,11 +127,21 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
   - virtio：JIT 2,968,980 B（1338）。
 - M10 回收：16 个阶段中 12 个归还 24,576 B，最后剩 98,304 B；3 s 后有 8/16 的程序 ID 仍在。
 - 01/02 的体积来自 7538567c23。
+- **2 GiB guest 里的四点采样（1721，stored-address holder 臂，`retirement-20261125.md` §1，b6d4eaf4eb）**：
+
+| 时刻 | MemAvailable | Slab（全不可回收） | Unevictable |
+|---|---:|---:|---:|
+| 应用启动前 | 1,546,832 KiB | 10,032 KiB | 415,476 KiB |
+| loader 发布 842 个图后 | 87,380 KiB | — | 696,344 KiB |
+| 应用起来、释放 461 个后 | 499,160 KiB | 608,964 KiB | 750,712 KiB |
+| 第 10 段末 | 6,796 KiB | — | — |
+
+  同一记录给出的对照：整版本 holder（`native-held-01`）slab 803,076 KiB，只保留 381 个后 608,964 KiB，**约还回 194 MiB**；剩的 381 程序 memlock 只有 9.5 MB，说明大部分 slab 是共享 maps、BTF 和分配器开销，**不与保留程序数成比例**。holder 自身 RSS 15,523,840 B。这条臂最后仍被 `cc1` OOM 杀掉（第 9 段，MemAvailable 6.8 MiB），所以"减持有者"不解决发布图集带来的内存压力。
 
 还缺：
-- AOT/Native/stock 启动后的 Slab 和 MemAvailable 汇总；
+- 三个版本（AOT/Native/stock）启动后**同一负载下**的 Slab 与 MemAvailable 三方汇总——现有只有 Native holder 臂的时序四点；
 - 每多一个组合、多一个作用域的内存；
-- holder 保留旧版本以后的累计内存。
+- holder 保留旧版本以后的**跨 boot 累计**内存（现在只有单 boot 峰值）。
 
 ### 10. A–F 选项统计 —— 部分
 
