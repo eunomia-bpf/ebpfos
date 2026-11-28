@@ -879,3 +879,37 @@ continues. At initial inspection the host trace contains108 bytes of startup
 markers and0 publication/lifecycle/page events. This is a prefix observation,
 not a terminal fault,coverage or success result. Local/lane wait-job2237.
 Case3's original writer,corrected component and scoped timing remain pending.
+
+
+## Publication-triggered2237 terminal observation
+
+2237/trial1795857616916595238 ended09:27:10UTC with return1. Its4541
+serial lines contain1 BUG,2 Oops headers and0 completion markers. The fault
+is __get_pfnblock_flags_mask+0x44 through free_pcppages_bulk+0xe2,
+free_frozen_page_commit+0x1e3 and free_to_partial_list+0xf4 on an openat
+path. It does not reproduce the original copy_table allocation stack.
+The lifecycle ring records241 events,one root,seven table allocations,
+96 PCP snapshots and8 node snapshots;no recorded root-at-head snapshot.
+The selected job has0 running recorded descendants after completion.
+
+The full20643286-byte allocator trace is retained with serial,metadata and
+queue receipts in recording-results/after-publish-run-2237. Existing parser
+analysis gives152579 page events,66 selected records for84 target pages,
+0 loss markers and0 stack-name mismatches. The publication-return probe
+has1 event. Page events cover370.727779--373.027336 on the trace clock;
+the return event is at370.696967. There are0 lifecycle probe events.
+The recorded root has17 page events (8 allocations,7 frees,one zone
+allocation andone PCP drain);its last captured page event is an allocation.
+Those earlier frees cannot be assigned to its live binding without the
+missing lifecycle clock bridge. The fault-register-derived target has14
+page events and0 lifecycle correspondence. Neither history identifies an
+earlier corrupting writer. No root return while live,ptview double-free or
+successful repair is inferred.
+
+The _printk entry registration/filter/enable failures remain unexplained by
+an actual tracefs error diagnostic. The next observation retains that error
+before attempting the x86 Native entry-register form of the same probe.
+This repairs observation coverage only;publication remains independent.
+There is no changed component,forty-arm replay or new deadline/execution/
+interval/TPS result.1704/1725/2009 and bounded release2171 stay unchanged.
+The agent loop remains paused for the unresolved case3 publication blocker.
