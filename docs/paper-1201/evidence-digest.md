@@ -210,8 +210,9 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 还缺：
 - 共享和作用域的对比（2152 超时）；
 - 完整的延迟分布；
-- 和 PREEMPT_RT 对比；
-- will 上的 40 个计时臂：现为 0，1530 从旧 reader 替换后刚开始，089f1f578b。
+- 作用域臂：本镜像上的 per-process 臂仍被 `ebpfos_ptview_bind` 发布故障阻塞（fe05ea8655，需重建内核，冻结期内不做）。
+
+11-27 补充（`will-20261127/preempt-rt.md`，4c0229a235）：**PREEMPT_RT 对照已跑**（作业 2009，Debian 官方 7.1.8+deb13-rt）。超期 20/18,555（0.108%）对 Native 对照 143/18,849（0.759%）、Native 全局组件臂 20/15,394（0.130%）；执行 p99 189.99 / 873.79 / 258.29 µs；最坏完成间隔 130.785 ms（一次 129.9 ms 日志超限）、缺失尝试 4,074 / 2,981 / 88；pgbench 962.42 / 265.19 / 748.83 TPS。三次运行主机负载不同（load1 3.41 / 7.60 / 6.96，run-queue wait 1,685 / 13,386 / 1,674 ms），内核也不止抢占模型不同，故**不是可归因对照**。
 
 ### Case 4 运行中的应用按文件、按请求切换实现 —— 部分（决定性的收益为负）
 
@@ -338,8 +339,8 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | 项 | 状态 | 决定性数字 | 来源 |
 |---|---|---|---|
 | 1 整组件不同实现 | 部分 | virtio 10 对 0.983/0.995；ext4 10 对，AOT nginx 0.904；两 cgroup 2385/2400 功能通过；差别不可归因 | virtio-ten-pairs（acd954a799），paired-aot-2397（4301a078e2），paired-native-2396（e30fbbb2b6），scoped-aot-2400（d54572b111） |
-| 2 case 决定性数字 | 部分 | case 1 7/7 对 0/7；case 4 994,872 响应 0 错、代价 1.67/1.56；case 3、5 缺 | 第二节 |
-| 3 原版基线 | 部分 | stock nginx 43,550 req/s；三臂 0 执行 | results-1395（309f2d6670），quiet-host（11cca0b519） |
+| 2 case 决定性数字 | 部分 | case 1 7/7 对 0/7（绑定 PG 1,414.72/1,669.16 TPS）；case 4 994,872 响应 0 错、代价 1.67/1.56；case 3 有计时（PREEMPT_RT 超期 20/18,555 vs Native 143/18,849）；case 5 有 gVisor/VM 对照，漏洞仍缺 | 第二节；`will-20261127/preempt-rt.md`（4c0229a235）；`gvisor-vm-20261124`（048ec1cdf0） |
+| 3 原版基线 | 部分 | stock（1395）nginx 43,550.24 req/s、PG 3,469.48 TPS、Redis GET 37,343.40/s；1950–1952 的 Native/AOT 为 65,833.10/58,244.38、4,448.23/4,125.81、110,944.73/110,981.64；**两批不同轮次与主机负载，不能相除**；同轮次三臂在 1626–1646 | results-1395（309f2d6670），`three-way-20261128.md`，quiet-host（11cca0b519） |
 | 4 verify 数字 | 完成（有旧镜像问题） | 66.2–70.0% | numbers.tex，eval.tex |
 | 5 LTP/kselftest | 完成 | 214/214，125/125 | e345a1a264，f65ca35e26 |
 | 6 执行计数 | 部分 | 下界 996 | item7（10c8e95a68） |
@@ -357,8 +358,8 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | RQ6 | 部分 | 真实应用代价 1.014–1.142 | numbers.tex |
 | RQ7 | 部分 | 见第二节 | — |
 | Case 1 | 部分 | 7/7 对 0/7；PostgreSQL 绑定 1414.72/1669.16 TPS | final-20261122，summary.md（1b94a0d705） |
-| Case 2 | 部分 | 检查器 10/10 拒绝；agent +3.9%，撤回 | will-agent-20261124（d06a80de48） |
-| Case 3 | 缺失 | 超限比 1.662，19/20；计时 0 | ros2-scoped（10c8e95a68），089f1f578b |
+| Case 2 | 部分 | 检查器 10/10 拒绝；按 9b2312e512 重判后 **5 组 kept**（1623/1794/1860/1875/1921），中位 −1.708 / −0.652 / −16.950 / −0.177 s；首个 kept 收益 1623，距 producer 1452 共 25,777.788270558 s；tcp_poll 中位 −87.8 ms 但 verified 0 | will-agent-20261124（d06a80de48）、case2-result.md（78289b0587）、9b2312e512 |
+| Case 3 | 部分 | 超限比 1.662，19/20；PREEMPT_RT 对照已跑（超期 0.108% vs Native 0.759%），作用域臂仍阻塞 | ros2-scoped（10c8e95a68），will-20261127/preempt-rt.md（4c0229a235） |
 | Case 4 | 部分 | 选中请求代价 1.672/1.559 | request-http（e041b5c002） |
 | Case 5 | 缺失 | 静态 61.7%；漏洞 0；gVisor/VM 对照**已有**（容器/peer：gVisor 0.051、VM 0.918、Native 0.996） | case5-verified-view（ddecdcdb79）；gvisor-vm-20261124（048ec1cdf0） |
 
