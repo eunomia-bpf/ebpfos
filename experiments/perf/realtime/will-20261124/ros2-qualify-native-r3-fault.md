@@ -750,3 +750,47 @@ The live selected request is retained in recording-results/virtio-early-prepare.
 Actual transport return codes,event delivery/loss and original-writer
 evidence remain pending. No corrected publication component or new timed
 result is claimed;1704/1725/2009 and completed release2171 remain unchanged.
+
+
+## Early filtered trace2230: retained page histories and observation loss
+
+2230 returned1 at08:32:21UTC,after573.602s. Its4972-line console records
+1 BUG/2 Oops headers,395 lifecycle events,113 PCP snapshots,10 node
+snapshots and0 completion markers. The first fault is now
+__get_pfnblock_flags_mask+0x44 via free_pcppages_bulk/free_frozen_page_commit
+and free_buf/reclaim_consumed_buffers in the virtserialport writer;the
+original copy_table allocator fault is not reproduced in this trace.
+
+The11837567688-byte trace is retained as177 numbered gzip byte ranges.
+Concatenating their decompressed contents in numeric filename order restores
+all source bytes;the original remains in the shared store. Analysis2233
+on e1cf4b8540 returned0 with31602820 events:4040413 alloc,10562961 free,
+8024109 free_batched,6943112 pcpu_drain and2032225 alloc_zone_locked.
+There are18617 selected records for86 lifecycle/register-derived pages,
+34596 loss markers reporting35262278 lost events,and0 stack-name mismatches.
+
+The first analysis2232 wrongly associated post-trigger stacks with the next
+event. Kernel trace_events_trigger.c:1638 sets EVENT_CMD_FL_POST_TRIGGER.
+e1cf4b8540 corrects the association to the preceding event on the same CPU
+and checks its __do_trace function. The real1MB prefix has2708 events,
+2220 with a matching stack,and0 mismatches.2233 reparses the same bytes;
+no guest or timing arm was repeated for the parser repair.2232's stack
+interpretations are superseded and supply no writer claim.
+
+Two recorded binding roots have ordinary recorded allocation/return/reuse
+sequences. Neither register-derived fault target has a ptview lifecycle
+match. The last observed target0 return is tlb_remove_table_rcu,with0 later
+loss markers;target1's last allocation is pgd_alloc,with130 later loss
+markers. Register correspondence is not a page-owner proof. No double-free,
+earlier corruptor or corrected-publication success is established.
+
+Full per-event stacks produced more reported lost events than captured
+records. The next diagnostic keeps the same five upstream page events and
+virtserialport,removing only global stacktrace triggers to obtain a usable
+allocation history. Original first-arm commands,component behavior,600s wall
+alarm and all measurement settings remain. This is an observation-overflow
+repair,not an allocator change or timing rerun. The whole scoped set waits
+for an evidence-grounded corrected component.1704/1725/2009 remain the rows
+already reported above;new deadline/execution/interval/TPS values are absent.
+Release2171's bounded published-graph/callback result remains complete;
+the agent loop remains paused for case3.
