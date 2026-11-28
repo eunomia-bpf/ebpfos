@@ -1,10 +1,12 @@
 {
   "job": 2228,
   "trial": "1795853229398915213",
-  "state_at_submit": {
-    "Running": {
+  "status": {
+    "Done": {
       "enqueued_at": "2026-11-28T08:07:09.848089164Z",
-      "start": "2026-11-28T08:07:10.035204496Z"
+      "start": "2026-11-28T08:07:10.035204496Z",
+      "end": "2026-11-28T08:45:45.539493443Z",
+      "result": "Success"
     }
   },
   "request": {
@@ -29,5 +31,25 @@
     "lane": "USECASE",
     "group": "kvm",
     "memory_gib": 12.0
+  },
+  "receipt": {
+    "job": "2228",
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2228/trials/1795853229398915213/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "kvm",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-28T08:07:09.848089164Z",
+          "start": "2026-11-28T08:07:10.035204496Z",
+          "end": "2026-11-28T08:45:45.539493443Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1795855545.8601944,
+    "returncode": 0
   }
 }

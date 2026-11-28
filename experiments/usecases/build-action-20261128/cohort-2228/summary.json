@@ -1,0 +1,150 @@
+{
+  "job": 2228,
+  "trial": "1795853229398915213",
+  "queue_state": {
+    "Done": {
+      "enqueued_at": "2026-11-28T08:07:09.848089164Z",
+      "start": "2026-11-28T08:07:10.035204496Z",
+      "end": "2026-11-28T08:45:45.539493443Z",
+      "result": "Success"
+    }
+  },
+  "complete": true,
+  "decision": "WITHDRAW",
+  "pairs": 10,
+  "arms": 20,
+  "samples": 180,
+  "bazel_actions": 360,
+  "all_required_outcomes_passed": true,
+  "failed_observations": 0,
+  "primary_scale": 2048,
+  "primary_metric": "action_ns: release barrier to both actions finished",
+  "paired_differences_ms": [
+    870.73416,
+    2410.101802,
+    345.121925,
+    1094.766925,
+    724.286525,
+    -3343.006293,
+    -146.448684,
+    434.131959,
+    356.711334,
+    -210.727533
+  ],
+  "median_difference_ms": 395.4216465,
+  "median_paired_relative_difference_percent": 10.450050621824928,
+  "ebpfos_faster_pairs": 3,
+  "actual_trusted_per_publication": [
+    2
+  ],
+  "actual_verified_per_publication": [
+    0
+  ],
+  "capacity_rows": 10,
+  "capacity_all_pass": true,
+  "capacity_remaining": [
+    0
+  ],
+  "counter_rows": 90,
+  "counter_all_pass": true,
+  "host_samples_range": [
+    72,
+    130
+  ],
+  "host_load1_max_range": [
+    5.01,
+    20.74
+  ],
+  "host_runqueue_wait_ms_range": [
+    282.21896,
+    130643.616061
+  ],
+  "resource": {
+    "budget_bytes": 12884901888,
+    "returncode": 0,
+    "sampled_tree_rss_peak_bytes": 1935200256,
+    "sampled_tree_pss_peak_bytes": 1907631104,
+    "pss_fallback_processes": 11,
+    "aggregate_budget_exceeded": false,
+    "owned_live_members": 0
+  },
+  "scales": [
+    {
+      "scale": 64,
+      "setup": {
+        "ebpfos_median_boot_median_ms": 4.483236,
+        "overlay_median_boot_median_ms": 5.164275,
+        "median_paired_difference_ms": -1.2225970000000002,
+        "median_paired_relative_difference_percent": -21.176587993530944,
+        "median_paired_ratio_ebpfos_over_overlay": 0.7882341200646905
+      },
+      "action": {
+        "ebpfos_median_boot_median_ms": 120.913488,
+        "overlay_median_boot_median_ms": 162.89249,
+        "median_paired_difference_ms": -20.232294500000002,
+        "median_paired_relative_difference_percent": -12.582150134072414,
+        "median_paired_ratio_ebpfos_over_overlay": 0.8741784986592759
+      },
+      "lifecycle": {
+        "ebpfos_median_boot_median_ms": 5284.8546155,
+        "overlay_median_boot_median_ms": 6864.731621999999,
+        "median_paired_difference_ms": -885.152333,
+        "median_paired_relative_difference_percent": -15.096085814880826,
+        "median_paired_ratio_ebpfos_over_overlay": 0.8490391418511918
+      }
+    },
+    {
+      "scale": 512,
+      "setup": {
+        "ebpfos_median_boot_median_ms": 5.6151765000000005,
+        "overlay_median_boot_median_ms": 8.702068,
+        "median_paired_difference_ms": -3.5034559999999995,
+        "median_paired_relative_difference_percent": -37.26034115003182,
+        "median_paired_ratio_ebpfos_over_overlay": 0.6273965884996818
+      },
+      "action": {
+        "ebpfos_median_boot_median_ms": 877.2658985,
+        "overlay_median_boot_median_ms": 936.1403295,
+        "median_paired_difference_ms": -97.91060599999997,
+        "median_paired_relative_difference_percent": -8.696571213914439,
+        "median_paired_ratio_ebpfos_over_overlay": 0.9130342878608556
+      },
+      "lifecycle": {
+        "ebpfos_median_boot_median_ms": 5936.7863725,
+        "overlay_median_boot_median_ms": 6666.813179,
+        "median_paired_difference_ms": -637.2575015000002,
+        "median_paired_relative_difference_percent": -10.634026634945615,
+        "median_paired_ratio_ebpfos_over_overlay": 0.8936597336505439
+      }
+    },
+    {
+      "scale": 2048,
+      "setup": {
+        "ebpfos_median_boot_median_ms": 14.9092295,
+        "overlay_median_boot_median_ms": 19.249412,
+        "median_paired_difference_ms": -3.3239670000000006,
+        "median_paired_relative_difference_percent": -19.008560669769277,
+        "median_paired_ratio_ebpfos_over_overlay": 0.8099143933023072
+      },
+      "action": {
+        "ebpfos_median_boot_median_ms": 4276.0769335,
+        "overlay_median_boot_median_ms": 3927.0954785000004,
+        "median_paired_difference_ms": 395.42164649999995,
+        "median_paired_relative_difference_percent": 10.450050621824928,
+        "median_paired_ratio_ebpfos_over_overlay": 1.1045005062182494
+      },
+      "lifecycle": {
+        "ebpfos_median_boot_median_ms": 12496.189495999999,
+        "overlay_median_boot_median_ms": 10758.23237,
+        "median_paired_difference_ms": 696.0113675000002,
+        "median_paired_relative_difference_percent": 5.433146653516148,
+        "median_paired_ratio_ebpfos_over_overlay": 1.0543314665351615
+      }
+    }
+  ],
+  "rule": "median of ten paired differences of primary-scale three-sample boot median action_ns < 0 and retained outcomes; no all-pairs or magnitude gate",
+  "limits": "native closed-manifest hardlinks/OverlayFS, read-only generated Bazel action; no FUSE or symlink-forest result, no general compile-speed or causal-cost claim; setup/lifecycle secondary, no rerun",
+  "published_entries": 20,
+  "restored_entries": 20,
+  "publication_transactions": 10
+}

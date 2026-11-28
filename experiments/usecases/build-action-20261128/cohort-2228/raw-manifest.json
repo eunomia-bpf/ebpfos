@@ -1,0 +1,82 @@
+[
+  {
+    "path": "repetition-01-ebpfos.raw.tar.gz",
+    "bytes": 780137
+  },
+  {
+    "path": "repetition-01-overlay.raw.tar.gz",
+    "bytes": 785094
+  },
+  {
+    "path": "repetition-02-overlay.raw.tar.gz",
+    "bytes": 793590
+  },
+  {
+    "path": "repetition-02-ebpfos.raw.tar.gz",
+    "bytes": 798524
+  },
+  {
+    "path": "repetition-03-ebpfos.raw.tar.gz",
+    "bytes": 796099
+  },
+  {
+    "path": "repetition-03-overlay.raw.tar.gz",
+    "bytes": 774863
+  },
+  {
+    "path": "repetition-04-overlay.raw.tar.gz",
+    "bytes": 766493
+  },
+  {
+    "path": "repetition-04-ebpfos.raw.tar.gz",
+    "bytes": 775364
+  },
+  {
+    "path": "repetition-05-ebpfos.raw.tar.gz",
+    "bytes": 801751
+  },
+  {
+    "path": "repetition-05-overlay.raw.tar.gz",
+    "bytes": 791502
+  },
+  {
+    "path": "repetition-06-overlay.raw.tar.gz",
+    "bytes": 787578
+  },
+  {
+    "path": "repetition-06-ebpfos.raw.tar.gz",
+    "bytes": 792486
+  },
+  {
+    "path": "repetition-07-ebpfos.raw.tar.gz",
+    "bytes": 774154
+  },
+  {
+    "path": "repetition-07-overlay.raw.tar.gz",
+    "bytes": 758050
+  },
+  {
+    "path": "repetition-08-overlay.raw.tar.gz",
+    "bytes": 773473
+  },
+  {
+    "path": "repetition-08-ebpfos.raw.tar.gz",
+    "bytes": 778044
+  },
+  {
+    "path": "repetition-09-ebpfos.raw.tar.gz",
+    "bytes": 781185
+  },
+  {
+    "path": "repetition-09-overlay.raw.tar.gz",
+    "bytes": 772590
+  },
+  {
+    "path": "repetition-10-overlay.raw.tar.gz",
+    "bytes": 763778
+  },
+  {
+    "path": "repetition-10-ebpfos.raw.tar.gz",
+    "bytes": 784031
+  }
+]

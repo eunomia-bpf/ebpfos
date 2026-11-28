@@ -1,0 +1,46 @@
+{
+  "job": 2231,
+  "trial": "1795855716701434579",
+  "status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T08:48:37.178115100Z",
+      "start": "2026-11-28T08:48:37.474022628Z",
+      "end": "2026-11-28T08:48:41.780368743Z",
+      "result": "Success"
+    }
+  },
+  "request": {
+    "command": [
+      "python3",
+      "experiments/usecases/build-action-20261128/report.py",
+      "--source",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-cohort-20261128",
+      "--out",
+      "experiments/usecases/build-action-20261128/cohort-2228"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "heavy",
+    "memory_gib": 4.0
+  },
+  "receipt": {
+    "job": "2231",
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2231/trials/1795855716701434579/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "heavy",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-28T08:48:37.178115100Z",
+          "start": "2026-11-28T08:48:37.474022628Z",
+          "end": "2026-11-28T08:48:41.780368743Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1795855722.090198,
+    "returncode": 0
+  }
+}
