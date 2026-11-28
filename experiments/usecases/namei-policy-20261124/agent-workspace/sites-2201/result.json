@@ -1,0 +1,69 @@
+{
+  "job": 2201,
+  "review_job": 2205,
+  "ordinary": [
+    {
+      "object": "site-input-000000.o",
+      "function": "lookup_fast",
+      "status": "verified",
+      "load_error": 0,
+      "first_error_class": "verified",
+      "instruction": 64,
+      "log_truncated": false
+    },
+    {
+      "object": "site-input-000002.o",
+      "function": "lookup_fast",
+      "status": "rejected",
+      "load_error": -13,
+      "first_error_class": "pointer_provenance",
+      "instruction": 75,
+      "log_truncated": false
+    },
+    {
+      "object": "site-input-000004.o",
+      "function": "iterate_dir",
+      "status": "verified",
+      "load_error": 0,
+      "first_error_class": "verified",
+      "instruction": 72,
+      "log_truncated": false
+    },
+    {
+      "object": "site-input-000006.o",
+      "function": "iterate_dir",
+      "status": "rejected",
+      "load_error": -22,
+      "first_error_class": "global_linkage",
+      "instruction": 39,
+      "log_truncated": false
+    }
+  ],
+  "site": [
+    {
+      "id": "lookup_fast-original",
+      "status": "accepted",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "lookup_fast-view",
+      "status": "rejected",
+      "failures": 1,
+      "pending": 230
+    },
+    {
+      "id": "iterate_dir-original",
+      "status": "accepted",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "iterate_dir-view",
+      "status": "rejected",
+      "failures": 1,
+      "pending": 77
+    }
+  ],
+  "report_only": true
+}
