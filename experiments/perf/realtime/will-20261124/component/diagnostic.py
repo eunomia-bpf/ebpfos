@@ -536,7 +536,19 @@ def retain_report(out, archive, trials=()):
     def retain(pair):
         path, dest = pair
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if path.suffix == '.gz':shutil.copyfile(path, dest)
+        if path.suffix == '.gz' and path.stat().st_size > 48*1024*1024:
+            # Preserve the existing compressed bytes in ordered git-sized
+            # pieces; concatenating them recovers the original gzip stream.
+            parts = []
+            with path.open('rb') as src:
+                while block := src.read(48*1024*1024):
+                    part = dest.with_name(dest.name+'.part'+format(len(parts),'04d'))
+                    part.write_bytes(block)
+                    parts.append(part.name)
+            dest.with_name(dest.name+'.parts.json').write_text(json.dumps(dict(
+                bytes=path.stat().st_size, parts=parts,
+                encoding='Concatenate parts in listed order to recover the original gzip bytes.'))+'\n')
+        elif path.suffix == '.gz':shutil.copyfile(path, dest)
         else:
             with path.open('rb') as src, gzip.open(str(dest)+'.gz','wb',compresslevel=1) as dst:
                 shutil.copyfileobj(src,dst)
