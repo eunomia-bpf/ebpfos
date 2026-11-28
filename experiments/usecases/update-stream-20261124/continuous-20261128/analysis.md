@@ -48,14 +48,50 @@ Twelve per-step policy syscalls span0.062191–3.647284ms,median0.169314ms. Each
 
 [stream-windows.csv](ext4-2317/stream-windows.csv) also includes peer HTTP,all Redis latency fields,request populations,guest durations and host context. Host maximum load spans6.08–14.15 across windows. This time-ordered stream is not a causal performance comparison; the final image window also remains slower than the initial image window. No performance KEEP decision or noise rerun is made.
 
-## Repairs and remaining stream
+## Repairs and completed fixed-version stream
 
 Before the real-fix stream,the two recorded historical-layout faults were repaired through the existing component producer:2319 emitted`release_task`/`lock_task_sighand`;2322 emitted`zap_other_threads`,all from frozen c642 fixed-source projections. Both jobs return0. Both repaired packages and actual Native BTF report task.real_cred1552,task.sighand1648,task.signal1640 andcred.ucounts112 bytes. These host observations correct the named old offsets and are not a complete layout or safety proof. Full producer evidence and[layout-observations.json](layout-observations.json) are retained.
 
-The separate79-commit/103-function fixed-version stream2324/trial1795892528945381511 has started,using the same one-boot harness and81 fixed30s windows. The eighteen missing packages remain in its denominator. Its actual publication,rollback,application and corrected-component execution outcomes remain pending;reader2325 is queued. No result is inferred from packaging success.
+The separate79-commit/103-function fixed-version stream2324/trial1795892528945381511 completed0,19:03:09.994–19:47:11.858UTC,using the same one-boot harness and81 fixed30s windows. Reader2325 and the report corrections2332/2333 completed0 without another guest. All81 windows/405 application rows are present,including every missing or failed record's window. All80 policy updates return0;the last selects the image. Final detach returns0.
+
+| Outcome | Commit records | Share of79 |
+|---|---:|---:|
+|At least one new text entry selected|34|43.04%|
+|All produced text entries selected|32|40.51%|
+|All produced entries loaded without a reported load failure|31|39.24%|
+|Partially loaded text-entry set|2|2.53%|
+|No usable loaded version|26|32.91%|
+|Only table-only program loaded,no text binding|1|1.27%|
+|No retained package|18|22.78%|
+
+The first three rows overlap. The disjoint partition is31 clean records,one complete text set with failed table-only siblings,two partial text sets,26 unusable loads,one table-only record and18 missing packages. Forty-four trusted/0 verified program loads across35 staged versions supply41 distinct targets in the final cumulative graph. These are selected-entry observations,not a complete-patch application rate or a safety verdict on the103 functions.
+
+`__sched_fork`(8f4a16200785) loads trusted but is table-only,with linked/restored text entries0;it contributes no live text fix. ebefca49e4c6 selects`do_kmem_cache_create`,while its two init/table-only siblings fail for missing`.str.169.12816`;its text set is complete but its whole produced set is partial. The other two partial text sets are3cc26c8907db(`walk_page_range_debug` selected;`vmap_range_noflush` misses`.str.27.13351`)and004f7232e497(`eventfs_remove_rec` selected;three siblings fail with missing`.str.13.22222`orEINVAL). Twenty-six unusable loads retain their named object/symbol errors. Where the loader reports onlyEINVAL and emits no deeper reason,the table retains that limit instead of inventing a verifier rejection. All18 absent packages retain the previous current-source producer evidence:14 commits lack a build recipe in this frozen configuration,two patches do not project,andtwo emit no root(one has the recorded compile-time signedness assertion).
+
+[stream-steps.csv](real-fixes-2324/stream-steps.csv) provides all79 rows and exact causes;[stream-entries.csv](real-fixes-2324/stream-entries.csv) provides requested targets,table-only flags,actual loaded IDs/tiers and final errors. The18 historical producer failures are joined from the already committed final-20261127T0506/commits.csv;no production or guest was repeated to recover those reasons. Ordinary verifier/site outcomes remain reports beside the live results and were never publication decisions.
+
+The corrected`zap_other_threads`package is selected at window27(trusted1/bound1),and`release_task`plus`lock_task_sighand`at window36(trusted2/bound2). Both staging receipts restore their bindings with errors0,then the cumulative global stream retains the actual program references through final withdrawal. The applications complete normally. This is real publication/application evidence for the repaired packages;there is no dedicated hardware or per-entry execution witness,so it is not proof that every repaired entry executed.
+
+PostgreSQL completes1115984 transactions/0 failures;pgbench andpg_amcheck return0. Network clients report8000 keys checked/0 mismatches,byte/connection errors0 andHTTP continuity failures0. Per-step policy syscalls span0.064501–14.338387ms,median0.195825ms. Each step retains32 client response-gap observations;its largest client interval spans78.012–6184.573ms across the79 updates. The2624 complete client/transition rows include graph preparation,all updates and final detach. These are application intervals with host/UART/guest-clock limits,not isolated kernel pauses.
+
+Every window's full metrics are in[stream-windows.csv](real-fixes-2324/stream-windows.csv),including peer HTTP andRedis p99. Selected examples below locate the initial/final image windows,the table-only record andthe repaired-package windows;the CSV retains all81 windows.
+
+| Window | Selection | PG TPS | PG p99 ms | Selected HTTP req/s | HTTP p99 ms | Redis SET/s | Redis GET/s |
+|---|---|---:|---:|---:|---:|---:|---:|
+|0|image|283.816|301.036|837.089|14.475|726.089|726.355|
+|7|8f4a16200785|244.527|342.827|867.317|14.063|733.645|727.625|
+|27|dfcd0ba14769|487.975|151.176|706.842|17.189|775.702|772.547|
+|36|ad1cafa1bdaa|543.642|141.227|803.266|14.659|866.832|871.717|
+|80|image|285.935|280.855|802.296|14.835|725.194|723.753|
+
+Host maximum load spans7.26–15.28 across windows;PG TPS spans227.417–574.146. Time ordering,cumulative fixes andhost history prevent a causal performance attribution. No benefit KEEP decision,host-noise exclusion or application rerun is made.
 
 ## Evidence and limits
 
 The190 original upstream-run files remain in five archives totaling42726727B,with actual requests,receipts and memory records beside them. Readers2320/2326 return0 without another guest. The initial reader used a stale interim loader receipt for some failure labels(`load_error=0` with no program);its three original tables remain under`initial-reader-*`. The corrected tables use final receipts and exact missing-symbol diagnostics;no application was rerun.
 
-Conclusion: the completed upstream observation demonstrates ordered live entry selection and final restoration with continuous real applications,while retaining partial publication and source-version failures. It does not establish full commit closure,execution of every selected entry,new fast-commit feature exercise,operation-version consistency or physical reclamation. The real-fix stream is still in progress.
+The388 original fixed-stream files remain in five archives totaling239558486B,with actual queue receipts/resources alongside them. Parent2324 sampled peakRSS4010184704B/PSS3987519488B andsix RSS fallback observations;the12GiB reference was not exceeded. Reader2325 peakRSS540028928B/PSS532840448B stays below4GiB. No guest failure or new timing cohort was introduced by postprocessing.
+
+The initial fixed-stream reader left the table-only outcome unnamed. Reader2332 names it. A second reporting defect counted the failed table-only siblings of ebefca49 against text-set completeness;reader2333 corrects31→32 complete text sets while retaining31 clean produced sets. Both prior summaries/step tables remain under`initial-reader-*`and`table-only-reader-*`;all underlying failures and measurements are unchanged. These report corrections leave the project's six measurement definitions unchanged.
+
+Conclusion: both requested streams are complete. They demonstrate ordered live entry selection and final restoration with continuous real applications,while retaining partial publication and source-version failures. They do not establish full commit closure,execution of every selected entry,new fast-commit feature exercise,operation-version consistency or physical reclamation.

@@ -147,9 +147,11 @@
     "job": 2324,
     "trial": "1795892528945381511",
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-28T19:02:09.623693107Z",
-        "start": "2026-11-28T19:03:09.994156423Z"
+        "start": "2026-11-28T19:03:09.994156423Z",
+        "end": "2026-11-28T19:47:11.857864535Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2324/trials/1795892528945381511/request.json",
@@ -191,8 +193,11 @@
     "job": 2325,
     "trial": "1795892576689217403",
     "status": {
-      "Queued": {
-        "enqueued_at": "2026-11-28T19:02:57.205979943Z"
+      "Done": {
+        "enqueued_at": "2026-11-28T19:02:57.205979943Z",
+        "start": "2026-11-28T19:47:11.990289594Z",
+        "end": "2026-11-28T19:47:24.693250070Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2325/trials/1795892576689217403/request.json",
@@ -245,6 +250,76 @@
         "postgres",
         "--stream-plan",
         "experiments/usecases/update-stream-20261124/continuous-20261128/upstream-ext4.json"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2332,
+    "trial": "1795895416502767846",
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T19:50:17.047909038Z",
+        "start": "2026-11-28T19:50:17.150809424Z",
+        "end": "2026-11-28T19:50:35.645627554Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2332/trials/1795895416502767846/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+        "--source",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261128-update-stream-real-fixes",
+        "--out",
+        "experiments/usecases/update-stream-20261124/continuous-20261128/real-fixes-2324",
+        "--primary",
+        "postgres",
+        "--stream-plan",
+        "experiments/usecases/update-stream-20261124/continuous-20261128/real-fixes.json"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2333,
+    "trial": "1795895500928827689",
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T19:51:41.405394617Z",
+        "start": "2026-11-28T19:51:41.538696387Z",
+        "end": "2026-11-28T19:51:54.888946973Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2333/trials/1795895500928827689/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+        "--source",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261128-update-stream-real-fixes",
+        "--out",
+        "experiments/usecases/update-stream-20261124/continuous-20261128/real-fixes-2324",
+        "--primary",
+        "postgres",
+        "--stream-plan",
+        "experiments/usecases/update-stream-20261124/continuous-20261128/real-fixes.json",
+        "--producer-failures",
+        "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/final-20261127T0506/commits.csv"
       ],
       "cwd": "/workspaces/repository",
       "lane": "USECASE",
