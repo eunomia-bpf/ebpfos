@@ -248,9 +248,12 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 静态份额：路径上 2,218 个定义中 1,368 个 verified（61.7%）。
 - phobos 上的三臂 2360–2362 功能完成，但视图内一臂加载的是 1368 个 trusted，"verified 视图"在运行时没有 verified 语义。
 - will 上的视图外臂 1463/1464 完成（cbb9a088a6），视图内 1459 OOM（ddecdcdb79）。
-- 复现程序：dev_in_maps、set_layers_via_fds 已编译，没有运行；3 个 CVE 复现程序"still to prepare"；mremap_vdso 是 SKIP。
+- 复现程序：dev_in_maps、set_layers_via_fds 已编译；3 个 CVE 复现程序"still to prepare"；mremap_vdso 是 SKIP。**11-24 起已运行**：1618（Native 视图外）与 1622（AOT verified 视图）14 个程序，1622 在那 13 个共享程序上给出与 1618 相同的结果（`reproducers-will-20261124/inside-outside-1622.csv`）；2008 容器在 gVisor 下跑同一组（`gvisor-20261127/analysis.md`）。
+- 2008 容器在 gVisor 下：不可信 nginx **637.83 req/s**，相对 Native 视图外 1618（8,778.70）为 **0.073**；同一容器在 verified 视图内 1622 是 5,932.42（0.676），即视图内是 gVisor 的 9.30 倍。可信 peer 在 gVisor 旁反而更快（18,021.86 req/s、755.28 TPS），因为容器同窗口内消耗的请求少得多。三次运行主机负载不同（1618 procs_running 9–10、2008 近空闲 1），**不作配对比**。
+- gVisor 下用户态程序：与 Native 相同 8 个（dev_in_maps、splice_read、test_mremap_vdso、gup_longterm、mremap_dontunmap、mrelease_test、mlock-random-test）；不同 3 个（mseal_test 0→4 "sealing not supported"、map_populate 0→1、madv_populate 1→4 skip）。
+- 7.1.8 后的文件位置回归（2306/2307，`post718-20261128/analysis.md`）：同一上游 selftest 在冻结 AOT 镜像上视图外、视图内各跑一次，**两处都 FAIL**——shared_write 文件大小 98,836 / 116,828 B、shared_read 最终偏移 165,200 / 205,348 B（期望 262,144），TAP 0 pass / 2 fail；视图内实际加载 1,368 verified。所以"verified 视图"不修复缺失的 POSIX 序列化。
 
-还缺：漏洞结果、视图内一臂的完整运行。（gVisor/VM 对照已有：`gvisor-vm-20261124`（048ec1cdf0），1540–1590，数字见下节更正。）
+还缺：3 个 CVE 复现程序的结果（仍"to prepare"）。（gVisor/VM 对照已有：`gvisor-vm-20261124`（048ec1cdf0），1540–1590，数字见下节更正。）
 
 ---
 
@@ -412,11 +415,11 @@ will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1
 | 项 | 状态 | 依据 |
 |---|---|---|
 | 1 真正不同的实现在应用运行时换上，并测出差别 | 文件系统、驱动、策略、系统调用四类都有运行证据 | ext4、virtio-net 整体换成上游另一版本，同一次启动内比值 0.94–1.04；第 21 项真实更新流 14 个上游改动 12 个在线换上、10 个完整撤回，换上停顿中位 87 ms（2d3b0a5bf7）；P1 块分配策略两次独立运行（1675、1680）extent 变化一致，数据文件 106→68、WAL 19→13，硬件见证确认执行（df4a689910）；路径查找系统调用组件按作用域生效，同一时刻 database 作用域 ENOENT、build 作用域看到文件（1727，b3d3da35ad）；case 3 整机换上调度和定时器代码，控制环超期 0.76%→0.13%（1725 对 1704） |
-| 2 五个用例的决定性数字 | case 1、3、4、5 有数，case 2 有完整闭环结论 | case 1：最终镜像 Wine64 只给选中进程放开、调试版 0.959/1.018、注入损坏被抓（experiments/case1-per-process-config/summary.md）；case 2：13 个版本，10 个被 verifier 或位点检查器拒绝，2 个执行、0 个保留，10 组 pg_amcheck 全 0；case 3：1704 对 1725（p99 258 对 874 µs），按作用域组被冻结内核视图缺陷挡住（afa12aaa7b）；case 4：按请求定制的完整请求代价为基线的 1.672（Native）/1.559（AOT），其他请求 0.902/0.953，进出绑定中位 46–67 µs（request-http-20261123）；case 5：视图内只用 verified，相对视图外 nginx −10.9%、PostgreSQL 在噪声内，测试程序 26/26 相同（0d8265f9c2） |
+| 2 五个用例的决定性数字 | case 1、3、4、5 有数，case 2 有完整闭环结论 | case 1：最终镜像 Wine64 只给选中进程放开、调试版 0.959/1.018、注入损坏被抓（experiments/case1-per-process-config/summary.md）；case 2：按 9b2312e512 重判后 **5 组 kept**（1623/1794/1860/1875/1921，78289b0587），首个 kept 收益 25,777.788270558 s；case 3：PREEMPT_RT 超期 20/18,555（0.108%）对 Native 对照 143/18,849（0.759%）、Native 全局臂 20/15,394（0.130%）（4c0229a235），per-process 作用域臂仍被 `ebpfos_ptview_bind` 发布故障阻塞（fe05ea8655）；case 4：按请求定制的完整请求代价为基线的 1.672（Native）/1.559（AOT），其他请求 0.902/0.953，进出绑定中位 46–67 µs（request-http-20261123）；case 5：视图内只用 verified，相对视图外 nginx −10.9%、PostgreSQL 在噪声内，测试程序 26/26 相同（0d8265f9c2） |
 | 3 原版 Linux 基线和真实应用 | 完成 | 第 26 项安静主机四种负载各 10 轮（3fc22b9429）：nginx Native/原版 0.782、AOT/原版 0.627；PostgreSQL 0.530、0.503；Redis GET 0.888；编译 0.873、0.922；Native 缺半虚拟化支持的配置差别写在旁边 |
 | 4 verify 一节重写 | 暂停 | operator："不需要花时间改论文."；数字在 docs/evaluation.md |
 | 5 最终镜像上的 LTP/kselftest | 完成 | LTP 214、kselftest 125 与 Native 一致 |
-| 6 执行过的函数数 | 下界 996 | 原始数据在离线的 phobos-vt；operator："跑完一遍不允许跑第二遍" |
+| 6 执行过的函数数 | 下界 996；连同最终镜像四个计数臂并集 1,286（3.68% of 31,692） | 原始数据在离线的 phobos-vt；计数臂在 will（b6d4eaf4eb）；operator："跑完一遍不允许跑第二遍" |
 | 7 零检查微基准 | 不做 | operator："要做到真实的应用, 不要跑 micro 了"；反汇编核对完成（6a5e88c459） |
 | 8 切换停顿 | 完成 | 发布中位 13.30 ms（efaa31d86b）；更新流换上中位 87 ms、撤回中位 0.24 ms |
 | 9 体积和内存 | 完成 | 规则代价（59bd8d1644）；保留旧版本 JIT 24.4 MB，只保留存地址程序后 17.3 MB（a8d4868a33） |
