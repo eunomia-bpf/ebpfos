@@ -1,1 +1,11 @@
-{"bytes": 144492110, "parts": ["perf-analysis-2352.json.gz.part0000", "perf-analysis-2352.json.gz.part0001", "perf-analysis-2352.json.gz.part0002"], "encoding": "Concatenate parts in listed order to recover the original gzip bytes."}
+{
+  "bytes": 144492110,
+  "parts": [
+    "perf-analysis-2352.json.gz.part0000",
+    "perf-analysis-2352.json.gz.part0001",
+    "perf-analysis-2352.json.gz.part0002"
+  ],
+  "encoding": "Concatenate parts in listed order to recover the original gzip bytes.",
+  "retained_at": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-software-all/perf-analysis-2352.json.gz",
+  "parts_in_git": false
+}
