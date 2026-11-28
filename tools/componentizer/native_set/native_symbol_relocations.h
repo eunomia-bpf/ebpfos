@@ -69,7 +69,15 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     // frozen Native image. Its real source initializer is program data,
     // rather than a relocation to a kernel object that does not exist.
     // Source-name recovery above has already rebound existing allocations.
-    if(global.hasLocalLinkage() && global.hasInitializer() &&
+    SmallVector<DIGlobalVariableExpression *,2> definitions;
+    ebpfos::sourceGlobalDebug(global,definitions);
+    bool sourceLocal=global.hasLocalLinkage() || llvm::any_of(definitions,[](auto *description) {
+      auto *variable=description->getVariable();
+      return variable->isLocalToUnit() && variable->isDefinition();
+    });
+    // Unit extraction gives file-local definitions weak_odr linkage so they
+    // can be composed again. Their retained C declaration still owns the cell.
+    if(sourceLocal && global.hasInitializer() &&
         allocations.absent(global.getName())) {
       global.setMetadata("ebpfos.version.storage",MDNode::get(module.getContext(),{}));
       rows.push_back(json::Object{{"symbol",global.getName().str()},
