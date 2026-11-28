@@ -1410,3 +1410,23 @@ decoder over bounded complete-record chunks on all cores.13024retained2272
 records and4049400bytes match field-for-field across a record-aligned split;
 parallel counts also match,with0lost records. No guest,publication decision,
 image build,workload command or measurement setting changes.
+
+
+### RAW callchain field-order correction
+
+2286 was stopped after a named decoder defect was demonstrated,not for
+investigation duration. For RAW samples with CALLCHAIN,the decoder read
+callchain before CPU. The frozen perf_event.h:989-1009 places CPU first.
+The first20000records kept their event counts but decoded10189allocation
+and7298free orders as4294967295;the subsequent page-range shift explains
+the running reader's large allocation and lack of input progress.
+8fb6524cc1 corrects field order without a new check. The same prefix now
+has orders0/1/2/3/5/10;no guest or trace capture is repeated.
+The previous no-callchain2277record remains identical:366459kmalloc,
+360122kfree,28952PCP samples,73107728bytes and0lost records.
+
+2288/trial1795874736129357297 runs the corrected parallel reader against
+2280's retained gzip only,VERIFY/heavy/8GiB reference.2286's selected
+trial,cancellation and ownership cleanup are retained beside it. No earlier
+ownership violation or corrected-component success is inferred before this
+analysis returns.1704/1725/2009 remain unchanged;1640 scoped set is pending.
