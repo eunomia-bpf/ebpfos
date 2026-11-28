@@ -1157,3 +1157,18 @@ The preceding delivered selected mutation for this head is396.708514.
 head interval and retains delivered loss-marker text for inspection. It
 starts no guest and changes no publication or benchmark behavior. The
 component correction remains pending the earlier-writer evidence.
+
+2266 completed11:32:08UTC,return0,with241991 selected rows and421
+mutations for the failing head. Its last delivered earlier unlink is at
+465.044629/465.044630,followed by the already-invalid root unlink at
+465.589171. No delivered normal PCP mutation sets this head's first pointer
+to the faulty root. The remaining change interval is544541us. There are
+2341 loss markers overall,including361 for CPU3;their location relative to
+that interval is not established by counts alone. Complete selected rows
+and loss text are retained in2266-native-mutations.json.gz.
+
+eae2d92510 retains each loss marker's nearest preceding/following same-CPU
+clock within its bounded input chunk;missing boundary clocks stay null.
+2267/trial1795865671578263995 selects the same-gzip analysis,VERIFY/heavy.
+The earlier writer,corrected component and scoped timed arm remain pending.
+No new guest,benchmark replay,image build,check,tuning or paper edit occurs.
