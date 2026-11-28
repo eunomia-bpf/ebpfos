@@ -256,7 +256,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | RQ2 换成不同实现 | 部分 | virtio、ext4 全包换上并回滚，Native/AOT 各 10 对；差别不可归因；策略：**W2 namei 真实构建已跑并撤回**（中位 +5.769 s，8e8b6431d1），**W3 Bazel action 已跑并撤回**（+395.42 ms / +10.45%，14f169a4f8），W1 1429 的 1,293 个根只编出 655 个（2214b99ea4）未运行；系统调用：namei select_portal 未开始；case 4 P1 mballoc 十格终局 incomplete（693995ca44）；第 21 项 14 个版本 824 行中 43 行产出、781 行 producer 失败，在线成功 0（7508b77419、b448d997d9） |
 | RQ3 组合 | 完成（功能） | M10 16 个阶段；ext4 两个 cgroup 2385/2400；case 4。都是 trusted 层；2400 写明没有证明 peer 零执行 |
 | RQ4 保证 | 部分 | 第 8 项完成（混用 0）；退役缺口 2472 只靠实验侧 holder 绕开（见矛盾 6）；重复启动 Native 6 次 2 过 4 败，AOT 7 次 3 过 4 败，失败原因是 guest OOM 或 HTTP 连续性；释放代码派发观测为 0：Native 646 次回调、AOT 765 次 |
-| RQ5 安全准入 | 部分 | 函数级份额 66–70%（下界）；整组件：ext4 Native 106/842（12.6%）、AOT 99/842（11.8%）、virtio 21/101（20.8%）；分层替换 1338（virtio，2534a0b29c）、1386（ext4 Native，72c1a60eab）通过，AOT 分层未运行；检查器误拒 11/28；真实修复 102/103 open |
+| RQ5 安全准入 | 部分 | 函数级份额 66–70%（下界）；整组件：ext4 Native 106/842（12.6%）、AOT 99/842（11.8%）、virtio 21/101（20.8%）；分层替换 1338（virtio，2534a0b29c）、1386（ext4 Native，72c1a60eab）、1720（ext4 AOT 99/743，c83292f1b4）通过，virtio AOT 分层未运行；检查器误拒 11/28；真实修复 102/103 open |
 | RQ6 代价 | 部分 | 共享主机真实应用表已有；安静主机 120 臂**已跑**（105 读/15 排除，三臂同轮次，`quiet-host-20261124` 3fc22b9429：nginx aot/sto 0.6275、PostgreSQL 0.5049、Redis SET/GET 见报告）；逐调用代价缺 |
 | RQ7 用途 | 部分 | case 1、4 有数（4 的收益为负），case 2 五个 kept 组（78289b0587），case 3 有 PREEMPT_RT 对照（4c0229a235），case 5 有 gVisor/VM 对照（048ec1cdf0）、漏洞仍缺；第 25 项对照表 8 行（84e75b2d48），只有 sched_ext 有历史计时 |
 
@@ -267,13 +267,13 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | 项 | 状态 | 一句话 |
 |---|---|---|
 | A1 退役回归 | 部分 | 每次启动约 100 次回调，派发到已释放代码 0 次；靠 holder 保活，冻结释放路径的缺口没有修；**不替换组件的十次对照全过**（a21368e553），带组件启动的 13 次中 8 次整体失败，所以失败来自已发布图集的内存压力而非取件本身 |
-| A2 verified 层 | 部分 | virtio 21/80、ext4 Native 106/736 分层替换通过；AOT 没有运行；ext4 还有 331 个 open |
+| A2 verified 层 | 部分 | virtio 21/80、ext4 Native 106/736 分层替换通过；**AOT 分层 ext4 1720 通过**（99 verified / 743 trusted，800/800，c83292f1b4），virtio AOT 分层未跑；ext4 还有 331 个 open |
 | A3 原版基线 | 部分 | 1395 首看 40 臂，和普查并发 |
 | A4 安静主机 | 完成（有排除） | 120 臂，105 读、15 排除并逐条记录等待；三臂同轮次（`quiet-host-20261124`，3fc22b9429），主机并非独占 |
 | A5 第 23 项策略和系统调用 | 部分 | W2 namei（2211）与 W3 Bazel action（2228）各跑完十对并撤回（8e8b6431d1、14f169a4f8）；W1 pdirops 与 namei 系统调用部分仍无运行结果 |
 | A6 高频切换 | 完成 | 混用 0 |
 | A7 case 决定性数字 | 部分 | case 3 有 PREEMPT_RT 对照（4c0229a235），case 5 有 gVisor/VM 对照（048ec1cdf0），漏洞仍缺 |
-| B1 真实更新流 | 部分 | 0 个完整更新 |
+| B1 真实更新流 | 部分 | 清单完成 26 个上游步骤（73c50b33a3）；**2317 在线跑通**：12 个记录中 11 个至少一个 text entry 上线（91.67%）、4 个全部产出上线（33.33%），19 trusted / 0 verified；逐步策略系统调用中位 0.169 ms |
 | B2 对照表 | 部分 | 8 行，case 5 一行待数据 |
 | B3 执行计数 | 部分 | 996 下界 |
 | 1 | 部分 | 见审稿项 1 |
@@ -293,13 +293,13 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | 15 | 部分 | — |
 | 16–18 | 暂停 | 论文 |
 | 19 | 收尾（大量 open） | 41ddf9dc73 |
-| 20 | 缺失 | — |
-| 21 | 部分 | — |
-| 22 | 部分 | — |
-| 23 | 缺失 | — |
-| 24 | 部分 | — |
-| 25 | 部分 | — |
-| 26 | 缺失 | — |
+| 20 | 部分 | 视图外臂 1463/1464 完成（cbb9a088a6），视图内 1459 OOM（ddecdcdb79）；gVisor/VM 隔离开销已在 1540–1590 跑（048ec1cdf0）；漏洞复现仍缺 |
+| 21 | 部分 | 清单 26 步（73c50b33a3）；2317 同一 boot 内 12 个记录 11 个 entry 上线（5b213534b9）；在线成功比例仍有限 |
+| 22 | 部分 | stock 1395 首看 40 臂（309f2d6670）；quiet-host 120 臂三臂同轮次（3fc22b9429） |
+| 23 | 部分 | W2 namei 与 W3 Bazel action 各十对跑完并撤回（8e8b6431d1、14f169a4f8）；W1 与系统调用部分未跑 |
+| 24 | 部分 | AOT 分层 ext4 1720 通过（c83292f1b4）：99 verified / 743 trusted、800/800 换上恢复；virtio AOT 分层未跑 |
+| 25 | 部分 | 8 行对照表（84e75b2d48），只有 sched_ext 有历史计时 |
+| 26 | 完成（有排除） | 120 臂、读 105、排除 15（3fc22b9429）；nginx Native/stock 0.7803、AOT/stock 0.6275 |
 
 ---
 
