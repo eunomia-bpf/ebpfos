@@ -3,9 +3,11 @@
     "job": 2273,
     "trial": "1795870269065627562",
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-28T12:51:09.533152650Z",
-        "start": "2026-11-28T12:51:09.658690942Z"
+        "start": "2026-11-28T12:51:09.658690942Z",
+        "end": "2026-11-28T12:56:26.497285312Z",
+        "result": "Success"
       }
     },
     "request": {
@@ -38,14 +40,37 @@
       "lane": "USECASE",
       "group": "kvm",
       "memory_gib": 12.0
+    },
+    "receipt": {
+      "job": "2273",
+      "lane": "USECASE",
+      "returncode": 0,
+      "ended": 1795870586.8112514
+    },
+    "resources": {
+      "budget_bytes": 12884901888,
+      "declared_budget_bytes": 12884901888,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "returncode": 0,
+      "sampled_tree_rss_peak_bytes": 1558020096,
+      "sampled_tree_pss_peak_bytes": 1537186816,
+      "pss_fallback_processes": 1,
+      "aggregate_budget_exceeded": false,
+      "event": "end",
+      "owned_live_members": 0
     }
   },
   {
     "job": 2274,
     "trial": "1795870329256851464",
     "status": {
-      "Queued": {
-        "enqueued_at": "2026-11-28T12:52:09.751899219Z"
+      "Done": {
+        "enqueued_at": "2026-11-28T12:52:09.751899219Z",
+        "start": "2026-11-28T12:56:26.619693054Z",
+        "end": "2026-11-28T12:56:28.793815837Z",
+        "result": "Success"
       }
     },
     "request": {
@@ -64,6 +89,26 @@
       "lane": "USECASE",
       "group": "heavy",
       "memory_gib": 4.0
+    },
+    "receipt": {
+      "job": "2274",
+      "lane": "USECASE",
+      "returncode": 0,
+      "ended": 1795870589.1364093
+    },
+    "resources": {
+      "budget_bytes": 4294967296,
+      "declared_budget_bytes": 4294967296,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "returncode": 0,
+      "sampled_tree_rss_peak_bytes": 188862464,
+      "sampled_tree_pss_peak_bytes": 184830976,
+      "pss_fallback_processes": 0,
+      "aggregate_budget_exceeded": false,
+      "event": "end",
+      "owned_live_members": 0
     }
   }
 ]
