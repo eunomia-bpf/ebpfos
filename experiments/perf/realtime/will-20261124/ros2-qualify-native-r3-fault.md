@@ -1106,3 +1106,22 @@ that retained trace only. No new guest or timed cohort is submitted.
 The earlier writer and corrected component remain unresolved pending actual
 mutation correspondence. No new deadline,execution p99,interval p99/max or
 TPS exists;1704/1725/2009 and bounded release2171 remain unchanged.
+
+2263 completed11:20:11UTC,return0. Its bounded streaming pass reads
+12894409147 decompressed bytes and retains236267 mutations mentioning the
+226 mapping-descriptor/node words. Counts are9979835/9979831 unlink before/
+after,13986278/13986273 single-free before/after,and5891267/5891270 bulk
+before/after. There are2341 delivered loss markers;unequal counts cannot
+therefore establish an unpaired mutation. Six recorded roots have no
+target-subset unlink with next0. All40363 selected unlink-before records
+have node=page+8,first=node,prev=head;40362 same-CPU/page/head pairs have
+after.first=before.next,with0 mismatches. These observed pairs do not name
+the faulting page or exclude an earlier unobserved writer. Complete selected
+rows,terminal receipt and correspondence are retained beside2255.
+
+63badc81b2/2b979e76ae extend this same retained-data parser to include every
+invalid unlink regardless of mapping-page membership and retain lifecycle
+headers with their following numeric fields.2264/trial1795864956838964423
+selects VERIFY/heavy against the same gzip;no guest or timed arm is started.
+The original trace remains unchanged. The cause,corrected component and new
+scoped performance row remain pending;the prior comparison rows stand.
