@@ -659,3 +659,28 @@ loss,publication outcome and earlier-writer evidence remain pending.
 The original40-arm timed set is not repeated;new performance metrics remain
 unavailable. Release2171 remains the completed bounded regression and the
 agent loop remains paused for the case3 repair.
+
+## Upstream trace2216: wall alarm and UART loss
+
+2216 returned1 at08:02:31UTC. Its wall alarm fired at600.000180196s;
+console output did not extend it. Full raw,wall receipt,scripts,inputs and
+queue receipts are retained in recording-results/native-trace-run-2216.
+The492382-line console contains58967 memory-event mentions,of which58920
+parse as complete upstream event records. Its102 lost-event markers report
+3679032 lost events. There are10 RCU-stall markers,0 BUG/Oops/completion
+markers and0 ptview lifecycle records/allocator frames. Component loading
+had not reached the first lifecycle record. No publication repair or
+performance result follows. The underlying writer remains unidentified.
+
+Tracing began before the original scoped candidate's loading and sent full
+allocation stacks through UART. This observation window and transport did
+not deliver usable page histories. The next diagnostic starts the same
+upstream events immediately before the original shared-workload cgroup move,
+after scoped candidate loading. Earlier preparation remains unobserved by
+these tracepoints;the lifecycle ring still records it. The frozen image
+already has CONFIG_VIRTIO_CONSOLE=y. QEMU's installed device help confirms
+virtserialport/chardev/name/nr and virtio-serial-pci. A separate virtserialport
+will carry raw trace bytes to a retained host file;UART keeps the lifecycle
+ring. The trace reader's own PID is excluded through the existing upstream
+set_event_notrace_pid file. The600s diagnostic wall alarm remains. No guest
+component,Native/image,benchmark command or measurement setting is changed.

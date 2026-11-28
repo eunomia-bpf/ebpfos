@@ -1,0 +1,28 @@
+{
+  "event_sources": {
+    "total_events": 58920,
+    "other_events": 58920
+  },
+  "lost_marker_count": 102,
+  "lost_event_count": 3679032,
+  "wall_clock": {
+    "limit_seconds": 600.0,
+    "elapsed_seconds": 600.000180196017,
+    "expired": true
+  },
+  "completed_arms": 0,
+  "writer": "unidentified",
+  "job": 2216,
+  "returncode": 1,
+  "ring_records": 0,
+  "allocator_frames": 0,
+  "root_at_head": 0,
+  "console_lines": 492382,
+  "rcu_stall_markers": 10,
+  "bug_markers": 0,
+  "oops_markers": 0,
+  "completion_markers": 0,
+  "raw_trace_event_mentions": 58967,
+  "parsed_events": 58920,
+  "boundary": "Wall alarm worked. Allocation trace during component loading overwhelmed UART before any lifecycle record. Loss makes page-history associations incomplete; no original writer identified."
+}
