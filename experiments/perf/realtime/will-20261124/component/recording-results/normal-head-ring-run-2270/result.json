@@ -1,0 +1,19 @@
+{
+  "job": 2270,
+  "returncode": 1,
+  "watch_registered": 4,
+  "writes": 3896,
+  "unknown_writer_records": 0,
+  "writer_pc_counts": {
+    "__rmqueue_pcplist+0x7f2": 2153,
+    "free_frozen_page_commit+0x64": 1733,
+    "__rmqueue_pcplist+0x702": 8,
+    "free_pcppages_bulk+0xf5": 2
+  },
+  "fault_head_watched": false,
+  "fault_head_offset_from_cpu1": -256,
+  "root_notifications": 2,
+  "completion_markers": 0,
+  "writer": "unidentified",
+  "boundary": "All four Normal-zone watches registered. Fault R13 is outside their addresses,0x100 before the CPU1 watched head. This does not establish writer coverage for the fault. No scoped timing result."
+}

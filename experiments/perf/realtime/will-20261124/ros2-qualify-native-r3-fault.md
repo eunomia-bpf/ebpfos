@@ -1232,3 +1232,18 @@ Full run and queue records are retained in recording-results/normal-head-writes-
 The correction keeps the existing ring forwarder while omitting trace
 installation in watch mode. The recording component and first-arm
 commands remain unchanged;no image,timed cohort or publication check ran.
+
+
+## Normal-zone2270: observed writes outside fault-head coverage
+
+2270 ended12:22:36UTC,return1. All4 watches registered OK and captured
+3896 writes:2153 rmqueue+0x7f2,1733 freecommit+0x64,8 rmqueue+0x702
+and2 freepcpbulk+0xf5. There are0 unknown-writer records. Two roots and
+0 completion markers are retained. The allocator fault remains+0x7eb;
+its R13 head is outside all4 watched addresses,0x100 before the CPU1 head.
+Therefore the observed writes do not cover the fault head. Full raw and
+queue records are retained in recording-results/normal-head-ring-run-2270.
+The next observation uses the existing kernel perf breakpoint API per CPU
+and populated zone,rather than QEMU's four shared watch addresses. Frozen
+CONFIG_PERF_EVENTS and CONFIG_HAVE_HW_BREAKPOINT are enabled. It remains
+a non-timed first-arm diagnostic;no publication gate or image change.
