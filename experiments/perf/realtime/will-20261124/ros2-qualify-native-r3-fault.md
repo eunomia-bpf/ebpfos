@@ -1198,3 +1198,22 @@ PCP-drain events in465.044630--465.589318. These observations locate
 repeated allocation ownership before the root copy;they do not identify
 the writer which changes CPU3 head to that page. All raw/queue/analysis
 records are retained beside2255. No new guest or timed cohort ran.
+
+
+## Direct Normal-zone PCP-head writer observation
+
+The existing --watch-pcp observer now keeps four hardware write watches on
+the Normal-zone order0 unmovable PCP heads,one per guest CPU. A root with
+PFN>=0x100000 identifies the frozen x86 Normal zone;its existing snapshots
+supply all four addresses. They stay fixed across later roots and zones,
+addressing2181's observed zone omission. KVM watch registration replies
+remain evidence,not publication decisions. Each actual head write retains
+the stopped PC,registers and head bytes;an unrecognized writer additionally
+retains all stopped vCPU stacks using the existing snapshot routine.
+The four known Native next-store PCs are __rmqueue_pcplist+0x7f2/+0x702,
+free_frozen_page_commit+0x64 and free_pcppages_bulk+0xf5. Other PCs are
+recorded for attribution,not refused. The watch mode omits the Native
+kprobes/trace stream so relocated probe instructions do not hide the writer.
+It reuses the original recording component,first-arm commands and600s
+diagnostic alarm. No image,publication policy,cohort or timing setting
+changes. Actual arming,writer and corrected-component outcome are pending.
