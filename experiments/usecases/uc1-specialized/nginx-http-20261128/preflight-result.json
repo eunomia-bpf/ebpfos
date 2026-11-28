@@ -1,0 +1,51 @@
+{
+  "job": 2156,
+  "trial": "1795837225842675066",
+  "returncode": 0,
+  "integrity_mismatches": 0,
+  "two_get_stats_delta": {
+    "hits": 2,
+    "bytes": 8672
+  },
+  "two_get_worker_wakeups": 0,
+  "fallbacks": {
+    "head": true,
+    "query": true,
+    "other_file": true,
+    "host": true,
+    "extra": true,
+    "range": true,
+    "conditional": true
+  },
+  "fragment": true,
+  "before_bytes": [
+    {
+      "equal": true,
+      "native_sha256": "b31e9a68921f0cc74d0cbe1fdbecce8543ba35138a91f8294f89a72160ec1303",
+      "actual_sha256": "b31e9a68921f0cc74d0cbe1fdbecce8543ba35138a91f8294f89a72160ec1303"
+    }
+  ],
+  "after_bytes": [
+    {
+      "equal": true,
+      "native_sha256": "b31e9a68921f0cc74d0cbe1fdbecce8543ba35138a91f8294f89a72160ec1303",
+      "actual_sha256": "b31e9a68921f0cc74d0cbe1fdbecce8543ba35138a91f8294f89a72160ec1303"
+    }
+  ],
+  "shutdown_drain": {
+    "seconds": 0.05592008400000026,
+    "running_pids": [],
+    "socket_entries": 0
+  },
+  "publication": {
+    "returncode": 0,
+    "linked_entries": 2,
+    "restored_entries": 2,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 2
+    },
+    "publication_error": 0,
+    "restoration_error": 0
+  }
+}

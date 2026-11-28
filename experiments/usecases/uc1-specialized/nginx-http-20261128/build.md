@@ -1,3 +1,5 @@
 Single component source 6f65082f8a, existing producer 2154/trial1795837027016063027 completed 0; two roots inet_accept and tcp_close, support callback rc_ready. Package raw/nginx-http-component-20261128/package. No image or Native/toolchain build. Trusted finite preflight 2156 submitted after runner 66513e1c3f; ordinary/site reports remain separate from actual publication.
 
 Ordinary replay 2157/trial1795837249122964494 is queued. Preflight 2156/trial1795837225842675066 is queued. Early site review 2158 exited1 before replay created its output directory (FileNotFoundError writing review.json); full worker error and receipt retained. Continue the report after 2157 finishes; this is not a component rejection or timed cohort. Runner tracefs reuse committed 3d92935d65 before queued preflight starts. No nginx cohort has started.
+
+2156 finite preflight completed0 with actual trusted2/verified0 publication/restoration2/2/errors0 and zero residual tracked sockets. Existing package unchanged; ordinary2157 still runs independently as a report. Next is the sole planned five-pair cohort, with the prewritten median rule unchanged.
