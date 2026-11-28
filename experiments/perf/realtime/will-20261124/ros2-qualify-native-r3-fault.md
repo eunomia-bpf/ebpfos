@@ -2517,3 +2517,12 @@ in the report's original-version lookup, which must match function as well
 as group/image. Neither observation controls trusted publication. Full raw
 and reports remain outside Git; two-unit-run-2381/summary.json holds the
 compact result. No new deadline, p99, interval or TPS measurement exists.
+
+The existing untimed observer now supports one scheduled CPU/stack snapshot
+after the first serial output, without lifecycle software probes or hardware
+write/execute breakpoints. It uses the same stopped-CPU reader as the prior
+fault-triggered observation, and cancels the scheduled snapshot on shutdown.
+This addresses2381's missing silent-phase observation, not an allocator
+correction or a performance run. The original first-arm command, component,
+guest settings and600s wall bound remain;120s after first serial is the
+diagnostic snapshot point. No timing claim will be taken from that guest.

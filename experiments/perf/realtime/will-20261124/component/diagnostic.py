@@ -299,6 +299,8 @@ def main():
     p.add_argument('--watch-foreign-head-writes', action='store_true', help='in Normal-head mode observe each head only from CPUs other than its owner')
     p.add_argument('--watch-refill', action='store_true', help='observe buddy-to-PCP tail insertions and sparse malformed removals without hardware watches')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
+    p.add_argument('--snapshot-after-seconds', type=float,
+                   help='one untimed CPU/stack snapshot after first serial output; disables software lifecycle probes')
     a = p.parse_args()
     if a.analyze_pages:
         page_report(a.out)
@@ -308,7 +310,7 @@ def main():
         return
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
-                  page_lifecycle_ring='perf' if a.watch_pcp else True,
+                  page_lifecycle_ring=False if a.snapshot_after_seconds is not None else 'perf' if a.watch_pcp else True,
                   pcp_watch_refill=a.watch_refill)
     if a.watch_seed:
         import gzip
@@ -320,18 +322,21 @@ def main():
                                             foreign_cpu_writes=a.watch_foreign_head_writes)
                 for row in config['pcp_watch_seeds'] if row['zone']==1]
     a.out.mkdir(parents=True, exist_ok=True)
-    capture = None if a.prepare_only else CompressedPerfStream(a.out)
+    capture = None if a.prepare_only or a.snapshot_after_seconds is not None else CompressedPerfStream(a.out)
     chardev = ('file,id=ptviewtrace,path='+str(a.out/'allocator.trace') if capture is None else
                'socket,id=ptviewtrace,path='+capture.path+',server=off')
-    config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
-        '-chardev', chardev,
-        '-device', 'virtio-serial-pci,id=ptviewserial',
-        '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
+    if a.snapshot_after_seconds is None:
+        config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
+            '-chardev', chardev,
+            '-device', 'virtio-serial-pci,id=ptviewserial',
+            '-device', 'virtserialport,bus=ptviewserial.0,nr=1,chardev=ptviewtrace,name=ptview-pages']
     record = dict(untimed=True, image_build=False, original_first_arm=True,
-                  stopped_cpu_observation=a.observe_stall,
-                  question=('Which first-node unlink has a prev different from its notified PCP head before publication fails?'
+                  stopped_cpu_observation=a.observe_stall or a.snapshot_after_seconds is not None,
+                  question=('Which CPU instructions and stacks are active during the silent bootstrap phase?'
+                            if a.snapshot_after_seconds is not None else 'Which first-node unlink has a prev different from its notified PCP head before publication fails?'
                             if a.watch_pcp else 'Which retained ptview page is returned before the PCP unlink fails?'),
-                  sequence=('console lifecycle records' if a.watch_pcp else
+                  snapshot_after_seconds=a.snapshot_after_seconds,
+                  sequence=('one scheduled CPU/stack snapshot, no lifecycle probes' if a.snapshot_after_seconds is not None else 'console lifecycle records' if a.watch_pcp else
                             'existing printk ring sequence from /dev/kmsg'), config=config)
     (a.out/'diagnostic.json').write_text(json.dumps(record, indent=2)+'\n')
     import signal
@@ -345,10 +350,11 @@ def main():
     signal.signal(signal.SIGALRM, wall_expired)
     signal.setitimer(signal.ITIMER_REAL, a.wall_seconds)
     try:
-        if a.observe_stall and not a.prepare_only:
+        if (a.observe_stall or a.snapshot_after_seconds is not None) and not a.prepare_only:
             import tempfile
             with tempfile.TemporaryDirectory(prefix='ptview-watch-') as tmp:
-                observer = PageWriteObservation(Path(tmp)/'gdb', a.out, a.tree/'inputs/native.vmlinux', stall_only=a.observe_stall)
+                observer = PageWriteObservation(Path(tmp)/'gdb', a.out, a.tree/'inputs/native.vmlinux',
+                    stall_only=a.observe_stall, snapshot_after_seconds=a.snapshot_after_seconds)
                 config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
                     '-gdb', 'unix:'+str(observer.path)+',server=on,wait=off']
                 try:
@@ -450,20 +456,33 @@ def lifecycle_report(out):
 
 class PageWriteObservation:
     """Snapshot all vCPUs at a recorded fault or stall."""
-    def __init__(self, path, out, native, *, stall_only=False):
-        from threading import Event
+    def __init__(self, path, out, native, *, stall_only=False, snapshot_after_seconds=None):
+        from threading import Event, Lock
         self.path, self.out = path, out
         self.stopping = Event()
         self.buffer, self.worker = b'', None
+        self.snapshot_after_seconds, self.timer = snapshot_after_seconds, None
+        self.start_lock = Lock()
+
+    def begin_observation(self):
+        import threading
+        with self.start_lock:
+            if self.stopping.is_set() or self.worker is not None:
+                return
+            self.worker = threading.Thread(target=self.observe, daemon=True)
+            self.worker.start()
 
     def serial(self, process, data):
         import threading
+        if self.snapshot_after_seconds is not None and self.timer is None:
+            self.timer = threading.Timer(self.snapshot_after_seconds, self.begin_observation)
+            self.timer.daemon = True
+            self.timer.start()
         self.buffer += data
         lines = self.buffer.split(b'\n'); self.buffer = lines.pop()
         for raw in lines:
-            if (b'rcu: INFO' in raw or b'BUG:' in raw) and self.worker is None:
-                self.worker = threading.Thread(target=self.observe, daemon=True)
-                self.worker.start()
+            if b'rcu: INFO' in raw or b'BUG:' in raw:
+                self.begin_observation()
 
     def observe(self):
         import socket
@@ -475,7 +494,8 @@ class PageWriteObservation:
             try:
                 engine.sock = socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
                 engine.sock.connect(str(self.path))
-                record(dict(event='initial_stop', stop=engine.request('?')))
+                record(dict(event='initial_stop', stop=engine.request('?'),
+                    scheduled_snapshot_seconds=self.snapshot_after_seconds))
                 engine.register_number('rip')
                 self.capture_stall(engine, record)
             except Exception as error:
@@ -520,6 +540,7 @@ class PageWriteObservation:
 
     def finish(self):
         self.stopping.set()
+        if self.timer:self.timer.cancel()
         if self.worker:self.worker.join(timeout=10)
 
 
