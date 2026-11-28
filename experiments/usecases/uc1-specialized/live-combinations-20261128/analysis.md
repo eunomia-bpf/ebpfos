@@ -1,35 +1,41 @@
-# Live combinations
+# 运行中切换与双实例组合
 
-## nginx2177 continuous switch
+复用已保留的 nginx/Redis 组件、原客户端与冻结镜像，完成两次连续运行和一次双实例并发。没有重编组件或客户端，没有重跑原五对。以下为这三次独立观察，逐秒原始数据完整保留。
 
-One retained wrk4threads/32connections process ran91s, with90per-second observations; service/client stayed running through publication and withdrawal. Nominal before/middle/after request rates are27437.886/216307.230/31922.590req/s; median per-window p99 values6.371/0.1775/6.2515ms. seconds.csv holds every window; these p99 summaries are not pooled phase percentiles. Boundary windows include the transition. Full wrk reports8301201completed requests,0socket/status errors and overallp998.21ms over91.1s.
+## 连续运行中切换
 
-Existing loader's publication transaction38.692830ms; detach3.923440ms. Actual requested publication at30.000759s, eligibility ready30.509458s; eligibility disable starts60.009428s, completes60.027518s, callbacks drained60.048415s, entry restored60.302759s (relative to client start). These control-plane durations are not a claim the entire service paused for that duration.
+每项一个客户端进程连续约91秒，在30秒请求发布、60秒请求撤回，服务与客户端保持运行。每项记录90个窗口；边界窗口保留。表中吞吐按实际采样时间加权，p99是每秒p99的中位数，不是合并后的阶段p99。
 
-Actual trusted2/verified0 publication/restoration2/2/errors0. Before/during/after full response bytes equal the native nginx oracle; final service shutdown0. Middle kernel replies6463449. The field during_oracle_kernel_hits=236 is a concurrent interval delta containing live-client traffic, not236oracle-only replies; do not subtract it as a known oracle count. Existing connections initially stay stock; normal nginx keepalive connection renewal permits new accepted sockets to use the published callback. No forced client reconnect.
+| 应用/作业 | 前段 req/s / p99 ms | 中段 req/s / p99 ms | 后段 req/s / p99 ms | 入口发布/撤回事务 ms |
+|---|---:|---:|---:|---:|
+| nginx2177 | 27437.886 / 6.371 | 216307.230 / 0.1775 | 31922.590 / 6.2515 | 38.692830 / 3.923440 |
+| Redis2179 | 28535.866 / 3.847 | 19956.482 / 4.395 | 28854.650 / 3.731 | 24.115259 / 0.278576 |
 
-Live histogram reads are not atomic and consume observer CPU; worst capture552.482ms and maximum header/bin count skew1050. All windows retained, no smoothing or rerun. Raw histogram deltas, native client output, events, control timings, publication and host-contention data are in nginx-2177/raw.tar.gz. Per-second latency uses the original uncorrected recorded samples; final wrk applies its own correction separately.
+nginx 使用原 wrk，4线程、32连接、4096字节静态文件，运行91秒。完整输出8301201个完成请求，未报告socket/status错误，整体p998.21ms。实际资格表就绪在30.509458秒，60.027518秒关闭资格，60.048415秒回调排空，60.302759秒确认入口恢复。这些控制面耗时不等于整个服务停止了相同时间。
 
-## Remaining authorized work
+nginx 中段累计内核回复6463449次。组件在accept时安装回调；旧连接最初保持原路径，默认keepalive连接自然更新后，新连接进入快路径，没有强制重连。字段 during_oracle_kernel_hits=236 是与客户端并发的区间差，包含负载请求，不能归为236次oracle回复。前/中/后完整HTTP响应均与原生nginx逐字节一致，无Date归一化；客户端和切换流程返回0，最后服务shutdown0。
 
-Redis continuous switch and two simultaneous Redis processes/cgroups remain to execute with the unchanged kept Redis package. Copier only after research and coordinator selection. Earlier five-pair results are separate and unchanged.
+Redis 使用原 redis-benchmark，4线程、32连接、seed42、随机100000键、256字节值，GET-only。为持续91秒将请求上限设为2147483647，然后对同一个客户端发送SIGINT；返回-2是计划中的停止，未重启或重连。表填充后资格就绪在38.337956秒，关闭资格从60.005167秒开始，61.030572秒回调排空，61.470211秒入口恢复。实际入口发布时间与表填充完成时间分列在events和loader原始输出中。
 
-## Redis2179 continuous switch
+Redis三个100001键的PING-first原生快照完全一致，差异0。逐秒观察的主负载回调条目与命中均为0：既有长连接没有被accept-only组件改造。窗口1至90客户端完成增量2292914，原生GET增量2492901，扣除已知两次快照200002请求后为2292899，差15反映采样端点与在途请求边界。中段还承担表填充和完整性读取，不能把其变化归为快路径收益或开销。实际trusted2/verified0，发布/恢复2/2、错误0，shutdown0，最终进程/socket均0。
 
-One retained4thread/32connection/seed42 GET client ran91s with requestcap2147483647 and intentionalSIGINT(-2),rather than a million-request exit/restart.90HDR/counter windows retained. Nominal before/middle/after rates28535.866/19956.482/28854.650GET/s;median windowp993.847/4.395/3.731ms. Actualentrypublish24.115259ms,detach0.278576ms. Eligibility ready at38.337956s afterstart (includesexistingtablefill);disable begins60.005167s,callbacksdrained61.030572s,entryrestored61.470211s. Keep boundary windows.
+## 同一guest的两进程、两组合
 
-Allthree100001-key PING-first native snapshots identical,0mismatches. Actualtrusted2/verified0,pubrest2/2/errors0,service shutdown0/finalprocess0/socket0. Sampledmain callbackentries/hits0 throughout:existingclientconnectionsremainstock underaccept-onlyinstallation. Middlecachefill and integritysnapshotconsume resources and nativeGETs;do notinterpretmiddle slowdown asfastpath cost/gain. ActualnativeGET/clientcounterdeltas andknown200002snapshotrequests betweenwindows1and90 are saved forattribution. SnapshotintervalnativeGET delta139605 includes100001oracleGETsandconcurrentclientGETs;it isnotalloracletraffic.
+Redis2180：6379和6380分别位于redis、redis-stock cgroup；仅6379发布原组件。两个原客户端等待同一开始文件，同时以相同负载运行91秒。共180个逐秒窗口，guest仍为2GiB/4vCPU、host0–3，共享CPU竞争原样保留。
 
-HDRreadworst54.914ms;livecounter/histogramreadsnon-atomic,fullskewandrawbinsretained. seconds.csv containsallwindows;median windowp99isnotpooledphasep99. IntentionalclientSIGINT isnot a requestfailure;preserveactualstdout/stderr andsnapshotintegrity separately. Rawcompleteguest/host/control/resources arein redis-midrun-2179/raw.tar.gz. No rerun.
+| 实例 | 观察平均 GET/s | 每秒p99中位 ms | 回调证据 |
+|---|---:|---:|---|
+| 6379，已发布 | 24035.345 | 12.755 | 初始32条，当前条目命中和峰值1010278；第13秒起条目减少，末尾0 |
+| 6380，未发布 | 5378.495 | 13.639 | 未选中作用域；以原生GET计数核对，原始callback字段0为作用域推断 |
 
-## Redis2180 simultaneous two cgroups
+这不是独立配对的速度比实验。6379后段原生GET增多，不能称全程完全内核回复。确切退出快路径的分支未记录，不能单凭现象归因于miss、内存压力或ownership竞态。当前条目命中和会随关闭/永久委派删除而下降，不是全局累计总数。
 
-Two separate Redis processes,ports6379/6380 in redis/redis-stockcgroups,on the same2GiB/four-vCPUguest. Two retained4thread/32connectionGETclients wait on one startfile,then run91s simultaneously with seed42/random100000/value256;intentionalSIGINT(-2) stopsboth. Only6379 receives the unchanged component beforeclientsstart. Neitherclient/service is restarted. Per-second readings frombothclientsarein seconds.csv(180rows).
+窗口90：6379客户端完成2161553，原生GET776132；从原脚本预热、before快照和cache-fill推得启动前原生基数300002，扣除during快照100001，得到原生负载376129，剩余1785424仅是近似内核参与量。6380完成483833，原生GET783896；对应基数200001和during快照100001得到483894个原生负载GET，差-61保留为非原子端点偏差，不伪造成精确负命中或独立测得的0。两实例各3次100001键快照均一致，客户端stderr为空、未提前退出；两次计划SIGINT均-2。发布trusted2/verified0、发布恢复2/2/errors0；两服务shutdown0，最终进程/socket0。
 
-Published6379:24035.345GET/s,medianwindowp9912.755ms. Unpublished6380:5378.495GET/s,medianwindowp9913.639ms. These are simultaneous observations with sharedguestCPU,notpairedindependent speedupestimates. All6before/during/afternative100001-key snapshots identical/0mismatch;bothclientstderrempty/noearlyexitobserved. Actualtrusted2/verified0 publication/restoration2/2/errors0;bothshutdown0/finalprocess0/socket0.
+## 观测边界与原始数据
 
-Publishedinstance has32actual livecallbackentries initially,peakcurrentlytrackedhitssum1010278;laterentriesdeclinewhileitsnativeGETcountincreases. Thisfinitefixedsnapshot/permanent-delegationcomponentisnotcontinuouslyfullyoffloadedfor91s. Exactdelegationreasonwasnotlogged;do notattributeitsolelytoamiss,memorypressureorownershiprace. Fullsamples showthetransition,no rerun.
+客户端二进制不修改。父进程读取保留客户端自己的累计直方图和计数器；Redis字段来自实际ELF/DWARF。读取非原子且占用观测CPU：nginx最慢552.482ms、header/bin偏差最大1050；Redis连续运行最慢54.914ms、偏差19；双实例最慢8.362/21.323ms、偏差6/1。所有窗口、原始bucket差、读耗时与有符号计数偏差保留，不平滑、不剔除、不重跑。nginx逐秒直方图为原始记录样本，最终wrk会另做其自身修正。
 
-Atwindow90 publishedclientcompleted2161553;nativeGETcalls776132. Knownwarmup+before+cachefillbaseline300002,andduringPING-firstoracle100001,leave376129nativeclientGETs;residual1785424isapproximatekernelengagement,notanexactpacketcount. Unpublishedclientcompleted483833;nativeGETcalls783896,baseline200001,duringoracle100001,leave483894nativeGETs. Signedresidual-61isretainedasread-endpointskew;theconfiguredscopeandnativeGETaccounting supportstockpathattribution. Thecontrol'srawlive_callback fields0areinferredfromitsunselectedscope,notanindependentlyinstrumentedkernelcounter. Publishedlivecallbacksumisnotaglobaltotalsinceclosed/delegatedsocketsremoveentries. Recordallrawcountsandreadtimesratherthanclampnegativeorover100percentratios.
+nginx-2177、redis-midrun-2179、redis-dual-2180各包含raw.tar.gz、seconds.csv和result.json，保留guest输出、事件、原始loader事务时间、发布结果、host争用、资源与脚本。逐秒CPU/host对齐没有额外插入新的guest CASE marker，保留原始host采样供核对，不冒充已有精确阶段host边界。两个Redis的完整性oracle使用PING-first连接，原生GET区间差同时含负载，已知oracle请求数单列。
 
-Copierfollow-upisresearchonlyin docs/gain-candidates-20261127.md(8e004fecda):theauthors'GETapplicationselectssendWithCopier/customsyscall606andqueue/workerAPIs;anunchanged-appkernel-onlyclosureisnotyetidentifiedasrunnable. NoCopiercompileormeasurementbeforecoordinatorselection.
+已保留的原五对结果及其范围不变。Copier补充研究在docs/gain-candidates-20261127.md；作者GET应用有自定义发送API和worker/queue接口，尚未把兼容原应用的内核子集认作可运行组件；未编译或测量，等待协调选择。
