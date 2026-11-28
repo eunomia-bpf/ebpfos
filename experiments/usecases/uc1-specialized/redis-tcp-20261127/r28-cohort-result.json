@@ -1,0 +1,47 @@
+{
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "throughput_delta": -25925.770000000004,
+      "p99_delta_ms": 57.128
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "throughput_delta": 9634.63,
+      "p99_delta_ms": 3.1679999999999993
+    },
+    {
+      "pair": 2,
+      "valid": true,
+      "throughput_delta": 14876.3,
+      "p99_delta_ms": -13.696000000000002
+    },
+    {
+      "pair": 3,
+      "valid": true,
+      "throughput_delta": 13778.150000000001,
+      "p99_delta_ms": -14.072000000000001
+    },
+    {
+      "pair": 4,
+      "valid": true,
+      "throughput_delta": 4675.73,
+      "p99_delta_ms": 21.152
+    }
+  ],
+  "complete": true,
+  "median_throughput_delta": 9634.63,
+  "median_p99_delta_ms": 3.1679999999999993,
+  "decision": "keep",
+  "job": 2134,
+  "source_commit": "0b5504c8b6",
+  "actual_candidate_package": "/workspaces/store/trees/edit-loop-native/raw/redis-tcp-receive-r28-r3-20261127/package",
+  "median_paired_percent": 212.90776662556402,
+  "candidate_fast_path_share_min_percent": 98.0611,
+  "candidate_fast_path_share_max_percent": 100.0,
+  "candidate_total_kernel_gets": 4980611,
+  "observed_kernel_warning_headers": 0,
+  "context": "pair00 Native control retained across named lifecycle repair;oldr2 candidate excluded;all host contention retained;no timing rerun or outlier removal"
+}

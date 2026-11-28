@@ -1,3 +1,56 @@
+# Receive-path GET r3: completed five-pair result
+
+2134 complete0:all ten selected arms valid. Keep by the prewritten positive
+median candidate-minus-stock GET throughput rule:median+9634.63 req/s.
+Median paired relative difference+212.9078% is descriptive. Median p99
+candidate-minus-stock difference+3.168ms;tail latency did not uniformly improve.
+
+| Pair | GET delta(req/s) | p99 delta(ms) | Candidate kernel reply share |
+|---|---:|---:|---:|
+|0|-25925.77|+57.128|100%|
+|1|+9634.63|+3.168|98.0611%|
+|2|+14876.30|-13.696|100%|
+|3|+13778.15|-14.072|100%|
+|4|+4675.73|+21.152|100%|
+
+All five candidates are the exact r3 package from source0b5504c8b6/producer2129,
+actually trusted2/verified0,publish/restore2/2,errors0. All ten100001-key/binary
+snapshots mismatch0. Candidate normal shutdown drains every tracked callback:
+no running Redis process and0socket entries. Raw dmesg has no WARNING/BUG/Oops/
+panic or inet release warning headers. Preflight2130 separately observes2
+kernel GET hits and0Redis wakeups;the timed cohort does not contain a complete
+wakeup trace. Do not extend that finite wakeup count to all timed requests.
+
+Timed candidates answer4980611 of5000000 GETs in kernel,99.61222% aggregate.
+Pair1 has19389stock GETs;this is fallback share,not a measured table-miss cause.
+Snapshot clients first PING to keep their oracle on Redis's original path.
+The measured workload is fixed36-byte GET/16-byte key/256-byte snapshot value,
+DB0/read-only;stock SET warmup/prefill is identical before publication. Other
+traffic delegates unchanged and permanently restores the original callback.
+This is not general write-coherent Redis caching,an item19 safety proof or a
+persistent/abrupt-kill callback lifetime result.
+
+All five deltas are retained,including the large negative pair0. Its Native
+control was completed in2125 and retained across the named socket-cleanup
+repair;the oldr2 candidate is excluded. Control0 load1 max6.02/runqueue wait
+24.735ms differs from its r3 candidate14.96/416495.208ms. Remaining controls
+load13.77..15.53/wait445659.670..622512.641ms;all candidate host observations
+remain in CSV/raw. No quiet-host gate,outlier exclusion or noise rerun was
+used. These crowded/resumed observations do not establish an isolated causal
+speedup or statistical significance. Current GET-only workload is not directly
+comparable to2097's SET+GET mixed cohort or the unqualified oldr2 timing.
+
+Complete selected ten-arm raw,exports,commands,inputs,serial,memory,pinning,
+host samples and job receipts are in cohort-2134;per-arm/per-pair CSVs and
+r28-cohort-result.json retain all numbers. interrupted-2125 preserves failed
+and oldr2 attempts;stopped-2127 remains explicitly incomplete. Ordinary2131
+and site2132 reports remain unchanged:accept-13/site3fail180pending,close
+ordinaryverified/site2fail19pending. Operator authority makes them reports,
+not publication gates. Image/kernel/Native/compiler/verifier/JIT/settings and
+paper are unchanged. This cohort is complete and is not to be repeated.
+
+---
+
 Receive callback r3 finite preflight2130 complete0:binaryGETtwice Redis GET
 counter delta0/livekernelhits2,schedulerRediswakeups0. PING/fragment fallback
 adds2nativeGETs.100001-value snapshot mismatches0. Actualtrusted2/verified0,

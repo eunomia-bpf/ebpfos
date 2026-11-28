@@ -8,7 +8,7 @@
     "inet_accept",
     "tcp_close"
   ],
-  "status": "r3 GET-only original cohort resumed as2134;one Native control retained,nine arms pending",
+  "status": "r3 GET-only resumed five-pair cohort complete0;keep by prewritten median",
   "median_rule": "r28-plan.md",
   "frozen_changes": false,
   "preflight_job": 2116,
@@ -167,5 +167,23 @@
   "cohort_command_tail": [
     "--cohort",
     "--resume"
-  ]
+  ],
+  "resumed_cohort_returncode": 0,
+  "decision": "keep",
+  "cohort_result": "r28-cohort-result.json",
+  "median_get_rps_delta": 9634.63,
+  "median_get_p99_ms_delta": 3.168,
+  "candidate_kernel_get_replies": 4980611,
+  "candidate_total_gets": 5000000,
+  "candidate_shutdown_socket_entries": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "all_integrity_mismatches": 0,
+  "retained_control_job": 2125,
+  "retained_control_pair": 0,
+  "old_r2_candidate_excluded": true
 }
