@@ -159,7 +159,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - AOT：656,769 个操作，混用 0；
 - 固定版本对照（不再切换版本的臂）：Native 1364 是 **774,870** 个到达两个函数的完整操作、AOT 1373 是 **630,265** 个且全在 version 1（`will-native-fixed-1364/analysis.md`、`will-aot-fixed-1373/analysis.md`）。**这两个数不等于上面切换臂的 816,749/656,769**，早先的版本把两者写成同一对，已改正。
 - 11-28 的固定版本更新流 2324（79 个提交 / 103 个函数，同一 boot 内 81 个 30 s 窗口）：**34/79（43.04%）至少有 1 个新 text entry 被选中，32（40.51%）全部产出 text entry 被选中，31（39.24%）全部加载无失败**；不相交划分是 31 干净、1 个 text 集完整但 table-only 兄弟失败、2 个部分、26 个不可用、1 个只加载 table-only、18 个无包；44 次 trusted / 0 verified 加载、跨 35 个已 staged 版本（`continuous-20261128/analysis.md`，f79647c6ac）。
-- 观察到进行中的操作在更新后仍保持旧决定。
+- 观察到进行中的操作在更新后仍保持旧决定：Native 1372 的具名例子是 PID 115 在 A 入窗（56.266054 s，早于严格窗口 56.266696 s）、跨更新后 inner/outer 仍记 A（56.270213 / 56.270215 s），下一个操作记 B；该前缀操作留在 816,749 之外另计。0 混用是**有限窗口内的插桩结果**，不是每个程序的硬件见证。
 
 边界：
 - 只有 filemap_splice_read 到 splice_folio_into_pipe 两个函数，trusted 层；
