@@ -544,10 +544,6 @@ echo $? > /output/stress.rc
         trace += ('/bin/busybox cat "$trace_root/trace_pipe" > /dev/vport0p1 &\n'
                   'trace_reader_pid=$!\n'
                   'echo "$trace_reader_pid" > "$trace_root/set_event_notrace_pid"\n'
-                  'for trace_event in kmem/mm_page_alloc kmem/mm_page_free kmem/mm_page_free_batched; do\n'
-                  ' echo "stacktrace if common_pid != $trace_reader_pid" > "$trace_root/events/$trace_event/trigger"\n'
-                  ' echo "PTVIEW_TRACE_TRIGGER_RC $trace_event $?" > /dev/console\n'
-                  'done\n'
                   'echo ptview_trace_start > "$trace_root/trace_marker"\n'
                   'echo PTVIEW_TRACE_START > /dev/console\n')
         child = output/'after-bootstrap.sh'
