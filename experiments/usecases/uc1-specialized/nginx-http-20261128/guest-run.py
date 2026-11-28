@@ -48,8 +48,9 @@ def compare(wire,label,fragment=False):
 def trace(start):
  root=Path('/sys/kernel/tracing')
  if start:
-  subprocess.run(['/bin/busybox','mkdir','-p',str(root)],check=True)
-  subprocess.run(['/bin/busybox','mount','-t','tracefs','tracefs',str(root)],check=True)
+  if not (root/'tracing_on').exists():
+   subprocess.run(['/bin/busybox','mkdir','-p',str(root)],check=True)
+   subprocess.run(['/bin/busybox','mount','-t','tracefs','tracefs',str(root)],check=True)
   (root/'tracing_on').write_text('0');(root/'current_tracer').write_text('nop');(root/'events/enable').write_text('0');(root/'trace').write_text('')
   pids=(OUT/'nginx-pids').read_text().split()
   (root/'events/sched/sched_wakeup/filter').write_text(' || '.join('pid == '+p for p in pids))
