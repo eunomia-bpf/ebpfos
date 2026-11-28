@@ -89,7 +89,7 @@ def guest_head_watch():
     # The six Native mutation probes used this same instruction boundary.
     # Filter RAW records before ring delivery instead of trapping every valid
     # allocation with a hardware execute breakpoint. No allocator is replaced.
-    unlink_fds, linked_free_fds, unlink_heads = [], [], set()
+    unlink_probe = linked_free_probe = False
     def register_probe(definition):
         # seq_lseek rejects SEEK_END. TextIO append seeks during open, before
         # issuing a write; use the same write-only operation as shell echo.
@@ -108,7 +108,7 @@ def guest_head_watch():
         register_probe('p:ptview_unlink_before __rmqueue_pcplist+0x7eb '
                        'page=%ax:u64 node=%cx:u64 next=%dx:u64 prev=%si:u64 head=%r13:u64\n')
         report(dict(event='unlink_probe',errno=0))
-        unlink_fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before','head == 0')
+        unlink_probe = True
     except OSError as error:
         probe_error('unlink_probe',error)
     try:
@@ -116,7 +116,7 @@ def guest_head_watch():
                        'page=%dx:u64 next=+8(%dx):u64 prev=+16(%dx):u64 '
                        'head=%di:u64 first=%r10:u64\n')
         report(dict(event='linked_free_probe',errno=0))
-        linked_free_fds = open_raw('ptview_free_linked',trace/'events/kprobes/ptview_free_linked','head == 0')
+        linked_free_probe = True
     except OSError as error:
         probe_error('linked_free_probe',error)
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
@@ -136,26 +136,25 @@ def guest_head_watch():
         seen.add(address)
         # Frozen PCP order0 has UNMOVABLE, MOVABLE and RECLAIMABLE heads,
         # each a 16-byte list_head. Notifications name the first of the three.
-        unlink_heads.update(address+16*index for index in range(3))
+        # PERF_EVENT_IOC_SET_FILTER is one-shot in the frozen kernel. Open
+        # independent events for this new head group, each filtered once;
+        # existing groups remain active without changing their predicates.
+        unlink_heads = [address+16*index for index in range(3)]
         expression = '('+' || '.join('(head == '+hex(head)+' && prev != '+hex(head)+')'
                                     for head in sorted(unlink_heads))+') && '+exclude
-        for fd in unlink_fds:
-            try:
-                fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
-                report(dict(event='unlink_filter',heads=len(unlink_heads),errno=0))
-            except OSError as error:
-                report(dict(event='unlink_filter',heads=len(unlink_heads),errno=error.errno))
+        if unlink_probe:
+            fds = open_raw('ptview_unlink_before',trace/'events/kprobes/ptview_unlink_before',expression)
+            report(dict(event='unlink_filter',heads=len(unlink_heads),groups=len(seen),
+                        opened=len(fds),expected=len(streams)))
         # A page whose old next or prev still names a notified PCP head is
         # a candidate for being inserted while linked. Retain the pre-store
         # fields and caller; this observation never changes the insertion.
         expression = '('+' || '.join('(next == '+hex(head)+' || prev == '+hex(head)+')'
                                     for head in sorted(unlink_heads))+') && '+exclude
-        for fd in linked_free_fds:
-            try:
-                fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
-                report(dict(event='linked_free_filter',heads=len(unlink_heads),errno=0))
-            except OSError as error:
-                report(dict(event='linked_free_filter',heads=len(unlink_heads),errno=error.errno))
+        if linked_free_probe:
+            fds = open_raw('ptview_free_linked',trace/'events/kprobes/ptview_free_linked',expression)
+            report(dict(event='linked_free_filter',heads=len(unlink_heads),groups=len(seen),
+                        opened=len(fds),expected=len(streams)))
         attr = ctypes.create_string_buffer(128)
         flags = 4 | 16 | 64 | (1 << 22)
         struct.pack_into('<IIQQQQQIIQQ', attr, 0, 5, 128, 0, 1, 0x500af, 0, flags, 1, 2, address, 8)

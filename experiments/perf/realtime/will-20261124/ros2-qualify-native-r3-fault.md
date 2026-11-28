@@ -2067,3 +2067,12 @@ component/recording-results/filtered-write-run-2338. Earlier invalid unlink
 remains __rmqueue_pcplist+0x7f2 in new_slab; its earlier ownership cause is
 not established. No new scoped latency or TPS result exists, and no image,
 Native, benchmark setting, publication check or paper was changed.
+
+The observer now opens one independently filtered event group for each new
+three-head notification, on every execution CPU. Each perf descriptor gets
+its filter exactly once; earlier groups remain enabled. No predicate is
+replaced and no unfiltered event is enabled. The original untimed first arm,
+recording component, decision-source filters and600s bound remain as before.
+Actual open/filter coverage must be read from the next guest, not inferred
+from this source change. This changes observation only, not the allocator,
+publication path, timed cohort or frozen images.
