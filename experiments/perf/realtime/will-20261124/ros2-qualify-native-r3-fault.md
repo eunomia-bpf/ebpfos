@@ -1739,3 +1739,28 @@ first-arm command. The selected actual request and startup resource files
 are compressed in recording-results/execute-length-prepare-2309. Actual
 registrations,loss,pointer correspondence and allocator outcome remain
 pending. Compressed streaming remains;no timed cohort is submitted.
+
+
+## Execute observation2309
+
+2309 ends16:15:06UTC,return1,with6928serial lines,0component completion
+and2RIP copies at __rmqueue_pcplist+0x7eb. All8execute,8PCP and8RAW
+registrations succeed. The137297736-byte stream is fully decoded and
+compresses to5160936bytes. It contains14690decision allocations,
+7842frees,14687resolve-return samples and299109put-entry samples.
+All7842nonnull observed puts match the same task's last returned decision
+and R12. No bad put is identified. One resolve event loses240samples;
+there are0throttle/unthrottle records. This does not prove every lifetime.
+
+The fault-head watch has51samples. Its last delivered mutation is a
+free_frozen_page_commit+0x64 return through __mmdrop;the fault follows with
+that head still naming a poisoned page. A head-write breakpoint observes
+only stores to the watched address. An invalid unlink with prev != head
+can update another node without writing that address,so0observed invalid
+head-write unlinks does not establish absence. The instruction before the
+unlink at __rmqueue_pcplist+0x7eb has both next and prev in registers;
+an execute observation there can retain the missed unlink directly.
+The earlier new_slab unlink+0x7f2 remains observed,not a proven decision
+double-free. Full raw,decoder reports and selected queue records are
+compressed in recording-results/execute-length-run-2309. No corrected
+component success or new scoped deadline/p99/interval/TPS is claimed.

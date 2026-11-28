@@ -1,0 +1,31 @@
+{
+  "serial_lines": 6928,
+  "completion_markers": 0,
+  "probe_status": [],
+  "allocation_count": 14690,
+  "free_count": 7842,
+  "distinct_free_pointers": 213,
+  "decision_boundary_samples": {
+    "ebpfos_rule_resolve+0x3f": 14687,
+    "ebpfos_operations_for_object+0xe4": 299109
+  },
+  "raw_tracepoint_samples": 22532,
+  "pointer_rendering": "raw",
+  "samples": 328723,
+  "decoded_bytes": 137297736,
+  "total_bytes": 137297736,
+  "lost_records": 1,
+  "faults": {
+    "__rmqueue_pcplist+0x7eb": 2
+  },
+  "execute_ownership_counts": {
+    "resolve": 14687,
+    "put": 299109,
+    "unlink": 8869,
+    "nonnull_put": 7842,
+    "put_matches_last_resolve": 7842,
+    "put_matches_R12": 7842
+  },
+  "invalid_unlink_count": 0,
+  "bad_put_count": 0
+}
