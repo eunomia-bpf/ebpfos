@@ -1,0 +1,32 @@
+{
+  "job": 2217,
+  "trial": "1795852352479003324",
+  "status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T07:52:32.973467107Z",
+      "start": "2026-11-28T07:52:33.085441348Z",
+      "end": "2026-11-28T07:52:37.085557488Z",
+      "result": "Success"
+    }
+  },
+  "request": {
+    "command": [
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "review",
+      "--config",
+      "experiments/usecases/build-action-20261128/site-config.json",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-sites-r1-20261128",
+      "--image",
+      "native"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "heavy",
+    "memory_gib": 4.0
+  }
+}

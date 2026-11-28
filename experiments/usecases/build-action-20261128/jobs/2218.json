@@ -1,0 +1,26 @@
+{
+  "job": 2218,
+  "trial": "1795852453198500542",
+  "status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T07:54:13.700625025Z",
+      "start": "2026-11-28T07:54:13.940228596Z",
+      "end": "2026-11-28T07:54:14.307622221Z",
+      "result": {
+        "Failed": 1
+      }
+    }
+  },
+  "request": {
+    "command": [
+      "python3",
+      "experiments/usecases/build-action-20261128/userspace-prepare.py",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-userspace-20261128"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "heavy",
+    "memory_gib": 1.0
+  }
+}

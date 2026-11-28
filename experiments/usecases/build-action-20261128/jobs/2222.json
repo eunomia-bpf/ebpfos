@@ -1,0 +1,26 @@
+{
+  "job": 2222,
+  "trial": "1795852687026368696",
+  "status": {
+    "Done": {
+      "enqueued_at": "2026-11-28T07:58:07.491154420Z",
+      "start": "2026-11-28T07:58:07.613608349Z",
+      "end": "2026-11-28T07:58:07.981747747Z",
+      "result": "Success"
+    }
+  },
+  "request": {
+    "command": [
+      "tar",
+      "-czf",
+      "experiments/usecases/build-action-20261128/sites-2214/raw.tar.gz",
+      "-C",
+      "/workspaces/store/trees/edit-loop-native/raw/bazel-action-sites-r1-20261128",
+      "."
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "heavy",
+    "memory_gib": 1.0
+  }
+}

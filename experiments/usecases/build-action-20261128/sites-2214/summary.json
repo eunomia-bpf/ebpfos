@@ -1,0 +1,75 @@
+{
+  "programs": [
+    {
+      "id": "lookup_fast-original",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_truncated": false,
+      "control_status": "verified"
+    },
+    {
+      "id": "lookup_fast-action",
+      "verdict": "rejected",
+      "load_error": -13,
+      "log_truncated": false,
+      "control_status": "rejected"
+    },
+    {
+      "id": "iterate_dir-original",
+      "verdict": "verified",
+      "load_error": 0,
+      "log_truncated": false,
+      "control_status": "verified"
+    },
+    {
+      "id": "iterate_dir-action",
+      "verdict": "rejected",
+      "load_error": -13,
+      "log_truncated": false,
+      "control_status": "rejected"
+    }
+  ],
+  "versions": [
+    {
+      "id": "lookup_fast-original",
+      "normal_verdict": "verified",
+      "status": "accepted",
+      "reason": "identical original program and BTF; original-site inheritance is reflexive",
+      "failure_kinds": {},
+      "pending": 0
+    },
+    {
+      "id": "lookup_fast-action",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "reason": null,
+      "failure_kinds": {
+        "normal_verifier": 1,
+        "new_relaxation_site": 1
+      },
+      "pending": 457
+    },
+    {
+      "id": "iterate_dir-original",
+      "normal_verdict": "verified",
+      "status": "accepted",
+      "reason": "identical original program and BTF; original-site inheritance is reflexive",
+      "failure_kinds": {},
+      "pending": 0
+    },
+    {
+      "id": "iterate_dir-action",
+      "normal_verdict": "rejected",
+      "status": "rejected",
+      "reason": null,
+      "failure_kinds": {
+        "normal_verifier": 1,
+        "new_relaxation_site": 1
+      },
+      "pending": 279
+    }
+  ],
+  "report_only": true,
+  "replay_job": 2214,
+  "review_job": 2217
+}
