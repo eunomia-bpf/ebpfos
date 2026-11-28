@@ -26,6 +26,7 @@ def guest_head_watch():
     port = os.open('/dev/vport0p1', os.O_WRONLY)
     lock, seen = threading.Lock(), set()
     streams = {cpu: [] for cpu in range(os.cpu_count())}
+    sources_enabled = False
     def report(row):
         print('PTVIEW_PERF '+json.dumps(row), flush=True)
     def drain(cpu):
@@ -79,7 +80,6 @@ def guest_head_watch():
                 streams[cpu].append((fd,ring,identity[0]))
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
                     sample_type=0x104a6,format=(event/'format').read_text()))
-                fcntl.ioctl(fd,0x2400,0)
             except OSError as error:
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,errno=error.errno))
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
@@ -93,6 +93,14 @@ def guest_head_watch():
             report(dict(event='kmsg_error', errno=error.errno));continue
         match = re.search(r'PTVIEW_WATCH zone=(\d+) cpu=(\d+) head=([0-9a-f]+)', text)
         if not match: continue
+        # Loading the bootstrap generated millions of irrelevant source events
+        # and never reached view preparation in2291. Start at its first zone
+        # notification, before the scoped rule can publish or bind an mm.
+        if not sources_enabled:
+            for cpu_streams in streams.values():
+                for source_fd, _, _ in cpu_streams: fcntl.ioctl(source_fd,0x2400,0)
+            sources_enabled = True
+            report(dict(event='sources_enabled',events=sum(map(len,streams.values()))))
         zone, cpu, address = match.groups();zone, cpu, address = int(zone), int(cpu), int(address,16)
         if address in seen: continue
         seen.add(address)
