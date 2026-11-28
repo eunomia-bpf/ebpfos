@@ -215,7 +215,7 @@ def project_stream(tree,plan,out,*,dry_run=False):
 
 def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
                   native_formals=None,native_pointer_fields=None,reuse_source_units=False,
-                  native_unit_library=None,component_catalog=None,storage_owners=()):
+                  native_unit_library=None,component_catalog=None,storage_owners=(),retry_failures=False):
     """Use the existing Source, composition, emission and target-binding paths."""
     from importlib import import_module
     from runtime.link.components import Components
@@ -267,11 +267,28 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
         from tools.aot.outputs import restore_retained
         if not units.exists():
             restore_retained([units],destination/'restored-unit-index',jobs=jobs)
+        library=out/'native-unit-input-control/native-unit-inputs/units.tsv'
+        if library.exists():
+            with library.open()as stream:
+                providers={row['function']:row['unit']for row in csv.DictReader(stream,delimiter='\t')}
+            with units.open()as stream:rows=list(csv.DictReader(stream,delimiter='\t'))
+            repaired=[]
+            for row in rows:
+                old=Path(row['unit']);replacement=providers.get(row['function'])
+                if replacement and replacement!=str(old) and old.is_relative_to(tree/'units') and not old.exists()and not any(
+                    Path(str(old)+suffix).exists()for suffix in ('.xz','.zst','.gz')):
+                    repaired.append(dict(function=row['function'],previous=str(old),unit=replacement))
+                    row['unit']=replacement
+            if repaired:
+                with units.open('w',newline='')as stream:
+                    writer=csv.DictWriter(stream,['function','unit'],delimiter='\t',lineterminator='\n')
+                    writer.writeheader();writer.writerows(rows)
+                result['provider_path_repairs']=repaired
         required={name for group in groups for name in group['members']}
         with units.open() as stream:
             packed=sorted({Path(row['unit'])for row in csv.DictReader(stream,delimiter='\t')
                 if row['function']in required and not Path(row['unit']).exists()
-                and (Path(row['unit']+'.xz').is_file()or Path(row['unit']+'.zst').is_file())})
+                and any(Path(row['unit']+suffix).is_file()for suffix in ('.xz','.zst','.gz'))})
         if packed:
             restored=restore_retained(packed,destination/'restored-source-units',jobs=jobs)
             result['restored_source_units']=restored['files']
@@ -297,17 +314,30 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
         catalog=catalog.with_source_storage(units,storage_owners)
         result['source_storage_owners']=list(storage_owners)
     compiler=tree/'compiler';emitted=projection.parent/'component-version'
+    pending=None;retained=[]
+    if retry_failures:
+        pending={row['component']for row in json.loads((emitted/'producer-failures.json').read_text())}
+        retained=[row for row in json.loads((emitted/'entries.json').read_text())if row['component_id']not in pending]
     entries,native=compile_components(catalog,None,emitted,units=units,
         linker=compiler/'linker',jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',
         packager=compiler/'native-component',native_image=tree/'inputs/native.vmlinux',
         environment={'EBPFOS_TYPE_BTF':str(tree/'inputs/native.vmlinux')},
-        codegen_options=(),continue_failures=True,retain_intermediates=True,retain_load_ir=True)
-    if entries:
+        codegen_options=(),continue_failures=True,retain_intermediates=True,retain_load_ir=True,
+        retry_failures=retry_failures)
+    to_bind=entries if pending is None else[row for row in entries if row['component_id']in pending]
+    if to_bind:
         from tools.aot.bind_koperations import TargetBindings,prepare as bind
         bindings=TargetBindings(tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
-        bind(entries,bindings,emitted,codegen=compiler/'bpf-codegen',jobs=jobs,
-             source_invariants=False,bind_pools=True,retain_load_ir=True)
+        bind(to_bind,bindings,emitted,codegen=compiler/'bpf-codegen',jobs=jobs,
+             source_invariants=False,bind_pools=True,retain_load_ir=True,index_offset=len(retained))
         entries=json.loads((emitted/'entries.json').read_text())
+        if pending is not None:
+            from runtime.link.image_source import prepare_components
+            from tools.aot.prepare import prepare as export
+            order={group['id']:index for index,group in enumerate(catalog.list())}
+            entries=sorted(retained+entries,key=lambda row:order[row['component_id']])
+            prepare_components(catalog,entries,native,emitted)
+            export(emitted,emitted/'export')
     failures=json.loads((emitted/'producer-failures.json').read_text())
     result.update(compiled_entries=len(entries),native_backend_exceptions=len(native),
         producer_failures=len(failures),package=str(emitted/'files.json')if entries else None,
@@ -338,6 +368,7 @@ def main():
     parser.add_argument('--native-formals',type=Path,help='existing frozen Native unused-formal facts for component Source adaptation')
     parser.add_argument('--native-pointer-fields',type=Path,help='existing frozen Native pointer-field call facts for component Source adaptation')
     parser.add_argument('--reuse-source-units',action='store_true',help='compose retained candidate units again without a Source frontend')
+    parser.add_argument('--retry-failures',action='store_true',help='recompose only retained producer failures and preserve successful bound entries')
     parser.add_argument('--storage-owner',action='append',default=[],help='source owner whose selected holders share one component data instance')
     parser.add_argument('--native-unit-library',type=Path,help='explicit Native ABI unchanged-provider TSV; proposed bodies keep their own units')
     args=parser.parse_args()
@@ -350,7 +381,7 @@ def main():
             args.produce_stage,args.catalog_entries.resolve()if args.catalog_entries else None,jobs=args.jobs,dry_run=args.dry_run,
             native_formals=args.native_formals,native_pointer_fields=args.native_pointer_fields,
             reuse_source_units=args.reuse_source_units,native_unit_library=args.native_unit_library,
-            component_catalog=args.component_catalog,storage_owners=args.storage_owner)))
+            component_catalog=args.component_catalog,storage_owners=args.storage_owner,retry_failures=args.retry_failures)))
         return
     if args.adapt_projection:
         print(json.dumps(adapt_source_projection(args.tree.resolve(),args.adapt_projection.resolve(),

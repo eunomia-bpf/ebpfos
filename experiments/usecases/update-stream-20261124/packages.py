@@ -96,25 +96,26 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False):
     return result
 
 
-def repair_stream(tree,out,*,jobs=2,dry_run=False):
+def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=(),package_only=False):
     """Named-fault continuation of the existing ordered stream producer."""
     from importlib import import_module
     from runtime.link.image import prepare
     manifest=json.loads((ROOT/'experiments/usecases/update-stream-20261124/continuous-20261128/upstream-ext4.json').read_text())
+    if stages:manifest['records']=[row for row in manifest['records']if row['order']in stages]
     numbers=[r['order']for r in manifest['records']]
     functions={'ext4_split_extent_at','ext4_fc_destroy_dentry_cache','ext4_fc_init_dentry_cache','ext4fs_dirhash'}
     if dry_run:
-        return dict(stages=numbers,refresh=refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs,dry_run=True),
+        return dict(stages=numbers,refresh={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs,dry_run=True),
                     storage_owners=['fs/ext4/fast_commit.c'],Source_frontends_requested=False,
-                    image_compilation=dict(CC=0,LD=0,AR=0),guest=False,dry_run=True)
+                    image_compilation=dict(CC=0,LD=0,AR=0),guest=False,dry_run=True,retry_failures=retry_failures,package_only=package_only)
     out.mkdir(parents=True,exist_ok=True)
-    refreshed=refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs)
+    refreshed={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs)
     producer=import_module('experiments.usecases.component-composition.update_stream')
     def one(row):
-        produced=producer.produce_stage(tree,
+        produced=json.loads((tree/STREAM/row['stage']/'production-result.json').read_text())if package_only else producer.produce_stage(tree,
             ROOT/'experiments/usecases/update-stream-20261124/stream.csv',tree/STREAM,row['order'],
             tree/'raw/ext4-native-runtime-inputs-2470/entries.json',jobs=jobs,reuse_source_units=True,
-            storage_owners=['fs/ext4/fast_commit.c'])
+            storage_owners=['fs/ext4/fast_commit.c'],retry_failures=retry_failures)
         folder=tree/STREAM/row['stage']/'component-version'
         entries=json.loads((folder/'entries.json').read_text())
         package=tree/'raw/update-stream-packages-20261125'/row['stage']/'package'
@@ -349,6 +350,8 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--refresh-stream-inputs',action='store_true',help='resume selected Source stages in their existing proposal make trees')
     parser.add_argument('--repair-stream',action='store_true',help='refresh and recompose the named-fault stream through the existing producer')
+    parser.add_argument('--retry-stream-failures',action='store_true',help='repair retained provider paths and re-emit only failed components')
+    parser.add_argument('--package-produced-stream',action='store_true',help='refresh manifest and packages from current producer records without emission')
     parser.add_argument('--refresh-function',action='append',default=[])
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
@@ -363,7 +366,9 @@ def main():
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
     if args.repair_stream:
-        result=repair_stream(args.tree.resolve(),args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run)
+        result=repair_stream(args.tree.resolve(),args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run,
+                             retry_failures=args.retry_stream_failures,stages=list(map(int,args.stage)),
+                             package_only=args.package_produced_stream)
         print(json.dumps(result))
         return
     if args.refresh_stream_inputs:

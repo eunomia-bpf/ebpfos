@@ -870,7 +870,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Job | Module |
 |---|---|
 | Retire orphan native side code after its original body is replaced. | [alternatives.py](../tools/aot/alternatives.py) |
-| Resolve retained LLVM's symbolic KOperations against the target image, share name resolutions across parallel modules, and re-emit through the backend; optional retention restores/binds/compresses one shared IR group at a time with stable entry ordering. | [bind_koperations.py](../tools/aot/bind_koperations.py) |
+| Resolve retained LLVM's symbolic KOperations against the target image and union each shared IR group's root bindings before emitting one object, preserving its mutable data maps across roots. Optional retention restores/binds/compresses each group with stable entry ordering; an explicit index offset separates retry objects from retained successes. | [bind_koperations.py](../tools/aot/bind_koperations.py) |
 | Rebind one KOperation's ID/payload in census and the backend, and normalize each source module before provider imports merge their ID tables. | [koperation_rebind.h](../tools/componentizer/plan/koperation_rebind.h) |
 | Replay one retained verification batch or its short plan through the current loader; report actual rows, recorded tiers, OOM evidence and retained baseline admissions without changing the source census. | [batch_control.py](../tools/aot/batch_control.py) |
 | Select boot milestones from Linux's sections and initcall relocations. | [boot_scope.py](../tools/aot/boot_scope.py) |

@@ -35,7 +35,7 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
                        target_resolver=None, image_btf=None, native_image=None,
                        jobs=1, changed_members=None, units=None, linker=None, codegen_options=None,
                        contracts=None, continue_failures=False, compose_only=False,
-                       retain_intermediates=False, retain_load_ir=False):
+                       retain_intermediates=False, retain_load_ir=False, retry_failures=False):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -85,15 +85,22 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
         image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
         units=units, linker=linker, codegen_options=codegen_options, contracts=contracts,
         continue_failures=continue_failures,compose_only=compose_only,retain_intermediates=retain_intermediates,
-        retain_load_ir=retain_load_ir)
+        retain_load_ir=retain_load_ir,retry_failures=retry_failures)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
                         units, linker, codegen_options=(), contracts=None, continue_failures=False,compose_only=False,
-                        retain_intermediates=False, retain_load_ir=False):
+                        retain_intermediates=False, retain_load_ir=False,retry_failures=False):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    pending=None;reused=[];retained_native=[]
+    if retry_failures:
+        pending={row['component']for row in json.loads((out/'producer-failures.json').read_text())}
+        reused=[row for row in json.loads((out/'entries.json').read_text())
+                if row['component_id']not in pending]
+        retained_native=[row for row in json.loads((out/'native.json').read_text())
+                         if row['component']not in pending]
     description = out/'catalog.json'
     catalog.write(description)
     if units is None:
@@ -211,16 +218,19 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
                         codec='gzip',level=1,keep_name=True)
         return compiled, refusal
 
-    entries, native, failures = [], [], []
+    entries, native, failures = reused, retained_native, []
     # Each compiler owns its directory; merge results in catalog order so
     # scheduling cannot change program order or native exception records.
-    with thread_map(compile_component, enumerate(catalog.list()), jobs=jobs) as mapped_results:
+    selected=[item for item in enumerate(catalog.list())if pending is None or item[1]['id']in pending]
+    with thread_map(compile_component, selected, jobs=jobs) as mapped_results:
         for compiled, refusal, failure in mapped_results:
             entries.extend(compiled)
             if refusal is not None:
                 native.append(refusal)
             if failure is not None:
                 failures.append(failure)
+    order={row['id']:index for index,row in enumerate(catalog.list())}
+    entries.sort(key=lambda row:order[row['component_id']])
     if continue_failures:
         (out/'producer-failures.json').write_text(json.dumps(failures,indent=2)+'\n')
     return prepare_components(catalog, entries, native, out, target_resolver=target_resolver,

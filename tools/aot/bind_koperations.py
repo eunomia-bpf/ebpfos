@@ -90,7 +90,7 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
 
 
 def prepare(entries, bindings, output, *, codegen=None, original_entries=None, jobs=4,
-            source_invariants=False, bind_pools=False, retain_load_ir=False):
+            source_invariants=False, bind_pools=False, retain_load_ir=False,index_offset=0):
     output.mkdir(parents=True, exist_ok=True)
     options = ()
     if original_entries is not None:
@@ -98,13 +98,14 @@ def prepare(entries, bindings, output, *, codegen=None, original_entries=None, j
         facts = original_facts(original_entries, codegen, output/'original-facts', jobs=jobs)
         options = ('--source-invariants-from='+str(facts),)
 
-    def one(item):
+    def one(item,resolved=None):
         index, entry = item
         obj = output/f'bound-{index}.o'
         pools = bind_pools or original_entries is not None
         emitted = output/f'emitted-{index}.o' if pools else obj
         ir = entry.get('load_ir') or entry.get('ir') or str(Path(entry['object']).parent/'load.bc')
-        resolved = bindings(ir, entry['program'], output/f'bindings-{index}') if callable(bindings) else bindings
+        if resolved is None:
+            resolved = bindings(ir, entry['program'], output/f'bindings-{index}') if callable(bindings) else bindings
         relocate(entry['object'], emitted, resolved, codegen=codegen, ir=ir,
                  pool_namespace=str(index) if pools else None,
                  source_invariants=source_invariants,
@@ -119,34 +120,41 @@ def prepare(entries, bindings, output, *, codegen=None, original_entries=None, j
         return result
 
     from tools.common import thread_map
-    indexed=list(enumerate(entries))
-    if retain_load_ir:
-        from tools.aot.outputs import restore_retained,compress_retained
-        groups={}
-        for item in indexed:
-            entry=item[1]
-            ir=Path(entry.get('load_ir') or entry.get('ir') or Path(entry['object']).parent/'load.bc')
-            groups.setdefault(ir,[]).append(item)
-        def bind_group(item):
-            ir,group=item
-            folder=output/('retained-ir-'+str(group[0][0]))
-            if not ir.exists():restore_retained([ir],folder/'restore',jobs=1)
-            try:
-                result=[(index,one((index,entry))) for index,entry in group]
-                objects=[path for index,_ in group for path in
-                    (output/f'bound-{index}.o',output/f'emitted-{index}.o',output/f'constants-{index}.o')
-                    if path.exists() and not path.is_symlink()]
-                if objects:compress_retained(objects,folder/'objects',jobs=1,
-                    codec='gzip',level=1,keep_name=True)
-                return result
-            finally:
-                if ir.exists():compress_retained([ir],folder/'retain',jobs=1)
-        with thread_map(bind_group,list(groups.items()),jobs=jobs) as results:
-            ordered={index:entry for group in results for index,entry in group}
-        result=[ordered[index] for index,_ in indexed]
-    else:
-        with thread_map(one,indexed,jobs=jobs) as results:
-            result=list(results)
+    indexed=list(enumerate(entries,start=index_offset))
+    from tools.aot.outputs import restore_retained,compress_retained
+    groups={}
+    for item in indexed:
+        entry=item[1]
+        ir=Path(entry.get('load_ir') or entry.get('ir') or Path(entry['object']).parent/'load.bc')
+        groups.setdefault(ir,[]).append(item)
+    def bind_group(item):
+        ir,group=item;first=group[0][0]
+        folder=output/('retained-ir-'+str(first))
+        if retain_load_ir and not ir.exists():restore_retained([ir],folder/'restore',jobs=1)
+        try:
+            # Every root belongs to this same module and shares its globals.
+            # Union the module's existing operation bindings, then emit one
+            # object. Per-root copies would create separate mutable data maps.
+            resolved={}
+            for index,entry in group:
+                resolved.update(bindings(ir,entry['program'],output/f'bindings-{index}')if callable(bindings)else bindings)
+            bound=one(group[0],resolved=resolved);result=[]
+            for index,entry in group:
+                row=dict(entry,object=bound['object'])
+                if bind_pools or original_entries is not None:
+                    row.pop('constant_pool',None)
+                    if 'constant_pool'in bound:row['constant_pool']=bound['constant_pool']
+                result.append((index,row))
+            if retain_load_ir:
+                objects=[path for path in (output/f'bound-{first}.o',output/f'emitted-{first}.o',output/f'constants-{first}.o')
+                         if path.exists()and not path.is_symlink()]
+                if objects:compress_retained(objects,folder/'objects',jobs=1,codec='gzip',level=1,keep_name=True)
+            return result
+        finally:
+            if retain_load_ir and ir.exists():compress_retained([ir],folder/'retain',jobs=1)
+    with thread_map(bind_group,list(groups.items()),jobs=jobs)as results:
+        ordered={index:entry for group in results for index,entry in group}
+    result=[ordered[index]for index,_ in indexed]
     (output/'entries.json').write_text(json.dumps(result, indent=2)+'\n')
     (output/'pools.json').write_text(json.dumps({entry['object']: entry['constant_pool']
         for entry in result if entry.get('constant_pool')}, indent=2)+'\n')
