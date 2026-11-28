@@ -1775,3 +1775,6 @@ callchains stay compressed. This is observation only,not a call-path check,
 publication condition or allocator repair. Original recording component,
 first-arm command and600s untimed diagnostic remain unchanged. No timed
 cohort repeats on the failed retention component.
+
+
+2314/trial1795884236833198194 selects VERIFY/kvm/8GiB reference from6362d1ed84,with14GiB available at preflight. Four actual staged shells pass sh -n and the staged Python parses. It observes the original untimed first arm with the recording component and streamed gzip;actual first invalid unlink and loss remain pending. No scoped timed cohort is submitted. Selected request and startup evidence are retained in recording-results/unlink-before-prepare-2314.
