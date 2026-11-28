@@ -6,5 +6,15 @@
     "hardware breakpoint disarmed before detach; no withdrawn-dispatch observation"
   ],
   "action": "preserve partial raw, stop invalid observation attempt, repair the existing observer and resume the one requested cohort",
-  "cohort_complete": false
+  "cohort_complete": false,
+  "repair": [
+    "read task.cgroups -> css_set.dfl_cgrp -> cgroup.kn -> kernfs_node.id using frozen BTF, compare recorded cgroup inode",
+    "arm same recorded JIT root after loader exit through original reclaim observation, keep actual program ID and bytes/errors",
+    "per-marker serial barriers include phase and ordinal; one root reader owns all serial commands",
+    "scale only outer watchdog with requested rounds; marker timings remain unchanged",
+    "interpret original scoped loader_rc as string zero; do not classify successful phases as failures",
+    "use existing image-link path directly; do not request host tool rebuild"
+  ],
+  "replacement_job": 2285,
+  "dependent_reader": 2287
 }

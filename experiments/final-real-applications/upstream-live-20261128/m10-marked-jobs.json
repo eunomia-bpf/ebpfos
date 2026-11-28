@@ -75,9 +75,11 @@
     "job": 2283,
     "trial": "1795873797906712358",
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-28T13:49:58.397387662Z",
-        "start": "2026-11-28T13:49:58.512975563Z"
+        "start": "2026-11-28T13:49:58.512975563Z",
+        "end": "2026-11-28T13:54:33.845680922Z",
+        "result": "Killed"
       }
     },
     "request": {
@@ -110,14 +112,22 @@
       "lane": "USECASE",
       "group": "kvm",
       "memory_gib": 12.0
+    },
+    "receipt": {
+      "returncode": 1,
+      "ended": 1795874075.2329006,
+      "error": null
     }
   },
   {
     "job": 2284,
     "trial": "1795873894894181340",
     "status": {
-      "Queued": {
-        "enqueued_at": "2026-11-28T13:51:35.320280090Z"
+      "Done": {
+        "enqueued_at": "2026-11-28T13:51:35.320280090Z",
+        "start": "2026-11-28T13:54:35.144291943Z",
+        "end": "2026-11-28T13:54:35.144340524Z",
+        "result": "DependencyFailed"
       }
     },
     "request": {
@@ -128,6 +138,79 @@
         "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261128-usecase-m10-marked-104",
         "--out",
         "experiments/final-real-applications/upstream-live-20261128/m10-marked-2283",
+        "--switching-only",
+        "--switches",
+        "104",
+        "--m10"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 4.0
+    },
+    "receipt": {
+      "returncode": 1,
+      "ended": 1795874075.485707,
+      "error": null
+    }
+  },
+  {
+    "job": 2285,
+    "trial": "1795874188324450308",
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-28T13:56:28.748334406Z",
+        "start": "2026-11-28T13:56:28.923113615Z"
+      }
+    },
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261128-usecase-m10-observerfix-104",
+        "--image",
+        "native",
+        "--memory-mib",
+        "8192",
+        "--m10-pair",
+        "/workspaces/store/trees/edit-loop-native/raw/m10-four-recorded-20261128/pair.json",
+        "--m10-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--m10-rounds",
+        "13",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "memory_gib": 12.0
+    }
+  },
+  {
+    "job": 2287,
+    "trial": "1795874237493033328",
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-28T13:57:17.915666831Z"
+      }
+    },
+    "request": {
+      "command": [
+        "python3",
+        "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+        "--source",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261128-usecase-m10-observerfix-104",
+        "--out",
+        "experiments/final-real-applications/upstream-live-20261128/m10-marked-2285",
         "--switching-only",
         "--switches",
         "104",
