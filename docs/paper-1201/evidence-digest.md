@@ -170,7 +170,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 ### 12. verifier 在 103 对真实修复上抓 bug 的能力 —— 缺失（结果为负）
 
-- 最终普查 1942/1972（final-isolation-20261122，751766b3f0）：206 个版本位中 22 verified、63 拒绝、66 基础设施错误、11 未完成、44 无输入。11 对前后都通过。没有一对是"修复前拒、修复后收"。分析原文："not a defect-selective catch rate"。
+- 最终普查 1942/1972（final-isolation-20261122，751766b3f0）：206 个版本位中 22 verified、63 拒绝、66 基础设施错误、11 未完成、44 无保留对象（记录同时称这 44 个为 "unrecorded slots"）；有保留输入的是 162 个槽，因一个槽可挂多个历史 TU 包，展开成 **168 个 entry 变体**（记录原文 "a slot can have multiple historical translation-unit packages"）。11 对前后都通过。没有一对是"修复前拒、修复后收"。分析原文："not a defect-selective catch rate"。
 - 位点溯源检查器（batched-review-1135，41ddf9dc73）：1 对观察到零变化，102 对 open；修复后的 84 个变体为 0 接受、1 个契约发现、83 open。
 - 11-28 重核（defect-pairs-20261128，11398c714f）分两套分母：**103 对**里两端都拒 **26**、两端都过 **11**、**0 个"拒→过"**、其余 66 对至少一侧未定（基础设施/基础设施 28、无记录 22、不完整 5、**拒/基础设施 9**、基础设施/拒 1、不完整/拒 1——后三类是"一侧已拒、另一侧未定"，不是基础设施对）；**206 个版本槽**里 63 拒 / 22 verified / 66 基础设施 / 44 未记录 / 11 未完成，**121 个无终局判定**。两套数不可互换（记录原文 "these denominators are not interchangeable"），第三套 **168 个 entry 变体**（52 pointer-provenance 拒、6 call-structure 拒、memory-bounds/offset-bounds/stack/other 各 2、22 接受、69 基础设施、11 不完整）也不能代槽；40 对上游内存安全修复集是 32 双拒 / 4 双过 / 1 基础设施 / 1 拒·producer_failure / 1 双 producer_failure / 1 拒·过，其中只有 **1 对"旧拒新过"（MS010 tcp_sk_exit_batch，上游 647b81ddef）**，且记录写明缺陷位置不是那次并发 use-after-free（观察到的可空读取源于 R1 由 `trusted_ptr_list_head` 变成 `mem(sz=16)` 的入口抽象差异），所以**不构成对修复的针对性检出**（292a673a6e）。所以口径从"103 对里 0 抓到"变成"按槽位 0 个翻转，另有一对内存安全项翻转"，但仍没有一个"抓到了真实 bug 而普通验证错过"的正面计数。
 
