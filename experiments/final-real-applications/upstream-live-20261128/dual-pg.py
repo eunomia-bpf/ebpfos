@@ -11,8 +11,8 @@ def guest_main():
    pid=int(Path('/data/pg-'+name+'/data/postmaster.pid').read_text().splitlines()[0]);cg=Path('/sys/fs/cgroup/pg-'+name)
    result[name]=dict(postmaster_pid=pid,cgroup=Path(f'/proc/{pid}/cgroup').read_text(),cgroup_id=cg.stat().st_ino,members=(cg/'cgroup.procs').read_text().split())
   return result
- state=dict(servers_before=servers(),errors=[])
- command=['/usr/local/bin/image-link','--result','/output/publication.json','--jit-metadata','--cgroup','/sys/fs/cgroup/pg-a','/switch/image.tsv','--','/usr/bin/python3.12','/segment-control.py','--entry-segments','--library','/libcomponent.so','--bpftool','/usr/local/bin/bpftool','--selection-cgroup','/sys/fs/cgroup/pg-a','--switches','2','--segment-seconds','30','--switch-markers','--record-update-memory','--marker','/output/duo-markers.txt','--result','/output/segment-controller.json','--ready-file','/output/duo-ready','--go-file','/output/duo-go','--retain-stored-addresses','--retained-version','ext4/duo-native-2470','--retention-result','/output/retained-version.json']
+ state=dict(servers_before=servers(),errors=[],bootstrap_scope='global before timed clients; restored before graph-ready; timed policy targets pg-a only')
+ command=['/usr/local/bin/image-link','--result','/output/publication.json','--jit-metadata','/switch/image.tsv','--','/usr/bin/python3.12','/segment-control.py','--entry-segments','--library','/libcomponent.so','--bpftool','/usr/local/bin/bpftool','--selection-cgroup','/sys/fs/cgroup/pg-a','--switches','2','--segment-seconds','30','--switch-markers','--record-update-memory','--marker','/output/duo-markers.txt','--result','/output/segment-controller.json','--ready-file','/output/duo-ready','--go-file','/output/duo-go','--retain-stored-addresses','--retained-version','ext4/duo-native-2470','--retention-result','/output/retained-version.json']
  (out/'duo-markers.txt').write_text('');log=(out/'link-1-1.log').open('wb');streams.append(log)
  try:
   loader=subprocess.Popen(command,stdout=log,stderr=subprocess.STDOUT)
