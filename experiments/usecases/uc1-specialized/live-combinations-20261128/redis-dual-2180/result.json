@@ -1,0 +1,168 @@
+{
+  "job": 2180,
+  "ports": [
+    {
+      "port": 6379,
+      "published_scope": true,
+      "samples": 90,
+      "requests_per_second": 24035.3445240643,
+      "median_window_p99_ms": 12.754999999999999,
+      "client_completed_at_window90": 2161553,
+      "native_get_calls_window90": 776132,
+      "inferred_native_baseline_before_start": 300002,
+      "during_oracle_get_requests": 100001,
+      "inferred_native_client_gets": 376129,
+      "completed_minus_inferred_native_gets": 1785424,
+      "maximum_live_callback_entries": 32,
+      "maximum_live_callback_hits": 1010278,
+      "last_live_callback_entries": 0,
+      "last_live_callback_hits": 0,
+      "callback_fields_are_scope_inference_only": false,
+      "first_less_than32_callbacks_second": 13,
+      "read_ms_max": 8.362371000004032,
+      "histogram_skew_max": 6,
+      "client_stderr": ""
+    },
+    {
+      "port": 6380,
+      "published_scope": false,
+      "samples": 90,
+      "requests_per_second": 5378.494584267531,
+      "median_window_p99_ms": 13.639,
+      "client_completed_at_window90": 483833,
+      "native_get_calls_window90": 783896,
+      "inferred_native_baseline_before_start": 200001,
+      "during_oracle_get_requests": 100001,
+      "inferred_native_client_gets": 483894,
+      "completed_minus_inferred_native_gets": -61,
+      "maximum_live_callback_entries": 0,
+      "maximum_live_callback_hits": 0,
+      "last_live_callback_entries": 0,
+      "last_live_callback_hits": 0,
+      "callback_fields_are_scope_inference_only": true,
+      "first_less_than32_callbacks_second": null,
+      "read_ms_max": 21.323495999993725,
+      "histogram_skew_max": 1,
+      "client_stderr": ""
+    }
+  ],
+  "execution": {
+    "returncode": 0,
+    "mode": "dual",
+    "request_cap": 2147483647,
+    "stop_reason": "91-second duration; SIGINT to retained client, no reconnect/restart",
+    "checks": [
+      {
+        "phase": "before",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 77.384858295
+      },
+      {
+        "phase": "before",
+        "port": 6380,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 78.588420322
+      },
+      {
+        "phase": "during",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 106144,
+        "oracle_get_requests": 100001,
+        "monotonic": 118.390869764
+      },
+      {
+        "phase": "during",
+        "port": 6380,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 106046,
+        "oracle_get_requests": 100001,
+        "monotonic": 120.635469237
+      },
+      {
+        "phase": "after",
+        "port": 6379,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 178.065527528
+      },
+      {
+        "phase": "after",
+        "port": 6380,
+        "entries": 100001,
+        "digest": "1bcfb4dd86832c86985b80d3ba9948ee2ddd5c3a426af28ae280ceab4a09f53c",
+        "mismatches": 0,
+        "native_get_interval_delta": 100001,
+        "oracle_get_requests": 100001,
+        "monotonic": 179.178076816
+      }
+    ],
+    "client_start_monotonic": 85.959552218,
+    "client_stop_returncodes": {
+      "6379": -2,
+      "6380": -2
+    },
+    "errors": [],
+    "shutdown": {
+      "6379": 0,
+      "6380": 0
+    },
+    "final_drain": {
+      "monotonic": 179.508529894,
+      "running_pids": [],
+      "socket_entries": 0
+    }
+  },
+  "events": [
+    {
+      "event": "publication_start",
+      "monotonic": 78.588436562
+    },
+    {
+      "event": "eligibility_ready",
+      "monotonic": 85.957956595,
+      "child_ready": 85.950594295
+    },
+    {
+      "event": "eligibility_disable_start",
+      "monotonic": 179.184586049
+    },
+    {
+      "event": "callbacks_drained",
+      "monotonic": 179.472164331
+    },
+    {
+      "event": "entry_restored",
+      "monotonic": 179.493562738,
+      "returncode": 0
+    }
+  ],
+  "publication": {
+    "returncode": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 2
+    },
+    "linked_entries": 2,
+    "restored_entries": 2,
+    "publication_error": 0,
+    "restoration_error": 0
+  },
+  "counter_boundary": "live callback sums lose retired sockets; corrected native counts use known warmup/snapshot population and asynchronous sample endpoints; signed residuals are not exact packet-level counts"
+}
