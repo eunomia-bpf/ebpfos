@@ -1948,3 +1948,28 @@ retained in recording-results/cross-cpu-head-prepare and
 cross-cpu-head-start-2334; final raw must be retained after completion.
 Actual cross-CPU registration and writer attribution remain pending.
 There is no corrected-component or scoped-metric success claim.
+
+2334 ends20:05:33UTC,return1 after314.260s. Eight watches register0,
+covering both CPU3 zone heads on all four execution CPUs. The guest
+retains5,952serial lines and four __rmqueue_pcplist+0x7eb RIP records,
+with no completion. This time the fault is on CPU2: its head is outside
+that CPU3 address selection. Thus this run cannot exclude a cross-CPU
+writer to the actual fault head. The29,907,368-byte stream is fully
+decoded by2335 in5.831s,return0:54,362decision allocations,45,323frees,
+10,413head samples and0delivered losses. All observed head writes execute
+on the owning CPU,at the four known Native allocator offsets. There is
+no evidence here for a cross-CPU corruptor or a successful repair.
+All34final files,analyses and both selected queue trials are retained in
+recording-results/cross-cpu-head-run-2334.
+
+The next observation removes the CPU3-only address selection. The existing
+Native mutation probes already establish that __rmqueue_pcplist's unlink
+boundary accepts an ordinary kprobe. A RAW perf source at the pre-write
+boundary can retain its page,node,next,prev and head with the callchain.
+Its trace-event filter selects a mismatched prev for any of the eight
+notified order0 heads,using each head's literal address in both comparisons.
+This avoids recording every valid allocator execution and covers all head
+owners without requiring eight hardware slots per CPU. The regular head
+watches again cover each zone's owning CPU. These are observation filters;
+no allocator instruction,publication decision or benchmark command changes.
+Registration timing and reported losses still limit the evidence.
