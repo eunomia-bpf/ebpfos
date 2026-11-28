@@ -26,6 +26,7 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     return global.getSection()==".maps" || global.getSection()=="license" ||
         global.getName().starts_with("llvm.") ||
         (preserveConstantPools && ebpfos::permitsConstantPoolCopy(global)) ||
+        global.getMetadata("ebpfos.version.storage") ||
         ebpfos::isProgramStorage(global) || ebpfos::isBPFFieldRelocation(global) ||
         ebpfos::isSideStorage(global);
   };
@@ -70,6 +71,7 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     // Source-name recovery above has already rebound existing allocations.
     if(global.hasLocalLinkage() && global.hasInitializer() &&
         allocations.absent(global.getName())) {
+      global.setMetadata("ebpfos.version.storage",MDNode::get(module.getContext(),{}));
       rows.push_back(json::Object{{"symbol",global.getName().str()},
           {"status","version-local source allocation"}});
       continue;

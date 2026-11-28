@@ -547,6 +547,23 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     pipeline.run(*unit, modules);
     modules.clear();
     if(CompiledUnits) {
+      // Separate root units from one source version share their new C
+      // allocations. Coalesce those definitions before LLVM renames local
+      // symbols; Native imports and ordinary private temporaries keep their
+      // existing linkage. The name is reversible source text, not a digest.
+      for(GlobalVariable &global:unit->globals())
+        if(global.getMetadata("ebpfos.version.storage") && global.hasInitializer()) {
+          SmallVector<DIGlobalVariableExpression *,2> descriptions;
+          ebpfos::sourceGlobalDebug(global,descriptions);
+          if(descriptions.empty())continue;
+          auto *variable=descriptions.front()->getVariable();
+          std::string source=ebpfos::sourceFilePath(variable->getFile());
+          if(auto *owner=dyn_cast_or_null<DICompileUnit>(variable->getScope()))
+            source+="/"+ebpfos::sourceFilePath(owner->getFile());
+          global.setName("__version_data_"+toHex(source)+"_"+
+              std::to_string(variable->getLine())+"_"+variable->getName().str());
+          global.setLinkage(GlobalValue::WeakODRLinkage);
+        }
       // Native PI/kernel address models have already been lowered. BPF
       // composition uses one bytecode model across those source units.
       if (Triple(unit->getTargetTriple()).isBPF())
