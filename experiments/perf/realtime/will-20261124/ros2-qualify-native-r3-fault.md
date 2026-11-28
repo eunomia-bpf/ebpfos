@@ -2444,3 +2444,15 @@ the staged observer parses. Selection and preparation are recorded in
 refill-inclusive-start-2371/selection.json;actual event delivery and the
 earlier writer remain pending. No corrected publication or scoped timing
 result is inferred from preparation.
+
+2371 returns1 after292.339s, before observer readiness or linked-free event
+opening completes. Retained reader2374 returns0 in0.809s and decodes all
+38,544bytes without loss:124decision allocations,0frees,0refill samples and
+0malformed-unlink samples. All four unlink and both sets of four insertion
+event opens succeed, but deferred insertion activation is not reached.
+Four transcript RIP records name __rmqueue_pcplist+0x7eb; these can include
+console/ring copies, so they are not four independent corruptions. Stop
+snapshots capture three idle CPUs and one serial writer, not the earlier
+writer. Full compressed raw and selected trials remain outside this
+repository at the paths in refill-inclusive-run-2371/summary.json. This
+observation supplies no causal repair or new scoped metric.
