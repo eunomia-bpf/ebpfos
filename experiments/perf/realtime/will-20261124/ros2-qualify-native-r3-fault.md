@@ -684,3 +684,24 @@ will carry raw trace bytes to a retained host file;UART keeps the lifecycle
 ring. The trace reader's own PID is excluded through the existing upstream
 set_event_notrace_pid file. The600s diagnostic wall alarm remains. No guest
 component,Native/image,benchmark command or measurement setting is changed.
+
+## Targeted virtserialport trace2229
+
+4fd977b305 retains the real prepared shells and diagnostic port setup.
+Five event enables,three upstream stacktrace triggers,one reader exclusion,
+one original cgroup move and one original workload-end marker are present;
+all generated shell scripts pass sh-n. Event setup now precedes that cgroup
+move inside shared-workload.sh,after the scoped candidate has loaded.
+No earlier-event coverage is inferred. The lifecycle ring keeps UART;raw
+trace bytes go directly to the host allocator.trace through /dev/vport0p1.
+A completed arm also appends the upstream loss counters after its reader
+drains;missing counters in an incomplete run remain missing.
+
+2229/trial1795853250531029265 started08:07:31UTC. Live selected request
+confirms VERIFY/kvm,8GiB reference,the existing recording component,
+original first-arm commands and --wall-seconds600 with no debugger.
+The actual recorded QEMU command contains both port/chardev arguments;
+the host file exists but was0 bytes at initial inspection. This establishes
+launch only,not event delivery or the allocator's writer. The selected
+request is retained beside preparation. Case3 repair and all new deadline/
+p99/interval/TPS metrics remain pending;the agent loop stays paused.
