@@ -730,3 +730,23 @@ themselves through their existing common_pid filter,as well as from event
 output. A transport marker and setup return codes are recorded,not used to
 refuse publication. The600s wall alarm remains;no guest allocator,component,
 benchmark command or image is changed. The original writer is still unknown.
+
+## Early filtered virtio trace2230
+
+156c643130 retains the corrected real preparation. The trace begins in
+after-bootstrap.sh before its nested publisher and pre-exec cgroup join.
+The parent shell drains its own reader before preserving the original
+exit status. Shared-workload.sh keeps its original commands. Port-open and
+three filtered-trigger return codes are reported without gating publication.
+The generated scripts pass sh-n and contain5 enabled events,3 filtered
+trigger targets,one trace start before the publisher,and one original
+shared-workload cgroup move. Upstream trace_events.h documents that
+unconditional triggers run before the PID-filter decision;the new triggers
+explicitly exclude the reader PID instead of relying on event output alone.
+
+2230/trial1795854166831576941 started08:22:47UTC with VERIFY/kvm,8GiB
+reference,the same recording component/first-arm commands,and600s wall alarm.
+The live selected request is retained in recording-results/virtio-early-prepare.
+Actual transport return codes,event delivery/loss and original-writer
+evidence remain pending. No corrected publication component or new timed
+result is claimed;1704/1725/2009 and completed release2171 remain unchanged.
