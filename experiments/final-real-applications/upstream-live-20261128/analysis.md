@@ -75,3 +75,11 @@ Publication packaging correction:2250's derived summary duplicated the full15929
 Dual2251/2253 completed0 and establishes simultaneous prepared A=upstream/B=image with stable server PIDs and successful policy/PG checks. Middle-window TPS541.364003/553.063945,p99142.917/132.297ms; full three-window table, app gaps, bootstrap exposure, shared-state limits, deliberate842-FD residency and resources are in dual-pg-2251/interpretation.md. Its planned INT stop aborted both clients(-2), seven terminal records are truncated, and A restored-window population is incomplete. No five-pair or causal gain verdict is drawn and no scope-demonstration rerun is requested.
 
 Case4 original2254 and reader2257 ended DependencyFailed without any guest/data disk. The same untouched named five-pair cohort is now2261/trial1795862710625672875 after2259, with reader2262. Its historical two pairs remain separate; only new completed observations enter the prewritten medians.
+
+## Completed global upstream ext4 result2259
+
+2259 and2260 completed0. All five disjoint PG pairs are present; upstream-minus-image TPS differences are+234.030006507/−32.625146923/−99.992195861/−3.303380197/−35.624891819, median−32.625146923TPS (paired−5.768078108%). Original functionality and publication outcomes pass, but primary median is negative: WITHDRAW under the prewritten plan. PG p99 paired difference median+20.666ms is descriptive. No quiet-host gate, first-pair exclusion, percentage threshold or rerun.
+
+ext4-2259/interpretation.md holds all11 windows/five streams,25pair-stream rows,app gaps versus control walls,49.6458万 complete PG logs with0failures/parsererrors,8000key checks,source/receipt/holder/resources and133.259MB original raw. Actualtrusted842verified0,800/800entrybindings+36/36maps/error0,614functionpreparedgraph/10updates/detach0; retained842refs/24.425MBJIT remain explicit beside numbers, not a retirement proof. Host maxload8.93–21.12 and wait21796–46774ms are retained and do not invalidate or causalize the median.
+
+Revieweritem1 now has virtio2235 KEEP, globalext42259 WITHDRAW, plus scopedtwo-PG2251 bounded coexistence observation with its final-tail limitations; no further cohort for these items. Case4 named-defect five-pair2261 is running, reader2262 queued. No complete case4 pair or new per-file gain is claimed yet.

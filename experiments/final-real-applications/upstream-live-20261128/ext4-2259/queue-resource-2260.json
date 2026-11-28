@@ -1,0 +1,69 @@
+{
+  "job": 2260,
+  "trial": "1795862709728824703",
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=4294967296",
+      "--",
+      "python3",
+      "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+      "--primary",
+      "postgres",
+      "--source",
+      "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261128-upstream-ext4-live-alarmfix-five",
+      "--out",
+      "experiments/final-real-applications/upstream-live-20261128/ext4-2259"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "heavy",
+    "memory_gib": 4.0
+  },
+  "receipt": {
+    "job": "2260",
+    "key": "job-2260",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2260/trials/1795862709728824703/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "heavy",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-28T10:45:10.261008850Z",
+          "start": "2026-11-28T11:13:25.356446835Z",
+          "end": "2026-11-28T11:13:39.948475331Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1795864420.3206725,
+    "returncode": 0
+  },
+  "memory": [
+    {
+      "budget_bytes": 4294967296,
+      "declared_budget_bytes": 4294967296,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "event": "start"
+    },
+    {
+      "budget_bytes": 4294967296,
+      "declared_budget_bytes": 4294967296,
+      "mechanism": "observation-only",
+      "cgroup": null,
+      "cgroup_unavailable": null,
+      "returncode": 0,
+      "sampled_tree_rss_peak_bytes": 651456512,
+      "sampled_tree_pss_peak_bytes": 644190208,
+      "pss_fallback_processes": 0,
+      "aggregate_budget_exceeded": false,
+      "event": "end"
+    }
+  ],
+  "owned_live_members": []
+}
