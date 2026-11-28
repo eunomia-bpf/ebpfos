@@ -392,9 +392,23 @@ def mutation_slice(spec):
     heads = tuple((format(e['head'], 'x').encode(), e['begin'], e['time']) for e in focus)
     selected, invalid, lifecycle, loss_rows = [], [], [], []
     lines = data.splitlines()
+    clocks = {}
+    for i, line in enumerate(lines):
+        stamp = re.search(rb'\[(\d+)\].*? (\d+\.\d+):', line)
+        if stamp:
+            clocks.setdefault(int(stamp[1]), []).append((i, float(stamp[2])))
+    from bisect import bisect_left
     for i, line in enumerate(lines):
         if b'LOST' in line:
-            loss_rows.append(line.decode(errors='replace'))
+            cpu = re.search(rb'CPU:(\d+)', line)
+            cpu = int(cpu[1]) if cpu else None
+            entries = clocks.get(cpu, [])
+            at = bisect_left(entries, (i, 0.0))
+            count = re.search(rb'LOST (\d+) EVENTS', line)
+            loss_rows.append(dict(cpu=cpu, count=int(count[1]) if count else None,
+                before=entries[at-1][1] if at else None,
+                after=entries[at][1] if at < len(entries) else None,
+                raw=line.decode(errors='replace')))
         if b": pcp_" in line:
             bad = b': pcp_unlink_before:' in line and (
                 b'next=0x0 ' in line or b'prev=0xdead000000000122' in line)
