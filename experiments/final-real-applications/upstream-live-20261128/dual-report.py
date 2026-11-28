@@ -58,6 +58,8 @@ with ThreadPoolExecutor(max_workers=2)as pool:pop=list(pool.map(population,('a',
 rows=[r for result in pop for r in result[0]];gaps=[r for result in pop for r in result[1]]
 csvout('segments.csv',rows);csvout('client-switch-gaps.csv',gaps)
 controller=read('segment-controller.json',True)or{};result=read('dual-pg-result.json',True)or{};publication=read('publication.json',True)or{}
+# Full function-level receipt is preserved in the raw archive, not duplicated in a readable summary.
+publication={k:v for k,v in publication.items()if k in ('returncode','loaded_programs','publication_attempted','linked_entries','restored_entries','linked_operations','restored_operations','publication_error','restoration_error','pipeline_bugs','function_counts')}
 statuses={name:read(name)for name in ('controller.rc','a-pg-check.rc','b-pg-check.rc','a-pg-stop.rc','b-pg-stop.rc','complete')}
 summary=dict(observation='two simultaneous PostgreSQL server process groups; three B/U/B windows, no five-pair decision',segments=rows,transaction_populations=[x[2]for x in pop],statuses=statuses,processes=result,controller=controller,publication=publication,retained_version=read('retained-version.json',True),dependency=read('map-create-publication.json',True),switch_brackets=brackets,limits='The selection rule targets A cgroup, while B remains on image selection. Shared superblock state and background workers are not isolated. Transaction completion timestamps are guest realtime; response gaps include scheduling and workload effects, not isolated kernel pauses. A missing adjacent completion leaves the corresponding gap unavailable. Code held resident until VM shutdown is not retirement evidence.')
 save('summary.json',summary)
