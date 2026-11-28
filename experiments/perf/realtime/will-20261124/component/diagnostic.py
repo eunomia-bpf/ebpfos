@@ -152,10 +152,14 @@ def main():
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--prepare-only', action='store_true')
     p.add_argument('--wall-seconds', type=float, default=600, help='wall-clock bound for this untimed diagnostic')
+    p.add_argument('--analyze-pages', action='store_true', help='stream retained page-source records without starting a guest')
     p.add_argument('--analyze-decisions', action='store_true', help='read retained perf data without starting a guest')
     p.add_argument('--watch-pcp', action='store_true', help='untimed guest perf writes to every populated zone order0 PCP head')
     p.add_argument('--observe-stall', action='store_true', help='untimed stopped-CPU snapshot at the first recorded allocator fault or RCU stall')
     a = p.parse_args()
+    if a.analyze_pages:
+        page_report(a.out)
+        return
     if a.analyze_decisions:
         decision_report(a.out)
         return
@@ -592,7 +596,7 @@ def analyze_mutations(out):
 
 
 
-def perf_report(out):
+def perf_records(out):
     """Decode the standard perf records already retained by the guest observer."""
     import gzip
     import struct
@@ -606,19 +610,23 @@ def perf_report(out):
             try: registrations.append(json.JSONDecoder().raw_decode(line.split('PTVIEW_PERF ',1)[1])[0])
             except (ValueError,TypeError): pass
     tracepoints = {r['id']:r for r in registrations if r.get('event') in ('decision_tracepoint','raw_tracepoint') and r.get('errno')==0}
-    trace_samples = []
-    raw = ((out/'allocator.trace').read_bytes() if (out/'allocator.trace').exists() else
-           gzip.decompress((out/'allocator.trace.gz').read_bytes()))
-    at, samples, lost, counts = 0, [], [], Counter()
+    formats = {identity:[(name,int(offset),int(width)) for name,offset,width in
+        re.findall(r'field:[^;]*\b(\w+);\s*offset:(\d+);\s*size:(\d+);',r['format'])]
+        for identity,r in tracepoints.items()}
+    stream = ((out/'allocator.trace').open('rb') if (out/'allocator.trace').exists() else
+              gzip.open(out/'allocator.trace.gz','rb'))
+    at, consumed, counts = 0, 0, Counter()
     names = ('RAX','RBX','RCX','RDX','RSI','RDI','RBP','RSP','RIP','RFLAGS',
              'CS','SS','DS','ES','FS','GS','R8','R9','R10','R11','R12','R13','R14','R15')
     selected = [name for i,name in enumerate(names) if 0xff03ff & (1 << i)]
-    while at + 8 <= len(raw):
-        kind, misc, size = struct.unpack_from('<IHH', raw, at)
-        if size < 8 or at + size > len(raw):
-            break
+    while True:
+        header = stream.read(8);consumed += len(header)
+        if len(header)!=8:break
+        kind,misc,size = struct.unpack('<IHH',header)
+        if size<8:break
+        data=stream.read(size-8);consumed += len(data)
+        if len(data)!=size-8:break
         counts[kind] += 1
-        data = raw[at+8:at+size]
         identity = struct.unpack_from('<Q',data)[0] if kind==9 else None
         if kind==9 and identity in tracepoints:
             registration = tracepoints[identity]
@@ -630,11 +638,11 @@ def perf_report(out):
             cpu,reserved,size_raw = struct.unpack_from('<III',data,pos);pos += 12
             payload = data[pos:pos+size_raw]
             fields = {}
-            for name,offset,width in re.findall(r'field:[^;]*\b(\w+);\s*offset:(\d+);\s*size:(\d+);',registration['format']):
+            for name,offset,width in formats[identity]:
                 if name in ('ptr','call_site','bytes_req','bytes_alloc','pfn','order','migratetype','gfp_flags'):
                     offset,width=int(offset),int(width)
                     fields[name]=int.from_bytes(payload[offset:offset+width],'little')
-            trace_samples.append(dict(kind=registration['name'],time_ns=time,pid=pid,tid=tid,cpu=cpu,fields=fields,chain=chain))
+            yield 'trace', dict(kind=registration['name'],time_ns=time,pid=pid,tid=tid,cpu=cpu,fields=fields,chain=chain)
         elif kind == 9:
             identity, ip, pid, tid, time, address, cpu, reserved = struct.unpack_from('<QQIIQQII', data)
             pos = 48
@@ -642,13 +650,26 @@ def perf_report(out):
             chain = list(struct.unpack_from('<'+'Q'*count,data,pos));pos += 8*count
             abi, = struct.unpack_from('<Q',data,pos);pos += 8
             registers = dict(zip(selected,struct.unpack_from('<'+'Q'*len(selected),data,pos))) if abi else {}
-            samples.append(dict(id=identity,ip=ip,pid=pid,tid=tid,time=time,
-                address=address,cpu=cpu,misc=misc,chain=chain,abi=abi,registers=registers))
+            yield 'pcp', dict(id=identity,ip=ip,pid=pid,tid=tid,time=time,
+                address=address,cpu=cpu,misc=misc,chain=chain,abi=abi,registers=registers)
         elif kind in (2,5,6):
-            lost.append(dict(kind=kind,offset=at,bytes=size))
+            yield 'lost', dict(kind=kind,offset=at,bytes=size)
         at += size
-    result = dict(counts=dict(counts),decoded_bytes=at,total_bytes=len(raw),lost=lost,samples=samples,trace_samples=trace_samples,registrations=registrations)
-    (out/'perf-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result).encode(),1))
+    stream.close()
+    yield 'metadata', dict(counts=dict(counts),decoded_bytes=at,total_bytes=consumed,registrations=registrations)
+
+
+def perf_report(out):
+    """Keep the full decoded report for the retained small writer datasets."""
+    import gzip
+    samples, trace_samples, lost = [], [], []
+    for kind,row in perf_records(out):
+        if kind=='pcp':samples.append(row)
+        elif kind=='trace':trace_samples.append(row)
+        elif kind=='lost':lost.append(row)
+        else:metadata=row
+    result=dict(metadata,samples=samples,trace_samples=trace_samples,lost=lost)
+    (Path(out)/'perf-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result).encode(),1))
     return result
 
 
@@ -725,6 +746,63 @@ def decision_report(out):
             requested_bytes=dict(Counter(a.get('bytes_req') for a in row['allocations'])),
             mutation_count=len(row['mutations']),functions=dict(Counter(m['function'] for m in row['mutations'])),
             self_next_count=sum(m['self_next'] for m in row['mutations']))))
+    return result
+
+
+def page_report(out):
+    """Retain complete source histories for observed ptview/fault pages."""
+    import bisect
+    import gzip
+    import re
+    from collections import Counter,defaultdict
+    out=Path(out)
+    text=gzip.decompress((out/'00-native-workloads/run-serial.log.gz').read_bytes()).decode(errors='replace')
+    targets={int(pfn,16) for pfn in re.findall(r'PTVIEW [\w.]+ pfn=([0-9a-f]+)',text)}
+    vmemmap=0xffffea0000000000
+    for value in re.findall(r'\bR(?:AX|BX|CX|DX|DI|SI|BP|0[89]|1[0-5]): ([0-9a-f]{16})',text):
+        delta=int(value,16)-vmemmap
+        if 0<=delta<0x200000*64:targets.add(delta//64)
+    counts, lost = Counter(), []
+    for kind,row in perf_records(out):
+        if kind=='pcp':
+            counts['pcp_samples']+=1
+            registers=row['registers']
+            if registers.get('RCX')==registers.get('RDX'):
+                delta=registers.get('RAX',0)-vmemmap
+                if 0<=delta<0x200000*64:targets.add(delta//64)
+        elif kind=='trace':counts[row['kind']]+=1
+        elif kind=='lost':lost.append(row)
+        else:metadata=row
+    targets=sorted(targets);histories=defaultdict(list)
+    for kind,row in perf_records(out):
+        if kind=='pcp':
+            registers=row['registers']
+            for value in {registers.get('RAX',0),registers.get('RDX',0)}:
+                if (value-vmemmap)%64:continue
+                pfn=(value-vmemmap)//64
+                if pfn in histories or pfn in targets:
+                    histories[pfn].append(dict(kind='pcp',time_ns=row['time'],sample=row))
+        elif kind=='trace' and row['kind'].startswith('mm_page_'):
+            fields=row['fields'];pfn=fields['pfn'];order=fields.get('order',0)
+            end=pfn+(1<<order)
+            for target in targets[bisect.bisect_left(targets,pfn):bisect.bisect_left(targets,end)]:
+                histories[target].append(row)
+    anomalies=[]
+    for pfn,rows in histories.items():
+        rows.sort(key=lambda r:r['time_ns'])
+        previous=None
+        for row in rows:
+            if row['kind'] not in ('mm_page_alloc','mm_page_free'):continue
+            if previous is not None and previous['kind']==row['kind']:
+                anomalies.append(dict(pfn=pfn,kind='repeated_'+row['kind'],previous=previous,current=row))
+            previous=row
+    result=dict(metadata,counts=dict(counts),lost=lost,target_pfns=targets,
+        histories=dict(histories),anomalies=anomalies,
+        boundary='Repeated source events are candidates, not an ownership proof. mm_page_free precedes allocator insertion; batched free is the same operation and is retained without counting a second release. Cross-CPU timestamp and delivered-loss limits remain.')
+    (out/'page-ownership.json.gz').write_bytes(gzip.compress(json.dumps(result).encode(),1))
+    print(json.dumps(dict(counts=dict(counts),target_pages=len(targets),history_pages=len(histories),
+        selected_events=sum(map(len,histories.values())),anomaly_count=len(anomalies),lost_records=len(lost),
+        decoded_bytes=metadata['decoded_bytes'],total_bytes=metadata['total_bytes'])))
     return result
 
 
