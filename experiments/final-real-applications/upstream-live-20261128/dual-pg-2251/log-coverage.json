@@ -1,0 +1,135 @@
+{
+  "coverage": {
+    "a": {
+      "last_valid_completion_ns": {
+        "4": 1795862865096745000,
+        "5": 1795862865131958000,
+        "7": 1795862865074221000,
+        "6": 1795862865121730000,
+        "9": 1795862865324614000,
+        "8": 1795862865483342000,
+        "11": 1795862865454201000,
+        "10": 1795862865464269000,
+        "0": 1795862865108220000,
+        "1": 1795862865112530000,
+        "3": 1795862865029488000,
+        "2": 1795862865006440000,
+        "12": 1795862865436542000,
+        "14": 1795862865439514000,
+        "13": 1795862865425880000,
+        "15": 1795862865441933000
+      },
+      "windows": [
+        {
+          "segment": 0,
+          "end_ns": 1795862805332305219,
+          "clients_with_later_valid_completion": 16,
+          "clients": 16,
+          "all_clients_have_later_valid_completion": true
+        },
+        {
+          "segment": 1,
+          "end_ns": 1795862835334619754,
+          "clients_with_later_valid_completion": 16,
+          "clients": 16,
+          "all_clients_have_later_valid_completion": true
+        },
+        {
+          "segment": 2,
+          "end_ns": 1795862865336151252,
+          "clients_with_later_valid_completion": 7,
+          "clients": 16,
+          "all_clients_have_later_valid_completion": false
+        }
+      ]
+    },
+    "b": {
+      "last_valid_completion_ns": {
+        "4": 1795862868243781000,
+        "5": 1795862868284844000,
+        "7": 1795862868210706000,
+        "6": 1795862868279208000,
+        "0": 1795862868381083000,
+        "1": 1795862868338925000,
+        "2": 1795862868363583000,
+        "3": 1795862868389570000,
+        "9": 1795862868458061000,
+        "11": 1795862868489335000,
+        "8": 1795862868522548000,
+        "10": 1795862868463086000,
+        "14": 1795862868482938000,
+        "12": 1795862868483638000,
+        "13": 1795862868476878000,
+        "15": 1795862868482083000
+      },
+      "windows": [
+        {
+          "segment": 0,
+          "end_ns": 1795862805332305219,
+          "clients_with_later_valid_completion": 16,
+          "clients": 16,
+          "all_clients_have_later_valid_completion": true
+        },
+        {
+          "segment": 1,
+          "end_ns": 1795862835334619754,
+          "clients_with_later_valid_completion": 16,
+          "clients": 16,
+          "all_clients_have_later_valid_completion": true
+        },
+        {
+          "segment": 2,
+          "end_ns": 1795862865336151252,
+          "clients_with_later_valid_completion": 16,
+          "clients": 16,
+          "all_clients_have_later_valid_completion": true
+        }
+      ]
+    }
+  },
+  "malformed_rows": [
+    {
+      "file": "duo-a-pgbench.299.1.gz",
+      "line": 11786,
+      "is_final_line": true,
+      "text": "6 2939 24688 0 179586286"
+    },
+    {
+      "file": "duo-a-pgbench.299.2.gz",
+      "line": 11732,
+      "is_final_line": true,
+      "text": "9 2957 1596"
+    },
+    {
+      "file": "duo-a-pgbench.299.3.gz",
+      "line": 12290,
+      "is_final_line": true,
+      "text": "12 3017"
+    },
+    {
+      "file": "duo-b-pgbench.298.1.gz",
+      "line": 12040,
+      "is_final_line": true,
+      "text": "4 2989 92578 0 1795862"
+    },
+    {
+      "file": "duo-b-pgbench.298.gz",
+      "line": 12038,
+      "is_final_line": true,
+      "text": "2 2961"
+    },
+    {
+      "file": "duo-b-pgbench.298.2.gz",
+      "line": 11851,
+      "is_final_line": true,
+      "text": "11 3048 44917 0 179586286"
+    },
+    {
+      "file": "duo-b-pgbench.298.3.gz",
+      "line": 12044,
+      "is_final_line": true,
+      "text": "13 3"
+    }
+  ],
+  "interpretation": "All B0/U1 log windows and B instance window2 are followed by later retained completions from all clients. A restored-image window2 has unflushed tail coverage: report its log-count TPS as a lower bound and its p99 only for retained rows. End SIGINT was planned control after windows, but aborted clients and log flushing; no claim of full final-window population. No rerun or five-pair gain decision for this three-window scope observation."
+}

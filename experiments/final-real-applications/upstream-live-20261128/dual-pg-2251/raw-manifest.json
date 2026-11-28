@@ -1,0 +1,32 @@
+[
+  {
+    "file": "metadata.raw.tar.gz",
+    "bytes": 38680467,
+    "files": 74
+  },
+  {
+    "file": "logs-1.raw.tar.gz",
+    "bytes": 239174,
+    "files": 2
+  },
+  {
+    "file": "logs-2.raw.tar.gz",
+    "bytes": 238994,
+    "files": 2
+  },
+  {
+    "file": "logs-298.raw.tar.gz",
+    "bytes": 120847,
+    "files": 1
+  },
+  {
+    "file": "logs-299.raw.tar.gz",
+    "bytes": 125831,
+    "files": 1
+  },
+  {
+    "file": "logs-3.raw.tar.gz",
+    "bytes": 246855,
+    "files": 2
+  }
+]
