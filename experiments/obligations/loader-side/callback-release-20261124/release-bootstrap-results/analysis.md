@@ -55,3 +55,12 @@ carries entry_alloc, so its future work records can reference the corrected
 callback bodies. Production IR/relocations must establish that closure before
 running another callback regression. The completed2151 workload is retained;
 its zero errors do not repair the missing callback coverage.
+
+Producer2166 completed0,but its entry_alloc stores still use
+__ebpfos_native_address references for both original worker names. That
+production does not repair callback coverage and no regression was run on
+it. The corrected component uses private callback names and the same
+entry_alloc root. The existing experiment producer now inserts such helper
+definitions before the replaced root; it does not alter the image or the
+publication mechanism. The private names are required to preserve actual
+component function pointers instead of canonical Native addresses.

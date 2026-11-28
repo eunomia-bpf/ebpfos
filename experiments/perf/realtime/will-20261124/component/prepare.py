@@ -20,17 +20,23 @@ def splice(original, definition, functions):
     spans = importlib.import_module(
         'experiments.usecases.component-composition.alternate').scan
     found = {name: (begin, end) for name, begin, end in spans(original)}
-    missing = [name for name in functions if name not in found]
-    if missing:
-        raise SystemExit('no definition span for ' + ', '.join(missing))
+    helpers = [name for name in functions if name not in found]
+    replaced = [name for name in functions if name in found]
     bodies = {name: (begin, end) for name, begin, end in spans(definition)}
     text = original
-    for name in sorted(functions, key=lambda n: found[n][0], reverse=True):
+    for name in sorted(replaced, key=lambda n: found[n][0], reverse=True):
         if name not in bodies:
             raise SystemExit('definition file has no ' + name)
         body = definition[bodies[name][0]:bodies[name][1]].strip()
         begin, end = found[name]
         text = text[:begin] + body + '\n' + text[end:]
+    # Address-taken callbacks absent from Native keep private component names.
+    # Insert them after the original types/dependencies and before their root.
+    if helpers:
+        at = min(found[name][0] for name in replaced)
+        prefix = '\n\n'.join(definition[bodies[name][0]:bodies[name][1]].strip()
+                              for name in helpers)
+        text = text[:at] + prefix + '\n\n' + text[at:]
     return text
 
 
