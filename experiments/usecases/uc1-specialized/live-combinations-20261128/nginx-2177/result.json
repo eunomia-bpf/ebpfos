@@ -1,0 +1,121 @@
+{
+  "job": 2177,
+  "phases": [
+    {
+      "phase": "before",
+      "first_second": 1,
+      "last_second": 30,
+      "requests_per_second": 27437.886328743356,
+      "median_window_p99_ms": 6.371
+    },
+    {
+      "phase": "middle",
+      "first_second": 31,
+      "last_second": 60,
+      "requests_per_second": 216307.2301900423,
+      "median_window_p99_ms": 0.1775
+    },
+    {
+      "phase": "after",
+      "first_second": 61,
+      "last_second": 90,
+      "requests_per_second": 31922.58955515715,
+      "median_window_p99_ms": 6.2515
+    }
+  ],
+  "control": {
+    "publish_ms": 38.69283,
+    "detach_ms": 3.92344
+  },
+  "events": [
+    {
+      "event": "publication_start",
+      "monotonic": 39.175560998
+    },
+    {
+      "event": "eligibility_ready",
+      "monotonic": 39.684259805,
+      "child_ready": 39.676488757
+    },
+    {
+      "event": "during_oracle_done",
+      "monotonic": 39.699630419
+    },
+    {
+      "event": "eligibility_disable_start",
+      "monotonic": 69.184230084
+    },
+    {
+      "event": "eligibility_disabled",
+      "monotonic": 69.202320123
+    },
+    {
+      "event": "callbacks_drained",
+      "monotonic": 69.22321675
+    },
+    {
+      "event": "loader_child_release",
+      "monotonic": 69.224131199
+    },
+    {
+      "event": "entry_restored",
+      "monotonic": 69.477560934,
+      "returncode": 0
+    }
+  ],
+  "execution": {
+    "returncode": 0,
+    "before_bytes": [
+      {
+        "equal": true,
+        "native_sha256": "78116ce6ff948b1265d920ef35d7fb5993afd76432fa718f77fb0fd05e0f563a",
+        "actual_sha256": "78116ce6ff948b1265d920ef35d7fb5993afd76432fa718f77fb0fd05e0f563a"
+      }
+    ],
+    "client_start_monotonic": 9.174801964,
+    "during_bytes": [
+      {
+        "equal": true,
+        "native_sha256": "863027d893938856e8b8e6e1d8d1ae5b8f4dc5e90e0140624390683248400a7f",
+        "actual_sha256": "863027d893938856e8b8e6e1d8d1ae5b8f4dc5e90e0140624390683248400a7f"
+      }
+    ],
+    "during_oracle_kernel_hits": 236,
+    "kernel_stats_before_withdrawal": {
+      "hits": 6463449,
+      "bytes": 28025514864
+    },
+    "client_returncode": 0,
+    "transition_errors": [],
+    "after_bytes": [
+      {
+        "equal": true,
+        "native_sha256": "de313097ccfef62f55ee69e7430b5bedd93ab996ddaf33c2273d4455c35fbaa7",
+        "actual_sha256": "de313097ccfef62f55ee69e7430b5bedd93ab996ddaf33c2273d4455c35fbaa7"
+      }
+    ],
+    "service_pids_after": [
+      "90",
+      "91",
+      "92",
+      "93",
+      "95"
+    ],
+    "shutdown_returncode": 0
+  },
+  "publication": {
+    "returncode": 0,
+    "linked_entries": 2,
+    "restored_entries": 2,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 2
+    },
+    "publication_error": 0,
+    "restoration_error": 0
+  },
+  "samples": 90,
+  "read_ms_max": 552.4815509999996,
+  "counter_skew_max": 1050,
+  "metric": "uncorrected recorded-latency histogram deltas; live non-atomic reads; median of per-window p99 is not pooled phase p99"
+}
