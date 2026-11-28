@@ -113,7 +113,8 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False):
         records.append(dict(row,entries=len(entries),package=str(package)if entries else None,
             cause=''if entries else'no emitted entry after named-fault repair',repair_producer=produced))
         (out/'upstream-repaired.json').write_text(json.dumps(dict(manifest,records=records,
-            named_fault_rerun_of=2317,complete_production=len(records)==len(numbers)),indent=2)+'\n')
+            startup_seconds=1800,named_fault_rerun_of=2317,
+            complete_production=len(records)==len(numbers)),indent=2)+'\n')
     result=dict(records=records,refresh=refreshed,manifest=str(out/'upstream-repaired.json'),
                 image_compilation=dict(CC=0,LD=0,AR=0),guest=False)
     (out/'repair-result.json').write_text(json.dumps(result,indent=2)+'\n')

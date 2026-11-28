@@ -1158,8 +1158,9 @@ def main():
     observer.start()
     payload_directory=tempfile.TemporaryDirectory(prefix='segment-payload-',dir='/var/tmp')if a.within_boot_switches else None
     try:
+        startup=json.loads(a.update_stream.read_text()).get('startup_seconds',120)if a.update_stream else 120
         guest(out/'staging',out,a.tree/'inputs'/(a.image+'.bzImage'),files,script,'guest',
-              memory_mib=a.memory_mib,cpus=4,timeout_seconds=max(180,a.seconds+120),on_serial=callback,
+              memory_mib=a.memory_mib,cpus=4,timeout_seconds=max(180,a.seconds+startup),on_serial=callback,
               extra_qemu_args=options,retire_staging=True,staging_root=Path(payload_directory.name)if payload_directory else out/'staging')
     finally:
         stop.set()
