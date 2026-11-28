@@ -799,3 +799,20 @@ Two exact newline-aligned byte boundaries skipped one alloc and one free
 record. The parser now preserves a complete first line at those boundaries;
 reading the two retained4096-byte windows restores both event counts,with0
 additional selected-page records. No trace source bytes or guest changed.
+
+
+## Event-only allocation observation2234
+
+47161d0483 removes the three global stacktrace triggers from this untimed
+observation. The five upstream events,reader PID exclusion,existing lifecycle
+component,virtserialport and original first-arm commands stay the same.
+Actual generated shell preparation passes sh-n and contains5 page-event
+enables,0 stacktrace triggers and1 trace-start marker. The earlier count of
+6 /enable substrings includes the global disable command,not a sixth event.
+
+2234/trial1795856533142751630 was selected live as VERIFY/kvm,8GiB reference,
+with27GiB available before submission. It uses the original recording
+package and600s wall alarm,without debugger stops. Request,configuration and
+prepared shells are retained in recording-results/events-only-prepare.
+Delivery,loss and original-writer evidence await its own terminal artifacts;
+no new timed arm,corrected component or performance result is claimed.
