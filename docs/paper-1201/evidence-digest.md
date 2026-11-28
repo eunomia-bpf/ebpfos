@@ -164,7 +164,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 边界：
 - 只有 filemap_splice_read 到 splice_folio_into_pipe 两个函数，trusted 层；
 - 4000 次是预载策略之间的切换，不是冷加载；
-- 96/118 个选中的工作未完成，回调版本继承和全 CPU 停顿仍 open。
+- 未完成的选中工作：**Native 1372 是 96 项、AOT 1374 是 118 项**（两臂各自的计数，不是"96/118"这个分数；`high-frequency-20261123/will-native-switch-1372/analysis.md`、`will-aot-switch-1374/analysis.md`，对应完整双函数操作 816,749 / 656,769）。回调版本继承和全 CPU 停顿仍 open。
 
 ### 12. verifier 在 103 对真实修复上抓 bug 的能力 —— 缺失（结果为负）
 
