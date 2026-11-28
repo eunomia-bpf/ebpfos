@@ -972,3 +972,17 @@ entry probe,with error capture retained. This changes no publication policy,
 component lifetime,image or timed command. The allocator's earlier corruptor
 remains unidentified;there is no new scoped timing or successful repair.
 1704/1725/2009 and bounded release2171 stay unchanged;agent loop paused.
+
+
+## Explicit-memory lifecycle fetch preparation
+
+The actual generated shell now uses +0($arg1):string,with +0(%di):string
+as the existing failed-registration fallback. Both are explicit memory
+fetches as required by the frozen parser and its upstream string selftest.
+All4 generated shells pass sh-n;the setup has1 of each memory expression,
+2 error captures,5 publication-enable triggers and0 stacktrace triggers.
+Prepared shells/configuration are retained in recording-results/memory-bridge-prepare.
+This fixes2240's named BAD_STRING observation defect. Actual registration
+and lifecycle/page ordering still require this continuation's own records.
+The recording component,original first-arm commands,600s diagnostic alarm,
+images and timed cohort remain unchanged. No allocator repair is claimed.

@@ -542,7 +542,7 @@ echo $? > /output/stress.rc
                  'echo "PTVIEW_TRACE_PORT_RC $?" > /dev/console\n')
         trace += capture_start(())
         trace += (
-            'echo \'p:ptview_life _printk fmt=$arg1:string pfn=$arg2:u64 page=$arg3:x64 cpu=$arg4:u32 owner=$arg5:x64\' >> "$trace_root/kprobe_events"\n'
+            'echo \'p:ptview_life _printk fmt=+0($arg1):string pfn=$arg2:u64 page=$arg3:x64 cpu=$arg4:u32 owner=$arg5:x64\' >> "$trace_root/kprobe_events"\n'
             'life_probe_rc=$?\n'
             'echo "PTVIEW_TRACE_LIFE_PROBE_RC $life_probe_rc" > /dev/console\n'
             '/bin/busybox cat "$trace_root/error_log" > /output/ptview-life-arg-error\n'
@@ -550,7 +550,7 @@ echo $? > /output/stress.rc
             '/bin/busybox cat /output/ptview-life-arg-error > /dev/vport0p1\n'
             'printf "PTVIEW_LIFE_ARG_ERROR_END\\n" > /dev/vport0p1\n'
             'if [ "$life_probe_rc" -ne 0 ]; then\n'
-            'echo \'p:ptview_life _printk fmt=%di:string pfn=%si:u64 page=%dx:x64 cpu=%cx:u32 owner=%r8:x64\' >> "$trace_root/kprobe_events"\n'
+            'echo \'p:ptview_life _printk fmt=+0(%di):string pfn=%si:u64 page=%dx:x64 cpu=%cx:u32 owner=%r8:x64\' >> "$trace_root/kprobe_events"\n'
             'echo "PTVIEW_TRACE_LIFE_REGISTER_RC $?" > /dev/console\n'
             'fi\n'
             '/bin/busybox cat "$trace_root/error_log" > /output/ptview-life-register-error\n'
