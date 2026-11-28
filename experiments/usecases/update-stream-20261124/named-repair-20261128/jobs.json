@@ -264,9 +264,11 @@
   {
     "job": 2353,
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-28T21:11:50.831315731Z",
-        "start": "2026-11-28T21:12:05.284332648Z"
+        "start": "2026-11-28T21:12:05.284332648Z",
+        "end": "2026-11-28T23:06:24.974575233Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2353/trials/1795900310381362293/request.json",
@@ -294,8 +296,8 @@
   {
     "job": 2354,
     "status": {
-      "Queued": {
-        "enqueued_at": "2026-11-28T21:19:14.184095880Z"
+      "Stashed": {
+        "enqueue_at": null
       }
     },
     "request_path": "/workspaces/store/queue/job-2354/trials/1795900753666485109/request.json",
@@ -394,6 +396,282 @@
         "mm/.memory.o.cmd",
         "--definitions",
         "experiments/usecases/uc2-agent-self-change/will-agent-20261124/build-wide-20261128"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 12.0
+    }
+  },
+  {
+    "job": 2372,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T23:09:58.748194249Z",
+        "start": "2026-11-28T23:09:58.989243444Z",
+        "end": "2026-11-28T23:10:10.554807266Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2372/trials/1795907398252407442/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2373,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T23:09:59.734889116Z",
+        "start": "2026-11-28T23:10:00.009921918Z",
+        "end": "2026-11-28T23:11:35.421127101Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2373/trials/1795907399225970265/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-provider-repair-20261128",
+        "--repair-stream",
+        "--retry-stream-failures",
+        "--stage",
+        "4",
+        "--stage",
+        "8",
+        "--stage",
+        "9",
+        "--stage",
+        "10",
+        "--stage",
+        "11",
+        "--stage",
+        "12",
+        "--stage",
+        "13",
+        "--jobs",
+        "2"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 12.0
+    }
+  },
+  {
+    "job": 2375,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T23:11:44.680910008Z",
+        "start": "2026-11-28T23:11:44.867541109Z",
+        "end": "2026-11-28T23:11:45.267287624Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2375/trials/1795907504203439501/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/component-version",
+        "--record-suffix",
+        "calls.tsv",
+        "--record-suffix",
+        ".yaml",
+        "--retention-codec",
+        "gzip",
+        "--retention-level",
+        "1",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-named-repair-20261128/retention-stage01"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2376,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T23:13:12.180788493Z",
+        "start": "2026-11-28T23:13:12.194720104Z",
+        "end": "2026-11-28T23:13:59.117281455Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2376/trials/1795907591703851205/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "-m",
+        "tools.toolchain",
+        "linker",
+        "--output",
+        "/workspaces/store/trees/edit-loop-native/compiler/linker",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 8.0
+    }
+  },
+  {
+    "job": 2377,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T23:13:31.392368002Z",
+        "start": "2026-11-28T23:13:59.266165004Z",
+        "end": "2026-11-28T23:20:05.349635434Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2377/trials/1795907610919136655/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-provider-repair-20261128",
+        "--repair-stream",
+        "--retry-stream-failures",
+        "--jobs",
+        "2"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 12.0
+    }
+  },
+  {
+    "job": 2378,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T23:16:53.599855354Z",
+        "start": "2026-11-28T23:16:53.699083507Z",
+        "end": "2026-11-28T23:16:54.402842459Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2378/trials/1795907813095037289/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/component-version",
+        "--record-suffix",
+        "koperation-symbols.tsv",
+        "--record-suffix",
+        "koperation-bindings.csv",
+        "--retention-codec",
+        "gzip",
+        "--retention-level",
+        "1",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-named-repair-20261128/retention-stage01-bindings"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2379,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-28T23:17:39.691581041Z",
+        "start": "2026-11-28T23:17:39.808363812Z",
+        "end": "2026-11-28T23:17:45.080704620Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2379/trials/1795907855376244301/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2383,
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-28T23:25:10.420471237Z",
+        "start": "2026-11-28T23:25:10.599039548Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2383/trials/1795908309906810580/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-provider-repair-20261128",
+        "--repair-stream",
+        "--retry-stream-failures",
+        "--jobs",
+        "2"
       ],
       "cwd": "/workspaces/repository",
       "lane": "USECASE",

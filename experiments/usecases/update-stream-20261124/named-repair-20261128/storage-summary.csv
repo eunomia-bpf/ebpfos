@@ -1,0 +1,3 @@
+raw_directory,files,before_bytes,gzip_bytes,available_before_bytes,available_after_bytes
+/workspaces/store/trees/edit-loop-native/raw/update-stream-named-repair-20261128/retention-stage01,90,4411266,485108,43815690240,43817648128
+/workspaces/store/trees/edit-loop-native/raw/update-stream-named-repair-20261128/retention-stage01-bindings,180,121177407,4171278,43377680384,43477483520
