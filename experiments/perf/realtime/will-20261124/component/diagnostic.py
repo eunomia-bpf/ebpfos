@@ -839,7 +839,7 @@ def perf_report(out):
     from collections import Counter
     out = Path(out)
     samples, trace_samples, lost, targets = [], [], [], set()
-    counts = Counter()
+    counts, head_writer_counts = Counter(), Counter()
     decoded = total = sample_count = unlink_count = trace_count = linked_free_count = 0
     for part in parallel_page_records(out, None, worker=decision_record_slice):
         samples.extend(part['samples']);trace_samples.extend(part['trace_samples'])
@@ -850,18 +850,22 @@ def perf_report(out):
         unlink_count += part['unlink_count']
         trace_count += part['trace_count']
         linked_free_count += part['linked_free_count']
-    # The first pass keeps all head writes and invalid unlinks. Recover the
+        head_writer_counts.update(part['head_writer_counts'])
+    # The first pass counts head writes and keeps invalid unlinks. Recover the
     # preceding valid unlinks for those same pages without retaining every
     # allocator execution sample in memory.
-    for part in parallel_page_records(out, targets, worker=decision_record_slice):
-        samples.extend(part['samples'])
+    if targets:
+        for part in parallel_page_records(out, targets, worker=decision_record_slice):
+            samples.extend(part['samples'])
     samples.sort(key=lambda row:row['offset'])
     result=dict(counts=dict(counts),decoded_bytes=decoded,total_bytes=total,
         registrations=perf_registrations(out),samples=samples,
         trace_samples=trace_samples,lost=lost,total_pcp_samples=sample_count,
         unlink_samples=unlink_count,
         trace_sample_count=trace_count,linked_free_observations=linked_free_count,
-        selection='All head writes, invalid unlinks and decision boundaries; free candidates whose old links name a notified order0 head; valid unlinks for selected pages. Other direct-map free candidates are counted and remain in the full compressed input.')
+        head_writer_counts=[dict(id=identity,ip=ip,cpu=cpu,count=count)
+                            for (identity,ip,cpu),count in sorted(head_writer_counts.items())],
+        selection='All invalid unlinks and decision boundaries; free candidates whose old links name a notified order0 head; valid unlinks for selected pages. In all-CPU Normal-head mode, hardware writes are counted by event ID/IP/CPU with first and last samples per complete-record chunk; all other modes retain every head write. Full observations remain in the compressed input.')
     with gzip.open(out/'perf-analysis.json.gz','wt',compresslevel=1) as stream:
         json.dump(result,stream)
     return result
@@ -870,9 +874,14 @@ def perf_report(out):
 def decision_record_slice(spec):
     """Discard unrelated valid allocator unlinks while retaining their counts."""
     import io
+    from collections import Counter
     data, offset, registrations, targets = spec
     samples, traces, lost, discovered = [], [], [], set()
     sample_count = unlink_count = trace_count = linked_free_count = 0
+    summarize_heads = any(row.get('all_cpu_writes') for row in registrations)
+    head_ids = {row['id'] for row in registrations
+                if row.get('event') == 'register' and row.get('errno') == 0}
+    head_writer_counts, representatives = Counter(), {}
     heads = {r['address'] + 16 * index for r in registrations
              if r.get('event') in ('register','head_seed','head_notice') and r.get('errno',0) == 0
              for index in range(3)}
@@ -901,6 +910,9 @@ def decision_record_slice(spec):
             unlink_count += unlink
             invalid = unlink and (registers.get('RSI') != registers.get('R13') or
                                   registers.get('RCX') == registers.get('RDX'))
+            if summarize_heads and row.get('id') in head_ids and targets is None:
+                key = (row['id'], row['ip'], row['cpu'])
+                head_writer_counts[key] += 1
             if targets is None:
                 keep = not unlink or invalid
                 if invalid or registers.get('RCX') == registers.get('RDX'):
@@ -908,14 +920,22 @@ def decision_record_slice(spec):
             else:
                 keep = unlink and not invalid and bool(
                     {registers.get('RAX'),registers.get('RDX')} & targets)
-            if keep:samples.append(row)
+            if (keep and not invalid and targets is None and
+                    summarize_heads and row.get('id') in head_ids):
+                if key not in representatives:
+                    samples.append(row)
+                representatives[key] = row
+            elif keep:samples.append(row)
         elif kind == 'trace' and targets is None:
             traces.append(row)
             if row['kind'] == 'ptview_free_linked':
                 discovered.add(row['fields']['page'])
         elif kind == 'lost' and targets is None:lost.append(row)
         elif kind == 'metadata':metadata = row
+    retained_offsets = {row['offset'] for row in samples}
+    samples.extend(row for row in representatives.values() if row['offset'] not in retained_offsets)
     return dict(samples=samples,trace_samples=traces,lost=lost,targets=discovered,
+        head_writer_counts=head_writer_counts,
         sample_count=sample_count,unlink_count=unlink_count,
         trace_count=trace_count,linked_free_count=linked_free_count,metadata=metadata)
 
@@ -985,9 +1005,9 @@ def decision_report(out):
             owner = watched.get('owner_cpu', watched['cpu'])
             entry.update(watched_address=watched['address'], owner_cpu=owner,
                          cross_cpu_writer=sample['cpu'] != owner)
-            head_writers[function] += 1
+            if not perf['head_writer_counts']:head_writers[function] += 1
             if entry['cross_cpu_writer']:
-                foreign_writers[function] += 1
+                if not perf['head_writer_counts']:foreign_writers[function] += 1
                 first_foreign_writes.append(entry)
         if function == '__rmqueue_pcplist+0x7eb':
             boundary_counts[function] += 1
@@ -1011,6 +1031,12 @@ def decision_report(out):
             selected_pages.add(registers['RAX'])
     if perf['unlink_samples']:
         boundary_counts['__rmqueue_pcplist+0x7eb'] = perf['unlink_samples']
+    for group in perf['head_writer_counts']:
+        watched = head_registrations[group['id']]
+        function = symbol(group['ip'])
+        head_writers[function] += group['count']
+        if group['cpu'] != watched.get('owner_cpu', watched['cpu']):
+            foreign_writers[function] += group['count']
     allocations_by_page, frees_by_page = defaultdict(list), defaultdict(list)
     for rows,index in ((allocations,allocations_by_page),(frees,frees_by_page)):
         for row in rows:
