@@ -64,6 +64,16 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     GlobalVariable &global=*candidate;
     if(global.getSection()==".ksyms" || privateStorage(global))continue;
     if(!uses.live.contains(&global) && !uses.opaque)continue;
+    // A version can introduce a file-local allocation absent from the
+    // frozen Native image. Its real source initializer is program data,
+    // rather than a relocation to a kernel object that does not exist.
+    // Source-name recovery above has already rebound existing allocations.
+    if(global.hasLocalLinkage() && global.hasInitializer() &&
+        allocations.absent(global.getName())) {
+      rows.push_back(json::Object{{"symbol",global.getName().str()},
+          {"status","version-local source allocation"}});
+      continue;
+    }
     auto spelling=sourceSpellings.find(&global);
     std::string original=spelling==sourceSpellings.end()?global.getName().str():spelling->second;
     declaration(global);
