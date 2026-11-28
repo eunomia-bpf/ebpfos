@@ -19,7 +19,8 @@ import shlex
 script=SETUP+"""
 set -eu
 bb=/bin/busybox
-$bb mkdir -p /root /sys/fs/cgroup /sys/fs/bpf /output/results
+$bb mkdir -p /root /sys/fs/cgroup /sys/fs/bpf /output/results /tmp/bazel-cache
+export TEST_TMPDIR=/tmp/bazel-cache
 $bb mount -t cgroup2 none /sys/fs/cgroup
 $bb mount -t bpf bpf /sys/fs/bpf
 $bb mkdir -p /sys/fs/cgroup/agent-actions
