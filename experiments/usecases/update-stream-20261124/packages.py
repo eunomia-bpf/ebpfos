@@ -29,6 +29,57 @@ sys.path.insert(0, str(ROOT))
 STREAM = 'raw/update-stream-c642-20261124'
 
 
+def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False):
+    """Refresh selected retained Source products in their original make trees."""
+    import lzma
+    from concurrent.futures import ThreadPoolExecutor
+    from tools.aot.outputs import restore_retained
+    grouped={}
+    for number in stages:
+        folder=tree/STREAM/f'stage-{number:02}'
+        record=json.loads((folder/'production-result.json').read_text())
+        index=Path(record['source_units'])
+        data=index.read_text()if index.exists()else lzma.decompress(Path(str(index)+'.xz').read_bytes()).decode()
+        for row in csv.DictReader(data.splitlines(),delimiter='\t'):
+            path=Path(row['unit'])
+            if functions and row['function']not in functions:continue
+            if not path.is_relative_to(folder/'producer'):continue
+            unit=path.parent;proposal=unit.parent.parent
+            if not (proposal/'proposal.mk').exists():continue
+            item=grouped.setdefault(str(proposal),dict(proposal=str(proposal),units=[],functions=[]))
+            item['units'].append(str(unit));item['functions'].append(row['function'])
+    records=list(grouped.values())
+    if dry_run:return dict(records=records,Source_frontends_requested=False,
+        image_compilation=dict(CC=0,LD=0,AR=0),dry_run=True)
+    out.mkdir(parents=True,exist_ok=True)
+    def one(item):
+        proposal=Path(item['proposal']);paths=set()
+        for directory in [proposal,*map(Path,item['units'])]:
+            for packed in directory.iterdir():
+                if packed.name.endswith(('.bc.zst','.bc.xz')):
+                    decoded=Path(str(packed).rsplit('.',1)[0])
+                    if not decoded.exists():paths.add(decoded)
+        for unit in map(Path,item['units']):
+            source=(unit/'source.bc').resolve()
+            if not source.exists()and any(Path(str(source)+suffix).exists()for suffix in ['.xz','.zst']):paths.add(source)
+        if paths:restore_retained(sorted(paths),proposal/'named-fault-restoration',jobs=jobs)
+        argv=['make','-f',str(proposal/'proposal.mk'),'T='+str(tree),
+              'C='+str(tree/'compiler'),'NATIVE='+str(tree/'inputs/native.vmlinux'),
+              'FEATURES='+str(tree/'inputs/feature-bits.tsv'),'PYTHON='+sys.executable,
+              '-j'+str(jobs),*[str(Path(u)/'result.json')for u in sorted(set(item['units']))]]
+        with (proposal/'named-fault-refresh.log').open('a')as log:
+            print(json.dumps(dict(command=argv)),file=log,flush=True)
+            rc=subprocess.run(argv,cwd=tree/'build',env=dict(os.environ,PYTHONPATH=str(ROOT)),
+                              stdout=log,stderr=subprocess.STDOUT).returncode
+            print(json.dumps(dict(returncode=rc)),file=log,flush=True)
+        return dict(item,returncode=rc,log=str(proposal/'named-fault-refresh.log'))
+    with ThreadPoolExecutor(max_workers=jobs)as pool:records=list(pool.map(one,records))
+    result=dict(records=records,Source_frontends_requested=False,
+                image_compilation=dict(CC=0,LD=0,AR=0))
+    (out/'refresh-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def stream_plans(tree,out,repairs=()):
     """Describe retained inputs without recompiling or hashing their objects."""
     from concurrent.futures import ThreadPoolExecutor
@@ -239,6 +290,9 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--stage', action='append', default=[])
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--refresh-stream-inputs',action='store_true',help='resume selected Source stages in their existing proposal make trees')
+    parser.add_argument('--refresh-function',action='append',default=[])
+    parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
     parser.add_argument('--stream-repair-result',type=Path,action='append',default=[],help='replace a known historical-layout package with its current producer result')
     parser.add_argument('--holder-files', type=Path,
@@ -250,6 +304,11 @@ def main():
     parser.add_argument('--real-fix-pairs', type=Path,
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
+    if args.refresh_stream_inputs:
+        result=refresh_stream_inputs(args.tree.resolve(),args.out.resolve(),
+            list(map(int,args.stage)),set(args.refresh_function),jobs=args.jobs,dry_run=args.dry_run)
+        print(json.dumps(result))
+        return
     if args.stream_plans:
         print(json.dumps(stream_plans(args.tree,args.out,args.stream_repair_result)))
         return
