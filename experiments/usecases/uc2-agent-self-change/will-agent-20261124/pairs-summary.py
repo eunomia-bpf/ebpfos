@@ -56,13 +56,22 @@ def collect(run,destination,job,raw_root):
         result=target/'result.json'
         if result.exists():
             retained=json.loads(result.read_text())
-            if retained.get('nginx_errors')and 'maximum_child_rss_kib'in retained:return retained
+            if retained.get('nginx_errors')and 'missing_observations'in retained:return retained
         # Full arm evidence stays in raw. Repository destinations contain
         # only the compact observations and a pointer to that evidence.
         target.mkdir(parents=True,exist_ok=True)
         codes={p.name.removesuffix('.gz'):read(source/'run',p.name.removesuffix('.gz')).strip()
                for p in (source/'run').glob('*.gz')
                if p.name.endswith(('.rc.gz','-rc.gz')) and p.name!='whiteout.rc.gz'}
+        required=[source/'build-metrics.json',source/'contention.json']
+        missing=[str(p)for p in required if not p.is_file()]
+        if missing:
+            record=dict(arm=source.name,returncode=int(row['returncode']),build_seconds=None,
+                build_rc=None,child_user_seconds=None,child_system_seconds=None,
+                maximum_child_rss_kib=None,elf_rc=None,validation_rc=None,return_codes=codes,
+                service_p99_ms={},nginx_errors={},publication=None,host_load1_max=None,
+                host_vcpu_runqueue_wait_ms=None,raw=str(source),missing_observations=missing)
+            result.write_text(json.dumps(record,indent=2)+'\n');return record
         metrics=parse(source/'run',['nginx','redis','database'],'postgres')
         publication=json.loads(read(source,'switch-metrics.json'))['publication']
         context=json.loads((source/'contention.json').read_text())
@@ -78,7 +87,8 @@ def collect(run,destination,job,raw_root):
             publication=None if publication is None else {k:publication.get(k) for k in
                 ('loaded_programs','linked_entries','restored_entries','publication_error','restoration_error','pipeline_bugs')},
             host_load1_max=context.get('host_load1_max'),
-            host_vcpu_runqueue_wait_ms=context.get('host_vcpu_runqueue_wait_ms'),raw=str(source))
+            host_vcpu_runqueue_wait_ms=context.get('host_vcpu_runqueue_wait_ms'),raw=str(source),
+            missing_observations=[])
         result.write_text(json.dumps(record,indent=2)+'\n')
         return record
 
@@ -116,7 +126,7 @@ def finalize(snapshot,collector_job,*,dry_run=False):
         destination=snapshot.parent;flat=[]
         for arm in arms:
             row={k:v for k,v in arm.items()if k not in ('publication','service_p99_ms','return_codes','nginx_errors')}
-            row.update(arm['service_p99_ms'],all_recorded_status_zero=all(str(v)=='0'for v in arm['return_codes'].values()),
+            row.update(arm['service_p99_ms'],all_recorded_status_zero=bool(arm['return_codes'])and all(str(v)=='0'for v in arm['return_codes'].values()),
                 nginx_timeouts=arm['nginx_errors'].get('timeouts'))
             pub=arm['publication']or{}
             row.update({k:pub.get(k)for k in ('linked_entries','restored_entries','publication_error','restoration_error','pipeline_bugs')})
