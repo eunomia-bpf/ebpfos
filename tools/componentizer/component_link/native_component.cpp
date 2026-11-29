@@ -97,11 +97,19 @@ static bool operationsMaps(Module &module, const json::Object &component,
   }
   auto *mapDebug = debug.createStructType(file,"component_operations_map",file,1,256,64,
     DINode::FlagZero,nullptr,debug.getOrCreateArray(fields));
-  if (auto *tables = component.getArray("operations_tables")) for (auto &value : *tables) {
+  std::set<std::string> markers;
+  for (auto key : {"operations_tables","bindings"})
+  if (auto *tables = component.getArray(key)) for (auto &value : *tables) {
     auto *table = value.getAsObject();if (!table) return false;
     auto path = table->getString("path");
-    if (!path || !path->empty()) {errs() << "nested operations table needs native BTF support\n";return false;}
-    auto name = table->getString("marker").value_or(text(*table,"symbol")).str();
+    if (StringRef(key)=="operations_tables" && (!path || !path->empty())) {
+      errs() << "nested operations table needs native BTF support\n";return false;
+    }
+    auto symbol = table->getString("symbol");
+    if (!symbol) symbol = table->getString("table");
+    auto marker = table->getString("marker");
+    std::string name = marker ? marker->str() : symbol ? symbol->str() : "";
+    if (name.empty() || !markers.insert(name).second) continue;
     if (prefixed) {
       auto *existing=module.getNamedGlobal(name);
       if(existing&&existing->getSection()==".maps")continue;
@@ -296,7 +304,8 @@ static int packageIR(const char *catalog, const char *input, const char *output)
       ebpfos::declareDebugTags(*function,"btf_decl_tag",added);
     }
   }
-  if (auto *tables=component->getArray("operations_tables");tables&&!tables->empty()) {
+  if ((component.getArray("operations_tables") && !component.getArray("operations_tables")->empty()) ||
+      (component.getArray("bindings") && !component.getArray("bindings")->empty())) {
     DIBuilder debug(*module);auto *file=debug.createFile("component-operations",".");
     debug.createCompileUnit(dwarf::DW_LANG_C11,file,"LLVM component packager",false,"",0);
     auto *integer=debug.createBasicType("int",32,dwarf::DW_ATE_signed);
