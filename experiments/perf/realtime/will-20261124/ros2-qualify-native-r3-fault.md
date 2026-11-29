@@ -3385,3 +3385,12 @@ previews/14generated shells parse successfully. Global bootstrap ready/owner
 lifetime and original commands/settings remain unchanged. This named
 allocation repair is ready for its single scoped run; no new execution,
 deadline,p99,completion interval or TPS result follows from preparation.
+
+2481/trial1795925601357328503 starts04:13:29UTC on4dc77dfd93 with this
+named allocation repair and the unchanged original40-arm command. Its actual
+selected queue request,VERIFY/kvm8GiB reference,12GiB address-space limit
+and shared checkout are confirmed;21GiB was available before submission.
+Output is20261129-verify-ros2-scopes-noncontiguous. The single package stays
+fixed while it runs. No actual corrected publication or new metric is claimed
+from selection. Small evidence is noncontiguous-scoped-start-2481/selection.json;
+the next step consumes this job's real publication and workload output.
