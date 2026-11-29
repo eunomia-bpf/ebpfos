@@ -150,7 +150,16 @@ word unrelated(void){return untouched.pointer!=0;}
     # A local variable can disappear while its typed owner-slot GEPs remain.
     # Keep the complete Source record/signatures, remove only value locations.
     for label in ('side-old','side-new'):
-        text=subprocess.check_output(['llvm-dis-18',tmp_path/(label+'.bc'),'-o','-'],text=True)
+        source=tmp_path/(label+'.bc')
+        if label=='side-old':
+            # Its existing entry never read the slot; another original reader
+            # supplies this record's unchanged physical representation.
+            path=tmp_path/'side-old-without-entry-read.c'
+            path.write_text((tmp_path/'side-old.c').read_text().replace('return p->value;','return 0;')+
+                'word original_reader(struct owner *o){return o->data->value;}')
+            source=tmp_path/'side-old-without-entry-read.bc'
+            subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',source],check=True)
+        text=subprocess.check_output(['llvm-dis-18',source,'-o','-'],text=True)
         text='\n'.join(line for line in text.splitlines() if not re.search(r'call void @llvm\.dbg\.(value|declare|assign)\(',line))+'\n'
         (tmp_path/(label+'-without-locals.ll')).write_text(text)
     prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='typed-owner-without-local'),

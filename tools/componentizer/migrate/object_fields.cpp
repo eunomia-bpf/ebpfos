@@ -18,6 +18,18 @@ int main(int argc,char **argv) {
   auto *oldState=description(*before,argv[7]),*newState=description(*after,argv[7]);
   auto *oldOwner=description(*before,argv[5]),*newOwner=description(*after,argv[5]);
   std::set<std::pair<DIType *,DIType *>> seen;
+  // The original representation belongs to the described record, not to
+  // every function that starts using it in the candidate. Reuse one complete
+  // original owner-slot shape across all candidate readers, including new
+  // functions and old functions whose original body did not read the slot.
+  StructType *oldShape=nullptr;
+  for(auto &function:*before) {
+   for(auto *root:roots(function,argv[5],argv[6]))
+    if(rootRecord(root,false,oldState)==oldState)
+     if(auto *shape=rootShape(root,oldState,before->getDataLayout(),false)){oldShape=shape;break;}
+   if(oldShape)break;
+  }
+  if(!oldShape)throw std::runtime_error("original owner module has no complete data-slot shape");
   
   struct Plan {LoadInst *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;};
   std::vector<Plan> plans;std::map<std::string,Field> additions;std::map<std::string,APInt> defaults;
@@ -30,13 +42,6 @@ int main(int argc,char **argv) {
    auto candidates=roots(function,argv[5],argv[6]);std::vector<LoadInst *> current;
    for(auto *root:candidates)if(rootRecord(root,true,newState)==newState)current.push_back(root);
    if(current.empty())continue;
-   auto *original=before->getFunction(function.getName());
-   
-   
-   auto previous=roots(*original,argv[5],argv[6]);
-   llvm::erase_if(previous,[&](auto *root){return rootRecord(root,true,oldState)!=oldState;});
-   if(previous.empty())throw std::runtime_error("original owner function has no data-slot load");
-   auto *oldShape=rootShape(previous.front(),oldState,before->getDataLayout());
    auto oldFields=recordFields(oldShape,oldState,before->getDataLayout());
    for(auto *root:current) {
     auto *newShape=rootShape(root,newState,layout);auto fields=recordFields(newShape,newState,layout);
