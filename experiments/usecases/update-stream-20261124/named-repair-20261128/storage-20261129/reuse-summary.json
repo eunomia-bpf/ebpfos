@@ -1,0 +1,15 @@
+{
+  "job": 2480,
+  "trial": "1795925531485634128",
+  "records": [
+    {
+      "stage": "stage-14",
+      "entries": 107,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    }
+  ],
+  "new_result_bytes": 10578,
+  "guest": false,
+  "image_build": false
+}

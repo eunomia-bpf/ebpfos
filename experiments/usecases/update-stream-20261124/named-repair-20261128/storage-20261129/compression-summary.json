@@ -1,0 +1,16 @@
+{
+  "files": 28252,
+  "codec": "gzip",
+  "level": 1,
+  "before_bytes": 6064791424,
+  "after_bytes": 3141774559,
+  "volume_before": {
+    "total_bytes": 677378711552,
+    "available_bytes": 30655840256
+  },
+  "volume_after": {
+    "total_bytes": 677378711552,
+    "available_bytes": 33111691264
+  },
+  "skipped_open": []
+}
