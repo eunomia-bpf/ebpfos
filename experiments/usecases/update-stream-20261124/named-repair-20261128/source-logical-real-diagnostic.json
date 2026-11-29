@@ -311,6 +311,56 @@
         "returncode": 0
       },
       "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2719",
+      "request_path": "/workspaces/store/queue/job-2719/trials/1795967465516140472/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=12884901888",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "bpf-codegen",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2719",
+        "key": "job-2719",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2719"
+      },
+      "receipt": {
+        "job": "2719",
+        "key": "job-2719",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2719/trials/1795967465516140472/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:51:06.039506837Z",
+              "start": "2026-11-29T15:51:06.301837389Z",
+              "end": "2026-11-29T15:51:10.775998344Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795967471.152443,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129",
@@ -335,7 +385,7 @@
     "guest_started": false
   },
   "repair": "Clear retained hidden visibility when the existing producer replaces a Source definition with its exported native-allocation declaration. Native symbol and initializer remain unchanged.",
-  "status": "2716 real Source load/init0 with four roots instead of the requested three. Replace the IR global alias with a declaration resolved to the same Source body during machine selection;keep only the original three program entries. Production ownership and publication remain open.",
+  "status": "Duplicate-entry transport repair4082403c33 committed;incremental build2719 returned0;focused eight-argument mutation and real three-entry load proofs follow.",
   "repair_result": {
     "source_commit": "6e1c6a331360901bb65b7e348850d77b21367def",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129",

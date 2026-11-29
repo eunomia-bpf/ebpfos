@@ -83,3 +83,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2713,source-logical-real-three-root-load-kvm,1,False,0,0,,0,consumer-load-failed,allocation0 threeglobals;consumerEINVAL missing ext4_get_inode_loc_noio because diagnostic omitted original235member closure;no init/pub/app
 2714,source-logical-real-original-closure-emission,0,True,0,0,,0,host-only,original235members plus2Source provider roots emitted;producer_failures0;3native globals1site;2canonical retained inputs restored;no frontend/image build
 2716,source-logical-real-original-closure-kvm,0,True,0,0,,0,load-init-pass;owner-pinned,real Source allocation/load/mapinit/nativeinit/launch0;four roots includes unintended alias root;no app method execution/pub;separate root-count repair pending
+2719,source-logical-binding-root-repair-build,0,True,0,0,,0,host-only,existing compiler target returned0;kernel CC/LD/AR0;runtime proof pending
