@@ -37,7 +37,10 @@ def switch_record(parent,name):
 
 
 def git(*args):
-    return subprocess.check_output(['git', '-C', str(ROOT/'kernel'), *args], text=True)
+    # The kernel submodule is a blob:none partial clone, so an absent object
+    # would start a 1-1.4 GB lazy fetch and an interrupted one leaves a pack.
+    return subprocess.check_output(['git', '-C', str(ROOT/'kernel'), *args], text=True,
+                                   env=dict(os.environ, GIT_NO_LAZY_FETCH='1'))
 
 
 def text_at(revision, path):
