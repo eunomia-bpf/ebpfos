@@ -58,3 +58,4 @@ callback_text_shared_data_single_component_producer,2451,1795919303187264229,0,1
 callback_text_helper_only_scoped_first_arm_panic,2453,1795919454169519122,1,666.812,7,0,0
 callback_text_helper_only_ordinary_site_guest_incomplete,2454,1795919455295317736,0,620.735,0,0,0
 callback_visitor_lto_closure_single_component_producer,2462,1795920402632366651,0,33.268,8,0,0
+callback_visitor_scoped_bootstrap_published_loop_efault,2467,1795921646390627126,1,660.939,8,0,0

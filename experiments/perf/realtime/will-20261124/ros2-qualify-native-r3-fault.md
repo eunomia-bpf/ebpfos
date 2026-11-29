@@ -3219,3 +3219,25 @@ established executed publication or a scoped metric. The single package
 stays unchanged while these readers use it. Selection is
 callback-visitor-scoped-start-2467/selection.json. Next work consumes their
 actual terminal outputs; no unchanged guest observation is queued.
+
+2467 ends03:25:29UTC,return1/660.939s,peakPSS1,787,028,480B without
+exceeding its8GiB reference. Actual bootstrap receipt now establishes all
+eight roots loaded trusted and text-published: return0/linked8/restored0,
+publication/restoration errors0 and pipeline_bugs0. Its ready child runs
+and the global holder persists through guest shutdown. The subsequent loop
+loads1,020trusted programs but publication returns-EFAULT(-14),linked0/
+operations0 and pipeline_bugs150. No ROS2 controller or workload starts.
+
+Unlike the preceding failed arms, this guest reaches its completion/export
+marker (export0/594.024s). The retained kernel log has297lines/16,604B,
+no BUG/Oops and one CPA warning at __cpa_process_fault+0x503/RIP+0x50c,
+called from ebpfos_ptview_prepare+0x1c5. CPA reports a zero PTE for a
+noncanonical address. The old PCP/PGD allocator failure is absent from
+this log; that observation is not proof of its absence under the intended
+workload, which has not run. The report then fails on missing controller-
+manager.txt.gz, so there are no new deadline/execution/interval/TPS numbers.
+Full raw stays in the original store; the compact result is callback-visitor-
+scoped-run-2467/summary.json.2468 ordinary/site is still independent.
+The next step diagnoses this actual publication-address defect from retained
+output and source; neither this timed arm nor an unchanged observer guest
+is repeated.
