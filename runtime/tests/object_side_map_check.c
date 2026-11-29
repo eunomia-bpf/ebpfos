@@ -12,6 +12,23 @@ static void need(const char *name,int okay)
  fprintf(checks,"%s,%d\n",name,!!okay);fflush(checks);
  if(!okay){fprintf(stderr,"%s failed\n",name);exit(1);}
 }
+static void ordinary(const char *path)
+{
+ struct bpf_object *object=bpf_object__open_file(path,NULL);need("ordinary_open",!libbpf_get_error(object));
+ need("ordinary_prepare",!rt_side_maps_prepare(object));
+ struct bpf_program *program;char *buffers[8]={};unsigned index=0;
+ bpf_object__for_each_program(program,object) {
+  buffers[index]=calloc(1,262144);need("ordinary_log_memory",!!buffers[index]);
+  bpf_program__set_log_buf(program,buffers[index++],262144);bpf_program__set_log_level(program,4);
+ }
+ int error=bpf_object__load(object);fprintf(stdout,"ordinary_load,%d\n",error);
+ index=0;
+ bpf_object__for_each_program(program,object) {
+  char name[256];snprintf(name,sizeof(name),"/output/ordinary-%s.log",bpf_program__name(program));
+  FILE *file=fopen(name,"w");if(file){fputs(buffers[index],file);fclose(file);}free(buffers[index++]);
+ }
+ bpf_object__close(object);
+}
 static struct bpf_object *load(const char *path,struct bpf_object *previous,int originals_fd)
 {
  struct bpf_object *object=bpf_object__open_file(path,NULL);
@@ -23,7 +40,13 @@ static struct bpf_object *load(const char *path,struct bpf_object *previous,int 
  bpf_object__for_each_program(program,object)
   bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_TRUSTED_KERNEL);
  int error=bpf_object__load(object);fprintf(stdout,"load,%s,%d\n",path,error);
- need("load",!error);return object;
+ need("load",!error);
+ bpf_object__for_each_program(program,object) {
+  struct bpf_prog_info info={};unsigned bytes=sizeof(info);
+  need("program_info",!bpf_prog_get_info_by_fd(bpf_program__fd(program),&info,&bytes));
+  fprintf(stdout,"tier,%s,%u\n",bpf_program__name(program),info.tier);
+ }
+ return object;
 }
 static unsigned run(struct bpf_object *object,const char *name)
 {
@@ -53,6 +76,7 @@ int main(int argc,char **argv)
 {
  if(argc!=3)return 2;
  checks=fopen("/output/checks.csv","w");if(!checks)return 2;fputs("check,passed\n",checks);
+ ordinary(argv[1]);
  struct bpf_object *first=load(argv[1],NULL,-1);
  int originals=bpf_map__fd(bpf_object__find_map_by_name(first,"originals"));
  struct original a={99,7},b={199,17};unsigned zero=0,one=1;
