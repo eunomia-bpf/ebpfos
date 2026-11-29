@@ -90,6 +90,23 @@ read back from `container.cgroup`) from the hook, with its file under
 `/service-data` on the same ext4 disk, once per arm under the existing 40 s
 limit.
 
+Each guest was preceded by the prepare path on the host (`view.py ... --dry-run`),
+and submitted only when that passed; `tstamp/arms.csv` names, per arm, what
+changed against the one before it:
+
+- 2368 aot-out: no publication. The only arm without a view.
+- 2369 aot-census-view: adds the 1,368-row view with `timestamp_truncate`
+  replaced by the post-v7.1.8 body; nothing else changes.
+- 2423 aot-census-view-frozen: same view and same receipt as 2369; the only
+  change is the spliced definition, whose compiled section is byte-identical
+  to the object the retained view already publishes.
+
+The gate was re-checked for all three arms after the fact: each prepare path
+answers `syntax: passed` with its package resolved, and it writes a fresh
+`preparation/` (it refuses to reuse a finished arm's, which is why the replay
+ran under throwaway run names). 2423's outputs still carry their original
+01:30 timestamps.
+
 ## Result
 
 Three arms, one boot each. The third is the control that separates "the text
