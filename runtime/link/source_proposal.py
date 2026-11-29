@@ -90,7 +90,7 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     elif bitcode is None:
         argv = frontend_command(build, Path(recipe), pending, source=source)
         argv += ['-MD', '-MF', str(out/'source.d'), '-MT', str(frontend)]
-        argv = source_type_command(argv, functions, inputs/'source-declarations.so', out,
+        argv = source_type_command(argv, functions, compiler/'source-declarations.so', out,
                                    declarations=lower_only)
         if overlay is not None:
             argv += ['-ivfsoverlay', str(Path(overlay).resolve())]
@@ -108,7 +108,7 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     makefile = out/'proposal.mk'
     dependencies = [definition, inputs/'native.vmlinux', Path(__file__).resolve()]
     if bitcode is None:
-        dependencies += [build/recipe, inputs/'source-declarations.so']
+        dependencies += [build/recipe, compiler/'source-declarations.so']
     else:
         dependencies.append(bitcode)
     if source is not None:
