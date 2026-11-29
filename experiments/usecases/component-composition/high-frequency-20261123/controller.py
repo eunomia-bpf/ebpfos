@@ -337,6 +337,33 @@ def stream_progress(result,step=None):
     return record
 
 
+def native_btf(lib):
+    """Use the same Native BTF ownership and ctypes declarations everywhere."""
+    lib.btf__load_vmlinux_btf.restype=C.c_void_p
+    lib.libbpf_get_error.argtypes=[C.c_void_p];lib.libbpf_get_error.restype=C.c_long
+    lib.btf__find_by_name_kind.argtypes=[C.c_void_p,C.c_char_p,C.c_uint32]
+    lib.btf__free.argtypes=[C.c_void_p]
+    types=lib.btf__load_vmlinux_btf()
+    checked(lib.libbpf_get_error(types),'native BTF')
+    return types
+
+
+def native_btf_exit_probe(args):
+    """Isolate Native BTF lookup/free and interpreter exit; no BPF publication."""
+    import faulthandler
+    faulthandler.enable()
+    lib=C.CDLL(str(args.library),use_errno=True)
+    types=native_btf(lib)
+    names=[line.split('\t')[2]for line in args.a_plan.read_text().splitlines()if line]
+    targets={}
+    try:
+        for _ in range(args.cycles):
+            for name in names:targets[name]=lib.btf__find_by_name_kind(types,name.encode(),12)
+    finally:lib.btf__free(types)
+    print(json.dumps(dict(native_btf_freed=True,cycles=args.cycles,targets=targets,
+        scope='Native BTF lifecycle and Python exit only;no program load,policy,application or timing claim')),flush=True)
+
+
 def stream_segments(args):
     """Select retained cumulative versions with the existing rule API.
 
@@ -352,11 +379,7 @@ def stream_segments(args):
     lib.rt_kernel_rule_link.argtypes=[C.c_int,C.POINTER(Version),C.c_uint32,C.c_int]
     lib.rt_kernel_rule_update.argtypes=[C.c_int,C.c_int,C.c_int]
     lib.rt_component_link_detach.argtypes=[C.c_int]
-    lib.btf__load_vmlinux_btf.restype=C.c_void_p
-    lib.libbpf_get_error.argtypes=[C.c_void_p];lib.libbpf_get_error.restype=C.c_long
-    lib.btf__find_by_name_kind.argtypes=[C.c_void_p,C.c_char_p,C.c_uint32]
-    lib.btf__free.argtypes=[C.c_void_p]
-    types=lib.btf__load_vmlinux_btf();checked(lib.libbpf_get_error(types),'stream native BTF')
+    types=native_btf(lib)
     result=dict(steps=[],transitions=[],selections=[],staging=[],operations=0,
                 scope='cumulative loaded entry and operations versions; table-only bodies are not text bindings; '
                       'program holders survive to guest shutdown, no physical reclamation claim')
@@ -608,17 +631,12 @@ def build_loop(args):
 
 def run(args):
     lib=C.CDLL(str(args.library),use_errno=True)
-    lib.btf__load_vmlinux_btf.restype=C.c_void_p
-    lib.libbpf_get_error.argtypes=[C.c_void_p];lib.libbpf_get_error.restype=C.c_long
-    lib.btf__find_by_name_kind.argtypes=[C.c_void_p,C.c_char_p,C.c_uint32]
-    lib.btf__free.argtypes=[C.c_void_p]
     lib.bpf_prog_get_fd_by_id.argtypes=[C.c_uint32]
     lib.rt_cgroup_rule_program.argtypes=[C.c_int,C.c_uint32,C.c_void_p,C.c_uint32]
     lib.rt_kernel_rule_link.argtypes=[C.c_int,C.POINTER(Version),C.c_uint32,C.c_int]
     lib.rt_kernel_rule_update.argtypes=[C.c_int,C.c_int,C.c_int]
     lib.rt_component_link_detach.argtypes=[C.c_int]
-    types=lib.btf__load_vmlinux_btf()
-    checked(lib.libbpf_get_error(types),'target BTF')
+    types=native_btf(lib)
     opened=[];link=-1
     marker=args.marker.open('w',buffering=1)
     def emit(event,**fields):
@@ -672,6 +690,7 @@ def main():
         parser.add_argument('--'+name,type=Path)
     parser.add_argument('--entry-segments',action='store_true')
     parser.add_argument('--update-stream',type=Path,help='ordered retained packages staged in empty scopes')
+    parser.add_argument('--native-btf-exit-probe',action='store_true',help='diagnose Native BTF/Python exit without loading a component or running applications')
     parser.add_argument('--image-only-segments',action='store_true',
         help='same workload windows and callback writes without loading or publishing an experimental graph')
     parser.add_argument('--build-loop',action='store_true')
@@ -720,6 +739,7 @@ def main():
             function_record_bytes=C.sizeof(Function),retain_stored_addresses=args.retain_stored_addresses,
             stored_selection=chosen and dict(sites=chosen['sites'],objects=len(chosen['objects']),programs=len(chosen['programs'])),
             retention_result=str(args.retention_result),build=False,guest_syscalls=False)))
+    elif args.native_btf_exit_probe:native_btf_exit_probe(args)
     elif args.stream_receipt_summary:print(json.dumps(stream_receipt_summary(args.stream_receipt_summary)))
     elif args.hold_program_fds:hold_program_fds(args.hold_program_fds,args.retention_result)
     elif args.retained_command:retained_command(args)
