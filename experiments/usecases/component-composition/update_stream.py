@@ -357,14 +357,6 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
                     writer=csv.DictWriter(stream,['function','unit'],delimiter='\t',lineterminator='\n')
                     writer.writeheader();writer.writerows(rows)
                 result['provider_path_repairs']=repaired
-        required={name for group in groups for name in group['members']}
-        with units.open() as stream:
-            packed=sorted({Path(row['unit'])for row in csv.DictReader(stream,delimiter='\t')
-                if row['function']in required and not Path(row['unit']).exists()
-                and any(Path(row['unit']+suffix).is_file()for suffix in ('.xz','.zst','.gz'))})
-        if packed:
-            restored=restore_retained(packed,destination/'restored-source-units',jobs=jobs)
-            result['restored_source_units']=restored['files']
     else:
         units=producer.release_units(tree,None,[record['commit']],destination,jobs=jobs,
             retain_intermediates=True,native_entry_abi=True,source_projection=projection,
@@ -391,6 +383,16 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     if retry_failures:
         from runtime.link.image_source import retry_inputs
         pending,retained,_=retry_inputs(catalog,emitted,changed_members=refreshed_members)
+    if reuse_source_units:
+        required={name for group in catalog.list()if pending is None or group['id']in pending
+                  for name in group['members']}
+        with units.open()as stream:
+            packed=sorted({Path(row['unit'])for row in csv.DictReader(stream,delimiter='\t')
+                if row['function']in required and not Path(row['unit']).exists()
+                and any(Path(row['unit']+suffix).is_file()for suffix in ('.xz','.zst','.gz'))})
+        if packed:
+            restored=restore_retained(packed,destination/'restored-source-units',jobs=jobs)
+            result['restored_source_units']=restored['files']
     replaced=[]
     if (emitted/'catalog.json').exists():
         old_groups=Components.open(emitted/'catalog.json').list()

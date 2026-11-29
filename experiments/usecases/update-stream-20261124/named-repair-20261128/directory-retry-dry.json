@@ -1,0 +1,164 @@
+{
+  "records": [
+    {
+      "stage": 1,
+      "retry_components": []
+    },
+    {
+      "stage": 4,
+      "retry_components": []
+    },
+    {
+      "stage": 8,
+      "retry_components": []
+    },
+    {
+      "stage": 9,
+      "retry_components": []
+    },
+    {
+      "stage": 10,
+      "retry_components": []
+    },
+    {
+      "stage": 11,
+      "retry_components": []
+    },
+    {
+      "stage": 12,
+      "retry_components": [
+        "function:ext4_force_shutdown",
+        "function:ext4_free_inode",
+        "function:ext4_get_fc_inode_loc",
+        "function:ext4_get_journal_inode",
+        "function:ext4_group_add",
+        "function:ext4_init_orphan_info",
+        "function:ext4_load_and_init_journal",
+        "function:ext4_mb_init",
+        "function:ext4_mb_release",
+        "function:ext4_nfs_get_inode",
+        "function:ext4_notify_error_sysfs",
+        "function:ext4_orphan_get",
+        "function:ext4_process_orphan",
+        "function:ext4_resize_fs",
+        "function:ext4_setup_system_zone",
+        "function:ext4_split_extent_at",
+        "function:ext4_xattr_block_set",
+        "function:ext4_xattr_delete_inode",
+        "function:ext4_xattr_ibody_set",
+        "function:ext4_xattr_inode_array_free",
+        "function:ext4_xattr_inode_dec_ref_all",
+        "function:ext4_xattr_inode_get",
+        "function:ext4_xattr_inode_inc_ref_all",
+        "function:ext4_xattr_inode_lookup_create",
+        "function:ext4_xattr_set_entry",
+        "function:register_as_ext3",
+        "function:swap_inode_boot_loader",
+        "operations:ext3_fs_type",
+        "operations:ext4_context_ops",
+        "operations:ext4_dir_inode_operations",
+        "operations:ext4_file_operations",
+        "operations:ext4_fs_type"
+      ]
+    },
+    {
+      "stage": 13,
+      "retry_components": [
+        "function:ext4_get_fc_inode_loc",
+        "function:ext4_init_orphan_info",
+        "function:ext4_mb_init",
+        "function:ext4_mb_release",
+        "function:ext4_notify_error_sysfs",
+        "function:ext4_orphan_get",
+        "function:ext4_process_orphan",
+        "function:ext4_split_extent_at",
+        "function:ext4_xattr_ibody_set",
+        "function:ext4_xattr_inode_array_free",
+        "function:ext4_xattr_inode_dec_ref_all",
+        "function:ext4_xattr_inode_get",
+        "function:ext4_xattr_inode_inc_ref_all",
+        "function:ext4_xattr_inode_lookup_create",
+        "function:ext4_xattr_set_entry",
+        "function:swap_inode_boot_loader"
+      ]
+    },
+    {
+      "stage": 14,
+      "retry_components": [
+        "function:ext4_get_fc_inode_loc",
+        "function:ext4_init_orphan_info",
+        "function:ext4_mb_init",
+        "function:ext4_mb_release",
+        "function:ext4_notify_error_sysfs",
+        "function:ext4_orphan_get",
+        "function:ext4_process_orphan",
+        "function:ext4_split_extent_at",
+        "function:ext4_xattr_ibody_set",
+        "function:ext4_xattr_inode_array_free",
+        "function:ext4_xattr_inode_dec_ref_all",
+        "function:ext4_xattr_inode_get",
+        "function:ext4_xattr_inode_inc_ref_all",
+        "function:ext4_xattr_inode_lookup_create",
+        "function:ext4_xattr_set_entry",
+        "function:swap_inode_boot_loader"
+      ]
+    },
+    {
+      "stage": 16,
+      "retry_components": [
+        "function:ext4_get_fc_inode_loc",
+        "function:ext4_init_orphan_info",
+        "function:ext4_mb_init",
+        "function:ext4_mb_release",
+        "function:ext4_notify_error_sysfs",
+        "function:ext4_orphan_get",
+        "function:ext4_process_orphan",
+        "function:ext4_split_extent_at",
+        "function:ext4_xattr_ibody_set",
+        "function:ext4_xattr_inode_array_free",
+        "function:ext4_xattr_inode_dec_ref_all",
+        "function:ext4_xattr_inode_get",
+        "function:ext4_xattr_inode_inc_ref_all",
+        "function:ext4_xattr_inode_lookup_create",
+        "function:ext4_xattr_set_entry",
+        "function:ext4fs_dirhash",
+        "function:swap_inode_boot_loader"
+      ]
+    },
+    {
+      "stage": 17,
+      "retry_components": [
+        "function:ext4_init_orphan_info",
+        "function:ext4_mb_release",
+        "function:ext4_notify_error_sysfs",
+        "function:ext4_process_orphan",
+        "function:ext4_xattr_ibody_set",
+        "function:ext4_xattr_inode_array_free",
+        "function:ext4_xattr_inode_dec_ref_all",
+        "function:ext4_xattr_inode_get",
+        "function:ext4_xattr_inode_inc_ref_all",
+        "function:ext4_xattr_inode_lookup_create",
+        "function:ext4_xattr_set_entry"
+      ]
+    },
+    {
+      "stage": 18,
+      "retry_components": [
+        "function:ext4_init_orphan_info",
+        "function:ext4_mb_release",
+        "function:ext4_notify_error_sysfs",
+        "function:ext4_process_orphan",
+        "function:ext4_xattr_ibody_set",
+        "function:ext4_xattr_inode_array_free",
+        "function:ext4_xattr_inode_dec_ref_all",
+        "function:ext4_xattr_inode_get",
+        "function:ext4_xattr_inode_inc_ref_all",
+        "function:ext4_xattr_inode_lookup_create",
+        "function:ext4_xattr_set_entry"
+      ]
+    }
+  ],
+  "Source_frontends": 0,
+  "image_build": false,
+  "guest": false
+}

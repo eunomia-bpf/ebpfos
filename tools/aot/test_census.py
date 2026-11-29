@@ -737,6 +737,13 @@ def test_source_pass_failure_is_recorded_without_blocking_independent_functions(
     pending,reused,retained_native=retry_inputs(catalog,retry,changed_members=['shared'])
     assert pending=={'function:failed','function:boot','operations:callbacks'}
     assert reused==[saved[2]] and retained_native==native
+    for ordinal,row in enumerate(saved):
+        row['load_ir']=str(retry/'source'/f'component-{ordinal}'/'component-0.package.bc')
+    (retry/'entries.json').write_text(json.dumps(saved))
+    moved=Components(dict(components=[groups[2],groups[1],groups[0],*groups[3:]]))
+    pending,reused,retained_native=retry_inputs(moved,retry)
+    assert pending=={'function:failed','function:boot','function:other'}
+    assert reused==[saved[1]] and retained_native==native
     # Pool-free bound outputs resolve to emitted-N.o. Rebinding a new group
     # must leave those retained objects and the sidecars at their old paths.
     from tools.aot.bind_koperations import next_binding_index

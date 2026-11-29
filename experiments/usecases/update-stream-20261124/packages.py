@@ -240,12 +240,12 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
     refreshed={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs)
     producer=import_module('experiments.usecases.component-composition.update_stream')
     def one(row):
-        alias_repair=producer.repair_binding_outputs(tree,tree/STREAM/row['stage'],jobs=jobs)if repair_output_aliases else None
         produced=json.loads((tree/STREAM/row['stage']/'production-result.json').read_text())if package_only else producer.produce_stage(tree,
             ROOT/'experiments/usecases/update-stream-20261124/stream.csv',tree/STREAM,row['order'],
             tree/'raw/ext4-native-runtime-inputs-2470/entries.json',jobs=jobs,reuse_source_units=True,
             storage_owners=['fs/ext4/fast_commit.c'],retry_failures=retry_failures,
             refreshed_members=changed_by_stage.get(row['order'],()))
+        alias_repair=producer.repair_binding_outputs(tree,tree/STREAM/row['stage'],jobs=jobs)if repair_output_aliases else None
         folder=tree/STREAM/row['stage']/'component-version'
         entries=json.loads((folder/'entries.json').read_text())
         package=tree/'raw/update-stream-packages-20261125'/row['stage']/'package'

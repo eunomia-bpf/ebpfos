@@ -101,7 +101,15 @@ def retry_inputs(catalog,out,*,changed_members=()):
     changed=set(changed_members)
     pending.update(name for name,row in current.items()if changed.intersection(
         row['members']+row.get('source_functions',[])))
-    reused=[row for row in json.loads((out/'entries.json').read_text())
+    saved=json.loads((out/'entries.json').read_text())
+    positions={index:row['id']for index,row in enumerate(catalog.list())}
+    for row in saved:
+        if not row.get('load_ir'):continue
+        directory=Path(row['load_ir']).parent
+        ordinal=directory.name.removeprefix('component-')
+        if directory.parent==out/'source' and ordinal.isdigit() and positions.get(int(ordinal))!=row['component_id']:
+            pending.add(row['component_id'])
+    reused=[row for row in saved
             if row['component_id']in current and row['component_id']not in pending]
     native=[row for row in json.loads((out/'native.json').read_text())
             if row['component']in current and row['component']not in pending]
