@@ -184,3 +184,24 @@ named-defect corrective cohort uses a fresh raw destination,
 separate and is not pooled into the corrected measurements. This correction
 addresses a demonstrated input regression, not host noise or an unfavorable
 timing result.
+
+2776/trial1795974377082248317 on de05e72dd1 completes17:46:43UTC,
+return0/25.323s,peakPSS292,354,048B;25GiB was available before submission.
+This is package-only: no source or image compilation. The740runtime
+objects now total43,951,422stored bytes/158,754,888decoded bytes, close to
+the control's44,128,807/159,354,752. All738unchanged source-object paths
+map to runtime objects whose decoded bytes equal the actual control bytes.
+The two new roots' executable sections equal their original bound objects;
+no timer code was rebuilt or changed. All527operation descriptors equal
+the control after normalizing only object names, and1026plan rows retain
+the other target/program/tier fields. The corrected package's two roots
+still request trusted loading.
+
+Actual host prepare again passes:40original plans match after output-path
+normalization,four previews and all14generated shells parse0. The compact
+packing record and actual queue request/receipt are retained in
+[packing-summary-2776.json](packing-summary-2776.json). Guest evidence of
+OOM recovery and the timer's benefit is still required; the payload result
+alone is not such evidence. The old group's additional failed definition
+is watchdog_check_skew_remote/load_error-2, compared with its retained
+control load; old/new loop findings remain explicit rather than removed.
