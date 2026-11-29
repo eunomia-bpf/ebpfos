@@ -193,16 +193,16 @@ The measured raw output is untouched: each arm's `run/` stops at its guest end
 before the guest: 2368 and 2369 were gated ahead of their guest with a
 `--dry-run` (22:54:54 and 22:56:30), but 2423's guest was submitted without one
 and its gate was only confirmed after. Its answer still rests on the receipt:
-the same view, `tier` and `execution_tier` verified, `load_error` 0, and a
-component whose compiled section is byte-identical to the object the retained
-view already publishes.
+the same 1,368 function names in the same order, `tier` and `execution_tier`
+verified, `load_error` 0, and a component whose compiled section is
+byte-identical to the object the retained view already publishes.
 
 ## Result
 
 Three arms, one boot each. The third is the control that separates "the text
 differs" from "the row is republished": it publishes the frozen image's own
 body of `timestamp_truncate`, taken verbatim from `kernel/fs/inode.c` at
-c6426300d8, through the same component path and the same view.
+c6426300d8, through the same component path and the same 1,368-name selection.
 
 | item | outside 2368 | inside, fixed body 2369 | inside, frozen body 2423 |
 |---|---|---|---|
@@ -219,11 +219,14 @@ and restored, `load_error` 0, `tier`/`execution_tier` verified, target BTF
 106547, with 1,368 verified / 0 trusted / 0 refused, 1,334 entries published
 and restored, errors 0. The outside arm publishes nothing, so it has no entry,
 counts or receipt to report. The two inside arms are therefore identical in
-mechanism and receipt; only the spliced text differs, and only the arm
-carrying the post-v7.1.8 body changes the answer. The frozen-text control
-answers exactly as the arm with no publication at all, which is what makes the
-body text the single differing input. The compiled sections agree with the
-answers: the frozen-body component's `component/timestamp_truncate` section is
+mechanism and receipt; the one semantic difference is the spliced definition
+(each arm's command also names its own `--view-package`, `--run` and `--out`,
+and each package carries the object under its own key, but nothing else in the
+selection moves), and only the arm carrying the post-v7.1.8 body changes the
+answer. The frozen-text control answers exactly as the arm with no publication
+at all, which is what makes the body text the single differing input. The
+compiled sections agree with the answers: the frozen-body component's
+`component/timestamp_truncate` section is
 byte-identical to the retained view's object (`body-compare.csv`,
 `compare_body.py`), so that arm republishes the image's own machine code, and
 the fixed body is the only one whose instructions differ.
