@@ -1,0 +1,28 @@
+{
+  "job": 2421,
+  "trial": "1795914956032694391",
+  "request": "/workspaces/store/queue/job-2421/trials/1795914956032694391/request.json",
+  "selected_request_matches": true,
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "address_space_limit_bytes": 12884901888,
+  "source_commit": "7bb9788749",
+  "layout_fix_commit": "2f317d875b",
+  "available_gib_before_submission": 15,
+  "status_at_selection": {
+    "Running": {
+      "enqueued_at": "2026-11-29T01:15:56.539788537Z",
+      "start": "2026-11-29T01:15:56.835541128Z"
+    }
+  },
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ptview-anonymous-pgd",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "prepare_returncode": 0,
+  "generated_shell_count": 4,
+  "shell_parse_failures": 0,
+  "staged_observer_ast_parse": 0,
+  "actual_native_btf_offsets": {"mm_struct.pgd": 104, "task_struct.pid": 1104, "task_struct.comm": 1568},
+  "purpose": "Focused KVM continuation after2414's missing anonymous BTF pgd member. Use the same stopped observer and perf rings with the corrected Native member offsets.",
+  "boundary": "Same2390five-root component, original untimed first Native/workloads arm,2349seeds, watch-pcp/refill/stall and600s bound. Host offset inspection and Running do not establish actual stopped ring reads or allocator repair. No timed-arm repeat, image/kernel/Native/settings/paper change, tuning or new allocator/publication check. Full compressed raw remains in the store. Reader2418 independently analyzes the existing2414data and is not a publication dependency."
+}

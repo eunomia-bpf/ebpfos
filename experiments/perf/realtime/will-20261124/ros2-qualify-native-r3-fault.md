@@ -2864,3 +2864,15 @@ A short read-only inspection of2412's98,728-byte input retains its original
 the229decision payloads and selecting0pages. This is a host parser control,
 not KVM or a root-cause result. The queued2418large retained read remains
 the actual focused execution for the larger input.
+
+2421/trial1795914956032694391 selects the corrected anonymous-member
+snapshot at01:15:56UTC, VERIFY/kvm8GiB reference,12GiB address-space bound,
+15GiB available before submission. Existing prepare returns0, all four
+actual shells pass sh-n and the staged guest observer parses. Instantiating
+the existing reader on actual Native BTF produces pgd104, task PID1104 and
+comm1568byte offsets. This is host layout evidence, not a successful ring
+read. Actual selected request, lane, group and memory match. Same2390package,
+original untimed first arm, seeds and600s bound remain; no timed arm repeats.
+Selection is anonymous-pgd-start-2421/selection.json. Independent retained
+reader2418 starts01:15:44UTC and is still running at selection; its result
+does not gate publication. Earlier writer and new scoped metrics remain open.
