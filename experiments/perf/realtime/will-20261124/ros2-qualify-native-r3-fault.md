@@ -3208,3 +3208,14 @@ The original1640commands,1000us period,60s duration,5s warmup,10pairs,
 4CPUs/4096MiB and existing host contention policy stay unchanged. Only the
 named LTO-caller repair and fresh raw destination differ from2453. No new
 execution or deadline/p99/interval/TPS result follows from preparation.
+
+2467/trial1795921646390627126 queues03:07:26UTC on02a1968d43 with the
+actual eight-root package and unchanged original40-arm command. Independent
+2468/trial1795921647423287198 queues03:07:27UTC for the two new visitor
+original/candidate ordinary/site requests. Both selected live queue commands
+resolve to the exact retained requests, VERIFY/kvm8GiB reference and12GiB
+address-space limit;19GiB was available before submission. Neither has yet
+established executed publication or a scoped metric. The single package
+stays unchanged while these readers use it. Selection is
+callback-visitor-scoped-start-2467/selection.json. Next work consumes their
+actual terminal outputs; no unchanged guest observation is queued.
