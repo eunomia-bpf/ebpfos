@@ -3029,5 +3029,150 @@
       "cleanup": true,
       "scratch": "/var/tmp/ebpfos/job-2507"
     }
+  },
+  {
+    "job": 2509,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T06:19:29.867082824Z",
+        "start": "2026-11-29T06:19:29.984535679Z",
+        "end": "2026-11-29T06:20:32.423677168Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2509/trials/1795933169357903699/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "-m",
+        "tools.toolchain",
+        "linker",
+        "--output",
+        "/workspaces/store/trees/edit-loop-native/compiler/linker",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2509",
+      "key": "job-2509",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2509"
+    }
+  },
+  {
+    "job": 2510,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T06:19:30.739567645Z",
+        "start": "2026-11-29T06:19:31.033174292Z",
+        "end": "2026-11-29T06:22:02.094664731Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2510/trials/1795933170255972367/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-providers-20261129",
+        "--refresh-stream-inputs",
+        "--include-changed-providers",
+        "--stage",
+        "12",
+        "--jobs",
+        "2"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 12.0,
+      "task": "2510",
+      "key": "job-2510",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2510"
+    }
+  },
+  {
+    "job": 2511,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T06:19:31.910272446Z",
+        "start": "2026-11-29T06:19:32.055792349Z",
+        "end": "2026-11-29T06:20:43.636464737Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2511/trials/1795933171287949333/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_source_pass_failure_is_recorded_without_blocking_independent_functions"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2511",
+      "key": "job-2511",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2511"
+    }
+  },
+  {
+    "job": 2512,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T06:21:01.389134425Z",
+        "start": "2026-11-29T06:21:01.434060584Z",
+        "end": "2026-11-29T06:21:01.960686374Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2512/trials/1795933260444475571/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "tools/componentizer/whole_kernel/test-function-units.py",
+        "--splitter",
+        "/workspaces/store/trees/edit-loop-native/compiler/units",
+        "--linker",
+        "/workspaces/store/trees/edit-loop-native/compiler/linker",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-coalesced-20261129/linker-control"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2512",
+      "key": "job-2512",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2512"
+    }
   }
 ]

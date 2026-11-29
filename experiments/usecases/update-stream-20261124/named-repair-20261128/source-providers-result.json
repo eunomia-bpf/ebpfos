@@ -1,0 +1,57 @@
+{
+  "job": 2510,
+  "records": [
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/ext4/inode.c",
+      "returncode": 0,
+      "units": 98,
+      "compiled": 98,
+      "additional_functions": [
+        "ext4_get_inode_loc_noio"
+      ]
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/inode.c",
+      "returncode": 0,
+      "units": 92,
+      "compiled": 92,
+      "additional_functions": [
+        "dump_inode",
+        "iput_final"
+      ]
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/ext4/super.c",
+      "returncode": 0,
+      "units": 114,
+      "compiled": 114,
+      "additional_functions": [
+        "ext4_get_journal_blkdev"
+      ]
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/ext4/fast_commit.c",
+      "returncode": 0,
+      "units": 38,
+      "compiled": 38,
+      "additional_functions": [
+        "ext4_fc_alloc_snapshot_inodes",
+        "ext4_fc_commit_dentry_updates",
+        "ext4_fc_count_snapshot_inodes",
+        "ext4_fc_flush_data",
+        "ext4_fc_free_inode_snap",
+        "ext4_fc_free_ranges",
+        "ext4_fc_perform_commit",
+        "ext4_fc_reset_inode",
+        "ext4_fc_snapshot_inode",
+        "ext4_fc_snapshot_inode_data",
+        "ext4_fc_snapshot_inodes",
+        "ext4_fc_wait_inode_state",
+        "ext4_fc_wake_inode_state"
+      ]
+    }
+  ],
+  "Source_frontends": 0,
+  "kernel_build": false,
+  "guest": false
+}

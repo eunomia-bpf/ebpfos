@@ -193,3 +193,7 @@ define i64 @native_kept(i64 %x) { ret i64 %x }
         (args.out/'opaque-refusal.log').write_text(refused.stdout+refused.stderr)
         assert refused.returncode and 'component unit ABI mismatch' in refused.stderr, refused.stderr
     print('FUNCTION_UNITS_HOST_PASS alias canonicalization, one body/unit, full closure, three compiled calls, BPF codegen, opaque identity and narrow-input normalization; 201 inputs per form; KVM unmeasured')
+
+
+if __name__ == '__main__':
+    main()
