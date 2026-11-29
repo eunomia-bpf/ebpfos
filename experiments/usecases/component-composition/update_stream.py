@@ -25,7 +25,7 @@ def write_source_overlay(tree,sources,folder):
     return overlay
 
 
-def adapt_source_projection(tree,projection,manifest,out,*,dry_run=False):
+def adapt_source_projection(tree,projection,manifest,out,*,dry_run=False,write_summary=True):
     """Apply a retained component-input port while preserving other providers."""
     original=json.loads(projection.read_text());port=json.loads(manifest.read_text())
     stage=out/projection.parent.name
@@ -44,7 +44,8 @@ def adapt_source_projection(tree,projection,manifest,out,*,dry_run=False):
         input_port=str(manifest),input_port_result=applied)
     write_if_changed(stage/'projection.json',json.dumps(record,indent=2)+'\n')
     result.update(status=applied['status'],projection=str(stage/'projection.json'))
-    write_if_changed(out/'summary.json',json.dumps(result,indent=2)+'\n')
+    write_if_changed(stage/'input-port-result.json',json.dumps(result,indent=2)+'\n')
+    if write_summary:write_if_changed(out/'summary.json',json.dumps(result,indent=2)+'\n')
     return result
 
 

@@ -1,0 +1,23 @@
+--- a/fast_commit.c
++++ b/fast_commit.c
+@@ -187 +186,0 @@
+-static struct kmem_cache *ext4_fc_range_cachep;
+@@ -951 +950 @@
+-		kmem_cache_free(ext4_fc_range_cachep, range);
++		kfree(range);
+@@ -1017 +1016,2 @@
+-		range = kmem_cache_alloc(ext4_fc_range_cachep, GFP_NOFS);
++		range = kmalloc(sizeof(*range), GFP_NOFS |
++			(IS_ENABLED(CONFIG_SLUB_TINY) ? 0 : __GFP_RECLAIMABLE));
+@@ -1043 +1043 @@
+-			kmem_cache_free(ext4_fc_range_cachep, range);
++			kfree(range);
+@@ -2642,6 +2641,0 @@
+-	ext4_fc_range_cachep = KMEM_CACHE(ext4_fc_range, SLAB_RECLAIM_ACCOUNT);
+-	if (!ext4_fc_range_cachep) {
+-		kmem_cache_destroy(ext4_fc_dentry_cachep);
+-		return -ENOMEM;
+-	}
+-
+@@ -2653 +2646,0 @@
+-	kmem_cache_destroy(ext4_fc_range_cachep);

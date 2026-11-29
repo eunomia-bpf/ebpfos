@@ -1,0 +1,48 @@
+{
+  "records": [
+    {
+      "stage": 12,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/projection/new/0008-fast_commit.c",
+      "returncode": 0,
+      "stdout": "checking file /workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/projection/new/0008-fast_commit.c\n",
+      "stderr": ""
+    },
+    {
+      "stage": 13,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0008-fast_commit.c",
+      "returncode": 0,
+      "stdout": "checking file /workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/projection/new/0008-fast_commit.c\nHunk #2 succeeded at 956 (offset 6 lines).\nHunk #3 succeeded at 1031 (offset 15 lines).\nHunk #4 succeeded at 1060 (offset 17 lines).\nHunk #5 succeeded at 2686 (offset 44 lines).\nHunk #6 succeeded at 2691 (offset 44 lines).\n",
+      "stderr": ""
+    },
+    {
+      "stage": 14,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "returncode": 0,
+      "stdout": "checking file /workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c\nHunk #2 succeeded at 979 (offset 29 lines).\nHunk #3 succeeded at 1059 (offset 43 lines).\nHunk #4 succeeded at 1089 (offset 46 lines).\nHunk #5 succeeded at 2762 (offset 120 lines).\nHunk #6 succeeded at 2767 (offset 120 lines).\n",
+      "stderr": ""
+    },
+    {
+      "stage": 16,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "returncode": 0,
+      "stdout": "checking file /workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c\nHunk #2 succeeded at 979 (offset 29 lines).\nHunk #3 succeeded at 1059 (offset 43 lines).\nHunk #4 succeeded at 1089 (offset 46 lines).\nHunk #5 succeeded at 2762 (offset 120 lines).\nHunk #6 succeeded at 2767 (offset 120 lines).\n",
+      "stderr": ""
+    },
+    {
+      "stage": 17,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "returncode": 0,
+      "stdout": "checking file /workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c\nHunk #2 succeeded at 979 (offset 29 lines).\nHunk #3 succeeded at 1059 (offset 43 lines).\nHunk #4 succeeded at 1089 (offset 46 lines).\nHunk #5 succeeded at 2762 (offset 120 lines).\nHunk #6 succeeded at 2767 (offset 120 lines).\n",
+      "stderr": ""
+    },
+    {
+      "stage": 18,
+      "source": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c",
+      "returncode": 0,
+      "stdout": "checking file /workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/projection/new/0008-fast_commit.c\nHunk #2 succeeded at 979 (offset 29 lines).\nHunk #3 succeeded at 1059 (offset 43 lines).\nHunk #4 succeeded at 1089 (offset 46 lines).\nHunk #5 succeeded at 2762 (offset 120 lines).\nHunk #6 succeeded at 2767 (offset 120 lines).\n",
+      "stderr": ""
+    }
+  ],
+  "guest": false,
+  "compilation": false
+}

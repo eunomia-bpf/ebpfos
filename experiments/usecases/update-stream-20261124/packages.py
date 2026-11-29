@@ -62,13 +62,23 @@ def compare_stream_packages(manifest, baseline_steps, out, *, dry_run=False):
     return result
 
 
-def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,source_identities=None):
+def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,source_identities=None,input_port=None):
     """Refresh selected retained Source products in their original make trees."""
     import lzma
     from concurrent.futures import ThreadPoolExecutor
     from tools.aot.outputs import restore_retained
     identities=json.loads(Path(source_identities).read_text())['functions']if source_identities else []
-    grouped={};indexes=set()
+    grouped={};indexes=set();ports={}
+    if input_port:
+        from importlib import import_module
+        adapter=import_module('experiments.usecases.component-composition.update_stream')
+        requested=json.loads(Path(input_port).read_text())['files']
+        def port(number):
+            folder=tree/STREAM/f'stage-{number:02}'
+            result=adapter.adapt_source_projection(tree,folder/'projection.json',Path(input_port),
+                tree/STREAM,dry_run=dry_run,write_summary=False)
+            return str(folder),result
+        with ThreadPoolExecutor(max_workers=jobs)as pool:ports=dict(pool.map(port,stages))
     for number in stages:
         folder=tree/STREAM/f'stage-{number:02}'
         record=json.loads((folder/'production-result.json').read_text())
@@ -84,10 +94,18 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
             unit=path.parent;proposal=unit.parent.parent
             if str(proposal)not in selected:continue
             if not (proposal/'proposal.mk').exists():continue
+            replacement={}
+            if input_port:
+                logical=str(proposal.relative_to(folder/'producer/candidate-units'))
+                if logical not in requested:continue
+                projected=json.loads((folder/'projection.json').read_text())
+                replacement=dict(replacement_source=str(folder/'input-port/new'/requested[logical]),
+                                 source_overlay=projected['overlay'])
             item=grouped.setdefault(str(proposal),dict(proposal=str(proposal),units=[],functions=[]))
+            item.update(replacement)
             item['units'].append(str(unit));item['functions'].append(row['function'])
     records=list(grouped.values())
-    if dry_run:return dict(records=records,Source_frontends_requested=False,
+    if dry_run:return dict(records=records,ports=ports,Source_frontends_requested=bool(input_port),
         image_compilation=dict(CC=0,LD=0,AR=0),dry_run=True)
     out.mkdir(parents=True,exist_ok=True)
     # Several translation units name the same projected input. Restore that
@@ -115,18 +133,20 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
             if not source.exists()and any(Path(str(source)+suffix).exists()for suffix in ['.xz','.zst','.gz']):paths.add(source)
         if paths:restore_retained(sorted(paths),proposal/'named-fault-restoration',jobs=jobs)
         description=json.loads((proposal/'proposal.json').read_text())
-        aliases=[dict(row,file=description['source'],unit=description['source'],
+        source=item.get('replacement_source',description['source'])
+        aliases=[dict(row,file=source,unit=source,
                       original_file=row['file'],original_unit=row['unit'])
                  for row in identities if row['status']=='definition' and
                  row['function']in description['functions'] and row['source_function']!=row['function']]
-        if aliases:
+        if aliases or input_port:
             from runtime.link.source_proposal import prepare
             mapping=proposal/'source-identity-map.json'
             mapping.write_text(json.dumps(dict(functions=aliases),indent=2)+'\n')
             units=prepare(tree,Path(description['recipe']),description['functions'],proposal,
-                source=Path(description['source']),
-                overlay=Path(description['requested_overlay'])if description.get('requested_overlay')else None,
-                source_identities=mapping,reuse_frontend=True,lower_only=True,
+                source=Path(source),
+                overlay=Path(item['source_overlay'])if input_port else
+                    Path(description['requested_overlay'])if description.get('requested_overlay')else None,
+                source_identities=mapping if aliases else None,reuse_frontend=not bool(input_port),lower_only=True,
                 native_entry_abi=description.get('native_entry_abi',False),
                 native_formals=Path(description['native_formals'])if description.get('native_formals')else None,
                 native_pointer_fields=Path(description['native_pointer_fields'])if description.get('native_pointer_fields')else None,
@@ -158,7 +178,7 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
             with index.open('w',newline='')as stream:
                 writer=csv.DictWriter(stream,['function','unit'],delimiter='\t',lineterminator='\n')
                 writer.writeheader();writer.writerows(rows)
-    result=dict(records=records,Source_frontends_requested=False,
+    result=dict(records=records,ports=ports,Source_frontends_requested=bool(input_port),
                 image_compilation=dict(CC=0,LD=0,AR=0))
     (out/'refresh-result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
@@ -429,6 +449,7 @@ def main():
     parser.add_argument('--package-produced-stream',action='store_true',help='refresh manifest and packages from current producer records without emission')
     parser.add_argument('--refresh-function',action='append',default=[])
     parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
+    parser.add_argument('--stream-input-port',type=Path,help='apply a retained input-only port and refresh only its proposed translation units')
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
     parser.add_argument('--stream-repair-result',type=Path,action='append',default=[],help='replace a known historical-layout package with its current producer result')
@@ -455,7 +476,7 @@ def main():
     if args.refresh_stream_inputs:
         result=refresh_stream_inputs(args.tree.resolve(),args.out.resolve(),
             list(map(int,args.stage)),set(args.refresh_function),jobs=args.jobs,dry_run=args.dry_run,
-            source_identities=args.stream_source_identities)
+            source_identities=args.stream_source_identities,input_port=args.stream_input_port)
         print(json.dumps(result))
         return
     if args.stream_plans:
