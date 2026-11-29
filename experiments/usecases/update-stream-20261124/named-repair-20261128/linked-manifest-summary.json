@@ -1,0 +1,102 @@
+{
+  "manifest": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-manifest-20261129/upstream-ext4.json",
+  "records": [
+    {
+      "order": 1,
+      "commit": "769e143b115a4af75ecbc6d4e39d58b3e6fe2099",
+      "stage": "stage-01",
+      "entries": 90,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-1-20261129/stage-01/package",
+      "cause": ""
+    },
+    {
+      "order": 4,
+      "commit": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "stage": "stage-04",
+      "entries": 92,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-4-20261129/stage-04/package",
+      "cause": ""
+    },
+    {
+      "order": 8,
+      "commit": "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "stage": "stage-08",
+      "entries": 98,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-8-20261129/stage-08/package",
+      "cause": ""
+    },
+    {
+      "order": 9,
+      "commit": "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "stage": "stage-09",
+      "entries": 98,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-9-20261129/stage-09/package",
+      "cause": ""
+    },
+    {
+      "order": 10,
+      "commit": "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "stage": "stage-10",
+      "entries": 100,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-10-20261129/stage-10/package",
+      "cause": ""
+    },
+    {
+      "order": 11,
+      "commit": "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "stage": "stage-11",
+      "entries": 100,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-11-20261129/stage-11/package",
+      "cause": ""
+    },
+    {
+      "order": 12,
+      "commit": "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "stage": "stage-12",
+      "entries": 103,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-12-20261129/stage-12/package",
+      "cause": ""
+    },
+    {
+      "order": 13,
+      "commit": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "stage": "stage-13",
+      "entries": 105,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-13-20261129/stage-13/package",
+      "cause": ""
+    },
+    {
+      "order": 14,
+      "commit": "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "stage": "stage-14",
+      "entries": 107,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-14-20261129/stage-14/package",
+      "cause": ""
+    },
+    {
+      "order": 16,
+      "commit": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "stage": "stage-16",
+      "entries": 108,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-16-20261129/stage-16/package",
+      "cause": ""
+    },
+    {
+      "order": 17,
+      "commit": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "stage": "stage-17",
+      "entries": 112,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-17-20261129/stage-17/package",
+      "cause": ""
+    },
+    {
+      "order": 18,
+      "commit": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+      "stage": "stage-18",
+      "entries": 112,
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-18-20261129/stage-18/package",
+      "cause": ""
+    }
+  ],
+  "scope": "host package readiness only; not live execution"
+}

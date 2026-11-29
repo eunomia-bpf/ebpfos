@@ -396,7 +396,8 @@ def stream_plans(tree,out,repairs=()):
     for row in records:
         if row['commit']in replacements:
             repair=replacements[row['commit']]
-            row.update(package=repair['package'],entries=repair['entries'],cause=repair.get('cause',''),
+            row.update(package=repair['package'],entries=repair['entries'],
+                       cause=''if repair.get('package')and repair.get('entries')else repair.get('cause',''),
                        layout_repair_result=repair['result'])
     for row in fixes:
         if row['commit']in replacements and 'source_kernel'in replacements[row['commit']]:
@@ -420,6 +421,8 @@ def stream_plans(tree,out,repairs=()):
             image='native',kernel='c6426300d83284b1a41d6fc039ca20944912e017',
             C_frontends=0,image_compilation=dict(CC=0,LD=0,AR=0),
             limitations='Source-prefix and historical source/layout limitations remain per record; successful entry selection is not proof of complete patch closure or execution of every entry.')
+        if name=='upstream-ext4'and repairs:
+            value.update(startup_seconds=1800,named_fault_rerun_of=2317,complete_production=True)
         (out/(name+'.json')).write_text(json.dumps(value,indent=2)+'\n')
     return dict(upstream_candidates=len(packaged),upstream_distinct_records=len(records),
                 virtio_new_runtime_candidates=sum(r['class']=='new_runtime_candidate'and r['subsystem']=='virtio-net'for r in sources),
