@@ -144,11 +144,14 @@ tstamp`, CC0, ELF0, 16512 B) discovers the endpoints itself: the largest and
 smallest seconds values the filesystem keeps as requested. It then sets each
 endpoint with `nsec=123456789`, and a mid-range value with the same nsec to
 learn the granularity (so a whole-second filesystem answers `na`). It writes
-`max_nsec`, `min_nsec`, `mid_nsec` and `RESULT=kept|cleared|na`, returns 0
-only for `kept`. It runs inside the container's cgroup (`0::/case4-nginx`,
-read back from `container.cgroup`) from the hook, with its file under
-`/service-data` on the same ext4 disk, once per arm under the existing 40 s
-limit.
+`max_nsec`, `min_nsec`, `mid_nsec` and one of four `RESULT` values: `kept` and
+`cleared` are the two verdicts, `na` when the mid-range request was truncated
+(whole-second filesystem), and `error` when a set or read-back itself failed.
+The exit code carries the same distinction -- 0 kept, 1 cleared, 2 na, 3 error
+-- so 0 is returned only for `kept`. It runs inside the container's cgroup
+(`0::/case4-nginx`, read back from `container.cgroup`) from the hook, with its
+file under `/service-data` on the same ext4 disk, once per arm under the
+existing 40 s limit.
 
 Each guest was preceded by the prepare path on the host (`view.py ... --dry-run`),
 and submitted only when that passed; `tstamp/arms.csv` names, per arm, what
