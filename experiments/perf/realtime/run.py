@@ -842,7 +842,7 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_afte
                     dict(config,loop_mode=plan['mode']),interference=True,keep_failed=True)
             except Exception as error:
                 import traceback
-                infrastructure_error=type(error).__name__
+                infrastructure_error=type(error).__name__ if index>resumed_index else 'retained_incomplete'
                 if index>resumed_index:
                     (output/'runner-failure.json').write_text(json.dumps(dict(
                         exception=infrastructure_error,traceback=traceback.format_exc()),indent=2)+'\n')
