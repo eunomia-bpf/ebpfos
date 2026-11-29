@@ -256,6 +256,61 @@
         "returncode": 0
       },
       "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2716",
+      "request_path": "/workspaces/store/queue/job-2716/trials/1795967252014416570/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-closure-load-20261129",
+          "--source-storage-load-object",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-closure-repair-20261129/component-0/component-0.o",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2716",
+        "key": "job-2716",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2716"
+      },
+      "receipt": {
+        "job": "2716",
+        "key": "job-2716",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2716/trials/1795967252014416570/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:47:32.520385567Z",
+              "start": "2026-11-29T15:47:32.794622872Z",
+              "end": "2026-11-29T15:47:55.571793399Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795967275.966846,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129",
@@ -280,7 +335,7 @@
     "guest_started": false
   },
   "repair": "Clear retained hidden visibility when the existing producer replaces a Source definition with its exported native-allocation declaration. Native symbol and initializer remain unchanged.",
-  "status": "Original caller closure emitted0 in2714;focused KVM2716 submitted on the same frozen Native. No production-loader/publication/application claim.",
+  "status": "2716 real Source load/init0 with four roots instead of the requested three. Replace the IR global alias with a declaration resolved to the same Source body during machine selection;keep only the original three program entries. Production ownership and publication remain open.",
   "repair_result": {
     "source_commit": "6e1c6a331360901bb65b7e348850d77b21367def",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129",
@@ -312,5 +367,14 @@
     "native_exports": 3,
     "Source_static_call_site_bytes": 8,
     "emitted_compressed_object_bytes": 7700040
+  },
+  "closure_kvm": {
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-closure-load-20261129",
+    "available_gib_before_kvm": 16,
+    "stdout": "SOURCE_NATIVE_STORAGE object=0 rc=0 symbols=3\nSOURCE_STORAGE_LOAD object=0 trusted=1 rc=0\nSOURCE_INITIALIZERS object=0 rc=0\nSOURCE_NATIVE_INITIALIZERS object=0 rc=0\nSOURCE_COMPONENT_LOAD program=__probestub_ext4_fc_lock_updates id=10 type=26\nSOURCE_COMPONENT_LOAD program=__SCT__tp_func_ext4_fc_lock_updates.bound id=11 type=26\nSOURCE_COMPONENT_LOAD program=__traceiter_ext4_fc_lock_updates id=12 type=26\nSOURCE_COMPONENT_LOAD program=ext4_fc_commit id=13 type=26\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
+    "launch_rc": "0",
+    "kernel_failure_headers": [],
+    "scope": "Actual real Source component loaded trusted;map/native initializers executed;application methods not invoked or published;owner explicitly pinned through shutdown.",
+    "extra_root": "GlobalAlias to an already exported iterator emits a fourth BPF root named __SCT__tp_func_ext4_fc_lock_updates.bound. Preserve the successful load and repair that duplicate as a separate named defect."
   }
 }

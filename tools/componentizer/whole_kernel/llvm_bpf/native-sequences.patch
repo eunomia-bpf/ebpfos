@@ -136,7 +136,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1300 @@
+@@ -0,0 +1,1304 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -983,10 +983,11 @@
 +bool llvm::selectBPFNativeSequences(MachineFunction &MF) {
 +  bool Changed=false;
 +  const auto &TII=*MF.getSubtarget<BPFSubtarget>().getInstrInfo();
-+  // The IR alias names a mutable Source binding, not a trampoline body.
++  // The IR declaration names a mutable Source binding, not another entry.
 +  // Retain the normal CALL, its argument setup and Source subprogram edge.
 +  // A zero-text native record names its final JIT PC for Linux's patcher.
-+  SmallVector<std::pair<MachineInstr *,std::string>,8> Bound;
++  struct SourceCall { MachineInstr *Call;std::string Key;const Function *Target; };
++  SmallVector<SourceCall,8> Bound;
 +  auto *Table=MF.getFunction().getParent()->getNamedMetadata("ebpfos.source.static.calls");
 +  if (Table) for (MachineBasicBlock &MBB:MF) for (MachineInstr &MI:MBB) {
 +    if (MI.getOpcode()!=BPF::JAL || !MI.getNumOperands()) continue;
@@ -994,12 +995,15 @@
 +    StringRef Name=Target.isGlobal()?Target.getGlobal()->getName():
 +      Target.isSymbol()?StringRef(Target.getSymbolName()):StringRef();
 +    for (MDNode *Row:Table->operands()) {
-+      auto *Alias=Row->getNumOperands()==2?dyn_cast<MDString>(Row->getOperand(0)):nullptr;
++      auto *Alias=Row->getNumOperands()==3?dyn_cast<MDString>(Row->getOperand(0)):nullptr;
 +      auto *Key=Alias?dyn_cast<MDString>(Row->getOperand(1)):nullptr;
-+      if (Key && Alias->getString()==Name) Bound.push_back({&MI,Key->getString().str()});
++      auto *Target=Key?dyn_cast<MDString>(Row->getOperand(2)):nullptr;
++      if (Target && Alias->getString()==Name)
++        Bound.push_back({&MI,Key->getString().str(),MF.getFunction().getParent()->getFunction(Target->getString())});
 +    }
 +  }
-+  for (auto &[Call,Key]:Bound) {
++  for (auto &[Call,Key,Target]:Bound) {
++    Call->getOperand(0).ChangeToGA(Target,0);
 +    auto *Block=Call->getParent();
 +    if (Call->getIterator()!=Block->begin())
 +      Block=Block->splitAt(*std::prev(Call->getIterator()));

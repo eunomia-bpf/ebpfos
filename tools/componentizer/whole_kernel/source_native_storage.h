@@ -4,7 +4,6 @@
 #include "../component_link/private_subprograms.h"
 #include "../native_import_names.h"
 #include "llvm/IR/IRBuilder.h"
-#include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
@@ -14,9 +13,9 @@
 #include <vector>
 
 namespace ebpfos {
-// An alias carries the logical binding to the machine CALL without emitting
-// a trampoline body. NativeSequence metadata registers that real direct site;
-// its ordinary BPF call still discovers the Source target and keeps its ABI.
+// A declaration carries the logical binding to the machine CALL. Machine
+// selection resolves it to the Source target, without exporting another
+// program when that target already has its own component entry section.
 inline unsigned lowerSourceStaticCalls(llvm::Module &module) {
  using namespace llvm;
  SmallVector<Function *,16> declarations;
@@ -51,11 +50,15 @@ inline unsigned lowerSourceStaticCalls(llvm::Module &module) {
   SmallVector<CallBase *,16> calls;
   for(User *user:function->users())if(auto *call=dyn_cast<CallBase>(user);call && call->getCalledOperand()==function)calls.push_back(call);
   if(calls.empty())continue;
-  auto *binding=GlobalAlias::create(function->getValueType(),function->getAddressSpace(),
-   GlobalValue::ExternalLinkage,function->getName()+".bound",target,&module);
+  auto *binding=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
+   function->getName()+".bound",module);
+  binding->setCallingConv(function->getCallingConv());
+  // The machine CALL keeps this edge after the IR declaration disappears.
+  appendToCompilerUsed(module,{target});
   auto *table=module.getOrInsertNamedMetadata("ebpfos.source.static.calls");
   table->addOperand(MDNode::get(module.getContext(),{
-   MDString::get(module.getContext(),binding->getName()),MDString::get(module.getContext(),key->getName())}));
+   MDString::get(module.getContext(),binding->getName()),MDString::get(module.getContext(),key->getName()),
+   MDString::get(module.getContext(),target->getName())}));
   key->setMetadata("ebpfos.static-call.storage",MDNode::get(module.getContext(),{}));
   for(CallBase *call:calls){call->setCalledOperand(binding);++changed;}
   // Other address uses keep their original declaration and normal linkage
