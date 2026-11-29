@@ -58,7 +58,7 @@ def original_facts(entries, codegen, out, *, jobs=None):
 def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
             bitcode=None, direct_call_closure=False, original=False, codegen_options=None,
             lower_only=False, source_identities=None, native_formals=None, native_entry_abi=False,
-            native_pointer_fields=None):
+            native_pointer_fields=None,reuse_frontend=False):
     """original: also compile the unmodified translation unit and give the change
     only that original's unchecked field paths (option B, docs/design/verifier-scope.md).
     Without it a change carries no source tags, so its pointers stay nullable; the
@@ -85,7 +85,9 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     compiled.mkdir(exist_ok=True)
     frontend = out/'source.bc'
     pending = out/'source.new.bc'
-    if bitcode is None:
+    if reuse_frontend:
+        argv = ['true']
+    elif bitcode is None:
         argv = frontend_command(build, Path(recipe), pending, source=source)
         argv += ['-MD', '-MF', str(out/'source.d'), '-MT', str(frontend)]
         argv = source_type_command(argv, functions, inputs/'source-declarations.so', out,
@@ -100,7 +102,8 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         source=str(source), overlay=str(overlay),requested_overlay=str(requested_overlay),bitcode=str(bitcode),
         native_formals=str(native_formals),native_entry_abi=native_entry_abi,
         native_pointer_fields=str(native_pointer_fields),
-        direct_call_closure=direct_call_closure, frontend=list(map(str, argv))))+chr(10))
+        direct_call_closure=direct_call_closure,reuse_frontend=reuse_frontend,
+        frontend=list(map(str, argv))))+chr(10))
     makefile = out/'proposal.mk'
     dependencies = [definition, inputs/'native.vmlinux', Path(__file__).resolve()]
     if bitcode is None:

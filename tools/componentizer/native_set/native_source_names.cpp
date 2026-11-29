@@ -350,6 +350,14 @@ int main(int argc,char **argv)try {
   if(!name||!file||!source||!unit||!line||*line<=0)throw std::runtime_error("incomplete source identity");
   Identity key{file->str(),unsigned(*line),source->str(),unit->str()};
   auto &found=definitions[key];
+  // An upstream edit can move a retained C declaration. Its file, source
+  // name and compilation unit still identify that declaration; the old
+  // line number is an observation, not a requirement on the new version.
+  if(found.empty())for(auto &[candidate,functions]:definitions)
+   if(std::get<0>(candidate)==std::get<0>(key) &&
+      std::get<2>(candidate)==std::get<2>(key) &&
+      std::get<3>(candidate)==std::get<3>(key))
+    found.insert(found.end(),functions.begin(),functions.end());
   // The caller supplies identities for its selected source cut. A spelling
   // already present in another TU cannot stand in for a missing declaration.
   if(found.empty())throw std::runtime_error("missing selected source declaration: "+name->str());

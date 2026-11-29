@@ -29,16 +29,18 @@ sys.path.insert(0, str(ROOT))
 STREAM = 'raw/update-stream-c642-20261124'
 
 
-def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False):
+def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,source_identities=None):
     """Refresh selected retained Source products in their original make trees."""
     import lzma
     from concurrent.futures import ThreadPoolExecutor
     from tools.aot.outputs import restore_retained
-    grouped={}
+    identities=json.loads(Path(source_identities).read_text())['functions']if source_identities else []
+    grouped={};indexes=set()
     for number in stages:
         folder=tree/STREAM/f'stage-{number:02}'
         record=json.loads((folder/'production-result.json').read_text())
         index=Path(record['source_units'])
+        indexes.add(index)
         data=index.read_text()if index.exists()else lzma.decompress(Path(str(index)+'.xz').read_bytes()).decode()
         rows=list(csv.DictReader(data.splitlines(),delimiter='\t'))
         selected={str(Path(row['unit']).parent.parent.parent)for row in rows
@@ -79,6 +81,24 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False):
             source=(unit/'source.bc').resolve()
             if not source.exists()and any(Path(str(source)+suffix).exists()for suffix in ['.xz','.zst']):paths.add(source)
         if paths:restore_retained(sorted(paths),proposal/'named-fault-restoration',jobs=jobs)
+        description=json.loads((proposal/'proposal.json').read_text())
+        aliases=[dict(row,file=description['source'],unit=description['source'],
+                      original_file=row['file'],original_unit=row['unit'])
+                 for row in identities if row['status']=='definition' and
+                 row['function']in description['functions'] and row['source_function']!=row['function']]
+        if aliases:
+            from runtime.link.source_proposal import prepare
+            mapping=proposal/'source-identity-map.json'
+            mapping.write_text(json.dumps(dict(functions=aliases),indent=2)+'\n')
+            units=prepare(tree,Path(description['recipe']),description['functions'],proposal,
+                source=Path(description['source']),
+                overlay=Path(description['requested_overlay'])if description.get('requested_overlay')else None,
+                source_identities=mapping,reuse_frontend=True,lower_only=True,
+                native_entry_abi=description.get('native_entry_abi',False),
+                native_formals=Path(description['native_formals'])if description.get('native_formals')else None,
+                native_pointer_fields=Path(description['native_pointer_fields'])if description.get('native_pointer_fields')else None,
+                direct_call_closure=description.get('direct_call_closure',False))
+            return dict(item,returncode=0,units=units,source_name_restoration=str(mapping))
         argv=['make','-f',str(proposal/'proposal.mk'),'T='+str(tree),
               'C='+str(tree/'compiler'),'NATIVE='+str(tree/'inputs/native.vmlinux'),
               'FEATURES='+str(tree/'inputs/feature-bits.tsv'),'PYTHON='+sys.executable,
@@ -90,6 +110,21 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False):
             print(json.dumps(dict(returncode=rc)),file=log,flush=True)
         return dict(item,returncode=rc,log=str(proposal/'named-fault-refresh.log'))
     with ThreadPoolExecutor(max_workers=jobs)as pool:records=list(pool.map(one,records))
+    # Extraction can gain a previously absent static root and renumber its
+    # neighbours. Update that TU's actual products, retaining every unrelated
+    # provider and every still-missing proposed body in the shared inventory.
+    replacements={row['function']:row['unit']for item in records for row in item.get('units',[])}
+    if replacements:
+        for index in indexes:
+            rows=list(csv.DictReader(index.open(),delimiter='\t'))
+            local={row['function']:row['unit']for item in records if item.get('units') and
+                   any(str(Path(row['unit'])).startswith(item['proposal']+'/')for row in rows)
+                   for row in item['units']}
+            for row in rows:
+                if row['function']in local:row['unit']=local[row['function']]
+            with index.open('w',newline='')as stream:
+                writer=csv.DictWriter(stream,['function','unit'],delimiter='\t',lineterminator='\n')
+                writer.writeheader();writer.writerows(rows)
     result=dict(records=records,Source_frontends_requested=False,
                 image_compilation=dict(CC=0,LD=0,AR=0))
     (out/'refresh-result.json').write_text(json.dumps(result,indent=2)+'\n')
@@ -356,6 +391,7 @@ def main():
     parser.add_argument('--retry-stream-failures',action='store_true',help='repair retained provider paths and re-emit only failed components')
     parser.add_argument('--package-produced-stream',action='store_true',help='refresh manifest and packages from current producer records without emission')
     parser.add_argument('--refresh-function',action='append',default=[])
+    parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
     parser.add_argument('--stream-repair-result',type=Path,action='append',default=[],help='replace a known historical-layout package with its current producer result')
@@ -376,7 +412,8 @@ def main():
         return
     if args.refresh_stream_inputs:
         result=refresh_stream_inputs(args.tree.resolve(),args.out.resolve(),
-            list(map(int,args.stage)),set(args.refresh_function),jobs=args.jobs,dry_run=args.dry_run)
+            list(map(int,args.stage)),set(args.refresh_function),jobs=args.jobs,dry_run=args.dry_run,
+            source_identities=args.stream_source_identities)
         print(json.dumps(result))
         return
     if args.stream_plans:
