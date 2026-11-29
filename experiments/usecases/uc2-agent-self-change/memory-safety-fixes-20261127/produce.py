@@ -112,13 +112,72 @@ def produce_group(rows, *, native_formals=None):
     return record
 
 
+def frontend_control(rows, native_formals=False, dry_run=False):
+    """Compare declaration retention using the component's recorded frontend."""
+    import re
+    from tools.componentizer.native_set.compile_original_unit import without_source_declaration_plugin
+
+    commit, source = rows[0]["commit"], rows[0]["source"]
+    folder = OUT / commit / source.replace("/", "_")
+    functions = sorted({row["function"] for row in rows})
+
+    def version_control(version):
+        component = folder / version / "component"
+        proposal = json.loads((component / "proposal.json").read_text())
+        command = without_source_declaration_plugin(proposal["frontend"])
+        flags = []
+        skip = False
+        for argument in command:
+            if skip:
+                skip = False
+                continue
+            if argument == "-o":
+                skip = True
+            elif argument not in {"-femit-all-decls", "-c", "-S", "-emit-llvm"}:
+                flags.append(argument)
+        artifact = component / "frontend-control.ll"
+        records = []
+        for mode in ("NATIVE", "RETAINED_NATIVE"):
+            invocation = flags + (["-femit-all-decls"] if mode == "RETAINED_NATIVE" else [])
+            invocation += ["-S", "-emit-llvm", "-o", str(artifact)]
+            if dry_run:
+                print(version, mode, len(invocation), flush=True)
+                continue
+            result = subprocess.run(invocation, cwd=TREE / "build", capture_output=True, text=True)
+            log = component / ("frontend-control-" + mode.lower() + ".log")
+            log.write_text(result.stdout + result.stderr)
+            ir = artifact.read_text() if result.returncode == 0 else ""
+            for function in functions:
+                match = re.search(r'^define [^\n]*?@' + re.escape(function) + r'\([^\n]*\).*?^}', ir, re.M | re.S)
+                body = match[0] if match else ""
+                count = len(re.findall(r'call [^\n]*@__compiletime_assert_', body))
+                code = "COMPILE_FAILED" if result.returncode else "ROOT_NOT_EMITTED" if not match else "ASSERT_PRESENT" if count else "NO_ASSERT"
+                records.append(dict(commit=commit, source=source, version=version,
+                                    function=function, mode=mode, returncode=result.returncode,
+                                    code=code, assertion_calls=count, log=str(log), artifact=str(artifact)))
+                print(version, function, mode, result.returncode, code, count, flush=True)
+        return records
+
+    with thread_map(version_control, ("old", "new"), jobs=2) as batches:
+        records = [row for batch in batches for row in batch]
+    if records:
+        output = folder / "frontend-control-results.csv"
+        with output.open("w") as stream:
+            writer = csv.DictWriter(stream, records[0].keys())
+            writer.writeheader()
+            writer.writerows(records)
+        print(output, flush=True)
+    return records
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pairs',nargs='+',help='selected CSV pair IDs; omit for all')
     parser.add_argument("--input-pairs", type=Path)
     parser.add_argument("--native-formals", type=Path)
+    parser.add_argument("--frontend-control", choices=("dry", "run"))
     args=parser.parse_args()
-    with thread_map(partial(produce_group, native_formals=args.native_formals),groups(args.pairs, args.input_pairs),jobs=2) as values:
+    with thread_map(partial((partial(frontend_control, dry_run=args.frontend_control == "dry") if args.frontend_control else produce_group), native_formals=args.native_formals),groups(args.pairs, args.input_pairs),jobs=2) as values:
         list(values)
     records=[json.loads(p.read_text()) for p in sorted(OUT.glob('*/*/preparation.json'))]
     write_if_changed(OUT/'preparation.json',json.dumps(dict(records=records,
