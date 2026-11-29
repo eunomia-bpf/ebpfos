@@ -1,0 +1,823 @@
+{
+  "linked_operations": 6,
+  "restored_operations": 6,
+  "returncode": -22,
+  "linked_entries": 104,
+  "restored_entries": 104,
+  "loaded_programs": {
+    "verified": 0,
+    "trusted": 106
+  },
+  "publication_attempted": true,
+  "publication_error": 0,
+  "restoration_error": 0,
+  "operations_tables": [
+    {
+      "name": "ext4_sops",
+      "target_id": 83299,
+      "map_id": 10,
+      "populated": true,
+      "population_error": 0,
+      "map_info_error": 0
+    },
+    {
+      "name": "ext4_fs_type",
+      "target_id": 82925,
+      "map_id": 9,
+      "populated": true,
+      "population_error": 0,
+      "map_info_error": 0
+    },
+    {
+      "name": "ext4_file_operations",
+      "target_id": 82884,
+      "map_id": 8,
+      "populated": true,
+      "population_error": 0,
+      "map_info_error": 0
+    },
+    {
+      "name": "ext4_dir_inode_operations",
+      "target_id": 82725,
+      "map_id": 7,
+      "populated": true,
+      "population_error": 0,
+      "map_info_error": 0
+    },
+    {
+      "name": "ext4_context_ops",
+      "target_id": 82689,
+      "map_id": 6,
+      "populated": true,
+      "population_error": 0,
+      "map_info_error": 0
+    },
+    {
+      "name": "ext3_fs_type",
+      "target_id": 82572,
+      "map_id": 5,
+      "populated": true,
+      "population_error": 0,
+      "map_info_error": 0
+    }
+  ],
+  "refused": 0,
+  "guest_job": 2623,
+  "guest_returncode": 0,
+  "component_cli_returncode": 1,
+  "actual_distinct_load_records": 107,
+  "actual_failed_load_records": 1,
+  "loads": [
+    {
+      "program": "__ext4_error___object0",
+      "program_id": 42,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "__ext4_error_file___object1",
+      "program_id": 43,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "__ext4_error_inode___object2",
+      "program_id": 44,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "__ext4_iget___object3",
+      "program_id": 45,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "__ext4_new_inode___object4",
+      "program_id": 46,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "__ext4_read_dirblock___object5",
+      "program_id": 47,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "__ext4_std_error___object6",
+      "program_id": 48,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_calculate_overhead___object7",
+      "program_id": 49,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_check_feature_compatibility___object8",
+      "program_id": 50,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_check_opt_consistency___object9",
+      "program_id": 51,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_ext_migrate___object10",
+      "program_id": 52,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fast_commit_init___object11",
+      "program_id": 53,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_commit___object12",
+      "program_id": 0,
+      "load_error": -22,
+      "execution_tier": null,
+      "load_rejection": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates___object12\nverification time 75725 usec\nstack depth 0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+    },
+    {
+      "program": "ext4_fc_del___object13",
+      "program_id": 54,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_destroy_dentry_cache___object14",
+      "program_id": 55,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_init___object15",
+      "program_id": 56,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_init_dentry_cache___object16",
+      "program_id": 57,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_init_inode___object17",
+      "program_id": 58,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_replay_link_internal___object18",
+      "program_id": 59,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_set_bitmaps_and_counters___object19",
+      "program_id": 60,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_submit_bh___object20",
+      "program_id": 61,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_track_inode___object21",
+      "program_id": 62,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_track_template___object22",
+      "program_id": 63,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_update_stats___object23",
+      "program_id": 64,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_write_inode___object24",
+      "program_id": 65,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_write_inode_data___object25",
+      "program_id": 66,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_force_shutdown___object26",
+      "program_id": 67,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_free_inode___object27",
+      "program_id": 68,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_get_fc_inode_loc___object28",
+      "program_id": 69,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_get_journal_inode___object29",
+      "program_id": 70,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_group_add___object30",
+      "program_id": 71,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_init_journal_params___object31",
+      "program_id": 72,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_init_orphan_info___object32",
+      "program_id": 73,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_load_and_init_journal___object33",
+      "program_id": 74,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_mb_init___object34",
+      "program_id": 75,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_mb_release___object35",
+      "program_id": 76,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_nfs_get_inode___object36",
+      "program_id": 77,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_notify_error_sysfs___object37",
+      "program_id": 78,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_orphan_get___object38",
+      "program_id": 79,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_process_orphan___object39",
+      "program_id": 80,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_register_sysfs___object40",
+      "program_id": 81,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_resize_fs___object41",
+      "program_id": 82,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_setup_system_zone___object42",
+      "program_id": 83,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_split_extent_at___object43",
+      "program_id": 84,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_xattr_block_set___object44",
+      "program_id": 85,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_xattr_delete_inode___object45",
+      "program_id": 86,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_xattr_ibody_set___object46",
+      "program_id": 87,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_xattr_inode_array_free___object47",
+      "program_id": 88,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_xattr_inode_dec_ref_all___object48",
+      "program_id": 89,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_xattr_inode_get___object49",
+      "program_id": 90,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_xattr_inode_inc_ref_all___object50",
+      "program_id": 91,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_xattr_inode_lookup_create___object51",
+      "program_id": 92,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_xattr_set_entry___object52",
+      "program_id": 93,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "init_once.20843___object53",
+      "program_id": 94,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "register_as_ext3___object54",
+      "program_id": 95,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "swap_inode_boot_loader___object55",
+      "program_id": 96,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_init_fs_context___object56",
+      "program_id": 99,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_kill_sb___object56",
+      "program_id": 97,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fc_free___object57",
+      "program_id": 104,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_get_tree___object57",
+      "program_id": 103,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_parse_param___object57",
+      "program_id": 102,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_reconfigure___object57",
+      "program_id": 101,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_create___object58",
+      "program_id": 120,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fiemap___object58",
+      "program_id": 119,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fileattr_get___object58",
+      "program_id": 118,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fileattr_set___object58",
+      "program_id": 117,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_getattr___object58",
+      "program_id": 116,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_link___object58",
+      "program_id": 115,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_listxattr___object58",
+      "program_id": 114,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_lookup___object58",
+      "program_id": 113,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_mkdir___object58",
+      "program_id": 112,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_mknod___object58",
+      "program_id": 111,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_rename2___object58",
+      "program_id": 110,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_rmdir___object58",
+      "program_id": 109,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_setattr___object58",
+      "program_id": 108,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_symlink___object58",
+      "program_id": 107,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_tmpfile___object58",
+      "program_id": 106,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_unlink___object58",
+      "program_id": 105,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_fallocate___object59",
+      "program_id": 133,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_file_mmap_prepare___object59",
+      "program_id": 132,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_file_open___object59",
+      "program_id": 131,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_file_read_iter___object59",
+      "program_id": 130,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_file_splice_read___object59",
+      "program_id": 129,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_file_write_iter___object59",
+      "program_id": 128,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_ioctl___object59",
+      "program_id": 127,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_llseek___object59",
+      "program_id": 126,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_release_file___object59",
+      "program_id": 125,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_sync_file___object59",
+      "program_id": 124,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "generic_setlease___object59",
+      "program_id": 123,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "iocb_bio_iopoll___object59",
+      "program_id": 122,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "iter_file_splice_write___object59",
+      "program_id": 121,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_init_fs_context___object60",
+      "program_id": 100,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_kill_sb___object60",
+      "program_id": 98,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_alloc_inode___object61",
+      "program_id": 147,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_destroy_inode___object61",
+      "program_id": 146,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_dirty_inode___object61",
+      "program_id": 145,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_drop_inode___object61",
+      "program_id": 144,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_evict_inode___object61",
+      "program_id": 143,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_free_in_core_inode___object61",
+      "program_id": 142,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_freeze___object61",
+      "program_id": 141,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_put_super___object61",
+      "program_id": 140,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_show_options___object61",
+      "program_id": 139,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_shutdown___object61",
+      "program_id": 138,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_statfs___object61",
+      "program_id": 137,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_sync_fs___object61",
+      "program_id": 136,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_unfreeze___object61",
+      "program_id": 135,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    },
+    {
+      "program": "ext4_write_inode___object61",
+      "program_id": 134,
+      "load_error": 0,
+      "execution_tier": "trusted",
+      "load_rejection": null
+    }
+  ],
+  "raw_archive": "/workspaces/store/trees/edit-loop-native/raw/update-stream-independent-roots-stage14-20261129/load-output.tar.gz",
+  "scope": "same stage14 emitted ELF;empty cgroups;successful siblings publish/restore;missing native static-call provider remains a repair task;no application or complete-patch claim"
+}

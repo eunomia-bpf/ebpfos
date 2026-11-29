@@ -21,3 +21,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2622,middle-retained-stream-reader,0,False,6,4,,,,all step receipts retained;PGcheck0 omitted from old incomplete summary;old summary archived
 2624,exported-guest-status-host-control,0,True,,,,,,existing control passed1/1.93s;knownPGcheck0 preserved beside unknownRedis
 2625,middle-retained-stream-reader,0,False,6,4,4/4 produced-text versions,234759,PGcheck0;Redis unavailable,original application failure retained;explicit guest PGcheck0
+2623,stage14-independent-root-KVM-proof,0,True,,1,partial only;106/107 roots loaded,,not an application run,component CLI1/receipt-22;only ext4_fc_commit fails missing __SCT__;104 entry+6operations publish/restore/errors0;actual106trusted
+2626,named-load-rejection-reader-control,0,True,,,,,,existing control passed1/1.22s;full receipt missing callable preserved
