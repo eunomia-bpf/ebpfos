@@ -348,7 +348,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | 22 | 部分 | stock 1395 首看 40 臂、四负载各 10 臂（309f2d6670）；quiet-host 120 臂三臂同轮次（3fc22b9429） |
 | 23 | 部分 | W2 namei 与 W3 Bazel action 各十对跑完并撤回（8e8b6431d1、14f169a4f8）；W1 与系统调用部分未跑 |
 | 24 | 部分 | AOT 分层 ext4 1720 通过（c83292f1b4）：99 verified / 743 trusted、800/800 换上恢复；virtio AOT 分层未跑 |
-| 25 | 部分 | 8 行对照表（84e75b2d48）：只有 sched_ext 有历史计时，两份各自独立、且镜像早于冻结 c642 的 cohort——attach 中位 75.9354655 / 73.6069185 ms（从 fork 到观测到 enabled，**含 loader、验证与 JIT**）、detach 50.0091865 / 38.032566 ms；记录明写拿它除以已加载图后的 0.0327 ms 准备期更新系统调用**不构成切换加速**。**will 的保留配置里 `FUNCTION_TRACER`、`LIVEPATCH`、`SCHED_CLASS_EXT` 都没启用**（只有 `HAVE_LIVEPATCH` 不等于开启），所以 livepatch/kpatch/sched_ext 这几行是文档与历史计时，不是本底座上的运行；namei_ext 的历史内核对象 `621aff8d1b` 也已不可得（`mechanism-comparison-20261124/analysis.md`） |
+| 25 | 部分 | 8 行对照表（84e75b2d48）：只有 sched_ext 有历史计时，两份各自独立、且镜像早于冻结 c642 的 cohort——attach 中位 75.9354655 / 73.6069185 ms（从 fork 到观测到 enabled，**含 loader、验证与 JIT**）、detach 50.0091865 / 38.032566 ms；记录明写拿它除以已加载图后的 0.0327 ms 准备期更新系统调用**不构成切换加速**。**will 的保留配置里 `FUNCTION_TRACER`、`LIVEPATCH`、`SCHED_CLASS_EXT` 都没启用**（只有 `HAVE_LIVEPATCH` 不等于开启），所以 livepatch/kpatch/sched_ext 这几行是文档与历史计时，不是本底座上的运行；namei_ext 的历史内核对象 `621aff8d1b`（**源树对象、不是本仓库提交**）也已不可得（`mechanism-comparison-20261124/analysis.md`） |
 | 26 | 完成（有排除） | 120 臂、读 105、排除 15（3fc22b9429）；nginx Native/stock 0.7803、AOT/stock 0.6275 |
 
 ---
