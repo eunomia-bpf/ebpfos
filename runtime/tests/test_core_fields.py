@@ -156,9 +156,10 @@ word unrelated(void){return untouched.pointer!=0;}
             # supplies this record's unchanged physical representation.
             path=tmp_path/'side-old-without-entry-read.c'
             path.write_text((tmp_path/'side-old.c').read_text().replace('return p->value;','return 0;')+
-                'word original_reader(struct owner *o){return o->data->value;}')
+                'struct state *original_state(struct owner *o){return o->data;}'
+                'word original_reader(struct owner *o){return original_state(o)->value;}')
             source=tmp_path/'side-old-without-entry-read.bc'
-            subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',source],check=True)
+            subprocess.run(['clang-18','-O0','-g','-emit-llvm','-c',path,'-o',source],check=True)
         text=subprocess.check_output(['llvm-dis-18',source,'-o','-'],text=True)
         text='\n'.join(line for line in text.splitlines() if not re.search(r'call void @llvm\.dbg\.(value|declare|assign)\(',line))+'\n'
         (tmp_path/(label+'-without-locals.ll')).write_text(text)

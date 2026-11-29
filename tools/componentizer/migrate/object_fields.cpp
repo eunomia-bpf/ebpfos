@@ -27,6 +27,16 @@ int main(int argc,char **argv) {
    for(auto *root:roots(function,argv[5],argv[6]))
     if(rootRecord(root,false,oldState)==oldState)
      if(auto *shape=rootShape(root,oldState,before->getDataLayout(),false)){oldShape=shape;break;}
+   // Captured frontend IR can retain out-of-line accessors and argument
+   // allocas. Their Source return type and the caller's complete GEP shape
+   // describe the same record without first optimizing the reference module.
+   if(!oldShape)for(auto &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+    auto *callee=call->getCalledFunction();auto *scope=callee?callee->getSubprogram():nullptr;
+    if(!scope||!scope->getType())continue;
+    auto signature=scope->getType()->getTypeArray();
+    if(!signature.empty()&&pointerRecord(signature[0])==oldState)
+     if(auto *shape=rootShape(call,oldState,before->getDataLayout(),false)){oldShape=shape;break;}
+   }
    if(oldShape)break;
   }
   if(!oldShape)throw std::runtime_error("original owner module has no complete data-slot shape");
