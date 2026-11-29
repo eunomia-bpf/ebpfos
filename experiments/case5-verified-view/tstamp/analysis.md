@@ -184,10 +184,11 @@ c6426300d8, through the same component path and the same view.
 | RESULT | cleared | kept | cleared |
 | program rc | 1 | 0 | 1 |
 
-All three arms show `timestamp_truncate` loaded as its own entry and published
+Both inside arms show `timestamp_truncate` loaded as its own entry and published
 and restored, `load_error` 0, `tier`/`execution_tier` verified, target BTF
 106547, with 1,368 verified / 0 trusted / 0 refused, 1,334 entries published
-and restored, errors 0. The two inside arms are therefore identical in
+and restored, errors 0. The outside arm publishes nothing, so it has no entry,
+counts or receipt to report. The two inside arms are therefore identical in
 mechanism and receipt; only the spliced text differs, and only the arm
 carrying the post-v7.1.8 body changes the answer. The frozen-text control
 answers exactly as the arm with no publication at all, which is what makes the
