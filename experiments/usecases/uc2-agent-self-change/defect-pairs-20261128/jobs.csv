@@ -48,3 +48,4 @@ job,task,returncode,receipt
 2718,COMPILED_INPUT_PROOF_TIME,1,/workspaces/store/queue/job-2718/trials/1795967430014969694/receipt.json
 2720,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2720/trials/1795967478144981704/receipt.json
 2723,COMPILED_INPUT_RECORD_PROOF,,/workspaces/store/queue/job-2723/trials/1795967736234720196/receipt.json
+2724,PAIR97_PRODUCER_INPUT_RECORD,,/workspaces/store/queue/job-2724/trials/1795967788957507984/receipt.json
