@@ -5,7 +5,8 @@
   "raw_root": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-dynamic-20261129",
   "host_controls": [
     {"job":2800,"trial":"1795977383324176261","returncode":1,"result":"Both owner-slot executables return0; coverage assertion fails because Clang produced only separate GEPs. Input corrected to include equivalent legal fused GEPs explicitly.","raw":"attempt-2800/host"},
-    {"job":2802,"trial":"1795977501967522847","returncode":0,"result":"1 passed in9.00s. Both address forms execute; retained and added array entries update through the original source callee. Static array relocation executes and read-only reader has no side.writes annotation."}
+    {"job":2802,"trial":"1795977501967522847","returncode":0,"result":"1 passed in9.00s. Both address forms execute; retained and added array entries update through the original source callee. Static array relocation executes and read-only reader has no side.writes annotation.","raw":"host"},
+    {"job":2804,"trial":"1795977626065973367","returncode":0,"result":"1 passed in54.56s. Candidate owner shape is reused by an offset-zero load without a typed GEP or local record description."}
   ],
   "values": {
     "initial_retained": [7,8,9,10,11],
@@ -17,6 +18,9 @@
     "static_after_write": [13,14,15,16,17],
     "static_value": 7
   },
-  "next_control": "Offset-zero reader without a typed GEP or local record description, then frozen-Native guest execution using dynamic-kvm-config.json.",
-  "scope": "Produced Native compiler-value controls only. Actual ext4 preparation2803 still fails; no BPF load, kernel method, live component publication, application continuity or dynamic object storage/lifetime result. No kernel/image build or original-stream replay."
+  "pending": [
+    {"job":2805,"trial":"1795977666377425613","kind":"kvm","config":"dynamic-kvm-config.json","input":"Already-produced2802 Native bodies; no rebuild. All configured inputs and image exist; CLI syntax reviewed, no dry-run switch.","memory_mib_requested":2048,"cpus":4},
+    {"job":2807,"trial":"1795977795647880229","kind":"host","question":"Do PHI/select owner merges retain the selected original allocation and its own added storage?"}
+  ],
+  "scope": "Produced Native compiler-value controls only. Actual ext4 preparation2806 still fails; no BPF load, kernel method, live component publication, application continuity or dynamic object storage/lifetime result. No kernel/image build or original-stream replay."
 }
