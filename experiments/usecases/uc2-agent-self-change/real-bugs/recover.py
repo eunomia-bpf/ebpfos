@@ -330,6 +330,161 @@ def producer_load_plan(pairs, components, out, tree=None):
     return versions
 
 
+def defect_replay_report(replays, record, out, dry_run=False):
+    """Join retained verdicts with direct replays and report changed-line locations."""
+    import re
+    from concurrent.futures import ThreadPoolExecutor
+    from verifier.tools.componentizer.effects import sites
+
+    record, out = Path(record), Path(out)
+    baseline = record.parent / "real-bugs/final-isolation-20261122"
+    pairs = list(csv.DictReader((baseline / "pairs.csv").open()))
+    producer = list(csv.DictReader((record / "producer-versions.csv").open()))
+    selected = {row["pair"] for row in producer}
+    versions = {}
+    for replay in replays:
+        for row in sites.collect(Path(replay))["versions"]:
+            origin = row["origin"]
+            versions[(str(origin["pair"]), origin["version"])] = row
+    kernel = Path("kernel").resolve()
+
+    def git(*args):
+        result = subprocess.run(["git", "--no-lazy-fetch", "-C", str(kernel), *args],
+                                capture_output=True, text=True)
+        return result.stdout if result.returncode == 0 else None
+
+    def gaps(row):
+        key = (row["pair"], row["version"])
+        version = versions.get(key)
+        result = dict(pair=row["pair"], commit=row["commit"], function=row["function"],
+                      version=row["version"], producer_status=row["status"],
+                      verdict=version.get("verdict", "incomplete") if version else "inputs_unavailable",
+                      load_error=version.get("load_error") if version else None,
+                      gap="NONE", symbol="", evidence=row["preparation"])
+        if row["status"] != "PRODUCED":
+            result["gap"] = {"NO_EMITTED_ENTRY": "SOURCE_ENTRY", "CODEGEN_ERROR": "CODEGEN"}.get(
+                row["status"], "TYPE_CORRESPONDENCE")
+            log = Path(row["preparation"]).parent / row["version"] / "component/frontend.log"
+            if log.is_file():
+                for line in log.read_text(errors="replace").splitlines():
+                    if "error:" in line:
+                        match = re.search(r"(?:identifier|type name|named|of|function) '([^']+)'", line)
+                        result["symbol"] = match.group(1) if match else ""
+                        result["evidence"] = str(log)
+                        break
+        elif version and version.get("verdict") not in ("verified", "rejected"):
+            rows = json.loads(Path(version["verdict_file"]).read_text())
+            origin = version["origin"]
+            attempt = next((r for r in rows if all(r.get(k) == origin.get(k)
+                           for k in ("object", "program", "function"))), {})
+            diagnostic = attempt.get("first_diagnostic") or attempt.get("diagnostic", "")
+            match = re.search(r"symbol ['\"]?([A-Za-z0-9_.$]+)", diagnostic)
+            result["symbol"] = match.group(1) if match else ""
+            result["gap"] = ("STRING_LITERAL" if ".str" in diagnostic else
+                             "NATIVE_OR_PROVIDER_SYMBOL" if "symbol" in diagnostic else
+                             "CALL_FORM" if "call" in diagnostic.lower() else
+                             "TYPE_CORRESPONDENCE" if any(x in diagnostic.lower() for x in ("type", "btf")) else
+                             "RUNNER_INCOMPLETE" if version.get("verdict") == "incomplete" else
+                             "LOAD_DIAGNOSTIC_OTHER")
+            result["evidence"] = version["verdict_file"]
+        elif version is None:
+            result["gap"] = "NO_VERSION_RECORD"
+        return result
+
+    gap_rows = list(map(gaps, producer))
+    by_gap = {(r["pair"], r["version"]): r for r in gap_rows}
+
+    def pair_result(pair):
+        row = {k: pair[k] for k in ("pair", "commit", "function")}
+        for side in ("old", "new"):
+            value = versions.get((pair["pair"], side))
+            row[side + "_verdict"] = (value["verdict"] if value else
+                                      "inputs_unavailable" if pair["pair"] in selected else pair[side + "_status"])
+            row[side + "_load_error"] = value.get("load_error", "") if value else ""
+            row[side + "_evidence"] = value["verdict_file"] if value else str(baseline / "entries.csv")
+        row.update(refused_function="", refused_instruction="", source_file="", compiled_line="",
+                   old_line="", old_hunk_start="", old_hunk_count="", new_hunk_start="",
+                   new_hunk_count="", changed_hunk="", correspondence="NOT_REFUSED")
+        before = versions.get((pair["pair"], "old"))
+        if not before or before.get("verdict") != "rejected":
+            if row["old_verdict"] == "rejected":
+                row["correspondence"] = "RETAINED_LOG_UNAVAILABLE"
+            return row
+        attempts = json.loads(Path(before["verdict_file"]).read_text())
+        origin = before["origin"]
+        attempt = next(r for r in attempts if all(r.get(k) == origin.get(k)
+                       for k in ("object", "program", "function")))
+        instruction = attempt.get("instruction")
+        row["refused_instruction"] = instruction if instruction is not None else ""
+        active = re.findall(r"Validating ([A-Za-z0-9_.$]+)\(\) func#", attempt.get("diagnostic", ""))
+        function = active[-1] if active else pair["function"]
+        row["refused_function"] = function
+        row["correspondence"] = "NO_INSTRUCTION_LOCATION"
+        if instruction is None:
+            return row
+        report = sites.program_report(before)
+        locations = [x["source"] for x in report.get("reached_sources", [])
+                     if x.get("function") == function and x.get("instruction") == instruction]
+        coordinates = {(x.get("file"), x.get("line")) for x in locations}
+        if len(coordinates) != 1:
+            return row
+        file, line = coordinates.pop()
+        if not file or not line:
+            return row
+        file = file.removeprefix("/ebpfos/source/").removeprefix(str(kernel) + "/")
+        row.update(source_file=file, compiled_line=line, correspondence="TYPE_CORRESPONDENCE")
+        old = git("show", pair["commit"] + "^:" + file)
+        if old is None:
+            return row
+        production = by_gap.get((pair["pair"], "old"))
+        # The overlay records the actual historical translation unit used by the producer.
+        input_path = kernel / file
+        if production:
+            preparation = Path(production["evidence"])
+            original = next((r for r in producer if r["pair"] == pair["pair"] and r["version"] == "old"), None)
+            if original:
+                overlay = Path(original["preparation"]).parent / "old/source-overlay.json"
+                if overlay.is_file():
+                    for root in json.loads(overlay.read_text()).get("roots", []):
+                        if root.get("name") == str(input_path):
+                            input_path = Path(root["external-contents"])
+        if not input_path.is_file() or input_path.read_text() != old:
+            return row
+        row.update(old_line=line, changed_hunk=0, correspondence="EXACT_FILE")
+        patch = git("diff", "--no-ext-diff", "--unified=0", pair["commit"] + "^", pair["commit"], "--", file)
+        for old_start, old_count, new_start, new_count in re.findall(
+                r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", patch or "", re.M):
+            a, b, c, d = int(old_start), int(old_count or 1), int(new_start), int(new_count or 1)
+            if a <= line < a + b:
+                row.update(old_hunk_start=a, old_hunk_count=b, new_hunk_start=c,
+                           new_hunk_count=d, changed_hunk=1)
+                break
+        return row
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pair_rows = list(pool.map(pair_result, pairs))
+    counts = []
+    for gap in sorted({r["gap"] for r in gap_rows}):
+        members = [r for r in gap_rows if r["gap"] == gap]
+        counts.append(dict(gap=gap, version_slots=len(members), pairs=len({r["pair"] for r in members})))
+    summary = dict(pairs=len(pair_rows), version_slots=len(gap_rows),
+                   fully_decided=sum(r["old_verdict"] in ("verified", "rejected") and
+                                     r["new_verdict"] in ("verified", "rejected") for r in pair_rows),
+                   changed_hunk_pairs=sum(r["changed_hunk"] == 1 for r in pair_rows),
+                   correspondence_open=sum(r["old_verdict"] == "rejected" and
+                                           r["changed_hunk"] == "" for r in pair_rows))
+    if not dry_run:
+        out.mkdir(parents=True, exist_ok=True)
+        for name, rows in (("version-load-gaps.csv", gap_rows), ("version-load-gap-counts.csv", counts),
+                           ("pair-verdicts.csv", pair_rows)):
+            with (out / name).open("w") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+        (out / "verdict-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    return summary
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -352,7 +507,14 @@ def main():
     parser.add_argument('--producer-pairs', type=Path)
     parser.add_argument('--producer-components', type=Path)
     parser.add_argument('--producer-out', type=Path)
+    parser.add_argument("--defect-replay", type=Path, nargs="+")
+    parser.add_argument("--defect-record", type=Path, default=Path("experiments/usecases/uc2-agent-self-change/defect-pairs-20261128"))
+    parser.add_argument("--defect-out", type=Path)
     args = parser.parse_args()
+    if args.defect_replay:
+        summary = defect_replay_report(args.defect_replay, args.defect_record, args.defect_out or args.defect_record, args.dry_run)
+        print(json.dumps(summary))
+        return
     if args.producer_pairs:
         producer_load_plan(args.producer_pairs, args.producer_components, args.producer_out, args.tree)
         return 0
