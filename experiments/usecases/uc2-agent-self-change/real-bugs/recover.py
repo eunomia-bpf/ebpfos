@@ -190,6 +190,70 @@ def report_retained(config):
     print(json.dumps(summary))
 
 
+def load_gap_inventory(record: Path, out: Path):
+    """Inventory unresolved version slots without rerunning a cohort."""
+    from collections import Counter, defaultdict
+    import re
+
+    pairs = list(csv.DictReader((record / "pairs.csv").open()))
+    entries = defaultdict(list)
+    for row in csv.DictReader((record / "entries.csv").open()):
+        entries[row["pair"], row["version"]].append(row)
+    rows = []
+    selected = []
+    for pair in pairs:
+        if pair["old_status"] in {"verified", "rejected"} and pair["new_status"] in {"verified", "rejected"}:
+            continue
+        selected.append(pair)
+        for version in ("old", "new"):
+            variants = entries[pair["pair"], version]
+            if not variants:
+                variants = [dict(status="unrecorded", load_error="", first_diagnostic="", object="", program="", census="")]
+            for entry in variants:
+                status = entry["status"]
+                diagnostic = entry["first_diagnostic"]
+                symbol = re.search(r"(?:symbol|target|type)[ =:'\"]+([\w.$]+)", diagnostic)
+                symbol = symbol.group(1) if symbol else ""
+                if status in {"verified", "rejected"}:
+                    gap = "NONE"
+                elif status == "unrecorded":
+                    gap = "NO_VERSION_RECORD"
+                elif status == "incomplete":
+                    gap = "LOAD_INCOMPLETE"
+                elif not diagnostic:
+                    gap = "LOAD_DIAGNOSTIC_MISSING"
+                elif ".str" in diagnostic:
+                    gap = "STRING_LITERAL"
+                elif "symbol" in diagnostic:
+                    gap = "NATIVE_OR_PROVIDER_SYMBOL"
+                elif "call" in diagnostic.lower():
+                    gap = "CALL_FORM"
+                elif "type" in diagnostic.lower() or "btf" in diagnostic.lower():
+                    gap = "TYPE_CORRESPONDENCE"
+                else:
+                    gap = "LOAD_DIAGNOSTIC_OTHER"
+                rows.append(dict(pair=pair["pair"], commit=pair["commit"], function=pair["function"],
+                                 version=version, status=status, load_error=entry["load_error"],
+                                 gap=gap, symbol=symbol, object=entry["object"],
+                                 program=entry["program"], evidence=entry["census"]))
+    out.mkdir(parents=True, exist_ok=True)
+    for name, values in (("load-gaps.csv", rows), ("unresolved-pairs.csv", selected)):
+        with (out / name).open("w") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(values[0]))
+            writer.writeheader()
+            writer.writerows(values)
+    totals = Counter(row["gap"] for row in rows)
+    with (out / "load-gap-counts.csv").open("w") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("gap", "entry_variants", "version_slots", "pairs"))
+        for gap, count in sorted(totals.items()):
+            subset = [row for row in rows if row["gap"] == gap]
+            writer.writerow((gap, count, len({(row["pair"], row["version"]) for row in subset}),
+                             len({row["pair"] for row in subset})))
+    return dict(pairs=len(selected), versions=len({(row["pair"], row["version"]) for row in rows}),
+                entry_variants=len(rows), gaps=dict(totals))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -207,7 +271,12 @@ def main():
     parser.add_argument('--publish-scope', action='store_true', help='publish the post-fix holder package for a selected cgroup and exercise fork controls')
     parser.add_argument('--admit-all', action='store_true', help='attempt all projected fixes on the current configuration')
     parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
+    parser.add_argument("--load-gap-record", type=Path)
+    parser.add_argument("--load-gap-out", type=Path)
     args = parser.parse_args()
+    if args.load_gap_record is not None:
+        print(json.dumps(load_gap_inventory(args.load_gap_record, args.load_gap_out)))
+        return
     if args.report_retained:
         if args.dry_run:
             print(json.dumps(dict(report=str(args.report_retained), build=False, guest=False)))
