@@ -1,0 +1,9 @@
+{
+  "pairs": 103,
+  "version_slots": 132,
+  "fully_decided": 83,
+  "changed_hunk_pairs": 1,
+  "correspondence_open": 27,
+  "verdict_pairs": 85,
+  "program_level_refusals": 4
+}
