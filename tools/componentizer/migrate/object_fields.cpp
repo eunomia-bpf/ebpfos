@@ -27,7 +27,9 @@ GlobalVariable *objectSideMap(Module &module,DIBuilder &debug,DIFile *file,
  members.push_back(debug.createMemberType(file,"value",file,1,64,64,64*index++,DINode::FlagZero,debug.createPointerType(viewDebug,64)));
  auto *type=StructType::create(context,cells,"object_side_map");
  auto *description=debug.createStructType(file,"object_side_map",file,1,384,64,DINode::FlagZero,nullptr,debug.getOrCreateArray(members));
- auto *map=new GlobalVariable(module,type,false,GlobalValue::LinkOnceODRLinkage,ConstantAggregateZero::get(type),name);
+ // Ordinary weak map definitions coalesce across producer units and remain
+ // allocated variables in BTF. Linkonce-ODR variables lose that BTF record.
+ auto *map=new GlobalVariable(module,type,false,GlobalValue::WeakAnyLinkage,ConstantAggregateZero::get(type),name);
  map->setDSOLocal(true);map->setSection(".maps");map->setAlignment(Align(8));
  map->addDebugInfo(debug.createGlobalVariableExpression(file,name,name,file,1,description,false));
  return map;
