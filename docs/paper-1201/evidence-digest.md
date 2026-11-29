@@ -241,7 +241,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 19/20 次回到目标位置；
 - 最大日志超限比（AOT/Native）1.662；
 - PostgreSQL 吞吐代价 1.109；
-- 每臂 receipt -1，848 条 findings——记录已把 848 归到 **52 个 EPERM + 7 个 ENOENT 对象加载**，不是 848 个不同问题；
+- 每臂 receipt -1、`pipeline_bugs` 848——按 `restore-wait-20261123/case3/analysis.md` 的加载台账，这 848 是**失败函数台账行**（696 EPERM-only + 29 ENOENT-only + 123 两者跨副本 = 848，`failed-functions.csv`），归到 **52 个 EPERM + 7 个 ENOENT 加载对象（共 59 个对象）**，其中 517 条另有成功副本，所以不是 848 个不同问题；
   每臂发布/恢复 514/514，实际加载 681 trusted / 0 verified（metadata 的 verified=907 不是实际执行层）。
 - 候选是同源 unroll4，不是另一种实时实现。
 
