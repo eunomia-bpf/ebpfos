@@ -387,7 +387,11 @@ word unrelated(void){return untouched.pointer!=0;}
         assert detail['map']=='__side_objects_state' and detail['forget']=='service_lookup_forget'
         optimized=tmp_path/('service-'+label+'-optimized.bc')
         subprocess.run(['opt-18','-passes=default<O2>',detail['ir'],'-o',optimized],check=True)
-        subprocess.run(['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',optimized,'-o',tmp_path/('service-'+label+'.o')],check=True)
+        obj=tmp_path/('service-'+label+'.o')
+        subprocess.run(['llc-18','-march=bpf','-mcpu=v3','-filetype=obj','-stack-size-section',optimized,'-o',obj],check=True)
+        from tools.aot.frames import frames
+        (tmp_path/('service-'+label+'.frames.tsv')).write_text(''.join(
+            f'{name}\t{size}\n' for name,size in frames(obj).items()))
 
     for label,fields in [('old','word value;word slots[5];'),('new','word slots[5];word value;')]:
         path=tmp_path/('dynamic-static-'+label+'.c')
