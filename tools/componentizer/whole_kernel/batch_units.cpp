@@ -338,11 +338,15 @@ public:
 // All output is complete before successful termination. Reclaiming the
 // image's LLVMContext one node at a time can retain gigabytes for minutes;
 // the operating system can release this short-lived producer immediately.
-[[noreturn]] static void finishOutput(raw_fd_ostream &stream) {
+[[noreturn]] static void finishOutput(raw_fd_ostream &stream,
+    StringRef pending = {}, StringRef output = {}) {
   stream.close();
   // Preserve the I/O error handling normally done by the stream destructor.
   if (stream.has_error())
     report_fatal_error(Twine("IO failure on output stream: ") + stream.error().message());
+  if (!pending.empty())
+    if (auto error = sys::fs::rename(pending, output))
+      report_fatal_error(Twine("cannot publish extraction manifest: ") + error.message());
   outs().flush();
   errs().flush();
   sys::Process::Exit(0, /*NoCleanup=*/true);
@@ -530,8 +534,15 @@ int main(int argc, char **argv) {
       sys::Process::Exit(result, /*NoCleanup=*/true);
     }
   }
-  raw_fd_ostream manifest(Out + "/functions-" + std::to_string(Shard) + ".tsv", ec);
+  std::string manifestPath = Out + "/functions-" + std::to_string(Shard) + ".tsv";
+  SmallString<256> pendingManifest;
+  int manifestDescriptor;
+  ec = sys::fs::createUniqueFile(Twine(manifestPath) + ".pending-%%%%%%",
+      manifestDescriptor, pendingManifest);
   if (ec) { errs() << ec.message(); return 1; }
+  // Make consumes the final TSV as the completed extraction target. Keep
+  // interrupted progress beside it until every selected body is written.
+  raw_fd_ostream manifest(manifestDescriptor, /*shouldClose=*/true);
   manifest << "id\tfunction\tcallees\tindirect\tassembly\tnative_callees\tnative_entry";
   if(SourceIdentities)manifest << "\tsource_unit";
   if (!ExistingUnits.empty()) manifest << "\tunchanged";
@@ -831,5 +842,5 @@ int main(int argc, char **argv) {
   }
   rusage usage{};
   if (!getrusage(RUSAGE_SELF, &usage)) errs() << "WK_EXTRACT_PEAK_KIB " << usage.ru_maxrss << '\n';
-  finishOutput(manifest);
+  finishOutput(manifest, pendingManifest, manifestPath);
 }

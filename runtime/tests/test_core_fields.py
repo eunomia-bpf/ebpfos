@@ -63,7 +63,7 @@ word unrelated(void){return untouched.pointer!=0;}
 
     side=toolchain.path('test-migrate-object_fields')
     for label,fields,read in [('side-old','word padding,value;','p->value'),('side-new','word padding,value,extra;float fraction;int *marker;','p->value+p->extra+(word)(p->fraction*4)+(p->marker?*p->marker:0)')]:
-        text='typedef unsigned long word;struct state;struct owner {struct state *data;};struct state {'+fields+'};word entry(struct owner *o){struct state *p=o->data;return '+read+';}int initialize(void){return 17;}'
+        text='typedef unsigned long word;struct stable {word value;};struct stable unchanged;struct state;struct owner {struct state *data;};struct state {'+fields+'};word entry(struct owner *o){struct state *p=o->data;return '+read+';}int initialize(void){return 17;}'
         if label=='side-new':text+='word independent_value(struct state *p){struct state local={2,7,19};asm volatile("" : : "r"(&local) : "memory");return p->value+p->extra+local.value+local.extra;}'
         path=tmp_path/(label+'.c');path.write_text(text)
         subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/(label+'.bc')],check=True)
@@ -176,10 +176,10 @@ word unrelated(void){return untouched.pointer!=0;}
     with ZipFile(archived,'w')as saved:
         saved.writestr('candidate.bc.gz',gzip.compress((tmp_path/'side-new.bc').read_bytes()))
     prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='typed-owner'),
-        original_ir=tmp_path/'side-old.bc',new_ir=dict(archive=str(archived),member='candidate.bc.gz'),types={'state':'state','owner':'owner'},
+        original_ir=tmp_path/'side-old.bc',new_ir=dict(archive=str(archived),member='candidate.bc.gz'),types={'state':'state','stable':'stable'},
         object_fields={'state':dict(owner='owner',data_field='data',initializer='initialize',
                                    defaults={'extra':42,'fraction':0x3f800000,'marker':0}),
-                       'owner':dict(initializer='unchanged_owner_initialize',defaults={})})],
+                       'stable':dict(initializer='unchanged_stable_initialize',defaults={})})],
         work=tmp_path/'routed-side',tools=object_tool.parent)
     assert prepared['status']=='prepared' and prepared['strategy']=='fields'
     routed=prepared['versions'][0]
