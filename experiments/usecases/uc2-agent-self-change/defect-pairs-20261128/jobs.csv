@@ -31,3 +31,5 @@ job,task,returncode,receipt
 2682,REFUSAL_LOCATION_HOST_ENTRYPOINT,1,/workspaces/store/queue/job-2682/trials/1795961640067409461/receipt.json
 2683,REFUSAL_LOCATION_HOST_PROOF,0,/workspaces/store/queue/job-2683/trials/1795961724304957092/receipt.json
 2684,SUBPROGRAM_RETAINED_REPORT,0,/workspaces/store/queue/job-2684/trials/1795961760007781033/receipt.json
+2687,NATIVE_PROVIDER_GAP_HOST_PROOF,0,/workspaces/store/queue/job-2687/trials/1795962517745749323/receipt.json
+2688,NATIVE_PROVIDER_RETAINED_REPORT,0,/workspaces/store/queue/job-2688/trials/1795962605664744374/receipt.json

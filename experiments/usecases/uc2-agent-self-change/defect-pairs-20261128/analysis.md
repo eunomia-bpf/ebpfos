@@ -97,3 +97,12 @@ Pair 95: `copy_process`; job 2660 rc 0; old/new `rejected`/-13; PC 25; kernel/fo
 - subprogram-evidence-20261129/pair-verdicts.csv; subprogram-refusal-sites.csv: pairs 13, 14, 20, 34, 70; five HUNK_NONMATCH correspondences closed from retained KVM captures and source overlays.
 - 103 pairs: 85 DECIDED; 18 OPEN. Pre-fix refusal: 1 CONFIRMED_HUNK_MATCH; 36 CONFIRMED_HUNK_NONMATCH; 31 LOCATION_OPEN (26 RETAINED_LOG_UNAVAILABLE, 4 INSTRUCTION_INDEX_UNAVAILABLE, 1 DEBUG_LINE_ZERO).
 - The confirmed hunk-match count remains 1; 49 pairs retain an open verdict or refusal-location correspondence.
+
+2026-11-29 native-provider:
+
+- b25bb140bb + 8e7f52255c: Native-provider address failures retained as load gaps; raw verdict codes unchanged; load-complete definitions unchanged.
+- 2687: HOST_PROOF/0; 2688: RETAINED_REPORT/0. native-provider-evidence-20261129/pair-verdicts.csv; native-provider-gaps.csv; unindexed-verdicts.csv.
+- CORRECTION: pair64 getconsxy and pair94 hidinput_report_event old/new return -22 before instruction checking. The prior load-complete count 85 included these two pairs; the corrected count is 83/103. Raw verdict-pair count: 85/103. Incomplete loads/generated versions: 20 pairs.
+- getconsxy/hidinput_report_event: Native symbol absent; shared Source entry absent; frozen CONFIG_VT/CONFIG_INPUT disabled. No image, kernel, Native or configuration changes.
+- Pair100: COMPILETIME_MINMAX_SIGNEDNESS, __compiletime_assert_612; old/new compiled source lines 586/590. Pairs0/63: CALL_GRAPH_RECURSION, no instruction index. These are not instruction-to-hunk correspondences.
+- Pre-fix hunk matches confirmed: 1; nonmatches confirmed: 36; raw refusal locations open: 31. ARCHIVE_CONNECT/255/CONNECT_TIMEOUT; 26 retained-log paths remain unavailable. No cohort replay.

@@ -1,0 +1,9 @@
+pair,function,version,verdict,load_error,instruction,cause,symbol,verifier_file,verifier_line,evidence
+0,check_mem_reg,old,rejected,-22,,CALL_GRAPH_RECURSION,,kernel/kernel/bpf/verifier.c,6092,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-batches/native/load-000/verdict/verifications.json
+0,check_mem_reg,new,rejected,-22,,CALL_GRAPH_RECURSION,,kernel/kernel/bpf/verifier.c,6092,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-batches/native/load-000/verdict/verifications.json
+63,parse_probe_arg,old,rejected,-22,,CALL_GRAPH_RECURSION,,kernel/kernel/bpf/verifier.c,6092,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-batches/native/load-008/verdict/verifications.json
+63,parse_probe_arg,new,rejected,-22,,CALL_GRAPH_RECURSION,,kernel/kernel/bpf/verifier.c,6092,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-batches/native/load-008/verdict/verifications.json
+64,vcs_write,old,rejected,-22,,KERNEL_NATIVE_PROVIDER_ABSENT,getconsxy,kernel/kernel/bpf/verifier.c,3164,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-batches/native/load-008/verdict/verifications.json
+64,vcs_write,new,rejected,-22,,KERNEL_NATIVE_PROVIDER_ABSENT,getconsxy,kernel/kernel/bpf/verifier.c,3164,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-batches/native/load-008/verdict/verifications.json
+94,hid_report_raw_event,old,rejected,-22,,KERNEL_NATIVE_PROVIDER_ABSENT,hidinput_report_event,kernel/kernel/bpf/verifier.c,3164,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-retained-logs/native/load-000/verdict/verifications.json
+94,hid_report_raw_event,new,rejected,-22,,KERNEL_NATIVE_PROVIDER_ABSENT,hidinput_report_event,kernel/kernel/bpf/verifier.c,3164,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-retained-logs/native/load-000/verdict/verifications.json
