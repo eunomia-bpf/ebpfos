@@ -101,3 +101,15 @@ expected benefit; no new timing-path counter is added to resolve them.
 Retained00-native-process/00-aot-process logs each record one successful
 FIFO setup and no failure, not a new branch-execution witness. Compilation
 and preparation receipts are retained beside producer-summary-2643.json.
+
+2650/trial1795952692252903383 starts11:44:52UTC on2a2e0910a8,
+VERIFY/kvm8GiB reference with12GiB address-space limit;26GiB is available
+before submission. The actual Running task command names that exact request,
+lane,group and working directory. This is the sole new implementation
+cohort: the same original40plans and commands, new two-root loop version,
+and unchanged bootstrap/map-create holders. Both packages stay fixed until
+the job ends. No guest result, branch hit or performance improvement is
+claimed from selection. The selected request is retained beside
+scoped-selection-2650.json. Terminal collection will retain all40rows,
+missing observations, loop findings, positions, controller statuses and host
+contention before comparing the requested metrics with1725 and2009.
