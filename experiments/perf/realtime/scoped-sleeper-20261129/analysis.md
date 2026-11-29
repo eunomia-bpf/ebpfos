@@ -171,3 +171,16 @@ Raw guest outputs remain in the original store. No gain is claimed and no
 conclusion about expiry-branch hit frequency follows. A correction of this
 named producer regression can reuse the existing compiled timer objects;
 it requires no image/compiler build or benchmark change.
+
+Corrective preparation reuses the already bound two-root objects via
+component/prepare.py --package-only. Base-package assembly now invokes the
+same compact runtime packing and aot.vmlinux metadata path as the original
+control's pack_runtime. Its existing object stripper/coalescer/gzip writer
+is reused; no parallel compressor, new loader or diagnostic gate is added.
+The timer source and compiled closure stay fixed. After checking the actual
+packed artifacts and host-dry-running all40plans/14scripts again, the
+named-defect corrective cohort uses a fresh raw destination,
+20261129-verify-ros2-scopes-sleeper-packed. The original2650 data remains
+separate and is not pooled into the corrected measurements. This correction
+addresses a demonstrated input regression, not host noise or an unfavorable
+timing result.

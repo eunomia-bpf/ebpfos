@@ -12,5 +12,7 @@
   "comparison_jobs": [1725, 2009],
   "code_generation_control_commit": "33940da22a",
   "implementation_scope": "Ordinary first-enqueue reprogram request only; the frozen active/deferred/remote paths retain their behavior",
-  "results": "Pending emitted closure, host prepare and actual guest execution"
+  "results": "2650 fully attempted; OOM invalidates benefit inference because the merged package omitted runtime packing",
+  "corrective_run": "20261129-verify-ros2-scopes-sleeper-packed",
+  "corrective_preparation": "Existing compact runtime object packing and Native-BTF provider metadata, reusing bound objects with --package-only; no timer source, image or benchmark change"
 }

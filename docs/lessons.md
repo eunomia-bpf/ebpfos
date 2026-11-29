@@ -2,6 +2,8 @@
 
 ## Must read
 
+- [Guest runtime object packing](lessons/runtime-object-packaging.md) — Packaging: compiler entry objects can be much larger than the measured runtime payload; reuse the existing packing and provider metadata when merging a component.
+
 Start with these operational lessons for the current work. Historical compiler and verification lessons record the behavior of their original cohorts; current check integration is specified by [AGENTS.md](../AGENTS.md) and [verifier/README.md](../verifier/README.md). The grouped catalog below is a reference, not a reading assignment. Recurrences belong in the existing lesson; add a file only for a genuinely new problem.
 
 - [Shared checkout commits](lessons/shared-checkout-commits.md) — Process: explicit paths do not isolate foreign hunks within a shared file, and a failed ownership check must stop its dependent commit.

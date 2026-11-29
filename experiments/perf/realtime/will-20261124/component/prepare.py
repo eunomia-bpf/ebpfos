@@ -43,6 +43,23 @@ def splice(original, definition, functions):
     return preamble + text
 
 
+def assemble_package(args, entries):
+    """Use the control's compact runtime transport when merging its entries."""
+    from runtime.link.image import prepare as package
+    from tools.aot.outputs import write_if_changed
+
+    for entry in entries:
+        entry['tier'] = 'trusted'
+    if args.base_package:
+        targets = {entry['target'] for entry in entries}
+        previous = json.loads((args.base_package / 'entries.json').read_text())
+        entries = [entry for entry in previous if entry['target'] not in targets] + entries
+    package(entries, args.out / 'package', pack_objects=bool(args.base_package),
+            native_image=args.tree / 'inputs/aot.vmlinux' if args.base_package else None)
+    write_if_changed(args.out / 'package/entries.json', json.dumps(entries, indent=2) + '\n')
+    return entries
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -57,6 +74,8 @@ def main():
                         help='additional source/recipe/definition/roots records in this same component')
     parser.add_argument('--base-package', type=Path,
                         help='retain the existing package entries, replacing only the selected targets')
+    parser.add_argument('--package-only', action='store_true',
+                        help='reuse existing bound objects and run only the runtime packaging step')
     args = parser.parse_args()
 
     source = ROOT / 'kernel' / args.source
@@ -69,14 +88,23 @@ def main():
                   image_build=False, guest=False, publication=False)
     if units: record['additional_units'] = units
     if args.base_package: record['base_package'] = str(args.base_package)
+    record.update(package_only=args.package_only, compact_runtime=bool(args.base_package))
     if args.dry_run:
         print(json.dumps(record))
+        return
+
+    if args.package_only:
+        retained = json.loads((args.out / 'preparation.json').read_text())
+        entries = assemble_package(args, json.loads((args.out / 'bound/entries.json').read_text()))
+        retained.update(record, entries=len(entries), package=str(args.out / 'package'))
+        (args.out / 'preparation.json').write_text(json.dumps(retained, indent=2) + '\n')
+        print(json.dumps(dict(package=str(args.out / 'package'), entries=len(entries),
+                              package_only=True, source_compilation=False)))
         return
 
     from runtime.link.source_proposal import prepare, original_facts
     from tools.aot.bind_koperations import TargetBindings, prepare as bind
     from tools.aot.outputs import write_if_changed
-    from runtime.link.image import prepare as package
 
     args.out.mkdir(parents=True, exist_ok=True)
     from tools.common import thread_map
@@ -155,13 +183,7 @@ def main():
     bind(entries, resolver, bound, codegen=compiler / 'bpf-codegen', bind_pools=True,
          original_entries=original_entries)
     entries = json.loads((bound / 'entries.json').read_text())
-    for entry in entries:
-        entry['tier'] = 'trusted'
-    if args.base_package:
-        targets = {entry['target'] for entry in entries}
-        previous = json.loads((args.base_package / 'entries.json').read_text())
-        entries = [entry for entry in previous if entry['target'] not in targets] + entries
-    package(entries, args.out / 'package')
+    entries = assemble_package(args, entries)
     record.update(package=str(args.out / 'package'), changed_source=str(changed),
                   overlay=str(overlay), entries=len(entries),
                   proposed_callees=sorted(proposed), native_boundary=str(native_symbols),
