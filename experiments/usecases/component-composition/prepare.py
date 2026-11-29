@@ -606,6 +606,16 @@ def preserve_producer_records(out, *, names=None,extra_paths=()):
     return archive
 
 
+def current_producer_outputs(directory):
+    """Current replaceable products, excluding already-retained generations."""
+    records=[]
+    for path in directory.iterdir()if directory.exists()else():
+        logical=path.with_suffix('')if path.suffix in ('.gz','.zst','.xz')else path
+        if logical.suffix not in ('.bc','.o','.json','.log','.csv','.tsv','.entries','.yaml','.txt'):continue
+        if path.is_file()and not path.is_symlink():records.append(path)
+    return records
+
+
 def prepare(tree, config, *, catalog=None, out=None, releases=None, prefixes=None, reuse_baseline=False,
             estimated_additional_gib=None,retain_intermediates=False,reuse_captured=False,
             native_formals=None,native_entry_abi=False,retain_load_ir=False,native_pointer_fields=None):
@@ -1016,24 +1026,12 @@ def main():
         else:print(json.dumps(restore_retained(sorted(paths),args.out,jobs=os.cpu_count()or 1)))
         return
     if args.compress_identity_units or args.compress_unit_copies or args.compress_records or args.compress_closed_tree:
-        from tools.aot.outputs import compress_retained,opened_file_ids
+        from tools.aot.outputs import compress_retained,opened_file_ids,closed_record_paths
         roots=args.compress_records or [args.compress_closed_tree or args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units']
         suffixes=tuple(args.record_suffix or ('.img','.json','.yaml','.txt','.csv','.log','.d'))if args.compress_records else('.bc',)
-        from tools.common import thread_map
-        def selected(root):
-            result=[]
-            for path in root.rglob('*'):
-                previous=args.retention_include_previous and 'previous-runs'in path.relative_to(root).parts
-                if not previous and any(path.is_relative_to(p)for p in args.retention_exclude_tree):continue
-                if not(previous or args.compress_closed_tree or path.name.endswith(suffixes)):continue
-                if not path.is_file()or path.is_symlink():continue
-                if path.stat().st_size<args.retention_min_bytes:continue
-                with path.open('rb')as stream:
-                    if stream.read(2)==b'\x1f\x8b':continue
-                result.append(path)
-            return result
-        with thread_map(selected,roots,jobs=min(len(roots),os.cpu_count()or 1))as groups:
-            paths=sorted({path for group in groups for path in group})
+        paths=closed_record_paths(roots,suffixes=None if args.compress_closed_tree else suffixes,
+            minimum_bytes=args.retention_min_bytes,exclude_trees=args.retention_exclude_tree,
+            include_previous=args.retention_include_previous)
         level=args.retention_level if args.retention_level is not None else 3
         opened=opened_file_ids()if args.retention_skip_open else set()
         skipped=[path for path in paths if (path.stat().st_dev,path.stat().st_ino)in opened]

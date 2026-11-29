@@ -239,6 +239,11 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
     out.mkdir(parents=True,exist_ok=True)
     refreshed={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs)
     producer=import_module('experiments.usecases.component-composition.update_stream')
+    from tools.aot.outputs import closed_record_paths,compress_retained
+    def retain_closed(root):
+        paths=closed_record_paths([root],suffixes=('.bc','.o'),include_previous=True)
+        return compress_retained(paths,root/'closed-stage-retention',jobs=os.cpu_count()or 1,
+            codec='gzip',level=1,skip_open=True,keep_suffixes=('.o',))if paths else dict(files=0)
     def one(row):
         produced=json.loads((tree/STREAM/row['stage']/'production-result.json').read_text())if package_only else producer.produce_stage(tree,
             ROOT/'experiments/usecases/update-stream-20261124/stream.csv',tree/STREAM,row['order'],
@@ -250,9 +255,10 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
         entries=json.loads((folder/'entries.json').read_text())
         package=tree/'raw/update-stream-packages-20261125'/row['stage']/'package'
         if entries:prepare(entries,package,pack_objects=False)
+        retention=retain_closed(tree/STREAM/row['stage'])
         return dict(row,entries=len(entries),package=str(package)if entries else None,
             cause=''if entries else'no emitted entry after named-fault repair',repair_producer=produced,
-            binding_alias_repair=alias_repair)
+            binding_alias_repair=alias_repair,closed_output_retention=retention)
     from concurrent.futures import ThreadPoolExecutor
     records=[]
     # Versions emit independently; the manifest and guest still follow commit
@@ -263,7 +269,8 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
             (out/'upstream-repaired.json').write_text(json.dumps(dict(manifest,records=records,
                 startup_seconds=1800,named_fault_rerun_of=2317,
                 complete_production=len(records)==len(numbers)),indent=2)+'\n')
-    result=dict(records=records,refresh=refreshed,manifest=str(out/'upstream-repaired.json'),
+    shared_retention=retain_closed(tree/STREAM/'native-unit-input-control')
+    result=dict(records=records,refresh=refreshed,shared_input_retention=shared_retention,manifest=str(out/'upstream-repaired.json'),
                 image_compilation=dict(CC=0,LD=0,AR=0),guest=False)
     (out/'repair-result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result

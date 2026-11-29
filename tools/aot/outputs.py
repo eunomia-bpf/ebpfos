@@ -102,6 +102,25 @@ def opened_file_ids():
     return opened
 
 
+def closed_record_paths(roots,*,suffixes=None,minimum_bytes=0,exclude_trees=(),include_previous=False):
+    """Select closed-record formats for the producer and explicit retention."""
+    from concurrent.futures import ThreadPoolExecutor
+    def selected(root):
+        result=[]
+        for path in root.rglob('*'):
+            previous=include_previous and 'previous-runs'in path.relative_to(root).parts
+            if not previous and any(path.is_relative_to(p)for p in exclude_trees):continue
+            if not(previous or suffixes is None or path.name.endswith(suffixes)):continue
+            if not path.is_file()or path.is_symlink()or path.stat().st_size<minimum_bytes:continue
+            with path.open('rb')as stream:
+                if stream.read(2)==b'\x1f\x8b':continue
+            result.append(path)
+        return result
+    roots=list(map(Path,roots))
+    with ThreadPoolExecutor(max_workers=min(len(roots),os.cpu_count()or 1)or 1)as pool:
+        return sorted({path for group in pool.map(selected,roots)for path in group})
+
+
 def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='zstd',keep_name=False,
                       keep_suffixes=(),skip_open=False):
     """Compress unused intermediates, retaining their bytes and shared aliases."""

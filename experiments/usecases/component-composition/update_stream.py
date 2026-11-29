@@ -399,7 +399,7 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
         ordinals=[i for i,group in enumerate(old_groups)if pending is None or group['id']in pending]
         for ordinal in ordinals:
             for directory in (emitted/f'component-{ordinal}',emitted/'source'/f'component-{ordinal}'):
-                replaced.extend(p for p in directory.rglob('*')if p.is_file()and not p.is_symlink())
+                replaced.extend(producer.current_producer_outputs(directory))
         if (emitted/'entries.json').exists():
             for entry in json.loads((emitted/'entries.json').read_text()):
                 if pending is not None and entry['component_id']not in pending:continue

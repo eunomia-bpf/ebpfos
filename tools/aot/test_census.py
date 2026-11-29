@@ -78,6 +78,22 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     assert ir.with_name(ir.name+'.gz').stat().st_mtime_ns==stamp
     restore_retained([ir],tmp_path/'restore-closed',jobs=2,codec='gzip')
     assert ir.read_bytes()==second and ir.stat().st_mtime_ns==stamp
+    # A retry keeps its current replaceable products once, without copying
+    # the compressed generations that are already retained beside them.
+    from importlib import import_module
+    from zipfile import ZipFile
+    producer=import_module('experiments.usecases.component-composition.prepare')
+    component=tmp_path/'records/component';component.mkdir(parents=True)
+    live=component/'body.bc.gz';live.write_bytes(gzip.compress(second))
+    older=component/'body.bc.1795928300042209903.zst';older.write_bytes(b'older retained bytes')
+    nested=component/'retention';nested.mkdir();(nested/'files.json').write_text('{}')
+    current=producer.current_producer_outputs(component)
+    assert current==[live]
+    archive=producer.preserve_producer_records(component.parent,names=('absent',),extra_paths=current)
+    with ZipFile(archive)as saved:
+        assert saved.namelist()==['component/body.bc.gz.gz']
+        assert gzip.decompress(saved.read(saved.namelist()[0]))==live.read_bytes()
+    assert older.read_bytes()==b'older retained bytes'and (nested/'files.json').is_file()
     from tools.aot.census_export import guest_capacity
     gib = 1 << 30
     cores = max(1, (os.cpu_count() or 4)//4)
