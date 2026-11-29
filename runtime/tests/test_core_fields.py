@@ -176,12 +176,14 @@ word unrelated(void){return untouched.pointer!=0;}
     with ZipFile(archived,'w')as saved:
         saved.writestr('candidate.bc.gz',gzip.compress((tmp_path/'side-new.bc').read_bytes()))
     prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='typed-owner'),
-        original_ir=tmp_path/'side-old.bc',new_ir=dict(archive=str(archived),member='candidate.bc.gz'),types={'state':'state'},
+        original_ir=tmp_path/'side-old.bc',new_ir=dict(archive=str(archived),member='candidate.bc.gz'),types={'state':'state','owner':'owner'},
         object_fields={'state':dict(owner='owner',data_field='data',initializer='initialize',
-                                   defaults={'extra':42,'fraction':0x3f800000,'marker':0})})],
+                                   defaults={'extra':42,'fraction':0x3f800000,'marker':0}),
+                       'owner':dict(initializer='unchanged_owner_initialize',defaults={})})],
         work=tmp_path/'routed-side',tools=object_tool.parent)
     assert prepared['status']=='prepared' and prepared['strategy']=='fields'
     routed=prepared['versions'][0]
+    assert len(routed['object_fields'])==1
     generated=routed['object_fields'][0]['initializer']
     main=tmp_path/'routed-side-main.c'
     main.write_text((tmp_path/'side-main.c').read_text().replace('__asm__("'+initializer+'")','__asm__("'+generated+'")'))

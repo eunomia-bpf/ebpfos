@@ -95,7 +95,10 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
                 source_ir=str(source),types=types))
             continue
         current=source;handled=set();complete=True
-        objects=version.get('object_fields',{})
+        # A stream can request the same record family across versions. An
+        # unchanged record keeps its original view and needs no side service.
+        objects={name:description for name,description in version.get('object_fields',{}).items()
+                 if name in changed}
         descriptions=[]
         if objects:
             # Owner-slot lowering first relocates offset-only records in place.
