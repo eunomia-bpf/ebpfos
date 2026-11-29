@@ -2901,3 +2901,35 @@ in the store; updated compact result is filter-buffer-run-2414/summary.json.
 No allocator repair, corrected publication or new1640scoped metric follows
 from this retained read.2421continues independently with the corrected pgd
 layout so the existing fault snapshot can attempt the undelivered ring tail.
+
+
+The next mechanism step targets the observed stale-head propagation directly.
+In retained2255, the465.589171 first-node unlink already has next=head and
+prev!=head; its after record leaves first=node, and465.589318 selects that
+same now-poisoned node. A head-directed first removal uses the caller's list
+head as the predecessor instead of reloading page->pcp_list.prev. It keeps
+refill, count, bad-page retry and poison operations unchanged. On a valid
+list these are the same stores as list_del; on the observed bad-backlink
+shape they update the actual head rather than leaving the returned page
+reachable. This adds no validation branch or publication condition.
+The original corrupting write remains unidentified. This is a focused
+repair of a demonstrated propagation mechanism, not a claim to have found
+that writer or to make arbitrary corrupted lists usable. The existing
+single-component producer includes __rmqueue_pcplist alongside the five
+retained mapping/decision roots; frozen Native and images remain unchanged.
+Actual compiled publication and the original scoped arm must establish
+whether this removes the case3 blocker before any new metric is reported.
+
+
+2421 ends01:25:58UTC,return1/601.678s at the original600s bound during
+loop-package loading, with1,295serial lines and0completion/fault records.
+All24RAWrings and ready appear, but no fault/stall trigger starts a snapshot;
+this run therefore does not validate stopped-ring reads after the pgd fix.
+Reader2427 fails before reading because its invocation omitted required
+metadata arguments; corrected2428 reads the same retained input and ends0
+in2.536s. All204,369,368bytes decode:2,015decision allocations,0frees,
+361,714/355,802refill boundaries,606loss records,0invalid unlinks. Neither
+zero samples nor the diagnostic timeout establishes repair. Full compressed
+raw stays in the store; compact result is anonymous-pgd-run-2421/summary.json.
+The route now tests the concrete head-directed removal described above
+instead of starting another unchanged observation replay.

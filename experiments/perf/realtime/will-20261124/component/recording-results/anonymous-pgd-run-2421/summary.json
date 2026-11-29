@@ -1,0 +1,58 @@
+{
+  "diagnostic": {
+    "job": 2421,
+    "trial": "1795914956032694391",
+    "returncode": 1,
+    "elapsed_seconds": 601.678,
+    "request": "/workspaces/store/queue/job-2421/trials/1795914956032694391/request.json"
+  },
+  "reader": {
+    "job": 2428,
+    "trial": "1795916259762649450",
+    "returncode": 0,
+    "elapsed_seconds": 2.536,
+    "request": "/workspaces/store/queue/job-2428/trials/1795916259762649450/request.json"
+  },
+  "failed_reader_invocation": {
+    "job": 2427,
+    "trial": "1795916233648928101",
+    "returncode": 1,
+    "elapsed_seconds": 0.371,
+    "request": "/workspaces/store/queue/job-2427/trials/1795916233648928101/request.json"
+  },
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ptview-anonymous-pgd",
+  "serial_bytes": 118453,
+  "serial_lines": 1295,
+  "completion_markers": 0,
+  "faults": {},
+  "raw_rings_registered": 24,
+  "ready_records": 1,
+  "snapshot_files_present": false,
+  "ring_tail_present": false,
+  "collector": {
+    "bytes": 204369368,
+    "error": null,
+    "compression": "gzip-1",
+    "compressed_limit_bytes": 1073741824,
+    "compressed_limit_reached": false,
+    "boundary": "Collector stop or compressed size bound may omit a still-running guest tail."
+  },
+  "wall_clock": {
+    "limit_seconds": 600.0,
+    "elapsed_seconds": 600.000243768096,
+    "expired": true
+  },
+  "decoded_bytes": 204369368,
+  "total_bytes": 204369368,
+  "lost_records": 606,
+  "allocation_count": 2015,
+  "free_count": 0,
+  "refill_observations": {
+    "ptview_refill_before": 361714,
+    "ptview_refill_after": 355802
+  },
+  "invalid_unlinks": 0,
+  "linked_free_candidates": 0,
+  "new_scoped_metrics": false,
+  "boundary": "2421 reaches all24RAWrings and ready, but the original600s bound expires during loop-package loading before a recorded BUG/RCU-INFO trigger or publication. No stopped rings are attempted and no pgd/ring-read validation follows. The full exported stream is decoded separately,606loss records; zero delivered invalid unlinks does not establish allocator repair.2427 exits at argparse for omitted required metadata arguments;2428 corrects that invocation and reads the same retained data. Full compressed raw and exact queue trials stay in the store. No timed arm repeated."
+}

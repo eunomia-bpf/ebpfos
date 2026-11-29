@@ -47,3 +47,6 @@ named_ring_observer_ioctl_length_failure,2412,1795913389361476878,1,531.613,0,0,
 named_ring_exported_analysis,2413,1795913975387419250,0,0.713,0,0,0
 filter_buffer_registered_snapshot_pgd_missing,2414,1795914079564449917,1,601.834,0,0,0
 filter_buffer_retained_invalid_unlink,2418,1795914718116108495,0,52.345,0,0,0
+anonymous_pgd_diagnostic_no_fault_trigger,2421,1795914956032694391,1,601.678,0,0,0
+retained_reader_missing_required_args,2427,1795916233648928101,1,0.371,0,0,0
+anonymous_pgd_retained_analysis,2428,1795916259762649450,0,2.536,0,0,0
