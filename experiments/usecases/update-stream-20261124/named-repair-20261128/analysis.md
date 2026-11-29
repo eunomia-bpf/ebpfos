@@ -582,3 +582,48 @@ addends into the consumers' ordinary maps. The actual ELF has key-pointer
 addends0 and8. This is the field representation needed for a Source
 tracepoint's key pointer,not yet the complete Source tracepoint or SCT
 lowering. No request-path address lookup/check or Native fallback is added.
+
+
+## Producer-generated Source native storage, 2026-11-29
+
+The question is whether the existing producer can generate the shared data
+representation from ordinary Source definitions. Earlier controls supplied
+the allocation assembly and export table by hand. This control instead
+defines `static_call_key={first,1}` and a record containing values9/13 and
+a pointer to its own second value. Both definitions carry the producer's
+existing `ebpfos.version.storage` ownership marker. Native imports retain
+their original allocation;the pass does not snapshot them.
+
+`source_native_storage.h`,called by BPF codegen,finds Source-owned data
+named by native assembly and follows its Source initializer graph. It
+serializes aggregate/scalar bytes,preserves ordinary native relocations,
+and emits the allocation program and export/initializer metadata through
+the existing NativeSequence backend. Ordinary address uses materialize
+the same exported symbol;symbolic asm immediates remain symbolic. Source
+data maps no longer hold a second definition of the selected allocation.
+The normal IR call ABIs are unchanged;this does not lower SCT declarations.
+
+The shared cold initializer resolves Source function pointers from actual
+JIT/BTF metadata and pointers into the allocated Source graph. A static-call
+key's function initializer invokes Native `__static_call_update`,so the
+already registered direct sites and the key receive the same first target.
+Ordinary map and native-data initialization share the same temporary
+trusted BPF execution path. It adds no request-path guard or lookup.
+
+|Job|Setup/result|
+|---|---|
+|2697|Existing shared bpf-codegen/inlineasm-retarget incremental build0;kernel CC/LD/AR lines0.|
+|2699|Frozen Native c6426300d8,2GiB/four CPUs,8GiB queue reference/address limit;22GiB host memory available before submission.|
+|2699 initialization|Two Source native symbols generated in one data record;cold allocation,consumer load,ordinary Source init and native Source init all0.|
+|2699 execution|Main and peer test_run/probes0,launch0;ordinary targets454/1463 and each direct sequence454→1463→454.|
+|2699 data|Initial9/13,self-pointer+8 and Source first-function identity match;main writes42,peer sees42/13 and the same pointer. Native key pointers in ordinary maps retain base/+8 identity.|
+|2700|Four shared loader/export targets build0 after the initializer changes;existing export_object unused warning retained,kernel CC/LD/AR lines0.|
+
+The kernel log has no failure header. The owner remains present through
+its explicit bpffs pin after userspace objects close. This proves the
+executed generated-data/control case in the trusted tier;it supplies no
+ordinary verifier proof,automatic owner retirement,real SCT declaration
+lowering or complete upstream patch. Image/component loading still needs
+the metadata integration. The original application streams are not replayed.
+The selected requests/receipts,actual metadata and raw paths are retained in
+`source-native-emitter-diagnostic.json`.

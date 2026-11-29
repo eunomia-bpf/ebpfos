@@ -1,0 +1,254 @@
+{
+  "question": "Does the existing BPF producer generate one shared native allocation graph from ordinary Source globals and preserve initial bytes,function/data pointers and mutable direct-call updates across separate load roots?",
+  "source_commit": "10778006b955b63f506070fe242633cdd2f228bc",
+  "jobs": [
+    {
+      "job": "2697",
+      "request_path": "/workspaces/store/queue/job-2697/trials/1795965073173214387/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=12884901888",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "bpf-codegen",
+          "--target",
+          "inlineasm-retarget",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2697",
+        "key": "job-2697",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2697"
+      },
+      "receipt_path": "/workspaces/store/queue/job-2697/trials/1795965073173214387/receipt.json",
+      "receipt": {
+        "job": "2697",
+        "key": "job-2697",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2697/trials/1795965073173214387/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:11:13.720459310Z",
+              "start": "2026-11-29T15:11:13.996967793Z",
+              "end": "2026-11-29T15:11:50.478207271Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795965110.8269913,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2699",
+      "request_path": "/workspaces/store/queue/job-2699/trials/1795965157791015967/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-generated-source-native-storage-20261129",
+          "--source-generated-native-storage-only",
+          "--compiler",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/bpf-codegen",
+          "--retarget",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/inlineasm-retarget",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2699",
+        "key": "job-2699",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2699"
+      },
+      "receipt_path": "/workspaces/store/queue/job-2699/trials/1795965157791015967/receipt.json",
+      "receipt": {
+        "job": "2699",
+        "key": "job-2699",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2699/trials/1795965157791015967/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:12:38.513677678Z",
+              "start": "2026-11-29T15:12:38.642780459Z",
+              "end": "2026-11-29T15:12:45.613357184Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795965166.5187771,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
+    }
+  ],
+  "kernel": "c6426300d8",
+  "guest": {
+    "memory_mib": 2048,
+    "cpus": 4,
+    "tier": "trusted",
+    "host_available_gib_before_kvm": 22
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-generated-source-native-storage-20261129",
+  "outputs": {
+    "launch.rc": "0\n",
+    "check.stdout": "SOURCE_NATIVE_STORAGE object=0 rc=0 symbols=2\nSOURCE_STORAGE_LOAD object=0 trusted=1 rc=0\nSOURCE_INITIALIZERS object=0 rc=0\nSOURCE_NATIVE_INITIALIZERS object=0 rc=0\nSOURCE_STORAGE_RESULT object=0 test_rc=0 retval=0\nSOURCE_STORAGE_PEER object=0 test_rc=0 retval=0\nSOURCE_NATIVE_OWNER object=0 retained_pin=1\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
+    "check.stderr": "libbpf: elf: skipping unrecognized data section(3) .stack_sizes\nlibbpf: elf: skipping relo section(4) .rel.stack_sizes for section(3) .stack_sizes\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: elf: skipping relo section(11) .rel.data for section(10) .data\nlibbpf: elf: skipping unrecognized data section(15) .BPF.native_exports\nlibbpf: elf: skipping unrecognized data section(16) .BPF.native_initializers\nlibbpf: elf: skipping unrecognized data section(31) .eh_frame\nlibbpf: elf: skipping relo section(32) .rel.eh_frame for section(31) .eh_frame\nlibbpf: elf: skipping unrecognized data section(3) .stack_sizes\nlibbpf: elf: skipping relo section(4) .rel.stack_sizes for section(3) .stack_sizes\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: elf: skipping relo section(11) .rel.data for section(10) .data\nlibbpf: elf: skipping unrecognized data section(15) .BPF.native_exports\nlibbpf: elf: skipping unrecognized data section(16) .BPF.native_initializers\nlibbpf: elf: skipping unrecognized data section(31) .eh_frame\nlibbpf: elf: skipping relo section(32) .rel.eh_frame for section(31) .eh_frame\n",
+    "version": "Linux version 7.1.8+ (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000\n",
+    "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs\n"
+  },
+  "metadata": {
+    ".BPF.native_exports": [
+      "__source_native_init",
+      "source_static_key",
+      "source_record",
+      ""
+    ],
+    ".BPF.native_initializers": [
+      "source_static_key",
+      "0",
+      "first",
+      "0",
+      "static_call",
+      "source_record",
+      "16",
+      "source_record",
+      "8",
+      "pointer",
+      ""
+    ]
+  },
+  "native_data_records": [
+    {
+      "record": 14080,
+      "data_definitions": [
+        "source_static_key",
+        "source_record"
+      ],
+      "allocated_sections": [
+        {
+          "name": ".text",
+          "bytes": 7
+        },
+        {
+          "name": ".data.source_native",
+          "bytes": 40
+        }
+      ]
+    }
+  ],
+  "observed": [
+    454,
+    1463,
+    454,
+    1463,
+    454,
+    454,
+    1463,
+    454
+  ],
+  "kernel_failure_headers": [],
+  "fixture_obligations": [
+    "ordinary C static_call_key initializer {first,1} becomes shared native storage",
+    "ordinary C record initializer {{9,13},&record.values[1]} preserves bytes and pointer+8",
+    "cold static-call initializer uses Native __static_call_update so actual direct sites receive first target",
+    "main sees first function identity and both scalar initial values then writes42",
+    "peer sees42,13 and the same self pointer",
+    "both direct-call sequences first/second/first return454/1463/454",
+    "ordinary map pointers to native key base and key+8 keep identity"
+  ],
+  "scope": "Source allocation emitter and cold field initializer are exercised. Allocation owner stays explicitly pinned through guest shutdown. Production image/component loader integration,logical SCT declaration lowering and full lifetime/retirement remain unfinished. No real application/cohort replay or full Source patch claim.",
+  "compatibility_build": {
+    "job": "2700",
+    "request_path": "/workspaces/store/queue/job-2700/trials/1795965168103662487/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "-m",
+        "tools.toolchain",
+        "--target",
+        "image-link",
+        "--target",
+        "libcomponent.so",
+        "--target",
+        "image_export",
+        "--target",
+        "test-image-export-workers",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 6.0,
+      "task": "2700",
+      "key": "job-2700",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2700"
+    },
+    "receipt_path": "/workspaces/store/queue/job-2700/trials/1795965168103662487/receipt.json",
+    "receipt": {
+      "job": "2700",
+      "key": "job-2700",
+      "snapshot": null,
+      "lane": "USECASE",
+      "task": {
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2700/trials/1795965168103662487/request.json --home /workspaces/store/queue",
+        "path": "/workspaces/repository",
+        "group": "heavy",
+        "priority": 0,
+        "status": {
+          "Done": {
+            "enqueued_at": "2026-11-29T15:12:48.638496180Z",
+            "start": "2026-11-29T15:12:48.861914903Z",
+            "end": "2026-11-29T15:12:51.205671706Z",
+            "result": "Success"
+          }
+        }
+      },
+      "ended": 1795965171.5790894,
+      "returncode": 0
+    },
+    "kernel_CC_LD_AR_lines": [],
+    "warnings": [
+      "/workspaces/.agent-state/toolchain/llvm-bpf/source/runtime/aot/image_export.c:40:12: warning: unused function 'export_object' [-Wunused-function]"
+    ]
+  }
+}

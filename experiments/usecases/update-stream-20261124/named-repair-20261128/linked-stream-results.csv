@@ -70,3 +70,6 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2691,source-shared-native-data-initializers-kvm,0,True,0,0,,0,fixture-pass;owner-pinned,two map pointer identities native key/key+8;main/peer direct updates0;load/init/test/launch0;production Source lowerer remains open
 2692,source-native-pointer-four-target-compatibility-build,0,True,0,0,,0,host-only,all four targets0;existing unused export_object warning;kernel CC/LD/AR0
 2694,source-native-pointer-image-link-install,0,True,0,0,,0,host-only,persistent tree image-link refreshed0;kernel CC/LD/AR0
+2697,source-native-storage-emitter-incremental-build,0,True,0,0,,0,host-only,bpf-codegen/inlineasm-retarget existing shared targets0;kernel CC/LD/AR0
+2699,source-native-storage-emitter-two-root-kvm,0,True,0,0,,0,fixture-pass;owner-pinned,ordinary C generates two native globals;initial bytes/self+8 pointer/first callback/shared write42/direct updates all0;all prepare/load/init/test/probe/launch0
+2700,generated-source-native-initializer-four-target-build,0,True,0,0,,0,host-only,four shared tools build0;existing export_object unused warning;kernel CC/LD/AR0
