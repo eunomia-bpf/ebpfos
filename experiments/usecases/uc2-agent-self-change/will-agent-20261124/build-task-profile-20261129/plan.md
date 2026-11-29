@@ -1,0 +1,9 @@
+# Build task association
+
+The retained2085 profile covers the full build but samples all four guest CPUs,including nginx,Redis,PostgreSQL and interrupts. It cannot assign the large interrupt/page-allocation populations to the compiler. Cold-read population then loses its one five-pair cohort2397 by+32.286604292s and is withdrawn. No repetition or larger-gain claim follows from those data.
+
+This is one additional untimed Native diagnostic through the existing full-kernel build and peer-service harness. The same image,data disk,workload commands,build cgroup and four vCPUs remain. No component is produced or published. The existing QMP sampler optionally stops the guest for each register round,reads the current task through that CPU's GS base and the frozen image's BTF offsets,and records its comm,PID,TGID and cgroup ID. One ORC CALL-frame observation retains the immediate caller when represented;interrupt frames and unreadable contexts remain unresolved. The existing RSP observer shares the task-memory decoder.
+
+The guest records the build cgroup's inode beside its BUILD marker. Kernel samples can then be grouped by that observed cgroup,task name,symbol and caller. A current build task does not make interrupt work caused by that task;deferred workers are not silently charged to it. Preserve unknown/error populations and report their size. No collection or verifier result controls publication.
+
+This diagnostic includes debugger pauses and QEMU observation costs. Its task time and service tails are instrumented observations,never a paired benefit estimate or a replacement for the original2397 decision. Its purpose is to select the next coherent path/exec/mmap/fault proposal from actual task associations. Any kept proposal still states the existing median rule before its own single five-pair cohort.

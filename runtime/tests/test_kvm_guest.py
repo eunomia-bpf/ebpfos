@@ -131,7 +131,7 @@ class GuestLifecycle(unittest.TestCase):
         # Optional caller observation must resume a stopped guest even when
         # its stack is unreadable. ORC CALL offsets, rather than scanning
         # stack words, select the return address; exception frames stay unknown.
-        from tools.kvm_guest.rip_sampler import OrcCaller, sample_rips
+        from tools.kvm_guest.rip_sampler import OrcCaller,TaskContext, sample_rips
         from unittest.mock import patch
         import threading
         base = 0xffffffff81000000
@@ -154,26 +154,40 @@ class GuestLifecycle(unittest.TestCase):
         shifted_memory = dict(memory);shifted_memory[regs['RSP']+8] = base+100+0x200000
         self.assertEqual(caller.caller(relocated,shifted_memory.__getitem__,0x200000)['call_site'],base+99+0x200000)
         commands = []
+        gs=0xffff888000010000;task=0xffff888000020000
+        context=TaskContext.__new__(TaskContext)
+        context.context=dict(percpu_offset=32,comm_offset=16,pid_offset=0,tgid_offset=4,
+            cgroups_offset=40,dfl_cgrp_offset=8,kn_offset=16,id_offset=24)
+        task_memory={gs+32:task,task:123|(120<<32),task+16:int.from_bytes(b'cc1\0\0\0\0\0','little'),
+            task+24:0,task+40:task+256,task+264:task+512,task+528:task+768,task+792:271}
         class Monitor:
             def __init__(self,path): pass
             def command(self,name,arguments=None):
                 commands.append(name)
                 if name == 'human-monitor-command':
                     if arguments['command-line'].startswith('info'):
-                        return ('CPU#0\nRIP=%016x RSP=%016x RBP=%016x\n' %
-                                (regs['RIP'],regs['RSP'],regs['RBP']))
+                        return ('CPU#0\nRIP=%016x RSP=%016x RBP=%016x\nGS =0000 %016x\n' %
+                                (regs['RIP'],regs['RSP'],regs['RBP'],gs))
                     if arguments['command-line'].startswith('x '):
+                        fields=arguments['command-line'].split();address=int(fields[-1],16)
+                        if address in task_memory:
+                            size=int(fields[1][1:-2]);return '%016x: '%address+' '.join(
+                                '0x%016x'%task_memory[address+8*i]for i in range(size))
                         return 'Cannot access memory'
                     return ''
             def close(self): commands.append('close')
         samples, records, diagnostic = [], [], {}
         with patch('tools.kvm_guest.memory.QMP',Monitor):
             sample_rips('unused',1,0,samples,threading.Event(),0,
-                        caller=caller,slide=[0],records=records,diagnostics=diagnostic)
+                        caller=caller,slide=[0],records=records,diagnostics=diagnostic,task=context)
         self.assertEqual(samples,[regs['RIP']])
         self.assertEqual(records[0]['caller']['status'],'read_error')
         self.assertEqual(commands[-2:],['cont','close'])
         self.assertEqual(diagnostic['rounds'],1)
+        self.assertEqual(records[0]['task_comm'],'cc1')
+        self.assertEqual(records[0]['task_pid'],123)
+        self.assertEqual(records[0]['task_tgid'],120)
+        self.assertEqual(records[0]['task_cgroup_id'],271)
         # Equal-per-CPU QMP samples cannot be scaled by unmatched scheduler
         # runtime spans into per-fork time. Keep unresolved samples in the
         # denominator and show only the observed caller-share difference.

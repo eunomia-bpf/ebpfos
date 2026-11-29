@@ -7,6 +7,30 @@ import time
 from xml.etree import ElementTree
 
 
+def observe_task_memory(row, context, base, read_hex):
+ """Read a stopped CPU's current task through the image's existing layout."""
+ slot=(base+context['percpu_offset']) & ((1<<64)-1)
+ row['current_task_slot']=slot
+ if not (JitObservation.page_offset_base <= base < (1<<64)):
+  row['gs_base_valid']=False;row['gs_base_reply']=hex(base);return
+ row['gs_base_valid']=True
+ reply=read_hex(slot,8);row['current_task_reply']=reply
+ task=int.from_bytes(bytes.fromhex(reply),'little');row['observed_task']=task
+ if 'expected_task' in context:row['task_matches_application']=task==context['expected_task']
+ if 'comm_offset' in context:
+  row['comm_reply']=read_hex(task+context['comm_offset'],16)
+  row['task_comm']=bytes.fromhex(row['comm_reply']).split(b'\0',1)[0].decode(errors='replace')
+ for field in ('pid','tgid'):
+  if field+'_offset' in context:
+   row['task_'+field]=int.from_bytes(bytes.fromhex(read_hex(task+context[field+'_offset'],4)),'little')
+ if 'cgroups_offset' in context:
+  address=task;chain=[]
+  for offset in (context['cgroups_offset'],context['dfl_cgrp_offset'],context['kn_offset']):
+   address=int.from_bytes(bytes.fromhex(read_hex(address+offset,8)),'little');chain.append(address)
+  row['task_cgroup_chain']=chain
+  row['task_cgroup_id']=int.from_bytes(bytes.fromhex(read_hex(address+context['id_offset'],8)),'little')
+
+
 class JitObservation:
  """Untimed QEMU RSP observation; never consulted by admission or publication.
 
@@ -128,34 +152,11 @@ class JitObservation:
   row['gs_base_candidates']=candidates;row['gs_base_register']=name
   reply=candidates[name]['reply'];base=candidates[name]['value']
   row['gs_base_width']=8;row['gs_base_reply']=reply
-  slot=(base+context['percpu_offset']) & ((1<<64)-1)
-  row['current_task_slot']=slot
-  # A base that is not a direct-map address belongs to a CPU stopped in user
-  # context, where the per-CPU area is not mapped.
-  if not (self.page_offset_base <= base < (1<<64)):
-   row['gs_base_valid']=False
-   row['gs_base_reply']=hex(base)
-   return
-  row['gs_base_valid']=True
   # The slot is a virtual address. QEMU defaults to virtual translation;
   # request that mode explicitly and retain the reply for this observation.
   if not getattr(self,'virtual_memory',False):
    row['memory_mode_reply']=self.request('Qqemu.PhyMemMode:0');self.virtual_memory=True
-  reply=self.request(f'm{slot:x},8');row['current_task_reply']=reply
-  task=int.from_bytes(bytes.fromhex(reply),'little');row['observed_task']=task
-  if 'expected_task' in context:
-   row['task_matches_application']=task==context['expected_task']
-  # The task's own name says what context ran the version: the application's
-  # name for a direct call, or a worker's name (`kworker/…`, `rcu_gp`) when
-  # deferred work executed it. The offset is the image BTF's task_struct.comm.
-  if 'comm_offset' in context:
-   row['comm_reply']=self.request(f'm{task+context["comm_offset"]:x},16')
-   raw=bytes.fromhex(row['comm_reply'])
-   row['task_comm']=raw.split(b'\0',1)[0].decode(errors='replace')
-  for field in ('pid','tgid'):
-   if field+'_offset' in context:
-    reply=self.request(f'm{task+context[field+"_offset"]:x},4')
-    row['task_'+field]=int.from_bytes(bytes.fromhex(reply),'little')
+  observe_task_memory(row,context,base,lambda address,size:self.request(f'm{address:x},{size:x}'))
  def save(self):
   (self.out/'witness.json').write_text(json.dumps(self.rows,indent=2))
  def begin(self,fields):

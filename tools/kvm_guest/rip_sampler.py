@@ -69,13 +69,36 @@ def register_rows(text):
         match = re.search(r'CPU#(\d+)', block)
         regs = {name:int(value,16) for name,value in
                 re.findall(r'\b(R(?:IP|SP|BP|AX|DX|DI|10|13))=([0-9a-fA-F]{16})', block)}
+        gs = re.search(r'\bGS\s*=\s*[0-9a-fA-F]{4}\s+([0-9a-fA-F]{16})\b', block)
+        if gs:regs['GS_BASE']=int(gs[1],16)
         if 'RIP' in regs:
             rows.append(dict(vcpu=int(match[1]) if match else 0, registers=regs))
     return rows
 
 
+class TaskContext:
+    """Optional task/cgroup association for stopped-CPU profile observations."""
+    def __init__(self, image):
+        from tools.aot.elf import ELF
+        from tools.aot.tasks import struct_members
+        offsets=struct_members(image,{'task_struct':['comm','pid','tgid','cgroups'],
+            'css_set':['dfl_cgrp'],'cgroup':['kn'],'kernfs_node':['id']})
+        elf=ELF(image,relocatable=False,machine=None,load_data=False)
+        current=next(s[4]for s in elf.symbols if elf.symbol_name(s)=='current_task')
+        self.context=dict(percpu_offset=current,**{name+'_offset':offsets[owner+'.'+name]
+            for owner,names in {'task_struct':['comm','pid','tgid','cgroups'],
+                'css_set':['dfl_cgrp'],'cgroup':['kn'],'kernfs_node':['id']}.items()for name in names})
+
+    def observe(self, row, read_bytes):
+        from tools.kvm_guest.observation import observe_task_memory
+        if 'GS_BASE' not in row['registers']:
+            row['task_observer_error']='GS base absent from register observation';return
+        observe_task_memory(row,self.context,row['registers']['GS_BASE'],
+                            lambda address,size:read_bytes(address,size).hex())
+
+
 def sample_rips(path, count, delay, found, stop, interval=0.5, *,
-                caller=None, slide=None, records=None, diagnostics=None):
+                caller=None, slide=None, records=None, diagnostics=None,task=None):
     from tools.kvm_guest.memory import QMP
     if stop.wait(delay):
         return
@@ -90,12 +113,20 @@ def sample_rips(path, count, delay, found, stop, interval=0.5, *,
             paused = False
             begin = time.monotonic_ns()
             try:
-                if caller is not None:
+                if caller is not None or task is not None:
                     qmp.command('stop'); paused = True
                 text = qmp.command('human-monitor-command', {'command-line': 'info registers -a'})
                 for row in register_rows(text):
                     found.append(row['registers']['RIP'])
                     row['monotonic_ns'] = begin
+                    def read_bytes(address,size):
+                        value=qmp.command('human-monitor-command',
+                            {'command-line':f'x /{(size+7)//8}gx 0x{address:x}','cpu-index':row['vcpu']})
+                        words=[int(token,16).to_bytes(8,'little')for line in value.splitlines()
+                            for token in re.findall(r'(?:0x)?([0-9a-fA-F]{16})\b',line.partition(':')[2])]
+                        data=b''.join(words)
+                        if len(data)<size:raise ValueError('HMP memory read unavailable')
+                        return data[:size]
                     if caller is not None:
                         if not slide:
                             row['caller'] = dict(status='runtime_text_base_unobserved')
@@ -112,6 +143,9 @@ def sample_rips(path, count, delay, found, stop, interval=0.5, *,
                                 row['caller'] = caller.caller(row['registers'], read_word, slide[0])
                             except (ValueError, KeyError, RuntimeError) as error:
                                 row['caller'] = dict(status='read_error', error=str(error))
+                    if task is not None:
+                        try:task.observe(row,read_bytes)
+                        except (ValueError,KeyError,RuntimeError)as error:row['task_observer_error']=str(error)
                     if records is not None:
                         records.append(row)
             finally:

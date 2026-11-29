@@ -1,0 +1,14 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "run": "20261129-usecase-build-task-profile",
+  "image": "native",
+  "workload": "linux-kernel",
+  "data_disk": "/workspaces/store/linux-build-workload-20261127/workload-data.ext4",
+  "build_cgroup": "/sys/fs/cgroup/case4-build/case4-build",
+  "profile_mode": "profile-task-context",
+  "profile_budget_seconds": 3600,
+  "interval_seconds": 0.1,
+  "performance_cohort": false,
+  "component_publication": false,
+  "timing_use": "untimed diagnostic; pauses and observer cost included"
+}

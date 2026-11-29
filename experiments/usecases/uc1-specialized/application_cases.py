@@ -185,11 +185,15 @@ done
     return text.replace('@DATABASE_COMMAND@', command) + '$bb dmesg > /output/dmesg\necho complete > /output/complete\n'
 
 
-def profile_application(out, duration, boot, image_elf, *, roles=('DATABASE', 'PEER')):
+def profile_application(out, duration, boot, image_elf, *, roles=('DATABASE', 'PEER'),task_context=False):
     """Sample a bounded prefix of host-observed real application overlap."""
     interval = 0.1
     budget = max(1, math.ceil(duration / interval))
     rips, started, stop = [], threading.Event(), threading.Event()
+    context_rows=[];task_observer=None;caller=None
+    if task_context:
+        from tools.kvm_guest.rip_sampler import TaskContext,OrcCaller
+        task_observer=TaskContext(image_elf);caller=OrcCaller(image_elf)
     serial_seen = bytearray()
     events, observer = {}, {}
 
@@ -215,7 +219,9 @@ def profile_application(out, duration, boot, image_elf, *, roles=('DATABASE', 'P
         sampler_diagnostics = {}
         try:
             sample_rips(socket, budget, 0, rips, stop, interval,
-                        diagnostics=sampler_diagnostics)
+                        diagnostics=sampler_diagnostics,task=task_observer,caller=caller,
+                        slide=[0]if task_context else None,
+                        records=context_rows if task_context else None)
             observer['sampler_exit_reason'] = ('overlap_end_or_shutdown' if stop.is_set() else
                 'budget' if len(rips) >= budget*4 else 'incomplete_qmp_stream')
         except Exception as error:
@@ -252,6 +258,13 @@ def profile_application(out, duration, boot, image_elf, *, roles=('DATABASE', 'P
                             hit_requested_budget=len(rips) >= budget*4,
                             sampler_still_running=sampler.is_alive(),
                             symbolization='guest text symbol within image ELF function extent; other addresses unresolved')
+            if task_context:
+                observer.update(task_context=task_observer.context,
+                    attribution='stopped-CPU current task and cgroup association; interrupts and deferred work remain separate causal questions',
+                    stopped_for_observation=True,caller_slide_assumption=0,
+                    timing_use='diagnostic only; pauses and observation costs included, no performance decision')
+                with gzip.open(out/'kernel-profile-context.jsonl.gz','wt')as stream:
+                    for row in context_rows:stream.write(json.dumps(row)+'\n')
             (out/'kernel-profile-rips.txt').write_text(''.join(f'{rip:x}\n' for rip in rips))
             (out/'kernel-profile.json').write_text(json.dumps(observer, indent=2)+'\n')
     summarize_profile(out,image_elf)
@@ -291,6 +304,29 @@ def summarize_profile(out,image_elf):
             observer['user_or_unknown_samples'] = sum(n for name,n in counts.items() if name.startswith('0x'))
             observer['collection_valid'] = observer['sampling_valid'] and slide is not None
             observer['symbolization_status'] = 'complete'
+            context_path=out/'kernel-profile-context.jsonl.gz'
+            if context_path.exists():
+                groups=Counter();associated=0
+                for line in gzip.open(context_path,'rt'):
+                    row=json.loads(line);rip=row['registers']['RIP']
+                    index=bisect.bisect_right(starts,rip)-1
+                    name=names[index]if index>=0 else ''
+                    bounds=definitions.get(name)
+                    valid=(slide is not None and bounds and starts[index]==bounds[0]+slide and rip<starts[index]+bounds[1])
+                    if not valid:continue
+                    associated+=row.get('task_cgroup_id')is not None
+                    address=row.get('caller',{}).get('call_site');parent=''
+                    if address is not None:
+                        i=bisect.bisect_right(starts,address)-1
+                        parent=names[i]if i>=0 else ''
+                        span=definitions.get(parent)
+                        if not(span and starts[i]==span[0]+slide and address<starts[i]+span[1]):parent=''
+                    groups[(row.get('task_cgroup_id'),row.get('task_comm'),name,parent,
+                            row.get('task_observer_error',''))]+=1
+                with(out/'kernel-profile-context.csv').open('w')as stream:
+                    writer=csv.writer(stream);writer.writerow(('cgroup_id','comm','symbol','caller','observer_error','samples'))
+                    writer.writerows((*key,n)for key,n in groups.most_common())
+                observer['kernel_samples_with_task_cgroup']=associated
         else:
             observer['symbolization_status'] = 'unavailable'
     except Exception as error:
@@ -1561,6 +1597,7 @@ echo CASE_REALTIME_START > /dev/console'''.replace('@BUILD_WORKLOAD@',a.build_wo
             build_command='/usr/bin/python3.12 /compile-workload.py --guest --workload '
             script=script.replace(build_command,
                 '$bb cat /proc/kallsyms > /output/profile-kallsyms\n'
+                +(('$bb stat -c %i '+shlex.quote(build_path)+' > /output/profile-build-cgroup-id\n')if getattr(a,'profile_task_context',False)else '')+
                 ' echo USECASE_PROFILE_BUILD_START > /dev/console\n '+build_command,1)
             script=script.replace('$bb cat /proc/uptime > /output/build-end.uptime',
                 'echo USECASE_PROFILE_BUILD_END > /dev/console\n'
@@ -1757,7 +1794,8 @@ exit "$status"
                            tuple(extra)),
                   30, files, script, timeout_seconds=600,serial_observer=callback)
     if a.profile_kernel and build_disk:
-        profile_application(out,a.duration,boot,a.tree/'inputs'/(a.image+'.vmlinux'),roles=('BUILD',))
+        profile_application(out,a.duration,boot,a.tree/'inputs'/(a.image+'.vmlinux'),roles=('BUILD',),
+                            task_context=getattr(a,'profile_task_context',False))
     elif a.jit_witness:
         # The compilation controller execs make; "build" names its cgroup,
         # not a Linux task comm that the untimed observer can match.
@@ -2281,6 +2319,8 @@ def argument_parser():
     observation = p.add_mutually_exclusive_group()
     observation.add_argument('--profile-kernel', action='store_true',
                              help='diagnostic: sample an overlap prefix via the existing QMP sampler')
+    p.add_argument('--profile-task-context',action='store_true',
+                   help='untimed profile-kernel diagnostic with stopped-CPU task/cgroup and ORC caller association')
     observation.add_argument('--jit-witness', action='store_true',
                              help='untimed original-body call witness using the current prepared object')
     p.add_argument('--records', type=int, default=2000000)
@@ -2313,6 +2353,7 @@ def argument_parser():
 
 def main():
     a = argument_parser().parse_args()
+    if a.profile_task_context:a.profile_kernel=True
     a.map_create_out = a.map_create_out or a.tree/'raw/case4-map-create-20261122'
     if a.switch_pairs:
         switch_pairs(a)
