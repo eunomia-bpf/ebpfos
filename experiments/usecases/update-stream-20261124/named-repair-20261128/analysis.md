@@ -449,3 +449,11 @@ product rule changes. The complete failed output is retained under
 `raw/update-stream-source-initializers-20261129/storage-kvm-failed-2662`,and
 its request/receipt and actual ELF relocations are in
 `source-initializer-diagnostic.json`. The actual SCT binding remains open.
+
+Private-callback control2663 also stops before test_run:the normal verifier
+reports `No program to jit at insn22 (subprog < 0)` for the address-only
+function. Its raw/request/receipt remain in the same diagnostic record and
+`storage-kvm-failed-2663`. The next fixture invokes its original callback
+body directly as well as comparing its address,so ordinary subprogram
+discovery has that existing call edge. No verifier rule or product code is
+changed,and no runtime initializer value is yet claimed.

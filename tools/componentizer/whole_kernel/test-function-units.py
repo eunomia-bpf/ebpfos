@@ -40,7 +40,8 @@ __attribute__((section("syscall"))) int storage_probe(void *ctx){
  (void)ctx;
  int result=(source_pointer!=&source_value) | ((source_callback!=source_function)<<1);
  source_pointer=0;source_callback=0;
- return result | ((source_pointer!=0 || source_callback!=0)<<2);
+ return result | ((source_pointer!=0 || source_callback!=0)<<2) |
+        ((source_function(source_value)!=source_value+1)<<3);
 }
 char LICENSE[] __attribute__((section("license"),used))="GPL";
 ''')
