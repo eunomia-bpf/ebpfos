@@ -14,6 +14,151 @@
 #include <string.h>
 #include <unistd.h>
 
+/* A component's cold program owns auxiliary Source storage allocated by the
+ * ordinary NativeSequence section loader. Consumers use the same addresses.
+ * Keep this owner until the component's callers and registered sites retire;
+ * closing a consumer FD alone does not establish that retirement. */
+struct rt_source_native_storage {
+ struct bpf_object *owner;
+ char *program;
+ char **symbols;
+ uint64_t *addresses;
+ size_t count;
+};
+
+static inline void rt_source_native_close(struct rt_source_native_storage *storage)
+{
+ if (!storage) return;
+ bpf_object__close(storage->owner);
+ for (size_t i=0;i<storage->count;++i) free(storage->symbols[i]);
+ free(storage->symbols);free(storage->addresses);free(storage->program);free(storage);
+}
+
+/* Bind undefined native ELF symbols to the component's own allocated data.
+ * The normal JIT still decides whether each native record can be emitted.
+ * Definitions, nonmatching externs and all instructions stay unchanged. */
+static inline int rt_source_native_relocate(struct rt_source_native_storage *storage,
+                                           void *bytes,size_t size)
+{
+ Elf *object=elf_memory(bytes,size);if(!object)return -EINVAL;
+ size_t names;int error=elf_getshdrstrndx(object,&names)?-EINVAL:0;
+ Elf_Scn *section=NULL;
+ while(!error && (section=elf_nextscn(object,section))) {
+  GElf_Shdr header;if(!gelf_getshdr(section,&header)){error=-EINVAL;break;}
+  const char *name=elf_strptr(object,names,header.sh_name);
+  if(!name || strcmp(name,".bpf.native"))continue;
+  Elf_Data *data=elf_getdata(section,NULL);if(!data)continue;
+  for(size_t at=0;at<data->d_size;) {
+   uint32_t length,start,span;
+   if(data->d_size-at<24){error=-EINVAL;break;}
+   memcpy(&length,(char *)data->d_buf+at+4,4);
+   memcpy(&start,(char *)data->d_buf+at+16,4);
+   memcpy(&span,(char *)data->d_buf+at+20,4);
+   if(!length || length>data->d_size-at || start>length || span>length-start){error=-EINVAL;break;}
+   char *payload=(char *)bytes+header.sh_offset+at+start;
+   Elf *native=elf_memory(payload,span);if(!native){error=-EINVAL;break;}
+   Elf_Scn *table=NULL;
+   while((table=elf_nextscn(native,table))) {
+    GElf_Shdr symbols_header;
+    if(!gelf_getshdr(table,&symbols_header) || symbols_header.sh_type!=SHT_SYMTAB)continue;
+    Elf_Data *symbols=elf_getdata(table,NULL);if(!symbols)continue;
+    for(size_t i=0;symbols_header.sh_entsize && i<symbols_header.sh_size/symbols_header.sh_entsize;++i) {
+     GElf_Sym symbol;if(!gelf_getsym(symbols,i,&symbol) || symbol.st_shndx!=SHN_UNDEF)continue;
+     const char *target=elf_strptr(native,symbols_header.sh_link,symbol.st_name);
+     for(size_t j=0;target && j<storage->count;++j)if(!strcmp(target,storage->symbols[j])) {
+      symbol.st_shndx=SHN_ABS;symbol.st_value=storage->addresses[j];
+      /* NativeSequence version1 carries ELF64 x86 objects. Change its
+       * symbol record in the input that libbpf will copy on open. */
+      Elf64_Sym encoded={.st_name=symbol.st_name,.st_info=symbol.st_info,
+       .st_other=symbol.st_other,.st_shndx=symbol.st_shndx,
+       .st_value=symbol.st_value,.st_size=symbol.st_size};
+      memcpy(payload+symbols_header.sh_offset+i*symbols_header.sh_entsize,&encoded,sizeof(encoded));
+      break;
+     }
+    }
+   }
+   elf_end(native);at+=length;
+  }
+ }
+ elf_end(object);return error;
+}
+
+/* .BPF.native_exports is a NUL-separated cold program name followed by its
+ * exported storage symbols. That program writes their addresses, in order,
+ * to .data.native_addrs. This is allocation/linking metadata, not a run-path
+ * lookup or an admission decision. The owner creates only this address map;
+ * ordinary component maps keep their existing creation and loading path. */
+static inline int rt_source_native_prepare(void *bytes,size_t size,
+                                           struct rt_source_native_storage **out)
+{
+ *out=NULL;if(elf_version(EV_CURRENT)==EV_NONE)return -ELIBBAD;
+ Elf *elf=elf_memory(bytes,size);if(!elf)return -EINVAL;
+ size_t names;int error=elf_getshdrstrndx(elf,&names)?-EINVAL:0;
+ Elf_Scn *section=NULL;struct rt_source_native_storage *storage=NULL;
+ while(!error && (section=elf_nextscn(elf,section))) {
+  GElf_Shdr header;if(!gelf_getshdr(section,&header)){error=-EINVAL;break;}
+  const char *name=elf_strptr(elf,names,header.sh_name);
+  if(!name || strcmp(name,".BPF.native_exports"))continue;
+  Elf_Data *data=elf_getdata(section,NULL);if(!data || !data->d_size)continue;
+  storage=calloc(1,sizeof(*storage));if(!storage){error=-ENOMEM;break;}
+  const char *cursor=data->d_buf,*end=cursor+data->d_size;
+  while(cursor<end && *cursor) {
+   const char *next=memchr(cursor,0,end-cursor);if(!next){error=-EINVAL;break;}
+   char *text=strndup(cursor,next-cursor);if(!text){error=-ENOMEM;break;}
+   if(!storage->program)storage->program=text;
+   else {
+    char **grown=realloc(storage->symbols,(storage->count+1)*sizeof(*grown));
+    if(!grown){free(text);error=-ENOMEM;break;}
+    storage->symbols=grown;storage->symbols[storage->count++]=text;
+   }
+   cursor=next+1;
+  }
+  break;
+ }
+ elf_end(elf);
+ if(error || !storage)goto done;
+ storage->owner=bpf_object__open_mem(bytes,size,NULL);
+ error=libbpf_get_error(storage->owner);
+ if(error){storage->owner=NULL;goto done;}
+ struct bpf_program *program,*init=NULL;
+ bpf_object__for_each_program(program,storage->owner) {
+  bool selected=!strcmp(bpf_program__name(program),storage->program);
+  bpf_program__set_autoload(program,selected);
+  if(selected) {
+   init=program;
+   bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL);
+  }
+ }
+ if(!init){error=-ENOENT;goto done;}
+ struct bpf_map *map,*addresses=bpf_object__find_map_by_name(storage->owner,".data.native_addrs");
+ if(!addresses){error=-ENOENT;goto done;}
+ bpf_object__for_each_map(map,storage->owner)bpf_map__set_autocreate(map,map==addresses);
+ error=bpf_object__load(storage->owner);if(error)goto done;
+ LIBBPF_OPTS(bpf_test_run_opts,run);
+ error=bpf_prog_test_run_opts(bpf_program__fd(init),&run);if(error)goto done;
+ if(run.retval){error=-(int)run.retval;goto done;}
+ size_t amount=bpf_map__value_size(addresses);
+ if(amount<storage->count*sizeof(*storage->addresses)){error=-EINVAL;goto done;}
+ storage->addresses=calloc(1,amount);if(!storage->addresses){error=-ENOMEM;goto done;}
+ uint32_t key=0;
+ if(bpf_map_lookup_elem(bpf_map__fd(addresses),&key,storage->addresses)){error=-errno;goto done;}
+ error=rt_source_native_relocate(storage,bytes,size);
+done:
+ if(error)rt_source_native_close(storage);else *out=storage;
+ return error;
+}
+
+static inline int rt_source_native_reuse(struct rt_source_native_storage *storage,
+                                        struct bpf_object *object)
+{
+ if(!storage)return 0;
+ struct bpf_program *init=bpf_object__find_program_by_name(object,storage->program);
+ if(init)bpf_program__set_autoload(init,false);
+ struct bpf_map *source=bpf_object__find_map_by_name(storage->owner,".data.native_addrs");
+ struct bpf_map *map=bpf_object__find_map_by_name(object,".data.native_addrs");
+ return map && source ? bpf_map__reuse_fd(map,bpf_map__fd(source)) : -ENOENT;
+}
+
 /* Ordinary data relocations are not processed by libbpf. Resolve a compiled
  * function through the same func_info/JIT array pairing used by entry binding.
  * Prefer its own exported root over a copy in another root's private graph. */

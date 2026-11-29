@@ -16,7 +16,25 @@ __attribute__((noinline,used)) static long second(long a,long b,long c,long d,
  return a+3*b+5*c+7*d+11*e+13*f+17*g+19*h+1009;
 }
 target_type volatile first_target=first,second_target=second;
+#ifdef SOURCE_SHARED_STATIC_CALLS
+long observed[8];
+unsigned long native_addresses[1] __attribute__((section(".data.native_addrs")))={0};
+const char native_exports[] __attribute__((section(".BPF.native_exports"),used))=
+ "source_native_init\0source_static_key";
+
+__attribute__((section("syscall"))) int source_native_init(void *ctx)
+{
+ void *key;(void)ctx;
+ __asm__ volatile(".pushsection .data.source_static_call,\"aw\"\n\t.balign 8\n\t"
+                  ".global source_static_key\n\tsource_static_key: .quad 0\n\t.quad 1\n\t"
+                  ".popsection\n\tleaq source_static_key(%%rip),%0"
+                  : "=r"(key) : : "memory");
+ native_addresses[0]=(unsigned long)key;
+ return 0;
+}
+#else
 long observed[5];
+#endif
 
 __attribute__((always_inline)) static inline long bound(long a,long b,long c,long d,
                                                        long e,long f,long g,long h)
@@ -39,10 +57,14 @@ __attribute__((section("syscall"))) int storage_probe(void *ctx)
 {
  void *key;
  (void)ctx;
+#ifdef SOURCE_SHARED_STATIC_CALLS
+ __asm__ volatile("leaq source_static_key(%%rip),%0" : "=r"(key) : : "memory");
+#else
  __asm__ volatile(".pushsection .data.source_static_call,\"aw\"\n\t.balign 8\n\t"
                   ".global source_static_key\n\tsource_static_key: .quad 0\n\t.quad 1\n\t"
                   ".popsection\n\tleaq source_static_key(%%rip),%0"
                   : "=r"(key) : : "memory");
+#endif
  /* Direct calls retain both private subprograms for the ordinary JIT. The
   * data initializer supplies their actual callable addresses after loading. */
  observed[0]=first(1,2,3,4,5,6,7,8);
@@ -57,4 +79,17 @@ __attribute__((section("syscall"))) int storage_probe(void *ctx)
         ((observed[2]!=454)<<2) | ((observed[3]!=1463)<<3) |
         ((observed[4]!=454)<<4);
 }
+#ifdef SOURCE_SHARED_STATIC_CALLS
+__attribute__((section("syscall"))) int storage_peer(void *ctx)
+{
+ void *key;(void)ctx;
+ __asm__ volatile("leaq source_static_key(%%rip),%0" : "=r"(key) : : "memory");
+ observed[5]=bound(1,2,3,4,5,6,7,8);
+ __static_call_update(key,0,(void *)second_target);
+ observed[6]=bound(1,2,3,4,5,6,7,8);
+ __static_call_update(key,0,(void *)first_target);
+ observed[7]=bound(1,2,3,4,5,6,7,8);
+ return (observed[5]!=454) | ((observed[6]!=1463)<<1) | ((observed[7]!=454)<<2);
+}
+#endif
 char LICENSE[] __attribute__((section("license"),used))="GPL";

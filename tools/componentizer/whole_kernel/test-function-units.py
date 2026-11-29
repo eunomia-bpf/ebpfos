@@ -56,11 +56,11 @@ char LICENSE[] __attribute__((section("license"),used))="GPL";
     return initializer/'probe.o'
 
 
-def source_static_call_control(out,run,compiler,retarget):
+def source_static_call_control(out,run,compiler,retarget,*,shared=False):
     from tests.toolchain import ROOT
     folder=out/'static-calls';folder.mkdir(exist_ok=True)
     source=ROOT/'runtime/tests/fixtures/source_static_calls.c'
-    run(['clang-18','-O2','-g','-mstack-alignment=8','-fno-stack-protector',
+    run(['clang-18',*(['-DSOURCE_SHARED_STATIC_CALLS']if shared else []),'-O2','-g','-mstack-alignment=8','-fno-stack-protector',
          '-fno-omit-frame-pointer','-fno-asynchronous-unwind-tables','-emit-llvm',
          '-c',source,'-o',folder/'source.bc'],record=out/'commands.log')
     run([retarget,folder/'source.bc',folder/'lowered.bc','--source-sections'],record=out/'commands.log')
@@ -68,7 +68,7 @@ def source_static_call_control(out,run,compiler,retarget):
     return folder/'probe.o'
 
 
-def source_storage_guest(out,storage_objects,kernel_image,run,*,trusted=False):
+def source_storage_guest(out,storage_objects,kernel_image,run,*,trusted=False,shared=False):
     from tests.toolchain import ROOT,libbpf
     from tools.kvm_guest import guest
     import gzip
@@ -82,8 +82,27 @@ int main(void) {
  setbuf(stdout,NULL);
  const char *paths[]={@PATHS@};
  for(unsigned i=0;i<sizeof(paths)/sizeof(paths[0]);++i) {
-  struct bpf_object *object=bpf_object__open_file(paths[i],NULL);
+  FILE *input=fopen(paths[i],"rb");assert(input);
+  assert(!fseek(input,0,SEEK_END));long bytes=ftell(input);assert(bytes>0);rewind(input);
+  void *data=malloc(bytes);assert(data);assert(fread(data,1,bytes,input)==(size_t)bytes);fclose(input);
+  struct rt_source_native_storage *storage=NULL;
+  unsigned owner_id=0;
+  int prepared=rt_source_native_prepare(data,bytes,&storage);
+  printf("SOURCE_NATIVE_STORAGE object=%u rc=%d symbols=%zu\\n",i,prepared,storage?storage->count:0);
+  assert(!prepared);
+  if(storage) {
+   struct bpf_program *owner=bpf_object__find_program_by_name(storage->owner,storage->program);
+   /* This control keeps the allocation owner pinned through guest shutdown.
+    * Shared-address execution is separate from deferred retirement proof. */
+   assert(owner);assert(!bpf_obj_pin(bpf_program__fd(owner),"/sys/fs/bpf/source-native-owner"));
+   struct bpf_prog_info info={};unsigned length=sizeof(info);
+   assert(!bpf_prog_get_info_by_fd(bpf_program__fd(owner),&info,&length));owner_id=info.id;
+   char path[128];snprintf(path,sizeof(path),"/output/storage-%u-linked.o",i);
+   FILE *linked=fopen(path,"wb");assert(linked);assert(fwrite(data,1,bytes,linked)==(size_t)bytes);fclose(linked);
+  }
+  struct bpf_object *object=bpf_object__open_mem(data,bytes,NULL);
   assert(!libbpf_get_error(object));
+  assert(!rt_source_native_reuse(storage,object));
   if(@TRUSTED@) {
    struct bpf_program *p;
    bpf_object__for_each_program(p,object)
@@ -92,15 +111,19 @@ int main(void) {
   int loaded=bpf_object__load(object);
   printf("SOURCE_STORAGE_LOAD object=%u trusted=%u rc=%d\\n",i,@TRUSTED@,loaded);
   assert(!loaded);
-  FILE *input=fopen(paths[i],"rb");assert(input);
-  assert(!fseek(input,0,SEEK_END));long bytes=ftell(input);assert(bytes>0);rewind(input);
-  void *data=malloc(bytes);assert(data);assert(fread(data,1,bytes,input)==(size_t)bytes);fclose(input);
   int initialized=rt_source_initializers(object,data,bytes);free(data);
   printf("SOURCE_INITIALIZERS object=%u rc=%d\\n",i,initialized);assert(!initialized);
   struct bpf_program *program=bpf_object__find_program_by_name(object,"storage_probe");
   assert(program);LIBBPF_OPTS(bpf_test_run_opts,run);
   int rc=bpf_prog_test_run_opts(bpf_program__fd(program),&run);
   printf("SOURCE_STORAGE_RESULT object=%u test_rc=%d retval=%u\\n",i,rc,run.retval);
+  struct bpf_program *peer=bpf_object__find_program_by_name(object,"storage_peer");
+  if(peer) {
+   LIBBPF_OPTS(bpf_test_run_opts,peer_run);
+   int peer_rc=bpf_prog_test_run_opts(bpf_program__fd(peer),&peer_run);
+   printf("SOURCE_STORAGE_PEER object=%u test_rc=%d retval=%u\\n",i,peer_rc,peer_run.retval);
+   assert(!peer_rc);assert(!peer_run.retval);
+  }
   struct bpf_map *map;
   bpf_object__for_each_map(map,object) {
    if(!bpf_map__is_internal(map) || !strstr(bpf_map__name(map),".bss"))continue;
@@ -113,6 +136,12 @@ int main(void) {
   }
   assert(!rc);assert(!run.retval);
   bpf_object__close(object);
+  rt_source_native_close(storage);
+  if(owner_id) {
+   int retained=bpf_prog_get_fd_by_id(owner_id);
+   printf("SOURCE_NATIVE_OWNER object=%u retained_pin=%u\\n",i,retained>=0);
+   assert(retained>=0);close(retained);
+  }
  }
  puts("SOURCE_STORAGE_KVM_PASS requested storage objects");
  return 0;
@@ -123,8 +152,8 @@ int main(void) {
          '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
          '-I'+str(ROOT/'kernel/tools/include'),check,libbpf(),'-lelf','-lz','-lzstd','-o',binary],record=out/'commands.log')
     files={'check':binary,**{'storage-'+str(i)+'.o':obj for i,obj in enumerate(storage_objects)}}
-    guest(out/'storage-guest',out/'storage-kvm',kernel_image,files,
-          'set -e\n/check > /output/check.stdout 2> /output/check.stderr\n','run',
+    launch='set -e\n'+('mount -t bpf bpf /sys/fs/bpf\n'if shared else '')+'/check > /output/check.stdout 2> /output/check.stderr\n'
+    guest(out/'storage-guest',out/'storage-kvm',kernel_image,files,launch,'run',
           memory_mib=2048,timeout_seconds=180,retire_staging=True)
     raw=out/'storage-kvm/run'
     assert gzip.decompress((raw/'launch.rc.gz').read_bytes()).strip()==b'0'
@@ -239,16 +268,17 @@ def main():
     parser.add_argument('--source-imports-only',action='store_true')
     parser.add_argument('--source-initializers-only',action='store_true',help='isolate Source data/function pointer initializers without replaying the cross-TU controls')
     parser.add_argument('--source-static-calls-only',action='store_true',help='exercise Source targets and Native mutable direct-call sites without replaying storage controls')
+    parser.add_argument('--source-shared-static-calls-only',action='store_true',help='cold-link two programs to one Source static-call key; retain the data owner through guest shutdown')
     parser.add_argument('--compiler',type=Path,help='existing bpf-codegen for the static-call control')
     parser.add_argument('--retarget',type=Path,help='existing inlineasm-retarget for the static-call control')
     parser.add_argument('--kernel-image',type=Path,help='execute the existing storage control with BPF test_run in this Native kernel')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    if args.source_static_calls_only:
+    if args.source_static_calls_only or args.source_shared_static_calls_only:
         logs=[]
         run=partial(run_logged,commands=logs,text_record=True,text=True,check=__debug__,failure=lambda result,label,expected:AssertionError(logs[-1]))
-        obj=source_static_call_control(args.out,run,args.compiler,args.retarget)
-        if args.kernel_image:source_storage_guest(args.out,[obj],args.kernel_image,run,trusted=True)
+        obj=source_static_call_control(args.out,run,args.compiler,args.retarget,shared=args.source_shared_static_calls_only)
+        if args.kernel_image:source_storage_guest(args.out,[obj],args.kernel_image,run,trusted=True,shared=args.source_shared_static_calls_only)
         return
     if args.source_initializers_only:
         logs=[]
