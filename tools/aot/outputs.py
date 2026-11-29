@@ -132,7 +132,7 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
         path=group[0]
         original_status=path.stat();size=original_status.st_size
         temporary=path.with_name(path.name+'.compressing')
-        data=path.read_bytes() if codec!='xz' or recompress else None
+        data=path.read_bytes() if codec not in ('xz','gzip') or recompress else None
         if recompress:
             decoded=C.create_string_buffer(library.ZSTD_getFrameContentSize(data,len(data)))
             written=library.ZSTD_decompress(decoded,len(decoded),data,len(data))
@@ -144,9 +144,12 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
                                stdout=stream,check=True)
             compressed=temporary.stat().st_size
         elif codec=='gzip':
-            import gzip
-            packed=gzip.compress(data,compresslevel=level,mtime=0)
-            temporary.write_bytes(packed);compressed=len(packed)
+            import gzip,io,shutil
+            with (io.BytesIO(data)if data is not None else path.open('rb'))as source:
+                with temporary.open('wb')as raw,gzip.GzipFile(filename='',mode='wb',fileobj=raw,
+                        compresslevel=level,mtime=0)as stream:
+                    shutil.copyfileobj(source,stream,1024*1024)
+            compressed=temporary.stat().st_size
         else:
             buffer=C.create_string_buffer(library.ZSTD_compressBound(len(data)))
             compressed=library.ZSTD_compress(buffer,len(buffer),data,len(data),level)

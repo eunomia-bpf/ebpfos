@@ -47,7 +47,9 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     # Gzip raw retention keeps both aliased bytes and the restore contract.
     import gzip
     gzip_alias=tmp_path/'gzip-alias.bc';share(retained_ir,gzip_alias)
-    compress_retained([retained_ir,gzip_alias],tmp_path/'retain-gzip',jobs=2,codec='gzip',level=1)
+    from unittest.mock import patch
+    with patch.object(Path,'read_bytes',side_effect=AssertionError('gzip retention must stream its input')):
+        compress_retained([retained_ir,gzip_alias],tmp_path/'retain-gzip',jobs=2,codec='gzip',level=1)
     with gzip.open(tmp_path/'retain-gzip/files.jsonl.gz','rt')as records:
         assert {json.loads(line)['source']for line in records}=={str(retained_ir),str(gzip_alias)}
     current=retained_ir.with_name(retained_ir.name+'.gz')
