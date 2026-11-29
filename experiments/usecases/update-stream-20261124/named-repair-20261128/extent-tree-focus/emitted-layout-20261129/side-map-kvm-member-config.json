@@ -1,0 +1,16 @@
+{
+  "files": {
+    "control": "/workspaces/.agent-state/toolchain/llvm-bpf/bin/object-side-map-check",
+    "first.o": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/host-service-member/test_static_field_core0/service-first.o",
+    "next.o": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/host-service-member/test_static_field_core0/service-next.o",
+    "first.frames.tsv": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/host-service-member/test_static_field_core0/service-first.frames.tsv",
+    "next.frames.tsv": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/host-service-member/test_static_field_core0/service-next.frames.tsv"
+  },
+  "launch": [
+    "/control /first.o /next.o /first.frames.tsv /next.frames.tsv > /output/control.stdout 2> /output/control.stderr",
+    "rc=$?",
+    "echo \"$rc\" > /output/control.rc",
+    "exit \"$rc\""
+  ],
+  "scope": "Generated services,associated Source release cleanup,and retained member-to-parent addresses. Kernel array originals;not Native ext4 allocations or application proof."
+}
