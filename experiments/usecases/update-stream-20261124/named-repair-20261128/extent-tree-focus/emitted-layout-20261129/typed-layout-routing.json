@@ -1,0 +1,20 @@
+{
+  "question": "Does the public layout preparation API reach its existing typed owner-slot lowering for non-integer added fields?",
+  "jobs": [
+    {"job":2775,"trial":"1795974335188229997","commit":"a17257d3f7","returncode":0,"result":"existing focused test passed in20.19s; member-level report exercised"},
+    {"job":2777,"trial":"1795974756299493518","commit":"b1b31cabae","returncode":0,"result":"existing focused test passed in13.93s; pointer/float additions select side route"},
+    {"job":2778,"trial":"1795974804413168126","commit":"f0fa9bbf57","returncode":1,"result":"integration test called nonexistent prepare_layouts; fixture API naming error, not a lowering/application failure"},
+    {"job":2779,"trial":"1795974845724256561","commit":"0de4acc8a5","returncode":0,"result":"existing focused test passed in7.84s; public prepare_layout_update returns prepared/fields, generated Native body and defaults execute successfully"}
+  ],
+  "raw_job_root": "/workspaces/store/queue/job-N/trials/TRIAL; request.json, receipt.json and worker.log retained for every listed pair",
+  "source_inputs": {
+    "old": "/workspaces/store/trees/edit-loop-native/build/fs/ext4/super.bc",
+    "new": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/source.bc"
+  },
+  "actual_changes": [
+    {"type":"ext4_inode_info","added_field":"i_fc_snap","bytes":8,"source_offset_bytes":176,"retained_members_have_same_source_representation":true},
+    {"type":"ext4_sb_info","added_field":"s_fc_snap_stats","bytes":104,"source_offset_bytes":2136,"retained_members_have_same_source_representation":true}
+  ],
+  "reports": {"before_typed_routing":"source-member-changes.json","after_typed_routing":"source-side-layouts.json"},
+  "scope": "The shared source-layout classifier no longer bypasses the existing typed owner-slot lowerer with an integer-only prefilter. Member changes are diagnostic data, not publication gates. Real ext4 object-keyed storage, original Native aliases, partial/aggregate accesses, lifetime and all source users still require implementation; no new application, guest, BPF load or complete-patch claim."
+}
