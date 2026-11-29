@@ -397,7 +397,6 @@ def stream_segments(args):
                     finally:
                         release.write_text('release\n')
                         step['loader_returncode']=loader.wait()
-                step['staging_ns']=time.monotonic_ns()-begin
                 if receipt.exists():
                     full=read_stream_receipt(receipt)
                     step['receipt']={k:full.get(k)for k in ('returncode','publication_error','restoration_error',
@@ -406,6 +405,7 @@ def stream_segments(args):
                 else:step['errors'].append('loader produced no receipt')
                 step['evidence_retention']=retain_stream_evidence([receipt,folder/'loader.log',
                     folder/'retained.json',folder/'retained.json.acquired.json'])
+                step['staging_ns']=time.monotonic_ns()-begin
             else:step['errors'].append(row.get('cause','no produced package'))
             array=(Function*len(current))(*current.values());arrays.append(array)
             operations=(C.c_int*len(current_operations))(*current_operations.values());arrays.append(operations)

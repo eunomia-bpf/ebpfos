@@ -1,0 +1,26 @@
+{
+  "job": 2505,
+  "receipt": {
+    "job": "2505",
+    "key": "job-2505",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2505/trials/1795931301253226130/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "light",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-29T05:48:21.716423053Z",
+          "start": "2026-11-29T05:48:21.850756534Z",
+          "end": "2026-11-29T05:48:26.166769027Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1795931306.5288181,
+    "returncode": 0
+  },
+  "result": ".                                                                        [100%]\n1 passed in 0.89s\n"
+}

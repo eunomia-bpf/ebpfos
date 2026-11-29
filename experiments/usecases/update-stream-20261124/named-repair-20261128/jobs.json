@@ -2909,5 +2909,38 @@
       "cleanup": true,
       "scratch": "/var/tmp/ebpfos/job-2504"
     }
+  },
+  {
+    "job": 2505,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:48:21.716423053Z",
+        "start": "2026-11-29T05:48:21.850756534Z",
+        "end": "2026-11-29T05:48:26.166769027Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2505/trials/1795931301253226130/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "verifier/tools/componentizer/effects/test_loader.py::test_small_packages"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2505",
+      "key": "job-2505",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2505"
+    }
   }
 ]

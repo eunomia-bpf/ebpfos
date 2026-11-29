@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261129-update-stream-evidence-memory-repair",
+    "--image",
+    "native",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-04/package",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--update-stream",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-directory-repair-20261129/upstream-repaired.json",
+    "--postgres-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+    "--segment-seconds",
+    "30",
+    "--switch-markers",
+    "--record-update-memory",
+    "--dry-run"
+  ],
+  "returncode": 0,
+  "compressed_counter_sink": true,
+  "guest": false,
+  "compile": false
+}
