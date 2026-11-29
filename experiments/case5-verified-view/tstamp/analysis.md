@@ -309,5 +309,7 @@ selection argument is why this one is the verdict-shaped candidate, not that
 the others cannot be reached.
 No runtime check, admission rule, tuning, extra test variant or repeated
 cohort was added; the paper, design and the six numbers are untouched. Raw
-archives stay under a single brace-expanded path,
-`/workspaces/store/trees/edit-loop-native/raw/{case5-tstamp-20261128,usecase-applications/case5-tstamp-2026112*}`.
+archives stay under one brace-expanded path:
+`/workspaces/store/trees/edit-loop-native/raw/{case5-tstamp-20261128,usecase-applications/case5-tstamp-2026112*,usecase-applications/case5-dryreplay-*}`.
+It covers the arm and prepare trees and the two review trees the replays were
+written to.
