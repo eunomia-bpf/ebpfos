@@ -171,7 +171,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 4000 次是预载策略之间的切换，不是冷加载；
 - 未完成的选中工作：**Native 1372 是 96 项、AOT 1374 是 118 项**（两臂各自的计数，不是"96/118"这个分数；`high-frequency-20261123/will-native-switch-1372/analysis.md`、`will-aot-switch-1374/analysis.md`，对应完整双函数操作 816,749 / 656,769）。回调版本继承和全 CPU 停顿仍 open。
 
-### 12. verifier 在 103 对真实修复上抓 bug 的能力 —— 缺失（结果为负）
+### 12. verifier 在 103 对真实修复上抓 bug 的能力 —— 结论为负（45 对已成判定、58 对未定；缺正面数字）
 
 - 最终普查 1942/1972（final-isolation-20261122，751766b3f0）：206 个版本位中 22 verified、63 拒绝、66 基础设施错误、11 未完成、44 无保留对象（记录同时称这 44 个为 "unrecorded slots"）；有保留输入的是 162 个槽，因一个槽可挂多个历史 TU 包，展开成 **168 个 entry 变体**（记录原文 "a slot can have multiple historical translation-unit packages"）。11 对前后都通过。没有一对是"修复前拒、修复后收"。分析原文："not a defect-selective catch rate"。
 - 位点溯源检查器（batched-review-1135，41ddf9dc73）：1 对观察到零变化，102 对 open；修复后的 84 个变体为 0 接受、1 个契约发现、83 open。
