@@ -254,11 +254,14 @@ the container scope and changes the answer, and the frozen-text control shows
 the changed text, not the publication, is what changes it: republishing the
 image's own body through the same component and view answers exactly as no
 publication at all. It does not prove that every reached function is verified
-(1,334 bound rows of 1,368 requested names, other callees native), that the
-frozen image is otherwise correct, or that the fix was merged in v7.1.8 (it
-merged 2026-11-05, after v7.1.8 and before the frozen commit's date; the
-frozen body is the pre-fix one as the test shows). The arms are single boots,
-so the service columns are observations, not a paired comparison. The choice
+(1,334 bound rows of 1,368 requested names, other callees native), or that the
+frozen image is otherwise correct. The frozen tree is `v7.1.8-1113-gc6426300d`,
+1,113 commits past v7.1.8, and it still carries the pre-fix body, which
+`presence.csv` records as absent (0 of 55a0c910's two added lines, 0 of its one
+removed line): the fix is not in the frozen tree even though the tree is far
+past the tag. The patch dates itself 2026-11-01 in its author header and is
+indexed as merged 2026-11-05. The arms are single boots, so the service
+columns are observations, not a paired comparison. The choice
 of this function is not "the only published body a test could reach": 528b383d
 (`__detach_mounts`) is a second, reachable one that was not run, and its
 result would be a race rate rather than a verdict; the selection argument is
