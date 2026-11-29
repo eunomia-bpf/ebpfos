@@ -1,0 +1,31 @@
+{
+  "kernel": "kernel",
+  "requests": [
+    {
+      "id": "DF027-old",
+      "baseline": "DF027-old",
+      "family": "upstream-fix-pair",
+      "pair": 27,
+      "commit": "eaffa1495e4fe6330aeff9f323ea3d48b01f118a",
+      "version": "old",
+      "functions": [
+        "adjust_reg_min_max_vals"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/eaffa1495e4fe6330aeff9f323ea3d48b01f118a/kernel_bpf_verifier.c/old/package/files.json"
+    },
+    {
+      "id": "DF027-new",
+      "baseline": "DF027-new",
+      "family": "upstream-fix-pair",
+      "pair": 27,
+      "commit": "eaffa1495e4fe6330aeff9f323ea3d48b01f118a",
+      "version": "new",
+      "functions": [
+        "adjust_reg_min_max_vals"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/eaffa1495e4fe6330aeff9f323ea3d48b01f118a/kernel_bpf_verifier.c/new/package/files.json"
+    }
+  ],
+  "retain_live_log": true,
+  "requests_per_plan": 1
+}
