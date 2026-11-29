@@ -217,3 +217,40 @@ fixed until this reader finishes. This is a repair of the demonstrated
 packing regression;2650's data stays separate. No guest recovery or timing
 benefit follows from selection. The request and
 [selection record](corrective-selection-2780.json) are retained here.
+
+At22:55UTC job2780 is observed running a new host invocation of the same
+request. Its process and live queue start are22:55:27, whereas the original
+selection is17:55:58. Why it was invoked again is not established. The
+original28completed metric/export records remain, followed by an incomplete
+07-aot-process attempt:inputs21:00:44,guest command21:00:57,pinning21:17:21,
+without metrics/export/retained serial. This is an attempted guest with
+unknown final progress, not an unattempted arm or a zero-cost observation.
+
+The restarted driver hits FileExistsError in the exclusive pre-launch
+inputs.json write for completed directories, then rewrites scope-windows
+with missing observations. Ten such host failures are retained in its
+append-only worker log beside the original28completed rows; they launch no
+guest. The replaying host invocation is stopped22:57:43 while only its
+Python driver remains in its process session. The resulting killed receipt
+belongs to that22:55invocation, not to the original17:55cohort. All raw
+metrics,input records and host tracebacks stay; no completed arm is rerun.
+
+All28retained guests export0 and have controller statistics/position[1.0].
+Their394,059B/7,103-line kernel logs have zero OOM,killed-process,WARNING,
+BUG,Oops or CPA records. All receipts restore853entries/53tables with
+publication/restoration errors0,retaining outer-2/150findings. Fourteen
+workloads arms have all command statuses0;fourteen process arms retain
+manager1 and other statuses0. These finite results show removal of2650's
+packaging OOM, but the original cohort still has11unattempted arms and one
+attempted incomplete arm. No final timing conclusion follows yet.
+
+The existing scope runner now reuses an available metrics.json on any
+invocation. Without metrics, an existing pre-launch inputs.json (or the
+explicit resume prefix) retains the attempt as incomplete. This corrects
+the generic restart/replay defect and does not change guest commands,
+timing definitions or publication. The continuation uses the existing
+--resume-after-arm07-aot-process:reuse28completed metrics,retain the failed
+29th slot,and run only the11remaining original arms starting07-aot-workloads.
+Its host dry run precedes submission. The
+[checkpoint](continuation-checkpoint-2780.json) and separately retained
+restart receipt document the two invocations without mixing their claims.

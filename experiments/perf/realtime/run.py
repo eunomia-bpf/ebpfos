@@ -830,11 +830,12 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_afte
     for index,plan in enumerate(plans):
         output=Path(plan['output'])
         infrastructure_error=None
-        if index<=resumed_index and (output/'metrics.json').exists():
+        retained_attempt=index<=resumed_index or (output/'inputs.json').exists()
+        if (output/'metrics.json').exists():
             metrics=json.loads((output/'metrics.json').read_text())
         else:
             try:
-                if index<=resumed_index:
+                if retained_attempt:
                     # This arm was attempted before the retained interruption.
                     # Missing observations remain missing; never launch it again.
                     raise RuntimeError('Retained attempted arm has no final metrics')
@@ -842,8 +843,8 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_afte
                     dict(config,loop_mode=plan['mode']),interference=True,keep_failed=True)
             except Exception as error:
                 import traceback
-                infrastructure_error=type(error).__name__ if index>resumed_index else 'retained_incomplete'
-                if index>resumed_index:
+                infrastructure_error='retained_incomplete' if retained_attempt else type(error).__name__
+                if not retained_attempt:
                     (output/'runner-failure.json').write_text(json.dumps(dict(
                         exception=infrastructure_error,traceback=traceback.format_exc()),indent=2)+'\n')
                 metrics=dict(statuses={'runner':1},publication={},controller_statistics={},

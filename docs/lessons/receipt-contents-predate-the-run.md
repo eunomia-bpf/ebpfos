@@ -1,5 +1,22 @@
 # A receipt's contents can belong to an earlier attempt
 
+On November29 case3 job2780 was invoked again at22:55 after its original
+17:55start. Its durable request/trial path stayed the same, but the live
+Pueue status and resource-start record now described the new invocation.
+Twenty-eight completed guest metrics and the next incomplete guest's21:00
+input/command records were older. The restarted driver attempted those
+directories, hit the exclusive inputs-file write and replaced the window
+table with missing rows despite the retained valid metrics. No guest was
+launched by those FileExistsError attempts. The replaying host process was
+stopped and its killed receipt retained separately; it is not the original
+cohort's complete receipt. Why the job was invoked again is not established.
+
+The existing scope runner now reuses metrics irrespective of an explicit
+resume boundary and retains inputs-recorded incomplete attempts. Its input
+record is written before guest launch. Continuation after the known failed
+arm therefore restores the completed rows and runs only the remaining
+original arms, without treating the new queue status as old execution data.
+
 The November 19 archive reader repair adds a related metadata-order trap:
 `tools/eval/whole_image/report.py:previous_reports` used an identity only when
 its tar member followed the summary. A streaming archive with the same
