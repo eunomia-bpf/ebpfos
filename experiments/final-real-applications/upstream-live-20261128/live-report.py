@@ -35,7 +35,7 @@ if a.stream_plan and not f.exists() and events:
     network=import_module('experiments.perf.driver-upgrade.network')
     clients=[];worker_errors=[];http_failures=0
     for path in sorted(a.source.glob('worker-*.json.gz')):
-        worker=read_json(path,{})
+        worker=read_json(path.with_suffix(''),{})
         clients.append({key:worker[key]for key in ('kind','side','segment_samples')if key in worker})
         worker_errors.extend(worker.get('errors',[]))
         http_failures+=worker.get('kind')=='http' and bool(worker.get('errors'))
