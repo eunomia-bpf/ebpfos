@@ -1,0 +1,21 @@
+{
+  "files": {
+    "fused": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-dynamic-20261129/host/fused-dynamic-check",
+    "separate": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-dynamic-20261129/host/separate-dynamic-check",
+    "static": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-dynamic-20261129/host/dynamic-static-check",
+    "lib/x86_64-linux-gnu/libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+    "lib64/ld-linux-x86-64.so.2": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+  },
+  "launch": [
+    "/fused > /output/fused.stdout 2> /output/fused.stderr",
+    "a=$?", "echo \"$a\" > /output/fused.rc",
+    "/separate > /output/separate.stdout 2> /output/separate.stderr",
+    "b=$?", "echo \"$b\" > /output/separate.rc",
+    "/static > /output/static.stdout 2> /output/static.stderr",
+    "c=$?", "echo \"$c\" > /output/static.rc",
+    "if [ \"$a\" != 0 ]; then exit \"$a\"; fi",
+    "if [ \"$b\" != 0 ]; then exit \"$b\"; fi",
+    "exit \"$c\""
+  ],
+  "scope": "Already-produced Native dynamic field-address bodies and sentinel harnesses in frozen Native guest user processes. Both fused and separate owner-slot GEPs and a static array are exercised. No BPF load, kernel method publication, ext4 application or object-lifecycle claim."
+}
