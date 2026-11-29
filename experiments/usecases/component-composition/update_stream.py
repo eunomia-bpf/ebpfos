@@ -224,7 +224,7 @@ def reusable_stage_outputs(tree,folder,plan,entries_path):
     inputs=[folder/'projection.json',plan,entries_path,Path(saved['source_units']),
         *map(Path,projection['source_inputs'].values()),tree/'inputs/native.vmlinux',
         *[tree/'compiler'/name for name in ('linker','driver','native-component','bpf-codegen')],
-        ROOT/'runtime/link/image.py',ROOT/'tools/aot/bind_koperations.py',
+        ROOT/'runtime/link/image_source.py',ROOT/'runtime/link/image.py',ROOT/'tools/aot/bind_koperations.py',
         *(folder/'producer/candidate-units').rglob('proposal.json')]
     for source in inputs:
         candidates=[source,*[Path(str(source)+suffix)for suffix in ('.gz','.zst','.xz')]]
