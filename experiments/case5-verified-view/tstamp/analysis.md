@@ -141,9 +141,10 @@ the tree:
   and `set_layers_via_detached_mount_fds` fails for `8457ca071fab`'s stale
   `/tmp` expectations. But the body the failure needs is `ovl_fill_super` ->
   `ovl_get_upper`/`ovl_get_layers` in `fs/overlayfs/super.c`, and the census
-  has no row for any of them (`all-paths.csv`: zero hits; 0 of the 1,368
-  published names). The view cannot publish a body that is not a definition,
-  so this test answers the same on both sides.
+  has no row for any of them (`all-paths.csv`: zero rows for those three names
+  out of 2,424, while it covers all 1,368 published names). The view cannot
+  publish a body that is not a definition, so this test answers the same on
+  both sides.
 - `aaed66fadba2` ships `set_layers_via_fds.c` for `ovl_create_real`/
   `ovl_permission`; its subtest already ran equal inside and outside
   (`inside-outside-1622.csv`), because the view publishes the same text.
