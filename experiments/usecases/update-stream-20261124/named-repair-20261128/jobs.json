@@ -1096,5 +1096,38 @@
       "group": "heavy",
       "memory_gib": 12.0
     }
+  },
+  {
+    "job": 2408,
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-29T00:44:47.605350040Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2408/trials/1795913087055648716/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "-m",
+        "tools.toolchain",
+        "--target",
+        "image-link",
+        "--target",
+        "image_export",
+        "--target",
+        "test-image-export-workers",
+        "--output",
+        "/workspaces/store/trees/edit-loop-native/compiler",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 8.0
+    }
   }
 ]
