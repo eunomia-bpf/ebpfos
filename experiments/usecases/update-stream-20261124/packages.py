@@ -62,6 +62,46 @@ def compare_stream_packages(manifest, baseline_steps, out, *, dry_run=False):
     return result
 
 
+def prepare_stream_layouts(tree,out,config,stages,*,jobs=2,dry_run=False):
+    """Prepare the same record family in each retained Source TU/version."""
+    from concurrent.futures import ThreadPoolExecutor
+    from runtime.link.layout_update import prepare
+    definition=json.loads(Path(config).read_text())
+    template=json.loads(Path(definition['template']).read_text())['versions'][0]
+    stages=stages or definition['stages'];records=[]
+    for number in stages:
+        for logical in definition['inputs']:
+            proposal=tree/STREAM/f'stage-{number:02}'/'producer/candidate-units'/logical
+            folder=out/f'stage-{number:02}'/'layouts'/logical
+            version=dict(template,component=dict(id=f'stage-{number:02}:'+logical),
+                original_ir=str(tree/'build'/Path(logical).with_suffix('.bc')),
+                new_ir=str(proposal/'source.bc'))
+            records.append(dict(stage=number,source=logical,proposal=str(proposal),
+                work=str(folder),version=version,layout_report=str(folder/'layout-update.json')))
+    if dry_run:return dict(records=records,dry_run=True,Source_frontends=0,image_build=False)
+    out.mkdir(parents=True,exist_ok=True)
+    def one(record):
+        folder=Path(record['work']);folder.mkdir(parents=True,exist_ok=True)
+        try:
+            result=prepare([record['version']],work=folder,
+                tools=Path(definition['tools']))
+            return dict(record,status=result['status'],strategy=result.get('strategy'))
+        except Exception as error:
+            import traceback
+            (folder/'preparation-error.txt').write_text(traceback.format_exc())
+            return dict(record,status='compiler_preparation_failure',error=str(error))
+    with ThreadPoolExecutor(max_workers=jobs)as pool:records=list(pool.map(one,records))
+    for number in stages:
+        manifest=out/f'stage-{number:02}'/'prepared-source.json'
+        manifest.write_text(json.dumps(dict(proposals=[
+            {key:row[key]for key in ['proposal','layout_report']}
+            for row in records if row['stage']==number]),indent=2)+'\n')
+    result=dict(records=records,Source_frontends=0,image_build=False,
+        scope='Retained Source preparation only;all compiler failures remain,no publication or application claim')
+    (out/'layout-preparations.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,source_identities=None,input_port=None,
                           include_changed_providers=False,prepared_ir=None):
     """Refresh selected retained Source products in their original make trees."""
@@ -735,6 +775,7 @@ def main():
     parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
     parser.add_argument('--stream-input-port',type=Path,help='apply a retained input-only port and refresh only its proposed translation units')
     parser.add_argument('--stream-prepared-ir',type=Path,help='feed compiler-prepared Source IR and generated definitions into the existing retained TU make trees')
+    parser.add_argument('--prepare-stream-layouts',type=Path,help='prepare a record family across retained Source TUs and versions using the existing layout compiler')
     parser.add_argument('--stream-changed-inputs',type=Path,action='append',default=[],help='refresh results whose changed Source members need every holding component re-emitted')
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
@@ -748,6 +789,10 @@ def main():
     parser.add_argument('--real-fix-pairs', type=Path,
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
+    if args.prepare_stream_layouts:
+        print(json.dumps(prepare_stream_layouts(args.tree.resolve(),args.out.resolve(),
+            args.prepare_stream_layouts,list(map(int,args.stage)),jobs=args.jobs,dry_run=args.dry_run)))
+        return
     if args.replace_produced_components:
         print(json.dumps(replace_produced_components(args.replace_produced_components,
             args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run)))
