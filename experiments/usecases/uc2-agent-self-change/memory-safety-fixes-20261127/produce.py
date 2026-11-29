@@ -1,6 +1,7 @@
 """Batch this fixed CSV through the existing single-component producer only."""
 import argparse
 import csv
+from functools import partial
 from collections import defaultdict
 from importlib import import_module
 import json
@@ -28,7 +29,7 @@ def groups(pairs=None, input_pairs=None):
     return list(result.values())
 
 
-def produce_group(rows):
+def produce_group(rows, *, native_formals=None):
     commit,source=rows[0]['commit'],rows[0]['source']
     functions=[r['function'] for r in rows]
     folder=OUT/commit/source.replace('/','_')
@@ -98,7 +99,7 @@ def produce_group(rows):
             recipe = recipe if recipe.is_file() else TREE / 'build/kernel/.fork.o.cmd'
             half['recipe'] = str(recipe)
             entries=prepare(TREE,recipe,functions,work/'component',source=ROOT/'kernel'/source,
-                overlay=overlay,targets=functions,original=False,codegen_options=())
+                overlay=overlay,targets=functions,original=False,codegen_options=(), native_formals=native_formals)
             entries=[dict(e,tier='auto') for e in entries]
             package(entries,work/'package')
             half.update(status='produced' if entries else 'no emitted entry',entries=entries,
@@ -115,8 +116,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pairs',nargs='+',help='selected CSV pair IDs; omit for all')
     parser.add_argument("--input-pairs", type=Path)
+    parser.add_argument("--native-formals", type=Path)
     args=parser.parse_args()
-    with thread_map(produce_group,groups(args.pairs, args.input_pairs),jobs=2) as values:
+    with thread_map(partial(produce_group, native_formals=args.native_formals),groups(args.pairs, args.input_pairs),jobs=2) as values:
         list(values)
     records=[json.loads(p.read_text()) for p in sorted(OUT.glob('*/*/preparation.json'))]
     write_if_changed(OUT/'preparation.json',json.dumps(dict(records=records,
