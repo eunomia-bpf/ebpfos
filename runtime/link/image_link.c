@@ -216,6 +216,91 @@ static int relocate_koperations(struct object *object, struct bpf_program *progr
  return 0;
 }
 
+/* libbpf normally resolves a native name to Native BTF. A component retains
+ * its own physical call prototype, including fixed operand lists for C
+ * varargs. Keep the ELF relocation's exact declaration when selecting the
+ * existing Source-BTF call boundary; its native-name tag still supplies the
+ * address. Function records account for libbpf's appended private bodies. */
+static int relocate_native_calls(struct object *object, struct bpf_program *program,
+                                const struct bpf_prog_load_opts *opts)
+{
+ Elf *elf = elf_memory(object->data, object->data_size);
+ if (!elf) return -EINVAL;
+ struct btf *btf = bpf_object__btf(object->bpf);
+ struct bpf_insn *insns = (void *)bpf_program__insns(program);
+ unsigned translated = 0;
+ for (uint32_t f = 0; f < opts->func_info_cnt; ++f) {
+  const struct bpf_func_info *info = (const void *)((const char *)opts->func_info + f * opts->func_info_rec_size);
+  const struct btf_type *function = btf__type_by_id(btf, info->type_id);
+  const char *name = btf__name_by_offset(btf, function->name_off);
+  Elf_Scn *symbols = NULL;GElf_Shdr symbol_header;GElf_Sym body = {};
+  while ((symbols = elf_nextscn(elf, symbols))) {
+   if (!gelf_getshdr(symbols, &symbol_header) || symbol_header.sh_type != SHT_SYMTAB) continue;
+   Elf_Data *data = elf_getdata(symbols, NULL);
+   for (size_t s = 0; s < symbol_header.sh_size / symbol_header.sh_entsize; ++s) {
+    GElf_Sym symbol;if (!gelf_getsym(data, s, &symbol)) continue;
+    if (GELF_ST_TYPE(symbol.st_info) == STT_FUNC && symbol.st_shndx != SHN_UNDEF &&
+        !strcmp(elf_strptr(elf, symbol_header.sh_link, symbol.st_name), name)) {body = symbol;break;}
+   }
+   if (body.st_shndx) break;
+  }
+  if (!body.st_shndx) continue;
+  Elf_Scn *section = NULL;
+  while ((section = elf_nextscn(elf, section))) {
+   GElf_Shdr header;
+   if (!gelf_getshdr(section, &header) || header.sh_info != body.st_shndx ||
+       (header.sh_type != SHT_REL && header.sh_type != SHT_RELA)) continue;
+   Elf_Data *data = elf_getdata(section, NULL);
+   Elf_Scn *symbol_section = elf_getscn(elf, header.sh_link);
+   GElf_Shdr sh;if (!gelf_getshdr(symbol_section, &sh)) continue;
+   Elf_Data *symbol_data = elf_getdata(symbol_section, NULL);
+   for (size_t r = 0; r < header.sh_size / header.sh_entsize; ++r) {
+    GElf_Rel rel;GElf_Rela rela;uint64_t offset, binding;
+    if (header.sh_type == SHT_RELA) {
+     if (!gelf_getrela(data, r, &rela)) continue;
+     offset = rela.r_offset;binding = rela.r_info;
+    } else {
+     if (!gelf_getrel(data, r, &rel)) continue;
+     offset = rel.r_offset;binding = rel.r_info;
+    }
+    if (offset < body.st_value || offset >= body.st_value + body.st_size) continue;
+    GElf_Sym symbol;if (!gelf_getsym(symbol_data, GELF_R_SYM(binding), &symbol) || symbol.st_shndx != SHN_UNDEF) continue;
+    const char *target = elf_strptr(elf, sh.sh_link, symbol.st_name);
+    int id = btf__find_by_name_kind(btf, target, BTF_KIND_FUNC);
+    if (id <= 0) continue;
+    const char *native = NULL;
+    for (uint32_t t = 1; t < btf__type_cnt(btf); ++t) {
+     const struct btf_type *tag = btf__type_by_id(btf, t);
+     if (btf_is_decl_tag(tag) && tag->type == (uint32_t)id &&
+         btf_decl_tag(tag)->component_idx == -1 &&
+         !strncmp(btf__name_by_offset(btf, tag->name_off), "ksym:name:", 10)) {
+      native = btf__name_by_offset(btf, tag->name_off) + 10;break;
+     }
+    }
+    if (!native) continue;
+    int native_id = btf__find_by_name_kind(source_types, native, BTF_KIND_FUNC);
+    const struct btf_type *native_function = native_id > 0 ? btf__type_by_id(source_types, native_id) : NULL;
+    const struct btf_type *native_proto = native_function ? btf__type_by_id(source_types, native_function->type) : NULL;
+    const struct btf_type *local_function = btf__type_by_id(btf, id);
+    const struct btf_type *local_proto = btf__type_by_id(btf, local_function->type);
+    /* This relocation class is the fixed physical list of a variadic
+     * import. All other native calls keep their existing libbpf binding. */
+    if (!native_proto || !btf_vlen(native_proto) ||
+        btf_params(native_proto)[btf_vlen(native_proto)-1].type ||
+        (btf_vlen(local_proto) && !btf_params(local_proto)[btf_vlen(local_proto)-1].type)) continue;
+    size_t at = info->insn_off + (offset - body.st_value) / sizeof(*insns);
+    if (at >= bpf_program__insn_cnt(program)) continue;
+    struct bpf_insn *call = &insns[at];
+    if (call->code != (BPF_JMP | BPF_CALL) || call->src_reg != BPF_PSEUDO_KFUNC_CALL) continue;
+    call->imm = id;call->off = BPF_BTF_SOURCE;++translated;
+   }
+  }
+ }
+ elf_end(elf);
+ if (translated) printf("source_native_calls\t%s\t%u\n", bpf_program__name(program), translated);
+ return 0;
+}
+
 static int prepare_program(struct bpf_program *program,
                            struct bpf_prog_load_opts *opts, long cookie)
 {
@@ -228,6 +313,7 @@ static int prepare_program(struct bpf_program *program,
  }
  object->loading = entry;
  int relocated = entry->koperations_relocated ? 0 : relocate_koperations(object, program);
+ if (!relocated && !entry->koperations_relocated) relocated = relocate_native_calls(object, program, opts);
  if (relocated) return relocated;
  entry->koperations_relocated = true;
  if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) object->log[0] = 0;
@@ -454,7 +540,7 @@ static int prepare_image_table(struct object *object, struct bpf_map *map)
 }
 static int populate_image_tables(int **out, size_t *out_count)
 {
- size_t number = 0;
+ size_t number = 0;int first_error = 0;
  for (struct image_table *table = tables; table; table = table->next) ++number;
  int *fds = calloc(number ? number : 1, sizeof(*fds));
  if (!fds) return -ENOMEM;
@@ -474,11 +560,12 @@ static int populate_image_tables(int **out, size_t *out_count)
   free(methods);
   if (error) {
    fprintf(stderr, "populate operations %s: %s (%d)\n", table->name, strerror(-error), error);
-   return error;
+   if (!first_error) first_error = error;
+   continue;
   }
   if (loaded) fds[(*out_count)++] = table->fd;
  }
- return 0;
+ return first_error;
 }
 
 static int read_object(struct object *object)
@@ -1003,7 +1090,10 @@ int main(int argc, char **argv)
                                          !entries[i].target_binding_error) {
   targets[linked_count] = targets[i];programs[linked_count++] = entries[i].fd;
  }
- rc = populate_image_tables(&operations, &operations_count);if (rc) goto done;
+ rc = populate_image_tables(&operations, &operations_count);
+ /* A failed operations table keeps its diagnostic and is omitted. Text
+  * entries and independently populated tables still publish together. */
+ if (rc) {if (!load_error) load_error = rc;rc = 0;}
  /* Operations-only versions deliberately have no task-entry replacement. */
  if (cgroup || process_scope || object_scope) {
   struct bpf_kernel_rule_function *functions = calloc(linked_count ? linked_count : 1,sizeof(*functions));

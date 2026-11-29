@@ -46,7 +46,9 @@ static void specializeVariadicImports(Module &module) {
           !callee->isIntrinsic() && callee->isVarArg())calls.push_back(call);
   DIBuilder debug(module,true);
   for(CallBase *call:calls) {
-    Function *callee=call->getCalledFunction();auto *scope=callee->getSubprogram();
+    Function *callee=call->getCalledFunction();
+    component_link::describePrivateSubprogram(*callee,true);
+    auto *scope=callee->getSubprogram();
     if(!scope || !scope->getType())continue;
     auto source=scope->getType()->getTypeArray();
     SmallVector<Type *,16> parameters;SmallVector<Metadata *,16> descriptions;
