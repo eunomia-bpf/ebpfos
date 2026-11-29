@@ -35,7 +35,8 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
                        target_resolver=None, image_btf=None, native_image=None,
                        jobs=1, changed_members=None, units=None, linker=None, codegen_options=None,
                        contracts=None, continue_failures=False, compose_only=False,
-                       retain_intermediates=False, retain_load_ir=False, retry_failures=False):
+                       retain_intermediates=False, retain_load_ir=False, retry_failures=False,
+                       retry_members=()):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -52,6 +53,8 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
     ``contracts`` names the existing compiler contract recipe JSON, when selected.
     ``changed_members`` selects every component holding those source members.
     An update requires all holders to compile before its one L1 transaction.
+    ``retry_members`` refreshes all such holders during an incremental retry,
+    while retaining completed components outside that Source change.
     ``units`` is the shared component linker's function/unit TSV, or UNITS'
     compilation.json naming retained per-root compiler products. With
     ``linker``, it replaces original-source extraction and lowering; storage
@@ -85,16 +88,19 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
         image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
         units=units, linker=linker, codegen_options=codegen_options, contracts=contracts,
         continue_failures=continue_failures,compose_only=compose_only,retain_intermediates=retain_intermediates,
-        retain_load_ir=retain_load_ir,retry_failures=retry_failures)
+        retain_load_ir=retain_load_ir,retry_failures=retry_failures,retry_members=retry_members)
 
 
-def retry_inputs(catalog,out):
-    """Retain completed bodies while retrying failed or repartitioned groups."""
+def retry_inputs(catalog,out,*,changed_members=()):
+    """Retry failed,repartitioned or Source-changed groups; retain the others."""
     out=Path(out)
     old={row['id']:row for row in Components.open(out/'catalog.json').list()}
     current={row['id']:row for row in catalog.list()}
     pending={row['component']for row in json.loads((out/'producer-failures.json').read_text())}
     pending.update(name for name,row in current.items()if old.get(name)!=row)
+    changed=set(changed_members)
+    pending.update(name for name,row in current.items()if changed.intersection(
+        row['members']+row.get('source_functions',[])))
     reused=[row for row in json.loads((out/'entries.json').read_text())
             if row['component_id']in current and row['component_id']not in pending]
     native=[row for row in json.loads((out/'native.json').read_text())
@@ -105,12 +111,12 @@ def retry_inputs(catalog,out):
 def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
                         units, linker, codegen_options=(), contracts=None, continue_failures=False,compose_only=False,
-                        retain_intermediates=False, retain_load_ir=False,retry_failures=False):
+                        retain_intermediates=False, retain_load_ir=False,retry_failures=False,retry_members=()):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     pending=None;reused=[];retained_native=[]
     if retry_failures:
-        pending,reused,retained_native=retry_inputs(catalog,out)
+        pending,reused,retained_native=retry_inputs(catalog,out,changed_members=retry_members)
     description = out/'catalog.json'
     catalog.write(description)
     if units is None:

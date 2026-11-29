@@ -693,6 +693,31 @@ def test_source_pass_failure_is_recorded_without_blocking_independent_functions(
     assert (output/'export/files.json').is_file()
 
 
+    # A changed private provider can occur in both text and table holders.
+    # Retry both even if their previous compilations succeeded; an unrelated
+    # completed entry and an unrelated Native exception stay retained.
+    from runtime.link.components import Components
+    from runtime.link.image_source import retry_inputs
+    retry=tmp_path/'retry';retry.mkdir()
+    groups=[dict(id='function:boot',members=['boot'],source_functions=['shared']),
+            dict(id='operations:callbacks',members=['callback','shared']),
+            dict(id='function:other',members=['other']),
+            dict(id='function:failed',members=['failed']),
+            dict(id='function:native',members=['native'])]
+    catalog=Components(dict(components=groups));catalog.write(retry/'catalog.json')
+    saved=[dict(component_id=name,target=name)for name in
+           ['function:boot','operations:callbacks','function:other']]
+    (retry/'entries.json').write_text(json.dumps(saved))
+    native=[dict(component='function:native',reason='backend exception')]
+    (retry/'native.json').write_text(json.dumps(native))
+    (retry/'producer-failures.json').write_text(json.dumps([dict(component='function:failed')]))
+    pending,reused,retained_native=retry_inputs(catalog,retry)
+    assert pending=={'function:failed'} and reused==saved and retained_native==native
+    pending,reused,retained_native=retry_inputs(catalog,retry,changed_members=['shared'])
+    assert pending=={'function:failed','function:boot','operations:callbacks'}
+    assert reused==[saved[2]] and retained_native==native
+
+
 @pytest.mark.parametrize('returncode', [1])
 def test_codegen_stage_bug_is_not_an_all_native_image(tmp_path, returncode):
     from runtime.link.pipeline import PipelineBug

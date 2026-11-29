@@ -216,7 +216,8 @@ def project_stream(tree,plan,out,*,dry_run=False):
 
 def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
                   native_formals=None,native_pointer_fields=None,reuse_source_units=False,
-                  native_unit_library=None,component_catalog=None,storage_owners=(),retry_failures=False):
+                  native_unit_library=None,component_catalog=None,storage_owners=(),retry_failures=False,
+                  refreshed_members=()):
     """Use the existing Source, composition, emission and target-binding paths."""
     from importlib import import_module
     from runtime.link.components import Components
@@ -318,13 +319,13 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     pending=None;retained=[]
     if retry_failures:
         from runtime.link.image_source import retry_inputs
-        pending,retained,_=retry_inputs(catalog,emitted)
+        pending,retained,_=retry_inputs(catalog,emitted,changed_members=refreshed_members)
     entries,native=compile_components(catalog,None,emitted,units=units,
         linker=compiler/'linker',jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',
         packager=compiler/'native-component',native_image=tree/'inputs/native.vmlinux',
         environment={'EBPFOS_TYPE_BTF':str(tree/'inputs/native.vmlinux')},
         codegen_options=(),continue_failures=True,retain_intermediates=True,retain_load_ir=True,
-        retry_failures=retry_failures)
+        retry_failures=retry_failures,retry_members=refreshed_members)
     to_bind=entries if pending is None else[row for row in entries if row['component_id']in pending]
     if to_bind:
         from tools.aot.bind_koperations import TargetBindings,prepare as bind

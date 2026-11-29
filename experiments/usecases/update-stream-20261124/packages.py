@@ -204,13 +204,21 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
     return result
 
 
-def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=(),package_only=False):
+def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=(),package_only=False,
+                  changed_inputs=()):
     """Named-fault continuation of the existing ordered stream producer."""
     from importlib import import_module
     from runtime.link.image import prepare
     manifest=json.loads((ROOT/'experiments/usecases/update-stream-20261124/continuous-20261128/upstream-ext4.json').read_text())
     if stages:manifest['records']=[row for row in manifest['records']if row['order']in stages]
     numbers=[r['order']for r in manifest['records']]
+    changed_by_stage={}
+    for path in changed_inputs:
+        for record in json.loads(Path(path).read_text())['records']:
+            for number in numbers:
+                if Path(record['proposal']).is_relative_to(tree/STREAM/f'stage-{number:02}'):
+                    changed_by_stage.setdefault(number,set()).update(record['functions'])
+                    changed_by_stage[number].update(row['function']for row in record.get('units',[]))
     # Constant-pool preservation belongs to every retained Source provider,
     # including super.c callees in a fast-commit composition. Refresh the
     # existing TU products as a class instead of only the named entry roots.
@@ -218,7 +226,8 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
     if dry_run:
         return dict(stages=numbers,refresh={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs,dry_run=True),
                     storage_owners=['fs/ext4/fast_commit.c'],Source_frontends_requested=False,
-                    image_compilation=dict(CC=0,LD=0,AR=0),guest=False,dry_run=True,retry_failures=retry_failures,package_only=package_only)
+                    image_compilation=dict(CC=0,LD=0,AR=0),guest=False,dry_run=True,retry_failures=retry_failures,package_only=package_only,
+                    refreshed_members={number:sorted(names)for number,names in changed_by_stage.items()})
     out.mkdir(parents=True,exist_ok=True)
     refreshed={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs)
     producer=import_module('experiments.usecases.component-composition.update_stream')
@@ -226,7 +235,8 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
         produced=json.loads((tree/STREAM/row['stage']/'production-result.json').read_text())if package_only else producer.produce_stage(tree,
             ROOT/'experiments/usecases/update-stream-20261124/stream.csv',tree/STREAM,row['order'],
             tree/'raw/ext4-native-runtime-inputs-2470/entries.json',jobs=jobs,reuse_source_units=True,
-            storage_owners=['fs/ext4/fast_commit.c'],retry_failures=retry_failures)
+            storage_owners=['fs/ext4/fast_commit.c'],retry_failures=retry_failures,
+            refreshed_members=changed_by_stage.get(row['order'],()))
         folder=tree/STREAM/row['stage']/'component-version'
         entries=json.loads((folder/'entries.json').read_text())
         package=tree/'raw/update-stream-packages-20261125'/row['stage']/'package'
@@ -470,6 +480,7 @@ def main():
     parser.add_argument('--refresh-function',action='append',default=[])
     parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
     parser.add_argument('--stream-input-port',type=Path,help='apply a retained input-only port and refresh only its proposed translation units')
+    parser.add_argument('--stream-changed-inputs',type=Path,action='append',default=[],help='refresh results whose changed Source members need every holding component re-emitted')
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
     parser.add_argument('--stream-repair-result',type=Path,action='append',default=[],help='replace a known historical-layout package with its current producer result')
@@ -490,7 +501,7 @@ def main():
     if args.repair_stream:
         result=repair_stream(args.tree.resolve(),args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run,
                              retry_failures=args.retry_stream_failures,stages=list(map(int,args.stage)),
-                             package_only=args.package_produced_stream)
+                             package_only=args.package_produced_stream,changed_inputs=args.stream_changed_inputs)
         print(json.dumps(result))
         return
     if args.refresh_stream_inputs:
