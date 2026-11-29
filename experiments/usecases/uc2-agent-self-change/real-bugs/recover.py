@@ -254,6 +254,53 @@ def load_gap_inventory(record: Path, out: Path):
                 entry_variants=len(rows), gaps=dict(totals))
 
 
+def producer_load_plan(pairs, components, out):
+    """Index producer halves without executing or rebuilding a component."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    rows = list(csv.DictReader(Path(pairs).open()))
+    versions, requests = [], []
+    for row in rows:
+        folder = Path(components) / row['commit'] / row['source'].replace('/', '_')
+        record = folder / 'preparation.json'
+        prepared = json.loads(record.read_text()) if record.is_file() else {}
+        halves = {half['version']: half for half in prepared.get('halves', [])}
+        for version in ('old', 'new'):
+            half = halves.get(version, {})
+            files = folder / version / 'package/files.json'
+            state = half.get('status', 'pending')
+            code = {'produced': 'PRODUCED', 'pending': 'PENDING',
+                    'no emitted entry': 'NO_EMITTED_ENTRY'}.get(state, 'PRODUCER_ERROR')
+            emitted = {entry.get('target', entry.get('program'))
+                       for entry in half.get('entries', [])}
+            if code == 'PRODUCED' and row['function'] not in emitted:
+                code = 'NO_EMITTED_ENTRY'
+            if half.get('error_type') == 'FileNotFoundError':
+                code = 'MISSING_PRODUCER_INPUT'
+            versions.append(dict(pair=row['pair'], commit=row['commit'],
+                                 function=row['function'], version=version,
+                                 status=code, error_type=half.get('error_type', ''),
+                                 preparation=str(record), files=str(files)))
+            identity = 'DF%03d-%s' % (int(row['pair']), version)
+            requests.append(dict(id=identity, baseline=identity,
+                                 family='upstream-fix-pair', pair=int(row['pair']),
+                                 commit=row['commit'], version=version,
+                                 functions=[row['function']], files=str(files)))
+    with (out / 'producer-versions.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(versions[0]) if versions else
+                                ['pair', 'commit', 'function', 'version', 'status',
+                                 'error_type', 'preparation', 'files'])
+        writer.writeheader()
+        writer.writerows(versions)
+    (out / 'component-site-config.json').write_text(json.dumps(
+        dict(kernel='kernel', requests=requests), indent=2) + '\n')
+    counts = {}
+    for row in versions:
+        counts[row['status']] = counts.get(row['status'], 0) + 1
+    print(json.dumps(counts, sort_keys=True))
+    return versions
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -273,7 +320,13 @@ def main():
     parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
     parser.add_argument("--load-gap-record", type=Path)
     parser.add_argument("--load-gap-out", type=Path)
+    parser.add_argument('--producer-pairs', type=Path)
+    parser.add_argument('--producer-components', type=Path)
+    parser.add_argument('--producer-out', type=Path)
     args = parser.parse_args()
+    if args.producer_pairs:
+        producer_load_plan(args.producer_pairs, args.producer_components, args.producer_out)
+        return 0
     if args.load_gap_record is not None:
         print(json.dumps(load_gap_inventory(args.load_gap_record, args.load_gap_out)))
         return
