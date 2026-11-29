@@ -154,10 +154,15 @@ bool actualRecordRoot(Value *root,DICompositeType *state,StructType *shape) {
  SmallVector<Value *,8> pending{root};std::set<Value *> seen;
  while(!pending.empty()) {
   auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-  for(auto *user:value->users())if(auto *gep=dyn_cast<GEPOperator>(user)) {
+  for(auto *user:value->users()) {
+   if((isa<PHINode>(user)||isa<SelectInst>(user))&&user->getType()->isPointerTy()) {
+    pending.push_back(cast<Value>(user));continue;
+   }
+   auto *gep=dyn_cast<GEPOperator>(user);if(!gep)continue;
    int64_t offset=0;
-   if(gep->getPointerOperand()==value&&
-      GetPointerBaseWithConstantOffset(value,offset,recordFunction(root)->getParent()->getDataLayout())==root&&!offset) {
+   auto *base=GetPointerBaseWithConstantOffset(value,offset,recordFunction(root)->getParent()->getDataLayout());
+   if(gep->getPointerOperand()==value&&!offset&&
+      (base==root||(seen.count(base)&&(isa<PHINode>(base)||isa<SelectInst>(base))))) {
     if(gep->getSourceElementType()==shape)return true;
     pending.push_back(cast<Value>(user));
    }

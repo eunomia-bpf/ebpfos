@@ -287,7 +287,7 @@ word unrelated(void){return untouched.pointer!=0;}
     for label,fields,addition in [('old','word padding,value;',''),
                                   ('new','word padding,added,value;','p->added+=3*n;')]:
         path=tmp_path/('key-'+label+'.c')
-        path.write_text('typedef unsigned long word;struct state {'+fields+'};struct owner {struct state *data;};'
+        path.write_text('typedef unsigned long word;struct state {'+fields+'};struct owner {struct state *volatile data;};'
             '__attribute__((noinline)) word key_read(struct state *p){return p->value;}'
             '__attribute__((noinline)) struct state *key_identity(struct state *p){return p;}'
             'void key_publish(struct owner *o,struct state *p){o->data=p;}'
@@ -301,8 +301,14 @@ word unrelated(void){return untouched.pointer!=0;}
             'p->value+=2;return p->padding+p->value'+('+p->added;}' if label=='new' else ';}')+
             'struct state *key_parent(word *member){struct state *p=(struct state*)((char*)member-__builtin_offsetof(struct state,value));return p;}'
             'word key_owner(struct owner *o,word n){return key_chain(o->data,n);}')
-        path.write_text(path.read_text()+'word key_owner_read(struct owner *o){struct state *p=o->data;return p->value;}')
+        path.write_text(path.read_text()+'word key_owner_read(struct owner *o){struct state *p=o->data;return p->value;}'
+            'word key_indirect_owner_read(struct owner *a,struct owner *b,int pick){struct state *p=a->data,*q=b->data;return (pick?p:q)->value;}')
         subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/('key-'+label+'.bc')],check=True)
+        text=subprocess.check_output(['llvm-dis-18',tmp_path/('key-'+label+'.bc'),'-o','-'],text=True)
+        body=re.search(r'^define[^\n]*@key_indirect_owner_read\([^\n]*\n.*?^}',text,re.M|re.S)[0]
+        redacted=re.sub(r'^.*@llvm.dbg.value\(.*\n','',body,flags=re.M)
+        no_locals=tmp_path/('key-'+label+'-without-choice-locals.ll');no_locals.write_text(text.replace(body,redacted))
+        subprocess.run(['llvm-as-18',no_locals,'-o',tmp_path/('key-'+label+'.bc')],check=True)
     prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='object-keyed-owner'),
         original_ir=tmp_path/'key-old.bc',new_ir=tmp_path/'key-new.bc',types={'state':'state'},
         object_fields={'state':dict(initializer='key_initialize',
@@ -337,11 +343,13 @@ word unrelated(void){return untouched.pointer!=0;}
         'slots[i].key=key;slots[i].live=1;++constructors;return &slots[i].data;}return 0;}'
         'word key_read(struct original*);void *key_identity(struct original*);word key_step(struct original*,word);word key_owner(struct owner*,word);'
         'word key_owner_read(struct owner*);'
+        'word key_indirect_owner_read(struct owner*,struct owner*,int);'
         'word key_from_member(word*);void *key_parent(word*);'
         'void key_publish(struct owner*,struct original*);int key_same(struct original*,struct original*);word key_address(struct original*);'
         'word key_factory(word);'
         'int main(void){struct original a={99,7},b={199,17};struct owner owner={&a},other={&b};'
         'if(key_read(&a)!=7 || key_owner_read(&owner)!=7 || key_identity(&a)!=&a || lookups || owner.data!=&a)return 1;'
+        'if(key_indirect_owner_read(&owner,&other,1)!=7 || key_indirect_owner_read(&owner,&other,0)!=17 || lookups)return 8;'
         'if(key_step(&a,2)!=20 || key_owner(&owner,3)!=32 || key_owner(&other,4)!=38 || constructors!=2)return 2;'
         'unsigned before=lookups;if(key_read(&a)!=12 || key_identity(&b)!=&b || lookups!=before)return 3;'
         'slots[0].live=0;if(key_owner(&owner,1)!=21 || constructors!=3)return 4;'
