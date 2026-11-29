@@ -1,0 +1,22 @@
+{
+  "components": [
+    {
+      "id": "source-sct:ext4_fc_commit",
+      "kind": "source-sct",
+      "members": [
+        "ext4_fc_commit",
+        "__traceiter_ext4_fc_lock_updates",
+        "__probestub_ext4_fc_lock_updates"
+      ],
+      "entry_points": [
+        "ext4_fc_commit",
+        "__traceiter_ext4_fc_lock_updates",
+        "__probestub_ext4_fc_lock_updates"
+      ],
+      "entry_bindings": [],
+      "bindings": [],
+      "private_members": []
+    }
+  ],
+  "scope": "One retained stage14 caller and two real Source providers; no application or complete patch claim"
+}
