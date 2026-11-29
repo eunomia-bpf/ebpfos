@@ -17,6 +17,7 @@ usage: alternate.py --tree T --holder ID --release v7.2-rc7 --scope components-v
 import argparse
 import csv
 import json
+import os
 import re
 from pathlib import Path
 import subprocess
@@ -141,9 +142,12 @@ def kernel_clone(kernel):
 
 
 def release_text(kernel, release, path):
+    # Tagged releases are usually absent from the blob:none submodule, so an
+    # unguarded show would lazy-fetch a pack just to read one file.
     result = subprocess.run(['git', '-C', str(kernel_clone(kernel)),
                              'show', release+':'+path],
-                            capture_output=True, text=True)
+                            capture_output=True, text=True,
+                            env=dict(os.environ, GIT_NO_LAZY_FETCH='1'))
     if result.returncode:
         raise SystemExit(f'{release} does not carry {path}: {result.stderr.strip()}')
     return result.stdout
