@@ -1,0 +1,19 @@
+{
+  "files": {
+    "keyed": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-keyed-20261129/host/key-check",
+    "fused": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-keyed-20261129/host/fused-dynamic-check",
+    "separate": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-keyed-20261129/host/separate-dynamic-check",
+    "lib/x86_64-linux-gnu/libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+    "lib64/ld-linux-x86-64.so.2": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+  },
+  "launch": [
+    "status=0",
+    "for name in keyed fused separate; do",
+    "  /$name > /output/$name.stdout 2> /output/$name.stderr",
+    "  rc=$?; echo \"$rc\" > /output/$name.rc",
+    "  if [ \"$rc\" != 0 ]; then status=$rc; fi",
+    "done",
+    "exit \"$status\""
+  ],
+  "scope": "Produced Native compiler-value bodies in frozen Native guest user processes. The keyed harness supplies a two-slot lookup and lifetime boundary;the other harnesses select retained/added field addresses in cached views. No production object-keyed service,kernel method,BPF publication,real object lifetime or application claim."
+}
