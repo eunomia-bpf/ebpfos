@@ -132,7 +132,8 @@ def report_retained(config):
     plan = json.loads(Path(spec['retained_plan']).read_text())
     origins = json.loads(Path(spec['origins']).read_text())
     census = Path(spec['census'])
-    diagnostics = json.loads((census/'diagnostics.json').read_text())
+    from tools.common import census_diagnostics
+    diagnostics = census_diagnostics(census)
     indexed = defaultdict(list)
     for row in diagnostics:
         indexed[(row['object'], row['program'], row['function'])].append(row)

@@ -2642,3 +2642,18 @@ if __name__ == '__main__':
     parser.add_argument('--memory-controls', type=Path, required=True)
     options = parser.parse_args()
     qualify_stage_make(options.memory_controls)
+
+
+def test_diagnostics_reader_accepts_plain_and_gzipped_records(tmp_path):
+    """A census kept gzipped stays readable, and a missing record is loud."""
+    from tools.common import census_diagnostics
+    rows = [dict(object='object-0.o', function='f0', program='p0', status='verified')]
+    (tmp_path/'diagnostics.json').write_text(json.dumps(rows))
+    assert census_diagnostics(tmp_path) == rows
+    with gzip.open(tmp_path/'diagnostics.json.gz', 'wt') as stream:
+        json.dump(rows, stream)
+    (tmp_path/'diagnostics.json').unlink()
+    assert census_diagnostics(tmp_path) == rows
+    (tmp_path/'diagnostics.json.gz').unlink()
+    with __import__('pytest').raises(FileNotFoundError):
+        census_diagnostics(tmp_path)

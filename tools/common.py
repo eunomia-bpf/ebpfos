@@ -293,6 +293,20 @@ def run_logged(argv, log=None, *, commands=None, record=None, label=None,
 
 
 
+def census_diagnostics(census):
+    """Read a census diagnostics.json, plain or gzipped, by one rule.
+
+    The retained raw tree keeps some diagnostics.json gzipped to save space;
+    every reader must accept both names rather than assume the plain one.
+    """
+    census = Path(census)
+    for name in ('diagnostics.json', 'diagnostics.json.gz'):
+        path = census / name
+        if path.is_file():
+            return read_packed_json(path) if name.endswith('.gz') else json.loads(path.read_text())
+    raise FileNotFoundError(census / 'diagnostics.json')
+
+
 def read_packed_json(path, *, binary=False):
     """Decode gzip JSON using the caller's existing text or binary contract."""
     if binary:

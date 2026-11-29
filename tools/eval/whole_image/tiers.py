@@ -162,7 +162,8 @@ def project_census_scopes(label, census, out, logged_options=OPTIONS):
     census, out = Path(census), Path(out)/label
     logged_options = set(logged_options)
     out.mkdir(parents=True, exist_ok=True)
-    rows = json.loads((census/'diagnostics.json').read_text())
+    from tools.common import census_diagnostics
+    rows = census_diagnostics(census)
     records, combinations = [], Counter()
     for index, row in enumerate(rows):
         scope = dict(function=row['function'])
@@ -218,7 +219,8 @@ def project_census_remainder(label, census, out):
     """Account for recorded non-verdicts without reclassifying them as refusals."""
     census, out = Path(census), Path(out)/label
     out.mkdir(parents=True, exist_ok=True)
-    rows = json.loads((census/'diagnostics.json').read_text())
+    from tools.common import census_diagnostics
+    rows = census_diagnostics(census)
     counts = Counter(row.get('status', 'unrecorded') for row in rows)
     remainder = [row for row in rows if row.get('status') not in ('verified', 'rejected')]
     details = []

@@ -20,7 +20,7 @@ from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
 from tools.aot.prepare import plan_inputs, pool_labels
 from tools.aot.outputs import set_aside
-from tools.common import write_csv_stream
+from tools.common import census_diagnostics, write_csv_stream
 
 
 # The guest's own vCPU count (tools/aot/export.py --cpus default): the width
@@ -29,7 +29,7 @@ GUEST_CPUS = 4
 
 
 def census_selection(census, statuses, interval=1):
-    rows = json.loads((Path(census)/'diagnostics.json').read_text())
+    rows = census_diagnostics(Path(census))
     eligible = sorted((row for row in rows if row['status'] in statuses),
                       key=lambda row: (row['object'], row['function'], row['program']))
     selected = eligible[::interval]
@@ -519,7 +519,7 @@ def prototype_body_status(row):
 
 def summarize_private_prototypes(output, rows, control=None):
     from collections import Counter
-    prior = json.loads((control/'diagnostics.json').read_text()) if control else []
+    prior = census_diagnostics(control) if control else []
     before = {(row['object'], row['program']): row for row in prior}
     for row in rows:
         row['own_body_status'] = prototype_body_status(row)

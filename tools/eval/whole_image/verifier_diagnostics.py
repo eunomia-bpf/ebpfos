@@ -329,7 +329,8 @@ def exported_code_bytes(baseline):
 def origin_batch(path):
     """Read one independent census batch; return small records, not raw logs."""
     import json
-    rows = json.loads(path.read_text())
+    from tools.common import read_packed_json
+    rows = read_packed_json(path) if str(path).endswith('.gz') else json.loads(path.read_text())
     classified = []
     for row in rows:
         match = re.match(r'R(\d+)\b', row['first_diagnostic'])
@@ -422,7 +423,7 @@ def census_origins(census, output, export_manifest, btf_report=None):
     batches = sorted(census.glob('batch-*/objects/verifications.json'))
     # Normal censuses already retain independent batch records. Parse and
     # trace them on workers, avoiding a single-core pass over the joined log.
-    inputs = batches or [census/'diagnostics.json']
+    inputs = batches or next((p for p in (census/'diagnostics.json', census/'diagnostics.json.gz') if p.is_file()), census/'diagnostics.json')
     with ProcessPoolExecutor(max_workers=min(os.cpu_count() or 8, len(inputs)),
                              mp_context=get_context('spawn')) as pool:
         results = list(pool.map(origin_batch, inputs))

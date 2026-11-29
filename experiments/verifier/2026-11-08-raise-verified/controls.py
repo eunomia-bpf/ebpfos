@@ -256,7 +256,8 @@ def assembly_group(tree, output, report, baseline, opcode, requires=None, reprep
         verification=output/'verification';verification.mkdir(exist_ok=True)
         collected={}
         for census in collect_censuses:
-            for row in json.loads((census/'diagnostics.json').read_text()):
+            from tools.common import census_diagnostics
+            for row in census_diagnostics(census):
                 if row['function'] in selected:
                     collected[row['function']]=row
         summarize_verification(verification,list(collected.values()))
