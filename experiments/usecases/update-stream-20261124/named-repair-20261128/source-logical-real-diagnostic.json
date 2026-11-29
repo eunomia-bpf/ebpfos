@@ -573,6 +573,119 @@
         "returncode": 0
       },
       "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2727",
+      "request_path": "/workspaces/store/queue/job-2727/trials/1795967944269801921/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-three-entry-load-20261129",
+          "--source-storage-load-object",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-entry-repair-20261129/component-0/component-0.o",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2727",
+        "key": "job-2727",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2727"
+      },
+      "receipt": {
+        "job": "2727",
+        "key": "job-2727",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2727/trials/1795967944269801921/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:59:06.943340047Z",
+              "start": "2026-11-29T15:59:07.160000034Z",
+              "end": "2026-11-29T15:59:43.422379547Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795967984.936864,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2728",
+      "request_path": "/workspaces/store/queue/job-2728/trials/1795967954530196534/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-ownership-fixture-repair-20261129",
+          "--source-logical-static-calls-only",
+          "--compiler",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/bpf-codegen",
+          "--retarget",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/inlineasm-retarget",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2728",
+        "key": "job-2728",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2728"
+      },
+      "receipt": {
+        "job": "2728",
+        "key": "job-2728",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2728/trials/1795967954530196534/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:59:30.148546428Z",
+              "start": "2026-11-29T15:59:43.899190030Z",
+              "end": "2026-11-29T16:00:01.972510462Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795968002.3905797,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129",
@@ -597,7 +710,7 @@
     "guest_started": false
   },
   "repair": "Clear retained hidden visibility when the existing producer replaces a Source definition with its exported native-allocation declaration. Native symbol and initializer remain unchanged.",
-  "status": "Fixture ownership corrected in e3f3ccc6e0;build2725 and2726 both0. Actual three-root Source component KVM2727 submitted;corrected seven-allocation/eight-argument direct-call control2728 submitted. Production hookup/publication/application repair still pending.",
+  "status": "Completed focused repair:2727 actual Source caller closure loads exactly three roots and all cold initializers0;2728 updated ownership fixture loads seven C allocations and both eight-argument mutable direct-call self-tests0. Explicit allocation owner retention remains through guest shutdown. Production loader hookup,live publication and application windows for the five failed versions remain open.",
   "repair_result": {
     "source_commit": "6e1c6a331360901bb65b7e348850d77b21367def",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129",
@@ -654,5 +767,61 @@
       "KVM": false
     },
     "repair": "Keep DEFECT all-mutable-Source storage selection;fixture ownership marker applies only to C allocations,leaving license/version/llvm.metadata as container metadata. Expect seven native C globals for this fixture;no longer expect the earlier two-global selection. No GPL workaround or product admission filter."
+  },
+  "three_entry_kvm": {
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-three-entry-load-20261129",
+    "available_gib_before_kvm": 17,
+    "guest_memory_gib": 2,
+    "guest_cpus": 4,
+    "kernel": "frozen Native c6426300d8",
+    "stdout": "SOURCE_NATIVE_STORAGE object=0 rc=0 symbols=3\nSOURCE_STORAGE_LOAD object=0 trusted=1 rc=0\nSOURCE_INITIALIZERS object=0 rc=0\nSOURCE_NATIVE_INITIALIZERS object=0 rc=0\nSOURCE_COMPONENT_LOAD program=__probestub_ext4_fc_lock_updates id=10 type=26\nSOURCE_COMPONENT_LOAD program=__traceiter_ext4_fc_lock_updates id=11 type=26\nSOURCE_COMPONENT_LOAD program=ext4_fc_commit id=12 type=26\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
+    "launch_rc": "0",
+    "kernel_failure_headers": [],
+    "scope": "Cold load/initializers only;real application methods not called"
+  },
+  "ownership_fixture_kvm": {
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-ownership-fixture-repair-20261129",
+    "available_gib_before_kvm": 17,
+    "guest_memory_gib": 2,
+    "guest_cpus": 4,
+    "kernel": "frozen Native c6426300d8",
+    "stdout": "SOURCE_NATIVE_STORAGE object=0 rc=0 symbols=7\nSOURCE_STORAGE_LOAD object=0 trusted=1 rc=0\nSOURCE_INITIALIZERS object=0 rc=0\nSOURCE_NATIVE_INITIALIZERS object=0 rc=0\nSOURCE_STORAGE_RESULT object=0 test_rc=0 retval=0\nSOURCE_STORAGE_PEER object=0 test_rc=0 retval=0\nSOURCE_NATIVE_OWNER object=0 retained_pin=1\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
+    "launch_rc": "0",
+    "kernel_failure_headers": [],
+    "scope": "Two independent fixture roots execute eight-argument mutable direct calls and data/pointer self-tests;owner pinned through shutdown",
+    "native_exports": 7,
+    "license": "GPL",
+    "sites": [
+      {
+        "offset": 7008,
+        "site_bytes": 8,
+        "text_bytes": 0
+      },
+      {
+        "offset": 8912,
+        "site_bytes": 8,
+        "text_bytes": 0
+      },
+      {
+        "offset": 10816,
+        "site_bytes": 8,
+        "text_bytes": 0
+      },
+      {
+        "offset": 18536,
+        "site_bytes": 8,
+        "text_bytes": 0
+      },
+      {
+        "offset": 20440,
+        "site_bytes": 8,
+        "text_bytes": 0
+      },
+      {
+        "offset": 22344,
+        "site_bytes": 8,
+        "text_bytes": 0
+      }
+    ]
   }
 }

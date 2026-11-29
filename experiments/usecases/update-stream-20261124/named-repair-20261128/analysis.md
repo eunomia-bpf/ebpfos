@@ -630,7 +630,7 @@ The selected requests/receipts,actual metadata and raw paths are retained in
 
 ### Logical Source static-call emission (November29)
 
-Question: can a Source-only SCT declaration retain an ordinary direct BPF call and its complete eight-argument ABI while Linux updates that call through a shared mutable key? The existing producer binds the declaration to the initial Source body with an alias and records each real machine CALL in `.static_call_sites`; the marker has no executed native text. Source key/data allocation and initializers use the same producer and cold loader as the preceding control.
+Question: can a Source-only SCT declaration retain an ordinary direct BPF call and its complete eight-argument ABI while Linux updates that call through a shared mutable key? The existing producer carries the logical declaration to machine selection, resolves its real CALL to the initial Source body and records that CALL in `.static_call_sites`; the marker has no executed native text. The initial LLVM alias form was replaced after the real-component control exposed an extra exported entry. Source key/data allocation and initializers use the same producer and cold loader as the preceding control.
 
 | Run | Setup and outcome |
 | --- | --- |
@@ -639,3 +639,19 @@ Question: can a Source-only SCT declaration retain an ordinary direct BPF call a
 | 2706 | Frozen Native c6426300d8,2GiB/4CPU;22GiB available before queue8GiB/AS8GiB. Allocation,load,map/native initializers,both test_run results,probes and launch0. Six registered sites each have zero native text bytes. Stored values454/1463/454 and peer1463/454/454/1463/454;shared write42 and pointer/addend identities pass. Kernel failure headers0;kernel CC/LD/AR0. |
 
 The original C logical SCT calls, rather than handwritten call instructions, perform both updates and restoration across the two independent load roots. This finishes the focused compiler mechanism. The allocation owner remains explicitly pinned through guest shutdown;automatic production ownership,reclamation and the five real ext4 versions remain to be demonstrated. There is no application replay or full-patch claim. Exact selected requests,receipts and raw paths are in `source-logical-binding-diagnostic.json`;the first failure remains beside its named repair.
+
+### Real Source caller closure and three-entry cold load (November29)
+
+Question: does the existing producer preserve the real stage14 `ext4_fc_commit` closure and its Source-only trace providers through cold loading,without an SCT trampoline or an extra program entry? Setup: the original235-member caller component plus the two retained `__traceiter_ext4_fc_lock_updates`/`__probestub_ext4_fc_lock_updates` providers,three declared load roots,the original retained units and frozen Native c6426300d8. Only this component is emitted;the frontend,Native,kernel and image are not rebuilt. The existing storage control keeps its allocation owner pinned through guest shutdown.
+
+| Attempt | Observed result and named repair |
+| --- | --- |
+| 2707/2708/2710 | First emission aborted because a promoted hidden Source global became an external declaration without dso_local. Exported visibility repair builds and emits0. |
+| 2713 | The three-member diagnostic omitted the original caller closure;allocation0 but consumer−22 names ext4_get_inode_loc_noio. Restore original235 members and add the two provider roots. |
+| 2714/2716 | Existing producer0/failures[];actual KVM allocation,load,both initializers and launch0. LLVM alias incorrectly exports a fourth root. Resolve a declaration directly to the original Source target during machine selection. |
+| 2722/2727 | Existing producer0/failures[];actual frozen Native2GiB/4CPU KVM0. Three native Source allocations and exactly three loaded BPF roots:caller,iterator,probestub. Allocation,consumer load,map/native initializers and launch0;kernel failure headers0. |
+| 2721/2726/2728 | The updated two-root direct-call control first fails−22 as non-GPL:the fixture marked ELF license metadata as mutable Source storage,which DEFECT edc86777cc now promotes generically. Correct the fixture ownership annotation;keep the all-mutable-Source product change. Rebuild0 and actual KVM0:seven native C globals,GPL section preserved,both eight-argument call mutation/recovery and pointer/shared-data probes0,six registered sites each with zero native text bytes. |
+
+The early compiler-used-retention explanation for2721 was an unconfirmed hypothesis and is withdrawn;the committed all-mutable-Source selection plus the fixture's metadata annotation isolates the actual cause. No production selection filter or substituted license is introduced.2727/2728 each had17GiB available before queue8GiB/AS8GiB;all associated worker kernel CC/LD/AR counts are0. Exact requests,receipts,diagnostics and raw paths are in `source-logical-real-diagnostic.json`;all earlier failures remain.
+
+This finishes the focused real-Source cold-load mechanism. It does not execute or publish the real ext4 method,and supplies no application-window,complete-patch or automatic reclamation result. The next work is the production loader's shared-owner handoff to the existing stream FD holder,and the five named failed versions. The original12-version/79-fix streams are not replayed.
