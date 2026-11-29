@@ -131,6 +131,21 @@ word unrelated(void){return untouched.pointer!=0;}
     description=json.loads(report.read_text())['types'][0]
     assert description['strategy']=='side'
     assert {row['field'] for row in description['field_changes'] if row['kind']=='added'}=={'extra','fraction','marker'}
+    from runtime.link.component_version import ComponentVersion
+    object_tool=toolchain.path('object-fields')
+    prepared=ComponentVersion.prepare_layouts([dict(component=dict(id='typed-owner'),
+        original_ir=tmp_path/'side-old.bc',new_ir=tmp_path/'side-new.bc',types={'state':'state'},
+        object_fields={'state':dict(owner='owner',data_field='data',initializer='initialize',
+                                   defaults={'extra':42,'fraction':0x3f800000,'marker':0})})],
+        work=tmp_path/'routed-side',tools=object_tool.parent)
+    assert prepared['status']=='prepared' and prepared['strategy']=='fields'
+    routed=prepared['versions'][0]
+    generated=routed['object_fields'][0]['initializer']
+    main=tmp_path/'routed-side-main.c'
+    main.write_text((tmp_path/'side-main.c').read_text().replace('__asm__("'+initializer+'")','__asm__("'+generated+'")'))
+    executable=tmp_path/'routed-side-check'
+    subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)
+    subprocess.run([executable],check=True)
 
     # A candidate's source declaration need not repeat Native TLS storage.
     # Preserve the actual original allocation's storage class in its import.
