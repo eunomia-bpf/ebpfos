@@ -423,10 +423,10 @@ def defect_replay_report(replays, record, out, dry_run=False):
             row[side + "_evidence"] = value["verdict_file"] if value else str(baseline / "entries.csv")
             if value is None:
                 codes = {entry['load_error'] for entry in
-                         retained_versions.get((pair['pair'], version), [])
-                         if entry['status'] == row[version + '_verdict']}
+                         retained_sides.get((pair['pair'], side), [])
+                         if entry['status'] == row[side + '_verdict']}
                 if len(codes) == 1:
-                    row[version + '_load_error'] = codes.pop()
+                    row[side + '_load_error'] = codes.pop()
         row.update(refused_function="", refused_instruction="", source_file="", compiled_line="",
                    old_line="", old_hunk_start="", old_hunk_count="", new_hunk_start="",
                    new_hunk_count="", changed_hunk="", correspondence="NOT_REFUSED")
