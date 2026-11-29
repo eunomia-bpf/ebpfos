@@ -1,0 +1,39 @@
+{
+  "components": [
+    {
+      "id": "ext4-object-lifetime",
+      "kind": "function",
+      "members": [
+        "ext4_alloc_inode",
+        "ext4_free_in_core_inode",
+        "ext4_put_super",
+        "ext4_fc_init_inode"
+      ],
+      "entry_points": [
+        "ext4_alloc_inode",
+        "ext4_free_in_core_inode",
+        "ext4_put_super"
+      ],
+      "entry_bindings": [
+        {
+          "function": "ext4_alloc_inode",
+          "target": "ext4_alloc_inode"
+        },
+        {
+          "function": "ext4_free_in_core_inode",
+          "target": "ext4_free_in_core_inode"
+        },
+        {
+          "function": "ext4_put_super",
+          "target": "ext4_put_super"
+        }
+      ],
+      "bindings": [],
+      "private_members": [
+        "ext4_fc_init_inode"
+      ],
+      "source_functions": []
+    }
+  ],
+  "scope": "One existing-producer component for Native object birth and release. Source fc_init stays with allocation;generated services stay through the existing dependency closure. Intended global owner retains its FDs through VM shutdown. No publication or object invocation claimed by this input."
+}
