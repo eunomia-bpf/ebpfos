@@ -1,0 +1,90 @@
+{
+  "job": 2496,
+  "repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-directory-repair-20261129/repair-result.json",
+  "repair_result_mtime_ns": 1795929255236295316,
+  "producer": {
+    "pid": 1457390,
+    "state": "Z",
+    "wait_status": 0
+  },
+  "completed_stage_records": [
+    {
+      "stage": "stage-01",
+      "completed_entries": 90,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-04",
+      "completed_entries": 92,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-08",
+      "completed_entries": 98,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-09",
+      "completed_entries": 98,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-10",
+      "completed_entries": 100,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-11",
+      "completed_entries": 100,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-12",
+      "completed_entries": 105,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-13",
+      "completed_entries": 105,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-14",
+      "completed_entries": 107,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-16",
+      "completed_entries": 108,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-17",
+      "completed_entries": 112,
+      "producer_failures": 0,
+      "pending_components": []
+    },
+    {
+      "stage": "stage-18",
+      "completed_entries": 112,
+      "producer_failures": 0,
+      "pending_components": []
+    }
+  ],
+  "remaining_stages": [],
+  "remaining_emission_bytes": 0,
+  "remaining_pipeline_output_bytes": 0,
+  "queue_tail": "collect already-exited producer and write queue receipt/resource end; no remaining compiler or stage command",
+  "budget_bytes_requested": 2000000000,
+  "scope": "Actual paused job tail only; not a bound for a different changed-component cohort or a new invocation"
+}

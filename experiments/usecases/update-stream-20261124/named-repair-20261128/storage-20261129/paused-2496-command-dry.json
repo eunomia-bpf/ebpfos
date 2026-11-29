@@ -1,0 +1,203 @@
+{
+  "records": [
+    {
+      "stage": "stage-01",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-04",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-08",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-09",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-10",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-11",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-12",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-13",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-14",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-16",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-17",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-18",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    }
+  ],
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false,
+  "dry_run": true
+}

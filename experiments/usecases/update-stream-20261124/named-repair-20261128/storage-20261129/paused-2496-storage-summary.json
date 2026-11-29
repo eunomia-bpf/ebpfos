@@ -1,0 +1,68 @@
+{
+  "volume_available_before_resume": 26446495744,
+  "compression_first_attempt": 2497,
+  "compression_first_attempt_result": "MemoryError; original bytes retained and completed outputs compressed",
+  "compression_completed": 2499,
+  "compression_summary": {
+    "files": 4,
+    "codec": "gzip",
+    "level": 1,
+    "before_bytes": 5876040314,
+    "after_bytes": 5867538923,
+    "volume_before": {
+      "total_bytes": 677378711552,
+      "available_bytes": 26532159488
+    },
+    "volume_after": {
+      "total_bytes": 677378711552,
+      "available_bytes": 26521559040
+    },
+    "skipped_open": []
+  },
+  "final_selection_dry": {
+    "files": 0,
+    "bytes": 0,
+    "skipped_open": []
+  },
+  "remaining_stages": [],
+  "remaining_stage_output_bytes": 0,
+  "remaining_tail": "producer already zombie with wait_status0; queue receipt/resource end only",
+  "control_jobs": {
+    "2498": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:18:42.689919969Z",
+        "start": "2026-11-29T05:18:42.866880543Z",
+        "end": "2026-11-29T05:18:45.905160458Z",
+        "result": "Success"
+      }
+    },
+    "2500": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:21:47.455855048Z",
+        "start": "2026-11-29T05:21:48.047583470Z",
+        "end": "2026-11-29T05:21:55.302154439Z",
+        "result": "Success"
+      }
+    },
+    "2501": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:24:17.789429431Z",
+        "start": "2026-11-29T05:24:17.910779852Z",
+        "end": "2026-11-29T05:24:20.144748081Z",
+        "result": {
+          "Failed": 1
+        }
+      }
+    },
+    "2502": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:25:11.876966726Z",
+        "start": "2026-11-29T05:25:12.151445139Z",
+        "end": "2026-11-29T05:25:14.666836078Z",
+        "result": "Success"
+      }
+    }
+  },
+  "control_2501": "record-stream variable shadow; fixed ae042e7b8b and2502 passes",
+  "retention_raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-storage-20261129/paused-2496-streaming"
+}

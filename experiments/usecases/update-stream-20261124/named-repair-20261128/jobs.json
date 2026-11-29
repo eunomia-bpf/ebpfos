@@ -2587,5 +2587,235 @@
       "cleanup": true,
       "scratch": "/var/tmp/ebpfos/job-2496"
     }
+  },
+  {
+    "job": 2497,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:16:09.869198499Z",
+        "start": "2026-11-29T05:16:10.080756354Z",
+        "end": "2026-11-29T05:17:42.766835513Z",
+        "result": {
+          "Failed": 1
+        }
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2497/trials/1795929369378030610/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-storage-20261129/paused-2496",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+        "--record-suffix",
+        ".bc",
+        "--record-suffix",
+        ".o",
+        "--retention-codec",
+        "gzip",
+        "--retention-level",
+        "1",
+        "--retention-skip-open",
+        "--retention-keep-object-names",
+        "--retention-include-previous"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2497",
+      "key": "job-2497",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2497"
+    }
+  },
+  {
+    "job": 2498,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:18:42.689919969Z",
+        "start": "2026-11-29T05:18:42.866880543Z",
+        "end": "2026-11-29T05:18:45.905160458Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2498/trials/1795929522128823692/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2498",
+      "key": "job-2498",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2498"
+    }
+  },
+  {
+    "job": 2499,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:18:43.716845201Z",
+        "start": "2026-11-29T05:18:43.963670972Z",
+        "end": "2026-11-29T05:22:16.828227939Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2499/trials/1795929523177052831/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-storage-20261129/paused-2496-streaming",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124",
+        "--record-suffix",
+        ".bc",
+        "--record-suffix",
+        ".o",
+        "--retention-codec",
+        "gzip",
+        "--retention-level",
+        "1",
+        "--retention-skip-open",
+        "--retention-keep-object-names",
+        "--retention-include-previous"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2499",
+      "key": "job-2499",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2499"
+    }
+  },
+  {
+    "job": 2500,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:21:47.455855048Z",
+        "start": "2026-11-29T05:21:48.047583470Z",
+        "end": "2026-11-29T05:21:55.302154439Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2500/trials/1795929702904846835/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2500",
+      "key": "job-2500",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2500"
+    }
+  },
+  {
+    "job": 2501,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:24:17.789429431Z",
+        "start": "2026-11-29T05:24:17.910779852Z",
+        "end": "2026-11-29T05:24:20.144748081Z",
+        "result": {
+          "Failed": 1
+        }
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2501/trials/1795929857297952888/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2501",
+      "key": "job-2501",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2501"
+    }
+  },
+  {
+    "job": 2502,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T05:25:11.876966726Z",
+        "start": "2026-11-29T05:25:12.151445139Z",
+        "end": "2026-11-29T05:25:14.666836078Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2502/trials/1795929911384890290/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2502",
+      "key": "job-2502",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2502"
+    }
   }
 ]
