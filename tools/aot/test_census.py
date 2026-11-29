@@ -170,8 +170,9 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     # that exact object when a producer is re-emitted or retired for space.
     from tools.aot.sections import read_entry_program, load_sections
     original, obj = source/'retiring.c', source/'retiring.o'
-    original.write_text('__attribute__((section("component/entry"))) '
-        'int entry(void *ctx){return 7;}\n'
+    original.write_text('__attribute__((noinline)) int implementation(int x){return x+1;}\n'
+        '__attribute__((section("component/entry"))) '
+        'int entry(void *ctx){return implementation(6);}\n'
         'const char records[] __attribute__((section(".BPF.native_sections"),used))='
         '"entry\\0.text";\n'
         'const char operations[] __attribute__((section(".BPF.koperations"),used))='
@@ -187,8 +188,10 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     from tools.aot.elf import ELF
     from runtime.link.image import pack_object
     nested=tmp_path/'coordinator-retained.o.gz';nested.write_bytes(gzip.compress(snapshot.read_bytes()))
-    unpacked=tmp_path/'retained-runtime.o';pack_object(nested,unpacked,compress=False)
+    unpacked=tmp_path/'retained-runtime.o';pack_object(nested,unpacked,compress=False,exported_functions={'entry'})
     original_elf, packed_elf = ELF(obj, machine=247), ELF(unpacked, machine=247)
+    visibility={name:packed_elf.symbols[index][1]>>4 for index,name,*_ in packed_elf.functions()}
+    assert visibility['entry']==1 and visibility['implementation']==0
     assert next(s.data for s in packed_elf.sections if s.name == '.BPF.koperations') == b'7\0first\0' b'7\0other\0'
     for section in packed_elf.sections:
         if section.header[2] & 4 or section.name in ('.BTF', '.BTF.ext'):

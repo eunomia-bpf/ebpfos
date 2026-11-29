@@ -325,7 +325,7 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
             linked=link_objects(entries,destination/'elf-link',linker=tool_path('elf-link'),jobs=jobs)
             (destination/'entries.json').write_text(json.dumps(linked,indent=2)+'\n')
             prepare(linked,destination/'package',pack_objects=True)
-            record.update(entries=len(linked),linked_object_bytes=(destination/'elf-link/linked.o').stat().st_size,
+            record.update(entries=len(linked),linked_object_bytes=Path(linked[0]['object']).stat().st_size,
                           package=str(destination/'package'))
             (destination/'result.json').write_text(json.dumps(record,indent=2)+'\n')
         records.append(record)

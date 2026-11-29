@@ -16,6 +16,7 @@ import struct
 import sys
 import tempfile
 import zlib
+import time
 
 from tools.aot.elf import rename_repeated_sections
 from tools.aot.frames import frames
@@ -249,12 +250,14 @@ def link_objects(entries,out,*,linker,jobs):
     """Link existing runtime objects with libbpf; retain each entry's scope."""
     from tools.common import thread_map
     from tools.aot.outputs import compress_retained
-    out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    out=Path(out)/str(time.time_ns());out.mkdir(parents=True,exist_ok=True)
     objects=list(dict.fromkeys(retained_gzip_path(row['object'])for row in entries))
+    exports={path:{row['program']for row in entries if retained_gzip_path(row['object'])==path}
+             for path in objects}
     inputs=[out/('input-'+str(index)+'.o')for index in range(len(objects))]
     def unpack(item):
         source,destination=item
-        pack_object(source,destination,compress=False)
+        pack_object(source,destination,compress=False,exported_functions=exports[source])
     linked=out/'linked.o'
     try:
         with thread_map(unpack,list(zip(objects,inputs)),jobs=jobs)as work:list(work)
@@ -265,7 +268,7 @@ def link_objects(entries,out,*,linker,jobs):
                           jobs=jobs,codec='gzip',level=1,keep_name=True)
 
 
-def pack_object(path, destination, *, compress=True):
+def pack_object(path, destination, *, compress=True,exported_functions=None):
     """Retain runtime ELF bytes, optionally packed, without changing its plan."""
     path, destination = retained_gzip_path(path), Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -282,6 +285,15 @@ def pack_object(path, destination, *, compress=True):
         else:
             original = path
         subprocess.run(['llvm-objcopy-18', '--strip-debug', original, stripped], check=True)
+        if exported_functions is not None:
+            # Separately emitted components own their implementation copies.
+            # Keep only their publication roots externally visible at ELF link.
+            from tools.aot.elf import ELF
+            private=[name for _,name,*_ in ELF(stripped,machine=247).functions()
+                     if name not in exported_functions]
+            if private:
+                subprocess.run(['llvm-objcopy-18',*['--localize-symbol='+name for name in private],
+                                stripped],check=True)
         # llvm-objcopy keeps both sections a module emitted under the same
         # name. libbpf derives one map per .rodata/.data/.bss name and
         # rejects the object when a name repeats (-EINVAL on
