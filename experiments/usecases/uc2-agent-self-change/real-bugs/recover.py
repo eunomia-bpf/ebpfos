@@ -501,7 +501,12 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
                 if len(codes) == 1:
                     row[side + '_load_error'] = codes.pop()
             row[side + "_load_gap"] = by_gap.get((str(pair["pair"]), side), {}).get("gap", "NONE")
-            row[side + "_refusal_scope"] = ((value or {}).get("refusal_scope") or sites.refusal_scope(pair.get(side + "_reason", ""), None)) if row[side + "_verdict"] == "rejected" else "NONE"
+            legacy = retained_versions.get((str(pair["pair"]), side), [])
+            scope = (value or {}).get("refusal_scope")
+            if not scope:
+                scopes = {sites.refusal_scope(entry.get("first_diagnostic", ""), None) for entry in legacy}
+                scope = "PROGRAM" if scopes == {"PROGRAM"} else "UNAVAILABLE"
+            row[side + "_refusal_scope"] = scope if row[side + "_verdict"] == "rejected" else "NONE"
         row.update(refused_function="", refused_instruction="", source_file="", compiled_line="",
                    old_line="", old_hunk_start="", old_hunk_count="", new_hunk_start="",
                    new_hunk_count="", changed_hunk="", correspondence="NOT_REFUSED")
