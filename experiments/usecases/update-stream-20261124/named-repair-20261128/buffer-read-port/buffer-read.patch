@@ -1,0 +1,82 @@
+--- a/super.c
++++ b/super.c
+@@ -161,7 +161,7 @@
+ 
+ 
+ static inline void __ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,
+-				  bio_end_io_t end_io, bool simu_fail)
++				  bh_end_io_t *end_io, bool simu_fail)
+ {
+ 	if (simu_fail) {
+ 		clear_buffer_uptodate(bh);
+@@ -176,13 +176,13 @@
+ 	 */
+ 	clear_buffer_verified(bh);
+ 
+-	if (!end_io)
+-		end_io = bh_end_read;
+-	bh_submit(bh, REQ_OP_READ | op_flags, end_io);
++	bh->b_end_io = end_io ? end_io : end_buffer_read_sync;
++	get_bh(bh);
++	submit_bh(REQ_OP_READ | op_flags, bh);
+ }
+ 
+ void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,
+-			 bio_end_io_t end_io, bool simu_fail)
++			 bh_end_io_t *end_io, bool simu_fail)
+ {
+ 	BUG_ON(!buffer_locked(bh));
+ 
+@@ -194,7 +194,7 @@
+ }
+ 
+ int ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,
+-		 bio_end_io_t end_io, bool simu_fail)
++		 bh_end_io_t *end_io, bool simu_fail)
+ {
+ 	BUG_ON(!buffer_locked(bh));
+ 
+--- a/ialloc.c
++++ b/ialloc.c
+@@ -66,16 +66,14 @@
+ 		memset(bitmap + (i >> 3), 0xff, (end_bit - i) >> 3);
+ }
+ 
+-void ext4_end_bitmap_read(struct bio *bio)
++void ext4_end_bitmap_read(struct buffer_head *bh, int uptodate)
+ {
+-	struct buffer_head *bh;
+-	bool uptodate = bio_endio_bh(bio, &bh);
+-
+ 	if (uptodate) {
+ 		set_buffer_uptodate(bh);
+ 		set_bitmap_uptodate(bh);
+ 	}
+ 	unlock_buffer(bh);
++	put_bh(bh);
+ }
+ 
+ static int ext4_validate_inode_bitmap(struct super_block *sb,
+--- a/ext4.h
++++ b/ext4.h
+@@ -3045,7 +3045,7 @@
+ extern void ext4_mark_bitmap_end(int start_bit, int end_bit, char *bitmap);
+ extern int ext4_init_inode_table(struct super_block *sb,
+ 				 ext4_group_t group, int barrier);
+-void ext4_end_bitmap_read(struct bio *bio);
++void ext4_end_bitmap_read(struct buffer_head *bh, int uptodate);
+ 
+ /* fast_commit.c */
+ int ext4_fc_info_show(struct seq_file *seq, void *v);
+@@ -3272,9 +3272,9 @@
+ extern struct buffer_head *ext4_sb_bread_nofail(struct super_block *sb,
+ 						sector_t block);
+ void ext4_read_bh_nowait(struct buffer_head *bh, blk_opf_t op_flags,
+-		bio_end_io_t end_io, bool simu_fail);
++		bh_end_io_t *end_io, bool simu_fail);
+ int ext4_read_bh(struct buffer_head *bh, blk_opf_t op_flags,
+-		bio_end_io_t end_io, bool simu_fail);
++		bh_end_io_t *end_io, bool simu_fail);
+ extern int ext4_read_bh_lock(struct buffer_head *bh, blk_opf_t op_flags, bool wait);
+ extern void ext4_sb_breadahead_unmovable(struct super_block *sb, sector_t block);
+ extern int ext4_seq_options_show(struct seq_file *seq, void *offset);

@@ -79,6 +79,18 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
                 tree/STREAM,dry_run=dry_run,write_summary=False)
             return str(folder),result
         with ThreadPoolExecutor(max_workers=jobs)as pool:ports=dict(pool.map(port,stages))
+    def port_fields(proposal,folder):
+        if not input_port:return {}
+        logical=str(proposal.relative_to(folder/'producer/candidate-units'))
+        if logical not in requested:
+            recipe=Path(logical).parent/('.'+Path(logical).with_suffix('.o').name+'.cmd')
+            header_names={spelling for name in requested if name.endswith('.h')
+                for spelling in (str(tree/'kernel'/name),str((tree/'kernel'/name).resolve()))}
+            dependencies=(tree/'build'/recipe).read_text().replace('\\\n',' ').split()
+            if not header_names.intersection(dependencies):return None
+        projected=json.loads((folder/'projection.json').read_text())
+        source=str(folder/'input-port/new'/requested[logical])if logical in requested else projected['source_inputs'][logical]
+        return dict(replacement_source=source,source_overlay=projected['overlay'])
     for number in stages:
         folder=tree/STREAM/f'stage-{number:02}'
         record=json.loads((folder/'production-result.json').read_text())
@@ -94,16 +106,24 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
             unit=path.parent;proposal=unit.parent.parent
             if str(proposal)not in selected:continue
             if not (proposal/'proposal.mk').exists():continue
-            replacement={}
-            if input_port:
-                logical=str(proposal.relative_to(folder/'producer/candidate-units'))
-                if logical not in requested:continue
-                projected=json.loads((folder/'projection.json').read_text())
-                replacement=dict(replacement_source=str(folder/'input-port/new'/requested[logical]),
-                                 source_overlay=projected['overlay'])
+            replacement=port_fields(proposal,folder)
+            if replacement is None:continue
             item=grouped.setdefault(str(proposal),dict(proposal=str(proposal),units=[],functions=[]))
             item.update(replacement)
             item['units'].append(str(unit));item['functions'].append(row['function'])
+        if input_port:
+            # A failed frontend has a retained proposal but no extracted unit
+            # path in the inventory. Refresh its requested source too; successful
+            # roots must not determine which failed providers can be repaired.
+            for definition in (folder/'producer/candidate-units').rglob('proposal.json'):
+                proposal=definition.parent
+                if str(proposal)in grouped:continue
+                description=json.loads(definition.read_text())
+                if functions and not functions.intersection(description['functions']):continue
+                replacement=port_fields(proposal,folder)
+                if replacement is None:continue
+                grouped[str(proposal)]=dict(proposal=str(proposal),units=[],
+                    functions=description['functions'],**replacement)
     records=list(grouped.values())
     if dry_run:return dict(records=records,ports=ports,Source_frontends_requested=bool(input_port),
         image_compilation=dict(CC=0,LD=0,AR=0),dry_run=True)
@@ -171,7 +191,7 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
         for index in indexes:
             rows=list(csv.DictReader(index.open(),delimiter='\t'))
             local={row['function']:row['unit']for item in records if item.get('units') and
-                   any(str(Path(row['unit'])).startswith(item['proposal']+'/')for row in rows)
+                   Path(item['proposal']).is_relative_to(index.parent/'candidate-units')
                    for row in item['units']}
             for row in rows:
                 if row['function']in local:row['unit']=local[row['function']]
