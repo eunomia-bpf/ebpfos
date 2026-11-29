@@ -83,7 +83,11 @@ def produce_group(rows):
                     **{'external-contents':str(changed),'use-external-name':False})]
             else:
                 raw=folder if projected else Path(rows[0]['raw'])
-                projection=json.loads((raw/'projection.json').read_text())
+                projection_record = raw / 'projection.json'
+                if rows[0]['projection'] == 'historical-source':
+                    raw = folder / 'projection'
+                    projection_record = folder / 'projection.json'
+                projection = json.loads(projection_record.read_text())
                 for name in projection['files']:
                     changed=raw/version/name
                     if changed.is_file():roots.append(dict(type='file',name=str(ROOT/'kernel'/name),
