@@ -288,7 +288,7 @@ def pack_object(path, destination, *, compress=True,exported_functions=None):
         if exported_functions is not None:
             # Separately emitted components own their implementation copies.
             # Keep only their publication roots externally visible at ELF link.
-            from tools.aot.elf import ELF
+            from tools.aot.elf import ELF,btf_records
             image=ELF(stripped,machine=247)
             private=[name for _,name,*_ in image.functions()
                      if name not in exported_functions]
@@ -297,6 +297,23 @@ def pack_object(path, destination, *, compress=True,exported_functions=None):
                            image.sections[image.symbol_sections[index]].name in ('license','version')and
                            symbol[1]>>4 and image.symbol_name(symbol))
             if private:
+                # ELF and BTF describe the same private implementation symbols.
+                # Keep BTF references (including declaration tags) remappable.
+                names=set(private)
+                for section in image.sections:
+                    if section.name!='.BTF':continue
+                    strings,records,_=btf_records(section.data)
+                    data=bytearray(section.data)
+                    position=struct.unpack_from('<I',data,4)[0]+struct.unpack_from('<I',data,8)[0]
+                    for name,info,target,payload in records:
+                        spelling=strings[name:strings.index(0,name)].decode()
+                        kind=(info>>24)&31
+                        if spelling in names:
+                            if kind==12:struct.pack_into('<I',data,position+4,info&~0xffff)
+                            elif kind==14:struct.pack_into('<I',data,position+12,0)
+                        position+=12+len(payload)
+                    section.data=bytes(data)
+                image.write(stripped)
                 subprocess.run(['llvm-objcopy-18',*['--localize-symbol='+name for name in private],
                                 stripped],check=True)
             from tools.aot.frames import symbolize_relocations
