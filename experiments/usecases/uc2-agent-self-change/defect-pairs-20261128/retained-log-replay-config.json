@@ -1,0 +1,651 @@
+{
+  "kernel": "kernel",
+  "requests": [
+    {
+      "id": "DF001-old",
+      "baseline": "DF001-old",
+      "family": "upstream-fix-pair",
+      "pair": 1,
+      "commit": "12cd315a7b6a7d7db3f69d98bfe3909275e9451d",
+      "version": "old",
+      "functions": [
+        "futex_private_hash_put"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/12cd315a7b6a7d7db3f69d98bfe3909275e9451d/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF001-new",
+      "baseline": "DF001-new",
+      "family": "upstream-fix-pair",
+      "pair": 1,
+      "commit": "12cd315a7b6a7d7db3f69d98bfe3909275e9451d",
+      "version": "new",
+      "functions": [
+        "futex_private_hash_put"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/12cd315a7b6a7d7db3f69d98bfe3909275e9451d/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF003-old",
+      "baseline": "DF003-old",
+      "family": "upstream-fix-pair",
+      "pair": 3,
+      "commit": "ff252ed45c8263525f2f54d81c5fa6d547fba344",
+      "version": "old",
+      "functions": [
+        "futex_hash_allocate"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ff252ed45c8263525f2f54d81c5fa6d547fba344/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF003-new",
+      "baseline": "DF003-new",
+      "family": "upstream-fix-pair",
+      "pair": 3,
+      "commit": "ff252ed45c8263525f2f54d81c5fa6d547fba344",
+      "version": "new",
+      "functions": [
+        "futex_hash_allocate"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ff252ed45c8263525f2f54d81c5fa6d547fba344/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF012-old",
+      "baseline": "DF012-old",
+      "family": "upstream-fix-pair",
+      "pair": 12,
+      "commit": "2d2b2ed7bdcc6df4942292318c5455b5e94ba525",
+      "version": "old",
+      "functions": [
+        "setattr_prepare"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/2d2b2ed7bdcc6df4942292318c5455b5e94ba525/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF012-new",
+      "baseline": "DF012-new",
+      "family": "upstream-fix-pair",
+      "pair": 12,
+      "commit": "2d2b2ed7bdcc6df4942292318c5455b5e94ba525",
+      "version": "new",
+      "functions": [
+        "setattr_prepare"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/2d2b2ed7bdcc6df4942292318c5455b5e94ba525/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF038-old",
+      "baseline": "DF038-old",
+      "family": "upstream-fix-pair",
+      "pair": 38,
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "old",
+      "functions": [
+        "do_kmem_cache_create"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/old-1/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF038-new",
+      "baseline": "DF038-new",
+      "family": "upstream-fix-pair",
+      "pair": 38,
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "new",
+      "functions": [
+        "do_kmem_cache_create"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ebefca49e4c69df24ba9307bfe0806230301d5c6/current-admission/new-4/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF044-old",
+      "baseline": "DF044-old",
+      "family": "upstream-fix-pair",
+      "pair": 44,
+      "commit": "21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b",
+      "version": "old",
+      "functions": [
+        "proc_ns_readlink"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF044-new",
+      "baseline": "DF044-new",
+      "family": "upstream-fix-pair",
+      "pair": 44,
+      "commit": "21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b",
+      "version": "new",
+      "functions": [
+        "proc_ns_readlink"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/21231d8c6ca47b3f953ba657d7e9ec8cb03ba01b/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF051-old",
+      "baseline": "DF051-old",
+      "family": "upstream-fix-pair",
+      "pair": 51,
+      "commit": "1ddf73ad334f2030a19052c1bbfc393eeca93749",
+      "version": "old",
+      "functions": [
+        "trace_probe_match_command_args"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/1ddf73ad334f2030a19052c1bbfc393eeca93749/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF051-new",
+      "baseline": "DF051-new",
+      "family": "upstream-fix-pair",
+      "pair": 51,
+      "commit": "1ddf73ad334f2030a19052c1bbfc393eeca93749",
+      "version": "new",
+      "functions": [
+        "trace_probe_match_command_args"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/1ddf73ad334f2030a19052c1bbfc393eeca93749/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF054-old",
+      "baseline": "DF054-old",
+      "family": "upstream-fix-pair",
+      "pair": 54,
+      "commit": "57027f36023190c727527668932f439bcc2ceb62",
+      "version": "old",
+      "functions": [
+        "trace_user_fault_read"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/57027f36023190c727527668932f439bcc2ceb62/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF054-new",
+      "baseline": "DF054-new",
+      "family": "upstream-fix-pair",
+      "pair": 54,
+      "commit": "57027f36023190c727527668932f439bcc2ceb62",
+      "version": "new",
+      "functions": [
+        "trace_user_fault_read"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/57027f36023190c727527668932f439bcc2ceb62/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF057-old",
+      "baseline": "DF057-old",
+      "family": "upstream-fix-pair",
+      "pair": 57,
+      "commit": "4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3",
+      "version": "old",
+      "functions": [
+        "rhashtable_walk_start_check"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF057-new",
+      "baseline": "DF057-new",
+      "family": "upstream-fix-pair",
+      "pair": 57,
+      "commit": "4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3",
+      "version": "new",
+      "functions": [
+        "rhashtable_walk_start_check"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/4169d9fb92f313ff8e7e83d733c1ecdcc93eebd3/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF058-old",
+      "baseline": "DF058-old",
+      "family": "upstream-fix-pair",
+      "pair": 58,
+      "commit": "ad1cafa1bdaa71da85d71cac053838bbe97852b6",
+      "version": "old",
+      "functions": [
+        "release_task"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ad1cafa1bdaa71da85d71cac053838bbe97852b6/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF058-new",
+      "baseline": "DF058-new",
+      "family": "upstream-fix-pair",
+      "pair": 58,
+      "commit": "ad1cafa1bdaa71da85d71cac053838bbe97852b6",
+      "version": "new",
+      "functions": [
+        "release_task"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ad1cafa1bdaa71da85d71cac053838bbe97852b6/current-admission/new-4/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF068-old",
+      "baseline": "DF068-old",
+      "family": "upstream-fix-pair",
+      "pair": 68,
+      "commit": "bfcc8e8d8a495bb34cae9e620adfb75fb13a3954",
+      "version": "old",
+      "functions": [
+        "send_sigio"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/bfcc8e8d8a495bb34cae9e620adfb75fb13a3954/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF068-new",
+      "baseline": "DF068-new",
+      "family": "upstream-fix-pair",
+      "pair": 68,
+      "commit": "bfcc8e8d8a495bb34cae9e620adfb75fb13a3954",
+      "version": "new",
+      "functions": [
+        "send_sigio"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/bfcc8e8d8a495bb34cae9e620adfb75fb13a3954/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF069-old",
+      "baseline": "DF069-old",
+      "family": "upstream-fix-pair",
+      "pair": 69,
+      "commit": "bfcc8e8d8a495bb34cae9e620adfb75fb13a3954",
+      "version": "old",
+      "functions": [
+        "send_sigurg"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/bfcc8e8d8a495bb34cae9e620adfb75fb13a3954/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF069-new",
+      "baseline": "DF069-new",
+      "family": "upstream-fix-pair",
+      "pair": 69,
+      "commit": "bfcc8e8d8a495bb34cae9e620adfb75fb13a3954",
+      "version": "new",
+      "functions": [
+        "send_sigurg"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/bfcc8e8d8a495bb34cae9e620adfb75fb13a3954/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF071-old",
+      "baseline": "DF071-old",
+      "family": "upstream-fix-pair",
+      "pair": 71,
+      "commit": "ee1f40759a50b1800c98c1c369afd5b3e44ad987",
+      "version": "old",
+      "functions": [
+        "dentry_create"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ee1f40759a50b1800c98c1c369afd5b3e44ad987/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF071-new",
+      "baseline": "DF071-new",
+      "family": "upstream-fix-pair",
+      "pair": 71,
+      "commit": "ee1f40759a50b1800c98c1c369afd5b3e44ad987",
+      "version": "new",
+      "functions": [
+        "dentry_create"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/ee1f40759a50b1800c98c1c369afd5b3e44ad987/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF072-old",
+      "baseline": "DF072-old",
+      "family": "upstream-fix-pair",
+      "pair": 72,
+      "commit": "dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29",
+      "version": "old",
+      "functions": [
+        "zap_other_threads"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF072-new",
+      "baseline": "DF072-new",
+      "family": "upstream-fix-pair",
+      "pair": 72,
+      "commit": "dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29",
+      "version": "new",
+      "functions": [
+        "zap_other_threads"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/dfcd0ba14769d94d76ac9d9814b85e7fcacd4e29/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF074-old",
+      "baseline": "DF074-old",
+      "family": "upstream-fix-pair",
+      "pair": 74,
+      "commit": "f611db9b771b2b6775357555d2517af044fca4f0",
+      "version": "old",
+      "functions": [
+        "try_to_unmap_one"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/f611db9b771b2b6775357555d2517af044fca4f0/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF074-new",
+      "baseline": "DF074-new",
+      "family": "upstream-fix-pair",
+      "pair": 74,
+      "commit": "f611db9b771b2b6775357555d2517af044fca4f0",
+      "version": "new",
+      "functions": [
+        "try_to_unmap_one"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/f611db9b771b2b6775357555d2517af044fca4f0/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF075-old",
+      "baseline": "DF075-old",
+      "family": "upstream-fix-pair",
+      "pair": 75,
+      "commit": "555702282d4536a865dfffb1cd4f6028f196e7e8",
+      "version": "old",
+      "functions": [
+        "memfd_add_seals"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/555702282d4536a865dfffb1cd4f6028f196e7e8/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF075-new",
+      "baseline": "DF075-new",
+      "family": "upstream-fix-pair",
+      "pair": 75,
+      "commit": "555702282d4536a865dfffb1cd4f6028f196e7e8",
+      "version": "new",
+      "functions": [
+        "memfd_add_seals"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/555702282d4536a865dfffb1cd4f6028f196e7e8/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF077-old",
+      "baseline": "DF077-old",
+      "family": "upstream-fix-pair",
+      "pair": 77,
+      "commit": "a4153538fcd2361c4e0039eb103265492d26044e",
+      "version": "old",
+      "functions": [
+        "process_srcu"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/a4153538fcd2361c4e0039eb103265492d26044e/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF077-new",
+      "baseline": "DF077-new",
+      "family": "upstream-fix-pair",
+      "pair": 77,
+      "commit": "a4153538fcd2361c4e0039eb103265492d26044e",
+      "version": "new",
+      "functions": [
+        "process_srcu"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/a4153538fcd2361c4e0039eb103265492d26044e/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF078-old",
+      "baseline": "DF078-old",
+      "family": "upstream-fix-pair",
+      "pair": 78,
+      "commit": "a4153538fcd2361c4e0039eb103265492d26044e",
+      "version": "old",
+      "functions": [
+        "srcu_gp_start_if_needed"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/a4153538fcd2361c4e0039eb103265492d26044e/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF078-new",
+      "baseline": "DF078-new",
+      "family": "upstream-fix-pair",
+      "pair": 78,
+      "commit": "a4153538fcd2361c4e0039eb103265492d26044e",
+      "version": "new",
+      "functions": [
+        "srcu_gp_start_if_needed"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/a4153538fcd2361c4e0039eb103265492d26044e/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF081-old",
+      "baseline": "DF081-old",
+      "family": "upstream-fix-pair",
+      "pair": 81,
+      "commit": "cefc3d1c1d828355e8d4f265a3cd902f39a3f610",
+      "version": "old",
+      "functions": [
+        "ns_ioctl"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/cefc3d1c1d828355e8d4f265a3cd902f39a3f610/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF081-new",
+      "baseline": "DF081-new",
+      "family": "upstream-fix-pair",
+      "pair": 81,
+      "commit": "cefc3d1c1d828355e8d4f265a3cd902f39a3f610",
+      "version": "new",
+      "functions": [
+        "ns_ioctl"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/cefc3d1c1d828355e8d4f265a3cd902f39a3f610/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF084-old",
+      "baseline": "DF084-old",
+      "family": "upstream-fix-pair",
+      "pair": 84,
+      "commit": "fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8",
+      "version": "old",
+      "functions": [
+        "flush_rcu_sheaves_on_cache"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8/current-admission/old-1/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF084-new",
+      "baseline": "DF084-new",
+      "family": "upstream-fix-pair",
+      "pair": 84,
+      "commit": "fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8",
+      "version": "new",
+      "functions": [
+        "flush_rcu_sheaves_on_cache"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/fd5d03cab3eeeed0ff534a6baf5018aaac09e7e8/current-admission/new-4/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF085-old",
+      "baseline": "DF085-old",
+      "family": "upstream-fix-pair",
+      "pair": 85,
+      "commit": "fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+      "version": "old",
+      "functions": [
+        "rb_iter_reset"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/fbbc72db89a5da91ab7872082e05f96be0ecc5d4/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF085-new",
+      "baseline": "DF085-new",
+      "family": "upstream-fix-pair",
+      "pair": 85,
+      "commit": "fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+      "version": "new",
+      "functions": [
+        "rb_iter_reset"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/fbbc72db89a5da91ab7872082e05f96be0ecc5d4/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF086-old",
+      "baseline": "DF086-old",
+      "family": "upstream-fix-pair",
+      "pair": 86,
+      "commit": "fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+      "version": "old",
+      "functions": [
+        "ring_buffer_iter_advance"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/fbbc72db89a5da91ab7872082e05f96be0ecc5d4/current-admission/old-0/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF086-new",
+      "baseline": "DF086-new",
+      "family": "upstream-fix-pair",
+      "pair": 86,
+      "commit": "fbbc72db89a5da91ab7872082e05f96be0ecc5d4",
+      "version": "new",
+      "functions": [
+        "ring_buffer_iter_advance"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/fbbc72db89a5da91ab7872082e05f96be0ecc5d4/current-admission/new-2/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF088-old",
+      "baseline": "DF088-old",
+      "family": "upstream-fix-pair",
+      "pair": 88,
+      "commit": "2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6",
+      "version": "old",
+      "functions": [
+        "post_alloc_hook"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6/current-admission/old-1/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF088-new",
+      "baseline": "DF088-new",
+      "family": "upstream-fix-pair",
+      "pair": 88,
+      "commit": "2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6",
+      "version": "new",
+      "functions": [
+        "post_alloc_hook"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6/current-admission/new-4/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF089-old",
+      "baseline": "DF089-old",
+      "family": "upstream-fix-pair",
+      "pair": 89,
+      "commit": "2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6",
+      "version": "old",
+      "functions": [
+        "prep_new_page"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6/current-admission/old-1/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    },
+    {
+      "id": "DF089-new",
+      "baseline": "DF089-new",
+      "family": "upstream-fix-pair",
+      "pair": 89,
+      "commit": "2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6",
+      "version": "new",
+      "functions": [
+        "prep_new_page"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/2f2aec5120b93a8f8b52dc50cdc60dbb8aec72f6/current-admission/new-4/prepared/files.json",
+      "runner_fault": "RECORDED_RAW_DIRECTORY_MISSING",
+      "previous_evidence": "experiments/usecases/uc2-agent-self-change/real-bugs/final-isolation-20261122/entries.csv"
+    }
+  ],
+  "retain_live_log": true,
+  "requests_per_plan": 1
+}
