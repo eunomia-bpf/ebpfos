@@ -175,8 +175,9 @@ Two guests were preceded by the prepare path on the host (`view.py ...
 --dry-run`) and submitted only when it answered `syntax: passed`: 2368 at
 22:54:54 and 2369 at 22:56:30, each stamping its own `preparation/` minutes
 ahead of its `run/`. 2423 had no dry-run before its guest and its only one
-came at 01:50:16, after the guest ended; see below. `tstamp/arms.csv` names,
-per arm, what changed against the one before it:
+came at 01:49:56, after the guest ended, its `preparation/` written at
+01:50:16; see below. `tstamp/arms.csv` names, per arm, what changed against
+the one before it:
 
 - 2368 aot-out: no publication. The only arm without a view.
 - 2369 aot-census-view: adds the 1,368-row view with `timestamp_truncate`
