@@ -1,0 +1,239 @@
+
+/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+ffffffff814930b0 <inode_init_once>:
+ffffffff814930b0: 41 57                	pushq	%r15
+ffffffff814930b2: 41 56                	pushq	%r14
+ffffffff814930b4: 53                   	pushq	%rbx
+ffffffff814930b5: 48 89 fb             	movq	%rdi, %rbx
+ffffffff814930b8: 4c 8d bf e0 01 00 00 	leaq	0x1e0(%rdi), %r15
+ffffffff814930bf: 45 31 f6             	xorl	%r14d, %r14d
+ffffffff814930c2: ba 18 02 00 00       	movl	$0x218, %edx            # imm = 0x218
+ffffffff814930c7: 31 f6                	xorl	%esi, %esi
+ffffffff814930c9: e8 82 1b 32 00       	callq	0xffffffff817b4c50 <memset>
+ffffffff814930ce: 4c 89 bb e0 01 00 00 	movq	%r15, 0x1e0(%rbx)
+ffffffff814930d5: 4c 89 bb e8 01 00 00 	movq	%r15, 0x1e8(%rbx)
+ffffffff814930dc: 48 8d 83 c8 00 00 00 	leaq	0xc8(%rbx), %rax
+ffffffff814930e3: 48 89 83 c8 00 00 00 	movq	%rax, 0xc8(%rbx)
+ffffffff814930ea: 48 89 83 d0 00 00 00 	movq	%rax, 0xd0(%rbx)
+ffffffff814930f1: 48 8d 83 f8 00 00 00 	leaq	0xf8(%rbx), %rax
+ffffffff814930f8: 48 89 83 f8 00 00 00 	movq	%rax, 0xf8(%rbx)
+ffffffff814930ff: 48 89 83 00 01 00 00 	movq	%rax, 0x100(%rbx)
+ffffffff81493106: 48 8d 83 d8 00 00 00 	leaq	0xd8(%rbx), %rax
+ffffffff8149310d: 48 89 83 d8 00 00 00 	movq	%rax, 0xd8(%rbx)
+ffffffff81493114: 48 89 83 e0 00 00 00 	movq	%rax, 0xe0(%rbx)
+ffffffff8149311b: 48 8d 83 e8 00 00 00 	leaq	0xe8(%rbx), %rax
+ffffffff81493122: 48 89 83 e8 00 00 00 	movq	%rax, 0xe8(%rbx)
+ffffffff81493129: 48 89 83 f0 00 00 00 	movq	%rax, 0xf0(%rbx)
+ffffffff81493130: 48 b8 00 00 00 00 21 00 00 00	movabsq	$0x2100000000, %rax # imm = 0x2100000000
+ffffffff8149313a: 48 89 83 50 01 00 00 	movq	%rax, 0x150(%rbx)
+ffffffff81493141: 4c 89 b3 58 01 00 00 	movq	%r14, 0x158(%rbx)
+ffffffff81493148: 4c 89 b3 c0 01 00 00 	movq	%r14, 0x1c0(%rbx)
+ffffffff8149314f: 4c 89 b3 c8 01 00 00 	movq	%r14, 0x1c8(%rbx)
+ffffffff81493156: 44 89 b3 d4 01 00 00 	movl	%r14d, 0x1d4(%rbx)
+ffffffff8149315d: 4c 89 b3 d8 01 00 00 	movq	%r14, 0x1d8(%rbx)
+ffffffff81493164: 44 89 b3 d0 01 00 00 	movl	%r14d, 0x1d0(%rbx)
+ffffffff8149316b: 44 89 b3 bc 01 00 00 	movl	%r14d, 0x1bc(%rbx)
+ffffffff81493172: 4c 89 b3 90 01 00 00 	movq	%r14, 0x190(%rbx)
+ffffffff81493179: 4c 89 b3 88 01 00 00 	movq	%r14, 0x188(%rbx)
+ffffffff81493180: 5b                   	popq	%rbx
+ffffffff81493181: 41 5e                	popq	%r14
+ffffffff81493183: 41 5f                	popq	%r15
+ffffffff81493185: c3                   	retq
+ffffffff81493186: cc                   	int3
+ffffffff81493187: cc                   	int3
+ffffffff81493188: cc                   	int3
+ffffffff81493189: cc                   	int3
+ffffffff8149318a: cc                   	int3
+ffffffff8149318b: cc                   	int3
+ffffffff8149318c: cc                   	int3
+ffffffff8149318d: cc                   	int3
+ffffffff8149318e: cc                   	int3
+ffffffff8149318f: cc                   	int3
+
+ffffffff814acb60 <sb_clear_inode_writeback>:
+ffffffff814acb60: 41 57                	pushq	%r15
+ffffffff814acb62: 41 56                	pushq	%r14
+ffffffff814acb64: 41 54                	pushq	%r12
+ffffffff814acb66: 53                   	pushq	%rbx
+ffffffff814acb67: 48 8b 5f 18          	movq	0x18(%rdi), %rbx
+ffffffff814acb6b: 48 8b 87 f8 00 00 00 	movq	0xf8(%rdi), %rax
+ffffffff814acb72: 4c 8d a7 f8 00 00 00 	leaq	0xf8(%rdi), %r12
+ffffffff814acb79: 4c 39 e0             	cmpq	%r12, %rax
+ffffffff814acb7c: 74 55                	je	0xffffffff814acbd3 <sb_clear_inode_writeback+0x73>
+ffffffff814acb7e: 49 89 fe             	movq	%rdi, %r14
+ffffffff814acb81: 48 81 c3 18 05 00 00 	addq	$0x518, %rbx            # imm = 0x518
+ffffffff814acb88: 48 89 df             	movq	%rbx, %rdi
+ffffffff814acb8b: e8 60 1e 31 00       	callq	0xffffffff817be9f0 <_raw_spin_lock_irqsave>
+ffffffff814acb90: 49 89 c7             	movq	%rax, %r15
+ffffffff814acb93: 49 8b 04 24          	movq	(%r12), %rax
+ffffffff814acb97: 4c 39 e0             	cmpq	%r12, %rax
+ffffffff814acb9a: 74 25                	je	0xffffffff814acbc1 <sb_clear_inode_writeback+0x61>
+ffffffff814acb9c: 49 8b 8e 00 01 00 00 	movq	0x100(%r14), %rcx
+ffffffff814acba3: 48 89 48 08          	movq	%rcx, 0x8(%rax)
+ffffffff814acba7: 48 89 01             	movq	%rax, (%rcx)
+ffffffff814acbaa: 4d 89 a6 f8 00 00 00 	movq	%r12, 0xf8(%r14)
+ffffffff814acbb1: 4d 89 a6 00 01 00 00 	movq	%r12, 0x100(%r14)
+ffffffff814acbb8: 83 3d 49 c0 c6 00 00 	cmpl	$0x0, 0xc6c049(%rip)    # 0xffffffff82118c08 <__tracepoint_sb_clear_inode_writeback+0x8>
+ffffffff814acbbf: 7f 1a                	jg	0xffffffff814acbdb <sb_clear_inode_writeback+0x7b>
+ffffffff814acbc1: 48 89 df             	movq	%rbx, %rdi
+ffffffff814acbc4: 4c 89 fe             	movq	%r15, %rsi
+ffffffff814acbc7: 5b                   	popq	%rbx
+ffffffff814acbc8: 41 5c                	popq	%r12
+ffffffff814acbca: 41 5e                	popq	%r14
+ffffffff814acbcc: 41 5f                	popq	%r15
+ffffffff814acbce: e9 4d 1d 31 00       	jmp	0xffffffff817be920 <_raw_spin_unlock_irqrestore>
+ffffffff814acbd3: 5b                   	popq	%rbx
+ffffffff814acbd4: 41 5c                	popq	%r12
+ffffffff814acbd6: 41 5e                	popq	%r14
+ffffffff814acbd8: 41 5f                	popq	%r15
+ffffffff814acbda: c3                   	retq
+ffffffff814acbdb: 4c 89 f7             	movq	%r14, %rdi
+ffffffff814acbde: e8 0d 00 00 00       	callq	0xffffffff814acbf0 <__do_trace_sb_clear_inode_writeback>
+ffffffff814acbe3: eb dc                	jmp	0xffffffff814acbc1 <sb_clear_inode_writeback+0x61>
+ffffffff814acbe5: cc                   	int3
+ffffffff814acbe6: cc                   	int3
+ffffffff814acbe7: cc                   	int3
+ffffffff814acbe8: cc                   	int3
+ffffffff814acbe9: cc                   	int3
+ffffffff814acbea: cc                   	int3
+ffffffff814acbeb: cc                   	int3
+ffffffff814acbec: cc                   	int3
+ffffffff814acbed: cc                   	int3
+ffffffff814acbee: cc                   	int3
+ffffffff814acbef: cc                   	int3
+
+ffffffff8153fca0 <ext4_alloc_inode>:
+ffffffff8153fca0: 48 8b 05 09 92 f8 00 	movq	0xf89209(%rip), %rax    # 0xffffffff824c8eb0 <ext4_inode_cachep>
+ffffffff8153fca7: 48 8d b7 70 04 00 00 	leaq	0x470(%rdi), %rsi
+ffffffff8153fcae: 48 89 c7             	movq	%rax, %rdi
+ffffffff8153fcb1: ba 40 0c 00 00       	movl	$0xc40, %edx            # imm = 0xC40
+ffffffff8153fcb6: e8 75 30 f2 ff       	callq	0xffffffff81462d30 <kmem_cache_alloc_lru_noprof>
+ffffffff8153fcbb: 31 c9                	xorl	%ecx, %ecx
+ffffffff8153fcbd: 48 85 c0             	testq	%rax, %rax
+ffffffff8153fcc0: 0f 84 43 01 00 00    	je	0xffffffff8153fe09 <ext4_alloc_inode+0x169>
+ffffffff8153fcc6: 48 c7 80 f8 01 00 00 02 00 00 00     	movq	$0x2, 0x1f8(%rax)
+ffffffff8153fcd1: 48 89 48 50          	movq	%rcx, 0x50(%rax)
+ffffffff8153fcd5: 89 88 b0 00 00 00    	movl	%ecx, 0xb0(%rax)
+ffffffff8153fcdb: 48 89 88 38 03 00 00 	movq	%rcx, 0x338(%rax)
+ffffffff8153fce2: 89 88 30 03 00 00    	movl	%ecx, 0x330(%rax)
+ffffffff8153fce8: 48 8d 90 60 03 00 00 	leaq	0x360(%rax), %rdx
+ffffffff8153fcef: 48 89 88 40 03 00 00 	movq	%rcx, 0x340(%rax)
+ffffffff8153fcf6: 48 89 88 48 03 00 00 	movq	%rcx, 0x348(%rax)
+ffffffff8153fcfd: 48 89 88 50 03 00 00 	movq	%rcx, 0x350(%rax)
+ffffffff8153fd04: 48 89 88 58 03 00 00 	movq	%rcx, 0x358(%rax)
+ffffffff8153fd0b: 48 89 90 60 03 00 00 	movq	%rdx, 0x360(%rax)
+ffffffff8153fd12: 48 89 90 68 03 00 00 	movq	%rdx, 0x368(%rax)
+ffffffff8153fd19: 48 89 88 70 03 00 00 	movq	%rcx, 0x370(%rax)
+ffffffff8153fd20: 89 88 78 03 00 00    	movl	%ecx, 0x378(%rax)
+ffffffff8153fd26: 48 89 88 80 03 00 00 	movq	%rcx, 0x380(%rax)
+ffffffff8153fd2d: 89 88 34 03 00 00    	movl	%ecx, 0x334(%rax)
+ffffffff8153fd33: 89 88 a0 03 00 00    	movl	%ecx, 0x3a0(%rax)
+ffffffff8153fd39: 48 89 88 90 03 00 00 	movq	%rcx, 0x390(%rax)
+ffffffff8153fd40: 48 89 88 f8 02 00 00 	movq	%rcx, 0x2f8(%rax)
+ffffffff8153fd47: 48 8d 90 a8 03 00 00 	leaq	0x3a8(%rax), %rdx
+ffffffff8153fd4e: 48 89 90 a8 03 00 00 	movq	%rdx, 0x3a8(%rax)
+ffffffff8153fd55: 48 89 90 b0 03 00 00 	movq	%rdx, 0x3b0(%rax)
+ffffffff8153fd5c: 89 88 a4 03 00 00    	movl	%ecx, 0x3a4(%rax)
+ffffffff8153fd62: 48 89 88 d8 03 00 00 	movq	%rcx, 0x3d8(%rax)
+ffffffff8153fd69: 48 ba 00 00 e0 ff ff ff 0f 00	movabsq	$0xfffffffe00000, %rdx # imm = 0xFFFFFFFE00000
+ffffffff8153fd73: 48 89 90 b8 03 00 00 	movq	%rdx, 0x3b8(%rax)
+ffffffff8153fd7a: 48 8d 90 c0 03 00 00 	leaq	0x3c0(%rax), %rdx
+ffffffff8153fd81: 48 89 90 c0 03 00 00 	movq	%rdx, 0x3c0(%rax)
+ffffffff8153fd88: 48 89 90 c8 03 00 00 	movq	%rdx, 0x3c8(%rax)
+ffffffff8153fd8f: 48 c7 80 d0 03 00 00 70 31 53 81     	movq	$-0x7eacce90, 0x3d0(%rax) # imm = 0x81533170
+ffffffff8153fd9a: 48 89 88 a8 00 00 00 	movq	%rcx, 0xa8(%rax)
+ffffffff8153fda1: f0                   	lock
+ffffffff8153fda2: 80 60 55 fb          	andb	$-0x5, 0x55(%rax)
+ffffffff8153fda6: 48 8d 90 98 00 00 00 	leaq	0x98(%rax), %rdx
+ffffffff8153fdad: 48 89 90 98 00 00 00 	movq	%rdx, 0x98(%rax)
+ffffffff8153fdb4: 48 89 90 a0 00 00 00 	movq	%rdx, 0xa0(%rax)
+ffffffff8153fdbb: 48 8d 90 88 00 00 00 	leaq	0x88(%rax), %rdx
+ffffffff8153fdc2: 48 89 90 88 00 00 00 	movq	%rdx, 0x88(%rax)
+ffffffff8153fdc9: 48 89 90 90 00 00 00 	movq	%rdx, 0x90(%rax)
+ffffffff8153fdd0: 89 88 b4 00 00 00    	movl	%ecx, 0xb4(%rax)
+ffffffff8153fdd6: 89 88 08 03 00 00    	movl	%ecx, 0x308(%rax)
+ffffffff8153fddc: 48 8d 88 e0 00 00 00 	leaq	0xe0(%rax), %rcx
+ffffffff8153fde3: 48 8d 90 28 02 00 00 	leaq	0x228(%rax), %rdx
+ffffffff8153fdea: 48 89 c6             	movq	%rax, %rsi
+ffffffff8153fded: 48 81 c6 10 03 00 00 	addq	$0x310, %rsi            # imm = 0x310
+ffffffff8153fdf4: 48 89 b0 10 03 00 00 	movq	%rsi, 0x310(%rax)
+ffffffff8153fdfb: 48 89 b0 18 03 00 00 	movq	%rsi, 0x318(%rax)
+ffffffff8153fe02: 48 89 90 00 03 00 00 	movq	%rdx, 0x300(%rax)
+ffffffff8153fe09: 48 89 c8             	movq	%rcx, %rax
+ffffffff8153fe0c: c3                   	retq
+ffffffff8153fe0d: cc                   	int3
+ffffffff8153fe0e: cc                   	int3
+ffffffff8153fe0f: cc                   	int3
+
+ffffffff81551eb0 <init_once.20843>:
+ffffffff81551eb0: 41 57                	pushq	%r15
+ffffffff81551eb2: 41 56                	pushq	%r14
+ffffffff81551eb4: 53                   	pushq	%rbx
+ffffffff81551eb5: 48 89 fb             	movq	%rdi, %rbx
+ffffffff81551eb8: 48 8d 47 78          	leaq	0x78(%rdi), %rax
+ffffffff81551ebc: 48 89 47 78          	movq	%rax, 0x78(%rdi)
+ffffffff81551ec0: 48 89 87 80 00 00 00 	movq	%rax, 0x80(%rdi)
+ffffffff81551ec7: 45 31 f6             	xorl	%r14d, %r14d
+ffffffff81551eca: 4c 89 77 58          	movq	%r14, 0x58(%rdi)
+ffffffff81551ece: 4c 89 77 60          	movq	%r14, 0x60(%rdi)
+ffffffff81551ed2: 44 89 77 6c          	movl	%r14d, 0x6c(%rdi)
+ffffffff81551ed6: 4c 89 77 70          	movq	%r14, 0x70(%rdi)
+ffffffff81551eda: 44 89 77 68          	movl	%r14d, 0x68(%rdi)
+ffffffff81551ede: 4c 89 b7 c0 00 00 00 	movq	%r14, 0xc0(%rdi)
+ffffffff81551ee5: 4c 89 b7 c8 00 00 00 	movq	%r14, 0xc8(%rdi)
+ffffffff81551eec: 44 89 b7 d4 00 00 00 	movl	%r14d, 0xd4(%rdi)
+ffffffff81551ef3: 4c 89 b7 d8 00 00 00 	movq	%r14, 0xd8(%rdi)
+ffffffff81551efa: 44 89 b7 d0 00 00 00 	movl	%r14d, 0xd0(%rdi)
+ffffffff81551f01: 48 81 c7 e0 00 00 00 	addq	$0xe0, %rdi
+ffffffff81551f08: 4c 8d bb c0 02 00 00 	leaq	0x2c0(%rbx), %r15
+ffffffff81551f0f: ba 18 02 00 00       	movl	$0x218, %edx            # imm = 0x218
+ffffffff81551f14: 31 f6                	xorl	%esi, %esi
+ffffffff81551f16: e8 35 2d 26 00       	callq	0xffffffff817b4c50 <memset>
+ffffffff81551f1b: 4c 89 bb c0 02 00 00 	movq	%r15, 0x2c0(%rbx)
+ffffffff81551f22: 4c 89 bb c8 02 00 00 	movq	%r15, 0x2c8(%rbx)
+ffffffff81551f29: 48 8d 83 a8 01 00 00 	leaq	0x1a8(%rbx), %rax
+ffffffff81551f30: 48 89 83 a8 01 00 00 	movq	%rax, 0x1a8(%rbx)
+ffffffff81551f37: 48 89 83 b0 01 00 00 	movq	%rax, 0x1b0(%rbx)
+ffffffff81551f3e: 48 8d 83 d8 01 00 00 	leaq	0x1d8(%rbx), %rax
+ffffffff81551f45: 48 89 83 d8 01 00 00 	movq	%rax, 0x1d8(%rbx)
+ffffffff81551f4c: 48 89 83 e0 01 00 00 	movq	%rax, 0x1e0(%rbx)
+ffffffff81551f53: 48 8d 83 b8 01 00 00 	leaq	0x1b8(%rbx), %rax
+ffffffff81551f5a: 48 89 83 b8 01 00 00 	movq	%rax, 0x1b8(%rbx)
+ffffffff81551f61: 48 89 83 c0 01 00 00 	movq	%rax, 0x1c0(%rbx)
+ffffffff81551f68: 48 8d 83 c8 01 00 00 	leaq	0x1c8(%rbx), %rax
+ffffffff81551f6f: 48 89 83 c8 01 00 00 	movq	%rax, 0x1c8(%rbx)
+ffffffff81551f76: 48 89 83 d0 01 00 00 	movq	%rax, 0x1d0(%rbx)
+ffffffff81551f7d: 48 b8 00 00 00 00 21 00 00 00	movabsq	$0x2100000000, %rax # imm = 0x2100000000
+ffffffff81551f87: 48 89 83 30 02 00 00 	movq	%rax, 0x230(%rbx)
+ffffffff81551f8e: 4c 89 b3 38 02 00 00 	movq	%r14, 0x238(%rbx)
+ffffffff81551f95: 4c 89 b3 a0 02 00 00 	movq	%r14, 0x2a0(%rbx)
+ffffffff81551f9c: 4c 89 b3 a8 02 00 00 	movq	%r14, 0x2a8(%rbx)
+ffffffff81551fa3: 44 89 b3 b4 02 00 00 	movl	%r14d, 0x2b4(%rbx)
+ffffffff81551faa: 4c 89 b3 b8 02 00 00 	movq	%r14, 0x2b8(%rbx)
+ffffffff81551fb1: 44 89 b3 b0 02 00 00 	movl	%r14d, 0x2b0(%rbx)
+ffffffff81551fb8: 44 89 b3 9c 02 00 00 	movl	%r14d, 0x29c(%rbx)
+ffffffff81551fbf: 4c 89 b3 70 02 00 00 	movq	%r14, 0x270(%rbx)
+ffffffff81551fc6: 4c 89 b3 68 02 00 00 	movq	%r14, 0x268(%rbx)
+ffffffff81551fcd: 4c 89 b3 a8 00 00 00 	movq	%r14, 0xa8(%rbx)
+ffffffff81551fd4: f0                   	lock
+ffffffff81551fd5: 80 63 55 fb          	andb	$-0x5, 0x55(%rbx)
+ffffffff81551fd9: 48 8d 83 98 00 00 00 	leaq	0x98(%rbx), %rax
+ffffffff81551fe0: 48 89 83 98 00 00 00 	movq	%rax, 0x98(%rbx)
+ffffffff81551fe7: 48 89 83 a0 00 00 00 	movq	%rax, 0xa0(%rbx)
+ffffffff81551fee: 48 8d 83 88 00 00 00 	leaq	0x88(%rbx), %rax
+ffffffff81551ff5: 48 89 83 88 00 00 00 	movq	%rax, 0x88(%rbx)
+ffffffff81551ffc: 48 89 83 90 00 00 00 	movq	%rax, 0x90(%rbx)
+ffffffff81552003: 5b                   	popq	%rbx
+ffffffff81552004: 41 5e                	popq	%r14
+ffffffff81552006: 41 5f                	popq	%r15
+ffffffff81552008: c3                   	retq
+ffffffff81552009: cc                   	int3
+ffffffff8155200a: cc                   	int3
+ffffffff8155200b: cc                   	int3
+ffffffff8155200c: cc                   	int3
+ffffffff8155200d: cc                   	int3
+ffffffff8155200e: cc                   	int3
+ffffffff8155200f: cc                   	int3

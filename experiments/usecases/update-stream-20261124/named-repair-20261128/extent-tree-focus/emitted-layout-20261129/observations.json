@@ -1,0 +1,59 @@
+{
+  "question": "Do the emitted ext4 allocation and embedded-inode addresses agree with the frozen allocation that they consume?",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "method": "Read-only llvm-objdump of the actual retained runtime objects and Native ELF; llvm-dis of the retained Source frontend; libbpf member inspection of Native BTF",
+  "native_elf": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "objects": {
+    "stage12": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-12-20261129/stage-12/package/object-0.o.gz",
+    "stage18": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-complete-versions-20261129/stage-18/package/object-0.o.gz"
+  },
+  "native": {
+    "ext4_inode_info_size": 1000,
+    "vfs_inode_offset": 224,
+    "i_fc_list_offset": 152,
+    "i_fc_dilist_offset": 136,
+    "i_raw_lock_offset": 176,
+    "inode_size": 536,
+    "inode_i_wb_list_offset": 248,
+    "allocator": "kmem_cache_alloc_lru_noprof(ext4_inode_cachep, ...)",
+    "allocator_return_offset": 224,
+    "inode_init_once_writeback_next_and_prev": [248, 256]
+  },
+  "emitted_stage12_and_stage18": {
+    "allocator": "kmem_cache_alloc_lru_noprof(ext4_inode_cachep, ...)",
+    "allocator_return_offset": 232,
+    "constructor_inode_init_once_argument_offset": 232,
+    "constructor_i_data_sem_offset": 200,
+    "fc_init_i_fc_list_relative_offset": -80,
+    "fc_init_i_fc_dilist_relative_offset": -96,
+    "fc_init_i_fc_snap_relative_offset": -56,
+    "allocator_i_raw_lock_offset": 184,
+    "allocator_i_version_offset": 512,
+    "native_i_version_offset_from_allocation": 504
+  },
+  "confirmed_defect": "Actual emitted allocation, constructor and field addresses use the expanded Source ext4_inode_info layout against the original Native cache and existing objects. This is a physical layout incompatibility; matching packaged BTF in the earlier diagnostic does not establish matching generated addresses.",
+  "source_layout_inspection": {
+    "tool": "/workspaces/store/toolchain/0bcb11800456e764a1db6e14caad174ed06334b44f7fdc2bdb682e6e15a9df8d/layout-types",
+    "old_ir": "/workspaces/store/trees/edit-loop-native/build/fs/ext4/super.bc",
+    "new_ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/source.bc",
+    "requested_types": ["ext4_inode_info=ext4_inode_info", "ext4_sb_info=ext4_sb_info"],
+    "returncode": 0,
+    "inode_bytes_old_new": [1000, 1008],
+    "superblock_private_bytes_old_new": [2240, 2368],
+    "existing_classifier": "epoch; layout alternatives need named complete byte-aligned fields",
+    "scope": "Two requested Source-layout descriptions only. This diagnostic neither gates publication nor supplies migration or an ownership/population proof."
+  },
+  "panic_arithmetic": {
+    "job": 2758,
+    "inode_r14": "ffff888079ac44d0",
+    "list_head_r12": "ffff888079ac45c8",
+    "next_rax": "ffff888079ac45c0",
+    "prev_rcx": "0",
+    "next_minus_inode": 240,
+    "expected_next_minus_inode": 248,
+    "interpretation": "An original constructor's self-link, viewed through an inode pointer shifted forward by eight bytes, predicts next=inode+240 and reads the original zeroed i_dentry as prev. This matches the saved registers, but the run has no allocation/writer trace proving that provenance."
+  },
+  "repair_direction": "Use the existing Source layout adaptation path to retain every original member and embedded-object address; put added per-object fields in the design's object-keyed side storage, including initialization, lifetime and sharing across retained versions. Cover the complete changed-type user set and added superblock snapshot statistics too. Do not repair one GEP or substitute a new slab/cache/image.",
+  "validation": "Static code evidence only. No new guest, component emission, admission, application cohort, pause measurement or complete patch claim.",
+  "reader_failure": "The installed historical btf-versions binary does not support --field-summary; its empty stdout is retained separately. Native member facts were read through libbpf, not inferred from that failed command."
+}

@@ -1,0 +1,2 @@
+btf-versions: Unknown command line argument '--field-summary'.  Try: '.build/wk-whole-kernel/table-contract-tools/btf-versions --help'
+btf-versions: Did you mean '--view-slp-tree'?
