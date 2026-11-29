@@ -2,3 +2,5 @@ run,previous,change,returncode,entries,unavailable,log
 host-prepare-2440,2433,SOURCE_OVERLAY_PATHS_22_PAIRS_44_VERSIONS,0,104,28,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-after-2440/host-prepare.log
 RETAINED_VERDICT_CODES,1023ae9fe006b8d46991e84f345d4abcf0c9cbd1,50fc81ef3e4cc90d7acd1f8e75e04d0a0f57e8ca,0,74,0,experiments/usecases/uc2-agent-self-change/defect-pairs-20261128/mapped-evidence-20261129/pair-verdicts.csv
 RETAINED_FIX_INPUTS,e1fef7e6644d199abce21a33d8573c79cfc9e1a7,076592ed67f23ac5c4d83dee23dc57bfa9a859b1,0,103,27,experiments/usecases/uc2-agent-self-change/defect-pairs-20261128/mapped-evidence-20261129/verdict-summary.json
+OOM_SINGLE_DRY_RUN,2455,86ca0cf25ad672846707fb9b10cf91f47b2918c5,0,2,0,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/oom-single-dry-run.json
+OOM_KILLED_DRY_RUN,2455,bbc9ca8f4499ec26c5e23dae06c1dd688d5b0bda,0,2,0,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/oom-killed-dry-run.json
