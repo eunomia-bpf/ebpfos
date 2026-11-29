@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generated input maps cannot exempt an original Linux allocation.
 #include "../native_set/native_symbol_relocations.h"
+#include "source_native_storage.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Module.h"
@@ -106,4 +107,16 @@ int main() {
   for(auto *value:{existingCell,declarationCell})
     assert(!value->hasInitializer() && value->getSection()==".ksyms");
   assert(!verifyModule(additions,&errs()));
+  {
+    LLVMContext storageContext;
+    Module storage("source-owned-state", storageContext);
+    storage.setDataLayout("e-p:64:64-i64:64-n32:64-S128");
+    auto *state = new GlobalVariable(storage, Type::getInt64Ty(storageContext),
+        false, GlobalValue::InternalLinkage,
+        ConstantInt::get(Type::getInt64Ty(storageContext), 7), "module_state");
+    state->setMetadata("ebpfos.version.storage", MDNode::get(storageContext, {}));
+    assert(ebpfos::emitSourceNativeStorage(storage) == 1);
+    assert(state->isDeclaration());
+    assert(storage.global_size() > 1);
+  }
 }

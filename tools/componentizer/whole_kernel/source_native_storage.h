@@ -77,6 +77,10 @@ inline unsigned emitSourceNativeStorage(llvm::Module &module) {
     (global->getMetadata("ebpfos.version.storage") || permitsConstantPoolCopy(*global));
  };
  SmallVector<GlobalVariable *,16> pending;
+  for (GlobalVariable &global:module.globals())
+    if (source(&global) && global.getMetadata("ebpfos.version.storage") &&
+        !global.isConstant() && selected.insert(&global).second)
+      pending.push_back(&global);
  for(GlobalVariable &global:module.globals())
   if(source(&global) && global.getMetadata("ebpfos.static-call.storage") && selected.insert(&global).second)pending.push_back(&global);
  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
