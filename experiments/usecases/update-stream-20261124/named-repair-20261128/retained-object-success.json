@@ -1,0 +1,94 @@
+{
+  "jobs": [
+    {
+      "job": 2518,
+      "trial": "1795933969477244015",
+      "request": "/workspaces/store/queue/job-2518/trials/1795933969477244015/request.json",
+      "returncode": 0,
+      "ended": 1795936909.8619838
+    },
+    {
+      "job": 2536,
+      "trial": "1795935923201146329",
+      "request": "/workspaces/store/queue/job-2536/trials/1795935923201146329/request.json",
+      "returncode": 0,
+      "ended": 1795935927.1356347
+    },
+    {
+      "job": 2537,
+      "trial": "1795935924160494178",
+      "request": "/workspaces/store/queue/job-2537/trials/1795935924160494178/request.json",
+      "returncode": 0,
+      "ended": 1795935944.2984865
+    },
+    {
+      "job": 2538,
+      "trial": "1795936551474835165",
+      "request": "/workspaces/store/queue/job-2538/trials/1795936551474835165/request.json",
+      "returncode": 0,
+      "ended": 1795936563.992814
+    },
+    {
+      "job": 2539,
+      "trial": "1795936552382239251",
+      "request": "/workspaces/store/queue/job-2539/trials/1795936552382239251/request.json",
+      "returncode": 0,
+      "ended": 1795936567.528865
+    },
+    {
+      "job": 2540,
+      "trial": "1795936751566218961",
+      "request": "/workspaces/store/queue/job-2540/trials/1795936751566218961/request.json",
+      "returncode": 0,
+      "ended": 1795936757.7622669
+    },
+    {
+      "job": 2541,
+      "trial": "1795936775310464728",
+      "request": "/workspaces/store/queue/job-2541/trials/1795936775310464728/request.json",
+      "returncode": 1,
+      "ended": 1795936900.688694
+    },
+    {
+      "job": 2542,
+      "trial": "1795936905306690298",
+      "request": "/workspaces/store/queue/job-2542/trials/1795936905306690298/request.json",
+      "returncode": 0,
+      "ended": 1795936919.675545
+    },
+    {
+      "job": 2543,
+      "trial": "1795937324562753989",
+      "request": "/workspaces/store/queue/job-2543/trials/1795937324562753989/request.json",
+      "returncode": 0,
+      "ended": 1795937356.2908494
+    },
+    {
+      "job": 2544,
+      "trial": "1795937334640657973",
+      "request": "/workspaces/store/queue/job-2544/trials/1795937334640657973/request.json",
+      "returncode": null,
+      "ended": null
+    }
+  ],
+  "stage14": {
+    "stage": 14,
+    "input_objects": 62,
+    "input_bytes": 128367600,
+    "estimated_additional_bytes": 1161158528,
+    "estimate": "eight input byte sets plus128MiB metadata allowance; actual linked output reported separately",
+    "Source_frontends": 0,
+    "LLVM_emissions": 0,
+    "image_compilation": 0,
+    "guest": false,
+    "entries": 107,
+    "linked_object_bytes": 4647527,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-elf-link-20261129/stage-14/package"
+  },
+  "successful_link_attempt": "/workspaces/store/trees/edit-loop-native/raw/update-stream-elf-link-20261129/stage-14/elf-link/1795935926219565388",
+  "successful_attempt_and_package_bytes": 26104751,
+  "allocated_bytes": 26337280,
+  "free_bytes": 26770288640,
+  "guest_runs_this_turn": 0,
+  "scope": "host production/packaging only; no new live share or application outcome"
+}
