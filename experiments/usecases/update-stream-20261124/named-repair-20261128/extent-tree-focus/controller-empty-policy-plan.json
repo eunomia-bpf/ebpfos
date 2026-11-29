@@ -1,0 +1,42 @@
+{
+  "records": [
+    {
+      "stage": "diagnostic-empty-1",
+      "commit": "diagnostic-empty-1",
+      "package": null,
+      "cause": "no Source component in controller exit isolation"
+    },
+    {
+      "stage": "diagnostic-empty-2",
+      "commit": "diagnostic-empty-2",
+      "package": null,
+      "cause": "no Source component in controller exit isolation"
+    },
+    {
+      "stage": "diagnostic-empty-3",
+      "commit": "diagnostic-empty-3",
+      "package": null,
+      "cause": "no Source component in controller exit isolation"
+    },
+    {
+      "stage": "diagnostic-empty-4",
+      "commit": "diagnostic-empty-4",
+      "package": null,
+      "cause": "no Source component in controller exit isolation"
+    },
+    {
+      "stage": "diagnostic-empty-5",
+      "commit": "diagnostic-empty-5",
+      "package": null,
+      "cause": "no Source component in controller exit isolation"
+    },
+    {
+      "stage": "diagnostic-empty-6",
+      "commit": "diagnostic-empty-6",
+      "package": null,
+      "cause": "no Source component in controller exit isolation"
+    }
+  ],
+  "segment_seconds": 0,
+  "scope": "six empty version descriptors;Native policy lifecycle/Python exit diagnostic only;no application/cohort replay"
+}
