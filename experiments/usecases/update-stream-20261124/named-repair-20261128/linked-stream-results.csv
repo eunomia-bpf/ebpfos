@@ -97,3 +97,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2736,source-logical-stage18-component-emission,0,True,0,0,,0,host-only,original235members plus2providers emitted3entries;producer_failures0 native_exceptions0;no frontend/kernel/image build
 2740,source-native-production-loader-build,0,True,0,0,,0,host-only,image-link image_export andexistingworker target0;oldunusedexport_objectwarning;kernCCLDAR0
 2743,source-native-production-loader-five-step-focus,0,True,0,5,1/5,0,controller0;rollback0;detach0,stage14text1 all3consumerloads0 andowner54held;fourstaleproviderlowerings failtracepoint/SCT imports;no apps
+2748,source-native-four-stale-provider-refresh,0,True,0,0,,0,host-only,eightretainedproviderunitsrefreshed4proposals0;realtracepoint/keydefinitionsrestored;frontends0kernelCCLDAR0

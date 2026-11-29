@@ -1,0 +1,112 @@
+{
+  "order": "existing upstream ancestry projection",
+  "image": "native",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "startup_seconds": 1800,
+  "records": [
+    {
+      "order": 13,
+      "stage": "stage-13",
+      "commit": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "status": "projected",
+      "entries": 3,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-13",
+      "files": 13,
+      "subsystem": "ext4",
+      "subject": "ext4: fast commit: add lock_updates tracepoint",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-13-20261129/elf-link-result.json",
+      "prior_version_package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-13-20261129/stage-13/package",
+      "scope": "only the named ext4_fc_commit component and two Source providers"
+    },
+    {
+      "order": 14,
+      "stage": "stage-14",
+      "commit": "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "status": "projected",
+      "entries": 3,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-entry-repair-20261129",
+      "files": 15,
+      "subsystem": "ext4",
+      "subject": "ext4: fast commit: export snapshot stats in fc_info",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-14-20261129/elf-link-result.json",
+      "prior_version_package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-14-20261129/stage-14/package",
+      "scope": "only the named ext4_fc_commit component and two Source providers"
+    },
+    {
+      "order": 16,
+      "stage": "stage-16",
+      "commit": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "status": "projected",
+      "entries": 3,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-16",
+      "files": 17,
+      "subsystem": "ext4",
+      "subject": "ext4: improve str2hashbuf by processing 4-byte chunks and removing function pointers",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-16-20261129/elf-link-result.json",
+      "prior_version_package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-16-20261129/stage-16/package",
+      "scope": "only the named ext4_fc_commit component and two Source providers"
+    },
+    {
+      "order": 17,
+      "stage": "stage-17",
+      "commit": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "status": "projected",
+      "entries": 3,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-17",
+      "files": 15,
+      "subsystem": "ext4",
+      "subject": "ext4; Convert __ext4_read_bh() to bh_submit()",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-17-20261129/elf-link-result.json",
+      "prior_version_package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-17-20261129/stage-17/package",
+      "scope": "only the named ext4_fc_commit component and two Source providers"
+    },
+    {
+      "order": 18,
+      "stage": "stage-18",
+      "commit": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+      "status": "patch_did_not_apply",
+      "entries": 3,
+      "prefix_complete": "False",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-18",
+      "files": 15,
+      "subsystem": "ext4",
+      "subject": "ext4: Convert ext4_fc_submit_bh() to bh_submit()",
+      "aliases": [
+        {
+          "order": 19,
+          "commit": "786a9941c727d5cebdc40557bb28117c9d0c21ad"
+        },
+        {
+          "order": 20,
+          "commit": "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+        }
+      ],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-18-20261129/elf-link-result.json",
+      "prior_version_package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-18-20261129/stage-18/package",
+      "scope": "only the named ext4_fc_commit component and two Source providers"
+    }
+  ],
+  "segment_seconds": 30,
+  "named_fault": "missing Source SCT/key for ext4_fc_commit in five retained versions",
+  "component_only": false,
+  "scope": "five retained complete produced versions with only the named caller component replaced"
+}

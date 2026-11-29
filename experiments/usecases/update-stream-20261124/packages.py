@@ -331,11 +331,55 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
     return result
 
 
+def retained_object_inputs(entries,*,jobs):
+    from concurrent.futures import ThreadPoolExecutor
+    from tools.aot.outputs import retained_gzip_path,open_retained_gzip
+    objects=list(dict.fromkeys(retained_gzip_path(row['object'])for row in entries))
+    def size(path):
+        total=0
+        with open_retained_gzip(path)as stream:
+            while block:=stream.read(1024*1024):total+=len(block)
+        return total
+    with ThreadPoolExecutor(max_workers=jobs)as pool:sizes=list(pool.map(size,objects))
+    return objects,sizes
+
+
+def replace_produced_components(manifest,out,*,jobs=2,dry_run=False):
+    """Replace emitted components in retained versions through image.prepare."""
+    from concurrent.futures import ThreadPoolExecutor
+    from runtime.link.image import prepare
+    source=json.loads(Path(manifest).read_text())
+    def one(row):
+        prior=Path(row['prior_version_package'])
+        old=json.loads((prior.parent/'entries.json').read_text())
+        replacements=json.loads((Path(row['package'])/'entries.json').read_text())
+        components={entry['component_id']for entry in replacements}
+        retained=[entry for entry in old if entry.get('component_id')not in components]
+        entries=[*retained,*replacements]
+        objects,sizes=retained_object_inputs(entries,jobs=jobs)
+        record=dict(row,entries=len(entries),retained_entries=len(retained),
+            replaced_entries=len(old)-len(retained),replacement_entries=len(replacements),
+            input_objects=len(objects),input_bytes=sum(sizes),
+            estimated_additional_bytes=8*sum(sizes)+128*1024*1024,
+            Source_frontends=0,LLVM_emissions=0,image_compilation=0,guest=False,
+            scope='retained full version with only the named emitted components replaced')
+        if not dry_run:
+            folder=Path(out)/row['stage'];folder.mkdir(parents=True,exist_ok=True)
+            (folder/'entries.json').write_text(json.dumps(entries,indent=2)+'\n')
+            prepare(entries,folder/'package',pack_objects=True)
+            record.update(package=str(folder/'package'),cause='')
+        return record
+    with ThreadPoolExecutor(max_workers=jobs)as pool:records=list(pool.map(one,source['records']))
+    result=dict(source,records=records,component_only=False,dry_run=dry_run,
+                scope='five retained full versions with named Source component repairs;original complete streams are not replayed')
+    if not dry_run:
+        (Path(out)/'upstream-repaired.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
     """Repackage emitted ELF only; do not restore Source or regenerate stages."""
-    from concurrent.futures import ThreadPoolExecutor
     from runtime.link.image import link_objects,prepare
-    from tools.aot.outputs import retained_gzip_path,open_retained_gzip
     from tools.toolchain import path as tool_path
     records=[]
     base=json.loads((ROOT/'experiments/usecases/update-stream-20261124/continuous-20261128/upstream-ext4.json').read_text())
@@ -343,13 +387,7 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
     for number in stages:
         folder=tree/STREAM/f'stage-{number:02}'/'component-version'
         entries=json.loads((folder/'entries.json').read_text())
-        objects=list(dict.fromkeys(retained_gzip_path(row['object'])for row in entries))
-        def size(path):
-            total=0
-            with open_retained_gzip(path)as stream:
-                while block:=stream.read(1024*1024):total+=len(block)
-            return total
-        with ThreadPoolExecutor(max_workers=jobs)as pool:sizes=list(pool.map(size,objects))
+        objects,sizes=retained_object_inputs(entries,jobs=jobs)
         record=dict(original[number],stage_number=number,input_objects=len(objects),input_bytes=sum(sizes),
             estimated_additional_bytes=8*sum(sizes)+128*1024*1024,
             estimate='eight input byte sets plus128MiB metadata allowance; actual linked output reported separately',
@@ -661,6 +699,7 @@ def main():
     parser.add_argument('--map-create-package',type=Path,help='reuse the existing Native map_create component bootstrap for focused loading')
     parser.add_argument('--load-linked-controller-plan',type=Path,help='diagnose the existing stream controller on these retained packages without applications or timed windows')
     parser.add_argument('--link-produced-stream',action='store_true',help='link retained emitted objects without Source or LLVM emission')
+    parser.add_argument('--replace-produced-components',type=Path,help='manifest of repaired component packages and their retained prior version packages; no compilation')
     parser.add_argument('--coalesce-version',action='store_true',help='emit each version as one existing multi-entry component/BTF module')
     parser.add_argument('--refresh-function',action='append',default=[],help='existing provider name or source/path.c:name for a new definition in a retained TU')
     parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
@@ -678,6 +717,10 @@ def main():
     parser.add_argument('--real-fix-pairs', type=Path,
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
+    if args.replace_produced_components:
+        print(json.dumps(replace_produced_components(args.replace_produced_components,
+            args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run)))
+        return
     if args.compare_stream_packages is not None:
         result = compare_stream_packages(args.compare_stream_packages, args.stream_baseline_steps,
                                         args.out, dry_run=args.dry_run)
