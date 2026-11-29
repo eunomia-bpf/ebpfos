@@ -1,0 +1,70 @@
+{
+  "run": 2489,
+  "receipt_returncode": 1,
+  "controller_returncode": 137,
+  "completed": false,
+  "applied_steps": 0,
+  "policy_updates": 0,
+  "guest_oom": true,
+  "host_memory": {
+    "budget_bytes": 12884901888,
+    "declared_budget_bytes": 12884901888,
+    "mechanism": "observation-only",
+    "cgroup": null,
+    "cgroup_unavailable": null,
+    "returncode": 137,
+    "sampled_tree_rss_peak_bytes": 2842701824,
+    "sampled_tree_pss_peak_bytes": 2820482048,
+    "pss_fallback_processes": 9,
+    "aggregate_budget_exceeded": false,
+    "event": "end"
+  },
+  "holders": [
+    {
+      "step": 1,
+      "holder_pid": 1821,
+      "holder_rss_bytes": 19279872,
+      "retained_programs": 90,
+      "bytes_jited": 5604010,
+      "bytes_memlock": 2535424
+    },
+    {
+      "step": 2,
+      "holder_pid": 3024,
+      "holder_rss_bytes": 175824896,
+      "retained_programs": 92,
+      "bytes_jited": 6305895,
+      "bytes_memlock": 3215360
+    },
+    {
+      "step": 3,
+      "holder_pid": 4270,
+      "holder_rss_bytes": 197627904,
+      "retained_programs": 96,
+      "bytes_jited": 6283848,
+      "bytes_memlock": 3219456
+    },
+    {
+      "step": 4,
+      "holder_pid": 5380,
+      "holder_rss_bytes": 208379904,
+      "retained_programs": 96,
+      "bytes_jited": 6283848,
+      "bytes_memlock": 3219456
+    },
+    {
+      "step": 5,
+      "holder_pid": 6137,
+      "holder_rss_bytes": 157999104,
+      "retained_programs": 83,
+      "bytes_jited": 5300430,
+      "bytes_memlock": 2801664
+    }
+  ],
+  "reader_job": 2490,
+  "reader": "DependencyFailed; actual retained-output host read completed without rerunning a workload",
+  "named_faults": [
+    "forked FD holders retain the cumulative controller heap",
+    "incremental binding offset considers bound-N.o but ignores emitted-N.o aliases; distinct retained IR entries share overwritten objects"
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-component-repairs-report-raw/clients-2.raw.tar.gz",
+    "bytes": 3225347,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-component-repairs-report-raw/metadata.raw.tar.gz",
+    "bytes": 20331268,
+    "files": 129
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-component-repairs-report-raw/clients-3.raw.tar.gz",
+    "bytes": 3204812,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-component-repairs-report-raw/clients-1.raw.tar.gz",
+    "bytes": 3077132,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-component-repairs-report-raw/clients-0.raw.tar.gz",
+    "bytes": 3232782,
+    "files": 8
+  }
+]
