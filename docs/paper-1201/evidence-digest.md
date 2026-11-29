@@ -241,7 +241,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 19/20 次回到目标位置；
 - 最大日志超限比（AOT/Native）1.662；
 - PostgreSQL 吞吐代价 1.109；
-- 每臂 receipt -1，848 条 findings。
+- 每臂 receipt -1，848 条 findings——记录已把 848 归到 **52 个 EPERM + 7 个 ENOENT 对象加载**，不是 848 个不同问题；
+  每臂发布/恢复 514/514，实际加载 681 trusted / 0 verified（metadata 的 verified=907 不是实际执行层）。
 - 候选是同源 unroll4，不是另一种实时实现。
 
 11-27 的 PREEMPT_RT 对照（2009，`will-20261127/preempt-rt.md`，4c0229a235）：官方 7.1.8 RT 构建上控制环超期 **20/18,555（0.108%）**、执行 p99 **190 µs**（Native 对照 874 µs）；Native 对照 143/18,849（0.759%）、Native 全局组件臂 20/15,394（0.130%）；load1 3.41 / 7.60 / 6.96。三次运行主机负载与内核都不同，记录自己写明只作参照，**不是配对**。
