@@ -251,6 +251,128 @@
         "check.stdout.gz": "SOURCE_STORAGE_RESULT object=0 test_rc=0 retval=3\n",
         "check.stderr.gz": "libbpf: elf: skipping relo section(6) .rel.data for section(5) .data\ncheck: /workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-20261129/check.c:15: int main(void): Assertion `!run.retval' failed.\n"
       }
+    },
+    {
+      "job": 2670,
+      "trial": "1795960368263198988",
+      "source_commit": "0d9267ffc11e083202377a880f96911c9399aef9",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "image-link",
+          "--target",
+          "libcomponent.so",
+          "--target",
+          "image_export",
+          "--target",
+          "test-image-export-workers",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2670",
+        "key": "job-2670",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2670"
+      },
+      "receipt": {
+        "job": "2670",
+        "key": "job-2670",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2670/trials/1795960368263198988/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T13:52:48.848181162Z",
+              "start": "2026-11-29T13:52:49.099327781Z",
+              "end": "2026-11-29T13:52:51.572631483Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795960371.9196806,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2671,
+      "trial": "1795960369422775786",
+      "source_commit": "0d9267ffc11e083202377a880f96911c9399aef9",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129",
+          "--source-initializers-only",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2671",
+        "key": "job-2671",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2671"
+      },
+      "receipt": {
+        "job": "2671",
+        "key": "job-2671",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2671/trials/1795960369422775786/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T13:52:49.983125341Z",
+              "start": "2026-11-29T13:52:50.199314652Z",
+              "end": "2026-11-29T13:52:58.602983148Z",
+              "result": {
+                "Failed": 1
+              }
+            }
+          }
+        },
+        "ended": 1795960378.9461243,
+        "returncode": 1
+      },
+      "guest_launch_returncode": 134,
+      "initializer_returncode": -22,
+      "guest_test_run_attempted": false,
+      "cause": "cold BPF_PROG_TYPE_SYSCALL initializer omitted required BPF_F_SLEEPABLE;libbpf syscall section and existing trusted_load_check both set it;kernel check_attach_btf_id requires it",
+      "raw_directory": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129/storage-kvm-failed-2671",
+      "raw": {
+        "launch.rc.gz": "134\n",
+        "check.stdout.gz": "SOURCE_INITIALIZERS object=0 rc=-22\n",
+        "check.stderr.gz": "libbpf: elf: skipping relo section(6) .rel.data for section(5) .data\ncheck: /workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129/check.c:16: int main(void): Assertion `!initialized' failed.\n"
+      }
     }
   ],
   "conclusion": "Actual frozen Native KVM2665 executes the BPF probe: test_run0/retval3 versus Native host0. Both Source pointer initializer identities are lost;direct function body check passes. This confirms ordinary.data relocation handling is needed in addition to SCT rebinding. No repair or whole-patch success yet."

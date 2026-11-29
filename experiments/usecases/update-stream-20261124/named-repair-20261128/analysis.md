@@ -480,3 +480,12 @@ Undefined symbols retain their existing resolution path;the missing mutable
 SCT remains unresolved. The existing focused storage control uses this same
 cold initializer before its pointer-identity/direct-body test. Actual KVM
 validation and the affected loader/export/library builds are pending.
+
+Build2670 passes for image-link,libcomponent.so,the borrowed image exporter
+and its worker fixture. First initializer KVM2671 loads the test object,but
+the cold initializer returns-22 before the probe executes. Its SYSCALL
+program omitted BPF_F_SLEEPABLE,which libbpf's existing syscall section and
+trusted_load_check both supply,and the frozen Native attach contract requires.
+The fix supplies that existing type contract and retains stats-level load
+diagnostics;no verifier rule,budget,image or application setting changes.
+The failed output is retained under storage-kvm-failed-2671.

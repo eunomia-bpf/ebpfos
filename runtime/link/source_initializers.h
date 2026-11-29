@@ -9,6 +9,7 @@
 #include <libelf.h>
 #include <errno.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -109,12 +110,16 @@ static inline int rt_source_initializers(struct bpf_object *object,
  if (!error && count) {
   code[count++] = (struct bpf_insn){.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0};
   code[count++] = (struct bpf_insn){.code=BPF_JMP|BPF_EXIT};
-  uint32_t frame = 0;
+  uint32_t frame = 0;char log[4096] = {};
   LIBBPF_OPTS(bpf_prog_load_opts, options,
-   .prog_flags=BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
+   .prog_flags=BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
+   .log_level=4,.log_buf=log,.log_size=sizeof(log),
    .trusted_stack_sizes=&frame,.trusted_stack_size_cnt=1);
   int fd = bpf_prog_load(BPF_PROG_TYPE_SYSCALL,"source_init","GPL",code,count,&options);
-  if (fd < 0) error = -errno;
+  if (fd < 0) {
+   error = -errno;
+   fprintf(stderr,"Source initializer load error=%d: %s\n",error,log);
+  }
   else {
    LIBBPF_OPTS(bpf_test_run_opts, run);
    if (bpf_prog_test_run_opts(fd, &run)) error = -errno;

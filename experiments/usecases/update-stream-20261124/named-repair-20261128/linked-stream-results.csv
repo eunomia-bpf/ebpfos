@@ -54,3 +54,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2662,Source-pointer-initializer-isolation,1,False,,,,,not executed,Native host0;normal BPF callback not static before test_run;skipped .rel.data observed;runtime initializer values unknown
 2663,Source-private-callback-initializer-isolation,1,False,,,,,not executed,Native host0;No program to jit at insn22 before test_run;actual initializers unknown;next fixture retains direct source call
 2665,Source-data-function-initializer-runtime,1,True,,,,,BPF test_run0/retval3;Native0,both pointer initial identities wrong;direct BPF body result correct;skipped .rel.data actual;no application run
+2670,Source-initializer-loader-build,0,True,,,,,host build only,image-link/libcomponent.so/image_export/worker fixture build pass;no image generation
+2671,Source-initializer-first-repair,1,False,,,,,probe not executed,cold SYSCALL initializer missing required sleepable flag;initializer-22/guest134;raw preserved
