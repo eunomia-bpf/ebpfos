@@ -103,10 +103,15 @@ candidate that yields a verdict":
 
 The remaining absent fixes need a missing config (below), or change a body a
 program cannot drive to its changed instruction without an in-message debug
-patch; for the overlayfs ones, an empty `security.capability` cannot even be
-stored here, because the container's overlay upper and lower are on ext4 with
-`# CONFIG_EXT4_FS_SECURITY is not set`, so `security.*` resolves to no handler
-and `setxattr` fails before `ovl_copy_xattr` runs.
+patch; the classes do not share one blocker. The copy-up ones need an xattr
+the overlay cannot carry at all: upper and lower sit on `/service-data`, an
+ext4 mount, with `# CONFIG_EXT4_FS_SECURITY is not set`, so no
+`security.*` handler is registered and `setxattr` fails before
+`ovl_copy_xattr` runs. That covers the empty-`security.capability` group, not
+every overlayfs fix: 1d27da7de3f7 needs a casefolded directory, 323899b4ed23
+a fanotify permission listener, 755b5c5c9277 a FUSE lower that answers
+`-ERANGE`, 520ef67f47f6 and eb644ed5c6d9 the index, and 025756ee7b47,
+51e7cfbd1051 and aaed66fadba2 only an idmapped overlay mount.
 
 - 077ab8985ee2 ("ovl: fix double end_creating()"), which touches the published
   `ovl_create_real`, needs `CONFIG_UNICODE` to reach the branch; the frozen
@@ -114,10 +119,12 @@ and `setxattr` fails before `ovl_copy_xattr` runs.
 - 949f9d8a5580 (`ovl_get_origin_fh`) needs `index=on` plus an LSM that starts
   denying CAP_DAC_READ_SEARCH; the disk is not indexed (also
   `CONFIG_OVERLAY_FS_INDEX` unset) and `CONFIG_BPF_LSM` is unset.
-- 50912a17 ("ovl: skip copy up of empty security.capability") and the other
-  retained overlayfs fixes need that same empty-`security.capability` write,
-  which this config cannot make (above); several also need
-  `CONFIG_TMPFS_XATTR`, unset.
+- 50912a17 ("ovl: skip copy up of empty security.capability") needs an empty
+  `security.capability` on a lower file, which this config cannot write
+  (above), and ca62fc8c6b18 makes the same change as its 13/20 patch.
+  1d27da7de3f7 and 520ef67f47f6 reproduce on a tmpfs lower, and
+  `CONFIG_TMPFS_XATTR` is unset, so a tmpfs lower carries no `security.*`
+  either -- and 1d27da7de3f7 needs casefold on top of that.
 
 Why no `tools/testing/selftests/` program witnesses it: of the 401 indexed
 fixes merged after v7.1.8, 63 touch a name the 1622 run publishes, and only
