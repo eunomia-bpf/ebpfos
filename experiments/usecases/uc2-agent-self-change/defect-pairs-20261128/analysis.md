@@ -141,3 +141,5 @@ Pair 95: `copy_process`; job 2660 rc 0; old/new `rejected`/-13; PC 25; kernel/fo
 限制：保留的旧日志仍有 23 对没有拒绝指令位置，另 1 对源行号为零；19 对加载缺口仍未关闭。确认命中数 1 仅为已观察结果，不代表所有配对的对应关系已经确定。
 
 结论：第 97 对的 Native 存储加载缺口关闭，两侧均为 REJECTED；本次修复没有增加确认改动命中。逐对代码、指令及行号见 source-native-storage-evidence-20261129/pair-verdicts.csv，原始加载输出保留在树的 replay-source-native-storage 目录。
+
+加载缺口的配置上下文另见 frozen-component-context-20261129.csv：12 对前端缺口对应的组件在冻结 Kbuild 配置中未启用；第 32 对目标函数受关闭的 CONFIG_PROC_PAGE_MONITOR 控制。第 33、35 对的前端日志为头文件备用定义重定义，当前 CONFIG_ACPI_CPPC_LIB 未设置，相关头文件位置为 234、209。该表记录 13 对的双侧配置与声明上下文，不替代加载结果；未改动配置，也未再次执行这些配对。
