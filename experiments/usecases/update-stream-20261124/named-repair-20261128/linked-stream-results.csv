@@ -34,3 +34,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2637,public-Source-linkage-corrected-KVM,0,True,,,,,,two actual BPF test_run objects;both link orders;shared public writes/read and distinct local cells;not static-call/application proof
 2638,stage14-public-Source-provider-composition,0,True,,,,,,two retained trace providers;public tracepoint/key initialized mutable original names;missing trampoline remains;no package/publication/application
 2639,public-Source-linker-production-install,0,True,,,,,,existing shared linker installed incrementally;no Native/kernel/image build
+2640,stage14-generated-Source-provider-component,0,True,,,,,,existing producer;two actual entries/one object;no frontend/image/native exception/producer failure
+2641,stage14-generated-Source-provider-load,0,False,,,,,,component CLI1/receipt-2;program IDs0;libbpf missing BTF for __SCT__tp_func_ext4_fc_lock_updates before program submit;no publication/application
