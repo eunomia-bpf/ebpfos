@@ -31,7 +31,11 @@ per source group, run eight at a time). A present-file read and a present
 pickaxe query were both re-run after the change: `text_at('v7.1.8', 'Makefile')`
 returns `VERSION = 7`, an absent path fails in milliseconds instead of
 downloading, and `log -S'do_mmap(' v7.1.8 -- mm/util.c` still returns 96b8e09b0.
-Other callers (`tools/aot/tree.py`, `prepare.py`, `recover.py`) run only
+A third caller needed no guard because its query disappeared:
+`experiments/usecases/update-stream-20261124/packages.py` read each commit's
+date with `show -s --format=%ct`, and now takes `commit_unix` from the
+retained `continuous-20261128/real-fixes.json` (c119d0d27f). The remaining
+kernel callers (`tools/aot/tree.py`, `prepare.py`, `recover.py`) run only
 `rev-parse`/`checkout`, which read no absent object.
 
 Location of the current rule: this lesson plus the coordinator's 2026-11-29
