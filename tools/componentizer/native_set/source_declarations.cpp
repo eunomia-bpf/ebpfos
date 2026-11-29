@@ -347,7 +347,7 @@ namespace {
 struct SourceWitnessArguments : llvm::PassInfoMixin<SourceWitnessArguments> {
   llvm::PreservedAnalyses run(llvm::Module &module,
                              llvm::ModuleAnalysisManager &) {
-    return ebpfos::sourceWitnessArgumentRanges(module)
+    return ebpfos::native_set::sourceWitnessArgumentRanges(module)
                ? llvm::PreservedAnalyses::none()
                : llvm::PreservedAnalyses::all();
   }

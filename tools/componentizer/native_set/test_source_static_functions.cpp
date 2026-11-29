@@ -39,7 +39,7 @@ define i64 @entry(i32 %count) {
   if (escaped) input += "@real_escape = global ptr @bounded\n";
   auto module = llvm::parseAssemblyString(input, error, context);
   if (!module) return false;
-  ebpfos::sourceWitnessArgumentRanges(*module);
+  ebpfos::native_set::sourceWitnessArgumentRanges(*module);
   llvm::PassBuilder builder;
   llvm::LoopAnalysisManager loops;
   llvm::FunctionAnalysisManager functions;
