@@ -2264,3 +2264,5 @@ Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster
 - 2026-11-28 ~15:47 UTC，operator：「有需要的话你可以派 2 个新的 assistant 来干活, 分配一些任务给他们. 总共 4-5 lane, 加上1 contributor」
 
 - 2026-11-28 ~18:45 UTC，operator：「这个 repo 开源, readme 按照开源社区的良好标准整理一下, lkicense 也要准备好」
+
+- 2026-11-29 ~01:45 UTC，operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直重新跑不必要的? 跑之前没检查?」
