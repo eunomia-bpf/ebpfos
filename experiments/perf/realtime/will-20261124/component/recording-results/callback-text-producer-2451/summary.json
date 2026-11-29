@@ -1,0 +1,52 @@
+{
+  "job": 2451,
+  "trial": "1795919303187264229",
+  "request": "/workspaces/store/queue/job-2451/trials/1795919303187264229/request.json",
+  "source_commit": "0fd88ed9ba",
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8,
+  "address_space_limit_bytes": 12884901888,
+  "returncode": 0,
+  "elapsed_seconds": 13.717,
+  "peak_pss_bytes": 506960896,
+  "aggregate_budget_exceeded": false,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "roots": [
+    "ebpfos_ptview_bind",
+    "ebpfos_ptview_mm_free",
+    "ebpfos_ptview_pointer_change",
+    "ebpfos_ptview_mm_retain",
+    "ebpfos_rule_decision_put",
+    "ebpfos_rule_bind_view",
+    "__rmqueue_pcplist"
+  ],
+  "all_bound_text_targets": true,
+  "all_package_tiers": "trusted",
+  "callback_object": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/bound/emitted-2.o",
+  "callback_bpf_instructions": 24,
+  "callback_body": "Loads the original shared slot and proposed target, emits E9/rel32 on its stack, and calls the existing visitor with the original callback address and size5. Frozen Native ebpfos_ptview_entry is the identity (mov rdi,rax;ret), consistent with the inlined emitted body.",
+  "source_evidence": {
+    "native_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "x86_topology": "0xffffffff8201e0e0",
+    "pgd_list": "0xffffffff8201ee10",
+    "shared_data_page": "0xffffffff8201e000",
+    "candidate_callbacks_on_this_page": [
+      "cpu_smt_flags",
+      "tl_pkg_mask",
+      "tl_smt_mask",
+      "x86_sched_itmt_flags"
+    ],
+    "old_path": "bpf_operations_visit_changes -> ebpfos_ptview_pointer_change(data slot) -> collect_change -> ebpfos_ptview_prepare(whole page snapshot)",
+    "new_path": "ebpfos_ptview_pointer_change -> existing callback text entry and entry_native_jump -> existing visitor"
+  },
+  "dry_run_plans": 40,
+  "dry_run_previews": 4,
+  "staged_shell_count": 14,
+  "shell_parse_failures": 0,
+  "dry_run_raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-shared-data/dry-run.json",
+  "guest": false,
+  "publication": false,
+  "boundary": "A concrete data-page aliasing defect and its emitted repair, not an execution proof of the initial corrupting store or successful scoped publication. Prior six roots and benchmark commands/settings remain; only callback pointer-change is added. Ordinary/site includes seven originals and seven candidates, never gates trusted publication. The one shared bootstrap retains the package through guest shutdown; frozen images, Native, kernel and paper remain unchanged."
+}

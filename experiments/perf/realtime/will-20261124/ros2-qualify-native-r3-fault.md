@@ -3088,3 +3088,16 @@ the encoder header precedes the source's normal linux/types.h and therefore
 lacks bool/true/false (8errors). The replacement now includes linux/types.h
 first, matching the existing encoder's caller prerequisites. No guest ran
 and no partial producer state is treated as the corrected component.
+
+Producer2451/trial1795919303187264229 ends02:28:37UTC,return0/13.717s,
+peakPSS506,960,896B. All seven bound roots retain text_target=true and the
+package lists all seven as trusted. The actual pointer-change object is
+24BPF instructions: two pointer loads, five-byte E9/rel32 encoding, then
+the existing visitor with callback address and size5. Native's matching
+ebpfos_ptview_entry is mov-rdi-to-rax/ret, so its inlining to the original
+callback address is consistent with the frozen image. The source/pipeline
+finding and actual emitted repair are retained in callback-text-producer-
+2451/summary.json. The same original40-arm command is dry-prepared again
+against this actual seven-root package: four previews and14shells parse
+successfully. Independent ordinary/site selection includes seven originals
+and seven candidates. None of this is executed publication or timing evidence.

@@ -10,6 +10,7 @@
         "ebpfos_ptview_bind",
         "ebpfos_ptview_mm_free",
         "ebpfos_ptview_mm_retain",
+        "ebpfos_ptview_pointer_change",
         "ebpfos_rule_decision_put",
         "ebpfos_rule_bind_view",
         "__rmqueue_pcplist"
@@ -24,6 +25,7 @@
         "ebpfos_ptview_bind",
         "ebpfos_ptview_mm_free",
         "ebpfos_ptview_mm_retain",
+        "ebpfos_ptview_pointer_change",
         "ebpfos_rule_decision_put",
         "ebpfos_rule_bind_view",
         "__rmqueue_pcplist"
