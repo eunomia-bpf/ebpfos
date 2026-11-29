@@ -133,6 +133,13 @@ def main():
 
     with thread_map(package_unit, compiled_units, jobs=len(compiled_units)) as results:
         entries = [entry for unit in results for entry in unit]
+    # The restricted Native list above selects call imports only. Publication
+    # still targets the same real text entries as the original producer;
+    # otherwise census would interpret these deliberately excluded names as
+    # table-only roots and never install their text replacements.
+    original_targets = {entry['target']: entry for entry in original_entries}
+    entries = [dict(entry, text_target=original_targets[entry['target']].get('text_target', True))
+               for entry in entries]
     changed = args.out / source.name
     overlay = args.out / 'source-overlay.json'
     image = args.tree / 'inputs/native.vmlinux'
