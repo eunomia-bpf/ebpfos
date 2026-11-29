@@ -254,12 +254,20 @@ def load_gap_inventory(record: Path, out: Path):
                 entry_variants=len(rows), gaps=dict(totals))
 
 
-def producer_load_plan(pairs, components, out):
+def producer_load_plan(pairs, components, out, tree=None):
     """Index producer halves without executing or rebuilding a component."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(Path(pairs).open()))
     versions, requests = [], []
+    native, native_names = '', None
+    if tree is not None:
+        native = str(Path(tree) / 'inputs/native.vmlinux')
+        symbols = subprocess.run(['nm', '--defined-only', native],
+                                 capture_output=True, text=True)
+        if symbols.returncode == 0:
+            native_names = {line.split()[-1] for line in symbols.stdout.splitlines()
+                            if len(line.split()) >= 2}
     for row in rows:
         folder = Path(components) / row['commit'] / row['source'].replace('/', '_')
         record = folder / 'preparation.json'
@@ -296,6 +304,8 @@ def producer_load_plan(pairs, components, out):
                                  function=row['function'], version=version,
                                  status=code, error_type=half.get('error_type', ''),
                                  producer_stage=producer_stage, producer_result=producer_result,
+                                 native=native, native_function_present=('' if native_names is None
+                                                                       else int(row['function'] in native_names)),
                                  preparation=str(record), files=str(files)))
             identity = 'DF%03d-%s' % (int(row['pair']), version)
             requests.append(dict(id=identity, baseline=identity,
@@ -306,6 +316,7 @@ def producer_load_plan(pairs, components, out):
         writer = csv.DictWriter(stream, fieldnames=list(versions[0]) if versions else
                                 ['pair', 'commit', 'function', 'version', 'status',
                                  'error_type', 'producer_stage', 'producer_result',
+                                 'native', 'native_function_present',
                                  'preparation', 'files'])
         writer.writeheader()
         writer.writerows(versions)
@@ -342,7 +353,7 @@ def main():
     parser.add_argument('--producer-out', type=Path)
     args = parser.parse_args()
     if args.producer_pairs:
-        producer_load_plan(args.producer_pairs, args.producer_components, args.producer_out)
+        producer_load_plan(args.producer_pairs, args.producer_components, args.producer_out, args.tree)
         return 0
     if args.load_gap_record is not None:
         print(json.dumps(load_gap_inventory(args.load_gap_record, args.load_gap_out)))
