@@ -42,3 +42,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2646,pre-program-load-warning-KVM-proof,0,True,,,,,,component still CLI1/receipt-2/no programs/publication;both entry load_rejection fields now preserve exact missing SCT BTF warning
 2647,pre-program-load-warning-production-install,0,True,,,,,,shared production image-link installed;Native/image unchanged
 2648,pre-program-load-worker-corrected-output-directory,0,True,,,,,,same existing worker fixture/losses1/census0 after required data output directory preparation;no kernel execution
+2631,late-cumulative-independent-root-application,1,False,8,6,6/6 any text;1/6 all produced text,802577,PGworker0/check0;8000keys/client/HTTP0errors,controller stdout complete then exit139;no kernel fault headers;rollback/detach0;five SCT load failures retained
+2649,late-cumulative-independent-root-reader,0,True,8,6,6/6 any text;1/6 all produced text,802577,PGworker0/check0,complete observation tables;original_outcomes_passed false;controller139 preserved

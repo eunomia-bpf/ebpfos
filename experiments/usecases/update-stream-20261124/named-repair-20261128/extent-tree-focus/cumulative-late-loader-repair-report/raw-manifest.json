@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-independent-roots-report-raw/clients-2.raw.tar.gz",
+    "bytes": 27194726,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-independent-roots-report-raw/metadata.raw.tar.gz",
+    "bytes": 36461408,
+    "files": 141
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-independent-roots-report-raw/clients-3.raw.tar.gz",
+    "bytes": 27260414,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-independent-roots-report-raw/clients-1.raw.tar.gz",
+    "bytes": 27299064,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-independent-roots-report-raw/clients-0.raw.tar.gz",
+    "bytes": 26512599,
+    "files": 8
+  }
+]

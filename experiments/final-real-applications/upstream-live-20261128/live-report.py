@@ -302,6 +302,10 @@ if a.stream_plan:
             'Host UART and guest PG clock limitations remain; no benefit verdict or physical reclamation claim.')
     summary.pop('m10_guarantees',None)
     summary['recovered_host_windows']=recovered_host_windows
+    guest_status={name:read_json(a.source/('guest/'+name))for name in
+        ('launch.rc','segment-loader.rc','segment-pgbench.rc','segment-pg-check.rc')}
+    summary['guest_application_returncodes']=guest_status
+    summary['controller_returncode']=source.get('controller_returncode')
     if not source:
         serial=Path(str(a.source/'guest-serial.log')+'.gz')
         diagnostics=[]
@@ -311,8 +315,6 @@ if a.stream_plan:
                 elif line.startswith('RIP:'):
                     fields=line.split()
                     if len(fields)>1 and '+'in fields[1]:diagnostics.append('fault location '+fields[1].split(':',1)[-1])
-        guest_status={name:read_json(a.source/('guest/'+name))for name in
-            ('launch.rc','segment-loader.rc','segment-pgbench.rc','segment-pg-check.rc')}
         summary['incomplete_run']=dict(host_error=read_json(a.source/'host-error.json'),
             guest_export_present=(a.source/'guest-output.tar.gz').exists(),
             controller_receipt_present=bool(controller),

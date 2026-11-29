@@ -304,4 +304,44 @@ both `load_rejection` fields contain the exact missing-SCT BTF warning.
 new raw archive. This proves the missing diagnostic is repaired;it supplies
 no callable,verifier success,Source execution or application claim.
 
+Application diagnostic2631 completes all eight fixed30-second windows and
+exports its original data. The question was whether independent-root loading
+lets the same six late versions advance under continuing applications instead
+of discarding every sibling of a missing callable. Setup remains the frozen
+c642 Native2GiB/four-vCPU guest,existing PostgreSQL disk,original six packages,
+and continuing HTTP/Redis/PostgreSQL inputs. Reader2649 returns0.
+
+| Version | Selected / produced text entries | Selection syscall ms | Client-gap median / p95 / maximum ms |
+| --- | --- | --- | --- |
+| stage12 | 52/52 | 0.472900 | 66.9405 / 805.5929 / 806.6928 |
+| stage13 | 51/52 | 0.092122 | 678.4541 / 1131.5650 / 1160.3260 |
+| stage14 | 53/54 | 0.163703 | 84.9095 / 374.1627 / 375.1266 |
+| stage16 | 54/55 | 0.263896 | 151.7985 / 1850.3350 / 1856.4534 |
+| stage17 | 58/59 | 0.120362 | 24.1416 / 1749.4030 / 1751.4520 |
+| stage18 | 58/59 | 0.246616 | 1223.6786 / 1602.9850 / 1701.3860 |
+
+All six snapshots select some produced text live;only stage12 selects all its
+produced text. Each later snapshot retains the same named `ext4_fc_commit`
+missing-SCT failure while its successful siblings and all six operations
+tables advance. These are partial versions,not a six-of-six full-patch claim;
+stage18's retained source-prefix gap and aliases remain explicit. Each switch
+has one syscall observation,and each gap distribution covers32 observed client
+groups,not repeated publications or isolated kernel pauses. The eight-window,
+five-application `stream-windows.csv` and per-client distributions are in
+`extent-tree-focus/cumulative-late-loader-repair-report`.
+
+Across the original full run,802577 PostgreSQL transaction rows parse without
+errors;the worker and final PostgreSQL check both return0. All8000 final Redis
+keys match,client error arrays are empty,and HTTP continuity failures are0.
+Rollback and detach both return0. The original run nevertheless stays failed:
+the stream controller prints its complete final JSON,including detach0,then
+its process exits139/SIGSEGV. The guest launch returns0 and serial has no
+kernel fault header;the actual controller exit cause is not established.
+`extent-tree-focus/late-loader-repair-outcome.json` preserves the raw statuses,
+complete-stdout observation and stderr. The reader now includes those actual
+application/controller return codes for complete reports too,so a complete
+table cannot hide a failed controller. No full12-version or79-fix replay is
+made. The Source-only mutable binding and the controller exit are repair
+tasks;this result is not promoted to a whole-stream or safety success.
+
 A bounded read-only comparison of actual Native BTF and the retained linked stage12 object finds one layout variant each for inode,ext4_inode_info,super_block and ext4_sb_info. Their sizes and every member name/bit offset/bitfield width match;inode.i_wb_list is at bit1984(byte248),matching the Native fault disassembly. This rules out a simple BTF member-offset difference in these four recorded types,not incorrect emitted GEPs,other types or a corrupting write. The faulting Native instruction writes the writeback-list previous pointer's next link;the original writer remains unidentified. No component or layout is changed based on this observation.

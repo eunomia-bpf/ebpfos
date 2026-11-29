@@ -1,0 +1,134 @@
+{
+  "jobs": [
+    {
+      "job": 2631,
+      "trial": "1795950595756071049",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/perf/driver-upgrade/network.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--applications",
+          "/workspaces/store/apps/static",
+          "--run",
+          "20261129-update-stream-extent-cumulative-late-independent-roots",
+          "--image",
+          "native",
+          "--package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-4-20261129/stage-04/package",
+          "--map-create-package",
+          "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+          "--update-stream",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/cumulative-late-loader-repair.json",
+          "--postgres-data-disk",
+          "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+          "--segment-seconds",
+          "30",
+          "--switch-markers",
+          "--record-update-memory"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2631",
+        "key": "job-2631",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2631"
+      },
+      "receipt": {
+        "job": "2631",
+        "key": "job-2631",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2631/trials/1795950595756071049/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:09:56.222237071Z",
+              "start": "2026-11-29T11:09:56.347810970Z",
+              "end": "2026-11-29T11:43:37.677351808Z",
+              "result": {
+                "Failed": 139
+              }
+            }
+          }
+        },
+        "ended": 1795952620.3740292,
+        "returncode": 1
+      }
+    },
+    {
+      "job": 2649,
+      "trial": "1795952639781917241",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+          "--source",
+          "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-independent-roots",
+          "--out",
+          "experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/cumulative-late-loader-repair-report",
+          "--primary",
+          "postgres",
+          "--stream-plan",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/cumulative-late-loader-repair.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2649",
+        "key": "job-2649",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2649"
+      },
+      "receipt": {
+        "job": "2649",
+        "key": "job-2649",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2649/trials/1795952639781917241/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:44:00.316709105Z",
+              "start": "2026-11-29T11:44:00.491425950Z",
+              "end": "2026-11-29T11:44:09.665331985Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795952650.032459,
+        "returncode": 0
+      }
+    }
+  ],
+  "workload_status": {
+    "segment-loader.rc": "139",
+    "segment-build-loop.rc": null,
+    "segment-pgbench.rc": "0",
+    "segment-pg-check.rc": "0"
+  },
+  "controller_returncode": 139,
+  "controller_stdout_complete": true,
+  "stdout_final_segments": 8,
+  "stdout_final_detach_returncode": 0,
+  "controller_stderr": "cat: can't open '/proc/91/task/91/children': No such file or directory\ncat: can't open '/proc/97/task/97/children': No such file or directory\nSegmentation fault\ncat: can't open '/proc/91/task/91/children': No such file or directory\ncat: can't open '/proc/97/task/97/children': No such file or directory\ncat: can't open '/proc/91/task/91/children': No such file or directory\ncat: can't open '/proc/97/task/97/children': No such file or directory\n",
+  "scope": "complete original application observations;overall failed by controller exit139 after complete stdout;exit cause unproven;partial Source versions are not full patches"
+}
