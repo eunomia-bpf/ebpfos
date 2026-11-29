@@ -57,6 +57,7 @@ define i64 @entry(i32 %count) {
   normalization.addPass(llvm::createModuleToFunctionPassAdaptor(llvm::PromotePass()));
   normalization.run(*module, modules);
   ebpfos::native_set::sourceWitnessArgumentRanges(*module);
+  modules.invalidate(*module, llvm::PreservedAnalyses::none());
   auto pipeline = builder.buildPerModuleDefaultPipeline(llvm::OptimizationLevel::Os);
   pipeline.run(*module, modules);
   auto *failure = module->getFunction("source_type_error");
