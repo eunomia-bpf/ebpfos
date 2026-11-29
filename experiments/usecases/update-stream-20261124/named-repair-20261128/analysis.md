@@ -457,3 +457,12 @@ function. Its raw/request/receipt remain in the same diagnostic record and
 body directly as well as comparing its address,so ordinary subprogram
 discovery has that existing call edge. No verifier rule or product code is
 changed,and no runtime initializer value is yet claimed.
+
+KVM2665 reaches actual BPF test_run with returncode0 and probe value3;the
+same C source executes natively with returncode0. Bits1/2 report respectively
+the data-pointer and function-pointer initial identity mismatch;the direct
+compiled function result and subsequent zero stores do not add failure bits.
+Libbpf again records skipped `.rel.data`. This establishes an ordinary Source
+data-initialization defect independently of the missing SCT symbol. It does
+not fix the SCT binding or establish a complete application version. No
+application or timing cohort ran.
