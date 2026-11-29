@@ -27,6 +27,7 @@
 #include "entry_bpf.h"
 #include "cgroup_rule.h"
 #include "btf_slots.h"
+#include "source_initializers.h"
 /* Share the same binder with the whole-image loader, including embedded users. */
 #include "../../tools/componentizer/idioms/field_authority.c"
 #include "../../tools/componentizer/idioms/field_authority_load.c"
@@ -957,6 +958,10 @@ static int load_object(struct object *object)
    rc = read_frames(object);frames_read = true;
    if (rc) break;
   }
+ }
+ if (!rc) {
+  object->loading = NULL;
+  rc = rt_source_initializers(object->bpf, object->data, object->data_size);
  }
  if (rc && *object->log) fprintf(stderr, "load diagnostic\t%s\t%d\n%s\n", object->path, rc, object->log);
  if (rc && keep_native_components && retain_native_object(object, rc)) {

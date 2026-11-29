@@ -466,3 +466,17 @@ Libbpf again records skipped `.rel.data`. This establishes an ordinary Source
 data-initialization defect independently of the missing SCT symbol. It does
 not fix the SCT binding or establish a complete application version. No
 application or timing cohort ran.
+
+The cold loader repair resolves ordinary R_BPF_64_ABS64 data relocations
+after libbpf has loaded the actual programs/maps and before publication.
+`runtime/link/source_initializers.h` shares the existing BTF/JIT-location
+reader for compiled function addresses and uses a short kernel BPF program
+to write the loaded object's own map-value addresses and code addresses into
+its pointer fields,including ELF addends. This initializer loads in the
+existing privileged trusted tier;it establishes no verifier proof. It is
+closed before publication and adds no method-path call,guard or lookup.
+Image-link and component-version loading use the same implementation.
+Undefined symbols retain their existing resolution path;the missing mutable
+SCT remains unresolved. The existing focused storage control uses this same
+cold initializer before its pointer-identity/direct-body test. Actual KVM
+validation and the affected loader/export/library builds are pending.

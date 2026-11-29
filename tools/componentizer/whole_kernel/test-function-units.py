@@ -62,12 +62,18 @@ def source_storage_guest(out,storage_objects,kernel_image,run):
 #include <bpf/bpf.h>
 #include <assert.h>
 #include <stdio.h>
+#include "source_initializers.h"
 int main(void) {
  setbuf(stdout,NULL);
  const char *paths[]={@PATHS@};
  for(unsigned i=0;i<sizeof(paths)/sizeof(paths[0]);++i) {
   struct bpf_object *object=bpf_object__open_file(paths[i],NULL);
   assert(!libbpf_get_error(object));assert(!bpf_object__load(object));
+  FILE *input=fopen(paths[i],"rb");assert(input);
+  assert(!fseek(input,0,SEEK_END));long bytes=ftell(input);assert(bytes>0);rewind(input);
+  void *data=malloc(bytes);assert(data);assert(fread(data,1,bytes,input)==(size_t)bytes);fclose(input);
+  int initialized=rt_source_initializers(object,data,bytes);free(data);
+  printf("SOURCE_INITIALIZERS object=%u rc=%d\\n",i,initialized);assert(!initialized);
   struct bpf_program *program=bpf_object__find_program_by_name(object,"storage_probe");
   assert(program);LIBBPF_OPTS(bpf_test_run_opts,run);
   int rc=bpf_prog_test_run_opts(bpf_program__fd(program),&run);
@@ -80,7 +86,8 @@ int main(void) {
 }
 '''.replace('@PATHS@',','.join(json.dumps('/storage-'+str(i)+'.o')for i in range(len(storage_objects)))))
     binary=out/'check'
-    run(['clang-18','-O2','-static','-I'+str(ROOT/'kernel/tools/lib'),
+    run(['clang-18','-O2','-static','-I'+str(ROOT/'runtime/link'),
+         '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
          '-I'+str(ROOT/'kernel/tools/include'),check,libbpf(),'-lelf','-lz','-lzstd','-o',binary],record=out/'commands.log')
     files={'check':binary,**{'storage-'+str(i)+'.o':obj for i,obj in enumerate(storage_objects)}}
     guest(out/'storage-guest',out/'storage-kvm',kernel_image,files,

@@ -2,6 +2,7 @@
 #include "component_version.h"
 #include "cgroup_rule.h"
 #include "btf_slots.h"
+#include "source_initializers.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -446,6 +447,7 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
  }
  error = prepare_writes(v,module);
  if(!error)error = bpf_object__load_skeleton(v->skeleton);
+ if(!error)error = rt_source_initializers(v->object,v->data,v->skeleton->data_sz);
  for (size_t i = 0; i < v->count; ++i) {
   if (!v->members[i].entry) continue;
   if (!error) v->members[i].fd = bpf_program__fd(v->members[i].program);
