@@ -433,3 +433,19 @@ the raw run and its report archive;exact requests/receipts/outcomes are in
 `extent-tree-focus/controller-application-exit-job.json`. No benefit verdict
 is calculated. The original2631 failure and Source-only mutable-call binding
 remain unresolved;another identical application run is not scheduled.
+
+The next mutable-binding dependency is Source pointer-field initialization.
+The retained stage14 provider ELF has six ordinary.data relocation records:
+its tracepoint name,key,trampoline,iterator and probestub,and key.func.
+The existing libbpf reader skips relocation sections for ordinary data. A
+bounded existing storage-control extension compares data/function pointer
+identity without dereferencing either or making an indirect call. Native
+host execution returns0. Initial KVM2662 does not reach test_run:normal
+verification rejects its externally visible callback with `callback function
+not static`;the libbpf warning also confirms `.rel.data` is skipped. Thus no
+runtime initializer value is established by2662. The fixture callback is now
+private,matching the existing normal BPF callback interface;no verifier or
+product rule changes. The complete failed output is retained under
+`raw/update-stream-source-initializers-20261129/storage-kvm-failed-2662`,and
+its request/receipt and actual ELF relocations are in
+`source-initializer-diagnostic.json`. The actual SCT binding remains open.

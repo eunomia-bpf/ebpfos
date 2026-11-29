@@ -1,0 +1,121 @@
+{
+  "job": 2662,
+  "trial": "1795959559643120736",
+  "source_commit": "72049a48d8b5beb7369598d7907f3c7619449a44",
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=8589934592",
+      "--",
+      "python3",
+      "tools/componentizer/whole_kernel/test-function-units.py",
+      "--splitter",
+      "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+      "--linker",
+      "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-20261129",
+      "--source-initializers-only",
+      "--kernel-image",
+      "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "2662",
+    "key": "job-2662",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-2662"
+  },
+  "receipt": {
+    "job": "2662",
+    "key": "job-2662",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2662/trials/1795959559643120736/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "kvm",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-29T13:39:20.191225752Z",
+          "start": "2026-11-29T13:39:20.303796580Z",
+          "end": "2026-11-29T13:40:02.816227798Z",
+          "result": {
+            "Failed": 1
+          }
+        }
+      }
+    },
+    "ended": 1795959603.1912565,
+    "returncode": 1
+  },
+  "host_native_execution_returncode": 0,
+  "guest_launch_returncode": 134,
+  "guest_test_run_attempted": false,
+  "cause": "normal verifier rejects externally visible callback function before BPF test_run;libbpf also reports skipped .rel.data;initializer runtime values not yet observed",
+  "repair": "make the fixture callback static,matching the normal BPF function-address interface;no product/verifier change",
+  "raw_directory": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-20261129/storage-kvm-failed-2662",
+  "raw": {
+    "launch.rc.gz": "134\n",
+    "check.stdout.gz": "",
+    "check.stderr.gz": "libbpf: elf: skipping relo section(6) .rel.data for section(5) .data\nlibbpf: prog 'storage_probe': BPF program load failed: -EINVAL\nlibbpf: prog 'storage_probe': -- BEGIN PROG LOAD LOG --\narg#0 reference type('UNKNOWN ') size cannot be determined: -22\n0: R1=ctx() R10=fp0\n; int result=(source_pointer!=&source_value) | ((source_callback!=source_function)<<1); @ probe.c:7\n0: (18) r1 = 0xffffc90000041008       ; R1=map_value(map=storage_.data,ks=4,vs=24,imm=8)\n2: (79) r4 = *(u64 *)(r1 +0)          ; R1=map_value(map=storage_.data,ks=4,vs=24,imm=8) R4=scalar()\n3: (b7) r2 = 0                        ; R2=0\n4: (b7) r0 = 1                        ; R0=1\n5: (18) r5 = 0xffffc90000041000       ; R5=map_value(map=storage_.data,ks=4,vs=24)\n7: (b7) r3 = 1                        ; R3=1\n8: (5d) if r4 != r5 goto pc+1         ; R4=scalar() R5=map_value(map=storage_.data,ks=4,vs=24)\n9: (b7) r3 = 0                        ; R3=0\n10: (18) r4 = 0xffffc90000041010      ; R4=map_value(map=storage_.data,ks=4,vs=24,imm=16)\n12: (79) r5 = *(u64 *)(r4 +0)         ; R4=map_value(map=storage_.data,ks=4,vs=24,imm=16) R5=scalar()\n13: (18) r6 = 0x8\ncallback function not static\nprocessed 11 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n-- END PROG LOAD LOG --\nlibbpf: prog 'storage_probe': failed to load: -EINVAL\nlibbpf: failed to load object '/storage-0.o'\ncheck: /workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-20261129/check.c:10: int main(void): Assertion `!bpf_object__load(object)' failed.\n"
+  },
+  "data_relocations": {
+    "real-stage14": [
+      {
+        "section": ".data",
+        "offset": 0,
+        "type": 2,
+        "symbol": "__version_data_2F656270666F732F736F757263652F696E636C7564652F74726163652F6576656E74732F657874342E682F2F776F726B7370616365732F73746F72652F74726565732F656469742D6C6F6F702D6E61746976652F7261772F7570646174652D73747265616D2D633634322D32303236313132342F73746167652D31342F70726F6A656374696F6E2F6E65772F303031382D73757065722E63_2844___tpstrtab_ext4_fc_lock_updates"
+      },
+      {
+        "section": ".data",
+        "offset": 16,
+        "type": 2,
+        "symbol": "__SCK__tp_func_ext4_fc_lock_updates"
+      },
+      {
+        "section": ".data",
+        "offset": 24,
+        "type": 2,
+        "symbol": "__SCT__tp_func_ext4_fc_lock_updates"
+      },
+      {
+        "section": ".data",
+        "offset": 32,
+        "type": 2,
+        "symbol": "__traceiter_ext4_fc_lock_updates"
+      },
+      {
+        "section": ".data",
+        "offset": 40,
+        "type": 2,
+        "symbol": "__probestub_ext4_fc_lock_updates"
+      },
+      {
+        "section": ".data",
+        "offset": 64,
+        "type": 2,
+        "symbol": "__traceiter_ext4_fc_lock_updates"
+      }
+    ],
+    "minimal-source": [
+      {
+        "section": ".data",
+        "offset": 8,
+        "type": 2,
+        "symbol": "source_value"
+      },
+      {
+        "section": ".data",
+        "offset": 16,
+        "type": 2,
+        "symbol": "source_function"
+      }
+    ]
+  }
+}

@@ -33,7 +33,7 @@ def source_initializer_control(out,run):
     # uninitialized pointer or executing an indirect call.
     initializer=out/'initializers';initializer.mkdir(exist_ok=True)
     (initializer/'probe.c').write_text('''long source_value=41;
-__attribute__((noinline,used)) long source_function(long value){return value+1;}
+__attribute__((noinline,used)) static long source_function(long value){return value+1;}
 long *source_pointer=&source_value;
 long (*source_callback)(long)=source_function;
 __attribute__((section("syscall"))) int storage_probe(void *ctx){
