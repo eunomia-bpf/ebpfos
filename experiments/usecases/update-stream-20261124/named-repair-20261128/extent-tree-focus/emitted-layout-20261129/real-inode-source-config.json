@@ -1,0 +1,44 @@
+{
+  "versions": [
+    {
+      "component": {
+        "id": "stage18-ext4-inode-side-services"
+      },
+      "original_ir": "/workspaces/store/trees/edit-loop-native/build/fs/ext4/inode.bc",
+      "new_ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/inode.c/source.bc",
+      "types": {
+        "ext4_inode_info": "ext4_inode_info",
+        "ext4_sb_info": "ext4_sb_info"
+      },
+      "object_fields": {
+        "ext4_inode_info": {
+          "initializer": "ext4_inode_side_initialize",
+          "lookup": "ext4_inode_side_lookup",
+          "map": "__side_objects_ext4_inode_info",
+          "defaults": {
+            "i_fc_snap": 0
+          },
+          "releases": {
+            "kfree": 0,
+            "kmem_cache_free": 1
+          }
+        },
+        "ext4_sb_info": {
+          "owner": "super_block",
+          "data_field": "s_fs_info",
+          "initializer": "ext4_source_side_initialize",
+          "lookup": "ext4_source_side_lookup",
+          "map": "__side_objects_ext4_sb_info",
+          "defaults": {
+            "s_fc_snap_stats": 0
+          },
+          "releases": {
+            "kfree": 0,
+            "kmem_cache_free": 1
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Complete retained Source TU layout intake before existing unit lowering;metadata or compiler failures remain repair tasks,not application limits."
+}

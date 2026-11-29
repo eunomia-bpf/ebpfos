@@ -53,6 +53,11 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     for index,version in enumerate(versions):
         folder=work/str(index);folder.mkdir(exist_ok=True)
         reference=Path(version['original_ir']).resolve();source=Path(version['new_ir']).resolve()
+        packed=[path for path in [reference,source]if not path.exists()and any(
+            Path(str(path)+suffix).is_file()for suffix in ('.gz','.zst','.xz'))]
+        if packed:
+            from tools.aot.outputs import restore_retained
+            restore_retained(packed,folder/'source-restoration')
         discover='types'not in version
         requested=correspondences if discover else version['types']
         report=folder/'types.json'
