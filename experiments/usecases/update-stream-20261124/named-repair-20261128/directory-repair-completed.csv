@@ -1,0 +1,13 @@
+stage,entries,producer_failures,native_backend_exceptions,alias_rebound_modules
+stage-01,90,0,0,0
+stage-04,92,0,0,0
+stage-08,98,0,0,0
+stage-09,98,0,0,0
+stage-10,100,0,0,0
+stage-11,100,0,0,0
+stage-12,105,0,0,0
+stage-13,105,0,0,4
+stage-14,107,0,0,4
+stage-16,108,0,0,4
+stage-17,112,0,0,0
+stage-18,112,0,0,0
