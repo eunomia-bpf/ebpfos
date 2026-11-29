@@ -1,0 +1,52 @@
+{
+  "records": [
+    {
+      "stage": 14,
+      "pending": [
+        "function:ext4_fc_commit",
+        "operations:ext4_file_operations"
+      ],
+      "reused_entries": 93,
+      "required_units": 596,
+      "all_input_bytes": 167932336,
+      "planning_allowance_bytes": 1241674160,
+      "scope": "all input restoration plus1GiB composition/binding/metadata allowance; no whole stage regeneration"
+    },
+    {
+      "stage": 16,
+      "pending": [
+        "function:ext4_fc_commit",
+        "operations:ext4_file_operations"
+      ],
+      "reused_entries": 94,
+      "required_units": 596,
+      "all_input_bytes": 167932336,
+      "planning_allowance_bytes": 1241674160,
+      "scope": "all input restoration plus1GiB composition/binding/metadata allowance; no whole stage regeneration"
+    },
+    {
+      "stage": 17,
+      "pending": [
+        "function:ext4_fc_commit",
+        "operations:ext4_file_operations"
+      ],
+      "reused_entries": 98,
+      "required_units": 596,
+      "all_input_bytes": 167938968,
+      "planning_allowance_bytes": 1241680792,
+      "scope": "all input restoration plus1GiB composition/binding/metadata allowance; no whole stage regeneration"
+    },
+    {
+      "stage": 18,
+      "pending": [
+        "function:ext4_fc_commit",
+        "operations:ext4_file_operations"
+      ],
+      "reused_entries": 98,
+      "required_units": 596,
+      "all_input_bytes": 167938968,
+      "planning_allowance_bytes": 1241680792,
+      "scope": "all input restoration plus1GiB composition/binding/metadata allowance; no whole stage regeneration"
+    }
+  ]
+}
