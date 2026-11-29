@@ -1702,9 +1702,11 @@
   {
     "job": 2452,
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-29T02:29:58.709257467Z",
-        "start": "2026-11-29T03:10:40.214690778Z"
+        "start": "2026-11-29T03:10:40.214690778Z",
+        "end": "2026-11-29T03:13:14.325003775Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2452/trials/1795919398248740293/request.json",
@@ -1751,8 +1753,9 @@
   {
     "job": 2456,
     "status": {
-      "Queued": {
-        "enqueued_at": "2026-11-29T02:34:16.968580143Z"
+      "Running": {
+        "enqueued_at": "2026-11-29T02:34:16.968580143Z",
+        "start": "2026-11-29T03:13:14.488103731Z"
       }
     },
     "request_path": "/workspaces/store/queue/job-2456/trials/1795919656482333228/request.json",
