@@ -1,0 +1,81 @@
+{
+  "job": 2484,
+  "trial": "1795926501814542337",
+  "records": [
+    {
+      "stage": "stage-01",
+      "entries": 90,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-04",
+      "entries": 92,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-08",
+      "entries": 98,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-09",
+      "entries": 98,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-10",
+      "entries": 100,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-11",
+      "entries": 100,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-12",
+      "entries": 105,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-13",
+      "entries": 105,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-14",
+      "entries": 107,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-16",
+      "entries": 108,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-17",
+      "entries": 112,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    },
+    {
+      "stage": "stage-18",
+      "entries": 112,
+      "stage_outputs_reused": true,
+      "previous_records": null
+    }
+  ],
+  "new_result_bytes": 106380,
+  "guest": false,
+  "image_build": false
+}

@@ -2013,9 +2013,11 @@
   {
     "job": 2472,
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-29T03:22:55.288280031Z",
-        "start": "2026-11-29T03:22:55.299898605Z"
+        "start": "2026-11-29T03:22:55.299898605Z",
+        "end": "2026-11-29T04:21:26.138610581Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2472/trials/1795922574685170573/request.json",
@@ -2219,6 +2221,137 @@
       "key": "job-2480",
       "cleanup": true,
       "scratch": "/var/tmp/ebpfos/job-2480"
+    }
+  },
+  {
+    "job": 2482,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T04:23:39.282646028Z",
+        "start": "2026-11-29T04:23:39.494790273Z",
+        "end": "2026-11-29T04:24:32.990495329Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2482/trials/1795926218767227985/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-storage-20261129/last-closed-stages",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18",
+        "--record-suffix",
+        ".bc",
+        "--record-suffix",
+        ".o",
+        "--retention-codec",
+        "gzip",
+        "--retention-level",
+        "1",
+        "--retention-skip-open",
+        "--retention-keep-object-names",
+        "--retention-include-previous"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2482",
+      "key": "job-2482",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2482"
+    }
+  },
+  {
+    "job": 2484,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T04:28:22.294260965Z",
+        "start": "2026-11-29T04:28:22.532819657Z",
+        "end": "2026-11-29T04:28:56.725889659Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2484/trials/1795926501814542337/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-storage-20261129/noop-all-stages",
+        "--repair-stream",
+        "--retry-stream-failures",
+        "--stream-changed-inputs",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-range-allocation-port-20261129/refresh-result.json",
+        "--stream-changed-inputs",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-buffer-read-port-20261129/refresh-result.json",
+        "--stream-changed-inputs",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-static-names-remaining-20261129/refresh-result.json",
+        "--jobs",
+        "2"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2484",
+      "key": "job-2484",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2484"
+    }
+  },
+  {
+    "job": 2486,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T04:31:07.628899417Z",
+        "start": "2026-11-29T04:31:07.769095978Z",
+        "end": "2026-11-29T04:31:10.586006726Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2486/trials/1795926667142141839/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-final-packages-20261129",
+        "--repair-stream",
+        "--package-produced-stream",
+        "--jobs",
+        "2"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2486",
+      "key": "job-2486",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2486"
     }
   }
 ]
