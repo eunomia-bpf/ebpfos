@@ -1,0 +1,91 @@
+{
+  "records": [
+    {
+      "stage": 1,
+      "entries": 90,
+      "linked_object_bytes": 3680339,
+      "raw_output_bytes": 22497524,
+      "planning_allowance_bytes": 999266496
+    },
+    {
+      "stage": 4,
+      "entries": 92,
+      "linked_object_bytes": 4191285,
+      "raw_output_bytes": 24351528,
+      "planning_allowance_bytes": 1038206720
+    },
+    {
+      "stage": 8,
+      "entries": 98,
+      "linked_object_bytes": 4341438,
+      "raw_output_bytes": 25242094,
+      "planning_allowance_bytes": 1079459200
+    },
+    {
+      "stage": 9,
+      "entries": 98,
+      "linked_object_bytes": 4341480,
+      "raw_output_bytes": 25242594,
+      "planning_allowance_bytes": 1079459200
+    },
+    {
+      "stage": 10,
+      "entries": 100,
+      "linked_object_bytes": 4387543,
+      "raw_output_bytes": 25603557,
+      "planning_allowance_bytes": 1098136448
+    },
+    {
+      "stage": 11,
+      "entries": 100,
+      "linked_object_bytes": 4389965,
+      "raw_output_bytes": 25611427,
+      "planning_allowance_bytes": 1098202240
+    },
+    {
+      "stage": 12,
+      "entries": 103,
+      "linked_object_bytes": 2761521,
+      "raw_output_bytes": 16036495,
+      "planning_allowance_bytes": 281739008
+    },
+    {
+      "stage": 13,
+      "entries": 105,
+      "linked_object_bytes": 4579813,
+      "raw_output_bytes": 26688458,
+      "planning_allowance_bytes": 1146639488
+    },
+    {
+      "stage": 14,
+      "entries": 107,
+      "linked_object_bytes": 4650117,
+      "raw_output_bytes": 27061220,
+      "planning_allowance_bytes": 1161452480
+    },
+    {
+      "stage": 16,
+      "entries": 108,
+      "linked_object_bytes": 4678574,
+      "raw_output_bytes": 27229877,
+      "planning_allowance_bytes": 1170027840
+    },
+    {
+      "stage": 17,
+      "entries": 112,
+      "linked_object_bytes": 4899341,
+      "raw_output_bytes": 28533769,
+      "planning_allowance_bytes": 1230666944
+    },
+    {
+      "stage": 18,
+      "entries": 112,
+      "linked_object_bytes": 4899363,
+      "raw_output_bytes": 28534482,
+      "planning_allowance_bytes": 1230666944
+    }
+  ],
+  "total_raw_output_bytes": 302633025,
+  "free_bytes": 24958713856,
+  "whole_stage_regeneration": false
+}

@@ -1,0 +1,49 @@
+{
+  "jobs": [
+    {
+      "job": 2549,
+      "trial": "1795938048753785519",
+      "request": "/workspaces/store/queue/job-2549/trials/1795938048753785519/request.json",
+      "returncode": 0,
+      "ended": 1795938053.6219504
+    },
+    {
+      "job": 2562,
+      "trial": "1795938398156846622",
+      "request": "/workspaces/store/queue/job-2562/trials/1795938398156846622/request.json",
+      "returncode": 0,
+      "ended": 1795938411.4416928
+    },
+    {
+      "job": 2563,
+      "trial": "1795938421442863296",
+      "request": "/workspaces/store/queue/job-2563/trials/1795938421442863296/request.json",
+      "returncode": 1,
+      "ended": 1795938445.2732675
+    },
+    {
+      "job": 2564,
+      "trial": "1795938422602706170",
+      "request": "/workspaces/store/queue/job-2564/trials/1795938422602706170/request.json",
+      "returncode": 0,
+      "ended": 1795938524.4210567
+    },
+    {
+      "job": 2565,
+      "trial": "1795938538663305059",
+      "request": "/workspaces/store/queue/job-2565/trials/1795938538663305059/request.json",
+      "returncode": 0,
+      "ended": 1795938542.093495
+    },
+    {
+      "job": 2566,
+      "trial": "1795938736310700114",
+      "request": "/workspaces/store/queue/job-2566/trials/1795938736310700114/request.json",
+      "returncode": null,
+      "ended": null
+    }
+  ],
+  "full_stream_dry_returncode": 0,
+  "full_stream_manifest": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-manifest-20261129/upstream-ext4.json",
+  "scope": "focused load diagnostic; no new application cohort executed"
+}
