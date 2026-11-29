@@ -288,7 +288,11 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
    auto width=layout.getTypeStoreSize(type).getFixedValue();
    for(auto &[name,candidate]:fields)if(offset>=0&&uint64_t(offset)>=candidate.offset&&
       uint64_t(offset)-candidate.offset+width<=candidate.size)field=&candidate;
-   if(base!=root||!field)throw std::runtime_error("access crosses a source field boundary");
+   if(base!=root||!field) {
+    errs()<<"field access in "<<memory->getFunction()->getName()<<" offset="<<offset<<
+     " bytes="<<width<<" base_matches="<<(base==root)<<": "<<*memory<<'\n';
+    throw std::runtime_error("access crosses a source field boundary");
+   }
    result.push_back({memory,field,uint64_t(offset)-field->offset});
   }
  }
