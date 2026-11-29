@@ -166,6 +166,8 @@ StructType *ownerShape(Module &module,StringRef owner,StringRef slot,DIComposite
  // module. Offset-zero readers can contain only a load, with no named local
  // or typed GEP; recover their representation from another complete user.
  for(auto &function:module) {
+  for(auto &argument:function.args())if(argument.getType()->isPointerTy()&&rootRecord(&argument,false)==state)
+   if(auto *shape=rootShape(&argument,state,module.getDataLayout(),false))return shape;
   for(auto *root:ownerRoots(function,owner,slot))
    if(rootRecord(root,false,state)==state)
     if(auto *shape=rootShape(root,state,module.getDataLayout(),false))return shape;

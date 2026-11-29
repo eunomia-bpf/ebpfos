@@ -152,6 +152,10 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         receipt['versions'].append(prepared)
     if not requires_epoch:
         receipt.update(status='prepared',strategy='fields');save();return receipt
+    if epoch is None:
+        # Retain the compiler's actual unsupported result when no epoch was
+        # supplied, instead of losing its diagnostic in a NoneType exception.
+        receipt.update(status='unsupported',strategy=None);save();return receipt
     if 'sources' in epoch:
         from runtime.link.layout_users import epoch_publication
         try:

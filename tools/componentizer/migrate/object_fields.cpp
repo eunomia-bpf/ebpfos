@@ -6,6 +6,7 @@
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/ModRef.h"
 #include "object_roots.h"
 
 
@@ -104,6 +105,7 @@ int main(int argc,char **argv) {
   if(!lookup.empty())lookupFunction=after->getOrInsertFunction(lookup,
    FunctionType::get(PointerType::get(context,0),{PointerType::get(context,0)},false));
   std::map<Function *,std::map<unsigned,DIType *>> signatures;
+  std::set<Function *> lookupUsers;
   for(auto &plan:plans) {
    // The loaded pointer now denotes the physical side view, not the logical
    // expanded source record. Do not retain its old size/alignment promises.
@@ -123,7 +125,10 @@ int main(int argc,char **argv) {
     IRBuilder<> builder(access.instruction);Value *pointer;Align available(1);bool added=indexes.count(access.field->name);
     if(added) {
      Value *side=plan.root;
-     if(!lookup.empty())side=builder.CreateCall(lookupFunction,{plan.root},"side.lookup");
+     if(!lookup.empty()) {
+      side=builder.CreateCall(lookupFunction,{plan.root},"side.lookup");
+      lookupUsers.insert(function);
+     }
      pointer=builder.CreateStructGEP(view,side,indexes.at(access.field->name));available=layout.getABITypeAlign(access.field->type);
     }else {
      Value *original=lookup.empty()?builder.CreateLoad(builder.getPtrTy(),plan.root,"side.original"):plan.root;
@@ -150,6 +155,34 @@ int main(int argc,char **argv) {
    }
   }
   for(auto &[function,replacements]:signatures)pointerSignature(*function,replacements);
+  // First construction can allocate, synchronize and retain the object key.
+  // Relax the old field-only promises at every affected function and caller,
+  // so later optimization cannot erase or reorder these added-field effects.
+  auto relax=[](auto &value) {
+   value.setMemoryEffects(MemoryEffects::unknown());
+   for(auto kind:{Attribute::NoFree,Attribute::NoSync,Attribute::Speculatable,
+                  Attribute::NoUnwind,Attribute::WillReturn,Attribute::MustProgress,
+                  Attribute::NoRecurse})value.removeFnAttr(kind);
+  };
+  bool changed=true;
+  while(changed) {
+   changed=false;
+   bool indirect=llvm::any_of(lookupUsers,[](Function *function){return function->hasAddressTaken();});
+   for(auto &function:*after) {
+    if(lookupUsers.count(&function)) {
+     relax(function);
+     for(auto &argument:function.args())argument.removeAttr(Attribute::NoCapture);
+    }
+    for(auto &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+     auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+     if((callee&&lookupUsers.count(callee))||(!callee&&!call->isInlineAsm()&&indirect)) {
+      relax(*call);
+      for(unsigned i=0;i<call->arg_size();++i)call->removeParamAttr(i,Attribute::NoCapture);
+      changed|=lookupUsers.insert(&function).second;
+     }
+    }
+   }
+  }
   IRBuilder<> builder(context);auto *pointer=builder.getPtrTy();auto *init=Function::Create(FunctionType::get(builder.getInt32Ty(),{pointer,pointer,pointer},false),GlobalValue::ExternalLinkage,argv[8],*after);
   auto *model=recordFunction(plans.front().root);
   if(model->hasFnAttribute(Attribute::NoRedZone))init->addFnAttr(Attribute::NoRedZone);

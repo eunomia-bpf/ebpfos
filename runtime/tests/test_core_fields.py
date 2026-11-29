@@ -302,6 +302,15 @@ word unrelated(void){return untouched.pointer!=0;}
         body=re.search(r'^define[^\n]*@'+name+r'\([^\n]*\).*?^}',emitted,re.M|re.S)[0]
         assert '@key_lookup(' not in body
     assert any(row['function']=='key_step' and row['side'] for row in detail['accesses'])
+    chain=re.search(r'^define[^\n]*@key_chain\([^\n]*\)',emitted,re.M)[0]
+    attribute=re.search(r'#(\d+)',chain)[1]
+    attributes=re.search(r'^attributes #'+attribute+r' = \{([^\n]*)',emitted,re.M)[1]
+    assert 'nofree' not in attributes and 'nosync' not in attributes and 'memory(argmem:' not in attributes
+    unsupported=ComponentVersion.prepare_layout_update([dict(component=dict(id='cached-whole-call'),
+        original_ir=tmp_path/'key-old.bc',new_ir=tmp_path/'key-new.bc',types={'state':'state'},
+        object_fields={'state':dict(owner='owner',data_field='data',initializer='key_initialize',defaults={'added':5})})],
+        work=tmp_path/'key-without-lookup',tools=object_tool.parent)
+    assert unsupported['status']=='unsupported' and unsupported['attempts']
     main=tmp_path/'key-main.c'
     main.write_text('typedef unsigned long word;struct original {word padding,value;};struct owner {void *data;};'
         'struct view {void *original;word added;};struct slot {void *key;struct view data;int live;};'
@@ -318,7 +327,9 @@ word unrelated(void){return untouched.pointer!=0;}
         'slots[0].live=0;if(key_owner(&owner,1)!=21 || constructors!=3)return 4;'
         'return owner.data!=&a || other.data!=&b || a.padding!=99 || b.padding!=199 || a.value!=13 || b.value!=21;}')
     executable=tmp_path/'key-check'
-    subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)
+    optimized=tmp_path/'key-optimized.bc'
+    subprocess.run(['opt-18','-passes=default<O2>',routed['ir'],'-o',optimized],check=True)
+    subprocess.run(['clang-18',optimized,main,'-o',executable],check=True)
     subprocess.run([executable],check=True)
 
     for label,fields in [('old','word value;word slots[5];'),('new','word slots[5];word value;')]:
