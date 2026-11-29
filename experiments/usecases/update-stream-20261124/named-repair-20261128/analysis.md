@@ -363,3 +363,16 @@ passing controls;an outcome is not yet claimed. The actual original failure
 and all application observations remain unchanged.
 
 A bounded read-only comparison of actual Native BTF and the retained linked stage12 object finds one layout variant each for inode,ext4_inode_info,super_block and ext4_sb_info. Their sizes and every member name/bit offset/bitfield width match;inode.i_wb_list is at bit1984(byte248),matching the Native fault disassembly. This rules out a simple BTF member-offset difference in these four recorded types,not incorrect emitted GEPs,other types or a corrupting write. The faulting Native instruction writes the writeback-list previous pointer's next link;the original writer remains unidentified. No component or layout is changed based on this observation.
+
+Loaded-component exit isolation2655 completes in the same frozen Native
+2GiB/four-vCPU guest. It stages the original six retained late packages,
+selects their cumulative versions,rolls back once and detaches,with no
+applications or timed windows. Launch and controller both return0,stderr
+is empty,and rollback/detach return0. All six versions retain their original
+entry outcomes:stage12 binds52/52 produced text entries;stages13/14/16/17/18
+bind51/52,53/54,54/55,58/59 and58/59 respectively,with the same five
+missing-SCT root failures. Exact requests,receipts,transitions and raw file
+paths are appended to `extent-tree-focus/controller-exit-isolation.json`.
+Together with2651/2654,this does not reproduce2631's exit139. It does not
+repair or erase the failed application run,identify its cause,or establish
+complete patch application. No application cohort or compilation is repeated.

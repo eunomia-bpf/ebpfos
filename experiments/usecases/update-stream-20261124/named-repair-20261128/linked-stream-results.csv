@@ -48,3 +48,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2652,late-cumulative-complete-status-reader,0,True,8,6,6/6 any text;1/6 all produced text,802577,PGworker0/check0;controller139,original failure retained;complete-report guest status fields now explicit;no guest replay
 2653,controller-BTF-and-status-reader-control,0,True,,,,,,existing control passes1/5.23s
 2654,controller-empty-policy-exit-isolation,0,True,8,6,empty descriptors only,,,seven selections/rollback/detach0/Python exit0;no Source loads/apps;139 not reproduced
+2655,controller-six-loaded-component-exit-isolation,0,True,8,6,6/6 any text;1/6 all produced text,,no applications,same six packages;launch/controller0;rollback/detach0;stderr empty;zero diagnostic windows;2631 exit139 not reproduced;five SCT failures unchanged

@@ -208,6 +208,70 @@
         "ended": 1795953177.623466,
         "returncode": 0
       }
+    },
+    {
+      "job": 2655,
+      "trial": "1795953340822380998",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/usecases/update-stream-20261124/packages.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-controller-loaded-exit-20261129",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-12-20261129/stage-12/package",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-13-20261129/stage-13/package",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-14-20261129/stage-14/package",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-16-20261129/stage-16/package",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-17-20261129/stage-17/package",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-18-20261129/stage-18/package",
+          "--load-linked-controller-plan",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/controller-loaded-exit-plan.json",
+          "--map-create-package",
+          "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2655",
+        "key": "job-2655",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2655"
+      },
+      "receipt": {
+        "job": "2655",
+        "key": "job-2655",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2655/trials/1795953340822380998/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:55:41.337110786Z",
+              "start": "2026-11-29T11:55:41.558640221Z",
+              "end": "2026-11-29T12:19:22.217353048Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795954762.6785233,
+        "returncode": 0
+      }
     }
   ],
   "native_btf_probe": {
@@ -276,5 +340,391 @@
     "detach_returncode": 0,
     "stderr": ""
   },
-  "conclusion": "neither Native BTF lifecycle alone nor empty version policy lifecycle reproduces2631 controller exit139;not a repair or proof against Source/application-dependent faults"
+  "conclusion": "Native BTF lifecycle2651,empty policy2654,and six retained loaded components2655 all exit normally;none reproduces2631 controller exit139. Original application run remains failed;cause unresolved. Five SCT root failures remain unchanged.",
+  "loaded_component_control": {
+    "output": "/workspaces/store/trees/edit-loop-native/raw/update-stream-controller-loaded-exit-20261129",
+    "launch_returncode": 0,
+    "controller_returncode": 0,
+    "stderr": "",
+    "rollback_returncode": 0,
+    "detach_returncode": 0,
+    "steps": [
+      {
+        "stage": "stage-12",
+        "applied": true,
+        "bound_entries": 52,
+        "loader_returncode": 0,
+        "errors": [],
+        "load_failures": []
+      },
+      {
+        "stage": "stage-13",
+        "applied": true,
+        "bound_entries": 51,
+        "loader_returncode": 1,
+        "errors": [
+          "ext4_fc_commit: load_error=-22 native_btf=82832"
+        ],
+        "load_failures": [
+          {
+            "program": "ext4_fc_commit___object11",
+            "load_error": -22,
+            "cause": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates___object11"
+          }
+        ]
+      },
+      {
+        "stage": "stage-14",
+        "applied": true,
+        "bound_entries": 53,
+        "loader_returncode": 1,
+        "errors": [
+          "ext4_fc_commit: load_error=-22 native_btf=82832"
+        ],
+        "load_failures": [
+          {
+            "program": "ext4_fc_commit___object12",
+            "load_error": -22,
+            "cause": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates___object12"
+          }
+        ]
+      },
+      {
+        "stage": "stage-16",
+        "applied": true,
+        "bound_entries": 54,
+        "loader_returncode": 1,
+        "errors": [
+          "ext4_fc_commit: load_error=-22 native_btf=82832"
+        ],
+        "load_failures": [
+          {
+            "program": "ext4_fc_commit___object12",
+            "load_error": -22,
+            "cause": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates___object12"
+          }
+        ]
+      },
+      {
+        "stage": "stage-17",
+        "applied": true,
+        "bound_entries": 58,
+        "loader_returncode": 1,
+        "errors": [
+          "ext4_fc_commit: load_error=-22 native_btf=82832"
+        ],
+        "load_failures": [
+          {
+            "program": "ext4_fc_commit___object12",
+            "load_error": -22,
+            "cause": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates___object12"
+          }
+        ]
+      },
+      {
+        "stage": "stage-18",
+        "applied": true,
+        "bound_entries": 58,
+        "loader_returncode": 1,
+        "errors": [
+          "ext4_fc_commit: load_error=-22 native_btf=82832"
+        ],
+        "load_failures": [
+          {
+            "program": "ext4_fc_commit___object12",
+            "load_error": -22,
+            "cause": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates___object12"
+          }
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "index": 1,
+        "begin_ns": 1406243612230,
+        "end_ns": 1406243643021,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 2,
+        "begin_ns": 1406707832556,
+        "end_ns": 1406707924248,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 3,
+        "begin_ns": 1407301513033,
+        "end_ns": 1407301610595,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 4,
+        "begin_ns": 1407900978645,
+        "end_ns": 1407901126248,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 5,
+        "begin_ns": 1408497592274,
+        "end_ns": 1408497690946,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 6,
+        "begin_ns": 1409191062201,
+        "end_ns": 1409191153873,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 7,
+        "begin_ns": 1409780619390,
+        "end_ns": 1409780713502,
+        "returncode": 0,
+        "errno": 0
+      }
+    ],
+    "raw_files": [
+      {
+        "path": "after-map-create.sh",
+        "bytes": 446
+      },
+      {
+        "path": "guest-result.json",
+        "bytes": 982
+      },
+      {
+        "path": "load/clock-after.gz",
+        "bytes": 24
+      },
+      {
+        "path": "load/clock-before.gz",
+        "bytes": 24
+      },
+      {
+        "path": "load/clock-wait-seconds.gz",
+        "bytes": 22
+      },
+      {
+        "path": "load/cmdline.gz",
+        "bytes": 109
+      },
+      {
+        "path": "load/controller.rc.gz",
+        "bytes": 22
+      },
+      {
+        "path": "load/controller.stderr.gz",
+        "bytes": 20
+      },
+      {
+        "path": "load/controller.stdout.gz",
+        "bytes": 37130
+      },
+      {
+        "path": "load/cpuinfo.gz",
+        "bytes": 874
+      },
+      {
+        "path": "load/kernel.log.gz",
+        "bytes": 4909
+      },
+      {
+        "path": "load/launch.rc.gz",
+        "bytes": 22
+      },
+      {
+        "path": "load/map-create-controller.stderr.gz",
+        "bytes": 254
+      },
+      {
+        "path": "load/map-create-publication.json.gz",
+        "bytes": 2055
+      },
+      {
+        "path": "load/map-create-publication.rc.gz",
+        "bytes": 22
+      },
+      {
+        "path": "load/segment-controller.json.gz",
+        "bytes": 40279
+      },
+      {
+        "path": "load/stream-0/loader.log.gz.gz",
+        "bytes": 5665
+      },
+      {
+        "path": "load/stream-0/publication.json.gz.gz",
+        "bytes": 92726
+      },
+      {
+        "path": "load/stream-0/ready.gz",
+        "bytes": 20
+      },
+      {
+        "path": "load/stream-0/release.gz",
+        "bytes": 28
+      },
+      {
+        "path": "load/stream-0/retained.json.acquired.json.gz.gz",
+        "bytes": 3086
+      },
+      {
+        "path": "load/stream-0/retained.json.gz.gz",
+        "bytes": 4319
+      },
+      {
+        "path": "load/stream-1/loader.log.gz.gz",
+        "bytes": 4747
+      },
+      {
+        "path": "load/stream-1/publication.json.gz.gz",
+        "bytes": 54607
+      },
+      {
+        "path": "load/stream-1/ready.gz",
+        "bytes": 20
+      },
+      {
+        "path": "load/stream-1/release.gz",
+        "bytes": 28
+      },
+      {
+        "path": "load/stream-1/retained.json.acquired.json.gz.gz",
+        "bytes": 3332
+      },
+      {
+        "path": "load/stream-1/retained.json.gz.gz",
+        "bytes": 4361
+      },
+      {
+        "path": "load/stream-2/loader.log.gz.gz",
+        "bytes": 4869
+      },
+      {
+        "path": "load/stream-2/publication.json.gz.gz",
+        "bytes": 55648
+      },
+      {
+        "path": "load/stream-2/ready.gz",
+        "bytes": 20
+      },
+      {
+        "path": "load/stream-2/release.gz",
+        "bytes": 28
+      },
+      {
+        "path": "load/stream-2/retained.json.acquired.json.gz.gz",
+        "bytes": 3369
+      },
+      {
+        "path": "load/stream-2/retained.json.gz.gz",
+        "bytes": 4359
+      },
+      {
+        "path": "load/stream-3/loader.log.gz.gz",
+        "bytes": 4867
+      },
+      {
+        "path": "load/stream-3/publication.json.gz.gz",
+        "bytes": 55956
+      },
+      {
+        "path": "load/stream-3/ready.gz",
+        "bytes": 20
+      },
+      {
+        "path": "load/stream-3/release.gz",
+        "bytes": 28
+      },
+      {
+        "path": "load/stream-3/retained.json.acquired.json.gz.gz",
+        "bytes": 3400
+      },
+      {
+        "path": "load/stream-3/retained.json.gz.gz",
+        "bytes": 4416
+      },
+      {
+        "path": "load/stream-4/loader.log.gz.gz",
+        "bytes": 5055
+      },
+      {
+        "path": "load/stream-4/publication.json.gz.gz",
+        "bytes": 57508
+      },
+      {
+        "path": "load/stream-4/ready.gz",
+        "bytes": 20
+      },
+      {
+        "path": "load/stream-4/release.gz",
+        "bytes": 28
+      },
+      {
+        "path": "load/stream-4/retained.json.acquired.json.gz.gz",
+        "bytes": 3529
+      },
+      {
+        "path": "load/stream-4/retained.json.gz.gz",
+        "bytes": 4427
+      },
+      {
+        "path": "load/stream-5/loader.log.gz.gz",
+        "bytes": 5045
+      },
+      {
+        "path": "load/stream-5/publication.json.gz.gz",
+        "bytes": 57406
+      },
+      {
+        "path": "load/stream-5/ready.gz",
+        "bytes": 20
+      },
+      {
+        "path": "load/stream-5/release.gz",
+        "bytes": 28
+      },
+      {
+        "path": "load/stream-5/retained.json.acquired.json.gz.gz",
+        "bytes": 3501
+      },
+      {
+        "path": "load/stream-5/retained.json.gz.gz",
+        "bytes": 4527
+      },
+      {
+        "path": "load/version.gz",
+        "bytes": 126
+      },
+      {
+        "path": "load-command.json.gz",
+        "bytes": 290
+      },
+      {
+        "path": "load-export.json.gz",
+        "bytes": 636
+      },
+      {
+        "path": "load-memory.json.gz",
+        "bytes": 127
+      },
+      {
+        "path": "load-output.tar.gz",
+        "bytes": 548089
+      },
+      {
+        "path": "load-serial.log.gz",
+        "bytes": 560691
+      }
+    ],
+    "application_execution": false,
+    "window_seconds": 0,
+    "image_compilation": 0
+  }
 }
