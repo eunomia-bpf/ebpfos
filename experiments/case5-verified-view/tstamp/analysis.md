@@ -41,19 +41,54 @@ than always agreeing; `body-verify.csv` carries both rows.
 ## Selection, by function and commit
 
 `view-selection-20261128/publication-1622.csv` (1,368 verified names, 1,334
-bound entries in the retained run) is the actual list. On the container paths
-the only published function that also has a post-v7.1.8 fix reaching
-userspace without a missing config is `timestamp_truncate` (fs/inode.c, row
-1284, published from object-0_3286.o and bound):
+bound entries in the retained run) is the actual list. Of the 401 indexed
+post-v7.1.8 fixes, 63 touch a name that list publishes. `presence.csv` records,
+per fix, whether the frozen tree already has it (the patch's own changed lines
+matched against `kernel/`): 27 show no line of the fix in the tree, 35 show
+some of it, and 1, a522dd871024, is wholly there.
 
-- 55a0c91000646b008261e3b1e15d1e774f3026e4, merged 2026-11-05, "vfs:
-  preserve subsecond timestamps at filesystem time limits". The frozen body
-  clears `tv_nsec` whenever the clamped seconds equal `s_time_max` or
-  `s_time_min`; the fix clears it only when clamping changed the seconds.
-  Reached from `utimensat`/`touch` through `notify_change` -> `timestamp_truncate`
-  (three call sites, disassembled at 0xffffffff8169a12e/161/18e in the frozen
-  `aot.vmlinux`). No config, capability or FUSE is needed, and it is observable
-  from an unprivileged program.
+Chosen: 55a0c91000646b008261e3b1e15d1e774f3026e4, merged 2026-11-05, "vfs:
+preserve subsecond timestamps at filesystem time limits" (`timestamp_truncate`,
+fs/inode.c, row 1284, published from object-0_3286.o and bound). The frozen
+body clears `tv_nsec` whenever the clamped seconds equal `s_time_max` or
+`s_time_min`; the fix clears it only when clamping changed the seconds.
+Reached from `utimensat`/`touch` through `notify_change` -> `timestamp_truncate`
+(three call sites, disassembled at 0xffffffff8169a12e/161/18e in the frozen
+`aot.vmlinux`). No config, capability or FUSE is needed, and it is observable
+from an unprivileged program.
+
+Three other published names have a fix the image lacks and a reproducer in the
+patch's own message, so the list above is not "one candidate" but "one
+candidate that yields a verdict":
+
+- 528b383dc35d (`__detach_mounts`, published) unhashes a dentry before
+  detaching the mounts on it, so a lookup cannot see what the mounts covered.
+  Its program needs `open_tree(OPEN_TREE_CLONE)`, `mount()` and `umount2()`,
+  i.e. CAP_SYS_ADMIN in a mount namespace, which the container hook has; this
+  is a real, untried second candidate. It was not chosen because it is a race
+  whose rate is what the patch reports: 528b counts 11,938 of 16,140 unlinks
+  hitting it, and its reproducer section says the windows are stretched by a
+  debug patch it pastes. The same program's sibling 8189ab688f5a states the
+  per-run spread in one table: 27 hits in 60 s with no widening, 3,741 with a
+  200 us stretch. A rate is not one pass/fail per arm, which is the shape this
+  case's three arms use.
+- 8189ab688f5a (`step_into_slowpath`, published) is the refwalk half of that
+  race, and upstream withdrew it: 214897acc8c2 reverts it ("this bug class is
+  bigger than can be fixed with this simple patch"). `presence.csv` reads both
+  ways: 8189's own added lines are absent (0 of 4) and the revert's are
+  present (4 of 4), so the image holds the pre-8189 text.
+  Publishing 8189's body would publish a text upstream no longer has.
+- 7eb84d54fac5 (`__legitimize_mnt`, `mntput_no_expire`) needs
+  `/sys/kernel/debug/mnt_get_count_delay_ms` and `# CONFIG_DEBUG_FS is not
+  set`; its recovered count is also observed only through that knob.
+
+The remaining absent fixes need a missing config (below), or change a body a
+program cannot drive to its changed instruction without an in-message debug
+patch; for the overlayfs ones, an empty `security.capability` cannot even be
+stored here, because the container's overlay upper and lower are on ext4 with
+`# CONFIG_EXT4_FS_SECURITY is not set`, so `security.*` resolves to no handler
+and `setxattr` fails before `ovl_copy_xattr` runs.
+
 - 077ab8985ee2 ("ovl: fix double end_creating()"), which touches the published
   `ovl_create_real`, needs `CONFIG_UNICODE` to reach the branch; the frozen
   config has `# CONFIG_UNICODE is not set`, so its trigger cannot run here.
@@ -61,14 +96,15 @@ userspace without a missing config is `timestamp_truncate` (fs/inode.c, row
   denying CAP_DAC_READ_SEARCH; the disk is not indexed (also
   `CONFIG_OVERLAY_FS_INDEX` unset) and `CONFIG_BPF_LSM` is unset.
 - 50912a17 ("ovl: skip copy up of empty security.capability") and the other
-  retained overlayfs fixes change `ovl_copy_xattr`/`ovl_permission` bodies but
-  ship no userspace test; their kernelside triggers would be programs I write,
-  not an upstream test.
+  retained overlayfs fixes need that same empty-`security.capability` write,
+  which this config cannot make (above); several also need
+  `CONFIG_TMPFS_XATTR`, unset.
 
-Why no upstream-shipped test program witnesses it: of the 401 indexed fixes
-merged after v7.1.8, 63 touch a name the 1622 run publishes, and only two of
-those 63 ship a `tools/testing/selftests/` program. Both are
-`set_layers_via_fds.c`:
+Why no `tools/testing/selftests/` program witnesses it: of the 401 indexed
+fixes merged after v7.1.8, 63 touch a name the 1622 run publishes, and only
+two of those 63 ship one. Both are `set_layers_via_fds.c`. The three
+in-message reproducers above are not selftests and none of them was added to
+the tree:
 
 - `ca62fc8c6b18` (#18, mount setup `EPERM` when `override_creds` dropped
   CAP_SYS_ADMIN) is confirmed by an upstream test that does fail here:
@@ -180,7 +216,12 @@ publication at all. It does not prove that every reached function is verified
 frozen image is otherwise correct, or that the fix was merged in v7.1.8 (it
 merged 2026-11-05, after v7.1.8 and before the frozen commit's date; the
 frozen body is the pre-fix one as the test shows). The arms are single boots,
-so the service columns are observations, not a paired comparison.
+so the service columns are observations, not a paired comparison. The choice
+of this function is not "the only published body a test could reach": 528b383d
+(`__detach_mounts`) is a second, reachable one that was not run, and its
+result would be a race rate rather than a verdict; the selection argument is
+why this one is the verdict-shaped candidate, not that the others cannot be
+reached.
 No runtime check, admission rule, tuning, extra test variant or repeated
 cohort was added; the paper, design and the six numbers are untouched. Raw
 archives stay under
