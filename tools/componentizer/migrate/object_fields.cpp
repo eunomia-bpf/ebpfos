@@ -185,7 +185,16 @@ int main(int argc,char **argv) {
   auto *cu=debug.createCompileUnit(dwarf::DW_LANG_C11,file,"LLVM object side-field lowering",false,"",0);
   auto *forward=debug.createReplaceableCompositeType(dwarf::DW_TAG_structure_type,view->getName(),cu,file,0);
   SmallVector<Metadata *,8> members;
-  auto *oldPointer=debug.createPointerType(oldState,layout.getPointerSizeInBits());
+  DIType *originalStorage=oldState;
+  if(!mapName.empty()) {
+   // A callback may retain only a forward declaration of the original
+   // record in final BTF. The map stores an opaque pointer, so describe its
+   // compiler-known byte extent directly for preallocation sizing.
+   auto *byte=debug.createBasicType("unsigned char",8,dwarf::DW_ATE_unsigned_char);
+   originalStorage=debug.createArrayType(oldState->getSizeInBits(),8,byte,
+    debug.getOrCreateArray({debug.getOrCreateSubrange(0,oldState->getSizeInBits()/8)}));
+  }
+  auto *oldPointer=debug.createPointerType(originalStorage,layout.getPointerSizeInBits());
   members.push_back(debug.createMemberType(forward,"original",file,0,layout.getPointerSizeInBits(),layout.getPointerABIAlignment(0).value()*8,0,DINode::FlagZero,oldPointer));
   for(auto &[name,field]:additions)members.push_back(debug.createMemberType(forward,name,file,0,field.size*8,
    layout.getABITypeAlign(field.type).value()*8,positions->getElementOffsetInBits(indexes.at(name)),DINode::FlagZero,field.debug));
