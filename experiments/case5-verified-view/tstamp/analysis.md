@@ -34,15 +34,16 @@ frozen-body component's is **byte-identical** to the one the retained view
 already publishes (280 bytes both), while the post-v7.1.8 component's is 264
 bytes and differs in 106 of them. Outside that section the two packages still
 differ -- 18,624 bytes against 18,576 -- in its relocation, the BTF data and
-line info, the symbol table, and the definition's source-origin record, which
-names line 2,846 in the frozen copy and 2,835 in the fixed one; neither
-package object is byte-identical to the retained view's, which weighs 18,472.
-So the control arm republishes the image's own machine code, not merely the
-same source text, and the two inside arms differ in exactly the comparison the
-fix changes: the frozen body compares the clamped seconds against both
-filesystem limits (`if r6 == r4`, `if r6 != r3`), while the fixed body
-compares it against the original value. Nothing was compiled into the image;
-each component is a package published by the loader at boot.
+line info with BTF's own relocation, the symbol table and its string table,
+and the definition's source-origin record, which names line 2,846 in the
+frozen copy and 2,835 in the fixed one; neither package object is
+byte-identical to the retained view's, which weighs 18,472. So the control arm
+republishes the image's own machine code, not merely the same source text, and
+the two inside arms differ in exactly the comparison the fix changes: the
+frozen body compares the clamped seconds against both filesystem limits (`if
+r6 == r4`, `if r6 != r3`), while the fixed body compares it against the
+original value. Nothing was compiled into the image; each component is a
+package published by the loader at boot.
 
 The fixed body is also checked against the patch that shipped it, not just
 against my reading of it: `tstamp/verify_fixed_body.py` reads
