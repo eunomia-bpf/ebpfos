@@ -1585,5 +1585,6 @@
       ],
       "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/da1d615ce49a47986a8864e2371a26e97861085c/kernel_bpf_verifier.c/new/package/files.json"
     }
-  ]
+  ],
+  "retain_live_log": true
 }

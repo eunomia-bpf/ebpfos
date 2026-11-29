@@ -69,3 +69,5 @@ claim follows from an unrelated diagnostic or an incomplete load.
 
 
 `2441` versus queued guest `2438`: `SOURCE_OVERLAY_PATHS_22_PAIRS_44_VERSIONS`; existing host `--prepare-only` passed before submission (`host-prepare-2440`, returncode 0). First actual guest attempt, 104 entries, 52 pairs; 28 missing records retain production-gap status. Kernel, Native and verifier settings unchanged.
+
+2026-11-29: 2441 completed with an inner guest return code 137 and 12 OOM kills. The partial loader table has 104 versions: 73 incomplete, 15 load_infrastructure and 16 rejected. Another 28 versions have no loadable producer entry. These are incomplete pair verdicts. The named runner repair selects the existing file-backed retained log buffer; image, Native, verifier, memory, CPU and log settings stay unchanged. Raw outputs remain at the path in runner-faults.csv.
