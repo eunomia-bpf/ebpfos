@@ -98,3 +98,10 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2740,source-native-production-loader-build,0,True,0,0,,0,host-only,image-link image_export andexistingworker target0;oldunusedexport_objectwarning;kernCCLDAR0
 2743,source-native-production-loader-five-step-focus,0,True,0,5,1/5,0,controller0;rollback0;detach0,stage14text1 all3consumerloads0 andowner54held;fourstaleproviderlowerings failtracepoint/SCT imports;no apps
 2748,source-native-four-stale-provider-refresh,0,True,0,0,,0,host-only,eightretainedproviderunitsrefreshed4proposals0;realtracepoint/keydefinitionsrestored;frontends0kernelCCLDAR0
+2751,source-native-stage13-refreshed-component,0,True,0,0,,0,host-only,refreshedSourceproviderscomponent237members3entries3nativeexports;producer_failures0 nativeexceptions0;kernCCLDAR0
+2752,source-native-stage16-refreshed-component,0,True,0,0,,0,host-only,refreshedSourceproviderscomponent237members3entries3nativeexports;producer_failures0 nativeexceptions0;kernCCLDAR0
+2753,source-native-stage17-refreshed-component,0,True,0,0,,0,host-only,refreshedSourceproviderscomponent237members3entries3nativeexports;producer_failures0 nativeexceptions0;kernCCLDAR0
+2754,source-native-stage18-refreshed-component,0,True,0,0,,0,host-only,refreshedSourceproviderscomponent237members3entries3nativeexports;producer_failures0 nativeexceptions0;kernCCLDAR0
+2755,source-native-image-link-install,0,True,0,0,,0,host-only,persistentimage-linkupdated0;kernCCLDAR0
+2756,source-native-stale-provider-publication-retry,0,True,0,4,4/4,0,controller0;rollback0;detach0,eachfourcomponentstext1 and3trustedloads0;allocationownerplus3consumerFDsheld;noapps
+2757,source-native-full-version-package-replacement,0,True,0,0,,0,host-only,fivecompleteproducedentrymaps107/109/110/114/114;eachretainallotherrows replace1add3;2objects;noSourcefrontendLLVMkernelimagebuild
