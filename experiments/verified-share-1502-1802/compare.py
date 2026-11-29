@@ -8,9 +8,8 @@ import argparse
 import collections
 import importlib.util
 import json
+import os
 from pathlib import Path
-import posixpath
-import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -173,7 +172,8 @@ def main():
     def group_change(key):
         ns = [sorted(g[key]) for g in source_groups]
         path = key[0].removeprefix('/ebpfos/source/')
-        history = subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'log', '--format=%h %s', '-S'+key[1]+'(', args.history_range, '--', path], text=True).strip()
+        # blob:none partial clone: an unguarded pickaxe walk lazy-fetches packs.
+        history = subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'log', '--format=%h %s', '-S'+key[1]+'(', args.history_range, '--', path], text=True, env=dict(os.environ, GIT_NO_LAZY_FETCH='1')).strip()
         return dict(source=key[0], normalized_name=key[1], old_count=len(ns[0]), new_count=len(ns[1]), delta=len(ns[1])-len(ns[0]),
                     old_functions=';'.join(ns[0]), new_functions=';'.join(ns[1]),
                     source_name_count_change_commits=history.replace('\n', '; '),
