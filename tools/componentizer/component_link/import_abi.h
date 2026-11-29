@@ -356,7 +356,7 @@ static bool normalizeArgumentExtensions(Function &declaration,const Function &pr
      (!unusedPointers || replaceNative || provider.getSection()==".ksyms" ||
       (!unusedPointerDifferences(declaration,provider) &&
        !unusedPointerDifferences(declaration,provider,true)))) ||
-    declaration.isVarArg() || provider.hasLocalLinkage() ||
+    provider.hasLocalLinkage() ||
     !Triple(provider.getParent()->getTargetTriple()).isBPF() ||
     !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
     (!replaceNative && declaration.getSection()==".ksyms") ||

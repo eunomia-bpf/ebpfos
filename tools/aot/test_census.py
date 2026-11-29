@@ -782,6 +782,9 @@ def test_source_pass_failure_is_recorded_without_blocking_independent_functions(
     assert joined[0]['members']==['callback','helper','new_provider','root']
     assert joined[0]['private_members']==['helper','new_provider']
     assert joined[0]['entry_bindings']==left['entry_bindings'] and joined[0]['bindings']==right['bindings']
+    replacement=Components(dict(components=[dict(id='replacement',members=['boot','callback','other'],source_functions=[])]))
+    pending,reused,_=retry_inputs(replacement,retry)
+    assert pending=={'replacement'} and not reused
     # Pool-free bound outputs resolve to emitted-N.o. Rebinding a new group
     # must leave those retained objects and the sidecars at their old paths.
     from tools.aot.bind_koperations import next_binding_index
@@ -789,6 +792,8 @@ def test_source_pass_failure_is_recorded_without_blocking_independent_functions(
     assert next_binding_index([dict(object='/raw/bound-7.o'),
         dict(object='/raw/emitted-12.o'),
         dict(object='/raw/emitted-0.o',constant_pool='/raw/constants-19.o')])==20
+    (retry/'emitted-24.o').write_bytes(b'retained raw output')
+    assert next_binding_index([],retry)==25
 
 
 @pytest.mark.parametrize('returncode', [1])

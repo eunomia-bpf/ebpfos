@@ -270,7 +270,7 @@ def repair_binding_outputs(tree,folder,*,jobs=2,dry_run=False):
     compiler=tree/'compiler'
     bindings=TargetBindings(tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
     bind(pending,bindings,emitted,codegen=compiler/'bpf-codegen',jobs=jobs,
-        source_invariants=False,bind_pools=True,retain_load_ir=True,index_offset=next_binding_index(entries))
+        source_invariants=False,bind_pools=True,retain_load_ir=True,index_offset=next_binding_index(entries,emitted))
     rebound=json.loads((emitted/'entries.json').read_text())
     replacements={(row['component_id'],row['program'],row['target']):row for row in rebound}
     merged=[replacements.get((row['component_id'],row['program'],row['target']),row)for row in entries]
@@ -426,7 +426,7 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     if to_bind:
         from tools.aot.bind_koperations import TargetBindings,prepare as bind,next_binding_index
         bindings=TargetBindings(tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
-        offset=next_binding_index(retained+previous_entries)
+        offset=next_binding_index(retained+previous_entries,emitted)
         bind(to_bind,bindings,emitted,codegen=compiler/'bpf-codegen',jobs=jobs,
              source_invariants=False,bind_pools=True,retain_load_ir=True,index_offset=offset)
         entries=json.loads((emitted/'entries.json').read_text())

@@ -96,7 +96,7 @@ def retry_inputs(catalog,out,*,changed_members=()):
     out=Path(out)
     old={row['id']:row for row in Components.open(out/'catalog.json').list()}
     current={row['id']:row for row in catalog.list()}
-    pending={row['component']for row in json.loads((out/'producer-failures.json').read_text())}
+    pending={row['component']for row in json.loads((out/'producer-failures.json').read_text())if row['component']in current}
     pending.update(name for name,row in current.items()if old.get(name)!=row)
     changed=set(changed_members)
     pending.update(name for name,row in current.items()if changed.intersection(
@@ -107,7 +107,7 @@ def retry_inputs(catalog,out,*,changed_members=()):
         if not row.get('load_ir'):continue
         directory=Path(row['load_ir']).parent
         ordinal=directory.name.removeprefix('component-')
-        if directory.parent==out/'source' and ordinal.isdigit() and positions.get(int(ordinal))!=row['component_id']:
+        if row['component_id']in current and directory.parent==out/'source' and ordinal.isdigit() and positions.get(int(ordinal))!=row['component_id']:
             pending.add(row['component_id'])
     reused=[row for row in saved
             if row['component_id']in current and row['component_id']not in pending]

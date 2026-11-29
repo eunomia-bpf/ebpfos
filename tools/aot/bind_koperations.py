@@ -89,10 +89,14 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
          environment={'EBPFOS_TYPE_BTF':str(native_image)} if native_image else None)
 
 
-def next_binding_index(entries):
+def next_binding_index(entries,output=None):
     """Continue past retained pool-bearing and pool-free output aliases."""
     indices=[]
-    for entry in entries:
+    retained=list(entries)
+    if output is not None:
+        retained.extend(dict(object=str(path))for pattern in ('bound-*.o','emitted-*.o','constants-*.o')
+                        for path in Path(output).glob(pattern))
+    for entry in retained:
         for field in ('object','constant_pool'):
             stem=Path(entry.get(field,'')).stem
             prefix,_,ordinal=stem.rpartition('-')
