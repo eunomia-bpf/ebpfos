@@ -136,7 +136,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1299 @@
+@@ -0,0 +1,1300 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -1003,6 +1003,7 @@
 +    auto *Block=Call->getParent();
 +    if (Call->getIterator()!=Block->begin())
 +      Block=Block->splitAt(*std::prev(Call->getIterator()));
++    Block->setLabelMustBeEmitted();
 +    std::string Text=Prefix.str()+
 +      "{\"widths\":[0],\"properties\":[0],\"native_clobbers\":[],\"flags\":0}\n";
 +    Text+=".pushsection .static_call_sites,\"aw\"\n.balign 4\n.long ${0:l} - .\n.long "+Key+" - .\n.popsection\n";
