@@ -495,7 +495,7 @@
     "guest_started": false
   },
   "repair": "Clear retained hidden visibility when the existing producer replaces a Source definition with its exported native-allocation declaration. Native symbol and initializer remain unchanged.",
-  "status": "2721 regression retained;2722 real emission0. Remove unnecessary late IR retention and verify allocation selection plus eight-argument updates before another real-component KVM.",
+  "status": "Fixture ownership repair committed before focused proof;actual three-entry emission2722 remains available. The late unused target-retention removal is independent of the license cause.",
   "repair_result": {
     "source_commit": "6e1c6a331360901bb65b7e348850d77b21367def",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129",
@@ -544,12 +544,13 @@
     "launch_rc": 134,
     "consumer_load": -22,
     "cause": "Eight Source globals including LICENSE were promoted instead of only key/record;license section is absent and native kfunc load is rejected as non-GPL. Synthetic compiler-used retention was added with declaration transport and is unnecessary after the existing IR optimization stage. Remove it before the named repair proof.",
-    "root_cause_scope": "Selection regression observed;the specific retention interaction is not yet isolated.",
+    "root_cause_scope": "Isolated: concurrent DEFECT edc86777cc intentionally promotes all mutable version-owned Source globals. The fixture incorrectly marked ELF license and llvm.compiler.used as version storage. Synthetic target-retention interaction was an unconfirmed hypothesis and is withdrawn.",
     "real_producer": {
       "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-entry-repair-20261129",
       "producer_failures": [],
       "emitted": true,
       "KVM": false
-    }
+    },
+    "repair": "Keep DEFECT all-mutable-Source storage selection;fixture ownership marker applies only to C allocations,leaving license/version/llvm.metadata as container metadata. Expect seven native C globals for this fixture;no longer expect the earlier two-global selection. No GPL workaround or product admission filter."
   }
 }

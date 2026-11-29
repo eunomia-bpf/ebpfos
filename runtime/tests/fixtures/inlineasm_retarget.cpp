@@ -22,8 +22,14 @@ int main(int argc, char **argv) {
   module->setDataLayout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
   // These fixture definitions are new Source allocations. Production obtains
   // this existing ownership marker from its ordinary Native/Source binder.
-  if(sourceStorage)for(auto &global:module->globals())if(global.hasInitializer())
-    global.setMetadata("ebpfos.version.storage",MDNode::get(context,{}));
+  if(sourceStorage)for(auto &global:module->globals())if(global.hasInitializer()) {
+    // ELF/container metadata is not a C allocation owned by this version.
+    // The real Source binder marks C storage, not the packager's license or
+    // LLVM's retention table. Keep that same distinction in this fixture.
+    StringRef section=global.getSection();
+    if(section!="license" && section!="version" && section!="llvm.metadata")
+      global.setMetadata("ebpfos.version.storage",MDNode::get(context,{}));
+  }
   for (auto &function : *module) {
     for (StringRef name : {"target-cpu", "target-features", "tune-cpu"})
       function.removeFnAttr(name);
