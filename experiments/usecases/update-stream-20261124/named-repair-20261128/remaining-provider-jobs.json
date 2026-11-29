@@ -1,0 +1,51 @@
+{
+  "jobs": [
+    {
+      "job": 2543,
+      "trial": "1795937324562753989",
+      "request": "/workspaces/store/queue/job-2543/trials/1795937324562753989/request.json",
+      "returncode": 0,
+      "ended": 1795937356.2908494
+    },
+    {
+      "job": 2544,
+      "trial": "1795937334640657973",
+      "request": "/workspaces/store/queue/job-2544/trials/1795937334640657973/request.json",
+      "returncode": 0,
+      "ended": 1795937410.193333
+    },
+    {
+      "job": 2545,
+      "trial": "1795937544586596916",
+      "request": "/workspaces/store/queue/job-2545/trials/1795937544586596916/request.json",
+      "returncode": null,
+      "ended": null
+    },
+    {
+      "job": 2546,
+      "trial": "1795937545641026098",
+      "request": "/workspaces/store/queue/job-2546/trials/1795937545641026098/request.json",
+      "returncode": null,
+      "ended": null
+    },
+    {
+      "job": 2547,
+      "trial": "1795937546733623523",
+      "request": "/workspaces/store/queue/job-2547/trials/1795937546733623523/request.json",
+      "returncode": null,
+      "ended": null
+    },
+    {
+      "job": 2548,
+      "trial": "1795937547886613795",
+      "request": "/workspaces/store/queue/job-2548/trials/1795937547886613795/request.json",
+      "returncode": null,
+      "ended": null
+    }
+  ],
+  "free_bytes": 26217193472,
+  "per_job_planning_allowance_max_bytes": 1241680792,
+  "Source_frontends": 0,
+  "whole_stage_regeneration": false,
+  "guest_runs": 0
+}
