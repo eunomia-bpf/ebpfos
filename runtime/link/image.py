@@ -299,6 +299,8 @@ def pack_object(path, destination, *, compress=True,exported_functions=None):
             if private:
                 subprocess.run(['llvm-objcopy-18',*['--localize-symbol='+name for name in private],
                                 stripped],check=True)
+            from tools.aot.frames import symbolize_relocations
+            symbolize_relocations(stripped)
         # llvm-objcopy keeps both sections a module emitted under the same
         # name. libbpf derives one map per .rodata/.data/.bss name and
         # rejects the object when a name repeats (-EINVAL on

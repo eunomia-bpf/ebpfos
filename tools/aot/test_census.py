@@ -192,6 +192,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     original_elf, packed_elf = ELF(obj, machine=247), ELF(unpacked, machine=247)
     visibility={name:packed_elf.symbols[index][1]>>4 for index,name,*_ in packed_elf.functions()}
     assert visibility['entry']==1 and visibility['implementation']==0
+    assert frames(obj)==frames(unpacked)
     assert next(s.data for s in packed_elf.sections if s.name == '.BPF.koperations') == b'7\0first\0' b'7\0other\0'
     for section in packed_elf.sections:
         if section.header[2] & 4 or section.name in ('.BTF', '.BTF.ext'):
