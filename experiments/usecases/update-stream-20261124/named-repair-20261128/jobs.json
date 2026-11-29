@@ -2353,5 +2353,48 @@
       "cleanup": true,
       "scratch": "/var/tmp/ebpfos/job-2486"
     }
+  },
+  {
+    "job": 2489,
+    "status": "submitted",
+    "request_path": "/workspaces/store/queue/job-2489/trials/1795926978582960584/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261129-update-stream-component-repairs",
+        "--image",
+        "native",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-04/package",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--update-stream",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-final-packages-20261129/upstream-repaired.json",
+        "--postgres-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--segment-seconds",
+        "30",
+        "--switch-markers",
+        "--record-update-memory"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "priority": 0,
+      "memory_gib": 12.0,
+      "task": "2489",
+      "key": "job-2489",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2489"
+    }
   }
 ]
