@@ -305,7 +305,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | RQ4 保证 | 部分 | 第 8 项完成（混用 0）；退役缺口 2472 只靠实验侧 holder 绕开（见矛盾 6）；重复启动 Native 6 次 2 过 4 败，AOT **8 次 4 过 4 败**（1417 是第 8 次，关账后到 8；早先的"AOT 7 次 3 过"是 1417 关账前的数），失败原因是 guest OOM 或 HTTP 连续性；释放代码派发观测为 0：Native 646 次回调、AOT 765 次 |
 | RQ5 安全准入 | 部分 | 函数级份额 66–70%（下界）；整组件：ext4 Native 106/842（12.6%）、AOT 99/842（11.8%）、virtio 21/101（20.8%）；分层替换 1338（virtio，2534a0b29c）、1386（ext4 Native，72c1a60eab）、1720（ext4 AOT 99/743，c83292f1b4）通过，virtio AOT 分层未运行；28 个合法改动 12 接受 / 11 拒 / 5 open（9 个 stock 拒绝 + 2 个源协议发现）；真实修复 102/103 open |
 | RQ6 代价 | 部分 | 共享主机真实应用表已有；安静主机 120 臂**已跑**（105 读/15 排除，三臂同轮次，`quiet-host-20261124` 3fc22b9429：nginx aot/sto 0.6275、PostgreSQL 0.5049、Redis SET/GET 见报告）；逐调用代价缺 |
-| RQ7 用途 | 部分 | case 1、4 有数（4 的收益为负），case 2 五个 kept 组（78289b0587），case 3 有 PREEMPT_RT 对照（4c0229a235），case 5 有 gVisor 容器臂 0.073、verified 视图 0.676、VM 对照（048ec1cdf0）与 7.1.8 后回归（内外都 FAIL），3 个 CVE 仍缺；第 25 项对照表 8 行（84e75b2d48），只有 sched_ext 有历史计时 |
+| RQ7 用途 | 部分 | case 1、4 有数（4 的收益为负），case 2 五个 kept 组（78289b0587），case 3 有 PREEMPT_RT 对照（4c0229a235），case 5 有 gVisor 容器臂 0.073、verified 视图 0.676、**视图内外一个程序真正不同（tstamp cleared→kept）**、VM 对照（048ec1cdf0）与 7.1.8 后回归（内外都 FAIL），3 个 CVE 仍缺；第 25 项对照表 8 行（84e75b2d48），只有 sched_ext 有历史计时 |
 
 ---
 
@@ -319,7 +319,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | A4 安静主机 | 完成（有排除） | 120 臂，105 读、15 排除并逐条记录等待；三臂同轮次（`quiet-host-20261124`，3fc22b9429），主机并非独占 |
 | A5 第 23 项策略和系统调用 | 部分 | W2 namei（2211）与 W3 Bazel action（2228）各跑完十对并撤回（8e8b6431d1、14f169a4f8）；W1 pdirops 与 namei 系统调用部分仍无运行结果 |
 | A6 高频切换 | 完成 | 切换臂 Native 816,749 / AOT 656,769 个完整操作，混用 0（有限窗口、插桩）；固定版本臂 774,870 / 630,265；未完成选中工作 96（Native）/ 118（AOT） |
-| A7 case 决定性数字 | 部分 | case 3 有 PREEMPT_RT 对照（4c0229a235）；case 5 有 gVisor 容器臂 0.073（370426148f）、will 上 4,096 MiB 三臂（1674: nginx 视图内为 native 的 69.9%、视图本身 −10.9%）、VM 对照（048ec1cdf0）与 7.1.8 后回归（内外都 FAIL，bc5b2614b7）；3 个 CVE 仍缺；case 3 作用域臂 11-29 已执行到 Native `__rmqueue_pcplist+0x7eb`（2391，438.407 s，返回 1，故障栈含编译后 `ptview_bind`/`rule_bind_view`），但 0 个完成臂、无计时（252709800f） |
+| A7 case 决定性数字 | 部分 | case 3 有 PREEMPT_RT 对照（4c0229a235）；case 5 有 gVisor 容器臂 0.073（370426148f）、will 上 4,096 MiB 三臂（1674: nginx 视图内为 native 的 69.9%、视图本身 −10.9%）、**视图内外的 tstamp 程序（`RESULT` cleared→kept，8412396e79）**、VM 对照（048ec1cdf0）与 7.1.8 后回归（内外都 FAIL，bc5b2614b7）；3 个 CVE 仍缺；case 3 作用域臂 11-29 已执行到 Native `__rmqueue_pcplist+0x7eb`（2391，438.407 s，返回 1，故障栈含编译后 `ptview_bind`/`rule_bind_view`），但 0 个完成臂、无计时（252709800f） |
 | B1 真实更新流 | 部分 | 清单完成 26 个上游步骤（73c50b33a3）；**2317 在线跑通**：12 个记录中 11 个至少一个 text entry 上线（91.67%）、4 个全部产出上线（33.33%），19 trusted / 0 verified；逐步策略系统调用中位 0.169 ms；**2324 固定版本流**：79 个提交 34（43.04%）至少 1 个上线、32（40.51%）全部上线，100 次更新逐次最大间隔 10.935/26.446/51.933 ms（f79647c6ac、b5d78b99c3）；**具名故障修复后重跑 2354 是回退：同一 12 记录 2/12、0/12，见 §一 164**（b105d63eae） |
 | B2 对照表 | 部分 | 8 行，case 5 一行待数据 |
 | B3 执行计数 | 部分 | 996 下界（2303）+ 最终镜像四臂，并集 1,286 个不同入口 / 31,691 个运行定义的 3.68% |
@@ -416,7 +416,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
 | Case 2 | 部分 | 检查器 10/10 拒绝；按 9b2312e512 重判后 **5 组 kept**（1623/1794/1860/1875/1921），中位 −1.708 / −0.652 / −16.950 / −0.177 s；首个 kept 收益 1623，距 producer 1452 共 25,777.788270558 s；tcp_poll 中位 −87.8 ms 但 verified 0，全内核构建环候选是 verified 1 / trusted 0 且无收益 | will-agent-20261124（d06a80de48）、case2-result.md（78289b0587）、linux-kernel-agent-20261127/analysis.md（b86656c76d）、9b2312e512 |
 | Case 3 | 部分 | 超限比 1.662，19/20；PREEMPT_RT 对照已跑（超期 0.108% vs Native 0.759%），作用域臂仍阻塞 | ros2-scoped（10c8e95a68），will-20261127/preempt-rt.md（4c0229a235） |
 | Case 4 | 部分 | 按请求：完整请求代价 1.672/1.559（负收益），但**两类 URI 共存 2303 KEEP**（选中 +58,616.10 req/s、其他 +12,645.91，固定两类负载）；整驱动在线换上 2235：p99 −0.482290 ms / −4.61%、吞吐 +4.36%（KEEP）；ext4 在线 2259 −32.6 TPS（WITHDRAW） | request-http（e041b5c002、93d11219ec），upstream-live-20261128（152d7924d0） |
-| Case 5 | 部分 | 静态 61.7%（1,368/2,218）；容器相对 Native 视图外：gVisor 0.073（2008 的 637.83 对 1618 的 8,778.70）、verified 视图 0.676（1622）；视图内臂 1674：nginx 为 native 的 69.9%、PG 93.3%，视图本身（同镜像 aot-out → 视图内）nginx −10.9%、PG +3.8%、26/26 程序退出码相同；容器/peer 逐臂比值 gVisor 0.038–0.059、stock VM 0.895–1.150、Native 对照 0.723–1.286；phobos 三臂 2360–2362 的视图内 1,368 次加载全 trusted；7.1.8 后 memfd 回归内外都 FAIL；3 个 CVE 仍缺 | case5-verified-view（ddecdcdb79）；gvisor-20261127（370426148f）；gvisor-vm-20261124（048ec1cdf0）；post718-20261128（bc5b2614b7） |
+| Case 5 | 部分 | 静态 61.7%（1,368/2,218）；容器相对 Native 视图外：gVisor 0.073（2008 的 637.83 对 1618 的 8,778.70）、verified 视图 0.676（1622）；视图内臂 1674：nginx 为 native 的 69.9%、PG 93.3%，视图本身（同镜像 aot-out → 视图内）nginx −10.9%、PG +3.8%、26/26 程序退出码相同；容器/peer 逐臂比值 gVisor 0.038–0.059、stock VM 0.895–1.150、Native 对照 0.723–1.286；phobos 三臂 2360–2362 的视图内 1,368 次加载全 trusted；7.1.8 后 memfd 回归内外都 FAIL；**视图内外的 `tstamp` 程序不同（`RESULT` cleared→kept，唯一变化输入是发布的 `timestamp_truncate` 体，8412396e79）**；3 个 CVE 仍缺 | case5-verified-view（ddecdcdb79）；gvisor-20261127（370426148f）；gvisor-vm-20261124（048ec1cdf0）；post718-20261128（bc5b2614b7） |
 
 ---
 
