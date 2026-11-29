@@ -3282,3 +3282,25 @@ buffer-lifetime error, but is not claimed as the unique cause of2467's
 noncanonical address. Producer dry-run passes; actual closure compilation,
 trusted publication and scoped completion remain to be established. No new
 image, Native, kernel, benchmark setting, paper edit or observation guest.
+
+2474 completes03:48:07UTC,return0/23.217s,peakPSS442,237,952B against
+the8GiB reference and12GiB address-space limit. The existing single-component
+producer replaces the same persistent output with nine trusted text roots.
+Its actual link object contains the120-instruction owned collector,290-
+instruction link root,48-instruction operation visitor and24-instruction
+pointer helper. Link relocations0x318/0x380 take the proposed collector's
+address for both visitors;0x328/0x390 call those visitors before0x3c8 calls
+prepare. Collector stride4120 includes24-byte metadata and4096-byte owned
+payload, with the emitted move/rebase/copy loops. This establishes compiled
+closure, not successful execution or attribution of the noncanonical address.
+Full producer output stays in the store; owned-changes-producer-2474/summary.json
+records the compact result.
+
+Original1640scoped preparation against that actual package returns0 with
+40plans/four previews/14generated shells parsing successfully. The bootstrap
+is global, signals ready before after-bootstrap.sh and keeps its holder for
+the guest's lifetime. Original commands,1000us period,60s duration,5s warmup,
+10pairs,4CPU/4096MiB and host contention policy remain unchanged. Independent
+ordinary/site preparation covers only the new link root's original/candidate
+objects (two requests), beside publication. No new metric or runtime repair
+claim follows from these host preparations.

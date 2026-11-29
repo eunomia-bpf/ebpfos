@@ -2,18 +2,18 @@
   "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
   "requests": [
     {
-      "id": "callback-visitor-original",
-      "baseline": "callback-visitor-original",
+      "id": "owned-changes-link-original",
+      "baseline": "owned-changes-link-original",
       "family": "ptview-bootstrap",
       "files": "{tree}/inputs/prepared/export/files.json",
-      "functions": ["bpf_operations_visit_changes"]
+      "functions": ["bpf_kernel_rule_link_create"]
     },
     {
-      "id": "callback-visitor-retained",
-      "baseline": "callback-visitor-original",
+      "id": "owned-changes-link-retained",
+      "baseline": "owned-changes-link-original",
       "family": "ptview-bootstrap",
       "files": "{tree}/raw/ptview-retain-20261128/package/files.json",
-      "functions": ["bpf_operations_visit_changes"]
+      "functions": ["bpf_kernel_rule_link_create"]
     }
   ]
 }

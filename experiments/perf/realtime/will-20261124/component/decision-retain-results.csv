@@ -60,3 +60,4 @@ callback_text_helper_only_ordinary_site_guest_incomplete,2454,179591945529531773
 callback_visitor_lto_closure_single_component_producer,2462,1795920402632366651,0,33.268,8,0,0
 callback_visitor_scoped_bootstrap_published_loop_efault,2467,1795921646390627126,1,660.939,8,0,0
 callback_visitor_ordinary_site_load_infrastructure,2468,1795921647423287198,0,389.467,0,1,0
+owned_change_bytes_single_component_producer,2474,1795924062871639219,0,23.217,9,0,0
