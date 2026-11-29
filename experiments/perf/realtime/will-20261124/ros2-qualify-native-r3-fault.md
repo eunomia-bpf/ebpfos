@@ -3537,3 +3537,16 @@ establish a performance gain. Timing values remain in the actual per-arm
 metrics until this original40-arm cohort finishes. Raw and scripts are
 unchanged;00-aot-process is active and no arm is repeated. The compact
 checkpoint is source-export-scoped-run-2492/progress.json.
+
+At05:27:45UTC the same2492cohort has five completed exports out of40;
+01-aot-workloads is active. Newly completed00-aot-process and01-aot-process
+both export0, observe joint position[1.0] and retain all requested metric
+fields. Their bootstrap and loop publication/restoration match the preceding
+three arms; their kernel logs have zero warnings,BUG,Oops and CPA records.
+Both retain controller-manager status1 and all other command statuses0.
+Thus all three completed process-scope arms have that nonzero status, while
+the two completed common-workload arms have all statuses0. This association
+is retained without assigning an unobserved cause or repeating an arm.
+The one original cohort continues unchanged; timing comparison remains
+pending its completion. The existing progress record now retains all five
+completed arms, with raw results and per-arm timing values in the store.

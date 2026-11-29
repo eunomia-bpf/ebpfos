@@ -3,11 +3,11 @@
   "trial": "1795927662075196788",
   "source_commit": "1b405a0667",
   "status": "Running",
-  "observed_at": "2026-11-29T05:13:20Z",
+  "observed_at": "2026-11-29T05:27:45Z",
   "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-source-export",
   "planned_arms": 40,
-  "completed_exports_at_observation": 3,
-  "active_arm_at_observation": "00-aot-process",
+  "completed_exports_at_observation": 5,
+  "active_arm_at_observation": "01-aot-workloads",
   "completed": [
     {
       "arm": "00-native-workloads",
@@ -36,6 +36,26 @@
       "observed_joint_positions": [1.0],
       "kernel_log_bytes": 14034,
       "kernel_log_lines": 252
+    },
+    {
+      "arm": "00-aot-process",
+      "guest_export_returncode": 0,
+      "guest_export_seconds": 373.23937009461224,
+      "all_command_statuses_zero": false,
+      "nonzero_statuses": {"controller-manager": 1},
+      "observed_joint_positions": [1.0],
+      "kernel_log_bytes": 13898,
+      "kernel_log_lines": 250
+    },
+    {
+      "arm": "01-aot-process",
+      "guest_export_returncode": 0,
+      "guest_export_seconds": 374.54078207165,
+      "all_command_statuses_zero": false,
+      "nonzero_statuses": {"controller-manager": 1},
+      "observed_joint_positions": [1.0],
+      "kernel_log_bytes": 14102,
+      "kernel_log_lines": 253
     }
   ],
   "common_actual_publication": {
@@ -59,5 +79,5 @@
   "common_kernel_observations": {"warnings": 0, "bugs": 0, "oops": 0, "cpa_zero_pte": 0},
   "all_required_metric_fields_present_in_each_completed_arm": true,
   "performance_report": "Pending completion of the one original cohort. Existing per-arm metrics and all raw output remain in the store; no performance gain is inferred from this progress record.",
-  "boundary": "The corrected component reaches actual scoped publication, restoration and ROS2 execution in these three arms. This is finite execution evidence, not proof of every entry's execution or absence of allocator corruption. The loop's negative return,150pipeline findings and controller-manager status1 remain explicit; publication is not reported as a completely successful whole package. No arm is repeated."
+  "boundary": "The corrected component reaches actual scoped publication, restoration and ROS2 execution in these five arms. This is finite execution evidence, not proof of every entry's execution or absence of allocator corruption. The loop's negative return,150pipeline findings and controller-manager status1 in all three completed process-scope arms remain explicit; publication is not reported as a completely successful whole package. No arm is repeated."
 }
