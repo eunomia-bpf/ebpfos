@@ -432,7 +432,7 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
             source_version = version_map.get(origin.get("files"))
             if source_version:
                 origin = dict(origin, recorded_version=origin["version"], version=source_version)
-                version = dict(version, origin=origin)
+                row = dict(row, origin=origin)
             versions[(str(origin["pair"]), origin["version"])] = row
     kernel = Path("kernel").resolve()
 
