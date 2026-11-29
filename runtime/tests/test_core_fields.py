@@ -220,10 +220,13 @@ word unrelated(void){return untouched.pointer!=0;}
             ('new','word added[5];word padding;struct slots slots;word value;',
              'return dynamic_bump(&p->slots.retained[i])+dynamic_bump(&p->added[i])+p->value;')]:
             path=tmp_path/(mode+'-dynamic-'+label+'.c')
-            path.write_text(dynamic_types+'struct state {'+fields+'};struct owner {struct state *data;};'
+            path.write_text(dynamic_types+'struct state {'+fields+'};struct owner {struct state *volatile data;};'
                 '__attribute__((noinline)) word dynamic_bump(word *p){*p+=3;return *p;}'
                 'word dynamic_entry(struct owner *o,unsigned i){struct state *p=o->data;'+body+'}'+
-                ('word dynamic_first(struct owner *o){return o->data->added[0];}' if label=='new' else ''))
+                ('word dynamic_first(struct owner *o){return o->data->added[0];}'
+                 'word dynamic_choose(struct owner *o,struct owner *other,int pick,unsigned i){'
+                 'struct state *a=o->data,*b=other->data;struct state *p=pick?a:b;'
+                 'return p->value+p->slots.retained[i]+p->added[i];}' if label=='new' else ''))
             output=tmp_path/(mode+'-dynamic-'+label+'.bc')
             command=['clang-18','-O0','-Xclang','-disable-O0-optnone'] if mode=='separate' and label=='new' else ['clang-18','-O1']
             subprocess.run([*command,'-g','-emit-llvm','-c',path,'-o',output],check=True)
@@ -254,11 +257,16 @@ word unrelated(void){return untouched.pointer!=0;}
         main=tmp_path/(mode+'-dynamic-main.c')
         main.write_text(dynamic_types+'struct original {word padding;struct slots slots;word value;};'
             'struct view {void *original;word added[5];};struct owner {void *data;};'
-            'word dynamic_entry(struct owner*,unsigned);word dynamic_first(struct owner*);int generated(void*,void*,void*) __asm__("'+detail['initializer']+'");'
+            'word dynamic_entry(struct owner*,unsigned);word dynamic_first(struct owner*);'
+            'word dynamic_choose(struct owner*,struct owner*,int,unsigned);int generated(void*,void*,void*) __asm__("'+detail['initializer']+'");'
             'int main(void){struct original original={99,{{7,8,9,10,11}},7};struct view view={0};struct owner owner={&view};'
             'if(generated(&original,&view,0) || dynamic_first(&owner)!=10)return 1;'
             'for(unsigned round=1;round<=2;++round)for(unsigned i=0;i<5;++i)'
             'if(dynamic_entry(&owner,i)!=24+2*i+6*round || original.slots.retained[i]!=7+i+3*round || view.added[i]!=10+i+3*round)return 2;'
+            'struct original second={199,{{40,41,42,43,44}},17};struct view other={0};struct owner alternate={&other};'
+            'if(generated(&second,&other,0))return 3;for(unsigned i=0;i<5;++i)other.added[i]=60+i;'
+            'for(unsigned i=0;i<5;++i)if(dynamic_choose(&owner,&alternate,1,i)!=36+2*i || '
+            'dynamic_choose(&owner,&alternate,0,i)!=117+2*i)return 4;'
             'return original.padding!=99 || original.value!=7;}')
         executable=tmp_path/(mode+'-dynamic-check')
         subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)

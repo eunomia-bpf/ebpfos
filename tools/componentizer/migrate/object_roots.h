@@ -87,12 +87,43 @@ std::vector<LoadInst *> roots(Function &function,StringRef owner,StringRef membe
  }
  return result;
 }
+std::vector<Instruction *> ownerRoots(Function &function,StringRef owner,StringRef slot) {
+ auto loads=roots(function,owner,slot);
+ std::set<Instruction *> origins(loads.begin(),loads.end()),merges;
+ SmallVector<Instruction *,16> pending(loads.begin(),loads.end());
+ while(!pending.empty()) {
+  auto *value=pending.pop_back_val();
+  for(auto *user:value->users())if(isa<PHINode>(user)||isa<SelectInst>(user)) {
+   auto *merge=cast<Instruction>(user);
+   if(merge->getType()->isPointerTy()&&merges.insert(merge).second)pending.push_back(merge);
+  }
+ }
+ // A merge retains the configured whole-record representation when all its
+ // pointer inputs have that representation. Discover loops before resolving
+ // their inputs, so a loop-carried owner pointer remains the same SSA value.
+ bool changed=true;
+ while(changed) {
+  changed=false;
+  for(auto it=merges.begin();it!=merges.end();) {
+   auto *merge=*it;bool same=true;
+   for(auto &operand:merge->operands())if(operand->getType()->isPointerTy()) {
+    auto *input=dyn_cast<Instruction>(operand.get());
+    if(!(input&&(origins.count(input)||merges.count(input)))&&
+       !isa<ConstantPointerNull>(operand.get())&&!isa<UndefValue>(operand.get()))same=false;
+   }
+   if(!same){it=merges.erase(it);changed=true;}else ++it;
+  }
+ }
+ std::vector<Instruction *> result(loads.begin(),loads.end());
+ for(auto &instruction:instructions(function))if(merges.count(&instruction))result.push_back(&instruction);
+ return result;
+}
 StructType *ownerShape(Module &module,StringRef owner,StringRef slot,DICompositeType *state) {
  // One configured owner slot denotes the same Source record throughout its
  // module. Offset-zero readers can contain only a load, with no named local
  // or typed GEP; recover their representation from another complete user.
  for(auto &function:module) {
-  for(auto *root:roots(function,owner,slot))
+  for(auto *root:ownerRoots(function,owner,slot))
    if(rootRecord(root,false,state)==state)
     if(auto *shape=rootShape(root,state,module.getDataLayout(),false))return shape;
   // Unoptimized reference modules retain out-of-line accessors, whose Source
@@ -135,7 +166,7 @@ void debugRoot(Function &function,Value *root,DIType *type) {
 }
 }
 namespace {
-void relocateRootFields(Module &module,LoadInst *root,DICompositeType *oldState,
+void relocateRootFields(Module &module,Instruction *root,DICompositeType *oldState,
  DICompositeType *newState,StructType *oldShape,StructType *newShape,
  const std::map<std::string,Field> &oldFields,const std::vector<Access> &memory,json::Array &report,
  StringRef owner={},StringRef slot={},unsigned argument=0) {

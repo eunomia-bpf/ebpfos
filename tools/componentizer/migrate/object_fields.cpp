@@ -27,7 +27,7 @@ int main(int argc,char **argv) {
   if(!oldShape)throw std::runtime_error("original owner module has no complete data-slot shape");
   if(!newShape)throw std::runtime_error("candidate owner module has no complete data-slot shape");
   
-  struct Plan {LoadInst *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;};
+  struct Plan {Instruction *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;};
   std::vector<Plan> plans;std::map<std::string,Field> additions;std::map<std::string,APInt> defaults;
   for(int i=9;i<argc;++i) {
    auto pair=StringRef(argv[i]).split('=');APInt number;
@@ -35,12 +35,13 @@ int main(int argc,char **argv) {
    defaults.insert_or_assign(pair.first.str(),number);
   }
   for(auto &function:*after) {
-   auto candidates=roots(function,argv[5],argv[6]);std::vector<LoadInst *> current;
+   auto candidates=ownerRoots(function,argv[5],argv[6]);std::vector<Instruction *> current;
    for(auto *root:candidates) {
     auto *record=rootRecord(root,false,newState);
     if(!record||record==newState)current.push_back(root);
    }
    if(current.empty())continue;
+   std::set<User *> boundRoots(current.begin(),current.end());
    auto oldFields=recordFields(oldShape,oldState,before->getDataLayout());
    for(auto *root:current) {
     auto fields=recordFields(newShape,newState,layout);
@@ -53,7 +54,7 @@ int main(int argc,char **argv) {
     }
     // Access carries pointers into its field map; rebuild after moving maps.
     plans.push_back({root,std::move(oldFields),std::move(fields),{},oldShape});
-    plans.back().memory=accesses(root,plans.back().newFields,layout);
+    plans.back().memory=accesses(root,plans.back().newFields,layout,&boundRoots);
     oldFields=recordFields(oldShape,oldState,before->getDataLayout());
    }
   }
