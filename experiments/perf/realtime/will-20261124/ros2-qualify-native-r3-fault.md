@@ -3501,3 +3501,16 @@ instructions. These are compiled closure facts, not successful publication.
 Full raw stays in the store; source-export-producer-2491/summary.json retains
 the producer and parallel retained-input findings. No extra image, Native,
 kernel, check, timing setting or paper change is made.
+
+The actual package passes the original scoped preparation:40plans/four
+previews/14generated shells parse successfully. The plan equals2487's after
+normalizing only its raw output destination.2492/trial1795927662075196788
+starts04:47:42UTC on1b405a0667,VERIFY/kvm8GiB reference and12GiB address-space
+limit;14GiB was available before submission. Its actual live queue command,
+request,lane,group,memory and shared cwd match the original40-arm command.
+The ten-root global bootstrap is ready before scoped publishers, and its
+owner remains until guest shutdown. The one package stays unchanged while
+this reader runs. Small selection is source-export-scoped-start-2492/
+selection.json. No new verifier/site verdict is transferred from prior
+components or used as a publication gate. The source-address correction's
+actual publication/workload result is still pending; no new metric is claimed.
