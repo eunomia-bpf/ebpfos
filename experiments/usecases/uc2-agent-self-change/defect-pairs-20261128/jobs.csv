@@ -36,3 +36,15 @@ job,task,returncode,receipt
 2693,REFUSAL_SCOPE_HOST_PROOF,0,/workspaces/store/queue/job-2693/trials/1795963700799116667/receipt.json
 2695,REFUSAL_SCOPE_RETAINED_REPORT,0,/workspaces/store/queue/job-2695/trials/1795963756263176978/receipt.json
 2696,LEGACY_REFUSAL_SCOPE_RETAINED_REPORT,0,/workspaces/store/queue/job-2696/trials/1795964011836391624/receipt.json
+2698,COMPILER_REFRESH,0,/workspaces/store/queue/job-2698/trials/1795965138131741578/receipt.json
+2699,GENERATED_STORAGE_KVM_CONTROL,0,/workspaces/store/queue/job-2699/trials/1795965157791015967/receipt.json
+2701,EXPORTER_LEAF_REFRESH,0,/workspaces/store/queue/job-2701/trials/1795965300665131261/receipt.json
+2702,PAIR97_PRODUCER_BASELINE,0,/workspaces/store/queue/job-2702/trials/1795965368229376503/receipt.json
+2709,VERSION_STORAGE_COMPILER,0,/workspaces/store/queue/job-2709/trials/1795966751409166409/receipt.json
+2711,VERSION_STORAGE_UNIT,0,/workspaces/store/queue/job-2711/trials/1795966851897963843/receipt.json
+2712,PAIR97_PRODUCER_STORAGE,0,/workspaces/store/queue/job-2712/trials/1795966853026128426/receipt.json
+2715,COMPILED_INPUT_PROOF_TYPE,1,/workspaces/store/queue/job-2715/trials/1795967251017504920/receipt.json
+2717,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2717/trials/1795967299614674828/receipt.json
+2718,COMPILED_INPUT_PROOF_TIME,1,/workspaces/store/queue/job-2718/trials/1795967430014969694/receipt.json
+2720,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2720/trials/1795967478144981704/receipt.json
+2723,COMPILED_INPUT_RECORD_PROOF,,/workspaces/store/queue/job-2723/trials/1795967736234720196/receipt.json
