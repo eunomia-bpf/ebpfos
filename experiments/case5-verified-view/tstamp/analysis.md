@@ -47,9 +47,18 @@ per fix, two counts: how many of the patch's own distinctive added lines are
 present in `kernel/`, and how many of the lines it removes are gone. The added
 side decides, because those lines exist only if the fix was applied; the removed
 side alone does not, since many of these patches were based on newer text than
-the frozen tree. By that rule 43 add no line the tree has, 17 add some, and 1,
-a522dd871024, adds all 2 of its lines, so that fix is already in the image;
-214897acc8c2 is deletion-only and its removal is applied.
+the frozen tree. By that rule 43 add no line the tree has, 17 add some, and
+214897acc8c2 is deletion-only with its removal applied.
+
+Matching lines are still not proof. a522dd871024 adds all 2 of its lines, which
+alone would read "in the image", but its message says `Fixes: 669bb5af15d4` and
+that base is one of the 63: it reads partial 1/4, and the frozen `fs/dcache.c`
+has no `inode_notify_dead` at all, only the bare `fsnotify_inoderemove()` that
+predates 669bb5. The lines match because the fix restores text that existed
+before its base changed it. A fix whose declared base is a candidate the image
+does not wholly hold is therefore marked `base-absent` (1 here, a522dd871024).
+**No forward fix in the set is wholly in the image**; the only wholly-applied
+entry is the revert 214897acc8c2.
 
 Chosen: 55a0c91000646b008261e3b1e15d1e774f3026e4, merged 2026-11-05, "vfs:
 preserve subsecond timestamps at filesystem time limits" (`timestamp_truncate`,
