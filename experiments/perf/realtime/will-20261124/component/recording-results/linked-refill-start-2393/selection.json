@@ -1,0 +1,26 @@
+{
+  "source_commit": "4372e8fc40",
+  "job": 2393,
+  "trial": "1795911806080167681",
+  "request": "/workspaces/store/queue/job-2393/trials/1795911806080167681/request.json",
+  "selected_request_matches": true,
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "address_space_limit_bytes": 12884901888,
+  "status_at_selection": {
+    "Running": {
+      "enqueued_at": "2026-11-29T00:23:26.733588490Z",
+      "start": "2026-11-29T00:23:26.853435514Z"
+    }
+  },
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ptview-refill-linked",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "available_gib_before_submission": 23,
+  "prepare_returncode": 0,
+  "generated_shells": 4,
+  "shell_parse_failures": 0,
+  "staged_observer_ast_parse": 0,
+  "reason": "Untimed sparse malformed-unlink and paired buddy-refill observation after named2371 deferred-activation coverage defect; both refill boundaries now enable before linked-free probe registration.",
+  "boundary": "Current2390 corrected component, original first Native/workloads arm and600s bound. No timed-arm repeat, image rebuild, tuning or new runtime/publication check. Running is not actual probe activation or repair. Full compressed raw remains outside Git; only small summaries retained."
+}
