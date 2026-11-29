@@ -43,3 +43,5 @@ linked_refill_retained_analysis,2395,1795912148864768081,0,0.706,0,0,0
 linked_normal_replay_outer,2392,1795911104346469960,0,620.783,0,0,0
 stopped_ring_owner_lookup_failure,2403,1795912475975600459,1,547.15,0,0,0
 stopped_ring_exported_analysis,2409,1795913087909642565,0,0.731,0,0,0
+named_ring_observer_ioctl_length_failure,2412,1795913389361476878,1,531.613,0,0,0
+named_ring_exported_analysis,2413,1795913975387419250,0,0.713,0,0,0

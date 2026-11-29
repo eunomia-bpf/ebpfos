@@ -2777,3 +2777,27 @@ Selection is retained in named-rings-start-2412/selection.json; full compressed
 raw stays outside Git. The historical malformed new_slab unlink at
 __rmqueue_pcplist+0x7f2 remains the earliest identified invalid operation,
 followed by the poisoned-node unlink at+0x7eb. No new scoped metrics exist.
+
+2412 ends00:58:41UTC,return1/531.613s. The4,364-line,316,380-byte
+transcript retains four __rmqueue_pcplist+0x7eb RIP records, which may include
+console/ring duplicates, and0completion markers. The observer successfully
+names PID79 ptview-perf but then exits with ValueError: ioctl string arg too
+long while installing the linked-free expression through fcntl.ioctl's
+immutable byte-string argument. That happens after20rings register and before
+global ready. The stopped walk returns to init after73process leaders with
+no named owner; all20ring reads fail and no pending bytes are recovered.
+This concrete observer exit explains the absent owner in this run without
+requiring a PID-space explanation; it does not establish2403's exit cause.
+
+2413/trial1795913975387419250 is the retained-data reader,return0/0.713s.
+Its actual queue command matches the retained VERIFY/heavy4GiB request.
+It decodes all98,728exported bytes with0loss records,229decision allocations,
+0frees and46each refill-before/after records,0malformed unlinks. The collector
+reports no error or compressed-bound exhaustion. Zero samples after observer
+exit do not establish a repaired allocator. No empty-tail analysis runs.
+Peak PSS is1,921,661,952bytes for2412 and56,056,832bytes for2413.
+Full raw remains in the store; compact result is named-rings-run-2412/summary.json.
+The next observation must pass the existing filter's complete buffer through
+the ioctl mutable-buffer API so Python's immutable-string limit cannot stop
+the collector. Frozen images, Native, kernel, benchmark settings and paper
+stay unchanged; no timed arm is repeated and no allocator repair is claimed.

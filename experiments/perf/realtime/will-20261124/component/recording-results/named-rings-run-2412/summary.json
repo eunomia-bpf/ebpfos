@@ -1,0 +1,50 @@
+{
+  "diagnostic": {
+    "job": 2412,
+    "trial": "1795913389361476878",
+    "returncode": 1,
+    "elapsed_seconds": 531.613,
+    "peak_pss_bytes": 1921661952
+  },
+  "reader": {
+    "job": 2413,
+    "trial": "1795913975387419250",
+    "selected_request_matches": true,
+    "returncode": 0,
+    "elapsed_seconds": 0.713,
+    "peak_pss_bytes": 56056832
+  },
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ptview-named-rings",
+  "serial_bytes": 316380,
+  "serial_lines": 4364,
+  "completion_markers": 0,
+  "faults": {"__rmqueue_pcplist+0x7eb": 4},
+  "observer_registration": {
+    "pid": 79,
+    "owner_comm": "ptview-perf",
+    "owner_name_result": 0,
+    "raw_ring_count": 20,
+    "linked_free_probe_definition_errno": 0,
+    "linked_free_ring_count": 0,
+    "ready_records": 0
+  },
+  "observer_exception": "ValueError: ioctl string arg too long",
+  "exception_site": "open_raw: fcntl.ioctl(fd, 0x40082406, expression.encode()+b'\\0') while opening ptview_free_linked",
+  "stopped_ring_owners": 0,
+  "stopped_task_count": 73,
+  "stopped_task_walk_returned_to_init": true,
+  "stopped_ring_errors": 20,
+  "stopped_ring_error": "observer process not found in stopped task list",
+  "stopped_tail_bytes": 0,
+  "decoded_bytes": 98728,
+  "total_bytes": 98728,
+  "lost_records": 0,
+  "allocation_count": 229,
+  "free_count": 0,
+  "refill_observations": {"ptview_refill_before": 46, "ptview_refill_after": 46},
+  "invalid_unlinks": 0,
+  "stream_error": null,
+  "stream_compressed_limit_reached": false,
+  "new_scoped_metrics": false,
+  "boundary": "The observer exits on Python's immutable ioctl argument length limit before global ready; its named process is absent from the later stopped task list. Thus20ring ownership failures are not evidence of a PID namespace mismatch or empty fault interval. The four transcript RIP records may include console/ring duplicates. Exported zero malformed samples and46paired refill observations do not repair or identify the earlier allocator corruptor. No empty-tail analysis is run. Full compressed raw and exact queue trials remain in the store; no timed arm, image/kernel/Native/settings/paper change or publication gate is added."
+}
