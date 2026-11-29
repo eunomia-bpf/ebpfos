@@ -65,19 +65,19 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     GlobalVariable &global=*candidate;
     if(global.getSection()==".ksyms" || privateStorage(global))continue;
     if(!uses.live.contains(&global) && !uses.opaque)continue;
-    // A version can introduce a file-local allocation absent from the
+    // A version can introduce a source allocation absent from the
     // frozen Native image. Its real source initializer is program data,
     // rather than a relocation to a kernel object that does not exist.
     // Source-name recovery above has already rebound existing allocations.
     SmallVector<DIGlobalVariableExpression *,2> definitions;
     ebpfos::sourceGlobalDebug(global,definitions);
-    bool sourceLocal=global.hasLocalLinkage() || llvm::any_of(definitions,[](auto *description) {
+    bool sourceDefinition=global.hasLocalLinkage() || llvm::any_of(definitions,[](auto *description) {
       auto *variable=description->getVariable();
-      return variable->isLocalToUnit() && variable->isDefinition();
+      return variable->isDefinition();
     });
     // Unit extraction gives file-local definitions weak_odr linkage so they
     // can be composed again. Their retained C declaration still owns the cell.
-    if(sourceLocal && global.hasInitializer() &&
+    if(sourceDefinition && global.hasInitializer() &&
         allocations.absent(global.getName())) {
       global.setMetadata("ebpfos.version.storage",MDNode::get(module.getContext(),{}));
       rows.push_back(json::Object{{"symbol",global.getName().str()},

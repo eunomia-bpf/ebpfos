@@ -34,6 +34,10 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     request=result['records'][0]
     assert request['additional_functions']==request['lower_functions']==['generated_iterator','generated_stub']
     assert request['units']==[] and json.loads((proposal/'proposal.json').read_text())['functions']==['old_root']
+    result=stream.refresh_stream_inputs(tree,tmp_path/'refresh-known',[13],
+        {'fs/example.c:old_root'},dry_run=True)
+    assert result['records'][0]['lower_functions']==['old_root']
+    assert result['records'][0]['units']==[str(unit)]
     # After replacing a retained producer input, logical-path restoration
     # selects its newest bytes and preserves the previous raw input.
     from tools.aot.outputs import compress_retained,restore_retained

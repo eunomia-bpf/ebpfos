@@ -156,9 +156,9 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
             item=grouped.setdefault(str(proposal),dict(proposal=str(proposal),units=[],functions=[]))
             item['units']=sorted(set(item['units'])|{str(Path(row['unit']).parent)for row in existing})
             item['functions']=sorted(set(item['functions'])|names)
+            item['lower_functions']=sorted(set(item.get('lower_functions',item['functions']))|names)
             if additional:
                 item['additional_functions']=sorted(set(item.get('additional_functions',[]))|additional)
-                if not item['units']:item['lower_functions']=item['additional_functions']
         if input_port:
             # A failed frontend has a retained proposal but no extracted unit
             # path in the inventory. Refresh its requested source too; successful

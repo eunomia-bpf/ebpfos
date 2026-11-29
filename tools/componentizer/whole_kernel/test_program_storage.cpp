@@ -7,6 +7,7 @@
 #include "llvm/IR/Verifier.h"
 #include <cassert>
 using namespace llvm;
+extern "C" { long storage_control_native_object = 23; }
 int main() {
   LLVMContext context;Module module("storage",context);
   auto *word=Type::getInt64Ty(context);
@@ -69,4 +70,40 @@ int main() {
   assert(ebpfos::isSideStorage(*side,true));
   assert(module.getNamedAlias("side_alias")==sideAlias);
   assert(!verifyModule(module,&errs()));
+
+  // C visibility does not turn a new source definition into a Native
+  // import. The real executable's symbol inventory distinguishes new
+  // definitions, existing allocations and declarations with no initializer.
+  Module additions("source-additions",context);
+  DIBuilder addedDebug(additions);
+  auto *addedFile=addedDebug.createFile("added.c","/");
+  auto *addedUnit=addedDebug.createCompileUnit(dwarf::DW_LANG_C,addedFile,"test",false,"",0);
+  auto *addedType=addedDebug.createBasicType("word",64,dwarf::DW_ATE_unsigned);
+  auto added=[&](StringRef name,bool local,bool definition) {
+    auto *value=new GlobalVariable(additions,word,false,
+        local?GlobalValue::InternalLinkage:GlobalValue::ExternalLinkage,
+        definition?ConstantInt::get(word,13):nullptr,name);
+    value->addDebugInfo(addedDebug.createGlobalVariableExpression(addedUnit,name,name,
+        addedFile,1,addedType,local,definition));
+    return value;
+  };
+  auto *publicCell=added("new_public_cell",false,true);
+  auto *privateCell=added("new_private_cell",true,true);
+  auto *existingCell=added("storage_control_native_object",false,true);
+  auto *declarationCell=added("missing_declaration",false,false);
+  auto *readAdded=Function::Create(FunctionType::get(word,false),
+      GlobalValue::ExternalLinkage,"read_added",additions);
+  IRBuilder<> addedBuilder(BasicBlock::Create(context,"entry",readAdded));
+  Value *sum=ConstantInt::get(word,0);
+  for(auto *value:{publicCell,privateCell,existingCell,declarationCell})
+    sum=addedBuilder.CreateAdd(sum,addedBuilder.CreateLoad(word,value));
+  addedBuilder.CreateRet(sum);addedDebug.finalize();
+  ebpfos::native_set::importNativeSymbolRelocations(additions,"/proc/self/exe");
+  for(auto *value:{publicCell,privateCell}) {
+    assert(value->hasInitializer() && value->getMetadata("ebpfos.version.storage"));
+    assert(cast<ConstantInt>(value->getInitializer())->getZExtValue()==13);
+  }
+  for(auto *value:{existingCell,declarationCell})
+    assert(!value->hasInitializer() && value->getSection()==".ksyms");
+  assert(!verifyModule(additions,&errs()));
 }
