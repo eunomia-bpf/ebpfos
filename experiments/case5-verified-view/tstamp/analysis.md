@@ -42,6 +42,26 @@ userspace without a missing config is `timestamp_truncate` (fs/inode.c, row
   ship no userspace test; their kernelside triggers would be programs I write,
   not an upstream test.
 
+Why no upstream-shipped test program witnesses it: of the 401 indexed fixes
+merged after v7.1.8, 63 touch a name the 1622 run publishes, and only two of
+those 63 ship a `tools/testing/selftests/` program. Both are
+`set_layers_via_fds.c`:
+
+- `ca62fc8c6b18` (#18, mount setup `EPERM` when `override_creds` dropped
+  CAP_SYS_ADMIN) is confirmed by an upstream test that does fail here:
+  `set_layers_via_fds:set_override_creds_nomknod` fails on the frozen image
+  (`guest-results-mm-1618.csv`, `reproducers-will-20261124`, 5/7 tests pass),
+  and `set_layers_via_detached_mount_fds` fails for `8457ca071fab`'s stale
+  `/tmp` expectations. But the body the failure needs is `ovl_fill_super` ->
+  `ovl_get_upper`/`ovl_get_layers` in `fs/overlayfs/super.c`, and the census
+  has no row for any of them (`all-paths.csv`: zero hits; 0 of the 1,368
+  published names). The view cannot publish a body that is not a definition,
+  so this test answers the same on both sides.
+- `aaed66fadba2` ships `set_layers_via_fds.c` for `ovl_create_real`/
+  `ovl_permission`; its subtest already ran equal inside and outside
+  (`inside-outside-1622.csv`), because the view publishes the same text.
+  Not `08471914d6bb` (`ns_test.c`): it touches no published name.
+
 ## Test program
 
 `tstamp/tstamp_test.c` (built by `view.py --build-reproducers --selftest-group
