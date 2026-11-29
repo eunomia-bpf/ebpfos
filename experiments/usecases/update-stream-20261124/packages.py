@@ -683,7 +683,7 @@ def main():
                                         args.out, dry_run=args.dry_run)
         print(json.dumps(result))
         return
-    if args.load_linked_package:
+    if args.load_linked_package or args.load_linked_controller_plan:
         print(json.dumps(load_linked_packages(args.tree.resolve(),args.out.resolve(),
             args.load_linked_package,dry_run=args.dry_run,map_create_package=args.map_create_package,
             controller_plan=args.load_linked_controller_plan)))
