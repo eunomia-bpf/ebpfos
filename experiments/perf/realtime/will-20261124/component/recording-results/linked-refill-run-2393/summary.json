@@ -1,0 +1,69 @@
+{
+  "diagnostic": {
+    "job": 2393,
+    "trial": "1795911806080167681",
+    "returncode": 1,
+    "elapsed_seconds": 305.502,
+    "peak_pss_bytes": 1886376960
+  },
+  "reader": {
+    "job": 2395,
+    "trial": "1795912148864768081",
+    "returncode": 0,
+    "elapsed_seconds": 0.706,
+    "peak_pss_bytes": 46541824
+  },
+  "ordinary_site": {
+    "job": 2392,
+    "trial": "1795911104346469960",
+    "returncode": 0,
+    "elapsed_seconds": 620.783,
+    "peak_pss_bytes": 6469108736
+  },
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ptview-refill-linked",
+  "site_out": "/workspaces/store/trees/edit-loop-native/raw/ptview-linked-sites-20261129",
+  "serial_lines": 4215,
+  "serial_bytes": 283096,
+  "fault_rip_records": {
+    "__rmqueue_pcplist+0x7eb": 4
+  },
+  "completed_arms": 0,
+  "completion_markers": 0,
+  "stream": {
+    "bytes": 420976,
+    "error": null,
+    "compression": "gzip-1",
+    "compressed_limit_bytes": 1073741824,
+    "compressed_limit_reached": false,
+    "boundary": "Collector stop or compressed size bound may omit a still-running guest tail."
+  },
+  "decoded_bytes": 420976,
+  "lost_records": 0,
+  "allocation_count": 19,
+  "free_count": 0,
+  "refill_observations": {
+    "ptview_refill_before": 1023,
+    "ptview_refill_after": 945
+  },
+  "malformed_unlink_samples": 0,
+  "refill_filters": [
+    {
+      "event": "refill_filter",
+      "name": "ptview_refill_before",
+      "opened": 4,
+      "expected": 4
+    },
+    {
+      "event": "refill_filter",
+      "name": "ptview_refill_after",
+      "opened": 4,
+      "expected": 4
+    }
+  ],
+  "global_observer_ready": false,
+  "linked_free_perf_open_complete": false,
+  "normal_final_verdicts_missing": 10,
+  "site_open": 10,
+  "new_scoped_metrics": false,
+  "boundary": "Paired refill probes now deliver before and after records while later linked-free registration remains incomplete. Zero delivered malformed unlink records does not establish absence at the later fault or allocator repair. Four RIP records may include duplicate console/ring reports, not four independent corruptions. Guest perf rings may retain a tail not exported before fault; inspect this as an observation limitation, not established cause. Independent2392 outer success wraps a guest return1, without final verifier captures. Full compressed raw and queue evidence stay in the named store paths; no unchanged timed arm repeat."
+}

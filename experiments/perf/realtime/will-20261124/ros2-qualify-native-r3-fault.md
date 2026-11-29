@@ -2693,3 +2693,28 @@ current corrected component from2390, with existing sparse malformed-unlink
 and refill probes; it does not repeat the failed timing arm or rebuild an
 image. All remaining publication/lifetime and allocator claims still require
 actual results.
+
+2393/trial1795911806080167681 ends00:28:32UTC,return1/305.502s,
+with4,215serial lines,0completion markers and four transcript RIP records
+at__rmqueue_pcplist+0x7eb. These records may include console/ring duplicates.
+Both refill boundaries and the sparse unlink source open on all four CPUs;
+linked-free registration still does not finish and global ready is absent.
+Unlike2371, the corrected activation point delivers1,023before and945after
+refill records.2395/trial1795912148864768081 returns0/0.706s and decodes
+all420,976stream bytes with0loss records,19decision allocations,0frees
+and0delivered malformed unlinks. The compressed collector has no error
+and does not reach its1GiB bound. Zero delivered malformed events is not
+absence at the fault: records may remain in the guest perf rings when the
+collectors stop running. That undelivered-tail possibility needs direct
+observation before attributing the missing fault sample. No allocator repair
+or new scoped performance metric is established. Full raw remains outside
+Git; compact result:linked-refill-run-2393/summary.json.
+
+Independent2392/trial1795911104346469960 ends00:28:33UTC,outer0
+but retained inner guest1 after620.783s. The27-line,986-byte failed-load
+transcript and absent final captures leave all ten normal results incomplete
+and all ten site reports open. Existing collect/review consume that retained
+run without a new guest. These incomplete reports never decide trusted
+publication. Peak observed PSS is6,469,108,736bytes for2392,
+1,886,376,960bytes for2393 and46,541,824bytes for2395. Frozen images,
+Native, kernel, original timing settings and paper remain unchanged.
