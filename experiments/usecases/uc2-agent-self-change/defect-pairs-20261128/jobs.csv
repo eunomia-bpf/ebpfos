@@ -28,3 +28,6 @@ job,task,returncode,receipt
 2674,UNITS_REFRESH,0,/workspaces/store/queue/job-2674/trials/1795960570581896157/receipt.json
 2675,CALLBACK_PROVIDER_PRODUCER,0,/workspaces/store/queue/job-2675/trials/1795960595814884709/receipt.json
 2676,CALLBACK_PROVIDER_NATIVE_REPLAY,0,/workspaces/store/queue/job-2676/trials/1795960640760427816/receipt.json
+2682,REFUSAL_LOCATION_HOST_ENTRYPOINT,1,/workspaces/store/queue/job-2682/trials/1795961640067409461/receipt.json
+2683,REFUSAL_LOCATION_HOST_PROOF,0,/workspaces/store/queue/job-2683/trials/1795961724304957092/receipt.json
+2684,SUBPROGRAM_RETAINED_REPORT,0,/workspaces/store/queue/job-2684/trials/1795961760007781033/receipt.json
