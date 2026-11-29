@@ -50,7 +50,7 @@ DICompositeType *pointerRecord(DIType *type) {
   record:nullptr;
 }
 struct FieldCalls {std::set<User *> calls;std::set<Argument *> arguments;};
-FieldCalls fieldCalls(Value *root,DICompositeType *record,Module &opposite) {
+FieldCalls fieldCalls(Value *root,DICompositeType *record,Module &opposite,bool nativeStorage=false) {
  FieldCalls result;std::set<Value *> roots;
  const auto &layout=opposite.getDataLayout();
  std::function<void(Value *)> collect=[&](Value *origin) {
@@ -59,11 +59,20 @@ FieldCalls fieldCalls(Value *root,DICompositeType *record,Module &opposite) {
   while(!pending.empty()) {
    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
    for(auto *user:value->users()) {
+    if(nativeStorage&&value==origin&&isa<ReturnInst>(user)) {
+     result.calls.insert(user);continue;
+    }
     if(auto *gep=dyn_cast<GEPOperator>(user)) {
      if(gep->getPointerOperand()==value&&gep->hasAllConstantIndices())pending.push_back(cast<Value>(user));
      continue;
     }
     auto *call=dyn_cast<CallBase>(user);auto *function=call?call->getCalledFunction():nullptr;
+    // Object-keyed additions keep the original pointer at every boundary.
+    // The call needs no cached-view transport; defined record users are
+    // relocated independently, including promoted arguments.
+    if(nativeStorage&&call&&value==origin) {
+     result.calls.insert(call);continue;
+    }
     auto *peer=function?opposite.getFunction(function->getName()):nullptr;
     auto *scope=function?function->getSubprogram():nullptr,*other=peer?peer->getSubprogram():nullptr;
     if(!function||function->isDeclaration()||!peer||peer->isDeclaration()||!scope||!other||

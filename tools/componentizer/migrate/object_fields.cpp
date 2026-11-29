@@ -10,7 +10,7 @@
 
 
 int main(int argc,char **argv) {
- if(argc<9){errs()<<"object-fields OLD.bc NEW.bc OUT.bc REPORT.json OWNER DATA_FIELD STATE INITIALIZER [FIELD=INTEGER ...]\n";return 2;}
+ if(argc<9){errs()<<"object-fields OLD.bc NEW.bc OUT.bc REPORT.json OWNER DATA_FIELD STATE INITIALIZER [--lookup=FUNCTION] [FIELD=INTEGER ...]\n";return 2;}
  try {
   LLVMContext context;SMDiagnostic diagnostic;auto before=parseIRFile(argv[1],diagnostic,context),after=parseIRFile(argv[2],diagnostic,context);
   if(!before||!after){diagnostic.print(argv[0],errs());return 2;}
@@ -27,23 +27,30 @@ int main(int argc,char **argv) {
   if(!oldShape)throw std::runtime_error("original owner module has no complete data-slot shape");
   if(!newShape)throw std::runtime_error("candidate owner module has no complete data-slot shape");
   
-  struct Plan {Instruction *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;};
+  struct Plan {Value *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;};
   std::vector<Plan> plans;std::map<std::string,Field> additions;std::map<std::string,APInt> defaults;
+  std::string lookup;
   for(int i=9;i<argc;++i) {
-   auto pair=StringRef(argv[i]).split('=');APInt number;
+   StringRef option(argv[i]);
+   if(option.consume_front("--lookup=")){lookup=option.str();continue;}
+   auto pair=option.split('=');APInt number;
    if(pair.second.getAsInteger(0,number))throw std::runtime_error("invalid integer field default");
    defaults.insert_or_assign(pair.first.str(),number);
   }
   for(auto &function:*after) {
-   auto candidates=ownerRoots(function,argv[5],argv[6]);std::vector<Instruction *> current;
-   for(auto *root:candidates) {
-    auto *record=rootRecord(root,false,newState);
-    if(!record||record==newState)current.push_back(root);
-   }
+   std::vector<Value *> current;
+   if(!lookup.empty())current=objectRoots(function,argv[5],argv[6],newState,newShape);
+   else for(auto *root:ownerRoots(function,argv[5],argv[6])) {
+     auto *record=rootRecord(root,false,newState);
+     if(!record||record==newState)current.push_back(root);
+    }
    if(current.empty())continue;
-   std::set<User *> boundRoots(current.begin(),current.end());
+   std::set<User *> boundRoots;
+   for(auto *root:current)if(auto *user=dyn_cast<User>(root))boundRoots.insert(user);
    auto oldFields=recordFields(oldShape,oldState,before->getDataLayout());
    for(auto *root:current) {
+    auto calls=lookup.empty()?FieldCalls{}:fieldCalls(root,newState,*before,true);
+    auto bound=boundRoots;bound.insert(calls.calls.begin(),calls.calls.end());
     auto fields=recordFields(newShape,newState,layout);
     for(auto &[name,field]:oldFields) {
      auto found=fields.find(name);
@@ -54,7 +61,7 @@ int main(int argc,char **argv) {
     }
     // Access carries pointers into its field map; rebuild after moving maps.
     plans.push_back({root,std::move(oldFields),std::move(fields),{},oldShape});
-    plans.back().memory=accesses(root,plans.back().newFields,layout,&boundRoots);
+    plans.back().memory=accesses(root,plans.back().newFields,layout,&bound);
     oldFields=recordFields(oldShape,oldState,before->getDataLayout());
    }
   }
@@ -92,18 +99,34 @@ int main(int argc,char **argv) {
    layout.getABITypeAlign(view).value()*8,DINode::FlagZero,nullptr,debug.getOrCreateArray(members));
   debug.replaceTemporary(TempDIType(forward),viewDebug);debug.retainType(viewDebug);
   auto *viewPointer=debug.createPointerType(viewDebug,layout.getPointerSizeInBits());json::Array accessesReport,storage;
+  auto *nativePointer=debug.createPointerType(oldState,layout.getPointerSizeInBits());
+  FunctionCallee lookupFunction;
+  if(!lookup.empty())lookupFunction=after->getOrInsertFunction(lookup,
+   FunctionType::get(PointerType::get(context,0),{PointerType::get(context,0)},false));
+  std::map<Function *,std::map<unsigned,DIType *>> signatures;
   for(auto &plan:plans) {
    // The loaded pointer now denotes the physical side view, not the logical
    // expanded source record. Do not retain its old size/alignment promises.
-   for(auto kind:{LLVMContext::MD_dereferenceable,LLVMContext::MD_dereferenceable_or_null,
-                  LLVMContext::MD_align,LLVMContext::MD_nonnull})plan.root->setMetadata(kind,nullptr);
-   debugRoot(*plan.root->getFunction(),plan.root,viewPointer);
+   if(auto *instruction=dyn_cast<Instruction>(plan.root))
+    for(auto kind:{LLVMContext::MD_dereferenceable,LLVMContext::MD_dereferenceable_or_null,
+                   LLVMContext::MD_align,LLVMContext::MD_nonnull})instruction->setMetadata(kind,nullptr);
+   auto *function=recordFunction(plan.root);
+   debugRoot(*function,plan.root,lookup.empty()?viewPointer:nativePointer);
+   if(auto *argument=dyn_cast<Argument>(plan.root)) {
+    for(auto kind:{Attribute::Dereferenceable,Attribute::DereferenceableOrNull,Attribute::Alignment})argument->removeAttr(kind);
+    signatures[function][argument->getArgNo()+1]=nativePointer;
+   }
+   if(!lookup.empty())for(auto *user:plan.root->users())if(auto *call=dyn_cast<CallBase>(user))
+    for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==plan.root)
+     for(auto kind:{Attribute::Dereferenceable,Attribute::DereferenceableOrNull,Attribute::Alignment})call->removeParamAttr(i,kind);
    for(auto access:plan.memory) {
     IRBuilder<> builder(access.instruction);Value *pointer;Align available(1);bool added=indexes.count(access.field->name);
     if(added) {
-     pointer=builder.CreateStructGEP(view,plan.root,indexes.at(access.field->name));available=layout.getABITypeAlign(access.field->type);
+     Value *side=plan.root;
+     if(!lookup.empty())side=builder.CreateCall(lookupFunction,{plan.root},"side.lookup");
+     pointer=builder.CreateStructGEP(view,side,indexes.at(access.field->name));available=layout.getABITypeAlign(access.field->type);
     }else {
-     auto *original=builder.CreateLoad(builder.getPtrTy(),plan.root,"side.original");
+     Value *original=lookup.empty()?builder.CreateLoad(builder.getPtrTy(),plan.root,"side.original"):plan.root;
      pointer=builder.CreateGEP(builder.getInt8Ty(),original,builder.getInt64(plan.oldFields.at(access.field->name).offset));
      available=commonAlignment(layout.getABITypeAlign(plan.oldShape),plan.oldFields.at(access.field->name).offset);
     }
@@ -126,8 +149,9 @@ int main(int argc,char **argv) {
      {"field_offset",int64_t(access.within)},{"address_kind",int64_t(access.address)},{"index_terms",int64_t(access.terms.size())}});
    }
   }
+  for(auto &[function,replacements]:signatures)pointerSignature(*function,replacements);
   IRBuilder<> builder(context);auto *pointer=builder.getPtrTy();auto *init=Function::Create(FunctionType::get(builder.getInt32Ty(),{pointer,pointer,pointer},false),GlobalValue::ExternalLinkage,argv[8],*after);
-  auto *model=plans.front().root->getFunction();
+  auto *model=recordFunction(plans.front().root);
   if(model->hasFnAttribute(Attribute::NoRedZone))init->addFnAttr(Attribute::NoRedZone);
   for(auto name:{"target-cpu","target-features","tune-cpu","frame-pointer","function-return"})
    if(model->hasFnAttribute(name))init->addFnAttr(model->getFnAttribute(name));
@@ -150,7 +174,10 @@ int main(int argc,char **argv) {
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"side_bytes",int64_t(layout.getTypeAllocSize(view))},{"side_alignment",int64_t(layout.getABITypeAlign(view).value())},
    {"owner",argv[5]},{"data_field",argv[6]},{"state",argv[7]},{"initializer",init->getName()},{"default_representation","target field bits"},{"storage",std::move(storage)},
-   {"accesses",std::move(accessesReport)},{"scope","cached owner-slot accesses; other source allocations and interfaces retain their LLVM representation; no population, lifetime or verifier proof"}})<<'\n';
+   {"accesses",std::move(accessesReport)},{"addressing",lookup.empty()?"cached-owner":"object-keyed"},
+   {"lookup",lookup.empty()?json::Value(nullptr):json::Value(lookup)},
+   {"scope",lookup.empty()?"cached owner-slot accesses; other source allocations and interfaces retain their LLVM representation; no population, lifetime or verifier proof":
+    "original object pointers at owner slots and record arguments; only added-field accesses invoke the supplied object-keyed lookup; its allocation, constructor, lifetime and complete source-user integration remain caller contracts"}})<<'\n';
  }catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
   if(!io)report<<json::Value(json::Object{{"status","unsupported"},{"reason",error.what()}})<<'\n';return 1;

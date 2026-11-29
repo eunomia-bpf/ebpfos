@@ -180,7 +180,7 @@ class ComponentVersion:
 
     @classmethod
     def prepare_object_fields(cls, original_ir, new_ir, *, owner, data_field,
-                              state, initializer, defaults, work, tool=None):
+                              state, initializer, defaults, work, tool=None, lookup=None):
         """Lower cached opaque-slot accesses, without choosing a code version.
 
         The Native owner supplies first use/free, exclusion, complete users and
@@ -190,6 +190,9 @@ class ComponentVersion:
         For offset-only changes the slot keeps the original pointer, side_bytes
         is zero and initializer is None: no owner setup or first-use hook runs.
         No pointer trust, ownership proof or general dynamic policy is inferred.
+        With lookup, slots and record arguments keep the original object
+        pointer; only added fields call lookup(object) for the side payload.
+        The supplied lookup owns first construction and object lifetime.
         """
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
@@ -201,6 +204,7 @@ class ComponentVersion:
         subprocess.run([Path(tool).resolve(), Path(original_ir).resolve(),
                         Path(new_ir).resolve(), output, report, owner, data_field,
                         state, initializer,
+                        *([f'--lookup={lookup}'] if lookup else []),
                         *(f'{name}={value}' for name, value in sorted(defaults.items()))],
                        check=True)
         return dict(json.loads(report.read_text()), ir=str(output))

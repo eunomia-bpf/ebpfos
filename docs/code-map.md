@@ -1506,7 +1506,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Compile a closed native epoch from its actual old/new C frontend inputs. | [native_epoch.cpp](../tools/componentizer/migrate/native_epoch.cpp) |
 | Pair nominal C discovery with the actual LLVM global allocation and uses. | [nominal_population.cpp](../tools/componentizer/migrate/nominal_population.cpp) |
 | Pair nominal C discovery with the actual LLVM global allocation and uses. | [nominal_population.h](../tools/componentizer/migrate/nominal_population.h) |
-| Lower a source record reached through an owner's cached opaque data slot. | [object_fields.cpp](../tools/componentizer/migrate/object_fields.cpp) |
+| Relocate owner-slot records through a cached view or the original object pointer, with a supplied object-keyed lookup only for added fields and shared record callees. | [object_fields.cpp](../tools/componentizer/migrate/object_fields.cpp) |
 | Provide object roots compiler interfaces; entry points `containsState`, `debugRoot`, `relocateRootFields`. | [object_roots.h](../tools/componentizer/migrate/object_roots.h) |
 | Attach original-source allocation/writer ownership to final components. | [owned_components.cpp](../tools/componentizer/migrate/owned_components.cpp) |
 | Upstream BPF's required O0 pipeline lowers preserve-access intrinsics. | [pointer_core.h](../tools/componentizer/migrate/pointer_core.h) |

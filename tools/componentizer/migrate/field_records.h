@@ -193,7 +193,7 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
   auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
   for(auto *user:value->users()) {
    if(retention(user))continue;
-   if(boundCalls&&boundCalls->count(user))continue;
+   if(boundCalls&&boundCalls->count(user)&&value==root)continue;
    if(auto *intrinsic=dyn_cast<IntrinsicInst>(user);
       intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address&&
       intrinsic->getArgOperand(0)==value) {

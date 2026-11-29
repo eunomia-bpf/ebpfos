@@ -99,7 +99,8 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
                         detail=ComponentVersion.prepare_object_fields(reference,current,
                             owner=description['owner'],data_field=description['data_field'],
                             state=name,initializer=description['initializer'],
-                            defaults=description['defaults'],work=target,tool=object_tool)
+                            defaults=description['defaults'],work=target,tool=object_tool,
+                            lookup=description.get('lookup'))
                     except subprocess.CalledProcessError as error:
                         report=target/'object-fields.json'
                         detail=json.loads(report.read_text())if report.exists()else{}

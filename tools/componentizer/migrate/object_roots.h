@@ -5,6 +5,10 @@
 #include "../component_link/unit_types.h"
 
 namespace {
+Function *recordFunction(Value *root) {
+ if(auto *argument=dyn_cast<Argument>(root))return argument->getParent();
+ return cast<Instruction>(root)->getFunction();
+}
 DICompositeType *description(Module &module,StringRef name) {
  DICompositeType *result=nullptr;
  for(auto *record:component_link::sourceRecords(module))
@@ -39,17 +43,17 @@ DICompositeType *rootRecord(Value *root,bool required=true,DICompositeType *expe
   auto *record=pointerRecord(value.getVariable()->getType());if(!record)return;
   result=record;
  };
- for(auto &instruction:instructions(*cast<Instruction>(root)->getFunction())) {
+ for(auto &instruction:instructions(*recordFunction(root))) {
   if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(*value);
   for(auto &value:instruction.getDbgValueRange())inspect(value);
  }
  // Optimized expressions need not retain a named local for the loaded slot.
  // The supplied owner descriptor already identifies the intended Source
  // record; its full GEP shape can retain that same representation directly.
- if(!result&&expected&&rootShape(root,expected,cast<Instruction>(root)->getModule()->getDataLayout(),false))
+ if(!result&&expected&&rootShape(root,expected,recordFunction(root)->getParent()->getDataLayout(),false))
   result=expected;
  if(!result&&required)throw std::runtime_error("cached pointer needs its complete source variable type in "+
-  cast<Instruction>(root)->getFunction()->getName().str());
+  recordFunction(root)->getName().str());
  return result;
 }
 std::map<std::string,Field> opaqueSlots(DICompositeType *record,LLVMContext &context,const DataLayout &layout) {
@@ -87,10 +91,9 @@ std::vector<LoadInst *> roots(Function &function,StringRef owner,StringRef membe
  }
  return result;
 }
-std::vector<Instruction *> ownerRoots(Function &function,StringRef owner,StringRef slot) {
- auto loads=roots(function,owner,slot);
- std::set<Instruction *> origins(loads.begin(),loads.end()),merges;
- SmallVector<Instruction *,16> pending(loads.begin(),loads.end());
+std::vector<Value *> mergedRecordRoots(Function &function,ArrayRef<Value *> initial) {
+ std::set<Value *> origins(initial.begin(),initial.end());std::set<Instruction *> merges;
+ SmallVector<Value *,16> pending(initial.begin(),initial.end());
  while(!pending.empty()) {
   auto *value=pending.pop_back_val();
   for(auto *user:value->users())if(isa<PHINode>(user)||isa<SelectInst>(user)) {
@@ -108,15 +111,55 @@ std::vector<Instruction *> ownerRoots(Function &function,StringRef owner,StringR
    auto *merge=*it;bool same=true;
    for(auto &operand:merge->operands())if(operand->getType()->isPointerTy()) {
     auto *input=dyn_cast<Instruction>(operand.get());
-    if(!(input&&(origins.count(input)||merges.count(input)))&&
+    if(!origins.count(operand.get())&&!(input&&merges.count(input))&&
        !isa<ConstantPointerNull>(operand.get())&&!isa<UndefValue>(operand.get()))same=false;
    }
    if(!same){it=merges.erase(it);changed=true;}else ++it;
   }
  }
- std::vector<Instruction *> result(loads.begin(),loads.end());
+ std::vector<Value *> result(initial.begin(),initial.end());
  for(auto &instruction:instructions(function))if(merges.count(&instruction))result.push_back(&instruction);
  return result;
+}
+std::vector<Instruction *> ownerRoots(Function &function,StringRef owner,StringRef slot) {
+ auto loads=roots(function,owner,slot);SmallVector<Value *,8> initial(loads.begin(),loads.end());
+ std::vector<Instruction *> result;
+ for(auto *value:mergedRecordRoots(function,initial))result.push_back(cast<Instruction>(value));
+ return result;
+}
+std::vector<Value *> objectRoots(Function &function,StringRef owner,StringRef slot,
+ DICompositeType *state,StructType *shape) {
+ if(function.isDeclaration())return {};
+ auto loads=roots(function,owner,slot);SmallVector<Value *,8> initial;
+ for(auto *load:loads) {
+  auto *record=rootRecord(load,false,state);
+  if(!record||record==state)initial.push_back(load);
+ }
+ auto *scope=function.getSubprogram();
+ for(auto &argument:function.args())if(argument.getType()->isPointerTy()) {
+  bool described=rootRecord(&argument,false)==state;
+  if(scope&&scope->getType()) {
+   auto signature=scope->getType()->getTypeArray();
+   if(argument.getArgNo()+1<signature.size())described|=pointerRecord(signature[argument.getArgNo()+1])==state;
+  }
+  // Argument promotion can replace an owner argument with its loaded record
+  // while retaining the old source prototype. Its complete actual GEP still
+  // identifies the incoming representation, without renaming the function.
+  SmallVector<Value *,8> pending{&argument};std::set<Value *> seen;
+  while(!pending.empty()&&!described) {
+   auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+   for(auto *user:value->users())if(auto *gep=dyn_cast<GEPOperator>(user)) {
+    int64_t offset=0;
+    if(gep->getPointerOperand()==value&&
+       GetPointerBaseWithConstantOffset(value,offset,function.getParent()->getDataLayout())==&argument&&!offset) {
+     described|=gep->getSourceElementType()==shape;
+     pending.push_back(cast<Value>(user));
+    }
+   }
+  }
+  if(described)initial.push_back(&argument);
+ }
+ return mergedRecordRoots(function,initial);
 }
 StructType *ownerShape(Module &module,StringRef owner,StringRef slot,DICompositeType *state) {
  // One configured owner slot denotes the same Source record throughout its
@@ -166,14 +209,15 @@ void debugRoot(Function &function,Value *root,DIType *type) {
 }
 }
 namespace {
-void relocateRootFields(Module &module,Instruction *root,DICompositeType *oldState,
+void relocateRootFields(Module &module,Value *root,DICompositeType *oldState,
  DICompositeType *newState,StructType *oldShape,StructType *newShape,
  const std::map<std::string,Field> &oldFields,const std::vector<Access> &memory,json::Array &report,
  StringRef owner={},StringRef slot={},unsigned argument=0) {
  const auto &layout=module.getDataLayout();
- for(auto kind:{LLVMContext::MD_dereferenceable,LLVMContext::MD_dereferenceable_or_null,
-                LLVMContext::MD_align,LLVMContext::MD_nonnull})root->setMetadata(kind,nullptr);
- DIBuilder debug(module,true);debugRoot(*root->getFunction(),root,debug.createPointerType(oldState,64));debug.finalize();
+ if(auto *instruction=dyn_cast<Instruction>(root))
+  for(auto kind:{LLVMContext::MD_dereferenceable,LLVMContext::MD_dereferenceable_or_null,
+                LLVMContext::MD_align,LLVMContext::MD_nonnull})instruction->setMetadata(kind,nullptr);
+ DIBuilder debug(module,true);debugRoot(*recordFunction(root),root,debug.createPointerType(oldState,64));debug.finalize();
  for(auto access:memory) {
   IRBuilder<> builder(access.instruction);auto &old=oldFields.at(access.field->name);
   auto *address=relocatedFieldPointer(builder,module,newShape,root,*access.field,old,

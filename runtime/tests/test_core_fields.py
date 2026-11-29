@@ -277,6 +277,50 @@ word unrelated(void){return untouched.pointer!=0;}
         subprocess.run([executable],check=True)
     assert {1,2,3}<=kinds
 
+    # Object-keyed additions retain the Native pointer across owner slots,
+    # independent callers, a whole-record call chain and returned aliases.
+    for label,fields,addition in [('old','word padding,value;',''),
+                                  ('new','word padding,added,value;','p->added+=3*n;')]:
+        path=tmp_path/('key-'+label+'.c')
+        path.write_text('typedef unsigned long word;struct state {'+fields+'};struct owner {struct state *data;};'
+            '__attribute__((noinline)) word key_read(struct state *p){return p->value;}'
+            '__attribute__((noinline)) struct state *key_identity(struct state *p){return p;}'
+            '__attribute__((noinline)) word key_step(struct state *p,word n){p->value+=n;'+addition+
+            ('return p->value+p->added;}' if label=='new' else 'return p->value;}')+
+            '__attribute__((noinline)) word key_chain(struct state *p,word n){return key_step(p,n);}'
+            'word key_owner(struct owner *o,word n){return key_chain(o->data,n);}')
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/('key-'+label+'.bc')],check=True)
+    prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='object-keyed-owner'),
+        original_ir=tmp_path/'key-old.bc',new_ir=tmp_path/'key-new.bc',types={'state':'state'},
+        object_fields={'state':dict(owner='owner',data_field='data',initializer='key_initialize',
+            defaults={'added':5},lookup='key_lookup')})],work=tmp_path/'key-side',tools=object_tool.parent)
+    assert prepared['status']=='prepared'
+    routed=prepared['versions'][0];detail=routed['object_fields'][0]
+    assert detail['addressing']=='object-keyed' and detail['lookup']=='key_lookup'
+    emitted=subprocess.check_output(['llvm-dis-18',routed['ir'],'-o','-'],text=True)
+    for name in ('key_read','key_identity','key_chain','key_owner'):
+        body=re.search(r'^define[^\n]*@'+name+r'\([^\n]*\).*?^}',emitted,re.M|re.S)[0]
+        assert '@key_lookup(' not in body
+    assert any(row['function']=='key_step' and row['side'] for row in detail['accesses'])
+    main=tmp_path/'key-main.c'
+    main.write_text('typedef unsigned long word;struct original {word padding,value;};struct owner {void *data;};'
+        'struct view {void *original;word added;};struct slot {void *key;struct view data;int live;};'
+        'static struct slot slots[2];static unsigned lookups,constructors;'
+        'int generated(void*,void*,void*) __asm__("'+detail['initializer']+'");'
+        'void *key_lookup(void *key){++lookups;for(unsigned i=0;i<2;++i)if(slots[i].live&&slots[i].key==key)return &slots[i].data;'
+        'for(unsigned i=0;i<2;++i)if(!slots[i].live){if(generated(key,&slots[i].data,0))return 0;'
+        'slots[i].key=key;slots[i].live=1;++constructors;return &slots[i].data;}return 0;}'
+        'word key_read(struct original*);void *key_identity(struct original*);word key_step(struct original*,word);word key_owner(struct owner*,word);'
+        'int main(void){struct original a={99,7},b={199,17};struct owner owner={&a},other={&b};'
+        'if(key_read(&a)!=7 || key_identity(&a)!=&a || lookups || owner.data!=&a)return 1;'
+        'if(key_step(&a,2)!=20 || key_owner(&owner,3)!=32 || key_owner(&other,4)!=38 || constructors!=2)return 2;'
+        'unsigned before=lookups;if(key_read(&a)!=12 || key_identity(&b)!=&b || lookups!=before)return 3;'
+        'slots[0].live=0;if(key_owner(&owner,1)!=21 || constructors!=3)return 4;'
+        'return owner.data!=&a || other.data!=&b || a.padding!=99 || b.padding!=199 || a.value!=13 || b.value!=21;}')
+    executable=tmp_path/'key-check'
+    subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)
+    subprocess.run([executable],check=True)
+
     for label,fields in [('old','word value;word slots[5];'),('new','word slots[5];word value;')]:
         path=tmp_path/('dynamic-static-'+label+'.c')
         path.write_text('typedef unsigned long word;struct state {'+fields+'};'
