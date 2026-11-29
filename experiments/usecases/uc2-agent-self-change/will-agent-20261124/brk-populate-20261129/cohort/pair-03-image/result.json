@@ -1,0 +1,22 @@
+{
+  "arm": "pair-03-image",
+  "returncode": 1,
+  "build_seconds": null,
+  "build_rc": null,
+  "child_user_seconds": null,
+  "child_system_seconds": null,
+  "maximum_child_rss_kib": null,
+  "elf_rc": null,
+  "validation_rc": null,
+  "return_codes": {},
+  "service_p99_ms": {},
+  "nginx_errors": {},
+  "publication": null,
+  "host_load1_max": null,
+  "host_vcpu_runqueue_wait_ms": null,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261129-usecase-brk-populate-five-pairs/pair-03-image",
+  "missing_observations": [
+    "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261129-usecase-brk-populate-five-pairs/pair-03-image/build-metrics.json",
+    "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261129-usecase-brk-populate-five-pairs/pair-03-image/contention.json"
+  ]
+}

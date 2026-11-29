@@ -1,0 +1,14 @@
+{
+  "job": 2464,
+  "collector_job": null,
+  "arms": 10,
+  "pairs": 5,
+  "decision": "INCOMPLETE",
+  "rule": "../../case2-keep-rule.json",
+  "median_delta_seconds": null,
+  "median_ratio": null,
+  "all_integrity_pass": false,
+  "all_candidate_publication_restoration_pass": true,
+  "rerun": false,
+  "raw_root": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261129-usecase-brk-populate-five-pairs"
+}

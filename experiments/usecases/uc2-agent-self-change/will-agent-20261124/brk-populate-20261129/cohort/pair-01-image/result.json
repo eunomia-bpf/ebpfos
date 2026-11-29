@@ -1,0 +1,47 @@
+{
+  "arm": "pair-01-image",
+  "returncode": 0,
+  "build_seconds": 247.967877289,
+  "build_rc": 0,
+  "child_user_seconds": 257.535965,
+  "child_system_seconds": 68.451947,
+  "maximum_child_rss_kib": 168680,
+  "elf_rc": 0,
+  "validation_rc": 0,
+  "return_codes": {
+    "database.client-rc": "0",
+    "database.worker-rc": "0",
+    "midrun.integrity-rc": "0",
+    "after-withdraw.integrity-rc": "0",
+    "published.integrity-rc": "0",
+    "database-integrity.rc": "0",
+    "redis.worker-rc": "0",
+    "before-withdraw.integrity-rc": "0",
+    "publication.rc": "0",
+    "redis.client-rc": "0",
+    "before-publication.integrity-rc": "0",
+    "nginx.worker-rc": "0",
+    "nginx.client-rc": "0",
+    "launch.rc": "0",
+    "build-controller.rc": "0",
+    "bpf-stats-enable.rc": "0"
+  },
+  "service_p99_ms": {
+    "nginx.p99": 164.9,
+    "redis.set.p99": 14.551,
+    "redis.get.p99": 18.335,
+    "postgres.p99": 95.391
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 0,
+    "http_errors": 0
+  },
+  "publication": null,
+  "host_load1_max": 23.38,
+  "host_vcpu_runqueue_wait_ms": 23496.342825,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261129-usecase-brk-populate-five-pairs/pair-01-image",
+  "missing_observations": []
+}
