@@ -20,9 +20,9 @@ TREE=Path('/workspaces/store/trees/edit-loop-native')
 OUT=TREE/'raw/memory-safety-fixes-20261127/components'
 
 
-def groups(pairs=None):
+def groups(pairs=None, input_pairs=None):
     result=defaultdict(list)
-    for row in csv.DictReader((HERE/'selected-pairs.csv').open()):
+    for row in csv.DictReader((input_pairs or (HERE / 'selected-pairs.csv')).open()):
         if pairs and row['pair'] not in pairs:continue
         result[row['commit'],row['source']].append(row)
     return list(result.values())
@@ -43,12 +43,25 @@ def produce_group(rows):
         try:
             roots=[]
             if 'historical' in rows[0]['projection']:
-                text=(ROOT/'kernel'/source).read_text()
-                scan=import_module('experiments.usecases.component-composition.alternate').scan
-                spans=[(b,e) for n,b,e in scan(text) if n==functions[0]]
-                if len(spans)!=1:raise ValueError('historical root source span ambiguous')
-                b,e=spans[0]
-                proposed=text[:b]+(Path(rows[0]['raw'])/version/(functions[0]+'.c')).read_text()+text[e:]
+                text = (ROOT / 'kernel' / source).read_text()
+                scan = import_module('experiments.usecases.component-composition.alternate').scan
+                spans = {name: (begin, end) for name, begin, end in scan(text)}
+                historical = Path(rows[0]['raw']) / version / source
+                if historical.is_file() or Path(str(historical) + '.gz').is_file():
+                    import gzip
+                    saved = historical.read_text() if historical.is_file() else gzip.decompress(Path(str(historical) + '.gz').read_bytes()).decode()
+                    historical_spans = {name: (begin, end) for name, begin, end in scan(saved)}
+                else:
+                    saved = None
+                for function in sorted(functions, key=lambda name: spans[name][0], reverse=True):
+                    begin, end = spans[function]
+                    if saved is None:
+                        replacement = (Path(rows[0]['raw']) / version / (function + '.c')).read_text()
+                    else:
+                        old_begin, old_end = historical_spans[function]
+                        replacement = saved[old_begin:old_end]
+                    text = text[:begin] + replacement + text[end:]
+                proposed = text
                 changed=work/Path(source).name;write_if_changed(changed,proposed)
                 roots=[dict(type='file',name=str(ROOT/'kernel'/source),
                     **{'external-contents':str(changed),'use-external-name':False})]
@@ -79,8 +92,9 @@ def produce_group(rows):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pairs',nargs='+',help='selected CSV pair IDs; omit for all')
+    parser.add_argument("--input-pairs", type=Path)
     args=parser.parse_args()
-    with thread_map(produce_group,groups(args.pairs),jobs=2) as values:
+    with thread_map(produce_group,groups(args.pairs, args.input_pairs),jobs=2) as values:
         list(values)
     records=[json.loads(p.read_text()) for p in sorted(OUT.glob('*/*/preparation.json'))]
     write_if_changed(OUT/'preparation.json',json.dumps(dict(records=records,
