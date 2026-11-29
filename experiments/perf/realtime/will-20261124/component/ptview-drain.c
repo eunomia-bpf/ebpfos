@@ -1,3 +1,5 @@
+#include "entry_slot_instruction.h"
+
 /* Retain each replaced per-mm mapping graph until this guest stops.
  * The drain-only version still reached a poisoned PCP node in2138. Keep
  * table pages, copied text, module and decision leases allocated together
@@ -115,4 +117,24 @@ static __always_inline int map_page(struct ptview_mm *binding, const struct ptvi
 void ebpfos_ptview_mm_retain(struct mm_struct *mm, void (*release)(void *), void *lease)
 {
  (void)mm;(void)release;(void)lease;
+}
+
+/* Operation slots remain in shared data. Selecting a private copy of their
+ * whole page also copied unrelated mutable objects: x86_topology shares the
+ * frozen Native page with pgd_list. A PGD inserted through one private head
+ * could then be removed through another while its descriptor stayed shared.
+ * Bind the callback's text entry using the same encoding and entry location
+ * as task_view_prepare; leave the slot and every neighboring data byte in
+ * their original physical page. The operation set still owns its program.
+ */
+int ebpfos_ptview_pointer_change(unsigned long address, const void *bytes,
+ ebpfos_ptview_visit visit, void *data)
+{
+ unsigned long original, target, ip;
+ unsigned char instruction[5];
+ memcpy(&original, (const void *)address, sizeof(original));
+ memcpy(&target, bytes, sizeof(target));
+ ip = ebpfos_ptview_entry(original);
+ entry_native_jump(ip, target, instruction);
+ return visit(ip, instruction, sizeof(instruction), data);
 }

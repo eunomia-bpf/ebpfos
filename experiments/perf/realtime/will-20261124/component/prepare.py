@@ -37,7 +37,10 @@ def splice(original, definition, functions):
         prefix = '\n\n'.join(definition[bodies[name][0]:bodies[name][1]].strip()
                               for name in helpers)
         text = text[:at] + prefix + '\n\n' + text[at:]
-    return text
+    # A replacement may use an existing source-local helper header. Keep its
+    # preamble, just as we keep its definitions, under the original recipe.
+    preamble = definition[:min(begin for begin, _ in bodies.values())]
+    return preamble + text
 
 
 def main():

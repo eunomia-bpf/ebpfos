@@ -3046,3 +3046,39 @@ The outstanding implementation work is the ownership/call-boundary defect
 behind the observed PGD/PCP list collision. The earlier invalid
 new_slab unlink remains __rmqueue_pcplist+0x7f2 (after its invalid link
 mutation at+0x7eb); no corrected publication or new scoped metric exists.
+
+## Callback-slot data-page alias identified, 2026-11-29
+
+The frozen Native symbol table places x86_topology at0xffffffff8201e0e0
+and pgd_list at0xffffffff8201ee10: both occupy page0xffffffff8201e000.
+The retained loop candidate binds cpu_smt_flags, tl_pkg_mask, tl_smt_mask
+and x86_sched_itmt_flags through x86_topology. This is the actual candidate's
+operations_bindings, not a hypothetical table. The source path is
+bpf_operations_visit_changes -> ebpfos_ptview_pointer_change -> collect_change
+-> ebpfos_ptview_prepare. Its old pointer_change visits the data-slot address,
+and prepare copies and privately maps the entire containing physical page.
+Thus the selected mm also acquires a snapshot of pgd_list and other unrelated
+mutable globals on that page. Page descriptors and their pt_list/pcp_list
+storage remain shared. The same descriptor can be inserted through one
+snapshot head and removed through another. A stale head can consequently
+lead into a descriptor later on PCP, matching2435's observed pgd_list
+cross-list identity. The source establishes this aliasing defect; there is
+not yet an execution trace of the first divergent-head insertion/removal.
+
+The corrected pointer_change reads the original callback from its shared
+slot, obtains its existing ptview entry location, and asks the same visitor
+to bind that text entry to the proposed callback. It reuses entry_native_jump
+from entry_slot_instruction.h, exactly as task_view_prepare already does.
+The slot and its whole data page stay physically shared. This covers every
+operation callback automatically, including all four x86_topology members;
+there is no table-name exception, added predicate, runtime dispatch check,
+allocator tuning or image change. Existing operation/program ownership and
+the bootstrap's guest-lifetime holder remain. The prior six component roots
+are unchanged; pointer_change is the sole additional publication root.
+
+The existing producer preserves the definition preamble so the replacement
+can include this existing source-local encoder header under the same build
+recipe. Its seven-root command passes dry-run and the owned diff is clean.
+Actual emitted body, trusted publication and original scoped execution are
+still required. No new measurement or repair-success claim follows from this
+source finding, and the previous failed2435 arm is not counted as a result.
