@@ -188,15 +188,28 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     from tools.aot.elf import ELF
     from runtime.link.image import pack_object
     nested=tmp_path/'coordinator-retained.o.gz';nested.write_bytes(gzip.compress(snapshot.read_bytes()))
-    unpacked=tmp_path/'retained-runtime.o';pack_object(nested,unpacked,compress=False,exported_functions={'entry'})
+    unpacked=tmp_path/'retained-runtime.o';pack_object(nested,unpacked,compress=False,
+        exported_functions={'entry'},private_namespace='object0')
     original_elf, packed_elf = ELF(obj, machine=247), ELF(unpacked, machine=247)
     visibility={name:packed_elf.symbols[index][1]>>4 for index,name,*_ in packed_elf.functions()}
-    assert visibility['entry']==1 and visibility['implementation']==0
-    assert frames(obj)==frames(unpacked)
+    assert visibility['entry']==1 and visibility['implementation___object0']==0
+    assert {('implementation___object0'if name=='implementation'else name):size
+            for name,size in frames(obj).items()}==frames(unpacked)
     assert next(s.data for s in packed_elf.sections if s.name == '.BPF.koperations') == b'7\0first\0' b'7\0other\0'
     for section in packed_elf.sections:
-        if section.header[2] & 4 or section.name in ('.BTF', '.BTF.ext'):
+        if section.header[2] & 4 or section.name == '.BTF.ext':
             assert section.data == next(s.data for s in original_elf.sections if s.name == section.name)
+    from tools.aot.elf import btf_types
+    before,after=btf_types(obj),btf_types(unpacked)
+    assert before.keys()==after.keys()
+    for identity,old in before.items():
+        current=after[identity]
+        assert (old['kind'],old['target'])==(current['kind'],current['target'])
+        if old['kind']==12 and old['name']=='implementation':
+            assert current['name']=='implementation___object0' and current['count']==0
+        else:assert current['name']==old['name']
+        if old['kind']==14 and old['name']=='LICENSE':assert current['payload']==b'\0'*4
+        else:assert current['payload']==old['payload']
     for retired in (False, True):
         if retired: obj.unlink()
         else: obj.write_bytes(b're-emitted compiler output, not the staged snapshot')

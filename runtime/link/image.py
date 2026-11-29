@@ -257,7 +257,8 @@ def link_objects(entries,out,*,linker,jobs):
     inputs=[out/('input-'+str(index)+'.o')for index in range(len(objects))]
     def unpack(item):
         source,destination=item
-        pack_object(source,destination,compress=False,exported_functions=exports[source])
+        pack_object(source,destination,compress=False,exported_functions=exports[source],
+                    private_namespace='object'+str(objects.index(source)))
     linked=out/'linked.o'
     try:
         with thread_map(unpack,list(zip(objects,inputs)),jobs=jobs)as work:list(work)
@@ -268,7 +269,7 @@ def link_objects(entries,out,*,linker,jobs):
                           jobs=jobs,codec='gzip',level=1,keep_name=True)
 
 
-def pack_object(path, destination, *, compress=True,exported_functions=None):
+def pack_object(path, destination, *, compress=True,exported_functions=None,private_namespace=None):
     """Retain runtime ELF bytes, optionally packed, without changing its plan."""
     path, destination = retained_gzip_path(path), Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -292,6 +293,7 @@ def pack_object(path, destination, *, compress=True,exported_functions=None):
             image=ELF(stripped,machine=247)
             private=[name for _,name,*_ in image.functions()
                      if name not in exported_functions]
+            renamed={name:name+'___'+private_namespace for name in private}if private_namespace else{}
             private.extend(image.symbol_name(symbol)for index,symbol in enumerate(image.symbols)
                            if 0<image.symbol_sections[index]<len(image.sections)and
                            image.sections[image.symbol_sections[index]].name in ('license','version')and
@@ -304,18 +306,31 @@ def pack_object(path, destination, *, compress=True,exported_functions=None):
                     if section.name!='.BTF':continue
                     strings,records,_=btf_records(section.data)
                     data=bytearray(section.data)
+                    string_start=struct.unpack_from('<I',data,4)[0]+struct.unpack_from('<I',data,16)[0]
+                    offsets={}
                     position=struct.unpack_from('<I',data,4)[0]+struct.unpack_from('<I',data,8)[0]
                     for name,info,target,payload in records:
                         spelling=strings[name:strings.index(0,name)].decode()
                         kind=(info>>24)&31
                         if spelling in names:
-                            if kind==12:struct.pack_into('<I',data,position+4,info&~0xffff)
+                            if kind==12:
+                                struct.pack_into('<I',data,position+4,info&~0xffff)
+                                if spelling in renamed:
+                                    if spelling not in offsets:
+                                        length=struct.unpack_from('<I',data,20)[0]
+                                        value=renamed[spelling].encode()+b'\0'
+                                        data[string_start+length:string_start+length]=value
+                                        struct.pack_into('<I',data,20,length+len(value));offsets[spelling]=length
+                                    struct.pack_into('<I',data,position,offsets[spelling])
                             elif kind==14:struct.pack_into('<I',data,position+12,0)
                         position+=12+len(payload)
                     section.data=bytes(data)
                 image.write(stripped)
                 subprocess.run(['llvm-objcopy-18',*['--localize-symbol='+name for name in private],
                                 stripped],check=True)
+                if renamed:
+                    subprocess.run(['llvm-objcopy-18',*['--redefine-sym='+name+'='+value
+                                    for name,value in renamed.items()],stripped],check=True)
             from tools.aot.frames import symbolize_relocations
             symbolize_relocations(stripped)
         # llvm-objcopy keeps both sections a module emitted under the same
