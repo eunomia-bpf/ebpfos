@@ -75,7 +75,10 @@ def guest_head_watch(seeds=(), refill=False):
                 fd = libc.syscall(298,ctypes.byref(attr),-1,cpu,-1,8)
                 if fd < 0: raise OSError(ctypes.get_errno(),'perf_event_open')
                 if expression:
-                    fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
+                    # A seeded expression can exceed Python's immutable
+                    # ioctl argument limit. Mutable buffers pass their full
+                    # storage directly, retaining the kernel's filter parser.
+                    fcntl.ioctl(fd,0x40082406,bytearray(expression.encode()+b'\0'),True)
                 report(dict(event='observer_filter',cpu=cpu,name=name,threads=len(tids),errno=0))
                 identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
                 ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED|mmap.MAP_POPULATE,

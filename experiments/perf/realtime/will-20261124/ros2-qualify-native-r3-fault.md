@@ -2801,3 +2801,12 @@ The next observation must pass the existing filter's complete buffer through
 the ioctl mutable-buffer API so Python's immutable-string limit cannot stop
 the collector. Frozen images, Native, kernel, benchmark settings and paper
 stay unchanged; no timed arm is repeated and no allocator repair is claimed.
+
+The existing observer now gives PERF_EVENT_IOC_SET_FILTER a mutable bytearray
+and mutate_flag=True. This passes the complete original expression, including
+its terminating zero, through Python's mutable-buffer ioctl API. The kernel
+still parses the same expression and returns its own errno. No filter is
+shortened, replaced or added, and no allocator or publication path changes.
+The focused KVM continuation must establish that linked-free registration
+finishes and the observer remains available for the existing fault snapshot;
+source syntax alone establishes neither result.
