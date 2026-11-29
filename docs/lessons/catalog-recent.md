@@ -3,6 +3,7 @@
 # Recent lesson entries
 
 - [A task marker is not a controller exit record](task-marker-is-not-controller-exit.md) — A controller can exit before writing task metrics; its outer shell records process completion separately, without inventing task data.
+- [A missing kernel token starts a 1–1.4 GB download](kernel-object-read-fetches-1gb.md) — Infrastructure: the `kernel` submodule is a `blob:none` partial clone, so `cat-file`/`show`/`log -p` on an object it lacks lazy-fetches and an interrupted fetch leaves a temporary pack; set `GIT_NO_LAZY_FETCH=1` and read upstream content from the retained patch files.
 
 - [Two cgroup sides need two processes](two-cgroup-sides-need-two-processes.md) — `$$` is the parent shell's pid, so two sides written the obvious way land in one cgroup and the change looks inert.
 
