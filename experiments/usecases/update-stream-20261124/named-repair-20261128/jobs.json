@@ -1070,8 +1070,9 @@
   {
     "job": 2407,
     "status": {
-      "Queued": {
-        "enqueued_at": "2026-11-29T00:41:16.414373887Z"
+      "Running": {
+        "enqueued_at": "2026-11-29T00:41:16.414373887Z",
+        "start": "2026-11-29T02:12:41.213932638Z"
       }
     },
     "request_path": "/workspaces/store/queue/job-2407/trials/1795912875939858298/request.json",
@@ -1514,9 +1515,11 @@
   {
     "job": 2444,
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-29T02:01:48.974091901Z",
-        "start": "2026-11-29T02:08:12.519786067Z"
+        "start": "2026-11-29T02:08:12.519786067Z",
+        "end": "2026-11-29T02:10:44.393505608Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2444/trials/1795917708463163697/request.json",
@@ -1574,8 +1577,11 @@
   {
     "job": 2446,
     "status": {
-      "Queued": {
-        "enqueued_at": "2026-11-29T02:02:57.190606132Z"
+      "Done": {
+        "enqueued_at": "2026-11-29T02:02:57.190606132Z",
+        "start": "2026-11-29T02:10:44.538901779Z",
+        "end": "2026-11-29T02:10:45.136005381Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2446/trials/1795917776681380414/request.json",

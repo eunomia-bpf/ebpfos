@@ -1,0 +1,16 @@
+{
+  "normal_job": 2444,
+  "review_job": 2446,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-anon-map-sites-20261129",
+  "publication_gate": false,
+  "execution": false,
+  "normal": [
+    {"request_id": "anon-map-original", "function": "vm_mmap_pgoff", "object": "site-input-000000.o", "status": "verified", "load_error": 0},
+    {"request_id": "anon-map-populate", "function": "vm_mmap_pgoff", "object": "site-input-000002.o", "status": "rejected", "load_error": -13, "first_diagnostic": "R2 invalid mem access 'ptr_or_null_'"}
+  ],
+  "sites": [
+    {"id": "anon-map-original", "status": "accepted", "failures": 0, "pending": 0, "reason": "identical original program and BTF; original-site inheritance is reflexive"},
+    {"id": "anon-map-populate", "status": "rejected", "failures": 1, "pending": 83}
+  ],
+  "scope": "Ordinary verifier and standalone original-site observations only; candidate publication remains in the trusted tier. No complete source-equivalence or execution claim."
+}
