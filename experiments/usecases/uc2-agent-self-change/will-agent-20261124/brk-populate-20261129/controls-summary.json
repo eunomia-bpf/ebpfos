@@ -1,0 +1,40 @@
+{
+  "normal_job": 2465,
+  "review": "host review of completed replay",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-brk-sites-20261129",
+  "publication_gate": false,
+  "execution": false,
+  "normal": [
+    {
+      "request_id": "brk-original",
+      "function": "__x64_sys_brk",
+      "object": "site-input-000000.o",
+      "status": "verified",
+      "load_error": 0,
+      "first_diagnostic": "no terminating verifier diagnostic (last instruction: instruction)"
+    },
+    {
+      "request_id": "brk-populate",
+      "function": "__x64_sys_brk",
+      "object": "site-input-000002.o",
+      "status": "rejected",
+      "load_error": -13,
+      "first_diagnostic": "R6 invalid mem access 'ptr_or_null_'"
+    }
+  ],
+  "sites": [
+    {
+      "id": "brk-original",
+      "status": "accepted",
+      "failures": 0,
+      "pending": 0
+    },
+    {
+      "id": "brk-populate",
+      "status": "rejected",
+      "failures": 2,
+      "pending": 189
+    }
+  ],
+  "scope": "Ordinary verifier and standalone site observations beside the cohort; trusted publication remains allowed. No complete source-equivalence claim."
+}

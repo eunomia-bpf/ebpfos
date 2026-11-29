@@ -1,0 +1,83 @@
+{
+  "job": 2456,
+  "trial": "1795919656482333228",
+  "records": [
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/inode.c",
+      "returncode": 0,
+      "lowered_roots": 97
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/namei.c",
+      "returncode": 0,
+      "lowered_roots": 50
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/extents.c",
+      "returncode": 0,
+      "lowered_roots": 56
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/fast_commit.c",
+      "returncode": 0,
+      "lowered_roots": 35
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/hash.c",
+      "returncode": 0,
+      "lowered_roots": 3
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/super.c",
+      "returncode": 0,
+      "lowered_roots": 114
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/ialloc.c",
+      "returncode": 0,
+      "lowered_roots": 13
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/inode.c",
+      "returncode": 0,
+      "lowered_roots": 97
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/namei.c",
+      "returncode": 0,
+      "lowered_roots": 50
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/extents.c",
+      "returncode": 0,
+      "lowered_roots": 56
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/fast_commit.c",
+      "returncode": 0,
+      "lowered_roots": 35
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/hash.c",
+      "returncode": 0,
+      "lowered_roots": 3
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c",
+      "returncode": 0,
+      "lowered_roots": 114
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/ialloc.c",
+      "returncode": 0,
+      "lowered_roots": 13
+    }
+  ],
+  "Source_frontends_requested": true,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false
+}
