@@ -2964,3 +2964,27 @@ Selection is head-unlink-scoped-start-2435/selection.json. Neither job's
 startup establishes successful publication, allocator repair, deadline,
 p99, completion interval or TPS. The package stays unchanged while these
 jobs use it; complete compressed raw remains outside Git in the store.
+
+
+Current cause statement,2026-11-29 after the coordinator's01:50 message:
+The retained traces establish an already-invalid PCP list before the failing
+root/table allocation, and a concrete stale-head propagation at the first
+removal. In2255, prev!=head with next=head causes list_del to update another
+predecessor, leave head->next on the returned page, and let the following
+allocation select its poisoned node.2272 additionally retains next=node
+and a new_slab unlink through rule_resolve/operations_for_object; neighboring
+decision-put/kfree activity does not establish a decision double free or
+identify the original corrupting write.2414 retains another malformed
+first removal, but its last delivered normal refill is7.44s earlier with
+loss and incomplete ownership observations. These are the demonstrated
+cause boundary and missing evidence; no broader ownership claim follows.
+
+The current2435 run changes the component against2391 by adding the
+head-directed __rmqueue_pcplist root produced in2432. It targets2255's
+stale-head propagation and leaves2272's self-next shape unresolved. Its
+existing dry-run completed before submission:40plans/four previews and
+14shell parses. This is a repair attempt rather than another unchanged
+publication-observation boot. A failed2435 must retain its actual outcome;
+no unchanged failing publication or timing arm is repeated. Further guest
+work requires a named component repair and its existing host preparation,
+as instructed by the coordinator. No further observation replay is queued.
