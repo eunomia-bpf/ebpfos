@@ -330,6 +330,22 @@ def producer_load_plan(pairs, components, out, tree=None):
     return versions
 
 
+def source_line_correspondence(compiled, historical, line):
+    import difflib
+
+    if compiled == historical:
+        return line, 'EXACT_FILE'
+    current = compiled.splitlines(keepends=True)
+    previous = historical.splitlines(keepends=True)
+    for block in difflib.SequenceMatcher(None, current, previous,
+                                       autojunk=False).get_matching_blocks():
+        if block.a <= line - 1 < block.a + block.size:
+            text = ''.join(current[block.a:block.a + block.size])
+            if compiled.count(text) == historical.count(text) == 1:
+                return block.b + line - block.a, 'MATCHED_LINES'
+    return None, 'TYPE_CORRESPONDENCE'
+
+
 def defect_replay_report(replays, record, out, dry_run=False):
     """Join retained verdicts with direct replays and report changed-line locations."""
     import re
@@ -448,9 +464,13 @@ def defect_replay_report(replays, record, out, dry_run=False):
                     for root in json.loads(overlay.read_text()).get("roots", []):
                         if root.get("name") == str(input_path):
                             input_path = Path(root["external-contents"])
-        if not input_path.is_file() or input_path.read_text() != old:
+        if not input_path.is_file():
             return row
-        row.update(old_line=line, changed_hunk=0, correspondence="EXACT_FILE")
+        old_line, correspondence = source_line_correspondence(
+            input_path.read_text(), old, int(row['compiled_line']))
+        if old_line is None:
+            return row
+        row.update(old_line=old_line, changed_hunk=0, correspondence=correspondence)
         patch = git("diff", "--no-ext-diff", "--unified=0", pair["commit"] + "^", pair["commit"], "--", file)
         for old_start, old_count, new_start, new_count in re.findall(
                 r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", patch or "", re.M):

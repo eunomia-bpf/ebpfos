@@ -10,3 +10,4 @@ job,task,returncode,receipt
 2438,source-overlay-empty-cancelled-before-start,0,/workspaces/store/queue/job-2438/trials/1795916884902919042/receipt.json
 2440,producer-source-overlay-empty-22-pairs,0,/workspaces/store/queue/job-2440/trials/1795916960122293675/receipt.json
 2441,guest-source-overlays-after-2440-host-prepare,0,/workspaces/store/queue/job-2441/trials/1795917212249840990/receipt.json
+2455,OOM_BATCH_REPLAY,,/workspaces/store/queue/job-2455/trials/1795919544872104873/receipt.json
