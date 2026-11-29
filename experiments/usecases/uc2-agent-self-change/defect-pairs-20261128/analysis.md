@@ -60,3 +60,7 @@ claim follows from an unrelated diagnostic or an incomplete load.
 `2425`: 16 pairs, 13 groups, 6 GiB, returncode 0. `copy_process`, `map_kptr_match_type`: old/new `PRODUCED`. `4d2cc77d`: frozen-source patch projection.
 
 `2426`: `PREPARE_ONLY`, returncode 0, 108 selected paths, 24 missing records. `STALE_PACKAGE_PATH`: 4 paths. `30ce6c3d`: producer-returned package paths; `cb3d416c`: emitted targets. `VERIFIER_REPLAY_NOT_RUN`; `HUNK_MAP_NOT_RECORDED`.
+
+`2433`: `PREPARE_ONLY`, returncode 0, 104 selected paths, 28 missing records. `SOURCE_OVERLAY_EMPTY`: 22 pairs, 44 versions; these production snapshots have no version-specific source overlays. `2438`: `CANCELLED_BEFORE_START`, KVM runs 0; queue data `/workspaces/store/queue/job-2438/cancelled-task.json`.
+
+`b52feb83`: local projection source paths. Focused path diagnostic: 22 pairs, 50 source roots, 22 before/after source differences. `2440`: producer repair run, 22 pairs, 19 groups, 6 GiB; no verifier replay.
