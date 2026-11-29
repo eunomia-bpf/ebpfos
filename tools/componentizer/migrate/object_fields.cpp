@@ -34,7 +34,7 @@ int main(int argc,char **argv) {
     auto *callee=call->getCalledFunction();auto *scope=callee?callee->getSubprogram():nullptr;
     if(!scope||!scope->getType())continue;
     auto signature=scope->getType()->getTypeArray();
-    if(!signature.empty()&&pointerRecord(signature[0])==oldState)
+    if(signature.size()&&pointerRecord(signature[0])==oldState)
      if(auto *shape=rootShape(call,oldState,before->getDataLayout(),false)){oldShape=shape;break;}
    }
    if(oldShape)break;
