@@ -125,8 +125,8 @@ def main():
         counts[row['verdict']] = counts.get(row['verdict'], 0) + 1
     print(json.dumps(dict(touching_published=len(rows), verdicts=counts), indent=1))
     for row in rows:
-        if row['verdict'] in ('in-image', 'unmeasured'):
-            print(f"{row['verdict']:11} {row['commit'][:12]} {row['functions']} "
+        if row['verdict'] in ('in-image', 'deletion-applied', 'deletion-absent', 'unmeasured'):
+            print(f"{row['verdict']:16} {row['commit'][:12]} {row['functions']} "
                   f"added {row['added']} removed {row['removed']} {row['absent_files']}")
 
 
