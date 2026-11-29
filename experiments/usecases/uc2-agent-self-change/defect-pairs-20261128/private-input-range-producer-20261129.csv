@@ -7,3 +7,7 @@ job,pair,version,stage,assertion_calls,assumption_calls,object_exists,evidence
 2769,100,old,UNIT,1,0,0,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/old/component/compiled/17/source.bc
 2769,100,new,FRONTEND,1,20,0,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/new/component/source.bc
 2769,100,new,UNIT,1,0,0,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/new/component/compiled/17/source.bc
+2781,100,old,FRONTEND,0,26,1,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/old/component/source.bc
+2781,100,old,UNIT,0,12,1,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/old/component/compiled/17/source.bc
+2781,100,new,FRONTEND,0,26,1,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/new/component/source.bc
+2781,100,new,UNIT,0,12,1,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/new/component/compiled/17/source.bc

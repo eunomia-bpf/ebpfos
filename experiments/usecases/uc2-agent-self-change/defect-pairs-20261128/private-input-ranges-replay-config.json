@@ -1,0 +1,30 @@
+{
+  "kernel": "kernel",
+  "requests": [
+    {
+      "id": "DF100-old",
+      "baseline": "DF100-old",
+      "family": "upstream-fix-pair",
+      "pair": 100,
+      "commit": "fb66e20130f95a93ffea1677252526a9e39170b2",
+      "version": "old",
+      "functions": [
+        "arena_alloc_pages"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/old/package/files.json"
+    },
+    {
+      "id": "DF100-new",
+      "baseline": "DF100-new",
+      "family": "upstream-fix-pair",
+      "pair": 100,
+      "commit": "fb66e20130f95a93ffea1677252526a9e39170b2",
+      "version": "new",
+      "functions": [
+        "arena_alloc_pages"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/new/package/files.json"
+    }
+  ],
+  "retain_live_log": true
+}
