@@ -348,7 +348,7 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
     return result
 
 
-def load_linked_packages(tree,out,packages,*,dry_run=False):
+def load_linked_packages(tree,out,packages,*,dry_run=False,map_create_package=None):
     """Focused Native KVM load/publication/withdrawal; no application timing."""
     import tempfile,gzip
     from tools.kvm_guest import guest
@@ -366,10 +366,16 @@ def load_linked_packages(tree,out,packages,*,dry_run=False):
             '/bin/busybox cat /proc/meminfo > /output/after-'+str(index)+'.meminfo\n'+
             '/bin/busybox gzip -1 /output/focus-'+str(index)+'.json /output/focus-'+str(index)+'.log\n')
     if dry_run:return dict(packages=list(map(str,packages)),payload_bytes=sum(p.stat().st_size for p in files.values()),
+        map_create_package=str(map_create_package)if map_create_package else None,
         memory_mib=2048,cpus=4,application_timing=False,image_compilation=0,dry_run=True)
     files['image-link']=tool_path('image-link')
     script='/bin/busybox mkdir -p /sys/fs/cgroup\n/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'+''.join(commands)
     out.mkdir(parents=True,exist_ok=True)
+    if map_create_package:
+        from types import SimpleNamespace
+        from importlib import import_module
+        script=import_module('experiments.usecases.uc1-specialized.application_cases').with_map_create_version(
+            SimpleNamespace(map_create_package=Path(map_create_package)),out,files,script)
     result=guest(Path(tempfile.gettempdir())/'linked-load-focus',out,tree/'inputs/native.bzImage',files,script,
         'load',memory_mib=2048,cpus=4,timeout_seconds=600,retire_staging=True)
     (out/'guest-result.json').write_text(json.dumps(dict(result=result,packages=list(map(str,packages)),
@@ -610,6 +616,7 @@ def main():
     parser.add_argument('--package-produced-stream',action='store_true',help='refresh manifest and packages from current producer records without emission')
     parser.add_argument('--repair-output-aliases',action='store_true',help='rebind collided retained module outputs without Source compilation')
     parser.add_argument('--load-linked-package',type=Path,action='append',default=[],help='focused load of retained packages in one Native guest; no workload timing')
+    parser.add_argument('--map-create-package',type=Path,help='reuse the existing Native map_create component bootstrap for focused loading')
     parser.add_argument('--link-produced-stream',action='store_true',help='link retained emitted objects without Source or LLVM emission')
     parser.add_argument('--coalesce-version',action='store_true',help='emit each version as one existing multi-entry component/BTF module')
     parser.add_argument('--refresh-function',action='append',default=[])
@@ -635,7 +642,7 @@ def main():
         return
     if args.load_linked_package:
         print(json.dumps(load_linked_packages(args.tree.resolve(),args.out.resolve(),
-            args.load_linked_package,dry_run=args.dry_run)))
+            args.load_linked_package,dry_run=args.dry_run,map_create_package=args.map_create_package)))
         return
     if args.link_produced_stream:
         print(json.dumps(link_produced_stream(args.tree.resolve(),args.out.resolve(),
