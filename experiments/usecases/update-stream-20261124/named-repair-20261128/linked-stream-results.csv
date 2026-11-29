@@ -58,3 +58,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2671,Source-initializer-first-repair,1,False,,,,,probe not executed,cold SYSCALL initializer missing required sleepable flag;initializer-22/guest134;raw preserved
 2672,Source-initializer-data-pointer-repair,1,True,,,,,initializer0;test_run0/retval2,data pointer identity repaired;private function section-symbol relocation still unresolved
 2673,Source-initializer-sleepable-loader-build,0,True,,,,,host build only,all four affected loader/library/export/worker targets build pass
+2677,Source-data-function-initializer-repair,0,True,,,,,initializer0;test_run0/retval0;launch0,same baseline pointer identities now correct;trusted cold BPF initialization;no SCT or application/fullpatch claim
+2678,Source-private-initializer-loader-build,0,True,,,,,host build only,image-link/library/export/worker targets build0;no image build

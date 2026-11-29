@@ -434,67 +434,40 @@ the raw run and its report archive;exact requests/receipts/outcomes are in
 is calculated. The original2631 failure and Source-only mutable-call binding
 remain unresolved;another identical application run is not scheduled.
 
-The next mutable-binding dependency is Source pointer-field initialization.
-The retained stage14 provider ELF has six ordinary.data relocation records:
-its tracepoint name,key,trampoline,iterator and probestub,and key.func.
-The existing libbpf reader skips relocation sections for ordinary data. A
-bounded existing storage-control extension compares data/function pointer
-identity without dereferencing either or making an indirect call. Native
-host execution returns0. Initial KVM2662 does not reach test_run:normal
-verification rejects its externally visible callback with `callback function
-not static`;the libbpf warning also confirms `.rel.data` is skipped. Thus no
-runtime initializer value is established by2662. The fixture callback is now
-private,matching the existing normal BPF callback interface;no verifier or
-product rule changes. The complete failed output is retained under
-`raw/update-stream-source-initializers-20261129/storage-kvm-failed-2662`,and
-its request/receipt and actual ELF relocations are in
-`source-initializer-diagnostic.json`. The actual SCT binding remains open.
+Source pointer-field initialization asks whether new data/function fields
+keep their C initial values after component loading. The retained stage14
+trace provider ELF has six ordinary data relocations:tracepoint name,key,
+trampoline,iterator,probestub and key.func. Libbpf skips ordinary .rel.data.
+The focused fixture uses the existing Source-storage diagnostic on frozen
+Native2GiB KVM. It compares pointer identity and a direct compiled function
+result;it never dereferences the tested pointers or makes an indirect call.
+The same C source executes natively with returncode0.
 
-Private-callback control2663 also stops before test_run:the normal verifier
-reports `No program to jit at insn22 (subprog < 0)` for the address-only
-function. Its raw/request/receipt remain in the same diagnostic record and
-`storage-kvm-failed-2663`. The next fixture invokes its original callback
-body directly as well as comparing its address,so ordinary subprogram
-discovery has that existing call edge. No verifier rule or product code is
-changed,and no runtime initializer value is yet claimed.
+| Job | Observed outcome | Meaning |
+|---|---|---|
+|2662|load rejected:callback function not static|No probe executed;fixture callback made private.|
+|2663|load rejected:No program to jit at insn22|Address-only function lacked a discovered subprogram;fixture retains its direct call too.|
+|2665|test_run0/probe3/launch134|Both initial pointer identities wrong;direct function result correct;actual baseline defect.|
+|2670|four host targets build0|Loader,library,borrowed exporter and worker fixture compile;no image generation.|
+|2671|initializer-22/launch134|Cold syscall initializer lacked required sleepable type flag;no probe executed.|
+|2672|initializer0/test_run0/probe2|Data pointer repaired;private function still used unresolved section-symbol spelling.|
+|2673|four host targets build0|Existing syscall type contract supplied.|
+|2677|initializer0/test_run0/probe0/launch0|Both tested pointer identities and direct body result correct.|
+|2678|four host targets build0|Final loader/library/export/worker compatibility build passes.|
 
-KVM2665 reaches actual BPF test_run with returncode0 and probe value3;the
-same C source executes natively with returncode0. Bits1/2 report respectively
-the data-pointer and function-pointer initial identity mismatch;the direct
-compiled function result and subsequent zero stores do not add failure bits.
-Libbpf again records skipped `.rel.data`. This establishes an ordinary Source
-data-initialization defect independently of the missing SCT symbol. It does
-not fix the SCT binding or establish a complete application version. No
-application or timing cohort ran.
+The shared cold loader `runtime/link/source_initializers.h` resolves ordinary
+R_BPF_64_ABS64 data relocations after program/map loading and before
+publication. It reuses the existing BTF/JIT-location reader,including private
+functions named by section-plus-offset. A temporary privileged trusted BPF
+program writes addresses into the loaded object's own maps;it preserves
+ELF addends and closes before publication. Image-link and component-version
+loading share it. No method-path call,guard or lookup is added. The trusted
+initializer provides no verifier proof. Undefined symbols retain their
+existing path;this does not supply the missing mutable SCT binding.
 
-The cold loader repair resolves ordinary R_BPF_64_ABS64 data relocations
-after libbpf has loaded the actual programs/maps and before publication.
-`runtime/link/source_initializers.h` shares the existing BTF/JIT-location
-reader for compiled function addresses and uses a short kernel BPF program
-to write the loaded object's own map-value addresses and code addresses into
-its pointer fields,including ELF addends. This initializer loads in the
-existing privileged trusted tier;it establishes no verifier proof. It is
-closed before publication and adds no method-path call,guard or lookup.
-Image-link and component-version loading use the same implementation.
-Undefined symbols retain their existing resolution path;the missing mutable
-SCT remains unresolved. The existing focused storage control uses this same
-cold initializer before its pointer-identity/direct-body test. Actual KVM
-validation and the affected loader/export/library builds are pending.
-
-Build2670 passes for image-link,libcomponent.so,the borrowed image exporter
-and its worker fixture. First initializer KVM2671 loads the test object,but
-the cold initializer returns-22 before the probe executes. Its SYSCALL
-program omitted BPF_F_SLEEPABLE,which libbpf's existing syscall section and
-trusted_load_check both supply,and the frozen Native attach contract requires.
-The fix supplies that existing type contract and retains stats-level load
-diagnostics;no verifier rule,budget,image or application setting changes.
-The failed output is retained under storage-kvm-failed-2671.
-
-After the syscall contract repair,KVM2672 runs the initializer0 and the
-probe0/retval2:data-pointer identity is now correct;the private function
-pointer is still wrong. Actual ELF inspection identifies the remaining
-spelling as STT_SECTION(.text)+function offset,not STT_FUNC. The generic
-relocation resolver now resolves that section/offset through the object's
-function symbols before using the existing BTF/JIT reader. Build2673 passes
-all four affected host targets. Failed2672 output remains under
-`storage-kvm-failed-2672`;this partial repair is not reported as a full pass.
+All requests,receipts,ELF relocation rows and original outputs are retained
+in source-initializer-diagnostic.json and its raw paths,including failed
+storage-kvm-failed-2662/2663/2671/2672 outputs. The conclusion is confined to
+the executed initializer fixture;no application cohort,full Source-patch
+application or mutable-call rebinding success follows. The Source tracepoint
+binding remains implementation work.
