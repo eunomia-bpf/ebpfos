@@ -1,3 +1,3 @@
 pair,old,new,change,proof,code
 97,mbox_controller_register,mbox_controller_register,edc86777cc,2711,UNIT_PASS
-97,mbox_controller_register,mbox_controller_register,0e2869bd36,2723,PROOF_PENDING
+97,mbox_controller_register,mbox_controller_register,963db7763c,2738,DIAGNOSTIC_PENDING

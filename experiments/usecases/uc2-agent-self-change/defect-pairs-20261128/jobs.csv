@@ -47,5 +47,10 @@ job,task,returncode,receipt
 2717,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2717/trials/1795967299614674828/receipt.json
 2718,COMPILED_INPUT_PROOF_TIME,1,/workspaces/store/queue/job-2718/trials/1795967430014969694/receipt.json
 2720,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2720/trials/1795967478144981704/receipt.json
-2723,COMPILED_INPUT_RECORD_PROOF,,/workspaces/store/queue/job-2723/trials/1795967736234720196/receipt.json
-2724,PAIR97_PRODUCER_INPUT_RECORD,,/workspaces/store/queue/job-2724/trials/1795967788957507984/receipt.json
+2723,COMPILED_INPUT_RECORD_PROOF,1,/workspaces/store/queue/job-2723/trials/1795967736234720196/receipt.json
+2724,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2724/trials/1795967788957507984/receipt.json
+2729,INPUT_TIMESTAMP_FIXTURE_PROOF,1,/workspaces/store/queue/job-2729/trials/1795968005893909661/receipt.json
+2730,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2730/trials/1795968038618351365/receipt.json
+2732,CACHE_CONTEXT_DIAGNOSTIC,1,/workspaces/store/queue/job-2732/trials/1795968206361345052/receipt.json
+2737,PRODUCER_INPUT_RECORD_PROOF,1,/workspaces/store/queue/job-2737/trials/1795968305662733192/receipt.json
+2738,CACHE_INPUT_CONTEXT,,/workspaces/store/queue/job-2738/trials/1795968500257385493/receipt.json
