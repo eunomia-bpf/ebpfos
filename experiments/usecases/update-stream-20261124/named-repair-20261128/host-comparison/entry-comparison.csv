@@ -1,10 +1,10 @@
 stage,commit,baseline_entries,baseline_text_entries,baseline_table_only_entries,current_record_present,current_package_available,current_entries,current_text_entries,current_table_only_entries,entry_delta,at_least_baseline
 stage-01,769e143b115a4af75ecbc6d4e39d58b3e6fe2099,0,0,0,True,True,90,39,51,90,True
 stage-04,3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97,2,2,0,True,True,92,41,51,90,True
-stage-08,e9c6e0b8e096255feb71ec996c77bdfbe9c36e91,1,1,0,True,True,97,46,51,96,True
-stage-09,7f473f971382d73a58e386afa7efdaac294b89f0,1,1,0,True,True,97,46,51,96,True
-stage-10,b3060e96533dc3157fc6d3d45dc19927c566977b,1,1,0,False,False,0,0,0,-1,False
-stage-11,2b9b216628fd9352f9c791701c8990d05736aa90,1,1,0,False,False,0,0,0,-1,False
+stage-08,e9c6e0b8e096255feb71ec996c77bdfbe9c36e91,1,1,0,True,True,98,46,52,97,True
+stage-09,7f473f971382d73a58e386afa7efdaac294b89f0,1,1,0,True,True,98,46,52,97,True
+stage-10,b3060e96533dc3157fc6d3d45dc19927c566977b,1,1,0,True,True,100,48,52,99,True
+stage-11,2b9b216628fd9352f9c791701c8990d05736aa90,1,1,0,True,True,99,48,51,98,True
 stage-12,22d887e06a57261df58404c8dce50c4ef37549ed,4,3,1,False,False,0,0,0,-4,False
 stage-13,d2f6e83bbbef31169ea363af4277f5c09c914eda,4,3,1,False,False,0,0,0,-4,False
 stage-14,56bb0b64f4b198bad5ce674509c10793d471148f,5,4,1,False,False,0,0,0,-5,False

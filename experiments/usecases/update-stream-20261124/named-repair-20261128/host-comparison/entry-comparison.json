@@ -39,10 +39,10 @@
       "baseline_table_only_entries": 0,
       "current_record_present": true,
       "current_package_available": true,
-      "current_entries": 97,
+      "current_entries": 98,
       "current_text_entries": 46,
-      "current_table_only_entries": 51,
-      "entry_delta": 96,
+      "current_table_only_entries": 52,
+      "entry_delta": 97,
       "at_least_baseline": true
     },
     {
@@ -53,10 +53,10 @@
       "baseline_table_only_entries": 0,
       "current_record_present": true,
       "current_package_available": true,
-      "current_entries": 97,
+      "current_entries": 98,
       "current_text_entries": 46,
-      "current_table_only_entries": 51,
-      "entry_delta": 96,
+      "current_table_only_entries": 52,
+      "entry_delta": 97,
       "at_least_baseline": true
     },
     {
@@ -65,13 +65,13 @@
       "baseline_entries": 1,
       "baseline_text_entries": 1,
       "baseline_table_only_entries": 0,
-      "current_record_present": false,
-      "current_package_available": false,
-      "current_entries": 0,
-      "current_text_entries": 0,
-      "current_table_only_entries": 0,
-      "entry_delta": -1,
-      "at_least_baseline": false
+      "current_record_present": true,
+      "current_package_available": true,
+      "current_entries": 100,
+      "current_text_entries": 48,
+      "current_table_only_entries": 52,
+      "entry_delta": 99,
+      "at_least_baseline": true
     },
     {
       "stage": "stage-11",
@@ -79,13 +79,13 @@
       "baseline_entries": 1,
       "baseline_text_entries": 1,
       "baseline_table_only_entries": 0,
-      "current_record_present": false,
-      "current_package_available": false,
-      "current_entries": 0,
-      "current_text_entries": 0,
-      "current_table_only_entries": 0,
-      "entry_delta": -1,
-      "at_least_baseline": false
+      "current_record_present": true,
+      "current_package_available": true,
+      "current_entries": 99,
+      "current_text_entries": 48,
+      "current_table_only_entries": 51,
+      "entry_delta": 98,
+      "at_least_baseline": true
     },
     {
       "stage": "stage-12",

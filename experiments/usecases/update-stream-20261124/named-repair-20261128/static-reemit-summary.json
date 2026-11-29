@@ -1,0 +1,33 @@
+{
+  "job": 2458,
+  "trial": "1795919767667894455",
+  "returncode": 0,
+  "records": [
+    {
+      "stage": "stage-08",
+      "commit": "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "entries": 98,
+      "producer_failures": 0,
+      "native_backend_exceptions": 0,
+      "source_units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/producer/candidate-units.tsv"
+    },
+    {
+      "stage": "stage-09",
+      "commit": "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "entries": 98,
+      "producer_failures": 0,
+      "native_backend_exceptions": 0,
+      "source_units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/producer/candidate-units.tsv"
+    },
+    {
+      "stage": "stage-10",
+      "commit": "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "entries": 100,
+      "producer_failures": 0,
+      "native_backend_exceptions": 0,
+      "source_units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/producer/candidate-units.tsv"
+    }
+  ],
+  "guest": false,
+  "scope": "Host failed-component recompilation and packaging only; not loading, publication or execution."
+}

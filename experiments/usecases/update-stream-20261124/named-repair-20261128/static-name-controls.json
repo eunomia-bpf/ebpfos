@@ -25,5 +25,26 @@
       ]
     }
   ],
-  "guest": false
+  "guest": false,
+  "record10_control": {
+    "job": 2457,
+    "trial": "1795919657366807177",
+    "returncode": 0,
+    "records": [
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/producer/candidate-units/fs/ext4/super.c",
+        "roots": 114,
+        "restored_aliases": [
+          {
+            "id": "726",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/producer/candidate-units/fs/ext4/super.c/compiled/726/program.o",
+            "error": "",
+            "function": "init_once.20843",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/producer/candidate-units/fs/ext4/super.c/compiled/726/lowered.bc"
+          }
+        ]
+      }
+    ]
+  }
 }
