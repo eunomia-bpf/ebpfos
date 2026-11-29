@@ -399,5 +399,7 @@ post-v7.1.8 upstream fix does change a published body on the container path:
 `timestamp_truncate` (55a0c9100064, 2026-11-05). A userspace `utimensat` test
 at the filesystem's own `s_time_max`/`s_time_min` reports `cleared` outside the
 view and `kept` inside it, one component compiled by the existing producer,
-with the same image and services. Full rationale, both arms' observations and
-limits: [tstamp/analysis.md](tstamp/analysis.md).
+with the same image and services. A control arm republishes the image's own
+frozen body through the same component and view and answers `cleared`, so the
+changed text, not the publication, is the differing input. Full rationale,
+all three arms' observations and limits: [tstamp/analysis.md](tstamp/analysis.md).
