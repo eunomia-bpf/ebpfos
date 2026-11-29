@@ -7,3 +7,5 @@ job,code,guest_returncode,oom_kills,versions,incomplete,load_infrastructure,reje
 2669,STALE_PRODUCER,0,0,2,0,2,0,UNITS_REFRESH_2674_PRODUCER_2675_NATIVE_REPLAY_2676,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-callback-provider/aot/load-000/verdict/verifications.json
 2682,TEST_ENTRYPOINT_MODULE,,,0,,,,MODULE_ENTRYPOINT_2683,/workspaces/store/queue/job-2682/trials/1795961640067409461/worker.log
 2790,REPORT_INPUT_DUPLICATE,0,0,0,0,0,0,REPORT_UNIQUE_REPLAY_INPUTS,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/component-frontend-report-submission.json
+2799,GUEST_OOM,,3,1,0,1,0,REQUEST_BATCH1_GUEST_OOM_REPRODUCED,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-sysfs-oom/native/load-000/guest/run/kernel.log.gz
+2799,GUEST_OOM,,3,1,0,1,0,REQUEST_BATCH1_GUEST_OOM_REPRODUCED,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-sysfs-oom/native/load-001/guest/run/kernel.log.gz
