@@ -129,6 +129,38 @@
       "receipt": "/workspaces/store/queue/job-2850/trials/1795983554497197111/receipt.json",
       "log": "/workspaces/store/queue/job-2850/trials/1795983554497197111/worker.log",
       "observation": "real frozen-kernel control passes: defaults20,shared32,closed44,delete0/recreated24,distinct34,pinned36"
+    },
+    {
+      "job": 2851,
+      "trial": "1795983668176342892",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2851/trials/1795983668176342892/receipt.json",
+      "log": "/workspaces/store/queue/job-2851/trials/1795983668176342892/worker.log",
+      "observation": "existing one host test passes44.50s; associated release injection"
+    },
+    {
+      "job": 2852,
+      "trial": "1795983748567399157",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2852/trials/1795983748567399157/receipt.json",
+      "log": "/workspaces/store/queue/job-2852/trials/1795983748567399157/worker.log",
+      "observation": "existing producer one caller closure composed; object-fields cannot recover complete IR record shape after unit lowering; no emission or publication"
+    },
+    {
+      "job": 2853,
+      "trial": "1795983750380588590",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2853/trials/1795983750380588590/receipt.json",
+      "log": "/workspaces/store/queue/job-2853/trials/1795983750380588590/worker.log",
+      "observation": "real super.c prepared; three SBI kfree sites identified,EI release not identified; inspection finds remaining EI -232/-80 in free callback"
+    },
+    {
+      "job": 2854,
+      "trial": "1795983752408920494",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2854/trials/1795983752408920494/receipt.json",
+      "log": "/workspaces/store/queue/job-2854/trials/1795983752408920494/worker.log",
+      "observation": "real frozen-kernel generated release-call cleanup passes all original map service observations"
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -192,5 +224,44 @@
       "peak_rss_kib": 161968,
       "configured_ram_mib": 2048
     }
+  },
+  "generated_release_kernel_control": {
+    "job": 2854,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/kvm-source-release",
+    "controller_returncode": 0,
+    "launch_returncode": 0,
+    "scope": "forget at compiler-associated Source release call,not manual forget in fixture; kernel array originals,not ext4 allocations"
+  },
+  "real_release_preparation": {
+    "job": 2853,
+    "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/real-super-release/layout-update.json",
+    "sites": {
+      "ext4_inode_info": [],
+      "ext4_sb_info": [
+        {
+          "argument": 0,
+          "function": "ext4_fill_super",
+          "release": "kfree"
+        },
+        {
+          "argument": 0,
+          "function": "ext4_fill_super",
+          "release": "kfree"
+        },
+        {
+          "argument": 0,
+          "function": "ext4_put_super",
+          "release": "kfree"
+        }
+      ]
+    },
+    "remaining_bug": "ext4_free_in_core_inode retains byte GEP -232/-80 when parent DI local disappears; Source member prototype plus exact container offset recovery is being repaired"
+  },
+  "whole_closure_preparation": {
+    "job": 2852,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/real-stage18-closure-services",
+    "status": "compiler_unsupported",
+    "reason": "candidate owner module has no complete data-slot shape",
+    "next": "Apply the same transform to complete Source IR before existing unit lowering; do not infer types from flattened lowered bodies"
   }
 }
