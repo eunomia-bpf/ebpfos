@@ -1,0 +1,14 @@
+{
+  "target": "__x64_sys_brk",
+  "source": "/workspaces/repository/kernel/mm/mmap.c",
+  "source_patch": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/brk-populate-20261129/heap-growth.patch",
+  "recipe": "mm/.mmap.o.cmd",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "native_entry_abi": true,
+  "entry_functions": [
+    "__x64_sys_brk"
+  ],
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-brk-populate-20261129/package"
+}

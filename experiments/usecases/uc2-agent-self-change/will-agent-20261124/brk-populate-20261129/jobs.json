@@ -1,0 +1,141 @@
+[
+  {
+    "job": 2463,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T03:03:26.818646235Z",
+        "start": "2026-11-29T03:03:26.933046203Z",
+        "end": "2026-11-29T03:03:42.435958451Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2463/trials/1795921406314045549/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/agent-brk-populate-20261129",
+        "--function",
+        "__x64_sys_brk",
+        "--source",
+        "mm/mmap.c",
+        "--recipe",
+        "mm/.mmap.o.cmd",
+        "--source-patch",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/brk-populate-20261129/heap-growth.patch"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2463",
+      "key": "job-2463",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2463"
+    }
+  },
+  {
+    "job": 2464,
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-29T03:05:52.103684573Z",
+        "start": "2026-11-29T03:05:52.330173498Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2464/trials/1795921551583289621/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "sh",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/brk-populate-20261129/run-five-pairs.sh"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "priority": 0,
+      "memory_gib": 12.0,
+      "task": "2464",
+      "key": "job-2464",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2464"
+    }
+  },
+  {
+    "job": 2465,
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-29T03:05:53.478442323Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2465/trials/1795921552654975479/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.sites",
+        "replay",
+        "--config",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/brk-populate-20261129/site-config.json",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/agent-brk-sites-20261129",
+        "--image",
+        "native"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "priority": 0,
+      "memory_gib": 12.0,
+      "task": "2465",
+      "key": "job-2465",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2465"
+    }
+  },
+  {
+    "job": 2466,
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-29T03:06:54.152170923Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2466/trials/1795921613465186328/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/pairs-summary.py",
+        "20261129-usecase-brk-populate-five-pairs",
+        "--collect-to",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/brk-populate-20261129/cohort",
+        "--job",
+        "2464"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2466",
+      "key": "job-2466",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2466"
+    }
+  }
+]
