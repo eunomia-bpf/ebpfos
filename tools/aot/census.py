@@ -394,12 +394,11 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             for row in selected}, indent=2)+'\n')
         if native_symbols is None:
             native_symbols = default_symbols
-        if compilation.is_file() and not reuse_lowered:
-            code = [Path(__file__), Path(__file__).parents[2]/'runtime/link/pipeline.py']
-            inputs = Inputs(census, native_symbols, providers,
-                            (compiler, codegen, type_fact or type_btf,
-                             *([object_arguments] if object_arguments else []),
-                             *([layout] if layout.is_file() else []), *code))
+    code = [Path(__file__), Path(__file__).parents[2]/'runtime/link/pipeline.py']
+    inputs = Inputs(census, native_symbols or default_symbols, providers,
+                    (compiler, codegen, type_fact or type_btf,
+                     *([object_arguments] if object_arguments else []),
+                     *([layout] if layout.is_file() else []), *code))
     workers = memory_workers(jobs, root=output) if selected else 1
     print(f'census-unit workers: {workers} (requested {jobs}; recorded per-unit peaks, median for new units)', flush=True)
     with thread_map(package, selected, jobs=workers) as packaged:
