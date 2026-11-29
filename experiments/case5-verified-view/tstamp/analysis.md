@@ -18,8 +18,17 @@ with CC/LD/AR 0 each: the script splices one definition into one flat copy of
 packaging steps. The frozen-body file
 (`tstamp/timestamp_truncate.frozen.c`) is `kernel/fs/inode.c`'s own text; the
 spliced translation unit equals the tree's file at statement level and differs
-only by the seam blank line. Nothing was compiled into the image; each
-component is a package published by the loader at boot.
+only by the seam blank line. `tstamp/compare_body.py` reads the compiled
+`component/timestamp_truncate` section out of each object
+(`llvm-objcopy -O binary --only-section`): the frozen-body component is
+**byte-identical** to the object the retained view already publishes (280 bytes
+both), while the post-v7.1.8 component is 264 bytes and differs in 106 of
+them. So the control arm republishes the image's own machine code, not merely
+the same source text, and the two inside arms differ in exactly the
+instruction the fix changes: the frozen body compares the clamped seconds
+against both filesystem limits (`if r6 == r4`, `if r6 != r3`), while the fixed
+body compares it against the original value. Nothing was compiled into the
+image; each component is a package published by the loader at boot.
 
 ## Selection, by function and commit
 
