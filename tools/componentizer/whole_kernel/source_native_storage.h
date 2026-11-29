@@ -4,6 +4,7 @@
 #include "../component_link/private_subprograms.h"
 #include "../native_import_names.h"
 #include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
@@ -13,6 +14,57 @@
 #include <vector>
 
 namespace ebpfos {
+// An alias carries the logical binding to the machine CALL without emitting
+// a trampoline body. NativeSequence metadata registers that real direct site;
+// its ordinary BPF call still discovers the Source target and keeps its ABI.
+inline unsigned lowerSourceStaticCalls(llvm::Module &module) {
+ using namespace llvm;
+ SmallVector<Function *,16> declarations;
+ for(Function &function:module)
+  if(function.isDeclaration() && nativeImportTarget(function).starts_with("__SCT__"))declarations.push_back(&function);
+ unsigned changed=0;
+ for(Function *function:declarations) {
+  StringRef logical=nativeImportTarget(*function);
+  auto *key=module.getGlobalVariable(("__SCK__"+logical.drop_front(7)).str(),true);
+  if(!key || !key->hasInitializer() || !key->getMetadata("ebpfos.version.storage"))continue;
+  Constant *initial=key->getInitializer()->getAggregateElement(0u);
+  auto *target=initial?dyn_cast<Function>(initial->stripPointerCastsAndAliases()):nullptr;
+  if(!target || target->isDeclaration())continue;
+  // Linux passes the trampoline only as an update token. Direct sites use
+  // the key, and the existing native update accepts a NULL trampoline.
+  for(Function &owner:module)for(Instruction &instruction:instructions(owner))
+   if(auto *call=dyn_cast<CallBase>(&instruction);call && call->arg_size()>=3)
+    if(auto *callee=call->getCalledFunction();callee && nativeImportTarget(*callee)=="__static_call_update" &&
+       getUnderlyingObject(call->getArgOperand(0))==key && call->getArgOperand(1)->stripPointerCasts()==function)
+      call->setArgOperand(1,ConstantPointerNull::get(cast<PointerType>(call->getArgOperand(1)->getType())));
+  for(GlobalVariable &global:module.globals()) {
+   auto *record=global.hasInitializer()?dyn_cast<ConstantStruct>(global.getInitializer()):nullptr;
+   auto *type=record?record->getType():nullptr;
+   if(!type || !type->hasName() || !type->getName().starts_with("struct.tracepoint") ||
+      record->getNumOperands()<4 || record->getOperand(2)->stripPointerCasts()!=key ||
+      record->getOperand(3)->stripPointerCasts()!=function)continue;
+   SmallVector<Constant *,8> fields;
+   for(unsigned i=0;i<record->getNumOperands();++i)fields.push_back(cast<Constant>(record->getOperand(i)));
+   fields[3]=ConstantPointerNull::get(cast<PointerType>(fields[3]->getType()));
+   global.setInitializer(ConstantStruct::get(type,fields));
+  }
+  SmallVector<CallBase *,16> calls;
+  for(User *user:function->users())if(auto *call=dyn_cast<CallBase>(user);call && call->getCalledOperand()==function)calls.push_back(call);
+  if(calls.empty())continue;
+  auto *binding=GlobalAlias::create(function->getValueType(),function->getAddressSpace(),
+   GlobalValue::ExternalLinkage,function->getName()+".bound",target,&module);
+  auto *table=module.getOrInsertNamedMetadata("ebpfos.source.static.calls");
+  table->addOperand(MDNode::get(module.getContext(),{
+   MDString::get(module.getContext(),binding->getName()),MDString::get(module.getContext(),key->getName())}));
+  key->setMetadata("ebpfos.static-call.storage",MDNode::get(module.getContext(),{}));
+  for(CallBase *call:calls){call->setCalledOperand(binding);++changed;}
+  // Other address uses keep their original declaration and normal linkage
+  // handling; an unknown use is never silently replaced by the initial body.
+  if(function->use_empty())function->eraseFromParent();
+ }
+ return changed;
+}
+
 // Source allocations named by native statements need an actual native data
 // address, shared by every load root. Ordinary BPF map storage cannot supply
 // a native ELF relocation or a relative32 static-call key/site pair.
@@ -25,6 +77,8 @@ inline unsigned emitSourceNativeStorage(llvm::Module &module) {
     (global->getMetadata("ebpfos.version.storage") || permitsConstantPoolCopy(*global));
  };
  SmallVector<GlobalVariable *,16> pending;
+ for(GlobalVariable &global:module.globals())
+  if(source(&global) && global.getMetadata("ebpfos.static-call.storage") && selected.insert(&global).second)pending.push_back(&global);
  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
   auto *call=dyn_cast<CallBase>(&instruction);
   auto *assembly=call?dyn_cast<InlineAsm>(call->getCalledOperand()):nullptr;

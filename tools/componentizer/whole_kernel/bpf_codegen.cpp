@@ -529,6 +529,7 @@ int main(int argc,char **argv) {
  // A variadic callee called at a fixed arity becomes a fixed-argument
  // function, the only form the verifier accepts.
  ebpfos::fixedArityCalls(*module);
+ ebpfos::lowerSourceStaticCalls(*module);
  ebpfos::emitSourceNativeStorage(*module);
  passes.run(*module);output.close();
  if(output.has_error()) {

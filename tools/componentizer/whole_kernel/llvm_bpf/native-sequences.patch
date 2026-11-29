@@ -136,7 +136,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1268 @@
+@@ -0,0 +1,1299 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -983,6 +983,37 @@
 +bool llvm::selectBPFNativeSequences(MachineFunction &MF) {
 +  bool Changed=false;
 +  const auto &TII=*MF.getSubtarget<BPFSubtarget>().getInstrInfo();
++  // The IR alias names a mutable Source binding, not a trampoline body.
++  // Retain the normal CALL, its argument setup and Source subprogram edge.
++  // A zero-text native record names its final JIT PC for Linux's patcher.
++  SmallVector<std::pair<MachineInstr *,std::string>,8> Bound;
++  auto *Table=MF.getFunction().getParent()->getNamedMetadata("ebpfos.source.static.calls");
++  if (Table) for (MachineBasicBlock &MBB:MF) for (MachineInstr &MI:MBB) {
++    if (MI.getOpcode()!=BPF::JAL || !MI.getNumOperands()) continue;
++    const auto &Target=MI.getOperand(0);
++    StringRef Name=Target.isGlobal()?Target.getGlobal()->getName():
++      Target.isSymbol()?StringRef(Target.getSymbolName()):StringRef();
++    for (MDNode *Row:Table->operands()) {
++      auto *Alias=Row->getNumOperands()==2?dyn_cast<MDString>(Row->getOperand(0)):nullptr;
++      auto *Key=Alias?dyn_cast<MDString>(Row->getOperand(1)):nullptr;
++      if (Key && Alias->getString()==Name) Bound.push_back({&MI,Key->getString().str()});
++    }
++  }
++  for (auto &[Call,Key]:Bound) {
++    auto *Block=Call->getParent();
++    if (Call->getIterator()!=Block->begin())
++      Block=Block->splitAt(*std::prev(Call->getIterator()));
++    std::string Text=Prefix.str()+
++      "{\"widths\":[0],\"properties\":[0],\"native_clobbers\":[],\"flags\":0}\n";
++    Text+=".pushsection .static_call_sites,\"aw\"\n.balign 4\n.long ${0:l} - .\n.long "+Key+" - .\n.popsection\n";
++    // Source native frames use the original stack (including outgoing
++    // arguments). The frozen Native disables CALL_DEPTH and private stacks
++    // for this ABI, so the block's zero-text marker is the actual CALL PC.
++    BuildMI(*Block,Call->getIterator(),Call->getDebugLoc(),TII.get(BPF::NATIVESEQ))
++      .addExternalSymbol(MF.createExternalSymbolName(Text))
++      .addImm(0).addImm(InlineAsm::Flag(InlineAsm::Kind::Imm,1)).addMBB(Block);
++    Changed=true;
++  }
 +  for (MachineBasicBlock &MBB:MF) for (MachineInstr &MI:MBB)
 +    if (MI.isInlineAsm() && StringRef(MI.getOperand(0).getSymbolName()).starts_with(Prefix))
 +      {MI.setDesc(TII.get(BPF::NATIVESEQ));Changed=true;}

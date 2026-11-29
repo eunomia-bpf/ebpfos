@@ -4,6 +4,10 @@
  * section loader. No static-call trampoline is emitted. */
 typedef long (*target_type)(long,long,long,long,long,long,long,long);
 extern void __static_call_update(void *,void *,void *) __attribute__((section(".ksyms")));
+#ifdef SOURCE_LOGICAL_STATIC_CALLS
+#define source_static_key __SCK__source_control
+extern long __SCT__source_control(long,long,long,long,long,long,long,long) __attribute__((section(".ksyms")));
+#endif
 
 __attribute__((noinline,used)) static long first(long a,long b,long c,long d,
                                                long e,long f,long g,long h)
@@ -51,6 +55,9 @@ long observed[5];
 __attribute__((always_inline)) static inline long bound(long a,long b,long c,long d,
                                                        long e,long f,long g,long h)
 {
+#ifdef SOURCE_LOGICAL_STATIC_CALLS
+ return __SCT__source_control(a,b,c,d,e,f,g,h);
+#else
  register long r8 __asm__("r8")=e;
  register long r9 __asm__("r9")=f;
  long result;
@@ -63,6 +70,7 @@ __attribute__((always_inline)) static inline long bound(long a,long b,long c,lon
                   : [g] "r"(g),[h] "r"(h)
                   : "r10","r11","memory","cc");
  return result;
+#endif
 }
 
 __attribute__((section("syscall"))) int storage_probe(void *ctx)

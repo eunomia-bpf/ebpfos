@@ -56,12 +56,13 @@ char LICENSE[] __attribute__((section("license"),used))="GPL";
     return initializer/'probe.o'
 
 
-def source_static_call_control(out,run,compiler,retarget,*,shared=False,generated=False):
+def source_static_call_control(out,run,compiler,retarget,*,shared=False,generated=False,logical=False):
     from tests.toolchain import ROOT
     folder=out/'static-calls';folder.mkdir(exist_ok=True)
     source=ROOT/'runtime/tests/fixtures/source_static_calls.c'
     run(['clang-18',*(['-DSOURCE_SHARED_STATIC_CALLS']if shared else []),
          *(['-DSOURCE_GENERATED_STATIC_DATA']if generated else []),'-O2','-g','-mstack-alignment=8','-fno-stack-protector',
+         *(['-DSOURCE_LOGICAL_STATIC_CALLS']if logical else []),
          '-fno-omit-frame-pointer','-fno-asynchronous-unwind-tables','-emit-llvm',
          '-c',source,'-o',folder/'source.bc'],record=out/'commands.log')
     run([retarget,folder/'source.bc',folder/'lowered.bc','--source-sections',
@@ -274,16 +275,18 @@ def main():
     parser.add_argument('--source-static-calls-only',action='store_true',help='exercise Source targets and Native mutable direct-call sites without replaying storage controls')
     parser.add_argument('--source-shared-static-calls-only',action='store_true',help='cold-link two programs to one Source static-call key; retain the data owner through guest shutdown')
     parser.add_argument('--source-generated-native-storage-only',action='store_true',help='generate the shared Source key and aggregate from ordinary IR; execute the existing cross-program control')
+    parser.add_argument('--source-logical-static-calls-only',action='store_true',help='compile logical Source SCT declarations to registered ordinary direct BPF calls')
     parser.add_argument('--compiler',type=Path,help='existing bpf-codegen for the static-call control')
     parser.add_argument('--retarget',type=Path,help='existing inlineasm-retarget for the static-call control')
     parser.add_argument('--kernel-image',type=Path,help='execute the existing storage control with BPF test_run in this Native kernel')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    if args.source_static_calls_only or args.source_shared_static_calls_only or args.source_generated_native_storage_only:
+    if args.source_static_calls_only or args.source_shared_static_calls_only or args.source_generated_native_storage_only or args.source_logical_static_calls_only:
         logs=[]
         run=partial(run_logged,commands=logs,text_record=True,text=True,check=__debug__,failure=lambda result,label,expected:AssertionError(logs[-1]))
-        shared=args.source_shared_static_calls_only or args.source_generated_native_storage_only
-        obj=source_static_call_control(args.out,run,args.compiler,args.retarget,shared=shared,generated=args.source_generated_native_storage_only)
+        generated=args.source_generated_native_storage_only or args.source_logical_static_calls_only
+        shared=args.source_shared_static_calls_only or generated
+        obj=source_static_call_control(args.out,run,args.compiler,args.retarget,shared=shared,generated=generated,logical=args.source_logical_static_calls_only)
         if args.kernel_image:source_storage_guest(args.out,[obj],args.kernel_image,run,trusted=True,shared=shared)
         return
     if args.source_initializers_only:
