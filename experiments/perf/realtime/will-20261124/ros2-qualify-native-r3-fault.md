@@ -3550,3 +3550,27 @@ is retained without assigning an unobserved cause or repeating an arm.
 The one original cohort continues unchanged; timing comparison remains
 pending its completion. The existing progress record now retains all five
 completed arms, with raw results and per-arm timing values in the store.
+
+2492ends05:40:12UTC,return1/3150.096s,peakPSS2,516,856,832B without exceeding
+its8GiB reference. Six original arms complete. Newly completed01-aot-workloads
+exports0/739.526s with all command statuses0,joint position[1.0],all requested
+metric fields and zero kernel warnings,BUG,Oops or CPA records. Publication
+and restoration match the preceding five arms. The seventh attempted arm,
+01-native-process, fails in host pin_vcpus while reading the qmp_capabilities
+reply: TimeoutError. Its retained serial is264B/eight lines with no application,
+timed-workload or completion marker. The callback stops serial consumption;
+this prefix does not establish everything the guest did before termination.
+No metrics or guest export exist for that attempt. Full host traceback and
+raw serial stay in the original store; the existing progress record and CSV
+retain the interruption. The failed arm is not repeated.
+
+The driver defect is that a single infrastructure exception exits the whole
+scope loop, leaving33original arms unattempted. The existing scope runner now
+retains an exception separately, emits missing observations for that arm,
+continues the original remaining plan and reports infrastructure failure
+after writing the final tables. --resume-after-arm reuses existing completed
+metrics and skips every previously attempted arm, including the failed one.
+Only the original33unattempted arms follow01-native-process. QMP timeout,
+pinning, guest commands, period, duration, settings, component and frozen
+artifacts are unchanged. No new publication predicate or timing definition
+is introduced. The continuation is part of the original cohort, not a replay.

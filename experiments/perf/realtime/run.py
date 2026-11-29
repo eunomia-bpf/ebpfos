@@ -802,7 +802,7 @@ def ros2_pairs(tree, applications, raw, config, *, retained=False, report_output
     print(json.dumps(summary))
 
 
-def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False):
+def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_after=None):
     """One serial queue job compares a common workload scope with ROS2 scope."""
     plans=[]
     for cycle in range(config['pairs']):
@@ -811,25 +811,48 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False):
         for image in images:
             for mode in modes:plans.append(dict(cycle=cycle,image=image,mode=mode,
                 output=str(raw/f'{cycle:02d}-{image}-{mode}')))
+    resumed_index=next(i for i,p in enumerate(plans)
+        if Path(p['output']).name==resume_after) if resume_after else -1
     if prepare_only:
         previews=[]
         for image in ('native','aot'):
             for mode in ('workloads','process'):
                 previews.append(collect_ros2(tree,applications,raw/f'preview-{image}-{mode}',image,
                     dict(config,loop_mode=mode),interference=True,prepare_only=True))
-        print(json.dumps(dict(plans=plans,previews=previews,guest=False,image_build=False,
+        print(json.dumps(dict(plans=plans,remaining_plans=plans[resumed_index+1:],
+            resume_after=resume_after,previews=previews,guest=False,image_build=False,
             execution='one serial queue job, with other USECASE guests scheduled after it')))
         return
     raw.mkdir(parents=True,exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config,indent=2)+'\n')
     (raw/'plan.json').write_text(json.dumps(plans,indent=2)+'\n')
     rows=[]
-    for plan in plans:
-        metrics=collect_ros2(tree,applications,Path(plan['output']),plan['image'],
-            dict(config,loop_mode=plan['mode']),interference=True,keep_failed=True)
+    for index,plan in enumerate(plans):
+        output=Path(plan['output'])
+        infrastructure_error=None
+        if index<=resumed_index and (output/'metrics.json').exists():
+            metrics=json.loads((output/'metrics.json').read_text())
+        else:
+            try:
+                if index<=resumed_index:
+                    # This arm was attempted before the retained interruption.
+                    # Missing observations remain missing; never launch it again.
+                    raise RuntimeError('Retained attempted arm has no final metrics')
+                metrics=collect_ros2(tree,applications,output,plan['image'],
+                    dict(config,loop_mode=plan['mode']),interference=True,keep_failed=True)
+            except Exception as error:
+                import traceback
+                infrastructure_error=type(error).__name__
+                if index>resumed_index:
+                    (output/'runner-failure.json').write_text(json.dumps(dict(
+                        exception=infrastructure_error,traceback=traceback.format_exc()),indent=2)+'\n')
+                metrics=dict(statuses={'runner':1},publication={},controller_statistics={},
+                    contention={},commands_completed=False,observed_joint_positions=None,
+                    postgres_tps=None,postgres_p99_ms=None)
         receipt=metrics.get('publication',{});stats=metrics.get('controller_statistics',{})
         execution=stats.get('execution_us',{});completion=stats.get('inter_completion_us',{})
         row=dict(cycle=plan['cycle'],image=plan['image'],mode=plan['mode'],raw=plan['output'],
+            infrastructure_error=infrastructure_error,
             statuses=json.dumps(metrics['statuses'],sort_keys=True),
             publication_rc=receipt.get('returncode'),pipeline_findings=receipt.get('pipeline_bugs'),
             publication_error=receipt.get('publication_error'),restoration_error=receipt.get('restoration_error'),
@@ -863,6 +886,8 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False):
             comparisons.append(row)
     with (raw/'scope-pairs.csv').open('w')as stream:
         write_csv_stream(stream,comparisons,list(comparisons[0]))
+    if any(row['infrastructure_error'] for row in rows):
+        raise RuntimeError('Scoped cohort finished with retained infrastructure failures')
 
 
 def main():
@@ -870,6 +895,7 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--run', required=True)
+    parser.add_argument('--resume-after-arm',help='reuse retained scoped results and launch only original arms after this attempted arm')
     parser.add_argument('--quiet-lock',type=Path,help='hold the shared lane quiet marker for this timed cohort')
     parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
     parser.add_argument('--retain-loop-version',action='store_true',
@@ -927,7 +953,7 @@ def main():
     if args.boot_image:config['boot_image']=str(args.boot_image)
     if args.dry_run:
         if args.compare_loop_scopes:
-            ros2_scope_pairs(args.tree,args.applications,raw,config,prepare_only=True)
+            ros2_scope_pairs(args.tree,args.applications,raw,config,prepare_only=True,resume_after=args.resume_after_arm)
             return
         if args.phase.startswith('ros2-'):
             print(json.dumps(collect_ros2(args.tree,args.applications,raw/'preview',args.pilot_image,config,
@@ -995,7 +1021,7 @@ echo CASE_REALTIME_END > /dev/console
                                      sampled=args.pilot_sample)))
         return
     if args.phase == 'ros2-pairs':
-        if args.compare_loop_scopes:ros2_scope_pairs(args.tree,args.applications,raw,config)
+        if args.compare_loop_scopes:ros2_scope_pairs(args.tree,args.applications,raw,config,resume_after=args.resume_after_arm)
         else:ros2_pairs(args.tree, args.applications, raw, config)
         return
     if args.phase in ('pilot', 'tools-pilot', 'integrity-pilot'):
