@@ -65,5 +65,12 @@
   "normal_final_verdicts_missing": 10,
   "site_open": 10,
   "new_scoped_metrics": false,
-  "boundary": "Paired refill probes now deliver before and after records while later linked-free registration remains incomplete. Zero delivered malformed unlink records does not establish absence at the later fault or allocator repair. Four RIP records may include duplicate console/ring reports, not four independent corruptions. Guest perf rings may retain a tail not exported before fault; inspect this as an observation limitation, not established cause. Independent2392 outer success wraps a guest return1, without final verifier captures. Full compressed raw and queue evidence stay in the named store paths; no unchanged timed arm repeat."
+  "boundary": "Paired refill probes now deliver before and after records while later linked-free registration remains incomplete. Zero delivered malformed unlink records does not establish absence at the later fault or allocator repair. Four RIP records may include duplicate console/ring reports, not four independent corruptions. Guest perf rings may retain a tail not exported before fault; inspect this as an observation limitation, not established cause. Independent2392 outer success wraps a guest return1, without final verifier captures. Full compressed raw and queue evidence stay in the named store paths; no unchanged timed arm repeat.",
+  "delivered_refill_correspondence": {
+    "matching_before_after": 945,
+    "before_node_equals_oldtail": 0,
+    "before_page_already_first": 0,
+    "after_newnode_not_last": 0,
+    "boundary": "Only delivered records; this does not exclude a duplicate append in the undelivered interval."
+  }
 }

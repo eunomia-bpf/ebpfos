@@ -1,0 +1,26 @@
+{
+  "job": 2403,
+  "trial": "1795912475975600459",
+  "request": "/workspaces/store/queue/job-2403/trials/1795912475975600459/request.json",
+  "selected_request_matches": true,
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "address_space_limit_bytes": 12884901888,
+  "source_commit": "555b9b5f5f",
+  "available_gib_before_submission": 24,
+  "status_at_selection": {
+    "Running": {
+      "enqueued_at": "2026-11-29T00:34:37.313551268Z",
+      "start": "2026-11-29T00:34:37.424703023Z"
+    }
+  },
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ptview-stopped-rings",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "prepare_returncode": 0,
+  "generated_shell_count": 4,
+  "shell_parse_failures": 0,
+  "staged_observer_ast_parse": 0,
+  "purpose": "Read stopped per-CPU perf rings through the owning process mm at the existing fault snapshot. Preserve raw rings and decode pending bytes separately from exported records with the existing reader.",
+  "boundary": "Untimed first Native/workloads diagnostic, same2390 component and600s wall bound. Running does not establish ring-read success, missing-tail cause or allocator repair. No timed-arm repeat, image/kernel/Native/settings/paper change, tuning or new runtime/publication check. Full raw remains compressed in the store; no new test case is added. Actual KVM observation is the focused proof for this observer change."
+}
