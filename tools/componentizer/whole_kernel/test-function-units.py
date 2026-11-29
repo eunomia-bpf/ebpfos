@@ -43,15 +43,15 @@ define i64 @caller(i64 %x) {
  ret i64 %c
 }
 ''')
-    (providers/'provider.ll').write_text('''target triple = "bpfel-unknown-none"
-define i64 @source_only(i64 %x) { ret i64 %x }
-define i64 @native_kept(i64 %x) { ret i64 %x }
-define i64 @variadic(i1 %flag, ...) { ret i64 7 }
-''')
-    for name in ('caller','provider'):
+    bodies={'source_only':'define i64 @source_only(i64 %x) { ret i64 %x }',
+            'native_kept':'define i64 @native_kept(i64 %x) { ret i64 %x }',
+            'variadic':'define i64 @variadic(i1 %flag, ...) { ret i64 7 }'}
+    for name,body in bodies.items():
+        (providers/(name+'.ll')).write_text('target triple = "bpfel-unknown-none"\n'+body+'\n')
+    for name in ('caller',*bodies):
         run(['llvm-as',providers/(name+'.ll'),'-o',providers/(name+'.bc')],record=out/'commands.log')
-    (providers/'units.tsv').write_text('function\tunit\ncaller\t'+str(providers/'caller.bc')+
-        '\nsource_only\t'+str(providers/'provider.bc')+'\nnative_kept\t'+str(providers/'provider.bc')+'\nvariadic\t'+str(providers/'provider.bc')+'\n')
+    (providers/'units.tsv').write_text('function\tunit\n'+''.join(
+        name+'\t'+str(providers/(name+'.bc'))+'\n'for name in ('caller',*bodies)))
     (providers/'members').write_text('caller\nsource_only\nnative_kept\nvariadic\n')
     (providers/'native-symbols').write_text('native_kept\n')
     report=run([linker.resolve(),'--units',providers/'units.tsv','--compiled-units',
