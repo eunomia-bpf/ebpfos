@@ -106,3 +106,21 @@ Pair 95: `copy_process`; job 2660 rc 0; old/new `rejected`/-13; PC 25; kernel/fo
 - getconsxy/hidinput_report_event: Native symbol absent; shared Source entry absent; frozen CONFIG_VT/CONFIG_INPUT disabled. No image, kernel, Native or configuration changes.
 - Pair100: COMPILETIME_MINMAX_SIGNEDNESS, __compiletime_assert_612; old/new compiled source lines 586/590. Pairs0/63: CALL_GRAPH_RECURSION, no instruction index. These are not instruction-to-hunk correspondences.
 - Pre-fix hunk matches confirmed: 1; nonmatches confirmed: 36; raw refusal locations open: 31. ARCHIVE_CONNECT/255/CONNECT_TIMEOUT; 26 retained-log paths remain unavailable. No cohort replay.
+
+2026-11-29 refusal-scope:
+
+- Question: refusal instruction applicability. Setup: unchanged frozen Native, kernel and verifier; retained syscall captures and final-isolation entry diagnostics; no new cohort replay.
+- cf7832ee80 + 470fa4ab06: explicit instruction indexes retain priority; program refusals are separate from unknown instruction locations. 2693 HOST_PROOF/0; 2695 RETAINED_REPORT/0; 2696 LEGACY_RETAINED_REPORT/0.
+- retained-scope-evidence-20261129/pair-verdicts.csv: raw verdict codes unchanged; raw verdict pairs 85/103; complete-input verdict pairs 83/103; incomplete pairs 20.
+
+| Pre-fix refusal correspondence | Pairs |
+| --- | ---: |
+| INSTRUCTION_HUNK_MATCH | 1 |
+| INSTRUCTION_HUNK_NONMATCH | 36 |
+| PROGRAM_LEVEL_REFUSAL | 7 |
+| INSTRUCTION_LOCATION_UNAVAILABLE | 24 |
+
+- PROGRAM_LEVEL_REFUSAL: pairs0/18/19/23/63 CALL_GRAPH_RECURSION; pairs64/94 KERNEL_NATIVE_PROVIDER_ABSENT. These recorded program-level decisions provide no instruction-level refusal index; they are not counted as instruction-hunk nonmatches. The Native-provider gaps remain open.
+- Limits: 23 retained instruction traces unavailable; pair21 DEBUG_LINE_ZERO; 20 incomplete-input pairs. The confirmed hunk-match count remains 1, with 44 pairs retaining an open load or instruction-location correspondence.
+- projection-context.csv: pair100 old/new return prefixes, argument lists and bodies equal their retained originals. COMPILETIME_MINMAX_SIGNEDNESS remains unresolved; no header or compiler-option changes.
+- archived-instruction-evidence.csv: 52 version slots, 44 stderr members present, no parsed instruction index. Summary counters do not identify a refused instruction.
