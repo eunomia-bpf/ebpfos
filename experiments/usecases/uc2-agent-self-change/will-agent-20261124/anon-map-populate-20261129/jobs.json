@@ -1,0 +1,147 @@
+[
+  {
+    "job": 2442,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T02:00:20.025327969Z",
+        "start": "2026-11-29T02:00:20.264937465Z",
+        "end": "2026-11-29T02:00:32.433222663Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2442/trials/1795917619555975434/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/agent-anon-map-populate-20261129",
+        "--function",
+        "vm_mmap_pgoff",
+        "--source",
+        "mm/util.c",
+        "--recipe",
+        "mm/.util.o.cmd",
+        "--definitions",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/anon-map-populate-20261129"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 12.0
+    }
+  },
+  {
+    "job": 2443,
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-29T02:01:48.027113367Z",
+        "start": "2026-11-29T02:01:48.139798601Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2443/trials/1795917707541631684/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "sh",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/anon-map-populate-20261129/run-five-pairs.sh"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "memory_gib": 12.0
+    }
+  },
+  {
+    "job": 2444,
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-29T02:01:48.974091901Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2444/trials/1795917708463163697/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.sites",
+        "replay",
+        "--config",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/anon-map-populate-20261129/site-config.json",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/agent-anon-map-sites-20261129",
+        "--image",
+        "native"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "memory_gib": 12.0
+    }
+  },
+  {
+    "job": 2445,
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-29T02:02:56.231752020Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2445/trials/1795917775741141880/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/pairs-summary.py",
+        "20261129-usecase-anon-map-populate-five-pairs",
+        "--collect-to",
+        "experiments/usecases/uc2-agent-self-change/will-agent-20261124/anon-map-populate-20261129/cohort",
+        "--job",
+        "2443"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2446,
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-29T02:02:57.190606132Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2446/trials/1795917776681380414/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "verifier.tools.componentizer.effects.sites",
+        "review",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/agent-anon-map-sites-20261129"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  }
+]

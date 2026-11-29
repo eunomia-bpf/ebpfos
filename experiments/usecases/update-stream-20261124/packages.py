@@ -29,6 +29,39 @@ sys.path.insert(0, str(ROOT))
 STREAM = 'raw/update-stream-c642-20261124'
 
 
+def compare_stream_packages(manifest, baseline_steps, out, *, dry_run=False):
+    """Report composed-entry counts beside the saved guest input counts."""
+    current = json.loads(manifest.read_text())
+    by_stage = {row['stage']: row for row in current['records']}
+    rows = []
+    for old in csv.DictReader(baseline_steps.open()):
+        record = by_stage.get(old['stage'])
+        plan = Path(record['package'])/'image.tsv' if record and record.get('package') else None
+        fields = [line.split('\t') for line in plan.read_text().splitlines() if line] if plan and plan.is_file() else []
+        tables = sum(len(row) > 6 and row[6] == 'table' for row in fields)
+        available = record is not None and (not record.get('entries') or bool(plan and plan.is_file()))
+        before = int(old['requested_entries'])
+        rows.append(dict(stage=old['stage'], commit=old['commit'], baseline_entries=before,
+            baseline_text_entries=int(old['produced_text_entries']),
+            baseline_table_only_entries=int(old['table_only_entries']),
+            current_record_present=record is not None, current_package_available=available,
+            current_entries=len(fields), current_text_entries=len(fields)-tables,
+            current_table_only_entries=tables, entry_delta=len(fields)-before,
+            at_least_baseline=available and len(fields) >= before))
+    result = dict(baseline_steps=str(baseline_steps), manifest=str(manifest),
+        complete_production=current.get('complete_production', False), records=rows,
+        all_records_at_least_baseline=all(row['at_least_baseline'] for row in rows),
+        scope='Host composition counts only; no loading, publication, execution or safety verdict.',
+        dry_run=dry_run)
+    if not dry_run:
+        out.mkdir(parents=True, exist_ok=True)
+        with (out/'entry-comparison.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
+            writer.writeheader(); writer.writerows(rows)
+        (out/'entry-comparison.json').write_text(json.dumps(result, indent=2)+'\n')
+    return result
+
+
 def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,source_identities=None):
     """Refresh selected retained Source products in their original make trees."""
     import lzma
@@ -386,6 +419,10 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--stage', action='append', default=[])
     parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--compare-stream-packages', type=Path,
+                        help='report current composed-entry counts without a guest or publication gate')
+    parser.add_argument('--stream-baseline-steps', type=Path,
+                        default=ROOT/'experiments/usecases/update-stream-20261124/continuous-20261128/ext4-2317/stream-steps.csv')
     parser.add_argument('--refresh-stream-inputs',action='store_true',help='resume selected Source stages in their existing proposal make trees')
     parser.add_argument('--repair-stream',action='store_true',help='refresh and recompose the named-fault stream through the existing producer')
     parser.add_argument('--retry-stream-failures',action='store_true',help='repair retained provider paths and re-emit only failed components')
@@ -404,6 +441,11 @@ def main():
     parser.add_argument('--real-fix-pairs', type=Path,
                         default=ROOT/'experiments/usecases/uc2-agent-self-change/real-bugs/pairs.csv')
     args = parser.parse_args()
+    if args.compare_stream_packages is not None:
+        result = compare_stream_packages(args.compare_stream_packages, args.stream_baseline_steps,
+                                        args.out, dry_run=args.dry_run)
+        print(json.dumps(result))
+        return
     if args.repair_stream:
         result=repair_stream(args.tree.resolve(),args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run,
                              retry_failures=args.retry_stream_failures,stages=list(map(int,args.stage)),
