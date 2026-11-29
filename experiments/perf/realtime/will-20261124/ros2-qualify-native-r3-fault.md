@@ -3348,3 +3348,12 @@ order, allocation-failure return and deferred preparation are unchanged.
 This repairs the observed contiguous-allocation limit without tuning a
 budget or adding a check. The single output remains unchanged until2476
 finishes reading it; the next producer is queued after that reader.
+
+2478/trial1795925122664533882 is selected VERIFY/heavy8GiB reference,
+12GiB address-space limit with actual queue dependency[2476], on7e2398001e.
+Producer dry-run returns0; source splicing contains each proposed definition
+once, and rule_prepare_view differs from its original body only in the
+matching free API.16GiB was available before submission. Small selection is
+noncontiguous-producer-start-2478/selection.json. The next step verifies the
+actual emitted kvrealloc/kvfree calls before preparing one scoped run after
+this named allocation repair. No new guest is submitted from preparation alone.

@@ -1,0 +1,19 @@
+{
+  "job": 2478,
+  "trial": "1795925122664533882",
+  "request": "/workspaces/store/queue/job-2478/trials/1795925122664533882/request.json",
+  "source_commit": "7e2398001e",
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8,
+  "address_space_limit_bytes": 12884901888,
+  "available_memory_gib_before_submission": 16,
+  "dependencies": [2476],
+  "out": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128",
+  "package_roots_planned": 9,
+  "source_units_planned": 4,
+  "dry_run": 0,
+  "source_splice": "Each of five proposed rule-source definitions occurs once; consumer body differs from frozen source only in kfree -> kvfree.",
+  "named_repair": "Replace collector's over-limit physically contiguous reallocation with existing kvrealloc and its matching kvfree in the consumer, retaining metadata/payload lifetime and relocation.",
+  "boundary": "Selection only. Existing single output is not replaced until its2476reader finishes. Actual emitted allocation/free closure, guest publication and scoped completion are pending. No unchanged timed arm, observation guest, image, Native, kernel, setting or paper change."
+}
