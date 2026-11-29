@@ -57,7 +57,8 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
             Path(str(path)+suffix).is_file()for suffix in ('.gz','.zst','.xz'))]
         if packed:
             from tools.aot.outputs import restore_retained
-            restore_retained(packed,folder/'source-restoration')
+            import os
+            restore_retained(packed,folder/'source-restoration',jobs=os.cpu_count()or 1)
         discover='types'not in version
         requested=correspondences if discover else version['types']
         report=folder/'types.json'
