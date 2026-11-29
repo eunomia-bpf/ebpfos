@@ -217,6 +217,8 @@ set -e
             assert rows[failed]['tier'] == 'pipeline_bug'
             assert load['load_error'] < 0 and load['object']
             assert load['program_id'] == 0 and load['publication'] is None
+            if failed == 'entry_target_bad':
+                assert 'ebpfos_missing_load_fixture' in load['load_rejection']
         assert result['publication_attempted'] == (name == 'partial')
         assert result['linked_entries'] == result['restored_entries'] == (2 if name == 'partial' else 0)
         if name == 'partial':

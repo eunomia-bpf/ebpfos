@@ -42,6 +42,7 @@ struct object {
  unsigned char *prototype_types;uint32_t prototype_type_count;
  struct entry *loading, *diagnostic;
  char *log;
+ char *load_diagnostic;
  int load_error;
  int native_error;
  char *native_rejection;
@@ -629,7 +630,7 @@ static int read_object(struct object *object)
  return error;
 }
 
-static int load_object_attempt(struct object *object)
+static int load_object_attempt_inner(struct object *object)
 {
  int rc = 0;
  /* Libbpf owns both native function section variants and all ordinary
@@ -830,6 +831,37 @@ static int load_object_attempt(struct object *object)
   }
  }
  return 0;
+}
+
+/* Libbpf can fail while resolving an ELF/BTF extern, before any program's
+ * verifier callback runs. Retain its last warning beside the unchanged errno;
+ * the existing print callback still receives the original message. */
+static struct object *diagnostic_object;
+static libbpf_print_fn_t diagnostic_previous_print;
+static int record_object_load_warning(enum libbpf_print_level level,
+                                     const char *format, va_list arguments)
+{
+ if (diagnostic_object && level == LIBBPF_WARN) {
+  va_list copy;va_copy(copy, arguments);char *message = NULL;
+  int written = vasprintf(&message, format, copy);va_end(copy);
+  if (written >= 0) {
+   free(diagnostic_object->load_diagnostic);
+   diagnostic_object->load_diagnostic = message;
+  }
+ }
+ return diagnostic_previous_print ? diagnostic_previous_print(level, format, arguments) : 0;
+}
+static int load_object_attempt(struct object *object)
+{
+ /* Borrowed AOT/census protocols keep their own logger and diagnostics. */
+ if (!transaction_loads) return load_object_attempt_inner(object);
+ free(object->load_diagnostic);object->load_diagnostic = NULL;
+ diagnostic_object = object;
+ diagnostic_previous_print = libbpf_set_print(record_object_load_warning);
+ int result = load_object_attempt_inner(object);
+ libbpf_set_print(diagnostic_previous_print);
+ diagnostic_previous_print = NULL;diagnostic_object = NULL;
+ return result;
 }
 
 static bool retain_native_object(struct object *object, int rc)
@@ -1208,7 +1240,7 @@ done:
  ebpfos_field_authority_close(field_authority);field_authority = NULL;
  for (struct object *object = objects, *next; object; object = next) {
   next = object->next;bpf_object__close(object->bpf);free(object->data);
-  free(object->native_rejection);free(object->koperations);
+  free(object->native_rejection);free(object->load_diagnostic);free(object->koperations);
   free(object->path);free(object->frames_path);free(object);
  }
  for (size_t i = 0; i < count; ++i) {

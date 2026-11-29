@@ -175,7 +175,10 @@ static void entry_receipt(FILE *file, const struct entry *entry,
  fputs(",\"verifier_log\":", file);
  if (entry->verification) json_string(file, entry->verification);else fputs("null", file);
  fputs(",\"load_rejection\":", file);
- if (loaded->load_rejection) json_string(file, loaded->load_rejection);else fputs("null", file);
+ const char *load_rejection = loaded->load_rejection;
+ if (!load_rejection && (loaded->load_error || entry->object->load_error))
+  load_rejection = entry->object->load_diagnostic;
+ if (load_rejection) json_string(file, load_rejection);else fputs("null", file);
  fprintf(file, ",\"native_error\":%d,\"native_rejection\":", entry->object->native_error);
  if (entry->object->native_rejection) json_string(file, entry->object->native_rejection);else fputs("null", file);
  fputc('}', file);
