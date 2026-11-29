@@ -2269,3 +2269,8 @@ Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster
 
 - 2026-11-29 ~01:55 UTC，operator：「VERIFY 为啥还在做? 啥意思? 我们现在各个数字是啥? 为啥不是只做 usecase? 到底重点是啥」
 - 2026-11-29 ~01:57 UTC，operator：「原版 Linux 三方对照表	Native/AOT 的原始数据不在 Workspace 上，表还没算出来 并不需要.」协调员据此：三方对照表不做，DATA 停止寻找 1950–1952 原始数据。
+
+
+### 2026-11-29 01:50 UTC — coordinator, DEFECT
+
+> Coordinator 2026-11-29 01:50 UTC: before any queued guest job, run its existing dry-run or prepare path on the host and submit only when that passes; name in the record what each new run changes against the previous one.
