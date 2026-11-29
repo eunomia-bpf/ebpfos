@@ -1,0 +1,17 @@
+{
+  "proposals": [
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/real-super-member-origin/0/object-1/object-fields.bc",
+      "generated_functions": [
+        "ext4_inode_side_initialize",
+        "ext4_inode_side_lookup",
+        "ext4_inode_side_lookup_forget",
+        "ext4_source_side_initialize",
+        "ext4_source_side_lookup",
+        "ext4_source_side_lookup_forget"
+      ]
+    }
+  ],
+  "scope": "One retained super.c producer input;other Source users and all-holders/global lifetime publication remain subsequent work."
+}

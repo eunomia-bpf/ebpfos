@@ -63,7 +63,7 @@ def compare_stream_packages(manifest, baseline_steps, out, *, dry_run=False):
 
 
 def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,source_identities=None,input_port=None,
-                          include_changed_providers=False):
+                          include_changed_providers=False,prepared_ir=None):
     """Refresh selected retained Source products in their original make trees."""
     import lzma
     from concurrent.futures import ThreadPoolExecutor
@@ -172,6 +172,12 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
                 if replacement is None:continue
                 grouped[str(proposal)]=dict(proposal=str(proposal),units=[],
                     functions=description['functions'],**replacement)
+    if prepared_ir:
+        replacements=json.loads(Path(prepared_ir).read_text())['proposals']
+        selected={str(Path(row['proposal']).resolve()):row for row in replacements}
+        grouped={key:dict(item,prepared_ir=selected[key]['ir'],
+            generated_functions=selected[key].get('generated_functions',[]))
+            for key,item in grouped.items()if key in selected}
     records=list(grouped.values())
     if dry_run:return dict(records=records,ports=ports,Source_frontends_requested=bool(input_port),
         image_compilation=dict(CC=0,LD=0,AR=0),dry_run=True)
@@ -201,6 +207,22 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
             if not source.exists()and any(Path(str(source)+suffix).exists()for suffix in ['.xz','.zst','.gz']):paths.add(source)
         if paths:restore_retained(sorted(paths),proposal/'named-fault-restoration',jobs=jobs)
         description=json.loads((proposal/'proposal.json').read_text())
+        if item.get('prepared_ir'):
+            from runtime.link.source_proposal import prepare
+            from importlib import import_module
+            producer=import_module('experiments.usecases.component-composition.prepare')
+            previous=producer.preserve_producer_records(proposal,names=('compiled','extracted'),
+                extra_paths=[*producer.current_producer_outputs(proposal),
+                    *[p for p in (proposal/'compiled').rglob('*.bc')if p.is_file()and not p.is_symlink()]])
+            # This input already has its Native ABI projection and layout
+            # lowering. Feed it to the same TU make tree without projecting
+            # it twice or invoking another C frontend.
+            units=prepare(tree,Path(description['recipe']),
+                sorted(set(description['functions'])|set(item['generated_functions'])),proposal,
+                bitcode=Path(item['prepared_ir']),lower_only=True,
+                direct_call_closure=description.get('direct_call_closure',False),
+                codegen_options=())
+            return dict(item,returncode=0,units=units,previous_records=str(previous),Source_frontends=0)
         source=item.get('replacement_source',description['source'])
         aliases=[dict(row,file=source,unit=source,
                       original_file=row['file'],original_unit=row['unit'])
@@ -704,6 +726,7 @@ def main():
     parser.add_argument('--refresh-function',action='append',default=[],help='existing provider name or source/path.c:name for a new definition in a retained TU')
     parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
     parser.add_argument('--stream-input-port',type=Path,help='apply a retained input-only port and refresh only its proposed translation units')
+    parser.add_argument('--stream-prepared-ir',type=Path,help='feed compiler-prepared Source IR and generated definitions into the existing retained TU make trees')
     parser.add_argument('--stream-changed-inputs',type=Path,action='append',default=[],help='refresh results whose changed Source members need every holding component re-emitted')
     parser.add_argument('--jobs',type=int,default=2)
     parser.add_argument('--stream-plans',action='store_true',help='write ordered retained manifests for the continuous stream harness')
@@ -746,7 +769,7 @@ def main():
         result=refresh_stream_inputs(args.tree.resolve(),args.out.resolve(),
             list(map(int,args.stage)),set(args.refresh_function),jobs=args.jobs,dry_run=args.dry_run,
             source_identities=args.stream_source_identities,input_port=args.stream_input_port,
-            include_changed_providers=args.include_changed_providers)
+            include_changed_providers=args.include_changed_providers,prepared_ir=args.stream_prepared_ir)
         print(json.dumps(result))
         return
     if args.stream_plans:
