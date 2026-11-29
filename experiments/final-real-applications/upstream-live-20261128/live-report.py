@@ -237,7 +237,7 @@ if a.stream_plan:
                 receipt_copies_same_name=sum(program==member['program']for _,program in unique_loads),
                 final_load_error=load.get('load_error'),final_program_id=load.get('program_id'),
                 target_binding_error=binding.get('error'),
-                refusal=load.get('native_rejection')or load.get('rejection')))
+                refusal=load.get('load_rejection')or load.get('native_rejection')or load.get('rejection')))
             if not member['table_only']and not member['program_id']:
                 errors.append(member['target']+': final load_error='+str(load.get('load_error')))
         errors.extend(diagnostics)

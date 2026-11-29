@@ -120,6 +120,14 @@ def controls(out, *, reader=None, checker=None):
                 functions=[dict(copies=[dict(load_ref=0)for _ in range(4096)])])
     receipt.write_text(json.dumps(shared));assert holder.read_stream_receipt(receipt)==summary
     assert holder.receipt_loads(shared)==[full['functions'][0]['copies'][0]['load']]
+    rejected=deepcopy(shared)
+    rejected['entry_loads'][0].update(load_error=-22,program_id=0,
+        load_rejection='missing native callable\nretained full detail',
+        rejection='ordinary rejection\nretained normal detail')
+    receipt.write_text(json.dumps(rejected))
+    failure=holder.read_stream_receipt(receipt)['functions'][0]['copies'][0]['load']
+    assert failure['load_rejection']=='missing native callable'and failure['rejection']=='ordinary rejection'
+    assert 'retained full detail'in receipt.read_text()
     receipt.write_bytes(original)
     kept=holder.retain_stream_evidence([receipt])
     assert gzip.decompress(Path(kept[0]['path']).read_bytes())==original

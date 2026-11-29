@@ -14,3 +14,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2606,stage12-focused-real-application-diagnostic,0,True,3,1,1/1 produced-text version,74471,passed,52/52 text bindings;no single-version reproduction or benefit claim
 2612,public-source-storage-host-control,0,True,,,,,,real executable Native inventory;public/private new definitions retain initializers;Native allocations/imports preserved
 2613,stage14-two-generated-provider-refresh,0,True,,,,,,only212/213 re-lowered;new public tracepoint/key retain Source data;no publication
+2617,early-cumulative-real-application-diagnostic,0,True,5,3,3/3 produced-text versions,144958,passed,01->04->12;all39/41/52 text bindings;no client errors;2594 fault not reproduced

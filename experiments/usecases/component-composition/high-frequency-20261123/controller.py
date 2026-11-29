@@ -294,8 +294,12 @@ def stream_receipt_summary(path):
         'loaded_programs','linked_entries','restored_entries','refused','operations_tables')}
     summary['operations_tables']=full.get('operations_tables',[])
     keys=('object','program','program_id','load_error','execution_tier')
-    loads={tuple(load.get(key)for key in keys):{key:load.get(key)for key in keys}
-           for load in receipt_loads(full)}
+    loads={}
+    for load in receipt_loads(full):
+        row={key:load.get(key)for key in keys}
+        for key in ('load_rejection','native_rejection','rejection'):
+            if load.get(key):row[key]=load[key].split('\n',1)[0]
+        loads[tuple(load.get(key)for key in keys)]=row
     summary['functions']=[dict(copies=[dict(load=load)for load in loads.values()])]
     return summary
 
@@ -425,7 +429,7 @@ def stream_segments(args):
                     step['receipt']={k:full.get(k)for k in ('returncode','publication_error','restoration_error',
                         'loaded_programs','linked_entries','restored_entries','refused')}
                     step['load_failures']=[dict(program=load.get('program'),load_error=load.get('load_error'),
-                        cause=(load.get('native_rejection')or load.get('rejection')or'').split('\n',1)[0])
+                        cause=(load.get('load_rejection')or load.get('native_rejection')or load.get('rejection')or'').split('\n',1)[0])
                         for load in receipt_loads(full)if load.get('load_error')not in(None,0)]
                     # Keep full diagnostics in the receipt file, never dump verifier states.
                 else:step['errors'].append('loader produced no receipt')
