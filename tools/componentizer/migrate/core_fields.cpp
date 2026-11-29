@@ -72,10 +72,11 @@ int main(int argc,char **argv) {
     IRBuilder<> builder(access.instruction);
     auto *pointer=relocatedFieldPointer(builder,*after,source->getValueType(),native,*access.field,
       plan.before.fields.at(access.field->name),sourceIndex(plan.after,access.field->name),description);
+    pointer=fieldSlicePointer(builder,pointer,access);
     if(auto *load=dyn_cast<LoadInst>(access.instruction))load->setOperand(0,pointer);
     else if(auto *store=dyn_cast<StoreInst>(access.instruction))store->setOperand(1,pointer);
     else access.instruction->setOperand(0,pointer);
-    Align available=commonAlignment(plan.before.global->getAlign().valueOrOne(),plan.before.fields.at(access.field->name).offset);
+    Align available=commonAlignment(plan.before.global->getAlign().valueOrOne(),plan.before.fields.at(access.field->name).offset+access.within);
     if(auto *load=dyn_cast<LoadInst>(access.instruction)) {
      load->setAlignment(std::min(load->getAlign(),available));
     } else if(auto *store=dyn_cast<StoreInst>(access.instruction)) {
@@ -87,7 +88,7 @@ int main(int argc,char **argv) {
     }
     clearFieldAliases(*access.instruction);
     rewritten.push_back(json::Object{{"object",object},{"type",description->getName()},{"field",access.field->name},
-     {"source_offset",int64_t(access.field->offset)},{"native_offset",int64_t(plan.before.fields.at(access.field->name).offset)}});
+     {"source_offset",int64_t(access.field->offset+access.within)},{"native_offset",int64_t(plan.before.fields.at(access.field->name).offset+access.within)}});
    }
    originalWrites(plan.before,before->getDataLayout(),native,*after,
     &plan.originalCalls.calls,&plan.originalCalls.arguments);

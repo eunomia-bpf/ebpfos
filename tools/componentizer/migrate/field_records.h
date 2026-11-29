@@ -9,6 +9,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/Support/Alignment.h"
 #include <map>
 #include <set>
 #include <vector>
@@ -103,7 +104,10 @@ bool retention(User *value,std::set<User *> seen={}) {
  for(auto *user:value->users())if(!retention(user,seen))return false;
  return true;
 }
-struct Access {Instruction *instruction;Field *field;};
+struct Access {Instruction *instruction;Field *field;uint64_t within=0;};
+Value *fieldSlicePointer(IRBuilder<> &builder,Value *field,const Access &access) {
+ return access.within?builder.CreateGEP(builder.getInt8Ty(),field,builder.getInt64(access.within)):field;
+}
 std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,const DataLayout &layout,
  const std::set<User *> *boundCalls=nullptr) {
  std::vector<Access> result;std::set<Value *> seen;SmallVector<Value *,16> pending{root};
@@ -141,10 +145,11 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
       intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address)
     base=intrinsic->getArgOperand(0);
    Field *field=nullptr;
-   for(auto &[name,candidate]:fields)if(offset>=0&&candidate.offset==uint64_t(offset)&&
-      type==candidate.type&&layout.getTypeStoreSize(type)==candidate.size)field=&candidate;
-   if(base!=root||!field)throw std::runtime_error("access is not one complete scalar or pointer field");
-   result.push_back({memory,field});
+   auto width=layout.getTypeStoreSize(type).getFixedValue();
+   for(auto &[name,candidate]:fields)if(offset>=0&&uint64_t(offset)>=candidate.offset&&
+      uint64_t(offset)-candidate.offset+width<=candidate.size)field=&candidate;
+   if(base!=root||!field)throw std::runtime_error("access crosses a source field boundary");
+   result.push_back({memory,field,uint64_t(offset)-field->offset});
   }
  }
  return result;

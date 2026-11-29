@@ -102,6 +102,7 @@ int main(int argc,char **argv) {
      pointer=builder.CreateGEP(builder.getInt8Ty(),original,builder.getInt64(plan.oldFields.at(access.field->name).offset));
      available=commonAlignment(layout.getABITypeAlign(plan.oldShape),plan.oldFields.at(access.field->name).offset);
     }
+    pointer=fieldSlicePointer(builder,pointer,access);available=commonAlignment(available,access.within);
     auto *instruction=access.instruction;
     if(auto *load=dyn_cast<LoadInst>(instruction)) {
      load->setOperand(0,pointer);load->setAlignment(std::min(load->getAlign(),available));
@@ -113,7 +114,8 @@ int main(int argc,char **argv) {
      instruction->setOperand(0,pointer);
     }
     for(auto kind:{LLVMContext::MD_tbaa,LLVMContext::MD_tbaa_struct,LLVMContext::MD_alias_scope,LLVMContext::MD_noalias})instruction->setMetadata(kind,nullptr);
-    accessesReport.push_back(json::Object{{"function",instruction->getFunction()->getName()},{"field",access.field->name},{"side",added}});
+    accessesReport.push_back(json::Object{{"function",instruction->getFunction()->getName()},{"field",access.field->name},{"side",added},
+     {"field_offset",int64_t(access.within)}});
    }
   }
   IRBuilder<> builder(context);auto *pointer=builder.getPtrTy();auto *init=Function::Create(FunctionType::get(builder.getInt32Ty(),{pointer,pointer,pointer},false),GlobalValue::ExternalLinkage,argv[8],*after);
@@ -128,8 +130,10 @@ int main(int argc,char **argv) {
   for(auto &[name,field]:additions) {
    Constant *value=ConstantInt::get(context,defaults.at(name).zextOrTrunc(layout.getTypeSizeInBits(field.type).getFixedValue()));
    if(field.type->isPointerTy())value=ConstantExpr::getIntToPtr(value,field.type);
-   else if(!field.type->isIntegerTy())value=ConstantExpr::getBitCast(value,field.type);
-   builder.CreateStore(value,builder.CreateStructGEP(view,init->getArg(1),indexes.at(name)));
+   else if(!field.type->isIntegerTy()&&!field.type->isAggregateType())value=ConstantExpr::getBitCast(value,field.type);
+   // Aggregate defaults are already specified as target memory bits. Store
+   // those bits directly instead of an invalid integer-to-aggregate bitcast.
+   builder.CreateAlignedStore(value,builder.CreateStructGEP(view,init->getArg(1),indexes.at(name)),layout.getABITypeAlign(field.type));
    storage.push_back(json::Object{{"field",name},{"offset",int64_t(positions->getElementOffset(indexes.at(name)))},{"bytes",int64_t(field.size)}});
   }
   builder.CreateRet(builder.getInt32(0));debug.finalize();

@@ -84,8 +84,10 @@ int main(int argc,char **argv) {
     IRBuilder<> builder(access.instruction);Value *pointer;
     if(auto found=sides.find(access.field->name);found!=sides.end())pointer=found->second;
     else pointer=builder.CreateGEP(builder.getInt8Ty(),native,builder.getInt64(plan.before.fields.at(access.field->name).offset));
+    pointer=fieldSlicePointer(builder,pointer,access);
     Align available=sides.count(access.field->name) ? layout.getABITypeAlign(access.field->type) :
       commonAlignment(plan.before.global->getAlign().valueOrOne(),plan.before.fields.at(access.field->name).offset);
+    available=commonAlignment(available,access.within);
     if(auto *load=dyn_cast<LoadInst>(access.instruction)){
      if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error("native atomic field alignment is insufficient");
      load->setOperand(0,pointer);load->setAlignment(std::min(load->getAlign(),available));

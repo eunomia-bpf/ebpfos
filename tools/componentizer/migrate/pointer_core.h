@@ -209,9 +209,10 @@ void relocatePointerFields(Module &before,Module &after,json::Array &rewritten,F
     IRBuilder<> builder(access.instruction);
     auto *pointer=relocatedFieldPointer(builder,after,newShape,&argument,*access.field,
      previous.at(access.field->name),memberIndex(next,access.field->name),next);
+    pointer=fieldSlicePointer(builder,pointer,access);
     if(auto *store=dyn_cast<StoreInst>(access.instruction))store->setOperand(1,pointer);
     else access.instruction->setOperand(0,pointer);
-    auto available=commonAlignment(before.getDataLayout().getABITypeAlign(oldShape),previous.at(access.field->name).offset);
+    auto available=commonAlignment(before.getDataLayout().getABITypeAlign(oldShape),previous.at(access.field->name).offset+access.within);
     if(auto *load=dyn_cast<LoadInst>(access.instruction)) {
      load->setAlignment(std::min(load->getAlign(),available));
     } else if(auto *store=dyn_cast<StoreInst>(access.instruction)) {
@@ -223,8 +224,8 @@ void relocatePointerFields(Module &before,Module &after,json::Array &rewritten,F
     }
     clearFieldAliases(*access.instruction);
     rewritten.push_back(json::Object{{"function",function.getName()},{"type",next->getName()},{"argument",int64_t(index)},
-     {"field",access.field->name},{"source_offset",int64_t(access.field->offset)},
-     {"native_offset",int64_t(previous.at(access.field->name).offset)}});
+     {"field",access.field->name},{"source_offset",int64_t(access.field->offset+access.within)},
+     {"native_offset",int64_t(previous.at(access.field->name).offset+access.within)}});
    }
    if(views){views->oldStates.insert(old);views->newStates.insert(next);views->shapes.insert(newShape);}
    replacements[index]=oldSignature[index];
