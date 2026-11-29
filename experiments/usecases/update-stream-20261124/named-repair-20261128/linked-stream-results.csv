@@ -23,3 +23,8 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2625,middle-retained-stream-reader,0,False,6,4,4/4 produced-text versions,234759,PGcheck0;Redis unavailable,original application failure retained;explicit guest PGcheck0
 2623,stage14-independent-root-KVM-proof,0,True,,1,partial only;106/107 roots loaded,,not an application run,component CLI1/receipt-22;only ext4_fc_commit fails missing __SCT__;104 entry+6operations publish/restore/errors0;actual106trusted
 2626,named-load-rejection-reader-control,0,True,,,,,,existing control passed1/1.22s;full receipt missing callable preserved
+2616,late-cumulative-real-application-diagnostic,1,False,5 complete+1 begun;8 planned,6,1/6 produced-text versions,,unavailable,stage12 applied;13/14/16/17/18 package-22;panic sb_clear_inode_writeback during stage17 window;no rollback/PG export
+2630,late-retained-stream-reader,0,False,8,6,1/6 produced-text versions,,unavailable,retained UART step evidence;16client errors/8HTTP closes;PG unknown;no final guest export
+2627,embedded-AOT-loader-build,0,True,,,,,,image_export and existing worker fixture compile;no image generation/install
+2628,embedded-worker-control-invalid-invocation,134,False,,,,,,missing two required fixture arguments;argc assertion;no kernel execution
+2629,embedded-worker-control-corrected-invocation,0,True,,,,,,existing fixture with losses1/census0;parallel object retry and CPU-budget cases pass
