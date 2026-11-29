@@ -11,8 +11,10 @@ hook with nginx, trusted peer nginx and PostgreSQL. Three arms ran once each:
 2368 aot-out (no publication) 22:57:39-22:58:40 UTC, 2369 aot-census-view
 22:58:40-23:02:10, and the control 2423 aot-census-view-frozen
 2026-11-29 01:25:58-01:30:39, which publishes the image's own frozen body
-through the same path. Two components were compiled by the existing producer
-with `tstamp/prepare.py`, in jobs 2366 (fixed body) and 2420 (frozen body)
+through the same path. The last two are run names: both ran `view.py --arm
+aot-census-view` and differ only in `--view-package`, `--run` and `--out`.
+Two components were compiled by the existing producer with
+`tstamp/prepare.py`, in jobs 2366 (fixed body) and 2420 (frozen body)
 with CC/LD/AR 0 each: the script splices one definition into one flat copy of
 `fs/inode.c` at the definition's own span and takes the ordinary binding and
 packaging steps. The frozen-body file (`tstamp/timestamp_truncate.frozen.c`)
