@@ -1,0 +1,14 @@
+{
+  "files": {
+    "control": "/workspaces/.agent-state/toolchain/llvm-bpf/bin/object-side-map-check",
+    "first.o": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/host-service-btf-names/test_static_field_core0/service-first.o",
+    "next.o": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/host-service-btf-names/test_static_field_core0/service-next.o"
+  },
+  "launch": [
+    "/control /first.o /next.o > /output/control.stdout 2> /output/control.stderr",
+    "rc=$?",
+    "echo \"$rc\" > /output/control.rc",
+    "exit \"$rc\""
+  ],
+  "scope": "Generated BPF service in the frozen Native kernel:original kernel array-map objects,object-keyed hash first use,shared and pinned FDs,explicit forget and simulated address reuse. Ordinary verifier outcome is beside trusted execution. No ext4 method binding,automatic Native free-hook or application claim."
+}
