@@ -1,0 +1,195 @@
+{
+  "job": 2601,
+  "request": "/workspaces/store/queue/job-2601/trials/1795944084356424581/request.json",
+  "result": {
+    "records": [
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/super.c",
+        "units": [
+          {
+            "id": "212",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/super.c/compiled/212/program.o",
+            "error": "",
+            "function": "__traceiter_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/super.c/compiled/212/lowered.bc"
+          },
+          {
+            "id": "213",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/super.c/compiled/213/program.o",
+            "error": "",
+            "function": "__probestub_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/super.c/compiled/213/lowered.bc"
+          }
+        ],
+        "functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "additional_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "lower_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "returncode": 0,
+        "source_name_restoration": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/super.c/source-identity-map.json"
+      },
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/super.c",
+        "units": [
+          {
+            "id": "212",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/super.c/compiled/212/program.o",
+            "error": "",
+            "function": "__traceiter_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/super.c/compiled/212/lowered.bc"
+          },
+          {
+            "id": "213",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/super.c/compiled/213/program.o",
+            "error": "",
+            "function": "__probestub_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/super.c/compiled/213/lowered.bc"
+          }
+        ],
+        "functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "additional_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "lower_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "returncode": 0,
+        "source_name_restoration": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/super.c/source-identity-map.json"
+      },
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/super.c",
+        "units": [
+          {
+            "id": "212",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/super.c/compiled/212/program.o",
+            "error": "",
+            "function": "__traceiter_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/super.c/compiled/212/lowered.bc"
+          },
+          {
+            "id": "213",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/super.c/compiled/213/program.o",
+            "error": "",
+            "function": "__probestub_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/super.c/compiled/213/lowered.bc"
+          }
+        ],
+        "functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "additional_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "lower_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "returncode": 0,
+        "source_name_restoration": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/super.c/source-identity-map.json"
+      },
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/super.c",
+        "units": [
+          {
+            "id": "212",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/super.c/compiled/212/program.o",
+            "error": "",
+            "function": "__traceiter_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/super.c/compiled/212/lowered.bc"
+          },
+          {
+            "id": "213",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/super.c/compiled/213/program.o",
+            "error": "",
+            "function": "__probestub_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/super.c/compiled/213/lowered.bc"
+          }
+        ],
+        "functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "additional_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "lower_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "returncode": 0,
+        "source_name_restoration": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/super.c/source-identity-map.json"
+      },
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c",
+        "units": [
+          {
+            "id": "212",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/212/program.o",
+            "error": "",
+            "function": "__traceiter_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/212/lowered.bc"
+          },
+          {
+            "id": "213",
+            "stage": "compiled",
+            "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/213/program.o",
+            "error": "",
+            "function": "__probestub_ext4_fc_lock_updates",
+            "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/213/lowered.bc"
+          }
+        ],
+        "functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "additional_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "lower_functions": [
+          "__probestub_ext4_fc_lock_updates",
+          "__traceiter_ext4_fc_lock_updates"
+        ],
+        "returncode": 0,
+        "source_name_restoration": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/source-identity-map.json"
+      }
+    ],
+    "ports": {},
+    "Source_frontends_requested": false,
+    "image_compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  "restored_frontend_logical_bytes": 92800400,
+  "planning_additional_bytes": 876620928,
+  "planning": "eight decoded byte sets plus128MiB metadata allowance; no whole-stage regeneration",
+  "publication": false,
+  "mutable_trampoline_repaired": false
+}

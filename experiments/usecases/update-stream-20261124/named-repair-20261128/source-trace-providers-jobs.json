@@ -1,0 +1,167 @@
+{
+  "jobs": [
+    {
+      "job": 2600,
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=4294967296",
+          "--",
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding",
+          "verifier/tools/componentizer/effects/test_loader.py::test_small_packages"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2600",
+        "key": "job-2600",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2600"
+      },
+      "receipt": {
+        "job": "2600",
+        "key": "job-2600",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2600/trials/1795944081780884567/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:21:24.028003421Z",
+              "start": "2026-11-29T09:21:24.243604270Z",
+              "end": "2026-11-29T09:21:40.173248477Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795944100.5653632,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2601,
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/usecases/update-stream-20261124/packages.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-trace-providers-20261129",
+          "--refresh-stream-inputs",
+          "--stage",
+          "13",
+          "--stage",
+          "14",
+          "--stage",
+          "16",
+          "--stage",
+          "17",
+          "--stage",
+          "18",
+          "--refresh-function",
+          "fs/ext4/super.c:__traceiter_ext4_fc_lock_updates",
+          "--refresh-function",
+          "fs/ext4/super.c:__probestub_ext4_fc_lock_updates",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2601",
+        "key": "job-2601",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2601"
+      },
+      "receipt": {
+        "job": "2601",
+        "key": "job-2601",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2601/trials/1795944084356424581/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:21:26.342898172Z",
+              "start": "2026-11-29T09:21:26.488093169Z",
+              "end": "2026-11-29T09:21:52.624918475Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795944116.2025883,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2602,
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+          "--source",
+          "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-linked-repair",
+          "--out",
+          "experiments/usecases/update-stream-20261124/named-repair-20261128/linked-stream-2594",
+          "--primary",
+          "postgres",
+          "--stream-plan",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-manifest-20261129/upstream-ext4.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2602",
+        "key": "job-2602",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2602"
+      },
+      "receipt": {
+        "job": "2602",
+        "key": "job-2602",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2602/trials/1795944086482054311/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:21:31.947092597Z",
+              "start": "2026-11-29T09:21:32.133753953Z",
+              "end": "2026-11-29T09:21:44.326419833Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795944104.6880124,
+        "returncode": 0
+      }
+    }
+  ],
+  "reader2602": "invalid error omission after rerender; original output retained compressed; canonical report keeps the earlier complete worker error evidence until corrected reread"
+}
