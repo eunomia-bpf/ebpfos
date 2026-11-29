@@ -1,0 +1,3 @@
+pair,commit,function,version,instruction,compiled_file,compiled_line,historical_start,historical_count,projected_start,projected_count,code,evidence
+21,f128740f39ab28d1f4ad5bdd10f3e117eec0c374,trace_event_update_all,old,18,/ebpfos/source/kernel/trace/trace_events.c,0,,,,,DEBUG_LINE_ZERO,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-batches/native/load-002/guest/run/verbose/site-inputs-attempt-000001.json.gz
+85,fbbc72db89a5da91ab7872082e05f96be0ecc5d4,rb_iter_reset,old,1,kernel/trace/ring_buffer.c,5422,5281,0,5421,5,PROJECTION_INSERT,/workspaces/store/trees/edit-loop-native/inputs/real-fixes/fbbc72db89a5da91ab7872082e05f96be0ecc5d4/projection/old/kernel/trace/ring_buffer.c

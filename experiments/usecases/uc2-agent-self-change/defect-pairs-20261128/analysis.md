@@ -164,3 +164,16 @@ Pair 95: `copy_process`; job 2660 rc 0; old/new `rejected`/-13; PC 25; kernel/fo
 `trace_event_update_all`: `PC18`, `NO_INSTRUCTION_LOCATION`; `rb_iter_reset`: `PC1`, `kernel/trace/ring_buffer.c:5422`, `TYPE_CORRESPONDENCE`. `bpf_bprintf_prepare`: `PC61`, `kernel/bpf/helpers.c:848`, `OLD_HUNK=848,1`, `NEW_HUNK=848,7`, `HUNK_MATCH=1`.
 
 [retained-log-evidence-20261129/pair-verdicts.csv](retained-log-evidence-20261129/pair-verdicts.csv), [retained-log-evidence-20261129/version-load-gap-counts.csv](retained-log-evidence-20261129/version-load-gap-counts.csv).
+
+## 2026-11-29 CORRESPONDENCE_LIMITS
+
+`SUMMARY_PROOF2831_RC0`: `HUNK_MATCH_CONFIRMED=1`, `HUNK_NONMATCH_CONFIRMED=60`, `FINAL_COUNT_AVAILABLE=0`.
+
+| pair | function | instruction | compiled line | historical span | projected span | code |
+|---:|---|---:|---:|---|---|---|
+| 21 | trace_event_update_all | 18 | 0 | | | DEBUG_LINE_ZERO |
+| 85 | rb_iter_reset | 1 | 5422 | 5281,0 | 5421,5 | PROJECTION_INSERT |
+
+[correspondence-gap-evidence-20261129.csv](correspondence-gap-evidence-20261129.csv).
+
+`LOAD_OPEN=18`: `FROZEN_CONFIG_CONTEXT=13`, `FROZEN_NATIVE_PROVIDER=2`, `GUEST_OOM=3`. `CORRESPONDENCE_OPEN=2`. `FINAL_TOTAL_UNAVAILABLE`.
