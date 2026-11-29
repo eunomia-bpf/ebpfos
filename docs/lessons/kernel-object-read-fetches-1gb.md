@@ -23,5 +23,16 @@ files instead of `show`/`log -p`/`diff` against upstream blobs —
 `memory-safety-fixes-20261127/discovery/*.patch.gz`, `upstream-diffs/*.patch`,
 and the archived VIEW patch records.
 
+Two committed callers set it now, both in the same commit as this sentence:
+`experiments/measure/paper-host-analyses-20261122/report.py` (`git()` wraps every
+kernel query, including `show <rev>:<path>`) and
+`experiments/verified-share-1502-1802/compare.py` (one `log -S` pickaxe walk
+per source group, run eight at a time). A present-file read and a present
+pickaxe query were both re-run after the change: `text_at('v7.1.8', 'Makefile')`
+returns `VERSION = 7`, an absent path fails in milliseconds instead of
+downloading, and `log -S'do_mmap(' v7.1.8 -- mm/util.c` still returns 96b8e09b0.
+Other callers (`tools/aot/tree.py`, `prepare.py`, `recover.py`) run only
+`rev-parse`/`checkout`, which read no absent object.
+
 Location of the current rule: this lesson plus the coordinator's 2026-11-29
 03:00 UTC note; no tool enforces it, so each caller sets the variable.
