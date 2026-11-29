@@ -3,3 +3,4 @@ job,code,guest_returncode,oom_kills,versions,incomplete,load_infrastructure,reje
 2447,GUEST_OOM,137,3,104,82,6,16,REQUEST_BATCH_8,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-retained-logs/native/load-000/guest/run/kernel.log.gz
 2455,GUEST_OOM,137,4,8,2,2,2,REQUEST_BATCH_1,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-batches/native/load-004/guest/run/kernel.log.gz
 2455,GUEST_OOM,137,4,8,7,1,0,REQUEST_BATCH_1,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-batches/native/load-006/guest/run/kernel.log.gz
+2471,GUEST_OOM,137,3,1,0,1,0,NO_NEW_REPLAY,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-load006/native/load-006/guest/run/kernel.log.gz
