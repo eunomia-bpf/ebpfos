@@ -2422,6 +2422,13 @@ free probe definition,without a completed event open. Full compressed raw
 and queue records stay at the paths in buddy-refill-run-2367/summary.json;
 only this compact summary and counts are committed.
 
+On2026-11-29 the33compressed companion records left by that retention step
+are also committed under buddy-refill-run-2367:937,853compressed bytes,
+7,420,818decoded bytes,all gzip streams decode successfully. They include
+the retained observations,guest scripts/serial and2367/2370queue records.
+The original store data and the existing result interpretation are unchanged;
+this completes record retention without another run or an ignore rule.
+
 This identifies a recording blind spot rather than a new allocator cause:
 the observer excludes its own threads even from malformed unlinks,and its
 paired insertion probes become active during different registration
