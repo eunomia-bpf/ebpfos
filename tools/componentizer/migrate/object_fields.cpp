@@ -188,7 +188,6 @@ int main(int argc,char **argv) {
   SmallVector<Metadata *,8> members;
   DIType *originalStorage=oldState;
   if(!mapName.empty()) {
-   init->setLinkage(GlobalValue::LinkOnceODRLinkage);
    // A callback may retain only a forward declaration of the original
    // record in final BTF. The map stores an opaque pointer, so describe its
    // compiler-known byte extent directly for preallocation sizing.
@@ -342,6 +341,7 @@ int main(int argc,char **argv) {
   builder.CreateRet(builder.getInt32(0));
   std::string forget;
   if(!mapName.empty()) {
+   init->setLinkage(GlobalValue::LinkOnceODRLinkage);
    auto *map=objectSideMap(*after,debug,file,view,viewDebug,mapName,mapEntries);
    objectSideService(*after,debug,file,view,map,init,lookup,false);
    forget=lookup+"_forget";objectSideService(*after,debug,file,view,map,init,forget,true);
