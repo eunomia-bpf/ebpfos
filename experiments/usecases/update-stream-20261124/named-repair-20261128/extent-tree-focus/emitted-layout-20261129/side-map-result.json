@@ -73,6 +73,62 @@
       "receipt": "/workspaces/store/queue/job-2843/trials/1795983272018338808/receipt.json",
       "log": "/workspaces/store/queue/job-2843/trials/1795983272018338808/worker.log",
       "observation": "real super.c two-record service IR prepared; no BPF emission/publication"
+    },
+    {
+      "job": 2844,
+      "trial": "1795983304819095842",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2844/trials/1795983304819095842/receipt.json",
+      "log": "/workspaces/store/queue/job-2844/trials/1795983304819095842/worker.log",
+      "observation": "existing one host test passes39.78s; generated service BTF parameter names retained"
+    },
+    {
+      "job": 2845,
+      "trial": "1795983364131015536",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2845/trials/1795983364131015536/receipt.json",
+      "log": "/workspaces/store/queue/job-2845/trials/1795983364131015536/worker.log",
+      "observation": "BTF now loads; first use20,next32,old owner closed44 pass; forget reports0 but leaves side29; reuse48 expected24; controller omitted compiler frame sizes"
+    },
+    {
+      "job": 2846,
+      "trial": "1795983417976766850",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2846/trials/1795983417976766850/receipt.json",
+      "log": "/workspaces/store/queue/job-2846/trials/1795983417976766850/worker.log",
+      "observation": "side-table/reset diagnostic controller build passes"
+    },
+    {
+      "job": 2847,
+      "trial": "1795983447840951216",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2847/trials/1795983447840951216/receipt.json",
+      "log": "/workspaces/store/queue/job-2847/trials/1795983447840951216/worker.log",
+      "observation": "diagnostic proves side entry29 remains after forget; original reset99/7 succeeds; missing trusted compiler stack sizes isolated"
+    },
+    {
+      "job": 2848,
+      "trial": "1795983514785094857",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2848/trials/1795983514785094857/receipt.json",
+      "log": "/workspaces/store/queue/job-2848/trials/1795983514785094857/worker.log",
+      "observation": "existing one host test passes9.50s; generated .stack_sizes and matching frame TSVs"
+    },
+    {
+      "job": 2849,
+      "trial": "1795983515749654194",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2849/trials/1795983515749654194/receipt.json",
+      "log": "/workspaces/store/queue/job-2849/trials/1795983515749654194/worker.log",
+      "observation": "controller with actual compiler stack size input builds"
+    },
+    {
+      "job": 2850,
+      "trial": "1795983554497197111",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2850/trials/1795983554497197111/receipt.json",
+      "log": "/workspaces/store/queue/job-2850/trials/1795983554497197111/worker.log",
+      "observation": "real frozen-kernel control passes: defaults20,shared32,closed44,delete0/recreated24,distinct34,pinned36"
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -93,5 +149,48 @@
     "status": "prepared",
     "scope": "Actual two-record super.c transformed IR with generated services; not emitted or invoked"
   },
-  "scope": "Kernel array-map object fixture only. Native ext4 object lifetime, automatic free hooks, real component invocation and application continuity are unfinished. Ordinary verifier result never gates trusted publication."
+  "scope": "Kernel array-map object fixture only. Native ext4 object lifetime, automatic free hooks, real component invocation and application continuity are unfinished. Ordinary verifier result never gates trusted publication.",
+  "completed_kernel_control": {
+    "job": 2850,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/kvm-compiler-frames",
+    "launch_returncode": 0,
+    "control_returncode": 0,
+    "stdout": [
+      "ordinary_load,-13",
+      "load,/first.o,0",
+      "tier,probe,1",
+      "tier,probe_second,1",
+      "tier,forget,1",
+      "run,probe,0,20",
+      "load,/next.o,0",
+      "tier,probe,1",
+      "tier,probe_second,1",
+      "tier,forget,1",
+      "run,probe,0,32",
+      "run,probe,0,44",
+      "side,before_forget,0,29",
+      "side_count,before_forget,1",
+      "run,forget,0,0",
+      "side_count,after_forget,0",
+      "run,probe,0,24",
+      "run,probe_second,0,34",
+      "load,/next.o,0",
+      "tier,probe,1",
+      "tier,probe_second,1",
+      "tier,forget,1",
+      "run,probe,0,36"
+    ],
+    "ordinary_load": -13,
+    "trusted_program_tier": 1,
+    "originals": "two unchanged kernel array-map values; not ext4 allocations",
+    "lifetime": "explicit generated forget plus simulated address reuse; not automatic Native free integration",
+    "memory": {
+      "free_mib_before": 25497,
+      "reserve_mib": 12288,
+      "guest_mib": 3072,
+      "waited_seconds": 0,
+      "peak_rss_kib": 161968,
+      "configured_ram_mib": 2048
+    }
+  }
 }
