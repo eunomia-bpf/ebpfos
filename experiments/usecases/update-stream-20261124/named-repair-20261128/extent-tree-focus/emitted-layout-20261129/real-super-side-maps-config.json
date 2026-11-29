@@ -1,0 +1,22 @@
+{
+  "versions": [
+    {
+      "component": {"id": "stage18-ext4-super-side-maps"},
+      "original_ir": "/workspaces/store/trees/edit-loop-native/build/fs/ext4/super.bc",
+      "new_ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/source.bc",
+      "types": {"ext4_inode_info": "ext4_inode_info", "ext4_sb_info": "ext4_sb_info"},
+      "object_fields": {
+        "ext4_inode_info": {
+          "initializer": "ext4_inode_side_initialize", "lookup": "ext4_inode_side_lookup",
+          "map": "__side_objects_ext4_inode_info", "defaults": {"i_fc_snap": 0}
+        },
+        "ext4_sb_info": {
+          "owner": "super_block", "data_field": "s_fs_info",
+          "initializer": "ext4_source_side_initialize", "lookup": "ext4_source_side_lookup",
+          "map": "__side_objects_ext4_sb_info", "defaults": {"s_fc_snap_stats": 0}
+        }
+      }
+    }
+  ],
+  "scope": "Real retained super.c preparation with generated stock BPF side services. Loader derives preallocated map capacity from guest RAM and old object BTF size. Existing producer,all Source users and global free integration remain subsequent work. No kernel/image build or application rerun."
+}

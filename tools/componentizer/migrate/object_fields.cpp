@@ -310,6 +310,7 @@ int main(int argc,char **argv) {
    {"map",mapName.empty()?json::Value(nullptr):json::Value(mapName)},{"map_entries",int64_t(mapEntries)},
    {"forget",forget.empty()?json::Value(nullptr):json::Value(forget)},
    {"scope",lookup.empty()?"cached owner-slot accesses; other source allocations and interfaces retain their LLVM representation; no population, lifetime or verifier proof":
+    !mapName.empty()?"original object pointers with a generated preallocated BPF hash service; first use initializes only a missing entry,compatible maps share pinned storage,and an explicit forget helper deletes by original pointer; actual free-hook and complete Source integration remain unfinished":
     "original object pointers at owner slots and record arguments; only added-field accesses invoke the supplied object-keyed lookup; its allocation, constructor, lifetime and complete source-user integration remain caller contracts"}})<<'\n';
  }catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);
