@@ -1,0 +1,20 @@
+{
+  "producer_out": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "jobs": [
+    {"job": "2389", "trial": "1795910938569324823", "source_commit": "6624a49f02", "returncode": 0, "elapsed_seconds": 11.897, "peak_pss_bytes": 881421312, "named_plan_defect": "Restricting the importer Native boundary also marked all five roots table-only; corrected before any guest publication."},
+    {"job": "2390", "trial": "1795911035296357135", "source_commit": "120ab3a3c3", "returncode": 0, "elapsed_seconds": 3.813, "peak_pss_bytes": 351585280, "selected_request_matches": true, "lane": "VERIFY", "group": "heavy", "memory_gib": 8, "address_space_limit_bytes": 12884901888}
+  ],
+  "trusted_text_publication_roots": ["ebpfos_ptview_bind", "ebpfos_ptview_mm_free", "ebpfos_ptview_mm_retain", "ebpfos_rule_decision_put", "ebpfos_rule_bind_view"],
+  "rule_bind_object_callee_definitions": {"ebpfos_ptview_bind_bytes": 4208, "ebpfos_ptview_mm_retain_bytes": 8},
+  "rule_bind_native_lock_imports": ["down_write", "up_write"],
+  "original_scoped_dry_run_returncode": 0,
+  "planned_arms": 40,
+  "prepared_shells": 14,
+  "shell_syntax_errors": 0,
+  "normal_site_dry_run_returncode": 0,
+  "normal_site_planned_requests": 10,
+  "normal_site_missing_inputs": 0,
+  "new_scoped_metrics": false,
+  "boundary": "The same existing producer lowers both proposed source units in parallel, imports proposed callees through the existing importer, and replaces its one shared output in place. Publication target flags come from the unmodified original entries, independently of the restricted call-import boundary. The emitted rule caller now contains the corrected bind and retain definitions, eliminating its observed external-Native recursive-lock mechanism at the object level. This is producer evidence, not executed publication, allocator-cause proof or performance improvement. Full producer logs and selected queue receipts remain in the store. The original timed commands/settings remain, with a fresh run name and this corrected component; normal/site reports never gate trusted publication."
+}

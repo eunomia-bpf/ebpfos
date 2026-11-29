@@ -2632,3 +2632,25 @@ callees into their proposed callers through the existing provider importer;
 separate publication roots alone do not close these Native boundaries.
 No timed arm is repeated before correcting this named bug; no performance
 or successful allocator-repair result is established.
+
+The existing component producer now lowers both source units in parallel,
+supplies all proposed bodies through its existing provider importer and
+removes proposed callees from that component's Native call boundary. The
+2390emitted rule_bind_view object contains ptview_bind(4,208bytes) and
+mm_retain(8bytes) as definitions, retaining Native down_write/up_write for
+the caller's single lock pair. The separate publication flags remain those
+of the original Native entries. Producer2389 first exposed a table-only
+plan from conflating those flags with the import boundary;120ab3a3c3
+corrects this before any guest publication. No new checker, gate or runtime
+predicate is introduced.
+
+2389/trial1795910938569324823 returns0/11.897s and2390/trial
+1795911035296357135 returns0/3.813s, with observed peak PSS881,421,312
+and351,585,280bytes. The one shared output is replaced in place and now
+holds five trusted text roots. Original1640scope-order dry-run returns0
+for40arms; all14generated shells pass sh-n. Normal/site dry-run plans10
+original/corrected requests with no missing input. These are producer and
+preparation results, not executed repair or performance evidence. The next
+scoped attempt continues after the named cross-unit Native-call bug; original
+commands, workload placement, timing settings and bounds remain. Full raw
+stays outside Git; compact result: linked-producer-2389-2390/summary.json.
