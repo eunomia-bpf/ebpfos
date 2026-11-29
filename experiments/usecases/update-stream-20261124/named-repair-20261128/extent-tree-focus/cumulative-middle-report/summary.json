@@ -385,7 +385,13 @@
     "guest_export_present": true,
     "controller_receipt_present": true,
     "serial_fault_diagnostics": [],
-    "integrity": "final PostgreSQL/Redis checks unavailable; host windows do not establish integrity",
+    "guest_application_returncodes": {
+      "launch.rc": 1,
+      "segment-loader.rc": 0,
+      "segment-pgbench.rc": 0,
+      "segment-pg-check.rc": 0
+    },
+    "integrity": "PostgreSQL check returned 0; final Redis comparison unavailable; host windows do not establish integrity",
     "application": "host request windows recovered from retained worker samples"
   },
   "supporting_dependency_receipt": {

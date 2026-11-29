@@ -220,6 +220,8 @@ if a.stream_plan:
                 program_id=load.get('program_id'),load_error=load.get('load_error'),execution_tier=load.get('execution_tier')))
             if load.get('load_error')not in (None,0):
                 errors.append(str(obj)+'/'+program+': final load_error='+str(load['load_error']))
+                diagnostic=load.get('load_rejection')or load.get('native_rejection')or load.get('rejection')
+                if diagnostic:errors.append(program+': '+diagnostic.split('\n',1)[0])
         loads={load['program']:load for load in receipt_loads(receipt)}
         log_path=a.source/('guest/stream-'+str(index-1)+'/loader.log.gz')
         if not log_path.exists()and Path(str(log_path)+'.gz').exists():log_path=Path(str(log_path)+'.gz')

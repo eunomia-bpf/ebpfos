@@ -179,6 +179,11 @@ def controls(out, *, reader=None, checker=None):
     (failed/'stream-progress.json').write_text(json.dumps(progress))
     (failed/'guest').mkdir()
     (failed/'guest/segment-pg-check.rc.gz').write_bytes(gzip.compress(b'0\n'))
+    (failed/'guest/stream-0').mkdir()
+    (failed/'guest/stream-0/publication.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+        entry_loads=[dict(object='actual.o',program='failed-entry',program_id=0,load_error=-22,
+            rejection='cannot find address for kernel function missing_callable\nfull detail')],
+        functions=[dict(copies=[dict(load_ref=0)])])).encode()))
     execution=subprocess.run([sys.executable,ROOT/'experiments/final-real-applications/upstream-live-20261128/live-report.py',
         '--source',failed,'--out',report,'--primary','postgres','--stream-plan',plan],capture_output=True,text=True)
     assert execution.returncode==0,execution.stderr
@@ -190,6 +195,7 @@ def controls(out, *, reader=None, checker=None):
     assert observed['incomplete_run']['guest_application_returncodes']['segment-pg-check.rc']==0
     assert 'PostgreSQL check returned 0'in observed['incomplete_run']['integrity']
     assert observed['keys_checked']is None
+    assert 'missing_callable'in observed['per_step'][0]['named_causes']
     from runtime.measure import host_contention as observations
     definitions=out/'stream-definitions.json';definitions.write_text(json.dumps([dict(program='entry',function='body')]))
     stop=out/'stream-stopped';stop.touch();counts=out/'program-counts.jsonl.gz'

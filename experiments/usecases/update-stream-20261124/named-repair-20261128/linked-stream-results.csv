@@ -19,3 +19,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2620,failed-step-summary-host-control,0,True,,,,,,existing test passed
 2621,independent-root-loader-build-install,0,True,,,,,,production image-link only;frozen Native/image unchanged
 2622,middle-retained-stream-reader,0,False,6,4,,,,all step receipts retained;PGcheck0 omitted from old incomplete summary;old summary archived
+2624,exported-guest-status-host-control,0,True,,,,,,existing control passed1/1.93s;knownPGcheck0 preserved beside unknownRedis
+2625,middle-retained-stream-reader,0,False,6,4,4/4 produced-text versions,234759,PGcheck0;Redis unavailable,original application failure retained;explicit guest PGcheck0
