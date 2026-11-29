@@ -1,3 +1,6 @@
 job,task,returncode,receipt
 2415,LOADER,0,/workspaces/store/queue/job-2415/trials/1795914111533059847/receipt.json
-2416,COMPONENTS,,/workspaces/store/queue/job-2416/trials/1795914356696369620/receipt.json
+2416,COMPONENTS,0,/workspaces/store/queue/job-2416/trials/1795914356696369620/receipt.json
+2417,producer-pair-0,0,/workspaces/store/queue/job-2417/trials/1795914616942170077/receipt.json
+2419,producer-pairs-5-7,0,/workspaces/store/queue/job-2419/trials/1795914719178889042/receipt.json
+2424,producer-input-repair-16-pairs,0,/workspaces/store/queue/job-2424/trials/1795915308903180230/receipt.json

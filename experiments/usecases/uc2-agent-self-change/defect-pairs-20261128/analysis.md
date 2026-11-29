@@ -45,3 +45,18 @@ Selection is being made from repair semantics and retained complete original
 loads, before any new replay. Results will name both verdict codes and the
 old diagnostic's correspondence to the changed line. No positive detection
 claim follows from an unrelated diagnostic or an incomplete load.
+
+### Function versions 2026-11-29
+
+| Code | Versions |
+|---|---:|
+| CODEGEN_ERROR | 2 |
+| NO_EMITTED_ENTRY | 2 |
+| PRODUCED | 100 |
+| PRODUCER_ERROR | 28 |
+
+`producer-versions.csv`: 66 pairs, 132 versions; `component-site-config.json`: 132 requests.
+
+`2424`: 16 pairs, 13 groups, 6 GiB, returncode 0. `VERIFIER_REPLAY_NOT_RUN`; `HUNK_MAP_NOT_RECORDED`.
+
+`CONFIG_FROZEN`: CONFIG_FUNCTION_TRACER, CONFIG_UPROBES, CONFIG_ACPI_CPPC_LIB, CONFIG_X86_INTEL_PSTATE, CONFIG_PROC_PAGE_MONITOR. `NATIVE_ABSENT_GAPS`: 26 versions.

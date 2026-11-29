@@ -313,7 +313,7 @@ def producer_load_plan(pairs, components, out, tree=None):
                                  commit=row['commit'], version=version,
                                  functions=[row['function']], files=str(files)))
     with (out / 'producer-versions.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(versions[0]) if versions else
+        writer = csv.DictWriter(stream, lineterminator='\n', fieldnames=list(versions[0]) if versions else
                                 ['pair', 'commit', 'function', 'version', 'status',
                                  'error_type', 'producer_stage', 'producer_result',
                                  'native', 'native_function_present',
