@@ -4,3 +4,5 @@ job,task,returncode,receipt
 2417,producer-pair-0,0,/workspaces/store/queue/job-2417/trials/1795914616942170077/receipt.json
 2419,producer-pairs-5-7,0,/workspaces/store/queue/job-2419/trials/1795914719178889042/receipt.json
 2424,producer-input-repair-16-pairs,0,/workspaces/store/queue/job-2424/trials/1795915308903180230/receipt.json
+2425,producer-source-projection-16-pairs,0,/workspaces/store/queue/job-2425/trials/1795916142248799205/receipt.json
+2426,load-prepare-stale-package-paths,0,/workspaces/store/queue/job-2426/trials/1795916197895645289/receipt.json

@@ -107,7 +107,7 @@
       "functions": [
         "ftrace_free_mem"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/7e65a89124c1cdce0f4b3195a95cdb6456539955/kernel_trace_ftrace.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF007-new",
@@ -119,7 +119,7 @@
       "functions": [
         "ftrace_free_mem"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/7e65a89124c1cdce0f4b3195a95cdb6456539955/kernel_trace_ftrace.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF008-old",
@@ -131,7 +131,7 @@
       "functions": [
         "update_ftrace_direct_mod"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/bd75a42cea7ef4a3ca3e59f200aeae17b8d74478/kernel_trace_ftrace.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF008-new",
@@ -143,7 +143,7 @@
       "functions": [
         "update_ftrace_direct_mod"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/bd75a42cea7ef4a3ca3e59f200aeae17b8d74478/kernel_trace_ftrace.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF009-old",
@@ -155,7 +155,7 @@
       "functions": [
         "update_ftrace_direct_del"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/35f8e0989985de09b29af407315af2e9cf31dd67/kernel_trace_ftrace.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF009-new",
@@ -167,7 +167,7 @@
       "functions": [
         "update_ftrace_direct_del"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/35f8e0989985de09b29af407315af2e9cf31dd67/kernel_trace_ftrace.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF010-old",
@@ -179,7 +179,7 @@
       "functions": [
         "ftrace_find_rec_direct"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd/kernel_trace_ftrace.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF010-new",
@@ -191,7 +191,7 @@
       "functions": [
         "ftrace_find_rec_direct"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5ac91943ee59cf32fa2ce54d4fd8ba78e40c87fd/kernel_trace_ftrace.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF011-old",
@@ -539,7 +539,7 @@
       "functions": [
         "hprobe_expire"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/06c275a6c0a953ef1d763d11a6891fcc69ae2ac0/kernel_events_uprobes.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF029-new",
@@ -551,7 +551,7 @@
       "functions": [
         "hprobe_expire"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/06c275a6c0a953ef1d763d11a6891fcc69ae2ac0/kernel_events_uprobes.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF030-old",
@@ -611,7 +611,7 @@
       "functions": [
         "pagemap_scan_pte_hole"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/f7e22bcbec1affd03f136ef681c6678fb15e4378/fs_proc_task_mmu.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF032-new",
@@ -623,7 +623,7 @@
       "functions": [
         "pagemap_scan_pte_hole"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/f7e22bcbec1affd03f136ef681c6678fb15e4378/fs_proc_task_mmu.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF033-old",
@@ -635,7 +635,7 @@
       "functions": [
         "cppc_allow_fast_switch"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/51b4c3743ab223703e68aa6e959195e9e562bebe/drivers_acpi_cppc_acpi.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF033-new",
@@ -647,7 +647,7 @@
       "functions": [
         "cppc_allow_fast_switch"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/51b4c3743ab223703e68aa6e959195e9e562bebe/drivers_acpi_cppc_acpi.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF034-old",
@@ -683,7 +683,7 @@
       "functions": [
         "cppc_set_perf"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/9703abd39ef0493a60c4a89c8a4172dcee1d1ae8/drivers_acpi_cppc_acpi.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF035-new",
@@ -695,7 +695,7 @@
       "functions": [
         "cppc_set_perf"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/9703abd39ef0493a60c4a89c8a4172dcee1d1ae8/drivers_acpi_cppc_acpi.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF036-old",
@@ -851,7 +851,7 @@
       "functions": [
         "ftrace_graph_release"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e807c9193d9493c7a0d039158ebb955050a76df1/kernel_trace_ftrace.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF045-new",
@@ -863,7 +863,7 @@
       "functions": [
         "ftrace_graph_release"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e807c9193d9493c7a0d039158ebb955050a76df1/kernel_trace_ftrace.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF046-old",
@@ -875,7 +875,7 @@
       "functions": [
         "ftrace_graph_write"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e807c9193d9493c7a0d039158ebb955050a76df1/kernel_trace_ftrace.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF046-new",
@@ -887,7 +887,7 @@
       "functions": [
         "ftrace_graph_write"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e807c9193d9493c7a0d039158ebb955050a76df1/kernel_trace_ftrace.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF047-old",
@@ -899,7 +899,7 @@
       "functions": [
         "ftrace_regex_release"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e807c9193d9493c7a0d039158ebb955050a76df1/kernel_trace_ftrace.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF047-new",
@@ -911,7 +911,7 @@
       "functions": [
         "ftrace_regex_release"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e807c9193d9493c7a0d039158ebb955050a76df1/kernel_trace_ftrace.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF048-old",
@@ -923,7 +923,7 @@
       "functions": [
         "ftrace_regex_write"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e807c9193d9493c7a0d039158ebb955050a76df1/kernel_trace_ftrace.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF048-new",
@@ -935,7 +935,7 @@
       "functions": [
         "ftrace_regex_write"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/e807c9193d9493c7a0d039158ebb955050a76df1/kernel_trace_ftrace.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF049-old",
@@ -1307,7 +1307,7 @@
       "functions": [
         "hwp_get_cpu_scaling"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1d1546027b6a4e1eff40f3075e0ce38cb6d2d075/drivers_cpufreq_intel_pstate.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF083-new",
@@ -1319,7 +1319,7 @@
       "functions": [
         "hwp_get_cpu_scaling"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1d1546027b6a4e1eff40f3075e0ce38cb6d2d075/drivers_cpufreq_intel_pstate.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF090-old",
@@ -1523,7 +1523,7 @@
       "functions": [
         "arena_alloc_pages"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/old/package/files.json"
+      "files": ""
     },
     {
       "id": "DF100-new",
@@ -1535,7 +1535,7 @@
       "functions": [
         "arena_alloc_pages"
       ],
-      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/new/package/files.json"
+      "files": ""
     },
     {
       "id": "DF101-old",

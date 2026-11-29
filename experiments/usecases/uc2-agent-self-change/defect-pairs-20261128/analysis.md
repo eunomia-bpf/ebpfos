@@ -52,11 +52,11 @@ claim follows from an unrelated diagnostic or an incomplete load.
 |---|---:|
 | CODEGEN_ERROR | 2 |
 | NO_EMITTED_ENTRY | 2 |
-| PRODUCED | 100 |
-| PRODUCER_ERROR | 28 |
+| PRODUCED | 104 |
+| PRODUCER_ERROR | 24 |
 
-`producer-versions.csv`: 66 pairs, 132 versions; `component-site-config.json`: 132 requests.
+`producer-versions.csv`: 66 pairs, 132 versions; `component-site-config.json`: 104 producer paths, 28 missing records.
 
-`2424`: 16 pairs, 13 groups, 6 GiB, returncode 0. `VERIFIER_REPLAY_NOT_RUN`; `HUNK_MAP_NOT_RECORDED`.
+`2425`: 16 pairs, 13 groups, 6 GiB, returncode 0. `copy_process`, `map_kptr_match_type`: old/new `PRODUCED`. `4d2cc77d`: frozen-source patch projection.
 
-`CONFIG_FROZEN`: CONFIG_FUNCTION_TRACER, CONFIG_UPROBES, CONFIG_ACPI_CPPC_LIB, CONFIG_X86_INTEL_PSTATE, CONFIG_PROC_PAGE_MONITOR. `NATIVE_ABSENT_GAPS`: 26 versions.
+`2426`: `PREPARE_ONLY`, returncode 0, 108 selected paths, 24 missing records. `STALE_PACKAGE_PATH`: 4 paths. `30ce6c3d`: producer-returned package paths; `cb3d416c`: emitted targets. `VERIFIER_REPLAY_NOT_RUN`; `HUNK_MAP_NOT_RECORDED`.
