@@ -17,3 +17,5 @@ job,task,returncode,receipt
 2483,OFFLINE_REPORT,0,/workspaces/store/queue/job-2483/trials/1795926489112843424/receipt.json
 2488,OFFLINE_CONFIRMATION,0,/workspaces/store/queue/job-2488/trials/1795926871111231942/receipt.json
 2632,ARCHIVE_ACCESS_PROBE,1,/workspaces/store/queue/job-2632/trials/1795950703433326866/receipt.json
+2658,EMPTY_SELECTION,,/workspaces/store/queue/job-2658/trials/1795957799531444979/receipt.json
+2659,NATIVE_FORMALS_PRODUCER,,/workspaces/store/queue/job-2659/trials/1795957823489976370/receipt.json
