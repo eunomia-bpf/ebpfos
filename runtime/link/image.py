@@ -310,12 +310,15 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,symb
                 for section in image.sections:
                     if section.name!='.BTF':continue
                     strings,records,_=btf_records(section.data)
-                    native_names=set()
-                    for offset,info,_,payload in records:
+                    native_names=set();native_imports={};tagged=set()
+                    for offset,info,reference,payload in records:
                         if (info>>24)&31==15 and strings[offset:strings.index(0,offset)]==b'.ksyms':
                             for identity,_,_ in struct.iter_unpack('<III',payload):
                                 name=records[identity-1][0]
-                                native_names.add(strings[name:strings.index(0,name)].decode())
+                                spelling=strings[name:strings.index(0,name)].decode()
+                                native_names.add(spelling);native_imports[identity]=spelling
+                        if (info>>24)&31==17 and strings[offset:strings.index(0,offset)].startswith(b'ksym:name:'):
+                            tagged.add(reference)
                     if symbol_namespace:
                         undefined={image.symbol_name(symbol)for index,symbol in enumerate(image.symbols)
                                    if image.symbol_sections[index]==0 and symbol[1]>>4}
@@ -344,6 +347,23 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,symb
                                 struct.pack_into('<I',data,20,length+len(encoded));offsets[value]=length
                             struct.pack_into('<I',data,position,offsets[value])
                         position+=12+len(payload)
+                    # Data imports deliberately keep exact names in libbpf.
+                    # Carry their original target through the existing tag
+                    # interface when assigning a per-object ELF alias.
+                    tags=bytearray()
+                    for identity,spelling in native_imports.items():
+                        if (records[identity-1][1]>>24)&31!=14 or spelling not in renamed or identity in tagged:continue
+                        length=struct.unpack_from('<I',data,20)[0]
+                        value=('ksym:name:'+spelling).encode()+b'\0'
+                        data[string_start+length:string_start+length]=value
+                        struct.pack_into('<I',data,20,length+len(value))
+                        tags.extend(struct.pack('<IIII',length,17<<24,identity,0xffffffff))
+                    if tags:
+                        header=struct.unpack_from('<I',data,4)[0]
+                        type_offset,type_length=struct.unpack_from('<II',data,8)
+                        data[header+type_offset+type_length:header+type_offset+type_length]=tags
+                        struct.pack_into('<I',data,12,type_length+len(tags))
+                        struct.pack_into('<I',data,16,struct.unpack_from('<I',data,16)[0]+len(tags))
                     section.data=bytes(data)
                 image.write(stripped)
                 if private:

@@ -176,9 +176,10 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     from tools.aot.sections import read_entry_program, load_sections
     original, obj = source/'retiring.c', source/'retiring.o'
     original.write_text('extern int kernel_callback(int) __attribute__((section(".ksyms")));\n'
+        'extern int kernel_value __attribute__((section(".ksyms")));\n'
         '__attribute__((noinline)) int implementation(int x){return x+1;}\n'
         '__attribute__((section("component/entry"))) '
-        'int entry(void *ctx){return kernel_callback(implementation(6));}\n'
+        'int entry(void *ctx){return kernel_callback(implementation(6))+kernel_value;}\n'
         'const char records[] __attribute__((section(".BPF.native_sections"),used))='
         '"entry\\0.text";\n'
         'const char operations[] __attribute__((section(".BPF.koperations"),used))='
@@ -213,7 +214,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
             assert section.data == next(s.data for s in original_elf.sections if s.name == section.name)
     from tools.aot.elf import btf_types
     before,after=btf_types(obj),btf_types(unpacked)
-    assert before.keys()==after.keys()
+    assert before.keys()<=after.keys()
     for identity,old in before.items():
         current=after[identity]
         assert (old['kind'],old['target'])==(current['kind'],current['target'])
@@ -222,9 +223,14 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
             assert current['count']==(0 if old['name']=='implementation'else old['count'])
         elif old['kind']==12 and old['name']=='kernel_callback':
             assert current['name']=='kernel_callback___object0' and current['count']==old['count']
+        elif old['kind']==14 and old['name']=='kernel_value':
+            assert current['name']=='kernel_value___object0'
         else:assert current['name']==old['name']
         if old['kind']==14 and old['name']=='LICENSE':assert current['payload']==b'\0'*4
         else:assert current['payload']==old['payload']
+    target=next(identity for identity,row in before.items()if row['kind']==14 and row['name']=='kernel_value')
+    assert any(row['kind']==17 and row['target']==target and row['name']=='ksym:name:kernel_value'
+               for row in after.values())
     for retired in (False, True):
         if retired: obj.unlink()
         else: obj.write_bytes(b're-emitted compiler output, not the staged snapshot')
