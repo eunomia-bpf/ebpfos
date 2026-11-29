@@ -411,7 +411,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False,native_ima
         target = (entry['target'], entry.get('target_btf_id', 0))
         if entry.get('text_target', True):
             targets.add(target)
-        path = Path(entry['object']).resolve(strict=True)
+        path = retained_gzip_path(entry['object'])
         objects.setdefault(path, []).append(entry)
     lines, tables = [], []
     variable_names={};storage_variables={}

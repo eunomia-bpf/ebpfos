@@ -281,10 +281,12 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
             storage_owners=['fs/ext4/fast_commit.c'],retry_failures=retry_failures,
             refreshed_members=changed_by_stage.get(row['order'],()),coalesce_version=coalesce_version)
         alias_repair=producer.repair_binding_outputs(tree,tree/STREAM/row['stage'],jobs=jobs)if repair_output_aliases else None
+        if alias_repair and package_only:
+            produced=json.loads((tree/STREAM/row['stage']/'production-result.json').read_text())
         folder=tree/STREAM/row['stage']/'component-version'
         entries=json.loads((folder/'entries.json').read_text())
         package=tree/'raw/update-stream-packages-20261125'/row['stage']/'package'
-        if entries:prepare(entries,package,pack_objects=False)
+        if entries:prepare(entries,package,pack_objects=True)
         retention=retain_closed(tree/STREAM/row['stage'])
         return dict(row,entries=len(entries),package=str(package)if entries else None,
             cause=''if entries else'no emitted entry after named-fault repair',repair_producer=produced,

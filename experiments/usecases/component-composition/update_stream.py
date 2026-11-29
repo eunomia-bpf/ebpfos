@@ -247,7 +247,7 @@ def reusable_stage_outputs(tree,folder,plan,entries_path):
 
 
 def repair_binding_outputs(tree,folder,*,jobs=2,dry_run=False):
-    """Rebind retained modules whose old incremental output names collided."""
+    """Rebind retained modules after aliasing or interrupted preparation."""
     from importlib import import_module
     from runtime.link.components import Components
     from runtime.link.image_source import prepare_components
@@ -259,8 +259,11 @@ def repair_binding_outputs(tree,folder,*,jobs=2,dry_run=False):
     for entry in entries:
         origins.setdefault(entry['object'],set()).add(entry.get('load_ir')or entry.get('ir'))
     affected={path for path,inputs in origins.items()if len(inputs)>1}
+    unbound={path for path in origins if Path(path).parent.parent==emitted and
+             Path(path).parent.name.startswith('component-')}
+    affected.update(unbound)
     pending=[entry for entry in entries if entry['object']in affected]
-    result=dict(aliased_objects=sorted(affected),rebound_entries=len(pending),
+    result=dict(aliased_objects=sorted(affected-unbound),unbound_objects=sorted(unbound),rebound_entries=len(pending),
         rebound_modules=len({entry.get('load_ir')or entry.get('ir')for entry in pending}),
         image_compilation=dict(CC=0,LD=0,AR=0),Source_frontends=0,guest=False)
     if dry_run:return dict(result,dry_run=True)
@@ -275,9 +278,16 @@ def repair_binding_outputs(tree,folder,*,jobs=2,dry_run=False):
     replacements={(row['component_id'],row['program'],row['target']):row for row in rebound}
     merged=[replacements.get((row['component_id'],row['program'],row['target']),row)for row in entries]
     prepare_components(Components.open(emitted/'catalog.json'),merged,
-        json.loads((emitted/'native.json').read_text()),emitted)
+        json.loads((emitted/'native.json').read_text()),emitted,native_image=tree/'inputs/native.vmlinux')
     export(emitted,emitted/'export')
     result.update(previous_records=str(previous)if previous else None)
+    production=folder/'production-result.json'
+    if production.exists():
+        completed=json.loads(production.read_text())
+        completed.update(compiled_entries=len(merged),
+            producer_failures=len(json.loads((emitted/'producer-failures.json').read_text())),
+            binding_outputs_recovered=True)
+        write_if_changed(production,json.dumps(completed,indent=2)+'\n')
     (folder/'binding-alias-repair.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 

@@ -40,7 +40,9 @@ class Section:
 class ELF:
     def __init__(self, path, *, relocatable=True, machine=62, load_symbols=True, load_data=True):
         with ExitStack() as sources:
-            stream = io.BytesIO(path) if isinstance(path, bytes) else sources.enter_context(Path(path).open('rb'))
+            from tools.aot.outputs import open_retained_gzip
+            stream = io.BytesIO(path) if isinstance(path, bytes) else sources.enter_context(open_retained_gzip(path))
+            if load_data and isinstance(stream,gzip.GzipFile):stream=io.BytesIO(stream.read())
             magic = stream.read(2)
             stream.seek(0)
             if magic == bytes([31,139]):

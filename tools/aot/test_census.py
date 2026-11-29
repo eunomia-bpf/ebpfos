@@ -194,6 +194,8 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     from tools.aot.elf import ELF
     from runtime.link.image import pack_object
     nested=tmp_path/'coordinator-retained.o.gz';nested.write_bytes(gzip.compress(snapshot.read_bytes()))
+    assert list(ELF(nested.with_suffix(''),machine=247).functions())==list(ELF(snapshot,machine=247).functions())
+    assert frames(nested.with_suffix(''))==frames(snapshot)
     unpacked=tmp_path/'retained-runtime.o';pack_object(nested,unpacked,compress=False,
         exported_functions={'entry'},symbol_namespace='object0')
     original_elf, packed_elf = ELF(obj, machine=247), ELF(unpacked, machine=247)
