@@ -317,6 +317,67 @@
     ],
     "kernel_failure_headers": [],
     "kernel_CC_LD_AR_lines": [],
-    "conclusion": "Both Source map pointers (native key base and key+8) compare equal to the actual native key in both consumers;both direct-call update sequences and launch succeed. Source function-pointer initializers still execute in the same run. Owner lifetime remains explicit through its guest pin;production Source lowering and complete publication remain unfinished."
+    "conclusion": "Both Source map pointers (native key base and key+8) compare equal to the actual native key in both consumers;both direct-call update sequences and launch succeed. Source function-pointer initializers still execute in the same run. Owner lifetime remains explicit through its guest pin;production Source lowering and complete publication remain unfinished.",
+    "compatibility_build": {
+      "job": "2692",
+      "request_path": "/workspaces/store/queue/job-2692/trials/1795963626324725681/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "image-link",
+          "--target",
+          "libcomponent.so",
+          "--target",
+          "image_export",
+          "--target",
+          "test-image-export-workers",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 6.0,
+        "task": "2692",
+        "key": "job-2692",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2692"
+      },
+      "receipt_path": "/workspaces/store/queue/job-2692/trials/1795963626324725681/receipt.json",
+      "receipt": {
+        "job": "2692",
+        "key": "job-2692",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2692/trials/1795963626324725681/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T14:47:06.879034686Z",
+              "start": "2026-11-29T14:47:06.998713013Z",
+              "end": "2026-11-29T14:47:09.866849478Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795963630.284354,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": [],
+      "warnings": [
+        "/workspaces/.agent-state/toolchain/llvm-bpf/source/runtime/aot/image_export.c:40:12: warning: unused function 'export_object' [-Wunused-function]"
+      ],
+      "scope": "Host compile/link only."
+    }
   }
 }

@@ -547,6 +547,7 @@ use Native `__static_call_update`. Only this new cross-program control runs;
 |Retention|After the userspace objects close,the owner program remains present through its explicit bpffs pin.|
 |2690|Existing image-link,libcomponent.so,image_export and test-image-export-workers build0 under the shared toolchain lock;host compatibility only,kernel CC/LD/AR lines0.|
 |2691|Same frozen Native and guest settings;ordinary Source map fields initialized to the native key base and key+8 both match in both consumers;storage prepare/load/Source init/main/peer test/probes/launch0. Existing Source function-pointer initializers and both direct-call sequences also pass.|
+|2692|After the pointer-initializer extension,the same four shared loader/export targets build0;existing unused export_object warning retained,kernel CC/LD/AR lines0.|
 
 No kernel failure header or kernel CC/LD/AR line appears in the retained
 logs. The cold allocation does not initialize or create the component's

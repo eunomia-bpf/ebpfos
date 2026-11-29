@@ -68,3 +68,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2689,source-shared-static-call-cold-link-kvm,0,True,0,0,,0,fixture-pass;owner-pinned,one native key;two consumers init/test/launch0;direct results454/1463/454 in both;automatic retirement and actual Source SCT lowerer open
 2690,source-shared-storage-four-target-compatibility-build,0,True,0,0,,0,host-only,image-link/libcomponent.so/image_export/test-image-export-workers build0;kernel CC/LD/AR0
 2691,source-shared-native-data-initializers-kvm,0,True,0,0,,0,fixture-pass;owner-pinned,two map pointer identities native key/key+8;main/peer direct updates0;load/init/test/launch0;production Source lowerer remains open
+2692,source-native-pointer-four-target-compatibility-build,0,True,0,0,,0,host-only,all four targets0;existing unused export_object warning;kernel CC/LD/AR0
