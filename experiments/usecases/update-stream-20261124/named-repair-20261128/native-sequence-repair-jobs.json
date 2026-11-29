@@ -1,0 +1,333 @@
+{
+  "jobs": [
+    {
+      "job": 2580,
+      "trial": "1795939564773181328",
+      "request": "/workspaces/store/queue/job-2580/trials/1795939564773181328/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "-m",
+        "tools.toolchain",
+        "elf-link",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2581,
+      "trial": "1795939586211119651",
+      "request": "/workspaces/store/queue/job-2581/trials/1795939586211119651/request.json",
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2582,
+      "trial": "1795939591131299415",
+      "request": "/workspaces/store/queue/job-2582/trials/1795939591131299415/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-14-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "14",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2583,
+      "trial": "1795939630645464321",
+      "request": "/workspaces/store/queue/job-2583/trials/1795939630645464321/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-link-focus-native-seq-20261129",
+        "--load-linked-package",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-14-20261129/stage-14/package",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2584,
+      "trial": "1795939656865044883",
+      "request": "/workspaces/store/queue/job-2584/trials/1795939656865044883/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-1-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "1",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2585,
+      "trial": "1795939657926566981",
+      "request": "/workspaces/store/queue/job-2585/trials/1795939657926566981/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-4-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "4",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2586,
+      "trial": "1795939658849928155",
+      "request": "/workspaces/store/queue/job-2586/trials/1795939658849928155/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-8-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "8",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2587,
+      "trial": "1795939686751960541",
+      "request": "/workspaces/store/queue/job-2587/trials/1795939686751960541/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-9-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "9",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2588,
+      "trial": "1795939704935628836",
+      "request": "/workspaces/store/queue/job-2588/trials/1795939704935628836/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-10-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "10",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2589,
+      "trial": "1795939711102249478",
+      "request": "/workspaces/store/queue/job-2589/trials/1795939711102249478/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-11-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "11",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2590,
+      "trial": "1795939715586106681",
+      "request": "/workspaces/store/queue/job-2590/trials/1795939715586106681/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-13-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "13",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2591,
+      "trial": "1795939716510256641",
+      "request": "/workspaces/store/queue/job-2591/trials/1795939716510256641/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-16-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "16",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2592,
+      "trial": "1795939717595740512",
+      "request": "/workspaces/store/queue/job-2592/trials/1795939717595740512/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-17-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "17",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    },
+    {
+      "job": 2593,
+      "trial": "1795939718567111811",
+      "request": "/workspaces/store/queue/job-2593/trials/1795939718567111811/request.json",
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-18-20261129",
+        "--link-produced-stream",
+        "--stage",
+        "18",
+        "--jobs",
+        "4"
+      ],
+      "returncode": 0
+    }
+  ],
+  "focused": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": -22,
+    "linked_entries": 0,
+    "restored_entries": 0,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 0
+    },
+    "publication_attempted": false,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "function_counts": {
+      "verified": 0,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 1270,
+    "job": 2583,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-link-focus-native-seq-20261129",
+    "loader_rc": 1,
+    "application_timing": false,
+    "failure": "frozen Native lacks Source-only __SCT__tp_func_ext4_fc_lock_updates; actual linker load fails EINVAL before publication",
+    "entry_outcomes": [
+      {
+        "load_error": -22,
+        "tier": "pipeline_bug",
+        "count": 107
+      }
+    ]
+  }
+}
