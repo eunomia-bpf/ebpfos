@@ -1,0 +1,19 @@
+{
+  "job": 2506,
+  "complete": false,
+  "controller_returncode": 137,
+  "policy_updates": 0,
+  "staged_records": 8,
+  "recorded_steps": 10,
+  "reader_job": 2507,
+  "reader": "DependencyFailed; not executed",
+  "guest_archive_complete": true,
+  "original_evidence_bytes": 244457355,
+  "retained_evidence_bytes": 18741443,
+  "last_program_inventory": {
+    "programs": 892,
+    "btf_objects": 487
+  },
+  "new_missing_native_provider": "ext4_get_inode_loc_noio",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-evidence-memory-repair"
+}
