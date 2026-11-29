@@ -161,6 +161,62 @@
       "receipt": "/workspaces/store/queue/job-2854/trials/1795983752408920494/receipt.json",
       "log": "/workspaces/store/queue/job-2854/trials/1795983752408920494/worker.log",
       "observation": "real frozen-kernel generated release-call cleanup passes all original map service observations"
+    },
+    {
+      "job": 2855,
+      "trial": "1795983857816000952",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2855/trials/1795983857816000952/receipt.json",
+      "log": "/workspaces/store/queue/job-2855/trials/1795983857816000952/worker.log",
+      "observation": "existing one test passes70.73s; parent locals removed; member prototype and exact negative Source parent address recover original container"
+    },
+    {
+      "job": 2856,
+      "trial": "1795983944630665105",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2856/trials/1795983944630665105/receipt.json",
+      "log": "/workspaces/store/queue/job-2856/trials/1795983944630665105/worker.log",
+      "observation": "real super.c prepared with EI free argument224 and list address inode-72; generated EI forget before kmem_cache_free; three SBI release sites"
+    },
+    {
+      "job": 2857,
+      "trial": "1795984043478892129",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2857/trials/1795984043478892129/receipt.json",
+      "log": "/workspaces/store/queue/job-2857/trials/1795984043478892129/worker.log",
+      "observation": "existing retained super.c producer lowers with six generated definitions; Source frontends0; replaced compiler products/diagnostics preserved in previous-runs archive"
+    },
+    {
+      "job": 2858,
+      "trial": "1795984111399461972",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2858/trials/1795984111399461972/receipt.json",
+      "log": "/workspaces/store/queue/job-2858/trials/1795984111399461972/worker.log",
+      "observation": "existing one host test passes40.15s; BPF service now calls through retained member pointer"
+    },
+    {
+      "job": 2859,
+      "trial": "1795984200943781255",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2859/trials/1795984200943781255/receipt.json",
+      "log": "/workspaces/store/queue/job-2859/trials/1795984200943781255/worker.log",
+      "observation": "real frozen-kernel member-to-parent service and Source release control passes all original sharing/lifetime observations"
+    },
+    {
+      "job": 2860,
+      "trial": "1795984250215028660",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2860/trials/1795984250215028660/receipt.json",
+      "log": "/workspaces/store/queue/job-2860/trials/1795984250215028660/worker.log",
+      "observation": "producer command completes but component compose fails: generated forget is defined in both root unit and explicit helper unit; no entry"
+    },
+    {
+      "job": 2861,
+      "trial": "1795984265818437880",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2861/trials/1795984265818437880/receipt.json",
+      "log": "/workspaces/store/queue/job-2861/trials/1795984265818437880/worker.log",
+      "observation": "same duplicate helper composition failure in super callback; no entry"
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -255,7 +311,37 @@
         }
       ]
     },
-    "remaining_bug": "ext4_free_in_core_inode retains byte GEP -232/-80 when parent DI local disappears; Source member prototype plus exact container offset recovery is being repaired"
+    "remaining_bug": "ext4_free_in_core_inode retains byte GEP -232/-80 when parent DI local disappears; Source member prototype plus exact container offset recovery is being repaired",
+    "repaired_by": {
+      "job": 2856,
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/real-super-member-origin/layout-update.json",
+      "sites": {
+        "ext4_inode_info": [
+          {
+            "argument": 1,
+            "function": "ext4_free_in_core_inode",
+            "release": "kmem_cache_free"
+          }
+        ],
+        "ext4_sb_info": [
+          {
+            "argument": 0,
+            "function": "ext4_fill_super",
+            "release": "kfree"
+          },
+          {
+            "argument": 0,
+            "function": "ext4_fill_super",
+            "release": "kfree"
+          },
+          {
+            "argument": 0,
+            "function": "ext4_put_super",
+            "release": "kfree"
+          }
+        ]
+      }
+    }
   },
   "whole_closure_preparation": {
     "job": 2852,
@@ -263,5 +349,76 @@
     "status": "compiler_unsupported",
     "reason": "candidate owner module has no complete data-slot shape",
     "next": "Apply the same transform to complete Source IR before existing unit lowering; do not infer types from flattened lowered bodies"
+  },
+  "source_producer": {
+    "job": 2857,
+    "Source_frontends": 0,
+    "previous_records": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/previous-runs/1795984046637611363.zip",
+    "prepared_input": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/real-super-member-origin/0/object-1/object-fields.bc",
+    "selected_products": [
+      {
+        "id": "708",
+        "stage": "compiled",
+        "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/708/program.o",
+        "error": "",
+        "function": "ext4_free_in_core_inode",
+        "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/708/lowered.bc"
+      },
+      {
+        "id": "733",
+        "stage": "compiled",
+        "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/733/program.o",
+        "error": "",
+        "function": "ext4_inode_side_lookup",
+        "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/733/lowered.bc"
+      },
+      {
+        "id": "734",
+        "stage": "compiled",
+        "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/734/program.o",
+        "error": "",
+        "function": "ext4_inode_side_lookup_forget",
+        "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/734/lowered.bc"
+      },
+      {
+        "id": "735",
+        "stage": "compiled",
+        "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/735/program.o",
+        "error": "",
+        "function": "ext4_inode_side_initialize",
+        "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/735/lowered.bc"
+      },
+      {
+        "id": "736",
+        "stage": "compiled",
+        "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/736/program.o",
+        "error": "",
+        "function": "ext4_source_side_lookup",
+        "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/736/lowered.bc"
+      },
+      {
+        "id": "737",
+        "stage": "compiled",
+        "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/737/program.o",
+        "error": "",
+        "function": "ext4_source_side_lookup_forget",
+        "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/737/lowered.bc"
+      },
+      {
+        "id": "738",
+        "stage": "compiled",
+        "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/738/program.o",
+        "error": "",
+        "function": "ext4_source_side_initialize",
+        "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/compiled/738/lowered.bc"
+      }
+    ]
+  },
+  "member_origin_kernel_control": {
+    "job": 2859,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/kvm-member-origin",
+    "controller_returncode": 0,
+    "launch_returncode": 0,
+    "scope": "retained member-to-parent address through generated BPF service;originals remain kernel array objects,not actual ext4 allocations"
   }
 }
