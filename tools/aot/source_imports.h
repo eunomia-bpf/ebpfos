@@ -21,6 +21,11 @@
 #include <functional>
 
 namespace aot {
+
+inline bool retainsSourceInitializer(const llvm::GlobalVariable &global) {
+  return global.getMetadata("ebpfos.version.storage") ||
+         ebpfos::permitsConstantPoolCopy(global);
+}
 // One register of an IR value type, compared across LLVM contexts.
 inline bool sameRegister(llvm::Type *left, llvm::Type *right) {
   if (left->getTypeID()!=right->getTypeID()) return false;
@@ -417,7 +422,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         // everything else in the file is irrelevant to it.
         for (GlobalVariable &global : make_early_inc_range(source->globals()))
           if (!wanted.count(global.getName().str()) && !global.getName().starts_with("llvm.") &&
-              !ebpfos::permitsConstantPoolCopy(global))
+              !retainsSourceInitializer(global))
             global.setInitializer(nullptr);
         for (Function &function : *source) function.deleteBody();
         if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
@@ -434,7 +439,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
             // bound. Only a structured kernel object becomes a declaration.
             auto *literal = dyn_cast<ArrayType>(here->getValueType());
             const bool literalBytes = literal && literal->getElementType()->isIntegerTy(8);
-            if (!literalBytes && !ebpfos::permitsConstantPoolCopy(*here)) {
+            if (!literalBytes && !retainsSourceInitializer(*here)) {
               // Kernel data: the link brought the provider's definition
               // across, so drop it and leave the candidate's declaration to
               // bind the running kernel's object.
@@ -504,7 +509,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         // initializer is dropped here: an offered constant that is kernel data
         // (`.ksyms`, a linker range, `weak_odr`) leaves the candidate's own
         // declaration in place instead of binding a snapshot of it.
-        if (!definition || !ebpfos::permitsConstantPoolCopy(*definition)) {
+        if (!definition || !retainsSourceInitializer(*definition)) {
           // Strip the provider's definition so the candidate's own
           // declaration is what remains after the link: kernel data keeps its
           // native binding. The unit is cached and shared, so this is set
@@ -514,7 +519,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
           for (Function &function : *source) function.deleteBody();
           for (GlobalVariable &global : make_early_inc_range(source->globals()))
             if (global.getName() != name && !global.getName().starts_with("llvm.") &&
-                ebpfos::permitsConstantPoolCopy(global))
+                retainsSourceInitializer(global))
               global.setInitializer(nullptr);
           if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
           if (!link(std::move(source)))
@@ -526,7 +531,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         // dependencies as declarations instead of copying their allocation.
         for (Function &function : *source) function.deleteBody();
         for (GlobalVariable &global : source->globals()) {
-          if (!ebpfos::permitsConstantPoolCopy(global)) global.setInitializer(nullptr);
+          if (!retainsSourceInitializer(global)) global.setInitializer(nullptr);
           else {
             copied.push_back(global.getName().str());
             if (auto *pending = module->getGlobalVariable(global.getName(), true))
