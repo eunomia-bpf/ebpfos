@@ -17,7 +17,6 @@ int main(int argc,char **argv) {
   if(!before||!after){diagnostic.print(argv[0],errs());return 2;}
   const auto &layout=after->getDataLayout();
   auto *oldState=description(*before,argv[7]),*newState=description(*after,argv[7]);
-  auto *oldOwner=description(*before,argv[5]),*newOwner=description(*after,argv[5]);
   std::set<std::pair<DIType *,DIType *>> seen;
   // The original representation belongs to the described record, not to
   // every function that starts using it in the candidate. Reuse one complete

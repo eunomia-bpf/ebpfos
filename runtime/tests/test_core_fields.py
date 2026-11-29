@@ -301,10 +301,11 @@ word unrelated(void){return untouched.pointer!=0;}
             'p->value+=2;return p->padding+p->value'+('+p->added;}' if label=='new' else ';}')+
             'struct state *key_parent(word *member){struct state *p=(struct state*)((char*)member-__builtin_offsetof(struct state,value));return p;}'
             'word key_owner(struct owner *o,word n){return key_chain(o->data,n);}')
+        path.write_text(path.read_text()+'word key_owner_read(struct owner *o){struct state *p=o->data;return p->value;}')
         subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/('key-'+label+'.bc')],check=True)
     prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='object-keyed-owner'),
         original_ir=tmp_path/'key-old.bc',new_ir=tmp_path/'key-new.bc',types={'state':'state'},
-        object_fields={'state':dict(owner='owner',data_field='data',initializer='key_initialize',
+        object_fields={'state':dict(initializer='key_initialize',
             defaults={'added':5},lookup='key_lookup')})],work=tmp_path/'key-side',tools=object_tool.parent)
     assert prepared['status']=='prepared'
     routed=prepared['versions'][0];detail=routed['object_fields'][0]
@@ -335,11 +336,12 @@ word unrelated(void){return untouched.pointer!=0;}
         'for(unsigned i=0;i<2;++i)if(!slots[i].live){if(generated(key,&slots[i].data,0))return 0;'
         'slots[i].key=key;slots[i].live=1;++constructors;return &slots[i].data;}return 0;}'
         'word key_read(struct original*);void *key_identity(struct original*);word key_step(struct original*,word);word key_owner(struct owner*,word);'
+        'word key_owner_read(struct owner*);'
         'word key_from_member(word*);void *key_parent(word*);'
         'void key_publish(struct owner*,struct original*);int key_same(struct original*,struct original*);word key_address(struct original*);'
         'word key_factory(word);'
         'int main(void){struct original a={99,7},b={199,17};struct owner owner={&a},other={&b};'
-        'if(key_read(&a)!=7 || key_identity(&a)!=&a || lookups || owner.data!=&a)return 1;'
+        'if(key_read(&a)!=7 || key_owner_read(&owner)!=7 || key_identity(&a)!=&a || lookups || owner.data!=&a)return 1;'
         'if(key_step(&a,2)!=20 || key_owner(&owner,3)!=32 || key_owner(&other,4)!=38 || constructors!=2)return 2;'
         'unsigned before=lookups;if(key_read(&a)!=12 || key_identity(&b)!=&b || lookups!=before)return 3;'
         'slots[0].live=0;if(key_owner(&owner,1)!=21 || constructors!=3)return 4;'

@@ -179,7 +179,7 @@ class ComponentVersion:
         return prepare(versions,work=work,tools=tools,epoch=epoch,migration_tool=migration_tool)
 
     @classmethod
-    def prepare_object_fields(cls, original_ir, new_ir, *, owner, data_field,
+    def prepare_object_fields(cls, original_ir, new_ir, *, owner='', data_field='',
                               state, initializer, defaults, work, tool=None, lookup=None):
         """Lower cached opaque-slot accesses, without choosing a code version.
 
@@ -193,6 +193,8 @@ class ComponentVersion:
         With lookup, slots and record arguments keep the original object
         pointer; only added fields call lookup(object) for the side payload.
         The supplied lookup owns first construction and object lifetime.
+        Empty owner/data_field uses described record arguments,loads and
+        factory results directly,including embedded-object callbacks.
         """
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)

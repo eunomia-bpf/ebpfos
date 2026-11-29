@@ -74,6 +74,7 @@ std::map<std::string,Field> opaqueSlots(DICompositeType *record,LLVMContext &con
 }
 std::vector<LoadInst *> roots(Function &function,StringRef owner,StringRef member) {
  std::vector<LoadInst *> result;auto *scope=function.getSubprogram();
+ if(owner.empty()||member.empty())return result;
  if(function.isDeclaration()||!scope||!scope->getType())return result;
  auto signature=scope->getType()->getTypeArray();
  const auto &layout=function.getParent()->getDataLayout();
@@ -148,6 +149,22 @@ std::optional<uint64_t> containerOrigin(Value *root,DICompositeType *state) {
  }
  return result;
 }
+bool actualRecordRoot(Value *root,DICompositeType *state,StructType *shape) {
+ if(rootRecord(root,false)==state)return true;
+ SmallVector<Value *,8> pending{root};std::set<Value *> seen;
+ while(!pending.empty()) {
+  auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+  for(auto *user:value->users())if(auto *gep=dyn_cast<GEPOperator>(user)) {
+   int64_t offset=0;
+   if(gep->getPointerOperand()==value&&
+      GetPointerBaseWithConstantOffset(value,offset,recordFunction(root)->getParent()->getDataLayout())==root&&!offset) {
+    if(gep->getSourceElementType()==shape)return true;
+    pending.push_back(cast<Value>(user));
+   }
+  }
+ }
+ return false;
+}
 std::vector<Value *> objectRoots(Function &function,StringRef owner,StringRef slot,
  DICompositeType *state,StructType *shape,std::map<Value *,uint64_t> &origins) {
  if(function.isDeclaration())return {};
@@ -158,7 +175,7 @@ std::vector<Value *> objectRoots(Function &function,StringRef owner,StringRef sl
  }
  auto *scope=function.getSubprogram();
  for(auto &argument:function.args())if(argument.getType()->isPointerTy()) {
-  bool described=rootRecord(&argument,false)==state;
+  bool described=actualRecordRoot(&argument,state,shape);
   if(scope&&scope->getType()) {
    auto signature=scope->getType()->getTypeArray();
    if(argument.getArgNo()+1<signature.size())described|=pointerRecord(signature[argument.getArgNo()+1])==state;
@@ -166,24 +183,12 @@ std::vector<Value *> objectRoots(Function &function,StringRef owner,StringRef sl
   // Argument promotion can replace an owner argument with its loaded record
   // while retaining the old source prototype. Its complete actual GEP still
   // identifies the incoming representation, without renaming the function.
-  SmallVector<Value *,8> pending{&argument};std::set<Value *> seen;
-  while(!pending.empty()&&!described) {
-   auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
-   for(auto *user:value->users())if(auto *gep=dyn_cast<GEPOperator>(user)) {
-    int64_t offset=0;
-    if(gep->getPointerOperand()==value&&
-       GetPointerBaseWithConstantOffset(value,offset,function.getParent()->getDataLayout())==&argument&&!offset) {
-     described|=gep->getSourceElementType()==shape;
-     pending.push_back(cast<Value>(user));
-    }
-   }
-  }
   if(described)initial.push_back(&argument);
   else if(auto offset=containerOrigin(&argument,state))origins[&argument]=*offset;
  }
  std::set<Value *> known(initial.begin(),initial.end());
- for(auto &instruction:instructions(function))if(isa<CallBase>(instruction)&&instruction.getType()->isPointerTy()&&
-    rootRecord(&instruction,false)==state&&known.insert(&instruction).second)initial.push_back(&instruction);
+ for(auto &instruction:instructions(function))if((isa<CallBase>(instruction)||isa<LoadInst>(instruction))&&instruction.getType()->isPointerTy()&&
+    actualRecordRoot(&instruction,state,shape)&&known.insert(&instruction).second)initial.push_back(&instruction);
  auto result=mergedRecordRoots(function,initial);
  for(auto &[root,offset]:origins)result.push_back(root);
  return result;
