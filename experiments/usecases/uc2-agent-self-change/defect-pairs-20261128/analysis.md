@@ -66,3 +66,6 @@ claim follows from an unrelated diagnostic or an incomplete load.
 `b52feb83`: local projection source paths. Focused path diagnostic: 22 pairs, 50 source roots, 22 before/after source differences. `2440` versus `2425`: `SOURCE_OVERLAY_PATHS`, 22 pairs, 44 versions, 19 groups, 6 GiB, returncode 0; empty source overlays 0. No verifier replay.
 
 `host-prepare-2440` versus `2433`: corrected version-specific source overlays; existing host `--prepare-only`, returncode 0, 104 entries, 28 missing records. Raw output: `/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-after-2440/host-prepare.log`. Next guest run uses these prepared inputs; previous queued guest `2438` was cancelled before start.
+
+
+`2441` versus queued guest `2438`: `SOURCE_OVERLAY_PATHS_22_PAIRS_44_VERSIONS`; existing host `--prepare-only` passed before submission (`host-prepare-2440`, returncode 0). First actual guest attempt, 104 entries, 52 pairs; 28 missing records retain production-gap status. Kernel, Native and verifier settings unchanged.
