@@ -1,0 +1,2 @@
+pairs,old_rejected,old_verified,old_verdict_open,pre_refusal_hunk_matches_confirmed,pre_refusal_hunk_nonmatches_confirmed,pre_refusal_location_open,retained_log_unavailable,instruction_index_unavailable,source_position_unavailable,unresolved_pairs,final_count_available,final_count
+103,67,17,19,1,30,36,26,4,6,55,0,
