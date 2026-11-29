@@ -8,7 +8,8 @@
     {"job":2802,"trial":"1795977501967522847","returncode":0,"result":"1 passed in9.00s. Both address forms execute; retained and added array entries update through the original source callee. Static array relocation executes and read-only reader has no side.writes annotation.","raw":"host"},
     {"job":2804,"trial":"1795977626065973367","returncode":0,"result":"1 passed in54.56s. Candidate owner shape is reused by an offset-zero load without a typed GEP or local record description.","raw":"attempt-2804/host"},
     {"job":2807,"trial":"1795977795647880229","returncode":1,"result":"Fixture parser did not accept its newly volatile pointer load;TypeError before merge controls.202bc4062b repairs that fixture spelling.","raw":"attempt-2807/host"},
-    {"job":2809,"trial":"1795977903894974083","returncode":0,"result":"1 passed in10.16s. Produced O1 select and O0/mem2reg PHI remain in the output;both choices select the corresponding original allocation and added storage. Selected sums36+2*index and117+2*index.","raw":"attempt-2809/host"}
+    {"job":2809,"trial":"1795977903894974083","returncode":0,"result":"1 passed in10.16s. Produced O1 select and O0/mem2reg PHI remain in the output;both choices select the corresponding original allocation and added storage. Selected sums36+2*index and117+2*index.","raw":"attempt-2809/host"},
+    {"job":2811,"trial":"1795978026501778929","returncode":0,"result":"1 passed in42.59s. Constant scalar and nested-array field pointers reach the original updating callee;return27,retained array entry17,value10 and padding99.","raw":"attempt-2811/host"}
   ],
   "values": {
     "initial_retained": [7,8,9,10,11],
@@ -20,9 +21,7 @@
     "static_after_write": [13,14,15,16,17],
     "static_value": 7
   },
-  "pending": [
-    {"job":2805,"trial":"1795977666377425613","kind":"kvm","config":"dynamic-kvm-config.json","input":"Already-produced2802 Native bodies; no rebuild. All configured inputs and image exist; CLI syntax reviewed, no dry-run switch.","memory_mib_requested":2048,"cpus":4},
-    {"job":2811,"trial":"1795978026501778929","kind":"host","question":"Are constant field-pointer call arguments relocated independently while preserving the original callee and its read/write operations?"}
-  ],
-  "scope": "Produced Native compiler-value controls only. Actual ext4 preparation2810 still fails; no BPF load, kernel method, live component publication, application continuity or dynamic object storage/lifetime result. No kernel/image build or original-stream replay."
+  "kvm": {"job":2805,"trial":"1795977666377425613","returncode":0,"config":"dynamic-kvm-config.json","input":"Already-produced2802 Native bodies;no rebuild. CLI syntax and input existence reviewed before submit;no dry-run switch.","raw":"kvm","fused_rc":0,"separate_rc":0,"static_rc":0,"launch_rc":0,"stderr_empty":true,"memory_mib_requested":2048,"memory_mib_effective":3072,"cpus":4,"free_mib_before":25968},
+  "next_work": "Propagate the configured record representation through the original whole-record callees,then complete actual object-keyed storage and Native interfaces.",
+  "scope": "Produced Native compiler-value controls only. Guest2805 covers the2802 dynamic address bodies;later offset-zero,PHI/select and constant-call extensions have host controls only. Actual ext4 preparation2812 still fails;no BPF load,kernel method,live component publication,application continuity or dynamic object storage/lifetime result. No kernel/image build or original-stream replay."
 }
