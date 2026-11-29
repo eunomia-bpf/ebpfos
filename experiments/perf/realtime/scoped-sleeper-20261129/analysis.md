@@ -261,3 +261,15 @@ available in the29-slot prefix,and11remaining plans start07-aot-workloads.
 The retained07-aot-process inputs record remains without final metrics.
 This is preparation evidence only; actual continuation must demonstrate
 reuse of the28completed rows before executing the original remaining arms.
+
+2905/trial1795993461112521546 starts23:04:21UTC,VERIFY/kvm8GiB reference
+and12GiB address-space limit;27GiB was available before submission. The
+actual selected request,command,lane,group and cwd match. It resumes the
+same original cohort after07-aot-process with the unchanged packed timer
+component,bootstrap,images and commands. Before any new result the runner
+has restored29CSV rows:all28completed rows match every field of the
+original worker-log rows,and the29th is retained_incomplete. The first new
+input record belongs to07-aot-workloads. This is actual recovery of the
+retained prefix,not another execution of it. The remaining11arms and final
+timing comparison are pending. Its request and
+[selection](continuation-selection-2905.json) are retained here.
