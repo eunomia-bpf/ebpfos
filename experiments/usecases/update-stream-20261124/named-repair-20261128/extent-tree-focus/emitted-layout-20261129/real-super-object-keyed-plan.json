@@ -5,12 +5,12 @@
     "/workspaces/store/trees/edit-loop-native/build/fs/ext4/super.bc",
     "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/source.bc",
     "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-real-super-20261129/object-fields.bc",
-    "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-real-super-20261129/object-fields.json",
+    "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-real-super-20261129/object-fields-stored-alias-20261129.json",
     "super_block", "s_fs_info", "ext4_sb_info", "ext4_source_side_initialize",
     "--lookup=ext4_source_side_lookup", "s_fc_snap_stats=0"
   ],
   "memory_gib": 8,
   "address_space_bytes": 8589934592,
-  "syntax_review": "Existing object-fields CLI extended by --lookup=FUNCTION; paths, optional argument and default spelling inspected. No dry-run switch exists.",
+  "syntax_review": "Existing object-fields CLI extended by --lookup=FUNCTION; paths, optional argument and default spelling inspected. This stored-alias attempt has its own report pathname. No dry-run switch exists.",
   "scope": "Host compiler preparation. The lookup is a supplied external function contract, with no implemented production allocation/lifetime service yet. A successful IR transform is not a linked component or execution result. No Source frontend, BPF emission, kernel/image compilation, guest, publication or application cohort."
 }
