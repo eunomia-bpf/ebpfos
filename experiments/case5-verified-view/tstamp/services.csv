@@ -1,4 +1,4 @@
-arm,nginx_rps,nginx_p99_ms,peer_rps,peer_p99_ms,pg_tps,pg_p99_ms,host_load1_max,host_runqueue_ms,host_samples,host_window_s
+arm,nginx_rps,nginx_p99_ms,peer_rps,peer_p99_ms,pg_tps,pg_latency_ms,host_load1_max,host_runqueue_ms,host_samples,host_window_s
 aot-out,10573.31,34.99,11527.24,29.66,743.380384,21.523,8.92,172.46434,28,30.581529796
 aot-census-view,9661.85,9.67,11722.73,8.44,776.244244,20.612,8.79,27.95868,28,30.078263708
 aot-census-view-frozen,9004.8,12.18,11353.44,9.0,713.084398,22.438,8.95,217.57061,28,30.11163

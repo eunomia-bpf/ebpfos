@@ -265,12 +265,14 @@ shared 4-vCPU guest; the values are absolute observations, not a paired
 throughput comparison. Runqueue wait, nginx p99 and pg mean latency agree on
 their top two: the two arms waiting longest (217.57 and 172.46 ms) are also
 the two with the worst nginx p99 (34.99 and 12.18 ms) and the two highest
-pgbench averages (22.438 and 21.523 ms). They do not agree on nginx rps, where
-those same two arms hold the lowest and the highest values. Neither do the
-remaining numbers: aot-census-view is highest on peer rps and pg TPS, lowest
-on pg latency and load1, second on nginx rps and lowest on nginx p99. Host
-conditions alone do not order the three, so nothing here is attributed to the
-published body.
+pgbench averages (22.438 and 21.523 ms). The pgbench p99, which the run also
+records, has the same two on top (93.89 and 87.21 ms) with the view arm lowest
+(82.83 ms), but swaps their order, and is about 4x the mean. They do not agree
+on nginx rps, where those same two arms hold the lowest and the highest
+values. Neither do the remaining numbers: aot-census-view is highest on peer
+rps and pg TPS, lowest on pg latency and load1, second on nginx rps and lowest
+on nginx p99. Host conditions alone do not order the three, so nothing here is
+attributed to the published body.
 
 The frozen-text arm does not sit between the other two on every number: it is
 last on nginx rps, peer rps and pg TPS, and first on pg latency and load1. It
