@@ -3126,3 +3126,29 @@ before starting after-bootstrap.sh, and keeps its owner alive until guest
 shutdown. Selection is callback-text-scoped-start-2453/selection.json.
 The package stays unchanged while these jobs read it. No new deadline,
 execution p99, completion interval or TPS has yet been produced.
+
+2453 ends02:42:01UTC,return1/666.812s,peakPSS1,968,619,520B without
+exceeding its8GiB reference. Only00-native-workloads is attempted and no
+arm completes. Its260,998B/3,973-line compressed transcript reports514
+linked loop entries/686.529759ms publication, then the same
+__get_pfnblock_flags_mask+0x44 -> free_pcppages_bulk+0xe2 fault. Two retained
+fault-register groups again identify pgd_list as the selected node; repeated
+RIP/register records are not counted as independent faults. The interrupted
+context is default_idle+0x12. No realtime-start or completion marker and no
+bootstrap final receipt are exported, so there is no new scoped metric or
+recovered seven-root load verdict. The small terminal result is
+callback-text-scoped-run-2453/summary.json; full compressed raw stays in the
+original store.2454 ordinary/site remains independent and is not a gate.
+
+Actual frozen-machine-code inspection now identifies the helper-only
+repair's missing coverage. CONFIG_LTO_CLANG_FULL is enabled. Native
+bpf_operations_visit_changes+0x48..0x6b directly forms the data-slot address,
+sets its visitor size to8 and calls the visitor register. There is no call
+to ebpfos_ptview_pointer_change: its old body was inlined. Replacing that
+helper's text entry therefore cannot change this caller. In contrast,
+Native bpf_kernel_rule_link_create still directly calls the standalone
+bpf_operations_visit_changes symbol. Replacing that visitor as another root
+of the same component, with the proposed pointer_change imported into it,
+repairs this concrete frozen-LTO caller gap. The underlying data-page alias
+finding remains, but2453 does not establish that its correction executed.
+No unchanged timed arm or guest observation replay follows this failure.
