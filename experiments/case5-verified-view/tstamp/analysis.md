@@ -174,7 +174,12 @@ changed against the one before it:
   replaced by the post-v7.1.8 body; nothing else changes.
 - 2423 aot-census-view-frozen: same view and same receipt as 2369; the only
   change is the spliced definition, whose compiled section is byte-identical
-  to the object the retained view already publishes.
+  to the object the retained view already publishes. The receipt alone cannot
+  show this, since both arms list the same object basename and the same
+  1,334/1,368 counts; what separates them is each arm's own
+  `switch-workload.json`, whose `package` is `.../view` for 2369 and
+  `.../view-frozen` for 2423, and those two packages resolve
+  `tstamp-timestamp_truncate.o.gz` to different files.
 
 The gate is re-checked for all three arms at 01:49-01:52, and each prepare
 path answers `syntax: passed` with its package resolved. The re-check writes
