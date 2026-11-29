@@ -1,3 +1,4 @@
+#include "llvm/Transforms/Utils/Mem2Reg.h"
 #include "source_declaration_debug.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
@@ -359,6 +360,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK llvm::PassPluginLibraryInfo llvmGetPassPluginInfo
           [](llvm::PassBuilder &builder) {
             builder.registerPipelineStartEPCallback(
                 [](llvm::ModulePassManager &manager, llvm::OptimizationLevel) {
+                  manager.addPass(llvm::createModuleToFunctionPassAdaptor(llvm::PromotePass()));
                   manager.addPass(SourceWitnessArguments());
                 });
           }};

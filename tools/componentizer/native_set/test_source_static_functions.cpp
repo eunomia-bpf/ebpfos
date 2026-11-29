@@ -1,3 +1,4 @@
+#include "llvm/Transforms/Utils/Mem2Reg.h"
 #include "source_declaration_debug.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -31,15 +32,17 @@ done:
   ret i64 %count
 }
 define i64 @entry(i32 %count) {
+  %slot = alloca i64
   %wide = zext i32 %count to i64
-  %result = call i64 @bounded(i64 %wide)
+  store i64 %wide, ptr %slot
+  %loaded = load i64, ptr %slot
+  %result = call i64 @bounded(i64 %loaded)
   ret i64 %result
 }
 )IR";
   if (escaped) input += "@real_escape = global ptr @bounded\n";
   auto module = llvm::parseAssemblyString(input, error, context);
   if (!module) return false;
-  ebpfos::native_set::sourceWitnessArgumentRanges(*module);
   llvm::PassBuilder builder;
   llvm::LoopAnalysisManager loops;
   llvm::FunctionAnalysisManager functions;
@@ -50,6 +53,10 @@ define i64 @entry(i32 %count) {
   builder.registerFunctionAnalyses(functions);
   builder.registerLoopAnalyses(loops);
   builder.crossRegisterProxies(loops, functions, calls, modules);
+  llvm::ModulePassManager normalization;
+  normalization.addPass(llvm::createModuleToFunctionPassAdaptor(llvm::PromotePass()));
+  normalization.run(*module, modules);
+  ebpfos::native_set::sourceWitnessArgumentRanges(*module);
   auto pipeline = builder.buildPerModuleDefaultPipeline(llvm::OptimizationLevel::Os);
   pipeline.run(*module, modules);
   auto *failure = module->getFunction("source_type_error");

@@ -36,14 +36,14 @@ def source_type_command(command, names, tool, work, *, declarations=False):
         # Multi-unit composition needs the genuine source prototypes of
         # referenced externs too, as in the existing Native source capture.
         # The kept plugin's default mode emits those declaration witnesses.
-        return [*command,*frontend] + ["-fpass-plugin=" + str(tool)]
+        return [*command,*frontend] + ([] if "-fpass-plugin=" + str(tool) in command else ["-fpass-plugin=" + str(tool)])
     # Match the retained native compile job's metadata, rather than adding
     # facts only to its witness. Install the action once: duplicate actions
     # would define the same witness twice, and Clang combines their options.
     if 'abi-types' in options:
         frontend += ['-Xclang','-plugin-arg-ebpfos-source-declarations','-Xclang','abi-types']
     return [*command,*frontend,'-Xclang','-plugin-arg-ebpfos-source-declarations',
-            '-Xclang','defined-functions='+str(selected)] + ["-fpass-plugin=" + str(tool)]
+            '-Xclang','defined-functions='+str(selected)] + ([] if "-fpass-plugin=" + str(tool) in command else ["-fpass-plugin=" + str(tool)])
 
 
 def compile_source_entries(command, names, tool, work, label, run, cwd, inlining=None, partial=False):
