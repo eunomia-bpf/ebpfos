@@ -353,6 +353,22 @@
       "receipt": "/workspaces/store/queue/job-2878/trials/1795984944847812358/receipt.json",
       "log": "/workspaces/store/queue/job-2878/trials/1795984944847812358/worker.log",
       "observation": "ialloc descriptor repair prepares fields"
+    },
+    {
+      "job": 2879,
+      "trial": "1795985310389731578",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2879/trials/1795985310389731578/receipt.json",
+      "log": "/workspaces/store/queue/job-2879/trials/1795985310389731578/worker.log",
+      "observation": "new aggregate fixture emitted invalid mixed typed/byte GEP;fixture-only failure before aggregate transform execution;raw retained"
+    },
+    {
+      "job": 2880,
+      "trial": "1795985468100573600",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2880/trials/1795985468100573600/receipt.json",
+      "log": "/workspaces/store/queue/job-2880/trials/1795985468100573600/worker.log",
+      "observation": "Existing one host test passes;aggregate execution and generated object byte extent changes. 1 passed in 54.35s"
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -666,5 +682,12 @@
       "focus-0.rc.gz": "1\n",
       "focus-1.rc.gz": "0\n"
     }
+  },
+  "inode_load_named_cause": {
+    "previous_job": 2873,
+    "object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/real-inode-free-root/component-0/component-0.o",
+    "observation": "The __side_ext4_inode_info.original BTF pointer targets type223,kind7 FWD ext4_inode_info,size0. Loader rt_side_maps_prepare cannot derive the old1000-byte extent and returns-EINVAL before program loading.",
+    "compiler_repair": "Generated map original pointers describe the exact old byte-array extent,which survives forward-declaration pruning. No payload size or Native address change.",
+    "validation": "Host2880 passes;real regeneration/cold-load repair pending"
   }
 }
