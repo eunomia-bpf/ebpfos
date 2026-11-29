@@ -254,3 +254,10 @@ timing definitions or publication. The continuation uses the existing
 Its host dry run precedes submission. The
 [checkpoint](continuation-checkpoint-2780.json) and separately retained
 restart receipt document the two invocations without mixing their claims.
+
+On5740a516ca the continuation host prepare passes:40plans match the
+original,four previews/14generated shells parse0,28completed metrics are
+available in the29-slot prefix,and11remaining plans start07-aot-workloads.
+The retained07-aot-process inputs record remains without final metrics.
+This is preparation evidence only; actual continuation must demonstrate
+reuse of the28completed rows before executing the original remaining arms.

@@ -1,0 +1,18 @@
+{
+  "runner_commit": "5740a516ca",
+  "host_dry_run_returncode": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/case3-sleeper-expiry/continuation-dry-run.json",
+  "original_plans": 40,
+  "plans_equal_to_original_except_output_destination": true,
+  "resume_after_arm": "07-aot-process",
+  "retained_prefix_slots": 29,
+  "completed_metrics_reused": 28,
+  "retained_incomplete_slots": 1,
+  "remaining_original_arms": 11,
+  "first_remaining_original_arm": "07-aot-workloads",
+  "previews": 4,
+  "actual_generated_shells": 14,
+  "shell_parse_failures": 0,
+  "source_ast": "passed",
+  "boundary": "Host preparation only. Same guest commands, packed timer component, bootstrap, images and timing settings. Only the original11unattempted arms may launch; no missing metric is fabricated."
+}
