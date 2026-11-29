@@ -23,7 +23,7 @@ files instead of `show`/`log -p`/`diff` against upstream blobs —
 `memory-safety-fixes-20261127/discovery/*.patch.gz`, `upstream-diffs/*.patch`,
 and the archived VIEW patch records.
 
-Two committed callers set it now, both in the same commit as this sentence:
+Two committed callers set it now:
 `experiments/measure/paper-host-analyses-20261122/report.py` (`git()` wraps every
 kernel query, including `show <rev>:<path>`) and
 `experiments/verified-share-1502-1802/compare.py` (one `log -S` pickaxe walk
