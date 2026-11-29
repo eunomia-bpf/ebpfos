@@ -2763,3 +2763,17 @@ faulted in. The existing fault trigger, component, untimed workload and bound
 remain. These changes affect only the observation process, not allocator or
 publication behavior; actual ownership and page-table reads require a new
 untimed KVM result.
+
+2412/trial1795913389361476878 selects that focused observation at
+00:49:50UTC, VERIFY/kvm,8GiB memory reference and12GiB address-space bound,
+with25GiB available before submission. Existing prepare returns0; all four
+actual shells pass sh-n and the staged observer parses with its named owner
+and MAP_POPULATE present. The selected queue command names the exact request;
+lane, group and memory match. It uses the same2390five-root package, original
+untimed first Native/workloads arm and600s bound, with a fresh raw destination
+20261129-verify-ptview-named-rings. No timed arm is repeated. Actual owner,
+ring reads, pending unlink samples and earlier corruptor remain unresolved.
+Selection is retained in named-rings-start-2412/selection.json; full compressed
+raw stays outside Git. The historical malformed new_slab unlink at
+__rmqueue_pcplist+0x7f2 remains the earliest identified invalid operation,
+followed by the poisoned-node unlink at+0x7eb. No new scoped metrics exist.

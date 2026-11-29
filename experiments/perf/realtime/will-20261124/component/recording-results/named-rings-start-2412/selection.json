@@ -1,0 +1,28 @@
+{
+  "job": 2412,
+  "trial": "1795913389361476878",
+  "request": "/workspaces/store/queue/job-2412/trials/1795913389361476878/request.json",
+  "selected_request_matches": true,
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8.0,
+  "address_space_limit_bytes": 12884901888,
+  "observer_commit": "f4bed4becf54dbe20642cd2838ff06ce5570a4a3",
+  "available_gib_before_submission": 25,
+  "status_at_selection": {
+    "Running": {
+      "enqueued_at": "2026-11-29T00:49:49.864415170Z",
+      "start": "2026-11-29T00:49:50.076543064Z"
+    }
+  },
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ptview-named-rings",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "prepare_returncode": 0,
+  "generated_shell_count": 4,
+  "shell_parse_failures": 0,
+  "staged_observer_ast_parse": 0,
+  "staged_named_owner": true,
+  "staged_map_populate": true,
+  "purpose": "Resolve the stopped perf-ring owner by its explicit process name, retain kernel task identities and read pending samples through that mm. This continues the named failed owner lookup in2403.",
+  "boundary": "Untimed original first Native/workloads arm, unchanged2390five-root component and600s wall bound. Queue Running and syntax checks establish neither successful ring reads nor allocator repair. No timed-arm repeat, frozen image/kernel/Native/settings/paper change, tuning or new runtime/publication check. Full compressed raw remains in the store; compact results will be committed after completion."
+}
