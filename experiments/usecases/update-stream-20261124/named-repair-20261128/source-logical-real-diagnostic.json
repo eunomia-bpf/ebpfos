@@ -710,7 +710,7 @@
     "guest_started": false
   },
   "repair": "Clear retained hidden visibility when the existing producer replaces a Source definition with its exported native-allocation declaration. Native symbol and initializer remain unchanged.",
-  "status": "Completed focused repair:2727 actual Source caller closure loads exactly three roots and all cold initializers0;2728 updated ownership fixture loads seven C allocations and both eight-argument mutable direct-call self-tests0. Explicit allocation owner retention remains through guest shutdown. Production loader hookup,live publication and application windows for the five failed versions remain open.",
+  "status": "2727 real three-root load/init and2728 seven-allocation/eight-argument control passed;2731 persistent producer install0. Other four named-failed single components submitted2733\u20132736 from original closures with Source provider roots;publication/real applications still open.",
   "repair_result": {
     "source_commit": "6e1c6a331360901bb65b7e348850d77b21367def",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129",
@@ -883,7 +883,34 @@
       "entries": 3,
       "recipe": "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-13-recipe.json",
       "units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units.tsv",
-      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-13"
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-13",
+      "job": "2733",
+      "request_path": "/workspaces/store/queue/job-2733/trials/1795968289390096471/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-13-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-13"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2733",
+        "key": "job-2733",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2733"
+      },
+      "receipt": null,
+      "producer_failures": []
     },
     {
       "stage": 16,
@@ -892,7 +919,34 @@
       "entries": 3,
       "recipe": "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-16-recipe.json",
       "units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units.tsv",
-      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-16"
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-16",
+      "job": "2734",
+      "request_path": "/workspaces/store/queue/job-2734/trials/1795968291150849333/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-16-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-16"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2734",
+        "key": "job-2734",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2734"
+      },
+      "receipt": null,
+      "producer_failures": null
     },
     {
       "stage": 17,
@@ -901,7 +955,34 @@
       "entries": 3,
       "recipe": "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-17-recipe.json",
       "units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units.tsv",
-      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-17"
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-17",
+      "job": "2735",
+      "request_path": "/workspaces/store/queue/job-2735/trials/1795968297250917986/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-17-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-17"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2735",
+        "key": "job-2735",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2735"
+      },
+      "receipt": null,
+      "producer_failures": null
     },
     {
       "stage": 18,
@@ -910,7 +991,34 @@
       "entries": 3,
       "recipe": "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-18-recipe.json",
       "units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units.tsv",
-      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-18"
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-18",
+      "job": "2736",
+      "request_path": "/workspaces/store/queue/job-2736/trials/1795968302320901990/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-18-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-18"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2736",
+        "key": "job-2736",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2736"
+      },
+      "receipt": null,
+      "producer_failures": null
     }
   ],
   "remaining_component_emissions_scope": "Only the four other named-failed caller components,each original membership plus two Source providers;stage14 already emitted and loaded in2722/2727 and is reused. No original complete stream or application replay."
