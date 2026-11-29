@@ -134,9 +134,12 @@ a fanotify permission listener, 755b5c5c9277 a FUSE lower that answers
 
 Why no `tools/testing/selftests/` program witnesses it: of the 401 indexed
 fixes merged after v7.1.8, 63 touch a name the 1622 run publishes, and only
-two of those 63 ship one. Both are `set_layers_via_fds.c`. The three
-in-message reproducers above are not selftests and none of them was added to
-the tree:
+two of those 63 ship a selftest. Both add `set_layers_via_fds.c` to the tree,
+where it rubs shoulders with `dev_in_maps.c`, the tree's only overlayfs test;
+aaed66fadba2 also adds a second program, `idmapped_mounts.c` (501 lines, six
+subtests), with its own Makefile and .gitignore lines, and that one needs an
+idmapped overlay mount. The three in-message reproducers above are not
+selftests and none of them was added to the tree:
 
 - `ca62fc8c6b18` (#18, mount setup `EPERM` when `override_creds` dropped
   CAP_SYS_ADMIN) is confirmed by an upstream test that does fail here:
@@ -151,10 +154,13 @@ the tree:
   names out of 2,424, while it covers all 1,368 published names). The view
   cannot publish a body that is not a definition, so this test answers the
   same on both sides.
-- `aaed66fadba2` ships `set_layers_via_fds.c` for `ovl_create_real`/
-  `ovl_permission`; its subtest already ran equal inside and outside
-  (`inside-outside-1622.csv`), because the view publishes the same text.
-  Not `08471914d6bb` (`ns_test.c`): it touches no published name.
+- `aaed66fadba2` ships `set_layers_via_fds.c` for
+  `ovl_create_real`/`ovl_permission` -- the same file ca62fc8c6b18 touches,
+  the one the reproducer set builds and runs -- and also a whole second
+  program, `idmapped_mounts.c`, which nothing here built. The built file's
+  result already ran equal inside and outside (`inside-outside-1622.csv`),
+  because the view publishes the same text. Not `08471914d6bb` (`ns_test.c`):
+  it touches no published name.
 
 ## Test program
 
