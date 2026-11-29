@@ -264,6 +264,9 @@ inline unsigned emitSourceNativeStorage(llvm::Module &module) {
  }
  for(GlobalVariable *global:globals) {
   global->setInitializer(nullptr);global->setLinkage(GlobalValue::ExternalLinkage);
+  // The native allocation exports this symbol. A retained hidden visibility
+  // would require dso_local on the now-external declaration in BPF IR.
+  global->setVisibility(GlobalValue::DefaultVisibility);
   global->setSection("");global->setDSOLocal(false);global->setMetadata(LLVMContext::MD_dbg,nullptr);
  }
  return globals.size();

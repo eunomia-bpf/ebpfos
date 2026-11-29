@@ -1,0 +1,77 @@
+{
+  "question": "Compile retained stage14 ext4_fc_commit with its two real Source trace providers as one component.",
+  "jobs": [
+    {
+      "job": "2707",
+      "request_path": "/workspaces/store/queue/job-2707/trials/1795966683440844392/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2707",
+        "key": "job-2707",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2707"
+      },
+      "receipt": {
+        "job": "2707",
+        "key": "job-2707",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2707/trials/1795966683440844392/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:38:03.984502714Z",
+              "start": "2026-11-29T15:38:04.201914646Z",
+              "end": "2026-11-29T15:38:05.583477221Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795966686.2029176,
+        "returncode": 0
+      }
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129",
+  "result": {
+    "queue_rc": 0,
+    "producer_failures": [
+      {
+        "component": "source-sct:ext4_fc_commit",
+        "members": [
+          "ext4_fc_commit",
+          "__traceiter_ext4_fc_lock_updates",
+          "__probestub_ext4_fc_lock_updates"
+        ],
+        "stage": "producer_error",
+        "reason": "component-0.codegen: pipeline bug; see /workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129/source/component-0/component-0.codegen.pipeline-bug.json",
+        "logs": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129/component-0"
+      }
+    ],
+    "compiler_signal": 6,
+    "diagnostic": "GlobalValue with local linkage or non-default visibility must be dso_local: __SCK__tp_func_ext4_fc_lock_updates",
+    "kernel_CC_LD_AR_lines": [],
+    "guest_started": false
+  },
+  "repair": "Clear retained hidden visibility when the existing producer replaces a Source definition with its exported native-allocation declaration. Native symbol and initializer remain unchanged.",
+  "status": "Named visibility repair committed before proof."
+}

@@ -77,3 +77,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2704,source-logical-binding-first-emission,1,False,0,0,,0,no-guest,compiler8 expected relocatable expression x6;incomplete output retained;machine fallthrough label emission repair pending proof
 2705,source-logical-binding-label-repair-build,0,True,0,0,,0,host-only,existing compiler target0;kernel CC/LD/AR0
 2706,source-logical-binding-two-root-kvm,0,True,0,0,,0,fixture-pass;owner-pinned,six registered ordinary direct CALL sites with empty native text;two roots454/1463/454;data pointers and init0;all tests and launch0
+2707,source-logical-real-first-emission,0,False,0,0,,0,no-guest,producer_error1 compilerSIGABRT6 hidden Source key declaration requires dso_local;visibility externalization repair pending proof
