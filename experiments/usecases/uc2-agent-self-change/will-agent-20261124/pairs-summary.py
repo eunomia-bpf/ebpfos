@@ -134,5 +134,9 @@ if __name__=='__main__':
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
     if args.finalize_from:print(json.dumps(finalize(args.finalize_from,args.job,dry_run=args.dry_run),indent=2))
-    elif args.collect_to:collect(args.run,args.collect_to,args.job,args.raw_root)
+    elif args.collect_to:
+        if args.dry_run:print(json.dumps(dict(run=args.run,job=args.job,
+            read_after_cohort=str(Path(args.raw_root)/args.run/'windows.csv'),
+            destination=str(args.collect_to),compile=False,guest=False,dry_run=True)))
+        else:collect(args.run,args.collect_to,args.job,args.raw_root)
     else:main(args.run,args.raw_root)
