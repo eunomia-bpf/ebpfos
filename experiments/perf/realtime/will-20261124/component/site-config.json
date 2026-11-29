@@ -7,8 +7,12 @@
       "family": "ptview-bootstrap",
       "files": "{tree}/inputs/prepared/export/files.json",
       "functions": [
-        "ebpfos_ptview_bind", "ebpfos_ptview_mm_free", "ebpfos_ptview_mm_retain",
-        "ebpfos_rule_decision_put", "ebpfos_rule_bind_view"
+        "ebpfos_ptview_bind",
+        "ebpfos_ptview_mm_free",
+        "ebpfos_ptview_mm_retain",
+        "ebpfos_rule_decision_put",
+        "ebpfos_rule_bind_view",
+        "__rmqueue_pcplist"
       ]
     },
     {
@@ -17,8 +21,12 @@
       "family": "ptview-bootstrap",
       "files": "{tree}/raw/ptview-retain-20261128/package/files.json",
       "functions": [
-        "ebpfos_ptview_bind", "ebpfos_ptview_mm_free", "ebpfos_ptview_mm_retain",
-        "ebpfos_rule_decision_put", "ebpfos_rule_bind_view"
+        "ebpfos_ptview_bind",
+        "ebpfos_ptview_mm_free",
+        "ebpfos_ptview_mm_retain",
+        "ebpfos_rule_decision_put",
+        "ebpfos_rule_bind_view",
+        "__rmqueue_pcplist"
       ]
     }
   ]

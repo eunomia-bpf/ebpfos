@@ -2933,3 +2933,21 @@ zero samples nor the diagnostic timeout establishes repair. Full compressed
 raw stays in the store; compact result is anonymous-pgd-run-2421/summary.json.
 The route now tests the concrete head-directed removal described above
 instead of starting another unchanged observation replay.
+
+
+Producer2432/trial1795916407162693116 ends01:40:43UTC,return0/28.994s,
+selected VERIFY/heavy8GiB with12GiB address-space limit. All six bound roots
+retain text_target=true and all six package rows are trusted, including
+__rmqueue_pcplist. The allocator's ordinary-list behavior retains the same
+refill/count/retry/poison operations; __list_del writes next->prev and
+head->next using the supplied head. The separately retained2272 self-next
+shape is outside this repair, and the original bad writer remains open.
+The original scoped command dry-run prepares40plans/four image-scope
+previews;14actual staged shells pass sh-n. Bootstrap keep_published=true
+covers the whole guest lifetime. This is object/preparation evidence only,
+not executed repair or any new scoped metric. Full producer artifacts and
+raw remain in the persistent store; compact result is head-unlink-producer-
+2432/summary.json. The original scoped set is the next KVM execution after
+this named mechanism change; no unchanged failed arm is replayed. Independent
+ordinary/site requests include the same six roots and never gate trusted
+publication.
