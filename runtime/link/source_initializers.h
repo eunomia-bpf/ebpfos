@@ -82,11 +82,24 @@ static inline int rt_source_initializers(struct bpf_object *object,
    struct bpf_map *source = owner_name ? bpf_object__find_map_by_name(object, owner_name) : NULL;
    uint64_t value = 0;
    if (!source) {
-    const char *function = elf_strptr(elf, symbols_header.sh_link, symbol.st_name);
-    if (GELF_ST_TYPE(symbol.st_info) != STT_FUNC || !function) continue;
+    GElf_Sym function_symbol = symbol;int64_t function_addend = addend;
+    /* Private functions use a section-symbol relocation plus the function's
+     * offset. Resolve that ordinary ELF spelling before selecting its JIT
+     * function; the section itself has no callable BTF identity. */
+    if (GELF_ST_TYPE(symbol.st_info) == STT_SECTION) {
+     for (size_t n = 0; symbols_header.sh_entsize && n < symbols_header.sh_size / symbols_header.sh_entsize; ++n) {
+      GElf_Sym candidate;
+      if (gelf_getsym(symbols, n, &candidate) && GELF_ST_TYPE(candidate.st_info) == STT_FUNC &&
+          candidate.st_shndx == symbol.st_shndx && candidate.st_value == symbol.st_value + addend) {
+       function_symbol = candidate;function_addend = 0;break;
+      }
+     }
+    }
+    const char *function = elf_strptr(elf, symbols_header.sh_link, function_symbol.st_name);
+    if (GELF_ST_TYPE(function_symbol.st_info) != STT_FUNC || !function) continue;
     value = rt_source_function_address(object, function);
     if (!value) continue;
-    value += addend;
+    value += function_addend;
    }
    struct bpf_insn *grown = realloc(code, (count + 10) * sizeof(*code));
    if (!grown) {error = -ENOMEM;break;}code = grown;

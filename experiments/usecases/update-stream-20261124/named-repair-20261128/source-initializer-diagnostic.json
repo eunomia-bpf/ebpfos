@@ -373,6 +373,130 @@
         "check.stdout.gz": "SOURCE_INITIALIZERS object=0 rc=-22\n",
         "check.stderr.gz": "libbpf: elf: skipping relo section(6) .rel.data for section(5) .data\ncheck: /workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129/check.c:16: int main(void): Assertion `!initialized' failed.\n"
       }
+    },
+    {
+      "job": 2672,
+      "trial": "1795960527106537675",
+      "source_commit": "2cbc725c11033377c2b5cb1a8a94d5b5d3aaea73",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129",
+          "--source-initializers-only",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2672",
+        "key": "job-2672",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2672"
+      },
+      "receipt": {
+        "job": "2672",
+        "key": "job-2672",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2672/trials/1795960527106537675/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T13:55:29.717616482Z",
+              "start": "2026-11-29T13:55:29.901770425Z",
+              "end": "2026-11-29T13:55:39.798187167Z",
+              "result": {
+                "Failed": 1
+              }
+            }
+          }
+        },
+        "ended": 1795960545.0355031,
+        "returncode": 1
+      },
+      "guest_launch_returncode": 134,
+      "initializer_returncode": 0,
+      "guest_test_run_returncode": 0,
+      "guest_test_run_value": 2,
+      "cause": "data pointer fixed;private function initializer uses STT_SECTION(.text)+offset rather than STT_FUNC,so still unresolved",
+      "repair": "resolve ELF section+function offset to actual function symbol before existing BTF/JIT lookup",
+      "raw_directory": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129/storage-kvm-failed-2672",
+      "raw": {
+        "launch.rc.gz": "134\n",
+        "check.stdout.gz": "SOURCE_INITIALIZERS object=0 rc=0\nSOURCE_STORAGE_RESULT object=0 test_rc=0 retval=2\n",
+        "check.stderr.gz": "libbpf: elf: skipping relo section(6) .rel.data for section(5) .data\ncheck: /workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129/check.c:21: int main(void): Assertion `!run.retval' failed.\n"
+      }
+    },
+    {
+      "job": 2673,
+      "trial": "1795960533823109121",
+      "source_commit": "2cbc725c11033377c2b5cb1a8a94d5b5d3aaea73",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "image-link",
+          "--target",
+          "libcomponent.so",
+          "--target",
+          "image_export",
+          "--target",
+          "test-image-export-workers",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2673",
+        "key": "job-2673",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2673"
+      },
+      "receipt": {
+        "job": "2673",
+        "key": "job-2673",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2673/trials/1795960533823109121/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T13:55:34.379825319Z",
+              "start": "2026-11-29T13:55:34.584807316Z",
+              "end": "2026-11-29T13:55:37.745857022Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795960538.1509666,
+        "returncode": 0
+      }
     }
   ],
   "conclusion": "Actual frozen Native KVM2665 executes the BPF probe: test_run0/retval3 versus Native host0. Both Source pointer initializer identities are lost;direct function body check passes. This confirms ordinary.data relocation handling is needed in addition to SCT rebinding. No repair or whole-patch success yet."

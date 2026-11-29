@@ -489,3 +489,12 @@ trusted_load_check both supply,and the frozen Native attach contract requires.
 The fix supplies that existing type contract and retains stats-level load
 diagnostics;no verifier rule,budget,image or application setting changes.
 The failed output is retained under storage-kvm-failed-2671.
+
+After the syscall contract repair,KVM2672 runs the initializer0 and the
+probe0/retval2:data-pointer identity is now correct;the private function
+pointer is still wrong. Actual ELF inspection identifies the remaining
+spelling as STT_SECTION(.text)+function offset,not STT_FUNC. The generic
+relocation resolver now resolves that section/offset through the object's
+function symbols before using the existing BTF/JIT reader. Build2673 passes
+all four affected host targets. Failed2672 output remains under
+`storage-kvm-failed-2672`;this partial repair is not reported as a full pass.
