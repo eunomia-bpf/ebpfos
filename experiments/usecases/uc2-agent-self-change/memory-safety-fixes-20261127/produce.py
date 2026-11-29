@@ -37,6 +37,9 @@ def produce_group(rows):
         pairs=[r['pair'] for r in rows],halves=[],original=False,codegen_options=[],
         image_build=False,guest=False,publication=False)
     projected = False
+    original = ROOT / 'kernel' / source
+    if original.is_file():
+        originals.setdefault(source, original)
     if rows[0]['projection'] == 'historical-source':
         from runtime.link.source_projection import project_files
         raw = Path(rows[0]['raw'])
