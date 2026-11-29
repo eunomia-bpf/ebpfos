@@ -96,18 +96,25 @@ class Inputs:
         self.native = set(Path(native_symbols).read_text().splitlines())
         self.units = json.loads(Path(providers).read_text()).get('units', {})
 
+    @staticmethod
+    def object_mtime(compiled_object):
+        path = retained_gzip_path(compiled_object) if compiled_object else None
+        return path.stat().st_mtime_ns if path is not None and path.is_file() else None
+
     def bindings(self, names):
         return {name: [name in self.native, self.units.get(name)] for name in sorted(names)}
 
-    def record(self, folder, index, entry, source, load):
+    def record(self, folder, index, entry, source, load, compiled_object=None):
         bindings = self.bindings(bitcode_names(source, load))
-        (folder/'inputs.json').write_text(json.dumps(dict(entry=entry, bindings=bindings))+'\n')
+        (folder/'inputs.json').write_text(json.dumps(dict(object_mtime_ns=self.object_mtime(compiled_object), entry=entry, bindings=bindings))+'\n')
 
-    def current(self, folder, index, entry):
+    def current(self, folder, index, entry, compiled_object=None):
         record = folder/'inputs.json'
         if not record.is_file():
             return False
         recorded = json.loads(record.read_text())
+        if recorded.get("object_mtime_ns") != self.object_mtime(compiled_object):
+            return False
         if recorded['entry'] != entry or self.bindings(recorded['bindings']) != recorded['bindings']:
             return False
         stamp = record.stat().st_mtime
@@ -242,8 +249,6 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         folder = output/str(index)
         folder.mkdir(exist_ok=True)
         source, load, obj = (folder/n for n in ('source.bc', 'load.bc', 'program.o'))
-        input_object = retained_gzip_path(row["object"]) if row.get("object") else None
-        cached_object = retained_gzip_path(obj)
         record = dict(id=index, function=name, native_sections=';'.join(functions.get(name, [])),
                       status='', error='')
         source_providers = providers
@@ -252,7 +257,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         source_imports = bool(source_providers) or original.is_file()
         reusable = previous.get(str(index), {}).get('status') == 'prepared'
         if reusable and inputs is not None:
-            reusable = inputs.current(Path(reuse_prepared)/str(index), index, native_entry(name))
+            reusable = inputs.current(Path(reuse_prepared)/str(index), index, native_entry(name), compiled_object=row.get("object"))
         if reusable and not refresh_symbols and not supplied_providers:
             source_imports = False
         # A supplied source closure changes the compiler input even when the
@@ -268,7 +273,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                     point(load, previous_load)
                 if not reemit_codegen:
                     previous_object = (Path(reuse_prepared)/str(index)/obj.name).resolve()
-                    if (obj != previous_object and (input_object is None or not input_object.is_file() or (cached_object.is_file() and cached_object.stat().st_mtime_ns >= input_object.stat().st_mtime_ns))):
+                    if (obj != previous_object):
                         point(obj, previous_object)
                     record['status'] = 'prepared'
                     entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
@@ -313,7 +318,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                         point(load, previous_load)
                     if not reemit_codegen:
                         previous_object = (Path(reuse_prepared)/str(index)/obj.name).resolve()
-                        if (obj != previous_object and (input_object is None or not input_object.is_file() or (cached_object.is_file() and cached_object.stat().st_mtime_ns >= input_object.stat().st_mtime_ns))):
+                        if (obj != previous_object):
                             point(obj, previous_object)
                         record['status'] = 'prepared'
                         entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
@@ -356,7 +361,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             return record, None
         record['status'] = 'prepared'
         if inputs is not None:
-            inputs.record(folder, index, native_entry(name), source, load)
+            inputs.record(folder, index, native_entry(name), source, load, compiled_object=row.get("object"))
         # Duplicate local names need a source-unit binding at final link. Keep
         # each census unit as an independent load rather than merging callers.
         return record, entry
