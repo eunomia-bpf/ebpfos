@@ -2608,3 +2608,27 @@ The component, original untimed first-arm command,120s snapshot and600s
 wall bounds remain. Boot, task-stack delivery and source attribution are
 pending; no corrected-publication or performance claim follows from the
 queue selection. Compact selection: silent-tasks-qmp-start-2388/selection.json.
+
+2388 ends2026-11-29 00:05:30UTC,return1/601.040s. Its scheduled
+snapshot traverses61process leaders and returns to init_task without
+reaching the512bound. Two user tasks sleep in the saved frame chain
+__schedule+0x654 / schedule+0x50 / rwsem_down_write_slowpath+0x253.
+Both saved stacks also contain Native down_write+0x2e,
+ebpfos_ptview_bind+0x3d and task_rule_resolve+0x94; these deeper words
+are candidates rather than a complete unwind. The327-byte,18-line serial
+has no fault or completion marker. Full compressed task stacks, register
+snapshot and queue evidence remain in the store; compact summary:
+silent-tasks-qmp-run-2388/summary.json.
+
+The actual produced rule_bind_view load.bc retains external .ksyms
+declarations for ebpfos_ptview_bind and ebpfos_ptview_mm_retain beside
+its own down_write call. The frozen Native bind takes mmap_lock itself.
+Thus the caller's added outer lock can recursively acquire the same
+nonrecursive rwsem: publishing the five roots together did not make the
+compiled caller use the corrected lockless bind. This is a concrete
+component call-closure defect consistent with the blocked tasks, not an
+identification of the older PCP writer. The repair must package proposed
+callees into their proposed callers through the existing provider importer;
+separate publication roots alone do not close these Native boundaries.
+No timed arm is repeated before correcting this named bug; no performance
+or successful allocator-repair result is established.

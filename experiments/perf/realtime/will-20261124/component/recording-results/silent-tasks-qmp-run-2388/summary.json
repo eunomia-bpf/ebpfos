@@ -1,0 +1,24 @@
+{
+  "job": "2388",
+  "trial": "1795910128965953586",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-silent-tasks-qmp",
+  "returncode": 1,
+  "elapsed_seconds": 601.040,
+  "peak_pss_bytes": 1547516928,
+  "serial_bytes": 327,
+  "serial_lines": 18,
+  "fault_records": 0,
+  "completion_markers": 0,
+  "observed_process_leaders": 61,
+  "task_list_returned_to_init": true,
+  "task_bound_reached": false,
+  "blocked_user_tasks": 2,
+  "blocked_frame_returns": ["__schedule+0x654", "schedule+0x50", "rwsem_down_write_slowpath+0x253"],
+  "native_stack_word_candidates_both_tasks": ["down_write+0x2e", "ebpfos_ptview_bind+0x3d", "task_rule_resolve+0x94", "do_syscall_64+0xb7"],
+  "retained_rule_bind_load_ir": {
+    "external_native_declarations": ["ebpfos_ptview_bind", "ebpfos_ptview_mm_retain"],
+    "outer_lock_call": "down_write"
+  },
+  "new_scoped_metrics": false,
+  "boundary": "The saved frame chain establishes two tasks sleeping in the write-rwsem slow path; deeper stack words are candidates rather than a complete unwind. The produced caller takes mmap_lock and still imports Native ebpfos_ptview_bind, whose frozen body takes mmap_lock again. Packaging five replacement roots together did not close the caller's native import boundary. This identifies a concrete component deadlock mechanism consistent with this snapshot, not the earlier PCP writer or a successful allocator repair. Full raw task/register/serial/queue evidence remains outside Git."
+}
