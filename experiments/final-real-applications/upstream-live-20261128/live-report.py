@@ -242,6 +242,8 @@ if a.stream_plan:
             producer_backend_exceptions=planned.get('repair_producer',{}).get('native_backend_exceptions'),
             named_causes='; '.join(errors),selection_returncode=observed.get('selection_returncode'),
             selection_errno=observed.get('selection_errno'),policy_syscall_ms=duration,
+            preparation_ms=observed['staging_ns']/1e6 if 'staging_ns'in observed else None,
+            retained_holder_rss_bytes=observed.get('retained_version',{}).get('holder_rss_bytes'),
             client_gap_population=len(cg),client_gap_median_ms=statistics.median(cg)if cg else None,
             client_gap_p95_ms=percentile(cg,.95),client_gap_p99_ms=percentile(cg,.99),
             client_gap_max_ms=max(cg)if cg else None,loader_returncode=observed.get('loader_returncode'))

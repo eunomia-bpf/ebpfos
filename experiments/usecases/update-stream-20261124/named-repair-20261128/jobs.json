@@ -2443,5 +2443,75 @@
       "cleanup": true,
       "scratch": "/var/tmp/ebpfos/job-2490"
     }
+  },
+  {
+    "job": 2493,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T04:49:37.760370991Z",
+        "start": "2026-11-29T04:49:38.042800030Z",
+        "end": "2026-11-29T04:49:58.772200994Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2493/trials/1795927777321967688/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_source_pass_failure_is_recorded_without_blocking_independent_functions"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2493",
+      "key": "job-2493",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2493"
+    }
+  },
+  {
+    "job": 2494,
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-29T04:49:38.607202408Z",
+        "start": "2026-11-29T04:49:38.775954348Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2494/trials/1795927778133526312/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-output-alias-repair-20261129",
+        "--repair-stream",
+        "--package-produced-stream",
+        "--repair-output-aliases",
+        "--jobs",
+        "2"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 12.0,
+      "task": "2494",
+      "key": "job-2494",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2494"
+    }
   }
 ]
