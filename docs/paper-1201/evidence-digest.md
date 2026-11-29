@@ -130,7 +130,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
   - ext4 842 个程序：JIT 24,425,202 B，程序 memlock 14,872,576 B，maps 6,415,880 B，holder RSS 约 15 MB（1303）；
   - virtio：JIT 2,968,980 B（1338）。
 - M10 回收（`m10-1812-timing-reclamation/analysis.md` 第 30–37 行）：加载器释放引用后立刻 16/16 仍可查到；**等 3 s 再查，8/16 已 ENOENT、8/16 仍可查到**；16 个阶段里 **12 个**在更晚那次 vmalloc 读回 **24,576 B**、**4 个回 0**（就是两轮里的 `loop_add` 左右阶段，它们的 ID 在 3 s 时也都还在）；**最后匹配到的 vmalloc 面积 98,304 B（96 KiB）**。记录明说这两次读是两个观测时刻、不是精确回收延迟，"在更早那次查询仍存在、而更晚的面积读数已下降"的情况也有。
-- 01/02 的体积来自 7538567c23。
+- 01/02 的体积来自**内核** 7538567c23（`kernel` 子模块里的内核提交，不是本仓库提交；`final-image-footprint/analysis.md:8`）。
 - **2 GiB guest 里的四点采样（1721，stored-address holder 臂，`retirement-20261125.md` §1，b6d4eaf4eb）**：
 
 | 时刻 | MemAvailable | Slab（全不可回收） | Unevictable |
