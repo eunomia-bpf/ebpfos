@@ -89,6 +89,18 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
          environment={'EBPFOS_TYPE_BTF':str(native_image)} if native_image else None)
 
 
+def next_binding_index(entries):
+    """Continue past retained pool-bearing and pool-free output aliases."""
+    indices=[]
+    for entry in entries:
+        for field in ('object','constant_pool'):
+            stem=Path(entry.get(field,'')).stem
+            prefix,_,ordinal=stem.rpartition('-')
+            if prefix in ('bound','emitted','constants') and ordinal.isdigit():
+                indices.append(int(ordinal))
+    return max(indices,default=-1)+1
+
+
 def prepare(entries, bindings, output, *, codegen=None, original_entries=None, jobs=4,
             source_invariants=False, bind_pools=False, retain_load_ir=False,index_offset=0):
     output.mkdir(parents=True, exist_ok=True)

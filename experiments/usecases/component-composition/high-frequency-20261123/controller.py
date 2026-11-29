@@ -123,8 +123,30 @@ def bind_retained_sites(plan, sites, transaction):
     return plan
 
 
+def hold_program_fds(handoff, path):
+    """Keep the acquired descriptors without the staging controller's heap."""
+    record=json.loads(handoff.read_text())
+    plan=record['plan'];version=plan['version'];refs=[]
+    for identity,fd in record['opened']:
+        info=Path('/proc/self/fdinfo/'+str(fd)).read_text()
+        observed=next((int(line.split(':',1)[1])for line in info.splitlines()
+                       if line.startswith('prog_id:')),None)
+        if observed!=identity:
+            raise ValueError('held fdinfo differs from acquired program ID')
+        refs.append(dict(provider='bpf_prog:'+str(identity),version=version,
+            kind='program_fd',program_id=identity,fdinfo_program_id=observed,
+            holder_pid=os.getpid(),fd=fd,fd_open=True,holder_alive=True,
+            acquired_before_retirement=True))
+    plan.update(holder_pid=os.getpid(),held_program_refs=refs,
+        acquired_ns=time.monotonic_ns(),release='guest shutdown; no object teardown claimed')
+    plan['holder_rss_bytes']=int(Path('/proc/self/statm').read_text().split()[1])*os.sysconf('SC_PAGE_SIZE')
+    pending=path.with_name(path.name+'.pending-'+str(os.getpid()))
+    pending.write_text(json.dumps(plan,indent=2)+'\n');pending.rename(path)
+    while True:signal.pause()
+
+
 def retain_version(lib, inventory, loader_pid, version, path, stored=None):
-    """Fork the experiment's FD holder before any bootstrap detach.
+    """Exec the experiment's FD holder before any bootstrap detach.
 
     The child keeps program FDs only, never an attached link/policy. Long-lived
     slots have no observed teardown here, so this holder lives until guest
@@ -140,6 +162,8 @@ def retain_version(lib, inventory, loader_pid, version, path, stored=None):
         for row in plan['programs']:
             identity = row['program_id']
             opened[identity] = checked(lib.bpf_prog_get_fd_by_id(identity), 'retained version program')
+        handoff=path.with_name(path.name+'.acquired.json')
+        handoff.write_text(json.dumps(dict(plan=plan,opened=list(opened.items())))+'\n')
         child = os.fork()
         if child == 0:
             try:
@@ -150,24 +174,9 @@ def retain_version(lib, inventory, loader_pid, version, path, stored=None):
                     if fd not in keep:
                         try: os.close(fd)
                         except OSError: pass
-                refs = []
-                for identity, fd in opened.items():
-                    info = Path('/proc/self/fdinfo/'+str(fd)).read_text()
-                    observed = next((int(line.split(':', 1)[1]) for line in info.splitlines()
-                                     if line.startswith('prog_id:')), None)
-                    if observed != identity:
-                        raise ValueError('held fdinfo differs from acquired program ID')
-                    refs.append(dict(provider='bpf_prog:'+str(identity), version=version,
-                        kind='program_fd', program_id=identity, fdinfo_program_id=observed,
-                        holder_pid=os.getpid(), fd=fd, fd_open=True, holder_alive=True,
-                        acquired_before_retirement=True))
-                plan.update(holder_pid=os.getpid(), held_program_refs=refs,
-                            acquired_ns=time.monotonic_ns(), release='guest shutdown; no object teardown claimed')
-                plan['holder_rss_bytes']=int(Path('/proc/self/statm').read_text().split()[1])*os.sysconf('SC_PAGE_SIZE')
-                pending=path.with_name(path.name+'.pending-'+str(os.getpid()))
-                pending.write_text(json.dumps(plan, indent=2)+'\n')
-                pending.rename(path)
-                while True: signal.pause()
+                for fd in opened.values():os.set_inheritable(fd,True)
+                os.execv(sys.executable,[sys.executable,str(Path(__file__).resolve()),
+                    '--hold-program-fds',str(handoff),'--retention-result',str(path)])
             except BaseException:
                 os._exit(1)
         # The ready file is written only after the child checks every inherited FD.
@@ -617,6 +626,7 @@ def main():
         help='observe guest meminfo before/after each policy update; no workload setting change')
     parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
     parser.add_argument('--retention-result',type=Path,default=Path('/output/retained-version.json'))
+    parser.add_argument('--hold-program-fds',type=Path,help=argparse.SUPPRESS)
     parser.add_argument('--retained-command',nargs=argparse.REMAINDER,
         help='hold the parent loader programs until guest shutdown, then exec this workload')
     parser.add_argument('--retention-plan',action='store_true',help='host data only, from retained observations')
@@ -644,6 +654,7 @@ def main():
             function_record_bytes=C.sizeof(Function),retain_stored_addresses=args.retain_stored_addresses,
             stored_selection=chosen and dict(sites=chosen['sites'],objects=len(chosen['objects']),programs=len(chosen['programs'])),
             retention_result=str(args.retention_result),build=False,guest_syscalls=False)))
+    elif args.hold_program_fds:hold_program_fds(args.hold_program_fds,args.retention_result)
     elif args.retained_command:retained_command(args)
     elif args.retention_plan:
         def read_json(path):

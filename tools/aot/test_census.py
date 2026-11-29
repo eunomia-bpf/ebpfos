@@ -737,6 +737,13 @@ def test_source_pass_failure_is_recorded_without_blocking_independent_functions(
     pending,reused,retained_native=retry_inputs(catalog,retry,changed_members=['shared'])
     assert pending=={'function:failed','function:boot','operations:callbacks'}
     assert reused==[saved[2]] and retained_native==native
+    # Pool-free bound outputs resolve to emitted-N.o. Rebinding a new group
+    # must leave those retained objects and the sidecars at their old paths.
+    from tools.aot.bind_koperations import next_binding_index
+    assert next_binding_index([])==0
+    assert next_binding_index([dict(object='/raw/bound-7.o'),
+        dict(object='/raw/emitted-12.o'),
+        dict(object='/raw/emitted-0.o',constant_pool='/raw/constants-19.o')])==20
 
 
 @pytest.mark.parametrize('returncode', [1])

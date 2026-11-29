@@ -246,6 +246,42 @@ def reusable_stage_outputs(tree,folder,plan,entries_path):
     return dict(saved,stage_outputs_reused=True,previous_records=None)
 
 
+def repair_binding_outputs(tree,folder,*,jobs=2,dry_run=False):
+    """Rebind retained modules whose old incremental output names collided."""
+    from importlib import import_module
+    from runtime.link.components import Components
+    from runtime.link.image_source import prepare_components
+    from tools.aot.bind_koperations import TargetBindings,prepare as bind,next_binding_index
+    from tools.aot.prepare import prepare as export
+    emitted=folder/'component-version'
+    entries=json.loads((emitted/'entries.json').read_text())
+    origins={}
+    for entry in entries:
+        origins.setdefault(entry['object'],set()).add(entry.get('load_ir')or entry.get('ir'))
+    affected={path for path,inputs in origins.items()if len(inputs)>1}
+    pending=[entry for entry in entries if entry['object']in affected]
+    result=dict(aliased_objects=sorted(affected),rebound_entries=len(pending),
+        rebound_modules=len({entry.get('load_ir')or entry.get('ir')for entry in pending}),
+        image_compilation=dict(CC=0,LD=0,AR=0),Source_frontends=0,guest=False)
+    if dry_run:return dict(result,dry_run=True)
+    if not pending:return dict(result,reused=True)
+    producer=import_module('experiments.usecases.component-composition.prepare')
+    previous=producer.preserve_producer_records(folder,names=('component-version',))
+    compiler=tree/'compiler'
+    bindings=TargetBindings(tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
+    bind(pending,bindings,emitted,codegen=compiler/'bpf-codegen',jobs=jobs,
+        source_invariants=False,bind_pools=True,retain_load_ir=True,index_offset=next_binding_index(entries))
+    rebound=json.loads((emitted/'entries.json').read_text())
+    replacements={(row['component_id'],row['program'],row['target']):row for row in rebound}
+    merged=[replacements.get((row['component_id'],row['program'],row['target']),row)for row in entries]
+    prepare_components(Components.open(emitted/'catalog.json'),merged,
+        json.loads((emitted/'native.json').read_text()),emitted)
+    export(emitted,emitted/'export')
+    result.update(previous_records=str(previous)if previous else None)
+    (folder/'binding-alias-repair.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
                   native_formals=None,native_pointer_fields=None,reuse_source_units=False,
                   native_unit_library=None,component_catalog=None,storage_owners=(),retry_failures=False,
@@ -379,11 +415,9 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
         retry_failures=retry_failures,retry_members=refreshed_members)
     to_bind=entries if pending is None else[row for row in entries if row['component_id']in pending]
     if to_bind:
-        from tools.aot.bind_koperations import TargetBindings,prepare as bind
+        from tools.aot.bind_koperations import TargetBindings,prepare as bind,next_binding_index
         bindings=TargetBindings(tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
-        offset=1+max((int(Path(row['object']).stem.removeprefix('bound-'))for row in retained
-                      if Path(row['object']).stem.startswith('bound-')and
-                         Path(row['object']).stem.removeprefix('bound-').isdigit()),default=-1)
+        offset=next_binding_index(retained)
         bind(to_bind,bindings,emitted,codegen=compiler/'bpf-codegen',jobs=jobs,
              source_invariants=False,bind_pools=True,retain_load_ir=True,index_offset=offset)
         entries=json.loads((emitted/'entries.json').read_text())

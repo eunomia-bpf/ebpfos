@@ -1,0 +1,298 @@
+{
+  "records": [
+    {
+      "stage": "stage-01",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-04",
+      "repair": {
+        "aliased_objects": [],
+        "rebound_entries": 0,
+        "rebound_modules": 0,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-08",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/component-version/emitted-0.o"
+        ],
+        "rebound_entries": 2,
+        "rebound_modules": 2,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-09",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/component-version/emitted-0.o"
+        ],
+        "rebound_entries": 2,
+        "rebound_modules": 2,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-10",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/component-version/emitted-0.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/component-version/emitted-1.o"
+        ],
+        "rebound_entries": 17,
+        "rebound_modules": 4,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-11",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-10.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-11.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-12.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-13.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-14.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-15.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-16.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-17.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-18.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-19.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-3.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-43.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/component-version/emitted-5.o"
+        ],
+        "rebound_entries": 38,
+        "rebound_modules": 26,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-12",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-0.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-1.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-10.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-2.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-4.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-5.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-6.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-7.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-8.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/component-version/emitted-9.o"
+        ],
+        "rebound_entries": 20,
+        "rebound_modules": 20,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-13",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-10.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-22.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-25.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-27.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-28.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-30.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-31.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-32.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-35.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-38.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-42.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/emitted-5.o"
+        ],
+        "rebound_entries": 42,
+        "rebound_modules": 20,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-14",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-10.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-23.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-26.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-28.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-29.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-31.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-32.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-33.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-37.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-40.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-44.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/component-version/emitted-5.o"
+        ],
+        "rebound_entries": 42,
+        "rebound_modules": 20,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-16",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-10.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-23.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-26.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-28.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-29.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-31.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-32.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-33.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-37.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-40.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-44.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/component-version/emitted-5.o"
+        ],
+        "rebound_entries": 42,
+        "rebound_modules": 20,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-17",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-13.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-15.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-16.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-17.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-19.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-20.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-21.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-22.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-23.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-24.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/component-version/emitted-25.o"
+        ],
+        "rebound_entries": 22,
+        "rebound_modules": 22,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    },
+    {
+      "stage": "stage-18",
+      "repair": {
+        "aliased_objects": [
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-13.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-15.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-16.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-17.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-19.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-20.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-21.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-22.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-23.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-24.o",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/component-version/emitted-25.o"
+        ],
+        "rebound_entries": 22,
+        "rebound_modules": 22,
+        "image_compilation": {
+          "CC": 0,
+          "LD": 0,
+          "AR": 0
+        },
+        "Source_frontends": 0,
+        "guest": false,
+        "dry_run": true
+      }
+    }
+  ],
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false,
+  "dry_run": true
+}

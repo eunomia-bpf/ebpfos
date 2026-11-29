@@ -205,7 +205,7 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
 
 
 def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=(),package_only=False,
-                  changed_inputs=()):
+                  changed_inputs=(),repair_output_aliases=False):
     """Named-fault continuation of the existing ordered stream producer."""
     from importlib import import_module
     from runtime.link.image import prepare
@@ -227,6 +227,11 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
     # existing TU products as a class instead of only the named entry roots.
     functions=set()
     if dry_run:
+        if repair_output_aliases:
+            producer=import_module('experiments.usecases.component-composition.update_stream')
+            return dict(records=[dict(stage=row['stage'],repair=producer.repair_binding_outputs(
+                tree,tree/STREAM/row['stage'],jobs=jobs,dry_run=True))for row in manifest['records']],
+                image_compilation=dict(CC=0,LD=0,AR=0),guest=False,dry_run=True)
         return dict(stages=numbers,refresh={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs,dry_run=True),
                     storage_owners=['fs/ext4/fast_commit.c'],Source_frontends_requested=False,
                     image_compilation=dict(CC=0,LD=0,AR=0),guest=False,dry_run=True,retry_failures=retry_failures,package_only=package_only,
@@ -235,6 +240,7 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
     refreshed={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs)
     producer=import_module('experiments.usecases.component-composition.update_stream')
     def one(row):
+        alias_repair=producer.repair_binding_outputs(tree,tree/STREAM/row['stage'],jobs=jobs)if repair_output_aliases else None
         produced=json.loads((tree/STREAM/row['stage']/'production-result.json').read_text())if package_only else producer.produce_stage(tree,
             ROOT/'experiments/usecases/update-stream-20261124/stream.csv',tree/STREAM,row['order'],
             tree/'raw/ext4-native-runtime-inputs-2470/entries.json',jobs=jobs,reuse_source_units=True,
@@ -245,7 +251,8 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
         package=tree/'raw/update-stream-packages-20261125'/row['stage']/'package'
         if entries:prepare(entries,package,pack_objects=False)
         return dict(row,entries=len(entries),package=str(package)if entries else None,
-            cause=''if entries else'no emitted entry after named-fault repair',repair_producer=produced)
+            cause=''if entries else'no emitted entry after named-fault repair',repair_producer=produced,
+            binding_alias_repair=alias_repair)
     from concurrent.futures import ThreadPoolExecutor
     records=[]
     # Versions emit independently; the manifest and guest still follow commit
@@ -484,6 +491,7 @@ def main():
     parser.add_argument('--repair-stream',action='store_true',help='refresh and recompose the named-fault stream through the existing producer')
     parser.add_argument('--retry-stream-failures',action='store_true',help='repair retained provider paths and re-emit only failed components')
     parser.add_argument('--package-produced-stream',action='store_true',help='refresh manifest and packages from current producer records without emission')
+    parser.add_argument('--repair-output-aliases',action='store_true',help='rebind collided retained module outputs without Source compilation')
     parser.add_argument('--refresh-function',action='append',default=[])
     parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
     parser.add_argument('--stream-input-port',type=Path,help='apply a retained input-only port and refresh only its proposed translation units')
@@ -508,7 +516,8 @@ def main():
     if args.repair_stream:
         result=repair_stream(args.tree.resolve(),args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run,
                              retry_failures=args.retry_stream_failures,stages=list(map(int,args.stage)),
-                             package_only=args.package_produced_stream,changed_inputs=args.stream_changed_inputs)
+                             package_only=args.package_produced_stream,changed_inputs=args.stream_changed_inputs,
+                             repair_output_aliases=args.repair_output_aliases)
         print(json.dumps(result))
         return
     if args.refresh_stream_inputs:
