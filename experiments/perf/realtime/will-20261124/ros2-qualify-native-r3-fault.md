@@ -2821,3 +2821,23 @@ observer's named defect and raw destination change. Actual registration,
 process survival, stopped-ring reads and earlier writer remain pending.
 Compact selection is filter-buffer-start-2414/selection.json. No timing cohort
 is repeated and no allocator repair or new scoped metric is established.
+
+2414 ends01:11:22UTC,return1/601.834s at the original600s diagnostic
+bound. All24RAWrings, including all four linked-free rings, register and
+global ready appears. No ioctl string-length exception recurs. The4,462-line,
+331,217-byte transcript has0completion markers and RIP records at
+___slab_alloc+0xec(3), __tlb_remove_folio_pages_size+0x6f(1) and
+alloc_from_pcs+0x12(1); counts may include console/ring duplicates. The
+existing fault/stall snapshot captures four CPUs, then fails with KeyError
+'pgd' before ring reads. Frozen Native BTF mm_struct nests pgd inside an
+anonymous struct at byte104; the direct-member reader retains only the
+anonymous container and flexible_array. This identifies a host observation
+layout defect, not a guest allocator repair. No pending ring bytes are read.
+
+The collector retains2,314,528,808exported bytes as about122MiB gzip,
+without error or compressed-bound exhaustion. Retained reader2418/
+trial1795914718116108495 is selected VERIFY/heavy8GiB,12GiB address-space
+bound; its actual queue command matches the request and it is queued at
+selection. No decoded count or causal result is claimed before it finishes.
+Peak guest-job PSS is1,972,744,192bytes. Full compressed raw stays in the
+store; compact terminal result is filter-buffer-run-2414/summary.json.

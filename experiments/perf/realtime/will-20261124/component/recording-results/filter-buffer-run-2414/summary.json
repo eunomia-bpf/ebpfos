@@ -1,0 +1,42 @@
+{
+  "diagnostic": {
+    "job": 2414,
+    "trial": "1795914079564449917",
+    "returncode": 1,
+    "elapsed_seconds": 601.834,
+    "peak_pss_bytes": 1972744192
+  },
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ptview-filter-buffer",
+  "serial_bytes": 331217,
+  "serial_lines": 4462,
+  "completion_markers": 0,
+  "faults": {
+    "___slab_alloc+0xec": 3,
+    "__tlb_remove_folio_pages_size+0x6f": 1,
+    "alloc_from_pcs+0x12": 1
+  },
+  "raw_rings_registered": 24,
+  "linked_free_rings_registered": 4,
+  "ready_records": 1,
+  "ioctl_length_exception": false,
+  "snapshot_cpu_records": 4,
+  "snapshot_error": "'pgd'",
+  "ring_reads_completed": 0,
+  "exported_perf_bytes": 2314528808,
+  "compressed_perf_bytes_approx_mib": 122,
+  "collector_error": null,
+  "collector_compressed_bound_reached": false,
+  "wall_expired": true,
+  "reader": {
+    "job": 2418,
+    "trial": "1795914718116108495",
+    "selected_request_matches": true,
+    "lane": "VERIFY",
+    "group": "heavy",
+    "memory_gib": 8.0,
+    "address_space_limit_bytes": 12884901888,
+    "status_at_selection": "Queued"
+  },
+  "new_scoped_metrics": false,
+  "boundary": "Mutable-buffer registration reaches all24RAWrings and ready without the prior Python exception. The snapshot finds the named owner but fails when looking up pgd: frozen BTF mm_struct places it at byte104 inside an anonymous struct, which the current direct-member reader omitted. Thus no stopped ring bytes are read. Transcript RIP counts may include duplicates and do not name the earlier corruptor. Exported data awaits retained analysis. Full compressed raw and exact queue trials stay in the store. No timing cohort, frozen image/kernel/Native/settings/paper change or publication check is added."
+}
