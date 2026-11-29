@@ -125,7 +125,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 已有证据：
 - 最终镜像体积（final-image-footprint，2ed81a3d1a；体积表第 17 行）：04 的 bzImage 从 5,006,336 B 到 6,685,696 B（1.335447 倍），vmlinux 从 153,108,960 B 到 176,860,424 B（1.155128 倍）；03 是 4,842,496 → 6,484,992（1.339184）、02 是 4,146,176 → 5,436,416（1.311188）。**04 用的是 job 1877 的首个 Native/AOT 分叉对启动**，早期那次 6,538,240 B 镜像的差分启动**不重标**到新的 6,685,696 B；**01 只有后来的文件观测、记录把比值留空**（历史那次没写 image-inputs，不拿后来的数顶替）。早期启动可用内存少 17,152 KiB。
 - 真实应用 MemTotal（`nginx-1950/meminfo.csv`，十臂每臂都是这个值，不是中位）：Native 2,039,836 KiB，AOT 2,024,708 KiB，差 15,128 KiB。
-- **启动后内存有记录（nginx-1950 / pairs.csv，22c261a3be，每镜像十臂中位，KiB）**：Native 运行前 MemAvailable 1,928,278 / Slab 6,122，运行后 1,944,076 / 7,388；AOT 运行前 1,911,230 / 6,142，运行后 1,926,620 / 7,310。（`final-image-footprint/analysis.md` 第 41 行把 04-isolation 的启动后 MemAvailable 记为 "unrecorded"、只给早期启动的 `Memory: available` 行；这组 nginx 十臂端点采样补的正是那一格。）所以"AOT 比 Native 多吃内存"在**同一负载、同一轮次**的这组数里只有 17,456 KiB（约 17.0 MiB）的 MemAvailable 差、Slab 差 78 KiB——这是共享主机上的观测，不是隔离测量。
+- **启动后内存有记录（nginx-1950 / meminfo.csv，22c261a3be，每镜像十臂中位，KiB）**：Native 运行前 MemAvailable 1,928,278 / Slab 6,122，运行后 1,944,076 / 7,388；AOT 运行前 1,911,230 / 6,142，运行后 1,926,620 / 7,310。（`final-image-footprint/analysis.md` 第 41 行把 04-isolation 的启动后 MemAvailable 记为 "unrecorded"、只给早期启动的 `Memory: available` 行；这组 nginx 十臂端点采样补的正是那一格。）所以"AOT 比 Native 多吃内存"在**同一负载、同一轮次**的这组数里只有 17,456 KiB（约 17.0 MiB）的 MemAvailable 差、Slab 差 78 KiB——这是共享主机上的观测，不是隔离测量。
 - 组件内存：
   - ext4 842 个程序：JIT 24,425,202 B，程序 memlock 14,872,576 B，maps 6,415,880 B，holder RSS 约 15 MB（1303）；
   - virtio：JIT 2,968,980 B（1338）。
