@@ -245,6 +245,7 @@ public:
       // mutable state must neither be privatized nor cloned at component link.
       // Unresolved/replaceable definitions retain their ordinary linkage.
       copy->setLinkage(g->hasExternalWeakLinkage() ? GlobalValue::ExternalWeakLinkage :
+          g->hasWeakAnyLinkage() ? GlobalValue::WeakAnyLinkage :
           g->hasUniqueInitializer() || g->hasWeakODRLinkage() ||
           g->hasLinkOnceODRLinkage() ? GlobalValue::WeakODRLinkage :
           GlobalValue::ExternalLinkage);

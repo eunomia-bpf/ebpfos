@@ -420,7 +420,7 @@ word unrelated(void){return untouched.pointer!=0;}
             'static void *(*find)(void*,const void*)=(void*)1;'
             '__attribute__((noinline)) word service_step(struct state *p){p->value+='+str(delta)+';'+
             ('p->added+='+str(3*delta)+';return p->value+p->added;}' if addition else 'return p->value;}')+
-            '__attribute__((noinline)) word service_from_member(word *member){return service_step((struct state*)((char*)member-__builtin_offsetof(struct state,value)));}'
+            '__attribute__((noinline)) static word service_from_member(word *member){return service_step((struct state*)((char*)member-__builtin_offsetof(struct state,value)));}'
             '__attribute__((section("socket"),used)) int probe(void *ctx){unsigned key=0;struct state *p=find(&originals,&key);if(!p)return 0;return service_from_member(&p->value);}'
             '__attribute__((section("socket"),used)) int probe_second(void *ctx){unsigned key=1;struct state *p=find(&originals,&key);if(!p)return 0;return service_step(p);}'
             '__attribute__((noinline)) word release(void *p){return ((volatile struct original *)p)->padding;}'
@@ -453,6 +453,30 @@ word unrelated(void){return untouched.pointer!=0;}
     subprocess.run(['llvm-link-18',*helpers,'-o',shared],check=True)
     subprocess.run(['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',shared,
         '-o',tmp_path/'service-shared.o'],check=True)
+    # Exercise the producer's own root extraction and component linker too:
+    # both must preserve weak map storage and a private selected entry.
+    import csv
+    unit_tool=toolchain.path('units');link_tool=toolchain.path('linker')
+    selected={'service_step','service_from_member','service_lookup',
+              'service_lookup_forget','service_initialize'}
+    units=tmp_path/'service-units'
+    subprocess.run([unit_tool,'--input',tmp_path/'service-first/object-fields.bc',
+        '--out',units,'--native-pointer-results','--select-function='+','.join(sorted(selected))],check=True)
+    rows=[row for path in units.glob('functions-*.tsv')
+          for row in csv.DictReader(path.open(),delimiter='\t')]
+    assert selected<={row['function']for row in rows}
+    index=tmp_path/'service-units.tsv'
+    with index.open('w',newline='')as stream:
+        writer=csv.writer(stream,delimiter='\t');writer.writerow(['function','unit'])
+        writer.writerows((row['function'],str(units/(row['id']+'.bc')))for row in rows)
+    members=tmp_path/'service-members.txt';members.write_text('\n'.join(sorted(selected))+'\n')
+    composed=tmp_path/'service-composed.bc'
+    subprocess.run([link_tool,'--units',index,'--compiled-units','--members',members,
+        '--entry','service_from_member','--out',composed,'--graph',tmp_path/'service-calls.tsv'],check=True)
+    text=subprocess.check_output(['llvm-dis-18',composed,'-o','-'],text=True)
+    assert re.search(r'^@__side_objects_state = weak ',text,re.M)
+    subprocess.run(['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',composed,
+        '-o',tmp_path/'service-composed.o'],check=True)
 
     for label,fields in [('old','word value;word slots[5];'),('new','word slots[5];word value;')]:
         path=tmp_path/('dynamic-static-'+label+'.c')

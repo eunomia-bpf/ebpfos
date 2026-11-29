@@ -739,8 +739,8 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
         errs() << "component unit data type mismatch: " << global.getName() << '\n'; return nullptr;
       }
       bool sharedDefinition=previous &&
-          (global.hasWeakODRLinkage() || global.hasLinkOnceODRLinkage()) &&
-          (previous->hasWeakODRLinkage() || previous->hasLinkOnceODRLinkage());
+          (global.hasWeakAnyLinkage() || global.hasWeakODRLinkage() || global.hasLinkOnceODRLinkage()) &&
+          (previous->hasWeakAnyLinkage() || previous->hasWeakODRLinkage() || previous->hasLinkOnceODRLinkage());
       if (previous && global.hasInitializer() && previous->hasInitializer() &&
           ((!global.isConstant() && !sharedDefinition) || MapValue(global.getInitializer(), constantNames,
               RF_IgnoreMissingLocals, &constantTypes) != previous->getInitializer())) {
@@ -754,8 +754,10 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
         global.setLinkage(global.hasInitializer() && global.isConstant()
           ? (global.getSection() == "license" ? GlobalValue::WeakODRLinkage
                                               : GlobalValue::LinkOnceODRLinkage)
-          : (global.hasInitializer() && (global.hasWeakODRLinkage() || global.hasLinkOnceODRLinkage())
-              ? GlobalValue::WeakODRLinkage : GlobalValue::ExternalLinkage));
+          : (global.hasInitializer() && global.hasWeakAnyLinkage()
+              ? GlobalValue::WeakAnyLinkage
+              : (global.hasInitializer() && (global.hasWeakODRLinkage() || global.hasLinkOnceODRLinkage())
+                  ? GlobalValue::WeakODRLinkage : GlobalValue::ExternalLinkage)));
     }
     
     if (!result) result = std::move(unit);
