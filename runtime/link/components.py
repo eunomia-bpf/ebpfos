@@ -250,7 +250,8 @@ class Components:
                 with graph.open()as stream:
                     for row in csv.DictReader(stream,delimiter='\t'):
                         name=row['callee']
-                        if name in providers and name not in native:additional.add(name)
+                        if name in providers and name not in native and name not in group['members']:
+                            additional.add(name)
             if additional:
                 group['members']=sorted(set(group['members'])|additional)
                 group['source_functions']=sorted(set(group.get('source_functions',[]))|additional)
