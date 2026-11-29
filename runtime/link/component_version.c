@@ -3,6 +3,7 @@
 #include "cgroup_rule.h"
 #include "btf_slots.h"
 #include "source_initializers.h"
+#include "object_side.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -215,8 +216,7 @@ static int pinned_side_map(const struct rt_component_version *version,const char
    error=bpf_map_get_info_by_fd(fd,&map,&bytes);if(error){close(fd);break;}
    struct btf *types=map.btf_id?btf__load_from_kernel_by_id(map.btf_id):NULL;
    error=libbpf_get_error(types);if(error){close(fd);break;}
-   const struct btf_type *section=types?btf__type_by_id(types,map.btf_value_type_id):NULL;
-   int matches=section&&btf_is_datasec(section)&&!strcmp(name,btf__name_by_offset(types,section->name_off));
+   int matches=rt_side_map_matches(name,types,map.btf_value_type_id);
    btf__free(types);
    if(!matches){close(fd);continue;}
    if(found>=0)close(fd);
@@ -241,11 +241,16 @@ int rt_component_version_reuse_side_fields(struct rt_component_version *next,
  const struct rt_component_version *previous)
 {
  if(!next||!previous||!next->object)return -EOPNOTSUPP;
+ if(previous->object) {
+  int error=rt_side_object_maps_reuse(next->object,previous->object);if(error)return error;
+ }
  
  struct bpf_map *map;
  bpf_object__for_each_map(map,next->object) {
   const char *name=bpf_map__name(map);
-  if(strncmp(name,".data.side.",11))continue;
+  bool objects=rt_side_object_map(name);
+  if(strncmp(name,".data.side.",11)&&!objects)continue;
+  if(objects&&previous->object)continue;
   int owner=-1,old=-ENOENT;
   if(previous->object) {
    struct bpf_map *existing=bpf_object__find_map_by_name(previous->object,name);
@@ -254,6 +259,10 @@ int rt_component_version_reuse_side_fields(struct rt_component_version *next,
   } else old=pinned_side_map(previous,name,&owner);
   if(old==-ENOENT)continue; /* A newly introduced field keeps its initializer. */
   if(old<0)return old;
+  if(objects) {
+   int error=bpf_map__reuse_fd(map,old);close(old);if(error)return error;
+   continue;
+  }
   int error;
   char *source=NULL;
   if(previous->module){source=strdup(previous->module);error=source?0:-ENOMEM;}
@@ -417,6 +426,7 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
   }
   btf__free(base);free(target);if (error < 0) return error;
  }
+ error=rt_side_maps_prepare(v->object);if(error)return error;
  error = prepare_callables_and_tables(v,module);if (error) return error;
  for (size_t i = 0; i < v->count; ++i) {
   if (!v->members[i].entry) continue;

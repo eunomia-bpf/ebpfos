@@ -28,6 +28,7 @@
 #include "cgroup_rule.h"
 #include "btf_slots.h"
 #include "source_initializers.h"
+#include "object_side.h"
 /* Share the same binder with the whole-image loader, including embedded users. */
 #include "../../tools/componentizer/idioms/field_authority.c"
 #include "../../tools/componentizer/idioms/field_authority_load.c"
@@ -647,6 +648,8 @@ static int load_object_attempt_inner(struct object *object)
  object->bpf = bpf_object__open_mem(object->data, object->data_size, &options);
  rc = libbpf_get_error(object->bpf);
  if (rc) {object->bpf = NULL;object->load_error = rc;return rc;}
+ rc=rt_side_maps_prepare(object->bpf);
+ if(rc){object->load_error=rc;return rc;}
  rc = rt_source_native_reuse(object->source_storage, object->bpf);
  if (rc) {object->load_error = rc;return rc;}
  for (size_t i = 0; i < count; ++i)

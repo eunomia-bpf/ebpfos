@@ -2,6 +2,7 @@
 #ifndef RT_OBJECT_SIDE_H
 #define RT_OBJECT_SIDE_H
 
+#ifdef __KERNEL__
 #include <linux/errno.h>
 #include <linux/livepatch.h>
 #include <linux/slab.h>
@@ -152,4 +153,81 @@ undo:
 	return error;
 }
 
+#else
+
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <errno.h>
+#include <stdint.h>
+#include <string.h>
+#include <sys/sysinfo.h>
+#include <sys/stat.h>
+#include <sys/vfs.h>
+#include <sys/mount.h>
+#include <linux/magic.h>
+
+/* Long names survive in the map's BTF even when the kernel map name is
+ * truncated. The compiler's value holds its original pointer followed only
+ * by added fields. No Native object data is copied into this table. */
+static inline int rt_side_object_map(const char *name)
+{ return name&&!strncmp(name,"__side_objects_",15); }
+
+static inline int rt_side_map_matches(const char *name,const struct btf *types,
+                                      uint32_t value_id)
+{
+ const struct btf_type *value=types?btf__type_by_id(types,value_id):NULL;
+ if(!value)return 0;
+ const char *label=btf__name_by_offset(types,value->name_off);
+ if(btf_is_datasec(value))return label&&!strcmp(label,name);
+ return rt_side_object_map(name)&&btf_is_struct(value)&&label&&
+  !strncmp(label,"__side_",7)&&!strcmp(label+7,name+15);
+}
+
+static inline int rt_side_maps_prepare(struct bpf_object *object)
+{
+ struct bpf_map *map;const struct btf *types=bpf_object__btf(object);
+ int mounted=0;
+ bpf_object__for_each_map(map,object) {
+  if(!rt_side_object_map(bpf_map__name(map)))continue;
+  if(!mounted) {
+   struct statfs state;
+   if(statfs("/sys/fs/bpf",&state)||state.f_type!=BPF_FS_MAGIC) {
+    if(mkdir("/sys/fs/bpf",0755)&&errno!=EEXIST)return -errno;
+    if(mount("bpf","/sys/fs/bpf","bpf",0,NULL))return -errno;
+   }
+   mounted=1;
+  }
+  if(bpf_map__max_entries(map))continue;
+  const struct btf_type *value=btf__type_by_id(types,bpf_map__btf_value_type_id(map));
+  long bytes=-EINVAL;
+  if(value&&btf_is_struct(value))for(unsigned i=0;i<btf_vlen(value);++i) {
+   const struct btf_member *member=btf_members(value)+i;
+   const char *name=btf__name_by_offset(types,member->name_off);
+   if(!name||strcmp(name,"original"))continue;
+   int id=btf__resolve_type(types,member->type);
+   const struct btf_type *pointer=id>0?btf__type_by_id(types,id):NULL;
+   if(pointer&&btf_is_ptr(pointer))bytes=btf__resolve_size(types,pointer->type);
+  }
+  if(bytes<=0)return bytes?bytes:-EINVAL;
+  struct sysinfo memory;if(sysinfo(&memory))return -errno;
+  uint64_t entries=(uint64_t)memory.totalram*memory.mem_unit/(uint64_t)bytes;
+  int error=bpf_map__set_max_entries(map,entries>UINT32_MAX?UINT32_MAX:(entries?entries:1));
+  if(error)return error;
+ }
+ return 0;
+}
+
+static inline int rt_side_object_maps_reuse(struct bpf_object *next,struct bpf_object *previous)
+{
+ struct bpf_map *map;
+ bpf_object__for_each_map(map,next) {
+  const char *name=bpf_map__name(map);if(!rt_side_object_map(name))continue;
+  struct bpf_map *old=bpf_object__find_map_by_name(previous,name);
+  if(!old||bpf_map__fd(old)<0)continue;
+  int error=bpf_map__reuse_fd(map,bpf_map__fd(old));if(error)return error;
+ }
+ return 0;
+}
+
+#endif /* __KERNEL__ */
 #endif

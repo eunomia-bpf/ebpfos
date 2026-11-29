@@ -486,7 +486,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Prepare source link units independently of a version's trust tier. | [link_units.py](../runtime/link/link_units.py) |
 | Build and install staged native members through the component interface; pass the description's `source_tree` as the packager's explicit `--kernel-source`. | [native_component.py](../runtime/link/native_component.py) |
 | Initialize, migrate and forget owned objects across layout epochs. | [object_epoch.h](../runtime/link/object_epoch.h) |
-| Construct, find and retire side-field storage for source objects. | [object_side.h](../runtime/link/object_side.h) |
+| Construct and retire Native shadow fields, and configure/share compiler-generated object-keyed BPF maps in loaders. | [object_side.h](../runtime/link/object_side.h) |
 | Shared compiler command and outcome boundary for images and live versions. | [pipeline.py](../runtime/link/pipeline.py) |
 | Headers shared by runtime builders using a frozen Linux SDK. | [sdk.py](../runtime/link/sdk.py) |
 | Build source-effect inputs and native versions from full Linux C units. | [source_module.py](../runtime/link/source_module.py) |

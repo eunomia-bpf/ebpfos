@@ -364,6 +364,31 @@ word unrelated(void){return untouched.pointer!=0;}
     subprocess.run(['clang-18',optimized,main,'-o',executable],check=True)
     subprocess.run([executable],check=True)
 
+    # Emit the actual object-keyed hash service for the BPF backend. Its
+    # original objects live in a separate map with the unchanged layout.
+    for label,delta,addition in [('old',2,False),('first',2,True),('next',3,True)]:
+        path=tmp_path/('service-'+label+'.c')
+        path.write_text('typedef unsigned long word;struct original {word padding,value;};'
+            'struct state {word padding;'+('word added;' if addition else '')+'word value;};'
+            'struct {int (*type)[2];int (*max_entries)[2];unsigned *key;struct original *value;} originals __attribute__((section(".maps"),used));'
+            'static void *(*find)(void*,const void*)=(void*)1;'
+            '__attribute__((noinline)) word service_step(struct state *p){p->value+='+str(delta)+';'+
+            ('p->added+='+str(3*delta)+';return p->value+p->added;}' if addition else 'return p->value;}')+
+            '__attribute__((section("socket"),used)) int probe(void *ctx){unsigned key=0;struct state *p=find(&originals,&key);if(!p)return 0;return service_step(p);}'
+            '__attribute__((section("socket"),used)) int probe_second(void *ctx){unsigned key=1;struct state *p=find(&originals,&key);if(!p)return 0;return service_step(p);}'
+            'long service_lookup_forget(void*);'
+            '__attribute__((section("socket"),used)) int forget(void *ctx){unsigned key=0;void *p=find(&originals,&key);if(!p)return 0;return service_lookup_forget(p);}'
+            'char LICENSE[] __attribute__((section("license"),used))="GPL";')
+        subprocess.run(['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/('service-'+label+'.bc')],check=True)
+        if not addition:continue
+        detail=ComponentVersion.prepare_object_fields(tmp_path/'service-old.bc',tmp_path/('service-'+label+'.bc'),
+            state='state',initializer='service_initialize',defaults={'added':5},lookup='service_lookup',
+            side_map='__side_objects_state',map_entries=4,work=tmp_path/('service-'+label),tool=object_tool)
+        assert detail['map']=='__side_objects_state' and detail['forget']=='service_lookup_forget'
+        optimized=tmp_path/('service-'+label+'-optimized.bc')
+        subprocess.run(['opt-18','-passes=default<O2>',detail['ir'],'-o',optimized],check=True)
+        subprocess.run(['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',optimized,'-o',tmp_path/('service-'+label+'.o')],check=True)
+
     for label,fields in [('old','word value;word slots[5];'),('new','word slots[5];word value;')]:
         path=tmp_path/('dynamic-static-'+label+'.c')
         path.write_text('typedef unsigned long word;struct state {'+fields+'};'

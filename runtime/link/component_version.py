@@ -180,7 +180,8 @@ class ComponentVersion:
 
     @classmethod
     def prepare_object_fields(cls, original_ir, new_ir, *, owner='', data_field='',
-                              state, initializer, defaults, work, tool=None, lookup=None):
+                              state, initializer, defaults, work, tool=None, lookup=None,
+                              side_map=None, map_entries=0):
         """Lower cached opaque-slot accesses, without choosing a code version.
 
         The Native owner supplies first use/free, exclusion, complete users and
@@ -195,6 +196,9 @@ class ComponentVersion:
         The supplied lookup owns first construction and object lifetime.
         Empty owner/data_field uses described record arguments,loads and
         factory results directly,including embedded-object callbacks.
+        side_map emits a stock BPF hash lookup/first-use/delete service. Zero
+        map_entries lets the loader size its preallocated table from RAM and
+        the original object's BTF size.
         """
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
@@ -207,6 +211,7 @@ class ComponentVersion:
                         Path(new_ir).resolve(), output, report, owner, data_field,
                         state, initializer,
                         *([f'--lookup={lookup}'] if lookup else []),
+                        *([f'--map={side_map}',f'--map-entries={map_entries}'] if side_map else []),
                         *(f'{name}={value}' for name, value in sorted(defaults.items()))],
                        check=True)
         return dict(json.loads(report.read_text()), ir=str(output))

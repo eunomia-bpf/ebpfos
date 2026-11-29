@@ -8,7 +8,68 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/ModRef.h"
 #include "object_roots.h"
+#include <linux/bpf.h>
 
+namespace {
+GlobalVariable *objectSideMap(Module &module,DIBuilder &debug,DIFile *file,
+ StructType *view,DICompositeType *viewDebug,StringRef name,uint32_t entries) {
+ auto &context=module.getContext();auto *pointer=PointerType::get(context,0);
+ auto *integer=debug.createBasicType("unsigned int",32,dwarf::DW_ATE_unsigned);
+ auto *key=debug.createBasicType("side_object_key",64,dwarf::DW_ATE_unsigned);
+ SmallVector<Type *,6> cells(6,pointer);SmallVector<Metadata *,6> members;
+ unsigned index=0;
+ for(auto [label,value]:{std::pair<const char *,uint32_t>{"type",BPF_MAP_TYPE_HASH},{"max_entries",entries},{"map_flags",0},{"pinning",1}}) {
+  auto *array=debug.createArrayType(uint64_t(value)*32,32,integer,
+   debug.getOrCreateArray({debug.getOrCreateSubrange(0,value)}));
+  members.push_back(debug.createMemberType(file,label,file,1,64,64,64*index++,DINode::FlagZero,debug.createPointerType(array,64)));
+ }
+ members.push_back(debug.createMemberType(file,"key",file,1,64,64,64*index++,DINode::FlagZero,debug.createPointerType(key,64)));
+ members.push_back(debug.createMemberType(file,"value",file,1,64,64,64*index++,DINode::FlagZero,debug.createPointerType(viewDebug,64)));
+ auto *type=StructType::create(context,cells,"object_side_map");
+ auto *description=debug.createStructType(file,"object_side_map",file,1,384,64,DINode::FlagZero,nullptr,debug.getOrCreateArray(members));
+ auto *map=new GlobalVariable(module,type,false,GlobalValue::ExternalLinkage,ConstantAggregateZero::get(type),name);
+ map->setDSOLocal(true);map->setSection(".maps");map->setAlignment(Align(8));
+ map->addDebugInfo(debug.createGlobalVariableExpression(file,name,name,file,1,description,false));
+ return map;
+}
+Function *objectSideService(Module &module,DIBuilder &debug,DIFile *file,
+ StructType *view,GlobalVariable *map,Function *initialize,StringRef lookupName,bool forget) {
+ auto &context=module.getContext();auto *pointer=PointerType::get(context,0);
+ auto *result=forget?Type::getInt64Ty(context):cast<Type>(pointer);
+ auto *signature=FunctionType::get(result,{pointer},false);
+ auto callee=module.getOrInsertFunction(lookupName,signature);auto *function=cast<Function>(callee.getCallee());
+ auto *voidPointer=debug.createPointerType(nullptr,64);
+ auto *integer=debug.createBasicType("long",64,dwarf::DW_ATE_signed);
+ auto *scope=debug.createFunction(file,lookupName,lookupName,file,1,
+  debug.createSubroutineType(debug.getOrCreateTypeArray({forget?cast<DIType>(integer):cast<DIType>(voidPointer),voidPointer})),
+  1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+ function->setSubprogram(scope);function->setDSOLocal(true);
+ if(initialize->hasFnAttribute(Attribute::NoRedZone))function->addFnAttr(Attribute::NoRedZone);
+ IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
+ builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));
+ auto *key=builder.CreateAlloca(builder.getInt64Ty());builder.CreateStore(builder.CreatePtrToInt(function->getArg(0),builder.getInt64Ty()),key);
+ auto helper=[&](unsigned id,Type *returnType,ArrayRef<Value *> arguments) {
+  SmallVector<Type *,4> types;for(auto *argument:arguments)types.push_back(argument->getType());
+  auto *type=FunctionType::get(returnType,types,false);
+  return builder.CreateCall(type,ConstantExpr::getIntToPtr(builder.getInt64(id),pointer),arguments);
+ };
+ if(forget) {
+  builder.CreateRet(helper(BPF_FUNC_map_delete_elem,builder.getInt64Ty(),{map,key}));return function;
+ }
+ auto *present=helper(BPF_FUNC_map_lookup_elem,pointer,{map,key});
+ auto *found=BasicBlock::Create(context,"found",function),*missing=BasicBlock::Create(context,"missing",function);
+ builder.CreateCondBr(builder.CreateICmpNE(present,ConstantPointerNull::get(pointer)),found,missing);
+ builder.SetInsertPoint(found);builder.CreateRet(present);
+ builder.SetInsertPoint(missing);
+ auto *payload=builder.CreateAlloca(view);auto alignment=module.getDataLayout().getABITypeAlign(view);payload->setAlignment(alignment);
+ builder.CreateMemSet(payload,builder.getInt8(0),module.getDataLayout().getTypeAllocSize(view).getFixedValue(),alignment);
+ builder.CreateCall(initialize,{function->getArg(0),payload,ConstantPointerNull::get(pointer)});
+ helper(BPF_FUNC_map_update_elem,builder.getInt64Ty(),{map,key,payload,builder.getInt64(BPF_NOEXIST)});
+ // A competing first user may have inserted the same object. Read the
+ // table's winner; never replace an already-live payload with defaults.
+ builder.CreateRet(helper(BPF_FUNC_map_lookup_elem,pointer,{map,key}));return function;
+}
+}
 
 int main(int argc,char **argv) {
  if(argc<9){errs()<<"object-fields OLD.bc NEW.bc OUT.bc REPORT.json OWNER DATA_FIELD STATE INITIALIZER [--lookup=FUNCTION] [FIELD=INTEGER ...]\n";return 2;}
@@ -29,14 +90,17 @@ int main(int argc,char **argv) {
   
   struct Plan {Value *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;uint64_t origin;Value *native;};
   std::vector<Plan> plans;std::map<std::string,Field> additions;std::map<std::string,APInt> defaults;
-  std::string lookup;
+  std::string lookup,mapName;uint32_t mapEntries=0;
   for(int i=9;i<argc;++i) {
    StringRef option(argv[i]);
    if(option.consume_front("--lookup=")){lookup=option.str();continue;}
+   if(option.consume_front("--map=")){mapName=option.str();continue;}
+   if(option.consume_front("--map-entries=")){mapEntries=std::stoul(option.str());continue;}
    auto pair=option.split('=');APInt number;
    if(pair.second.getAsInteger(0,number))throw std::runtime_error("invalid integer field default");
    defaults.insert_or_assign(pair.first.str(),number);
   }
+  if(!mapName.empty()&&lookup.empty())lookup="__side_lookup_"+StringRef(argv[7]).str();
   for(auto &function:*after) {
    std::vector<Value *> current;
    std::map<Value *,uint64_t> origins;
@@ -228,7 +292,14 @@ int main(int argc,char **argv) {
    builder.CreateAlignedStore(value,builder.CreateStructGEP(view,init->getArg(1),indexes.at(name)),layout.getABITypeAlign(field.type));
    storage.push_back(json::Object{{"field",name},{"offset",int64_t(positions->getElementOffset(indexes.at(name)))},{"bytes",int64_t(field.size)}});
   }
-  builder.CreateRet(builder.getInt32(0));debug.finalize();
+  builder.CreateRet(builder.getInt32(0));
+  std::string forget;
+  if(!mapName.empty()) {
+   auto *map=objectSideMap(*after,debug,file,view,viewDebug,mapName,mapEntries);
+   objectSideService(*after,debug,file,view,map,init,lookup,false);
+   forget=lookup+"_forget";objectSideService(*after,debug,file,view,map,init,forget,true);
+  }
+  debug.finalize();
   
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;
@@ -236,6 +307,8 @@ int main(int argc,char **argv) {
    {"owner",argv[5]},{"data_field",argv[6]},{"state",argv[7]},{"initializer",init->getName()},{"default_representation","target field bits"},{"storage",std::move(storage)},
    {"accesses",std::move(accessesReport)},{"addressing",lookup.empty()?"cached-owner":"object-keyed"},
    {"lookup",lookup.empty()?json::Value(nullptr):json::Value(lookup)},
+   {"map",mapName.empty()?json::Value(nullptr):json::Value(mapName)},{"map_entries",int64_t(mapEntries)},
+   {"forget",forget.empty()?json::Value(nullptr):json::Value(forget)},
    {"scope",lookup.empty()?"cached owner-slot accesses; other source allocations and interfaces retain their LLVM representation; no population, lifetime or verifier proof":
     "original object pointers at owner slots and record arguments; only added-field accesses invoke the supplied object-keyed lookup; its allocation, constructor, lifetime and complete source-user integration remain caller contracts"}})<<'\n';
  }catch(const std::runtime_error &error){
