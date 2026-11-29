@@ -36,13 +36,26 @@ def produce_group(rows):
     record=dict(commit=commit,source=source,functions=functions,
         pairs=[r['pair'] for r in rows],halves=[],original=False,codegen_options=[],
         image_build=False,guest=False,publication=False)
+    projected = False
+    if rows[0]['projection'] == 'historical-source':
+        from runtime.link.source_projection import project_files
+        raw = Path(rows[0]['raw'])
+        originals = {}
+        for path in (raw / 'old').rglob('*'):
+            member = str(path.relative_to(raw / 'old')).removesuffix('.gz')
+            original = ROOT / 'kernel' / member
+            if path.is_file() and original.is_file():
+                originals[member] = original
+        projection = project_files(originals, raw / 'change.patch', folder / 'projection')
+        write_if_changed(folder / 'projection.json', json.dumps(projection, indent=2)+'\n')
+        projected = projection['status'] == 'projected'
     for version in ['old','new']:
         work=folder/version;work.mkdir(exist_ok=True)
         half=dict(version=version,output=str(work),entries=[],status='pending')
         record['halves'].append(half)
         try:
             roots=[]
-            if 'historical' in rows[0]['projection']:
+            if 'historical' in rows[0]['projection'] and not projected:
                 text = (ROOT / 'kernel' / source).read_text()
                 scan = import_module('experiments.usecases.component-composition.alternate').scan
                 spans = {name: (begin, end) for name, begin, end in scan(text)}
@@ -66,7 +79,7 @@ def produce_group(rows):
                 roots=[dict(type='file',name=str(ROOT/'kernel'/source),
                     **{'external-contents':str(changed),'use-external-name':False})]
             else:
-                raw=Path(rows[0]['raw'])
+                raw=folder if projected else Path(rows[0]['raw'])
                 projection=json.loads((raw/'projection.json').read_text())
                 for name in projection['files']:
                     changed=raw/version/name
