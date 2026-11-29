@@ -2876,3 +2876,28 @@ original untimed first arm, seeds and600s bound remain; no timed arm repeats.
 Selection is anonymous-pgd-start-2421/selection.json. Independent retained
 reader2418 starts01:15:44UTC and is still running at selection; its result
 does not gate publication. Earlier writer and new scoped metrics remain open.
+
+2418 finishes01:16:36UTC,return0/52.345s with peak PSS402,426,880bytes.
+It decodes all2,314,528,808exported bytes:18,512decision allocations,0frees,
+4,165,293refill-before and4,104,018refill-after records,7,285loss records.
+The bounded reader selects one page and697refill histories without retaining
+millions of ordinary payloads. It captures one actual malformed first-node
+unlink on CPU3 at __rmqueue_pcplist+0x7eb: prev names another page's list
+node instead of the head; next names a different page node. Its retained
+kernel call chain is new_slab+0x8f → ___slab_alloc+0x183 →
+kmem_cache_alloc_noprof+0x18 → do_getname+0x29 → do_sys_openat2+0x3e.
+This directly observes an earlier invalid allocator operation without the
+later root-copy allocation, but does not name its corrupting writer.
+
+The same page has348delivered refill-before and349refill-after records;
+none has the selected anomalous insertion shapes. Its last delivered pair
+on the faulting head is7,437,528.063/7,437,525.773us before the invalid
+unlink: before-node differs from first/tail/predecessor and after-node is
+the tail. This only locates a normal earlier insertion. The7,285loss records
+and absent ordinary removal/free/drain observations leave the intervening
+ownership unresolved. That page has0matches in the decision-only allocation
+and free source, which is not an all-page ownership trace. Full raw remains
+in the store; updated compact result is filter-buffer-run-2414/summary.json.
+No allocator repair, corrected publication or new1640scoped metric follows
+from this retained read.2421continues independently with the corrected pgd
+layout so the existing fault snapshot can attempt the undelivered ring tail.
