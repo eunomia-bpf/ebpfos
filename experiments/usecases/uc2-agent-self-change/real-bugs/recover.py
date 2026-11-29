@@ -358,6 +358,9 @@ def defect_replay_report(replays, record, out, dry_run=False):
     producer = list(csv.DictReader((record / "producer-versions.csv").open()))
     selected = {row["pair"] for row in producer}
     versions = {}
+    retained_versions = {}
+    for entry in csv.DictReader((baseline / 'entries.csv').open()):
+        retained_versions.setdefault((entry['pair'], entry['version']), []).append(entry)
     for replay in replays:
         for row in sites.collect(Path(replay))["versions"]:
             origin = row["origin"]
@@ -418,6 +421,12 @@ def defect_replay_report(replays, record, out, dry_run=False):
                                       "inputs_unavailable" if pair["pair"] in selected else pair[side + "_status"])
             row[side + "_load_error"] = value.get("load_error", "") if value else ""
             row[side + "_evidence"] = value["verdict_file"] if value else str(baseline / "entries.csv")
+            if value is None:
+                codes = {entry['load_error'] for entry in
+                         retained_versions.get((pair['pair'], version), [])
+                         if entry['status'] == row[version + '_verdict']}
+                if len(codes) == 1:
+                    row[version + '_load_error'] = codes.pop()
         row.update(refused_function="", refused_instruction="", source_file="", compiled_line="",
                    old_line="", old_hunk_start="", old_hunk_count="", new_hunk_start="",
                    new_hunk_count="", changed_hunk="", correspondence="NOT_REFUSED")
