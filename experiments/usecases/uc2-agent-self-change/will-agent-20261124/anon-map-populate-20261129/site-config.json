@@ -1,0 +1,19 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "anon-map-original",
+      "baseline": "anon-map-original",
+      "family": "anon-map-populate",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": ["vm_mmap_pgoff"]
+    },
+    {
+      "id": "anon-map-populate",
+      "baseline": "anon-map-original",
+      "family": "anon-map-populate",
+      "files": "{tree}/raw/agent-anon-map-populate-20261129/package/files.json",
+      "functions": ["vm_mmap_pgoff"]
+    }
+  ]
+}
