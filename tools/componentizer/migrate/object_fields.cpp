@@ -28,13 +28,13 @@ int main(int argc,char **argv) {
   }
   for(auto &function:*after) {
    auto candidates=roots(function,argv[5],argv[6]);std::vector<LoadInst *> current;
-   for(auto *root:candidates)if(rootRecord(root)==newState)current.push_back(root);
+   for(auto *root:candidates)if(rootRecord(root,true,newState)==newState)current.push_back(root);
    if(current.empty())continue;
    auto *original=before->getFunction(function.getName());
    
    
    auto previous=roots(*original,argv[5],argv[6]);
-   llvm::erase_if(previous,[&](auto *root){return rootRecord(root)!=oldState;});
+   llvm::erase_if(previous,[&](auto *root){return rootRecord(root,true,oldState)!=oldState;});
    if(previous.empty())throw std::runtime_error("original owner function has no data-slot load");
    auto *oldShape=rootShape(previous.front(),oldState,before->getDataLayout());
    auto oldFields=recordFields(oldShape,oldState,before->getDataLayout());

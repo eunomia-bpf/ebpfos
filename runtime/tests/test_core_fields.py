@@ -147,6 +147,25 @@ word unrelated(void){return untouched.pointer!=0;}
     subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)
     subprocess.run([executable],check=True)
 
+    # A local variable can disappear while its typed owner-slot GEPs remain.
+    # Keep the complete Source record/signatures, remove only value locations.
+    for label in ('side-old','side-new'):
+        text=subprocess.check_output(['llvm-dis-18',tmp_path/(label+'.bc'),'-o','-'],text=True)
+        text='\n'.join(line for line in text.splitlines() if not re.search(r'call void @llvm\.dbg\.(value|declare|assign)\(',line))+'\n'
+        (tmp_path/(label+'-without-locals.ll')).write_text(text)
+    prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='typed-owner-without-local'),
+        original_ir=tmp_path/'side-old-without-locals.ll',new_ir=tmp_path/'side-new-without-locals.ll',types={'state':'state'},
+        object_fields={'state':dict(owner='owner',data_field='data',initializer='initialize',
+                                   defaults={'extra':42,'fraction':0x3f800000,'marker':0})})],
+        work=tmp_path/'routed-side-without-locals',tools=object_tool.parent)
+    assert prepared['status']=='prepared'
+    routed=prepared['versions'][0];generated=routed['object_fields'][0]['initializer']
+    main=tmp_path/'routed-side-without-locals-main.c'
+    main.write_text((tmp_path/'side-main.c').read_text().replace('__asm__("'+initializer+'")','__asm__("'+generated+'")'))
+    executable=tmp_path/'routed-side-without-locals-check'
+    subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)
+    subprocess.run([executable],check=True)
+
     # Interior atomic/scalar accesses stay within their retained field or
     # added aggregate, with the original object and side payload disjoint.
     types='typedef unsigned long word;struct flags {unsigned low,high;};struct stats {word count;struct {word total,latest;} nested;};'

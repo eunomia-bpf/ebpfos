@@ -14,7 +14,7 @@ DICompositeType *description(Module &module,StringRef name) {
  if(!result)throw std::runtime_error("missing complete source record");
  return result;
 }
-StructType *rootShape(Value *root,DICompositeType *debug,const DataLayout &layout) {
+StructType *rootShape(Value *root,DICompositeType *debug,const DataLayout &layout,bool required=true) {
  StructType *result=nullptr;SmallVector<Value *,8> pending{root};std::set<Value *> seen;
  while(!pending.empty()) {
   auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
@@ -29,10 +29,10 @@ StructType *rootShape(Value *root,DICompositeType *debug,const DataLayout &layou
    pending.push_back(cast<Value>(user));
   }
  }
- if(!result)throw std::runtime_error("cached record has no complete source IR shape");
+ if(!result&&required)throw std::runtime_error("cached record has no complete source IR shape");
  return result;
 }
-DICompositeType *rootRecord(Value *root,bool required=true) {
+DICompositeType *rootRecord(Value *root,bool required=true,DICompositeType *expected=nullptr) {
  DICompositeType *result=nullptr;
  auto inspect=[&](auto &value) {
   if(!llvm::is_contained(value.location_ops(),root))return;
@@ -43,7 +43,13 @@ DICompositeType *rootRecord(Value *root,bool required=true) {
   if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(*value);
   for(auto &value:instruction.getDbgValueRange())inspect(value);
  }
- if(!result&&required)throw std::runtime_error("cached pointer needs its complete source variable type");
+ // Optimized expressions need not retain a named local for the loaded slot.
+ // The supplied owner descriptor already identifies the intended Source
+ // record; its full GEP shape can retain that same representation directly.
+ if(!result&&expected&&rootShape(root,expected,cast<Instruction>(root)->getModule()->getDataLayout(),false))
+  result=expected;
+ if(!result&&required)throw std::runtime_error("cached pointer needs its complete source variable type in "+
+  cast<Instruction>(root)->getFunction()->getName().str());
  return result;
 }
 std::map<std::string,Field> opaqueSlots(DICompositeType *record,LLVMContext &context,const DataLayout &layout) {
