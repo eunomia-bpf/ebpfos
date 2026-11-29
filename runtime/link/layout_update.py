@@ -83,7 +83,8 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         descriptions=[]
         if objects:
             # Owner-slot lowering first relocates offset-only records in place.
-            # Added fields instead split a cached side view, including Native IR.
+            # Added fields use the supplied lookup or a cached side view,
+            # including Native IR.
             # Other changed types can use the static field passes after this
             # one. Each pass retains the preceding physical views in its IR.
             complete=set(objects)<=set(changed)and all(

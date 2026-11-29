@@ -5,7 +5,8 @@
   "raw_root": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-keyed-20261129",
   "host_controls": [
     {"job":2814,"trial":"1795978662485453031","returncode":1,"cause":"Original complete record shape occurs in a callee argument,not a direct owner-slot GEP;the wrapper then loses that compiler diagnostic in a NoneType epoch exception.","raw":"attempt-2814/host"},
-    {"job":2816,"trial":"1795978808990284569","returncode":0,"result":"1 passed in50.93s;public API,actual O2 optimized Native body,whole-record call chain,independent original callers,returned alias and supplied side-storage reconstruction.","raw":"attempt-2816/host"}
+    {"job":2816,"trial":"1795978808990284569","returncode":0,"result":"1 passed in50.93s;public API,actual O2 optimized Native body,whole-record call chain,independent original callers,returned alias and supplied side-storage reconstruction.","raw":"attempt-2816/host"},
+    {"job":2818,"trial":"1795979075095797122","returncode":0,"result":"1 passed in55.73s;common pointer-operand relocation retains select and PHI between retained and added field addresses. Both choices update the intended field;values19 and22. PHI operand addresses are generated in the corresponding predecessor.","raw":"host"}
   ],
   "values": {"first_step":20,"same_object_owner_step":32,"other_object_step":38,"reconstructed_side_step":21,"constructors":3,"final_original_values":[13,21],"unchanged_padding":[99,199]},
   "observations": [
@@ -14,6 +15,14 @@
     "Added-field effects invalidate old argmem,nofree,nosync and capture promises through callers before later optimization.",
     "Unsupported compiler results without a supplied epoch now retain their report instead of raising a NoneType exception."
   ],
-  "real_preparation": {"job":2817,"trial":"1795978861236765963","returncode":1,"cause":"constant field addresses feed a pointer select","raw":"/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-real-super-20261129/attempt-2817/object-fields.json"},
+  "real_preparations": [
+    {"job":2817,"trial":"1795978861236765963","returncode":1,"cause":"constant field addresses feed a pointer select","report":"attempt-2817/object-fields.json"},
+    {"job":2819,"trial":"1795979133133829712","returncode":1,"cause":"access crosses a source field boundary","report":"attempt-2819/object-fields.json","detail":"The earlier field-address select passes. Exact memory instruction,offset,width and root relationship are not present in this old diagnostic;dc5e112f5a retains them in the next preparation."}
+  ],
+  "pending": [
+    {"job":2820,"trial":"1795979245568588966","kind":"kvm","config":"object-keyed-kvm-config.json","inputs":"Already-produced2818 executables. Paths and image exist;CLI syntax reviewed. No dry-run switch. Requested2048MiB/fourCPUs."},
+    {"job":2821,"trial":"1795979246469453185","kind":"host-build","target":"object-fields","question":"Build only the existing common diagnostic change in the shared toolchain."},
+    {"job":2822,"trial":"1795979257166745440","kind":"real-preparation","after":2821,"question":"Retain the exact failing memory-span instruction using the same real Source input and object-keyed command."}
+  ],
   "scope": "Native host compiler-value control. Its two-slot lookup and first-use/free boundary are supplied by the harness. No production lookup service,real object lifetime hooks,BPF execution,real prepared module,kernel publication or application repair is established. The real probe supplies only an external lookup declaration and still fails before output."
 }
