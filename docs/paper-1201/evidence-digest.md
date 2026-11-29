@@ -171,7 +171,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 4000 次是预载策略之间的切换，不是冷加载；
 - 未完成的选中工作：**Native 1372 是 96 项、AOT 1374 是 118 项**（两臂各自的计数，不是"96/118"这个分数；`high-frequency-20261123/will-native-switch-1372/analysis.md`、`will-aot-switch-1374/analysis.md`，对应完整双函数操作 816,749 / 656,769）。回调版本继承和全 CPU 停顿仍 open。
 
-### 12. verifier 在 103 对真实修复上抓 bug 的能力 —— 结论为负（11-29 最后一次重放 85 对加载完整且已成判定、18 对未定；原始判定对 87，其中 pair 64/94 在指令检查前就 −22 故不计；前五次分别 45、80、84、83、84；唯一的"拒→过"不作检出证据）
+### 12. verifier 在 103 对真实修复上抓 bug 的能力 —— 结论为负（11-29 最后一次重放 85 对加载完整且已成判定、18 对未定；原始判定对 87，其中 pair 64/94 在指令检查前就 −22 故不计；六次重放的 `fully_decided` 依次 45、80、84、85、84、85，第四次另有 complete-input 口径 83；第七次 sysfs-runner 判定不变、只把 5 槽改记 `GUEST_OOM`；唯一的"拒→过"不作检出证据）
 
 - 最终普查 1942/1972（final-isolation-20261122，751766b3f0）：206 个版本位中 22 verified、63 拒绝、66 基础设施错误、11 未完成、44 无保留对象（记录同时称这 44 个为 "unrecorded slots"）；有保留输入的是 162 个槽，因一个槽可挂多个历史 TU 包，展开成 **168 个 entry 变体**（记录原文 "a slot can have multiple historical translation-unit packages"）。11 对前后都通过，没有一对"修复前拒、修复后收"（**这是 11-22 的普查结果；11-29 的六次重放把其中 50 对补上判定（43 对两端都拒、6 对两端都过、1 对拒→过即 60 `__check_buffer_access`），见下一条**）。分析原文："not a defect-selective catch rate"。
 - 位点溯源检查器（batched-review-1135，41ddf9dc73）：1 对观察到零变化（"zero emitted note changes"），102 对 open；修复后的 84 个变体为 0 接受、48 拒、36 open（`analysis.md:52`），其中 26 个直接拒、20 个控制拒、**2 个新前提发现**（pair 87 的 entry-domain/relaxation 契约要求、pair 96 的 `sched_entity.rel_deadline` 字段权威要求；`analysis.md:57-58,65-74`），记录明写这两个前提发现都不指认上游功能 bug。
