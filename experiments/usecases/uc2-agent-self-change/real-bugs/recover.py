@@ -478,7 +478,7 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
             result["evidence"] = version["verdict_file"]
         elif version is None:
             result["gap"] = "NO_VERSION_RECORD"
-        provider = version.get("native_provider", "")
+        provider = (version or {}).get("native_provider", "")
         if provider:
             result.update(gap="NATIVE_OR_PROVIDER_SYMBOL", symbol=provider)
         return result
