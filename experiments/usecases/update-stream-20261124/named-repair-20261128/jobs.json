@@ -2356,7 +2356,12 @@
   },
   {
     "job": 2489,
-    "status": "submitted",
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-29T04:36:19.207672759Z",
+        "start": "2026-11-29T04:36:19.318927219Z"
+      }
+    },
     "request_path": "/workspaces/store/queue/job-2489/trials/1795926978582960584/request.json",
     "request": {
       "command": [
@@ -2395,6 +2400,41 @@
       "key": "job-2489",
       "cleanup": true,
       "scratch": "/var/tmp/ebpfos/job-2489"
+    }
+  },
+  {
+    "job": 2490,
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-29T04:38:08.747705969Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2490/trials/1795927088170648487/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+        "--source",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-component-repairs",
+        "--out",
+        "experiments/usecases/update-stream-20261124/named-repair-20261128/component-rerun",
+        "--primary",
+        "postgres",
+        "--stream-plan",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-final-packages-20261129/upstream-repaired.json"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2490",
+      "key": "job-2490",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2490"
     }
   }
 ]
