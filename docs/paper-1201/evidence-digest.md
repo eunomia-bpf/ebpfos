@@ -109,7 +109,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 预备策略更新的系统调用耗时：
   - virtio Native 0.033/0.036 ms，AOT 0.037/0.039 ms；
   - ext4 AOT 2471：0.045/0.059 ms。
-- 第 8 项高频切换的选择调用：Native 中位 232/233 µs、最大 17.3 ms；AOT 229.5/234 µs、最大 21.5 ms。
+- 第 8 项高频切换的选择调用（每次发布的控制调用，两版本各 2,000 次；`will-native-switch-1372/analysis.md:46-47`、`will-aot-switch-1374/analysis.md:32-33`）：Native 中位 232/233 µs、最大 17.343/10.560 ms；AOT 中位 229.5/234 µs、最大 21.493/18.275 ms。两臂各 4,000 次更新、0 次失败；这些是并发主机上的控制延迟，不是全 CPU 停顿。
 
 11-28 补充（`upstream-live-20261128`，152d7924d0；吞吐结论另算：virtio 2235 KEEP、ext4 2259 WITHDRAW，但停顿是同一 boot 的独立量）：
 - **ext4 整组件 2259 有停顿观测**，补上 2396/2397（11-23 十对）"没有停顿观测"的缺口：10 次更新的控制调用 wall 0.054031–0.871327 ms（本人由表中十值算中位 0.251954 ms），guest 标记 0.298466–5.487930 ms；应用侧每窗最大间隔——PG 107.054–1,115.719 ms（十值中位 291.422）、HTTP 选中 9.220–29.923 ms、peer 9.427–29.084 ms、Redis SET 9.440–128.656 ms、GET 9.323–128.554 ms（`ext4-2259/interpretation.md` 表）。
