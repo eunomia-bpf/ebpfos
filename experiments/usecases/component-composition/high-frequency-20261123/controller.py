@@ -371,6 +371,8 @@ def stream_segments(args):
     file; applications never enter those groups. Program references survive
     through the existing experiment holder, including final withdrawal.
     """
+    import faulthandler
+    faulthandler.enable()
     manifest=json.loads(args.update_stream.read_text())
     lib=C.CDLL(str(args.library),use_errno=True)
     lib.bpf_link_get_fd_by_id.argtypes=[C.c_uint32]

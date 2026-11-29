@@ -376,3 +376,17 @@ paths are appended to `extent-tree-focus/controller-exit-isolation.json`.
 Together with2651/2654,this does not reproduce2631's exit139. It does not
 repair or erase the failed application run,identify its cause,or establish
 complete patch application. No application cohort or compilation is repeated.
+
+The three no-application exit controls2651/2654/2655 pass,so the next
+named isolation of2631 keeps its actual continuous-application context.
+The existing stream controller now enables standard Python faulthandler
+before its Native/BPF calls and retains it through interpreter exit. This
+adds crash diagnostics,not a load/publication decision or a claim that139
+is fixed. The committed `extent-tree-focus/cumulative-late-exit-diagnostic.json`
+keeps the original six retained packages,the same application inputs and
+30-second windows,with one final rollback. It changes no image,Source body,
+workload setting,publication tier or verifier/site result. This is one
+bounded named-fault run of2631;the original twelve-record and79-fix streams
+are not replayed,and no new benefit verdict is requested. Its next evidence
+is the actual controller exit and traceback,if any,beside all application
+return codes and original five missing-SCT failures. No result is yet claimed.
