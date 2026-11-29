@@ -390,3 +390,11 @@ bounded named-fault run of2631;the original twelve-record and79-fix streams
 are not replayed,and no new benefit verdict is requested. Its next evidence
 is the actual controller exit and traceback,if any,beside all application
 return codes and original five missing-SCT failures. No result is yet claimed.
+
+Application-context diagnostic2657/trial1795955381738392070 is now running
+from committed3bc043095d/c0fd70a780. Its exact existing-harness dry run
+returns0;the queue-selected request is USECASE/KVM with8GiB reference and
+8GiB address-space limit. Available host memory before launch is26GiB.
+The actual request and running status are retained in
+`extent-tree-focus/controller-application-exit-job.json`. No application,
+controller-exit or139 repair outcome is claimed at submission.
