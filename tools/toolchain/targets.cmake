@@ -712,7 +712,7 @@ tool(entry-points OPT 2 EXCEPTIONS SHARED_BPF INCLUDES "${KERNEL_SOURCE}/tools/i
 
 tool(private-arguments OPT 2 EXCEPTIONS SHARED_BPF INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tools/componentizer/component_link/private_arguments.cpp )
 
-tool(elf-link OPT 2 SHARED_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tools/componentizer/component_link/elf_link.cpp tools/componentizer/btf/btf_model.cpp)
+tool(elf-link OPT 2 SHARED_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/tools/include" SOURCES tools/componentizer/component_link/elf_link.cpp tools/componentizer/btf/btf_model.cpp)
 
 tool(elf-prepare.so OPT 2 PLUGIN SHARED_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tools/componentizer/component_link/elf_prepare.cpp )
 

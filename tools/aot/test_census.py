@@ -231,6 +231,23 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     target=next(identity for identity,row in before.items()if row['kind']==14 and row['name']=='kernel_value')
     assert any(row['kind']==17 and row['target']==target and row['name']=='ksym:name:kernel_value'
                for row in after.values())
+    # Real ELF joining must rebase compiler Native-sequence handles when
+    # the second object's metadata follows the first object's 64 bytes.
+    native_objects=[]
+    for name in ('first','second'):
+        source=tmp_path/(name+'.c');obj_native=tmp_path/(name+'.o')
+        source.write_text('const unsigned char native_'+name+'[64] '
+            '__attribute__((section(".bpf.native"),used))={1};\n'
+            '__attribute__((section("component/'+name+'"))) int '+name+'(void){'
+            'asm volatile(".byte 0x85,0x50,0,0; .long 0");return 7;}\n')
+        subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',source,'-o',obj_native],check=True)
+        native_objects.append(dict(object=str(obj_native),program=name,target=name,tier='auto'))
+    combined=link_objects(native_objects,tmp_path/'native-join',linker=toolchain.path('elf-link'),jobs=2)
+    merged=ELF(Path(combined[0]['object']),machine=247)
+    first=next(s.data for s in merged.sections if s.name=='component/first')
+    second=next(s.data for s in merged.sections if s.name=='component/second')
+    assert first[:8]==b'\x85\x50\0\0\0\0\0\0'
+    assert second[:8]==b'\x85\x50\0\0\x40\0\0\0'
     for retired in (False, True):
         if retired: obj.unlink()
         else: obj.write_bytes(b're-emitted compiler output, not the staged snapshot')

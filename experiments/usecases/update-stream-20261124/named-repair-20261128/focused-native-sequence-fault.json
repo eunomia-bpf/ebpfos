@@ -1,0 +1,19 @@
+{
+  "job": 2569,
+  "guest_returncode": 0,
+  "loader_returncode": 137,
+  "publication_receipt_present": false,
+  "kernel_diagnostics": [
+    "image-link invoked oom-killer: gfp_mask=0x2dc2(GFP_KERNEL|__GFP_HIGHMEM|__GFP_ZERO|__GFP_NOWARN), order=0, oom_score_adj=0",
+    " ? bpf_native_seq_clone_records+0x83/0x150",
+    " ? bpf_native_seq_clone_records+0x83/0x150",
+    " ? bpf_native_seq_clone_records+0x83/0x150",
+    " bpf_native_seq_clone_records+0x83/0x150",
+    "Out of memory: Killed process 71 (image-link) total-vm:93804kB, anon-rss:61540kB, file-rss:4284kB, shmem-rss:0kB, UID:0 pgtables:212kB oom_score_adj:0",
+    " ? bpf_native_seq_clone_records+0x83/0x150",
+    " ? bpf_native_seq_clone_records+0x83/0x150",
+    " bpf_native_seq_clone_records+0x83/0x150"
+  ],
+  "cause": "static linker concatenated .bpf.native data without relocating per-object Native-sequence byte-offset handles",
+  "application_timing": false
+}
