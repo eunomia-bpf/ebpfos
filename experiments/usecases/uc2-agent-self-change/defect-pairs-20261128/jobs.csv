@@ -83,3 +83,6 @@ job,task,returncode,receipt
 2796,COMPONENT_FRONTEND_REPORT,0,/workspaces/store/queue/job-2796/trials/1795975807211254228/receipt.json
 2799,PAIR91_SINGLE_REQUEST_REPLAY,0,/workspaces/store/queue/job-2799/trials/1795977303095450476/receipt.json
 2801,RUNNER_GAP_REPORT,0,/workspaces/store/queue/job-2801/trials/1795977466157947730/receipt.json
+2813,RETAINED_DIAGNOSTIC_REPLAY,0,/workspaces/store/queue/job-2813/trials/1795978606592108852/receipt.json
+2815,RETAINED_REPORT_FAULT,1,/workspaces/store/queue/job-2815/trials/1795978743092294359/receipt.json
+2827,RETAINED_REPORT_ROW_MAPPING,0,/workspaces/store/queue/job-2827/trials/1795980060167865500/receipt.json
