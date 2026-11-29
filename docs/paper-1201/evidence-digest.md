@@ -101,8 +101,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 已有证据：
 - M10 1812（m10-1812-timing-reclamation，2ed81a3d1a）：
   - 发布 8.74–15.86 ms，中位 13.30；
-  - 卸下中位 56.4 µs；
-  - 应用最大间隔中位 6.25 ms、最大 111.024 ms；无发布基线最大 3.011 ms（**只有 2 个基线窗口，一轮一个**，8 个阶段各复用其中一个，不是 16 个独立对照；记录明写"subtracting a baseline maximum would not isolate a causal switch cost"）。
+  - 卸下 34.617–125.578 µs（n=16，中位 56.4055）；
+  - 应用最大间隔 1.221022–111.023905 ms（n=16，中位 6.250119）；无发布基线最大 1.131164–3.011228 ms（**只有 2 个基线窗口，一轮一个**，8 个阶段各复用其中一个，不是 16 个独立对照；记录明写"subtracting a baseline maximum would not isolate a causal switch cost"）。
 - virtio 10 对（acd954a799）：
   - 发布 link-create 中位 Native 17,765 ms，AOT 52.6 ms；
   - HTTP 最大完成间隔 237.9/219.4 ms，包含冷准备时间。
