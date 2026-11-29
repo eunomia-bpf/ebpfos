@@ -56,12 +56,12 @@ Function *objectSideService(Module &module,DIBuilder &debug,DIFile *file,
  if(forget) {
   builder.CreateRet(helper(BPF_FUNC_map_delete_elem,builder.getInt64Ty(),{map,key}));return function;
  }
+ auto *payload=builder.CreateAlloca(view);auto alignment=module.getDataLayout().getABITypeAlign(view);payload->setAlignment(alignment);
  auto *present=helper(BPF_FUNC_map_lookup_elem,pointer,{map,key});
  auto *found=BasicBlock::Create(context,"found",function),*missing=BasicBlock::Create(context,"missing",function);
  builder.CreateCondBr(builder.CreateICmpNE(present,ConstantPointerNull::get(pointer)),found,missing);
  builder.SetInsertPoint(found);builder.CreateRet(present);
  builder.SetInsertPoint(missing);
- auto *payload=builder.CreateAlloca(view);auto alignment=module.getDataLayout().getABITypeAlign(view);payload->setAlignment(alignment);
  builder.CreateMemSet(payload,builder.getInt8(0),module.getDataLayout().getTypeAllocSize(view).getFixedValue(),alignment);
  builder.CreateCall(initialize,{function->getArg(0),payload,ConstantPointerNull::get(pointer)});
  helper(BPF_FUNC_map_update_elem,builder.getInt64Ty(),{map,key,payload,builder.getInt64(BPF_NOEXIST)});

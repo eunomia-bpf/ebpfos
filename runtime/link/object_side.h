@@ -160,7 +160,7 @@ undo:
 #include <errno.h>
 #include <stdint.h>
 #include <string.h>
-#include <sys/sysinfo.h>
+#include <unistd.h>
 #include <sys/stat.h>
 #include <sys/vfs.h>
 #include <sys/mount.h>
@@ -209,8 +209,9 @@ static inline int rt_side_maps_prepare(struct bpf_object *object)
    if(pointer&&btf_is_ptr(pointer))bytes=btf__resolve_size(types,pointer->type);
   }
   if(bytes<=0)return bytes?bytes:-EINVAL;
-  struct sysinfo memory;if(sysinfo(&memory))return -errno;
-  uint64_t entries=(uint64_t)memory.totalram*memory.mem_unit/(uint64_t)bytes;
+  long pages=sysconf(_SC_PHYS_PAGES),page_size=sysconf(_SC_PAGESIZE);
+  if(pages<0||page_size<0)return errno?-errno:-EINVAL;
+  uint64_t entries=(uint64_t)pages*(uint64_t)page_size/(uint64_t)bytes;
   int error=bpf_map__set_max_entries(map,entries>UINT32_MAX?UINT32_MAX:(entries?entries:1));
   if(error)return error;
  }
