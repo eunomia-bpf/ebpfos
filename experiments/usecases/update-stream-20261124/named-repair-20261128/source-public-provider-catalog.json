@@ -1,0 +1,20 @@
+{
+  "components": [
+    {
+      "id": "source-providers:ext4_fc_lock_updates",
+      "kind": "source-providers",
+      "members": [
+        "__traceiter_ext4_fc_lock_updates",
+        "__probestub_ext4_fc_lock_updates"
+      ],
+      "entry_points": [
+        "__traceiter_ext4_fc_lock_updates",
+        "__probestub_ext4_fc_lock_updates"
+      ],
+      "entry_bindings": [],
+      "bindings": [],
+      "private_members": []
+    }
+  ],
+  "scope": "Only retained stage14 generated Source providers; no application or whole-patch claim"
+}
