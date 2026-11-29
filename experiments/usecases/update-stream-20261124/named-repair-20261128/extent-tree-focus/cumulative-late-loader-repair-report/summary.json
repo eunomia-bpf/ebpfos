@@ -401,6 +401,13 @@
   ],
   "rollback_returncode": 0,
   "recovered_host_windows": false,
+  "guest_application_returncodes": {
+    "launch.rc": 0,
+    "segment-loader.rc": 139,
+    "segment-pgbench.rc": 0,
+    "segment-pg-check.rc": 0
+  },
+  "controller_returncode": 139,
   "supporting_dependency_receipt": {
     "returncode": 0,
     "loaded_programs": {

@@ -1,0 +1,280 @@
+{
+  "jobs": [
+    {
+      "job": 2651,
+      "trial": "1795953030075228692",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.kvm_guest",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/controller-native-btf-exit-probe.json",
+          "--image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+          "--work",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-controller-native-btf-exit-20261129/staging",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-controller-native-btf-exit-20261129",
+          "--memory-mib",
+          "2048"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2651",
+        "key": "job-2651",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2651"
+      },
+      "receipt": {
+        "job": "2651",
+        "key": "job-2651",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2651/trials/1795953030075228692/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:50:30.589919818Z",
+              "start": "2026-11-29T11:50:30.868599804Z",
+              "end": "2026-11-29T11:50:37.370306333Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795953038.305981,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2652,
+      "trial": "1795953030727381529",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+          "--source",
+          "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-independent-roots",
+          "--out",
+          "experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/cumulative-late-loader-repair-report",
+          "--primary",
+          "postgres",
+          "--stream-plan",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/cumulative-late-loader-repair.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2652",
+        "key": "job-2652",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2652"
+      },
+      "receipt": {
+        "job": "2652",
+        "key": "job-2652",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2652/trials/1795953030727381529/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:50:32.468647296Z",
+              "start": "2026-11-29T11:50:32.587332231Z",
+              "end": "2026-11-29T11:50:55.047459928Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795953057.6616724,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2653,
+      "trial": "1795953032623456220",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=4294967296",
+          "--",
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "verifier/tools/componentizer/effects/test_loader.py::test_small_packages"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2653",
+        "key": "job-2653",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2653"
+      },
+      "receipt": {
+        "job": "2653",
+        "key": "job-2653",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2653/trials/1795953032623456220/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:50:33.284500460Z",
+              "start": "2026-11-29T11:50:33.585545408Z",
+              "end": "2026-11-29T11:50:40.624404880Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795953041.4327836,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2654,
+      "trial": "1795953163855504913",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.kvm_guest",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/controller-empty-policy-exit-probe.json",
+          "--image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+          "--work",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-controller-empty-policy-exit-20261129/staging",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-controller-empty-policy-exit-20261129",
+          "--memory-mib",
+          "2048"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2654",
+        "key": "job-2654",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2654"
+      },
+      "receipt": {
+        "job": "2654",
+        "key": "job-2654",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2654/trials/1795953163855504913/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:52:45.114413469Z",
+              "start": "2026-11-29T11:52:45.368105663Z",
+              "end": "2026-11-29T11:52:55.361490804Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795953177.623466,
+        "returncode": 0
+      }
+    }
+  ],
+  "native_btf_probe": {
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-controller-native-btf-exit-20261129",
+    "returncode": 0,
+    "cycles": 6,
+    "missing_targets": [],
+    "stderr": ""
+  },
+  "empty_policy_probe": {
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-controller-empty-policy-exit-20261129",
+    "returncode": 0,
+    "segments": 8,
+    "transitions": [
+      {
+        "index": 1,
+        "begin_ns": 2558494592,
+        "end_ns": 2558591184,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 2,
+        "begin_ns": 2561535223,
+        "end_ns": 2561544513,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 3,
+        "begin_ns": 2564538813,
+        "end_ns": 2564547713,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 4,
+        "begin_ns": 2567683676,
+        "end_ns": 2567692236,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 5,
+        "begin_ns": 2708899114,
+        "end_ns": 2708954085,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 6,
+        "begin_ns": 2712844873,
+        "end_ns": 2712858623,
+        "returncode": 0,
+        "errno": 0
+      },
+      {
+        "index": 7,
+        "begin_ns": 2846744335,
+        "end_ns": 2846857287,
+        "returncode": 0,
+        "errno": 0
+      }
+    ],
+    "rollback_returncode": 0,
+    "detach_returncode": 0,
+    "stderr": ""
+  },
+  "conclusion": "neither Native BTF lifecycle alone nor empty version policy lifecycle reproduces2631 controller exit139;not a repair or proof against Source/application-dependent faults"
+}

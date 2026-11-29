@@ -44,3 +44,7 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2648,pre-program-load-worker-corrected-output-directory,0,True,,,,,,same existing worker fixture/losses1/census0 after required data output directory preparation;no kernel execution
 2631,late-cumulative-independent-root-application,1,False,8,6,6/6 any text;1/6 all produced text,802577,PGworker0/check0;8000keys/client/HTTP0errors,controller stdout complete then exit139;no kernel fault headers;rollback/detach0;five SCT load failures retained
 2649,late-cumulative-independent-root-reader,0,True,8,6,6/6 any text;1/6 all produced text,802577,PGworker0/check0,complete observation tables;original_outcomes_passed false;controller139 preserved
+2651,controller-Native-BTF-exit-isolation,0,True,,,,,,same ctypes BTF lookup/free+Python exit;no Source load/apps;139 not reproduced
+2652,late-cumulative-complete-status-reader,0,True,8,6,6/6 any text;1/6 all produced text,802577,PGworker0/check0;controller139,original failure retained;complete-report guest status fields now explicit;no guest replay
+2653,controller-BTF-and-status-reader-control,0,True,,,,,,existing control passes1/5.23s
+2654,controller-empty-policy-exit-isolation,0,True,8,6,empty descriptors only,,,seven selections/rollback/detach0/Python exit0;no Source loads/apps;139 not reproduced

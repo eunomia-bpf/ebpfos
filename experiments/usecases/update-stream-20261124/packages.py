@@ -371,15 +371,16 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
     return result
 
 
-def load_linked_packages(tree,out,packages,*,dry_run=False,map_create_package=None):
+def load_linked_packages(tree,out,packages,*,dry_run=False,map_create_package=None,controller_plan=None):
     """Focused Native KVM load/publication/withdrawal; no application timing."""
     import tempfile,gzip
     from tools.kvm_guest import guest
     from tools.toolchain import path as tool_path
     files={};commands=[]
+    prefix='stream'if controller_plan else'packages'
     for index,package in enumerate(packages):
         manifest=json.loads((Path(package)/'files.json').read_text())
-        files.update({'packages/'+str(index)+'/'+name:Path(source)for name,source in manifest.items()})
+        files.update({prefix+'/'+str(index)+'/'+name:Path(source)for name,source in manifest.items()})
         commands.append('/bin/busybox mkdir -p /sys/fs/cgroup/focus-'+str(index)+"\n"+
             '/bin/busybox cat /proc/meminfo > /output/before-'+str(index)+'.meminfo\n'+
             '/image-link --result /output/focus-'+str(index)+'.json --compact-receipt --jit-metadata '+
@@ -390,9 +391,26 @@ def load_linked_packages(tree,out,packages,*,dry_run=False,map_create_package=No
             '/bin/busybox gzip -1 /output/focus-'+str(index)+'.json /output/focus-'+str(index)+'.log\n')
     if dry_run:return dict(packages=list(map(str,packages)),payload_bytes=sum(p.stat().st_size for p in files.values()),
         map_create_package=str(map_create_package)if map_create_package else None,
+        controller_plan=str(controller_plan)if controller_plan else None,
         memory_mib=2048,cpus=4,application_timing=False,image_compilation=0,dry_run=True)
     files['image-link']=tool_path('image-link')
     script='/bin/busybox mkdir -p /sys/fs/cgroup\n/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'+''.join(commands)
+    timeout=600
+    if controller_plan:
+        from tools.toolchain import HOME
+        from experiments.perf.attribution.applications import python_runtime_files,runtime_dependencies
+        files.update(python_runtime_files())
+        runtime={'libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so',
+                 'usr/local/bin/bpftool':tree/'build/tools/bpf/bpftool/bpftool'}
+        files.update(runtime);files.update(runtime_dependencies(runtime,()))
+        files['segment-control.py']=ROOT/'experiments/usecases/component-composition/high-frequency-20261123/controller.py'
+        files['stream-plan.json']=Path(controller_plan)
+        script=('/bin/busybox mkdir -p /sys/fs/cgroup\n/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'
+            '/usr/bin/python3.12 -X faulthandler /segment-control.py --library /libcomponent.so '
+            '--update-stream /stream-plan.json --segment-seconds 0 --switch-markers --marker /dev/console '
+            '--result /output/segment-controller.json > /output/controller.stdout 2> /output/controller.stderr\n'
+            'controller_rc=$?\necho "$controller_rc" > /output/controller.rc\nexit "$controller_rc"\n')
+        timeout=max(timeout,json.loads(Path(controller_plan).read_text()).get('startup_seconds',1800))
     out.mkdir(parents=True,exist_ok=True)
     if map_create_package:
         from types import SimpleNamespace
@@ -400,9 +418,10 @@ def load_linked_packages(tree,out,packages,*,dry_run=False,map_create_package=No
         script=import_module('experiments.usecases.uc1-specialized.application_cases').with_map_create_version(
             SimpleNamespace(map_create_package=Path(map_create_package)),out,files,script)
     result=guest(Path(tempfile.gettempdir())/'linked-load-focus',out,tree/'inputs/native.bzImage',files,script,
-        'load',memory_mib=2048,cpus=4,timeout_seconds=600,retire_staging=True)
+        'load',memory_mib=2048,cpus=4,timeout_seconds=timeout,retire_staging=True)
     (out/'guest-result.json').write_text(json.dumps(dict(result=result,packages=list(map(str,packages)),
-        scope='focused load/publication/withdrawal in empty cgroups; no application execution or timing claim'),indent=2)+'\n')
+        scope='focused load/publication/withdrawal in empty cgroups; no application execution or timing claim',
+        controller_plan=str(controller_plan)if controller_plan else None),indent=2)+'\n')
     return dict(output=str(out),packages=list(map(str,packages)),application_timing=False)
 
 
@@ -640,6 +659,7 @@ def main():
     parser.add_argument('--repair-output-aliases',action='store_true',help='rebind collided retained module outputs without Source compilation')
     parser.add_argument('--load-linked-package',type=Path,action='append',default=[],help='focused load of retained packages in one Native guest; no workload timing')
     parser.add_argument('--map-create-package',type=Path,help='reuse the existing Native map_create component bootstrap for focused loading')
+    parser.add_argument('--load-linked-controller-plan',type=Path,help='diagnose the existing stream controller on these retained packages without applications or timed windows')
     parser.add_argument('--link-produced-stream',action='store_true',help='link retained emitted objects without Source or LLVM emission')
     parser.add_argument('--coalesce-version',action='store_true',help='emit each version as one existing multi-entry component/BTF module')
     parser.add_argument('--refresh-function',action='append',default=[],help='existing provider name or source/path.c:name for a new definition in a retained TU')
@@ -665,7 +685,8 @@ def main():
         return
     if args.load_linked_package:
         print(json.dumps(load_linked_packages(args.tree.resolve(),args.out.resolve(),
-            args.load_linked_package,dry_run=args.dry_run,map_create_package=args.map_create_package)))
+            args.load_linked_package,dry_run=args.dry_run,map_create_package=args.map_create_package,
+            controller_plan=args.load_linked_controller_plan)))
         return
     if args.link_produced_stream:
         print(json.dumps(link_produced_stream(args.tree.resolve(),args.out.resolve(),

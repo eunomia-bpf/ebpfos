@@ -344,4 +344,22 @@ table cannot hide a failed controller. No full12-version or79-fix replay is
 made. The Source-only mutable binding and the controller exit are repair
 tasks;this result is not promoted to a whole-stream or safety success.
 
+Corrected reader2652 returns0 on the same original data and now explicitly
+reports launch0,controller139,PG worker0 and PG check0;the earlier2649 summary
+is preserved compressed. Existing control2653 passes1/5.23s. Two bounded
+Native KVM exit controls also return0:2651 uses the controller's same Native
+BTF lookup/free declarations and completes Python exit;2654 uses its existing
+stream function with six empty descriptors,seven policy selections,rollback0,
+detach0 and normal interpreter exit. Neither runs applications or Source
+components,and neither reproduces139. Their exact requests and observations
+are in `extent-tree-focus/controller-exit-isolation.json`.
+
+The next isolation reuses the existing focused loader,original six late
+packages and same controller,with faulthandler enabled and zero diagnostic
+window sleeps. It runs no application or benefit cohort,does not compile a
+component/image,and retains every program through guest shutdown as before.
+This distinguishes loading/selection of the real components from the two
+passing controls;an outcome is not yet claimed. The actual original failure
+and all application observations remain unchanged.
+
 A bounded read-only comparison of actual Native BTF and the retained linked stage12 object finds one layout variant each for inode,ext4_inode_info,super_block and ext4_sb_info. Their sizes and every member name/bit offset/bitfield width match;inode.i_wb_list is at bit1984(byte248),matching the Native fault disassembly. This rules out a simple BTF member-offset difference in these four recorded types,not incorrect emitted GEPs,other types or a corrupting write. The faulting Native instruction writes the writeback-list previous pointer's next link;the original writer remains unidentified. No component or layout is changed based on this observation.
