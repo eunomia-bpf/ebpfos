@@ -224,6 +224,8 @@ word unrelated(void){return untouched.pointer!=0;}
                 '__attribute__((noinline)) word dynamic_bump(word *p){*p+=3;return *p;}'
                 'word dynamic_entry(struct owner *o,unsigned i){struct state *p=o->data;'+body+'}'+
                 ('word dynamic_first(struct owner *o){return o->data->added[0];}'
+                 'word dynamic_constant(struct owner *o){struct state *p=o->data;'
+                 'return dynamic_bump(&p->value)+dynamic_bump(&p->slots.retained[1]);}'
                  'word dynamic_choose(struct owner *o,struct owner *other,int pick,unsigned i){'
                  'struct state *a=o->data,*b=other->data;struct state *p=pick?a:b;'
                  'return p->value+p->slots.retained[i]+p->added[i];}' if label=='new' else ''))
@@ -258,6 +260,7 @@ word unrelated(void){return untouched.pointer!=0;}
         main.write_text(dynamic_types+'struct original {word padding;struct slots slots;word value;};'
             'struct view {void *original;word added[5];};struct owner {void *data;};'
             'word dynamic_entry(struct owner*,unsigned);word dynamic_first(struct owner*);'
+            'word dynamic_constant(struct owner*);'
             'word dynamic_choose(struct owner*,struct owner*,int,unsigned);int generated(void*,void*,void*) __asm__("'+detail['initializer']+'");'
             'int main(void){struct original original={99,{{7,8,9,10,11}},7};struct view view={0};struct owner owner={&view};'
             'if(generated(&original,&view,0) || dynamic_first(&owner)!=10)return 1;'
@@ -267,11 +270,12 @@ word unrelated(void){return untouched.pointer!=0;}
             'if(generated(&second,&other,0))return 3;for(unsigned i=0;i<5;++i)other.added[i]=60+i;'
             'for(unsigned i=0;i<5;++i)if(dynamic_choose(&owner,&alternate,1,i)!=36+2*i || '
             'dynamic_choose(&owner,&alternate,0,i)!=117+2*i)return 4;'
-            'return original.padding!=99 || original.value!=7;}')
+            'if(dynamic_constant(&owner)!=27 || original.slots.retained[1]!=17)return 5;'
+            'return original.padding!=99 || original.value!=10;}')
         executable=tmp_path/(mode+'-dynamic-check')
         subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)
         subprocess.run([executable],check=True)
-    assert {1,2}<=kinds
+    assert {1,2,3}<=kinds
 
     for label,fields in [('old','word value;word slots[5];'),('new','word slots[5];word value;')]:
         path=tmp_path/('dynamic-static-'+label+'.c')
