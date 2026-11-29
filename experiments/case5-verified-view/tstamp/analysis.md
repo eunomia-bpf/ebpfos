@@ -15,9 +15,10 @@ through the same path. The last two are run names: both ran `view.py --arm
 aot-census-view` and differ only in `--view-package`, `--run` and `--out`.
 Two components were compiled by the existing producer with
 `tstamp/prepare.py`, in jobs 2366 (fixed body) and 2420 (frozen body), both
-receipts rc 0 and every step log in both output trees ending `returncode` 0
-(frontend, lower, codegen, object arguments, package, bound codegen): the
-script splices one definition into one flat copy of `fs/inode.c` at the
+receipts rc 0 and every step log in both output trees ending `returncode` 0 --
+13 logs each over seven kinds: frontend, lower, codegen, object arguments,
+package, source-invariant facts, bound codegen.
+The script splices one definition into one flat copy of `fs/inode.c` at the
 definition's own span and takes the ordinary binding and packaging steps. The
 frozen-body file (`tstamp/timestamp_truncate.frozen.c`) holds that one
 function as the tree spells it -- its 9-line doc comment and its 20-line body,
