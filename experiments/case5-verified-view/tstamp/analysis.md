@@ -247,15 +247,16 @@ cgroup (`0::/case4-nginx`).
 | aot-census-view | 9661.85 | 9.67 | 11722.73 | 8.44 | 776.244244 | 20.612 | 8.79 | 27.96 | 30.08 |
 | aot-census-view-frozen | 9004.80 | 12.18 | 11353.44 | 9.00 | 713.084398 | 22.438 | 8.95 | 217.57 | 30.11 |
 
-One boot per arm, three 30 s windows, the one shared 4-vCPU guest; the values
-are absolute observations, not a paired throughput comparison. Runqueue wait and
-nginx p99 agree on their top two: the two arms waiting longest (217.57 and
-172.46 ms) are also the two with the worst nginx p99 (34.99 and 12.18 ms). They
-do not agree on nginx rps, where those same two arms hold the lowest and the
-highest values. Neither do the remaining numbers: aot-census-view is highest on
-peer rps and pg TPS, lowest on pg p99 and load1, second on nginx rps and lowest
-on nginx p99. Host conditions alone do not order the three, so nothing here is
-attributed to the published body.
+One boot per arm, three 30 s client runs (nginx, peer, pgbench) inside the
+one shared 4-vCPU guest; the values are absolute observations, not a paired
+throughput comparison. Runqueue wait and nginx p99 agree on their top two: the
+two arms waiting longest (217.57 and 172.46 ms) are also the two with the
+worst nginx p99 (34.99 and 12.18 ms). They do not agree on nginx rps, where
+those same two arms hold the lowest and the highest values. Neither do the
+remaining numbers: aot-census-view is highest on peer rps and pg TPS, lowest
+on pg p99 and load1, second on nginx rps and lowest on nginx p99. Host
+conditions alone do not order the three, so nothing here is attributed to the
+published body.
 
 The frozen-text arm does not sit between the other two on every number: it is
 last on nginx rps, peer rps and pg TPS, and first on pg p99 and load1. It
