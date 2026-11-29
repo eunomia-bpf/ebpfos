@@ -1,0 +1,560 @@
+{
+  "job": 2397,
+  "status": "retained returned arms; full cohort decision separate",
+  "snapshot_utc": "2026-11-29T01:27:40.142174+00:00",
+  "completed_arms": 10,
+  "pairs_complete": 5,
+  "arms": [
+    {
+      "arm": "pair-00-image",
+      "returncode": 0,
+      "build_seconds": 242.858323235,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 489.53,
+        "redis.set.p99": 18.671,
+        "redis.get.p99": 18.687,
+        "postgres.p99": 85.076
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 30.34,
+      "host_vcpu_runqueue_wait_ms": 91529.829449,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-00-image"
+    },
+    {
+      "arm": "pair-00-upstream",
+      "returncode": 0,
+      "build_seconds": 275.144927527,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 701.02,
+        "redis.set.p99": 29.887,
+        "redis.get.p99": 8.455,
+        "postgres.p99": 171.61
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 16.35,
+      "host_vcpu_runqueue_wait_ms": 267354.798384,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-00-upstream"
+    },
+    {
+      "arm": "pair-01-upstream",
+      "returncode": 0,
+      "build_seconds": 200.733228088,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 61.36,
+        "redis.set.p99": 17.983,
+        "redis.get.p99": 12.799,
+        "postgres.p99": 92.54
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 12.63,
+      "host_vcpu_runqueue_wait_ms": 1406.33099,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-01-upstream"
+    },
+    {
+      "arm": "pair-01-image",
+      "returncode": 0,
+      "build_seconds": 234.785484544,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 758.98,
+        "redis.set.p99": 20.063,
+        "redis.get.p99": 23.999,
+        "postgres.p99": 79.041
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 5,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 14.09,
+      "host_vcpu_runqueue_wait_ms": 132251.401827,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-01-image"
+    },
+    {
+      "arm": "pair-02-image",
+      "returncode": 0,
+      "build_seconds": 268.608515731,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 489.77,
+        "redis.set.p99": 28.991,
+        "redis.get.p99": 6.903,
+        "postgres.p99": 159.395
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 15.99,
+      "host_vcpu_runqueue_wait_ms": 226514.720637,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-02-image"
+    },
+    {
+      "arm": "pair-02-upstream",
+      "returncode": 0,
+      "build_seconds": 230.752147435,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 313.65,
+        "redis.set.p99": 17.839,
+        "redis.get.p99": 24.639,
+        "postgres.p99": 96.288
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 18.81,
+      "host_vcpu_runqueue_wait_ms": 120617.01351,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-02-upstream"
+    },
+    {
+      "arm": "pair-03-upstream",
+      "returncode": 0,
+      "build_seconds": 311.482185604,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 47.16,
+        "redis.set.p99": 30.639,
+        "redis.get.p99": 23.759,
+        "postgres.p99": 156.768
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 22.09,
+      "host_vcpu_runqueue_wait_ms": 333260.043145,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-03-upstream"
+    },
+    {
+      "arm": "pair-03-image",
+      "returncode": 0,
+      "build_seconds": 243.116355767,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 14.66,
+        "redis.set.p99": 14.343,
+        "redis.get.p99": 21.967,
+        "postgres.p99": 79.661
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 19.46,
+      "host_vcpu_runqueue_wait_ms": 32725.660735,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-03-image"
+    },
+    {
+      "arm": "pair-04-image",
+      "returncode": 0,
+      "build_seconds": 227.612630049,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 158.65,
+        "redis.set.p99": 14.999,
+        "redis.get.p99": 15.879,
+        "postgres.p99": 87.599
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 57,
+        "http_errors": 0
+      },
+      "publication": null,
+      "host_load1_max": 25.0,
+      "host_vcpu_runqueue_wait_ms": 15298.135556,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-04-image"
+    },
+    {
+      "arm": "pair-04-upstream",
+      "returncode": 0,
+      "build_seconds": 302.820134875,
+      "build_rc": 0,
+      "elf_rc": 0,
+      "validation_rc": 0,
+      "return_codes": {
+        "database.client-rc": "0",
+        "database.worker-rc": "0",
+        "midrun.integrity-rc": "0",
+        "after-withdraw.integrity-rc": "0",
+        "published.integrity-rc": "0",
+        "database-integrity.rc": "0",
+        "redis.worker-rc": "0",
+        "before-withdraw.integrity-rc": "0",
+        "publication.rc": "0",
+        "redis.client-rc": "0",
+        "before-publication.integrity-rc": "0",
+        "nginx.worker-rc": "0",
+        "nginx.client-rc": "0",
+        "launch.rc": "0",
+        "build-controller.rc": "0",
+        "bpf-stats-enable.rc": "0"
+      },
+      "service_p99_ms": {
+        "nginx.p99": 1120.0,
+        "redis.set.p99": 20.495,
+        "redis.get.p99": 25.679,
+        "postgres.p99": 107.555
+      },
+      "nginx_errors": {
+        "connect_errors": 0,
+        "read_errors": 0,
+        "write_errors": 0,
+        "timeouts": 0,
+        "http_errors": 0
+      },
+      "publication": {
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "pipeline_bugs": 0
+      },
+      "host_load1_max": 18.77,
+      "host_vcpu_runqueue_wait_ms": 202989.985037,
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-04-upstream"
+    }
+  ],
+  "pairs": [
+    {
+      "cycle": 0,
+      "ok": true,
+      "image_seconds": 242.858323235,
+      "candidate_seconds": 275.144927527,
+      "ratio": 1.1329441950431245,
+      "delta": 32.28660429199999,
+      "host_load1": [
+        "30.34",
+        "16.35"
+      ],
+      "integrity": true
+    },
+    {
+      "cycle": 1,
+      "ok": true,
+      "image_seconds": 234.785484544,
+      "candidate_seconds": 200.733228088,
+      "ratio": 0.8549643879299598,
+      "delta": -34.05225645600001,
+      "host_load1": [
+        "14.09",
+        "12.63"
+      ],
+      "integrity": true
+    },
+    {
+      "cycle": 2,
+      "ok": true,
+      "image_seconds": 268.608515731,
+      "candidate_seconds": 230.752147435,
+      "ratio": 0.8590648989925862,
+      "delta": -37.856368296,
+      "host_load1": [
+        "15.99",
+        "18.81"
+      ],
+      "integrity": true
+    },
+    {
+      "cycle": 3,
+      "ok": true,
+      "image_seconds": 243.116355767,
+      "candidate_seconds": 311.482185604,
+      "ratio": 1.2812062134664484,
+      "delta": 68.365829837,
+      "host_load1": [
+        "19.46",
+        "22.09"
+      ],
+      "integrity": true
+    },
+    {
+      "cycle": 4,
+      "ok": true,
+      "image_seconds": 227.612630049,
+      "candidate_seconds": 302.820134875,
+      "ratio": 1.3304188559738952,
+      "delta": 75.20750482600002,
+      "host_load1": [
+        "25.0",
+        "18.77"
+      ],
+      "integrity": true
+    }
+  ],
+  "median_delta_seconds": 32.28660429199999,
+  "windows_source": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/build-wide-20261128/cohort/windows-20261129T012740Z.csv",
+  "rule": "case2-keep-rule.json",
+  "final_verdict": "requires completed cohort integrity/publication review"
+}

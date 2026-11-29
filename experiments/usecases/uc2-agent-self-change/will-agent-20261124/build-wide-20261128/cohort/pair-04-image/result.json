@@ -1,0 +1,43 @@
+{
+  "arm": "pair-04-image",
+  "returncode": 0,
+  "build_seconds": 227.612630049,
+  "build_rc": 0,
+  "elf_rc": 0,
+  "validation_rc": 0,
+  "return_codes": {
+    "database.client-rc": "0",
+    "database.worker-rc": "0",
+    "midrun.integrity-rc": "0",
+    "after-withdraw.integrity-rc": "0",
+    "published.integrity-rc": "0",
+    "database-integrity.rc": "0",
+    "redis.worker-rc": "0",
+    "before-withdraw.integrity-rc": "0",
+    "publication.rc": "0",
+    "redis.client-rc": "0",
+    "before-publication.integrity-rc": "0",
+    "nginx.worker-rc": "0",
+    "nginx.client-rc": "0",
+    "launch.rc": "0",
+    "build-controller.rc": "0",
+    "bpf-stats-enable.rc": "0"
+  },
+  "service_p99_ms": {
+    "nginx.p99": 158.65,
+    "redis.set.p99": 14.999,
+    "redis.get.p99": 15.879,
+    "postgres.p99": 87.599
+  },
+  "nginx_errors": {
+    "connect_errors": 0,
+    "read_errors": 0,
+    "write_errors": 0,
+    "timeouts": 57,
+    "http_errors": 0
+  },
+  "publication": null,
+  "host_load1_max": 25.0,
+  "host_vcpu_runqueue_wait_ms": 15298.135556,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261128-usecase-build-cold-read-populate-five-pairs/pair-04-image"
+}
