@@ -1,5 +1,17 @@
 # Shared disk filled with duplicate inputs and raw runs
 
+November29 case3 continuation: the coordinator reports node DiskPressure
+and kubelet eviction at21:17UTC,pod recovery22:39. The23:23local reading is
+20GiB available on /workspaces and67GiB on the host overlay. The coordinator's
+dated instruction in docs/user-instruction.md asks for small new outputs,
+reuse of existing files and no in-place compression on this volume because
+in-place xz can grow host usage. This applies to that volume; it does not
+change raw-data retention or authorize deleting failed runs. The active
+guest path already writes new serial/archive/member outputs directly as
+gzip. Continuing the original remaining arms needs no new packing,
+recompression,source build or extra diagnostic guest. The live job's retained
+metrics and its restarted queue receipt still describe distinct invocations.
+
 The November6 frozen campaign reached Native and feature capture, then failed
 while linking compiler plugins against Kbuild's non-PIC libbpf. Queue GC kept
 only completed Source, so it deleted tasks50 and51's successful Native outputs

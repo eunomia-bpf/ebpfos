@@ -273,3 +273,21 @@ input record belongs to07-aot-workloads. This is actual recovery of the
 retained prefix,not another execution of it. The remaining11arms and final
 timing comparison are pending. Its request and
 [selection](continuation-selection-2905.json) are retained here.
+
+The coordinator's23:21/23:25notification identifies node DiskPressure and
+kubelet eviction at21:17UTC,pod recovery22:39. This supplies the named
+infrastructure cause of the interruption; the observed new task invocation
+starts22:55. Its reference to2650does not match that job's retained17:38
+terminal receipt:the interrupted packed cohort is2780,whose continuation
+2905 is already running. At the23:23:31local reading it has31metrics and
+32window rows including the retained incomplete arm. Original receipts,
+job numbers and observations remain unchanged; the notification is recorded
+verbatim in docs/user-instruction.md rather than used to replace them.
+
+At that reading /workspaces has20GiB available and the host overlay67GiB;
+the active cohort directory occupies1.8GiB. Its guest path directly creates
+compressed serial,archive and member outputs. Only the same remaining-arm
+continuation and small record updates proceed:there is no new packing,
+in-place compression on the volume,source build or diagnostic guest. No
+existing raw data is removed. Final metrics will be reported beside1725,
+2009 and the2492+2508code-generation control after the original group ends.

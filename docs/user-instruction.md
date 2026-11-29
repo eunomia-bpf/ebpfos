@@ -2274,3 +2274,16 @@ Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster
 ### 2026-11-29 01:50 UTC — coordinator, DEFECT
 
 > Coordinator 2026-11-29 01:50 UTC: before any queued guest job, run its existing dry-run or prepare path on the host and submit only when that passes; name in the record what each new run changes against the previous one.
+
+### 2026-11-29 23:21/23:25 UTC — coordinator, VERIFY infrastructure continuation
+
+> Coordinator fallback 23:21Z: node will hit DiskPressure at 21:17Z and the Workspace restarted at about 22:55Z. /workspaces has about 20 GB free and the will host disk about 72 GB, close to the eviction line. Keep new outputs small, write into existing files where you can, and compress nothing in place on this volume (in-place xz grows the host disk).
+
+> Coordinator 2026-11-29 23:25 UTC: node will reached its disk eviction line at about 21:17 UTC; the kubelet evicted the Workspace pod (it came back at 22:39). Job 2650 (scoped sleeper-expiry cohort, 32 of 40 exports) ended Failed by that eviction, a named infrastructure fault: resume only the remaining arms with the existing --resume-after-arm path, then report misses, p99 and TPS beside 1725, 2009 and 2492+2508. The volume has 20 GB free; keep new outputs compressed.
+
+Local record reconciliation:2650's retained receipt ends17:38:34UTC, before
+the reported eviction. The interrupted packed cohort is2780, already
+continued by2905 after07-aot-process; its original28completed metrics are
+reused. At the23:23:31local observation the same cohort has31metrics and
+32window rows including the incomplete arm. These observations retain the
+original job numbers and counts rather than changing the source records.

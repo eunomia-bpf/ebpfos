@@ -5,7 +5,7 @@
   "restarted_invocation_started": "2026-11-29T22:55:27.621860758Z",
   "restarted_invocation_ended": "2026-11-29T22:57:43.454414046Z",
   "restarted_invocation_result": "Killed",
-  "restart_cause": "Not established; the actual new host driver process/start and FileExistsError attempts are observed.",
+  "restart_cause": "Coordinator23:21/23:25reports node DiskPressure/kubelet eviction21:17UTC and pod recovery22:39. This identifies the infrastructure interruption; the mechanism issuing the new22:55host invocation is not locally established.",
   "retained_completed_metrics": 28,
   "retained_guest_exports_returncode_zero": 28,
   "retained_arms_with_controller_statistics": 28,
