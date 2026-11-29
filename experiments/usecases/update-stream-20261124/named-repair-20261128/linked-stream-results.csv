@@ -9,3 +9,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2602,retained-stream-reader,0,False,,,,,,invalid error omission on repeat read; output preserved in reader-2602-error-omission.json.gz
 2603,focused-progress-reader-control,0,True,,,,,,one existing control passed
 2607,retained-stream-reader,0,False,14,0,,,unavailable,all sixteen worker connection errors preserved; original guest failure retained
+2604,stage01-focused-real-application-diagnostic,0,True,3,1,1/1 produced-text version,53338,passed,39/39 produced text bindings;90trusted programs;not whole-patch closure or full-stream recovery

@@ -87,6 +87,28 @@
         "key": "job-2604",
         "cleanup": true,
         "scratch": "/var/tmp/ebpfos/job-2604"
+      },
+      "receipt": {
+        "job": "2604",
+        "key": "job-2604",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2604/trials/1795944493279625546/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:28:16.587251327Z",
+              "start": "2026-11-29T09:28:16.757627433Z",
+              "end": "2026-11-29T09:33:34.801506444Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795944815.156827,
+        "returncode": 0
       }
     },
     {
@@ -224,8 +246,65 @@
         "ended": 1795944535.151559,
         "returncode": 0
       }
+    },
+    {
+      "job": 2608,
+      "trial": "1795944849672394356",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+          "--source",
+          "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-stage01",
+          "--out",
+          "experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/stage01-report",
+          "--primary",
+          "postgres",
+          "--stream-plan",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/stage01.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2608",
+        "key": "job-2608",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2608"
+      },
+      "receipt": {
+        "job": "2608",
+        "key": "job-2608",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2608/trials/1795944849672394356/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:34:12.606048951Z",
+              "start": "2026-11-29T09:34:12.811238765Z",
+              "end": "2026-11-29T09:34:13.976390721Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795944854.3686938,
+        "returncode": 0
+      }
     }
   ],
   "source_commit": "cb9130ae50ddb650ffe09776cc3eb5a8f74cd4a2",
-  "reason": "named2594 Native extent-tree failure; independent retained stage01/04/12 application diagnostics, not repeated full stream"
+  "reason": "named2594 Native extent-tree failure; independent retained stage01/04/12 application diagnostics, not repeated full stream",
+  "parallel_execution": {
+    "action": "start queued task2606 alone while2605 andVERIFY2508 were running",
+    "available_host_gib": 24,
+    "unchanged_group_parallel_tasks": 2
+  }
 }
