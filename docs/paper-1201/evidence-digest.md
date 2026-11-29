@@ -373,7 +373,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
     - "zero run-time checks on ordinary calls"：只有 5 个命名位置的静态反汇编。
     - 摘要本身还有两个 \todo：组件级替换、用例的测量结果。
 11. **case study 缺计划里的决定性数字（11-27/28 后只剩漏洞与作用域臂）：**
-    - case 3：已有 PREEMPT_RT 对照（`will-20261127/preempt-rt.md`，4c0229a235），缺"共享 vs 作用域"的对比（2152 超时；per-process 臂 11-29 已执行到 Native `__rmqueue_pcplist+0x7eb` 但 0 个完成臂，见 §八 3 正文）；
+    - case 3：已有 PREEMPT_RT 对照（`will-20261127/preempt-rt.md`，4c0229a235），缺"共享 vs 作用域"的对比（2152 超时；per-process 臂 11-29 已执行到 Native `__rmqueue_pcplist+0x7eb`；2435/2453 那次 0 个完成臂，而最新的 2508 已有 **36 个完成臂**（服务全 rc 0、发布/恢复错误 0），只是 `timing_usable=false`，见 §八 3 正文）；
     - case 5：3 个 CVE 复现程序仍 “to prepare”；gVisor 容器臂（2008）、verified 视图臂（1622）、**视图内外真正不同的 `tstamp` 程序（`RESULT` cleared→kept，再发布自身体时 cleared，8412396e79、45ea027319）**、VM 对照（`gvisor-vm-20261124`）与 7.1.8 后 memfd 回归（2306/2307）都已跑；
     - case 2：真实 agent 的任务时间与第一次保留的收益**都有**了（5 个 kept 组，首个 1623 距 producer 1452 共 25,777.788270558 s，78289b0587）；
     - case 4：完整请求的收益测出来是代价（1.672/1.559），但两类 URI 共存 2303 测得正收益（选中 +58,616.10 req/s、其他 +12,645.91，KEEP），整驱动在线 2235 也是正（p99 −4.61% / 吞吐 +4.36%）——三种情形要分别写，不能合成一句"收益是代价"。
@@ -420,7 +420,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
 | RQ7 | 部分 | 见第二节 | — |
 | Case 1 | 部分 | 7/7 对 0/7；PostgreSQL 绑定 1414.72/1669.16 TPS | final-20261122，summary.md（1b94a0d705） |
 | Case 2 | 部分 | 检查器 10/10 拒绝；按 9b2312e512 重判后 **5 组 kept**（1623/1794/1860/1875/1921），中位 −1.708 / −0.652 / −16.950 / −0.177 s；首个 kept 收益 1623，距 producer 1452 共 25,777.788270558 s；tcp_poll 中位 −87.8 ms 但 verified 0；全内核构建环：7 提案 5 拒 2 撤回，冷读填充提案五对 **+32.286604292 s（比 1.1329）撤回**（3a15573aa1），首个 clockevents 五对仍未计时 | will-agent-20261124（d06a80de48）、case2-result.md（78289b0587）、linux-kernel-agent-20261127/analysis.md（b86656c76d）、9b2312e512 |
-| Case 3 | 部分 | 超限比 1.662，19/20；PREEMPT_RT 对照已跑（超期 0.108% vs Native 0.759%），作用域臂**已执行但未完成**（2388 的递归锁修复后 2391 跑到 Native `__rmqueue_pcplist+0x7eb`；2329 重试同一处；11-29 01:50 的 head 摘除修复臂 2435 也 panic，02:14 定位为 `pgd_list`−8 的跨链碰撞——0 个完成臂、无计时） | ros2-scoped（10c8e95a68），will-20261127/preempt-rt.md（4c0229a235） |
+| Case 3 | 部分 | 超限比 1.662，19/20；PREEMPT_RT 对照已跑（超期 0.108% vs Native 0.759%），作用域臂**已执行**（2388 的递归锁修复后 2391 跑到 Native `__rmqueue_pcplist+0x7eb`；2329 重试同一处；11-29 01:50 的 head 摘除修复臂 2435 也 panic，02:14 定位为 `pgd_list`−8 的跨链碰撞；**2508 已有 36/40 个完成臂**（服务全 rc 0、853 entry 与 53 表全发布恢复、错误 0），但每臂 `publication_rc=-2`、150 pipeline findings、`timing_usable=false`，所以**仍无一条可用的作用域计时行**） | ros2-scoped（10c8e95a68），will-20261127/preempt-rt.md（4c0229a235） |
 | Case 4 | 部分 | 按请求：完整请求代价 1.672/1.559（负收益），但**两类 URI 共存 2303 KEEP**（选中 +58,616.10 req/s、其他 +12,645.91，固定两类负载）；整驱动在线换上 2235：p99 −0.482290 ms / −4.61%、吞吐 +4.36%（KEEP）；ext4 在线 2259 −32.6 TPS（WITHDRAW） | request-http（e041b5c002、93d11219ec），upstream-live-20261128（152d7924d0） |
 | Case 5 | 部分 | 静态 61.7%（1,368/2,218）；容器相对 Native 视图外：gVisor 0.073（2008 的 637.83 对 1618 的 8,778.70）、verified 视图 0.676（1622）；视图内臂 1674：nginx 为 native 的 69.9%、PG 93.3%，视图本身（同镜像 aot-out → 视图内）nginx −10.9%、PG +3.8%、**1674 那次运行的 26/26 程序退出码相同（另一组 2368/2369 的 `tstamp` 程序则 cleared→kept，见下）**；容器/peer 逐臂比值 gVisor 0.038–0.059、stock VM 0.895–1.150、Native 对照 0.723–1.286；phobos 三臂 2360–2362 的视图内 1,368 次加载全 trusted；7.1.8 后 memfd 回归内外都 FAIL；**视图内外的 `tstamp` 程序不同（`RESULT` cleared→kept，三臂对照证明唯一变化输入是发布的 `timestamp_truncate` 体，8412396e79、45ea027319）**；3 个 CVE 仍缺 | case5-verified-view（ddecdcdb79）；gvisor-20261127（370426148f）；gvisor-vm-20261124（048ec1cdf0）；post718-20261128（bc5b2614b7） |
 
