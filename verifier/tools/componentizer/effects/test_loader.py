@@ -124,6 +124,37 @@ def controls(out, *, reader=None, checker=None):
     kept=holder.retain_stream_evidence([receipt])
     assert gzip.decompress(Path(kept[0]['path']).read_bytes())==original
     assert kept[0]['original_bytes']==len(original) and not receipt.exists()
+    # Losing final guest export must not discard already completed host
+    # windows or turn unobserved load/application results into zero failures.
+    failed=out/'failed-stream';failed.mkdir()
+    events=[]
+    for index,variant in enumerate(('image','stage-01','image')):
+        for phase,stamp in (('begin',index),('end',index+1)):
+            events.append(dict(phase='segment_'+phase,segment=index,variant=variant,
+                host_monotonic=stamp,guest_monotonic_ns=stamp*10**9,guest_realtime_ns=stamp*10**9))
+    (failed/'upgrade-markers.json').write_text(json.dumps(events))
+    (failed/'host-contention.jsonl').write_text('')
+    (failed/'host-error.json').write_text(json.dumps(dict(error='connection closed after fault')))
+    (failed/'guest-serial.log.gz').write_bytes(gzip.compress(
+        b'Oops: invalid opcode\nRIP: 0010:original_function+0x10/0x20\n'))
+    for kind,side in (('http','selected'),('http','peer'),('redis','selected'),('redis-get','selected')):
+        samples={str(index):[[index*10**9+1,index*10**9+1000001]]for index in range(3)}
+        (failed/f'worker-{kind}-{side}-0.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+            kind=kind,side=side,segment_samples=samples,errors=[])).encode()))
+    plan=out/'failed-stream-plan.json';plan.write_text(json.dumps(dict(records=[dict(
+        commit='retained-source',stage='stage-01',package='retained-package',entries=1)],segment_seconds=1)))
+    report=out/'failed-stream-report'
+    execution=subprocess.run([sys.executable,ROOT/'experiments/final-real-applications/upstream-live-20261128/live-report.py',
+        '--source',failed,'--out',report,'--primary','postgres','--stream-plan',plan],capture_output=True,text=True)
+    assert execution.returncode==0,execution.stderr
+    observed=json.loads((report/'summary.json').read_text())
+    assert observed['recovered_host_windows'] and observed['complete'] is False
+    assert observed['any_entry_applied'] is None and observed['pg_transaction_rows'] is None
+    assert observed['per_step'][0]['bound_entries'] is None
+    with (report/'stream-windows.csv').open()as stream:windows=list(csv.DictReader(stream))
+    assert len(windows)==15
+    assert all(r['requests']=='1'for r in windows if r['application']!='postgres')
+    assert all(r['requests']==''for r in windows if r['application']=='postgres')
     from runtime.measure import host_contention as observations
     definitions=out/'stream-definitions.json';definitions.write_text(json.dumps([dict(program='entry',function='body')]))
     stop=out/'stream-stopped';stop.touch();counts=out/'program-counts.jsonl.gz'

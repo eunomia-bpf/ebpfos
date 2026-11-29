@@ -26,6 +26,25 @@ source=read_json(a.source/'result.json',{});events=source.get('phase_events')or 
 host=read_json(a.source/'host-results.json',{});controller=source.get('controller')or read_json(a.source/'guest/segment-controller.json',{})
 kinds=[('http','selected'),('http','peer'),('redis','selected'),('redis-get','selected')]+([('postgres','selected')]if a.primary=='postgres'else[])
 segments=[];f=a.source/'segments.csv'
+recovered_host_windows=False
+if a.stream_plan and not f.exists() and events:
+    # A fault after the live windows can prevent final guest export and the
+    # host's final Redis readback. The workers already retained their exact
+    # samples. Reuse the original window computation, leaving guest-only
+    # populations and final integrity unavailable.
+    network=import_module('experiments.perf.driver-upgrade.network')
+    clients=[];worker_errors=[];http_failures=0
+    for path in sorted(a.source.glob('worker-*.json.gz')):
+        worker=read_json(path,{})
+        clients.append({key:worker[key]for key in ('kind','side','segment_samples')if key in worker})
+        worker_errors.extend(worker.get('errors',[]))
+        http_failures+=worker.get('kind')=='http' and bool(worker.get('errors'))
+    if clients:
+        network.within_boot_results(a.source,clients,events,a.switches,stream_plan.get('segment_seconds',30))
+        network.within_boot_guest_results(a.source,events,include_build=False)
+        recovered_host_windows=True
+        if not host:host=dict(errors=worker_errors,http_continuity_failures=http_failures)
+    del clients
 if f.exists():segments=list(csv.DictReader(f.open()))
 pairs=[]
 for pair in range(0 if a.switching_only else 5):
@@ -185,6 +204,7 @@ if a.stream_plan:
         observed=next((r for r in steps if r['index']==index),{})
         functions=observed.get('functions',[])
         errors=[] if planned.get('package')else[planned.get('cause','no produced package')]
+        if not observed:errors.append('step receipt unavailable; final guest export did not complete')
         if not planned.get('package')and planned['commit']in producer_failures:
             prior=producer_failures[planned['commit']]
             errors.append('retained current-source producer: '+prior.get('cause',''))
@@ -230,19 +250,19 @@ if a.stream_plan:
         def percentile(values,q):
             values=sorted(values);return values[max(0,__import__('math').ceil(q*len(values))-1)]if values else None
         prefix=planned.get('prefix_complete')
-        full=bool(observed.get('applied'))and bound==len(text)and len(functions)==requested
+        full=(bool(observed.get('applied'))and bound==len(text)and len(functions)==requested)if observed else None
         row=dict(index=index,stage=planned.get('stage'),commit=planned['commit'],
             aliases=';'.join(x['commit']for x in planned.get('aliases',[])),
             package_present=bool(planned.get('package')),observed=bool(observed),
             any_entry_applied=observed.get('applied'),all_produced_text_entries_applied=full,
-            all_produced_entries_loaded=full and not errors,
-            source_prefix_complete=prefix,requested_entries=requested,produced_text_entries=len(text),
-            table_only_entries=sum(r['table_only']for r in functions),bound_entries=bound,
+            all_produced_entries_loaded=(full and not errors)if observed else None,
+            source_prefix_complete=prefix,requested_entries=requested,produced_text_entries=len(text)if observed else None,
+            table_only_entries=sum(r['table_only']for r in functions)if observed else None,bound_entries=bound if observed else None,
             cumulative_bound_functions=observed.get('cumulative_bound_functions'),
             loaded_operations_tables=len(observed['operations'])if 'operations'in observed else None,
             operations_applied=observed.get('operations_applied'),
             cumulative_operations=observed.get('cumulative_operations'),
-            actual_load_records=len(unique_loads),actual_failed_load_records=sum(load.get('load_error')not in(None,0)for load in unique_loads.values()),
+            actual_load_records=len(unique_loads)if receipt else None,actual_failed_load_records=sum(load.get('load_error')not in(None,0)for load in unique_loads.values())if receipt else None,
             producer_failed_components=planned.get('repair_producer',{}).get('producer_failures'),
             producer_backend_exceptions=planned.get('repair_producer',{}).get('native_backend_exceptions'),
             named_causes='; '.join(errors),selection_returncode=observed.get('selection_returncode'),
@@ -263,8 +283,9 @@ if a.stream_plan:
         if 1<=int(row['segment'])<=len(stream_plan['records'])else'image')for row in segments])
     summary.update(decision='STREAM_OBSERVATIONS',pairs=0,primary=None,
         distinct_version_records=len(step_rows),candidate_records=len(candidate_rows),
-        any_entry_applied=sum(r['any_entry_applied']is True for r in step_rows),
-        all_produced_text_entries_applied=sum(r['all_produced_text_entries_applied']for r in step_rows),
+        observed_step_records=len(steps),
+        any_entry_applied=sum(r['any_entry_applied']is True for r in step_rows)if steps else None,
+        all_produced_text_entries_applied=sum(r['all_produced_text_entries_applied']is True for r in step_rows)if steps else None,
         per_step=step_rows,rollback_returncode=controller.get('rollback_returncode'),
         complete=bool(source)and len(steps)==len(step_rows)and len(segments)==(len(step_rows)+2)*len(kinds),
         original_outcomes_passed=source.get('passed')is True,
@@ -273,6 +294,23 @@ if a.stream_plan:
             'Incomplete source prefixes, table-only bodies and unexecuted entries do not establish complete patch application. '
             'Host UART and guest PG clock limitations remain; no benefit verdict or physical reclamation claim.')
     summary.pop('m10_guarantees',None)
+    summary['recovered_host_windows']=recovered_host_windows
+    if not source:
+        serial=Path(str(a.source/'guest-serial.log')+'.gz')
+        diagnostics=[]
+        if serial.exists():
+            for line in gzip.decompress(serial.read_bytes()).decode(errors='replace').splitlines():
+                if 'Oops:'in line:diagnostics.append('Oops:'+line.split('Oops:',1)[1])
+                elif line.startswith('RIP:'):
+                    fields=line.split()
+                    if len(fields)>2 and '+'in fields[2]:diagnostics.append('fault location '+fields[2])
+        summary['incomplete_run']=dict(host_error=read_json(a.source/'host-error.json'),
+            guest_export_present=(a.source/'guest-output.tar.gz').exists(),
+            controller_receipt_present=bool(controller),
+            serial_fault_diagnostics=list(dict.fromkeys(diagnostics)),
+            integrity='final PostgreSQL/Redis checks unavailable; host windows do not establish integrity',
+            application='host request windows recovered from retained worker samples'if recovered_host_windows else'no recovered host windows')
+        if not list((a.source/'guest').glob('segment-pgbench.*.gz')):summary['pg_transaction_rows']=None
 supporting=read_json(a.source/'guest/map-create-publication.json')
 summary['supporting_dependency_receipt']={k:supporting.get(k)for k in ('returncode','loaded_programs','linked_entries','restored_entries','publication_error','restoration_error')}if supporting else None
 # Raw snapshots and split archives stay with the raw tree. The repository
