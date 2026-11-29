@@ -67,7 +67,7 @@ def main():
         print(json.dumps(record))
         return
 
-    from runtime.link.source_proposal import prepare
+    from runtime.link.source_proposal import prepare, original_facts
     from tools.aot.bind_koperations import TargetBindings, prepare as bind
     from tools.aot.outputs import write_if_changed
     from runtime.link.image import prepare as package
@@ -91,18 +91,50 @@ def main():
             name=str(unit_source.resolve()), **{'external-contents': str(changed_unit.resolve()),
             'use-external-name': False})]), indent=2) + '\n')
         compiled = prepare(args.tree, recipe, list(names), unit_out / 'component',
-            source=unit_source, overlay=unit_overlay, targets=list(targets), original=True)
+            source=unit_source, overlay=unit_overlay, targets=list(targets), original=True,
+            lower_only=True)
         originals = json.loads((unit_out / 'component/original/prepared/entries.json').read_text())
-        return compiled, originals
+        return unit_out, targets, compiled, originals
 
-    entries, original_entries = [], []
     with thread_map(compile_unit, specifications, jobs=len(specifications)) as results:
-        for compiled, originals in results:
-            entries.extend(compiled)
-            original_entries.extend(originals)
+        compiled_units = list(results)
+    original_entries = [entry for _, _, _, originals in compiled_units for entry in originals]
+    compiler = args.tree / 'compiler'
+    inputs = args.tree / 'inputs'
+    # All proposed callees are one component, including calls across source
+    # units. A Native kfunc import enters the unchanged global mapping; merely
+    # publishing its replacement beside the caller does not redirect that call.
+    # Use the existing provider importer with these names removed from its
+    # Native boundary, so it links the proposed bodies into each caller.
+    providers = json.loads((inputs / 'prepared/source-providers.json').read_text())
+    proposed = {row['function']: row['unit']
+                for _, _, compiled, _ in compiled_units for row in compiled
+                if row['stage'] == 'compiled'}
+    for name, unit in proposed.items():
+        providers.get('units', {}).pop(name, None)
+        providers[name] = unit
+    provider_path = args.out / 'source-providers.json'
+    write_if_changed(provider_path, json.dumps(providers, indent=2) + '\n')
+    native_symbols = args.out / 'native-callable-symbols.txt'
+    write_if_changed(native_symbols, '\n'.join(sorted(
+        set((inputs / 'native-callable-symbols.txt').read_text().splitlines()) - proposed.keys())) + '\n')
+    facts = original_facts(original_entries, compiler / 'bpf-codegen', args.out / 'original-facts')
+    from tools.aot.census import prepare as prepare_census
+
+    def package_unit(unit):
+        unit_out, targets, _, _ = unit
+        prepared = unit_out / 'component/prepared'
+        prepare_census(unit_out / 'component/compiled', inputs / 'native.o', prepared,
+            compiler / 'census-unit', compiler / 'bpf-codegen',
+            providers=provider_path, native_symbols=native_symbols, selection=set(targets),
+            codegen_options=('--source-invariants-from=' + str(facts),),
+            object_arguments=compiler / 'types.so')
+        return json.loads((prepared / 'entries.json').read_text())
+
+    with thread_map(package_unit, compiled_units, jobs=len(compiled_units)) as results:
+        entries = [entry for unit in results for entry in unit]
     changed = args.out / source.name
     overlay = args.out / 'source-overlay.json'
-    compiler = args.tree / 'compiler'
     image = args.tree / 'inputs/native.vmlinux'
     resolver = TargetBindings(image, census=compiler / 'census-unit',
                               ids=compiler / 'koperation-ids')
@@ -114,7 +146,9 @@ def main():
         entry['tier'] = 'trusted'
     package(entries, args.out / 'package')
     record.update(package=str(args.out / 'package'), changed_source=str(changed),
-                  overlay=str(overlay), entries=len(entries))
+                  overlay=str(overlay), entries=len(entries),
+                  proposed_callees=sorted(proposed), native_boundary=str(native_symbols),
+                  source_providers=str(provider_path))
     (args.out / 'preparation.json').write_text(json.dumps(record, indent=2) + '\n')
     print(json.dumps(dict(record, entries=len(entries))))
 
