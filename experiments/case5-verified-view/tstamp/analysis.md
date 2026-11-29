@@ -249,15 +249,26 @@ same `--scope-from-start` and `--load-verified-tiers`, the same `publication`,
 `activation` and `load_verified_tiers` in `switch-workload.json`, the same
 three workloads, and a byte-identical `launch.sh`; each arm's command names
 its own `--view-package`, `--run` and `--out`, and each package carries the
-object under its own key, but nothing else in the selection moves. Only the
-arm carrying the post-v7.1.8 body changes the answer. The frozen-text control
-answers exactly as the arm with no publication at all, which is what makes the
-body text the single differing input. The compiled sections agree with the
-answers: the frozen-body component's `component/timestamp_truncate` section is
-byte-identical to the retained view's object, 280 bytes either way
-(`body-compare.csv`, `compare_body.py`), so that arm republishes the image's
-own machine code. The fixed body's section is 264 bytes and differs from the
-retained one in 106 of them, so it is the only body whose instructions differ.
+object under its own key, but nothing else in the selection moves, and only
+the arm carrying the post-v7.1.8 body changes the answer. The outside arm
+differs in more than the body it publishes: `switch-workload.json` changes in
+four fields (`package`, `publication`, `activation`, `load_verified_tiers`),
+its `publication.rc` carries the exit of a `midrun` snapshot rather than of
+`image-link`, and its `launch.sh` mounts `/service-data` and starts the three
+workers itself, where the inside arms hand the same work to `image-link`: the
+published view is applied to `case4-nginx` before the command starts, then
+`scoped-services.sh` moves itself to `case4-controller`, mounts the disk and
+starts the three workers under `case4-nginx`. That follows from the missing
+package, so the pairing that carries the causal claim is the inside one, with
+the outside arm as the no-publication answer the control reproduces. The
+frozen-text control answers exactly as the arm with no publication at all,
+which is what makes the body text the single differing input. The compiled
+sections agree with the answers: the frozen-body component's
+`component/timestamp_truncate` section is byte-identical to the retained
+view's object, 280 bytes either way (`body-compare.csv`, `compare_body.py`),
+so that arm republishes the image's own machine code. The fixed body's section
+is 264 bytes and differs from the retained one in 106 of them, so it is the
+only body whose instructions differ.
 
 Integrity and workload status: in all three arms container-overlay,
 container-root, container-files, container-server, all three client and worker
