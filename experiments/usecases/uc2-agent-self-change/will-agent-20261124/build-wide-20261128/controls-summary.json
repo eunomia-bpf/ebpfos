@@ -1,0 +1,42 @@
+{
+  "normal_job": 2401,
+  "review_job": 2404,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/agent-build-cold-read-sites-20261129",
+  "publication_gate": false,
+  "execution": false,
+  "normal": [
+    {
+      "function": "handle_mm_fault",
+      "program": "handle_mm_fault",
+      "status": "rejected",
+      "load_error": -22,
+      "first_diagnostic": "invalid func unknown#3216",
+      "object": "site-input-000000.o",
+      "request_id": "build-cold-read-original"
+    },
+    {
+      "function": "handle_mm_fault",
+      "program": "handle_mm_fault",
+      "status": "rejected",
+      "load_error": -22,
+      "first_diagnostic": "invalid func unknown#3480",
+      "object": "site-input-000002.o",
+      "request_id": "build-cold-read-populate"
+    }
+  ],
+  "sites": [
+    {
+      "id": "build-cold-read-original",
+      "status": "rejected",
+      "failures": 1,
+      "pending": 1497
+    },
+    {
+      "id": "build-cold-read-populate",
+      "status": "rejected",
+      "failures": 1,
+      "pending": 1457
+    }
+  ],
+  "scope": "ordinary direct syscall replay; invalid-func diagnostics retained; source KOperation relocation correspondence still needs investigation; no whole-body rejection or execution claim"
+}
