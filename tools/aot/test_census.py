@@ -1778,9 +1778,18 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     assert not packaged
     settled = (output/'7/inputs.json').stat().st_mtime
     os.utime(image, (settled+1, settled+1))
+    cache_results = []
+    original_current = census_module.Inputs.current
+
+    def record_current(self, *args, **kwargs):
+        current = original_current(self, *args, **kwargs)
+        cache_results.append((current, [(str(path), path.stat().st_mtime_ns if path.is_file() else None) for path in self.tools]))
+        return current
+
+    monkeypatch.setattr(census_module.Inputs, "current", record_current)
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
             toolchain.path('bpf-codegen'), reuse_prepared=output)
-    assert packaged
+    assert packaged, cache_results
     # A private provider's current Source is newer than its lowered body.
     # Packaging discovers the real import, releases its memory reservation,
     # lets the existing make producer refresh it, then emits the new body.
