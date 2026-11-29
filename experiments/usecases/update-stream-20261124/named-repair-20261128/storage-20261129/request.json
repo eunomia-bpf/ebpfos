@@ -55,5 +55,6 @@
   "cwd": "/workspaces/repository",
   "lane": "USECASE",
   "group": "heavy",
-  "memory_gib": 8
+  "memory_gib": 8,
+  "priority": 0
 }
