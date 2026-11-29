@@ -79,18 +79,20 @@ does not wholly hold is therefore marked `base-absent` (1 here, a522dd871024).
 entry is the revert 214897acc8c2.
 
 Chosen: 55a0c91000646b008261e3b1e15d1e774f3026e4, merged 2026-11-05, "vfs:
-preserve subsecond timestamps at filesystem time limits" (`timestamp_truncate`,
-fs/inode.c, row 1284, published from object-0_3286.o and bound). The frozen
-body clears `tv_nsec` whenever the clamped seconds equal `s_time_max` or
-`s_time_min`; the fix clears it only when clamping changed the seconds.
-Reached from `utimensat`/`touch` through `notify_change` -> `timestamp_truncate`
-(three call sites, disassembled at 0xffffffff8169a12e/161/18e in the frozen
-`aot.vmlinux`). No config, capability or FUSE is needed, and it is observable
-from an unprivileged program.
+preserve subsecond timestamps at filesystem time limits"
+(`timestamp_truncate`, fs/inode.c, data row 1,283, published from
+object-0_3286.o and bound). The frozen body clears `tv_nsec` whenever the
+clamped seconds equal `s_time_max` or `s_time_min`; the fix clears it only
+when clamping changed the seconds. Reached from `utimensat`/`touch` through
+`notify_change` -> `timestamp_truncate` (three call sites, disassembled at
+0xffffffff8169a12e/161/18e in the frozen `aot.vmlinux`). No config, capability
+or FUSE is needed, and it is observable from an unprivileged program.
 
-Three other published names have a fix the image lacks and a reproducer in the
-patch's own message, so the list above is not "one candidate" but "one
-candidate that yields a verdict":
+Five other published names have a fix the image lacks and a reproducer in the
+patch's own message. Three are races or need a knob to observe; of the two
+that are not, 01cbebb42070 needs a loop device, mkfs, tmpfs and ext4 in one
+shell script, and 1ab8904ae61b, listed last, is three shell lines whose last
+one changes from EINVAL to 0:
 
 - 528b383dc35d (`__detach_mounts`, published) unhashes a dentry before
   detaching the mounts on it, so a lookup cannot see what the mounts covered.
@@ -113,8 +115,28 @@ candidate that yields a verdict":
 - 7eb84d54fac5 (`__legitimize_mnt`, `mntput_no_expire`) needs
   `/sys/kernel/debug/mnt_get_count_delay_ms` and `# CONFIG_DEBUG_FS is not
   set`; its recovered count is also observed only through that knob.
+- 01cbebb42070 (`__detach_mounts`, `clone_mnt`, both published) replaces
+  `mnt_stuck_children` with a `mnt_cover` marker and `knullfs`, so an
+  unmounted mount no longer stays attached to its parent. Its message gives a
+  twelve-line shell script that builds a tmpfs, an ext4 file on it, a loop
+  device on that file, and a mount of the loop device back on the tmpfs, then
+  rmdirs the tmpfs out from under the namespace. The frozen tree holds the
+  pre-fix text: `mnt_stuck_children` is still the field (`fs/mount.h:100`) and
+  `cleanup_mnt` walks it (`fs/namespace.c:1306`), and neither `knullfs` nor
+  `mnt_cover` appears anywhere under `fs/`. `BLK_DEV_LOOP`, `EXT4_FS` and
+  `TMPFS` are `=y` in the config all three arms request, but no arm's scripts
+  build a filesystem image (`mkfs`, `losetup` appear in none).
+- 1ab8904ae61b (`clone_mnt`, published) copies a mount without its
+  `T_UNBINDABLE` bit, so a namespace made by `unshare(CLONE_NEWNS)` gets
+  bindable copies of unbindable mounts. Its message gives three shell lines
+  and says the last one used to fail with EINVAL: `mount --make-unbindable
+  /mnt`, `unshare -m --propagation unchanged`, `mount --bind /mnt /tmp/x`. The
+  frozen tree holds the pre-fix text: the patch adds one line, and `clone_mnt`
+  here copies only `mnt->mnt.mnt_flags`, with `mnt_t_flags` written nowhere in
+  `kernel/fs/namespace.c`. It was not the one built and run: the arms below
+  publish 55a0c9100064's body of `timestamp_truncate` and not this one.
 
-The remaining absent fixes need a missing config (below), or change a body a
+All the other absent fixes need a missing config (below), or change a body a
 program cannot drive to its changed instruction without an in-message debug
 patch; the classes do not share one blocker. The copy-up ones need an xattr
 the overlay cannot carry at all: upper and lower sit on `/service-data`, an
@@ -145,7 +167,7 @@ two of those 63 ship a selftest. Both add `set_layers_via_fds.c` to the tree,
 where it rubs shoulders with `dev_in_maps.c`, the tree's only overlayfs test;
 aaed66fadba2 also adds a second program, `idmapped_mounts.c` (501 lines, six
 subtests), with its own Makefile and .gitignore lines, and that one needs an
-idmapped overlay mount. The three in-message reproducers above are not
+idmapped overlay mount. The five in-message reproducers above are not
 selftests and none of them was added to the tree:
 
 - `ca62fc8c6b18` (#18, mount setup `EPERM` when `override_creds` dropped
