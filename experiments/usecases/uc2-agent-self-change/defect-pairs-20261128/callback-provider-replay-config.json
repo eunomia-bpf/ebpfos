@@ -1,0 +1,30 @@
+{
+  "kernel": "kernel",
+  "requests": [
+    {
+      "id": "DF097-old",
+      "baseline": "DF097-old",
+      "family": "upstream-fix-pair",
+      "pair": 97,
+      "commit": "37792091ab28ba030fd8d61184c47d4d51294170",
+      "version": "old",
+      "functions": [
+        "mbox_controller_register"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/37792091ab28ba030fd8d61184c47d4d51294170/drivers_mailbox_mailbox.c/old/package/files.json"
+    },
+    {
+      "id": "DF097-new",
+      "baseline": "DF097-new",
+      "family": "upstream-fix-pair",
+      "pair": 97,
+      "commit": "37792091ab28ba030fd8d61184c47d4d51294170",
+      "version": "new",
+      "functions": [
+        "mbox_controller_register"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/37792091ab28ba030fd8d61184c47d4d51294170/drivers_mailbox_mailbox.c/new/package/files.json"
+    }
+  ],
+  "retain_live_log": true
+}

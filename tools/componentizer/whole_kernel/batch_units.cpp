@@ -617,22 +617,34 @@ int main(int argc, char **argv) {
     // A private register ABI belongs to this source caller even if Native has
     // the same symbol: another optimization can promote/drop its arguments.
     // Preserve the matching body before extraction turns it into an import.
+    auto retainLocalFunction = [&](Function *callee, Function *protectedTarget) {
+      if (callee && !callee->isDeclaration() && !callee->isIntrinsic() &&
+            (protectedTarget || DirectCallClosure || (callee->isVarArg() && callee->hasExactDefinition()) ||
+             callee->hasFnAttribute(ebpfos::FiniteRecursionBody) ||
+             (!NativeSymbols.empty() &&
+              (!nativeSymbols.count(callee->getName().str()) ||
+               callee->getCallingConv() != CallingConv::C ||
+               callee->hasFnAttribute("ebpfos.asm.register-abi")))) &&
+            seen.insert(callee).second)
+          bodies.push_back(callee);
+    };
     for (size_t n = 0; n < bodies.size(); ++n) {
         materializeBody(*bodies[n]);
+        // Function values need the same local definitions as direct calls.
+        for (auto &instruction : instructions(*bodies[n]))
+          for (auto &operand : instruction.operands()) {
+            if (auto *call = dyn_cast<CallBase>(&instruction))
+              if (call->isCallee(&operand)) continue;
+            auto *callee = dyn_cast<Function>(
+                operand->stripPointerCastsAndAliases());
+            retainLocalFunction(callee, nullptr);
+          }
         for (Instruction &instruction : instructions(*bodies[n]))
           if (auto *call = dyn_cast<CallBase>(&instruction)) {
             auto *protectedTarget=ebpfos::protectedCallTarget(*call);
             auto *callee=protectedTarget ? protectedTarget :
                 dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-            if (callee && !callee->isDeclaration() && !callee->isIntrinsic() &&
-                  (protectedTarget || DirectCallClosure || (callee->isVarArg() && callee->hasExactDefinition()) ||
-                   callee->hasFnAttribute(ebpfos::FiniteRecursionBody) ||
-                   (!NativeSymbols.empty() &&
-                    (!nativeSymbols.count(callee->getName().str()) ||
-                     callee->getCallingConv() != CallingConv::C ||
-                     callee->hasFnAttribute("ebpfos.asm.register-abi")))) &&
-                  seen.insert(callee).second)
-                bodies.push_back(callee);
+            retainLocalFunction(callee, protectedTarget);
           }
       }
     ValueToValueMapTy mapping; References references(*unit, mapping);
