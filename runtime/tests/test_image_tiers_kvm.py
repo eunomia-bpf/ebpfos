@@ -130,7 +130,7 @@ int main(int argc, char **argv) {
 
 @pytest.mark.guest
 def test_failed_object_does_not_abort_later_loads(request, tmp_path):
-    """Keep failed definitions while publishing and restoring later objects."""
+    """Keep actual failed definitions while publishing independent siblings."""
     from concurrent.futures import ThreadPoolExecutor
     from runtime.native.native_build import observer_module
     from tools import toolchain
@@ -146,10 +146,14 @@ def test_failed_object_does_not_abort_later_loads(request, tmp_path):
 
     def compile_object(name):
         source, ir, obj = (work/(name+suffix) for suffix in ('.c', '.bc', '.o'))
-        source.write_text(('extern long ebpfos_missing_load_fixture __attribute__((section(".ksyms")));\n'
-                           if name == 'bad' else '') +
+        declaration = ('extern long ebpfos_missing_load_fixture __attribute__((section(".ksyms")));\n'
+                       if name == 'bad' else
+                       'extern long ebpfos_missing_callable(long) __attribute__((section(".ksyms")));\n'
+                       if name == 'bad_fn' else '')
+        source.write_text(declaration +
                           f'__attribute__((noinline)) long entry_target_{name}(long x) {{ return '+
                           ('ebpfos_missing_load_fixture;' if name == 'bad' else
+                           'ebpfos_missing_callable(x);' if name == 'bad_fn' else
                            f'x+{301 if name == "a" else 402};') + '}\n'+
                           f'__attribute__((section("component/{name}"))) int load_{name}(unsigned long *ctx) '+
                           f'{{ return entry_target_{name}(ctx[0]); }}\n'+
@@ -160,8 +164,8 @@ def test_failed_object_does_not_abort_later_loads(request, tmp_path):
         return dict(object=str(obj), program='load_'+name, target='entry_target_'+name,
                     tier='trusted', members=['entry_target_'+name])
 
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        a, b, bad = list(pool.map(compile_object, ('a', 'b', 'bad')))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        a, b, bad, bad_fn = list(pool.map(compile_object, ('a', 'b', 'bad', 'bad_fn')))
     malformed = work/'malformed.o'
     # Prepare normal frame metadata before corrupting the transported ELF.
     malformed.write_bytes(Path(a['object']).read_bytes())
@@ -173,6 +177,11 @@ def test_failed_object_does_not_abort_later_loads(request, tmp_path):
         bundle = work/name
         prepare(entries, bundle)
         files.update({name+'/'+p.name: p for p in bundle.iterdir() if p.is_file()})
+    from runtime.link.image import link_objects
+    mixed = link_objects([a, bad_fn, b], work/'joined', linker=toolchain.path('elf-link'), jobs=3)
+    bundle = work/'mixed'
+    prepare(mixed, bundle)
+    files.update({'mixed/'+p.name: p for p in bundle.iterdir() if p.is_file()})
     malformed.write_bytes(b'invalid ELF\n')
     launch = '''set -e
 /bin/busybox insmod /fixture.ko
@@ -182,6 +191,8 @@ set +e
 echo $? > /output/partial.rc
 /image-link --result /output/all-failed.json --module entry_link_fixture /all-failed/image.tsv -- /bin/busybox touch /output/unexpected-workload > /output/all-failed.stdout 2> /output/all-failed.stderr
 echo $? > /output/all-failed.rc
+/image-link --result /output/mixed.json --module entry_link_fixture /mixed/image.tsv -- /bin/busybox sh -c '/bin/busybox cat /proc/entry_link_probe > /output/mixed.txt' > /output/mixed.stdout 2> /output/mixed.stderr
+echo $? > /output/mixed.rc
 set -e
 /bin/busybox cat /proc/entry_link_probe > /output/restored.txt
 '''
@@ -214,6 +225,17 @@ set -e
                 assert load['load_error'] == 0 and load['program_id'] > 0
                 assert load['publication'] == dict(mechanism='entry_link', published=True, restored=True)
     assert not (raw/'unexpected-workload.gz').exists()
+    result = json.loads(read('mixed.json'))
+    assert read('mixed.rc').strip() == '1' and read('mixed.txt') == '308,411,1\n'
+    assert result['returncode'] < 0 and result['linked_entries'] == result['restored_entries'] == 2
+    rows = {r['function']: r for r in result['functions']}
+    failed = rows['entry_target_bad_fn']['copies'][0]['load']
+    assert failed['load_error'] < 0 and failed['program_id'] == 0 and failed['load_rejection']
+    assert rows['entry_target_bad_fn']['tier'] == 'pipeline_bug'
+    for good in ('entry_target_a', 'entry_target_b'):
+        load = rows[good]['copies'][0]['load']
+        assert load['load_error'] == 0 and load['program_id'] > 0
+        assert load['publication'] == dict(mechanism='entry_link', published=True, restored=True)
 
 
 @pytest.mark.guest

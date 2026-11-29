@@ -69,6 +69,8 @@ struct entry {
  uint32_t bodies; /* Actual libbpf function records submitted to BPF_PROG_LOAD. */
  bool prototype_entry_changed;
  int verified_error;
+ int load_error;
+ char *load_rejection;
  unsigned rejection_log_level;
  bool rejection_log_truncated;
  char *rejection, *verification;
@@ -94,6 +96,9 @@ static bool verify_trusted;
 static bool private_prototypes; /* Load-only comparison; no execution or export. */
 static bool observe_jit;
 static bool compact_receipt;
+/* Live transactions can keep sibling programs after an observed load failure.
+ * Export/census callers of load_object retain their per-object protocol. */
+static bool transaction_loads;
 /* Optional cold-path observations, outside application execution. Clock and
  * query failures are reported without altering load/publication outcomes. */
 static int64_t observation_ns(void)
@@ -685,7 +690,7 @@ static int load_object_attempt(struct object *object)
  bpf_object__for_each_program(program, object->bpf) bpf_program__set_autoload(program, false);
  for (size_t i = 0; i < count; ++i) {
   struct entry *entry = &entries[i];
-  if (entry->object != object || entry->load_index != i) continue;
+  if (entry->object != object || entry->load_index != i || entry->load_error) continue;
   program = bpf_object__find_program_by_name(object->bpf, entry->program);
   if (!program) return -ENOENT;
   bpf_program__set_autoload(program, true);
@@ -712,7 +717,7 @@ static int load_object_attempt(struct object *object)
   bpf_program__set_flags(program, program_flags);
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
-  if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) {
+  if (transaction_loads || entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) {
    bpf_program__set_log_buf(program, object->log, VERIFIER_LOG_BYTES);
    /* Stats plus unconditional diagnostics retain scope uses and failures
     * without an instruction trace that can overflow on a successful proof. */
@@ -795,6 +800,8 @@ static int load_object_attempt(struct object *object)
    entry->verification = loaded->verification ? strdup(loaded->verification) : NULL;
    if ((loaded->rejection && !entry->rejection) || (loaded->verification && !entry->verification)) return -ENOMEM;
   }
+  entry->load_error = loaded->load_error;
+  if (entry->load_error) {entry->fd = -1;entry->program_id = 0;continue;}
   entry->fd = bpf_program__fd(bpf_object__find_program_by_name(object->bpf, entry->program));
   struct bpf_prog_info info = {};uint32_t size = sizeof(info);
   if (bpf_prog_get_info_by_fd(entry->fd, &info, &size)) return -errno;
@@ -859,8 +866,27 @@ static int load_object(struct object *object)
   object->load_error = 0;
   rc = load_object_attempt(object);
   struct entry *failed = object->loading;
-  if (!rc || !failed || failed->tier != BPF_PROG_TIER_VERIFIED)
+  if (!rc || !failed)
    break;
+  if (failed->tier != BPF_PROG_TIER_VERIFIED) {
+   if (!transaction_loads || verification_only) break;
+   /* The trusted load has now answered for this actual entry. Keep its
+    * error, and let the same object try every remaining program. No name,
+    * size or diagnostic classifier decides which program can publish. */
+   failed->load_error = rc;
+   free(failed->load_rejection);
+   failed->load_rejection = *object->log ? log_text(object->log) : strdup(strerror(-rc));
+   if (!failed->load_rejection) {rc = -ENOMEM;break;}
+   fprintf(stderr, "program load failure\t%s\t%d\n%s\n", failed->program, rc, failed->load_rejection);
+   bool remaining = false;
+   for (size_t i = 0; i < count; ++i)
+    if (entries[i].object == object && entries[i].load_index == i && !entries[i].load_error)
+     remaining = true;
+   if (!remaining) break;
+   bpf_object__close(object->bpf);object->bpf = NULL;
+   object->native_error = 0;
+   continue;
+  }
   /* Every normal attempt retains its actual failure and diagnostic.
    * Automatic tier selection alone determines whether a retry follows. */
   failed->verified_error = rc;
@@ -955,6 +981,7 @@ static void forward_signals(void)
 
 int main(int argc, char **argv)
 {
+ transaction_loads = true;
  const char *module = NULL;char *cgroup = NULL, *result_path = NULL;
  uint64_t process_tree = 0;bool process_scope = false, object_scope = false;
  int arg = 1, rc = 0, link = -1, btf_fd = -1, cgroup_fd = -1;
@@ -1044,6 +1071,9 @@ int main(int argc, char **argv)
    continue;
   }
   ++loaded_objects;
+  for (size_t i = 0; i < count; ++i)
+   if (entries[i].object == object && entries[i].load_error && !load_error)
+    load_error = entries[i].load_error;
   /* Keep each finished object's answer on disk: the receipt below is
    * written once, at the end, so a guest killed by its own OOM killer
    * (2,404 of 11-15's 8,808 live guests) exported none, and every
@@ -1185,6 +1215,7 @@ done:
   if (entries[i].fd_owned) close(entries[i].fd);
   free(entries[i].program);free(entries[i].target);
   free(entries[i].rejection);free(entries[i].verification);
+  free(entries[i].load_rejection);
  }
  for (struct image_table *table = tables, *next; table; table = next) {
   next = table->next;

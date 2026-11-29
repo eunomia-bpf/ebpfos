@@ -138,7 +138,8 @@ static void entry_receipt(FILE *file, const struct entry *entry,
 {
  fprintf(file, "{\"target\":");json_string(file, entry->target);
  fputs(",\"object\":", file);json_string(file, entry->object->path);
- fprintf(file, ",\"load_error\":%d", entry->object->load_error);
+ const struct entry *loaded = &entries[entry->load_index];
+ fprintf(file, ",\"load_error\":%d", loaded->load_error ?: entry->object->load_error);
  fprintf(file, ",\"program\":");json_string(file, entry->program);
  fprintf(file, ",\"program_id\":%u,\"target_btf_id\":%u", entry->program_id, entry->target_id);
  fputs(",\"target_binding\":", file);
@@ -173,6 +174,8 @@ static void entry_receipt(FILE *file, const struct entry *entry,
  if (entry->rejection) json_string(file, entry->rejection);else fputs("null", file);
  fputs(",\"verifier_log\":", file);
  if (entry->verification) json_string(file, entry->verification);else fputs("null", file);
+ fputs(",\"load_rejection\":", file);
+ if (loaded->load_rejection) json_string(file, loaded->load_rejection);else fputs("null", file);
  fprintf(file, ",\"native_error\":%d,\"native_rejection\":", entry->object->native_error);
  if (entry->object->native_rejection) json_string(file, entry->object->native_rejection);else fputs("null", file);
  fputc('}', file);
