@@ -489,10 +489,17 @@ class PageWriteObservation:
             from tools.aot.elf import btf_dump
             import subprocess
             wanted = {'task_struct', 'thread_struct', 'inactive_task_frame', 'mm_struct'}
-            types = {row['name']:row for row in btf_dump(native)
+            records = {row['id']:row for row in btf_dump(native)}
+            types = {row['name']:row for row in records.values()
                      if row.get('kind') == 'STRUCT' and row.get('name') in wanted}
-            fields = {name:{member['name']:member['bits_offset']//8
-                           for member in row['members']} for name,row in types.items()}
+            def members(row, base=0):
+                for member in row['members']:
+                    offset = base + member['bits_offset']//8
+                    if member['name'] == '(anon)':
+                        yield from members(records[member['type_id']], offset)
+                    else:
+                        yield member['name'], offset
+            fields = {name:dict(members(row)) for name,row in types.items()}
             symbols = subprocess.check_output(['nm', '-n', str(native)], text=True)
             init_task = next(int(row.split()[0], 16) for row in symbols.splitlines()
                              if len(row.split()) == 3 and row.split()[2] == 'init_task')

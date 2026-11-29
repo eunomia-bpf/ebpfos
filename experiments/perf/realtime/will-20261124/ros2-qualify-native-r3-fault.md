@@ -2841,3 +2841,10 @@ bound; its actual queue command matches the request and it is queued at
 selection. No decoded count or causal result is claimed before it finishes.
 Peak guest-job PSS is1,972,744,192bytes. Full compressed raw stays in the
 store; compact terminal result is filter-buffer-run-2414/summary.json.
+
+The existing snapshot reader now expands anonymous BTF members recursively,
+adding each container's byte offset, when building its selected Native type
+layouts. It reuses the same Native BTF dump and task/mm reader. This makes
+the actual mm_struct.pgd available at byte104 instead of assuming it is a
+direct member. It changes no guest operation or publication predicate.
+Actual stopped-ring reads still require the focused KVM continuation.
