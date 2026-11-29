@@ -1,0 +1,14 @@
+{
+  "versions": [
+    {
+      "component": {
+        "id": "stage18-ext4-hash-side-services"
+      },
+      "original_ir": "/workspaces/store/trees/edit-loop-native/build/fs/ext4/hash.bc",
+      "new_ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/hash.c/source.bc",
+      "types": {},
+      "object_fields": {}
+    }
+  ],
+  "scope": "Retained hash.c has neither complete ext4_inode_info nor ext4_sb_info Source metadata;its arithmetic/hash Source scope has no requested internal-record relocation. Earlier absent-type diagnostics retained;not a complete-source-use proof."
+}

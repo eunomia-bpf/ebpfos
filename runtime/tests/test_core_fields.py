@@ -146,9 +146,12 @@ word unrelated(void){return untouched.pointer!=0;}
         subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',ir],check=True)
         if label=='new':
             text=subprocess.check_output(['llvm-dis-18',ir,'-o','-'],text=True)
-            for index,offset in [(1,8),(2,32)]:
-                text=re.sub(r'getelementptr inbounds %struct.state, ptr (%\d+), i64 0, i32 '+str(index),
-                    r'getelementptr i8, ptr \1, i64 '+str(offset),text)
+            def byte_address(match):
+                indices=tuple(map(int,re.findall(r'i(?:32|64) (-?\d+)',match[2])))[1:]
+                offset={(1,0,1):16,(1,1):24,(2,):32}[indices]
+                return 'getelementptr i8, ptr '+match[1]+', i64 '+str(offset)
+            text=re.sub(r'getelementptr inbounds %struct.state, ptr (%\d+)((?:, i(?:32|64) -?\d+)+)',
+                byte_address,text)
             erased=tmp_path/'erased-new.ll';erased.write_text(text)
             subprocess.run(['llvm-as-18',erased,'-o',ir],check=True)
     detail=ComponentVersion.prepare_object_fields(tmp_path/'erased-old.bc',tmp_path/'erased-new.bc',
