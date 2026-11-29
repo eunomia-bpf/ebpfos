@@ -1,0 +1,45 @@
+{
+  "job": 2491,
+  "trial": "1795927575137179115",
+  "request": "/workspaces/store/queue/job-2491/trials/1795927575137179115/request.json",
+  "source_commit": "cb404c6148",
+  "started": "2026-11-29T04:46:15.762909300Z",
+  "ended": "2026-11-29T04:46:26.426889023Z",
+  "returncode": 0,
+  "elapsed_seconds": 10.664,
+  "peak_pss_bytes": 559684608,
+  "aggregate_budget_exceeded": false,
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8,
+  "address_space_limit_bytes": 12884901888,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "publication_roots": 10,
+  "all_bound_text_targets": true,
+  "all_package_tiers": "trusted",
+  "actual_retained_input_inspection": {
+    "operation_rows": 527,
+    "distinct_object_program_records": 339,
+    "objects": 53,
+    "records_without_exact_single_component_entry_tag": 0,
+    "tags_differing_from_logical_callable": 0,
+    "distinct_callable_names": 268,
+    "names_without_unique_nonzero_canonical_native_function": 0
+  },
+  "emitted_instructions": {
+    "bpf_kernel_rule_link_create": 290,
+    "collect_change": 120,
+    "bpf_operations_visit_changes": 65,
+    "ebpfos_rule_task_visit_changes": 25,
+    "ebpfos_ptview_pointer_change": 24
+  },
+  "emitted_operation_visitor": {
+    "btf_type_by_id_relocation": "0x4b8",
+    "btf_find_decl_tag_value_relocation": "0x4e8",
+    "ebpfos_ptview_symbol_relocation": "0x500",
+    "pointer_change_relocation": "0x548",
+    "source_address_local_stack_offset": -8,
+    "original_table_slot_reread": false
+  },
+  "boundary": "Compiled transport correction and retained-input facts only. The source-export resolver replaces the mutable original-slot reread without a new predicate or publication gate. Actual correction of the CPA failure remains unproved; no new performance result."
+}

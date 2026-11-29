@@ -3489,3 +3489,15 @@ the same root tag for source callable identity. This correction removes the
 mutable-slot reread generically for this C-version producer; the next actual
 emitted closure and scoped run must establish whether it clears the observed
 CPA failure. The hypothesis is not promoted to an observed first bad read.
+
+2491ends04:46:26UTC,return0/10.664s,peakPSS559,684,608B without exceeding
+its8GiB reference. The same persistent package contains ten trusted text
+roots. Actual emitted-4.o now has a65-instruction operation visitor: its
+0x4b8/0x4e8/0x500 relocations call the existing BTF root/tag/symbol resolvers,
+and0x548passes the resolved source address's local stack slot to the existing
+pointer encoder. The visitor no longer loads the live original data slot.
+The unchanged collector/link/task visitor/pointer helper remain120/290/25/24
+instructions. These are compiled closure facts, not successful publication.
+Full raw stays in the store; source-export-producer-2491/summary.json retains
+the producer and parallel retained-input findings. No extra image, Native,
+kernel, check, timing setting or paper change is made.
