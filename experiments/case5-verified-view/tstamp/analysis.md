@@ -15,12 +15,12 @@ through the same path. Two components were compiled by the existing producer
 with `tstamp/prepare.py`, in jobs 2366 (fixed body) and 2420 (frozen body)
 with CC/LD/AR 0 each: the script splices one definition into one flat copy of
 `fs/inode.c` at the definition's own span and takes the ordinary binding and
-packaging steps. The frozen-body file
-(`tstamp/timestamp_truncate.frozen.c`) is `kernel/fs/inode.c`'s own text; the
-spliced translation unit equals the tree's file at statement level (all 17
-statements of the function, and every statement of the file). Textually it
-differs in three ways, none a statement: a five-line comment the splice puts
-above the definition, and a blank line at each end of the seam.
+packaging steps. The frozen-body file (`tstamp/timestamp_truncate.frozen.c`)
+is `kernel/fs/inode.c`'s own text; the spliced translation unit is the tree's
+file token for token once comments are removed. Textually it differs in three
+ways, none of them code: a five-line comment the splice puts above the
+definition, and a blank line at each end of the seam; `diff` reads 7
+insertions and 0 deletions.
 `tstamp/compare_body.py` reads the compiled `component/timestamp_truncate`
 section out of each object (`llvm-objcopy -O binary --only-section`): the
 frozen-body component is **byte-identical** to the object the retained view
