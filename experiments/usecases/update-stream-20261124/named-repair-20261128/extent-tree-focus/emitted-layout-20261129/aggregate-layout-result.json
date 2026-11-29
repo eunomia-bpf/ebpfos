@@ -1,0 +1,37 @@
+{
+  "question": "Do the existing field adapters retain interior byte offsets and initialize an added aggregate with its exact target-memory default bits?",
+  "commit": "d355f32483",
+  "host": {
+    "job":2782,"trial":"1795975071551581931","returncode":0,
+    "result":"existing focused test:1 passed in41.52s",
+    "request":"/workspaces/store/queue/job-2782/trials/1795975071551581931/request.json",
+    "receipt":"/workspaces/store/queue/job-2782/trials/1795975071551581931/receipt.json",
+    "raw":"/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-aggregate-20261129/host",
+    "side_bytes":32,"added_field_bytes":24,"added_field_offset":8,
+    "interior_added_offsets":[0,8,16],"interior_original_flags_offset":4,
+    "initial_added_words":[5,7,9],"final_added_words":[8,14,1],
+    "final_original_values":{"padding":99,"value":7,"flags_low":5,"flags_high":8},
+    "entry_return":30,
+    "public_api":"prepare_layout_update; prepared/fields; actual generated Native initializer and entry execute"
+  },
+  "kvm": {
+    "job":2784,"trial":"1795975205367482281","returncode":0,
+    "request":"/workspaces/store/queue/job-2784/trials/1795975205367482281/request.json",
+    "receipt":"/workspaces/store/queue/job-2784/trials/1795975205367482281/receipt.json",
+    "raw":"/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-aggregate-20261129/kvm",
+    "probe_returncode":0,"launch_returncode":0,
+    "kernel":"c6426300d83284b1a41d6fc039ca20944912e017",
+    "configured_ram_mib":2048,"effective_guest_mib":3072,"cpus":4,
+    "free_mib_before":25973,"peak_rss_kib":162968,
+    "scope":"Already-produced Native adapted function and sentinel harness execute in a guest user process; no BPF load or kernel-method publication"
+  },
+  "real_source_attempt": {
+    "job":2783,"trial":"1795975135284473484","returncode":1,
+    "request":"/workspaces/store/queue/job-2783/trials/1795975135284473484/request.json",
+    "receipt":"/workspaces/store/queue/job-2783/trials/1795975135284473484/receipt.json",
+    "report":"/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-real-super-20261129/attempt-2783/object-fields.json",
+    "cause":"cached pointer needs its complete source variable type",
+    "source_frontends":0,"llvm_emissions":0,"guest":false,"publication":false
+  },
+  "limits":"This repairs the shared aggregate/interior-access lowering. Arbitrary object-keyed storage, Native alias coexistence, lifetime/free hooks and complete ext4 Source adaptation remain separate. No new checks, publication gate, image build or application cohort."
+}

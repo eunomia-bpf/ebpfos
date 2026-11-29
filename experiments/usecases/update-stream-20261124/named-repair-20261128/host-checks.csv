@@ -23,3 +23,6 @@ job,returncode,memory_gib,peak_pss_bytes,peak_rss_bytes,raw_receipt,raw_log
 2777,0,8.0,,,/workspaces/store/queue/job-2777/trials/1795974756299493518/receipt.json,/workspaces/store/queue/job-2777/trials/1795974756299493518/worker.log
 2778,1,8.0,,,/workspaces/store/queue/job-2778/trials/1795974804413168126/receipt.json,/workspaces/store/queue/job-2778/trials/1795974804413168126/worker.log
 2779,0,8.0,,,/workspaces/store/queue/job-2779/trials/1795974845724256561/receipt.json,/workspaces/store/queue/job-2779/trials/1795974845724256561/worker.log
+2782,0,8.0,,,/workspaces/store/queue/job-2782/trials/1795975071551581931/receipt.json,/workspaces/store/queue/job-2782/trials/1795975071551581931/worker.log
+2783,1,8.0,,,/workspaces/store/queue/job-2783/trials/1795975135284473484/receipt.json,/workspaces/store/queue/job-2783/trials/1795975135284473484/worker.log
+2784,0,8.0,,,/workspaces/store/queue/job-2784/trials/1795975205367482281/receipt.json,/workspaces/store/queue/job-2784/trials/1795975205367482281/worker.log
