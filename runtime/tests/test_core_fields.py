@@ -302,7 +302,7 @@ word unrelated(void){return untouched.pointer!=0;}
         body=re.search(r'^define[^\n]*@'+name+r'\([^\n]*\).*?^}',emitted,re.M|re.S)[0]
         assert '@key_lookup(' not in body
     assert any(row['function']=='key_step' and row['side'] for row in detail['accesses'])
-    chain=re.search(r'^define[^\n]*@key_chain\([^\n]*\)',emitted,re.M)[0]
+    chain=next(line for line in emitted.splitlines() if line.startswith('define') and '@key_chain(' in line)
     attribute=re.search(r'#(\d+)',chain)[1]
     attributes=re.search(r'^attributes #'+attribute+r' = \{([^\n]*)',emitted,re.M)[1]
     assert 'nofree' not in attributes and 'nosync' not in attributes and 'memory(argmem:' not in attributes
