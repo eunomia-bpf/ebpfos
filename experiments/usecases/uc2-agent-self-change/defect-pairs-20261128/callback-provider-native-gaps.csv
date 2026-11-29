@@ -1,0 +1,3 @@
+pair,function,symbol,code,source,native
+97,mbox_controller_register,con_mutex,NATIVE_DATA_ABSENT,drivers/mailbox/mailbox.c,/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux
+97,mbox_controller_register,mbox_cons,NATIVE_DATA_ABSENT,drivers/mailbox/mailbox.c,/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux

@@ -25,3 +25,6 @@ job,task,returncode,receipt
 2667,callback-provider-unit-context,0,/workspaces/store/queue/job-2667/trials/1795960028489129358/receipt.json
 2668,callback-provider-producer-after-build,0,/workspaces/store/queue/job-2668/trials/1795960029628335209/receipt.json
 2669,CALLBACK_PROVIDER_REPLAY,0,/workspaces/store/queue/job-2669/trials/1795960274700135993/receipt.json
+2674,UNITS_REFRESH,0,/workspaces/store/queue/job-2674/trials/1795960570581896157/receipt.json
+2675,CALLBACK_PROVIDER_PRODUCER,0,/workspaces/store/queue/job-2675/trials/1795960595814884709/receipt.json
+2676,CALLBACK_PROVIDER_NATIVE_REPLAY,0,/workspaces/store/queue/job-2676/trials/1795960640760427816/receipt.json
