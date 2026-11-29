@@ -133,6 +133,40 @@ word unrelated(void){return untouched.pointer!=0;}
     assert {row['field'] for row in description['field_changes'] if row['kind']=='added'}=={'extra','fraction','marker'}
     from runtime.link.component_version import ComponentVersion
     object_tool=toolchain.path('object-fields')
+    # Native ABI projection may leave only byte addresses and Source member
+    # metadata. Recover an added aggregate without a full record IR type.
+    for label,fields,body in [
+            ('old','word padding,value;','return p->value;'),
+            ('new','word padding;struct counters added;word value;',
+             'p->added.counts[1]+=3;p->added.marker+=2;p->value+=7;return p->added.counts[1]+p->added.marker+p->value;')]:
+        path=tmp_path/('erased-'+label+'.c')
+        path.write_text('typedef unsigned long word;struct counters{word counts[2];unsigned marker;};'
+            'struct state{'+fields+'};word erased(struct state *p){'+body+'}')
+        ir=tmp_path/('erased-'+label+'.bc')
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',ir],check=True)
+        if label=='new':
+            text=subprocess.check_output(['llvm-dis-18',ir,'-o','-'],text=True)
+            for index,offset in [(1,8),(2,32)]:
+                text=re.sub(r'getelementptr inbounds %struct.state, ptr (%\d+), i64 0, i32 '+str(index),
+                    r'getelementptr i8, ptr \1, i64 '+str(offset),text)
+            erased=tmp_path/'erased-new.ll';erased.write_text(text)
+            subprocess.run(['llvm-as-18',erased,'-o',ir],check=True)
+    detail=ComponentVersion.prepare_object_fields(tmp_path/'erased-old.bc',tmp_path/'erased-new.bc',
+        state='state',initializer='erased_initialize',defaults={'added':(10<<64)|(5<<128)},
+        lookup='erased_lookup',work=tmp_path/'erased-fields',tool=object_tool)
+    assert detail['side_bytes']==32 and detail['storage']==[dict(bytes=24,field='added',offset=8)]
+    main=tmp_path/'erased-main.c'
+    main.write_text('typedef unsigned long word;struct original{word padding,value;};'
+        'struct counters{word counts[2];unsigned marker;};struct view{void *original;struct counters added;};'
+        'static struct view side;void *erased_lookup(void *p){return &side;}'
+        'int erased_initialize(void*,void*,void*);word erased(void*);'
+        'int main(void){struct original object={99,7};'
+        'if(erased_initialize(&object,&side,0))return 1;'
+        'if(erased(&object)!=34 || object.padding!=99 || object.value!=14)return 2;'
+        'return side.original!=&object || side.added.counts[0]!=0 || side.added.counts[1]!=13 || side.added.marker!=7;}')
+    executable=tmp_path/'erased-check'
+    subprocess.run(['clang-18',detail['ir'],main,'-o',executable],check=True)
+    subprocess.run([executable],check=True)
     prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='typed-owner'),
         original_ir=tmp_path/'side-old.bc',new_ir=tmp_path/'side-new.bc',types={'state':'state'},
         object_fields={'state':dict(owner='owner',data_field='data',initializer='initialize',

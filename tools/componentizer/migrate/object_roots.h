@@ -241,22 +241,58 @@ StructType *ownerShape(Module &module,StringRef owner,StringRef slot,DIComposite
  }
  return nullptr;
 }
+Type *sourceFieldType(DIType *description,Module &module,std::map<DIType *,Type *> &types) {
+ auto *type=plain(description);if(!type)return nullptr;
+ if(auto found=types.find(type);found!=types.end())return found->second;
+ auto &context=module.getContext();const auto &layout=module.getDataLayout();
+ if(auto *pointer=dyn_cast<DIDerivedType>(type);pointer&&pointer->getTag()==dwarf::DW_TAG_pointer_type)
+  return types[type]=PointerType::get(context,pointer->getDWARFAddressSpace().value_or(0));
+ if(auto *basic=dyn_cast<DIBasicType>(type)) {
+  if(basic->getEncoding()==dwarf::DW_ATE_unsigned||basic->getEncoding()==dwarf::DW_ATE_signed||basic->getEncoding()==dwarf::DW_ATE_boolean)
+   return types[type]=IntegerType::get(context,basic->getSizeInBits());
+  if(basic->getEncoding()==dwarf::DW_ATE_float) {
+   if(basic->getSizeInBits()==32)return types[type]=Type::getFloatTy(context);
+   if(basic->getSizeInBits()==64)return types[type]=Type::getDoubleTy(context);
+  }
+  return nullptr;
+ }
+ auto *record=dyn_cast<DICompositeType>(type);if(!record)return nullptr;
+ if(record->getTag()==dwarf::DW_TAG_array_type) {
+  auto *element=sourceFieldType(record->getBaseType(),module,types);if(!element)return nullptr;
+  uint64_t stride=layout.getTypeAllocSizeInBits(element).getFixedValue();
+  if(!stride)return nullptr;
+  return types[type]=ArrayType::get(element,record->getSizeInBits()/stride);
+ }
+ if(record->getTag()!=dwarf::DW_TAG_structure_type&&record->getTag()!=dwarf::DW_TAG_class_type&&record->getTag()!=dwarf::DW_TAG_union_type)return nullptr;
+ auto *result=StructType::create(context,"object.field."+record->getName().str());types[type]=result;
+ SmallVector<Type *,16> cells;uint64_t position=0;Type *alternative=nullptr;
+ for(auto *node:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
+  if(member->getTag()!=dwarf::DW_TAG_member)continue;
+  auto *field=sourceFieldType(member->getBaseType(),module,types);if(!field)return nullptr;
+  if(record->getTag()==dwarf::DW_TAG_union_type) {
+   if(!alternative||layout.getABITypeAlign(field)>layout.getABITypeAlign(alternative))alternative=field;
+   continue;
+  }
+  uint64_t offset=member->getOffsetInBits()/8;
+  if(offset>position)cells.push_back(ArrayType::get(Type::getInt8Ty(context),offset-position));
+  cells.push_back(field);position=offset+layout.getTypeAllocSize(field).getFixedValue();
+ }
+ if(alternative){cells.push_back(alternative);position=layout.getTypeAllocSize(alternative).getFixedValue();}
+ if(record->getSizeInBits()/8>position)cells.push_back(ArrayType::get(Type::getInt8Ty(context),record->getSizeInBits()/8-position));
+ result->setBody(cells);return result;
+}
 StructType *sourceRecordShape(StructType *original,DICompositeType *before,
  DICompositeType *after,Module &module) {
  // Native ABI projection can erase every full-record GEP while retaining
  // Source member metadata and the original member representations. Build a
  // descriptor for those offsets; it never allocates or replaces an object.
  const auto &layout=module.getDataLayout();auto fields=recordFields(original,before,layout);
- SmallVector<Type *,64> cells;uint64_t position=0;
+ SmallVector<Type *,64> cells;uint64_t position=0;std::map<DIType *,Type *> types;
  for(auto *node:after->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
   if(member->getTag()!=dwarf::DW_TAG_member)continue;
   auto name=layout_metadata::memberName(member);Type *type=nullptr;
   if(auto found=fields.find(name);found!=fields.end())type=found->second.type;
-  else if(auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(member->getBaseType()));
-          pointer&&pointer->getTag()==dwarf::DW_TAG_pointer_type)type=PointerType::get(module.getContext(),0);
-  else if(auto *basic=dyn_cast_or_null<DIBasicType>(plain(member->getBaseType()));
-          basic&&(basic->getEncoding()==dwarf::DW_ATE_unsigned||basic->getEncoding()==dwarf::DW_ATE_signed||basic->getEncoding()==dwarf::DW_ATE_boolean))
-   type=IntegerType::get(module.getContext(),basic->getSizeInBits());
+  else type=sourceFieldType(member->getBaseType(),module,types);
   if(!type)return nullptr;
   uint64_t offset=member->getOffsetInBits()/8;
   if(offset>position)cells.push_back(ArrayType::get(Type::getInt8Ty(module.getContext()),offset-position));
