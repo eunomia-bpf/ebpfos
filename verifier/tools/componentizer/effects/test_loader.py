@@ -150,6 +150,7 @@ def controls(out, *, reader=None, checker=None):
     observed=json.loads((report/'summary.json').read_text())
     assert observed['recovered_host_windows'] and observed['complete'] is False
     assert observed['any_entry_applied'] is None and observed['pg_transaction_rows'] is None
+    assert 'fault location original_function+0x10/0x20'in observed['incomplete_run']['serial_fault_diagnostics']
     assert observed['per_step'][0]['bound_entries'] is None
     with (report/'stream-windows.csv').open()as stream:windows=list(csv.DictReader(stream))
     assert len(windows)==15

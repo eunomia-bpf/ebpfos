@@ -1,0 +1,6 @@
+job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_share,postgres_transaction_rows,final_integrity,cause
+2594,ordered-real-application-stream,1,False,14,0,,,unavailable,Native __es_tree_search invalid opcode after detach; final guest export incomplete
+2596,focused-reader-control,1,False,,,,,,worker gzip read as plain JSON
+2597,retained-stream-reader,1,False,,,,,,worker gzip read as plain JSON
+2598,retained-stream-reader,0,False,14,0,,,unavailable,original guest failure retained; host windows recovered
+2599,focused-reader-control,0,True,,,,,,

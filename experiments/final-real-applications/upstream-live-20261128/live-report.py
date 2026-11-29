@@ -303,7 +303,7 @@ if a.stream_plan:
                 if 'Oops:'in line:diagnostics.append('Oops:'+line.split('Oops:',1)[1])
                 elif line.startswith('RIP:'):
                     fields=line.split()
-                    if len(fields)>2 and '+'in fields[2]:diagnostics.append('fault location '+fields[2])
+                    if len(fields)>1 and '+'in fields[1]:diagnostics.append('fault location '+fields[1].split(':',1)[-1])
         summary['incomplete_run']=dict(host_error=read_json(a.source/'host-error.json'),
             guest_export_present=(a.source/'guest-output.tar.gz').exists(),
             controller_receipt_present=bool(controller),
