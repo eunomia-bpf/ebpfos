@@ -10,5 +10,5 @@
       "object_fields": {}
     }
   ],
-  "scope": "Retained hash.c has neither complete ext4_inode_info nor ext4_sb_info Source metadata;its arithmetic/hash Source scope has no requested internal-record relocation. Earlier absent-type diagnostics retained;not a complete-source-use proof."
+  "scope": "The frozen Native hash.bc has neither complete internal ext4 record;the proposed Source header metadata retains both. Actual proposed hash.c performs hash arithmetic and accesses inode/super_block interfaces,with no ext4_inode_info or ext4_sb_info member access. Keep this Source input unchanged;earlier absent-reference-type requests remain diagnostics,not a proof of complete Source users."
 }

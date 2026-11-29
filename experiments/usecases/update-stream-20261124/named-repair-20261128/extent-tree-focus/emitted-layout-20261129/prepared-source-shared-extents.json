@@ -25,5 +25,5 @@
       "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-namei-shared-extents/layout-update.json"
     }
   ],
-  "scope": "The six affected retained ext4 Source TUs. Hash arithmetic has neither internal record and is unchanged;generic fs/inode.c has no ext4 internal-record addressing. Existing canonical make trees only;Source frontends0 and no second ABI projection."
+  "scope": "Six affected retained ext4 Source TUs. Hash arithmetic keeps its original prepared Source input:the frozen Native hash TU lacks both complete internal records,the candidate header metadata has both,and its actual C body has no internal-record member access. Generic fs/inode.c addresses the VFS interface. Existing canonical make trees only;Source frontends0 and no second ABI projection."
 }
