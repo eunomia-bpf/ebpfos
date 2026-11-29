@@ -28,15 +28,19 @@ whole file reads 7 insertions, of which five are the note and two the blank
 lines at the seam's ends, and 0 deletions.
 `tstamp/compare_body.py` reads the compiled `component/timestamp_truncate`
 section out of each object (`llvm-objcopy -O binary --only-section`): the
-frozen-body component is **byte-identical** to the object the retained view
-already publishes (280 bytes both), while the post-v7.1.8 component is 264
-bytes and differs in 106 of them. So the control arm republishes the image's
-own machine code, not merely the same source text, and the two inside arms
-differ in exactly the instruction the fix changes: the frozen body compares the
-clamped seconds against both filesystem limits (`if r6 == r4`, `if r6 != r3`),
-while the fixed body compares it against the original value. Nothing was
-compiled into the image; each component is a package published by the loader at
-boot.
+frozen-body component's is **byte-identical** to the one the retained view
+already publishes (280 bytes both), while the post-v7.1.8 component's is 264
+bytes and differs in 106 of them. Outside that section the two packages still
+differ -- 18,624 bytes against 18,576 -- in its relocation, the BTF data and
+line info, the symbol table, and the definition's source-origin record, which
+names line 2,846 in the frozen copy and 2,835 in the fixed one; neither
+package object is byte-identical to the retained view's, which weighs 18,472.
+So the control arm republishes the image's own machine code, not merely the
+same source text, and the two inside arms differ in exactly the comparison the
+fix changes: the frozen body compares the clamped seconds against both
+filesystem limits (`if r6 == r4`, `if r6 != r3`), while the fixed body
+compares it against the original value. Nothing was compiled into the image;
+each component is a package published by the loader at boot.
 
 The fixed body is also checked against the patch that shipped it, not just
 against my reading of it: `tstamp/verify_fixed_body.py` reads
@@ -189,13 +193,20 @@ the one before it:
 
 - 2368 aot-out: no publication. The only arm without a view.
 - 2369 aot-census-view: adds the 1,368-row view with `timestamp_truncate`
-  replaced by the post-v7.1.8 body; nothing else changes.
+  replaced by the post-v7.1.8 body; the view arm also brings four
+  `switch-workload.json` fields (`package`, `publication`, `activation`,
+  `load_verified_tiers`) and the `launch.sh` split that hands the workers to
+  `image-link` through a new `scoped-services.sh`. The ten prepared files it
+  shares with 2368 (`container.sh`, `container-files.json`,
+  `configuration.json`, `definition-programs.json`, the three `case4-*.sh`,
+  the three `*-midrun.sh`) are byte-identical.
 - 2423 aot-census-view-frozen: same 1,368-name selection and same receipt as
   2369; the only change is the spliced definition, whose compiled section is
-  byte-identical to the object the retained view already publishes. The receipt
-  alone cannot show this, since both arms list the same object basename and the
-  same 1,334/1,368 counts; what separates them is each arm's own
-  `switch-workload.json`, whose `package` is `.../view` for 2369 and
+  byte-identical to the one the retained view already publishes, and whose
+  whole object still differs from the retained one and from 2369's. The
+  receipt alone cannot show this, since both arms list the same object
+  basename and the same 1,334/1,368 counts; what separates them is each arm's
+  own `switch-workload.json`, whose `package` is `.../view` for 2369 and
   `.../view-frozen` for 2423, and those two packages resolve
   `tstamp-timestamp_truncate.o.gz` to different files.
 
@@ -220,7 +231,8 @@ theirs ahead of their guest. So 2423 alone had no dry-run before its guest and
 its gate was only confirmed after. Its answer still rests on the receipt: the
 same 1,368 function names in the same order, `tier` and `execution_tier`
 verified, `load_error` 0, and a component whose compiled section is
-byte-identical to the object the retained view already publishes.
+byte-identical to the one the retained view already publishes (though the
+object carrying it is not).
 
 ## Result
 
@@ -265,10 +277,10 @@ frozen-text control answers exactly as the arm with no publication at all,
 which is what makes the body text the single differing input. The compiled
 sections agree with the answers: the frozen-body component's
 `component/timestamp_truncate` section is byte-identical to the retained
-view's object, 280 bytes either way (`body-compare.csv`, `compare_body.py`),
-so that arm republishes the image's own machine code. The fixed body's section
-is 264 bytes and differs from the retained one in 106 of them, so it is the
-only body whose instructions differ.
+view's, 280 bytes either way (`body-compare.csv`, `compare_body.py`), so that
+arm republishes the image's own machine code. The fixed body's section is 264
+bytes and differs from the retained one in 106 of them, so it is the only
+body whose instructions differ.
 
 Integrity and workload status: in all three arms container-overlay,
 container-root, container-files, container-server, all three client and worker
