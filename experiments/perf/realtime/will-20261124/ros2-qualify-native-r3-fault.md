@@ -3394,3 +3394,19 @@ Output is20261129-verify-ros2-scopes-noncontiguous. The single package stays
 fixed while it runs. No actual corrected publication or new metric is claimed
 from selection. Small evidence is noncontiguous-scoped-start-2481/selection.json;
 the next step consumes this job's real publication and workload output.
+
+2481 ends04:18:45UTC,return1/316.272s,peakPSS1,876,784,128B without
+exceeding its8GiB reference. Bootstrap publishes all nine trusted text roots
+with return0/linked9/pipeline_bugs0. The loop loads1,020trusted programs but
+publishes none: return-EFAULT(-14),linked0/operations0/pipeline_bugs150.
+Its291-line/16,146B kernel log records one CPA zero-PTE warning at
+__cpa_process_fault+0x50c, through ebpfos_ptview_prepare+0x1c5 and the proposed
+link root+0x248. The requested address is0x1c200007000. No order11 allocation
+warning, PCP unlink fault, BUG or Oops appears in this log. The allocation
+repair therefore clears the observed allocation warning but does not repair
+the publication-address failure. Guest export completes0/263.153s; ROS2
+never starts and controller-manager.txt.gz is absent. Every requested new
+metric remains missing. Full raw stays in the original store; the compact
+record is noncontiguous-scoped-run-2481/summary.json. The next step inspects
+the retained input and emitted address/metadata transport before any further
+guest; this unchanged component is not repeated.

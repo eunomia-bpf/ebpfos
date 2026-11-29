@@ -1,0 +1,50 @@
+{
+  "job": 2481,
+  "trial": "1795925601357328503",
+  "source_commit": "4dc77dfd93",
+  "started": "2026-11-29T04:13:29.486322562Z",
+  "ended": "2026-11-29T04:18:45.757966477Z",
+  "returncode": 1,
+  "elapsed_seconds": 316.272,
+  "peak_pss_bytes": 1876784128,
+  "aggregate_budget_exceeded": false,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-noncontiguous",
+  "planned_arms": 40,
+  "attempted_arms": ["00-native-workloads"],
+  "completed_workload_arms": 0,
+  "bootstrap": {
+    "returncode": 0,
+    "publication_error": 0,
+    "linked_entries": 9,
+    "loaded_programs": {"verified": 0, "trusted": 9},
+    "pipeline_bugs": 0
+  },
+  "loop_publication": {
+    "returncode": -14,
+    "publication_error": -14,
+    "linked_entries": 0,
+    "linked_operations": 0,
+    "loaded_programs": {"verified": 0, "trusted": 1020},
+    "pipeline_bugs": 150
+  },
+  "kernel_log": {
+    "bytes": 16146,
+    "lines": 291,
+    "warning_records": 1,
+    "bug_records": 0,
+    "oops_records": 0,
+    "warning_function": "__cpa_process_fault+0x50c/0x6d0",
+    "prepare_frame": "ebpfos_ptview_prepare+0x1c5/0x440",
+    "link_frame": "bpf_kernel_rule_link_create+0x248/0x1000",
+    "cpa_zero_pte_address": "0x1c200007000",
+    "order_11_warning_observed": false,
+    "pcp_unlink_fault_observed": false
+  },
+  "guest_export": {"returncode": 0, "elapsed_seconds": 263.1531722974032, "stop_reason": "guest completion marker"},
+  "execution_over_1000_us": null,
+  "execution_p99_us": null,
+  "completion_interval_p99_us": null,
+  "completion_interval_max_us": null,
+  "pgbench_tps": null,
+  "boundary": "Actual bootstrap publishes nine trusted roots. The contiguous-allocation warning is absent, but loop publication reaches a CPA zero-PTE failure before ROS2 starts. This does not establish complete repair or a performance result. Keep all raw output; no unchanged rerun."
+}
