@@ -2988,3 +2988,22 @@ publication-observation boot. A failed2435 must retain its actual outcome;
 no unchanged failing publication or timing arm is repeated. Further guest
 work requires a named component repair and its existing host preparation,
 as instructed by the coordinator. No further observation replay is queued.
+
+2435 ends01:50:33UTC,return1/469.697s,peakPSS1,843,616,768B without
+exceeding its declared8GiB reference. The first00-native-workloads arm
+reports514linked loop entries and233.016618ms publication, then panics in
+__get_pfnblock_flags_mask+0x44 through free_pcppages_bulk+0xe2,
+free_frozen_page_commit+0x1e3, __free_frozen_pages+0x1bd and
+tlb_remove_table_rcu+0x6f in RCU softirq. The interrupted task is in
+may_open+0x1a. These RIP records include the interrupt's saved context;
+they do not establish multiple independent faults. The243,227B/3,887-line
+compressed serial transcript has no realtime-start/end or completion marker.
+No execution deadline, execution p99, completion interval or TPS is available.
+Bootstrap output/final receipts were not exported; its six producer tiers
+therefore remain preparation evidence, not a recovered six-root load verdict.
+The head-directed change has not removed the blocker. This is a failed
+repair attempt, not a retained performance result, and the unchanged arm
+will not be replayed. The new fault identifies PCP draining of an RCU-freed
+table page as the next source/call-boundary investigation; it does not by
+itself identify the initial corrupting write. Full raw/selected queue evidence
+stays in the store and the compact summary is head-unlink-scoped-run-2435.
