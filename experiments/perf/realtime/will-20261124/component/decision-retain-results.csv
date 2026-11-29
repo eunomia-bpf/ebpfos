@@ -37,3 +37,4 @@ silent_tasks_startup_failure,2387,1795909910143607574,1,47.515,0,0,0
 silent_tasks_saved_stacks,2388,1795910128965953586,1,601.040,0,0,0
 linked_component_producer_table_plan,2389,1795910938569324823,0,11.897,5,0,0
 linked_component_producer_text_plan,2390,1795911035296357135,0,3.813,5,0,0
+linked_scoped_first_arm,2391,1795911103353519601,1,438.407,0,0,0

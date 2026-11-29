@@ -2666,3 +2666,18 @@ normal/site2392/trial1795911104346469960 is queued with the same resource
 declaration and no success dependency on2391. Both selected queue commands
 name their exact retained requests. Actual publication, completed arms and
 performance remain pending. Selection: linked-scoped-start-2391/selection.json.
+
+2391 ends00:19:02UTC,return1/438.407s. The first planned arm reaches
+1,020JIT-definition records and the loop's514entry publication
+(528,352,011ns), then faults at Native __rmqueue_pcplist+0x7eb.
+The fault stack now explicitly contains compiled ptview_bind+0x2a6 and
+compiled rule_bind_view+0x154 through task_rule_resolve+0x94. This is actual
+execution of the corrected component call closure beyond the recursive
+Native-bind lock defect. It does not repair the older PCP corruption:
+the allocation still unlinks a poisoned node. The236,783-byte,3,839-line
+serial has no completion, and no final bootstrap receipt is exported.
+Two RIP records are not two independent corruptions. Peak observed PSS
+is1,839,263,744bytes without budget excess. No timed arm completes, and no
+deadline/p99/interval/TPS result exists. Full compressed raw stays in the
+store; compact result: linked-scoped-run-2391/summary.json. Do not repeat
+this unchanged timed arm. Independent2392normal/site reporting continues.

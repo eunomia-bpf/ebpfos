@@ -1,0 +1,21 @@
+{
+  "job": "2391",
+  "trial": "1795911103353519601",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-linked",
+  "returncode": 1,
+  "elapsed_seconds": 438.407,
+  "peak_pss_bytes": 1839263744,
+  "serial_bytes": 236783,
+  "serial_lines": 3839,
+  "loaded_definition_records": 1020,
+  "fault_records": 1,
+  "rip_records": {"__rmqueue_pcplist+0x7eb/0x930": 2},
+  "fault_stack": ["__rmqueue_pcplist+0x7eb/0x930", "get_page_from_freelist+0x30c/0xee0", "__alloc_frozen_pages_noprof+0x108/0x210", "get_free_pages_noprof+0xd/0x40", "bpf_prog_ebpfos_ptview_bind+0x2a6/0x1000", "bpf_prog_ebpfos_rule_bind_view+0x154/0x1000", "task_rule_resolve+0x94/0x140", "do_syscall_64+0xb7/0x2d0"],
+  "loop_publication_ns": 528352011,
+  "loop_linked_entries": 514,
+  "completed_arms": 0,
+  "completion_markers": 0,
+  "final_bootstrap_receipt_exported": false,
+  "new_scoped_metrics": false,
+  "boundary": "The fault stack now establishes execution of the compiled corrected bind and compiled rule caller, beyond the earlier Native recursive-lock blocker. The PCP poisoned-node unlink persists during page allocation. Successful component emission and this executed call closure do not establish allocator repair. The loop publication window is not a deadline, execution-p99 or throughput measurement. Only the first planned arm is attempted; do not repeat this unchanged timed arm. Full compressed serial, generated commands and queue evidence remain in the store."
+}
