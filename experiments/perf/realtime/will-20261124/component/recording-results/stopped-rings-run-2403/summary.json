@@ -1,0 +1,175 @@
+{
+  "diagnostic": {
+    "job": 2403,
+    "trial": "1795912475975600459",
+    "returncode": 1,
+    "elapsed_seconds": 547.15,
+    "peak_pss_bytes": 1918053376
+  },
+  "reader": {
+    "job": 2409,
+    "trial": "1795913087909642565",
+    "returncode": 0,
+    "elapsed_seconds": 0.731,
+    "peak_pss_bytes": 75370496
+  },
+  "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ptview-stopped-rings",
+  "serial_bytes": 312351,
+  "serial_lines": 4327,
+  "completion_markers": 0,
+  "faults": {
+    "__get_pfnblock_flags_mask+0x44": 2,
+    "default_idle+0x12": 1
+  },
+  "ring_owners": [
+    {
+      "event": "perf_ring_owners",
+      "rings": 20,
+      "owners": 0,
+      "tasks": 72
+    }
+  ],
+  "ring_errors": [
+    {
+      "event": "perf_ring_error",
+      "cpu": 0,
+      "name": "kmalloc",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 1,
+      "name": "kmalloc",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 2,
+      "name": "kmalloc",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 3,
+      "name": "kmalloc",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 0,
+      "name": "kfree",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 1,
+      "name": "kfree",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 2,
+      "name": "kfree",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 3,
+      "name": "kfree",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 0,
+      "name": "ptview_unlink_before",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 1,
+      "name": "ptview_unlink_before",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 2,
+      "name": "ptview_unlink_before",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 3,
+      "name": "ptview_unlink_before",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 0,
+      "name": "ptview_refill_before",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 1,
+      "name": "ptview_refill_before",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 2,
+      "name": "ptview_refill_before",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 3,
+      "name": "ptview_refill_before",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 0,
+      "name": "ptview_refill_after",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 1,
+      "name": "ptview_refill_after",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 2,
+      "name": "ptview_refill_after",
+      "error": "78"
+    },
+    {
+      "event": "perf_ring_error",
+      "cpu": 3,
+      "name": "ptview_refill_after",
+      "error": "78"
+    }
+  ],
+  "stopped_tail_bytes": 0,
+  "decoded_bytes": 785672,
+  "total_bytes": 785672,
+  "lost_records": 0,
+  "allocation_count": 42,
+  "free_count": 0,
+  "refill_observations": {
+    "ptview_refill_before": 1534,
+    "ptview_refill_after": 1534
+  },
+  "invalid_unlinks": 0,
+  "stream": {
+    "bytes": 785672,
+    "error": null,
+    "compression": "gzip-1",
+    "compressed_limit_bytes": 1073741824,
+    "compressed_limit_reached": false,
+    "boundary": "Collector stop or compressed size bound may omit a still-running guest tail."
+  },
+  "new_scoped_metrics": false,
+  "boundary": "Fault snapshot finds0owners in72process leaders for reported PID78;20rings fail before page-table reads. No stopped perf bytes recovered and no tail analysis run. Missing owner could reflect PID-space mismatch or an exited/unlinked process; this result does not choose between them. Snapshot CPU0 is serial output and three CPUs idle. Fault transcript includes a kernel panic and PID0 swapper/0; this does not identify the PCP writer. Exported0invalid unlink samples is not allocator repair. Full raw and selected queue evidence remain in the store."
+}

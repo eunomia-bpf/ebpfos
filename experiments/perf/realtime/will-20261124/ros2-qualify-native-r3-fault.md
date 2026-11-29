@@ -2730,3 +2730,23 @@ explicitly does not add counts to the exported stream, since a collector can
 send bytes just before updating its tail. No breakpoint or timing observation
 is added. Actual stopped-ring reads and any missing fault sample still require
 KVM evidence; this is an observation extension, not a repaired allocator.
+
+2403/trial1795912475975600459 ends00:43:44UTC,return1/547.150s.
+The4,327-line,312,351-byte transcript has0completion markers, two RIP
+records at__get_pfnblock_flags_mask+0x44 and one atdefault_idle+0x12.
+The stopped snapshot has CPU0 in serial output and three idle CPUs. Its
+PID-only ring lookup traverses72process leaders and finds no owner for the
+reported PID78. All20rings fail before a page-table read, with0pending
+bytes recovered. This does not distinguish a PID-space mismatch from an
+exited or unlinked observer, and does not identify the earlier corruptor.
+No tail analysis is run on the empty artifact.
+
+2409/trial1795913087909642565 returns0/0.731s and decodes all785,672
+exported bytes with0loss records:42decision allocations,0frees and1,534
+each refill-before/after observations,0delivered malformed unlink samples.
+The collector has no error and does not reach its compressed bound. No
+allocator repair or new scoped result is established. Full raw, failed ring
+records and queue evidence stay in the store; compact result is
+stopped-rings-run-2403/summary.json. The next observation must retain the
+actual task identities and use an explicitly named observer process to
+resolve its mm, rather than interpret an absent PID as empty ring evidence.
