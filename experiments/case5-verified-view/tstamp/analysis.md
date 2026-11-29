@@ -43,9 +43,13 @@ than always agreeing; `body-verify.csv` carries both rows.
 `view-selection-20261128/publication-1622.csv` (1,368 verified names, 1,334
 bound entries in the retained run) is the actual list. Of the 401 indexed
 post-v7.1.8 fixes, 63 touch a name that list publishes. `presence.csv` records,
-per fix, whether the frozen tree already has it (the patch's own changed lines
-matched against `kernel/`): 27 show no line of the fix in the tree, 35 show
-some of it, and 1, a522dd871024, is wholly there.
+per fix, two counts: how many of the patch's own distinctive added lines are
+present in `kernel/`, and how many of the lines it removes are gone. The added
+side decides, because those lines exist only if the fix was applied; the removed
+side alone does not, since many of these patches were based on newer text than
+the frozen tree. By that rule 43 add no line the tree has, 17 add some, and 1,
+a522dd871024, adds all 2 of its lines, so that fix is already in the image;
+214897acc8c2 is deletion-only and its removal is applied.
 
 Chosen: 55a0c91000646b008261e3b1e15d1e774f3026e4, merged 2026-11-05, "vfs:
 preserve subsecond timestamps at filesystem time limits" (`timestamp_truncate`,
@@ -74,9 +78,9 @@ candidate that yields a verdict":
   case's three arms use.
 - 8189ab688f5a (`step_into_slowpath`, published) is the refwalk half of that
   race, and upstream withdrew it: 214897acc8c2 reverts it ("this bug class is
-  bigger than can be fixed with this simple patch"). `presence.csv` reads both
-  ways: 8189's own added lines are absent (0 of 4) and the revert's are
-  present (4 of 4), so the image holds the pre-8189 text.
+  bigger than can be fixed with this simple patch"). `presence.csv` agrees both
+  ways: 8189 adds 0 of 4 of its lines, and the revert, which is deletion-only,
+  has all 4 of its removals applied, so the image holds the pre-8189 text.
   Publishing 8189's body would publish a text upstream no longer has.
 - 7eb84d54fac5 (`__legitimize_mnt`, `mntput_no_expire`) needs
   `/sys/kernel/debug/mnt_get_count_delay_ms` and `# CONFIG_DEBUG_FS is not

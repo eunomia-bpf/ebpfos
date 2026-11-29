@@ -7,9 +7,16 @@ there and every line it removes should be gone when the fix is in the image.
 
 Short and boilerplate lines (braces, declarations, include lines) occur in
 unrelated code, so they are skipped; the longest few distinctive lines are
-enough to tell "the fix is here" from "the fix is not here". A fix with no
-distinctive line (a one-line deletion, a revert) is still measured from the
-lines it does change, and only a patch with nothing measurable is `unmeasured`.
+enough to tell "the fix is here" from "the fix is not here".
+
+The two sides are counted separately (`added` and `removed` columns) and the
+added side decides: `in-image` when every added line is present, `absent` when
+none is, `partial` otherwise. The removed side is reported but not decisive --
+many of these patches were based on newer text than the frozen tree, so a
+removed line can be missing because the tree is older, not because the fix is
+applied. A deletion-only patch, which has no added line to test, is
+`deletion-applied` or `deletion-absent`; one with no measurable line is
+`unmeasured`.
 
     presence.py --index <upstream-index.json> --publication publication-1622.csv \
                 --kernel <kernel tree> --out presence.csv
@@ -65,7 +72,8 @@ def main():
             continue
         patch_text = Path(entry['patch']).read_text(errors='replace')
         message = patch_text.split('\ndiff --git')[0]
-        matched = probes = 0
+        added = removed = 0
+        added_hit = removed_hit = 0
         missing_files = []
         for name, sides in changed_lines(patch_text).items():
             text = frozen_lines(name)
@@ -73,26 +81,40 @@ def main():
                 missing_files.append(name)
                 continue
             for side, lines in sides.items():
+                if not lines:
+                    continue
                 for line in sorted(lines, key=len, reverse=True)[:PROBE_PER_FILE]:
-                    probes += 1
-                    # an added line must be present, a removed line must be gone
-                    matched += (line in text) if side == 'add' else (line not in text)
-        if probes == 0:
-            verdict = 'unmeasured'
-        elif matched == probes:
-            verdict = 'in-image'
-        elif matched == 0:
-            verdict = 'absent'
+                    # an added line must be present; a removed line must be gone
+                    hit = (line in text) if side == 'add' else (line not in text)
+                    if side == 'add':
+                        added += 1
+                        added_hit += hit
+                    else:
+                        removed += 1
+                        removed_hit += hit
+        # The added side decides: a patch's own new lines exist in the tree only
+        # if the fix is there. The removed side is reported but not decisive --
+        # many of these patches were based on newer text than the frozen tree, so
+        # a removed line can be absent because the tree is older, not fixed.
+        if added:
+            if added_hit == added:
+                verdict = 'in-image'      # the whole fix is there
+            elif added_hit == 0:
+                verdict = 'absent'        # none of the fix is there
+            else:
+                verdict = 'partial'       # some of the fix is there
+        elif removed:                      # deletion-only patch, no added lines
+            verdict = 'deletion-applied' if removed_hit == removed else 'deletion-absent'
         else:
-            verdict = 'partial'
+            verdict = 'unmeasured'
         rows.append(dict(commit=entry['commit'], merged=entry['merged_date'][:10],
                          functions=' '.join(touched), verdict=verdict,
-                         probes=probes, matched=matched,
+                         added=f'{added_hit}/{added}', removed=f'{removed_hit}/{removed}',
                          absent_files=' '.join(missing_files),
                          refactor='yes' if 'No functional changes' in message else 'no',
                          selftests=' '.join(Path(p).name for p in (entry.get('userspace_test_paths') or []))))
     rows.sort(key=lambda r: (r['merged'], r['commit']))
-    columns = ('commit', 'merged', 'functions', 'verdict', 'probes', 'matched',
+    columns = ('commit', 'merged', 'functions', 'verdict', 'added', 'removed',
                'refactor', 'selftests', 'absent_files')
     with args.out.open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=columns, extrasaction='ignore')
@@ -105,7 +127,7 @@ def main():
     for row in rows:
         if row['verdict'] in ('in-image', 'unmeasured'):
             print(f"{row['verdict']:11} {row['commit'][:12]} {row['functions']} "
-                  f"{row['matched']}/{row['probes']} {row['absent_files']}")
+                  f"added {row['added']} removed {row['removed']} {row['absent_files']}")
 
 
 if __name__ == '__main__':
