@@ -387,7 +387,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 执行计数 996 的原始 perf 数据（2303）。11-26 起在同一最终镜像上补的计数臂（`retirement-20261125.md` 第 4 节，nginx/Redis/PostgreSQL/ROS 2）把集合并到 1,286 个不同入口，其中 1,165 个在镜像的 31,692 个定义内、即 31,691 个从 boot 运行的 3.68%；原始在 will。
 - LTP 1975、kselftest 1976、真实应用 1950–1952、编译 2094、M10 1812、case 1/2/4、ROS2 2153、case 5 2360–2362 都是 phobos 时期的作业。Git 里有汇总和小 CSV，完整原始归档在 phobos 的 raw 目录。
 - case 5 phobos 三臂的单窗口服务吞吐和尾延迟只在 phobos exports 里。
-- **2472 的 producer 包**：producer 2474/2475 已在 Git（2,442 个成员、842 个运行时对象），但**0 个最终 IR**，所以 2472 的调用面无法从 Git 重新读出（`callback-release-20261124/analysis.md`，184a700a5d）。
+- **2472 的 producer 包**：producer 2470 的包经 2474 留存、2475 转运后已在 Git（2,442 个成员、842 个运行时对象、0 个 `.bc`/`.bc.zst`/`.ll`），但**0 个最终 IR**（README 明说最终 IR 留在 phobos-vt，692 个 `entries.json.load_ir` 输入全部不在 Git），所以 2472 的调用面无法从 Git 重新读出（`callback-release-20261124/analysis.md`，184a700a5d）。
 
 will 上新测的有：stock 1395、第 8 项 1364/1372–1374、退役 1303–1416、第 24 项 1312–1338/1386、第 21 项（2317）、W1、case 2 agent、case 3 PREEMPT_RT（2009）、case 5 视图外臂、gVisor/VM（1540–1590，其 analysis 明写 will 16 CPU、与其他 lane 的 guest 并发）。11-27/28 又在 will 上加了一批，本节要一起读：case 5 gVisor 臂 2008 与 7.1.8 后回归 2306/2307（`gvisor-20261127`、`post718-20261128`）；上游 virtio 在线换上 2235 与 ext4 2259、双 PG 2251、高频切换 2273/2274（`upstream-live-20261128`）；更新流 2317 与固定版本流 2324（`update-stream-20261124/continuous-20261128`）。它们的 job 号与 11-23 的 virtio 十对（2324/2325）复用，引用时要连同 trial 号写。
 
