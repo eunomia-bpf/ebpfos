@@ -3410,3 +3410,18 @@ metric remains missing. Full raw stays in the original store; the compact
 record is noncontiguous-scoped-run-2481/summary.json. The next step inspects
 the retained input and emitted address/metadata transport before any further
 guest; this unchanged component is not repeated.
+
+The retained emitted component and frozen Native agree on the operation-set,
+operation-field, binding_changes and24-byte change-record layout. The emitted
+link root still calls Native ebpfos_rule_task_visit_changes with the address
+of its component-local collector. Native then invokes that collector through
+an indirect call. The operation visitor already resides inside the component;
+this task visitor is the remaining Native-to-component callback boundary in
+collection. The next candidate imports the unchanged task visitor into the
+same component through the existing producer. Its source body is identical
+to the frozen source, including selection, null handling and error propagation.
+This removes that boundary without adding a predicate, changing inputs or
+changing the collector algorithm. It is a transport repair candidate for
+the named2481address failure, not proof that this boundary caused the failure.
+Actual compiled closure must precede any guest; no unchanged observation or
+timed replay is submitted. The existing one persistent output is reused.

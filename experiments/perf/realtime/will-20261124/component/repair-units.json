@@ -24,5 +24,13 @@
     "roots": [
       "bpf_operations_visit_changes"
     ]
+  },
+  {
+    "source": "kernel/ebpfos/views.c",
+    "recipe": "kernel/ebpfos/.views.o.cmd",
+    "definition": "experiments/perf/realtime/will-20261124/component/task-text.c",
+    "roots": [
+      "ebpfos_rule_task_visit_changes"
+    ]
   }
 ]
