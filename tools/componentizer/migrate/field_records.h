@@ -327,7 +327,8 @@ void originalWrites(Record &before,const DataLayout &layout,GlobalVariable *nati
    }else if(!access.instruction->getType()->isPointerTy())continue;
   }
   if(access.address==Access::FieldBase||access.address==Access::FusedField||
-     (access.address==Access::PointerOperand&&access.instruction->getType()->isPointerTy())) {
+     (access.address==Access::PointerOperand&&access.instruction->getType()->isPointerTy()&&
+      !isa<CallBase>(access.instruction))) {
    bool writes=false;SmallVector<Value *,16> pending{access.instruction};std::set<Value *> seen;
    while(!pending.empty()&&!writes) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
