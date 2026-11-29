@@ -593,6 +593,22 @@
       "receipt": "/workspaces/store/queue/job-2909/trials/1795994441100064392/receipt.json",
       "log": "/workspaces/store/queue/job-2909/trials/1795994441100064392/worker.log",
       "observation": "Existing extractor emits all four selected lifetime bodies successfully in unique diagnostic directory; canonical partial manifest still requires producer refresh."
+    },
+    {
+      "job": 2910,
+      "trial": "1795994561982060440",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2910/trials/1795994561982060440/receipt.json",
+      "log": "/workspaces/store/queue/job-2910/trials/1795994561982060440/worker.log",
+      "observation": "One existing host test passes in 105.39s: archived inputs, unchanged independent record, private selected root extraction, ordinary weak map/helper composition and actual BPF backend emission. No kernel/app claim."
+    },
+    {
+      "job": 2911,
+      "trial": "1795994564372907855",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2911/trials/1795994564372907855/receipt.json",
+      "log": "/workspaces/store/queue/job-2911/trials/1795994564372907855/worker.log",
+      "observation": "Shared canonical units and linker rebuilt and installed into existing producer compiler paths; no kernel/image build."
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -1153,5 +1169,11 @@
     "weak_transport": "0660a63a31",
     "atomic_extraction_manifest": "a94fc6e080",
     "scope": "Ordinary weak linkage transport and manifest completion; no application repair claim"
+  },
+  "producer_transport_host_control": {
+    "job": 2910,
+    "result": "1 passed in 105.39s",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/host-producer-atomic-manifest",
+    "scope": "Actual units/linker and BPF emission; no kernel invocation or application execution"
   }
 }

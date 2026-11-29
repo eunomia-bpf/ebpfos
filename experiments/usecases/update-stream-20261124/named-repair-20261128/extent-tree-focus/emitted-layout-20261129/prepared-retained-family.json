@@ -1,0 +1,125 @@
+{
+  "proposals": [
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/ext4/super.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-12/layouts/fs/ext4/super.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/ext4/extents.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-12/layouts/fs/ext4/extents.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/ext4/fast_commit.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-12/layouts/fs/ext4/fast_commit.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/ext4/inode.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-12/layouts/fs/ext4/inode.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/ext4/ialloc.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-12/layouts/fs/ext4/ialloc.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units/fs/ext4/namei.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-12/layouts/fs/ext4/namei.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/super.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-13/layouts/fs/ext4/super.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/extents.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-13/layouts/fs/ext4/extents.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/fast_commit.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-13/layouts/fs/ext4/fast_commit.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/inode.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-13/layouts/fs/ext4/inode.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/ialloc.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-13/layouts/fs/ext4/ialloc.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/namei.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-13/layouts/fs/ext4/namei.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/super.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-14/layouts/fs/ext4/super.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/extents.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-14/layouts/fs/ext4/extents.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/fast_commit.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-14/layouts/fs/ext4/fast_commit.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/inode.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-14/layouts/fs/ext4/inode.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/ialloc.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-14/layouts/fs/ext4/ialloc.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/namei.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-14/layouts/fs/ext4/namei.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/super.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-16/layouts/fs/ext4/super.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/extents.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-16/layouts/fs/ext4/extents.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/fast_commit.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-16/layouts/fs/ext4/fast_commit.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/inode.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-16/layouts/fs/ext4/inode.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/ialloc.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-16/layouts/fs/ext4/ialloc.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/namei.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-16/layouts/fs/ext4/namei.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/super.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-17/layouts/fs/ext4/super.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/extents.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-17/layouts/fs/ext4/extents.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/fast_commit.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-17/layouts/fs/ext4/fast_commit.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/inode.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-17/layouts/fs/ext4/inode.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/ialloc.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-17/layouts/fs/ext4/ialloc.c/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units/fs/ext4/namei.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions/stage-17/layouts/fs/ext4/namei.c/layout-update.json"
+    }
+  ],
+  "scope": "Prepared layouts for the same named emitted-layout defect across the retained Source family; existing TU producer only, no original application cohort replay"
+}
