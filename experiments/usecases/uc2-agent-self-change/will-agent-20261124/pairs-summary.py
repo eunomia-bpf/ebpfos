@@ -56,7 +56,7 @@ def collect(run,destination,job,raw_root):
         result=target/'result.json'
         if result.exists():
             retained=json.loads(result.read_text())
-            if retained.get('nginx_errors'):return retained
+            if retained.get('nginx_errors')and 'maximum_child_rss_kib'in retained:return retained
         # Full arm evidence stays in raw. Repository destinations contain
         # only the compact observations and a pointer to that evidence.
         target.mkdir(parents=True,exist_ok=True)
@@ -69,6 +69,9 @@ def collect(run,destination,job,raw_root):
         build=json.loads((source/'build-metrics.json').read_text())
         record=dict(arm=source.name,returncode=int(row['returncode']),
             build_seconds=build['wall_ns']/1e9,build_rc=build['returncode'],
+            child_user_seconds=build.get('child_user_seconds'),
+            child_system_seconds=build.get('child_system_seconds'),
+            maximum_child_rss_kib=build.get('maximum_child_rss_kib'),
             elf_rc=build['elf_returncode'],validation_rc=build.get('validation_returncode'),
             return_codes=codes,service_p99_ms={k:v['value'] for k,v in metrics.items() if k.endswith('.p99')},
             nginx_errors=metrics['nginx.requests']['errors'],
