@@ -1,0 +1,15 @@
+{
+  "files": 9114,
+  "codec": "gzip",
+  "level": 1,
+  "before_bytes": 2205254768,
+  "after_bytes": 1158114921,
+  "volume_before": {
+    "total_bytes": 677378711552,
+    "available_bytes": 37376532480
+  },
+  "volume_after": {
+    "total_bytes": 677378711552,
+    "available_bytes": 38255058944
+  }
+}
