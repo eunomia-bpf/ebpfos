@@ -1,0 +1,89 @@
+index,commit,target,program,program_id,target_btf_id,table_only,load_error,execution_tier,receipt_copies_same_name,final_load_error,final_program_id,target_binding_error,refusal
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,__ext4_iget,__ext4_iget,0,53337,False,0,,1,-2,0,,"The function __ext4_error with variable args is unsupported.
+The function __ext4_error_inode with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.15'.
+verification time 13945 usec
+stack depth 200+112+0+8+0+0+0+0+0+0+0+0+0+0+0+64+88+312+0+0+0+24+0+0+0+0+0+0+0+0+16+0+16+0+0+0+0+0+0+0+0+0+0+32+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,__ext4_read_dirblock,__ext4_read_dirblock,1870,53349,False,0,trusted,1,0,1870,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_ext_migrate,ext4_ext_migrate,1868,82802,False,0,trusted,1,0,1868,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_init_inode,ext4_fc_init_inode,1866,82844,False,0,trusted,1,0,1866,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_replay_link_internal,ext4_fc_replay_link_internal,1864,82852,False,0,trusted,1,0,1864,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_set_bitmaps_and_counters,ext4_fc_set_bitmaps_and_counters,1862,82855,False,0,trusted,1,0,1862,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_submit_bh,ext4_fc_submit_bh,1860,82857,False,0,trusted,1,0,1860,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_track_inode,ext4_fc_track_inode,1858,82862,False,0,trusted,1,0,1858,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_track_template,ext4_fc_track_template,1856,82865,False,0,trusted,1,0,1856,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_update_stats,ext4_fc_update_stats,1854,82867,False,0,trusted,1,0,1854,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_write_inode,ext4_fc_write_inode,1852,82868,False,0,trusted,1,0,1852,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_fc_write_inode_data,ext4_fc_write_inode_data,1850,82869,False,0,trusted,1,0,1850,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_get_fc_inode_loc,ext4_get_fc_inode_loc,0,82940,False,-2,,1,-2,0,,"The function __ext4_error with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.15'.
+verification time 1531 usec
+stack depth 112
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_init_orphan_info,ext4_init_orphan_info,1846,83022,False,0,trusted,1,0,1846,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_mb_init,ext4_mb_init,1844,83131,False,0,trusted,1,0,1844,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_mb_release,ext4_mb_release,1842,83152,False,0,trusted,1,0,1842,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_notify_error_sysfs,ext4_notify_error_sysfs,1840,83195,False,0,trusted,1,0,1840,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_process_orphan,ext4_process_orphan,1838,83222,False,0,trusted,1,0,1838,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_split_extent_at,ext4_split_extent_at,1836,83302,False,0,trusted,1,0,1836,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_xattr_ibody_set,ext4_xattr_ibody_set,1834,83383,False,0,trusted,1,0,1834,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_xattr_inode_array_free,ext4_xattr_inode_array_free,1832,83386,False,0,trusted,1,0,1832,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_xattr_inode_dec_ref_all,ext4_xattr_inode_dec_ref_all,1830,83387,False,0,trusted,1,0,1830,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_xattr_inode_get,ext4_xattr_inode_get,1828,83389,False,0,trusted,1,0,1828,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_xattr_inode_inc_ref_all,ext4_xattr_inode_inc_ref_all,1826,83391,False,0,trusted,1,0,1826,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_xattr_inode_lookup_create,ext4_xattr_inode_lookup_create,1824,83392,False,0,trusted,1,0,1824,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4_xattr_set_entry,ext4_xattr_set_entry,1822,83401,False,0,trusted,1,0,1822,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,ext4fs_dirhash,ext4fs_dirhash,1819,83416,False,0,trusted,1,0,1819,0,
+11,576c783cc0d6395feaa56d4a89f2b7b4933a5a3d,swap_inode_boot_loader,swap_inode_boot_loader,0,105141,False,-524,,1,-524,0,,"trusted kernel tier: no resident native target; no entry binding
+trusted kernel tier: safety proof skipped
+verification time 47508 usec
+stack depth 168+0+0+0+0+0+0+0+80+24+0+0+0+0+0+8+0+0+0+0+0+32+0+0+64+0+0+0+0+0+0+576+0+40+32+16+40+24+24+0+48+0+0+0+16+0+16+0+0+0+72+128+64+0+0+80+80+96+0+16+0+0+16+0+88+312+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,__ext4_iget,__ext4_iget,0,53337,False,0,,1,-2,0,,"The function __ext4_error with variable args is unsupported.
+The function __ext4_error_inode with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.15'.
+verification time 13127 usec
+stack depth 200+112+0+8+0+0+0+0+0+0+0+0+0+0+0+64+88+312+0+0+0+24+0+0+0+0+0+0+0+0+16+0+16+0+0+0+0+0+0+0+0+0+0+32+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,__ext4_read_dirblock,__ext4_read_dirblock,1955,53349,False,0,trusted,1,0,1955,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_ext_migrate,ext4_ext_migrate,1953,82802,False,0,trusted,1,0,1953,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_init_inode,ext4_fc_init_inode,1951,82844,False,0,trusted,1,0,1951,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_replay_link_internal,ext4_fc_replay_link_internal,1949,82852,False,0,trusted,1,0,1949,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_set_bitmaps_and_counters,ext4_fc_set_bitmaps_and_counters,1947,82855,False,0,trusted,1,0,1947,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_submit_bh,ext4_fc_submit_bh,1945,82857,False,0,trusted,1,0,1945,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_track_inode,ext4_fc_track_inode,1943,82862,False,0,trusted,1,0,1943,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_track_template,ext4_fc_track_template,1941,82865,False,0,trusted,1,0,1941,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_update_stats,ext4_fc_update_stats,1939,82867,False,0,trusted,1,0,1939,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_write_inode,ext4_fc_write_inode,1937,82868,False,0,trusted,1,0,1937,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_fc_write_inode_data,ext4_fc_write_inode_data,1935,82869,False,0,trusted,1,0,1935,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_get_fc_inode_loc,ext4_get_fc_inode_loc,0,82940,False,-2,,1,-2,0,,"The function __ext4_error with variable args is unsupported.
+ldimm64 failed to find the address for kernel symbol '.str.15'.
+verification time 1477 usec
+stack depth 112
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_init_orphan_info,ext4_init_orphan_info,1931,83022,False,0,trusted,1,0,1931,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_mb_init,ext4_mb_init,1929,83131,False,0,trusted,1,0,1929,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_mb_release,ext4_mb_release,1927,83152,False,0,trusted,1,0,1927,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_notify_error_sysfs,ext4_notify_error_sysfs,1925,83195,False,0,trusted,1,0,1925,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_process_orphan,ext4_process_orphan,1923,83222,False,0,trusted,1,0,1923,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_split_extent_at,ext4_split_extent_at,1921,83302,False,0,trusted,1,0,1921,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_xattr_ibody_set,ext4_xattr_ibody_set,1919,83383,False,0,trusted,1,0,1919,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_xattr_inode_array_free,ext4_xattr_inode_array_free,1917,83386,False,0,trusted,1,0,1917,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_xattr_inode_dec_ref_all,ext4_xattr_inode_dec_ref_all,1915,83387,False,0,trusted,1,0,1915,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_xattr_inode_get,ext4_xattr_inode_get,1913,83389,False,0,trusted,1,0,1913,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_xattr_inode_inc_ref_all,ext4_xattr_inode_inc_ref_all,1911,83391,False,0,trusted,1,0,1911,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_xattr_inode_lookup_create,ext4_xattr_inode_lookup_create,1909,83392,False,0,trusted,1,0,1909,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4_xattr_set_entry,ext4_xattr_set_entry,1907,83401,False,0,trusted,1,0,1907,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,ext4fs_dirhash,ext4fs_dirhash,1904,83416,False,0,trusted,1,0,1904,0,
+12,cf3c71eed0b7c089f96905fdfe3cec994737f24f,swap_inode_boot_loader,swap_inode_boot_loader,0,105141,False,-524,,1,-524,0,,"trusted kernel tier: no resident native target; no entry binding
+trusted kernel tier: safety proof skipped
+verification time 44314 usec
+stack depth 168+0+0+0+0+0+0+0+80+24+0+0+0+0+0+8+0+0+0+0+0+32+0+0+64+0+0+0+0+0+0+576+0+40+32+16+40+24+24+0+48+0+0+0+16+0+16+0+0+0+72+128+64+0+0+80+80+96+0+16+0+0+16+0+88+312+0
+processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
