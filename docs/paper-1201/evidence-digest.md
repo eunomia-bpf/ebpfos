@@ -1,6 +1,6 @@
 # 证据摘要：审稿人视角（2026-11-24）
 
-读取时间 2026-11-24 23:20–23:40 UTC，读取的 origin/main 为 ddecdcdb79。只读 Git 里已发布的 analysis.md、CSV、docs/evaluation.md、docs/paper-1201/{todo.md,rq.md,draft/}。最终镜像是内核 c6426300d8（下称 c642）的 Native 和 AOT。没有运行任何作业。
+读取时间 2026-11-24 23:20–23:40 UTC，读取的 origin/main 为 ddecdcdb79；**11-25、11-27/28、11-29 三节及正文里带日期的括号是后来补的**，每条都按当时发布的记录重写，未回改 11-24 的读数。只读 Git 里已发布的 analysis.md、CSV、docs/evaluation.md、docs/paper-1201/{todo.md,rq.md,draft/}。最终镜像是内核 c6426300d8（下称 c642）的 Native 和 AOT。没有运行任何作业。
 
 状态的含义：
 - 完成：问题要求的数字已在 c642 上测出并发布；
