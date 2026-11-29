@@ -1,0 +1,29 @@
+{
+  "job": 2449,
+  "trial": "1795918728586777185",
+  "records": [
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/producer/candidate-units/fs/ext4/super.c",
+      "returncode": 0,
+      "roots": 115,
+      "restored_aliases": [
+        {
+          "function": "init_once.20843",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/producer/candidate-units/fs/ext4/super.c/compiled/726/lowered.bc"
+        }
+      ]
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/producer/candidate-units/fs/ext4/super.c",
+      "returncode": 0,
+      "roots": 114,
+      "restored_aliases": [
+        {
+          "function": "init_once.20843",
+          "unit": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/producer/candidate-units/fs/ext4/super.c/compiled/726/lowered.bc"
+        }
+      ]
+    }
+  ],
+  "guest": false
+}
