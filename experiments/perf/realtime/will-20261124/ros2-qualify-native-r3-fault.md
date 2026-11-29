@@ -2810,3 +2810,14 @@ shortened, replaced or added, and no allocator or publication path changes.
 The focused KVM continuation must establish that linked-free registration
 finishes and the observer remains available for the existing fault snapshot;
 source syntax alone establishes neither result.
+
+2414/trial1795914079564449917 selects that focused continuation at
+01:01:20UTC, VERIFY/kvm8GiB reference,12GiB address-space bound and25GiB
+available before submission. Existing prepare returns0, four actual shells
+pass sh-n and the staged observer parses with its mutable filter argument.
+The exact selected request, lane, group and memory were read back. Same2390
+component, original untimed first arm, seeds and600s bound remain; only the
+observer's named defect and raw destination change. Actual registration,
+process survival, stopped-ring reads and earlier writer remain pending.
+Compact selection is filter-buffer-start-2414/selection.json. No timing cohort
+is repeated and no allocator repair or new scoped metric is established.
