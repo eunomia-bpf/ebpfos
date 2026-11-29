@@ -36,3 +36,9 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2639,public-Source-linker-production-install,0,True,,,,,,existing shared linker installed incrementally;no Native/kernel/image build
 2640,stage14-generated-Source-provider-component,0,True,,,,,,existing producer;two actual entries/one object;no frontend/image/native exception/producer failure
 2641,stage14-generated-Source-provider-load,0,False,,,,,,component CLI1/receipt-2;program IDs0;libbpf missing BTF for __SCT__tp_func_ext4_fc_lock_updates before program submit;no publication/application
+2642,pre-program-load-warning-compatibility-build,0,True,,,,,,image-link/image_export/existing-worker targets only;no image generation
+2644,pre-program-load-worker-missing-output-directory,1,False,,,,,,queue Failed134;receipt1;fixture fopen assertion before worker execution;raw preserved
+2645,pre-program-load-warning-reader-control,0,True,,,,,,existing test_small_packages passes1/1.34s
+2646,pre-program-load-warning-KVM-proof,0,True,,,,,,component still CLI1/receipt-2/no programs/publication;both entry load_rejection fields now preserve exact missing SCT BTF warning
+2647,pre-program-load-warning-production-install,0,True,,,,,,shared production image-link installed;Native/image unchanged
+2648,pre-program-load-worker-corrected-output-directory,0,True,,,,,,same existing worker fixture/losses1/census0 after required data output directory preparation;no kernel execution

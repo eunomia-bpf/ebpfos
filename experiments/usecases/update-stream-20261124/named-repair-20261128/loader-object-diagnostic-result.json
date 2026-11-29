@@ -1,0 +1,357 @@
+{
+  "jobs": [
+    {
+      "job": 2642,
+      "trial": "1795952393898939049",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "image-link",
+          "--target",
+          "image_export",
+          "--target",
+          "test-image-export-workers",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2642",
+        "key": "job-2642",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2642"
+      },
+      "receipt": {
+        "job": "2642",
+        "key": "job-2642",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2642/trials/1795952393898939049/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:39:54.521806775Z",
+              "start": "2026-11-29T11:39:54.638017491Z",
+              "end": "2026-11-29T11:39:57.836148098Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795952398.2189777,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2644,
+      "trial": "1795952467170164478",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=4294967296",
+          "--",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/test-image-export-workers",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-loader-object-diagnostic-workers-20261129",
+          "1",
+          "0"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2644",
+        "key": "job-2644",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2644"
+      },
+      "receipt": {
+        "job": "2644",
+        "key": "job-2644",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2644/trials/1795952467170164478/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:41:07.673274465Z",
+              "start": "2026-11-29T11:41:07.784051712Z",
+              "end": "2026-11-29T11:41:08.236006614Z",
+              "result": {
+                "Failed": 134
+              }
+            }
+          }
+        },
+        "ended": 1795952468.587207,
+        "returncode": 1
+      }
+    },
+    {
+      "job": 2645,
+      "trial": "1795952467807370224",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=4294967296",
+          "--",
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "verifier/tools/componentizer/effects/test_loader.py::test_small_packages"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2645",
+        "key": "job-2645",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2645"
+      },
+      "receipt": {
+        "job": "2645",
+        "key": "job-2645",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2645/trials/1795952467807370224/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:41:08.408431904Z",
+              "start": "2026-11-29T11:41:08.714779689Z",
+              "end": "2026-11-29T11:41:11.835806229Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795952472.2376509,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2646,
+      "trial": "1795952468534372434",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/usecases/update-stream-20261124/packages.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-provider-load-diagnostic-20261129",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-trace-public-storage-20261129/provider-component",
+          "--map-create-package",
+          "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2646",
+        "key": "job-2646",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2646"
+      },
+      "receipt": {
+        "job": "2646",
+        "key": "job-2646",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2646/trials/1795952468534372434/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:41:09.170378085Z",
+              "start": "2026-11-29T11:41:09.454265017Z",
+              "end": "2026-11-29T11:41:17.518543948Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795952477.9731889,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2647,
+      "trial": "1795952469298549332",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "image-link",
+          "--output",
+          "/workspaces/store/trees/edit-loop-native/compiler/image-link",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2647",
+        "key": "job-2647",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2647"
+      },
+      "receipt": {
+        "job": "2647",
+        "key": "job-2647",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2647/trials/1795952469298549332/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:41:09.935656316Z",
+              "start": "2026-11-29T11:41:10.203406574Z",
+              "end": "2026-11-29T11:41:11.833804487Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795952472.3952203,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2648,
+      "trial": "1795952505504981508",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=4294967296",
+          "--",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/test-image-export-workers",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-loader-object-diagnostic-workers-20261129",
+          "1",
+          "0"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2648",
+        "key": "job-2648",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2648"
+      },
+      "receipt": {
+        "job": "2648",
+        "key": "job-2648",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2648/trials/1795952505504981508/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:41:46.005160310Z",
+              "start": "2026-11-29T11:41:46.173241652Z",
+              "end": "2026-11-29T11:41:55.040853579Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795952515.4100802,
+        "returncode": 0
+      }
+    }
+  ],
+  "raw_archive": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-provider-load-diagnostic-20261129/load-output.tar.gz",
+  "component_outcome": -2,
+  "entry_loads": [
+    {
+      "target": "__traceiter_ext4_fc_lock_updates",
+      "object": "object-0.o.gz",
+      "load_error": -2,
+      "program": "__traceiter_ext4_fc_lock_updates",
+      "program_id": 0,
+      "target_btf_id": 0,
+      "target_binding": null,
+      "publication": null,
+      "tier": "pipeline_bug",
+      "context": {
+        "program_type": 0,
+        "attach_type": 0,
+        "flags": 0,
+        "attach_btf_id": 0
+      },
+      "verified_error": 0,
+      "rejection": null,
+      "verifier_log": null,
+      "load_rejection": "libbpf: failed to find BTF for extern '__SCT__tp_func_ext4_fc_lock_updates': -2\n",
+      "native_error": 0,
+      "native_rejection": null
+    },
+    {
+      "target": "__probestub_ext4_fc_lock_updates",
+      "object": "object-0.o.gz",
+      "load_error": -2,
+      "program": "__probestub_ext4_fc_lock_updates",
+      "program_id": 0,
+      "target_btf_id": 0,
+      "target_binding": null,
+      "publication": null,
+      "tier": "pipeline_bug",
+      "context": {
+        "program_type": 0,
+        "attach_type": 0,
+        "flags": 0,
+        "attach_btf_id": 0
+      },
+      "verified_error": 0,
+      "rejection": null,
+      "verifier_log": null,
+      "load_rejection": "libbpf: failed to find BTF for extern '__SCT__tp_func_ext4_fc_lock_updates': -2\n",
+      "native_error": 0,
+      "native_rejection": null
+    }
+  ],
+  "loaded_programs": {
+    "verified": 0,
+    "trusted": 0
+  },
+  "publication_attempted": false,
+  "scope": "diagnostic-only repair of2641;unchanged Source provider ELF/guest;no applications",
+  "initial_worker_fixture_error": "2644 output directory absent;fixture fopen assertion134;directory prepared and same required arguments repeated2648"
+}

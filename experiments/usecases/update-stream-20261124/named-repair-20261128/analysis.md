@@ -288,8 +288,20 @@ preserves the existing print callback, and uses that warning only when an
 errored entry lacks its own kernel diagnostic. The original load result,
 retries, publication behavior and borrowed AOT/census logger remain unchanged.
 The existing missing-data continuation fixture now checks that this actual
-missing symbol reaches its receipt. Build2642 and a focused re-read of the
+missing symbol reaches its receipt. Build2642 and a focused reload of the
 unchanged provider object will validate the diagnostic repair; no application
 cohort is replayed.
+
+Build2642 returns0 for the live loader and both embedded-export targets;
+production install2647 returns0. Existing reader control2645 passes1/1.34s.
+Initial worker control2644 omitted its output directory and stops at the
+fixture's file-open assertion (queue134/outer receipt1); after preparing that
+data directory,the same worker arguments in2648 return0. The raw failed
+attempt is preserved. Actual focused KVM2646 again retains component-2,
+program IDs0 and no publication for the unchanged provider object,but now
+both `load_rejection` fields contain the exact missing-SCT BTF warning.
+`loader-object-diagnostic-result.json` retains every request,receipt and the
+new raw archive. This proves the missing diagnostic is repaired;it supplies
+no callable,verifier success,Source execution or application claim.
 
 A bounded read-only comparison of actual Native BTF and the retained linked stage12 object finds one layout variant each for inode,ext4_inode_info,super_block and ext4_sb_info. Their sizes and every member name/bit offset/bitfield width match;inode.i_wb_list is at bit1984(byte248),matching the Native fault disassembly. This rules out a simple BTF member-offset difference in these four recorded types,not incorrect emitted GEPs,other types or a corrupting write. The faulting Native instruction writes the writeback-list previous pointer's next link;the original writer remains unidentified. No component or layout is changed based on this observation.
