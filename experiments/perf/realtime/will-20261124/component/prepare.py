@@ -55,6 +55,8 @@ def main():
     parser.add_argument('--roots', nargs='+', help='publication roots; other replaced definitions stay in their callers')
     parser.add_argument('--additional-units', type=Path,
                         help='additional source/recipe/definition/roots records in this same component')
+    parser.add_argument('--base-package', type=Path,
+                        help='retain the existing package entries, replacing only the selected targets')
     args = parser.parse_args()
 
     source = ROOT / 'kernel' / args.source
@@ -66,6 +68,7 @@ def main():
                   definition=str(args.definition), recipe=str(args.recipe),
                   image_build=False, guest=False, publication=False)
     if units: record['additional_units'] = units
+    if args.base_package: record['base_package'] = str(args.base_package)
     if args.dry_run:
         print(json.dumps(record))
         return
@@ -154,6 +157,10 @@ def main():
     entries = json.loads((bound / 'entries.json').read_text())
     for entry in entries:
         entry['tier'] = 'trusted'
+    if args.base_package:
+        targets = {entry['target'] for entry in entries}
+        previous = json.loads((args.base_package / 'entries.json').read_text())
+        entries = [entry for entry in previous if entry['target'] not in targets] + entries
     package(entries, args.out / 'package')
     record.update(package=str(args.out / 'package'), changed_source=str(changed),
                   overlay=str(overlay), entries=len(entries),

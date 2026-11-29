@@ -1,0 +1,16 @@
+{
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "source": "kernel/time/hrtimer.c",
+  "recipe": "kernel/time/.hrtimer.o.cmd",
+  "definition": "experiments/perf/realtime/will-20261124/component/sleeper-expiry.c",
+  "roots": ["do_nanosleep", "hrtimer_nanosleep"],
+  "base_package": "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+  "producer_output": "/workspaces/store/trees/edit-loop-native/raw/case3-sleeper-expiry",
+  "bootstrap_package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "run": "20261129-verify-ros2-scopes-sleeper-expiry",
+  "cohort": "Original 1640 forty plans and commands; changed loop package plus unchanged ten-root global repair; no quiet lock, tuning or repeat",
+  "comparison_jobs": [1725, 2009],
+  "code_generation_control_commit": "33940da22a",
+  "implementation_scope": "Ordinary first-enqueue reprogram request only; the frozen active/deferred/remote paths retain their behavior",
+  "results": "Pending emitted closure, host prepare and actual guest execution"
+}
