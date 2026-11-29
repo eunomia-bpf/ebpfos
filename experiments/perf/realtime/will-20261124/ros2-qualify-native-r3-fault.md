@@ -3304,3 +3304,14 @@ the guest's lifetime. Original commands,1000us period,60s duration,5s warmup,
 ordinary/site preparation covers only the new link root's original/candidate
 objects (two requests), beside publication. No new metric or runtime repair
 claim follows from these host preparations.
+
+2475/trial1795924216544727608 queues03:50:17UTC on8f7c800e69 for
+that repaired original40-arm command; independent2476/trial1795924217574147242
+queues03:50:18UTC for the two new link-root diagnostic requests. Selected
+live queue commands resolve to the exact requests, VERIFY/kvm8GiB reference,
+12GiB address-space limit and shared checkout;21GiB was available before
+submission. The one package stays fixed while these readers use it. No
+nine-root execution or new metric is claimed from selection. Small evidence
+is owned-changes-scoped-start-2475/selection.json. The next step consumes
+actual publication, fault/completion and scoped output, without replaying an
+unchanged failure or treating standalone diagnostics as a publication gate.

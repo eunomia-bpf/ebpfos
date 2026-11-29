@@ -1,0 +1,42 @@
+{
+  "source_commit": "8f7c800e69",
+  "available_memory_gib_before_submission": 21,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "package_roots": 9,
+  "package_mutation_while_readers_run": false,
+  "scoped": {
+    "job": 2475,
+    "trial": "1795924216544727608",
+    "request": "/workspaces/store/queue/job-2475/trials/1795924216544727608/request.json",
+    "status_at_selection": "Queued",
+    "enqueued": "2026-11-29T03:50:17.104938039Z",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-owned-changes",
+    "plans": 40,
+    "period_us": 1000,
+    "duration_seconds": 60,
+    "warmup_seconds": 5,
+    "pairs": 10,
+    "cpus": 4,
+    "guest_memory_mib": 4096,
+    "bootstrap": "Global image-link ready before scoped publishers, held through guest shutdown."
+  },
+  "ordinary_site": {
+    "job": 2476,
+    "trial": "1795924217574147242",
+    "request": "/workspaces/store/queue/job-2476/trials/1795924217574147242/request.json",
+    "status_at_selection": "Queued",
+    "enqueued": "2026-11-29T03:50:18.119968455Z",
+    "out": "/workspaces/store/trees/edit-loop-native/raw/ptview-owned-changes-sites-20261129",
+    "requests": 2,
+    "functions": ["bpf_kernel_rule_link_create"],
+    "publication_gate": false
+  },
+  "selected_live_requests_checked": true,
+  "lane": "VERIFY",
+  "group": "kvm",
+  "memory_gib": 8,
+  "address_space_limit_bytes": 12884901888,
+  "cwd": "/workspaces/repository",
+  "named_repair": "Deferred callback instruction bytes are copied into owned collector storage; the frozen LTO link caller is replaced with this collector in the existing component closure.",
+  "boundary": "Selection only. No actual nine-root publication or new scoped metrics established. Original1640commands/settings unchanged apart from the named component repair and raw destination; no pilot, unchanged observer replay, quiet-host timing, tuning, new check or frozen artifact change."
+}
