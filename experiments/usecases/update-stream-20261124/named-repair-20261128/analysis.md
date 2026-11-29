@@ -546,6 +546,7 @@ use Native `__static_call_update`. Only this new cross-program control runs;
 |Storage/linking|One key definition retained;eight undefined key references become absolute references to one nonzero address.|
 |Retention|After the userspace objects close,the owner program remains present through its explicit bpffs pin.|
 |2690|Existing image-link,libcomponent.so,image_export and test-image-export-workers build0 under the shared toolchain lock;host compatibility only,kernel CC/LD/AR lines0.|
+|2691|Same frozen Native and guest settings;ordinary Source map fields initialized to the native key base and key+8 both match in both consumers;storage prepare/load/Source init/main/peer test/probes/launch0. Existing Source function-pointer initializers and both direct-call sequences also pass.|
 
 No kernel failure header or kernel CC/LD/AR line appears in the retained
 logs. The cold allocation does not initialize or create the component's
@@ -567,3 +568,15 @@ implementation work;the five real SCT failures remain open.
 All selected request/receipt details,Native ELF symbol states,stored values
 and raw paths are in `source-shared-static-call-diagnostic.json`. The
 linked consumer ELF and all original records stay in the raw guest export.
+
+The2691 extension addresses ordinary Source data fields which point into
+shared native storage. The cold binder resolves the outer ELF data symbol
+as well as NativeSequence symbols. For the allocation-only open,it gives
+that unused outer declaration an absolute zero placeholder;the allocation
+program creates only its address map and does not read those fields. After
+allocation,the real address replaces it before consumer opening. The
+existing Source initializer writes SHN_ABS relocations with their original
+addends into the consumers' ordinary maps. The actual ELF has key-pointer
+addends0 and8. This is the field representation needed for a Source
+tracepoint's key pointer,not yet the complete Source tracepoint or SCT
+lowering. No request-path address lookup/check or Native fallback is added.

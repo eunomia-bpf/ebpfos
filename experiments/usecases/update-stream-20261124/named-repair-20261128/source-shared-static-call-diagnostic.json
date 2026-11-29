@@ -222,5 +222,101 @@
     },
     "kernel_CC_LD_AR_lines": [],
     "scope": "Host compile/link only;no application execution."
+  },
+  "native_data_pointer_initializers": {
+    "job": "2691",
+    "source_commit": "aa884e401bdaa2394c81f3ab6ab24d3c8997cb50",
+    "request_path": "/workspaces/store/queue/job-2691/trials/1795963510395930173/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "tools/componentizer/whole_kernel/test-function-units.py",
+        "--splitter",
+        "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+        "--linker",
+        "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-shared-native-pointers-20261129",
+        "--source-shared-static-calls-only",
+        "--compiler",
+        "/workspaces/.agent-state/toolchain/llvm-bpf/bin/bpf-codegen",
+        "--retarget",
+        "/workspaces/.agent-state/toolchain/llvm-bpf/bin/inlineasm-retarget",
+        "--kernel-image",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2691",
+      "key": "job-2691",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2691"
+    },
+    "receipt_path": "/workspaces/store/queue/job-2691/trials/1795963510395930173/receipt.json",
+    "receipt": {
+      "job": "2691",
+      "key": "job-2691",
+      "snapshot": null,
+      "lane": "USECASE",
+      "task": {
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2691/trials/1795963510395930173/request.json --home /workspaces/store/queue",
+        "path": "/workspaces/repository",
+        "group": "kvm",
+        "priority": 0,
+        "status": {
+          "Done": {
+            "enqueued_at": "2026-11-29T14:45:11.020373336Z",
+            "start": "2026-11-29T14:45:11.126229716Z",
+            "end": "2026-11-29T14:45:23.001977294Z",
+            "result": "Success"
+          }
+        }
+      },
+      "ended": 1795963523.3711047,
+      "returncode": 0
+    },
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-shared-native-pointers-20261129",
+    "host_available_gib_before_submit": 21,
+    "outputs": {
+      "launch.rc": "0\n",
+      "check.stdout": "SOURCE_NATIVE_STORAGE object=0 rc=0 symbols=1\nSOURCE_STORAGE_LOAD object=0 trusted=1 rc=0\nSOURCE_INITIALIZERS object=0 rc=0\nSOURCE_STORAGE_RESULT object=0 test_rc=0 retval=0\nSOURCE_STORAGE_PEER object=0 test_rc=0 retval=0\nSOURCE_NATIVE_OWNER object=0 retained_pin=1\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
+      "check.stderr": "libbpf: elf: skipping unrecognized data section(3) .stack_sizes\nlibbpf: elf: skipping relo section(4) .rel.stack_sizes for section(3) .stack_sizes\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: elf: skipping relo section(11) .rel.data for section(10) .data\nlibbpf: elf: skipping unrecognized data section(13) .BPF.native_exports\nlibbpf: elf: skipping unrecognized data section(3) .stack_sizes\nlibbpf: elf: skipping relo section(4) .rel.stack_sizes for section(3) .stack_sizes\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: elf: skipping relo section(11) .rel.data for section(10) .data\nlibbpf: elf: skipping unrecognized data section(13) .BPF.native_exports\n"
+    },
+    "Source_native_data_pointer_relocations": [
+      {
+        "section": ".data",
+        "offset": 16,
+        "type": 2,
+        "addend": 0,
+        "symbol_section": 0
+      },
+      {
+        "section": ".data",
+        "offset": 24,
+        "type": 2,
+        "addend": 8,
+        "symbol_section": 0
+      }
+    ],
+    "linked_outer_symbol_is_nonzero_absolute": true,
+    "observed": [
+      454,
+      1463,
+      454,
+      1463,
+      454,
+      454,
+      1463,
+      454
+    ],
+    "kernel_failure_headers": [],
+    "kernel_CC_LD_AR_lines": [],
+    "conclusion": "Both Source map pointers (native key base and key+8) compare equal to the actual native key in both consumers;both direct-call update sequences and launch succeed. Source function-pointer initializers still execute in the same run. Owner lifetime remains explicit through its guest pin;production Source lowering and complete publication remain unfinished."
   }
 }
