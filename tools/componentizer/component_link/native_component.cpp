@@ -304,8 +304,8 @@ static int packageIR(const char *catalog, const char *input, const char *output)
       ebpfos::declareDebugTags(*function,"btf_decl_tag",added);
     }
   }
-  if ((component.getArray("operations_tables") && !component.getArray("operations_tables")->empty()) ||
-      (component.getArray("bindings") && !component.getArray("bindings")->empty())) {
+  if ((component->getArray("operations_tables") && !component->getArray("operations_tables")->empty()) ||
+      (component->getArray("bindings") && !component->getArray("bindings")->empty())) {
     DIBuilder debug(*module);auto *file=debug.createFile("component-operations",".");
     debug.createCompileUnit(dwarf::DW_LANG_C11,file,"LLVM component packager",false,"",0);
     auto *integer=debug.createBasicType("int",32,dwarf::DW_ATE_signed);
