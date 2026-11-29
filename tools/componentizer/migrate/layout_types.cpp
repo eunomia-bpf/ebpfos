@@ -60,26 +60,12 @@ std::map<std::string,DIDerivedType *> fields(DICompositeType *record) {
  }
  return result;
 }
-bool integer(DIDerivedType *field) {
- // Added side fields must be full-width scalar integers. Volatile changes
- // accesses, not representation; both side-field lowerings retain that order.
- // Other qualifiers, enums, bitfields, pointers and aggregates need a policy.
- DIType *type=field->getBaseType();
- while(auto *alias=dyn_cast<DIDerivedType>(type)) {
-  if((alias->getTag()!=dwarf::DW_TAG_typedef&&alias->getTag()!=dwarf::DW_TAG_volatile_type)||
-     !alias->getAnnotations().empty())return false;
-  type=alias->getBaseType();
- }
- auto *basic=dyn_cast_or_null<DIBasicType>(type);auto bits=field->getSizeInBits();
- return basic&&basic->getSizeInBits()==bits&&(bits==8||bits==16||bits==32||bits==64)&&
-  (basic->getEncoding()==dwarf::DW_ATE_unsigned||basic->getEncoding()==dwarf::DW_ATE_signed);
-}
 json::Object classify(StringRef name,DICompositeType *old,DICompositeType *next) {
  std::string strategy="epoch",reason="changed representation or removed field";
  json::Array changes;
  if(same(old,next)) {strategy="unchanged";reason="same complete source layout";}
  else try {
-  auto before=fields(old),after=fields(next);bool retained=true,added=false,plain=true,moved=false;
+  auto before=fields(old),after=fields(next);bool retained=true,added=false,moved=false;
   for(auto &[name,field]:before) {
    auto found=after.find(name);
    if(found==after.end()){
@@ -102,7 +88,7 @@ json::Object classify(StringRef name,DICompositeType *old,DICompositeType *next)
      {"same_source_representation",compatible}});
   }
   for(auto &[name,field]:after)if(!before.count(name)){
-   added=true;plain&=integer(field);
+   added=true;
    changes.push_back(json::Object{{"field",name},{"kind","added"},
     {"new_bits",int64_t(field->getOffsetInBits())},{"new_size_bits",int64_t(field->getSizeInBits())}});
   }
@@ -110,7 +96,10 @@ json::Object classify(StringRef name,DICompositeType *old,DICompositeType *next)
    old->getAlignInBits()==next->getAlignInBits()&&
    component_link::sameSourceAnnotations(old->getAnnotations(),next->getAnnotations());
   if(retained&&recordContract&&old->getName()==next->getName()) {
-   if(added&&plain){strategy="side";reason="retained representations with added integer fields";}
+   // Choose the design's added-field route from the actual layout change.
+   // Its lowering still consumes the complete source uses; a scalar-only
+   // classifier must not bypass the existing typed owner-slot lowerer.
+   if(added){strategy="side";reason="retained representations with added fields";}
    else if(!added&&moved){strategy="core";reason="same field representations at different offsets";}
   }
  }catch(const std::exception &error){reason=error.what();}

@@ -125,6 +125,12 @@ word unrelated(void){return untouched.pointer!=0;}
     assert description['strategy']=='epoch'
     changed=[row for row in description['field_changes'] if row.get('same_source_representation') is False]
     assert len(changed)==1 and 'first' in changed[0]['field']
+    # The owner-slot lowering above already executes typed additions. Route
+    # those actual source layouts to it rather than an integer-only prefilter.
+    subprocess.run([classifier,tmp_path/'side-old.bc',tmp_path/'side-new.bc',report,'state=state'],check=True)
+    description=json.loads(report.read_text())['types'][0]
+    assert description['strategy']=='side'
+    assert {row['field'] for row in description['field_changes'] if row['kind']=='added'}=={'extra','fraction','marker'}
 
     # A candidate's source declaration need not repeat Native TLS storage.
     # Preserve the actual original allocation's storage class in its import.
