@@ -1,0 +1,47 @@
+{
+  "versions": [
+    {
+      "component": {
+        "id": "stage18-ext4-ialloc-side-services"
+      },
+      "original_ir": "/workspaces/store/trees/edit-loop-native/build/fs/ext4/ialloc.bc",
+      "new_ir": {
+        "archive": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/ialloc.c/previous-runs/1795986455383405591.zip",
+        "member": "source.bc.gz"
+      },
+      "types": {
+        "ext4_inode_info": "ext4_inode_info",
+        "ext4_sb_info": "ext4_sb_info"
+      },
+      "object_fields": {
+        "ext4_inode_info": {
+          "initializer": "ext4_inode_side_initialize",
+          "lookup": "ext4_inode_side_lookup",
+          "map": "__side_objects_ext4_inode_info",
+          "defaults": {
+            "i_fc_snap": 0
+          },
+          "releases": {
+            "kfree": 0,
+            "kmem_cache_free": 1
+          }
+        },
+        "ext4_sb_info": {
+          "owner": "super_block",
+          "data_field": "s_fs_info",
+          "initializer": "ext4_source_side_initialize",
+          "lookup": "ext4_source_side_lookup",
+          "map": "__side_objects_ext4_sb_info",
+          "defaults": {
+            "s_fc_snap_stats": 0
+          },
+          "releases": {
+            "kfree": 0,
+            "kmem_cache_free": 1
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Exact original pre-layout IR member retained by the existing producer before its canonical Source was updated. Regenerate the shared-map BTF representation only;no C frontend,second ABI projection or private build tree."
+}

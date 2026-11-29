@@ -170,8 +170,13 @@ word unrelated(void){return untouched.pointer!=0;}
     executable=tmp_path/'erased-check'
     subprocess.run(['clang-18',detail['ir'],main,'-o',executable],check=True)
     subprocess.run([executable],check=True)
+    import gzip
+    from zipfile import ZipFile
+    archived=tmp_path/'side-input.zip'
+    with ZipFile(archived,'w')as saved:
+        saved.writestr('candidate.bc.gz',gzip.compress((tmp_path/'side-new.bc').read_bytes()))
     prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='typed-owner'),
-        original_ir=tmp_path/'side-old.bc',new_ir=tmp_path/'side-new.bc',types={'state':'state'},
+        original_ir=tmp_path/'side-old.bc',new_ir=dict(archive=str(archived),member='candidate.bc.gz'),types={'state':'state'},
         object_fields={'state':dict(owner='owner',data_field='data',initializer='initialize',
                                    defaults={'extra':42,'fraction':0x3f800000,'marker':0})})],
         work=tmp_path/'routed-side',tools=object_tool.parent)

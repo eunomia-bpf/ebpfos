@@ -52,7 +52,17 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     changes={};requires_epoch=bool(meaning)
     for index,version in enumerate(versions):
         folder=work/str(index);folder.mkdir(exist_ok=True)
-        reference=Path(version['original_ir']).resolve();source=Path(version['new_ir']).resolve()
+        def source_input(value,label):
+            if not isinstance(value,dict):return Path(value).resolve()
+            import gzip
+            from zipfile import ZipFile
+            with ZipFile(value['archive'])as saved:data=saved.read(value['member'])
+            if value['member'].endswith('.gz'):data=gzip.decompress(data)
+            path=folder/(label+'.bc');path.write_bytes(data)
+            (folder/(label+'-input.json')).write_text(json.dumps(value,indent=2)+'\n')
+            return path
+        reference=source_input(version['original_ir'],'original-input')
+        source=source_input(version['new_ir'],'candidate-input')
         packed=[path for path in [reference,source]if not path.exists()and any(
             Path(str(path)+suffix).is_file()for suffix in ('.gz','.zst','.xz'))]
         if packed:
