@@ -1,8 +1,8 @@
 /* The frozen image's own body of timestamp_truncate, copied verbatim from
- * kernel/fs/inode.c at c6426300d8 so that the control arm republishes the text
- * the image already runs. Reducing the statements to one line for comparison:
- * identical. The only difference from the tree's own file is the blank line
- * this splice places at the seam. */
+ * kernel/fs/inode.c at c6426300d8 so that the control arm republishes the
+ * text the image already runs. At statement level it is identical to the
+ * tree's own definition; textually the splice adds these five lines and a
+ * blank line at each end of the seam. Nothing else differs. */
 
 
 /**
