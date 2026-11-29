@@ -61,7 +61,8 @@ the actual generated shell parse precede the guest job.
 
 | Observation | Result |
 |---|---|
-| Producer / emitted closure | pending |
+| Producer / emitted closure | 2643 completes0; two text roots with proposed sleeper helper |
+| Host preparation | original40 plans match; four previews/14shells parse0 |
 | Scoped cohort / publication | pending |
 | Execution >1000us / observed samples | pending |
 | Execution p99; completion p99/max | pending |
@@ -74,3 +75,29 @@ and nonzero-status arms remain beside results, including the control
 cohort's findings and position observations. No complete-kernel RT bound is
 inferred from the component. Results will be reported beside1725 and2009,
 with33940da22a's code-generation control kept separately.
+
+2643/trial1795952464380528905 on de59e3866b completes11:41:19UTC,
+return0/14.603s,peakPSS876,554,240B;23GiB was available before submission.
+Actual emitted roots are hrtimer_nanosleep135 and do_nanosleep80BPF
+instructions. Both contain the proposed876-instruction sleeper helper;
+the root-to-helper call relocations are0x1d0 and0xa0 respectively, and its
+expiry-time ktime_get relocation is0xa48. Both selected targets remain
+text_target=true. The merged package has1026entries, with all other target,
+program and tier plan fields equal to the existing control. Actual guest
+loading and the proposed branch's execution remain unobserved.
+
+The actual original40-arm command with the new package passes host prepare,
+four previews and all14staged shell parses. Its plan is identical to the
+previous cohort after normalizing only the output directory. The runner,
+commands, map-create holders and global ten-root bootstrap are reused.
+No standalone observation guest or extra pilot is added.
+
+The ROS2 [periodic sleep implementation](https://raw.githubusercontent.com/ros-controls/ros2_control/5.18.1/controller_manager/src/sleeping_policies.cpp)
+manages overruns before calling sleep_until. Consequently a late loop does
+not imply an already-expired kernel timer: deadlines can expire during
+entry/enqueue, but the frequency is unknown. The new helper also costs more
+instructions than the old Native start boundary. Both facts can erase the
+expected benefit; no new timing-path counter is added to resolve them.
+Retained00-native-process/00-aot-process logs each record one successful
+FIFO setup and no failure, not a new branch-execution witness. Compilation
+and preparation receipts are retained beside producer-summary-2643.json.

@@ -1,0 +1,44 @@
+{
+  "job": 2643,
+  "trial": "1795952464380528905",
+  "source_commit": "de59e3866b",
+  "started": "2026-11-29T11:41:05.181631343Z",
+  "ended": "2026-11-29T11:41:19.784746053Z",
+  "returncode": 0,
+  "elapsed_seconds": 14.603,
+  "peak_pss_bytes": 876554240,
+  "aggregate_budget_exceeded": false,
+  "available_memory_gib_before_submission": 23,
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_reference_gib": 8,
+  "address_space_limit_bytes": 12884901888,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/case3-sleeper-expiry",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/case3-sleeper-expiry/package",
+  "package_entries": 1026,
+  "replacement_text_targets": ["hrtimer_nanosleep", "do_nanosleep"],
+  "replacement_requested_tier": "trusted",
+  "unchanged_nonreplacement_plan_fields_equal": true,
+  "proposed_callees": ["do_nanosleep", "hrtimer_nanosleep", "hrtimer_sleeper_start_expires"],
+  "actual_emitted": {
+    "hrtimer_nanosleep": {"text_bytes": 1080, "instructions": 135, "sleeper_helper_call_relocation": "0x1d0"},
+    "do_nanosleep": {"text_bytes": 640, "instructions": 80, "sleeper_helper_call_relocation": "0xa0"},
+    "hrtimer_sleeper_start_expires": {"text_bytes": 7008, "instructions": 876, "expiry_clock_call_relocation": "0xa48", "carried_in_both_root_objects": true}
+  },
+  "scoped_host_preparation": {
+    "returncode": 0,
+    "plans": 40,
+    "plans_equal_original_except_output_destination": true,
+    "previews": 4,
+    "actual_staged_shells": 14,
+    "shell_parse_failures": 0,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/case3-sleeper-expiry/scoped-dry-run.json"
+  },
+  "retained_control_manager_observation": {
+    "arms": ["00-native-process", "00-aot-process"],
+    "fifo_setup_success_records_per_arm": 1,
+    "fifo_setup_failure_records_per_arm": 0,
+    "scope": "Existing control logs only; not an execution observation of the new timer branch."
+  },
+  "boundary": "Actual compilation and host preparation only. No guest publication, expiry-branch hit or timing improvement follows from these results. No existing verifier/site verdict is transferred."
+}
