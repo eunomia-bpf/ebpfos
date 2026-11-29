@@ -3,6 +3,9 @@
   "returncode": 0,
   "build_seconds": 392.283464982,
   "build_rc": 0,
+  "child_user_seconds": 405.475025,
+  "child_system_seconds": 168.342323,
+  "maximum_child_rss_kib": 168548,
   "elf_rc": 0,
   "validation_rc": 0,
   "return_codes": {
