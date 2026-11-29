@@ -78,7 +78,32 @@ def publish(source, target):
     return True
 
 
-def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='zstd',keep_name=False):
+def opened_file_ids():
+    """Snapshot open descriptors and mapped files without reading environments."""
+    opened=set();mapped=set()
+    for process in Path('/proc').iterdir():
+        if not process.name.isdigit():continue
+        try:
+            for fd in (process/'fd').iterdir():
+                try:
+                    status=fd.stat();opened.add((status.st_dev,status.st_ino))
+                except OSError:pass
+        except OSError:pass
+        try:
+            for line in (process/'maps').read_text().splitlines():
+                fields=line.split(None,5)
+                if len(fields)==6 and fields[5].startswith('/'):
+                    mapped.add(fields[5].removesuffix(' (deleted)'))
+        except OSError:pass
+    for path in mapped:
+        try:
+            status=Path(path).stat();opened.add((status.st_dev,status.st_ino))
+        except OSError:pass
+    return opened
+
+
+def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='zstd',keep_name=False,
+                      keep_suffixes=(),skip_open=False):
     """Compress unused intermediates, retaining their bytes and shared aliases."""
     from concurrent.futures import ThreadPoolExecutor
     result=Path(result);result.mkdir(parents=True,exist_ok=True)
@@ -97,12 +122,15 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
         library.ZSTD_getFrameContentSize.restype=C.c_ulonglong
         library.ZSTD_decompress.argtypes=[C.c_void_p,C.c_size_t,C.c_void_p,C.c_size_t]
         library.ZSTD_decompress.restype=C.c_size_t
-    groups={}
+    groups={};skipped=[];opened=opened_file_ids()if skip_open else set()
     for path in paths:
-        status=path.stat();groups.setdefault((status.st_dev,status.st_ino),[]).append(path)
+        status=path.stat()
+        if (status.st_dev,status.st_ino)in opened:
+            skipped.append(dict(source=str(path),before_bytes=status.st_size));continue
+        groups.setdefault((status.st_dev,status.st_ino),[]).append(path)
     def one(group):
         path=group[0]
-        size=path.stat().st_size
+        original_status=path.stat();size=original_status.st_size
         temporary=path.with_name(path.name+'.compressing')
         data=path.read_bytes() if codec!='xz' or recompress else None
         if recompress:
@@ -124,7 +152,7 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
             compressed=library.ZSTD_compress(buffer,len(buffer),data,len(data),level)
             if library.ZSTD_isError(compressed):raise RuntimeError('libzstd compression error: '+str(path))
             with temporary.open('wb') as stream:stream.write(buffer.raw[:compressed])
-        in_place=recompress or keep_name
+        in_place=recompress or keep_name or path.suffix in keep_suffixes
         suffix={'xz':'.xz','gzip':'.gz'}.get(codec,'.zst')
         destination=path if in_place else path.with_name(path.name+suffix)
         if not in_place and destination.exists() and not filecmp.cmp(temporary,destination,shallow=False):
@@ -135,7 +163,9 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
         # no source/output deletion command is used.
         os.replace(temporary,path)
         if not in_place:path.rename(destination)
-        records=[dict(source=str(path),retained=str(destination),before_bytes=size,after_bytes=compressed)]
+        os.utime(destination,ns=(original_status.st_atime_ns,original_status.st_mtime_ns))
+        records=[dict(source=str(path),retained=str(destination),before_bytes=size,after_bytes=compressed,
+                      original_mtime_ns=original_status.st_mtime_ns)]
         for alias in group[1:]:
             retained=alias if in_place else alias.with_name(alias.name+suffix)
             if not in_place and retained.exists() and not filecmp.cmp(destination,retained,shallow=False):
@@ -154,7 +184,8 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
                 for row in group:
                     records.append(row);stream.write(json.dumps(row)+'\n');stream.flush()
     summary=dict(files=len(records),codec=codec,level=level,before_bytes=sum(r['before_bytes'] for r in records),
-        after_bytes=sum(r['after_bytes'] for r in records),volume_before=before,volume_after=volume())
+        after_bytes=sum(r['after_bytes'] for r in records),volume_before=before,volume_after=volume(),
+        skipped_open=skipped)
     (result/'result.json').write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 
@@ -172,11 +203,13 @@ def restore_retained(paths,result,*,jobs,codec=None):
         packed_gzip=path.with_name(path.name+'.gz')
         if codec=='gzip'or(packed_gzip.exists()and not path.with_name(path.name+'.zst').exists()and not path.with_name(path.name+'.xz').exists()):
             import gzip,shutil
+            timestamp=packed_gzip.stat()
             pending=path.with_name(path.name+'.restoring')
             with gzip.open(packed_gzip,'rb')as source,pending.open('wb')as stream:
                 shutil.copyfileobj(source,stream)
             size=packed_gzip.stat().st_size;written=pending.stat().st_size
             os.replace(pending,packed_gzip);packed_gzip.rename(path)
+            os.utime(path,ns=(timestamp.st_atime_ns,timestamp.st_mtime_ns))
             return dict(source=str(packed_gzip),restored=str(path),before_bytes=size,after_bytes=written)
         packed_xz=path.with_name(path.name+'.xz')
         if codec=='xz' or (not path.with_name(path.name+'.zst').exists() and packed_xz.exists()):

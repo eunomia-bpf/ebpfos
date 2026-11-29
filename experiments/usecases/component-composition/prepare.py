@@ -910,6 +910,10 @@ def main():
     parser.add_argument('--retention-codec',choices=('zstd','xz','gzip'),default='zstd',help='codec for explicit closed-input retention')
     parser.add_argument('--retention-level',type=int,help='explicit retention compression level')
     parser.add_argument('--retention-min-bytes',type=int,default=0,help='minimum size of each explicitly selected closed intermediate')
+    parser.add_argument('--retention-skip-open',action='store_true',help='leave open descriptors and mapped files in their current representation')
+    parser.add_argument('--retention-keep-object-names',action='store_true',help='retain gzip ELF bytes under the existing object names')
+    parser.add_argument('--retention-exclude-tree',type=Path,nargs='+',default=[],help='input subtrees still owned by running or upcoming producer steps')
+    parser.add_argument('--retention-include-previous',action='store_true',help='include closed previous-runs records even under an excluded producer subtree')
     parser.add_argument('--compress-closed-tree',type=Path,
         help='retain every regular file of an unused completed launch payload as zstd')
     parser.add_argument('--restore-referenced-ir',action='store_true',help='restore every referenced load IR from retained zstd data')
@@ -973,20 +977,11 @@ def main():
             pack_runtime(args.tree, args.out, args.repackage_phase)
         return
     if args.retain_source_objects:
-        from tools.aot.outputs import compress_retained
+        from tools.aot.outputs import compress_retained,opened_file_ids
         paths=[];opened=set()
         # A paused producer can still own a partially written object. Retain
         # completed files only; do not replace any process's open inode.
-        for process in Path('/proc').iterdir():
-            if not process.name.isdigit():continue
-            try:
-                for fd in (process/'fd').iterdir():
-                    try:
-                        target=fd.resolve()
-                        if target.is_relative_to(args.retain_source_objects):
-                            status=fd.stat();opened.add((status.st_dev,status.st_ino))
-                    except OSError:pass
-            except OSError:pass
+        opened=opened_file_ids()
         for path in args.retain_source_objects.rglob('*.o'):
             if not path.is_file():continue
             status=path.stat()
@@ -1018,18 +1013,34 @@ def main():
         else:print(json.dumps(restore_retained(sorted(paths),args.out,jobs=os.cpu_count()or 1)))
         return
     if args.compress_identity_units or args.compress_unit_copies or args.compress_records or args.compress_closed_tree:
-        from tools.aot.outputs import compress_retained
+        from tools.aot.outputs import compress_retained,opened_file_ids
         roots=args.compress_records or [args.compress_closed_tree or args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units']
         suffixes=tuple(args.record_suffix or ('.img','.json','.yaml','.txt','.csv','.log','.d'))if args.compress_records else('.bc',)
         from tools.common import thread_map
         def selected(root):
-            return [path for path in root.rglob('*') if (args.compress_closed_tree or path.name.endswith(suffixes)) and path.is_file() and not path.is_symlink() and path.stat().st_size>=args.retention_min_bytes]
+            result=[]
+            for path in root.rglob('*'):
+                previous=args.retention_include_previous and 'previous-runs'in path.relative_to(root).parts
+                if not previous and any(path.is_relative_to(p)for p in args.retention_exclude_tree):continue
+                if not(previous or args.compress_closed_tree or path.name.endswith(suffixes)):continue
+                if not path.is_file()or path.is_symlink():continue
+                if path.stat().st_size<args.retention_min_bytes:continue
+                with path.open('rb')as stream:
+                    if stream.read(2)==b'\x1f\x8b':continue
+                result.append(path)
+            return result
         with thread_map(selected,roots,jobs=min(len(roots),os.cpu_count()or 1))as groups:
             paths=sorted({path for group in groups for path in group})
         level=args.retention_level if args.retention_level is not None else 3
-        if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(path.stat().st_size for path in paths),
-            scope=[str(root)for root in roots],codec=args.retention_codec,level=level,minimum_bytes=args.retention_min_bytes,workers=os.cpu_count() or 1)))
-        else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count() or 1,codec=args.retention_codec,level=level)))
+        opened=opened_file_ids()if args.retention_skip_open else set()
+        skipped=[path for path in paths if (path.stat().st_dev,path.stat().st_ino)in opened]
+        skip_set=set(skipped);ready=[path for path in paths if path not in skip_set]
+        if args.dry_run:print(json.dumps(dict(files=len(ready),bytes=sum(path.stat().st_size for path in ready),
+            scope=[str(root)for root in roots],codec=args.retention_codec,level=level,minimum_bytes=args.retention_min_bytes,workers=os.cpu_count() or 1,
+            skipped_open=list(map(str,skipped)),keep_object_names=args.retention_keep_object_names)))
+        else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count() or 1,
+            codec=args.retention_codec,level=level,skip_open=args.retention_skip_open,
+            keep_suffixes=('.o',)if args.retention_keep_object_names else())))
         return
     if args.repackage_component:
         if args.dry_run:
