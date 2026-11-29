@@ -645,6 +645,8 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
                                              and bool(row["refused_instruction"]) for row in pair_rows),
             unresolved_pairs=len(unresolved),
             final_count=summary["changed_hunk_pairs"],
+            final_count_available=int(not summary["correspondence_open"] and not incomplete),
+            final_count_scope="CONFIRMED_MATCHES_ONLY",
             all_correspondences_resolved=int(not summary["correspondence_open"] and not incomplete),
             raw_verdict_pairs=summary["verdict_pairs"],
             load_complete_pairs=summary["fully_decided"],
