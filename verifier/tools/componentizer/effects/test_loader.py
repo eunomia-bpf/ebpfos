@@ -140,7 +140,8 @@ def controls(out, *, reader=None, checker=None):
     for kind,side in (('http','selected'),('http','peer'),('redis','selected'),('redis-get','selected')):
         samples={str(index):[[index*10**9+1,index*10**9+1000001]]for index in range(3)}
         (failed/f'worker-{kind}-{side}-0.json.gz').write_bytes(gzip.compress(json.dumps(dict(
-            kind=kind,side=side,segment_samples=samples,errors=[])).encode()))
+            kind=kind,side=side,segment_samples=samples,errors=[dict(detail='connection closed')]
+                if(kind,side)==('http','selected')else[])).encode()))
     plan=out/'failed-stream-plan.json';plan.write_text(json.dumps(dict(records=[dict(
         commit='retained-source',stage='stage-01',package='retained-package',entries=1)],segment_seconds=1)))
     report=out/'failed-stream-report'
@@ -156,6 +157,26 @@ def controls(out, *, reader=None, checker=None):
     assert len(windows)==15
     assert all(r['requests']=='1'for r in windows if r['application']!='postgres')
     assert all(r['requests']==''for r in windows if r['application']=='postgres')
+    # Completed per-step UART observations survive independently of the
+    # final guest export. Joining a later selection preserves its staged body.
+    network=import_module('experiments.perf.driver-upgrade.network')
+    progress={}
+    step=dict(index=1,commit='retained-source',stage='stage-01',staged=True,applied=False,
+        functions=[dict(target='entry',program='entry',program_id=42,target_btf_id=7,
+                        table_only=False,load_error=0,execution_tier='trusted')],operations=[],errors=[])
+    network.merge_stream_progress(progress,holder.stream_progress(dict(transitions=[]),step))
+    step.update(applied=True,bound_entries=1,selection_returncode=0,selection_errno=0)
+    network.merge_stream_progress(progress,holder.stream_progress(dict(transitions=[dict(
+        index=1,begin_ns=100,end_ns=200,returncode=0,errno=0)]),step))
+    (failed/'stream-progress.json').write_text(json.dumps(progress))
+    execution=subprocess.run([sys.executable,ROOT/'experiments/final-real-applications/upstream-live-20261128/live-report.py',
+        '--source',failed,'--out',report,'--primary','postgres','--stream-plan',plan],capture_output=True,text=True)
+    assert execution.returncode==0,execution.stderr
+    observed=json.loads((report/'summary.json').read_text())
+    assert observed['any_entry_applied']==1 and observed['complete']is False
+    assert observed['per_step'][0]['bound_entries']==1 and observed['pg_transaction_rows']is None
+    assert observed['client_errors']==[dict(detail='connection closed')]
+    assert observed['http_continuity_failures']==1
     from runtime.measure import host_contention as observations
     definitions=out/'stream-definitions.json';definitions.write_text(json.dumps([dict(program='entry',function='body')]))
     stop=out/'stream-stopped';stop.touch();counts=out/'program-counts.jsonl.gz'

@@ -1,0 +1,38 @@
+{
+  "records": [
+    {
+      "order": 4,
+      "stage": "stage-04",
+      "commit": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
+      "status": "projected",
+      "entries": 92,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-4-20261129/stage-04/package",
+      "files": 9,
+      "subsystem": "ext4",
+      "subject": "ext4: Use %pe to print PTR_ERR()",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-4-20261129/elf-link-result.json"
+    }
+  ],
+  "segment_seconds": 30,
+  "order": "existing upstream ancestry projection",
+  "image": "native",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "limitations": "Source-prefix and historical source/layout limitations remain per record; successful entry selection is not proof of complete patch closure or execution of every entry.",
+  "startup_seconds": 1800,
+  "named_fault_rerun_of": 2317,
+  "complete_production": true,
+  "diagnostic": {
+    "named_fault": "2594 Native __es_tree_search invalid opcode after final detach",
+    "scope": "one retained version with the unchanged three application windows; no performance or full-stream claim",
+    "full_stream_rerun": false
+  }
+}

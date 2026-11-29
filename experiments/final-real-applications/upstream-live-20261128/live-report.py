@@ -23,11 +23,11 @@ def number(row,key):
  try:return float(row[key])
  except(ValueError,KeyError,TypeError):return None
 source=read_json(a.source/'result.json',{});events=source.get('phase_events')or read_json(a.source/'upgrade-markers.json',[])
-host=read_json(a.source/'host-results.json',{});controller=source.get('controller')or read_json(a.source/'guest/segment-controller.json',{})
+host=read_json(a.source/'host-results.json',{});controller=source.get('controller')or read_json(a.source/'guest/segment-controller.json',{})or read_json(a.source/'stream-progress.json',{})
 kinds=[('http','selected'),('http','peer'),('redis','selected'),('redis-get','selected')]+([('postgres','selected')]if a.primary=='postgres'else[])
 segments=[];f=a.source/'segments.csv'
 recovered_host_windows=False
-if a.stream_plan and not f.exists() and events:
+if a.stream_plan and (not f.exists()or not host) and events:
     # A fault after the live windows can prevent final guest export and the
     # host's final Redis readback. The workers already retained their exact
     # samples. Reuse the original window computation, leaving guest-only
@@ -205,10 +205,15 @@ if a.stream_plan:
         functions=observed.get('functions',[])
         errors=[] if planned.get('package')else[planned.get('cause','no produced package')]
         if not observed:errors.append('step receipt unavailable; final guest export did not complete')
+        errors.extend(observed.get('errors',[]))
+        errors.extend(str(row['program'])+': '+(row.get('cause')or'load_error='+str(row.get('load_error')))
+                      for row in observed.get('load_failures',[]))
         if not planned.get('package')and planned['commit']in producer_failures:
             prior=producer_failures[planned['commit']]
             errors.append('retained current-source producer: '+prior.get('cause',''))
         receipt=read_json(a.source/('guest/stream-'+str(index-1)+'/publication.json'),{})
+        detailed_receipt=bool(receipt)
+        if not receipt:receipt=observed.get('receipt',{})
         unique_loads={(load.get('object'),load['program']):load for load in receipt_loads(receipt)}
         for (obj,program),load in unique_loads.items():
             load_rows.append(dict(index=index,commit=planned['commit'],object=obj,program=program,
@@ -226,7 +231,7 @@ if a.stream_plan:
                 if 'failed to find BTF for extern' in line or 'failed to find the address for kernel symbol' in line
                 or 'variable args is unsupported' in line or 'pipeline bug: load ' in line))
         for member in functions:
-            load=loads.get(member['program'],{})
+            load=loads.get(member['program'],member if not detailed_receipt else{})
             binding=load.get('target_binding')or{}
             entry_rows.append(dict(index=index,commit=planned['commit'],**member,
                 receipt_copies_same_name=sum(program==member['program']for _,program in unique_loads),
@@ -262,7 +267,7 @@ if a.stream_plan:
             loaded_operations_tables=len(observed['operations'])if 'operations'in observed else None,
             operations_applied=observed.get('operations_applied'),
             cumulative_operations=observed.get('cumulative_operations'),
-            actual_load_records=len(unique_loads)if receipt else None,actual_failed_load_records=sum(load.get('load_error')not in(None,0)for load in unique_loads.values())if receipt else None,
+            actual_load_records=len(unique_loads)if detailed_receipt else None,actual_failed_load_records=sum(load.get('load_error')not in(None,0)for load in unique_loads.values())if detailed_receipt else None,
             producer_failed_components=planned.get('repair_producer',{}).get('producer_failures'),
             producer_backend_exceptions=planned.get('repair_producer',{}).get('native_backend_exceptions'),
             named_causes='; '.join(errors),selection_returncode=observed.get('selection_returncode'),

@@ -47,6 +47,17 @@ def group_segments(observations,events):
     return result
 
 
+def merge_stream_progress(current,record):
+    """Join complete serial observations; missing final export stays missing."""
+    current.update(record.get('controller',{}))
+    step=record.get('step')
+    if step is not None:
+        rows={row['index']:row for row in current.get('steps',[])}
+        rows[step['index']]=dict(rows.get(step['index'],{}),**step)
+        current['steps']=[rows[index]for index in sorted(rows)]
+    return current
+
+
 def within_boot_results(out,clients,events,switches,requested_seconds=30):
     """Keep every planned segment and all adjacent pairs, including missing data."""
     windows={r['segment']:r for r in segment_windows(events)};rows=[];pairs=[]
@@ -1081,7 +1092,7 @@ def main():
                     m10_membership_offsets=membership)
             observer_jit.on_hit=m10_hit
         options+=['-gdb',f'unix:{observer_jit.path},server=on,wait=off']
-    processes=[]; state={}; seen=bytearray(); phase_bytes=bytearray();phase_events=[]; pinned=[];thread=None; stop=threading.Event();started=threading.Event()
+    processes=[]; state={}; seen=bytearray(); phase_bytes=bytearray();phase_events=[];stream_progress={}; pinned=[];thread=None; stop=threading.Event();started=threading.Event()
     def callback(process,data):
         nonlocal thread,diagnostic_worker
         if a.within_boot_switches and not pinned:
@@ -1096,6 +1107,11 @@ def main():
                 phase_events.append(dict(phase='segment_'+fields[1],segment=int(fields[2]),variant=fields[3],
                     guest_monotonic_ns=int(fields[4]),guest_realtime_ns=int(fields[5]),host_monotonic=time.monotonic(),snapshot=host_snapshot(pinned)))
                 (out/'upgrade-markers.json').write_text(json.dumps(phase_events,indent=2)+'\n')
+            elif line.startswith(b'CS2_STREAM_STATE '):
+                try:record=json.loads(line[len(b'CS2_STREAM_STATE '):])
+                except ValueError:continue
+                merge_stream_progress(stream_progress,record)
+                (out/'stream-progress.json').write_text(json.dumps(stream_progress,indent=2)+'\n')
             elif line.startswith(b'CS2_SWITCH '):
                 fields=line.decode(errors='replace').split()
                 phase_events.append(dict(host_monotonic=time.monotonic(),phase=fields[1],guest_message=line.decode(errors='replace')))

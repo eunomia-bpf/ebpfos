@@ -320,6 +320,19 @@ def retain_stream_evidence(paths):
     return retained
 
 
+def stream_progress(result,step=None):
+    """Retain observed outcomes before a later guest fault can lose export."""
+    fields=('transitions','selections','operations','functions','segments','component_loads',
+            'policy_loads','rollback_returncode','detach_returncode','detach_errno','scope')
+    record=dict(controller={key:result[key]for key in fields if key in result})
+    if step is not None:
+        fields=('index','stage','commit','applied','staged','functions','operations','errors',
+                'loader_returncode','receipt','load_failures','staging_ns','cumulative_bound_functions',
+                'cumulative_operations','bound_entries','selection_returncode','selection_errno','operations_applied')
+        record['step']={key:step[key]for key in fields if key in step}
+    return record
+
+
 def stream_segments(args):
     """Select retained cumulative versions with the existing rule API.
 
@@ -345,7 +358,9 @@ def stream_segments(args):
                       'program holders survive to guest shutdown, no physical reclamation claim')
     opened=[];versions=[];arrays=[];policies=[];current={};current_operations={};link=-1
     marker=args.marker.open('w',buffering=1)
-    def save():args.result.write_text(json.dumps(result,indent=2)+'\n')
+    def save(step=None):
+        args.result.write_text(json.dumps(result,indent=2)+'\n')
+        marker.write('CS2_STREAM_STATE '+json.dumps(stream_progress(result,step),separators=(',',':'))+'\n')
     def window(index,variant):
         for phase in ('begin','end'):
             marker.write(f'CS2_SEGMENT {phase} {index} {variant} {time.monotonic_ns()} {time.time_ns()}\n')
@@ -409,6 +424,9 @@ def stream_segments(args):
                     full=read_stream_receipt(receipt)
                     step['receipt']={k:full.get(k)for k in ('returncode','publication_error','restoration_error',
                         'loaded_programs','linked_entries','restored_entries','refused')}
+                    step['load_failures']=[dict(program=load.get('program'),load_error=load.get('load_error'),
+                        cause=(load.get('native_rejection')or load.get('rejection')or'').split('\n',1)[0])
+                        for load in receipt_loads(full)if load.get('load_error')not in(None,0)]
                     # Keep full diagnostics in the receipt file, never dump verifier states.
                 else:step['errors'].append('loader produced no receipt')
                 step['evidence_retention']=retain_stream_evidence([receipt,folder/'loader.log',
@@ -420,7 +438,7 @@ def stream_segments(args):
             versions.append(Version(len(operations),0,C.addressof(operations),len(current),0,C.addressof(array),0))
             step['cumulative_bound_functions']=len(current)
             step['cumulative_operations']=len(current_operations)
-            save()
+            save(step)
         for selection in range(len(versions)+1):
             fd=checked(lib.rt_kernel_rule_query_program(None,0,selection,None,0),'stream selection')
             opened.append(fd);policies.append(fd)
@@ -446,7 +464,7 @@ def stream_segments(args):
                         selection_returncode=rc,selection_errno=error)
             if rc:step['errors'].append('policy update errno '+str(error))
             result['selections'].append(dict(segment=index,variant=variant,selected_version=selected))
-            save();window(index,variant)
+            save(step);window(index,variant)
         switch_marker(args,marker,'update_begin',len(versions)+1,'image')
         begin=time.monotonic_ns();rc=lib.rt_kernel_rule_update(link,policies[0],policies[selected])
         result['transitions'].append(dict(index=len(versions)+1,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,errno=C.get_errno()if rc<0 else 0))
