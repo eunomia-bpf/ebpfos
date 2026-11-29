@@ -19,7 +19,7 @@ unsigned sourceIndex(Record &record,const std::string &name) {
  unsigned index=0;
  for(auto *node:type->getElements())if(auto *field=dyn_cast<DIDerivedType>(node)) {
   if(field->getTag()!=dwarf::DW_TAG_member)continue;
-  if(field->getName()==name)return index;
+  if(layout_metadata::memberName(field)==name)return index;
   ++index;
  }
  throw std::runtime_error("field has no source member index");

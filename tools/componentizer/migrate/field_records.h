@@ -2,6 +2,7 @@
 #pragma once
 #include "llvm/Analysis/ValueTracking.h"
 #include "../component_link/unit_types.h"
+#include "layout_metadata.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -37,7 +38,7 @@ std::set<std::string> names(GlobalVariable &global) {
  std::set<std::string> result;if(info.empty())return result;
  auto *type=dyn_cast_or_null<DICompositeType>(plain(info[0]->getVariable()->getType()));
  if(type)for(auto *node:type->getElements())if(auto *field=dyn_cast<DIDerivedType>(node))
-  if(field->getTag()==dwarf::DW_TAG_member)result.insert(field->getName().str());
+  if(field->getTag()==dwarf::DW_TAG_member)result.insert(layout_metadata::memberName(field));
  return result;
 }
 std::map<std::string,uint64_t> offsets(GlobalVariable &global) {
@@ -45,7 +46,7 @@ std::map<std::string,uint64_t> offsets(GlobalVariable &global) {
  std::map<std::string,uint64_t> result;if(info.empty())return result;
  auto *type=dyn_cast_or_null<DICompositeType>(plain(info[0]->getVariable()->getType()));
  if(type)for(auto *node:type->getElements())if(auto *field=dyn_cast<DIDerivedType>(node))
-  if(field->getTag()==dwarf::DW_TAG_member)result[field->getName().str()]=field->getOffsetInBits();
+  if(field->getTag()==dwarf::DW_TAG_member)result[layout_metadata::memberName(field)]=field->getOffsetInBits();
  return result;
 }
 struct Field {std::string name;uint64_t offset,size;unsigned index;DIType *debug;Type *type;};
@@ -76,16 +77,16 @@ std::map<std::string,Field> recordFields(StructType *type,DICompositeType *debug
  for(auto *node:debug->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
   if(member->getTag()!=dwarf::DW_TAG_member)continue;
   auto bits=member->getSizeInBits();
-  if(!member->getBaseType()||!member->getName().size()||member->isBitField()||
+  if(!member->getBaseType()||member->isBitField()||
      member->getOffsetInBits()%8||!bits||bits%8)
-   throw std::runtime_error("field relocation needs named complete byte-aligned members");
+   throw std::runtime_error("field relocation needs complete byte-aligned members");
   unsigned index=type->getNumElements();
   for(unsigned i=0;i<type->getNumElements();++i)
    if(positions->getElementOffsetInBits(i)==member->getOffsetInBits()&&type->getElementType(i)->isSized()&&
       !layout.getTypeAllocSizeInBits(type->getElementType(i)).isScalable()&&
       layout.getTypeAllocSizeInBits(type->getElementType(i))==bits)index=i;
   if(index==type->getNumElements())throw std::runtime_error("source field has no exact IR cell");
-  Field field{member->getName().str(),member->getOffsetInBits()/8,bits/8,index,member->getBaseType(),type->getElementType(index)};
+  Field field{layout_metadata::memberName(member),member->getOffsetInBits()/8,bits/8,index,member->getBaseType(),type->getElementType(index)};
   result.emplace(field.name,field);
  }
  return result;

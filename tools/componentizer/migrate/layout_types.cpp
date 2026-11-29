@@ -3,6 +3,7 @@
 #include "../component_link/unit_types.h"
 #include "../btf_image_types.h"
 #include "../btf/btf_model.h"
+#include "layout_metadata.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
@@ -55,7 +56,7 @@ std::map<std::string,DIDerivedType *> fields(DICompositeType *record) {
  std::map<std::string,DIDerivedType *> result;
  for(auto *node:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
   if(member->getTag()!=dwarf::DW_TAG_member)continue;
-  result[member->getName().str()]=member;
+  result[layout_metadata::memberName(member)]=member;
  }
  return result;
 }

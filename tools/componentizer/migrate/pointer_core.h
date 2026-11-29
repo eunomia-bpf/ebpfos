@@ -131,7 +131,7 @@ unsigned memberIndex(DICompositeType *record,const std::string &name) {
  unsigned index=0;
  for(auto *node:record->getElements())if(auto *field=dyn_cast<DIDerivedType>(node)) {
   if(field->getTag()!=dwarf::DW_TAG_member)continue;
-  if(field->getName()==name)return index;
+  if(layout_metadata::memberName(field)==name)return index;
   ++index;
  }
  throw std::runtime_error("record argument field has no source index");

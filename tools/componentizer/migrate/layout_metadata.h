@@ -11,6 +11,30 @@
 #include <map>
 
 namespace layout_metadata {
+// Anonymous C aggregates still occupy one physical field. Identify that field
+// by its promoted source members, rather than collapsing every empty spelling
+// into one map entry or tying its identity to a byte offset that can move.
+inline std::string memberName(const llvm::DIDerivedType *member) {
+ if(!member->getName().empty())return member->getName().str();
+ llvm::DIType *type=member->getBaseType();
+ while(auto *alias=llvm::dyn_cast_or_null<llvm::DIDerivedType>(type)) {
+  auto tag=alias->getTag();
+  if(tag!=llvm::dwarf::DW_TAG_typedef && tag!=llvm::dwarf::DW_TAG_const_type &&
+     tag!=llvm::dwarf::DW_TAG_volatile_type && tag!=llvm::dwarf::DW_TAG_restrict_type)break;
+  type=alias->getBaseType();
+ }
+ std::string name="$anonymous";
+ if(auto *record=llvm::dyn_cast_or_null<llvm::DICompositeType>(type)) {
+  name+="."+std::to_string(record->getTag())+"{";
+  for(auto *node:record->getElements())if(auto *field=llvm::dyn_cast<llvm::DIDerivedType>(node))
+   if(field->getTag()==llvm::dwarf::DW_TAG_member) {
+    auto part=memberName(field);
+    name+=std::to_string(part.size())+":"+part;
+   }
+  name+="}";
+ }
+ return name;
+}
 // Decompose source GEPs once. Dynamic whole-record strides evolve with the
 // allocation layout; indices within a retained field keep their byte stride.
 struct RecordAddress {

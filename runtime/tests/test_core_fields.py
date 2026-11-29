@@ -87,6 +87,39 @@ word unrelated(void){return untouched.pointer!=0;}
     main.write_text('struct typed {float value;double other;int *pointer;};struct typed state={1.25f,2.5,0};float typed_update(float,int*);int main(void){int next=7;return typed_update(3.5f,&next)!=7.25f || state.value!=4.75f || state.other!=2.5 || state.pointer!=&next;}')
     executable=tmp_path/'typed-check';subprocess.run(['clang-18',output,main,'-o',executable],check=True);subprocess.run([executable],check=True)
 
+    # Anonymous aggregates are distinct retained fields even though DWARF
+    # spells both names as empty. Their storage moves with the scalar fields.
+    anonymous='union {word first,first_alias;};union {word second,second_alias;};'
+    for label,fields in [('anonymous-old',anonymous+'word value,other;'),
+                         ('anonymous-new','word other;'+anonymous+'word value;')]:
+        path=tmp_path/(label+'.c')
+        path.write_text('typedef unsigned long word;struct object {'+fields+'};'
+            'struct object state={.value=5,.other=19};'
+            'word anonymous_update(word x){state.value+=x;return state.value+3*state.other;}')
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/(label+'.bc')],check=True)
+    output=tmp_path/'anonymous-layout.bc'
+    subprocess.run([tool,tmp_path/'anonymous-old.bc',tmp_path/'anonymous-new.bc',output,tmp_path/'anonymous-layout.json'],check=True)
+    main=tmp_path/'anonymous-main.c'
+    main.write_text('typedef unsigned long word;struct object {'+anonymous+'word value,other;};'
+        'struct object state={.first=101,.second=202,.value=5,.other=19};'
+        'word anonymous_update(word);int main(void){return anonymous_update(7)!=69 || '
+        'state.value!=12 || state.other!=19 || state.first!=101 || state.second!=202;}')
+    executable=tmp_path/'anonymous-check'
+    subprocess.run(['clang-18',output,main,'-o',executable],check=True);subprocess.run([executable],check=True)
+    classifier=toolchain.path('layout-types')
+    report=tmp_path/'anonymous-types.json'
+    subprocess.run([classifier,tmp_path/'anonymous-old.bc',tmp_path/'anonymous-new.bc',report,'object=object'],check=True)
+    assert json.loads(report.read_text())['types'][0]['strategy']=='core'
+    # Changing the first anonymous field must remain visible when a later
+    # anonymous field retains its representation and its empty DWARF name.
+    changed=tmp_path/'anonymous-changed.c'
+    changed.write_text('typedef unsigned long word;struct object {'
+        'union {unsigned __int128 first,first_alias;};'
+        'union {word second,second_alias;};word value,other;};struct object state;')
+    subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',changed,'-o',tmp_path/'anonymous-changed.bc'],check=True)
+    subprocess.run([classifier,tmp_path/'anonymous-old.bc',tmp_path/'anonymous-changed.bc',report,'object=object'],check=True)
+    assert json.loads(report.read_text())['types'][0]['strategy']=='epoch'
+
     # A candidate's source declaration need not repeat Native TLS storage.
     # Preserve the actual original allocation's storage class in its import.
     for label,fields,storage in [('tls-old','word value,other;','__thread '),
