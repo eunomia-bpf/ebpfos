@@ -1,0 +1,21 @@
+{
+  "job": 2462,
+  "trial": "1795920402632366651",
+  "request": "/workspaces/store/queue/job-2462/trials/1795920402632366651/request.json",
+  "source_commit": "7600fa3ac3",
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8,
+  "address_space_limit_bytes": 12884901888,
+  "available_memory_gib_before_submission": 19,
+  "dependencies": [2454],
+  "status_at_selection": "Queued",
+  "enqueued": "2026-11-29T02:46:43.318254247Z",
+  "out": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128",
+  "package_roots_planned": 8,
+  "source_units_planned": 4,
+  "dry_run": 0,
+  "visitor_body_identical_to_original": true,
+  "named_repair": "Publish bpf_operations_visit_changes itself and import the proposed callback pointer helper, because frozen Native LTO inlines the old data-slot helper into the visitor. Native link creation retains a direct call to this visitor entry.",
+  "boundary": "Selection only. Dependency keeps the single output unchanged until the current2454 reader ends. No additional guest or unchanged timed arm is submitted; actual compiler output and trusted publication are pending."
+}

@@ -3162,3 +3162,14 @@ without rebuilding Native or adding another compiler path. The actual
 emitted visitor must establish five-byte text-address visits before another
 scoped run. The existing seven-root package remains untouched while2454
 reads it; the next producer is scheduled after that reader terminates.
+
+2462/trial1795920402632366651 selects the existing producer on7600fa3ac3,
+VERIFY/heavy8GiB reference/12GiB address-space limit,19GiB available before
+submission. Its selected request and actual dependency2454 are read back;
+the queue reports Queued at02:46:43UTC. This preserves the single persistent
+output and prevents changing the package while the ordinary/site reader
+still uses it. The eight-root/four-source-unit dry-run passes. A host source
+comparison confirms the new visitor body is identical to the original after
+its explanatory comment; only the component's proposed-callee composition
+changes its behavior. Actual emitted closure and any next scoped launch
+remain pending. No new guest is submitted in this step.
