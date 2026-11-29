@@ -220,6 +220,20 @@ its gate was only confirmed after. Its answer still rests on the receipt: the
 same 1,368 function names in the same order, `tier` and `execution_tier`
 verified, `load_error` 0, and a component whose compiled section is
 byte-identical to the object the retained view already publishes.
+The gate is re-checked for all three arms at 01:49-01:52, each prepare path
+answering `syntax: passed` and naming the package its arm loads (none for
+2368, `.../view` for 2369, `.../view-frozen` for 2423). The re-check writes
+its prepared files -- `container.sh`, `container-files.json`, `launch.sh`,
+`switch-workload.json`, `scoped-services.sh` on the two arms that scope a
+package, and the helpers it shares with the other arms -- into the arm's own
+directory beside `run/`, not into `run/` itself, which holds only the guest's
+output; the text they replace is what regenerates: a replay into a fresh name
+reproduces all eleven of 2369's files and the ten of 2368's with no
+difference; of 2423's eleven, ten are byte-identical to 2369's and
+`switch-workload.json` differs only in its `package`, `.../view-frozen`
+against `.../view`. The measured raw output is untouched: each arm's `run/`
+stops at its last guest stamp (22:58:40, 23:02:09, 01:30:38) and its
+`run-output.tar.gz` keeps the same stamp, 22:58:40, 23:02:08 and 01:30:37.
 
 ## Result
 
