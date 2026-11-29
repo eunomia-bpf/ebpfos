@@ -223,12 +223,12 @@ on nginx p99. Host conditions alone do not order the three, so nothing here is
 attributed to the published body.
 
 The frozen-text arm does not sit between the other two on every number: it is
-last on nginx rps and pg TPS, first on pg p99 and load1, and last on peer rps
-only because the view arm trades peer rps against nginx rps. It carries as much
-service-side variation as a differing body would. The two view arms differ from
-each other on every service number, and yet the frozen replay reproduces
-aot-out's `cleared` result while the fixed body does not, so the service columns
-hold no body effect to attribute -- only run-to-run host variation.
+last on nginx rps, peer rps and pg TPS, and first on pg p99 and load1. It
+carries as much service-side variation as a differing body would. The two view
+arms differ from each other on every service number, and yet the frozen replay
+reproduces aot-out's `cleared` result while the fixed body does not, so the
+service columns hold no body effect to attribute -- only run-to-run host
+variation.
 
 ## Limits
 
