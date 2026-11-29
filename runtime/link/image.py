@@ -289,8 +289,13 @@ def pack_object(path, destination, *, compress=True,exported_functions=None):
             # Separately emitted components own their implementation copies.
             # Keep only their publication roots externally visible at ELF link.
             from tools.aot.elf import ELF
-            private=[name for _,name,*_ in ELF(stripped,machine=247).functions()
+            image=ELF(stripped,machine=247)
+            private=[name for _,name,*_ in image.functions()
                      if name not in exported_functions]
+            private.extend(image.symbol_name(symbol)for index,symbol in enumerate(image.symbols)
+                           if 0<image.symbol_sections[index]<len(image.sections)and
+                           image.sections[image.symbol_sections[index]].name in ('license','version')and
+                           symbol[1]>>4 and image.symbol_name(symbol))
             if private:
                 subprocess.run(['llvm-objcopy-18',*['--localize-symbol='+name for name in private],
                                 stripped],check=True)
