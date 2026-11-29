@@ -230,6 +230,18 @@ word unrelated(void){return untouched.pointer!=0;}
                 promoted=tmp_path/(mode+'-dynamic-promoted.bc')
                 subprocess.run(['opt-18','-passes=mem2reg',output,'-o',promoted],check=True)
                 output=promoted
+            if mode=='fused' and label=='new':
+                # InstCombine normally separates these two legal LLVM forms.
+                # Construct the equivalent typed form in the test input so
+                # both address paths execute, rather than assuming -O1 fuses it.
+                text=subprocess.check_output(['llvm-dis-18',output,'-o','-'],text=True)
+                root=re.search(r'(%\d+) = load ptr,',text)[1]
+                anchor=re.search(r'(%\d+) = getelementptr inbounds %struct.state, ptr '+re.escape(root)+r', i64 0, i32 2',text)[1]
+                for base,indices in [(anchor,'i32 2, i32 0'),(root,'i32 0')]:
+                    text,count=re.subn(r'getelementptr inbounds \[5 x i64\], ptr '+re.escape(base)+r', i64 0, i64 (%\d+)',
+                        r'getelementptr inbounds %struct.state, ptr '+root+', i64 0, '+indices+r', i64 \1',text)
+                    assert count==1
+                output=tmp_path/'fused-dynamic-new.ll';output.write_text(text)
         prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id=mode+'-dynamic-owner'),
             original_ir=tmp_path/(mode+'-dynamic-old.bc'),new_ir=output,types={'state':'state'},
             object_fields={'state':dict(owner='owner',data_field='data',initializer='dynamic_initialize',
