@@ -17,7 +17,7 @@
 
 已有证据：
 - virtio-net 换成 v7.2-rc1 版本：101 个程序（96 个入口加 6 个操作表）。Native、AOT 各 10 对交替启动（**11-23 的 2324/2325**，trial 1795437921753193887 / 1795437922538605939；与 11-28 更新流复用了同一对 job 号），40 臂全部干净，HTTP、Redis 字节比较 0 错。上游/镜像的中位比：Native 选中 HTTP 吞吐 0.983、AOT 0.995；p99 为 1.030、0.993。来源 experiments/final-real-applications/virtio-ten-pairs-20261123/analysis.md（acd954a799）。
-- virtio-net 同一次启动 11 段 10 次切换（2423/2424）：Native 选中 HTTP 吞吐 0.992、AOT 1.035。来源 component-within-boot-20261123/analysis.md（9644c7d158）。
+- virtio-net 同一次启动 11 段 10 次切换（**2423 是 AOT、2424 是 Native**）：选中 HTTP 吞吐 Native 0.992269、AOT 1.035117（p99 0.997394、1.026654）。来源 component-within-boot-20261123/analysis.md（9644c7d158）。
 - ext4 换成 v7.2-rc1 版本：692 个组件、842 个程序。Native 2381、AOT 2394 单次全包通过：800 个入口和 36 个操作表发布、回滚 0 错，842 个 trusted、0 个 verified。
 - ext4 编译加三服务，10 对交替：
   - AOT 2397（4301a078e2）：nginx 吞吐 0.904、p99 1.392，PostgreSQL 0.964，编译 1.008；
