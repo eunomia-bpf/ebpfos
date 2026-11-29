@@ -315,6 +315,8 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
     from tools.aot.outputs import retained_gzip_path,open_retained_gzip
     from tools.toolchain import path as tool_path
     records=[]
+    base=json.loads((ROOT/'experiments/usecases/update-stream-20261124/continuous-20261128/upstream-ext4.json').read_text())
+    original={row['order']:row for row in base['records']}
     for number in stages:
         folder=tree/STREAM/f'stage-{number:02}'/'component-version'
         entries=json.loads((folder/'entries.json').read_text())
@@ -325,7 +327,7 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
                 while block:=stream.read(1024*1024):total+=len(block)
             return total
         with ThreadPoolExecutor(max_workers=jobs)as pool:sizes=list(pool.map(size,objects))
-        record=dict(stage=number,input_objects=len(objects),input_bytes=sum(sizes),
+        record=dict(original[number],stage_number=number,input_objects=len(objects),input_bytes=sum(sizes),
             estimated_additional_bytes=8*sum(sizes)+128*1024*1024,
             estimate='eight input byte sets plus128MiB metadata allowance; actual linked output reported separately',
             Source_frontends=0,LLVM_emissions=0,image_compilation=0,guest=False)
@@ -339,7 +341,10 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
             (destination/'result.json').write_text(json.dumps(record,indent=2)+'\n')
         records.append(record)
     result=dict(records=records,dry_run=dry_run)
-    if not dry_run:(out/'elf-link-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    if not dry_run:
+        (out/'elf-link-result.json').write_text(json.dumps(result,indent=2)+'\n')
+        (out/'upstream-repaired.json').write_text(json.dumps(dict(base,records=records,
+            named_fault_rerun_of=2317,complete_production=True),indent=2)+'\n')
     return result
 
 
@@ -359,8 +364,13 @@ def stream_plans(tree,out,repairs=()):
     fixes=json.loads((tree/'raw/update-stream-real-fixes-20261126/real-fix-packages.json').read_text())['records']
     replacements={r['commit']:dict(r,result=str(path))for path in repairs
                   for r in json.loads(Path(path).read_text())['records']}
-    for row in fixes:
+    for row in records:
         if row['commit']in replacements:
+            repair=replacements[row['commit']]
+            row.update(package=repair['package'],entries=repair['entries'],cause=repair.get('cause',''),
+                       layout_repair_result=repair['result'])
+    for row in fixes:
+        if row['commit']in replacements and 'source_kernel'in replacements[row['commit']]:
             repair=replacements[row['commit']]
             row.update(historical_package=row.get('package'),historical_source_kernel=row.get('source_kernel'),
                 package=repair.get('package'),source_kernel=repair['source_kernel'],

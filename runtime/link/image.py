@@ -252,6 +252,8 @@ def link_objects(entries,out,*,linker,jobs):
     from tools.aot.outputs import compress_retained
     out=Path(out)/str(time.time_ns());out.mkdir(parents=True,exist_ok=True)
     objects=list(dict.fromkeys(retained_gzip_path(row['object'])for row in entries))
+    if len(objects)==1:
+        return [dict(row,object=str(objects[0]))for row in entries]
     exports={path:{row['program']for row in entries if retained_gzip_path(row['object'])==path}
              for path in objects}
     inputs=[out/('input-'+str(index)+'.o')for index in range(len(objects))]

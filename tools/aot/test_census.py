@@ -191,6 +191,10 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     prepare_image(frozen,packed,pack_objects=True)
     (packed/'entries.json').write_text(json.dumps(frozen))
     snapshot = packed/'object-0.o.gz'
+    from runtime.link.image import link_objects
+    single=link_objects([dict(frozen[0],object=str(snapshot))],tmp_path/'single-object',
+                        linker=tmp_path/'unused-linker',jobs=2)
+    assert single[0]['program']=='entry'and single[0]['object']==str(snapshot.resolve())
     from tools.aot.elf import ELF
     from runtime.link.image import pack_object
     nested=tmp_path/'coordinator-retained.o.gz';nested.write_bytes(gzip.compress(snapshot.read_bytes()))

@@ -1,0 +1,29 @@
+{
+  "records": [
+    {
+      "stage": 14,
+      "entries": 107,
+      "producer_failures": 0,
+      "retention": 179181774
+    },
+    {
+      "stage": 16,
+      "entries": 108,
+      "producer_failures": 0,
+      "retention": 179220406
+    },
+    {
+      "stage": 17,
+      "entries": 112,
+      "producer_failures": 0,
+      "retention": 178852051
+    },
+    {
+      "stage": 18,
+      "entries": 112,
+      "producer_failures": 0,
+      "retention": 178846375
+    }
+  ],
+  "scope": "host production only"
+}
