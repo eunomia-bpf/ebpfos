@@ -22,3 +22,4 @@ OOM_LOAD006_DRY_RUN,2455,c4691f501b367dfafa7d30a39df9736ec56477c2,0,8,0,/workspa
 2759,,FRONTEND_RETENTION_CONTROL,0,4,,/workspaces/store/queue/job-2759/trials/1795971864053581587/worker.log
 2764,,SOURCE_WITNESS_CALLER_RANGES,0,2,,/workspaces/store/queue/job-2764/trials/1795973456642814389/worker.log
 2768,,SOURCE_WITNESS_SSA_CALLER_RANGES,0,2,,/workspaces/store/queue/job-2768/trials/1795973817639267666/worker.log
+2774,,RAW_SOURCE_CALLER_MODEL,0,2,,/workspaces/store/queue/job-2774/trials/1795974318166122101/worker.log

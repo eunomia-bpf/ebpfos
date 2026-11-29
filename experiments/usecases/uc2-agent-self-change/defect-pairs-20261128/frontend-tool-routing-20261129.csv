@@ -1,0 +1,2 @@
+pair,function,raw_candidate,raw_callers,raw_assumptions_after,old_frontend_tool,old_plugin_entry,component_frontend_tool,component_plugin_entry,repair
+100,arena_alloc_pages,1,2,1,/workspaces/store/trees/edit-loop-native/inputs/source-declarations.so,0,/workspaces/store/trees/edit-loop-native/compiler/source-declarations.so,1,b22b85feb7

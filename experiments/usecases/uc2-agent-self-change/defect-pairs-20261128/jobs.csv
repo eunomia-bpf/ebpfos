@@ -74,3 +74,6 @@ job,task,returncode,receipt
 2768,SOURCE_WITNESS_SSA_UNIT,0,/workspaces/store/queue/job-2768/trials/1795973817639267666/receipt.json
 2769,PAIR100_PRODUCER_SSA_CALLER_RANGES,0,/workspaces/store/queue/job-2769/trials/1795973826464554891/receipt.json
 2771,PAIR100_SOURCE_RAW_CONTROL,0,/workspaces/store/queue/job-2771/trials/1795974078455833489/receipt.json
+2773,SOURCE_RAW_MODEL_DRIVER_BUILD,0,/workspaces/store/queue/job-2773/trials/1795974302134011064/receipt.json
+2774,PAIR100_RAW_CALLER_MODEL,0,/workspaces/store/queue/job-2774/trials/1795974318166122101/receipt.json
+2781,PAIR100_PRODUCER_COMPONENT_FRONTEND,0,/workspaces/store/queue/job-2781/trials/1795974994220439931/receipt.json
