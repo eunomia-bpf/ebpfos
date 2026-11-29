@@ -2480,9 +2480,13 @@
   {
     "job": 2494,
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-29T04:49:38.607202408Z",
-        "start": "2026-11-29T04:49:38.775954348Z"
+        "start": "2026-11-29T04:49:38.775954348Z",
+        "end": "2026-11-29T04:53:33.209730402Z",
+        "result": {
+          "Failed": 1
+        }
       }
     },
     "request_path": "/workspaces/store/queue/job-2494/trials/1795927778133526312/request.json",

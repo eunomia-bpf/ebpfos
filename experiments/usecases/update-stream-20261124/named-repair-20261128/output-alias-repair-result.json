@@ -1,0 +1,31 @@
+{
+  "job": 2494,
+  "trial": "/workspaces/store/queue/job-2494/trials/1795927778133526312",
+  "receipt": {
+    "job": "2494",
+    "key": "job-2494",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2494/trials/1795927778133526312/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "heavy",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-29T04:49:38.607202408Z",
+          "start": "2026-11-29T04:49:38.775954348Z",
+          "end": "2026-11-29T04:53:33.209730402Z",
+          "result": {
+            "Failed": 1
+          }
+        }
+      }
+    },
+    "ended": 1795928013.5636141,
+    "returncode": 1
+  },
+  "error": "subprocess.CalledProcessError: Command '[PosixPath('/workspaces/store/trees/edit-loop-native/compiler/census-unit'), '--bindings', PosixPath('/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/source/component-22/component-0.package.bc'), 'ext4_get_fc_inode_loc', PosixPath('/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/component-version/bindings-79/koperation-symbols.tsv')]' returned non-zero exit status 2.",
+  "completed_manifest_records": 7,
+  "guest": false
+}
