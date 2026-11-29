@@ -1,0 +1,22 @@
+{
+  "question": "Which generic Source preparation classes block the retained real superblock users, without modifying Native aliases or publishing an incomplete layout?",
+  "raw_root": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-real-super-20261129",
+  "queue_records": "/workspaces/store/queue/job-N/trials/TRIAL/{request.json,receipt.json,worker.log}",
+  "host_controls": [
+    {"job":2785,"trial":"1795975256652472954","commit":"ac6827b626","returncode":0,"result":"1 passed in43.88s; owner-slot record recovered from complete GEP shape without local value locations"},
+    {"job":2788,"trial":"1795975471614411344","commit":"46fb2d6042","returncode":0,"result":"1 passed in43.21s; unchanged zero-sized Source member retained beside moved and added fields"},
+    {"job":2791,"trial":"1795975611283222434","commit":"c38bb4fe00","returncode":0,"result":"1 passed in30.93s; original representation shared across newly reading functions"},
+    {"job":2794,"trial":"1795975750592227357","commit":"8c5be97f4f","returncode":1,"result":"C++ build: LLVM18 DITypeRefArray has size(), not empty(); no new probe execution"},
+    {"job":2797,"trial":"1795975819169172153","commit":"2070580ae6","returncode":0,"result":"1 passed in30.13s; unoptimized original accessor/argument-alloca IR supplies the record shape; generated Native body executes"}
+  ],
+  "real_preparations": [
+    {"job":2783,"trial":"1795975135284473484","returncode":1,"cause":"cached pointer needs its complete source variable type","report":"attempt-2783/object-fields.json"},
+    {"job":2786,"trial":"1795975281514373666","returncode":1,"cause":"field relocation needs complete byte-aligned members","detail":"s_dummy_enc_policy is an unchanged GNU empty Source member; metadata has zero size at byte1672","report":"attempt-2786/object-fields.json"},
+    {"job":2789,"trial":"1795975522062050093","returncode":1,"cause":"original owner function has no data-slot load","report":"attempt-2789/object-fields.json"},
+    {"job":2792,"trial":"1795975625053522029","returncode":1,"cause":"original owner module has no complete data-slot shape","detail":"reference super.bc retains O0 argument allocas and out-of-line EXT4_SB accessors; use its Source return type and caller GEP shape","report":"attempt-2792/object-fields.json"},
+    {"job":2795,"trial":"1795975761122698913","returncode":1,"cause":"dependency2794 failed","executed":false},
+    {"job":2798,"trial":"1795975888450442338","returncode":1,"cause":"dynamic object reference needs another side-storage policy","report":"object-fields.json"}
+  ],
+  "current_state": "Real Source preparation passes the preceding representation-discovery classes and now stops on dynamic field-address lowering. No prepared real Source body is claimed.",
+  "scope": "Existing object-fields host preparation only; Source frontends0, BPF emissions0, new guests0 and publication0 for these real-input attempts. The shared owner-slot controls are Native user-code compiler diagnostics. Actual s_fs_info, Native aliases, images, application cohorts and frozen settings remain unchanged; object-keyed storage/lifetime and complete ext4 adoption are unfinished."
+}
