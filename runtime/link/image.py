@@ -258,18 +258,20 @@ def link_objects(entries,out,*,linker,jobs):
     def unpack(item):
         source,destination=item
         pack_object(source,destination,compress=False,exported_functions=exports[source],
-                    private_namespace='object'+str(objects.index(source)))
+                    symbol_namespace='object'+str(objects.index(source)))
     linked=out/'linked.o'
     try:
         with thread_map(unpack,list(zip(objects,inputs)),jobs=jobs)as work:list(work)
         run(out,'elf-link',[linker,linked,*inputs])
-        return [dict(row,object=str(linked.resolve()))for row in entries]
+        return [dict(row,object=str(linked.resolve()),source_program=row.get('source_program',row['program']),
+                     program=row['program']+'___object'+str(objects.index(retained_gzip_path(row['object']))))
+                for row in entries]
     finally:
         compress_retained([p for p in [*inputs,linked]if p.exists()],out/'retention',
                           jobs=jobs,codec='gzip',level=1,keep_name=True)
 
 
-def pack_object(path, destination, *, compress=True,exported_functions=None,private_namespace=None):
+def pack_object(path, destination, *, compress=True,exported_functions=None,symbol_namespace=None):
     """Retain runtime ELF bytes, optionally packed, without changing its plan."""
     path, destination = retained_gzip_path(path), Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -294,12 +296,12 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,priv
             function_names={name for _,name,*_ in image.functions()}
             private=[name for _,name,*_ in image.functions()
                      if name not in exported_functions]
-            renamed={name:name+'___'+private_namespace for name in private}if private_namespace else{}
+            renamed={name:name+'___'+symbol_namespace for name in function_names}if symbol_namespace else{}
             private.extend(image.symbol_name(symbol)for index,symbol in enumerate(image.symbols)
                            if 0<image.symbol_sections[index]<len(image.sections)and
                            image.sections[image.symbol_sections[index]].name in ('license','version')and
                            symbol[1]>>4 and image.symbol_name(symbol))
-            if private or private_namespace:
+            if private or symbol_namespace:
                 # ELF and BTF describe the same private implementation symbols.
                 # Keep BTF references (including declaration tags) remappable.
                 names=set(private)
@@ -312,10 +314,10 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,priv
                             for identity,_,_ in struct.iter_unpack('<III',payload):
                                 name=records[identity-1][0]
                                 native_names.add(strings[name:strings.index(0,name)].decode())
-                    if private_namespace:
+                    if symbol_namespace:
                         undefined={image.symbol_name(symbol)for index,symbol in enumerate(image.symbols)
                                    if image.symbol_sections[index]==0 and symbol[1]>>4}
-                        renamed.update({name:name+'___'+private_namespace for name in native_names&undefined})
+                        renamed.update({name:name+'___'+symbol_namespace for name in native_names&undefined})
                     data=bytearray(section.data)
                     string_start=struct.unpack_from('<I',data,4)[0]+struct.unpack_from('<I',data,16)[0]
                     offsets={}

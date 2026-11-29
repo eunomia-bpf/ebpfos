@@ -195,11 +195,11 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     from runtime.link.image import pack_object
     nested=tmp_path/'coordinator-retained.o.gz';nested.write_bytes(gzip.compress(snapshot.read_bytes()))
     unpacked=tmp_path/'retained-runtime.o';pack_object(nested,unpacked,compress=False,
-        exported_functions={'entry'},private_namespace='object0')
+        exported_functions={'entry'},symbol_namespace='object0')
     original_elf, packed_elf = ELF(obj, machine=247), ELF(unpacked, machine=247)
     visibility={name:packed_elf.symbols[index][1]>>4 for index,name,*_ in packed_elf.functions()}
-    assert visibility['entry']==1 and visibility['implementation___object0']==0
-    assert {('implementation___object0'if name=='implementation'else name):size
+    assert visibility['entry___object0']==1 and visibility['implementation___object0']==0
+    assert {name+'___object0':size
             for name,size in frames(obj).items()}==frames(unpacked)
     assert next(s.data for s in packed_elf.sections if s.name == '.BPF.koperations') == b'7\0first\0' b'7\0other\0'
     for section in packed_elf.sections:
@@ -211,8 +211,9 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     for identity,old in before.items():
         current=after[identity]
         assert (old['kind'],old['target'])==(current['kind'],current['target'])
-        if old['kind']==12 and old['name']=='implementation':
-            assert current['name']=='implementation___object0' and current['count']==0
+        if old['kind']==12 and old['name'] in ('implementation','entry'):
+            assert current['name']==old['name']+'___object0'
+            assert current['count']==(0 if old['name']=='implementation'else old['count'])
         elif old['kind']==12 and old['name']=='kernel_callback':
             assert current['name']=='kernel_callback___object0' and current['count']==old['count']
         else:assert current['name']==old['name']
