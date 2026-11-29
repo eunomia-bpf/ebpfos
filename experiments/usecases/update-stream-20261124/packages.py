@@ -217,6 +217,9 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
         for record in json.loads(Path(path).read_text())['records']:
             for number in numbers:
                 if Path(record['proposal']).is_relative_to(tree/STREAM/f'stage-{number:02}'):
+                    completed=tree/STREAM/f'stage-{number:02}'/'production-result.json'
+                    if completed.exists()and completed.stat().st_mtime_ns>=Path(path).stat().st_mtime_ns:
+                        continue
                     changed_by_stage.setdefault(number,set()).update(record['functions'])
                     changed_by_stage[number].update(row['function']for row in record.get('units',[]))
     # Constant-pool preservation belongs to every retained Source provider,

@@ -584,7 +584,7 @@ def adapt_retained_units(tree, catalog, source_units, out, *, jobs,
     return path
 
 
-def preserve_producer_records(out, *, names=None):
+def preserve_producer_records(out, *, names=None,extra_paths=()):
     """Keep closed diagnostics before make updates this producer's products."""
     import time,gzip
     from tools.common import thread_map
@@ -593,10 +593,13 @@ def preserve_producer_records(out, *, names=None):
     records=[p for name in names for p in (out/name).rglob('*')if p.is_file()and not p.is_symlink()
              and(p.suffix in('.json','.log','.csv','.tsv')or p.name=='source.diff')]
     records.extend(p for p in out.glob('*.json')if p.is_file())
+    records=sorted(set(records)|set(map(Path,extra_paths)))
     if not records:return None
     previous=out/'previous-runs';previous.mkdir(exist_ok=True)
     archive=previous/(str(time.time_ns())+'.zip')
-    def packed(path):return str(path.relative_to(out))+'.gz',gzip.compress(path.read_bytes())
+    # Each member is gzip, compressed independently across host workers.
+    # Include only the build outputs actually being replaced.
+    def packed(path):return str(path.relative_to(out))+'.gz',gzip.compress(path.read_bytes(),compresslevel=1)
     with ZipFile(archive,'w')as saved:
         with thread_map(packed,records,jobs=os.cpu_count()or 1)as values:
             for name,data in values:saved.writestr(name,data)

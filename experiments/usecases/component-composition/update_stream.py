@@ -214,6 +214,33 @@ def project_stream(tree,plan,out,*,dry_run=False):
         component_frontends=0,guest=0,output=str(out),research_questions=['RQ2'])
 
 
+def reusable_stage_outputs(tree,folder,plan,entries_path):
+    """Make-style reuse of successful outputs whose inputs have not advanced."""
+    path=folder/'production-result.json'
+    if not path.is_file():return None
+    saved=json.loads(path.read_text());stamp=path.stat().st_mtime_ns
+    if saved.get('producer_failures')or not saved.get('source_units'):return None
+    projection=json.loads((folder/'projection.json').read_text())
+    inputs=[folder/'projection.json',plan,entries_path,Path(saved['source_units']),
+        *map(Path,projection['source_inputs'].values()),tree/'inputs/native.vmlinux',
+        *[tree/'compiler'/name for name in ('linker','driver','native-component','bpf-codegen')],
+        ROOT/'runtime/link/image_source.py',ROOT/'runtime/link/image.py',ROOT/'tools/aot/bind_koperations.py']
+    for source in inputs:
+        candidates=[source,*[Path(str(source)+suffix)for suffix in ('.gz','.zst','.xz')]]
+        actual=next((p for p in candidates if p.is_file()),None)
+        if actual is None or actual.stat().st_mtime_ns>stamp:return None
+    index=Path(saved['source_units'])
+    with index.open()as stream:units={Path(row['unit'])for row in csv.DictReader(stream,delimiter='\t')}
+    for unit in units:
+        actual=next((p for p in [unit,*[Path(str(unit)+s)for s in ('.gz','.zst','.xz')]]if p.is_file()),None)
+        if actual is not None and actual.stat().st_mtime_ns>stamp:return None
+    entries=folder/'component-version/entries.json'
+    if not entries.is_file():return None
+    for row in json.loads(entries.read_text()):
+        if not Path(row['object']).is_file():return None
+    return dict(saved,stage_outputs_reused=True,previous_records=None)
+
+
 def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
                   native_formals=None,native_pointer_fields=None,reuse_source_units=False,
                   native_unit_library=None,component_catalog=None,storage_owners=(),retry_failures=False,
@@ -225,6 +252,9 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     producer=import_module('experiments.usecases.component-composition.prepare')
     projection=out/('stage-'+str(number).zfill(2))/'projection.json'
     record=json.loads(projection.read_text())
+    if reuse_source_units and not refreshed_members:
+        reused=reusable_stage_outputs(tree,projection.parent,plan,entries_path)
+        if reused is not None:return reused
     versions={r['commit']:r for r in csv.DictReader(plan.open())}
     changed=set()
     for identity in record.get('applied_runtime_stages',[]):
@@ -258,7 +288,7 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     if dry_run:return result
     destination=projection.parent/'producer'
     destination.mkdir(exist_ok=True)
-    previous=producer.preserve_producer_records(projection.parent,names=('producer','component-version'))
+    previous=None
     if reuse_source_units:
         retained_result=projection.parent/'production-result.json'
         retained_units=json.loads(retained_result.read_text()).get('source_units')if retained_result.exists()else None
@@ -320,6 +350,22 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     if retry_failures:
         from runtime.link.image_source import retry_inputs
         pending,retained,_=retry_inputs(catalog,emitted,changed_members=refreshed_members)
+    replaced=[]
+    if (emitted/'catalog.json').exists():
+        old_groups=Components.open(emitted/'catalog.json').list()
+        ordinals=[i for i,group in enumerate(old_groups)if pending is None or group['id']in pending]
+        for ordinal in ordinals:
+            for directory in (emitted/f'component-{ordinal}',emitted/'source'/f'component-{ordinal}'):
+                replaced.extend(p for p in directory.rglob('*')if p.is_file()and not p.is_symlink())
+        if (emitted/'entries.json').exists():
+            for entry in json.loads((emitted/'entries.json').read_text()):
+                if pending is not None and entry['component_id']not in pending:continue
+                for field in ('object','ir','load_ir'):
+                    if entry.get(field):
+                        path=Path(entry[field])
+                        if path.is_file()and not path.is_symlink():replaced.append(path)
+    previous=producer.preserve_producer_records(projection.parent,
+        names=('producer','component-version'),extra_paths=replaced)
     entries,native=compile_components(catalog,None,emitted,units=units,
         linker=compiler/'linker',jobs=jobs,driver=compiler/'driver',codegen=compiler/'bpf-codegen',
         packager=compiler/'native-component',native_image=tree/'inputs/native.vmlinux',
