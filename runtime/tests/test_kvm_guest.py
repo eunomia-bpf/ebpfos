@@ -283,6 +283,7 @@ class GuestLifecycle(unittest.TestCase):
                         (captured/(path.name+'.gz')).write_bytes(gzip.compress(path.read_bytes()))
                     (captured/'controller-manager.txt.gz').write_bytes(gzip.compress(b''))
                     (output/'contention.json').write_text('{}\n')
+                    return []
                 with patch.object(realtime, 'ros2_runtime_files', return_value={}), \
                         patch.object(realtime, 'runtime_library_path', return_value=''), \
                         patch.object(realtime, 'execute', side_effect=observe):
