@@ -88,6 +88,8 @@ def produce_group(rows):
             overlay=work/'source-overlay.json'
             write_if_changed(overlay,json.dumps(dict(version=0,roots=roots),indent=2)+'\n')
             path=Path(source);recipe=path.parent/('.'+path.with_suffix('.o').name+'.cmd')
+            recipe = recipe if recipe.is_file() else TREE / 'build/kernel/.fork.o.cmd'
+            half['recipe'] = str(recipe)
             entries=prepare(TREE,recipe,functions,work/'component',source=ROOT/'kernel'/source,
                 overlay=overlay,targets=functions,original=False,codegen_options=())
             entries=[dict(e,tier='auto') for e in entries]
