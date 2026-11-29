@@ -4105,5 +4105,14 @@
       "kernel_CC_LD_AR_lines": []
     }
   ],
-  "remaining_component_emissions_scope": "Only the four other named-failed caller components,each original membership plus two Source providers;stage14 already emitted and loaded in2722/2727 and is reused. No original complete stream or application replay."
+  "remaining_component_emissions_scope": "Only the four other named-failed caller components,each original membership plus two Source providers;stage14 already emitted and loaded in2722/2727 and is reused. No original complete stream or application replay.",
+  "source_provider_refresh_cause": {
+    "status": "confirmed stale lowerings",
+    "producer_fix": "bf85601428",
+    "source_header_mtime": "2026-11-29 09:37:59 UTC",
+    "stage14_provider": "defined version-owned tracepoint and key initializers",
+    "other_four_providers": "external .ksyms tracepoint and missing key definition;kernel-globals logs choose native symbol relocation despite missing image VAR",
+    "repair": "Refresh only the two retained super.c Source provider functions in stages13/16/17/18 through the existing producer,with reuse_frontend and lower_only;then re-emit their one caller component. Stage14 is already correct and reused.",
+    "dry_run": "existing packages refresh selected exactly eight provider units across four retained proposals;Source_frontends_requested false;kernel CC/LD/AR0."
+  }
 }

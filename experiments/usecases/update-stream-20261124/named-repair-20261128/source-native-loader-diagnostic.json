@@ -1,0 +1,858 @@
+{
+  "question": "Load,publish,retain Source data owner through existing stream FD holder,and withdraw the five repaired real caller components through the production loader.",
+  "source_commit": "3f70cea4bdad49466e09c65a5b04e9cdd84ef7be",
+  "jobs": [
+    {
+      "job": "2740",
+      "request_path": "/workspaces/store/queue/job-2740/trials/1795968678011864677/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "image-link",
+          "--target",
+          "image_export",
+          "--target",
+          "test-image-export-workers",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2740",
+        "key": "job-2740",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2740"
+      },
+      "receipt": {
+        "job": "2740",
+        "key": "job-2740",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2740/trials/1795968678011864677/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T16:11:20.509610390Z",
+              "start": "2026-11-29T16:11:20.842711830Z",
+              "end": "2026-11-29T16:11:29.137423465Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795968689.608523,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2743",
+      "request_path": "/workspaces/store/queue/job-2743/trials/1795968757520522988/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/usecases/update-stream-20261124/packages.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-loader-focus-20261129",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-13",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-entry-repair-20261129",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-16",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-17",
+          "--load-linked-package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-18",
+          "--map-create-package",
+          "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+          "--load-linked-controller-plan",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-native-loader-plan.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2743",
+        "key": "job-2743",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2743"
+      },
+      "receipt": {
+        "job": "2743",
+        "key": "job-2743",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2743/trials/1795968757520522988/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T16:12:38.111095262Z",
+              "start": "2026-11-29T16:12:38.165716313Z",
+              "end": "2026-11-29T16:13:10.861692957Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795968791.5508022,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-loader-focus-20261129/load",
+  "launch_rc": 0,
+  "controller_rc": 0,
+  "rollback_returncode": 0,
+  "detach_returncode": 0,
+  "transitions": [
+    {
+      "index": 1,
+      "begin_ns": 21974302252,
+      "end_ns": 21978778866,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 2,
+      "begin_ns": 22175627719,
+      "end_ns": 22175890504,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 3,
+      "begin_ns": 22232926019,
+      "end_ns": 22232938329,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 4,
+      "begin_ns": 22303926716,
+      "end_ns": 22303980947,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 5,
+      "begin_ns": 22377556698,
+      "end_ns": 22377586569,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 6,
+      "begin_ns": 22456250156,
+      "end_ns": 22456300817,
+      "returncode": 0,
+      "errno": 0
+    }
+  ],
+  "steps": [
+    {
+      "stage": "stage-13",
+      "applied": false,
+      "staged": true,
+      "bound_entries": 0,
+      "loader_returncode": 1,
+      "errors": [
+        "ext4_fc_commit: load_error=-22 native_btf=82832"
+      ],
+      "receipt": {
+        "returncode": -22,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "linked_entries": 0,
+        "restored_entries": 0,
+        "refused": 0
+      },
+      "entry_loads": [
+        {
+          "target": "ext4_fc_commit",
+          "object": "object-0.o.gz",
+          "load_error": -22,
+          "program": "ext4_fc_commit",
+          "program_id": 0,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "pipeline_bug",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": -22,
+          "rejection": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates\nverification time 1723 usec\nstack depth 0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "verifier_log": null,
+          "load_rejection": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates\nverification time 1482 usec\nstack depth 0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__traceiter_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": -2,
+          "program": "__traceiter_ext4_fc_lock_updates",
+          "program_id": 0,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "pipeline_bug",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": -2,
+          "rejection": "ldimm64 failed to find the address for kernel symbol '__tracepoint_ext4_fc_lock_updates'.\nverification time 382 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "verifier_log": null,
+          "load_rejection": "ldimm64 failed to find the address for kernel symbol '__tracepoint_ext4_fc_lock_updates'.\nverification time 423 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__probestub_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": 0,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "program_id": 24,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "verified",
+          "execution_tier": "trusted",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": 0,
+          "rejection": null,
+          "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 1686 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "load_rejection": null,
+          "native_error": 0,
+          "native_rejection": null
+        }
+      ],
+      "held_programs": [
+        {
+          "program_id": 24,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "bytes_jited": 14,
+          "bytes_memlock": 4096,
+          "map_ids": [
+            16,
+            17
+          ]
+        }
+      ],
+      "held_program_refs": [
+        {
+          "provider": "bpf_prog:24",
+          "version": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+          "kind": "program_fd",
+          "program_id": 24,
+          "fdinfo_program_id": 24,
+          "holder_pid": 80,
+          "fd": 5,
+          "fd_open": true,
+          "holder_alive": true,
+          "acquired_before_retirement": true
+        }
+      ],
+      "release": "guest shutdown; no object teardown claimed"
+    },
+    {
+      "stage": "stage-14",
+      "applied": true,
+      "staged": true,
+      "bound_entries": 1,
+      "loader_returncode": 0,
+      "errors": [],
+      "receipt": {
+        "returncode": 0,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 3
+        },
+        "linked_entries": 1,
+        "restored_entries": 1,
+        "refused": 0
+      },
+      "entry_loads": [
+        {
+          "target": "ext4_fc_commit",
+          "object": "object-0.o.gz",
+          "load_error": 0,
+          "program": "ext4_fc_commit",
+          "program_id": 59,
+          "target_btf_id": 82832,
+          "target_binding": {
+            "error": 0
+          },
+          "publication": {
+            "mechanism": "kernel_rule",
+            "published": true,
+            "restored": true
+          },
+          "tier": "verified",
+          "execution_tier": "trusted",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": 0,
+          "rejection": null,
+          "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 285664 usec\nstack depth 352+0+0+0+8+0+0+0+0+0+0+0+56+0+0+0+0+0+0+0+0+40+0+0+8+0+0+0+8+0+64+0+0+0+8+0+16+48+8+24+88+0+0+0+32+0+0+0+24+40+8+0+0+0+24+96+32+0+0+0+80+24+0+0+0+0+32+0+80+80+0+0+0+56+0+0+48+80+0+0+0+0+0+0+40+0+0+0+16+0+64+0+16+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "load_rejection": null,
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__traceiter_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": 0,
+          "program": "__traceiter_ext4_fc_lock_updates",
+          "program_id": 58,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "verified",
+          "execution_tier": "trusted",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": 0,
+          "rejection": null,
+          "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 1427 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "load_rejection": null,
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__probestub_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": 0,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "program_id": 57,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "verified",
+          "execution_tier": "trusted",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": 0,
+          "rejection": null,
+          "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 1626 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "load_rejection": null,
+          "native_error": 0,
+          "native_rejection": null
+        }
+      ],
+      "held_programs": [
+        {
+          "program_id": 54,
+          "program": "__source_native_init",
+          "bytes_jited": 4096,
+          "bytes_memlock": 4096,
+          "map_ids": [
+            28
+          ]
+        },
+        {
+          "program_id": 57,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "bytes_jited": 14,
+          "bytes_memlock": 4096,
+          "map_ids": [
+            30,
+            31
+          ]
+        },
+        {
+          "program_id": 58,
+          "program": "__traceiter_ext4_fc_lock_updates",
+          "bytes_jited": 4096,
+          "bytes_memlock": 4096,
+          "map_ids": [
+            30,
+            31
+          ]
+        },
+        {
+          "program_id": 59,
+          "program": "ext4_fc_commit",
+          "bytes_jited": 126081,
+          "bytes_memlock": 61440,
+          "map_ids": [
+            31,
+            30
+          ]
+        }
+      ],
+      "held_program_refs": [
+        {
+          "provider": "bpf_prog:54",
+          "version": "56bb0b64f4b198bad5ce674509c10793d471148f",
+          "kind": "program_fd",
+          "program_id": 54,
+          "fdinfo_program_id": 54,
+          "holder_pid": 94,
+          "fd": 6,
+          "fd_open": true,
+          "holder_alive": true,
+          "acquired_before_retirement": true
+        },
+        {
+          "provider": "bpf_prog:57",
+          "version": "56bb0b64f4b198bad5ce674509c10793d471148f",
+          "kind": "program_fd",
+          "program_id": 57,
+          "fdinfo_program_id": 57,
+          "holder_pid": 94,
+          "fd": 7,
+          "fd_open": true,
+          "holder_alive": true,
+          "acquired_before_retirement": true
+        },
+        {
+          "provider": "bpf_prog:58",
+          "version": "56bb0b64f4b198bad5ce674509c10793d471148f",
+          "kind": "program_fd",
+          "program_id": 58,
+          "fdinfo_program_id": 58,
+          "holder_pid": 94,
+          "fd": 8,
+          "fd_open": true,
+          "holder_alive": true,
+          "acquired_before_retirement": true
+        },
+        {
+          "provider": "bpf_prog:59",
+          "version": "56bb0b64f4b198bad5ce674509c10793d471148f",
+          "kind": "program_fd",
+          "program_id": 59,
+          "fdinfo_program_id": 59,
+          "holder_pid": 94,
+          "fd": 9,
+          "fd_open": true,
+          "holder_alive": true,
+          "acquired_before_retirement": true
+        }
+      ],
+      "release": "guest shutdown; no object teardown claimed"
+    },
+    {
+      "stage": "stage-16",
+      "applied": false,
+      "staged": true,
+      "bound_entries": 0,
+      "loader_returncode": 1,
+      "errors": [
+        "ext4_fc_commit: load_error=-22 native_btf=82832"
+      ],
+      "receipt": {
+        "returncode": -22,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "linked_entries": 0,
+        "restored_entries": 0,
+        "refused": 0
+      },
+      "entry_loads": [
+        {
+          "target": "ext4_fc_commit",
+          "object": "object-0.o.gz",
+          "load_error": -22,
+          "program": "ext4_fc_commit",
+          "program_id": 0,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "pipeline_bug",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": -22,
+          "rejection": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates\nverification time 799 usec\nstack depth 0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "verifier_log": null,
+          "load_rejection": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates\nverification time 423 usec\nstack depth 0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__traceiter_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": -2,
+          "program": "__traceiter_ext4_fc_lock_updates",
+          "program_id": 0,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "pipeline_bug",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": -2,
+          "rejection": "ldimm64 failed to find the address for kernel symbol '__tracepoint_ext4_fc_lock_updates'.\nverification time 483 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "verifier_log": null,
+          "load_rejection": "ldimm64 failed to find the address for kernel symbol '__tracepoint_ext4_fc_lock_updates'.\nverification time 444 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__probestub_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": 0,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "program_id": 99,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "verified",
+          "execution_tier": "trusted",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": 0,
+          "rejection": null,
+          "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 1415 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "load_rejection": null,
+          "native_error": 0,
+          "native_rejection": null
+        }
+      ],
+      "held_programs": [
+        {
+          "program_id": 99,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "bytes_jited": 14,
+          "bytes_memlock": 4096,
+          "map_ids": [
+            51,
+            52
+          ]
+        }
+      ],
+      "held_program_refs": [
+        {
+          "provider": "bpf_prog:99",
+          "version": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+          "kind": "program_fd",
+          "program_id": 99,
+          "fdinfo_program_id": 99,
+          "holder_pid": 109,
+          "fd": 10,
+          "fd_open": true,
+          "holder_alive": true,
+          "acquired_before_retirement": true
+        }
+      ],
+      "release": "guest shutdown; no object teardown claimed"
+    },
+    {
+      "stage": "stage-17",
+      "applied": false,
+      "staged": true,
+      "bound_entries": 0,
+      "loader_returncode": 1,
+      "errors": [
+        "ext4_fc_commit: load_error=-22 native_btf=82832"
+      ],
+      "receipt": {
+        "returncode": -22,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "linked_entries": 0,
+        "restored_entries": 0,
+        "refused": 0
+      },
+      "entry_loads": [
+        {
+          "target": "ext4_fc_commit",
+          "object": "object-0.o.gz",
+          "load_error": -22,
+          "program": "ext4_fc_commit",
+          "program_id": 0,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "pipeline_bug",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": -22,
+          "rejection": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates\nverification time 608 usec\nstack depth 0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "verifier_log": null,
+          "load_rejection": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates\nverification time 33499 usec\nstack depth 0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__traceiter_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": -2,
+          "program": "__traceiter_ext4_fc_lock_updates",
+          "program_id": 0,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "pipeline_bug",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": -2,
+          "rejection": "ldimm64 failed to find the address for kernel symbol '__tracepoint_ext4_fc_lock_updates'.\nverification time 395 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "verifier_log": null,
+          "load_rejection": "ldimm64 failed to find the address for kernel symbol '__tracepoint_ext4_fc_lock_updates'.\nverification time 456 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__probestub_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": 0,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "program_id": 138,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "verified",
+          "execution_tier": "trusted",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": 0,
+          "rejection": null,
+          "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 1820 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "load_rejection": null,
+          "native_error": 0,
+          "native_rejection": null
+        }
+      ],
+      "held_programs": [
+        {
+          "program_id": 138,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "bytes_jited": 14,
+          "bytes_memlock": 4096,
+          "map_ids": [
+            72,
+            73
+          ]
+        }
+      ],
+      "held_program_refs": [
+        {
+          "provider": "bpf_prog:138",
+          "version": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+          "kind": "program_fd",
+          "program_id": 138,
+          "fdinfo_program_id": 138,
+          "holder_pid": 122,
+          "fd": 11,
+          "fd_open": true,
+          "holder_alive": true,
+          "acquired_before_retirement": true
+        }
+      ],
+      "release": "guest shutdown; no object teardown claimed"
+    },
+    {
+      "stage": "stage-18",
+      "applied": false,
+      "staged": true,
+      "bound_entries": 0,
+      "loader_returncode": 1,
+      "errors": [
+        "ext4_fc_commit: load_error=-22 native_btf=82832"
+      ],
+      "receipt": {
+        "returncode": -22,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "loaded_programs": {
+          "verified": 0,
+          "trusted": 1
+        },
+        "linked_entries": 0,
+        "restored_entries": 0,
+        "refused": 0
+      },
+      "entry_loads": [
+        {
+          "target": "ext4_fc_commit",
+          "object": "object-0.o.gz",
+          "load_error": -22,
+          "program": "ext4_fc_commit",
+          "program_id": 0,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "pipeline_bug",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": -22,
+          "rejection": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates\nverification time 474 usec\nstack depth 0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "verifier_log": null,
+          "load_rejection": "cannot find address for kernel function __SCT__tp_func_ext4_fc_lock_updates\nverification time 23239 usec\nstack depth 0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__traceiter_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": -2,
+          "program": "__traceiter_ext4_fc_lock_updates",
+          "program_id": 0,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "pipeline_bug",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": -2,
+          "rejection": "ldimm64 failed to find the address for kernel symbol '__tracepoint_ext4_fc_lock_updates'.\nverification time 414 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "verifier_log": null,
+          "load_rejection": "ldimm64 failed to find the address for kernel symbol '__tracepoint_ext4_fc_lock_updates'.\nverification time 514 usec\nstack depth 24\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "native_error": 0,
+          "native_rejection": null
+        },
+        {
+          "target": "__probestub_ext4_fc_lock_updates",
+          "object": "object-0.o.gz",
+          "load_error": 0,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "program_id": 177,
+          "target_btf_id": 0,
+          "target_binding": null,
+          "publication": null,
+          "tier": "verified",
+          "execution_tier": "trusted",
+          "context": {
+            "program_type": 26,
+            "attach_type": 59,
+            "flags": 3072,
+            "attach_btf_id": 0
+          },
+          "verified_error": 0,
+          "rejection": null,
+          "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 1647 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+          "load_rejection": null,
+          "native_error": 0,
+          "native_rejection": null
+        }
+      ],
+      "held_programs": [
+        {
+          "program_id": 177,
+          "program": "__probestub_ext4_fc_lock_updates",
+          "bytes_jited": 14,
+          "bytes_memlock": 4096,
+          "map_ids": [
+            93,
+            94
+          ]
+        }
+      ],
+      "held_program_refs": [
+        {
+          "provider": "bpf_prog:177",
+          "version": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+          "kind": "program_fd",
+          "program_id": 177,
+          "fdinfo_program_id": 177,
+          "holder_pid": 135,
+          "fd": 12,
+          "fd_open": true,
+          "holder_alive": true,
+          "acquired_before_retirement": true
+        }
+      ],
+      "release": "guest shutdown; no object teardown claimed"
+    }
+  ],
+  "kernel_failure_headers": [],
+  "status": "Completed diagnostic controller0/rollback0/detach0;one of five real caller components publishes. stage14 all3consumerloads0 and Source allocation program54 plus three consumers57/58/59 held through guestshutdown. Four older provider lowerings still Native imports;refresh only eight retained provider units before their named retry. No application run or full-patch claim.",
+  "available_gib_before_kvm": 22,
+  "guest": {
+    "memory_gib": 2,
+    "cpus": 4,
+    "kernel": "frozen Native c6426300d8"
+  }
+}
