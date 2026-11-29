@@ -1209,5 +1209,240 @@
       "group": "light",
       "memory_gib": 4.0
     }
+  },
+  {
+    "job": 2429,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:38:30.493130463Z",
+        "start": "2026-11-29T01:38:30.696447269Z",
+        "end": "2026-11-29T01:38:36.549219158Z",
+        "result": {
+          "Failed": 1
+        }
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2429/trials/1795916309939198183/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2430,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:39:18.820883083Z",
+        "start": "2026-11-29T01:39:19.105212031Z",
+        "end": "2026-11-29T01:39:20.707126050Z",
+        "result": {
+          "Failed": 1
+        }
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2430/trials/1795916358314439625/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2431,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:40:06.496267316Z",
+        "start": "2026-11-29T01:40:06.701516833Z",
+        "end": "2026-11-29T01:40:16.648769791Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2431/trials/1795916401238493398/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2434,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:40:34.041360050Z",
+        "start": "2026-11-29T01:40:34.288691006Z",
+        "end": "2026-11-29T01:49:38.365282651Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2434/trials/1795916433524284139/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "native",
+        "--run",
+        "20261129-usecase-build-task-profile",
+        "--build-workload",
+        "linux-kernel",
+        "--build-data-disk",
+        "/workspaces/store/linux-build-workload-20261127/workload-data.ext4",
+        "--build-cgroup-path",
+        "/sys/fs/cgroup/case4-build/case4-build",
+        "--switch-application",
+        "build",
+        "--profile-task-context",
+        "--duration",
+        "3600",
+        "switch-run"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "memory_gib": 12.0
+    }
+  },
+  {
+    "job": 2437,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:44:02.016914755Z",
+        "start": "2026-11-29T01:44:02.151448396Z",
+        "end": "2026-11-29T01:44:07.534223380Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2437/trials/1795916641492962160/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "-m",
+        "tools.toolchain",
+        "image-link",
+        "--output",
+        "/workspaces/store/trees/edit-loop-native/compiler/image-link",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 8.0
+    }
+  },
+  {
+    "job": 2438,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:48:05.408179147Z",
+        "start": "2026-11-29T01:48:05.522654659Z",
+        "end": "2026-11-29T01:48:08.228731479Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2438/trials/1795916884902919042/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2439,
+    "status": {
+      "Queued": {
+        "enqueued_at": "2026-11-29T01:48:35.046170852Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2439/trials/1795916914481344063/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--compress-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-01/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-04/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-08/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-09/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-12/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units",
+        "--record-suffix",
+        ".bc",
+        "--retention-codec",
+        "gzip",
+        "--retention-level",
+        "1",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-provider-complete-20261129/closed-source-ir-gzip"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "memory_gib": 8.0
+    }
   }
 ]

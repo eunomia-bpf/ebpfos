@@ -1,0 +1,18 @@
+{
+  "database.client-rc.gz": "0",
+  "database.worker-rc.gz": "0",
+  "midrun.integrity-rc.gz": "0",
+  "after-withdraw.integrity-rc.gz": "0",
+  "published.integrity-rc.gz": "0",
+  "database-integrity.rc.gz": "0",
+  "redis.worker-rc.gz": "0",
+  "before-withdraw.integrity-rc.gz": "0",
+  "publication.rc.gz": "0",
+  "redis.client-rc.gz": "0",
+  "before-publication.integrity-rc.gz": "0",
+  "nginx.worker-rc.gz": "0",
+  "nginx.client-rc.gz": "0",
+  "launch.rc.gz": "0",
+  "build-controller.rc.gz": "0",
+  "bpf-stats-enable.rc.gz": "0"
+}

@@ -1,0 +1,133 @@
+[
+  {
+    "job": 2429,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:38:30.493130463Z",
+        "start": "2026-11-29T01:38:30.696447269Z",
+        "end": "2026-11-29T01:38:36.549219158Z",
+        "result": {
+          "Failed": 1
+        }
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2429/trials/1795916309939198183/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2430,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:39:18.820883083Z",
+        "start": "2026-11-29T01:39:19.105212031Z",
+        "end": "2026-11-29T01:39:20.707126050Z",
+        "result": {
+          "Failed": 1
+        }
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2430/trials/1795916358314439625/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2431,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:40:06.496267316Z",
+        "start": "2026-11-29T01:40:06.701516833Z",
+        "end": "2026-11-29T01:40:16.648769791Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2431/trials/1795916401238493398/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2434,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T01:40:34.041360050Z",
+        "start": "2026-11-29T01:40:34.288691006Z",
+        "end": "2026-11-29T01:49:38.365282651Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2434/trials/1795916433524284139/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/uc1-specialized/application_cases.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--image",
+        "native",
+        "--run",
+        "20261129-usecase-build-task-profile",
+        "--build-workload",
+        "linux-kernel",
+        "--build-data-disk",
+        "/workspaces/store/linux-build-workload-20261127/workload-data.ext4",
+        "--build-cgroup-path",
+        "/sys/fs/cgroup/case4-build/case4-build",
+        "--switch-application",
+        "build",
+        "--profile-task-context",
+        "--duration",
+        "3600",
+        "switch-run"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "memory_gib": 12.0
+    }
+  }
+]

@@ -7,3 +7,13 @@ job,returncode,memory_gib,peak_pss_bytes,peak_rss_bytes,raw_receipt,raw_log
 2377,0,12.0,2723432448,2796441600,/workspaces/store/queue/job-2377/trials/1795907610919136655/receipt.json,/workspaces/store/queue/job-2377/trials/1795907610919136655/worker.log
 2378,0,4.0,41481216,48173056,/workspaces/store/queue/job-2378/trials/1795907813095037289/receipt.json,/workspaces/store/queue/job-2378/trials/1795907813095037289/worker.log
 2379,0,4.0,48436224,55422976,/workspaces/store/queue/job-2379/trials/1795907855376244301/receipt.json,/workspaces/store/queue/job-2379/trials/1795907855376244301/worker.log
+2394,0,8.0,,,/workspaces/store/queue/job-2394/trials/1795912105216546028/receipt.json,/workspaces/store/queue/job-2394/trials/1795912105216546028/worker.log
+2396,1,8.0,,,/workspaces/store/queue/job-2396/trials/1795912305266279602/receipt.json,/workspaces/store/queue/job-2396/trials/1795912305266279602/worker.log
+2399,0,8.0,,,/workspaces/store/queue/job-2399/trials/1795912337838336564/receipt.json,/workspaces/store/queue/job-2399/trials/1795912337838336564/worker.log
+2406,0,8.0,,,/workspaces/store/queue/job-2406/trials/1795912865443826616/receipt.json,/workspaces/store/queue/job-2406/trials/1795912865443826616/worker.log
+2408,0,8.0,,,/workspaces/store/queue/job-2408/trials/1795913087055648716/receipt.json,/workspaces/store/queue/job-2408/trials/1795913087055648716/worker.log
+2429,1,4.0,,,/workspaces/store/queue/job-2429/trials/1795916309939198183/receipt.json,/workspaces/store/queue/job-2429/trials/1795916309939198183/worker.log
+2430,1,4.0,,,/workspaces/store/queue/job-2430/trials/1795916358314439625/receipt.json,/workspaces/store/queue/job-2430/trials/1795916358314439625/worker.log
+2431,0,4.0,,,/workspaces/store/queue/job-2431/trials/1795916401238493398/receipt.json,/workspaces/store/queue/job-2431/trials/1795916401238493398/worker.log
+2437,0,8.0,,,/workspaces/store/queue/job-2437/trials/1795916641492962160/receipt.json,/workspaces/store/queue/job-2437/trials/1795916641492962160/worker.log
+2438,0,4.0,,,/workspaces/store/queue/job-2438/trials/1795916884902919042/receipt.json,/workspaces/store/queue/job-2438/trials/1795916884902919042/worker.log
