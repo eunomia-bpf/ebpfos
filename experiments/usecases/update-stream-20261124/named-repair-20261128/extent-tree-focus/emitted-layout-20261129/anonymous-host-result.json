@@ -27,5 +27,23 @@
     "guest_executed": false,
     "scope": "Existing produced Native function in a guest user process; no BPF/kernel publication or application claim"
   },
+  "kvm_result": {
+    "job": 2772,
+    "trial": "1795974200029894651",
+    "commit": "8e3a47c196",
+    "request": "/workspaces/store/queue/job-2772/trials/1795974200029894651/request.json",
+    "receipt": "/workspaces/store/queue/job-2772/trials/1795974200029894651/receipt.json",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-anonymous-20261129/kvm",
+    "returncode": 0,
+    "probe_returncode": 0,
+    "launch_returncode": 0,
+    "probe_stderr": "",
+    "free_mib_before": 26884,
+    "configured_ram_mib": 2048,
+    "effective_guest_mib": 3072,
+    "cpus": 4,
+    "peak_rss_kib": 165540,
+    "scope": "The already-produced Native layout-adapted body and sentinel harness execute in one frozen Native guest user process. No new build, BPF loading, kernel-method publication, dynamic added-field or application-continuity proof."
+  },
   "limits": "Anonymous aggregate identity is repaired. Partial/interior accesses and dynamic added per-object fields are not supplied by this step. No new publication or admission rule."
 }
