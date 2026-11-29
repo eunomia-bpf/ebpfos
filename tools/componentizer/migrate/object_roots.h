@@ -181,6 +181,9 @@ std::vector<Value *> objectRoots(Function &function,StringRef owner,StringRef sl
   if(described)initial.push_back(&argument);
   else if(auto offset=containerOrigin(&argument,state))origins[&argument]=*offset;
  }
+ std::set<Value *> known(initial.begin(),initial.end());
+ for(auto &instruction:instructions(function))if(isa<CallBase>(instruction)&&instruction.getType()->isPointerTy()&&
+    rootRecord(&instruction,false)==state&&known.insert(&instruction).second)initial.push_back(&instruction);
  auto result=mergedRecordRoots(function,initial);
  for(auto &[root,offset]:origins)result.push_back(root);
  return result;

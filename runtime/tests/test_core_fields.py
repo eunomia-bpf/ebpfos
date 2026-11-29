@@ -296,6 +296,7 @@ word unrelated(void){return untouched.pointer!=0;}
             '__attribute__((noinline)) word key_step(struct state *p,word n){p->value+=n;'+addition+
             ('return p->value+p->added;}' if label=='new' else 'return p->value;}')+
             '__attribute__((noinline)) word key_chain(struct state *p,word n){return key_step(p,n);}'
+            'void *key_allocate_native(void);word key_factory(word n){struct state *p=key_allocate_native();return key_step(p,n)+p->value;}'
             'word key_from_member(word *member){struct state *p=(struct state*)((char*)member-__builtin_offsetof(struct state,value));'
             'p->value+=2;return p->padding+p->value'+('+p->added;}' if label=='new' else ';}')+
             'struct state *key_parent(word *member){struct state *p=(struct state*)((char*)member-__builtin_offsetof(struct state,value));return p;}'
@@ -328,6 +329,7 @@ word unrelated(void){return untouched.pointer!=0;}
     main.write_text('typedef unsigned long word;struct original {word padding,value;};struct owner {void *data;};'
         'struct view {void *original;word added;};struct slot {void *key;struct view data;int live;};'
         'static struct slot slots[2];static unsigned lookups,constructors;'
+        'static struct original *supplied;void *key_allocate_native(void){return supplied;}'
         'int generated(void*,void*,void*) __asm__("'+detail['initializer']+'");'
         'void *key_lookup(void *key){++lookups;for(unsigned i=0;i<2;++i)if(slots[i].live&&slots[i].key==key)return &slots[i].data;'
         'for(unsigned i=0;i<2;++i)if(!slots[i].live){if(generated(key,&slots[i].data,0))return 0;'
@@ -335,6 +337,7 @@ word unrelated(void){return untouched.pointer!=0;}
         'word key_read(struct original*);void *key_identity(struct original*);word key_step(struct original*,word);word key_owner(struct owner*,word);'
         'word key_from_member(word*);void *key_parent(word*);'
         'void key_publish(struct owner*,struct original*);int key_same(struct original*,struct original*);word key_address(struct original*);'
+        'word key_factory(word);'
         'int main(void){struct original a={99,7},b={199,17};struct owner owner={&a},other={&b};'
         'if(key_read(&a)!=7 || key_identity(&a)!=&a || lookups || owner.data!=&a)return 1;'
         'if(key_step(&a,2)!=20 || key_owner(&owner,3)!=32 || key_owner(&other,4)!=38 || constructors!=2)return 2;'
@@ -343,7 +346,8 @@ word unrelated(void){return untouched.pointer!=0;}
         'if(key_from_member(&a.value)!=122 || key_parent(&a.value)!=&a || constructors!=3)return 5;'
         'struct owner published={0};key_publish(&published,&a);unsigned count=lookups;'
         'if(published.data!=&a || !key_same(&a,&a) || key_same(&a,&b) || key_address(&a)!=(word)&a || lookups!=count)return 6;'
-        'return owner.data!=&a || other.data!=&b || a.padding!=99 || b.padding!=199 || a.value!=15 || b.value!=21;}')
+        'supplied=&a;if(key_factory(2)!=48 || constructors!=3)return 7;'
+        'return owner.data!=&a || other.data!=&b || a.padding!=99 || b.padding!=199 || a.value!=17 || b.value!=21;}')
     executable=tmp_path/'key-check'
     optimized=tmp_path/'key-optimized.bc'
     subprocess.run(['opt-18','-passes=default<O2>',routed['ir'],'-o',optimized],check=True)
