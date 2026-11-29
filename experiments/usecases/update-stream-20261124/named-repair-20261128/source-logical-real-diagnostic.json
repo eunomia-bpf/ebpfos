@@ -361,6 +361,116 @@
         "returncode": 0
       },
       "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2721",
+      "request_path": "/workspaces/store/queue/job-2721/trials/1795967522077651385/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-entry-transport-repair-20261129",
+          "--source-logical-static-calls-only",
+          "--compiler",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/bpf-codegen",
+          "--retarget",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/inlineasm-retarget",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2721",
+        "key": "job-2721",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2721"
+      },
+      "receipt": {
+        "job": "2721",
+        "key": "job-2721",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2721/trials/1795967522077651385/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:52:02.859182284Z",
+              "start": "2026-11-29T15:52:02.956159530Z",
+              "end": "2026-11-29T15:52:14.572917286Z",
+              "result": {
+                "Failed": 1
+              }
+            }
+          }
+        },
+        "ended": 1795967535.0649436,
+        "returncode": 1
+      },
+      "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2722",
+      "request_path": "/workspaces/store/queue/job-2722/trials/1795967523256252189/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-entry-repair-20261129"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2722",
+        "key": "job-2722",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2722"
+      },
+      "receipt": {
+        "job": "2722",
+        "key": "job-2722",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2722/trials/1795967523256252189/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:52:03.802606304Z",
+              "start": "2026-11-29T15:52:04.026935697Z",
+              "end": "2026-11-29T15:52:32.228709835Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795967552.6208282,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129",
@@ -385,7 +495,7 @@
     "guest_started": false
   },
   "repair": "Clear retained hidden visibility when the existing producer replaces a Source definition with its exported native-allocation declaration. Native symbol and initializer remain unchanged.",
-  "status": "Duplicate-entry transport repair4082403c33 committed;incremental build2719 returned0;focused eight-argument mutation and real three-entry load proofs follow.",
+  "status": "2721 regression retained;2722 real emission0. Remove unnecessary late IR retention and verify allocation selection plus eight-argument updates before another real-component KVM.",
   "repair_result": {
     "source_commit": "6e1c6a331360901bb65b7e348850d77b21367def",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129",
@@ -426,5 +536,20 @@
     "kernel_failure_headers": [],
     "scope": "Actual real Source component loaded trusted;map/native initializers executed;application methods not invoked or published;owner explicitly pinned through shutdown.",
     "extra_root": "GlobalAlias to an already exported iterator emits a fourth BPF root named __SCT__tp_func_ext4_fc_lock_updates.bound. Preserve the successful load and repair that duplicate as a separate named defect."
+  },
+  "declaration_control": {
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-entry-transport-repair-20261129",
+    "available_gib_before_kvm": 20,
+    "stdout": "SOURCE_NATIVE_STORAGE object=0 rc=0 symbols=8\nSOURCE_STORAGE_LOAD object=0 trusted=1 rc=-22\n",
+    "launch_rc": 134,
+    "consumer_load": -22,
+    "cause": "Eight Source globals including LICENSE were promoted instead of only key/record;license section is absent and native kfunc load is rejected as non-GPL. Synthetic compiler-used retention was added with declaration transport and is unnecessary after the existing IR optimization stage. Remove it before the named repair proof.",
+    "root_cause_scope": "Selection regression observed;the specific retention interaction is not yet isolated.",
+    "real_producer": {
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-entry-repair-20261129",
+      "producer_failures": [],
+      "emitted": true,
+      "KVM": false
+    }
   }
 }

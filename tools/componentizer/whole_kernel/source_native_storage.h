@@ -53,8 +53,9 @@ inline unsigned lowerSourceStaticCalls(llvm::Module &module) {
   auto *binding=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,
    function->getName()+".bound",module);
   binding->setCallingConv(function->getCallingConv());
-  // The machine CALL keeps this edge after the IR declaration disappears.
-  appendToCompilerUsed(module,{target});
+  // This runs immediately before code generation, after IR optimization.
+  // Machine selection retains the real target symbol; no additional used
+  // global is needed to preserve its already compiled body.
   auto *table=module.getOrInsertNamedMetadata("ebpfos.source.static.calls");
   table->addOperand(MDNode::get(module.getContext(),{
    MDString::get(module.getContext(),binding->getName()),MDString::get(module.getContext(),key->getName()),
