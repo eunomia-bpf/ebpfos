@@ -67,6 +67,19 @@ static unsigned map_id(struct bpf_object *object)
  btf__free(types);return info.id;
 }
 struct original {unsigned long padding,value;};
+static void side_state(struct bpf_object *object,const char *phase)
+{
+ struct bpf_map *map=bpf_object__find_map_by_name(object,"__side_objects_state");
+ unsigned long key,next;unsigned count=0;
+ int error=bpf_map_get_next_key(bpf_map__fd(map),NULL,&key);
+ while(!error) {
+  struct {unsigned long original,added;} data={};
+  need("read_side",!bpf_map_lookup_elem(bpf_map__fd(map),&key,&data));
+  fprintf(stdout,"side,%s,%u,%lu\n",phase,count++,data.added);
+  error=bpf_map_get_next_key(bpf_map__fd(map),&key,&next);key=next;
+ }
+ fprintf(stdout,"side_count,%s,%u\n",phase,count);
+}
 static void value(int fd,unsigned key,unsigned long padding,unsigned long amount)
 {
  struct original data={};need("read_original",!bpf_map_lookup_elem(fd,&key,&data));
@@ -87,8 +100,11 @@ int main(int argc,char **argv)
  need("map_shared",map_id(next)==identity);need("next_version_state",run(next,"probe")==32);
  originals=bpf_map__fd(bpf_object__find_map_by_name(next,"originals"));
  bpf_object__close(first);need("closed_old_owner",run(next,"probe")==44);value(originals,zero,99,15);
+ side_state(next,"before_forget");
  need("forget",run(next,"forget")==0);value(originals,zero,99,15);
+ side_state(next,"after_forget");
  need("new_original_lifetime",!bpf_map_update_elem(originals,&zero,&a,BPF_ANY));
+ value(originals,zero,99,7);
  need("recreated_defaults",run(next,"probe")==24);need("distinct_object",run(next,"probe_second")==34);
  int held=dup(originals);need("hold_original",held>=0);bpf_object__close(next);
  struct bpf_object *reopened=load(argv[2],NULL,held);close(held);
