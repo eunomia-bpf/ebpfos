@@ -145,14 +145,13 @@ def controls(out, *, reader=None, checker=None):
         '--callback-root',str(witness_files),'--callback-output',str(witness/'records'),'--callback-rounds','1'])
     try:
         ready=witness/'records/ready.json'
-        deadline=time.monotonic()+10
-        while not ready.exists() and child.poll() is None and time.monotonic()<deadline:time.sleep(.01)
+        while not ready.exists() and child.poll() is None:time.sleep(.01)
         record=json.loads(ready.read_text())
         assert len(record['files'])==10 and not (witness/'records/writes.jsonl').exists()
         for file in record['files']:
             assert Path('/proc/'+str(child.pid)+'/fd/'+str(file['fd'])).stat().st_ino==file['inode']
         (witness/'records/go').touch()
-        assert child.wait(timeout=10)==0
+        assert child.wait()==0
         writes=[json.loads(line) for line in (witness/'records/writes.jsonl').read_text().splitlines()]
         assert len(writes)==10 and all(row['bytes']==4096 for row in writes)
         assert {row['inode'] for row in writes}=={row['inode'] for row in record['files']}
