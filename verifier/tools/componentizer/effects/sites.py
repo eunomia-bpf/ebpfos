@@ -119,7 +119,12 @@ def replay(config, tree, out, image, *, dry_run=False, prepare_only=False):
                    for request in requests if not Path(request['files']).is_file()]
     requests = [request for request in requests if Path(request['files']).is_file()]
     try:
-        plans = combine_load_files(requests, out / image / 'inputs', dry_run=dry_run)
+        if config.get("requests_per_plan"):
+            plans = []
+            for start in range(0, len(requests), config["requests_per_plan"]):
+                plans.extend(combine_load_files(requests[start:start + config['requests_per_plan']], out / image / 'inputs' / f'batch-{start:03d}', dry_run=dry_run))
+        else:
+            plans = combine_load_files(requests, out / image / 'inputs', dry_run=dry_run)
     except OSError as error:
         return dict(image=image, status='inputs_unavailable', reason=str(error), build=False,
                     producer=False, guest=False)

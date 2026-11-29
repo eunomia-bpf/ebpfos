@@ -1,2 +1,3 @@
 job,code,guest_returncode,oom_kills,versions,incomplete,load_infrastructure,rejected,repair,evidence
 2441,GUEST_OOM,137,12,104,73,15,16,retain_live_log,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-after-2440/native/load-000/guest/run/kernel.log.gz
+2447,GUEST_OOM,137,3,104,82,6,16,REQUEST_BATCH_8,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-retained-logs/native/load-000/guest/run/kernel.log.gz

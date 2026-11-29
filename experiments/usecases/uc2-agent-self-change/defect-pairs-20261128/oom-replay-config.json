@@ -1,0 +1,991 @@
+{
+  "kernel": "kernel",
+  "requests": [
+    {
+      "id": "DF000-old",
+      "baseline": "DF000-old",
+      "family": "upstream-fix-pair",
+      "pair": 0,
+      "commit": "b66529dc933ed2a698b5bf1a7e4ce652b4861a5e",
+      "version": "old",
+      "functions": [
+        "check_mem_reg"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/b66529dc933ed2a698b5bf1a7e4ce652b4861a5e/kernel_bpf_verifier.c/old/package/files.json"
+    },
+    {
+      "id": "DF000-new",
+      "baseline": "DF000-new",
+      "family": "upstream-fix-pair",
+      "pair": 0,
+      "commit": "b66529dc933ed2a698b5bf1a7e4ce652b4861a5e",
+      "version": "new",
+      "functions": [
+        "check_mem_reg"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/b66529dc933ed2a698b5bf1a7e4ce652b4861a5e/kernel_bpf_verifier.c/new/package/files.json"
+    },
+    {
+      "id": "DF002-old",
+      "baseline": "DF002-old",
+      "family": "upstream-fix-pair",
+      "pair": 2,
+      "commit": "36e6dc9f9caeb5885a51b102187b51af1d0de19d",
+      "version": "old",
+      "functions": [
+        "futex_hash_allocate"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/36e6dc9f9caeb5885a51b102187b51af1d0de19d/kernel_futex_core.c/old/package/files.json"
+    },
+    {
+      "id": "DF002-new",
+      "baseline": "DF002-new",
+      "family": "upstream-fix-pair",
+      "pair": 2,
+      "commit": "36e6dc9f9caeb5885a51b102187b51af1d0de19d",
+      "version": "new",
+      "functions": [
+        "futex_hash_allocate"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/36e6dc9f9caeb5885a51b102187b51af1d0de19d/kernel_futex_core.c/new/package/files.json"
+    },
+    {
+      "id": "DF005-old",
+      "baseline": "DF005-old",
+      "family": "upstream-fix-pair",
+      "pair": 5,
+      "commit": "5215ea00a747eca34cb2f603cfef91fef76c2558",
+      "version": "old",
+      "functions": [
+        "hid_set_field"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5215ea00a747eca34cb2f603cfef91fef76c2558/drivers_hid_hid-core.c/old/package/files.json"
+    },
+    {
+      "id": "DF005-new",
+      "baseline": "DF005-new",
+      "family": "upstream-fix-pair",
+      "pair": 5,
+      "commit": "5215ea00a747eca34cb2f603cfef91fef76c2558",
+      "version": "new",
+      "functions": [
+        "hid_set_field"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/5215ea00a747eca34cb2f603cfef91fef76c2558/drivers_hid_hid-core.c/new/package/files.json"
+    },
+    {
+      "id": "DF006-old",
+      "baseline": "DF006-old",
+      "family": "upstream-fix-pair",
+      "pair": 6,
+      "commit": "d7c413bd421ce91093ae68adcac223c87937e36b",
+      "version": "old",
+      "functions": [
+        "alloc_pid"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/d7c413bd421ce91093ae68adcac223c87937e36b/kernel_pid.c/old/package/files.json"
+    },
+    {
+      "id": "DF006-new",
+      "baseline": "DF006-new",
+      "family": "upstream-fix-pair",
+      "pair": 6,
+      "commit": "d7c413bd421ce91093ae68adcac223c87937e36b",
+      "version": "new",
+      "functions": [
+        "alloc_pid"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/d7c413bd421ce91093ae68adcac223c87937e36b/kernel_pid.c/new/package/files.json"
+    },
+    {
+      "id": "DF011-old",
+      "baseline": "DF011-old",
+      "family": "upstream-fix-pair",
+      "pair": 11,
+      "commit": "2e509ef60ee41a2da0deb062c262bb530143fb37",
+      "version": "old",
+      "functions": [
+        "byd_disconnect"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/2e509ef60ee41a2da0deb062c262bb530143fb37/drivers_input_mouse_byd.c/old/package/files.json"
+    },
+    {
+      "id": "DF011-new",
+      "baseline": "DF011-new",
+      "family": "upstream-fix-pair",
+      "pair": 11,
+      "commit": "2e509ef60ee41a2da0deb062c262bb530143fb37",
+      "version": "new",
+      "functions": [
+        "byd_disconnect"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/2e509ef60ee41a2da0deb062c262bb530143fb37/drivers_input_mouse_byd.c/new/package/files.json"
+    },
+    {
+      "id": "DF013-old",
+      "baseline": "DF013-old",
+      "family": "upstream-fix-pair",
+      "pair": 13,
+      "commit": "3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a",
+      "version": "old",
+      "functions": [
+        "rb_allocate_cpu_buffer"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a/kernel_trace_ring_buffer.c/old/package/files.json"
+    },
+    {
+      "id": "DF013-new",
+      "baseline": "DF013-new",
+      "family": "upstream-fix-pair",
+      "pair": 13,
+      "commit": "3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a",
+      "version": "new",
+      "functions": [
+        "rb_allocate_cpu_buffer"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a/kernel_trace_ring_buffer.c/new/package/files.json"
+    },
+    {
+      "id": "DF014-old",
+      "baseline": "DF014-old",
+      "family": "upstream-fix-pair",
+      "pair": 14,
+      "commit": "c4d0c93d246945898d4ee33c42179e083b88ca0e",
+      "version": "old",
+      "functions": [
+        "rb_allocate_cpu_buffer"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/c4d0c93d246945898d4ee33c42179e083b88ca0e/kernel_trace_ring_buffer.c/old/package/files.json"
+    },
+    {
+      "id": "DF014-new",
+      "baseline": "DF014-new",
+      "family": "upstream-fix-pair",
+      "pair": 14,
+      "commit": "c4d0c93d246945898d4ee33c42179e083b88ca0e",
+      "version": "new",
+      "functions": [
+        "rb_allocate_cpu_buffer"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/c4d0c93d246945898d4ee33c42179e083b88ca0e/kernel_trace_ring_buffer.c/new/package/files.json"
+    },
+    {
+      "id": "DF015-old",
+      "baseline": "DF015-old",
+      "family": "upstream-fix-pair",
+      "pair": 15,
+      "commit": "004f7232e49730448f91665e76bdd7dff8e0c638",
+      "version": "old",
+      "functions": [
+        "eventfs_create_dir"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/004f7232e49730448f91665e76bdd7dff8e0c638/fs_tracefs_event_inode.c/old/package/files.json"
+    },
+    {
+      "id": "DF015-new",
+      "baseline": "DF015-new",
+      "family": "upstream-fix-pair",
+      "pair": 15,
+      "commit": "004f7232e49730448f91665e76bdd7dff8e0c638",
+      "version": "new",
+      "functions": [
+        "eventfs_create_dir"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/004f7232e49730448f91665e76bdd7dff8e0c638/fs_tracefs_event_inode.c/new/package/files.json"
+    },
+    {
+      "id": "DF016-old",
+      "baseline": "DF016-old",
+      "family": "upstream-fix-pair",
+      "pair": 16,
+      "commit": "004f7232e49730448f91665e76bdd7dff8e0c638",
+      "version": "old",
+      "functions": [
+        "eventfs_create_events_dir"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/004f7232e49730448f91665e76bdd7dff8e0c638/fs_tracefs_event_inode.c/old/package/files.json"
+    },
+    {
+      "id": "DF016-new",
+      "baseline": "DF016-new",
+      "family": "upstream-fix-pair",
+      "pair": 16,
+      "commit": "004f7232e49730448f91665e76bdd7dff8e0c638",
+      "version": "new",
+      "functions": [
+        "eventfs_create_events_dir"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/004f7232e49730448f91665e76bdd7dff8e0c638/fs_tracefs_event_inode.c/new/package/files.json"
+    },
+    {
+      "id": "DF017-old",
+      "baseline": "DF017-old",
+      "family": "upstream-fix-pair",
+      "pair": 17,
+      "commit": "004f7232e49730448f91665e76bdd7dff8e0c638",
+      "version": "old",
+      "functions": [
+        "eventfs_iterate"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/004f7232e49730448f91665e76bdd7dff8e0c638/fs_tracefs_event_inode.c/old/package/files.json"
+    },
+    {
+      "id": "DF017-new",
+      "baseline": "DF017-new",
+      "family": "upstream-fix-pair",
+      "pair": 17,
+      "commit": "004f7232e49730448f91665e76bdd7dff8e0c638",
+      "version": "new",
+      "functions": [
+        "eventfs_iterate"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/004f7232e49730448f91665e76bdd7dff8e0c638/fs_tracefs_event_inode.c/new/package/files.json"
+    },
+    {
+      "id": "DF020-old",
+      "baseline": "DF020-old",
+      "family": "upstream-fix-pair",
+      "pair": 20,
+      "commit": "7568e9e717e7540bd05bcc007f5d76fcaff3cdff",
+      "version": "old",
+      "functions": [
+        "ring_buffer_subbuf_order_set"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/7568e9e717e7540bd05bcc007f5d76fcaff3cdff/kernel_trace_ring_buffer.c/old/package/files.json"
+    },
+    {
+      "id": "DF020-new",
+      "baseline": "DF020-new",
+      "family": "upstream-fix-pair",
+      "pair": 20,
+      "commit": "7568e9e717e7540bd05bcc007f5d76fcaff3cdff",
+      "version": "new",
+      "functions": [
+        "ring_buffer_subbuf_order_set"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/7568e9e717e7540bd05bcc007f5d76fcaff3cdff/kernel_trace_ring_buffer.c/new/package/files.json"
+    },
+    {
+      "id": "DF021-old",
+      "baseline": "DF021-old",
+      "family": "upstream-fix-pair",
+      "pair": 21,
+      "commit": "f128740f39ab28d1f4ad5bdd10f3e117eec0c374",
+      "version": "old",
+      "functions": [
+        "trace_event_update_all"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/f128740f39ab28d1f4ad5bdd10f3e117eec0c374/kernel_trace_trace_events.c/old/package/files.json"
+    },
+    {
+      "id": "DF021-new",
+      "baseline": "DF021-new",
+      "family": "upstream-fix-pair",
+      "pair": 21,
+      "commit": "f128740f39ab28d1f4ad5bdd10f3e117eec0c374",
+      "version": "new",
+      "functions": [
+        "trace_event_update_all"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/f128740f39ab28d1f4ad5bdd10f3e117eec0c374/kernel_trace_trace_events.c/new/package/files.json"
+    },
+    {
+      "id": "DF022-old",
+      "baseline": "DF022-old",
+      "family": "upstream-fix-pair",
+      "pair": 22,
+      "commit": "1e7abfeb23c12bf46f6457e4a3e1a1a300d50619",
+      "version": "old",
+      "functions": [
+        "__perf_event_disable"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1e7abfeb23c12bf46f6457e4a3e1a1a300d50619/kernel_events_core.c/old/package/files.json"
+    },
+    {
+      "id": "DF022-new",
+      "baseline": "DF022-new",
+      "family": "upstream-fix-pair",
+      "pair": 22,
+      "commit": "1e7abfeb23c12bf46f6457e4a3e1a1a300d50619",
+      "version": "new",
+      "functions": [
+        "__perf_event_disable"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1e7abfeb23c12bf46f6457e4a3e1a1a300d50619/kernel_events_core.c/new/package/files.json"
+    },
+    {
+      "id": "DF024-old",
+      "baseline": "DF024-old",
+      "family": "upstream-fix-pair",
+      "pair": 24,
+      "commit": "3cc26c8907db0f5d1ff8043b5851ee572e9b3c98",
+      "version": "old",
+      "functions": [
+        "walk_page_range_debug"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/3cc26c8907db0f5d1ff8043b5851ee572e9b3c98/mm_pagewalk.c/old/package/files.json"
+    },
+    {
+      "id": "DF024-new",
+      "baseline": "DF024-new",
+      "family": "upstream-fix-pair",
+      "pair": 24,
+      "commit": "3cc26c8907db0f5d1ff8043b5851ee572e9b3c98",
+      "version": "new",
+      "functions": [
+        "walk_page_range_debug"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/3cc26c8907db0f5d1ff8043b5851ee572e9b3c98/mm_pagewalk.c/new/package/files.json"
+    },
+    {
+      "id": "DF025-old",
+      "baseline": "DF025-old",
+      "family": "upstream-fix-pair",
+      "pair": 25,
+      "commit": "3cc26c8907db0f5d1ff8043b5851ee572e9b3c98",
+      "version": "old",
+      "functions": [
+        "vmap_range_noflush"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/3cc26c8907db0f5d1ff8043b5851ee572e9b3c98/mm_vmalloc.c/old/package/files.json"
+    },
+    {
+      "id": "DF025-new",
+      "baseline": "DF025-new",
+      "family": "upstream-fix-pair",
+      "pair": 25,
+      "commit": "3cc26c8907db0f5d1ff8043b5851ee572e9b3c98",
+      "version": "new",
+      "functions": [
+        "vmap_range_noflush"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/3cc26c8907db0f5d1ff8043b5851ee572e9b3c98/mm_vmalloc.c/new/package/files.json"
+    },
+    {
+      "id": "DF026-old",
+      "baseline": "DF026-old",
+      "family": "upstream-fix-pair",
+      "pair": 26,
+      "commit": "eaffa1495e4fe6330aeff9f323ea3d48b01f118a",
+      "version": "old",
+      "functions": [
+        "adjust_ptr_min_max_vals"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/eaffa1495e4fe6330aeff9f323ea3d48b01f118a/kernel_bpf_verifier.c/old/package/files.json"
+    },
+    {
+      "id": "DF026-new",
+      "baseline": "DF026-new",
+      "family": "upstream-fix-pair",
+      "pair": 26,
+      "commit": "eaffa1495e4fe6330aeff9f323ea3d48b01f118a",
+      "version": "new",
+      "functions": [
+        "adjust_ptr_min_max_vals"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/eaffa1495e4fe6330aeff9f323ea3d48b01f118a/kernel_bpf_verifier.c/new/package/files.json"
+    },
+    {
+      "id": "DF027-old",
+      "baseline": "DF027-old",
+      "family": "upstream-fix-pair",
+      "pair": 27,
+      "commit": "eaffa1495e4fe6330aeff9f323ea3d48b01f118a",
+      "version": "old",
+      "functions": [
+        "adjust_reg_min_max_vals"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/eaffa1495e4fe6330aeff9f323ea3d48b01f118a/kernel_bpf_verifier.c/old/package/files.json"
+    },
+    {
+      "id": "DF027-new",
+      "baseline": "DF027-new",
+      "family": "upstream-fix-pair",
+      "pair": 27,
+      "commit": "eaffa1495e4fe6330aeff9f323ea3d48b01f118a",
+      "version": "new",
+      "functions": [
+        "adjust_reg_min_max_vals"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/eaffa1495e4fe6330aeff9f323ea3d48b01f118a/kernel_bpf_verifier.c/new/package/files.json"
+    },
+    {
+      "id": "DF028-old",
+      "baseline": "DF028-old",
+      "family": "upstream-fix-pair",
+      "pair": 28,
+      "commit": "83c756f3f7a5b1ef720d710de9dfd035b5caadd3",
+      "version": "old",
+      "functions": [
+        "regex_match_full"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/83c756f3f7a5b1ef720d710de9dfd035b5caadd3/kernel_trace_trace_events_filter.c/old/package/files.json"
+    },
+    {
+      "id": "DF028-new",
+      "baseline": "DF028-new",
+      "family": "upstream-fix-pair",
+      "pair": 28,
+      "commit": "83c756f3f7a5b1ef720d710de9dfd035b5caadd3",
+      "version": "new",
+      "functions": [
+        "regex_match_full"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/83c756f3f7a5b1ef720d710de9dfd035b5caadd3/kernel_trace_trace_events_filter.c/new/package/files.json"
+    },
+    {
+      "id": "DF030-old",
+      "baseline": "DF030-old",
+      "family": "upstream-fix-pair",
+      "pair": 30,
+      "commit": "882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe",
+      "version": "old",
+      "functions": [
+        "bsp_init_amd"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe/arch_x86_kernel_cpu_amd.c/old/package/files.json"
+    },
+    {
+      "id": "DF030-new",
+      "baseline": "DF030-new",
+      "family": "upstream-fix-pair",
+      "pair": 30,
+      "commit": "882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe",
+      "version": "new",
+      "functions": [
+        "bsp_init_amd"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/882af7b84f970fd2f1eaf4e3fd25d10b8bb639fe/arch_x86_kernel_cpu_amd.c/new/package/files.json"
+    },
+    {
+      "id": "DF031-old",
+      "baseline": "DF031-old",
+      "family": "upstream-fix-pair",
+      "pair": 31,
+      "commit": "cad531c857f4886c1871b181085efe6b1b9bc7c1",
+      "version": "old",
+      "functions": [
+        "traceprobe_expand_meta_args"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/cad531c857f4886c1871b181085efe6b1b9bc7c1/kernel_trace_trace_probe.c/old/package/files.json"
+    },
+    {
+      "id": "DF031-new",
+      "baseline": "DF031-new",
+      "family": "upstream-fix-pair",
+      "pair": 31,
+      "commit": "cad531c857f4886c1871b181085efe6b1b9bc7c1",
+      "version": "new",
+      "functions": [
+        "traceprobe_expand_meta_args"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/cad531c857f4886c1871b181085efe6b1b9bc7c1/kernel_trace_trace_probe.c/new/package/files.json"
+    },
+    {
+      "id": "DF034-old",
+      "baseline": "DF034-old",
+      "family": "upstream-fix-pair",
+      "pair": 34,
+      "commit": "6f9fe8087bf13c577d63d6553999af34920daccd",
+      "version": "old",
+      "functions": [
+        "rb_allocate_cpu_buffer"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/6f9fe8087bf13c577d63d6553999af34920daccd/kernel_trace_ring_buffer.c/old/package/files.json"
+    },
+    {
+      "id": "DF034-new",
+      "baseline": "DF034-new",
+      "family": "upstream-fix-pair",
+      "pair": 34,
+      "commit": "6f9fe8087bf13c577d63d6553999af34920daccd",
+      "version": "new",
+      "functions": [
+        "rb_allocate_cpu_buffer"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/6f9fe8087bf13c577d63d6553999af34920daccd/kernel_trace_ring_buffer.c/new/package/files.json"
+    },
+    {
+      "id": "DF036-old",
+      "baseline": "DF036-old",
+      "family": "upstream-fix-pair",
+      "pair": 36,
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "old",
+      "functions": [
+        "create_kmalloc_caches"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/ebefca49e4c69df24ba9307bfe0806230301d5c6/mm_slab_common.c/old/package/files.json"
+    },
+    {
+      "id": "DF036-new",
+      "baseline": "DF036-new",
+      "family": "upstream-fix-pair",
+      "pair": 36,
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "new",
+      "functions": [
+        "create_kmalloc_caches"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/ebefca49e4c69df24ba9307bfe0806230301d5c6/mm_slab_common.c/new/package/files.json"
+    },
+    {
+      "id": "DF037-old",
+      "baseline": "DF037-old",
+      "family": "upstream-fix-pair",
+      "pair": 37,
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "old",
+      "functions": [
+        "new_kmalloc_cache"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/ebefca49e4c69df24ba9307bfe0806230301d5c6/mm_slab_common.c/old/package/files.json"
+    },
+    {
+      "id": "DF037-new",
+      "baseline": "DF037-new",
+      "family": "upstream-fix-pair",
+      "pair": 37,
+      "commit": "ebefca49e4c69df24ba9307bfe0806230301d5c6",
+      "version": "new",
+      "functions": [
+        "new_kmalloc_cache"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/ebefca49e4c69df24ba9307bfe0806230301d5c6/mm_slab_common.c/new/package/files.json"
+    },
+    {
+      "id": "DF039-old",
+      "baseline": "DF039-old",
+      "family": "upstream-fix-pair",
+      "pair": 39,
+      "commit": "4349e4dd25b2e66cbd59dde429dd83b15131f9d0",
+      "version": "old",
+      "functions": [
+        "kmem_cache_init"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4349e4dd25b2e66cbd59dde429dd83b15131f9d0/mm_slub.c/old/package/files.json"
+    },
+    {
+      "id": "DF039-new",
+      "baseline": "DF039-new",
+      "family": "upstream-fix-pair",
+      "pair": 39,
+      "commit": "4349e4dd25b2e66cbd59dde429dd83b15131f9d0",
+      "version": "new",
+      "functions": [
+        "kmem_cache_init"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4349e4dd25b2e66cbd59dde429dd83b15131f9d0/mm_slub.c/new/package/files.json"
+    },
+    {
+      "id": "DF040-old",
+      "baseline": "DF040-old",
+      "family": "upstream-fix-pair",
+      "pair": 40,
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "old",
+      "functions": [
+        "do_thaw_all_callback"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4c483644d1a7709efe7d1be7dbf88cf4008a7864/fs_super.c/old/package/files.json"
+    },
+    {
+      "id": "DF040-new",
+      "baseline": "DF040-new",
+      "family": "upstream-fix-pair",
+      "pair": 40,
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "new",
+      "functions": [
+        "do_thaw_all_callback"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4c483644d1a7709efe7d1be7dbf88cf4008a7864/fs_super.c/new/package/files.json"
+    },
+    {
+      "id": "DF041-old",
+      "baseline": "DF041-old",
+      "family": "upstream-fix-pair",
+      "pair": 41,
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "old",
+      "functions": [
+        "filesystems_freeze_callback"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4c483644d1a7709efe7d1be7dbf88cf4008a7864/fs_super.c/old/package/files.json"
+    },
+    {
+      "id": "DF041-new",
+      "baseline": "DF041-new",
+      "family": "upstream-fix-pair",
+      "pair": 41,
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "new",
+      "functions": [
+        "filesystems_freeze_callback"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4c483644d1a7709efe7d1be7dbf88cf4008a7864/fs_super.c/new/package/files.json"
+    },
+    {
+      "id": "DF042-old",
+      "baseline": "DF042-old",
+      "family": "upstream-fix-pair",
+      "pair": 42,
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "old",
+      "functions": [
+        "filesystems_thaw_callback"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4c483644d1a7709efe7d1be7dbf88cf4008a7864/fs_super.c/old/package/files.json"
+    },
+    {
+      "id": "DF042-new",
+      "baseline": "DF042-new",
+      "family": "upstream-fix-pair",
+      "pair": 42,
+      "commit": "4c483644d1a7709efe7d1be7dbf88cf4008a7864",
+      "version": "new",
+      "functions": [
+        "filesystems_thaw_callback"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/4c483644d1a7709efe7d1be7dbf88cf4008a7864/fs_super.c/new/package/files.json"
+    },
+    {
+      "id": "DF049-old",
+      "baseline": "DF049-old",
+      "family": "upstream-fix-pair",
+      "pair": 49,
+      "commit": "b174d40adda6678c52cf5268a7bb0a21967b16a8",
+      "version": "old",
+      "functions": [
+        "__trace_probe_log_err"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/b174d40adda6678c52cf5268a7bb0a21967b16a8/kernel_trace_trace_probe.c/old/package/files.json"
+    },
+    {
+      "id": "DF049-new",
+      "baseline": "DF049-new",
+      "family": "upstream-fix-pair",
+      "pair": 49,
+      "commit": "b174d40adda6678c52cf5268a7bb0a21967b16a8",
+      "version": "new",
+      "functions": [
+        "__trace_probe_log_err"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/b174d40adda6678c52cf5268a7bb0a21967b16a8/kernel_trace_trace_probe.c/new/package/files.json"
+    },
+    {
+      "id": "DF050-old",
+      "baseline": "DF050-old",
+      "family": "upstream-fix-pair",
+      "pair": 50,
+      "commit": "02d6f022c7ff6b6c2444b36a0fcc1728656c6199",
+      "version": "old",
+      "functions": [
+        "__set_print_fmt"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/02d6f022c7ff6b6c2444b36a0fcc1728656c6199/kernel_trace_trace_probe.c/old/package/files.json"
+    },
+    {
+      "id": "DF050-new",
+      "baseline": "DF050-new",
+      "family": "upstream-fix-pair",
+      "pair": 50,
+      "commit": "02d6f022c7ff6b6c2444b36a0fcc1728656c6199",
+      "version": "new",
+      "functions": [
+        "__set_print_fmt"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/02d6f022c7ff6b6c2444b36a0fcc1728656c6199/kernel_trace_trace_probe.c/new/package/files.json"
+    },
+    {
+      "id": "DF052-old",
+      "baseline": "DF052-old",
+      "family": "upstream-fix-pair",
+      "pair": 52,
+      "commit": "1e8d254cb586b98177f5dbe8bc1623f1194f1335",
+      "version": "old",
+      "functions": [
+        "eprobe_dyn_event_match"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1e8d254cb586b98177f5dbe8bc1623f1194f1335/kernel_trace_trace_eprobe.c/old/package/files.json"
+    },
+    {
+      "id": "DF052-new",
+      "baseline": "DF052-new",
+      "family": "upstream-fix-pair",
+      "pair": 52,
+      "commit": "1e8d254cb586b98177f5dbe8bc1623f1194f1335",
+      "version": "new",
+      "functions": [
+        "eprobe_dyn_event_match"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/1e8d254cb586b98177f5dbe8bc1623f1194f1335/kernel_trace_trace_eprobe.c/new/package/files.json"
+    },
+    {
+      "id": "DF053-old",
+      "baseline": "DF053-old",
+      "family": "upstream-fix-pair",
+      "pair": 53,
+      "commit": "43a23dfe0024afd3d2b0232e987d0292919a9b24",
+      "version": "old",
+      "functions": [
+        "__ftrace_set_clr_event_nolock"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/43a23dfe0024afd3d2b0232e987d0292919a9b24/kernel_trace_trace_events.c/old/package/files.json"
+    },
+    {
+      "id": "DF053-new",
+      "baseline": "DF053-new",
+      "family": "upstream-fix-pair",
+      "pair": 53,
+      "commit": "43a23dfe0024afd3d2b0232e987d0292919a9b24",
+      "version": "new",
+      "functions": [
+        "__ftrace_set_clr_event_nolock"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/43a23dfe0024afd3d2b0232e987d0292919a9b24/kernel_trace_trace_events.c/new/package/files.json"
+    },
+    {
+      "id": "DF060-old",
+      "baseline": "DF060-old",
+      "family": "upstream-fix-pair",
+      "pair": 60,
+      "commit": "314bd592085c0720ef519f6edbc5f41440ff78d4",
+      "version": "old",
+      "functions": [
+        "__check_buffer_access"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/314bd592085c0720ef519f6edbc5f41440ff78d4/kernel_bpf_verifier.c/old/package/files.json"
+    },
+    {
+      "id": "DF060-new",
+      "baseline": "DF060-new",
+      "family": "upstream-fix-pair",
+      "pair": 60,
+      "commit": "314bd592085c0720ef519f6edbc5f41440ff78d4",
+      "version": "new",
+      "functions": [
+        "__check_buffer_access"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/314bd592085c0720ef519f6edbc5f41440ff78d4/kernel_bpf_verifier.c/new/package/files.json"
+    },
+    {
+      "id": "DF061-old",
+      "baseline": "DF061-old",
+      "family": "upstream-fix-pair",
+      "pair": 61,
+      "commit": "314bd592085c0720ef519f6edbc5f41440ff78d4",
+      "version": "old",
+      "functions": [
+        "check_buffer_access"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/314bd592085c0720ef519f6edbc5f41440ff78d4/kernel_bpf_verifier.c/old/package/files.json"
+    },
+    {
+      "id": "DF061-new",
+      "baseline": "DF061-new",
+      "family": "upstream-fix-pair",
+      "pair": 61,
+      "commit": "314bd592085c0720ef519f6edbc5f41440ff78d4",
+      "version": "new",
+      "functions": [
+        "check_buffer_access"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/314bd592085c0720ef519f6edbc5f41440ff78d4/kernel_bpf_verifier.c/new/package/files.json"
+    },
+    {
+      "id": "DF062-old",
+      "baseline": "DF062-old",
+      "family": "upstream-fix-pair",
+      "pair": 62,
+      "commit": "314bd592085c0720ef519f6edbc5f41440ff78d4",
+      "version": "old",
+      "functions": [
+        "check_tp_buffer_access"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/314bd592085c0720ef519f6edbc5f41440ff78d4/kernel_bpf_verifier.c/old/package/files.json"
+    },
+    {
+      "id": "DF062-new",
+      "baseline": "DF062-new",
+      "family": "upstream-fix-pair",
+      "pair": 62,
+      "commit": "314bd592085c0720ef519f6edbc5f41440ff78d4",
+      "version": "new",
+      "functions": [
+        "check_tp_buffer_access"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/314bd592085c0720ef519f6edbc5f41440ff78d4/kernel_bpf_verifier.c/new/package/files.json"
+    },
+    {
+      "id": "DF063-old",
+      "baseline": "DF063-old",
+      "family": "upstream-fix-pair",
+      "pair": 63,
+      "commit": "aac98ec816b080cc49c4dd55e8e61ffdfae73aee",
+      "version": "old",
+      "functions": [
+        "parse_probe_arg"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/aac98ec816b080cc49c4dd55e8e61ffdfae73aee/kernel_trace_trace_probe.c/old/package/files.json"
+    },
+    {
+      "id": "DF063-new",
+      "baseline": "DF063-new",
+      "family": "upstream-fix-pair",
+      "pair": 63,
+      "commit": "aac98ec816b080cc49c4dd55e8e61ffdfae73aee",
+      "version": "new",
+      "functions": [
+        "parse_probe_arg"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/aac98ec816b080cc49c4dd55e8e61ffdfae73aee/kernel_trace_trace_probe.c/new/package/files.json"
+    },
+    {
+      "id": "DF064-old",
+      "baseline": "DF064-old",
+      "family": "upstream-fix-pair",
+      "pair": 64,
+      "commit": "74be188eb2dc1c99d63986167b9a67d415fe7326",
+      "version": "old",
+      "functions": [
+        "vcs_write"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/74be188eb2dc1c99d63986167b9a67d415fe7326/drivers_tty_vt_vc_screen.c/old/package/files.json"
+    },
+    {
+      "id": "DF064-new",
+      "baseline": "DF064-new",
+      "family": "upstream-fix-pair",
+      "pair": 64,
+      "commit": "74be188eb2dc1c99d63986167b9a67d415fe7326",
+      "version": "new",
+      "functions": [
+        "vcs_write"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/74be188eb2dc1c99d63986167b9a67d415fe7326/drivers_tty_vt_vc_screen.c/new/package/files.json"
+    },
+    {
+      "id": "DF065-old",
+      "baseline": "DF065-old",
+      "family": "upstream-fix-pair",
+      "pair": 65,
+      "commit": "fcb813b12e5ba8d17d71fd560f724434a7dd85f5",
+      "version": "old",
+      "functions": [
+        "bus_add_device"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fcb813b12e5ba8d17d71fd560f724434a7dd85f5/drivers_base_bus.c/old/package/files.json"
+    },
+    {
+      "id": "DF065-new",
+      "baseline": "DF065-new",
+      "family": "upstream-fix-pair",
+      "pair": 65,
+      "commit": "fcb813b12e5ba8d17d71fd560f724434a7dd85f5",
+      "version": "new",
+      "functions": [
+        "bus_add_device"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fcb813b12e5ba8d17d71fd560f724434a7dd85f5/drivers_base_bus.c/new/package/files.json"
+    },
+    {
+      "id": "DF066-old",
+      "baseline": "DF066-old",
+      "family": "upstream-fix-pair",
+      "pair": 66,
+      "commit": "a7b01a2dfc6d18360651d737d5a320b53b6b5697",
+      "version": "old",
+      "functions": [
+        "faux_bus_init"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/a7b01a2dfc6d18360651d737d5a320b53b6b5697/drivers_base_faux.c/old/package/files.json"
+    },
+    {
+      "id": "DF066-new",
+      "baseline": "DF066-new",
+      "family": "upstream-fix-pair",
+      "pair": 66,
+      "commit": "a7b01a2dfc6d18360651d737d5a320b53b6b5697",
+      "version": "new",
+      "functions": [
+        "faux_bus_init"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/a7b01a2dfc6d18360651d737d5a320b53b6b5697/drivers_base_faux.c/new/package/files.json"
+    },
+    {
+      "id": "DF067-old",
+      "baseline": "DF067-old",
+      "family": "upstream-fix-pair",
+      "pair": 67,
+      "commit": "a7b01a2dfc6d18360651d737d5a320b53b6b5697",
+      "version": "old",
+      "functions": [
+        "faux_device_create_with_groups"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/a7b01a2dfc6d18360651d737d5a320b53b6b5697/drivers_base_faux.c/old/package/files.json"
+    },
+    {
+      "id": "DF067-new",
+      "baseline": "DF067-new",
+      "family": "upstream-fix-pair",
+      "pair": 67,
+      "commit": "a7b01a2dfc6d18360651d737d5a320b53b6b5697",
+      "version": "new",
+      "functions": [
+        "faux_device_create_with_groups"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/a7b01a2dfc6d18360651d737d5a320b53b6b5697/drivers_base_faux.c/new/package/files.json"
+    },
+    {
+      "id": "DF070-old",
+      "baseline": "DF070-old",
+      "family": "upstream-fix-pair",
+      "pair": 70,
+      "commit": "55363fa0a04524d11efeaadee734d2db1756ed27",
+      "version": "old",
+      "functions": [
+        "rt_mutex_start_proxy_lock"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/55363fa0a04524d11efeaadee734d2db1756ed27/kernel_locking_rtmutex_api.c/old/package/files.json"
+    },
+    {
+      "id": "DF070-new",
+      "baseline": "DF070-new",
+      "family": "upstream-fix-pair",
+      "pair": 70,
+      "commit": "55363fa0a04524d11efeaadee734d2db1756ed27",
+      "version": "new",
+      "functions": [
+        "rt_mutex_start_proxy_lock"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/55363fa0a04524d11efeaadee734d2db1756ed27/kernel_locking_rtmutex_api.c/new/package/files.json"
+    },
+    {
+      "id": "DF076-old",
+      "baseline": "DF076-old",
+      "family": "upstream-fix-pair",
+      "pair": 76,
+      "commit": "ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce",
+      "version": "old",
+      "functions": [
+        "__get_vm_area_node"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce/mm_vmalloc.c/old/package/files.json"
+    },
+    {
+      "id": "DF076-new",
+      "baseline": "DF076-new",
+      "family": "upstream-fix-pair",
+      "pair": 76,
+      "commit": "ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce",
+      "version": "new",
+      "functions": [
+        "__get_vm_area_node"
+      ],
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/ad7eff07b625f53c3fb513b30d7a8c5a79fbc7ce/mm_vmalloc.c/new/package/files.json"
+    }
+  ],
+  "retain_live_log": true,
+  "requests_per_plan": 8
+}
