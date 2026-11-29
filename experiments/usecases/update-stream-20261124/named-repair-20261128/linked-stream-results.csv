@@ -90,3 +90,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2726,source-logical-fixture-ownership-build,0,True,0,0,,0,host-only,inlineasm-retarget and bpf-codegen targets0;metadata license/version/llvm.metadata retain container ownership
 2727,source-logical-real-three-entry-kvm,0,True,0,0,,0,load-init-pass;owner-pinned,real ext4_fc_commit and2Source providers exactly3roots;allocation/mapinit/nativeinit/launch0;no method execution/pub/apps
 2728,source-logical-ownership-fixture-kvm,0,True,0,0,,0,fixture-pass;owner-pinned,7mutableCglobals andGPLmetadata kept;two8argument direct-call mutation/recovery andpointer/data probes0;6sites with0native textbytes;launch0
+2731,source-logical-producer-install,0,True,0,0,,0,host-only,persistent tree bpf-codegen refreshed from shared compiler0;kernel CC/LD/AR0;no Source frontend/kernel/image build

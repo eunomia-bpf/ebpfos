@@ -823,5 +823,95 @@
         "text_bytes": 0
       }
     ]
-  }
+  },
+  "producer_install": {
+    "job": "2731",
+    "request_path": "/workspaces/store/queue/job-2731/trials/1795968147327957111/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "-m",
+        "tools.toolchain",
+        "bpf-codegen",
+        "--output",
+        "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2731",
+      "key": "job-2731",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2731"
+    },
+    "receipt": {
+      "job": "2731",
+      "key": "job-2731",
+      "snapshot": null,
+      "lane": "USECASE",
+      "task": {
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2731/trials/1795968147327957111/request.json --home /workspaces/store/queue",
+        "path": "/workspaces/repository",
+        "group": "heavy",
+        "priority": 0,
+        "status": {
+          "Done": {
+            "enqueued_at": "2026-11-29T16:02:27.934160511Z",
+            "start": "2026-11-29T16:02:28.050684207Z",
+            "end": "2026-11-29T16:02:32.427208624Z",
+            "result": "Success"
+          }
+        }
+      },
+      "ended": 1795968153.6774952,
+      "returncode": 0
+    },
+    "kernel_CC_LD_AR_lines": []
+  },
+  "remaining_component_emissions": [
+    {
+      "stage": 13,
+      "original_members": 235,
+      "members_with_providers": 237,
+      "entries": 3,
+      "recipe": "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-13-recipe.json",
+      "units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units.tsv",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-13"
+    },
+    {
+      "stage": 16,
+      "original_members": 235,
+      "members_with_providers": 237,
+      "entries": 3,
+      "recipe": "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-16-recipe.json",
+      "units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units.tsv",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-16"
+    },
+    {
+      "stage": 17,
+      "original_members": 235,
+      "members_with_providers": 237,
+      "entries": 3,
+      "recipe": "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-17-recipe.json",
+      "units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-17/producer/candidate-units.tsv",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-17"
+    },
+    {
+      "stage": 18,
+      "original_members": 235,
+      "members_with_providers": 237,
+      "entries": 3,
+      "recipe": "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-18-recipe.json",
+      "units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units.tsv",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-sct-remaining-20261129/stage-18"
+    }
+  ],
+  "remaining_component_emissions_scope": "Only the four other named-failed caller components,each original membership plus two Source providers;stage14 already emitted and loaded in2722/2727 and is reused. No original complete stream or application replay."
 }
