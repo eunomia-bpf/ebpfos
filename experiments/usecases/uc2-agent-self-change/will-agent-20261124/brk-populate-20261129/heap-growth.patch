@@ -1,0 +1,12 @@
+--- a/mmap.c
++++ b/mmap.c
+@@ -197,8 +197,7 @@
+ 		goto out;
+ 
+ 	mm->brk = brk;
+-	if (mm->def_flags & VM_LOCKED)
+-		populate = true;
++	populate = true;
+ 
+ success:
+ 	mmap_write_unlock(mm);

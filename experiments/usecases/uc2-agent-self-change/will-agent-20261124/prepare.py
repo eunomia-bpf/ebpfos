@@ -29,6 +29,8 @@ def main():
         help='compile an existing proposed helper as a provider, without publishing it')
     parser.add_argument('--definitions',type=Path,
         help='directory of replacement function C files (default: beside this script)')
+    parser.add_argument('--source-patch',type=Path,
+        help='retained patch for this translation unit,including macro-generated entry bodies')
     parser.add_argument('--preamble',type=Path,
         help='shared C declarations inserted before the first replaced definition')
     parser.add_argument('--import-callee',action='append',default=[],
@@ -39,10 +41,11 @@ def main():
     functions=[target,*args.also_function]
     entries_requested=args.entry_function or functions
     directory=args.definitions or Path(__file__).parent
-    definitions={name:directory/(name+'.c') for name in functions}
-    definition=definitions[target]
+    definitions={}if args.source_patch else{name:directory/(name+'.c') for name in functions}
+    definition=definitions.get(target)
     recipe=args.recipe
-    record=dict(target=target,source=str(source),definition=str(definition),recipe=str(recipe),
+    record=dict(target=target,source=str(source),definition=str(definition)if definition else None,recipe=str(recipe),
+        source_patch=str(args.source_patch)if args.source_patch else None,
         image_build=False,guest=False,publication=False,site_review='pending',
         original_field_facts=True,native_entry_abi=True,functions=functions,
         definitions={name:str(path) for name,path in definitions.items()},
@@ -57,6 +60,11 @@ def main():
     from runtime.link.image import prepare as package
     spans=importlib.import_module('experiments.usecases.component-composition.alternate').scan
     original=source.read_text()
+    if args.source_patch:
+        from runtime.link.source_projection import project_files
+        projection=project_files({source.name:source},args.source_patch,args.out/'projection',directions=('forward',))
+        record['projection']=projection
+        original=(args.out/'projection/new'/source.name).read_text()
     replacements=[]
     for name,path in definitions.items():
         matches=[span for span in spans(original) if span[0]==name]

@@ -1,0 +1,9 @@
+{
+  "source": "/workspaces/repository/kernel/mm/mmap.c",
+  "patch": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/brk-populate-20261129/heap-growth.patch",
+  "returncode": 0,
+  "stdout": "checking file /workspaces/repository/kernel/mm/mmap.c\n",
+  "stderr": "",
+  "compile": false,
+  "guest": false
+}
