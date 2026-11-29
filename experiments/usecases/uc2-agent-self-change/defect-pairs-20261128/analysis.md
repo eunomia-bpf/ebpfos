@@ -21,13 +21,13 @@ Frozen verifier verdicts before/after; pre-fix refusal versus changed hunk.
 | --- | --- | ---: |
 | `inputs_unavailable` | `inputs_unavailable` | 14 |
 | `load_infrastructure` | `incomplete` | 1 |
-| `load_infrastructure` | `load_infrastructure` | 4 |
-| `rejected` | `rejected` | 66 |
+| `load_infrastructure` | `load_infrastructure` | 3 |
+| `rejected` | `rejected` | 67 |
 | `rejected` | `verified` | 1 |
 | `verified` | `verified` | 17 |
 | total | | 103 |
 
-Fully decided: 84. Load-undecided: 19.
+Fully decided: 85. Load-undecided: 18.
 
 ## Refusal locations
 
@@ -45,12 +45,12 @@ Pair 101: raw/display line deltas `0,0`; different source coordinates `0`; same 
 | `CODEGEN_COMPILETIME_ASSERT` | 1 |
 | `FRONTEND_TYPE_CORRESPONDENCE` | 12 |
 | `GUEST_OOM` | 3 |
-| `NATIVE_OR_PROVIDER_SYMBOL_MISSING` | 2 |
+| `NATIVE_OR_PROVIDER_SYMBOL_MISSING` | 1 |
 | `OLDER_VERDICT_LOG_UNAVAILABLE_RAW_PATH_ABSENT` | 26 |
 | `REFUSED_INSTRUCTION_INDEX_UNAVAILABLE` | 4 |
 | `SOURCE_FUNCTION_NOT_EMITTED` | 1 |
 | `SOURCE_LOCATION_UNAVAILABLE` | 6 |
-| total | 55 |
+| total | 54 |
 
 Every open pair, its before/after verdict and its named cause: [open-correspondences.csv](open-correspondences.csv). Load-undecided details: [undecided-pair-causes.csv](undecided-pair-causes.csv).
 
@@ -58,24 +58,26 @@ Every open pair, its before/after verdict and its named cause: [open-corresponde
 
 26 pairs: older verdict log unavailable (raw path absent). Step 2 is closed as unavailable on the coordinator instruction of 2026-11-29 12:40 UTC. Retrieved logs remain `0/26`; admission records are retained separately and do not replace the original census logs.
 
-19 pairs retain named load causes. The 55 open correspondences comprise 36 refused-before locations without a completed mapping and 19 undetermined before verdicts. They are not counted as confirmed matches or as confirmed nonmatches.
+18 pairs retain named load causes. The 54 open correspondences comprise 36 refused-before locations without a completed mapping and 18 undetermined before verdicts. They are not counted as confirmed matches or as confirmed nonmatches.
 
 ## Final observed count
 
 | partition | pairs |
 | --- | ---: |
 | confirmed pre-fix refusal in changed hunk | 1 |
-| confirmed pre-fix refusal outside changed hunk | 30 |
+| confirmed pre-fix refusal outside changed hunk | 31 |
 | before verified | 17 |
 | refusal-location correspondence open | 36 |
-| before verdict undetermined | 19 |
+| before verdict undetermined | 18 |
 | total | 103 |
 
-Final confirmed observed count: **1**, pair **101**. Open correspondences: **55**. This count reports the existing evidence; it does not assert that all 103 correspondences were resolved.
+Final confirmed observed count: **1**, pair **101**. Open correspondences: **54**. This count reports the existing evidence; it does not assert that all 103 correspondences were resolved.
 
 ## Records
 
-- [Pair verdicts](offline-evidence-20261129/pair-verdicts.csv)
+- [Pair verdicts](native-formals-evidence-20261129/pair-verdicts.csv)
 - [Pair 101 numeric locations](pair-101-refusal-sites.csv)
 - [Older-log closure](older-log-retrieval.csv)
 - [Count fields and scope](pre-fix-hunk-count.csv)
+
+Pair 95: `copy_process`; job 2660 rc 0; old/new `rejected`/-13; PC 25; kernel/fork.c compiled 2020, old 2010; old hunks 1952,3 and 2341,4; match 0. Native-formals producer job 2659 remains the single component input.
