@@ -4,3 +4,8 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2597,retained-stream-reader,1,False,,,,,,worker gzip read as plain JSON
 2598,retained-stream-reader,0,False,14,0,,,unavailable,original guest failure retained; host windows recovered
 2599,focused-reader-control,0,True,,,,,,
+2600,focused-producer-reader-controls,0,True,,,,,,two existing controls passed
+2601,generated-source-providers,0,True,,,,,,ten generated definitions lowered; no frontend/image/publication; mutable trampoline remains unresolved
+2602,retained-stream-reader,0,False,,,,,,invalid error omission on repeat read; output preserved in reader-2602-error-omission.json.gz
+2603,focused-progress-reader-control,0,True,,,,,,one existing control passed
+2607,retained-stream-reader,0,False,14,0,,,unavailable,all sixteen worker connection errors preserved; original guest failure retained

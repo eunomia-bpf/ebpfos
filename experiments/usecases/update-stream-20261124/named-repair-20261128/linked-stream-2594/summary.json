@@ -802,7 +802,10 @@
     "controller_receipt_present": false,
     "serial_fault_diagnostics": [
       "Oops: invalid opcode: 0000 [#1] SMP",
-      "Oops: Oops: 0002 [#2] SMP"
+      "fault location __es_tree_search+0x73/0x80",
+      "fault location do_exit+0x718/0x8f0",
+      "Oops: Oops: 0002 [#2] SMP",
+      "fault location __blk_flush_plug+0x70/0xe0"
     ],
     "integrity": "final PostgreSQL/Redis checks unavailable; host windows do not establish integrity",
     "application": "host request windows recovered from retained worker samples"

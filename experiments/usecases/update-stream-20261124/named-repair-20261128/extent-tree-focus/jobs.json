@@ -1,0 +1,231 @@
+{
+  "jobs": [
+    {
+      "job": 2603,
+      "trial": "1795944492666457156",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=4294967296",
+          "--",
+          "python3",
+          "-m",
+          "pytest",
+          "-q",
+          "verifier/tools/componentizer/effects/test_loader.py::test_small_packages"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2603",
+        "key": "job-2603",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2603"
+      },
+      "receipt": {
+        "job": "2603",
+        "key": "job-2603",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2603/trials/1795944492666457156/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:28:13.148606786Z",
+              "start": "2026-11-29T09:28:13.327973192Z",
+              "end": "2026-11-29T09:28:18.767039409Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795944499.10413,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2604,
+      "trial": "1795944493279625546",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/perf/driver-upgrade/network.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--applications",
+          "/workspaces/store/apps/static",
+          "--run",
+          "20261129-update-stream-extent-stage01",
+          "--image",
+          "native",
+          "--package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-4-20261129/stage-04/package",
+          "--map-create-package",
+          "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+          "--update-stream",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/stage01.json",
+          "--postgres-data-disk",
+          "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+          "--segment-seconds",
+          "30",
+          "--switch-markers",
+          "--record-update-memory"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2604",
+        "key": "job-2604",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2604"
+      }
+    },
+    {
+      "job": 2605,
+      "trial": "1795944496714114929",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/perf/driver-upgrade/network.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--applications",
+          "/workspaces/store/apps/static",
+          "--run",
+          "20261129-update-stream-extent-stage04",
+          "--image",
+          "native",
+          "--package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-4-20261129/stage-04/package",
+          "--map-create-package",
+          "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+          "--update-stream",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/stage04.json",
+          "--postgres-data-disk",
+          "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+          "--segment-seconds",
+          "30",
+          "--switch-markers",
+          "--record-update-memory"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2605",
+        "key": "job-2605",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2605"
+      }
+    },
+    {
+      "job": 2606,
+      "trial": "1795944499080546331",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/perf/driver-upgrade/network.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--applications",
+          "/workspaces/store/apps/static",
+          "--run",
+          "20261129-update-stream-extent-stage12",
+          "--image",
+          "native",
+          "--package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-4-20261129/stage-04/package",
+          "--map-create-package",
+          "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+          "--update-stream",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/stage12.json",
+          "--postgres-data-disk",
+          "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+          "--segment-seconds",
+          "30",
+          "--switch-markers",
+          "--record-update-memory"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2606",
+        "key": "job-2606",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2606"
+      }
+    },
+    {
+      "job": 2607,
+      "trial": "1795944501663698361",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+          "--source",
+          "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-linked-repair",
+          "--out",
+          "experiments/usecases/update-stream-20261124/named-repair-20261128/linked-stream-2594",
+          "--primary",
+          "postgres",
+          "--stream-plan",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-manifest-20261129/upstream-ext4.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2607",
+        "key": "job-2607",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2607"
+      },
+      "receipt": {
+        "job": "2607",
+        "key": "job-2607",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2607/trials/1795944501663698361/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:28:22.161206577Z",
+              "start": "2026-11-29T09:28:22.314863138Z",
+              "end": "2026-11-29T09:28:54.782467840Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795944535.151559,
+        "returncode": 0
+      }
+    }
+  ],
+  "source_commit": "cb9130ae50ddb650ffe09776cc3eb5a8f74cd4a2",
+  "reason": "named2594 Native extent-tree failure; independent retained stage01/04/12 application diagnostics, not repeated full stream"
+}
