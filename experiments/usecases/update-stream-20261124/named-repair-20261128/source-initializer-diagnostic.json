@@ -555,7 +555,7 @@
       "initializer_returncode": 0,
       "guest_test_run_returncode": 0,
       "guest_test_run_value": 0,
-      "raw_directory": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129/storage-kvm",
+      "raw_directory": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129/storage-kvm-passed-2677",
       "raw": {
         "launch.rc.gz": "0\n",
         "check.stdout.gz": "SOURCE_INITIALIZERS object=0 rc=0\nSOURCE_STORAGE_RESULT object=0 test_rc=0 retval=0\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
@@ -619,5 +619,6 @@
       }
     }
   ],
-  "conclusion": "Frozen Native KVM2665 executes test_run0/retval3;fixed2677 executes initializer0/test_run0/retval0/launch0 on the same pointer-identity and direct-body fixture. This repairs the tested data and private-function initializer semantics. Trusted cold initializer is not a verifier proof. SCT rebinding and complete Source patches remain unresolved."
+  "conclusion": "Frozen Native KVM2665 executes test_run0/retval3;fixed2677 executes initializer0/test_run0/retval0/launch0 on the same pointer-identity and direct-body fixture. This repairs the tested data and private-function initializer semantics. Trusted cold initializer is not a verifier proof. SCT rebinding and complete Source patches remain unresolved.",
+  "next_focused_control": "Same existing fixture extended with an array-element pointer to exercise nonzero symbol offset plus ELF addend,as present in the actual stage14 key/string data references;no production change or application replay."
 }

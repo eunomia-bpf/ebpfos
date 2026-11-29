@@ -34,13 +34,16 @@ def source_initializer_control(out,run):
     initializer=out/'initializers';initializer.mkdir(exist_ok=True)
     (initializer/'probe.c').write_text('''long source_value=41;
 __attribute__((noinline,used)) static long source_function(long value){return value+1;}
+long source_array[2]={13,17};
 long *source_pointer=&source_value;
 long (*source_callback)(long)=source_function;
+long *source_offset_pointer=&source_array[1];
 __attribute__((section("syscall"))) int storage_probe(void *ctx){
  (void)ctx;
- int result=(source_pointer!=&source_value) | ((source_callback!=source_function)<<1);
- source_pointer=0;source_callback=0;
- return result | ((source_pointer!=0 || source_callback!=0)<<2) |
+ int result=(source_pointer!=&source_value) | ((source_callback!=source_function)<<1) |
+            ((source_offset_pointer!=&source_array[1])<<4);
+ source_pointer=0;source_callback=0;source_offset_pointer=0;
+ return result | ((source_pointer!=0 || source_callback!=0 || source_offset_pointer!=0)<<2) |
         ((source_function(source_value)!=source_value+1)<<3);
 }
 char LICENSE[] __attribute__((section("license"),used))="GPL";
