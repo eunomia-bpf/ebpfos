@@ -461,8 +461,8 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
                     if match:
                         result.update(symbol=match.group(1), evidence=str(error_file))
                         break
-        elif (version and version.get("verdict") not in ("verified", "rejected")) and Path(version["verdict_file"]).is_file():
-            rows = json.loads(Path(version["verdict_file"]).read_text())
+        elif version and version.get("verdict") not in ("verified", "rejected"):
+            rows = json.loads(Path(version["verdict_file"]).read_text()) if Path(version["verdict_file"]).is_file() else []
             origin = version["origin"]
             attempt = next((r for r in rows if all(r.get(k) == origin.get(k)
                            for k in ("object", "program", "function"))), {})
