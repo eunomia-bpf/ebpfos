@@ -1,0 +1,43 @@
+{
+  "source_commit": "758e69bdce",
+  "available_memory_gib_before_submission": 20,
+  "scoped": {
+    "job": 2453,
+    "trial": "1795919454169519122",
+    "request": "/workspaces/store/queue/job-2453/trials/1795919454169519122/request.json",
+    "lane": "VERIFY",
+    "group": "kvm",
+    "memory_gib": 8,
+    "address_space_limit_bytes": 12884901888,
+    "status_at_selection": "Running",
+    "started": "2026-11-29T02:30:54.855166720Z",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-shared-data",
+    "plans": 40,
+    "period_us": 1000,
+    "duration_seconds": 60,
+    "warmup_seconds": 5,
+    "pairs": 10,
+    "guest_cpus": 4,
+    "guest_memory_mib": 4096
+  },
+  "ordinary_site": {
+    "job": 2454,
+    "trial": "1795919455295317736",
+    "request": "/workspaces/store/queue/job-2454/trials/1795919455295317736/request.json",
+    "lane": "VERIFY",
+    "group": "kvm",
+    "memory_gib": 8,
+    "address_space_limit_bytes": 12884901888,
+    "status_at_selection": "Queued",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/ptview-callback-text-sites-20261129",
+    "programs": 14,
+    "publication_gate": false
+  },
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "package_roots": 7,
+  "package_tier": "trusted",
+  "bootstrap": "Global publication; ready child precedes nested map-create/scoped publication; background holder persists for the guest lifetime.",
+  "preparation": {"plans": 40, "previews": 4, "shells": 14, "parse_failures": 0, "site_missing_inputs": 0},
+  "named_repair": "Publish operation callback text entries instead of privately snapshotting their shared data-slot pages; x86_topology's page contains pgd_list.",
+  "boundary": "Selected requests only, not an executed repair, final loaded tier or performance result. Original benchmark commands/settings and frozen images/kernel/Native/paper unchanged. No new guest observation replay or unchanged failed timed arm."
+}

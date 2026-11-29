@@ -3065,6 +3065,17 @@ lead into a descriptor later on PCP, matching2435's observed pgd_list
 cross-list identity. The source establishes this aliasing defect; there is
 not yet an execution trace of the first divergent-head insertion/removal.
 
+The concrete intervening operations are pgd_free's pgd_dtor/list_del and
+pgd_alloc's pgd_ctor/list_add. With split physical heads at the same virtual
+address, the destructor updates only the head selected by its current CR3;
+another snapshot can still name the returned descriptor. A later constructor
+in that snapshot writes next->prev through the stale first descriptor,
+including after its storage has become a PCP node. This explains how a PGD
+membership write can corrupt the shared PCP backlink without a second
+decision free. These are source-derived causal operations, not claimed
+observations of the missing first writer. The earliest retained malformed
+PCP removal remains the explicitly named __rmqueue_pcplist offsets above.
+
 The corrected pointer_change reads the original callback from its shared
 slot, obtains its existing ptview entry location, and asks the same visitor
 to bind that text entry to the proposed callback. It reuses entry_native_jump
@@ -3101,3 +3112,17 @@ finding and actual emitted repair are retained in callback-text-producer-
 against this actual seven-root package: four previews and14shells parse
 successfully. Independent ordinary/site selection includes seven originals
 and seven candidates. None of this is executed publication or timing evidence.
+
+2453/trial1795919454169519122 selects this actual seven-root package for
+the unchanged original40-arm scoped command, VERIFY/kvm8GiB reference with
+12GiB address-space limit,20GiB available before submission. It starts
+02:30:54UTC; selected command/request/lane/group/memory are read back.
+2454/trial1795919455295317736 independently queues the14 ordinary/site
+requests with the same resources. Their outputs are respectively
+raw/realtime/20261129-verify-ros2-scopes-shared-data and
+raw/ptview-callback-text-sites-20261129 under the same persistent tree.
+The actual bootstrap shell publishes globally, reaches its ready child
+before starting after-bootstrap.sh, and keeps its owner alive until guest
+shutdown. Selection is callback-text-scoped-start-2453/selection.json.
+The package stays unchanged while these jobs read it. No new deadline,
+execution p99, completion interval or TPS has yet been produced.
