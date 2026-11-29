@@ -177,3 +177,15 @@ Pair 95: `copy_process`; job 2660 rc 0; old/new `rejected`/-13; PC 25; kernel/fo
 [correspondence-gap-evidence-20261129.csv](correspondence-gap-evidence-20261129.csv).
 
 `LOAD_OPEN=18`: `FROZEN_CONFIG_CONTEXT=13`, `FROZEN_NATIVE_PROVIDER=2`, `GUEST_OOM=3`. `CORRESPONDENCE_OPEN=2`. `FINAL_TOTAL_UNAVAILABLE`.
+
+## 2026-11-29 OOM_STATE_ALLOCATION
+
+| pair | function | first capture instructions | guest MiB | run OOM kills | code |
+|---:|---|---:|---:|---:|---|
+| 28 | regex_match_full | 35 | 6144 | 3 | VERIFIER_STATE_ALLOCATION_OOM |
+| 49 | __trace_probe_log_err | 108 | 6144 | 3 | VERIFIER_STATE_ALLOCATION_OOM |
+| 91 | internal_create_group | 249 | 6144 | 3 | VERIFIER_STATE_ALLOCATION_OOM |
+
+`bpf_check`, `do_check_insn`, `push_stack`, `bpf_copy_verifier_state`. `KERNEL_STACK_SCOPE=RUN`, `FIRST_CAPTURE_SCOPE=ATTEMPT000001`, `VERDICT_OPEN`, `GUEST_OOM=3`, `LOAD_OPEN=18`, `CORRESPONDENCE_OPEN=2`, `FINAL_TOTAL_UNAVAILABLE`.
+
+[oom-state-allocation-evidence-20261129.csv](oom-state-allocation-evidence-20261129.csv).
