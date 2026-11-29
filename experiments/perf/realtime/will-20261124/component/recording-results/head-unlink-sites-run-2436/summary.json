@@ -1,0 +1,91 @@
+{
+  "job": 2436,
+  "trial": "1795916564009840019",
+  "request": "/workspaces/store/queue/job-2436/trials/1795916564009840019/request.json",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/ptview-head-unlink-sites-20261129",
+  "returncode": 0,
+  "started": "2026-11-29T01:49:38.547112280Z",
+  "ended": "2026-11-29T02:00:57.569571590Z",
+  "peak_pss_bytes": 5515504640,
+  "serial_bytes": 1146,
+  "serial_lines": 31,
+  "guest_completed": false,
+  "programs": [
+    {
+      "function": "ebpfos_rule_bind_view",
+      "version": "view-rule-original",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "ebpfos_ptview_bind",
+      "version": "view-rule-original",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "ebpfos_rule_decision_put",
+      "version": "view-rule-original",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "ebpfos_ptview_mm_retain",
+      "version": "view-rule-original",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "ebpfos_ptview_mm_free",
+      "version": "view-rule-original",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "__rmqueue_pcplist",
+      "version": "view-rule-original",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "ebpfos_ptview_bind",
+      "version": "view-rule-retained",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "ebpfos_ptview_mm_free",
+      "version": "view-rule-retained",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "ebpfos_ptview_mm_retain",
+      "version": "view-rule-retained",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "ebpfos_rule_decision_put",
+      "version": "view-rule-retained",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "ebpfos_rule_bind_view",
+      "version": "view-rule-retained",
+      "verdict": "incomplete",
+      "load_error": null
+    },
+    {
+      "function": "__rmqueue_pcplist",
+      "version": "view-rule-retained",
+      "verdict": "incomplete",
+      "load_error": null
+    }
+  ],
+  "site_status_counts": {
+    "open": 12
+  },
+  "boundary": "Outer replay returned zero but the guest did not finish boot and produced no normal verifier capture. All twelve program verdicts remain incomplete and site policies open. No verifier acceptance, rejection, component execution, trusted publication, or performance result follows. Independent report only; never a publication gate. Full raw and selected queue evidence stay outside Git at the named original paths."
+}

@@ -3007,3 +3007,42 @@ will not be replayed. The new fault identifies PCP draining of an RCU-freed
 table page as the next source/call-boundary investigation; it does not by
 itself identify the initial corrupting write. Full raw/selected queue evidence
 stays in the store and the compact summary is head-unlink-scoped-run-2435.
+
+2436/trial1795916564009840019 ends02:00:57UTC. The outer ordinary/site
+replay returns0, but its loader guest is incomplete after only1,146serial
+bytes/31lines, without an init marker or the verifier capture.
+All12original/candidate program verdicts remain incomplete and all12site
+reports open. This is neither acceptance nor rejection of any body. The
+full raw and selected queue evidence remain in the store; compact outcome
+is head-unlink-sites-run-2436/summary.json. These diagnostics never gate
+trusted publication and are not replayed merely to fill the table.
+
+The retained2435 fault now has a concrete cross-list identity. Frozen Native
+ELF symbol pgd_list is at0xffffffff8201ee10. At the fault R12 equals that
+address and RBP equals0xffffffff8201ee08, exactly the drain's selected
+list_last_entry node minus8. Native free_pcppages_bulk+0xc4 loads the tail
+node, +0xc7 subtracts8, and +0xe2 calls __get_pfnblock_flags_mask after
+page_to_pfn. Thus the non-page descriptor is pgd_list minus8, not another
+PCP head or evidence that the RCU callback's input was itself invalid.
+Native pgd_alloc+0x155..0x16b inserts page descriptors in pgd_list;
+pgd_free+0x58..0x7c removes and poisons that same node before freeing its
+page. Source struct ptdesc.pt_list and struct page.pcp_list overlay at8.
+This names the competing page-directory membership implicated by this
+fault. It does not establish which page crossed ownership, an omitted PGD
+destructor, or the original corrupting store; those require causal evidence.
+
+The retained2255 derived report was inspected without another guest or
+full trace replay. Its first malformed unlink's predecessor page has a
+normal CPU0 free-before/free-after at465.579544/465.579545 and normal
+CPU0 unlink-before/unlink-after at465.585455/465.585457. CPU3 then observes
+that node as the wrong predecessor at465.589171. No page trace event for
+that predecessor was delivered;2,341loss markers remain. The first1MiB of
+the underlying text capture also confirms that ordinary PCP probes have
+no adjacent stack records, so adding a reader pass cannot recover their
+missing callchains. These observations do not establish a cross-CPU double
+free or name a writer. No new observation guest, unchanged timed arm,
+allocator workaround or speculative PGD-retention component is submitted.
+The outstanding implementation work is the ownership/call-boundary defect
+behind the observed PGD/PCP list collision. The earlier invalid
+new_slab unlink remains __rmqueue_pcplist+0x7f2 (after its invalid link
+mutation at+0x7eb); no corrected publication or new scoped metric exists.
