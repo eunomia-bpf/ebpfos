@@ -2681,3 +2681,15 @@ is1,839,263,744bytes without budget excess. No timed arm completes, and no
 deadline/p99/interval/TPS result exists. Full compressed raw stays in the
 store; compact result: linked-scoped-run-2391/summary.json. Do not repeat
 this unchanged timed arm. Independent2392normal/site reporting continues.
+
+The retained2371observer opened both refill boundaries but deferred their
+activation until an unrelated linked-free probe finished registering. That
+later registration did not complete before the fault, leaving zero refill
+samples despite the paired descriptors already existing. Refill mode now
+enables the pair immediately after both boundaries are prepared, before
+linked-free registration allocates its rings. This changes observation
+coverage only. The next untimed first-arm diagnostic uses the actual
+current corrected component from2390, with existing sparse malformed-unlink
+and refill probes; it does not repeat the failed timing arm or rebuild an
+image. All remaining publication/lifetime and allocator claims still require
+actual results.

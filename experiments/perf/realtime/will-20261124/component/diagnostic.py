@@ -188,6 +188,13 @@ def guest_head_watch(seeds=(), refill=False):
                 report(dict(event='refill_filter',name=name,opened=len(fds),expected=len(streams)))
             except OSError as error:
                 probe_error('refill_probe',error)
+        # Both insertion boundaries now exist. Enable this paired source
+        # before the unrelated linked-free probe allocates its own rings:
+        # 2371 faulted during that later registration and lost the entire
+        # already-prepared refill interval while waiting for global ready.
+        for fd in deferred:
+            fcntl.ioctl(fd,0x2400,0)
+        deferred.clear()
     try:
         register_probe('p:ptview_free_linked free_frozen_page_commit+0x55 '
                        'page=%dx:u64 next=+8(%dx):u64 prev=+16(%dx):u64 '
@@ -202,9 +209,7 @@ def guest_head_watch(seeds=(), refill=False):
         report(dict(event='linked_free_filter',mode='direct_map_links',opened=len(fds),expected=len(streams)))
     except OSError as error:
         probe_error('linked_free_probe',error)
-    # Keep the paired refill boundaries disabled until all event definitions,
-    # filters and rings exist. Opening a later ring must not be mistaken for
-    # an observed insertion with a missing post-store sample.
+    # Any remaining deferred sources begin only after their setup completes.
     for fd in deferred:
         fcntl.ioctl(fd,0x2400,0)
     kmsg = os.open('/dev/kmsg', os.O_RDONLY | os.O_NONBLOCK)
