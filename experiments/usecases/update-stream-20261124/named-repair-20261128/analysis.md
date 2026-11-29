@@ -627,3 +627,15 @@ lowering or complete upstream patch. Image/component loading still needs
 the metadata integration. The original application streams are not replayed.
 The selected requests/receipts,actual metadata and raw paths are retained in
 `source-native-emitter-diagnostic.json`.
+
+### Logical Source static-call emission (November29)
+
+Question: can a Source-only SCT declaration retain an ordinary direct BPF call and its complete eight-argument ABI while Linux updates that call through a shared mutable key? The existing producer binds the declaration to the initial Source body with an alias and records each real machine CALL in `.static_call_sites`; the marker has no executed native text. Source key/data allocation and initializers use the same producer and cold loader as the preceding control.
+
+| Run | Setup and outcome |
+| --- | --- |
+| 2703/2704 | Compiler build0; first control failed before a guest with six nonrelocatable expressions. The required fallthrough machine labels were omitted. Original incomplete output retained. |
+| 2705 | Label-emission repair; incremental compiler build0, kernel CC/LD/AR0. |
+| 2706 | Frozen Native c6426300d8,2GiB/4CPU;22GiB available before queue8GiB/AS8GiB. Allocation,load,map/native initializers,both test_run results,probes and launch0. Six registered sites each have zero native text bytes. Stored values454/1463/454 and peer1463/454/454/1463/454;shared write42 and pointer/addend identities pass. Kernel failure headers0;kernel CC/LD/AR0. |
+
+The original C logical SCT calls, rather than handwritten call instructions, perform both updates and restoration across the two independent load roots. This finishes the focused compiler mechanism. The allocation owner remains explicitly pinned through guest shutdown;automatic production ownership,reclamation and the five real ext4 versions remain to be demonstrated. There is no application replay or full-patch claim. Exact selected requests,receipts and raw paths are in `source-logical-binding-diagnostic.json`;the first failure remains beside its named repair.

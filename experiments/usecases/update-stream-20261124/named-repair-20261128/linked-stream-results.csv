@@ -75,3 +75,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2700,generated-source-native-initializer-four-target-build,0,True,0,0,,0,host-only,four shared tools build0;existing export_object unused warning;kernel CC/LD/AR0
 2703,source-logical-binding-compiler-build,0,True,0,0,,0,host-only,existing compiler target0;kernel CC/LD/AR0
 2704,source-logical-binding-first-emission,1,False,0,0,,0,no-guest,compiler8 expected relocatable expression x6;incomplete output retained;machine fallthrough label emission repair pending proof
+2705,source-logical-binding-label-repair-build,0,True,0,0,,0,host-only,existing compiler target0;kernel CC/LD/AR0
+2706,source-logical-binding-two-root-kvm,0,True,0,0,,0,fixture-pass;owner-pinned,six registered ordinary direct CALL sites with empty native text;two roots454/1463/454;data pointers and init0;all tests and launch0

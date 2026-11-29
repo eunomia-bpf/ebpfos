@@ -122,10 +122,143 @@
         "<unknown>:0: expected relocatable expression",
         "<unknown>:0: expected relocatable expression"
       ]
+    },
+    {
+      "job": "2705",
+      "request_path": "/workspaces/store/queue/job-2705/trials/1795966336097669454/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=12884901888",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "bpf-codegen",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2705",
+        "key": "job-2705",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2705"
+      },
+      "receipt_path": "/workspaces/store/queue/job-2705/trials/1795966336097669454/receipt.json",
+      "receipt": {
+        "job": "2705",
+        "key": "job-2705",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2705/trials/1795966336097669454/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:32:16.733477091Z",
+              "start": "2026-11-29T15:32:16.851340791Z",
+              "end": "2026-11-29T15:32:38.421298487Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795966358.850382,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2706",
+      "request_path": "/workspaces/store/queue/job-2706/trials/1795966490847067999/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-static-calls-label-repair-20261129",
+          "--source-logical-static-calls-only",
+          "--compiler",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/bpf-codegen",
+          "--retarget",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/inlineasm-retarget",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2706",
+        "key": "job-2706",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2706"
+      },
+      "receipt_path": "/workspaces/store/queue/job-2706/trials/1795966490847067999/receipt.json",
+      "receipt": {
+        "job": "2706",
+        "key": "job-2706",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2706/trials/1795966490847067999/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:34:51.377240042Z",
+              "start": "2026-11-29T15:34:51.622189351Z",
+              "end": "2026-11-29T15:34:59.245539693Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795966499.6054685,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-static-calls-20261129",
   "observed": "2703 compiler build0;2704 compiler emission8 before any guest,with six expected relocatable expression diagnostics and incomplete output retained. No KVM/publication/application result.",
   "repair": "Force emission of the six machine block labels referenced by the native-site goto metadata. A fallthrough block label cannot be omitted when the native record needs its address. No executed instruction or new gate is added.",
-  "status": "Label repair committed before focused proof;not yet verified."
+  "status": "2705 incremental compiler build0;2706 actual frozen Native KVM0. Logical Source SCT calls retain ordinary BPF CALL/8-argument ABI and mutate across two programs. Explicit owner pin retained through guest shutdown;production loader and real application repair remain open.",
+  "repair_source_commit": "b1a09668b17814b7ad387420a599a4e028593cfa",
+  "repair_raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-static-calls-label-repair-20261129",
+  "repair_result": {
+    "available_gib_before_kvm": 22,
+    "guest_memory_gib": 2,
+    "guest_cpus": 4,
+    "kernel": "c6426300d8 frozen Native",
+    "stdout": "SOURCE_NATIVE_STORAGE object=0 rc=0 symbols=2\nSOURCE_STORAGE_LOAD object=0 trusted=1 rc=0\nSOURCE_INITIALIZERS object=0 rc=0\nSOURCE_NATIVE_INITIALIZERS object=0 rc=0\nSOURCE_STORAGE_RESULT object=0 test_rc=0 retval=0\nSOURCE_STORAGE_PEER object=0 test_rc=0 retval=0\nSOURCE_NATIVE_OWNER object=0 retained_pin=1\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
+    "launch_rc": "0",
+    "stored_values": [
+      454,
+      1463,
+      454,
+      1463,
+      454,
+      454,
+      1463,
+      454
+    ],
+    "registered_direct_sites": 6,
+    "native_text_bytes_per_site": 0,
+    "kernel_failure_headers": []
+  }
 }
