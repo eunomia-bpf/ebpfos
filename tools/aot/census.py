@@ -396,7 +396,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             native_symbols = default_symbols
     code = [Path(__file__), Path(__file__).parents[2]/'runtime/link/pipeline.py']
     inputs = Inputs(census, native_symbols or default_symbols, providers,
-                    (compiler, codegen, type_fact or type_btf,
+                    (compiler, codegen, type_fact, type_btf,
                      *([object_arguments] if object_arguments else []),
                      *([layout] if layout.is_file() else []), *code))
     workers = memory_workers(jobs, root=output) if selected else 1
