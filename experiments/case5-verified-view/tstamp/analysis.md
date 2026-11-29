@@ -167,11 +167,21 @@ changed against the one before it:
   change is the spliced definition, whose compiled section is byte-identical
   to the object the retained view already publishes.
 
-The gate was re-checked for all three arms after the fact: each prepare path
-answers `syntax: passed` with its package resolved, and it writes a fresh
-`preparation/` (it refuses to reuse a finished arm's, which is why the replay
-ran under throwaway run names). 2423's outputs still carry their original
-01:30 timestamps.
+The gate is re-checked for all three arms at 01:49-01:52, and each prepare
+path answers `syntax: passed` with its package resolved. The re-check writes
+its prepared files -- `container.sh`, `container-files.json`, `launch.sh`,
+`switch-workload.json`, `scoped-services.sh` and the helpers it shares with
+the other arms -- into the arm's own run directory, overwriting them with text
+that regenerates byte-identically (checked on 2423: eleven files, none differ).
+The measured raw output is untouched: each arm's `run/` stops at its guest end
+(22:58:40, 23:02:10, 01:30:39) and `run-output.tar.gz` keeps the same stamp.
+2423's `preparation/` is dated 01:50:16, from the re-check, so 2423 had none
+before the guest: 2368 and 2369 were gated ahead of their guest with a
+`--dry-run` (22:54:54 and 22:56:30), but 2423's guest was submitted without one
+and its gate was only confirmed after. Its answer still rests on the receipt:
+the same view, `tier` and `execution_tier` verified, `load_error` 0, and a
+component whose compiled section is byte-identical to the object the retained
+view already publishes.
 
 ## Result
 
