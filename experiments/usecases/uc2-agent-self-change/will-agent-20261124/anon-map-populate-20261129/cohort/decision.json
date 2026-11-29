@@ -1,0 +1,14 @@
+{
+  "job": 2443,
+  "collector_job": 2445,
+  "arms": 10,
+  "pairs": 5,
+  "decision": "WITHDRAW",
+  "rule": "../../case2-keep-rule.json",
+  "median_delta_seconds": 32.878661572,
+  "median_ratio": 1.174666882185608,
+  "all_integrity_pass": true,
+  "all_candidate_publication_restoration_pass": true,
+  "rerun": false,
+  "raw_root": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261129-usecase-anon-map-populate-five-pairs"
+}
