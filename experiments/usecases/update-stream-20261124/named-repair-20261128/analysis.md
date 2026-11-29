@@ -241,8 +241,8 @@ their source-qualified identity. A coalesced initialized Source definition
 also sheds a retained declaration's `.ksyms` section. This changes no call path
 or publication decision. The existing Source-import control now exercises both
 link orders, cross-unit writes and reads, distinct same-spelled local cells,
-LLVM verification and BPF object emission. Queued validation is pending;
-the mutable static-call lowering and real application outcome remain open.
+LLVM verification and BPF object emission. The mutable static-call lowering
+and real application outcome remain open.
 
 Old-linker control2634 reproduces the public-definition/declaration split.
 Incremental linker build2635 returns0. The host behavior checks then pass for
@@ -257,5 +257,16 @@ This establishes the focused shared-storage behavior, not mutable static-call
 closure, a whole patch, or continuing-application success. The next bounded
 composition reads only the two already-produced stage14 trace providers into
 one IR component; it performs no frontend, image compilation or publication.
+
+Actual retained-provider composition2638 returns0. Both public allocations,
+`__tracepoint_ext4_fc_lock_updates` and `__SCK__tp_func_ext4_fc_lock_updates`,
+keep their original C names, real mutable initializers and version-storage
+roles, with no `.ksyms` section. The key still names the Source iterator, and
+the tracepoint initializer still contains the missing mutable trampoline.
+`source-public-linkage-composition.json` retains these observations and the
+actual command/receipt. Resolving the data definitions therefore does not
+resolve the callable or Native tracepoint update semantics; those remain the
+next repair, with no replacement application stream claimed. The corrected
+shared linker is installed through the existing incremental toolchain target.
 
 A bounded read-only comparison of actual Native BTF and the retained linked stage12 object finds one layout variant each for inode,ext4_inode_info,super_block and ext4_sb_info. Their sizes and every member name/bit offset/bitfield width match;inode.i_wb_list is at bit1984(byte248),matching the Native fault disassembly. This rules out a simple BTF member-offset difference in these four recorded types,not incorrect emitted GEPs,other types or a corrupting write. The faulting Native instruction writes the writeback-list previous pointer's next link;the original writer remains unidentified. No component or layout is changed based on this observation.

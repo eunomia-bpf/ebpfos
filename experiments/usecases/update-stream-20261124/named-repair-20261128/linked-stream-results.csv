@@ -32,3 +32,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2635,public-Source-linkage-linker-build,0,True,,,,,,shared incremental linker build only;no Native/image rebuild
 2636,public-Source-linkage-KVM-missing-debug,1,False,,,,,,host behavior/BPF emission pass;KVM fixture missing BTF.ext function info;no execution
 2637,public-Source-linkage-corrected-KVM,0,True,,,,,,two actual BPF test_run objects;both link orders;shared public writes/read and distinct local cells;not static-call/application proof
+2638,stage14-public-Source-provider-composition,0,True,,,,,,two retained trace providers;public tracepoint/key initialized mutable original names;missing trampoline remains;no package/publication/application
+2639,public-Source-linker-production-install,0,True,,,,,,existing shared linker installed incrementally;no Native/kernel/image build

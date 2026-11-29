@@ -1,0 +1,129 @@
+{
+  "job": 2638,
+  "trial": "1795951822901713673",
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=8589934592",
+      "--",
+      "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+      "--units",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units.tsv",
+      "--compiled-units",
+      "--members",
+      "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-public-storage-members.txt",
+      "--entry",
+      "__traceiter_ext4_fc_lock_updates",
+      "--entry",
+      "__probestub_ext4_fc_lock_updates",
+      "--native-symbols",
+      "/workspaces/store/trees/edit-loop-native/inputs/native-callable-symbols.txt",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-trace-public-storage-20261129/composed.bc",
+      "--graph",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-trace-public-storage-20261129/composed-calls.tsv"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "heavy",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "2638",
+    "key": "job-2638",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-2638"
+  },
+  "receipt": {
+    "job": "2638",
+    "key": "job-2638",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2638/trials/1795951822901713673/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "heavy",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-29T11:30:23.418221112Z",
+          "start": "2026-11-29T11:30:23.584821359Z",
+          "end": "2026-11-29T11:30:24.036430043Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1795951824.4016144,
+    "returncode": 0
+  },
+  "composed_IR": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-trace-public-storage-20261129/composed.bc",
+  "globals": {
+    "__tracepoint_ext4_fc_lock_updates": {
+      "initialized": true,
+      "ksyms": false,
+      "version_storage": true,
+      "mutable": true,
+      "initializer_has_Source_iterator": true,
+      "initializer_has_missing_trampoline": true
+    },
+    "__SCK__tp_func_ext4_fc_lock_updates": {
+      "initialized": true,
+      "ksyms": false,
+      "version_storage": true,
+      "mutable": true,
+      "initializer_has_Source_iterator": true,
+      "initializer_has_missing_trampoline": false
+    }
+  },
+  "scope": "real retained stage14 two-provider Source composition only;no frontend/image build/new package/load/publication/application claim",
+  "mutable_static_call_repaired": false,
+  "production_install": {
+    "job": 2639,
+    "trial": "1795951923487722178",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=8589934592",
+        "--",
+        "python3",
+        "-m",
+        "tools.toolchain",
+        "linker",
+        "--output",
+        "/workspaces/store/trees/edit-loop-native/compiler/linker",
+        "--jobs",
+        "4"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 8.0,
+      "task": "2639",
+      "key": "job-2639",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2639"
+    },
+    "receipt": {
+      "job": "2639",
+      "key": "job-2639",
+      "snapshot": null,
+      "lane": "USECASE",
+      "task": {
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2639/trials/1795951923487722178/request.json --home /workspaces/store/queue",
+        "path": "/workspaces/repository",
+        "group": "heavy",
+        "priority": 0,
+        "status": {
+          "Done": {
+            "enqueued_at": "2026-11-29T11:32:03.988015715Z",
+            "start": "2026-11-29T11:32:04.112209134Z",
+            "end": "2026-11-29T11:32:05.463587383Z",
+            "result": "Success"
+          }
+        }
+      },
+      "ended": 1795951925.846749,
+      "returncode": 0
+    }
+  }
+}
