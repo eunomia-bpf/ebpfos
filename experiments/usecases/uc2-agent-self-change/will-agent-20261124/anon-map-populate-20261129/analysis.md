@@ -7,9 +7,9 @@ The prewritten rule requires median(candidate-minus-same-pair-control build seco
 |Pair|Control build,s|Candidate build,s|Candidate−control,s|Host load1 max,control/candidate|
 |---|---:|---:|---:|---|
 |0|392.283464982|281.216456255|−111.067008727|20.08/32.32|
-|1|236.716801123|246.672206032|+9.955404909|40.06/42.05|
+|1|236.716801123|246.672206032|+9.955404909|42.05/40.06|
 |2|221.691295168|360.749400433|+139.058105265|24.69/29.11|
-|3|235.037306664|322.456923374|+87.419616710|35.13/24.95|
+|3|235.037306664|322.456923374|+87.419616710|24.95/35.13|
 |4|188.236379791|221.115041363|+32.878661572|23.39/17.19|
 
 All ten arms return0 for build,ELF validation,workload validation and all sixteen retained status records,including five integrity phases,PostgreSQL integrity and service workers/clients. All five candidates load trusted1/verified0,publish/restore1/1,and record zero publication/restoration errors or pipeline bugs. nginx reports32 control timeouts and47 candidate timeouts;all other retained nginx error categories are0. These service outcomes remain beside the task-time decision.
