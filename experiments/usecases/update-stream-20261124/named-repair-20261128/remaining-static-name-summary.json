@@ -1,0 +1,44 @@
+{
+  "job": 2460,
+  "trial": "1795920089273494833",
+  "records": [
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/producer/candidate-units/fs/ext4/super.c",
+      "returncode": 0,
+      "lowered_roots": 114,
+      "restored_aliases": [
+        "init_once.20843"
+      ]
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-13/producer/candidate-units/fs/ext4/super.c",
+      "returncode": 0,
+      "lowered_roots": 114,
+      "restored_aliases": [
+        "init_once.20843"
+      ]
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-14/producer/candidate-units/fs/ext4/super.c",
+      "returncode": 0,
+      "lowered_roots": 114,
+      "restored_aliases": [
+        "init_once.20843"
+      ]
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/producer/candidate-units/fs/ext4/super.c",
+      "returncode": 0,
+      "lowered_roots": 114,
+      "restored_aliases": [
+        "init_once.20843"
+      ]
+    }
+  ],
+  "guest": false,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

@@ -1918,9 +1918,11 @@
   {
     "job": 2460,
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-29T02:41:29.824160590Z",
-        "start": "2026-11-29T03:18:33.128767861Z"
+        "start": "2026-11-29T03:18:33.128767861Z",
+        "end": "2026-11-29T03:22:00.915131731Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2460/trials/1795920089273494833/request.json",
@@ -2006,6 +2008,62 @@
       "key": "job-2461",
       "cleanup": true,
       "scratch": "/var/tmp/ebpfos/job-2461"
+    }
+  },
+  {
+    "job": 2472,
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-29T03:22:55.288280031Z",
+        "start": "2026-11-29T03:22:55.299898605Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2472/trials/1795922574685170573/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-component-repairs-20261129",
+        "--repair-stream",
+        "--retry-stream-failures",
+        "--stage",
+        "11",
+        "--stage",
+        "12",
+        "--stage",
+        "13",
+        "--stage",
+        "14",
+        "--stage",
+        "16",
+        "--stage",
+        "17",
+        "--stage",
+        "18",
+        "--stream-changed-inputs",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-range-allocation-port-20261129/refresh-result.json",
+        "--stream-changed-inputs",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-buffer-read-port-20261129/refresh-result.json",
+        "--stream-changed-inputs",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-static-names-remaining-20261129/refresh-result.json",
+        "--jobs",
+        "2"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 12.0,
+      "task": "2472",
+      "key": "job-2472",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2472"
     }
   }
 ]
