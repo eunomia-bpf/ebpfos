@@ -1,0 +1,72 @@
+{
+  "jobs": [
+    {
+      "job": 2513,
+      "trial": "1795933423760949228",
+      "request": "/workspaces/store/queue/job-2513/trials/1795933423760949228/request.json",
+      "receipt": "/workspaces/store/queue/job-2513/trials/1795933423760949228/receipt.json",
+      "returncode": 1,
+      "ended": 1795933425.6652405
+    },
+    {
+      "job": 2514,
+      "trial": "1795933425058813817",
+      "request": "/workspaces/store/queue/job-2514/trials/1795933425058813817/request.json",
+      "receipt": "/workspaces/store/queue/job-2514/trials/1795933425058813817/receipt.json",
+      "returncode": 0,
+      "ended": 1795933607.179215
+    },
+    {
+      "job": 2515,
+      "trial": "1795933959850908888",
+      "request": "/workspaces/store/queue/job-2515/trials/1795933959850908888/request.json",
+      "receipt": "/workspaces/store/queue/job-2515/trials/1795933959850908888/receipt.json",
+      "returncode": 0,
+      "ended": 1795934006.0255604
+    },
+    {
+      "job": 2516,
+      "trial": "1795933960839392970",
+      "request": "/workspaces/store/queue/job-2516/trials/1795933960839392970/request.json",
+      "receipt": "/workspaces/store/queue/job-2516/trials/1795933960839392970/receipt.json",
+      "returncode": 0,
+      "ended": 1795934011.91208
+    },
+    {
+      "job": 2517,
+      "trial": "1795933968465901380",
+      "request": "/workspaces/store/queue/job-2517/trials/1795933968465901380/request.json",
+      "receipt": "/workspaces/store/queue/job-2517/trials/1795933968465901380/receipt.json",
+      "returncode": 1,
+      "ended": 1795934006.584585
+    },
+    {
+      "job": 2518,
+      "trial": "1795933969477244015",
+      "request": "/workspaces/store/queue/job-2518/trials/1795933969477244015/request.json",
+      "receipt": "/workspaces/store/queue/job-2518/trials/1795933969477244015/receipt.json",
+      "returncode": null,
+      "ended": null
+    },
+    {
+      "job": 2519,
+      "trial": "1795934055180195876",
+      "request": "/workspaces/store/queue/job-2519/trials/1795934055180195876/request.json",
+      "receipt": "/workspaces/store/queue/job-2519/trials/1795934055180195876/receipt.json",
+      "returncode": 0,
+      "ended": 1795934056.7827275
+    }
+  ],
+  "free_bytes": 22561673216,
+  "scope": "host only; no live application or full-patch execution claim",
+  "faults": {
+    "2513": "legacy partitioned manifest harness mismatch",
+    "2514": "zero entries; __ext4_error variadic fixed-prefix zeroext mismatch",
+    "2517": "fixture used duplicate multi-definition provider units"
+  },
+  "passed": {
+    "2515": "incremental user-space linker",
+    "2516": "existing retry/binding unit",
+    "2519": "actual Native import preserved; Source-only provider linked; variadic fixed prefix normalized"
+  }
+}
