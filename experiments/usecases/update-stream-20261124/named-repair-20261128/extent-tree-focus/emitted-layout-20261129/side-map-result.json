@@ -217,6 +217,70 @@
       "receipt": "/workspaces/store/queue/job-2861/trials/1795984265818437880/receipt.json",
       "log": "/workspaces/store/queue/job-2861/trials/1795984265818437880/worker.log",
       "observation": "same duplicate helper composition failure in super callback; no entry"
+    },
+    {
+      "job": 2862,
+      "trial": "1795984533605775789",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2862/trials/1795984533605775789/receipt.json",
+      "log": "/workspaces/store/queue/job-2862/trials/1795984533605775789/worker.log",
+      "observation": "hash.c explicit requested EI metadata is absent; retry requests its present SBI record only"
+    },
+    {
+      "job": 2863,
+      "trial": "1795984535091073059",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2863/trials/1795984535091073059/receipt.json",
+      "log": "/workspaces/store/queue/job-2863/trials/1795984535091073059/worker.log",
+      "observation": "inode.c both record fields prepared"
+    },
+    {
+      "job": 2864,
+      "trial": "1795984539951619974",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2864/trials/1795984539951619974/receipt.json",
+      "log": "/workspaces/store/queue/job-2864/trials/1795984539951619974/worker.log",
+      "observation": "extents.c complete Source EI metadata but full IR record shape erased by Native ABI projection"
+    },
+    {
+      "job": 2865,
+      "trial": "1795984540692014754",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2865/trials/1795984540692014754/receipt.json",
+      "log": "/workspaces/store/queue/job-2865/trials/1795984540692014754/worker.log",
+      "observation": "ialloc.c same erased full IR shape"
+    },
+    {
+      "job": 2866,
+      "trial": "1795984541415509442",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2866/trials/1795984541415509442/receipt.json",
+      "log": "/workspaces/store/queue/job-2866/trials/1795984541415509442/worker.log",
+      "observation": "namei.c same erased full IR shape"
+    },
+    {
+      "job": 2867,
+      "trial": "1795984542426400394",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2867/trials/1795984542426400394/receipt.json",
+      "log": "/workspaces/store/queue/job-2867/trials/1795984542426400394/worker.log",
+      "observation": "fast_commit.c same erased full EI IR shape"
+    },
+    {
+      "job": 2868,
+      "trial": "1795984543881227138",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2868/trials/1795984543881227138/receipt.json",
+      "log": "/workspaces/store/queue/job-2868/trials/1795984543881227138/worker.log",
+      "observation": "inode free callback existing producer emits one entry; failures[] and native[]; no guest publication/invocation"
+    },
+    {
+      "job": 2869,
+      "trial": "1795984544534238090",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2869/trials/1795984544534238090/receipt.json",
+      "log": "/workspaces/store/queue/job-2869/trials/1795984544534238090/worker.log",
+      "observation": "super free callback existing producer emits one entry; failures[] and native[]; no guest publication/invocation"
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -420,5 +484,36 @@
     "controller_returncode": 0,
     "launch_returncode": 0,
     "scope": "retained member-to-parent address through generated BPF service;originals remain kernel array objects,not actual ext4 allocations"
+  },
+  "lifetime_component_emission": {
+    "inode-free": {
+      "job": 2868,
+      "entries": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/real-inode-free-root/entries.json",
+      "producer_failures": [],
+      "native": [],
+      "scope": "Emitted through existing producer;not published or invoked"
+    },
+    "super-free": {
+      "job": 2869,
+      "entries": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/real-super-free-root/entries.json",
+      "producer_failures": [],
+      "native": [],
+      "scope": "Emitted through existing producer;not published or invoked"
+    }
+  },
+  "remaining_source_preparation": {
+    "inode": {
+      "job": 2863,
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-inode/layout-update.json",
+      "status": "prepared"
+    },
+    "pending_repair": [
+      "extents",
+      "fast_commit",
+      "hash",
+      "ialloc",
+      "namei"
+    ],
+    "scope": "Native ABI projection can erase full IR struct shapes while complete Source field metadata remains. Shared descriptor reconstruction is now committed;actual retries pending."
   }
 }
