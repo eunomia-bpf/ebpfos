@@ -291,6 +291,7 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,priv
             # Keep only their publication roots externally visible at ELF link.
             from tools.aot.elf import ELF,btf_records
             image=ELF(stripped,machine=247)
+            function_names={name for _,name,*_ in image.functions()}
             private=[name for _,name,*_ in image.functions()
                      if name not in exported_functions]
             renamed={name:name+'___'+private_namespace for name in private}if private_namespace else{}
@@ -312,17 +313,22 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,priv
                     for name,info,target,payload in records:
                         spelling=strings[name:strings.index(0,name)].decode()
                         kind=(info>>24)&31
-                        if spelling in names:
+                        identity=spelling
+                        if kind==12 and spelling.startswith('__wk_btf_'):
+                            try:identity=bytes.fromhex(spelling.removeprefix('__wk_btf_')).decode()
+                            except (ValueError,UnicodeError):pass
+                        if identity in names:
                             if kind==12:
                                 struct.pack_into('<I',data,position+4,info&~0xffff)
-                                if spelling in renamed:
-                                    if spelling not in offsets:
-                                        length=struct.unpack_from('<I',data,20)[0]
-                                        value=renamed[spelling].encode()+b'\0'
-                                        data[string_start+length:string_start+length]=value
-                                        struct.pack_into('<I',data,20,length+len(value));offsets[spelling]=length
-                                    struct.pack_into('<I',data,position,offsets[spelling])
                             elif kind==14:struct.pack_into('<I',data,position+12,0)
+                        value=renamed.get(identity,identity)
+                        if kind==12 and identity in function_names and value!=spelling:
+                            if value not in offsets:
+                                length=struct.unpack_from('<I',data,20)[0]
+                                encoded=value.encode()+b'\0'
+                                data[string_start+length:string_start+length]=encoded
+                                struct.pack_into('<I',data,20,length+len(encoded));offsets[value]=length
+                            struct.pack_into('<I',data,position,offsets[value])
                         position+=12+len(payload)
                     section.data=bytes(data)
                 image.write(stripped)

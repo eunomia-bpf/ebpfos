@@ -97,8 +97,13 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     failed=tmp_path/'failed.zip';failed.write_bytes(b'failure fixture')
     completed=tmp_path/'completed.bc';completed.write_bytes(second)
     real_open=Path.open
+    from threading import Event
+    independent_started=Event()
     def interrupted(path,*args,**kwargs):
-        if path==failed and args and args[0]=='rb':raise MemoryError('retained failed attempt')
+        if path==completed and args and args[0]=='rb':independent_started.set()
+        if path==failed and args and args[0]=='rb':
+            independent_started.wait()
+            raise MemoryError('retained failed attempt')
         return real_open(path,*args,**kwargs)
     with patch.object(Path,'open',interrupted),pytest.raises(MemoryError):
         compress_retained([failed,completed],tmp_path/'partial-retention',jobs=2,codec='gzip',level=1)
