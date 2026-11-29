@@ -270,21 +270,22 @@ The inside result proves this one replaced definition reaches `utimensat` in
 the container scope and changes the answer, and the frozen-text control shows
 the changed text, not the publication, is what changes it: republishing the
 image's own body through the same component and view answers exactly as no
-publication at all. It does not prove that every reached function is verified
-(1,334 bound rows of 1,368 requested names, other callees native), or that the
-frozen image is otherwise correct. The frozen tree is `v7.1.8-1113-gc6426300d`,
-1,113 commits past v7.1.8, and it still carries the pre-fix body, which
-`presence.csv` records as absent (0 of 55a0c910's two added lines, 0 of its one
-removed line): the fix is not in the frozen tree even though the tree is far
-past the tag. The patch dates itself 2026-11-01 in its author header and is
-indexed as merged 2026-11-05. The arms are single boots, so the service
-columns are observations, not a paired comparison. The choice
-of this function is not "the only published body a test could reach": 528b383d
-(`__detach_mounts`) is a second, reachable one that was not run, and its
-result would be a race rate rather than a verdict; the selection argument is
-why this one is the verdict-shaped candidate, not that the others cannot be
-reached.
+publication at all. It does not prove that every requested function was reached
+(34 of the 1,368 names carry `bound=0` here, which is exactly the 34 whose
+publication record is null: not republished in the run, though still `verified`
+in the list, not native), or that the frozen image is otherwise correct. The
+frozen tree is `v7.1.8-1113-gc6426300d`, 1,113 commits past v7.1.8, and it
+still carries the pre-fix body, which `presence.csv` records as absent (0 of
+55a0c910's two added lines, 0 of its one removed line): the fix is not in the
+frozen tree even though the tree is far past the tag. The patch dates itself
+2026-11-01 in its author header and is indexed as merged 2026-11-05. The arms
+are single boots, so the service columns are observations, not a paired
+comparison. The choice of this function is not "the only published body a test
+could reach": 528b383d (`__detach_mounts`) is a second, reachable one that was
+not run, and its result would be a race rate rather than a verdict; the
+selection argument is why this one is the verdict-shaped candidate, not that
+the others cannot be reached.
 No runtime check, admission rule, tuning, extra test variant or repeated
 cohort was added; the paper, design and the six numbers are untouched. Raw
-archives stay under
+archives stay under a single brace-expanded path,
 `/workspaces/store/trees/edit-loop-native/raw/{case5-tstamp-20261128,usecase-applications/case5-tstamp-2026112*}`.
