@@ -1,0 +1,29 @@
+{
+  "proposals": [
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-super-shared-extents/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/extents.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-extents-shared-extents/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/fast_commit.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-fast_commit-shared-extents/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/inode.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-inode-shared-extents/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/ialloc.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-ialloc-shared-extents/layout-update.json"
+    },
+    {
+      "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/namei.c",
+      "layout_report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-namei-shared-extents/layout-update.json"
+    }
+  ],
+  "scope": "The six affected retained ext4 Source TUs. Hash arithmetic has neither internal record and is unchanged;generic fs/inode.c has no ext4 internal-record addressing. Existing canonical make trees only;Source frontends0 and no second ABI projection."
+}

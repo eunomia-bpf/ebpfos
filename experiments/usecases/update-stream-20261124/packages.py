@@ -174,6 +174,14 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
                     functions=description['functions'],**replacement)
     if prepared_ir:
         replacements=json.loads(Path(prepared_ir).read_text())['proposals']
+        for replacement in replacements:
+            if not replacement.get('layout_report'):continue
+            layout=json.loads(Path(replacement['layout_report']).read_text())
+            version=layout['versions'][replacement.get('version',0)]
+            replacement['ir']=version['ir']
+            replacement['generated_functions']=sorted(set(replacement.get('generated_functions',[]))|
+                {record[key]for record in version.get('object_fields',[])
+                 for key in ['initializer','lookup','forget']if record.get(key)})
         selected={str(Path(row['proposal']).resolve()):row for row in replacements}
         grouped={key:dict(item,prepared_ir=selected[key]['ir'],
             generated_functions=selected[key].get('generated_functions',[]))
