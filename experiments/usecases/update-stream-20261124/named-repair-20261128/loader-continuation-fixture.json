@@ -1,0 +1,29 @@
+{
+  "command": [
+    "prlimit",
+    "--as=8589934592",
+    "--",
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "runtime/tests/test_image_tiers_kvm.py::test_failed_object_does_not_abort_later_loads",
+    "--guest",
+    "--runtime-tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--guest-results",
+    "/workspaces/repository/results/update-stream-independent-root-fixture-20261129"
+  ],
+  "dry_run": {
+    "kind": "pytest --collect-only",
+    "returncode": 0,
+    "collected_tests": 1
+  },
+  "scope": "existing focused KVM case extended in1d2eb07;one observer fixture through existing component producer;no Native image/kernel rebuild;all raw retained",
+  "source_commit": "1d2eb07eb09e237c98e69970bc53ae760af91072",
+  "expected": {
+    "independent_objects": "two good entries publish/restore despite unrelated bad ELF/data symbol",
+    "same_ELF": "two good entries publish/restore despite actual missing callable root",
+    "all_failed": "no publication/workload;nonzero result"
+  }
+}
