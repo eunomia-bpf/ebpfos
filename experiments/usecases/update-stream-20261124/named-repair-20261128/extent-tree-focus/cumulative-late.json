@@ -1,0 +1,122 @@
+{
+  "records": [
+    {
+      "order": 12,
+      "stage": "stage-12",
+      "commit": "22d887e06a57261df58404c8dce50c4ef37549ed",
+      "status": "projected",
+      "entries": 103,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-12-20261129/stage-12/package",
+      "files": 13,
+      "subsystem": "ext4",
+      "subject": "ext4: fast commit: avoid i_data_sem by dropping ext4_map_blocks() in snapshots",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-12-20261129/elf-link-result.json"
+    },
+    {
+      "order": 13,
+      "stage": "stage-13",
+      "commit": "d2f6e83bbbef31169ea363af4277f5c09c914eda",
+      "status": "projected",
+      "entries": 105,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-13-20261129/stage-13/package",
+      "files": 13,
+      "subsystem": "ext4",
+      "subject": "ext4: fast commit: add lock_updates tracepoint",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-13-20261129/elf-link-result.json"
+    },
+    {
+      "order": 14,
+      "stage": "stage-14",
+      "commit": "56bb0b64f4b198bad5ce674509c10793d471148f",
+      "status": "projected",
+      "entries": 107,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-14-20261129/stage-14/package",
+      "files": 15,
+      "subsystem": "ext4",
+      "subject": "ext4: fast commit: export snapshot stats in fc_info",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-14-20261129/elf-link-result.json"
+    },
+    {
+      "order": 16,
+      "stage": "stage-16",
+      "commit": "3ca1d19c1971ac4f25478eafb741e726bf2d5954",
+      "status": "projected",
+      "entries": 108,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-16-20261129/stage-16/package",
+      "files": 17,
+      "subsystem": "ext4",
+      "subject": "ext4: improve str2hashbuf by processing 4-byte chunks and removing function pointers",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-16-20261129/elf-link-result.json"
+    },
+    {
+      "order": 17,
+      "stage": "stage-17",
+      "commit": "576c783cc0d6395feaa56d4a89f2b7b4933a5a3d",
+      "status": "projected",
+      "entries": 112,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-17-20261129/stage-17/package",
+      "files": 15,
+      "subsystem": "ext4",
+      "subject": "ext4; Convert __ext4_read_bh() to bh_submit()",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-17-20261129/elf-link-result.json"
+    },
+    {
+      "order": 18,
+      "stage": "stage-18",
+      "commit": "cf3c71eed0b7c089f96905fdfe3cec994737f24f",
+      "status": "patch_did_not_apply",
+      "entries": 112,
+      "prefix_complete": "False",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-18-20261129/stage-18/package",
+      "files": 15,
+      "subsystem": "ext4",
+      "subject": "ext4: Convert ext4_fc_submit_bh() to bh_submit()",
+      "aliases": [
+        {
+          "order": 19,
+          "commit": "786a9941c727d5cebdc40557bb28117c9d0c21ad"
+        },
+        {
+          "order": 20,
+          "commit": "aa17449d60c7f088d4ffb77044d88c4692fc76bb"
+        }
+      ],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-18-20261129/elf-link-result.json"
+    }
+  ],
+  "segment_seconds": 30,
+  "order": "existing upstream ancestry projection",
+  "image": "native",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "limitations": "Source-prefix and historical source/layout limitations remain per record; successful entry selection is not proof of complete patch closure or execution of every entry.",
+  "startup_seconds": 1800,
+  "named_fault_rerun_of": 2317,
+  "complete_production": true,
+  "diagnostic": {
+    "named_fault": "2594 Native __es_tree_search invalid opcode after final detach",
+    "scope": "ordered cumulative subset of the original retained stream; unchanged windows and applications; no performance claim",
+    "full_stream_rerun": false
+  }
+}

@@ -151,6 +151,28 @@
         "key": "job-2605",
         "cleanup": true,
         "scratch": "/var/tmp/ebpfos/job-2605"
+      },
+      "receipt": {
+        "job": "2605",
+        "key": "job-2605",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2605/trials/1795944496714114929/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:28:18.959359970Z",
+              "start": "2026-11-29T09:33:34.933326181Z",
+              "end": "2026-11-29T09:44:07.919393109Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795945448.2978635,
+        "returncode": 0
       }
     },
     {
@@ -193,6 +215,28 @@
         "key": "job-2606",
         "cleanup": true,
         "scratch": "/var/tmp/ebpfos/job-2606"
+      },
+      "receipt": {
+        "job": "2606",
+        "key": "job-2606",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2606/trials/1795944499080546331/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:28:21.542307925Z",
+              "start": "2026-11-29T09:34:47.608610563Z",
+              "end": "2026-11-29T09:46:23.547495575Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795945583.9333715,
+        "returncode": 0
       }
     },
     {
@@ -296,6 +340,110 @@
           }
         },
         "ended": 1795944854.3686938,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2614,
+      "trial": "1795945566176423389",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+          "--source",
+          "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-stage04",
+          "--out",
+          "experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/stage04-report",
+          "--primary",
+          "postgres",
+          "--stream-plan",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/stage04.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2614",
+        "key": "job-2614",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2614"
+      },
+      "receipt": {
+        "job": "2614",
+        "key": "job-2614",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2614/trials/1795945566176423389/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:46:06.683754874Z",
+              "start": "2026-11-29T09:46:06.960449521Z",
+              "end": "2026-11-29T09:46:08.302985725Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795945568.694811,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2615,
+      "trial": "1795945659606063086",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+          "--source",
+          "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-stage12",
+          "--out",
+          "experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/stage12-report",
+          "--primary",
+          "postgres",
+          "--stream-plan",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/stage12.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2615",
+        "key": "job-2615",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2615"
+      },
+      "receipt": {
+        "job": "2615",
+        "key": "job-2615",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2615/trials/1795945659606063086/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T09:47:40.128111875Z",
+              "start": "2026-11-29T09:47:40.421066943Z",
+              "end": "2026-11-29T09:47:42.065710293Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795945662.4607031,
         "returncode": 0
       }
     }

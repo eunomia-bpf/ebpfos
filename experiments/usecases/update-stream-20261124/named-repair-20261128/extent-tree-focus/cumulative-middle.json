@@ -1,0 +1,83 @@
+{
+  "records": [
+    {
+      "order": 8,
+      "stage": "stage-08",
+      "commit": "e9c6e0b8e096255feb71ec996c77bdfbe9c36e91",
+      "status": "projected",
+      "entries": 98,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-8-20261129/stage-08/package",
+      "files": 7,
+      "subsystem": "ext4",
+      "subject": "ext4: fast commit: snapshot inode state before writing log",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-8-20261129/elf-link-result.json"
+    },
+    {
+      "order": 9,
+      "stage": "stage-09",
+      "commit": "7f473f971382d73a58e386afa7efdaac294b89f0",
+      "status": "projected",
+      "entries": 98,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-9-20261129/stage-09/package",
+      "files": 7,
+      "subsystem": "ext4",
+      "subject": "ext4: lockdep: handle i_data_sem subclassing for special inodes",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-9-20261129/elf-link-result.json"
+    },
+    {
+      "order": 10,
+      "stage": "stage-10",
+      "commit": "b3060e96533dc3157fc6d3d45dc19927c566977b",
+      "status": "projected",
+      "entries": 100,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-10-20261129/stage-10/package",
+      "files": 7,
+      "subsystem": "ext4",
+      "subject": "ext4: fast commit: avoid waiting for FC_COMMITTING",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-10-20261129/elf-link-result.json"
+    },
+    {
+      "order": 11,
+      "stage": "stage-11",
+      "commit": "2b9b216628fd9352f9c791701c8990d05736aa90",
+      "status": "projected",
+      "entries": 100,
+      "prefix_complete": "True",
+      "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-11-20261129/stage-11/package",
+      "files": 7,
+      "subsystem": "ext4",
+      "subject": "ext4: fast commit: avoid self-deadlock in inode snapshotting",
+      "aliases": [],
+      "cause": "",
+      "layout_repair_result": "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-11-20261129/elf-link-result.json"
+    }
+  ],
+  "segment_seconds": 30,
+  "order": "existing upstream ancestry projection",
+  "image": "native",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "C_frontends": 0,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "limitations": "Source-prefix and historical source/layout limitations remain per record; successful entry selection is not proof of complete patch closure or execution of every entry.",
+  "startup_seconds": 1800,
+  "named_fault_rerun_of": 2317,
+  "complete_production": true,
+  "diagnostic": {
+    "named_fault": "2594 Native __es_tree_search invalid opcode after final detach",
+    "scope": "ordered cumulative subset of the original retained stream; unchanged windows and applications; no performance claim",
+    "full_stream_rerun": false
+  }
+}
