@@ -239,7 +239,7 @@ word unrelated(void){return untouched.pointer!=0;}
                 # Construct the equivalent typed form in the test input so
                 # both address paths execute, rather than assuming -O1 fuses it.
                 text=subprocess.check_output(['llvm-dis-18',output,'-o','-'],text=True)
-                root=re.search(r'(%\d+) = load ptr,',text)[1]
+                root=re.search(r'(%\d+) = load (?:volatile )?ptr,',text)[1]
                 anchor=re.search(r'(%\d+) = getelementptr inbounds %struct.state, ptr '+re.escape(root)+r', i64 0, i32 2',text)[1]
                 for base,indices in [(anchor,'i32 2, i32 0'),(root,'i32 0')]:
                     text,count=re.subn(r'getelementptr inbounds \[5 x i64\], ptr '+re.escape(base)+r', i64 0, i64 (%\d+)',
