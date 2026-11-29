@@ -14,11 +14,13 @@ hook with nginx, trusted peer nginx and PostgreSQL. Three arms ran once each:
 through the same path. The last two are run names: both ran `view.py --arm
 aot-census-view` and differ only in `--view-package`, `--run` and `--out`.
 Two components were compiled by the existing producer with
-`tstamp/prepare.py`, in jobs 2366 (fixed body) and 2420 (frozen body)
-with CC/LD/AR 0 each: the script splices one definition into one flat copy of
-`fs/inode.c` at the definition's own span and takes the ordinary binding and
-packaging steps. The frozen-body file (`tstamp/timestamp_truncate.frozen.c`)
-is `kernel/fs/inode.c`'s own text; the spliced translation unit is the tree's
+`tstamp/prepare.py`, in jobs 2366 (fixed body) and 2420 (frozen body), both
+receipts rc 0 and every step log in both output trees ending `returncode` 0
+(frontend, lower, codegen, object arguments, package, bound codegen): the
+script splices one definition into one flat copy of `fs/inode.c` at the
+definition's own span and takes the ordinary binding and packaging steps. The
+frozen-body file (`tstamp/timestamp_truncate.frozen.c`) is
+`kernel/fs/inode.c`'s own text; the spliced translation unit is the tree's
 file token for token once comments are removed. Textually it differs in three
 ways, none of them code: a five-line comment the splice puts above the
 definition, and a blank line at each end of the seam; `diff` reads 7
