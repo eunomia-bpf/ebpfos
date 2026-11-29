@@ -43,7 +43,7 @@
 
 已有证据：
 - 真实应用表（numbers.tex；1950–1952、2094，e01ae929b6 和 f66439a2ea）。Native/AOT 吞吐代价：nginx 1.142、PostgreSQL 1.058、Redis GET 1.014、SET 1.067、编译 1.030。p99 代价：0.877、1.016、0.950、1.219。主机负载 6.69–13.35。这些在共享主机 phobos-vt 上测得。
-- 原版 Linux 首看 1395（stock-linux-20261124/results-1395，309f2d6670）。Ubuntu 主线预编译 7.1.8-070108-generic，40 臂，在 will 上运行。中位数（括号内为 40 臂范围）：nginx 43,550.24 req/s（40,998.08–50,959.11）、p99 3.835 ms（3.26–5.41）；PostgreSQL 3,469.48 TPS（3,153.18–3,836.69）、p99 22.4435 ms（20.475–25.345）；Redis GET 37,343.395（35,038.54–38,426.07）、SET 31,577.1（30,491.52–33,018.56）req/s；libbpf 编译 6.2060187345 s（5.939136494–6.428600747）。和 AOT verifier 重放 1331 重叠到 16:26:32（记录原文 "not a quiet-host cohort"），load1 峰值 4.23–14.8。
+- 原版 Linux 首看 1395（stock-linux-20261124/results-1395，309f2d6670）。Ubuntu 主线预编译 7.1.8-070108-generic，共 40 臂（四个负载各 10 臂），在 will 上运行。**每个中位数是它自己那 10 臂的中位，括号内是这 10 臂的 min–max**（`three-way-20261128.md` 原文 "Each cell is a median across the ten arms"）；40 臂全部返回 0、0 条 OOM/BUG/Oops、nginx 错误计数全 0：nginx 43,550.24 req/s（40,998.08–50,959.11）、p99 3.835 ms（3.26–5.41）；PostgreSQL 3,469.48 TPS（3,153.18–3,836.69）、p99 22.4435 ms（20.475–25.345）；Redis GET 37,343.395（35,038.54–38,426.07）、SET 31,577.1（30,491.52–33,018.56）req/s；libbpf 编译 6.2060187345 s（5.939136494–6.428600747）。和 AOT verifier 重放 1331 重叠到 16:26:32（记录原文 "not a quiet-host cohort"），load1 峰值 4.23–14.8。
 
 还缺：
 - ~~同一主机、同一时段的 stock/Native/AOT 三臂比较（第 26 项，120 臂），0 臂执行~~ ——**已跑完**：120 臂、读 105、排除 15，三臂同轮次（quiet-host-20261124，3fc22b9429），nginx Native/stock 0.7803、AOT/stock 0.6275，PostgreSQL 0.5325/0.5049，见第七节第 3 项。
