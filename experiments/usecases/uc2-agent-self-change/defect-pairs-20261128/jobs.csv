@@ -62,4 +62,4 @@ job,task,returncode,receipt
 2746,VERSION_STORAGE_IMPORT_PROOF,0,/workspaces/store/queue/job-2746/trials/1795969128071743969/receipt.json
 2747,PAIR97_PRODUCER_IMPORT,0,/workspaces/store/queue/job-2747/trials/1795969137505777038/receipt.json
 2749,PAIR97_SOURCE_NATIVE_STORAGE_REPLAY,0,/workspaces/store/queue/job-2749/trials/1795969313719566701/receipt.json
-2750,SOURCE_NATIVE_STORAGE_REPORT,,/workspaces/store/queue/job-2750/trials/1795969403917190341/receipt.json
+2750,SOURCE_NATIVE_STORAGE_REPORT,0,/workspaces/store/queue/job-2750/trials/1795969403917190341/receipt.json

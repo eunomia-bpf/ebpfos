@@ -1,0 +1,3 @@
+pair,version,verdict,load_error,refusal_scope,evidence
+97,old,rejected,-13,INSTRUCTION,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-source-native-storage/native/load-000/verdict/verifications.json
+97,new,rejected,-13,INSTRUCTION,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-source-native-storage/native/load-000/verdict/verifications.json

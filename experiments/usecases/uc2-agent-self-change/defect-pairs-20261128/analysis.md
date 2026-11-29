@@ -124,3 +124,20 @@ Pair 95: `copy_process`; job 2660 rc 0; old/new `rejected`/-13; PC 25; kernel/fo
 - Limits: 23 retained instruction traces unavailable; pair21 DEBUG_LINE_ZERO; 20 incomplete-input pairs. The confirmed hunk-match count remains 1, with 44 pairs retaining an open load or instruction-location correspondence.
 - projection-context.csv: pair100 old/new return prefixes, argument lists and bodies equal their retained originals. COMPILETIME_MINMAX_SIGNEDNESS remains unresolved; no header or compiler-option changes.
 - archived-instruction-evidence.csv: 52 version slots, 44 stderr members present, no parsed instruction index. Summary counters do not identify a refused instruction.
+
+
+### 2026-11-29：mbox_controller_register 存储对应
+
+问题：第 97 对的两个版本能否在保留版本存储定义后完成加载，并得到冻结验证器的指令级结果。
+
+设置：沿用 103 对的生产与直接加载路径，内核 c6426300d8、Native 和镜像均保持冻结。版本存储由现有组件生产器导出；Source 导入保留 ebpfos.version.storage 初始化器。现有输入记录同时跟踪编译对象时间及 Native 类型输入。2746 的三项针对性测试通过；2747 生产两个版本，准备对象和包均保留 Native 导出与初始化数据，原两项未定义存储引用为零。2749 仅重放第 97 对一次；2750 合并保留结果。
+
+| 配对 | 旧版代码 | 新版代码 | 旧版拒绝指令 | 源文件与行 | 改动命中 |
+| --- | --- | --- | --- | --- | --- |
+| 97 | REJECTED / -13 | REJECTED / -13 | 55 | include/linux/list.h:191 | 0 |
+
+结果：两个版本均完成加载后发生指令级拒绝；拒绝位置在未改动文件中。当前完整加载为 84/103，对应加载缺口 19 对；取得原始双侧代码为 86 对。旧版原始代码为拒绝 69、接受 17、未取得 17。确认改动命中 1、确认不命中 37、指令位置未定 24，另有程序级拒绝 7。尚未解决的配对并集为 43。
+
+限制：保留的旧日志仍有 23 对没有拒绝指令位置，另 1 对源行号为零；19 对加载缺口仍未关闭。确认命中数 1 仅为已观察结果，不代表所有配对的对应关系已经确定。
+
+结论：第 97 对的 Native 存储加载缺口关闭，两侧均为 REJECTED；本次修复没有增加确认改动命中。逐对代码、指令及行号见 source-native-storage-evidence-20261129/pair-verdicts.csv，原始加载输出保留在树的 replay-source-native-storage 目录。
