@@ -30,6 +30,14 @@ against both filesystem limits (`if r6 == r4`, `if r6 != r3`), while the fixed
 body compares it against the original value. Nothing was compiled into the
 image; each component is a package published by the loader at boot.
 
+The fixed body is also checked against the patch that shipped it, not just
+against my reading of it: `tstamp/verify_fixed_body.py` reads
+`55a0c9100064`'s single hunk and asserts that every line it adds appears in
+`timestamp_truncate.c` and every line it removes is gone. It passes on the
+fixed body (2 added, 1 removed, 0 missing, 0 stale, 0 context lost) and fails
+on the frozen body (2 missing, 1 stale), so the check discriminates rather
+than always agreeing; `body-verify.csv` carries both rows.
+
 ## Selection, by function and commit
 
 `view-selection-20261128/publication-1622.csv` (1,368 verified names, 1,334
