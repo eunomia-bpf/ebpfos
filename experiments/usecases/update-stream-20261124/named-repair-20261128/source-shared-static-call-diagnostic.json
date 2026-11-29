@@ -378,6 +378,58 @@
         "/workspaces/.agent-state/toolchain/llvm-bpf/source/runtime/aot/image_export.c:40:12: warning: unused function 'export_object' [-Wunused-function]"
       ],
       "scope": "Host compile/link only."
+    },
+    "installed_linker": {
+      "job": "2694",
+      "request_path": "/workspaces/store/queue/job-2694/trials/1795963747567235224/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "image-link",
+          "--output",
+          "/workspaces/store/trees/edit-loop-native/compiler/image-link",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 6.0,
+        "task": "2694",
+        "key": "job-2694",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2694"
+      },
+      "receipt_path": "/workspaces/store/queue/job-2694/trials/1795963747567235224/receipt.json",
+      "receipt": {
+        "job": "2694",
+        "key": "job-2694",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2694/trials/1795963747567235224/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T14:49:08.236557673Z",
+              "start": "2026-11-29T14:49:08.360383681Z",
+              "end": "2026-11-29T14:49:09.704275601Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795963750.085533,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
     }
   }
 }
