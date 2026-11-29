@@ -506,7 +506,7 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 Redis 修正 GET 组（2144） | 同上，`cohort-2144` | 五对，GET 差中位 **+50,327.46 req/s**（配对相对 +144.9179%），p99 差中位 **−2.016 ms**，**KEEP**；对照 34,728–36,645、候选 83,285–88,834 GET/s；36 字节 GET、16 字节 key、256 字节 value、DB0 |
 | case 1 nginx 静态 GET（2159） | experiments/usecases/uc1-specialized/nginx-http-20261128/analysis.md（f9753fde9b） | 差中位 **+60,099.85 req/s**（+473.2273%），p99 差中位 **−5.542 ms**（−19.7871%），**KEEP**；pair 2 的 p99 反而 +49.9 ms。2159 的 pair-02 stock 臂在 drain reader 里以 ESRCH 失败，续跑 2162 复用九臂、只重跑该 stock 臂（修复 6016cfcd86） |
 | case 1 nginx 运行中切换（2177） | experiments/usecases/uc1-specialized/live-combinations-20261128/analysis.md（89fd5a9a95） | 同一客户端连续 91 s，前/中/后 **27,437.886 / 216,307.230 / 31,922.590 req/s**，p99 6.371 / 0.1775 / 6.2515 ms；入口发布/撤回 38.692830 / 3.923440 ms |
-| case 1 Redis 运行中切换（2179） | 同上 | 28,535.866 / **19,956.482** / 28,854.650 GET/s（中段还要承担表填充与完整性读取）；中段 p99 4.395 ms |
+| case 1 Redis 运行中切换（2179） | 同上 | 28,535.866 / **19,956.482** / 28,854.650 GET/s（中段还要承担表填充与完整性读取）；中段 p99 4.395 ms；入口发布/撤回 **24.115259 / 0.278576 ms** |
 | case 1 双实例同 guest（2180） | 同上 | 6379 已发布 24,035.345 GET/s、每秒 p99 中位 12.755 ms；6380 未发布 5,378.495 GET/s、13.639 ms。同 guest 共享 CPU，**不是配对速度比** |
 | 审稿项 1 上游 virtio-net 在线换上（2235） | experiments/final-real-applications/upstream-live-20261128/analysis.md（152d7924d0） | **KEEP**：五对不重叠窗口的选中 HTTP p99 差（上游−基线）中位 **−0.482290 ms**；trusted 101 / verified 0；入口 96/96、操作表 6/6、错误 0；5 个 init/hotplug 无驻留绑定；load1 7.74–18.19 |
 | 审稿项 1 上游 ext4（2259） | …/upstream-live-20261128/ext4-2259/interpretation.md（152d7924d0） | **WITHDRAW**：五对 TPS 差 +234.03 / −32.63 / −99.99 / −3.30 / −35.62，中位 **−32.625 TPS**（配对相对 −5.768%）；trusted 842，入口 800/800、操作表 36/36，0 错误 |
