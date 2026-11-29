@@ -281,6 +281,78 @@
       "receipt": "/workspaces/store/queue/job-2869/trials/1795984544534238090/receipt.json",
       "log": "/workspaces/store/queue/job-2869/trials/1795984544534238090/worker.log",
       "observation": "super free callback existing producer emits one entry; failures[] and native[]; no guest publication/invocation"
+    },
+    {
+      "job": 2870,
+      "trial": "1795984752370472930",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2870/trials/1795984752370472930/receipt.json",
+      "log": "/workspaces/store/queue/job-2870/trials/1795984752370472930/worker.log",
+      "observation": "existing one host test passes72.89s after descriptor reconstruction"
+    },
+    {
+      "job": 2871,
+      "trial": "1795984781561678479",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2871/trials/1795984781561678479/receipt.json",
+      "log": "/workspaces/store/queue/job-2871/trials/1795984781561678479/worker.log",
+      "observation": "super lifetime emitted object packaged without re-emission"
+    },
+    {
+      "job": 2872,
+      "trial": "1795984782251303610",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2872/trials/1795984782251303610/receipt.json",
+      "log": "/workspaces/store/queue/job-2872/trials/1795984782251303610/worker.log",
+      "observation": "inode lifetime emitted object packaged without re-emission"
+    },
+    {
+      "job": 2873,
+      "trial": "1795984864049573214",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2873/trials/1795984864049573214/receipt.json",
+      "log": "/workspaces/store/queue/job-2873/trials/1795984864049573214/worker.log",
+      "observation": "real frozen Native cold-load guest command0;inode focus1/load -22 before program execution;super focus0 load,publish,withdraw succeed in empty cgroup;no actual callback invocation"
+    },
+    {
+      "job": 2874,
+      "trial": "1795984894293919767",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2874/trials/1795984894293919767/receipt.json",
+      "log": "/workspaces/store/queue/job-2874/trials/1795984894293919767/worker.log",
+      "observation": "fast_commit descriptor repair prepares EI16B and SBI112B;actual access reports retained"
+    },
+    {
+      "job": 2875,
+      "trial": "1795984907815899386",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2875/trials/1795984907815899386/receipt.json",
+      "log": "/workspaces/store/queue/job-2875/trials/1795984907815899386/worker.log",
+      "observation": "namei descriptor retry still unsupported;complete aggregate Source field reconstruction remains"
+    },
+    {
+      "job": 2876,
+      "trial": "1795984911728382734",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2876/trials/1795984911728382734/receipt.json",
+      "log": "/workspaces/store/queue/job-2876/trials/1795984911728382734/worker.log",
+      "observation": "hash present-record retry still fails;raw compiler diagnostic retained"
+    },
+    {
+      "job": 2877,
+      "trial": "1795984919225881027",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2877/trials/1795984919225881027/receipt.json",
+      "log": "/workspaces/store/queue/job-2877/trials/1795984919225881027/worker.log",
+      "observation": "extents descriptor repair prepares fields"
+    },
+    {
+      "job": 2878,
+      "trial": "1795984944847812358",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2878/trials/1795984944847812358/receipt.json",
+      "log": "/workspaces/store/queue/job-2878/trials/1795984944847812358/worker.log",
+      "observation": "ialloc descriptor repair prepares fields"
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -508,12 +580,91 @@
       "status": "prepared"
     },
     "pending_repair": [
-      "extents",
-      "fast_commit",
-      "hash",
-      "ialloc",
-      "namei"
+      "namei",
+      "hash"
     ],
-    "scope": "Native ABI projection can erase full IR struct shapes while complete Source field metadata remains. Shared descriptor reconstruction is now committed;actual retries pending."
+    "scope": "Native ABI projection can erase full IR struct shapes while complete Source field metadata remains. Shared descriptor reconstruction is now committed;actual retries pending.",
+    "extents": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-extents-descriptor-repair/layout-update.json",
+      "attempts": [],
+      "fields": [
+        {
+          "state": "ext4_inode_info",
+          "side_bytes": 16,
+          "accesses": 105
+        },
+        {
+          "state": "ext4_sb_info",
+          "side_bytes": 112,
+          "accesses": 63
+        }
+      ]
+    },
+    "fast_commit": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-fast_commit-descriptor-repair/layout-update.json",
+      "attempts": [],
+      "fields": [
+        {
+          "state": "ext4_inode_info",
+          "side_bytes": 16,
+          "accesses": 80
+        },
+        {
+          "state": "ext4_sb_info",
+          "side_bytes": 112,
+          "accesses": 303
+        }
+      ]
+    },
+    "hash": {
+      "status": "compiler failure before report",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-hash-descriptor-repair"
+    },
+    "ialloc": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-ialloc-descriptor-repair/layout-update.json",
+      "attempts": [],
+      "fields": [
+        {
+          "state": "ext4_inode_info",
+          "side_bytes": 16,
+          "accesses": 2
+        },
+        {
+          "state": "ext4_sb_info",
+          "side_bytes": 112,
+          "accesses": 132
+        }
+      ]
+    },
+    "namei": {
+      "status": "unsupported",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-namei-descriptor-repair/layout-update.json",
+      "attempts": [
+        {
+          "component": "stage18-ext4-namei-side-services",
+          "stage": "object-fields",
+          "rc": 1,
+          "report": {
+            "reason": "candidate owner module has no complete data-slot shape",
+            "status": "unsupported"
+          }
+        }
+      ],
+      "fields": []
+    }
+  },
+  "real_lifetime_cold_load": {
+    "job": 2873,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/lifetime-cold-load",
+    "scope": "Empty cgroup publication/withdrawal only;no callback or application invocation",
+    "observations": {
+      "focus-0.log.gz.gz": "loading\tobject-0.o.gz\nlibbpf: elf: skipping unrecognized data section(3) .BPF.native_sections\nlibbpf: elf: skipping section(4) .BPF.derived_sections (size 0)\nlibbpf: elf: skipping unrecognized data section(5) .BPF.koperations\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: elf: skipping unrecognized data section(17) .eh_frame\nlibbpf: elf: skipping relo section(18) .rel.eh_frame for section(17) .eh_frame\npipeline bug: load object-0.o.gz: Invalid argument (-22)\nfunctions\tverified\t0\ttrusted\t0\tnative\t0\tpipeline_bugs\t1\trefused\t0\nimage-link: Invalid argument (-22)\n",
+      "focus-1.log.gz.gz": "loading\tobject-0.o.gz\nlibbpf: elf: skipping unrecognized data section(3) .BPF.native_sections\nlibbpf: elf: skipping section(4) .BPF.derived_sections (size 0)\nlibbpf: elf: skipping unrecognized data section(5) .BPF.koperations\nlibbpf: elf: skipping unrecognized data section(9) .stack_sizes\nlibbpf: elf: skipping relo section(10) .rel.stack_sizes for section(9) .stack_sizes\nlibbpf: elf: skipping unrecognized data section(18) .eh_frame\nlibbpf: elf: skipping relo section(19) .rel.eh_frame for section(18) .eh_frame\nsource_native_calls\text4_put_super\t19\nobject-0.o.gz: no legacy compiler stack size for ext4_put_super; kernel checks BTF frames\nloaded\text4_put_super\ttrusted\t14\t12288\njit\text4_put_super\t14\tffffffffa0003000\t12288\tbtf_function\t0\nfunctions\tverified\t1\ttrusted\t0\tnative\t0\tpipeline_bugs\t0\trefused\t0\ncontrol_ns\tpublish\t68404031\ncontrol_at_ns\tpublish\t8353674126\t8422078157\nlinked\t1\nfunctions\tverified\t1\ttrusted\t0\tnative\t0\tpipeline_bugs\t0\trefused\t0\nrestored\t1\ncontrol_ns\tdetach\t289847\ncontrol_at_ns\tdetach\t8445856060\t8446145907\nfunctions\tverified\t1\ttrusted\t0\tnative\t0\tpipeline_bugs\t0\trefused\t0\nprogram_id_lookup\t14\t0\n",
+      "focus-0.rc.gz": "1\n",
+      "focus-1.rc.gz": "0\n"
+    }
   }
 }
