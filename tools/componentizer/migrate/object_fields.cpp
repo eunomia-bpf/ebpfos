@@ -95,11 +95,15 @@ int main(int argc,char **argv) {
   struct Plan {Value *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;uint64_t origin;Value *native;};
   std::vector<Plan> plans;std::map<std::string,Field> additions;std::map<std::string,APInt> defaults;
   std::string lookup,mapName;uint32_t mapEntries=0;
+  std::map<std::string,unsigned> releases;
   for(int i=9;i<argc;++i) {
    StringRef option(argv[i]);
    if(option.consume_front("--lookup=")){lookup=option.str();continue;}
    if(option.consume_front("--map=")){mapName=option.str();continue;}
    if(option.consume_front("--map-entries=")){mapEntries=std::stoul(option.str());continue;}
+   if(option.consume_front("--release=")) {
+    auto pair=option.rsplit(':');releases[pair.first.str()]=std::stoul(pair.second.str());continue;
+   }
    auto pair=option.split('=');APInt number;
    if(pair.second.getAsInteger(0,number))throw std::runtime_error("invalid integer field default");
    defaults.insert_or_assign(pair.first.str(),number);
@@ -250,6 +254,26 @@ int main(int argc,char **argv) {
    }
   }
   for(auto &[function,replacements]:signatures)pointerSignature(*function,replacements);
+  json::Array releaseSites;std::set<CallBase *> released;
+  if(!releases.empty()) {
+   auto forget=after->getOrInsertFunction(lookup+"_forget",
+    FunctionType::get(Type::getInt64Ty(context),{PointerType::get(context,0)},false));
+   for(auto &plan:plans)for(auto &instruction:instructions(*recordFunction(plan.root))) {
+    auto *call=dyn_cast<CallBase>(&instruction);auto *target=call?call->getCalledFunction():nullptr;
+    if(!target||!releases.count(target->getName().str())||released.count(call))continue;
+    unsigned index=releases.at(target->getName().str());if(index>=call->arg_size())continue;
+    int64_t argumentOffset=0,nativeOffset=0;
+    auto *argument=call->getArgOperand(index);
+    if(!argument->getType()->isPointerTy())continue;
+    auto *base=GetPointerBaseWithConstantOffset(argument,argumentOffset,layout);
+    auto *nativeBase=GetPointerBaseWithConstantOffset(plan.native,nativeOffset,layout);
+    if(base!=nativeBase||argumentOffset!=nativeOffset)continue;
+    IRBuilder<> builder(call);builder.CreateCall(forget,{argument});
+    released.insert(call);lookupUsers.insert(call->getFunction());
+    releaseSites.push_back(json::Object{{"function",call->getFunction()->getName()},
+     {"release",target->getName()},{"argument",int64_t(index)}});
+   }
+  }
   // First construction can allocate, synchronize and retain the object key.
   // Relax the old field-only promises at every affected function and caller,
   // so later optimization cannot erase or reorder these added-field effects.
@@ -320,8 +344,9 @@ int main(int argc,char **argv) {
    {"lookup",lookup.empty()?json::Value(nullptr):json::Value(lookup)},
    {"map",mapName.empty()?json::Value(nullptr):json::Value(mapName)},{"map_entries",int64_t(mapEntries)},
    {"forget",forget.empty()?json::Value(nullptr):json::Value(forget)},
+   {"release_sites",std::move(releaseSites)},
    {"scope",lookup.empty()?"cached owner-slot accesses; other source allocations and interfaces retain their LLVM representation; no population, lifetime or verifier proof":
-    !mapName.empty()?"original object pointers with a generated preallocated BPF hash service; first use initializes only a missing entry,compatible maps share pinned storage,and an explicit forget helper deletes by original pointer; actual free-hook and complete Source integration remain unfinished":
+    !mapName.empty()?"original object pointers with a generated preallocated BPF hash service; first use initializes only a missing entry,compatible maps share pinned storage,and configured release calls delete only the associated original object; complete Source users and global free publication remain unfinished":
     "original object pointers at owner slots and record arguments; only added-field accesses invoke the supplied object-keyed lookup; its allocation, constructor, lifetime and complete source-user integration remain caller contracts"}})<<'\n';
  }catch(const std::runtime_error &error){
   errs()<<error.what()<<'\n';std::error_code io;raw_fd_ostream report(argv[4],io);

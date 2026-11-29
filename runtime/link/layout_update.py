@@ -102,7 +102,8 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
                             state=name,initializer=description['initializer'],
                             defaults=description['defaults'],work=target,tool=object_tool,
                             lookup=description.get('lookup'),side_map=description.get('map'),
-                            map_entries=description.get('map_entries',0))
+                            map_entries=description.get('map_entries',0),
+                            releases=description.get('releases'))
                     except subprocess.CalledProcessError as error:
                         report=target/'object-fields.json'
                         detail=json.loads(report.read_text())if report.exists()else{}

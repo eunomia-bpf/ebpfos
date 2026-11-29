@@ -376,15 +376,16 @@ word unrelated(void){return untouched.pointer!=0;}
             ('p->added+='+str(3*delta)+';return p->value+p->added;}' if addition else 'return p->value;}')+
             '__attribute__((section("socket"),used)) int probe(void *ctx){unsigned key=0;struct state *p=find(&originals,&key);if(!p)return 0;return service_step(p);}'
             '__attribute__((section("socket"),used)) int probe_second(void *ctx){unsigned key=1;struct state *p=find(&originals,&key);if(!p)return 0;return service_step(p);}'
-            'long service_lookup_forget(void*);'
-            '__attribute__((section("socket"),used)) int forget(void *ctx){unsigned key=0;void *p=find(&originals,&key);if(!p)return 0;return service_lookup_forget(p);}'
+            '__attribute__((noinline)) word release(void *p){return ((volatile struct original *)p)->padding;}'
+            '__attribute__((section("socket"),used)) int forget(void *ctx){unsigned key=0;struct state *p=find(&originals,&key);if(!p)return 0;release(p);return 0;}'
             'char LICENSE[] __attribute__((section("license"),used))="GPL";')
         subprocess.run(['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/('service-'+label+'.bc')],check=True)
         if not addition:continue
         detail=ComponentVersion.prepare_object_fields(tmp_path/'service-old.bc',tmp_path/('service-'+label+'.bc'),
             state='state',initializer='service_initialize',defaults={'added':5},lookup='service_lookup',
-            side_map='__side_objects_state',map_entries=4,work=tmp_path/('service-'+label),tool=object_tool)
+            side_map='__side_objects_state',map_entries=4,releases={'release':0},work=tmp_path/('service-'+label),tool=object_tool)
         assert detail['map']=='__side_objects_state' and detail['forget']=='service_lookup_forget'
+        assert detail['release_sites']==[dict(function='forget',release='release',argument=0)]
         optimized=tmp_path/('service-'+label+'-optimized.bc')
         subprocess.run(['opt-18','-passes=default<O2>',detail['ir'],'-o',optimized],check=True)
         obj=tmp_path/('service-'+label+'.o')
