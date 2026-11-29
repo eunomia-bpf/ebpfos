@@ -2266,3 +2266,6 @@ Applied: (1) every case 2 plan carried the same lane-added pair of gates (faster
 - 2026-11-28 ~18:45 UTC，operator：「这个 repo 开源, readme 按照开源社区的良好标准整理一下, lkicense 也要准备好」
 
 - 2026-11-29 ~01:45 UTC，operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直重新跑不必要的? 跑之前没检查?」
+
+- 2026-11-29 ~01:55 UTC，operator：「VERIFY 为啥还在做? 啥意思? 我们现在各个数字是啥? 为啥不是只做 usecase? 到底重点是啥」
+- 2026-11-29 ~01:57 UTC，operator：「原版 Linux 三方对照表	Native/AOT 的原始数据不在 Workspace 上，表还没算出来 并不需要.」协调员据此：三方对照表不做，DATA 停止寻找 1950–1952 原始数据。
