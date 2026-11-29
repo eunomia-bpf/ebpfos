@@ -1,0 +1,29 @@
+{
+  "components": [
+    {
+      "id": "function:ext4_put_super",
+      "kind": "function",
+      "members": [
+        "ext4_put_super",
+        "ext4_source_side_lookup_forget"
+      ],
+      "entry_points": [
+        "ext4_put_super"
+      ],
+      "entry_bindings": [
+        {
+          "function": "ext4_put_super",
+          "target": "ext4_put_super"
+        }
+      ],
+      "bindings": [],
+      "private_members": [
+        "ext4_source_side_lookup_forget"
+      ],
+      "source_functions": [
+        "ext4_source_side_lookup_forget"
+      ]
+    }
+  ],
+  "scope": "One existing Native lifetime callback with original retained-field addresses and generated object-keyed forget. Global publication and invocation are not yet demonstrated."
+}

@@ -1,0 +1,29 @@
+{
+  "components": [
+    {
+      "id": "function:ext4_free_in_core_inode",
+      "kind": "function",
+      "members": [
+        "ext4_free_in_core_inode",
+        "ext4_inode_side_lookup_forget"
+      ],
+      "entry_points": [
+        "ext4_free_in_core_inode"
+      ],
+      "entry_bindings": [
+        {
+          "function": "ext4_free_in_core_inode",
+          "target": "ext4_free_in_core_inode"
+        }
+      ],
+      "bindings": [],
+      "private_members": [
+        "ext4_inode_side_lookup_forget"
+      ],
+      "source_functions": [
+        "ext4_inode_side_lookup_forget"
+      ]
+    }
+  ],
+  "scope": "One existing Native lifetime callback with original retained-field addresses and generated object-keyed forget. Global publication and invocation are not yet demonstrated."
+}
