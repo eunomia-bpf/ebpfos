@@ -47,8 +47,11 @@ per fix, two counts: how many of the patch's own distinctive added lines are
 present in `kernel/`, and how many of the lines it removes are gone. The added
 side decides, because those lines exist only if the fix was applied; the removed
 side alone does not, since many of these patches were based on newer text than
-the frozen tree. By that rule 43 add no line the tree has, 17 add some, and
-214897acc8c2 is deletion-only with its removal applied.
+the frozen tree. Counting added lines over the 63: 45 add none and 18 add some.
+Of the 45, 43 are `absent` and two are deletion-only -- 214897acc8c2 with its
+removal applied (`deletion-applied`) and 077ab8985ee2 with it still present
+(`deletion-absent`). Of the 18, 17 are `partial` and one, a522dd871024, is
+`base-absent` on the rule below.
 
 Matching lines are still not proof. a522dd871024 adds all 2 of its lines, which
 alone would read "in the image", but its message says `Fixes: 669bb5af15d4` and
