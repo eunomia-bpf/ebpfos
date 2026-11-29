@@ -904,6 +904,8 @@ def main():
         help='completed per-TU producer directory; retain its unused bitcode copies as zstd')
     parser.add_argument('--compress-records',type=Path,nargs='+',
         help='closed experiment records and data disks; retain their bytes as zstd')
+    parser.add_argument('--restore-records',type=Path,nargs='+',
+        help='restore missing logical records from retained gzip, xz or zstd bytes')
     parser.add_argument('--record-suffix',action='append',help='selected closed record formats to retain, such as .log; default all record formats')
     parser.add_argument('--retention-codec',choices=('zstd','xz','gzip'),default='zstd',help='codec for explicit closed-input retention')
     parser.add_argument('--retention-level',type=int,help='explicit retention compression level')
@@ -1002,6 +1004,18 @@ def main():
         if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(p.stat().st_size for p in paths),
             root=str(args.recompress_root),level=19,workers=os.cpu_count()or 1,build=False)))
         else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count()or 1,level=19,recompress=True)))
+        return
+    if args.restore_records:
+        from tools.aot.outputs import restore_retained
+        suffixes=tuple(args.record_suffix or ('.bc',))
+        paths=set()
+        for root in args.restore_records:
+            for suffix in ('.gz','.xz','.zst'):
+                for retained in root.rglob('*'+suffix):
+                    path=Path(str(retained)[:-len(suffix)])
+                    if path.name.endswith(suffixes) and not path.exists():paths.add(path)
+        if args.dry_run:print(json.dumps(dict(files=len(paths),roots=list(map(str,args.restore_records)),compile=False)))
+        else:print(json.dumps(restore_retained(sorted(paths),args.out,jobs=os.cpu_count()or 1)))
         return
     if args.compress_identity_units or args.compress_unit_copies or args.compress_records or args.compress_closed_tree:
         from tools.aot.outputs import compress_retained
