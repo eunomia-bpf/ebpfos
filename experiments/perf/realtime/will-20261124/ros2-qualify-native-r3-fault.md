@@ -2951,3 +2951,16 @@ raw remain in the persistent store; compact result is head-unlink-producer-
 this named mechanism change; no unchanged failed arm is replayed. Independent
 ordinary/site requests include the same six roots and never gate trusted
 publication.
+
+
+2435/trial1795916559540395500 selects the original40-arm scoped command
+with the head-directed repair, VERIFY/kvm8GiB reference/12GiB address-space
+limit,18GiB available before submission. Only the named component and raw
+run destination differ from2391;40plan/four-preview/14shell dry-run passes.
+2436/trial1795916564009840019 independently replays ordinary/site results
+for all six original/candidate roots, never as a publication gate. The
+actual selected requests, lane, group, memory and command were read back.
+Selection is head-unlink-scoped-start-2435/selection.json. Neither job's
+startup establishes successful publication, allocator repair, deadline,
+p99, completion interval or TPS. The package stays unchanged while these
+jobs use it; complete compressed raw remains outside Git in the store.

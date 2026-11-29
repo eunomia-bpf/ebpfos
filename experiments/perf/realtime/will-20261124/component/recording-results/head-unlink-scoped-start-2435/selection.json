@@ -1,0 +1,88 @@
+{
+  "source_commit": "094de721d3",
+  "available_gib_before_submission": 18,
+  "scoped": {
+    "job": 2435,
+    "trial": "1795916559540395500",
+    "request": "/workspaces/store/queue/job-2435/trials/1795916559540395500/request.json",
+    "status_at_selection": {
+      "Running": {
+        "enqueued_at": "2026-11-29T01:42:43.377725105Z",
+        "start": "2026-11-29T01:42:43.768790864Z"
+      }
+    },
+    "lane": "VERIFY",
+    "group": "kvm",
+    "memory_gib": 8.0,
+    "cwd": "/workspaces/repository",
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "experiments/perf/realtime/run.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--applications",
+      "/workspaces/store/apps/static",
+      "--retain-loop-version",
+      "--loop-package",
+      "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+      "--run",
+      "20261129-verify-ros2-scopes-head-unlink",
+      "--compare-loop-scopes",
+      "--map-create-native-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+      "--map-create-aot-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+      "--bootstrap-package",
+      "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+      "--guest-console-seconds",
+      "600",
+      "ros2-pairs"
+    ],
+    "address_space_limit_bytes": 12884901888,
+    "selected_request_matches": true
+  },
+  "independent_sites": {
+    "job": 2436,
+    "trial": "1795916564009840019",
+    "request": "/workspaces/store/queue/job-2436/trials/1795916564009840019/request.json",
+    "status_at_selection": {
+      "Queued": {
+        "enqueued_at": "2026-11-29T01:42:44.477573608Z"
+      }
+    },
+    "lane": "VERIFY",
+    "group": "kvm",
+    "memory_gib": 8.0,
+    "cwd": "/workspaces/repository",
+    "command": [
+      "prlimit",
+      "--as=12884901888",
+      "--",
+      "python3",
+      "-m",
+      "verifier.tools.componentizer.effects.sites",
+      "replay",
+      "--config",
+      "experiments/perf/realtime/will-20261124/component/site-config.json",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/ptview-head-unlink-sites-20261129",
+      "--image",
+      "native"
+    ],
+    "address_space_limit_bytes": 12884901888,
+    "selected_request_matches": true
+  },
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "scoped_out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-head-unlink",
+  "site_out": "/workspaces/store/trees/edit-loop-native/raw/ptview-head-unlink-sites-20261129",
+  "dry_run_plans": 40,
+  "dry_run_previews": 4,
+  "staged_shells": 14,
+  "shell_parse_failures": 0,
+  "boundary": "The original1640scoped command and settings are unchanged apart from the named corrected component and run destination. Six trusted text roots publish first through the shared bootstrap and remain held for guest lifetime. The head-directed first-node repair addresses observed wrong-prev propagation; the separately observed self-next shape and initial corrupting writer remain unresolved. Running is not publication success or a new metric. Ordinary/site job2436 runs independently and never gates publication. Raw stays compressed in store, no frozen image/kernel/Native/paper/settings changes, added validation checks, tuning or quiet-host measurements."
+}
