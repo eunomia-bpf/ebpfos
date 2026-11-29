@@ -90,6 +90,7 @@ int main(int argc,char **argv) {
   auto *oldShape=ownerShape(*before,argv[5],argv[6],oldState);
   auto *newShape=ownerShape(*after,argv[5],argv[6],newState);
   if(!oldShape)throw std::runtime_error("original owner module has no complete data-slot shape");
+  if(!newShape)newShape=sourceRecordShape(oldShape,oldState,newState,*after);
   if(!newShape)throw std::runtime_error("candidate owner module has no complete data-slot shape");
   
   struct Plan {Value *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;uint64_t origin;Value *native;};

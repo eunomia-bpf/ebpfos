@@ -241,6 +241,30 @@ StructType *ownerShape(Module &module,StringRef owner,StringRef slot,DIComposite
  }
  return nullptr;
 }
+StructType *sourceRecordShape(StructType *original,DICompositeType *before,
+ DICompositeType *after,Module &module) {
+ // Native ABI projection can erase every full-record GEP while retaining
+ // Source member metadata and the original member representations. Build a
+ // descriptor for those offsets; it never allocates or replaces an object.
+ const auto &layout=module.getDataLayout();auto fields=recordFields(original,before,layout);
+ SmallVector<Type *,64> cells;uint64_t position=0;
+ for(auto *node:after->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
+  if(member->getTag()!=dwarf::DW_TAG_member)continue;
+  auto name=layout_metadata::memberName(member);Type *type=nullptr;
+  if(auto found=fields.find(name);found!=fields.end())type=found->second.type;
+  else if(auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(member->getBaseType()));
+          pointer&&pointer->getTag()==dwarf::DW_TAG_pointer_type)type=PointerType::get(module.getContext(),0);
+  else if(auto *basic=dyn_cast_or_null<DIBasicType>(plain(member->getBaseType()));
+          basic&&(basic->getEncoding()==dwarf::DW_ATE_unsigned||basic->getEncoding()==dwarf::DW_ATE_signed||basic->getEncoding()==dwarf::DW_ATE_boolean))
+   type=IntegerType::get(module.getContext(),basic->getSizeInBits());
+  if(!type)return nullptr;
+  uint64_t offset=member->getOffsetInBits()/8;
+  if(offset>position)cells.push_back(ArrayType::get(Type::getInt8Ty(module.getContext()),offset-position));
+  cells.push_back(type);position=offset+layout.getTypeAllocSize(type).getFixedValue();
+ }
+ if(after->getSizeInBits()/8>position)cells.push_back(ArrayType::get(Type::getInt8Ty(module.getContext()),after->getSizeInBits()/8-position));
+ return StructType::create(module.getContext(),cells,"object.fields."+after->getName().str(),true);
+}
 void debugRoot(Function &function,Value *root,DIType *type,DICompositeType *source=nullptr) {
  DenseMap<DILocalVariable *,DILocalVariable *> replacements;
  auto retain=[&](DILocalVariable *variable) {
