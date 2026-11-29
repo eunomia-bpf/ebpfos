@@ -198,12 +198,12 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
             records.append(dict(source=str(alias),retained=str(retained),before_bytes=size,
                 after_bytes=compressed,shares=str(destination)))
         with record_lock:
-            for row in records:stream.write(json.dumps(row)+'\n')
-            stream.flush()
+            for row in records:record_stream.write(json.dumps(row)+'\n')
+            record_stream.flush()
         return records
     import gzip
     record_path=result/('files.jsonl.gz'if codec=='gzip'else'files.jsonl')
-    with (gzip.open(record_path,'at')if codec=='gzip'else record_path.open('a')) as stream:
+    with (gzip.open(record_path,'at')if codec=='gzip'else record_path.open('a')) as record_stream:
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             records=[]
             for group in pool.map(one,groups.values()):
