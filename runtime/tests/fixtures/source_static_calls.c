@@ -1,0 +1,60 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Exercise a direct, mutable call site with the native eight-argument ABI.
+ * The key and site are allocated together by the existing NativeSequence
+ * section loader. No static-call trampoline is emitted. */
+typedef long (*target_type)(long,long,long,long,long,long,long,long);
+extern void __static_call_update(void *,void *,void *) __attribute__((section(".ksyms")));
+
+__attribute__((noinline,used)) static long first(long a,long b,long c,long d,
+                                               long e,long f,long g,long h)
+{
+ return a+3*b+5*c+7*d+11*e+13*f+17*g+19*h;
+}
+__attribute__((noinline,used)) static long second(long a,long b,long c,long d,
+                                                long e,long f,long g,long h)
+{
+ return a+3*b+5*c+7*d+11*e+13*f+17*g+19*h+1009;
+}
+target_type volatile first_target=first,second_target=second;
+long observed[5];
+
+__attribute__((always_inline)) static inline long bound(long a,long b,long c,long d,
+                                                       long e,long f,long g,long h)
+{
+ register long r8 __asm__("r8")=e;
+ register long r9 __asm__("r9")=f;
+ long result;
+ __asm__ volatile("pushq %[h]\n\tpushq %[g]\n\t"
+                  "1: call __static_call_return0\n\t"
+                  ".pushsection .static_call_sites,\"aw\"\n\t"
+                  ".balign 4\n\t.long 1b - .\n\t.long source_static_key - .\n\t"
+                  ".popsection\n\taddq $16,%%rsp"
+                  : "=a"(result),"+D"(a),"+S"(b),"+d"(c),"+c"(d),"+r"(r8),"+r"(r9)
+                  : [g] "r"(g),[h] "r"(h)
+                  : "r10","r11","memory","cc");
+ return result;
+}
+
+__attribute__((section("syscall"))) int storage_probe(void *ctx)
+{
+ void *key;
+ (void)ctx;
+ __asm__ volatile(".pushsection .data.source_static_call,\"aw\"\n\t.balign 8\n\t"
+                  ".global source_static_key\n\tsource_static_key: .quad 0\n\t.quad 1\n\t"
+                  ".popsection\n\tleaq source_static_key(%%rip),%0"
+                  : "=r"(key) : : "memory");
+ /* Direct calls retain both private subprograms for the ordinary JIT. The
+  * data initializer supplies their actual callable addresses after loading. */
+ observed[0]=first(1,2,3,4,5,6,7,8);
+ observed[1]=second(1,2,3,4,5,6,7,8);
+ __static_call_update(key,0,(void *)first_target);
+ observed[2]=bound(1,2,3,4,5,6,7,8);
+ __static_call_update(key,0,(void *)second_target);
+ observed[3]=bound(1,2,3,4,5,6,7,8);
+ __static_call_update(key,0,(void *)first_target);
+ observed[4]=bound(1,2,3,4,5,6,7,8);
+ return (observed[0]!=454) | ((observed[1]!=1463)<<1) |
+        ((observed[2]!=454)<<2) | ((observed[3]!=1463)<<3) |
+        ((observed[4]!=454)<<4);
+}
+char LICENSE[] __attribute__((section("license"),used))="GPL";

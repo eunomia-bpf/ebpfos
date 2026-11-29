@@ -8,7 +8,8 @@
 #include "llvm/Support/FileSystem.h"
 using namespace llvm;
 int main(int argc, char **argv) {
-  if (argc != 3) return 2;
+  bool sourceSections=argc==4 && StringRef(argv[3])=="--source-sections";
+  if (argc != 3 && !sourceSections) return 2;
   LLVMContext context; SMDiagnostic error;
   auto module = parseIRFile(argv[1], error, context);
   if (!module) {error.print(argv[0], errs()); return 1;}
@@ -18,7 +19,7 @@ int main(int argc, char **argv) {
     for (StringRef name : {"target-cpu", "target-features", "tune-cpu"})
       function.removeFnAttr(name);
     if (!function.isDeclaration()) {
-      function.setSection("raw_tp/" + function.getName().str());
+      if (!sourceSections) function.setSection("raw_tp/" + function.getName().str());
       function.addFnAttr("ebpfos.asm.native-entry");
       if (auto *scope = function.getSubprogram();
           scope && !function.getMetadata("ebpfos.source.value-abi"))
