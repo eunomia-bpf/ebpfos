@@ -224,7 +224,8 @@ def reusable_stage_outputs(tree,folder,plan,entries_path):
     inputs=[folder/'projection.json',plan,entries_path,Path(saved['source_units']),
         *map(Path,projection['source_inputs'].values()),tree/'inputs/native.vmlinux',
         *[tree/'compiler'/name for name in ('linker','driver','native-component','bpf-codegen')],
-        ROOT/'runtime/link/image_source.py',ROOT/'runtime/link/image.py',ROOT/'tools/aot/bind_koperations.py']
+        ROOT/'runtime/link/image.py',ROOT/'tools/aot/bind_koperations.py',
+        *(folder/'producer/candidate-units').rglob('proposal.json')]
     for source in inputs:
         candidates=[source,*[Path(str(source)+suffix)for suffix in ('.gz','.zst','.xz')]]
         actual=next((p for p in candidates if p.is_file()),None)
@@ -233,7 +234,11 @@ def reusable_stage_outputs(tree,folder,plan,entries_path):
     with index.open()as stream:units={Path(row['unit'])for row in csv.DictReader(stream,delimiter='\t')}
     for unit in units:
         actual=next((p for p in [unit,*[Path(str(unit)+s)for s in ('.gz','.zst','.xz')]]if p.is_file()),None)
-        if actual is not None and actual.stat().st_mtime_ns>stamp:return None
+        if actual is not None and actual.stat().st_mtime_ns>stamp:
+            # Legacy retention changed the gzip file's time. The producer's
+            # own completion record distinguishes that from a new lowering.
+            completed=unit.parent/'result.json'
+            if actual==unit or not completed.is_file()or completed.stat().st_mtime_ns>stamp:return None
     entries=folder/'component-version/entries.json'
     if not entries.is_file():return None
     for row in json.loads(entries.read_text()):
