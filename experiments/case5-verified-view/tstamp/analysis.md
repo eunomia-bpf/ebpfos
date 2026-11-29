@@ -92,7 +92,8 @@ Five other published names have a fix the image lacks and a reproducer in the
 patch's own message. Three are races or need a knob to observe; of the two
 that are not, 01cbebb42070 needs a loop device, mkfs, tmpfs and ext4 in one
 shell script, and 1ab8904ae61b, listed last, is three shell lines whose last
-one changes from EINVAL to 0:
+one succeeds on the frozen tree and fails with EINVAL once its one-line fix is
+in:
 
 - 528b383dc35d (`__detach_mounts`, published) unhashes a dentry before
   detaching the mounts on it, so a lookup cannot see what the mounts covered.
@@ -129,12 +130,13 @@ one changes from EINVAL to 0:
 - 1ab8904ae61b (`clone_mnt`, published) copies a mount without its
   `T_UNBINDABLE` bit, so a namespace made by `unshare(CLONE_NEWNS)` gets
   bindable copies of unbindable mounts. Its message gives three shell lines
-  and says the last one used to fail with EINVAL: `mount --make-unbindable
-  /mnt`, `unshare -m --propagation unchanged`, `mount --bind /mnt /tmp/x`. The
-  frozen tree holds the pre-fix text: the patch adds one line, and `clone_mnt`
-  here copies only `mnt->mnt.mnt_flags`, with `mnt_t_flags` written nowhere in
-  `kernel/fs/namespace.c`. It was not the one built and run: the arms below
-  publish 55a0c9100064's body of `timestamp_truncate` and not this one.
+  and says the last one now succeeds where it used to fail with EINVAL: `mount
+  --make-unbindable /mnt`, `unshare -m --propagation unchanged`, `mount --bind
+  /mnt /tmp/x`. The frozen tree holds the pre-fix text: the patch adds one
+  line, and `clone_mnt` here copies only `mnt->mnt.mnt_flags`, with
+  `mnt_t_flags` written nowhere in `kernel/fs/namespace.c`. It was not the one
+  built and run: the arms below publish 55a0c9100064's body of
+  `timestamp_truncate` and not this one.
 
 All the other absent fixes need a missing config (below), or change a body a
 program cannot drive to its changed instruction without an in-message debug
@@ -363,10 +365,11 @@ frozen tree even though the tree is far past the tag. The patch dates itself
 2026-11-01 in its author header and is indexed as merged 2026-11-05. The arms
 are single boots, so the service columns are observations, not a paired
 comparison. The choice of this function is not "the only published body a test
-could reach": 528b383d (`__detach_mounts`) is a second, reachable one that was
-not run, and its result would be a race rate rather than a verdict; the
-selection argument is why this one is the verdict-shaped candidate, not that
-the others cannot be reached.
+could reach": 528b383d (`__detach_mounts`) is a reachable one that was not run
+and whose result would be a race rate rather than a verdict, and 1ab8904ae61b
+(`clone_mnt`) is a deterministic one that was not run either. Only this one
+was built and measured; the selection argument is that it is reachable,
+single-answer, and cheap to observe, not that the others cannot be reached.
 
 No runtime check, admission rule, tuning, extra test variant or repeated
 cohort was added; the paper, design and the six numbers are untouched. Raw
