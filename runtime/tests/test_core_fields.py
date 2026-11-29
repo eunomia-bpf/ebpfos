@@ -434,6 +434,19 @@ word unrelated(void){return untouched.pointer!=0;}
         (tmp_path/('service-'+label+'.frames.tsv')).write_text(''.join(
             f'{name}\t{size}\n' for name,size in frames(obj).items()))
 
+    # Separate producer roots retain the same generated service definitions.
+    # The normal LLVM linker must coalesce their shared map and helper bodies.
+    helpers=[]
+    for label in ['first','next']:
+        path=tmp_path/('service-'+label+'-helpers.bc');helpers.append(path)
+        subprocess.run(['llvm-extract-18','--recursive','--func=service_lookup',
+            '--func=service_lookup_forget','--func=service_initialize','--glob=__side_objects_state',
+            tmp_path/('service-'+label)/'object-fields.bc','-o',path],check=True)
+    shared=tmp_path/'service-shared.bc'
+    subprocess.run(['llvm-link-18',*helpers,'-o',shared],check=True)
+    subprocess.run(['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',shared,
+        '-o',tmp_path/'service-shared.o'],check=True)
+
     for label,fields in [('old','word value;word slots[5];'),('new','word slots[5];word value;')]:
         path=tmp_path/('dynamic-static-'+label+'.c')
         path.write_text('typedef unsigned long word;struct state {'+fields+'};'

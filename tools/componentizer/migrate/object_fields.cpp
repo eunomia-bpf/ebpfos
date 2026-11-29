@@ -27,7 +27,7 @@ GlobalVariable *objectSideMap(Module &module,DIBuilder &debug,DIFile *file,
  members.push_back(debug.createMemberType(file,"value",file,1,64,64,64*index++,DINode::FlagZero,debug.createPointerType(viewDebug,64)));
  auto *type=StructType::create(context,cells,"object_side_map");
  auto *description=debug.createStructType(file,"object_side_map",file,1,384,64,DINode::FlagZero,nullptr,debug.getOrCreateArray(members));
- auto *map=new GlobalVariable(module,type,false,GlobalValue::ExternalLinkage,ConstantAggregateZero::get(type),name);
+ auto *map=new GlobalVariable(module,type,false,GlobalValue::LinkOnceODRLinkage,ConstantAggregateZero::get(type),name);
  map->setDSOLocal(true);map->setSection(".maps");map->setAlignment(Align(8));
  map->addDebugInfo(debug.createGlobalVariableExpression(file,name,name,file,1,description,false));
  return map;
@@ -44,6 +44,7 @@ Function *objectSideService(Module &module,DIBuilder &debug,DIFile *file,
   debug.createSubroutineType(debug.getOrCreateTypeArray({forget?cast<DIType>(integer):cast<DIType>(voidPointer),voidPointer})),
   1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
  function->setSubprogram(scope);function->setDSOLocal(true);
+ function->setLinkage(GlobalValue::LinkOnceODRLinkage);
  if(initialize->hasFnAttribute(Attribute::NoRedZone))function->addFnAttr(Attribute::NoRedZone);
  IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
  builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));
@@ -187,6 +188,7 @@ int main(int argc,char **argv) {
   SmallVector<Metadata *,8> members;
   DIType *originalStorage=oldState;
   if(!mapName.empty()) {
+   init->setLinkage(GlobalValue::LinkOnceODRLinkage);
    // A callback may retain only a forward declaration of the original
    // record in final BTF. The map stores an opaque pointer, so describe its
    // compiler-known byte extent directly for preallocation sizing.
