@@ -66,6 +66,28 @@ define i64 @entry(i32 %count) {
 }
 
 int main(int argc,char **argv) {
+  if (argc == 4 && llvm::StringRef(argv[1]) == "--range-file") {
+    llvm::LLVMContext context;
+    llvm::SMDiagnostic error;
+    auto module = llvm::parseIRFile(argv[2], error, context);
+    if (!module) return 1;
+    auto *function = module->getFunction(argv[3]);
+    if (!function) return 1;
+    llvm::SmallVector<llvm::CallBase *, 8> calls;
+    bool candidate = ebpfos::native_set::sourceWitnessCallers(*function, calls);
+    llvm::outs() << "SOURCE_WITNESS_CALLERS " << candidate << " " << calls.size() << "\n";
+    for (llvm::User *user : function->users())
+      llvm::outs() << "SOURCE_USER_ID " << user->getValueID() << "\n";
+    ebpfos::native_set::sourceWitnessArgumentRanges(*module);
+    unsigned assumptions = 0;
+    for (auto &block : *function)
+      for (auto &instruction : block)
+        if (auto *call = llvm::dyn_cast<llvm::IntrinsicInst>(&instruction))
+          assumptions += call->getIntrinsicID() == llvm::Intrinsic::assume;
+    llvm::outs() << function->getName() << " " << assumptions << "\n";
+    return 0;
+  }
+
   if (argc == 2 && llvm::StringRef(argv[1]) == "--range-unit") {
     if (!witnessArgumentTest(false) || !witnessArgumentTest(true)) return 1;
     llvm::outs() << "SOURCE_WITNESS_ARGUMENTS_PASS 2\n";
