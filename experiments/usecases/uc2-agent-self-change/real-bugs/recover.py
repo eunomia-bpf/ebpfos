@@ -517,8 +517,8 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
         row["correspondence"] = "NO_INSTRUCTION_LOCATION"
         if instruction is None:
             return row
-        functions, raw = program_inputs(before)
-        refusal = refusal_location(functions, int(instruction))
+        functions, raw = sites.program_inputs(before)
+        refusal = sites.refusal_location(functions, int(instruction))
         locations = []
         if refusal:
             function = refusal["function"]
