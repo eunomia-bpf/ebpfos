@@ -1,0 +1,17 @@
+{
+  "catalog": "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/emitted-layout-20261129/real-inode-free-root-catalog.json",
+  "units": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units.tsv",
+  "linker": "/workspaces/store/trees/edit-loop-native/compiler/linker",
+  "driver": "/workspaces/store/trees/edit-loop-native/compiler/driver",
+  "packager": "/workspaces/store/trees/edit-loop-native/compiler/native-component",
+  "codegen": "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen",
+  "native_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "environment": {
+    "EBPFOS_TYPE_BTF": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux"
+  },
+  "jobs": 2,
+  "codegen_options": [],
+  "continue_failures": true,
+  "retain_intermediates": true,
+  "retain_load_ir": true
+}

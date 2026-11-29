@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "id": "function:ext4_free_in_core_inode",
+      "kind": "function",
+      "members": [
+        "ext4_free_in_core_inode"
+      ],
+      "entry_points": [
+        "ext4_free_in_core_inode"
+      ],
+      "entry_bindings": [
+        {
+          "function": "ext4_free_in_core_inode",
+          "target": "ext4_free_in_core_inode"
+        }
+      ],
+      "bindings": [],
+      "private_members": [],
+      "source_functions": []
+    }
+  ],
+  "scope": "One existing Native lifetime callback. The compiled root already retains generated helper bodies;the existing producer follows their CodeDependencies instead of linking the same helper as a second root. Global publication and invocation are not yet demonstrated."
+}
