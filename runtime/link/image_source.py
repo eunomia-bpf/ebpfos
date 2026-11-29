@@ -180,6 +180,15 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
         else:
             member_list = scratch/'members.txt'
             member_list.write_text(''.join(name+'\n' for name in members))
+            # Retained unit indexes keep their canonical decoded paths. Restore
+            # only this component's selected products before the existing linker
+            # reads them; no frontend or unrelated unit is rebuilt.
+            from tools.aot.outputs import restore_retained
+            with units.open()as stream:
+                selected=[Path(row['unit'])for row in csv.DictReader(stream,delimiter='\t')
+                          if row['function']in members and not Path(row['unit']).exists()]
+            if selected:
+                restore_retained(selected,directory/'unit-input-restoration',jobs=jobs)
             commands = [('compose', [str(linker), '--units', str(units), '--compiled-units',
                 '--members', str(member_list), '--out', str(lowered), '--graph', str(scratch/'calls.tsv'),
                 *(['--native-symbols',str(Path(environment['EBPFOS_NATIVE_IMAGE']).with_name('native-callable-symbols.txt'))]

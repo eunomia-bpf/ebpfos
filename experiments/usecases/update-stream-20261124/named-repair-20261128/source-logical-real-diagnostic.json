@@ -149,6 +149,63 @@
         "returncode": 0
       },
       "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2713",
+      "request_path": "/workspaces/store/queue/job-2713/trials/1795967114627314529/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-load-20261129",
+          "--source-storage-load-object",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129/component-0/component-0.o",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2713",
+        "key": "job-2713",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2713"
+      },
+      "receipt": {
+        "job": "2713",
+        "key": "job-2713",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2713/trials/1795967114627314529/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:45:15.181447544Z",
+              "start": "2026-11-29T15:45:15.299668784Z",
+              "end": "2026-11-29T15:45:30.370281535Z",
+              "result": {
+                "Failed": 1
+              }
+            }
+          }
+        },
+        "ended": 1795967130.7352128,
+        "returncode": 1
+      },
+      "kernel_CC_LD_AR_lines": []
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129",
@@ -173,7 +230,7 @@
     "guest_started": false
   },
   "repair": "Clear retained hidden visibility when the existing producer replaces a Source definition with its exported native-allocation declaration. Native symbol and initializer remain unchanged.",
-  "status": "Compiler rebuild2708 and existing single-component producer2710 both0;real caller and two provider roots emitted,producer failures0. Actual load/initializers and production ownership still pending.",
+  "status": "Restore the original caller component membership before adding the two Source provider roots;retain the three-root failure. No unrelated component or full stream replay.",
   "repair_result": {
     "source_commit": "6e1c6a331360901bb65b7e348850d77b21367def",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129",
@@ -184,5 +241,14 @@
     "Source_frontends": 0,
     "kernel_image_compilation": 0,
     "KVM": false
+  },
+  "first_real_load": {
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-load-20261129",
+    "available_gib_before_kvm": 17,
+    "stdout": "SOURCE_NATIVE_STORAGE object=0 rc=0 symbols=3\nSOURCE_STORAGE_LOAD object=0 trusted=1 rc=-22\n",
+    "launch_rc": 134,
+    "consumer_load": -22,
+    "cause": "Three-root diagnostic composition omitted the original ext4_fc_commit component closure;ext4_get_inode_loc_noio remains an unavailable Native import. Allocation helper ran0 for three native globals;consumer never loaded;no initializers/publication/application success.",
+    "kernel_failure_headers": []
   }
 }

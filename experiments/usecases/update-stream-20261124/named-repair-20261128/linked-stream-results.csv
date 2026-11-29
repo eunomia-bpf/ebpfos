@@ -80,3 +80,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2707,source-logical-real-first-emission,0,False,0,0,,0,no-guest,producer_error1 compilerSIGABRT6 hidden Source key declaration requires dso_local;visibility externalization repair pending proof
 2708,source-logical-real-visibility-build,0,True,0,0,,0,host-only,incremental compiler0;kernel CC/LD/AR0
 2710,source-logical-real-visibility-emission,0,True,0,0,,0,host-only,real ext4 caller and2Source providers emitted;producer_failures0;3native globals and1registered site;no frontend or image build
+2713,source-logical-real-three-root-load-kvm,1,False,0,0,,0,consumer-load-failed,allocation0 threeglobals;consumerEINVAL missing ext4_get_inode_loc_noio because diagnostic omitted original235member closure;no init/pub/app
