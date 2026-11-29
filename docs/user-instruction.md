@@ -2289,3 +2289,5 @@ reused. At the23:23:31local observation the same cohort has31metrics and
 original job numbers and counts rather than changing the source records.
 
 - 2026-11-29 ~23:35 UTC，operator：「will 为啥磁盘塞满? 都是傻」
+
+- 2026-11-29 ~23:45 UTC，operator（针对协调员列出的两个快照 coordinator-20261118 306 GB、expand-689342251008 268 GB）：「立刻删掉」以及「别跑了, 统计整理数据, 然后看看还差啥」。协调员据此：停止所有 lane 和队列作业，删除这两个快照，然后整理现有数据并列出缺口。
