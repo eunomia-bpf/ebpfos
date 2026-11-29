@@ -20,8 +20,8 @@
 - virtio-net 同一次启动 11 段 10 次切换（**2423 是 AOT、2424 是 Native**）：选中 HTTP 吞吐 Native 0.992269、AOT 1.035117；p99 Native 1.026654、AOT 0.997394。来源 component-within-boot-20261123/analysis.md（9644c7d158）。
 - ext4 换成 v7.2-rc1 版本：692 个组件、842 个程序。Native 2381、AOT 2394 单次全包通过（**11-23 的 job 号；store 里 2394/2396/2397 已被 11-29 的新 job 复用，同号不同日**）：800 个入口和 36 个操作表发布、回滚 0 错，842 个 trusted、0 个 verified。
 - ext4 编译加三服务，10 对交替：
-  - AOT 2397（4301a078e2）：nginx 吞吐 0.904、p99 1.392，PostgreSQL 0.964，编译 1.008；
-  - Native 2396（e30fbbb2b6）：nginx 0.982，Redis SET 2.27、GET 2.57。两臂 vCPU 运行队列等待中位 347.8 s 对 49.8 s，差别来自主机争用。
+  - AOT 2397（11-23，4301a078e2）：nginx 吞吐 0.904、p99 1.392，PostgreSQL 0.964，编译 1.008；
+  - Native 2396（11-23，e30fbbb2b6）：nginx 0.982，Redis SET 2.27、GET 2.57。两臂 vCPU 运行队列等待中位 347.8 s 对 49.8 s，差别来自主机争用。
 - ext4 AOT 同一次启动 2471（956f7976ff）：HTTP 吞吐 0.956，PostgreSQL 0.968，PostgreSQL p99 1.036，Redis 1.02。
 - 两个 cgroup 同时跑不同组合：
   - Native 2385（todo 第 1 项）：单窗口，selected/peer 3021.9/3029.6 RPS；
@@ -112,7 +112,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 第 8 项高频切换的选择调用：Native 中位 232/233 µs、最大 17.3 ms；AOT 229.5/234 µs、最大 21.5 ms。
 
 11-28 补充（`upstream-live-20261128`，152d7924d0；吞吐结论另算：virtio 2235 KEEP、ext4 2259 WITHDRAW，但停顿是同一 boot 的独立量）：
-- **ext4 整组件 2259 有停顿观测**，补上 2396/2397 "没有停顿观测"的缺口：10 次更新的控制调用 wall 0.054031–0.871327 ms（本人由表中十值算中位 0.251954 ms），guest 标记 0.298466–5.487930 ms；应用侧每窗最大间隔——PG 107.054–1,115.719 ms（十值中位 291.422）、HTTP 选中 9.220–29.923 ms、peer 9.427–29.084 ms、Redis SET 9.440–128.656 ms、GET 9.323–128.554 ms（`ext4-2259/interpretation.md` 表）。
+- **ext4 整组件 2259 有停顿观测**，补上 2396/2397（11-23 十对）"没有停顿观测"的缺口：10 次更新的控制调用 wall 0.054031–0.871327 ms（本人由表中十值算中位 0.251954 ms），guest 标记 0.298466–5.487930 ms；应用侧每窗最大间隔——PG 107.054–1,115.719 ms（十值中位 291.422）、HTTP 选中 9.220–29.923 ms、peer 9.427–29.084 ms、Redis SET 9.440–128.656 ms、GET 9.323–128.554 ms（`ext4-2259/interpretation.md` 表）。
 - **virtio 2235 的高频段**：100 次更新，控制 `BPF_LINK_UPDATE` 0.029231–0.511061 ms（中位 0.051081），16 个客户端逐次最大响应间隔 min 10.934954 / 中位 26.4463795 / max 51.932598 ms（`virtio-high-frequency-2273/interpretation.md`，b5d78b99c3）；整段 100 次更新后 **段尾采样**的 MemAvailable 由 1,325,404 KiB 到 1,319,584 KiB（−5,820 KiB），记录自限：它随负载波动，既不是孤立的保留代码代价、也不证明单调增长。
 - 冷发布仍是"整个 loader"而非原子切换：virtio 2235 的冷发布接收括号 **141,238.470492 ms**、其间最大响应间隔 825.662420 ms；ext4 2259 的冷发布接收括号 **1,034,938.868012 ms**，网络最大完成间隔 1,263.197665 ms，记录明写"不能当原子切换"。
 
