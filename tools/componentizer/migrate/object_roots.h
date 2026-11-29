@@ -147,6 +147,27 @@ std::optional<uint64_t> containerOrigin(Value *root,DICompositeType *state) {
   if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(*value);
   for(auto &value:instruction.getDbgValueRange())inspect(value);
  }
+ // Optimized container_of can retain only the incoming member prototype and
+ // a byte GEP back to the parent; its parent local may have no debug location.
+ // Join the member's Source type with that exact negative parent address.
+ if(!result)if(auto *argument=dyn_cast<Argument>(root)) {
+  auto *scope=argument->getParent()->getSubprogram();
+  if(scope&&scope->getType()) {
+   auto signature=scope->getType()->getTypeArray();unsigned index=argument->getArgNo()+1;
+   auto *pointer=index<signature.size()?dyn_cast_or_null<DIDerivedType>(plain(signature[index])):nullptr;
+   DIType *pointee=pointer&&pointer->getTag()==dwarf::DW_TAG_pointer_type?plain(pointer->getBaseType()):nullptr;
+   for(auto *node:state->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
+    auto *type=plain(member->getBaseType());
+    if(member->getTag()!=dwarf::DW_TAG_member||member->getOffsetInBits()%8||!member->getOffsetInBits()||!pointee||!type)continue;
+    if(type!=pointee&&(type->getTag()!=pointee->getTag()||type->getName()!=pointee->getName()||type->getSizeInBits()!=pointee->getSizeInBits()))continue;
+    for(auto &instruction:instructions(*argument->getParent()))if(isa<GetElementPtrInst>(instruction)) {
+     int64_t offset=0;
+     if(GetPointerBaseWithConstantOffset(&instruction,offset,argument->getParent()->getParent()->getDataLayout())==root&&
+        offset==-int64_t(member->getOffsetInBits()/8))result=uint64_t(-offset);
+    }
+   }
+  }
+ }
  return result;
 }
 bool actualRecordRoot(Value *root,DICompositeType *state,StructType *shape) {

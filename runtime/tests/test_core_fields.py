@@ -305,9 +305,11 @@ word unrelated(void){return untouched.pointer!=0;}
             'word key_indirect_owner_read(struct owner *a,struct owner *b,int pick){struct state *p=a->data,*q=b->data;return (pick?p:q)->value;}')
         subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/('key-'+label+'.bc')],check=True)
         text=subprocess.check_output(['llvm-dis-18',tmp_path/('key-'+label+'.bc'),'-o','-'],text=True)
-        body=re.search(r'^define[^\n]*@key_indirect_owner_read\([^\n]*\n.*?^}',text,re.M|re.S)[0]
-        redacted=re.sub(r'^.*@llvm.dbg.value\(.*\n','',body,flags=re.M)
-        no_locals=tmp_path/('key-'+label+'-without-choice-locals.ll');no_locals.write_text(text.replace(body,redacted))
+        for name in ['key_indirect_owner_read','key_from_member','key_parent']:
+            body=re.search(r'^define[^\n]*@'+name+r'\([^\n]*\n.*?^}',text,re.M|re.S)[0]
+            redacted=re.sub(r'^.*@llvm.dbg.value\(.*\n','',body,flags=re.M)
+            text=text.replace(body,redacted)
+        no_locals=tmp_path/('key-'+label+'-without-choice-locals.ll');no_locals.write_text(text)
         subprocess.run(['llvm-as-18',no_locals,'-o',tmp_path/('key-'+label+'.bc')],check=True)
     prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='object-keyed-owner'),
         original_ir=tmp_path/'key-old.bc',new_ir=tmp_path/'key-new.bc',types={'state':'state'},
