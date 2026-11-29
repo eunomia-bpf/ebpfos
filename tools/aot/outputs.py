@@ -146,7 +146,9 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
                 after_bytes=compressed,shares=str(destination)))
         return records
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        with (result/'files.jsonl').open('a') as stream:
+        import gzip
+        record_path=result/('files.jsonl.gz'if codec=='gzip'else'files.jsonl')
+        with (gzip.open(record_path,'at')if codec=='gzip'else record_path.open('a')) as stream:
             records=[]
             for group in pool.map(one,groups.values()):
                 for row in group:

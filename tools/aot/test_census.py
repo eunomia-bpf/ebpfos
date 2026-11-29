@@ -48,6 +48,8 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     import gzip
     gzip_alias=tmp_path/'gzip-alias.bc';share(retained_ir,gzip_alias)
     compress_retained([retained_ir,gzip_alias],tmp_path/'retain-gzip',jobs=2,codec='gzip',level=1)
+    with gzip.open(tmp_path/'retain-gzip/files.jsonl.gz','rt')as records:
+        assert {json.loads(line)['source']for line in records}=={str(retained_ir),str(gzip_alias)}
     current=retained_ir.with_name(retained_ir.name+'.gz')
     assert gzip.decompress(current.read_bytes())==second
     assert current.stat().st_ino==gzip_alias.with_name(gzip_alias.name+'.gz').stat().st_ino
