@@ -36,6 +36,7 @@ struct frame { char *name; uint32_t size; };
 struct object {
  char *path, *frames_path;
  struct bpf_object *bpf;
+ struct rt_source_native_storage *source_storage;
  void *data;size_t data_size;
  struct frame *frames;
  size_t nframes;
@@ -646,6 +647,8 @@ static int load_object_attempt_inner(struct object *object)
  object->bpf = bpf_object__open_mem(object->data, object->data_size, &options);
  rc = libbpf_get_error(object->bpf);
  if (rc) {object->bpf = NULL;object->load_error = rc;return rc;}
+ rc = rt_source_native_reuse(object->source_storage, object->bpf);
+ if (rc) {object->load_error = rc;return rc;}
  for (size_t i = 0; i < count; ++i)
   if (entries[i].object == object) entries[i].koperations_relocated = false;
  /* In this diagnostic, exact local BTF function IDs select independent
@@ -883,6 +886,14 @@ static int load_object(struct object *object)
 {
  int rc = read_object(object);
  if (rc) {object->load_error = rc;goto done;}
+ /* Allocate Source data once, before opening its consumers. Retried loads
+  * and paired exports use the same allocation, with freshly read symbols
+  * rebound to its addresses. Its program FD stays open through publication
+  * and the existing whole-version FD-holder handoff. */
+ rc = object->source_storage ?
+  rt_source_native_relocate(object->source_storage, object->data, object->data_size) :
+  rt_source_native_prepare(object->data, object->data_size, &object->source_storage);
+ if (rc) {object->load_error = rc;goto done;}
  if (verification_only)
   for (size_t i = 0; i < count; ++i) if (entries[i].object == object) {
    entries[i].tier = BPF_PROG_TIER_VERIFIED;entries[i].automatic = false;
@@ -962,6 +973,8 @@ static int load_object(struct object *object)
  if (!rc) {
   object->loading = NULL;
   rc = rt_source_initializers(object->bpf, object->data, object->data_size);
+  if (!rc) rc = rt_source_native_initializers(object->source_storage, object->bpf,
+                                             object->data, object->data_size);
  }
  if (rc && *object->log) fprintf(stderr, "load diagnostic\t%s\t%d\n%s\n", object->path, rc, object->log);
  if (rc && keep_native_components && retain_native_object(object, rc)) {
@@ -1243,16 +1256,17 @@ done:
  }
  free_function_members();
  ebpfos_field_authority_close(field_authority);field_authority = NULL;
- for (struct object *object = objects, *next; object; object = next) {
-  next = object->next;bpf_object__close(object->bpf);free(object->data);
-  free(object->native_rejection);free(object->load_diagnostic);free(object->koperations);
-  free(object->path);free(object->frames_path);free(object);
- }
  for (size_t i = 0; i < count; ++i) {
   if (entries[i].fd_owned) close(entries[i].fd);
   free(entries[i].program);free(entries[i].target);
   free(entries[i].rejection);free(entries[i].verification);
   free(entries[i].load_rejection);
+ }
+ for (struct object *object = objects, *next; object; object = next) {
+  next = object->next;bpf_object__close(object->bpf);free(object->data);
+  rt_source_native_close(object->source_storage);
+  free(object->native_rejection);free(object->load_diagnostic);free(object->koperations);
+  free(object->path);free(object->frames_path);free(object);
  }
  for (struct image_table *table = tables, *next; table; table = next) {
   next = table->next;
