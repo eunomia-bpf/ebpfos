@@ -1,0 +1,24 @@
+{
+  "versions": [
+    {
+      "component": {"id": "stage18-ext4-super-layout"},
+      "original_ir": "/workspaces/store/trees/edit-loop-native/build/fs/ext4/super.bc",
+      "new_ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/source.bc",
+      "types": {"ext4_inode_info": "ext4_inode_info", "ext4_sb_info": "ext4_sb_info"},
+      "object_fields": {
+        "ext4_inode_info": {
+          "initializer": "ext4_inode_side_initialize",
+          "lookup": "ext4_inode_side_lookup",
+          "defaults": {"i_fc_snap": 0}
+        },
+        "ext4_sb_info": {
+          "owner": "super_block", "data_field": "s_fs_info",
+          "initializer": "ext4_source_side_initialize",
+          "lookup": "ext4_source_side_lookup",
+          "defaults": {"s_fc_snap_stats": 0}
+        }
+      }
+    }
+  ],
+  "scope": "Existing public layout API applied to both changed records of the retained real super.c Source. Host IR preparation only. Lookup declarations still require a production service and free hooks. No BPF emission,kernel/image build,publication or application rerun."
+}

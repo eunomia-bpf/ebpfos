@@ -187,3 +187,23 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     receipt.update(status='prepared',strategy='epoch',publication=plan,
                    callbacks={k:str(v)for k,v in callbacks.items()})
     save();return receipt
+
+
+def main():
+    """Run the existing layout preparation API from a committed JSON input."""
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config',type=Path,required=True)
+    parser.add_argument('--work',type=Path,required=True)
+    parser.add_argument('--tools',type=Path)
+    args=parser.parse_args()
+    config=json.loads(args.config.read_text())
+    result=prepare(config['versions'],work=args.work,tools=args.tools,
+                   epoch=config.get('epoch'),migration_tool=config.get('migration_tool'))
+    print(json.dumps(dict(status=result['status'],strategy=result.get('strategy'),
+                         report=str(args.work.resolve()/'layout-update.json'))))
+    return 0 if result['status']=='prepared' else 1
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

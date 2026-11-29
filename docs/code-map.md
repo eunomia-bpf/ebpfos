@@ -1507,7 +1507,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Pair nominal C discovery with the actual LLVM global allocation and uses. | [nominal_population.cpp](../tools/componentizer/migrate/nominal_population.cpp) |
 | Pair nominal C discovery with the actual LLVM global allocation and uses. | [nominal_population.h](../tools/componentizer/migrate/nominal_population.h) |
 | Relocate owner-slot records through a cached view or the original object pointer, with a supplied object-keyed lookup only for added fields and shared record callees. | [object_fields.cpp](../tools/componentizer/migrate/object_fields.cpp) |
-| Provide object roots compiler interfaces; entry points `containsState`, `debugRoot`, `relocateRootFields`. | [object_roots.h](../tools/componentizer/migrate/object_roots.h) |
+| Discover owner slots, record arguments, loads, factory results and embedded-object parent origins; preserve Native pointers and Source descriptions through field relocation. | [object_roots.h](../tools/componentizer/migrate/object_roots.h) |
 | Attach original-source allocation/writer ownership to final components. | [owned_components.cpp](../tools/componentizer/migrate/owned_components.cpp) |
 | Upstream BPF's required O0 pipeline lowers preserve-access intrinsics. | [pointer_core.h](../tools/componentizer/migrate/pointer_core.h) |
 | Split added scalar fields of static objects from their original storage. Original fields remain native imports; only additions become BPF data. | [side_fields.cpp](../tools/componentizer/migrate/side_fields.cpp) |
