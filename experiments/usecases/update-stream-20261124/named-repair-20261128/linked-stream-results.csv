@@ -86,3 +86,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2719,source-logical-binding-root-repair-build,0,True,0,0,,0,host-only,existing compiler target returned0;kernel CC/LD/AR0;runtime proof pending
 2721,source-logical-entry-transport-control,1,False,0,0,,0,load-failed,selection promoted8globals incl LICENSE;nonGPL kfunc rejection;remove unnecessary late compiler-used retention before proof
 2722,source-logical-real-entry-transport-emission,0,True,0,0,,0,host-only,existing real closure producer0;no consumer KVM or publication result
+2725,source-logical-late-retention-removal-build,0,True,0,0,,0,host-only,existing bpf-codegen target0;license regression later isolated to fixture ownership with all-Source allocation selection
+2726,source-logical-fixture-ownership-build,0,True,0,0,,0,host-only,inlineasm-retarget and bpf-codegen targets0;metadata license/version/llvm.metadata retain container ownership
