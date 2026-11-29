@@ -573,6 +573,14 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
           ebpfos::sourceGlobalDebug(global,descriptions);
           if(descriptions.empty())continue;
           auto *variable=descriptions.front()->getVariable();
+          // An externally visible C allocation has one symbol across
+          // translation units. Keep that spelling so a Source declaration
+          // can bind its selected definition; only file-local allocations
+          // need the source-qualified identity below.
+          if(!variable->isLocalToUnit()) {
+            global.setLinkage(GlobalValue::WeakODRLinkage);
+            continue;
+          }
           std::string source=ebpfos::sourceFilePath(variable->getFile());
           if(auto *owner=dyn_cast_or_null<DICompileUnit>(variable->getScope()))
             source+="/"+ebpfos::sourceFilePath(owner->getFile());
@@ -757,6 +765,13 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       if (assembler->linkInModule(std::move(unit))) return nullptr;
     }
   }
+  // A Source-only public definition can replace an earlier .ksyms data
+  // declaration. LLVM coalesces their symbol but can retain the declaration's
+  // section. The real retained initializer denotes component storage.
+  if(CompiledUnits && result)
+    for(GlobalVariable &global:result->globals())
+      if(global.hasInitializer() && global.getMetadata("ebpfos.version.storage") &&
+          global.getSection()==".ksyms")global.setSection("");
   return result;
 }
 

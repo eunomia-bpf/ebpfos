@@ -232,4 +232,16 @@ Exporter compatibility build2627 returns0 for image_export and the existing work
 
 The exact late-loader repair CLI dry run returns0 and its plan/output are committed before submission. Application diagnostic2631/trial1795950595756071049 is submitted with26GiB available,8GiB reference/address limit,the same2GiB/four-vCPU Native guest,existing PostgreSQL disk,unchanged30-second windows and six original packages. No application outcome is claimed yet. This job tests the repaired independent-root loader in the continuing application stream;it cannot by itself repair the missing Source static-call provider or establish safety of a partial patch.
 
+The next Source-storage repair preserves external C linkage during compiled
+composition. The old linker renamed every new allocation by its defining
+translation unit, including public definitions, leaving another unit's
+original-name declaration disconnected. Public version-storage definitions
+now keep their C symbol and coalesce through LLVM; file-local allocations keep
+their source-qualified identity. A coalesced initialized Source definition
+also sheds a retained declaration's `.ksyms` section. This changes no call path
+or publication decision. The existing Source-import control now exercises both
+link orders, cross-unit writes and reads, distinct same-spelled local cells,
+LLVM verification and BPF object emission. Queued validation is pending;
+the mutable static-call lowering and real application outcome remain open.
+
 A bounded read-only comparison of actual Native BTF and the retained linked stage12 object finds one layout variant each for inode,ext4_inode_info,super_block and ext4_sb_info. Their sizes and every member name/bit offset/bitfield width match;inode.i_wb_list is at bit1984(byte248),matching the Native fault disassembly. This rules out a simple BTF member-offset difference in these four recorded types,not incorrect emitted GEPs,other types or a corrupting write. The faulting Native instruction writes the writeback-list previous pointer's next link;the original writer remains unidentified. No component or layout is changed based on this observation.

@@ -61,6 +61,49 @@ define i64 @caller(i64 %x) {
     assert 'source_only_import source_only' in report
     assert 'call i64 @source_only('in text and 'call i64 @native_kept___ebpfos_link_import('in text
     assert 'compiled_argument_extensions variadic attributes=1' in report
+    # New public Source state must be one mutable cell across translation
+    # units, while same-spelled file-local state remains distinct. Exercise
+    # both LLVM link orders, including a pre-existing Native import spelling.
+    for reader,writer in (('a_reader','z_writer'),('z_reader','a_writer')):
+        folder=providers/reader;folder.mkdir(exist_ok=True)
+        for name,local in ((reader,2),(writer,3)):
+            body=(' %v = load i64, ptr @shared\n %l = load i64, ptr @local_cell\n'
+                  ' %sum = add i64 %v, %l\n ret i64 %sum' if name==reader else
+                  ' store i64 42, ptr @shared\n %l = load i64, ptr @local_cell\n ret i64 %l')
+            public=('@shared = external global i64, section ".ksyms"' if name==reader else
+                    '@shared = global i64 13, !dbg !3, !ebpfos.version.storage !8')
+            text=('target triple = "bpfel-unknown-none"\n'+public+'\n'
+                  '@local_cell = internal global i64 '+str(local)+', !dbg !4, !ebpfos.version.storage !8\n'
+                  'define i64 @'+name+'() {\n'+body+'\n}\n'
+                  '!llvm.dbg.cu = !{!0}\n!llvm.module.flags = !{!6}\n'
+                  '!0 = distinct !DICompileUnit(language: DW_LANG_C99, file: !1, producer: "control", '
+                  'isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug, globals: !5)\n'
+                  '!1 = !DIFile(filename: "'+name+'.c", directory: "/")\n'
+                  '!2 = !DIBasicType(name: "long", size: 64, encoding: DW_ATE_signed)\n'
+                  '!3 = !DIGlobalVariableExpression(var: !7, expr: !DIExpression())\n'
+                  '!4 = !DIGlobalVariableExpression(var: !9, expr: !DIExpression())\n'
+                  '!5 = !{!3, !4}\n!6 = !{i32 2, !"Debug Info Version", i32 3}\n'
+                  '!7 = distinct !DIGlobalVariable(name: "shared", scope: !0, file: !1, line: 1, '
+                  'type: !2, isLocal: false, isDefinition: true)\n!8 = !{}\n'
+                  '!9 = distinct !DIGlobalVariable(name: "local_cell", scope: !0, file: !1, line: 2, '
+                  'type: !2, isLocal: true, isDefinition: true)\n')
+            (folder/(name+'.ll')).write_text(text)
+            run(['llvm-as',folder/(name+'.ll'),'-o',folder/(name+'.bc')],record=out/'commands.log')
+        (folder/'units.tsv').write_text('function\tunit\n'+''.join(
+            name+'\t'+str(folder/(name+'.bc'))+'\n' for name in (reader,writer)))
+        (folder/'members').write_text(reader+'\n'+writer+'\n')
+        run([linker.resolve(),'--units',folder/'units.tsv','--compiled-units','--members',
+            folder/'members','--entry',reader,'--entry',writer,'--out',folder/'linked.bc',
+            '--graph',folder/'calls.tsv'],record=out/'commands.log')
+        listing=run(['llvm-dis',folder/'linked.bc','-o','-'],record=out/'commands.log').stdout
+        assert '@shared = 'in listing and '@shared = external'not in listing
+        assert not any(line.startswith('@shared =') and '.ksyms'in line for line in listing.splitlines())
+        run(['opt','-passes=verify',folder/'linked.bc','-disable-output'],record=out/'commands.log')
+        run(['llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',folder/'linked.bc','-o',folder/'linked.o'],record=out/'commands.log')
+        (folder/'driver.c').write_text('extern long '+reader+'(void), '+writer+'(void);\n'
+            'int main(void){return '+writer+'()!=3 || '+reader+'()!=44;}\n')
+        run(['clang','-Wno-override-module',folder/'driver.c',folder/'linked.bc','-o',folder/'execute'],record=out/'commands.log')
+        run([folder/'execute'],record=out/'commands.log')
     print('SOURCE_IMPORT_CONTROL_PASS actual Native boundary, Source-only provider, variadic fixed-prefix extension')
 
 
