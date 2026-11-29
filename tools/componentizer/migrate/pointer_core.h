@@ -214,7 +214,7 @@ void relocatePointerFields(Module &before,Module &after,json::Array &rewritten,F
    
    auto &calls=bindings.at(&argument);
    for(auto access:accesses(&argument,current,layout,&calls.calls)) {
-    IRBuilder<> builder(access.instruction);
+    IRBuilder<> builder(access.insertion());
     auto *pointer=relocatedFieldPointer(builder,after,newShape,&argument,*access.field,
      previous.at(access.field->name),memberIndex(next,access.field->name),next);
     pointer=fieldSlicePointer(builder,pointer,access);

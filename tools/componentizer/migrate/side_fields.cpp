@@ -81,7 +81,7 @@ int main(int argc,char **argv) {
        {"bytes",int64_t(field.size)},{"section",value->getSection().str()}});
    }
    for(auto access:plan.memory) {
-    IRBuilder<> builder(access.instruction);Value *pointer;
+    IRBuilder<> builder(access.insertion());Value *pointer;
     if(auto found=sides.find(access.field->name);found!=sides.end())pointer=found->second;
     else pointer=builder.CreateGEP(builder.getInt8Ty(),native,builder.getInt64(plan.before.fields.at(access.field->name).offset));
     pointer=fieldSlicePointer(builder,pointer,access);

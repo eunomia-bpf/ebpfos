@@ -69,7 +69,7 @@ int main(int argc,char **argv) {
    ownerViews.newStates.insert(description);
    ownerViews.shapes.insert(cast<StructType>(source->getValueType()));
    for(auto access:plan.memory) {
-    IRBuilder<> builder(access.instruction);
+    IRBuilder<> builder(access.insertion());
     auto *pointer=relocatedFieldPointer(builder,*after,source->getValueType(),native,*access.field,
       plan.before.fields.at(access.field->name),sourceIndex(plan.after,access.field->name),description);
     pointer=fieldSlicePointer(builder,pointer,access);

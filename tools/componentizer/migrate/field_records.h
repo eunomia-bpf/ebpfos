@@ -114,6 +114,11 @@ struct Access {
  Function *origin=nullptr;
  unsigned operand=0;
  Function *function()const{return origin?origin:instruction->getFunction();}
+ Instruction *insertion()const {
+  if(address==PointerOperand)if(auto *phi=dyn_cast<PHINode>(instruction))
+   return phi->getIncomingBlock(operand)->getTerminator();
+  return instruction;
+ }
 };
 Value *fieldSlicePointer(IRBuilder<> &builder,Value *field,const Access &access) {
  Value *offset=builder.getInt64(access.within);
@@ -163,12 +168,16 @@ void relocatedAddressUsers(Value *address,Align available,const DataLayout &layo
 bool rebaseFieldAddress(const Access &access,Value *pointer,Align available) {
  if(access.address==Access::Memory)return false;
  if(access.address==Access::PointerOperand) {
-  auto *call=cast<CallBase>(access.instruction);
-  unsigned argument=call->getArgOperandNo(&call->getOperandUse(access.operand));
-  call->setOperand(access.operand,pointer);
-  if(auto original=call->getParamAlign(argument))
-   call->addParamAttr(argument,Attribute::getWithAlignment(call->getContext(),std::min(*original,available)));
-  clearFieldMemoryAliases(*call);
+  auto *instruction=access.instruction;
+  instruction->setOperand(access.operand,pointer);
+  if(auto *call=dyn_cast<CallBase>(instruction)) {
+   unsigned argument=call->getArgOperandNo(&call->getOperandUse(access.operand));
+   if(auto original=call->getParamAlign(argument))
+    call->addParamAttr(argument,Attribute::getWithAlignment(call->getContext(),std::min(*original,available)));
+  }
+  if(instruction->getType()->isPointerTy())
+   relocatedAddressUsers(instruction,available,instruction->getModule()->getDataLayout());
+  clearFieldMemoryAliases(*instruction);
   return true;
  }
  auto *gep=cast<GetElementPtrInst>(access.instruction);
@@ -188,7 +197,9 @@ Field *sourceGepField(const GEPOperator &gep,std::map<std::string,Field> &fields
 }
 std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,const DataLayout &layout,
  const std::set<User *> *boundCalls=nullptr) {
- std::vector<Access> result;std::set<Value *> seen;SmallVector<Value *,16> pending{root};
+ std::vector<Access> result;std::set<Value *> seen;
+ std::set<std::pair<Instruction *,unsigned>> operands;
+ SmallVector<Value *,16> pending{root};
  while(!pending.empty()) {
   auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
   for(auto *user:value->users()) {
@@ -231,7 +242,13 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
     }
     pending.push_back(cast<Value>(user));continue;
    }
-   if(auto *call=dyn_cast<CallBase>(user);call&&!isa<DbgInfoIntrinsic>(call)) {
+   auto *endpoint=dyn_cast<Instruction>(user);
+   auto *call=dyn_cast_or_null<CallBase>(endpoint);
+   bool addressUse=(call&&!isa<DbgInfoIntrinsic>(call))||isa_and_nonnull<SelectInst>(endpoint)||
+    isa_and_nonnull<PHINode>(endpoint)||isa_and_nonnull<ReturnInst>(endpoint)||
+    isa_and_nonnull<PtrToIntInst>(endpoint)||isa_and_nonnull<ICmpInst>(endpoint)||
+    (isa_and_nonnull<StoreInst>(endpoint)&&cast<StoreInst>(endpoint)->getValueOperand()==value);
+   if(addressUse) {
     // A field address passed to the original callee retains that field's
     // representation. Rebase this operand, leaving other uses and arguments
     // of the same call independent, including multiple fields of one record.
@@ -240,11 +257,16 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
     Field *field=nullptr;
     for(Value *anchor=value;auto *parent=dyn_cast<GEPOperator>(anchor);anchor=parent->getPointerOperand())
      if((field=sourceGepField(*parent,fields)))break;
+    if(!field&&isa<GEPOperator>(value))for(auto &[name,candidate]:fields)
+     if(offset>=0&&uint64_t(offset)>=candidate.offset&&uint64_t(offset)-candidate.offset<candidate.size)field=&candidate;
     bool projected=false;
     if(base==root&&field&&offset>=0&&uint64_t(offset)>=field->offset&&uint64_t(offset)-field->offset<field->size)
-     for(auto &use:call->operands())if(use.get()==value&&call->isArgOperand(&use)) {
-      Access access{call,field,uint64_t(offset)-field->offset,Access::PointerOperand};
-      access.operand=use.getOperandNo();result.push_back(std::move(access));projected=true;
+     for(auto &use:endpoint->operands())if(use.get()==value&&(!call||call->isArgOperand(&use))) {
+      if(operands.insert({endpoint,use.getOperandNo()}).second) {
+       Access access{endpoint,field,uint64_t(offset)-field->offset,Access::PointerOperand};
+       access.operand=use.getOperandNo();result.push_back(std::move(access));
+      }
+      projected=true;
      }
     if(projected)continue;
    }
@@ -299,11 +321,13 @@ void originalWrites(Record &before,const DataLayout &layout,GlobalVariable *nati
  for(auto access:memory) {
   if(isa<LoadInst>(access.instruction))continue;
   if(access.address==Access::PointerOperand) {
-   auto *call=cast<CallBase>(access.instruction);
-   unsigned argument=call->getArgOperandNo(&call->getOperandUse(access.operand));
-   if(call->onlyReadsMemory()||call->paramHasAttr(argument,Attribute::ReadOnly)||call->paramHasAttr(argument,Attribute::ReadNone))continue;
+   if(auto *call=dyn_cast<CallBase>(access.instruction)) {
+    unsigned argument=call->getArgOperandNo(&call->getOperandUse(access.operand));
+    if(call->onlyReadsMemory()||call->paramHasAttr(argument,Attribute::ReadOnly)||call->paramHasAttr(argument,Attribute::ReadNone))continue;
+   }else if(!access.instruction->getType()->isPointerTy())continue;
   }
-  if(access.address==Access::FieldBase||access.address==Access::FusedField) {
+  if(access.address==Access::FieldBase||access.address==Access::FusedField||
+     (access.address==Access::PointerOperand&&access.instruction->getType()->isPointerTy())) {
    bool writes=false;SmallVector<Value *,16> pending{access.instruction};std::set<Value *> seen;
    while(!pending.empty()&&!writes) {
     auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;

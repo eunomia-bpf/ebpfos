@@ -226,6 +226,8 @@ word unrelated(void){return untouched.pointer!=0;}
                 ('word dynamic_first(struct owner *o){return o->data->added[0];}'
                  'word dynamic_constant(struct owner *o){struct state *p=o->data;'
                  'return dynamic_bump(&p->value)+dynamic_bump(&p->slots.retained[1]);}'
+                 'word dynamic_field_choice(struct owner *o,int pick){struct state *p=o->data;'
+                 'word *q;if(pick)q=&p->slots.retained[2];else q=&p->added[2];*q+=4;return *q;}'
                  'word dynamic_choose(struct owner *o,struct owner *other,int pick,unsigned i){'
                  'struct state *a=o->data,*b=other->data;struct state *p=pick?a:b;'
                  'return p->value+p->slots.retained[i]+p->added[i];}' if label=='new' else ''))
@@ -261,6 +263,7 @@ word unrelated(void){return untouched.pointer!=0;}
             'struct view {void *original;word added[5];};struct owner {void *data;};'
             'word dynamic_entry(struct owner*,unsigned);word dynamic_first(struct owner*);'
             'word dynamic_constant(struct owner*);'
+            'word dynamic_field_choice(struct owner*,int);'
             'word dynamic_choose(struct owner*,struct owner*,int,unsigned);int generated(void*,void*,void*) __asm__("'+detail['initializer']+'");'
             'int main(void){struct original original={99,{{7,8,9,10,11}},7};struct view view={0};struct owner owner={&view};'
             'if(generated(&original,&view,0) || dynamic_first(&owner)!=10)return 1;'
@@ -271,6 +274,8 @@ word unrelated(void){return untouched.pointer!=0;}
             'for(unsigned i=0;i<5;++i)if(dynamic_choose(&owner,&alternate,1,i)!=36+2*i || '
             'dynamic_choose(&owner,&alternate,0,i)!=117+2*i)return 4;'
             'if(dynamic_constant(&owner)!=27 || original.slots.retained[1]!=17)return 5;'
+            'if(dynamic_field_choice(&owner,1)!=19 || dynamic_field_choice(&owner,0)!=22 || '
+            'original.slots.retained[2]!=19 || view.added[2]!=22)return 6;'
             'return original.padding!=99 || original.value!=10;}')
         executable=tmp_path/(mode+'-dynamic-check')
         subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)

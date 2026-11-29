@@ -221,7 +221,7 @@ void relocateRootFields(Module &module,Value *root,DICompositeType *oldState,
                 LLVMContext::MD_align,LLVMContext::MD_nonnull})instruction->setMetadata(kind,nullptr);
  DIBuilder debug(module,true);debugRoot(*recordFunction(root),root,debug.createPointerType(oldState,64));debug.finalize();
  for(auto access:memory) {
-  IRBuilder<> builder(access.instruction);auto &old=oldFields.at(access.field->name);
+  IRBuilder<> builder(access.insertion());auto &old=oldFields.at(access.field->name);
   auto *address=relocatedFieldPointer(builder,module,newShape,root,*access.field,old,
    memberIndex(newState,access.field->name),newState);
   address=fieldSlicePointer(builder,address,access);

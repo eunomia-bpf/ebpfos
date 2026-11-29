@@ -122,7 +122,7 @@ int main(int argc,char **argv) {
     for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==plan.root)
      for(auto kind:{Attribute::Dereferenceable,Attribute::DereferenceableOrNull,Attribute::Alignment})call->removeParamAttr(i,kind);
    for(auto access:plan.memory) {
-    IRBuilder<> builder(access.instruction);Value *pointer;Align available(1);bool added=indexes.count(access.field->name);
+    IRBuilder<> builder(access.insertion());Value *pointer;Align available(1);bool added=indexes.count(access.field->name);
     if(added) {
      Value *side=plan.root;
      if(!lookup.empty()) {
