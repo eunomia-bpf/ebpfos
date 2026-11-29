@@ -64,3 +64,8 @@ job,task,returncode,receipt
 2749,PAIR97_SOURCE_NATIVE_STORAGE_REPLAY,0,/workspaces/store/queue/job-2749/trials/1795969313719566701/receipt.json
 2750,SOURCE_NATIVE_STORAGE_REPORT,0,/workspaces/store/queue/job-2750/trials/1795969403917190341/receipt.json
 2759,PAIR100_FRONTEND_RETENTION_CONTROL,0,/workspaces/store/queue/job-2759/trials/1795971864053581587/receipt.json
+2761,SOURCE_WITNESS_RANGE_BUILD_NAMESPACE,1,/workspaces/store/queue/job-2761/trials/1795973057398565506/receipt.json
+2762,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2762/trials/1795973157844751834/receipt.json
+2763,SOURCE_WITNESS_RANGE_BUILD,0,/workspaces/store/queue/job-2763/trials/1795973307546309098/receipt.json
+2764,SOURCE_WITNESS_RANGE_UNIT,0,/workspaces/store/queue/job-2764/trials/1795973456642814389/receipt.json
+2765,PAIR100_PRODUCER_CALLER_RANGES,0,/workspaces/store/queue/job-2765/trials/1795973480985372953/receipt.json
