@@ -1,0 +1,97 @@
+{
+  "question": "Generated object-keyed side storage in the frozen kernel",
+  "kernel": "c6426300d8",
+  "attempts": [
+    {
+      "job": 2835,
+      "trial": "1795982672772822481",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2835/trials/1795982672772822481/receipt.json",
+      "log": "/workspaces/store/queue/job-2835/trials/1795982672772822481/worker.log",
+      "observation": "pytest basetemp parent missing; no execution"
+    },
+    {
+      "job": 2836,
+      "trial": "1795982826153673887",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2836/trials/1795982826153673887/receipt.json",
+      "log": "/workspaces/store/queue/job-2836/trials/1795982826153673887/worker.log",
+      "observation": "BPF backend dynamic stack allocation in generated lookup missing block"
+    },
+    {
+      "job": 2837,
+      "trial": "1795982849590115152",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2837/trials/1795982849590115152/receipt.json",
+      "log": "/workspaces/store/queue/job-2837/trials/1795982849590115152/worker.log",
+      "observation": "kernel uapi sysinfo header shadows libc header"
+    },
+    {
+      "job": 2838,
+      "trial": "1795982951512751900",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2838/trials/1795982951512751900/receipt.json",
+      "log": "/workspaces/store/queue/job-2838/trials/1795982951512751900/worker.log",
+      "observation": "shared loader/controller build passed"
+    },
+    {
+      "job": 2839,
+      "trial": "1795982955737816046",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2839/trials/1795982955737816046/receipt.json",
+      "log": "/workspaces/store/queue/job-2839/trials/1795982955737816046/worker.log",
+      "observation": "existing single host test passed; generated two BPF service versions"
+    },
+    {
+      "job": 2840,
+      "trial": "1795983066386086364",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2840/trials/1795983066386086364/receipt.json",
+      "log": "/workspaces/store/queue/job-2840/trials/1795983066386086364/worker.log",
+      "observation": "ordinary-verifier diagnostic and tier controller build passed"
+    },
+    {
+      "job": 2841,
+      "trial": "1795983157244313366",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2841/trials/1795983157244313366/receipt.json",
+      "log": "/workspaces/store/queue/job-2841/trials/1795983157244313366/worker.log",
+      "observation": "kernel rejects unnamed generated BTF function parameters; trusted program load succeeds but map BTF diagnostic stops before execution"
+    },
+    {
+      "job": 2842,
+      "trial": "1795983158555703619",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2842/trials/1795983158555703619/receipt.json",
+      "log": "/workspaces/store/queue/job-2842/trials/1795983158555703619/worker.log",
+      "observation": "shared object-fields tool build passed"
+    },
+    {
+      "job": 2843,
+      "trial": "1795983272018338808",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2843/trials/1795983272018338808/receipt.json",
+      "log": "/workspaces/store/queue/job-2843/trials/1795983272018338808/worker.log",
+      "observation": "real super.c two-record service IR prepared; no BPF emission/publication"
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
+  "first_kernel_control": {
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/kvm-first",
+    "ordinary_load": -13,
+    "trusted_load": 0,
+    "trusted_program_tiers": [
+      1,
+      1,
+      1
+    ],
+    "program_invocation": false,
+    "failure": "Generated BTF FUNC_PROTO arguments lack names; BTF load -EINVAL; map_btf assertion fails"
+  },
+  "real_source": {
+    "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/real-super-services/layout-update.json",
+    "status": "prepared",
+    "scope": "Actual two-record super.c transformed IR with generated services; not emitted or invoked"
+  },
+  "scope": "Kernel array-map object fixture only. Native ext4 object lifetime, automatic free hooks, real component invocation and application continuity are unfinished. Ordinary verifier result never gates trusted publication."
+}
