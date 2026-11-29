@@ -617,8 +617,196 @@
         "ended": 1795960698.5548258,
         "returncode": 0
       }
+    },
+    {
+      "job": 2679,
+      "trial": "1795960858446983766",
+      "source_commit": "98be90bdcd7dd9b47bfe93f2e42c1eda92db2134",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129",
+          "--source-initializers-only",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2679",
+        "key": "job-2679",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2679"
+      },
+      "receipt": {
+        "job": "2679",
+        "key": "job-2679",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2679/trials/1795960858446983766/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T14:00:58.980133947Z",
+              "start": "2026-11-29T14:00:59.187006980Z",
+              "end": "2026-11-29T14:01:07.558593992Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795960868.1536865,
+        "returncode": 0
+      },
+      "guest_launch_returncode": 0,
+      "initializer_returncode": 0,
+      "guest_test_run_returncode": 0,
+      "guest_test_run_value": 0,
+      "scope": "same primitive extended with a Source array-element pointer/nonzero symbol offset+addend;no application run",
+      "raw_directory": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializers-repair-20261129/storage-kvm",
+      "raw": {
+        "launch.rc.gz": "0\n",
+        "check.stdout.gz": "SOURCE_INITIALIZERS object=0 rc=0\nSOURCE_STORAGE_RESULT object=0 test_rc=0 retval=0\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
+        "check.stderr.gz": "libbpf: elf: skipping relo section(6) .rel.data for section(5) .data\n"
+      }
+    },
+    {
+      "job": 2680,
+      "trial": "1795960903874297780",
+      "source_commit": "98be90bdcd7dd9b47bfe93f2e42c1eda92db2134",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "image-link",
+          "--output",
+          "/workspaces/store/trees/edit-loop-native/compiler/image-link",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2680",
+        "key": "job-2680",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2680"
+      },
+      "receipt": {
+        "job": "2680",
+        "key": "job-2680",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2680/trials/1795960903874297780/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T14:01:44.359081778Z",
+              "start": "2026-11-29T14:01:44.486624573Z",
+              "end": "2026-11-29T14:01:46.064100002Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795960906.7329392,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2681,
+      "trial": "1795960904810057506",
+      "source_commit": "98be90bdcd7dd9b47bfe93f2e42c1eda92db2134",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=4294967296",
+          "--",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/test-image-export-workers",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializer-workers-20261129",
+          "1",
+          "0"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2681",
+        "key": "job-2681",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2681"
+      },
+      "receipt": {
+        "job": "2681",
+        "key": "job-2681",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2681/trials/1795960904810057506/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T14:01:45.413381885Z",
+              "start": "2026-11-29T14:01:45.581460247Z",
+              "end": "2026-11-29T14:01:54.219562066Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795960914.5959303,
+        "returncode": 0
+      },
+      "worker_stdout": "export load workers: 2\nexport load workers: 2\nexport load workers: 2\n",
+      "raw_directory": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-initializer-workers-20261129"
     }
   ],
-  "conclusion": "Frozen Native KVM2665 executes test_run0/retval3;fixed2677 executes initializer0/test_run0/retval0/launch0 on the same pointer-identity and direct-body fixture. This repairs the tested data and private-function initializer semantics. Trusted cold initializer is not a verifier proof. SCT rebinding and complete Source patches remain unresolved.",
-  "next_focused_control": "Same existing fixture extended with an array-element pointer to exercise nonzero symbol offset plus ELF addend,as present in the actual stage14 key/string data references;no production change or application replay."
+  "conclusion": "Frozen Native baseline2665 test_run0/retval3 versus fixed2677 initializer0/test_run0/retval0/launch0;extended nonzero symbol+addend control2679 also all0. Four-target build2678/install2680/worker2681 pass. Tested ordinary Source data/private-function initializer semantics repaired;trusted initialization is not a verifier proof. Mutable SCT rebinding and complete Source patches remain unresolved.",
+  "recorded_utc": "2026-11-29T14:03:34.065055+00:00",
+  "extended_fixture_relocations": [
+    {
+      "offset": 24,
+      "symbol": "source_value",
+      "symbol_type": 1,
+      "symbol_value": 0,
+      "addend": 0
+    },
+    {
+      "offset": 32,
+      "symbol": "",
+      "symbol_type": 3,
+      "symbol_value": 0,
+      "addend": 0
+    },
+    {
+      "offset": 40,
+      "symbol": "source_array",
+      "symbol_type": 1,
+      "symbol_value": 8,
+      "addend": 8
+    }
+  ]
 }

@@ -454,6 +454,9 @@ The same C source executes natively with returncode0.
 |2673|four host targets build0|Existing syscall type contract supplied.|
 |2677|initializer0/test_run0/probe0/launch0|Both tested pointer identities and direct body result correct.|
 |2678|four host targets build0|Final loader/library/export/worker compatibility build passes.|
+|2679|initializer0/test_run0/probe0/launch0|Added array-element pointer verifies nonzero symbol offset plus addend.|
+|2680|install0|The current shared image-link is installed in the persistent tree.|
+|2681|existing worker fixture0|Original loss/retry/CPU-budget fixture passes with losses1/census0.|
 
 The shared cold loader `runtime/link/source_initializers.h` resolves ordinary
 R_BPF_64_ABS64 data relocations after program/map loading and before
@@ -464,6 +467,11 @@ ELF addends and closes before publication. Image-link and component-version
 loading share it. No method-path call,guard or lookup is added. The trusted
 initializer provides no verifier proof. Undefined symbols retain their
 existing path;this does not supply the missing mutable SCT binding.
+
+The original2677 export remains under storage-kvm-passed-2677;2679 uses
+the same persistent fixture tree and retains its new export separately.
+The actual extended ELF records include the array symbol offset and its
+nonzero element addend. No application cohort is repeated.
 
 All requests,receipts,ELF relocation rows and original outputs are retained
 in source-initializer-diagnostic.json and its raw paths,including failed
