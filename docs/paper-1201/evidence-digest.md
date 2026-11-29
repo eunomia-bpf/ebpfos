@@ -107,8 +107,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
   - 发布 link-create 中位 Native 17,765 ms，AOT 52.6 ms；
   - HTTP 最大完成间隔 237.9/219.4 ms，包含冷准备时间。
 - 预备策略更新的系统调用耗时：
-  - virtio Native 0.033/0.036 ms，AOT 0.037/0.039 ms；
-  - ext4 AOT 2471：0.045/0.059 ms。
+  - virtio Native 0.032686/0.036433 ms，AOT 0.036842/0.038954 ms（中位/最大；图已加载，不是冷 attach）；
+  - ext4 AOT 2471：0.044866/0.059486 ms（中位/最大）。
 - 第 8 项高频切换的选择调用（每次发布的控制调用，两版本各 2,000 次；`will-native-switch-1372/analysis.md:46-47`、`will-aot-switch-1374/analysis.md:32-33`）：Native 中位 232/233 µs、最大 17.343/10.560 ms；AOT 中位 229.5/234 µs、最大 21.493/18.275 ms。两臂各 4,000 次更新、0 次失败；这些是并发主机上的控制延迟，不是全 CPU 停顿。
 
 11-28 补充（`upstream-live-20261128`，152d7924d0；吞吐结论另算：virtio 2235 KEEP、ext4 2259 WITHDRAW，但停顿是同一 boot 的独立量）：
