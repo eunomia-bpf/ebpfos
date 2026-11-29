@@ -63,3 +63,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2679,Source-initializer-symbol-offset-addend,0,True,,,,,initializer0;test_run0/retval0;launch0,array-element pointer tests nonzero symbol offset+addend;data/private function/direct body pass
 2680,Source-initializer-loader-install,0,True,,,,,host install only,shared loader installed into persistent tree;no image build
 2681,Source-initializer-export-worker-compatibility,0,True,,,,,existing worker fixture0,same losses1/census0 worker/parallel retry/CPU-budget fixture;no Native execution claim
+2685,source-static-call-fixture-adapter-build,0,True,0,0,,0,host-only,incremental existing inlineasm-retarget build; kernel CC/LD/AR0
+2686,source-static-call-eight-argument-kvm,0,True,0,0,,0,fixture-pass,trusted load/Source init/test_run/probe/launch0; direct results454/1463/454; real SCT stream integration remains open

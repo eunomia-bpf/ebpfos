@@ -479,3 +479,42 @@ storage-kvm-failed-2662/2663/2671/2672 outputs. The conclusion is confined to
 the executed initializer fixture;no application cohort,full Source-patch
 application or mutable-call rebinding success follows. The Source tracepoint
 binding remains implementation work.
+
+
+## Source mutable direct-call primitive, 2026-11-29
+
+The question is whether the frozen Native can update a compiled direct
+call with eight native arguments, using its existing static-call lifecycle.
+The existing function-unit diagnostic now accepts the shared
+`source_static_calls.c` input through the current native-assembly adapter
+and BPF producer. The adapter retains the Source syscall section for this
+mode;its earlier default remains unchanged. The NativeSequence section
+allocator places one writable key and three ordinary `.static_call_sites`
+records near their direct CALL instructions. No static-call trampoline is
+compiled. Native `__static_call_update(key,NULL,target)` performs all three
+updates. The shared Source initializer supplies the two actual private JIT
+function addresses. Six integer registers and two native stack arguments
+carry distinct weighted inputs 1 through8.
+
+|Job|Setup/result|
+|---|---|
+|2685|Existing adapter incremental build0;kernel CC/LD/AR lines0.|
+|2686|Frozen Native c6426300d8,2GiB/four CPUs,8GiB queue reference/address limit;trusted object load0,Source initialization0,test_run0,probe0,launch0.|
+|2686 stored values|Ordinary first/second Source calls454/1463;mutable direct calls454→1463→454 after first/second/first updates.|
+
+The guest closes the object and exits successfully;no kernel failure header
+is present in the retained kernel log. This establishes the executed
+single-program direct-call primitive and rollback of its target. It does
+not establish deferred retirement completion,concurrent updates,ordinary
+verifier admission,shared key identity across different programs,or a full
+upstream patch. The original application streams are not repeated.
+
+Linux static-call records use signed32-bit relative key/site addresses.
+The coallocated NativeSequence key satisfies that representation;the
+ordinary Source map allocation does not generally do so. Production work
+therefore still needs Source key allocation/address relocation and shared
+multi-program ownership,while preserving Native tracepoint registration
+and updates. The five late `ext4_fc_commit` SCT failures remain open.
+All selected requests,receipts,allocated ELF sections,observed values and
+raw paths are in `source-static-call-diagnostic.json`. Kernel/image/Native
+compilation and application measurement runs are zero for this control.

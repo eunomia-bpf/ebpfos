@@ -1,0 +1,218 @@
+{
+  "question": "Can the frozen Native static-call machinery rebind direct NativeSequence sites to compiled Source functions with eight native arguments and restore the first target?",
+  "scope": "Focused primitive only; no real update-stream patch or shared cross-program Source binding is claimed.",
+  "source_commit": "cc84df075cfba13d2335b0164060c2784b2dbcc3",
+  "kernel": "c6426300d8",
+  "kernel_image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+  "guest": {
+    "memory_mib": 2048,
+    "cpus": 4,
+    "trusted_program": true
+  },
+  "jobs": [
+    {
+      "job": "2685",
+      "request_path": "/workspaces/store/queue/job-2685/trials/1795961829030840960/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "inlineasm-retarget",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 6.0,
+        "task": "2685",
+        "key": "job-2685",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2685"
+      },
+      "receipt_path": "/workspaces/store/queue/job-2685/trials/1795961829030840960/receipt.json",
+      "receipt": {
+        "job": "2685",
+        "key": "job-2685",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2685/trials/1795961829030840960/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T14:17:09.643512679Z",
+              "start": "2026-11-29T14:17:09.832436016Z",
+              "end": "2026-11-29T14:17:17.510154649Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795961837.9249268,
+        "returncode": 0
+      },
+      "worker_log": "/workspaces/store/queue/job-2685/trials/1795961829030840960/worker.log",
+      "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2686",
+      "request_path": "/workspaces/store/queue/job-2686/trials/1795961842246497364/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-static-calls-20261129",
+          "--source-static-calls-only",
+          "--compiler",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/bpf-codegen",
+          "--retarget",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/inlineasm-retarget",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2686",
+        "key": "job-2686",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2686"
+      },
+      "receipt_path": "/workspaces/store/queue/job-2686/trials/1795961842246497364/receipt.json",
+      "receipt": {
+        "job": "2686",
+        "key": "job-2686",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2686/trials/1795961842246497364/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T14:17:22.838347095Z",
+              "start": "2026-11-29T14:17:22.949377528Z",
+              "end": "2026-11-29T14:17:34.777264456Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795961855.162804,
+        "returncode": 0
+      },
+      "worker_log": "/workspaces/store/queue/job-2686/trials/1795961842246497364/worker.log",
+      "kernel_CC_LD_AR_lines": []
+    }
+  ],
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-static-calls-20261129",
+  "outputs": {
+    "launch.rc": "0\n",
+    "check.stdout": "SOURCE_STORAGE_LOAD object=0 trusted=1 rc=0\nSOURCE_INITIALIZERS object=0 rc=0\nSOURCE_STORAGE_RESULT object=0 test_rc=0 retval=0\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
+    "check.stderr": "libbpf: elf: skipping unrecognized data section(3) .stack_sizes\nlibbpf: elf: skipping relo section(4) .rel.stack_sizes for section(3) .stack_sizes\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: elf: skipping relo section(11) .rel.data for section(10) .data\n",
+    "version": "Linux version 7.1.8+ (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000\n",
+    "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs\n"
+  },
+  "observed": [
+    454,
+    1463,
+    454,
+    1463,
+    454
+  ],
+  "expected": [
+    454,
+    1463,
+    454,
+    1463,
+    454
+  ],
+  "native_records": [
+    {
+      "offset": 0,
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 7
+        },
+        {
+          "name": ".data.source_static_call",
+          "bytes": 16
+        }
+      ],
+      "external_symbols": []
+    },
+    {
+      "offset": 688,
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 13
+        },
+        {
+          "name": ".static_call_sites",
+          "bytes": 8
+        }
+      ],
+      "external_symbols": [
+        "__static_call_return0",
+        "source_static_key"
+      ]
+    },
+    {
+      "offset": 1672,
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 13
+        },
+        {
+          "name": ".static_call_sites",
+          "bytes": 8
+        }
+      ],
+      "external_symbols": [
+        "__static_call_return0",
+        "source_static_key"
+      ]
+    },
+    {
+      "offset": 2656,
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 13
+        },
+        {
+          "name": ".static_call_sites",
+          "bytes": 8
+        }
+      ],
+      "external_symbols": [
+        "__static_call_return0",
+        "source_static_key"
+      ]
+    }
+  ],
+  "kernel_failure_headers": [],
+  "conclusion": "Load, Source initialization, BPF test_run and launch return zero. Actual direct-site results follow first, second and first Source targets. The object closes before successful process exit. Deferred module retirement and concurrent publication are not established.",
+  "next": "Integrate NativeSequence key storage and its actual key addresses with the Source compiler, ordinary initializer relocation and shared multi-program binding lifetime; retain Native tracepoint registration/update behavior."
+}
