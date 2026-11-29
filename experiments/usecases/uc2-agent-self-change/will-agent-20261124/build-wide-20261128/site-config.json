@@ -1,0 +1,19 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "requests": [
+    {
+      "id": "build-cold-read-original",
+      "baseline": "build-cold-read-original",
+      "family": "build-cold-read-populate",
+      "files": "{tree}/inputs/prepared/export/files.json",
+      "functions": ["handle_mm_fault"]
+    },
+    {
+      "id": "build-cold-read-populate",
+      "baseline": "build-cold-read-original",
+      "family": "build-cold-read-populate",
+      "files": "{tree}/raw/agent-build-cold-read-populate-20261128/package/files.json",
+      "functions": ["handle_mm_fault"]
+    }
+  ]
+}

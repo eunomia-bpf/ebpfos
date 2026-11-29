@@ -1,5 +1,5 @@
 """Summarise one alternating-pairs run: ratios, medians, integrity, host load."""
-import argparse,csv,importlib,json,shutil,statistics as st,sys
+import argparse,csv,importlib,json,statistics as st,sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 from pathlib import Path
@@ -57,9 +57,9 @@ def collect(run,destination,job,raw_root):
         if result.exists():
             retained=json.loads(result.read_text())
             if retained.get('nginx_errors'):return retained
-        # These are returned guest data, not sources or a second build tree.
-        # Running/unreturned arm directories are never copied.
-        if not result.exists():shutil.copytree(source,target,dirs_exist_ok=True)
+        # Full arm evidence stays in raw. Repository destinations contain
+        # only the compact observations and a pointer to that evidence.
+        target.mkdir(parents=True,exist_ok=True)
         codes={p.name.removesuffix('.gz'):read(source/'run',p.name.removesuffix('.gz')).strip()
                for p in (source/'run').glob('*.gz')
                if p.name.endswith(('.rc.gz','-rc.gz')) and p.name!='whiteout.rc.gz'}
