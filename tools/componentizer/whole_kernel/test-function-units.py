@@ -26,6 +26,70 @@ int main(void) {
 '''
 
 
+def source_initializer_control(out,run):
+    # New Source records can initialize fields with other Source allocations
+    # and compiled function addresses. Scalar-only cells do not exercise those
+    # ELF data relocations. Compare address identity without dereferencing an
+    # uninitialized pointer or executing an indirect call.
+    initializer=out/'initializers';initializer.mkdir(exist_ok=True)
+    (initializer/'probe.c').write_text('''long source_value=41;
+__attribute__((noinline,used)) long source_function(long value){return value+1;}
+long *source_pointer=&source_value;
+long (*source_callback)(long)=source_function;
+__attribute__((section("syscall"))) int storage_probe(void *ctx){
+ (void)ctx;
+ int result=(source_pointer!=&source_value) | ((source_callback!=source_function)<<1);
+ source_pointer=0;source_callback=0;
+ return result | ((source_pointer!=0 || source_callback!=0)<<2);
+}
+char LICENSE[] __attribute__((section("license"),used))="GPL";
+''')
+    (initializer/'driver.c').write_text('extern int storage_probe(void *);\nint main(void){return storage_probe(0);}\n')
+    run(['clang-18','-O2',initializer/'probe.c',initializer/'driver.c','-o',initializer/'execute'],record=out/'commands.log')
+    run([initializer/'execute'],record=out/'commands.log')
+    run(['clang-18','-target','bpf','-O2','-g','-c',initializer/'probe.c',
+         '-o',initializer/'probe.o'],record=out/'commands.log')
+    return initializer/'probe.o'
+
+
+def source_storage_guest(out,storage_objects,kernel_image,run):
+    from tests.toolchain import ROOT,libbpf
+    from tools.kvm_guest import guest
+    import gzip
+    check=out/'check.c'
+    check.write_text('''#include <bpf/libbpf.h>
+#include <bpf/bpf.h>
+#include <assert.h>
+#include <stdio.h>
+int main(void) {
+ setbuf(stdout,NULL);
+ const char *paths[]={@PATHS@};
+ for(unsigned i=0;i<sizeof(paths)/sizeof(paths[0]);++i) {
+  struct bpf_object *object=bpf_object__open_file(paths[i],NULL);
+  assert(!libbpf_get_error(object));assert(!bpf_object__load(object));
+  struct bpf_program *program=bpf_object__find_program_by_name(object,"storage_probe");
+  assert(program);LIBBPF_OPTS(bpf_test_run_opts,run);
+  int rc=bpf_prog_test_run_opts(bpf_program__fd(program),&run);
+  printf("SOURCE_STORAGE_RESULT object=%u test_rc=%d retval=%u\\n",i,rc,run.retval);
+  assert(!rc);assert(!run.retval);
+  bpf_object__close(object);
+ }
+ puts("SOURCE_STORAGE_KVM_PASS requested storage objects");
+ return 0;
+}
+'''.replace('@PATHS@',','.join(json.dumps('/storage-'+str(i)+'.o')for i in range(len(storage_objects)))))
+    binary=out/'check'
+    run(['clang-18','-O2','-static','-I'+str(ROOT/'kernel/tools/lib'),
+         '-I'+str(ROOT/'kernel/tools/include'),check,libbpf(),'-lelf','-lz','-lzstd','-o',binary],record=out/'commands.log')
+    files={'check':binary,**{'storage-'+str(i)+'.o':obj for i,obj in enumerate(storage_objects)}}
+    guest(out/'storage-guest',out/'storage-kvm',kernel_image,files,
+          'set -e\n/check > /output/check.stdout 2> /output/check.stderr\n','run',
+          memory_mib=2048,timeout_seconds=180,retire_staging=True)
+    raw=out/'storage-kvm/run'
+    assert gzip.decompress((raw/'launch.rc.gz').read_bytes()).strip()==b'0'
+    print(gzip.decompress((raw/'check.stdout.gz').read_bytes()).decode().strip())
+
+
 def source_import_controls(linker,out,*,kernel_image=None):
     logs=[]
     run=partial(run_logged,commands=logs,text_record=True,text=True,check=__debug__,failure=lambda result,label,expected:AssertionError(logs[-1]))
@@ -120,39 +184,10 @@ define i64 @caller(i64 %x) {
             run(['llvm-link-18',folder/'linked.bc',folder/'probe.bc','-o',folder/'probe-linked.bc'],record=out/'commands.log')
             run(['llc-18','-mtriple=bpf','-filetype=obj',folder/'probe-linked.bc','-o',folder/'probe.o'],record=out/'commands.log')
             storage_objects.append(folder/'probe.o')
+    initializer=source_initializer_control(providers,run)
     if kernel_image:
-        from tests.toolchain import ROOT,libbpf
-        from tools.kvm_guest import guest
-        import gzip
-        check=providers/'check.c'
-        check.write_text('''#include <bpf/libbpf.h>
-#include <bpf/bpf.h>
-#include <assert.h>
-#include <stdio.h>
-int main(void) {
- const char *paths[]={"/storage-0.o","/storage-1.o"};
- for(unsigned i=0;i<2;++i) {
-  struct bpf_object *object=bpf_object__open_file(paths[i],NULL);
-  assert(!libbpf_get_error(object));assert(!bpf_object__load(object));
-  struct bpf_program *program=bpf_object__find_program_by_name(object,"storage_probe");
-  assert(program);LIBBPF_OPTS(bpf_test_run_opts,run);
-  assert(!bpf_prog_test_run_opts(bpf_program__fd(program),&run));assert(!run.retval);
-  bpf_object__close(object);
- }
- puts("SOURCE_STORAGE_KVM_PASS both link orders, shared writes, distinct local cells");
- return 0;
-}
-''')
-        binary=providers/'check'
-        run(['clang-18','-O2','-static','-I'+str(ROOT/'kernel/tools/lib'),
-             '-I'+str(ROOT/'kernel/tools/include'),check,libbpf(),'-lelf','-lz','-lzstd','-o',binary],record=out/'commands.log')
-        files={'check':binary,**{'storage-'+str(i)+'.o':obj for i,obj in enumerate(storage_objects)}}
-        guest(out/'storage-guest',out/'storage-kvm',kernel_image,files,
-              'set -e\n/check > /output/check.stdout 2> /output/check.stderr\n','run',
-              memory_mib=2048,timeout_seconds=180,retire_staging=True)
-        raw=out/'storage-kvm/run'
-        assert gzip.decompress((raw/'launch.rc.gz').read_bytes()).strip()==b'0'
-        print(gzip.decompress((raw/'check.stdout.gz').read_bytes()).decode().strip())
+        storage_objects.append(initializer)
+        source_storage_guest(providers,storage_objects,kernel_image,run)
     print('SOURCE_IMPORT_CONTROL_PASS actual Native boundary, Source-only provider, variadic fixed-prefix extension')
 
 
@@ -161,9 +196,16 @@ def main():
     for name in ('splitter', 'linker', 'out'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--source-imports-only',action='store_true')
+    parser.add_argument('--source-initializers-only',action='store_true',help='isolate Source data/function pointer initializers without replaying the cross-TU controls')
     parser.add_argument('--kernel-image',type=Path,help='execute the existing storage control with BPF test_run in this Native kernel')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.source_initializers_only:
+        logs=[]
+        run=partial(run_logged,commands=logs,text_record=True,text=True,check=__debug__,failure=lambda result,label,expected:AssertionError(logs[-1]))
+        obj=source_initializer_control(args.out,run)
+        if args.kernel_image:source_storage_guest(args.out,[obj],args.kernel_image,run)
+        return
     if args.source_imports_only:
         source_import_controls(args.linker,args.out,kernel_image=args.kernel_image);return
     logs = []
