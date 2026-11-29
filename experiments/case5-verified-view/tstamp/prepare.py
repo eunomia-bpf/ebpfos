@@ -22,11 +22,13 @@ def main():
     parser.add_argument('--function', default='timestamp_truncate')
     parser.add_argument('--source', default='fs/inode.c')
     parser.add_argument('--recipe', type=Path, default=Path('fs/.inode.o.cmd'))
+    parser.add_argument('--definition', type=Path,
+                        help='definition body to splice; default is <function>.c')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     target = args.function
     source = ROOT/'kernel'/args.source
-    definition = Path(__file__).with_name(target+'.c')
+    definition = args.definition or Path(__file__).with_name(target+'.c')
     record = dict(target=target, source=str(source), definition=str(definition),
                   recipe=str(args.recipe), image_build=False, guest=False,
                   publication=False, original_field_facts=True)
