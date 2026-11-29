@@ -96,8 +96,9 @@ candidate that yields a verdict":
 - 8189ab688f5a (`step_into_slowpath`, published) is the refwalk half of that
   race, and upstream withdrew it: 214897acc8c2 reverts it ("this bug class is
   bigger than can be fixed with this simple patch"). `presence.csv` agrees both
-  ways: 8189 adds 0 of 4 of its lines, and the revert, which is deletion-only,
-  has all 4 of its removals applied, so the image holds the pre-8189 text.
+  ways: 8189 adds 0 of 4 and removes 0 of 0 of its lines, and the revert,
+  which is deletion-only, has all 4 of its removals applied, so the image
+  holds the pre-8189 text.
   Publishing 8189's body would publish a text upstream no longer has.
 - 7eb84d54fac5 (`__legitimize_mnt`, `mntput_no_expire`) needs
   `/sys/kernel/debug/mnt_get_count_delay_ms` and `# CONFIG_DEBUG_FS is not
