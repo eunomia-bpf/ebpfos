@@ -8,13 +8,22 @@
 #include "llvm/Support/FileSystem.h"
 using namespace llvm;
 int main(int argc, char **argv) {
-  bool sourceSections=argc==4 && StringRef(argv[3])=="--source-sections";
-  if (argc != 3 && !sourceSections) return 2;
+  bool sourceSections=false,sourceStorage=false;
+  for(int i=3;i<argc;++i) {
+    if(StringRef(argv[i])=="--source-sections")sourceSections=true;
+    else if(StringRef(argv[i])=="--source-storage")sourceStorage=true;
+    else return 2;
+  }
+  if(argc<3)return 2;
   LLVMContext context; SMDiagnostic error;
   auto module = parseIRFile(argv[1], error, context);
   if (!module) {error.print(argv[0], errs()); return 1;}
   module->setTargetTriple("bpf");
   module->setDataLayout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
+  // These fixture definitions are new Source allocations. Production obtains
+  // this existing ownership marker from its ordinary Native/Source binder.
+  if(sourceStorage)for(auto &global:module->globals())if(global.hasInitializer())
+    global.setMetadata("ebpfos.version.storage",MDNode::get(context,{}));
   for (auto &function : *module) {
     for (StringRef name : {"target-cpu", "target-features", "tune-cpu"})
       function.removeFnAttr(name);

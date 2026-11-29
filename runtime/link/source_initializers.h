@@ -197,6 +197,90 @@ static inline uint64_t rt_source_function_address(struct bpf_object *object,
  return 0;
 }
 
+static inline int rt_source_initializer_run(struct bpf_insn *code,size_t count)
+{
+ if(!count)return 0;
+ code[count++]=(struct bpf_insn){.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0};
+ code[count++]=(struct bpf_insn){.code=BPF_JMP|BPF_EXIT};
+ uint32_t frame=0;char log[4096]={};
+ LIBBPF_OPTS(bpf_prog_load_opts,options,
+  .prog_flags=BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
+  .log_level=4,.log_buf=log,.log_size=sizeof(log),
+  .trusted_stack_sizes=&frame,.trusted_stack_size_cnt=1);
+ int fd=bpf_prog_load(BPF_PROG_TYPE_SYSCALL,"source_init","GPL",code,count,&options);
+ if(fd<0) {
+  int error=-errno;fprintf(stderr,"Source initializer load error=%d: %s\n",error,log);return error;
+ }
+ LIBBPF_OPTS(bpf_test_run_opts,run);
+ int error=bpf_prog_test_run_opts(fd,&run)?-errno:0;close(fd);return error;
+}
+
+static inline uint64_t rt_source_native_address(const struct rt_source_native_storage *storage,
+                                               const char *name)
+{
+ for(size_t i=0;storage && i<storage->count;++i)
+  if(!strcmp(name,storage->symbols[i]))return storage->addresses[i];
+ return 0;
+}
+
+/* Pointer initializers in native auxiliary storage are resolved after the
+ * component's functions have JIT addresses. Static-call initialization uses
+ * Linux's own update, so already registered direct sites receive the target
+ * as well as the key field. This runs once, before component publication. */
+static inline int rt_source_native_initializers(struct rt_source_native_storage *storage,
+                                                struct bpf_object *object,
+                                                const void *bytes,size_t size)
+{
+ if(!storage)return 0;
+ Elf *elf=elf_memory((char *)bytes,size);if(!elf)return -EINVAL;
+ size_t names;int error=elf_getshdrstrndx(elf,&names)?-EINVAL:0;
+ struct bpf_insn *code=NULL;size_t count=0;struct btf *native=NULL;int update=0;
+ Elf_Scn *section=NULL;
+ while(!error && (section=elf_nextscn(elf,section))) {
+  GElf_Shdr header;if(!gelf_getshdr(section,&header)){error=-EINVAL;break;}
+  const char *name=elf_strptr(elf,names,header.sh_name);
+  if(!name || strcmp(name,".BPF.native_initializers"))continue;
+  Elf_Data *data=elf_getdata(section,NULL);if(!data)continue;
+  const char *cursor=data->d_buf,*end=cursor+data->d_size;
+  while(!error && cursor<end && *cursor) {
+   const char *fields[5];
+   for(unsigned i=0;i<5;++i) {
+    const char *next=memchr(cursor,0,end-cursor);if(!next){error=-EINVAL;break;}
+    fields[i]=cursor;cursor=next+1;
+   }
+   if(error)break;
+   uint64_t destination=rt_source_native_address(storage,fields[0]);
+   if(!destination){error=-ENOENT;break;}
+   destination+=strtoull(fields[1],NULL,10);
+   uint64_t value=rt_source_native_address(storage,fields[2]);
+   if(!value)value=rt_source_function_address(object,fields[2]);
+   if(!value){fprintf(stderr,"Source initializer unresolved symbol %s\n",fields[2]);error=-ENOENT;break;}
+   value+=strtoll(fields[3],NULL,10);
+   bool static_call=!strcmp(fields[4],"static_call");
+   if(static_call && !update) {
+    native=btf__load_vmlinux_btf();error=libbpf_get_error(native);
+    if(error){native=NULL;break;}
+    update=btf__find_by_name_kind(native,"__static_call_update",BTF_KIND_FUNC);
+    if(update<0){error=update;break;}
+   }
+   struct bpf_insn *grown=realloc(code,(count+10)*sizeof(*code));
+   if(!grown){error=-ENOMEM;break;}code=grown;
+   code[count++]=(struct bpf_insn){.code=BPF_LD|BPF_IMM|BPF_DW,.dst_reg=BPF_REG_1,.imm=(uint32_t)destination};
+   code[count++]=(struct bpf_insn){.imm=destination>>32};
+   unsigned reg=static_call?BPF_REG_3:BPF_REG_2;
+   if(static_call)code[count++]=(struct bpf_insn){.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_2};
+   code[count++]=(struct bpf_insn){.code=BPF_LD|BPF_IMM|BPF_DW,.dst_reg=reg,.imm=(uint32_t)value};
+   code[count++]=(struct bpf_insn){.imm=value>>32};
+   code[count++]=static_call?
+    (struct bpf_insn){.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_KFUNC_CALL,.imm=update}:
+    (struct bpf_insn){.code=BPF_STX|BPF_MEM|BPF_DW,.dst_reg=BPF_REG_1,.src_reg=BPF_REG_2};
+  }
+ }
+ elf_end(elf);btf__free(native);
+ if(!error)error=rt_source_initializer_run(code,count);
+ free(code);return error;
+}
+
 /* Populate only the loaded object's own data maps, once, before publication.
  * A short ordinary BPF program supplies map-value addresses in the kernel;
  * no address lookup, initialization guard or added call runs on a method path.
@@ -284,25 +368,7 @@ static inline int rt_source_initializers(struct bpf_object *object,
   }
  }
  elf_end(elf);
- if (!error && count) {
-  code[count++] = (struct bpf_insn){.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0};
-  code[count++] = (struct bpf_insn){.code=BPF_JMP|BPF_EXIT};
-  uint32_t frame = 0;char log[4096] = {};
-  LIBBPF_OPTS(bpf_prog_load_opts, options,
-   .prog_flags=BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL,
-   .log_level=4,.log_buf=log,.log_size=sizeof(log),
-   .trusted_stack_sizes=&frame,.trusted_stack_size_cnt=1);
-  int fd = bpf_prog_load(BPF_PROG_TYPE_SYSCALL,"source_init","GPL",code,count,&options);
-  if (fd < 0) {
-   error = -errno;
-   fprintf(stderr,"Source initializer load error=%d: %s\n",error,log);
-  }
-  else {
-   LIBBPF_OPTS(bpf_test_run_opts, run);
-   if (bpf_prog_test_run_opts(fd, &run)) error = -errno;
-   close(fd);
-  }
- }
+ if (!error) error=rt_source_initializer_run(code,count);
  free(code);return error;
 }
 #endif

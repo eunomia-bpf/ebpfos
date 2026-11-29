@@ -8,6 +8,7 @@
 #include <map>
 #include <set>
 #include "native_sequence_inputs.h"
+#include "source_native_storage.h"
 #include "native_scalar_results.h"
 #include "native_context_alignment.h"
 #include "../plan/koperation_emitter.h"
@@ -528,6 +529,7 @@ int main(int argc,char **argv) {
  // A variadic callee called at a fixed arity becomes a fixed-argument
  // function, the only form the verifier accepts.
  ebpfos::fixedArityCalls(*module);
+ ebpfos::emitSourceNativeStorage(*module);
  passes.run(*module);output.close();
  if(output.has_error()) {
   output.clear_error();errs()<<"retained incomplete BPF output: "<<pendingPath<<'\n';return OutputFailure;

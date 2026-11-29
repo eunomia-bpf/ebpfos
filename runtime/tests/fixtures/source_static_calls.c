@@ -18,6 +18,14 @@ __attribute__((noinline,used)) static long second(long a,long b,long c,long d,
 target_type volatile first_target=first,second_target=second;
 #ifdef SOURCE_SHARED_STATIC_CALLS
 long observed[8];
+#ifdef SOURCE_GENERATED_STATIC_DATA
+struct static_call_key {target_type func;unsigned long type;};
+struct static_call_key source_static_key={first,1};
+struct source_record {long values[2];long *pointer;};
+struct source_record source_record={{9,13},&source_record.values[1]};
+void *source_key_pointer=&source_static_key;
+void *source_key_offset=&source_static_key.type;
+#else
 unsigned long native_addresses[1] __attribute__((section(".data.native_addrs")))={0};
 extern long source_static_key[2];
 void *source_key_pointer=source_static_key;
@@ -35,6 +43,7 @@ __attribute__((section("syscall"))) int source_native_init(void *ctx)
  native_addresses[0]=(unsigned long)key;
  return 0;
 }
+#endif
 #else
 long observed[5];
 #endif
@@ -60,7 +69,14 @@ __attribute__((section("syscall"))) int storage_probe(void *ctx)
 {
  void *key;
  (void)ctx;
-#ifdef SOURCE_SHARED_STATIC_CALLS
+#ifdef SOURCE_GENERATED_STATIC_DATA
+ __asm__ volatile("leaq %c1(%%rip),%0" : "=r"(key) : "i"(&source_static_key) : "memory");
+ void *record;
+ __asm__ volatile("leaq %c1(%%rip),%0" : "=r"(record) : "i"(&source_record) : "memory");
+ if(record!=&source_record || source_record.values[0]!=9 || source_record.values[1]!=13 ||
+    source_record.pointer!=&source_record.values[1] || source_static_key.func!=first)return 128;
+ source_record.values[0]=42;
+#elif defined(SOURCE_SHARED_STATIC_CALLS)
  __asm__ volatile("leaq source_static_key(%%rip),%0" : "=r"(key) : : "memory");
 #else
  __asm__ volatile(".pushsection .data.source_static_call,\"aw\"\n\t.balign 8\n\t"
@@ -90,7 +106,13 @@ __attribute__((section("syscall"))) int storage_probe(void *ctx)
 __attribute__((section("syscall"))) int storage_peer(void *ctx)
 {
  void *key;(void)ctx;
+#ifdef SOURCE_GENERATED_STATIC_DATA
+ __asm__ volatile("leaq %c1(%%rip),%0" : "=r"(key) : "i"(&source_static_key) : "memory");
+ if(source_record.values[0]!=42 || source_record.values[1]!=13 ||
+    source_record.pointer!=&source_record.values[1])return 128;
+#else
  __asm__ volatile("leaq source_static_key(%%rip),%0" : "=r"(key) : : "memory");
+#endif
  observed[5]=bound(1,2,3,4,5,6,7,8);
  __static_call_update(key,0,(void *)second_target);
  observed[6]=bound(1,2,3,4,5,6,7,8);
