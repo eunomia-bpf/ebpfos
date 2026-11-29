@@ -77,7 +77,8 @@ def guest_head_watch(seeds=(), refill=False):
                 ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
                 streams[cpu].append((fd,ring,identity[0]))
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
-                    sample_type=0x104a6,format=(event/'format').read_text()))
+                    sample_type=0x104a6,format=(event/'format').read_text(),pid=os.getpid(),
+                    ring_address=ctypes.addressof(ctypes.c_char.from_buffer(ring)),ring_bytes=len(ring)))
                 if refill and name.startswith('ptview_refill_'): deferred.append(fd)
                 else: fcntl.ioctl(fd,0x2400,0)
                 descriptors.append(fd)
@@ -298,6 +299,7 @@ def main():
     p.add_argument('--wall-seconds', type=float, default=600, help='wall-clock bound for this untimed diagnostic')
     p.add_argument('--analyze-pages', action='store_true', help='stream retained page-source records without starting a guest')
     p.add_argument('--analyze-decisions', action='store_true', help='read retained perf data without starting a guest')
+    p.add_argument('--analyze-ring-tail', action='store_true', help='use the same reader on stopped-guest perf tails, separately from exported records')
     p.add_argument('--watch-pcp', action='store_true', help='untimed head writes and filtered malformed unlinks for all notified order0 PCP heads')
     p.add_argument('--watch-seed', type=Path, help='retained perf report supplying observed head addresses before asynchronous notifications')
     p.add_argument('--watch-normal-head-writes', action='store_true', help='observe each seeded Normal-zone unmovable head on every CPU, without software allocator probes')
@@ -312,6 +314,9 @@ def main():
         return
     if a.analyze_decisions:
         decision_report(a.out)
+        return
+    if a.analyze_ring_tail:
+        decision_report(a.out, trace_name='perf-ring-tail.trace')
         return
     config = json.loads(a.config.read_text())
     config.update(loop_mode='workloads', bootstrap_package=str(a.package),
@@ -359,7 +364,8 @@ def main():
             import tempfile
             with tempfile.TemporaryDirectory(prefix='ptview-watch-') as tmp:
                 observer = PageWriteObservation(Path(tmp)/'gdb', a.out, a.tree/'inputs/native.vmlinux',
-                    stall_only=a.observe_stall, snapshot_after_seconds=a.snapshot_after_seconds)
+                    stall_only=a.observe_stall, snapshot_after_seconds=a.snapshot_after_seconds,
+                    capture_perf=a.watch_pcp)
                 config['extra_qemu_args'] = list(config.get('extra_qemu_args', [])) + [
                     '-gdb', 'unix:'+str(observer.path)+',server=on,wait=off']
                 try:
@@ -461,18 +467,19 @@ def lifecycle_report(out):
 
 class PageWriteObservation:
     """Snapshot all vCPUs at a recorded fault or stall."""
-    def __init__(self, path, out, native, *, stall_only=False, snapshot_after_seconds=None):
+    def __init__(self, path, out, native, *, stall_only=False, snapshot_after_seconds=None, capture_perf=False):
         from threading import Event, Lock
         self.path, self.out = path, out
         self.stopping = Event()
         self.buffer, self.worker = b'', None
         self.snapshot_after_seconds, self.timer = snapshot_after_seconds, None
         self.start_lock = Lock()
+        self.perf_rings, self.capture_perf = [], capture_perf
         self.task_layout = None
-        if snapshot_after_seconds is not None:
+        if snapshot_after_seconds is not None or capture_perf:
             from tools.aot.elf import btf_dump
             import subprocess
-            wanted = {'task_struct', 'thread_struct', 'inactive_task_frame'}
+            wanted = {'task_struct', 'thread_struct', 'inactive_task_frame', 'mm_struct'}
             types = {row['name']:row for row in btf_dump(native)
                      if row.get('kind') == 'STRUCT' and row.get('name') in wanted}
             fields = {name:{member['name']:member['bits_offset']//8
@@ -501,6 +508,13 @@ class PageWriteObservation:
         self.buffer += data
         lines = self.buffer.split(b'\n'); self.buffer = lines.pop()
         for raw in lines:
+            if b'PTVIEW_PERF ' in raw:
+                try:
+                    row = json.JSONDecoder().raw_decode(raw.split(b'PTVIEW_PERF ',1)[1].decode())[0]
+                    if row.get('event') == 'raw_tracepoint' and row.get('ring_address'):
+                        self.perf_rings.append(row)
+                except (ValueError,UnicodeError):
+                    pass
             if b'rcu: INFO' in raw or b'BUG:' in raw:
                 self.begin_observation()
 
@@ -518,7 +532,9 @@ class PageWriteObservation:
                     scheduled_snapshot_seconds=self.snapshot_after_seconds))
                 engine.register_number('rip')
                 self.capture_stall(engine, record)
-                if self.task_layout is not None:
+                if self.capture_perf:
+                    self.capture_rings(engine, record)
+                if self.snapshot_after_seconds is not None:
                     self.capture_tasks(engine, record)
             except Exception as error:
                 record(dict(event='observer_error',error=str(error)))
@@ -559,6 +575,73 @@ class PageWriteObservation:
                 rbp = int.from_bytes(raw[:8], 'little')
             record(dict(event='stall_cpu', thread=thread, selected=selected,
                 registers=registers, stack_chunks=chunks, frames=frames, **row))
+
+    def capture_rings(self, engine, record):
+        """Read pending perf bytes through the owning mm, without changing tails.
+
+        The collector may stop scheduling at an allocator fault. Keep both
+        the complete stopped ring and its undrained interval. The latter is
+        decoded separately: bytes sent just before data_tail advances can
+        overlap the exported stream.
+        """
+        import gzip
+        rings = list(self.perf_rings)
+        fields = self.task_layout['fields']
+        def memory(address, length):
+            return b''.join(bytes.fromhex(engine.request(f'm{at:x},{min(1024,address+length-at):x}'))
+                            for at in range(address,address+length,1024))
+        def word(address):
+            return int.from_bytes(memory(address,8),'little')
+        owners = {}
+        task = self.task_layout['init_task']
+        seen = set()
+        wanted = {r['pid'] for r in rings}
+        while task not in seen and len(seen) < 512 and wanted-set(owners):
+            seen.add(task)
+            pid = int.from_bytes(memory(task+fields['task_struct']['pid'],4),'little')
+            if pid in wanted:
+                mm = word(task+fields['task_struct']['mm'])
+                owners[pid] = word(mm+fields['mm_struct']['pgd'])
+            task = word(task+fields['task_struct']['tasks'])-fields['task_struct']['tasks']
+        record(dict(event='perf_ring_owners',rings=len(rings),owners=len(owners),tasks=len(seen)))
+        with gzip.open(self.out/'perf-rings.jsonl.gz','wt',compresslevel=1) as raw, \
+                gzip.open(self.out/'perf-ring-tail.trace.gz','wb',compresslevel=1) as trace:
+            for ring in rings:
+                row = dict(registration=ring)
+                try:
+                    pgd = owners[ring['pid']]
+                    def user_memory(address,length):
+                        chunks = []
+                        while length:
+                            table = pgd
+                            for shift in (39,30,21,12):
+                                entry = word(table+((address>>shift)&511)*8)
+                                if not entry&1:raise ValueError('unmapped stopped ring page')
+                                if shift == 12 or (shift in (30,21) and entry&128):
+                                    physical = (entry&0x000ffffffffff000&~((1<<shift)-1))+(address&((1<<shift)-1))
+                                    break
+                                table = 0xffff888000000000+(entry&0x000ffffffffff000)
+                            size = min(length,4096-(address&4095))
+                            chunks.append(memory(0xffff888000000000+physical,size))
+                            address += size;length -= size
+                        return b''.join(chunks)
+                    import struct
+                    head,tail,offset,size = struct.unpack('<QQQQ',user_memory(ring['ring_address']+1024,32))
+                    data = user_memory(ring['ring_address']+offset,size)
+                    row.update(head=head,tail=tail,data_offset=offset,data_size=size,data_hex=data.hex())
+                    pending = head-tail
+                    row['overwritten'] = pending>size
+                    if 0 <= pending <= size:
+                        at = tail%size
+                        pending_data = data[at:at+pending]+data[:max(0,at+pending-size)]
+                        trace.write(pending_data)
+                        row['tail_bytes'] = len(pending_data)
+                    record(dict(event='perf_ring_snapshot',cpu=ring['cpu'],name=ring['name'],
+                        pending_bytes=pending,overwritten=row['overwritten'],tail_bytes=row.get('tail_bytes',0)))
+                except Exception as error:
+                    row['error'] = str(error)
+                    record(dict(event='perf_ring_error',cpu=ring['cpu'],name=ring['name'],error=str(error)))
+                raw.write(json.dumps(row)+'\n')
 
     def capture_tasks(self, engine, record):
         """Read process leaders and their saved stacks while CPUs are stopped.
@@ -970,7 +1053,7 @@ def perf_stream_records(stream, registrations, initial_offset=0):
     yield 'metadata', dict(counts=dict(counts),decoded_bytes=at,total_bytes=consumed,registrations=registrations)
 
 
-def perf_report(out):
+def perf_report(out, trace_name='allocator.trace'):
     """Select ownership evidence in bounded parallel passes over retained data."""
     import gzip
     from collections import Counter
@@ -978,7 +1061,7 @@ def perf_report(out):
     samples, trace_samples, lost, targets = [], [], [], set()
     counts, head_writer_counts = Counter(), Counter()
     decoded = total = sample_count = unlink_count = trace_count = linked_free_count = 0
-    for part in parallel_page_records(out, None, worker=decision_record_slice):
+    for part in parallel_page_records(out, None, worker=decision_record_slice, trace_name=trace_name):
         samples.extend(part['samples']);trace_samples.extend(part['trace_samples'])
         lost.extend(part['lost']);targets.update(part['targets'])
         counts.update(part['metadata']['counts'])
@@ -992,7 +1075,7 @@ def perf_report(out):
     # preceding valid unlinks for those same pages without retaining every
     # allocator execution sample in memory.
     if targets:
-        for part in parallel_page_records(out, targets, worker=decision_record_slice):
+        for part in parallel_page_records(out, targets, worker=decision_record_slice, trace_name=trace_name):
             samples.extend(part['samples'])
     samples.sort(key=lambda row:row['offset'])
     result=dict(counts=dict(counts),decoded_bytes=decoded,total_bytes=total,
@@ -1003,7 +1086,9 @@ def perf_report(out):
         head_writer_counts=[dict(id=identity,ip=ip,cpu=cpu,count=count)
                             for (identity,ip,cpu),count in sorted(head_writer_counts.items())],
         selection='All invalid unlinks and decision boundaries; free candidates whose old links name a notified order0 head; valid unlinks for selected pages. In all-CPU Normal-head mode, hardware writes are counted by event ID/IP/CPU with first and last samples per complete-record chunk; all other modes retain every head write. Full observations remain in the compressed input.')
-    with gzip.open(out/'perf-analysis.json.gz','wt',compresslevel=1) as stream:
+    report_name = 'perf-analysis.json.gz' if trace_name=='allocator.trace' else 'perf-ring-analysis.json.gz'
+    result['trace_input'] = trace_name
+    with gzip.open(out/report_name,'wt',compresslevel=1) as stream:
         json.dump(result,stream)
     return result
 
@@ -1077,7 +1162,7 @@ def decision_record_slice(spec):
         trace_count=trace_count,linked_free_count=linked_free_count,metadata=metadata)
 
 
-def decision_report(out):
+def decision_report(out, trace_name='allocator.trace'):
     """Join existing decision tracepoints to the observed PCP mutations."""
     import bisect
     import gzip
@@ -1094,7 +1179,7 @@ def decision_report(out):
         fields = dict(re.findall(r'(\w+)=([^\s]+)',match[3]))
         fields.update(time=float(match[1]),kind=match[2])
         (allocations if match[2]=='kmalloc' else frees).append(fields)
-    perf = perf_report(out)
+    perf = perf_report(out, trace_name=trace_name)
     if perf['trace_samples']:
         allocations, frees = [], []
         for sample in perf['trace_samples']:
@@ -1209,7 +1294,11 @@ def decision_report(out):
         decoded_bytes=perf['decoded_bytes'],total_bytes=perf['total_bytes'],
         lost_records=len(perf['lost']),joined=joined,
         faults=dict(Counter(name+'+'+offset for name,offset in re.findall(r'RIP:.*?\b([\w.]+)\+(0x[0-9a-f]+)',text))))
-    (out/'decision-analysis.json.gz').write_bytes(gzip.compress(json.dumps(result,indent=2).encode(),1))
+    result['trace_input'] = trace_name
+    result['stream_boundary'] = ('Stopped perf tails can overlap exported bytes; this report is separate and its counts are not added to the exported stream.'
+                                if trace_name!='allocator.trace' else 'Exported perf stream only.')
+    report_name = 'decision-analysis.json.gz' if trace_name=='allocator.trace' else 'decision-ring-analysis.json.gz'
+    (out/report_name).write_bytes(gzip.compress(json.dumps(result,indent=2).encode(),1))
     print(json.dumps({k:v for k,v in result.items() if k not in
         ('joined','invalid_unlinks','linked_free_candidates','first_cross_cpu_writes','refill_histories')}))
     print(json.dumps(dict(invalid_unlink_count=len(invalid_unlinks),linked_free_candidate_count=len(linked_frees))))
@@ -1255,7 +1344,7 @@ def page_record_slice(spec):
     return dict(counts=counts,lost=lost,targets=discovered,histories=dict(histories),metadata=metadata)
 
 
-def parallel_page_records(out, targets, *, worker=page_record_slice):
+def parallel_page_records(out, targets, *, worker=page_record_slice, trace_name='allocator.trace'):
     """Bound memory while parsing independent complete-record chunks on all cores."""
     import gzip
     import os
@@ -1282,8 +1371,8 @@ def parallel_page_records(out, targets, *, worker=page_record_slice):
             # Preserve the original decoder's partial tail accounting.
             yield (pending,offset,registrations,targets)
     workers=os.cpu_count() or 1
-    path=out/'allocator.trace'
-    stream=path.open('rb') if path.exists() else gzip.open(out/'allocator.trace.gz','rb')
+    path=out/trace_name
+    stream=path.open('rb') if path.exists() else gzip.open(str(path)+'.gz','rb')
     with stream, ProcessPoolExecutor(max_workers=workers) as pool:
         parts=chunks(stream)
         while batch := list(islice(parts,workers)):

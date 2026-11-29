@@ -2718,3 +2718,15 @@ run without a new guest. These incomplete reports never decide trusted
 publication. Peak observed PSS is6,469,108,736bytes for2392,
 1,886,376,960bytes for2393 and46,541,824bytes for2395. Frozen images,
 Native, kernel, original timing settings and paper remain unchanged.
+
+To observe a possible undelivered perf tail, the existing guest observer now
+reports each mmap address and its process PID with the normal perf registration.
+At the existing fault-triggered stop, the same RSP observer finds that process's
+mm from Native BTF and walks its page tables to read the rings. It retains each
+complete ring, head/tail and errors in compressed raw, plus the readable pending
+interval. It changes no guest head/tail, allocator operation or publication.
+The existing parallel decoder accepts that separate tail input; its report
+explicitly does not add counts to the exported stream, since a collector can
+send bytes just before updating its tail. No breakpoint or timing observation
+is added. Actual stopped-ring reads and any missing fault sample still require
+KVM evidence; this is an observation extension, not a repaired allocator.
