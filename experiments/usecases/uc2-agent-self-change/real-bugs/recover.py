@@ -391,6 +391,16 @@ def defect_replay_report(replays, record, out, dry_run=False):
                         result["symbol"] = match.group(1) if match else ""
                         result["evidence"] = str(log)
                         break
+            if row['status'] == 'CODEGEN_ERROR':
+                compiled = (Path(row['preparation']).parent / row['version'] /
+                            'component' / 'compiled')
+                for error_file in sorted(compiled.glob('*/result.json')):
+                    diagnostic = json.loads(error_file.read_text()).get('error', '')
+                    match = re.search(r'call to (?:function )?[\x27\x22]?([A-Za-z_][\w.$]*)',
+                                      diagnostic)
+                    if match:
+                        result.update(symbol=match.group(1), evidence=str(error_file))
+                        break
         elif version and version.get("verdict") not in ("verified", "rejected"):
             rows = json.loads(Path(version["verdict_file"]).read_text())
             origin = version["origin"]
