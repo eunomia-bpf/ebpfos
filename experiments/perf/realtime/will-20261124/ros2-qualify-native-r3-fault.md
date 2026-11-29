@@ -3467,3 +3467,25 @@ workload starts. The callback-boundary hypothesis is not supported by this
 result. No requested deadline/p99/interval/TPS metric exists. Full raw stays
 in the store; task-visitor-scoped-run-2487/summary.json and the CSV retain
 this result. No unchanged component or observation guest is repeated.
+
+Source review identifies an address-origin defect in the proposed operation
+visitor: it rereads the live original data slot during collection and treats
+that mutable value as the immutable executable to patch. This differs from
+the component's stable source identity already used by the method loader.
+The CPA observations establish invalid requested addresses, but do not trace
+the exact earlier read that produced either value. The next correction uses
+the existing component.entry/ declaration tag from the program's root BTF,
+resolves its existing Native symbol, and passes a local copy of that address
+to the same pointer-change encoder. Selection, proposed target bytes,
+ownership, errors and collector layout are unchanged. No validation branch,
+fallback, admission decision or ordinary call-path operation is added.
+
+Parallel inspection of the actual retained operation objects finds339distinct
+object/program records in53objects; each has exactly one component.entry/
+tag and it equals the logical callable name. All268distinct names resolve to
+unique nonzero canonical Native FUNC symbols. These are input/transport facts,
+not coverage or execution results. bpf_method_program_address already reads
+the same root tag for source callable identity. This correction removes the
+mutable-slot reread generically for this C-version producer; the next actual
+emitted closure and scoped run must establish whether it clears the observed
+CPA failure. The hypothesis is not promoted to an observed first bad read.
