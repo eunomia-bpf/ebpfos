@@ -109,7 +109,10 @@ word unrelated(void){return untouched.pointer!=0;}
     classifier=toolchain.path('layout-types')
     report=tmp_path/'anonymous-types.json'
     subprocess.run([classifier,tmp_path/'anonymous-old.bc',tmp_path/'anonymous-new.bc',report,'object=object'],check=True)
-    assert json.loads(report.read_text())['types'][0]['strategy']=='core'
+    description=json.loads(report.read_text())['types'][0]
+    assert description['strategy']=='core'
+    assert all(row['kind']=='retained' and row['same_source_representation']
+               for row in description['field_changes'])
     # Changing the first anonymous field must remain visible when a later
     # anonymous field retains its representation and its empty DWARF name.
     changed=tmp_path/'anonymous-changed.c'
@@ -118,7 +121,10 @@ word unrelated(void){return untouched.pointer!=0;}
         'union {word second,second_alias;};word value,other;};struct object state;')
     subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',changed,'-o',tmp_path/'anonymous-changed.bc'],check=True)
     subprocess.run([classifier,tmp_path/'anonymous-old.bc',tmp_path/'anonymous-changed.bc',report,'object=object'],check=True)
-    assert json.loads(report.read_text())['types'][0]['strategy']=='epoch'
+    description=json.loads(report.read_text())['types'][0]
+    assert description['strategy']=='epoch'
+    changed=[row for row in description['field_changes'] if row.get('same_source_representation') is False]
+    assert len(changed)==1 and 'first' in changed[0]['field']
 
     # A candidate's source declaration need not repeat Native TLS storage.
     # Preserve the actual original allocation's storage class in its import.

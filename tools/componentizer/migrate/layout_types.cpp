@@ -76,20 +76,36 @@ bool integer(DIDerivedType *field) {
 }
 json::Object classify(StringRef name,DICompositeType *old,DICompositeType *next) {
  std::string strategy="epoch",reason="changed representation or removed field";
+ json::Array changes;
  if(same(old,next)) {strategy="unchanged";reason="same complete source layout";}
  else try {
   auto before=fields(old),after=fields(next);bool retained=true,added=false,plain=true,moved=false;
   for(auto &[name,field]:before) {
    auto found=after.find(name);
-   if(found==after.end()){retained=false;continue;}
+   if(found==after.end()){
+    retained=false;
+    changes.push_back(json::Object{{"field",name},{"kind","removed"},
+     {"old_bits",int64_t(field->getOffsetInBits())},{"old_size_bits",int64_t(field->getSizeInBits())}});
+    continue;
+   }
    auto *other=found->second;
-   retained&=field->getSizeInBits()==other->getSizeInBits()&&
+   bool compatible=field->getSizeInBits()==other->getSizeInBits()&&
     field->getAlignInBits()==other->getAlignInBits()&&field->getFlags()==other->getFlags()&&
     component_link::sameSourceAnnotations(field->getAnnotations(),other->getAnnotations())&&
     same(field->getBaseType(),other->getBaseType());
+   retained&=compatible;
    moved|=field->getOffsetInBits()!=other->getOffsetInBits();
+   if(!compatible||field->getOffsetInBits()!=other->getOffsetInBits())
+    changes.push_back(json::Object{{"field",name},{"kind","retained"},
+     {"old_bits",int64_t(field->getOffsetInBits())},{"new_bits",int64_t(other->getOffsetInBits())},
+     {"old_size_bits",int64_t(field->getSizeInBits())},{"new_size_bits",int64_t(other->getSizeInBits())},
+     {"same_source_representation",compatible}});
   }
-  for(auto &[name,field]:after)if(!before.count(name)){added=true;plain&=integer(field);}
+  for(auto &[name,field]:after)if(!before.count(name)){
+   added=true;plain&=integer(field);
+   changes.push_back(json::Object{{"field",name},{"kind","added"},
+    {"new_bits",int64_t(field->getOffsetInBits())},{"new_size_bits",int64_t(field->getSizeInBits())}});
+  }
   bool recordContract=old->getTag()==next->getTag()&&old->getFlags()==next->getFlags()&&
    old->getAlignInBits()==next->getAlignInBits()&&
    component_link::sameSourceAnnotations(old->getAnnotations(),next->getAnnotations());
@@ -100,7 +116,7 @@ json::Object classify(StringRef name,DICompositeType *old,DICompositeType *next)
  }catch(const std::exception &error){reason=error.what();}
  return json::Object{{"type",name},{"target_type",next->getName()},
   {"strategy",strategy},{"reason",reason},{"old_bytes",int64_t(old->getSizeInBits()/8)},
-  {"new_bytes",int64_t(next->getSizeInBits()/8)}};
+  {"new_bytes",int64_t(next->getSizeInBits()/8)},{"field_changes",std::move(changes)}};
 }
 }
 int main(int argc,char **argv) {
