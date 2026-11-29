@@ -3338,3 +3338,13 @@ and the CSV retain the compact result immediately. The next source change
 uses existing kvrealloc and its matching kvfree in the same collector and
 consumer closure. No image, allocator budget, benchmark setting, paper or
 publication predicate changes; independent2476 still reads the current package.
+
+The collector now uses existing kvrealloc for the same owned metadata/payload
+allocation, and the source-local rule_prepare_view releases it with kvfree.
+The existing root imports this consumer together with its collector. The
+frozen Native already supplies both allocation APIs; their signatures and
+Native-callable symbols are present. Payload relocation/rebasing, visitor
+order, allocation-failure return and deferred preparation are unchanged.
+This repairs the observed contiguous-allocation limit without tuning a
+budget or adding a check. The single output remains unchanged until2476
+finishes reading it; the next producer is queued after that reader.

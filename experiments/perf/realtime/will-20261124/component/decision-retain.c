@@ -34,7 +34,8 @@ int ebpfos_rule_bind_view(struct ebpfos_rule_decision *decision)
  * the existing changes allocation until ptview_prepare consumes the list.
  * Metadata stays contiguous for the frozen consumer; payload slots follow
  * its capacity. Growing the allocation moves those slots and their pointers
- * together. The existing rule_prepare_view frees the complete allocation.
+ * together. kvrealloc permits this publication-time buffer to exceed the
+ * physically contiguous allocation limit; the paired consumer uses kvfree.
  */
 static int collect_change(unsigned long address, const void *bytes, size_t size, void *opaque)
 {
@@ -45,8 +46,8 @@ static int collect_change(unsigned long address, const void *bytes, size_t size,
   if (set->count == set->capacity) {
    unsigned int i, previous = set->capacity;
    unsigned int capacity = previous ? previous * 2 : 16;
-   struct ebpfos_ptview_change *next = krealloc_array(set->changes, capacity,
-     sizeof(*next) + PAGE_SIZE, GFP_KERNEL);
+   struct ebpfos_ptview_change *next = kvrealloc(set->changes,
+     (size_t)capacity * (sizeof(*next) + PAGE_SIZE), GFP_KERNEL);
    if (!next) return -ENOMEM;
    owned = (unsigned char *)(next + capacity);
    memmove(owned, next + previous, (size_t)set->count * PAGE_SIZE);
@@ -59,6 +60,19 @@ static int collect_change(unsigned long address, const void *bytes, size_t size,
   bytes += part;address += part;size -= part;
  }
  return 0;
+}
+
+static struct ebpfos_ptview *rule_prepare_view(struct bpf_operations_set *operations,
+ struct ebpfos_task_view_request *tasks)
+{
+ struct binding_changes changes = {};
+ struct ebpfos_ptview *view = NULL;
+ int error = bpf_operations_visit_changes(operations, collect_change, &changes);
+ if (!error) error = ebpfos_rule_task_visit_changes(tasks, collect_change, &changes);
+ if (!error && changes.count)
+  view = ebpfos_ptview_prepare(changes.changes, changes.count, NULL);
+ kvfree(changes.changes);
+ return error ? ERR_PTR(error) : view;
 }
 
 /* Frozen Native inlines rule_prepare_view and takes collect_change's address.
