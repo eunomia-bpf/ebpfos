@@ -1,0 +1,85 @@
+{
+  "jobs": [
+    {
+      "job": 2567,
+      "trial": "1795939104090995537",
+      "request": "/workspaces/store/queue/job-2567/trials/1795939104090995537/request.json",
+      "returncode": 0
+    },
+    {
+      "job": 2568,
+      "trial": "1795939105439809647",
+      "request": "/workspaces/store/queue/job-2568/trials/1795939105439809647/request.json",
+      "returncode": 0
+    },
+    {
+      "job": 2569,
+      "trial": "1795939132735123356",
+      "request": "/workspaces/store/queue/job-2569/trials/1795939132735123356/request.json",
+      "returncode": 0
+    },
+    {
+      "job": 2570,
+      "trial": "1795939146701604118",
+      "request": "/workspaces/store/queue/job-2570/trials/1795939146701604118/request.json",
+      "returncode": 0
+    },
+    {
+      "job": 2571,
+      "trial": "1795939151356395870",
+      "request": "/workspaces/store/queue/job-2571/trials/1795939151356395870/request.json",
+      "returncode": 0
+    },
+    {
+      "job": 2572,
+      "trial": "1795939152457696095",
+      "request": "/workspaces/store/queue/job-2572/trials/1795939152457696095/request.json",
+      "returncode": null
+    },
+    {
+      "job": 2573,
+      "trial": "1795939153501780768",
+      "request": "/workspaces/store/queue/job-2573/trials/1795939153501780768/request.json",
+      "returncode": null
+    },
+    {
+      "job": 2574,
+      "trial": "1795939154480352554",
+      "request": "/workspaces/store/queue/job-2574/trials/1795939154480352554/request.json",
+      "returncode": null
+    },
+    {
+      "job": 2575,
+      "trial": "1795939155724642276",
+      "request": "/workspaces/store/queue/job-2575/trials/1795939155724642276/request.json",
+      "returncode": null
+    },
+    {
+      "job": 2576,
+      "trial": "1795939167960382437",
+      "request": "/workspaces/store/queue/job-2576/trials/1795939167960382437/request.json",
+      "returncode": null
+    },
+    {
+      "job": 2577,
+      "trial": "1795939169001009694",
+      "request": "/workspaces/store/queue/job-2577/trials/1795939169001009694/request.json",
+      "returncode": null
+    },
+    {
+      "job": 2578,
+      "trial": "1795939170058913897",
+      "request": "/workspaces/store/queue/job-2578/trials/1795939170058913897/request.json",
+      "returncode": null
+    },
+    {
+      "job": 2579,
+      "trial": "1795939176472470490",
+      "request": "/workspaces/store/queue/job-2579/trials/1795939176472470490/request.json",
+      "returncode": null
+    }
+  ],
+  "Source_frontends": 0,
+  "image_compilation": 0,
+  "per_job_storage_plan": "existing linked-storage-plan.json; all under2GB"
+}

@@ -1,0 +1,26 @@
+{
+  "job": 2566,
+  "package": "stage12",
+  "entry_loads": 103,
+  "functions": 1257,
+  "function_copies": 129471,
+  "receipt_bytes": 4834377,
+  "gzip_bytes": 47437,
+  "memory": {
+    "before": {
+      "MemFree": "1978616 kB",
+      "MemAvailable": "1968876 kB",
+      "Unevictable": "27516 kB",
+      "Slab": "5644 kB",
+      "SUnreclaim": "5644 kB"
+    },
+    "after": {
+      "MemFree": "1815728 kB",
+      "MemAvailable": "1805988 kB",
+      "Unevictable": "32200 kB",
+      "Slab": "91540 kB",
+      "SUnreclaim": "91540 kB"
+    }
+  },
+  "scope": "focused successful load in empty cgroup; no application performance claim"
+}
