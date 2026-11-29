@@ -34,9 +34,15 @@ downloading, and `log -S'do_mmap(' v7.1.8 -- mm/util.c` still returns 96b8e09b0.
 A third caller needed no guard because its query disappeared:
 `experiments/usecases/update-stream-20261124/packages.py` read each commit's
 date with `show -s --format=%ct`, and now takes `commit_unix` from the
-retained `continuous-20261128/real-fixes.json` (c119d0d27f). The remaining
+retained `continuous-20261128/real-fixes.json` (c119d0d27f). A fourth needed the guard because it reads release tags:
+`experiments/usecases/component-composition/alternate.py:release_text` serves
+`pair.py`, `probe_release.py` and `relatives.py`, and tags such as `v7.2-rc1`
+and `v6.16` are absent from the local store. It now sets the variable; a
+present tag still returns the file and an absent one raises in under a
+second. The remaining
 kernel callers (`tools/aot/tree.py`, `prepare.py`, `recover.py`) run only
-`rev-parse`/`checkout`, which read no absent object.
+`rev-parse`/`checkout`, which read no absent object, and
+`four_family.py`'s `show c6426300d8:<path>` reads the checked-out commit.
 
 Location of the current rule: this lesson plus the coordinator's 2026-11-29
 03:00 UTC note; no tool enforces it, so each caller sets the variable.
