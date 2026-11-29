@@ -149,8 +149,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 ### 10. A–F 选项统计 —— 部分
 
-- 04-log15（8e06b96e1e）：在 20,980 个 verified 中每十个抽一个，共 2,098 个；2,089 份完整日志，9 份 ENOSPC。
-- 按程序计（含私有子程序）：A 306、B 829、C 1,529、D 1,529、E 247；370 个程序没有 A–E 记录。
+- 04-log15（8e06b96e1e）：在 20,980 个 verified 中每十个抽一个，共 2,098 个；2,089 份完整日志、9 份日志 ENOSPC（`log15-plan.json:53`）。
+- 按程序计（记录第 10 行 "Named use anywhere in its loaded program" 一列，含私有子程序）：A 306、B 829、C 1,529、D 1,529、E 247；370 个程序没有 A–E 记录（1,719 个至少有一条）。
 - 冻结 verifier 没有 F 的记录点，F 记为 unknown。
 
 还缺：F；全体数量（普查日志是统计级，全体 unknown）；反事实，即关掉某个选项后接受数降多少。
