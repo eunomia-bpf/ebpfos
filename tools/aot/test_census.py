@@ -185,7 +185,10 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     (packed/'entries.json').write_text(json.dumps(frozen))
     snapshot = packed/'object-0.o.gz'
     from tools.aot.elf import ELF
-    original_elf, packed_elf = ELF(obj, machine=247), ELF(snapshot, machine=247)
+    from runtime.link.image import pack_object
+    nested=tmp_path/'coordinator-retained.o.gz';nested.write_bytes(gzip.compress(snapshot.read_bytes()))
+    unpacked=tmp_path/'retained-runtime.o';pack_object(nested,unpacked,compress=False)
+    original_elf, packed_elf = ELF(obj, machine=247), ELF(unpacked, machine=247)
     assert next(s.data for s in packed_elf.sections if s.name == '.BPF.koperations') == b'7\0first\0' b'7\0other\0'
     for section in packed_elf.sections:
         if section.header[2] & 4 or section.name in ('.BTF', '.BTF.ext'):

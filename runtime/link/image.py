@@ -19,7 +19,7 @@ import zlib
 
 from tools.aot.elf import rename_repeated_sections
 from tools.aot.frames import frames
-from tools.aot.outputs import point,retained_gzip_path
+from tools.aot.outputs import point,retained_gzip_path,open_retained_gzip
 from .components import source_identity
 from .pipeline import codegen_flags, emit, run, stage
 
@@ -255,9 +255,9 @@ def link_objects(entries,out,*,linker,jobs):
     def unpack(item):
         source,destination=item
         pack_object(source,destination,compress=False)
-    with thread_map(unpack,list(zip(objects,inputs)),jobs=jobs)as work:list(work)
     linked=out/'linked.o'
     try:
+        with thread_map(unpack,list(zip(objects,inputs)),jobs=jobs)as work:list(work)
         run(out,'elf-link',[linker,linked,*inputs])
         return [dict(row,object=str(linked.resolve()))for row in entries]
     finally:
@@ -277,7 +277,7 @@ def pack_object(path, destination, *, compress=True):
             compressed = source.read(2) == b'\x1f\x8b'
         if compressed:
             original = Path(folder)/'input.o'
-            with gzip.open(path, 'rb') as source, original.open('wb') as output:
+            with open_retained_gzip(path) as source, original.open('wb') as output:
                 shutil.copyfileobj(source, output)
         else:
             original = path

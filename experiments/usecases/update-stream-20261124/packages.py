@@ -301,10 +301,9 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
 
 def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
     """Repackage emitted ELF only; do not restore Source or regenerate stages."""
-    import gzip
     from concurrent.futures import ThreadPoolExecutor
     from runtime.link.image import link_objects,prepare
-    from tools.aot.outputs import retained_gzip_path
+    from tools.aot.outputs import retained_gzip_path,open_retained_gzip
     from tools.toolchain import path as tool_path
     records=[]
     for number in stages:
@@ -312,10 +311,8 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
         entries=json.loads((folder/'entries.json').read_text())
         objects=list(dict.fromkeys(retained_gzip_path(row['object'])for row in entries))
         def size(path):
-            with path.open('rb')as stream:compressed=stream.read(2)==b'\x1f\x8b'
-            if not compressed:return path.stat().st_size
             total=0
-            with gzip.open(path,'rb')as stream:
+            with open_retained_gzip(path)as stream:
                 while block:=stream.read(1024*1024):total+=len(block)
             return total
         with ThreadPoolExecutor(max_workers=jobs)as pool:sizes=list(pool.map(size,objects))

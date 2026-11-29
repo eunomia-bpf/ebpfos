@@ -13,6 +13,7 @@ import json
 import subprocess
 import time
 import ctypes as C
+from contextlib import contextmanager,ExitStack
 from pathlib import Path
 
 
@@ -38,6 +39,19 @@ def retained_gzip_path(path):
     """Read a logical output or its in-place lossless gzip representation."""
     path=Path(path).resolve()
     return path if path.exists() else path.with_name(path.name+'.gz')
+
+
+@contextmanager
+def open_retained_gzip(path):
+    """Stream through lossless gzip wrappers, including external retention."""
+    import gzip
+    with ExitStack()as stack:
+        stream=stack.enter_context(retained_gzip_path(path).open('rb'))
+        while True:
+            magic=stream.read(2);stream.seek(0)
+            if magic!=b'\x1f\x8b':break
+            stream=stack.enter_context(gzip.GzipFile(fileobj=stream,mode='rb'))
+        yield stream
 
 
 def set_aside(path):
