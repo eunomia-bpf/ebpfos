@@ -398,3 +398,38 @@ returns0;the queue-selected request is USECASE/KVM with8GiB reference and
 The actual request and running status are retained in
 `extent-tree-focus/controller-application-exit-job.json`. No application,
 controller-exit or139 repair outcome is claimed at submission.
+
+Application-context exit diagnostic2657 and reader2661 both finish0. The
+question is whether the original2631 interpreter-exit139 reproduces with
+standard faulthandler enabled after the passing three no-application controls.
+Setup remains the same six retained late packages,continuous HTTP/Redis/PG
+applications,frozen Native2GiB/four-vCPU guest and eight30-second windows,
+with one final rollback. No Source/image generation or full stream replay
+occurs. Launch,controller,PG worker and PG check all return0;rollback and
+detach return0. Neither controller log nor serial has a Python fatal header,
+segmentation-fault header,traceback,Oops or kernel-panic header. This fails to
+reproduce139;it does not establish a cause or a repair of2631.
+
+| Stage | Bound/produced text | Selection syscall ms | Client gap median ms | p95 ms | p99/max ms |
+|---|---:|---:|---:|---:|---:|
+| stage-12 | 52/52 | 12.764709 | 293.1815 | 1494.569238 | 1660.412 |
+| stage-13 | 51/52 | 0.212085 | 150.97902299999998 | 1007.369 | 1045.394 |
+| stage-14 | 53/54 | 0.166784 | 17.078459000000002 | 201.899 | 279.244 |
+| stage-16 | 54/55 | 0.124933 | 1705.1516285 | 1991.049 | 2270.176 |
+| stage-17 | 58/59 | 0.237965 | 356.5669615 | 1936.356 | 1992.129 |
+| stage-18 | 58/59 | 0.197444 | 60.016 | 203.378 | 1242.769 |
+
+Each selection has one syscall observation;gap quantiles cover32 client
+groups at that step,not repeated publications or an isolated kernel pause.
+All six versions select some produced text;only stage12 selects all produced
+text. The other five retain the same ext4_fc_commit missing-SCT diagnostic.
+This is partial-entry application,not complete patch or14-candidate coverage.
+The reader retains all40 application/window rows and each step's failures
+in `extent-tree-focus/cumulative-late-exit-diagnostic-report/`. The PG logs
+contain604612 total transactions,including preloading,with no parse errors;
+PG worker/check0,8000 compared keys,no client errors and no HTTP continuity
+failures remain separate observations. Full original output is retained in
+the raw run and its report archive;exact requests/receipts/outcomes are in
+`extent-tree-focus/controller-application-exit-job.json`. No benefit verdict
+is calculated. The original2631 failure and Source-only mutable-call binding
+remain unresolved;another identical application run is not scheduled.

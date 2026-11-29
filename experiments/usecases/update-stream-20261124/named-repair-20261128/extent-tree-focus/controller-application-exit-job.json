@@ -47,10 +47,168 @@
       "start": "2026-11-29T12:29:42.531922402Z"
     }
   },
-  "recorded_utc": "2026-11-29T12:30:50.539119+00:00",
+  "recorded_utc": "2026-11-29T13:28:16.121481+00:00",
   "memory_available_gib_before_launch": 26,
   "named_fault_of_job": 2631,
   "dry_run_returncode": 0,
   "scope": "one application-context exit139 diagnostic;no full stream or benefit replay;five missing-SCT roots still unresolved",
-  "application_outcome_at_submission": null
+  "application_outcome_at_submission": null,
+  "jobs": [
+    {
+      "job": 2657,
+      "trial": "1795955381738392070",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/perf/driver-upgrade/network.py",
+          "--tree",
+          "/workspaces/store/trees/edit-loop-native",
+          "--applications",
+          "/workspaces/store/apps/static",
+          "--run",
+          "20261129-update-stream-extent-cumulative-late-exit-diagnostic",
+          "--image",
+          "native",
+          "--package",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-4-20261129/stage-04/package",
+          "--map-create-package",
+          "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+          "--update-stream",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/cumulative-late-exit-diagnostic.json",
+          "--postgres-data-disk",
+          "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+          "--segment-seconds",
+          "30",
+          "--switch-markers",
+          "--record-update-memory"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2657",
+        "key": "job-2657",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2657"
+      },
+      "receipt": {
+        "job": "2657",
+        "key": "job-2657",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2657/trials/1795955381738392070/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T12:29:42.420303085Z",
+              "start": "2026-11-29T12:29:42.531922402Z",
+              "end": "2026-11-29T13:20:28.626808755Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795958429.532509,
+        "returncode": 0
+      }
+    },
+    {
+      "job": 2661,
+      "trial": "1795958831504533992",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+          "--source",
+          "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-exit-diagnostic",
+          "--out",
+          "experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/cumulative-late-exit-diagnostic-report",
+          "--primary",
+          "postgres",
+          "--stream-plan",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/cumulative-late-exit-diagnostic.json"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2661",
+        "key": "job-2661",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2661"
+      },
+      "receipt": {
+        "job": "2661",
+        "key": "job-2661",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2661/trials/1795958831504533992/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T13:27:12.066778886Z",
+              "start": "2026-11-29T13:27:12.186047470Z",
+              "end": "2026-11-29T13:27:22.638164582Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795958843.0171888,
+        "returncode": 0
+      }
+    }
+  ],
+  "outcome": {
+    "complete": true,
+    "original_outcomes_passed": true,
+    "controller_returncode": 0,
+    "guest_application_returncodes": {
+      "launch.rc": 0,
+      "segment-loader.rc": 0,
+      "segment-pgbench.rc": 0,
+      "segment-pg-check.rc": 0
+    },
+    "segments": 8,
+    "pg_transaction_rows": 604612,
+    "pg_log_parse_errors": [],
+    "keys_checked": 8000,
+    "mismatched_keys": [],
+    "client_errors": [],
+    "http_continuity_failures": 0,
+    "any_entry_applied": 6,
+    "all_produced_text_entries_applied": 1,
+    "rollback_returncode": 0,
+    "controller": {
+      "functions": 59,
+      "operations": 6,
+      "component_loads": 6,
+      "policy_loads": 7,
+      "segments": 8,
+      "rollback_returncode": 0,
+      "detach_returncode": 0,
+      "detach_errno": 0
+    },
+    "raw_directory": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-exit-diagnostic-report-raw"
+  },
+  "report": "experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/cumulative-late-exit-diagnostic-report",
+  "named_fault_reproduced": false,
+  "fault_repaired": false,
+  "diagnostic_limit": "Application-context exit139 did not reproduce;faulthandler did not fire. Original2631 failure remains;no cause or repair established. Five missing SCT roots remain. PG rows include preload,not just fixed windows.",
+  "crash_headers": {
+    "guest/link-1-1.log.gz": [],
+    "guest-serial.log.gz": []
+  }
 }

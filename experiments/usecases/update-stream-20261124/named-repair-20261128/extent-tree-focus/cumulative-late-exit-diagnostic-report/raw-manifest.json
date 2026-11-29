@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-exit-diagnostic-report-raw/clients-2.raw.tar.gz",
+    "bytes": 34946587,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-exit-diagnostic-report-raw/metadata.raw.tar.gz",
+    "bytes": 34681188,
+    "files": 141
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-exit-diagnostic-report-raw/clients-3.raw.tar.gz",
+    "bytes": 35052758,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-exit-diagnostic-report-raw/clients-1.raw.tar.gz",
+    "bytes": 34894018,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-extent-cumulative-late-exit-diagnostic-report-raw/clients-0.raw.tar.gz",
+    "bytes": 33324323,
+    "files": 8
+  }
+]
