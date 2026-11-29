@@ -497,7 +497,7 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | 9 体积和内存 | 完成 | 规则代价（59bd8d1644）；保留旧版本 JIT 24.4 MB，只保留存地址程序后 17.3 MB（a8d4868a33） |
 | 10 A–F 统计 | 完成 | 8e06b96e1e，C 与 D 总是同时出现（af535c38e1） |
 | 11 并发高频切换 | 完成 | 每臂 4,000 次切换，混用 0；退役：不替换组件的对照 **10 次 10 过**（a21368e553），0 条 guest OOM；boot 间散布 2.0× HTTP（354–707） |
-| 12 103 对真实修复 | 有结果 | 六次重放后两端都拒 69、两端都过 17、1 对"拒→过"（60 `__check_buffer_access`，`correspondence=FILE_UNCHANGED`，不作检出证据）、16 对未定（加载完整口径），132 个重放槽里 32 个无终局判定（103 对共 206 槽，`analysis.md:15`），fully_decided 85、verdict_pairs 87（defect-pairs-20261128，b8105f82eb → 41c2b9fabd → cf5f3beebd → 4ed5fd3061 → c4f33c0668）；另有与本集不相交的 40 对内存安全集旧拒新过 1（MS010，292a673a6e） |
+| 12 103 对真实修复 | 有结果 | 七次重放后两端都拒 69、两端都过 17、1 对"拒→过"（60 `__check_buffer_access`，`correspondence=FILE_UNCHANGED`，不作检出证据）、16 对未定（加载完整口径），132 个版本槽里 32 个无终局判定（87 拒 / 26 输入缺失 / 13 verified / 5 加载基础设施 / 1 不完整），fully_decided 85、verdict_pairs 87（defect-pairs-20261128，b8105f82eb → 41c2b9fabd → cf5f3beebd → 4ed5fd3061 → c4f33c0668 → 0eeb7bb40c → d553535dbb）；另有与本集不相交的 40 对内存安全集旧拒新过 1（MS010，292a673a6e） |
 
 另：AOT ext4 分层替换完成（1720，c83292f1b4），99 个 verified、743 个 trusted 按请求加载，800/800 入口换上并恢复。
 
