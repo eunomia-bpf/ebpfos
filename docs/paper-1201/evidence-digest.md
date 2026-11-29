@@ -314,8 +314,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 | 项 | 状态 | 一句话 |
 |---|---|---|
 | A1 退役回归 | 部分 | 每次启动约 100 次回调，派发到已释放代码 0 次；靠 holder 保活，冻结释放路径的缺口没有修；**不替换组件的十次对照全过**（a21368e553），带组件启动的 14 次关账里 8 次整体失败（AOT 1417 关账后 AOT 8 次 4 过、Native 6 次 2 过），所以失败来自已发布图集的内存压力而非取件本身 |
-| A2 verified 层 | 部分 | virtio 21/80、ext4 Native 106/736 分层替换通过；**AOT 分层 ext4 1720 通过**（99 verified / 743 trusted，800/800，c83292f1b4），virtio AOT 分层未跑；ext4 **Native** 层 106 verified / 405 rejected / **331 open**（todo 11-26 AOT1331 条），AOT 全包 99 / 375 rejected / 353 incomplete / 15 infra、368 open |
-| A3 原版基线 | 部分 | 1395 首看 40 臂（与 AOT verifier 重放 1331 重叠到 16:26:32，记录明写"不是 quiet-host cohort"；load1 峰值 4.23–14.8） |
+| A2 verified 层 | 部分 | virtio 分层替换通过 **21 verified / 80 trusted**（`virtio-native-tiered-1338` 的第 12 行；101 个 entry 里 21 个 verified）、ext4 Native 分层 **106 verified / 736 trusted**（`ext4-native-tiered-1386` 第 12 行；842 个 entry 里 106 个 verified）；**AOT 分层 ext4 1720 通过**（99 verified / 743 trusted，800/800，c83292f1b4），virtio AOT 分层未跑；ext4 **Native** 层 106 verified / 405 rejected / **331 open**（todo 11-26 AOT1331 条），AOT 全包 99 / 375 rejected / 353 incomplete / 15 infra、368 open |
+| A3 原版基线 | 部分 | 1395 首看 40 臂、四负载各 10 臂（与 AOT verifier 重放 1331 重叠到 16:26:32，记录明写"不是 quiet-host cohort"；load1 峰值 4.23–14.8） |
 | A4 安静主机 | 完成（有排除） | 120 臂，105 读、15 排除并逐条记录等待；三臂同轮次（`quiet-host-20261124`，3fc22b9429），主机并非独占 |
 | A5 第 23 项策略和系统调用 | 部分 | W2 namei（2211）与 W3 Bazel action（2228）各跑完十对并撤回（8e8b6431d1、14f169a4f8）；W1 pdirops 与 namei 系统调用部分仍无运行结果 |
 | A6 高频切换 | 完成 | 切换臂 Native 816,749 / AOT 656,769 个完整操作，混用 0（有限窗口、插桩）；固定版本臂 774,870 / 630,265；未完成选中工作 96（Native）/ 118（AOT） |
