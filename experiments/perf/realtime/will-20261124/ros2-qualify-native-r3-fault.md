@@ -3082,3 +3082,9 @@ recipe. Its seven-root command passes dry-run and the owned diff is clean.
 Actual emitted body, trusted publication and original scoped execution are
 still required. No new measurement or repair-success claim follows from this
 source finding, and the previous failed2435 arm is not counted as a result.
+
+Producer2450/trial1795919222686343857 fails in9.217s at the frontend:
+the encoder header precedes the source's normal linux/types.h and therefore
+lacks bool/true/false (8errors). The replacement now includes linux/types.h
+first, matching the existing encoder's caller prerequisites. No guest ran
+and no partial producer state is treated as the corrected component.

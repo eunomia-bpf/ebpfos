@@ -1,0 +1,17 @@
+{
+  "job": 2450,
+  "trial": "1795919222686343857",
+  "request": "/workspaces/store/queue/job-2450/trials/1795919222686343857/request.json",
+  "source_commit": "dad2b858bb",
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8,
+  "returncode": 1,
+  "elapsed_seconds": 9.217,
+  "stage": "frontend",
+  "cause": "The reused entry_slot_instruction.h was included before linux/types.h, so bool/true/false were not yet declared (8 compiler errors).",
+  "repair": "Include linux/types.h before the existing encoder header in the replacement preamble.",
+  "guest": false,
+  "publication": false,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/component/frontend.log"
+}

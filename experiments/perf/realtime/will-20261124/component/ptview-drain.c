@@ -1,3 +1,4 @@
+#include <linux/types.h>
 #include "entry_slot_instruction.h"
 
 /* Retain each replaced per-mm mapping graph until this guest stops.

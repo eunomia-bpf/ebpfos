@@ -53,3 +53,4 @@ anonymous_pgd_retained_analysis,2428,1795916259762649450,0,2.536,0,0,0
 head_directed_unlink_single_component_producer,2432,1795916407162693116,0,28.994,6,0,0
 head_directed_unlink_scoped_first_arm_panic,2435,1795916559540395500,1,469.697,6,0,0
 head_directed_unlink_ordinary_site_guest_incomplete,2436,1795916564009840019,0,679.022,0,0,0
+callback_text_producer_missing_header_types,2450,1795919222686343857,1,9.217,0,0,0
