@@ -1007,7 +1007,11 @@ def main():
         from tools.aot.outputs import compress_retained
         roots=args.compress_records or [args.compress_closed_tree or args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units']
         suffixes=tuple(args.record_suffix or ('.img','.json','.yaml','.txt','.csv','.log','.d'))if args.compress_records else('.bc',)
-        paths=sorted({path for root in roots for path in root.rglob('*') if (args.compress_closed_tree or path.name.endswith(suffixes)) and path.is_file() and not path.is_symlink() and path.stat().st_size>=args.retention_min_bytes})
+        from tools.common import thread_map
+        def selected(root):
+            return [path for path in root.rglob('*') if (args.compress_closed_tree or path.name.endswith(suffixes)) and path.is_file() and not path.is_symlink() and path.stat().st_size>=args.retention_min_bytes]
+        with thread_map(selected,roots,jobs=min(len(roots),os.cpu_count()or 1))as groups:
+            paths=sorted({path for group in groups for path in group})
         level=args.retention_level if args.retention_level is not None else 3
         if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(path.stat().st_size for path in paths),
             scope=[str(root)for root in roots],codec=args.retention_codec,level=level,minimum_bytes=args.retention_min_bytes,workers=os.cpu_count() or 1)))
