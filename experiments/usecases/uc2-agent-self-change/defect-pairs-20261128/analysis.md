@@ -63,4 +63,6 @@ claim follows from an unrelated diagnostic or an incomplete load.
 
 `2433`: `PREPARE_ONLY`, returncode 0, 104 selected paths, 28 missing records. `SOURCE_OVERLAY_EMPTY`: 22 pairs, 44 versions; these production snapshots have no version-specific source overlays. `2438`: `CANCELLED_BEFORE_START`, KVM runs 0; queue data `/workspaces/store/queue/job-2438/cancelled-task.json`.
 
-`b52feb83`: local projection source paths. Focused path diagnostic: 22 pairs, 50 source roots, 22 before/after source differences. `2440`: producer repair run, 22 pairs, 19 groups, 6 GiB; no verifier replay.
+`b52feb83`: local projection source paths. Focused path diagnostic: 22 pairs, 50 source roots, 22 before/after source differences. `2440` versus `2425`: `SOURCE_OVERLAY_PATHS`, 22 pairs, 44 versions, 19 groups, 6 GiB, returncode 0; empty source overlays 0. No verifier replay.
+
+`host-prepare-2440` versus `2433`: corrected version-specific source overlays; existing host `--prepare-only`, returncode 0, 104 entries, 28 missing records. Raw output: `/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-after-2440/host-prepare.log`. Next guest run uses these prepared inputs; previous queued guest `2438` was cancelled before start.

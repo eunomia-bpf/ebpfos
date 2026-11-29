@@ -8,4 +8,4 @@ job,task,returncode,receipt
 2426,load-prepare-stale-package-paths,0,/workspaces/store/queue/job-2426/trials/1795916197895645289/receipt.json
 2433,load-prepare-emitted-targets,0,/workspaces/store/queue/job-2433/trials/1795916419693163728/receipt.json
 2438,source-overlay-empty-cancelled-before-start,0,/workspaces/store/queue/job-2438/trials/1795916884902919042/receipt.json
-2440,producer-source-overlay-empty-22-pairs,,/workspaces/store/queue/job-2440/trials/1795916960122293675/receipt.json
+2440,producer-source-overlay-empty-22-pairs,0,/workspaces/store/queue/job-2440/trials/1795916960122293675/receipt.json
