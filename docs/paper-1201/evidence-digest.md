@@ -68,7 +68,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 - 两者都在 c642 的 04-isolation 上运行。
 
 限制：
-- "一致"包括共同失败：LTP 有 14 个非零退出，kselftest 有 55 个。
+- "一致"包括共同失败：LTP 214 个里 200 个退出 0，其余 14 个为 1×1、1×139、5×2、7×32；kselftest 125 个里 70 个退出 0，其余 55 个为 36×1、6×4、1×134、9×143、3×139（`final-20261122/analysis.md` 第 11 行，两镜像逐码相同）。
 - 只覆盖一个配置。
 - 只比 Native 和 AOT，没有和原版 Linux 比。
 - 没有在换上上游组件的状态下运行。
