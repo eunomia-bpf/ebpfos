@@ -1086,6 +1086,7 @@ def perf_report(out, trace_name='allocator.trace'):
     out = Path(out)
     samples, trace_samples, lost, targets = [], [], [], set()
     counts, head_writer_counts = Counter(), Counter()
+    trace_kind_counts = Counter()
     decoded = total = sample_count = unlink_count = trace_count = linked_free_count = 0
     for part in parallel_page_records(out, None, worker=decision_record_slice, trace_name=trace_name):
         samples.extend(part['samples']);trace_samples.extend(part['trace_samples'])
@@ -1097,21 +1098,25 @@ def perf_report(out, trace_name='allocator.trace'):
         trace_count += part['trace_count']
         linked_free_count += part['linked_free_count']
         head_writer_counts.update(part['head_writer_counts'])
-    # The first pass counts head writes and keeps invalid unlinks. Recover the
-    # preceding valid unlinks for those same pages without retaining every
-    # allocator execution sample in memory.
+        trace_kind_counts.update(part['trace_kind_counts'])
+    # Count the full stream first, then recover preceding valid unlinks and
+    # refill histories for selected pages without retaining every ordinary
+    # allocator insertion in memory.
     if targets:
         for part in parallel_page_records(out, targets, worker=decision_record_slice, trace_name=trace_name):
             samples.extend(part['samples'])
+            trace_samples.extend(part['trace_samples'])
     samples.sort(key=lambda row:row['offset'])
     result=dict(counts=dict(counts),decoded_bytes=decoded,total_bytes=total,
         registrations=perf_registrations(out),samples=samples,
         trace_samples=trace_samples,lost=lost,total_pcp_samples=sample_count,
         unlink_samples=unlink_count,
         trace_sample_count=trace_count,linked_free_observations=linked_free_count,
+        trace_kind_counts=dict(trace_kind_counts),
+        selected_page_descriptors=sorted(targets),
         head_writer_counts=[dict(id=identity,ip=ip,cpu=cpu,count=count)
                             for (identity,ip,cpu),count in sorted(head_writer_counts.items())],
-        selection='All invalid unlinks and decision boundaries; free candidates whose old links name a notified order0 head; valid unlinks for selected pages. In all-CPU Normal-head mode, hardware writes are counted by event ID/IP/CPU with first and last samples per complete-record chunk; all other modes retain every head write. Full observations remain in the compressed input.')
+        selection='All invalid unlinks and decision boundaries; free candidates whose old links name a notified order0 head; valid unlinks and refill histories for selected pages. All refill events are counted; anomalous insertion shapes also select their page for the second pass. In all-CPU Normal-head mode, hardware writes are counted by event ID/IP/CPU with first and last samples per complete-record chunk; all other modes retain every head write. Full observations remain in the compressed input.')
     report_name = 'perf-analysis.json.gz' if trace_name=='allocator.trace' else 'perf-ring-analysis.json.gz'
     result['trace_input'] = trace_name
     with gzip.open(out/report_name,'wt',compresslevel=1) as stream:
@@ -1130,12 +1135,27 @@ def decision_record_slice(spec):
     head_ids = {row['id'] for row in registrations
                 if row.get('event') == 'register' and row.get('errno') == 0}
     head_writer_counts, representatives = Counter(), {}
+    trace_kind_counts = Counter()
     heads = {r['address'] + 16 * index for r in registrations
              if r.get('event') in ('register','head_seed','head_notice') and r.get('errno',0) == 0
              for index in range(3)}
     for kind, row in perf_stream_records(io.BytesIO(data), registrations, offset):
         if kind == 'trace':
             trace_count += 1
+            trace_kind_counts[row['kind']] += 1
+            if row['kind'].startswith('ptview_refill_'):
+                fields = row['fields']
+                if targets is None:
+                    # The full delivered refill stream can contain millions
+                    # of normal insertions. Count them in this pass and keep
+                    # histories only for selected pages in the second pass.
+                    if ((row['kind']=='ptview_refill_before' and
+                         fields['node'] in (fields['first'],fields['last'],fields['prev'])) or
+                        (row['kind']=='ptview_refill_after' and fields['node']!=fields['last'])):
+                        discovered.add(fields['page'])
+                elif fields['page'] in targets:
+                    traces.append(row)
+                continue
             if row['kind'] == 'ptview_free_linked':
                 linked_free_count += 1
                 # The old broad direct-map predicate also samples ordinary
@@ -1184,6 +1204,7 @@ def decision_record_slice(spec):
     samples.extend(row for row in representatives.values() if row['offset'] not in retained_offsets)
     return dict(samples=samples,trace_samples=traces,lost=lost,targets=discovered,
         head_writer_counts=head_writer_counts,
+        trace_kind_counts=trace_kind_counts,
         sample_count=sample_count,unlink_count=unlink_count,
         trace_count=trace_count,linked_free_count=linked_free_count,metadata=metadata)
 
@@ -1225,7 +1246,7 @@ def decision_report(out, trace_name='allocator.trace'):
         return symbols[index][1]+'+'+hex(address-symbols[index][0]) if index>=0 else 'context'
     from collections import defaultdict
     samples_by_page = defaultdict(list)
-    selected_pages = set()
+    selected_pages = set(perf['selected_page_descriptors'])
     boundary_counts = Counter()
     head_registrations = {row['id']:row for row in perf['registrations']
         if row.get('event') == 'register' and row.get('errno') == 0}
@@ -1301,8 +1322,8 @@ def decision_report(out, trace_name='allocator.trace'):
         decision_boundary_registrations=[r for r in perf['registrations'] if r.get('event')=='decision_register'],
         filtered_unlink_samples=len(raw_unlinks)+sum(sample.get('source')=='ptview_unlink_before' for sample in perf['samples']),
         linked_free_candidates=linked_frees,
-        refill_observations=dict(Counter(row['kind'] for row in perf['trace_samples']
-            if row['kind'].startswith('ptview_refill_'))),
+        refill_observations={kind:count for kind,count in perf['trace_kind_counts'].items()
+                             if kind.startswith('ptview_refill_')},
         refill_histories=[row for row in perf['trace_samples']
             if row['kind'].startswith('ptview_refill_') and row['fields']['page'] in selected_pages],
         unlink_probe_registrations=[r for r in perf['registrations'] if r.get('event') in

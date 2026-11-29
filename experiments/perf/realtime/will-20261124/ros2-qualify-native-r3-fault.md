@@ -2848,3 +2848,19 @@ layouts. It reuses the same Native BTF dump and task/mm reader. This makes
 the actual mm_struct.pgd available at byte104 instead of assuming it is a
 direct member. It changes no guest operation or publication predicate.
 Actual stopped-ring reads still require the focused KVM continuation.
+
+The first long-lived observer also makes the old decoder's retention of every
+normal refill payload unsuitable:2414exports2.31GB of events. Extend the
+existing two-pass reader to count every trace kind in the first pass, retain
+decision boundaries and malformed unlink/head-linked free candidates, and
+recover refill histories only for selected pages in the second pass. A
+refill whose new node is already the old first/tail/predecessor, or whose
+completed insertion does not leave that node at the tail, also selects its
+page for history recovery. These are diagnostic selections over retained
+data, not guest checks. All underlying samples remain in the original gzip.
+The existing count fields still refer to the complete delivered stream.
+A short read-only inspection of2412's98,728-byte input retains its original
+229decision allocations and46each refill boundaries while retaining only
+the229decision payloads and selecting0pages. This is a host parser control,
+not KVM or a root-cause result. The queued2418large retained read remains
+the actual focused execution for the larger input.
