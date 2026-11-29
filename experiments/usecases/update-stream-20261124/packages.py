@@ -74,12 +74,12 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
         proposal=Path(item['proposal']);paths=set()
         for directory in [proposal,*map(Path,item['units'])]:
             for packed in directory.iterdir():
-                if packed.name.endswith(('.bc.zst','.bc.xz')):
+                if packed.name.endswith(('.bc.zst','.bc.xz','.bc.gz')):
                     decoded=Path(str(packed).rsplit('.',1)[0])
                     if not decoded.exists():paths.add(decoded)
         for unit in map(Path,item['units']):
             source=(unit/'source.bc').resolve()
-            if not source.exists()and any(Path(str(source)+suffix).exists()for suffix in ['.xz','.zst']):paths.add(source)
+            if not source.exists()and any(Path(str(source)+suffix).exists()for suffix in ['.xz','.zst','.gz']):paths.add(source)
         if paths:restore_retained(sorted(paths),proposal/'named-fault-restoration',jobs=jobs)
         description=json.loads((proposal/'proposal.json').read_text())
         aliases=[dict(row,file=description['source'],unit=description['source'],

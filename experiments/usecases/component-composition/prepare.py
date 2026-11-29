@@ -902,7 +902,7 @@ def main():
         help='retain completed identity-control per-TU bitcode as zstd; runtime inputs remain in place')
     parser.add_argument('--compress-unit-copies',type=Path,
         help='completed per-TU producer directory; retain its unused bitcode copies as zstd')
-    parser.add_argument('--compress-records',type=Path,
+    parser.add_argument('--compress-records',type=Path,nargs='+',
         help='closed experiment records and data disks; retain their bytes as zstd')
     parser.add_argument('--record-suffix',action='append',help='selected closed record formats to retain, such as .log; default all record formats')
     parser.add_argument('--retention-codec',choices=('zstd','xz','gzip'),default='zstd',help='codec for explicit closed-input retention')
@@ -1005,12 +1005,12 @@ def main():
         return
     if args.compress_identity_units or args.compress_unit_copies or args.compress_records or args.compress_closed_tree:
         from tools.aot.outputs import compress_retained
-        root=args.compress_closed_tree or args.compress_records or args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units'
+        roots=args.compress_records or [args.compress_closed_tree or args.compress_unit_copies or args.tree/'raw/final-real-components/ext4/identity/candidate-units']
         suffixes=tuple(args.record_suffix or ('.img','.json','.yaml','.txt','.csv','.log','.d'))if args.compress_records else('.bc',)
-        paths=sorted(path for path in root.rglob('*') if (args.compress_closed_tree or path.name.endswith(suffixes)) and path.is_file() and not path.is_symlink() and path.stat().st_size>=args.retention_min_bytes)
+        paths=sorted({path for root in roots for path in root.rglob('*') if (args.compress_closed_tree or path.name.endswith(suffixes)) and path.is_file() and not path.is_symlink() and path.stat().st_size>=args.retention_min_bytes})
         level=args.retention_level if args.retention_level is not None else 3
         if args.dry_run:print(json.dumps(dict(files=len(paths),bytes=sum(path.stat().st_size for path in paths),
-            scope=str(root),codec=args.retention_codec,level=level,minimum_bytes=args.retention_min_bytes,workers=os.cpu_count() or 1)))
+            scope=[str(root)for root in roots],codec=args.retention_codec,level=level,minimum_bytes=args.retention_min_bytes,workers=os.cpu_count() or 1)))
         else:print(json.dumps(compress_retained(paths,args.out,jobs=os.cpu_count() or 1,codec=args.retention_codec,level=level)))
         return
     if args.repackage_component:
