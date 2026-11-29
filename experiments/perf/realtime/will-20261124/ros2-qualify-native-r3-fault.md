@@ -2750,3 +2750,16 @@ records and queue evidence stay in the store; compact result is
 stopped-rings-run-2403/summary.json. The next observation must retain the
 actual task identities and use an explicitly named observer process to
 resolve its mm, rather than interpret an absent PID as empty ring evidence.
+
+The observer now names its own userspace process ptview-perf and reports the
+name-setting result alongside its PID. The stopped reader matches that name
+against task_struct.comm, retaining the actual task pointer, kernel PID and
+mm, plus a compressed list of traversed task identities. Missing ownership
+gets an explicit observation error. This distinguishes the two PID views
+if a live named task is found; it does not assert that2403 used a PID namespace
+or that its observer was alive. Perf mmap now uses MAP_POPULATE so a complete
+ring read does not depend on which data pages a userspace collector has already
+faulted in. The existing fault trigger, component, untimed workload and bound
+remain. These changes affect only the observation process, not allocator or
+publication behavior; actual ownership and page-table reads require a new
+untimed KVM result.

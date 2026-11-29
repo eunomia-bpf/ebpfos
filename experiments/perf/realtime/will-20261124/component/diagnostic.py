@@ -23,6 +23,10 @@ def guest_head_watch(seeds=(), refill=False):
     import threading
     import time
     libc = ctypes.CDLL(None, use_errno=True)
+    # The reported userspace PID need not name the same task-list PID. Give
+    # this observation process a comm that the stopped Native can read too.
+    owner_name_result = libc.prctl(15,ctypes.c_char_p(b'ptview-perf'),0,0,0)
+    owner_comm = 'ptview-perf' if owner_name_result == 0 else None
     port = os.open('/dev/vport0p1', os.O_WRONLY)
     lock, seen = threading.Lock(), set()
     streams = {cpu: [] for cpu in range(os.cpu_count())}
@@ -74,10 +78,12 @@ def guest_head_watch(seeds=(), refill=False):
                     fcntl.ioctl(fd,0x40082406,expression.encode()+b'\0')
                 report(dict(event='observer_filter',cpu=cpu,name=name,threads=len(tids),errno=0))
                 identity = array.array('Q',[0]);fcntl.ioctl(fd,0x80082407,identity,True)
-                ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED,prot=mmap.PROT_READ|mmap.PROT_WRITE)
+                ring = mmap.mmap(fd,33*4096,flags=mmap.MAP_SHARED|mmap.MAP_POPULATE,
+                                 prot=mmap.PROT_READ|mmap.PROT_WRITE)
                 streams[cpu].append((fd,ring,identity[0]))
                 report(dict(event='raw_tracepoint',name=name,cpu=cpu,id=identity[0],errno=0,
                     sample_type=0x104a6,format=(event/'format').read_text(),pid=os.getpid(),
+                    owner_comm=owner_comm,owner_name_result=owner_name_result,
                     ring_address=ctypes.addressof(ctypes.c_char.from_buffer(ring)),ring_bytes=len(ring)))
                 if refill and name.startswith('ptview_refill_'): deferred.append(fd)
                 else: fcntl.ioctl(fd,0x2400,0)
@@ -594,22 +600,32 @@ class PageWriteObservation:
             return int.from_bytes(memory(address,8),'little')
         owners = {}
         task = self.task_layout['init_task']
-        seen = set()
+        seen, task_rows = set(), []
         wanted = {r['pid'] for r in rings}
         while task not in seen and len(seen) < 512 and wanted-set(owners):
             seen.add(task)
             pid = int.from_bytes(memory(task+fields['task_struct']['pid'],4),'little')
-            if pid in wanted:
-                mm = word(task+fields['task_struct']['mm'])
-                owners[pid] = word(mm+fields['mm_struct']['pgd'])
+            comm = memory(task+fields['task_struct']['comm'],16).split(b'\0',1)[0].decode(errors='replace')
+            mm = word(task+fields['task_struct']['mm'])
+            task_rows.append(dict(task=task,pid=pid,comm=comm,mm=mm))
+            matched = [r for r in rings if (comm == r.get('owner_comm') if r.get('owner_comm') else pid == r['pid'])]
+            if matched and mm:
+                pgd = word(mm+fields['mm_struct']['pgd'])
+                for ring in matched:
+                    owners[ring['pid']] = dict(pgd=pgd,task=task,pid=pid,comm=comm,mm=mm)
             task = word(task+fields['task_struct']['tasks'])-fields['task_struct']['tasks']
-        record(dict(event='perf_ring_owners',rings=len(rings),owners=len(owners),tasks=len(seen)))
+        (self.out/'perf-ring-tasks.json.gz').write_bytes(gzip.compress(json.dumps(task_rows).encode(),1))
+        record(dict(event='perf_ring_owners',rings=len(rings),owners=len(owners),tasks=len(seen),
+                    matches=list(owners.values()),returned_to_init=task==self.task_layout['init_task']))
         with gzip.open(self.out/'perf-rings.jsonl.gz','wt',compresslevel=1) as raw, \
                 gzip.open(self.out/'perf-ring-tail.trace.gz','wb',compresslevel=1) as trace:
             for ring in rings:
                 row = dict(registration=ring)
                 try:
-                    pgd = owners[ring['pid']]
+                    owner = owners.get(ring['pid'])
+                    if owner is None:raise ValueError('observer process not found in stopped task list')
+                    pgd = owner['pgd']
+                    row['owner'] = owner
                     def user_memory(address,length):
                         chunks = []
                         while length:
