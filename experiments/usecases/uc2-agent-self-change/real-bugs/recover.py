@@ -619,6 +619,60 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
                 writer.writeheader()
                 writer.writerows(rows)
         (out / "verdict-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    if not dry_run:
+        summary_path = record / "pre-fix-hunk-count.csv"
+        with summary_path.open(newline="") as source:
+            totals = next(csv.DictReader(source))
+        incomplete = [row for row in pair_rows
+                      if row["old_load_gap"] != "NONE" or row["new_load_gap"] != "NONE"]
+        open_codes = {"RETAINED_LOG_UNAVAILABLE", "NO_INSTRUCTION_LOCATION",
+                      "TYPE_CORRESPONDENCE"}
+        unresolved = [row for row in pair_rows
+                      if row in incomplete or row["correspondence"] in open_codes]
+        totals.update(
+            old_rejected=sum(row["old_verdict"] == "rejected" for row in pair_rows),
+            old_verified=sum(row["old_verdict"] == "verified" for row in pair_rows),
+            old_verdict_open=sum(row["old_verdict"] not in {"rejected", "verified"}
+                                 for row in pair_rows),
+            pre_refusal_hunk_matches_confirmed=sum(row["changed_hunk"] == "1" for row in pair_rows),
+            pre_refusal_hunk_nonmatches_confirmed=sum(row["changed_hunk"] == "0" for row in pair_rows),
+            pre_refusal_location_open=summary["correspondence_open"],
+            retained_log_unavailable=sum(row["correspondence"] == "RETAINED_LOG_UNAVAILABLE"
+                                         for row in pair_rows),
+            instruction_index_unavailable=sum(row["correspondence"] == "NO_INSTRUCTION_LOCATION"
+                                               and not row["refused_instruction"] for row in pair_rows),
+            source_position_unavailable=sum(row["correspondence"] == "NO_INSTRUCTION_LOCATION"
+                                             and bool(row["refused_instruction"]) for row in pair_rows),
+            unresolved_pairs=len(unresolved),
+            final_count=summary["changed_hunk_pairs"],
+            all_correspondences_resolved=int(not summary["correspondence_open"] and not incomplete),
+            raw_verdict_pairs=summary["verdict_pairs"],
+            load_complete_pairs=summary["fully_decided"],
+            load_incomplete_pairs=len(incomplete),
+            program_level_refusals=summary["program_level_refusals"],
+        )
+        with summary_path.open("w", newline="") as target:
+            writer = csv.DictWriter(target, fieldnames=list(totals))
+            writer.writeheader()
+            writer.writerow(totals)
+        open_path = record / "open-correspondences.csv"
+        with open_path.open(newline="") as source:
+            reader = csv.DictReader(source)
+            fields = reader.fieldnames
+            previous = {row["pair"]: row for row in reader}
+        open_rows = []
+        for row in unresolved:
+            entry = previous.get(row["pair"], dict.fromkeys(fields, ""))
+            entry.update({name: row[name] for name in fields if name in row})
+            entry.update(cause=row["old_load_gap"] if row["old_load_gap"] != "NONE"
+                         else row["correspondence"],
+                         new_cause=row["new_load_gap"], detail=row["correspondence"],
+                         evidence=row["old_evidence"])
+            open_rows.append(entry)
+        with open_path.open("w", newline="") as target:
+            writer = csv.DictWriter(target, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(open_rows)
     return summary
 
 
