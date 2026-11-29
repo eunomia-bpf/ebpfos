@@ -1,0 +1,12 @@
+{
+  "files": {
+    "probe": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-aggregate-20261129/host/aggregate-check",
+    "lib/x86_64-linux-gnu/libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+    "lib64/ld-linux-x86-64.so.2": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+  },
+  "launch": [
+    "/probe > /output/probe.stdout 2> /output/probe.stderr",
+    "rc=$?", "echo \"$rc\" > /output/probe.rc", "exit \"$rc\""
+  ],
+  "scope": "Existing produced Native owner-slot aggregate/interior-access body and sentinel harness in a frozen Native guest user process. No BPF load, kernel publication, ext4 application or lifecycle claim."
+}
