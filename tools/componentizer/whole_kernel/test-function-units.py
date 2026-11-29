@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-function/source-closure extraction and compiled linking; host only."""
+"""Per-function/source-closure linking; optional focused Native BPF execution."""
 import argparse
 import csv
 import json
@@ -73,9 +73,10 @@ define i64 @caller(i64 %x) {
                   ' store i64 42, ptr @shared\n %l = load i64, ptr @local_cell\n ret i64 %l')
             public=('@shared = external global i64, section ".ksyms"' if name==reader else
                     '@shared = global i64 13, !dbg !3, !ebpfos.version.storage !8')
+            body='\n'.join(line+', !dbg !12' for line in body.splitlines())
             text=('target triple = "bpfel-unknown-none"\n'+public+'\n'
                   '@local_cell = internal global i64 '+str(local)+', !dbg !4, !ebpfos.version.storage !8\n'
-                  'define i64 @'+name+'() {\n'+body+'\n}\n'
+                  'define i64 @'+name+'() !dbg !10 {\n'+body+'\n}\n'
                   '!llvm.dbg.cu = !{!0}\n!llvm.module.flags = !{!6}\n'
                   '!0 = distinct !DICompileUnit(language: DW_LANG_C99, file: !1, producer: "control", '
                   'isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug, globals: !5)\n'
@@ -87,7 +88,11 @@ define i64 @caller(i64 %x) {
                   '!7 = distinct !DIGlobalVariable(name: "shared", scope: !0, file: !1, line: 1, '
                   'type: !2, isLocal: false, isDefinition: true)\n!8 = !{}\n'
                   '!9 = distinct !DIGlobalVariable(name: "local_cell", scope: !0, file: !1, line: 2, '
-                  'type: !2, isLocal: true, isDefinition: true)\n')
+                  'type: !2, isLocal: true, isDefinition: true)\n'
+                  '!10 = distinct !DISubprogram(name: "'+name+'", scope: !1, file: !1, '
+                  'line: 3, type: !13, scopeLine: 3, spFlags: DISPFlagDefinition, unit: !0)\n'
+                  '!12 = !DILocation(line: 3, column: 1, scope: !10)\n'
+                  '!13 = !DISubroutineType(types: !14)\n!14 = !{!2}\n')
             (folder/(name+'.ll')).write_text(text)
             run(['llvm-as',folder/(name+'.ll'),'-o',folder/(name+'.bc')],record=out/'commands.log')
         (folder/'units.tsv').write_text('function\tunit\n'+''.join(
