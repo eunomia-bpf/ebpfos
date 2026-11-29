@@ -1,2 +1,4 @@
-case,outside_result,inside_result,outside_rc,inside_rc
-timestamp_endpoint_subsecond,cleared,kept,1,0
+case,arm,publication,published_body,result,rc
+timestamp_endpoint_subsecond,aot-out,none,none,cleared,1
+timestamp_endpoint_subsecond,aot-census-view,view (fixed body),55a0c9100064,kept,0
+timestamp_endpoint_subsecond,aot-census-view-frozen,view (frozen body republished),c6426300d8,cleared,1

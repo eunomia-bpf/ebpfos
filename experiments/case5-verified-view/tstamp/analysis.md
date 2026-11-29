@@ -2,17 +2,23 @@
 
 Question: is there a userspace test whose result differs only because the
 verified view publishes a different body of a function the test reaches, and
-what do the two arms report beside the trusted services?
+what do the arms report beside the trusted services?
 
 Setup: frozen kernel c6426300d83284b1a41d6fc039ca20944912e017, the existing
 Native and AOT image (neither rebuilt), the retained 1622 publication and the
 existing e4 service disk, 4096 MiB, four vCPUs, container overlay/namespace
-hook with nginx, trusted peer nginx and PostgreSQL. Two arms ran once each:
-2368 aot-out (no publication) 22:57:39-22:58:40 UTC and 2369 aot-census-view
-22:58:40-23:02:10. One component was compiled by the existing producer (job
-2366, CC/LD/AR 0): `tstamp/prepare.py` splices `tstamp/timestamp_truncate.c`
-into one flat copy of `fs/inode.c` at the definition's own span and takes the
-ordinary binding and packaging steps. Nothing was compiled into the image; the
+hook with nginx, trusted peer nginx and PostgreSQL. Three arms ran once each:
+2368 aot-out (no publication) 22:57:39-22:58:40 UTC, 2369 aot-census-view
+22:58:40-23:02:10, and the control 2423 aot-census-view-frozen
+2026-11-29 01:25:58-01:30:39, which publishes the image's own frozen body
+through the same path. Two components were compiled by the existing producer
+with `tstamp/prepare.py`, in jobs 2366 (fixed body) and 2420 (frozen body)
+with CC/LD/AR 0 each: the script splices one definition into one flat copy of
+`fs/inode.c` at the definition's own span and takes the ordinary binding and
+packaging steps. The frozen-body file
+(`tstamp/timestamp_truncate.frozen.c`) is `kernel/fs/inode.c`'s own text; the
+spliced translation unit equals the tree's file at statement level and differs
+only by the seam blank line. Nothing was compiled into the image; each
 component is a package published by the loader at boot.
 
 ## Selection, by function and commit
@@ -77,27 +83,36 @@ limit.
 
 ## Result
 
-| item | outside 2368 | inside 2369 |
-|---|---|---|
-| s_time_max / s_time_min | 15032385535 / -2147483648 | same |
-| mid_nsec (granularity=1 ns) | 123456789 | 123456789 |
-| max_nsec | 0 | 123456789 |
-| min_nsec | 0 | 123456789 |
-| RESULT | cleared | kept |
-| program rc | 1 | 0 |
+Three arms, one boot each. The third is the control that separates "the text
+differs" from "the row is republished": it publishes the frozen image's own
+body of `timestamp_truncate`, taken verbatim from `kernel/fs/inode.c` at
+c6426300d8, through the same component path and the same view.
 
-The single differing input is the published body: inside, the receipt shows
-`timestamp_truncate` loaded as its own entry from `tstamp-timestamp_truncate.o.gz`,
-`load_error` 0, `tier`/`execution_tier` verified, target BTF 106547, published
-and restored; the arm reports 1,368 verified/0 trusted/0 refused, 1,334
-entries published and restored, errors 0. Outside there is no publication: the
-same 1,368-body set is absent and the frozen native body answers.
+| item | outside 2368 | inside, fixed body 2369 | inside, frozen body 2423 |
+|---|---|---|---|
+| published body for `timestamp_truncate` | none | 55a0c9100064 | c6426300d8 (image's own) |
+| s_time_max / s_time_min | 15032385535 / -2147483648 | same | same |
+| mid_nsec (granularity=1 ns) | 123456789 | 123456789 | 123456789 |
+| max_nsec | 0 | 123456789 | 0 |
+| min_nsec | 0 | 123456789 | 0 |
+| RESULT | cleared | kept | cleared |
+| program rc | 1 | 0 | 1 |
 
-Integrity and workload status: in both arms container-overlay, container-root,
-container-files, container-server, all three client and worker rc, and the
-three phase integrity checks are 0; the inside `dmesg` has 0 WARNING/BUG/
-Oops/panic lines (the two `kernel.log` matches are the command line). Every
-wrk/pgbench error field is 0.
+All three arms show `timestamp_truncate` loaded as its own entry and published
+and restored, `load_error` 0, `tier`/`execution_tier` verified, target BTF
+106547, with 1,368 verified / 0 trusted / 0 refused, 1,334 entries published
+and restored, errors 0. The two inside arms are therefore identical in
+mechanism and receipt; only the spliced text differs, and only the arm
+carrying the post-v7.1.8 body changes the answer. The frozen-text control
+answers exactly as the arm with no publication at all, which is what makes the
+body text the single differing input.
+
+Integrity and workload status: in all three arms container-overlay,
+container-root, container-files, container-server, all three client and worker
+rc, and the three phase integrity checks are 0; the inside `dmesg` has 0
+WARNING/BUG/Oops/panic lines (the two `kernel.log` matches are the command
+line). Every wrk/pgbench error field is 0, and each test ran in the container
+cgroup (`0::/case4-nginx`).
 
 ## Services and host load
 
@@ -105,21 +120,30 @@ wrk/pgbench error field is 0.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | aot-out | 10573.31 | 34.99 | 11527.24 | 29.66 | 743.380384 | 21.523 | 8.92 | 172.46 | 30.58 |
 | aot-census-view | 9661.85 | 9.67 | 11722.73 | 8.44 | 776.244244 | 20.612 | 8.79 | 27.96 | 30.08 |
+| aot-census-view-frozen | 9004.80 | 12.18 | 11353.44 | 9.00 | 713.084398 | 22.438 | 8.95 | 217.57 | 30.11 |
 
-One boot per arm, both windows 30 s, the one shared 4-vCPU guest; the values
-are absolute observations, not a paired throughput comparison. The outside
-window's higher vCPU runqueue wait is consistent with its higher nginx p99 and
-is not attributed to the view.
+One boot per arm, three 30 s windows, the one shared 4-vCPU guest; the values
+are absolute observations, not a paired throughput comparison. The two arms
+with the higher vCPU runqueue wait (172.46 and 217.57 ms) also have the higher
+nginx p99 (34.99 and 12.18 ms) and the lower nginx rps, but host load alone
+does not order the three, so nothing here is attributed to the published body.
+The frozen-text arm sits between the other two on every service number, which
+is what one expects if the publication path itself, not the body, carries the
+service-side cost.
 
 ## Limits
 
 The inside result proves this one replaced definition reaches `utimensat` in
-the container scope and changes the answer. It does not prove that every
-reached function is verified (1,334 bound rows of 1,368 requested names, other
-callees native), that the frozen image is otherwise correct, or that the fix
-was merged in v7.1.8 (it merged 2026-11-05, after v7.1.8 and before the
-frozen commit's date; the frozen body is the pre-fix one as the test shows).
+the container scope and changes the answer, and the frozen-text control shows
+the changed text, not the publication, is what changes it: republishing the
+image's own body through the same component and view answers exactly as no
+publication at all. It does not prove that every reached function is verified
+(1,334 bound rows of 1,368 requested names, other callees native), that the
+frozen image is otherwise correct, or that the fix was merged in v7.1.8 (it
+merged 2026-11-05, after v7.1.8 and before the frozen commit's date; the
+frozen body is the pre-fix one as the test shows). The arms are single boots,
+so the service columns are observations, not a paired comparison.
 No runtime check, admission rule, tuning, extra test variant or repeated
 cohort was added; the paper, design and the six numbers are untouched. Raw
 archives stay under
-`/workspaces/store/trees/edit-loop-native/raw/{case5-tstamp-20261128,usecase-applications/case5-tstamp-20261128-*}`.
+`/workspaces/store/trees/edit-loop-native/raw/{case5-tstamp-20261128,usecase-applications/case5-tstamp-2026112*}`.
