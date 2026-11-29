@@ -90,12 +90,49 @@ def collect(run,destination,job,raw_root):
     (destination/('progress-'+suffix+'.json')).write_text(json.dumps(progress,indent=2)+'\n')
     return progress
 
+
+def finalize(snapshot,collector_job,*,dry_run=False):
+    """Apply the prewritten build rule to one retained completed cohort."""
+    snapshot=Path(snapshot);data=json.loads(snapshot.read_text());arms=data['arms'];pairs=data['pairs']
+    integrity=all(a['returncode']==a['build_rc']==a['elf_rc']==a['validation_rc']==0
+        and bool(a['return_codes']) and all(str(code)=='0'for code in a['return_codes'].values())for a in arms)
+    candidates=[a for a in arms if a['arm'].endswith('-upstream')]
+    publication=all(a['publication'] is not None and
+        all(a['publication'].get(k)==0 for k in ('publication_error','restoration_error','pipeline_bugs'))and
+        a['publication'].get('linked_entries',0)>0 and
+        a['publication'].get('linked_entries')==a['publication'].get('restored_entries')for a in candidates)
+    complete=len(arms)==10 and len(pairs)==5 and all(p['ok']and p['delta']is not None for p in pairs)
+    median=st.median(p['delta']for p in pairs)if complete else None
+    decision=dict(job=data['job'],collector_job=collector_job,arms=len(arms),pairs=len(pairs),
+        decision='INCOMPLETE'if not complete else'KEEP'if median<0 and integrity and publication else'WITHDRAW',
+        rule='../../case2-keep-rule.json',median_delta_seconds=median,
+        median_ratio=st.median(p['ratio']for p in pairs)if complete else None,
+        all_integrity_pass=integrity,all_candidate_publication_restoration_pass=publication,
+        rerun=False,raw_root=str(Path(arms[0]['raw']).parent)if arms else None)
+    if not dry_run:
+        destination=snapshot.parent;flat=[]
+        for arm in arms:
+            row={k:v for k,v in arm.items()if k not in ('publication','service_p99_ms','return_codes','nginx_errors')}
+            row.update(arm['service_p99_ms'],all_recorded_status_zero=all(str(v)=='0'for v in arm['return_codes'].values()),
+                nginx_timeouts=arm['nginx_errors'].get('timeouts'))
+            pub=arm['publication']or{}
+            row.update({k:pub.get(k)for k in ('linked_entries','restored_entries','publication_error','restoration_error','pipeline_bugs')})
+            row.update({k:pub.get('loaded_programs',{}).get(k)for k in ('trusted','verified')});flat.append(row)
+        for name,rows in [('arms',flat),('pairs',pairs)]:
+            with (destination/(name+'.csv')).open('w',newline='')as stream:
+                writer=csv.DictWriter(stream,list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
+        (destination/'decision.json').write_text(json.dumps(decision,indent=2)+'\n')
+    return decision
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run')
     parser.add_argument('--raw-root',default='/workspaces/store/trees/edit-loop-native/raw/usecase-applications')
     parser.add_argument('--collect-to',type=Path)
     parser.add_argument('--job',type=int)
+    parser.add_argument('--finalize-from',type=Path,help='apply the existing keep rule to this retained cohort snapshot')
+    parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
-    if args.collect_to:collect(args.run,args.collect_to,args.job,args.raw_root)
+    if args.finalize_from:print(json.dumps(finalize(args.finalize_from,args.job,dry_run=args.dry_run),indent=2))
+    elif args.collect_to:collect(args.run,args.collect_to,args.job,args.raw_root)
     else:main(args.run,args.raw_root)
