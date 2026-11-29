@@ -15,8 +15,9 @@
     {"job":2789,"trial":"1795975522062050093","returncode":1,"cause":"original owner function has no data-slot load","report":"attempt-2789/object-fields.json"},
     {"job":2792,"trial":"1795975625053522029","returncode":1,"cause":"original owner module has no complete data-slot shape","detail":"reference super.bc retains O0 argument allocas and out-of-line EXT4_SB accessors; use its Source return type and caller GEP shape","report":"attempt-2792/object-fields.json"},
     {"job":2795,"trial":"1795975761122698913","returncode":1,"cause":"dependency2794 failed","executed":false},
-    {"job":2798,"trial":"1795975888450442338","returncode":1,"cause":"dynamic object reference needs another side-storage policy","report":"object-fields.json"}
+    {"job":2798,"trial":"1795975888450442338","returncode":1,"cause":"dynamic object reference needs another side-storage policy","report":"attempt-2798/object-fields.json"},
+    {"job":2803,"trial":"1795977511184019189","returncode":1,"cause":"cached pointer needs its complete source variable type in ext4_block_bitmap","report":"attempt-2803/object-fields.json","detail":"Dynamic field-address lowering advances to an offset-zero load with no local pointer description or typed record GEP. The configured owner record needs its module-wide candidate shape."}
   ],
-  "current_state": "Real Source preparation passes the preceding representation-discovery classes and now stops on dynamic field-address lowering. No prepared real Source body is claimed.",
+  "current_state": "Real Source preparation passes dynamic field-address discovery and stops on an offset-zero owner-slot reader without a local record shape. The shared candidate-shape repair is committed but not yet tested on the real input. No prepared real Source body is claimed.",
   "scope": "Existing object-fields host preparation only; Source frontends0, BPF emissions0, new guests0 and publication0 for these real-input attempts. The shared owner-slot controls are Native user-code compiler diagnostics. Actual s_fs_info, Native aliases, images, application cohorts and frozen settings remain unchanged; object-keyed storage/lifetime and complete ext4 adoption are unfinished."
 }

@@ -1,0 +1,22 @@
+{
+  "question": "Can the shared field adapter preserve dynamic array addresses and calls while relocating retained and added fields?",
+  "implementation": "8ec11e7527",
+  "fixture_repair": "84704edd44",
+  "raw_root": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-dynamic-20261129",
+  "host_controls": [
+    {"job":2800,"trial":"1795977383324176261","returncode":1,"result":"Both owner-slot executables return0; coverage assertion fails because Clang produced only separate GEPs. Input corrected to include equivalent legal fused GEPs explicitly.","raw":"attempt-2800/host"},
+    {"job":2802,"trial":"1795977501967522847","returncode":0,"result":"1 passed in9.00s. Both address forms execute; retained and added array entries update through the original source callee. Static array relocation executes and read-only reader has no side.writes annotation."}
+  ],
+  "values": {
+    "initial_retained": [7,8,9,10,11],
+    "initial_added": [10,11,12,13,14],
+    "rounds": 2,
+    "increment_per_call": 3,
+    "return_expression": "24 + 2*index + 6*round; rounds1,2",
+    "unchanged": {"padding":99,"value":7},
+    "static_after_write": [13,14,15,16,17],
+    "static_value": 7
+  },
+  "next_control": "Offset-zero reader without a typed GEP or local record description, then frozen-Native guest execution using dynamic-kvm-config.json.",
+  "scope": "Produced Native compiler-value controls only. Actual ext4 preparation2803 still fails; no BPF load, kernel method, live component publication, application continuity or dynamic object storage/lifetime result. No kernel/image build or original-stream replay."
+}
