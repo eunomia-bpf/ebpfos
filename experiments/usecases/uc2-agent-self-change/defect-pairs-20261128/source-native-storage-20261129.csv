@@ -1,3 +1,4 @@
 pair,old,new,change,proof,code
 97,mbox_controller_register,mbox_controller_register,edc86777cc,2711,UNIT_PASS
-97,mbox_controller_register,mbox_controller_register,f0bddc3bed,2742,PROOF_PENDING
+97,mbox_controller_register,mbox_controller_register,f0bddc3bed,2742,HOST_PASS_LOAD_GAP
+97,mbox_controller_register,mbox_controller_register,7ebf4d1b05,2746,PROOF_PENDING

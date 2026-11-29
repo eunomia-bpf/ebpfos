@@ -17,3 +17,4 @@ OOM_LOAD006_DRY_RUN,2455,c4691f501b367dfafa7d30a39df9736ec56477c2,0,8,0,/workspa
 2737,,PRODUCER_INPUT_RECORD,1,2,,/workspaces/store/queue/job-2737/trials/1795968305662733192/worker.log
 2738,,CACHE_INPUT_CONTEXT,1,0,,/workspaces/store/queue/job-2738/trials/1795968500257385493/worker.log
 2739,,NATIVE_TYPE_INPUT,1,0,,/workspaces/store/queue/job-2739/trials/1795968674208931561/worker.log
+2742,,OPTIONAL_TYPE_INPUT,0,3,,/workspaces/store/queue/job-2742/trials/1795968753144053191/worker.log

@@ -1,0 +1,7 @@
+job,pair,version,phase,object,native_exports,native_initializers,undefined_storage
+2744,97,old,COMPILED,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/37792091ab28ba030fd8d61184c47d4d51294170/drivers_mailbox_mailbox.c/old/component/compiled/15/program.o,1,1,0
+2744,97,old,PREPARED,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/37792091ab28ba030fd8d61184c47d4d51294170/drivers_mailbox_mailbox.c/old/component/prepared/15/program.o,0,0,2
+2744,97,old,PACKAGE,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/37792091ab28ba030fd8d61184c47d4d51294170/drivers_mailbox_mailbox.c/old/package/object-0.o,0,0,2
+2744,97,new,COMPILED,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/37792091ab28ba030fd8d61184c47d4d51294170/drivers_mailbox_mailbox.c/new/component/compiled/15/program.o,1,1,0
+2744,97,new,PREPARED,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/37792091ab28ba030fd8d61184c47d4d51294170/drivers_mailbox_mailbox.c/new/component/prepared/15/program.o,0,0,2
+2744,97,new,PACKAGE,/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/37792091ab28ba030fd8d61184c47d4d51294170/drivers_mailbox_mailbox.c/new/package/object-0.o,0,0,2
