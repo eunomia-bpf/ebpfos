@@ -426,7 +426,11 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
 
 operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直重新跑不必要的? 跑之前没检查?」
 
-**还没做的 case（本节与 §二 的"还缺"去重后共 9 条）**：①namei `select_portal` 系统调用部分（§八 1、第 23 项）；②case 3 的共享 vs 作用域对比臂与完整延迟分布（作用域臂已执行、0 完成）；③case 5 的 3 个 CVE 复现程序；④c642 上一个可归因的逐调用代价（普通直调 vs 规则分派 vs 规则数 1/16，§三 RQ6）；⑤stock 侧同负载的 Slab/MemAvailable 第三方、每多一组合/作用域的内存、holder 跨 boot 累计（§三 内存项）；⑥`F` 与全体 unknown 的拆分、关掉某选项的反事实（§五 10）；⑦任意组件"能抓到真实 bug"的正面数字（§五 11）；⑧c642 上 peer 相对整机配置的配对数字（§二 case 2）；⑨系统调用/LLVM/npm 上的真实 agent 任务时间、BPF token 与 microVM 对照（§二 case 2）。
+**还没做的 case（本节与 §二 的"还缺"去重后共 9 条）**：①namei `select_portal` 系统调用部分（§八 1、第 23 项）；②case 3 的共享 vs 作用域对比臂与完整延迟分布（作用域臂已执行、0 完成）；③case 5 的 3 个 CVE 复现程序；④c642 上一个可归因的逐调用代价（普通直调 vs 规则分派 vs 规则数 1/16，§三 RQ6）；⑤stock 侧同负载的 Slab/MemAvailable（§三 内存项；这是**内存**三方，与 operator 01:57 不做的**吞吐**三方对照表是两件事）、每多一组合/作用域的内存、holder 跨 boot 累计；⑥`F` 与全体 unknown 的拆分、关掉某选项的反事实（§五 10）；⑦任意组件"能抓到真实 bug"的正面数字（§五 11）；⑧c642 上 peer 相对整机配置的配对数字（§二 case 2）；⑨系统调用/LLVM/npm 上的真实 agent 任务时间、BPF token 与 microVM 对照（§二 case 2）。
+
+**coordinator 2026-11-29 01:50 的硬性要求**（`docs/user-instruction.md`，149a44f7be）：“before any queued guest job, run its existing dry-run or prepare path on the host and submit only when that passes; name in the record what each new run changes against the previous one.” 即排队前先在 host 上跑既有 dry-run/prepare、通过才提交，并在记录里写明这次相对上一次改了什么。DATA lane 不跑 guest 作业，此条对 DATA 的约束是**只引用已按此提交的运行**。
+
+**明确不再算缺口的**：原版 Linux 三方对照表（operator 01:57，见 §一 3、§七 3）——只留 1395 stock 表。
 
 **重复跑的证据**：VERIFY lane 在 2026-11-29 明确写了做法——不做"未改动臂的重放"，每轮 guest 前先跑 dry-run（2435 提交前 40 份 plan / 4 份 preview / 14 份 shell 全过），且"第二轮 guest 需要具名组件修复 + 已有 host 准备；不再排观察重放"（`ros2-qualify-native-r3-fault.md` 第 2947–2951、2985–2990 行）。已发生的重复都在换机制而非换等待：2329 是 2391 之后同一处的重试、2358 换观察器种子、2414 换可变 ioctl 缓冲、2421 换 pgd 读取。**没有记录显示"未检查就重跑同一臂"**。
 
