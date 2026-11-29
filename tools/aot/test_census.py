@@ -55,6 +55,27 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     assert current.stat().st_ino==gzip_alias.with_name(gzip_alias.name+'.gz').stat().st_ino
     restore_retained([retained_ir],tmp_path/'restore-gzip',jobs=2)
     assert retained_ir.read_bytes()==second
+    # Retention leaves an open/mapped inode and all its aliases alone, while
+    # closed object names and make input timestamps survive a gzip round trip.
+    import mmap
+    held=tmp_path/'held.o';held.write_bytes(b'\x7fELF retained mapped fixture')
+    held_alias=tmp_path/'held-alias.o';share(held,held_alias)
+    obj=tmp_path/'closed.o';obj.write_bytes(b'\x7fELF retained closed fixture')
+    ir=tmp_path/'closed.bc';ir.write_bytes(second)
+    stamp=1_700_000_000_123_456_789
+    for path in [obj,ir]:os.utime(path,ns=(stamp,stamp))
+    with held.open('rb')as stream:mapping=mmap.mmap(stream.fileno(),0,access=mmap.ACCESS_READ)
+    try:
+        retained=compress_retained([held,held_alias,obj,ir],tmp_path/'retain-closed',jobs=2,
+            codec='gzip',level=1,skip_open=True,keep_suffixes=('.o',))
+        assert held.read_bytes()==held_alias.read_bytes()==mapping[:]
+        assert len(retained['skipped_open'])==2
+    finally:mapping.close()
+    assert gzip.decompress(obj.read_bytes())==b'\x7fELF retained closed fixture'
+    assert obj.stat().st_mtime_ns==stamp
+    assert ir.with_name(ir.name+'.gz').stat().st_mtime_ns==stamp
+    restore_retained([ir],tmp_path/'restore-closed',jobs=2,codec='gzip')
+    assert ir.read_bytes()==second and ir.stat().st_mtime_ns==stamp
     from tools.aot.census_export import guest_capacity
     gib = 1 << 30
     cores = max(1, (os.cpu_count() or 4)//4)
