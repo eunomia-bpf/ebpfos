@@ -53,4 +53,8 @@ job,task,returncode,receipt
 2730,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2730/trials/1795968038618351365/receipt.json
 2732,CACHE_CONTEXT_DIAGNOSTIC,1,/workspaces/store/queue/job-2732/trials/1795968206361345052/receipt.json
 2737,PRODUCER_INPUT_RECORD_PROOF,1,/workspaces/store/queue/job-2737/trials/1795968305662733192/receipt.json
-2738,CACHE_INPUT_CONTEXT,,/workspaces/store/queue/job-2738/trials/1795968500257385493/receipt.json
+2738,CACHE_INPUT_CONTEXT,1,/workspaces/store/queue/job-2738/trials/1795968500257385493/receipt.json
+2739,NATIVE_TYPE_INPUT_PROOF,1,/workspaces/store/queue/job-2739/trials/1795968674208931561/receipt.json
+2741,DEPENDENCY_NOT_RUN,1,/workspaces/store/queue/job-2741/trials/1795968698941584992/receipt.json
+2742,OPTIONAL_TYPE_INPUT_PROOF,,/workspaces/store/queue/job-2742/trials/1795968753144053191/receipt.json
+2744,PAIR97_PRODUCER_OPTIONAL_TYPE_INPUT,,/workspaces/store/queue/job-2744/trials/1795968776827068268/receipt.json
