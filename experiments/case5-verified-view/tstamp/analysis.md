@@ -241,10 +241,11 @@ selection moves), and only the arm carrying the post-v7.1.8 body changes the
 answer. The frozen-text control answers exactly as the arm with no publication
 at all, which is what makes the body text the single differing input. The
 compiled sections agree with the answers: the frozen-body component's
-`component/timestamp_truncate` section is
-byte-identical to the retained view's object (`body-compare.csv`,
-`compare_body.py`), so that arm republishes the image's own machine code, and
-the fixed body is the only one whose instructions differ.
+`component/timestamp_truncate` section is byte-identical to the retained
+view's object, 280 bytes either way (`body-compare.csv`, `compare_body.py`),
+so that arm republishes the image's own machine code. The fixed body's section
+is 264 bytes and differs from the retained one in 106 of them, so it is the
+only body whose instructions differ.
 
 Integrity and workload status: in all three arms container-overlay,
 container-root, container-files, container-server, all three client and worker
