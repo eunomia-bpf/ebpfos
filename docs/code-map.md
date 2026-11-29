@@ -48,7 +48,7 @@ than a second source of module ownership.
 | Preserve original C return types | [tools/componentizer/source_return_types.cpp](../tools/componentizer/source_return_types.cpp) |
 | Discover typed operation-table owners | [tools/componentizer/discovery/operations_owners.cpp](../tools/componentizer/discovery/operations_owners.cpp) |
 | Derive source binding domains | [tools/componentizer/binding_domains.cpp](../tools/componentizer/binding_domains.cpp) |
-| Preserve native-call declarations and C prototypes | [tools/componentizer/native_set/source_declarations.cpp](../tools/componentizer/native_set/source_declarations.cpp) |
+| Preserve native-call declarations and C prototypes | [tools/componentizer/native_set/source_declarations.cpp](../tools/componentizer/native_set/source_declarations.cpp) 私有函数仅被类型见证保留时，沿真实直接调用点保留整数输入范围；真实地址逸出保持原处理。 |
 | Register native source boundaries | [tools/componentizer/native_set/source_boundaries.cpp](../tools/componentizer/native_set/source_boundaries.cpp) |
 | Resolve source sections and native placement | [tools/componentizer/sections/pass.cpp](../tools/componentizer/sections/pass.cpp) |
 | Prepare component entry holders and prototypes | [tools/componentizer/component_link/entry_plan.cpp](../tools/componentizer/component_link/entry_plan.cpp) |

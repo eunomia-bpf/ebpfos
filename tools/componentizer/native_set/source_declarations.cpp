@@ -1,3 +1,6 @@
+#include "source_declaration_debug.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Passes/PassPlugin.h"
 // SPDX-License-Identifier: GPL-2.0-only
 // Preserve actual extern C types which Clang omits from DWARF.
 // The LLVM source pass consumes these compile-time witnesses before lowering.
@@ -339,3 +342,24 @@ class Action:public PluginASTAction {
 }
 static FrontendPluginRegistry::Add<Action> registration("ebpfos-source-declarations",
  "retain source extern declaration types without allocating objects");
+
+namespace {
+struct SourceWitnessArguments : llvm::PassInfoMixin<SourceWitnessArguments> {
+  llvm::PreservedAnalyses run(llvm::Module &module,
+                             llvm::ModuleAnalysisManager &) {
+    return ebpfos::sourceWitnessArgumentRanges(module)
+               ? llvm::PreservedAnalyses::none()
+               : llvm::PreservedAnalyses::all();
+  }
+};
+} // namespace
+
+extern "C" LLVM_ATTRIBUTE_WEAK llvm::PassPluginLibraryInfo llvmGetPassPluginInfo() {
+  return {LLVM_PLUGIN_API_VERSION, "source-witness-arguments", LLVM_VERSION_STRING,
+          [](llvm::PassBuilder &builder) {
+            builder.registerPipelineStartEPCallback(
+                [](llvm::ModulePassManager &manager, llvm::OptimizationLevel) {
+                  manager.addPass(SourceWitnessArguments());
+                });
+          }};
+}

@@ -1,3 +1,9 @@
+#include "llvm/IR/Constants.h"
+#include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/IRBuilder.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/Support/KnownBits.h"
+#include "llvm/ADT/SmallVector.h"
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/IR/DIBuilder.h"
@@ -79,5 +85,66 @@ inline unsigned sourceDeclarationDebug(llvm::Module &module) {
   unit->replaceGlobalVariables(MDTuple::get(module.getContext(),globals));
  }
  return witnesses.size();
+}
+
+// A retained type declaration does not add a runtime caller.
+inline bool sourceWitnessCallers(llvm::Function &function,
+                         llvm::SmallVectorImpl<llvm::CallBase *> &calls) {
+  llvm::SmallVector<llvm::User *, 16> pending(function.user_begin(),
+                                             function.user_end());
+  llvm::SmallPtrSet<llvm::User *, 16> seen;
+  bool witnessed = false;
+  while (!pending.empty()) {
+    llvm::User *user = pending.pop_back_val();
+    if (!seen.insert(user).second) continue;
+    if (auto *call = llvm::dyn_cast<llvm::CallBase>(user)) {
+      if (call->getCalledOperand()->stripPointerCasts() != &function ||
+          call->arg_size() != function.arg_size()) return false;
+      calls.push_back(call);
+    } else if (auto *global = llvm::dyn_cast<llvm::GlobalVariable>(user)) {
+      if (!global->getName().starts_with("__ebpfos_source_function_type_"))
+        return false;
+      witnessed = true;
+    } else if (llvm::isa<llvm::ConstantExpr, llvm::ConstantArray,
+                         llvm::ConstantStruct>(user)) {
+      pending.append(user->user_begin(), user->user_end());
+    } else {
+      return false;
+    }
+  }
+  return witnessed && !calls.empty();
+}
+
+inline bool sourceWitnessArgumentRanges(llvm::Module &module) {
+  bool changed = false;
+  for (llvm::Function &function : module) {
+    if (function.isDeclaration() || !function.hasLocalLinkage() ||
+        function.isVarArg()) continue;
+    llvm::SmallVector<llvm::CallBase *, 8> calls;
+    if (!sourceWitnessCallers(function, calls)) continue;
+    llvm::IRBuilder<> builder(&*function.getEntryBlock().getFirstInsertionPt());
+    if (auto *scope = function.getSubprogram())
+      builder.SetCurrentDebugLocation(llvm::DILocation::get(
+          module.getContext(), scope->getLine(), 0, scope));
+    for (llvm::Argument &argument : function.args()) {
+      auto *type = llvm::dyn_cast<llvm::IntegerType>(argument.getType());
+      if (!type || type->getBitWidth() <= 1 || type->getBitWidth() > 64)
+        continue;
+      unsigned bits = type->getBitWidth(), leading = bits;
+      for (llvm::CallBase *call : calls) {
+        llvm::KnownBits known = llvm::computeKnownBits(
+            call->getArgOperand(argument.getArgNo()), module.getDataLayout());
+        leading = std::min(leading, known.Zero.countLeadingOnes());
+      }
+      if (!leading) continue;
+      llvm::APInt maximum = llvm::APInt::getLowBitsSet(bits, bits - leading);
+      llvm::Value *bound = builder.CreateICmpULE(
+          &argument, llvm::ConstantInt::get(type, maximum));
+      builder.CreateCall(llvm::Intrinsic::getDeclaration(
+          &module, llvm::Intrinsic::assume), {bound});
+      changed = true;
+    }
+  }
+  return changed;
 }
 }
