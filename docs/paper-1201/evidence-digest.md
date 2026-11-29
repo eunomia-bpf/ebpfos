@@ -45,9 +45,11 @@
 - 真实应用表（numbers.tex；1950–1952、2094，e01ae929b6 和 f66439a2ea）。Native/AOT 吞吐代价：nginx 1.142、PostgreSQL 1.058、Redis GET 1.014、SET 1.067、编译 1.030。p99 代价：0.877、1.016、0.950、1.219。主机负载 6.69–13.35。这些在共享主机 phobos-vt 上测得。
 - 原版 Linux 首看 1395（stock-linux-20261124/results-1395，309f2d6670）。Ubuntu 主线预编译 7.1.8-070108-generic，共 40 臂（四个负载各 10 臂），在 will 上运行。**每个中位数是它自己那 10 臂的中位，括号内是这 10 臂的 min–max**（`three-way-20261128.md` 原文 "Each cell is a median across the ten arms"）；40 臂全部返回 0、0 条 OOM/BUG/Oops、nginx 错误计数全 0：nginx 43,550.24 req/s（40,998.08–50,959.11）、p99 3.835 ms（3.26–5.41）；PostgreSQL 3,469.48 TPS（3,153.18–3,836.69）、p99 22.4435 ms（20.475–25.345）；Redis GET 37,343.395（35,038.54–38,426.07）、SET 31,577.1（30,491.52–33,018.56）req/s；libbpf 编译 6.2060187345 s（5.939136494–6.428600747）。和 AOT verifier 重放 1331 重叠到 16:26:32（记录原文 "not a quiet-host cohort"），load1 峰值 4.23–14.8。
 
-还缺：
-- ~~同一主机、同一时段的 stock/Native/AOT 三臂比较（第 26 项，120 臂），0 臂执行~~ ——**已跑完**：120 臂、读 105、排除 15，三臂同轮次（quiet-host-20261124，3fc22b9429），nginx Native/stock 0.7803、AOT/stock 0.6275，PostgreSQL 0.5325/0.5049，见第七节第 3 项。
-- 现有 Native/AOT 百分比表（numbers.tex）来自 phobos，stock 1395 在 will，**两者不能相除**（stock libbpf 6.21 s 对 phobos Native 4.26 s）。will 上的 stock 与 1950–1952 的 Native/AOT 也不是同批轮次；唯一同轮次三方比较是第 26 项（`quiet-host-20261124`）。
+operator 2026-11-29 ~01:57：「原版 Linux 三方对照表  Native/AOT 的原始数据不在 Workspace 上，表还没算出来 并不需要.」→ 协调员据此：**三方对照表不做，本行只保留 1395 stock 表**，不再寻找 1950–1952 的原始数据（`docs/user-instruction.md`，9b5c5edd3b）。
+
+还缺（按上面这条指令，三方比较已不再是缺口）：
+- ×（不需要）同一主机、同一时段的 stock/Native/AOT 三臂比较。若仍要引用，只有 quiet-host 120 臂（读 105、排除 15，3fc22b9429，nginx Native/stock 0.7803、AOT/stock 0.6275）**作为旁证**，不是本行的基线。
+- ×（不需要）把 phobos 的 Native/AOT 表与 will 的 stock 1395 相除。事实仍成立：两批主机与轮次不同，**不能相除**（stock libbpf 6.21 s 对 phobos Native 4.26 s）；1950–1952 的原始数据在 phobos，不在 Workspace。
 - stock 和 c642 的配置差 724 项（第 22 项记录），抢占模式没有读到。
 
 ### 4. verify 节的数字是现行的（66–70%，不是 9.6%）—— 完成，带一处旧镜像问题
@@ -395,7 +397,7 @@ W2（2211）与 W3（2228）的 job/arms 记录只写 2 GiB·4 vCPU·host CPU 0�
 |---|---|---|---|
 | 1 整组件不同实现 | 部分 | virtio 10 对 0.983/0.995；ext4 10 对，AOT nginx 0.904；两 cgroup 2385/2400 功能通过；**11-28 起有一次可归因差别**：virtio 2235 p99 −0.482290 ms（−4.61%）、吞吐 +4.36%（KEEP），ext4 2259 −32.625 TPS（WITHDRAW） | virtio-ten-pairs（acd954a799），paired-aot-2397（4301a078e2），paired-native-2396（e30fbbb2b6），scoped-aot-2400（d54572b111），upstream-live-20261128（152d7924d0） |
 | 2 case 决定性数字 | 部分 | case 1 7/7 对 0/7（绑定 PG 1,414.72/1,669.16 TPS）；case 4 994,872 响应 0 错、按请求代价 1.67/1.56（负收益），但整驱动在线换上 2235 测到 p99 −4.61% / 吞吐 +4.36%（KEEP）；case 3 有计时（PREEMPT_RT 超期 20/18,555 vs Native 143/18,849）；case 5 有 gVisor 容器臂（2008：容器 637.83 对 Native 视图外 8,778.70 = 0.073）、verified 视图 0.676（1622）、VM 对照与 7.1.8 后回归（内外都 FAIL），3 个 CVE 仍缺 | 第二节；`will-20261127/preempt-rt.md`（4c0229a235）；`gvisor-vm-20261124`（048ec1cdf0）；`gvisor-20261127`（370426148f）；`post718-20261128`（bc5b2614b7） |
-| 3 原版基线 | 部分 | stock（1395）nginx 43,550.24 req/s、PG 3,469.48 TPS、Redis GET 37,343.40/s；1950–1952 的 Native/AOT 为 65,833.10/58,244.38、4,448.23/4,125.81、110,944.73/110,981.64；**两批不同轮次与主机负载，不能相除**；同轮次三臂在 1626–1646 | results-1395（309f2d6670），`three-way-20261128.md`，quiet-host（11cca0b519） |
+| 3 原版基线 | 完成（只留 stock 表） | stock（1395）四负载各 10 臂：nginx 43,550.24 req/s、PG 3,469.48 TPS、Redis GET 37,343.40/s、SET 31,577.1、libbpf 编译 6.2060187345 s。**三方对照表按 operator 11-29 01:57 不做**，1950–1952 原始数据不再寻找 | results-1395（309f2d6670），`three-way-20261128.md` |
 | 4 verify 数字 | 完成（有旧镜像问题） | 66.2–70.0% | numbers.tex，eval.tex |
 | 5 LTP/kselftest | 完成 | 214/214，125/125 | e345a1a264，f65ca35e26 |
 | 6 执行计数 | 部分 | 下界 996（2303），与最终镜像四个计数臂（495/254/200/24）并集 **1,286 个不同入口**、其中 1,165 个在 31,692 个定义内、占 31,691 个运行定义的 3.68% | item7（10c8e95a68），retirement-20261125.md 第 4 节（b6d4eaf4eb） |
@@ -470,7 +472,7 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 |---|---|---|
 | 1 真正不同的实现在应用运行时换上，并测出差别 | 文件系统、驱动、策略、系统调用四类都有运行证据 | ext4、virtio-net 整体换成上游另一版本，同一次启动内比值 0.94–1.04；第 21 项真实更新流 14 个上游改动 12 个在线换上、10 个完整撤回，换上停顿中位 87 ms（2d3b0a5bf7）；P1 块分配策略两次独立运行（1675、1680）extent 变化一致，数据文件 106→68、WAL 19→13，硬件见证确认执行（df4a689910）；路径查找系统调用组件按作用域生效，同一时刻 database 作用域 ENOENT、build 作用域看到文件（1727，b3d3da35ad）；case 3 整机换上调度和定时器代码，控制环超期 0.76%→0.13%（1725 对 1704） |
 | 2 五个用例的决定性数字 | case 1、3、4、5 有数，case 2 有完整闭环结论 | case 1：最终镜像 Wine64 只给选中进程放开、调试版 0.959/1.018、注入损坏被抓（experiments/case1-per-process-config/summary.md）；case 2：按 9b2312e512 重判后 **5 组 kept**（1623/1794/1860/1875/1921，78289b0587），首个 kept 收益 25,777.788270558 s；case 3：PREEMPT_RT 超期 20/18,555（0.108%）对 Native 对照 143/18,849（0.759%）、Native 全局臂 20/15,394（0.130%）（4c0229a235），per-process 作用域臂仍被 `ebpfos_ptview_bind` 发布故障阻塞（fe05ea8655）；case 4：按请求定制的完整请求代价为基线的 1.672（Native）/1.559（AOT），其他请求 0.902/0.953，进出绑定中位 46–67 µs（request-http-20261123）；case 5：will 上 4,096 MiB 三臂的视图内臂（1674）释放 1,368 verified / 0 trusted，相对同一 AOT 镜像的视图外 nginx −10.9%、PostgreSQL +3.8%（记录判在噪声内），26/26 程序三臂退出码相同（0d8265f9c2）。will 上 verified 加载的臂有 1674 与 2307（2307 记录 1,368 verified / 0 trusted / 0 refused，bc5b2614b7）。**phobos 的 2,048 MiB 三臂（2360–2362）不同**：视图内 1,368 次加载全走 trusted，运行时没有 verified 语义（`view-20261123/analysis.md`），所以"视图内只用 verified"不能说成 phobos 也做到了 |
-| 3 原版 Linux 基线和真实应用 | 完成 | 第 26 项安静主机四种负载各 10 轮（3fc22b9429）：nginx Native/原版 0.782、AOT/原版 0.627；PostgreSQL 0.530、0.503；Redis GET 0.888；编译 0.873、0.922；Native 缺半虚拟化支持的配置差别写在旁边 |
+| 3 原版 Linux 基线和真实应用 | 完成（只留 stock 表） | stock 1395 四负载各 10 臂（309f2d6670）；三方对照表按 operator 11-29 01:57 不做。旁证：第 26 项安静主机 120 臂（3fc22b9429）nginx Native/原版 0.782、AOT/原版 0.627，PostgreSQL 0.530、0.503，Redis GET 0.888，编译 0.873、0.922 |
 | 4 verify 一节重写 | 暂停 | operator："不需要花时间改论文."；数字在 docs/evaluation.md |
 | 5 最终镜像上的 LTP/kselftest | 完成 | LTP 214、kselftest 125 与 Native 一致 |
 | 6 执行过的函数数 | 下界 996；连同最终镜像四个计数臂并集 1,286（3.68% of the 31,691 that run from boot; 1,165 of 31,692 definitions） | 原始数据在离线的 phobos-vt；计数臂在 will（b6d4eaf4eb）；operator："跑完一遍不允许跑第二遍" |
