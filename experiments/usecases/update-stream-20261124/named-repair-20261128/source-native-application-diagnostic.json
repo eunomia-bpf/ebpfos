@@ -1,0 +1,166 @@
+{
+  "question": "Do the five repaired complete-produced ext4 versions apply while the existing applications continue?",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "run": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-source-native-five",
+  "job": 2758,
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=8589934592",
+      "--",
+      "python3",
+      "experiments/perf/driver-upgrade/network.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--applications",
+      "/workspaces/store/apps/static",
+      "--run",
+      "20261129-update-stream-source-native-five",
+      "--image",
+      "native",
+      "--package",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-4-20261129/stage-04/package",
+      "--map-create-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+      "--update-stream",
+      "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-native-application-plan.json",
+      "--postgres-data-disk",
+      "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+      "--segment-seconds",
+      "30",
+      "--switch-markers",
+      "--record-update-memory"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "2758",
+    "key": "job-2758",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-2758"
+  },
+  "receipt": {
+    "job": "2758",
+    "key": "job-2758",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2758/trials/1795970120006201602/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "kvm",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-29T16:35:23.331365480Z",
+          "start": "2026-11-29T16:35:23.526917090Z",
+          "end": "2026-11-29T17:01:32.951849132Z",
+          "result": {
+            "Failed": 1
+          }
+        }
+      }
+    },
+    "ended": 1795971694.800093,
+    "returncode": 1
+  },
+  "reader_job": 2760,
+  "reader_receipt": {
+    "job": "2760",
+    "key": "job-2760",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2760/trials/1795972664955939781/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "heavy",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-29T17:17:47.388343857Z",
+          "start": "2026-11-29T17:17:47.540727505Z",
+          "end": "2026-11-29T17:17:56.558787745Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1795972677.6866634,
+    "returncode": 0
+  },
+  "memory": {
+    "free_mib_before": 23411,
+    "reserve_mib": 12288,
+    "guest_mib": 3072,
+    "waited_seconds": 0,
+    "peak_rss_kib": 2276836,
+    "configured_ram_mib": 2048
+  },
+  "all_produced_text_entries_applied": "5/5",
+  "application_complete": false,
+  "completed_windows": 5,
+  "begun_incomplete_window": "stage-18",
+  "final_rollback": null,
+  "postgres_final_check": null,
+  "redis_final_comparison": null,
+  "fault": {
+    "site": "sb_clear_inode_writeback+0x47/0x90",
+    "diagnostic": "NULL-pointer write in inode writeback-list removal during IRQ block completion",
+    "prior_same_site_job": 2616,
+    "cause": "writer and corruption mechanism remain unidentified; this observation does not attribute the failure to the Source fast-commit component"
+  },
+  "per_step": [
+    {
+      "stage": "stage-13",
+      "bound_entries": 52,
+      "policy_syscall_ms": 0.088852,
+      "client_gap_population": 16,
+      "client_gap_median_ms": 472.36154799999997,
+      "client_gap_p95_ms": 1340.697941,
+      "client_gap_max_ms": 1340.697941
+    },
+    {
+      "stage": "stage-14",
+      "bound_entries": 54,
+      "policy_syscall_ms": 0.068361,
+      "client_gap_population": 16,
+      "client_gap_median_ms": 324.1379565,
+      "client_gap_p95_ms": 904.371385,
+      "client_gap_max_ms": 904.371385
+    },
+    {
+      "stage": "stage-16",
+      "bound_entries": 55,
+      "policy_syscall_ms": 0.217225,
+      "client_gap_population": 16,
+      "client_gap_median_ms": 1142.714941,
+      "client_gap_p95_ms": 1156.241964,
+      "client_gap_max_ms": 1156.241964
+    },
+    {
+      "stage": "stage-17",
+      "bound_entries": 59,
+      "policy_syscall_ms": 0.060371,
+      "client_gap_population": 16,
+      "client_gap_median_ms": 8.777971,
+      "client_gap_p95_ms": 11.62921,
+      "client_gap_max_ms": 11.62921
+    },
+    {
+      "stage": "stage-18",
+      "bound_entries": 59,
+      "policy_syscall_ms": 0.112412,
+      "client_gap_population": 16,
+      "client_gap_median_ms": 478.47748249999995,
+      "client_gap_p95_ms": 944.323535,
+      "client_gap_max_ms": 944.323535
+    }
+  ],
+  "host_client_errors": 16,
+  "image_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Five repaired produced versions only. Stage18 retains its historical incomplete source prefix; published text is not a complete-patch or application-integrity claim."
+}

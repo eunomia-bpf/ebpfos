@@ -105,3 +105,5 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2755,source-native-image-link-install,0,True,0,0,,0,host-only,persistentimage-linkupdated0;kernCCLDAR0
 2756,source-native-stale-provider-publication-retry,0,True,0,4,4/4,0,controller0;rollback0;detach0,eachfourcomponentstext1 and3trustedloads0;allocationownerplus3consumerFDsheld;noapps
 2757,source-native-full-version-package-replacement,0,True,0,0,,0,host-only,fivecompleteproducedentrymaps107/109/110/114/114;eachretainallotherrows replace1add3;2objects;noSourcefrontendLLVMkernelimagebuild
+2758,source-native-five-application-stream,1,False,5,5,5/5,,unavailable,sb_clear_inode_writeback+0x47 NULL write in stage18 window; final rollback/export absent; same site as2616; cause unidentified
+2760,source-native-incomplete-application-reader,0,True,5,5,5/5,,unavailable,recovered host windows and per-client pause distributions; PG data and final integrity missing;16 client errors retained

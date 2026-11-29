@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-source-native-five-report-raw/clients-2.raw.tar.gz",
+    "bytes": 16106179,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-source-native-five-report-raw/metadata.raw.tar.gz",
+    "bytes": 1369135,
+    "files": 21
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-source-native-five-report-raw/clients-3.raw.tar.gz",
+    "bytes": 16238948,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-source-native-five-report-raw/clients-1.raw.tar.gz",
+    "bytes": 17962342,
+    "files": 8
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-source-native-five-report-raw/clients-0.raw.tar.gz",
+    "bytes": 17163682,
+    "files": 8
+  }
+]
