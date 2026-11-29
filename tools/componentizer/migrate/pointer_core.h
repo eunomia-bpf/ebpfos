@@ -59,7 +59,9 @@ FieldCalls fieldCalls(Value *root,DICompositeType *record,Module &opposite,bool 
   while(!pending.empty()) {
    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
    for(auto *user:value->users()) {
-    if(nativeStorage&&value==origin&&isa<ReturnInst>(user)) {
+    if(nativeStorage&&value==origin&&(isa<ReturnInst>(user)||isa<ICmpInst>(user)||
+       isa<PtrToIntInst>(user)||(isa<StoreInst>(user)&&cast<StoreInst>(user)->getValueOperand()==value&&
+       cast<StoreInst>(user)->getPointerOperand()!=value))) {
      result.calls.insert(user);continue;
     }
     if(auto *gep=dyn_cast<GEPOperator>(user)) {

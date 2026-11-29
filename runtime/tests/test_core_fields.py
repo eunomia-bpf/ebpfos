@@ -290,6 +290,9 @@ word unrelated(void){return untouched.pointer!=0;}
         path.write_text('typedef unsigned long word;struct state {'+fields+'};struct owner {struct state *data;};'
             '__attribute__((noinline)) word key_read(struct state *p){return p->value;}'
             '__attribute__((noinline)) struct state *key_identity(struct state *p){return p;}'
+            'void key_publish(struct owner *o,struct state *p){o->data=p;}'
+            'int key_same(struct state *a,struct state *b){return a==b;}'
+            'word key_address(struct state *p){return (word)p;}'
             '__attribute__((noinline)) word key_step(struct state *p,word n){p->value+=n;'+addition+
             ('return p->value+p->added;}' if label=='new' else 'return p->value;}')+
             '__attribute__((noinline)) word key_chain(struct state *p,word n){return key_step(p,n);}'
@@ -331,12 +334,15 @@ word unrelated(void){return untouched.pointer!=0;}
         'slots[i].key=key;slots[i].live=1;++constructors;return &slots[i].data;}return 0;}'
         'word key_read(struct original*);void *key_identity(struct original*);word key_step(struct original*,word);word key_owner(struct owner*,word);'
         'word key_from_member(word*);void *key_parent(word*);'
+        'void key_publish(struct owner*,struct original*);int key_same(struct original*,struct original*);word key_address(struct original*);'
         'int main(void){struct original a={99,7},b={199,17};struct owner owner={&a},other={&b};'
         'if(key_read(&a)!=7 || key_identity(&a)!=&a || lookups || owner.data!=&a)return 1;'
         'if(key_step(&a,2)!=20 || key_owner(&owner,3)!=32 || key_owner(&other,4)!=38 || constructors!=2)return 2;'
         'unsigned before=lookups;if(key_read(&a)!=12 || key_identity(&b)!=&b || lookups!=before)return 3;'
         'slots[0].live=0;if(key_owner(&owner,1)!=21 || constructors!=3)return 4;'
         'if(key_from_member(&a.value)!=122 || key_parent(&a.value)!=&a || constructors!=3)return 5;'
+        'struct owner published={0};key_publish(&published,&a);unsigned count=lookups;'
+        'if(published.data!=&a || !key_same(&a,&a) || key_same(&a,&b) || key_address(&a)!=(word)&a || lookups!=count)return 6;'
         'return owner.data!=&a || other.data!=&b || a.padding!=99 || b.padding!=199 || a.value!=15 || b.value!=21;}')
     executable=tmp_path/'key-check'
     optimized=tmp_path/'key-optimized.bc'
