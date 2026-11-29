@@ -1,0 +1,19 @@
+{
+  "question": "Can owner slots and whole-record callers retain the Native object pointer while only added fields invoke a supplied side lookup?",
+  "implementation": "50bcfbd855",
+  "followup": "7ec5a76172",
+  "raw_root": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-keyed-20261129",
+  "host_controls": [
+    {"job":2814,"trial":"1795978662485453031","returncode":1,"cause":"Original complete record shape occurs in a callee argument,not a direct owner-slot GEP;the wrapper then loses that compiler diagnostic in a NoneType epoch exception.","raw":"attempt-2814/host"},
+    {"job":2816,"trial":"1795978808990284569","returncode":0,"result":"1 passed in50.93s;public API,actual O2 optimized Native body,whole-record call chain,independent original callers,returned alias and supplied side-storage reconstruction.","raw":"attempt-2816/host"}
+  ],
+  "values": {"first_step":20,"same_object_owner_step":32,"other_object_step":38,"reconstructed_side_step":21,"constructors":3,"final_original_values":[13,21],"unchanged_padding":[99,199]},
+  "observations": [
+    "Owner slots and returned aliases remain the original object pointers.",
+    "Retained-only reader,identity and forwarding functions contain no added-field lookup.",
+    "Added-field effects invalidate old argmem,nofree,nosync and capture promises through callers before later optimization.",
+    "Unsupported compiler results without a supplied epoch now retain their report instead of raising a NoneType exception."
+  ],
+  "real_preparation": {"job":2817,"trial":"1795978861236765963","returncode":1,"cause":"constant field addresses feed a pointer select","raw":"/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-real-super-20261129/attempt-2817/object-fields.json"},
+  "scope": "Native host compiler-value control. Its two-slot lookup and first-use/free boundary are supplied by the harness. No production lookup service,real object lifetime hooks,BPF execution,real prepared module,kernel publication or application repair is established. The real probe supplies only an external lookup declaration and still fails before output."
+}
