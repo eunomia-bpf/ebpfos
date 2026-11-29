@@ -545,6 +545,7 @@ use Native `__static_call_update`. Only this new cross-program control runs;
 |Stored values|Ordinary Source functions454/1463;main direct calls454→1463→454;peer direct calls454→1463→454.|
 |Storage/linking|One key definition retained;eight undefined key references become absolute references to one nonzero address.|
 |Retention|After the userspace objects close,the owner program remains present through its explicit bpffs pin.|
+|2690|Existing image-link,libcomponent.so,image_export and test-image-export-workers build0 under the shared toolchain lock;host compatibility only,kernel CC/LD/AR lines0.|
 
 No kernel failure header or kernel CC/LD/AR line appears in the retained
 logs. The cold allocation does not initialize or create the component's

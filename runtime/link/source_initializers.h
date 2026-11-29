@@ -34,6 +34,28 @@ static inline void rt_source_native_close(struct rt_source_native_storage *stora
  free(storage->symbols);free(storage->addresses);free(storage->program);free(storage);
 }
 
+static inline void rt_source_native_symbols(struct rt_source_native_storage *storage,
+                                            Elf *elf,Elf_Scn *table,char *payload)
+{
+ GElf_Shdr header;
+ if(!gelf_getshdr(table,&header) || header.sh_type!=SHT_SYMTAB)return;
+ Elf_Data *symbols=elf_getdata(table,NULL);if(!symbols)return;
+ for(size_t i=0;header.sh_entsize && i<header.sh_size/header.sh_entsize;++i) {
+  GElf_Sym symbol;
+  if(!gelf_getsym(symbols,i,&symbol) ||
+     (symbol.st_shndx!=SHN_UNDEF && symbol.st_shndx!=SHN_ABS))continue;
+  const char *target=elf_strptr(elf,header.sh_link,symbol.st_name);
+  for(size_t j=0;target && j<storage->count;++j)if(!strcmp(target,storage->symbols[j])) {
+   symbol.st_shndx=SHN_ABS;symbol.st_value=storage->addresses[j];
+   Elf64_Sym encoded={.st_name=symbol.st_name,.st_info=symbol.st_info,
+    .st_other=symbol.st_other,.st_shndx=symbol.st_shndx,
+    .st_value=symbol.st_value,.st_size=symbol.st_size};
+   memcpy(payload+header.sh_offset+i*header.sh_entsize,&encoded,sizeof(encoded));
+   break;
+  }
+ }
+}
+
 /* Bind undefined native ELF symbols to the component's own allocated data.
  * The normal JIT still decides whether each native record can be emitted.
  * Definitions, nonmatching externs and all instructions stay unchanged. */
@@ -45,6 +67,7 @@ static inline int rt_source_native_relocate(struct rt_source_native_storage *sto
  Elf_Scn *section=NULL;
  while(!error && (section=elf_nextscn(object,section))) {
   GElf_Shdr header;if(!gelf_getshdr(section,&header)){error=-EINVAL;break;}
+  rt_source_native_symbols(storage,object,section,bytes);
   const char *name=elf_strptr(object,names,header.sh_name);
   if(!name || strcmp(name,".bpf.native"))continue;
   Elf_Data *data=elf_getdata(section,NULL);if(!data)continue;
@@ -59,23 +82,7 @@ static inline int rt_source_native_relocate(struct rt_source_native_storage *sto
    Elf *native=elf_memory(payload,span);if(!native){error=-EINVAL;break;}
    Elf_Scn *table=NULL;
    while((table=elf_nextscn(native,table))) {
-    GElf_Shdr symbols_header;
-    if(!gelf_getshdr(table,&symbols_header) || symbols_header.sh_type!=SHT_SYMTAB)continue;
-    Elf_Data *symbols=elf_getdata(table,NULL);if(!symbols)continue;
-    for(size_t i=0;symbols_header.sh_entsize && i<symbols_header.sh_size/symbols_header.sh_entsize;++i) {
-     GElf_Sym symbol;if(!gelf_getsym(symbols,i,&symbol) || symbol.st_shndx!=SHN_UNDEF)continue;
-     const char *target=elf_strptr(native,symbols_header.sh_link,symbol.st_name);
-     for(size_t j=0;target && j<storage->count;++j)if(!strcmp(target,storage->symbols[j])) {
-      symbol.st_shndx=SHN_ABS;symbol.st_value=storage->addresses[j];
-      /* NativeSequence version1 carries ELF64 x86 objects. Change its
-       * symbol record in the input that libbpf will copy on open. */
-      Elf64_Sym encoded={.st_name=symbol.st_name,.st_info=symbol.st_info,
-       .st_other=symbol.st_other,.st_shndx=symbol.st_shndx,
-       .st_value=symbol.st_value,.st_size=symbol.st_size};
-      memcpy(payload+symbols_header.sh_offset+i*symbols_header.sh_entsize,&encoded,sizeof(encoded));
-      break;
-     }
-    }
+    rt_source_native_symbols(storage,native,table,payload);
    }
    elf_end(native);at+=length;
   }
@@ -117,6 +124,16 @@ static inline int rt_source_native_prepare(void *bytes,size_t size,
  }
  elf_end(elf);
  if(error || !storage)goto done;
+ /* Ordinary data initializers can also reference these exports. They do
+  * not run in the allocation program. Resolve only their outer ELF extern
+  * declarations to a placeholder before libbpf opens that program; native
+  * records retain their actual definitions. Fill the real addresses below. */
+ storage->addresses=calloc(storage->count?storage->count:1,sizeof(*storage->addresses));
+ if(!storage->addresses){error=-ENOMEM;goto done;}
+ elf=elf_memory(bytes,size);if(!elf){error=-EINVAL;goto done;}
+ section=NULL;
+ while((section=elf_nextscn(elf,section)))rt_source_native_symbols(storage,elf,section,bytes);
+ elf_end(elf);
  storage->owner=bpf_object__open_mem(bytes,size,NULL);
  error=libbpf_get_error(storage->owner);
  if(error){storage->owner=NULL;goto done;}
@@ -139,7 +156,8 @@ static inline int rt_source_native_prepare(void *bytes,size_t size,
  if(run.retval){error=-(int)run.retval;goto done;}
  size_t amount=bpf_map__value_size(addresses);
  if(amount<storage->count*sizeof(*storage->addresses)){error=-EINVAL;goto done;}
- storage->addresses=calloc(1,amount);if(!storage->addresses){error=-ENOMEM;goto done;}
+ uint64_t *grown=realloc(storage->addresses,amount);
+ if(!grown){error=-ENOMEM;goto done;}storage->addresses=grown;
  uint32_t key=0;
  if(bpf_map_lookup_elem(bpf_map__fd(addresses),&key,storage->addresses)){error=-errno;goto done;}
  error=rt_source_native_relocate(storage,bytes,size);
@@ -221,12 +239,13 @@ static inline int rt_source_initializers(struct bpf_object *object,
    if (GELF_R_TYPE(binding) != 2) continue; /* R_BPF_64_ABS64 */
    GElf_Sym symbol;
    if (!gelf_getsym(symbols, GELF_R_SYM(binding), &symbol) || symbol.st_shndx == SHN_UNDEF) continue;
-   Elf_Scn *owner = elf_getscn(elf, symbol.st_shndx);GElf_Shdr owner_header;
-   if (!owner || !gelf_getshdr(owner, &owner_header)) continue;
-   const char *owner_name = elf_strptr(elf, names, owner_header.sh_name);
+   bool absolute=symbol.st_shndx==SHN_ABS;
+   Elf_Scn *owner = absolute ? NULL : elf_getscn(elf, symbol.st_shndx);GElf_Shdr owner_header;
+   if (!absolute && (!owner || !gelf_getshdr(owner, &owner_header))) continue;
+   const char *owner_name = absolute ? NULL : elf_strptr(elf, names, owner_header.sh_name);
    struct bpf_map *source = owner_name ? bpf_object__find_map_by_name(object, owner_name) : NULL;
-   uint64_t value = 0;
-   if (!source) {
+   uint64_t value = absolute ? symbol.st_value+addend : 0;
+   if (!source && !absolute) {
     GElf_Sym function_symbol = symbol;int64_t function_addend = addend;
     /* Private functions use a section-symbol relocation plus the function's
      * offset. Resolve that ordinary ELF spelling before selecting its JIT

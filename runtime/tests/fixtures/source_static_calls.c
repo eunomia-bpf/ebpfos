@@ -19,6 +19,9 @@ target_type volatile first_target=first,second_target=second;
 #ifdef SOURCE_SHARED_STATIC_CALLS
 long observed[8];
 unsigned long native_addresses[1] __attribute__((section(".data.native_addrs")))={0};
+extern long source_static_key[2];
+void *source_key_pointer=source_static_key;
+void *source_key_offset=&source_static_key[1];
 const char native_exports[] __attribute__((section(".BPF.native_exports"),used))=
  "source_native_init\0source_static_key";
 
@@ -75,7 +78,11 @@ __attribute__((section("syscall"))) int storage_probe(void *ctx)
  observed[3]=bound(1,2,3,4,5,6,7,8);
  __static_call_update(key,0,(void *)first_target);
  observed[4]=bound(1,2,3,4,5,6,7,8);
- return (observed[0]!=454) | ((observed[1]!=1463)<<1) |
+ int pointers=0;
+#ifdef SOURCE_SHARED_STATIC_CALLS
+ pointers=((source_key_pointer!=key)<<5) | ((source_key_offset!=(char *)key+8)<<6);
+#endif
+ return pointers | (observed[0]!=454) | ((observed[1]!=1463)<<1) |
         ((observed[2]!=454)<<2) | ((observed[3]!=1463)<<3) |
         ((observed[4]!=454)<<4);
 }
@@ -89,7 +96,8 @@ __attribute__((section("syscall"))) int storage_peer(void *ctx)
  observed[6]=bound(1,2,3,4,5,6,7,8);
  __static_call_update(key,0,(void *)first_target);
  observed[7]=bound(1,2,3,4,5,6,7,8);
- return (observed[5]!=454) | ((observed[6]!=1463)<<1) | ((observed[7]!=454)<<2);
+ return (observed[5]!=454) | ((observed[6]!=1463)<<1) | ((observed[7]!=454)<<2) |
+        ((source_key_pointer!=key)<<5) | ((source_key_offset!=(char *)key+8)<<6);
 }
 #endif
 char LICENSE[] __attribute__((section("license"),used))="GPL";
