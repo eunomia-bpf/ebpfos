@@ -275,11 +275,27 @@ def producer_load_plan(pairs, components, out):
                        for entry in half.get('entries', [])}
             if code == 'PRODUCED' and row['function'] not in emitted:
                 code = 'NO_EMITTED_ENTRY'
+            producer_stage, producer_result = '', ''
+            index = Path(half.get('output', folder / version)) / 'component/extracted/functions-0.tsv'
+            if code == 'NO_EMITTED_ENTRY' and index.is_file():
+                with index.open() as stream:
+                    functions = list(csv.DictReader(stream, delimiter='\t'))
+                for function in functions:
+                    if function['function'] != row['function']:
+                        continue
+                    result = index.parent.parent / 'compiled' / function['id'] / 'result.json'
+                    if result.is_file():
+                        diagnostic = json.loads(result.read_text())
+                        producer_stage = diagnostic.get('stage', '')
+                        producer_result = str(result)
+                        if diagnostic.get('error'):
+                            code = producer_stage.upper() + '_ERROR'
             if half.get('error_type') == 'FileNotFoundError':
                 code = 'MISSING_PRODUCER_INPUT'
             versions.append(dict(pair=row['pair'], commit=row['commit'],
                                  function=row['function'], version=version,
                                  status=code, error_type=half.get('error_type', ''),
+                                 producer_stage=producer_stage, producer_result=producer_result,
                                  preparation=str(record), files=str(files)))
             identity = 'DF%03d-%s' % (int(row['pair']), version)
             requests.append(dict(id=identity, baseline=identity,
@@ -289,7 +305,8 @@ def producer_load_plan(pairs, components, out):
     with (out / 'producer-versions.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(versions[0]) if versions else
                                 ['pair', 'commit', 'function', 'version', 'status',
-                                 'error_type', 'preparation', 'files'])
+                                 'error_type', 'producer_stage', 'producer_result',
+                                 'preparation', 'files'])
         writer.writeheader()
         writer.writerows(versions)
     (out / 'component-site-config.json').write_text(json.dumps(
