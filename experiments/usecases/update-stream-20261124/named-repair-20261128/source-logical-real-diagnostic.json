@@ -49,6 +49,106 @@
         "ended": 1795966686.2029176,
         "returncode": 0
       }
+    },
+    {
+      "job": "2708",
+      "request_path": "/workspaces/store/queue/job-2708/trials/1795966730469226110/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=12884901888",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "--target",
+          "bpf-codegen",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2708",
+        "key": "job-2708",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2708"
+      },
+      "receipt": {
+        "job": "2708",
+        "key": "job-2708",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2708/trials/1795966730469226110/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:38:51.319147649Z",
+              "start": "2026-11-29T15:38:51.442778728Z",
+              "end": "2026-11-29T15:39:18.643639601Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795966760.9750693,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
+    },
+    {
+      "job": "2710",
+      "request_path": "/workspaces/store/queue/job-2710/trials/1795966813390147925/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2710",
+        "key": "job-2710",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2710"
+      },
+      "receipt": {
+        "job": "2710",
+        "key": "job-2710",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2710/trials/1795966813390147925/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T15:40:14.080531021Z",
+              "start": "2026-11-29T15:40:14.169975835Z",
+              "end": "2026-11-29T15:40:17.060699003Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795966817.4952533,
+        "returncode": 0
+      },
+      "kernel_CC_LD_AR_lines": []
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-component-20261129",
@@ -73,5 +173,16 @@
     "guest_started": false
   },
   "repair": "Clear retained hidden visibility when the existing producer replaces a Source definition with its exported native-allocation declaration. Native symbol and initializer remain unchanged.",
-  "status": "Named visibility repair committed before proof."
+  "status": "Compiler rebuild2708 and existing single-component producer2710 both0;real caller and two provider roots emitted,producer failures0. Actual load/initializers and production ownership still pending.",
+  "repair_result": {
+    "source_commit": "6e1c6a331360901bb65b7e348850d77b21367def",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-logical-source-real-visibility-repair-20261129",
+    "producer_failures": [],
+    "entries": 3,
+    "source_native_globals": 3,
+    "registered_site_bytes": 8,
+    "Source_frontends": 0,
+    "kernel_image_compilation": 0,
+    "KVM": false
+  }
 }

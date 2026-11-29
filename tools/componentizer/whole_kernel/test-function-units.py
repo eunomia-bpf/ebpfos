@@ -71,7 +71,7 @@ def source_static_call_control(out,run,compiler,retarget,*,shared=False,generate
     return folder/'probe.o'
 
 
-def source_storage_guest(out,storage_objects,kernel_image,run,*,trusted=False,shared=False):
+def source_storage_guest(out,storage_objects,kernel_image,run,*,trusted=False,shared=False,load_only=False):
     from tests.toolchain import ROOT,libbpf
     from tools.kvm_guest import guest
     import gzip
@@ -118,6 +118,18 @@ int main(void) {
   printf("SOURCE_INITIALIZERS object=%u rc=%d\\n",i,initialized);assert(!initialized);
   int native_initialized=rt_source_native_initializers(storage,object,data,bytes);free(data);
   printf("SOURCE_NATIVE_INITIALIZERS object=%u rc=%d\\n",i,native_initialized);assert(!native_initialized);
+  if(@LOAD_ONLY@) {
+   struct bpf_program *loaded_program;
+   bpf_object__for_each_program(loaded_program,object) {
+    int fd=bpf_program__fd(loaded_program);if(fd<0)continue;
+    struct bpf_prog_info info={};unsigned length=sizeof(info);
+    assert(!bpf_prog_get_info_by_fd(fd,&info,&length));
+    printf("SOURCE_COMPONENT_LOAD program=%s id=%u type=%u\\n",
+     bpf_program__name(loaded_program),info.id,info.type);
+   }
+   bpf_object__close(object);rt_source_native_close(storage);
+   continue;
+  }
   struct bpf_program *program=bpf_object__find_program_by_name(object,"storage_probe");
   assert(program);LIBBPF_OPTS(bpf_test_run_opts,run);
   int rc=bpf_prog_test_run_opts(bpf_program__fd(program),&run);
@@ -151,7 +163,7 @@ int main(void) {
  puts("SOURCE_STORAGE_KVM_PASS requested storage objects");
  return 0;
 }
-'''.replace('@TRUSTED@',str(int(trusted))).replace('@PATHS@',','.join(json.dumps('/storage-'+str(i)+'.o')for i in range(len(storage_objects)))))
+'''.replace('@LOAD_ONLY@',str(int(load_only))).replace('@TRUSTED@',str(int(trusted))).replace('@PATHS@',','.join(json.dumps('/storage-'+str(i)+'.o')for i in range(len(storage_objects)))))
     binary=out/'check'
     run(['clang-18','-O2','-static','-I'+str(ROOT/'runtime/link'),
          '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
@@ -276,11 +288,22 @@ def main():
     parser.add_argument('--source-shared-static-calls-only',action='store_true',help='cold-link two programs to one Source static-call key; retain the data owner through guest shutdown')
     parser.add_argument('--source-generated-native-storage-only',action='store_true',help='generate the shared Source key and aggregate from ordinary IR; execute the existing cross-program control')
     parser.add_argument('--source-logical-static-calls-only',action='store_true',help='compile logical Source SCT declarations to registered ordinary direct BPF calls')
+    parser.add_argument('--source-storage-load-object',type=Path,help='load one retained real Source component and execute its cold initializers; keep the allocation owner pinned through guest shutdown')
     parser.add_argument('--compiler',type=Path,help='existing bpf-codegen for the static-call control')
     parser.add_argument('--retarget',type=Path,help='existing inlineasm-retarget for the static-call control')
     parser.add_argument('--kernel-image',type=Path,help='execute the existing storage control with BPF test_run in this Native kernel')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.source_storage_load_object:
+        from tools.aot.outputs import open_retained_gzip
+        import shutil
+        obj=args.out/'source-component.o'
+        with open_retained_gzip(args.source_storage_load_object)as source,obj.open('wb')as target:
+            shutil.copyfileobj(source,target)
+        logs=[]
+        run=partial(run_logged,commands=logs,text_record=True,text=True,check=__debug__,failure=lambda result,label,expected:AssertionError(logs[-1]))
+        source_storage_guest(args.out,[obj],args.kernel_image,run,trusted=True,shared=True,load_only=True)
+        return
     if args.source_static_calls_only or args.source_shared_static_calls_only or args.source_generated_native_storage_only or args.source_logical_static_calls_only:
         logs=[]
         run=partial(run_logged,commands=logs,text_record=True,text=True,check=__debug__,failure=lambda result,label,expected:AssertionError(logs[-1]))
