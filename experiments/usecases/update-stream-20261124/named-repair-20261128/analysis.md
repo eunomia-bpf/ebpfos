@@ -518,3 +518,51 @@ and updates. The five late `ext4_fc_commit` SCT failures remain open.
 All selected requests,receipts,allocated ELF sections,observed values and
 raw paths are in `source-static-call-diagnostic.json`. Kernel/image/Native
 compilation and application measurement runs are zero for this control.
+
+
+## Shared Source auxiliary key, 2026-11-29
+
+The question is whether different loaded programs can use one mutable
+Source key despite the signed32-bit native site relocations. The shared
+`source_initializers.h` cold API reads the component's declared NativeSequence
+storage exports,loads only its allocation program and address map,and
+executes that cold program once. It binds undefined symbols in the
+component's existing native records to those allocated addresses before
+libbpf opens the consumers. Definitions,other externs and executable bytes
+remain unchanged. The consumers reuse the address map. The key is allocated
+by the ordinary module section loader;neither a second JIT/cache nor a
+method-path address lookup is introduced.
+
+The existing eight-argument control was extended with a separate cold
+owner and a second syscall program. Both consumers keep direct calls and
+use Native `__static_call_update`. Only this new cross-program control runs;
+2686 and the application streams are not replayed.
+
+|Job|Setup/result|
+|---|---|
+|2689|Frozen Native c6426300d8,2GiB/four CPUs,8GiB queue reference/address limit;22GiB host memory available before submission.|
+|2689 load/execution|Cold storage prepare0/one symbol,consumer object load0,Source pointer initialization0,main test_run/probe0,peer test_run/probe0,launch0.|
+|Stored values|Ordinary Source functions454/1463;main direct calls454→1463→454;peer direct calls454→1463→454.|
+|Storage/linking|One key definition retained;eight undefined key references become absolute references to one nonzero address.|
+|Retention|After the userspace objects close,the owner program remains present through its explicit bpffs pin.|
+
+No kernel failure header or kernel CC/LD/AR line appears in the retained
+logs. The cold allocation does not initialize or create the component's
+other maps;their ordinary loader path remains responsible for those maps.
+The production image/component loaders are not connected to this API yet.
+
+The conclusion is confined to shared addresses and actual direct-call
+updates. The owner is deliberately pinned through guest shutdown. This
+is not an automatic lifetime,retirement or reclamation result,and cannot
+be published as a complete upstream patch. Linux PROG_ARRAY clears its
+program entries when its last user reference closes,so binding that map
+to a consumer alone does not preserve its owner. The frozen config also
+has MODULE_UNLOAD disabled;generated section images still have their own
+release path. Ordinary native module-reference assumptions therefore do
+not supply a demonstrated cross-program Source lifetime here. Integrating
+existing component leases and the actual Source SCT/global lowerer remains
+implementation work;the five real SCT failures remain open.
+
+All selected request/receipt details,Native ELF symbol states,stored values
+and raw paths are in `source-shared-static-call-diagnostic.json`. The
+linked consumer ELF and all original records stay in the raw guest export.

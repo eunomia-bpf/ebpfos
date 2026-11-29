@@ -1,0 +1,168 @@
+{
+  "question": "Allocate one Source static-call key and cold-link native fragments from two independently loaded programs to that shared allocation.",
+  "source_commit": "34caaa0c4faabcad863a583eec6873fd22983f53",
+  "job": "2689",
+  "request_path": "/workspaces/store/queue/job-2689/trials/1795962971364797170/request.json",
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=8589934592",
+      "--",
+      "python3",
+      "tools/componentizer/whole_kernel/test-function-units.py",
+      "--splitter",
+      "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+      "--linker",
+      "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-shared-static-calls-20261129",
+      "--source-shared-static-calls-only",
+      "--compiler",
+      "/workspaces/.agent-state/toolchain/llvm-bpf/bin/bpf-codegen",
+      "--retarget",
+      "/workspaces/.agent-state/toolchain/llvm-bpf/bin/inlineasm-retarget",
+      "--kernel-image",
+      "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "2689",
+    "key": "job-2689",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-2689"
+  },
+  "receipt_path": "/workspaces/store/queue/job-2689/trials/1795962971364797170/receipt.json",
+  "receipt": {
+    "job": "2689",
+    "key": "job-2689",
+    "snapshot": null,
+    "lane": "USECASE",
+    "task": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2689/trials/1795962971364797170/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "kvm",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-11-29T14:36:11.879449282Z",
+          "start": "2026-11-29T14:36:11.993692450Z",
+          "end": "2026-11-29T14:36:25.860161869Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1795962986.8633966,
+    "returncode": 0
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-shared-static-calls-20261129",
+  "kernel": "c6426300d8",
+  "guest": {
+    "memory_mib": 2048,
+    "cpus": 4,
+    "tier": "trusted"
+  },
+  "outputs": {
+    "launch.rc": "0\n",
+    "check.stdout": "SOURCE_NATIVE_STORAGE object=0 rc=0 symbols=1\nSOURCE_STORAGE_LOAD object=0 trusted=1 rc=0\nSOURCE_INITIALIZERS object=0 rc=0\nSOURCE_STORAGE_RESULT object=0 test_rc=0 retval=0\nSOURCE_STORAGE_PEER object=0 test_rc=0 retval=0\nSOURCE_NATIVE_OWNER object=0 retained_pin=1\nSOURCE_STORAGE_KVM_PASS requested storage objects\n",
+    "check.stderr": "libbpf: elf: skipping unrecognized data section(3) .stack_sizes\nlibbpf: elf: skipping relo section(4) .rel.stack_sizes for section(3) .stack_sizes\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: elf: skipping relo section(11) .rel.data for section(10) .data\nlibbpf: elf: skipping unrecognized data section(13) .BPF.native_exports\nlibbpf: elf: skipping unrecognized data section(3) .stack_sizes\nlibbpf: elf: skipping relo section(4) .rel.stack_sizes for section(3) .stack_sizes\nlibbpf: elf: skipping unrecognized data section(8) .stack_sizes\nlibbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes\nlibbpf: elf: skipping relo section(11) .rel.data for section(10) .data\nlibbpf: elf: skipping unrecognized data section(13) .BPF.native_exports\n",
+    "version": "Linux version 7.1.8+ (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000\n",
+    "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs\n"
+  },
+  "observed": [
+    454,
+    1463,
+    454,
+    1463,
+    454,
+    454,
+    1463,
+    454
+  ],
+  "native_key_records_before": [
+    {
+      "record": 0,
+      "section": 4
+    },
+    {
+      "record": 688,
+      "section": 0
+    },
+    {
+      "record": 1272,
+      "section": 0
+    },
+    {
+      "record": 2256,
+      "section": 0
+    },
+    {
+      "record": 3240,
+      "section": 0
+    },
+    {
+      "record": 4224,
+      "section": 0
+    },
+    {
+      "record": 4808,
+      "section": 0
+    },
+    {
+      "record": 5792,
+      "section": 0
+    },
+    {
+      "record": 6776,
+      "section": 0
+    }
+  ],
+  "native_key_records_after": [
+    {
+      "record": 0,
+      "section": 4
+    },
+    {
+      "record": 688,
+      "section": 65521
+    },
+    {
+      "record": 1272,
+      "section": 65521
+    },
+    {
+      "record": 2256,
+      "section": 65521
+    },
+    {
+      "record": 3240,
+      "section": 65521
+    },
+    {
+      "record": 4224,
+      "section": 65521
+    },
+    {
+      "record": 4808,
+      "section": 65521
+    },
+    {
+      "record": 5792,
+      "section": 65521
+    },
+    {
+      "record": 6776,
+      "section": 65521
+    }
+  ],
+  "undefined_before": 8,
+  "absolute_after": 8,
+  "all_absolute_references_one_nonzero_address": true,
+  "allocated_key_definitions_after": 1,
+  "kernel_failure_headers": [],
+  "kernel_CC_LD_AR_lines": [],
+  "scope": "Storage prepare/reuse API is exercised by the focused control. Existing image/component loaders have not been connected to it. The owner is explicitly pinned through guest shutdown; this run provides no automatic lifetime or retirement/reclamation proof.",
+  "conclusion": "One auxiliary key allocation, two independently loaded consumers, shared absolute data-symbol relocation and mutable direct calls execute successfully. Source publication and compiler lowering of real SCT declarations remain unfinished."
+}

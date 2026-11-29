@@ -65,3 +65,4 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2681,Source-initializer-export-worker-compatibility,0,True,,,,,existing worker fixture0,same losses1/census0 worker/parallel retry/CPU-budget fixture;no Native execution claim
 2685,source-static-call-fixture-adapter-build,0,True,0,0,,0,host-only,incremental existing inlineasm-retarget build; kernel CC/LD/AR0
 2686,source-static-call-eight-argument-kvm,0,True,0,0,,0,fixture-pass,trusted load/Source init/test_run/probe/launch0; direct results454/1463/454; real SCT stream integration remains open
+2689,source-shared-static-call-cold-link-kvm,0,True,0,0,,0,fixture-pass;owner-pinned,one native key;two consumers init/test/launch0;direct results454/1463/454 in both;automatic retirement and actual Source SCT lowerer open
