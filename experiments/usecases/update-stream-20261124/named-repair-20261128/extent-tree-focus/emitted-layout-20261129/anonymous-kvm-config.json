@@ -1,0 +1,14 @@
+{
+  "files": {
+    "probe": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-anonymous-20261129/host/anonymous-check",
+    "lib/x86_64-linux-gnu/libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+    "lib64/ld-linux-x86-64.so.2": "/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+  },
+  "launch": [
+    "/probe > /output/probe.stdout 2> /output/probe.stderr",
+    "rc=$?",
+    "echo \"$rc\" > /output/probe.rc",
+    "exit \"$rc\""
+  ],
+  "scope": "Execute the existing host test's Native layout-adapted function and sentinel harness in the frozen Native guest. No BPF loading, kernel method publication, application timing or dynamic added-field claim."
+}

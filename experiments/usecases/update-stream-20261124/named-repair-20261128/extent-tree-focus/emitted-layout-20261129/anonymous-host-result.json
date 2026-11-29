@@ -1,0 +1,31 @@
+{
+  "commit": "d7c7fb4515",
+  "job": 2770,
+  "trial": "1795973988678379077",
+  "request": "/workspaces/store/queue/job-2770/trials/1795973988678379077/request.json",
+  "receipt": "/workspaces/store/queue/job-2770/trials/1795973988678379077/receipt.json",
+  "worker_log": "/workspaces/store/queue/job-2770/trials/1795973988678379077/worker.log",
+  "returncode": 0,
+  "command": ["prlimit", "--as=8589934592", "--", "python3", "-m", "pytest", "-q", "runtime/tests/test_core_fields.py"],
+  "memory_gib": 8,
+  "test_result": "1 passed in 42.07s",
+  "collection": "1 test collected; existing test extended, no additional host test",
+  "fixture_inputs": "/workspaces/store/trees/edit-loop-native/raw/update-stream-layout-anonymous-20261129/host",
+  "native_relocations": {"other": [0, 24], "value": [24, 16]},
+  "observations": [
+    "Native transformed update produces69, preserves value12/other19 and both anonymous union sentinels101/202",
+    "Requested same-representation member movement reports core",
+    "A changed first anonymous member remains visible despite a later unchanged anonymous member; reports epoch",
+    "The existing complete focused test also passes its BPF emission, scalar/pointer, atomic alignment, owner-slot, TLS and retained metadata cases"
+  ],
+  "kvm_preparation": {
+    "config": "anonymous-kvm-config.json",
+    "cli_help_returncode": 0,
+    "configured_guest_memory_mib": 2048,
+    "cpus": 4,
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "guest_executed": false,
+    "scope": "Existing produced Native function in a guest user process; no BPF/kernel publication or application claim"
+  },
+  "limits": "Anonymous aggregate identity is repaired. Partial/interior accesses and dynamic added per-object fields are not supplied by this step. No new publication or admission rule."
+}
