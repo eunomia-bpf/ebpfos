@@ -1,0 +1,130 @@
+{
+  "jobs": [
+    {
+      "job": 2520,
+      "trial": "1795934712504936062",
+      "request": "/workspaces/store/queue/job-2520/trials/1795934712504936062/request.json",
+      "returncode": 0,
+      "ended": 1795934741.9515083
+    },
+    {
+      "job": 2521,
+      "trial": "1795934717992947697",
+      "request": "/workspaces/store/queue/job-2521/trials/1795934717992947697/request.json",
+      "returncode": 0,
+      "ended": 1795934733.842553
+    },
+    {
+      "job": 2522,
+      "trial": "1795934729678728170",
+      "request": "/workspaces/store/queue/job-2522/trials/1795934729678728170/request.json",
+      "returncode": 1,
+      "ended": 1795934743.748618
+    },
+    {
+      "job": 2523,
+      "trial": "1795934812055040023",
+      "request": "/workspaces/store/queue/job-2523/trials/1795934812055040023/request.json",
+      "returncode": 0,
+      "ended": 1795934815.6590476
+    },
+    {
+      "job": 2524,
+      "trial": "1795934813085231045",
+      "request": "/workspaces/store/queue/job-2524/trials/1795934813085231045/request.json",
+      "returncode": 1,
+      "ended": 1795934819.8647099
+    },
+    {
+      "job": 2525,
+      "trial": "1795934941933837198",
+      "request": "/workspaces/store/queue/job-2525/trials/1795934941933837198/request.json",
+      "returncode": 0,
+      "ended": 1795934946.5259895
+    },
+    {
+      "job": 2526,
+      "trial": "1795934943063711929",
+      "request": "/workspaces/store/queue/job-2526/trials/1795934943063711929/request.json",
+      "returncode": 1,
+      "ended": 1795934949.42109
+    },
+    {
+      "job": 2527,
+      "trial": "1795935054448929999",
+      "request": "/workspaces/store/queue/job-2527/trials/1795935054448929999/request.json",
+      "returncode": 1,
+      "ended": 1795935092.6344512
+    },
+    {
+      "job": 2528,
+      "trial": "1795935210836805140",
+      "request": "/workspaces/store/queue/job-2528/trials/1795935210836805140/request.json",
+      "returncode": 0,
+      "ended": 1795935227.33205
+    },
+    {
+      "job": 2529,
+      "trial": "1795935221314392996",
+      "request": "/workspaces/store/queue/job-2529/trials/1795935221314392996/request.json",
+      "returncode": 1,
+      "ended": 1795935247.6069386
+    },
+    {
+      "job": 2530,
+      "trial": "1795935480310180600",
+      "request": "/workspaces/store/queue/job-2530/trials/1795935480310180600/request.json",
+      "returncode": 1,
+      "ended": 1795935488.2704463
+    },
+    {
+      "job": 2531,
+      "trial": "1795935481360572911",
+      "request": "/workspaces/store/queue/job-2531/trials/1795935481360572911/request.json",
+      "returncode": 1,
+      "ended": 1795935506.3888607
+    },
+    {
+      "job": 2532,
+      "trial": "1795935594263649707",
+      "request": "/workspaces/store/queue/job-2532/trials/1795935594263649707/request.json",
+      "returncode": 0,
+      "ended": 1795935598.7857547
+    },
+    {
+      "job": 2533,
+      "trial": "1795935595512694043",
+      "request": "/workspaces/store/queue/job-2533/trials/1795935595512694043/request.json",
+      "returncode": 1,
+      "ended": 1795935622.960923
+    },
+    {
+      "job": 2534,
+      "trial": "1795935766623070785",
+      "request": "/workspaces/store/queue/job-2534/trials/1795935766623070785/request.json",
+      "returncode": 0,
+      "ended": 1795935770.100958
+    },
+    {
+      "job": 2535,
+      "trial": "1795935780958380262",
+      "request": "/workspaces/store/queue/job-2535/trials/1795935780958380262/request.json",
+      "returncode": 1,
+      "ended": 1795935793.525745
+    }
+  ],
+  "stage": 14,
+  "input_objects": 62,
+  "fully_decoded_input_bytes": 128367600,
+  "storage_planning_allowance_bytes": 1161158528,
+  "raw_attempts_tree": "/workspaces/store/trees/edit-loop-native/raw/update-stream-elf-link-20261129",
+  "observed_logical_bytes": 95619496,
+  "observed_allocated_bytes": 97054720,
+  "observation": "all attempts so far; active attempt can change, not a completed-run claim",
+  "free_bytes": 27562180608,
+  "Source_frontends": 0,
+  "LLVM_emissions": 0,
+  "image_compilation": 0,
+  "guest_runs": 0,
+  "coordinator_retention_list": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/COMPRESSED-coordinator-20261129.tsv"
+}
