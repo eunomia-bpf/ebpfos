@@ -19,12 +19,13 @@ receipts rc 0 and every step log in both output trees ending `returncode` 0
 (frontend, lower, codegen, object arguments, package, bound codegen): the
 script splices one definition into one flat copy of `fs/inode.c` at the
 definition's own span and takes the ordinary binding and packaging steps. The
-frozen-body file (`tstamp/timestamp_truncate.frozen.c`) is
-`kernel/fs/inode.c`'s own text; the spliced translation unit is the tree's
-file token for token once comments are removed. Textually it differs in three
-ways, none of them code: a five-line comment the splice puts above the
-definition, and a blank line at each end of the seam; `diff` reads 7
-insertions and 0 deletions.
+frozen-body file (`tstamp/timestamp_truncate.frozen.c`) holds that one
+function as the tree spells it -- its 9-line doc comment and its 20-line body,
+29 lines, every one of them the tree's own -- under a five-line note, with a
+blank line between. Spliced into a flat copy it leaves the translation unit
+the tree's file token for token once comments are removed; `diff` against the
+whole file reads 7 insertions, of which five are the note and two the blank
+lines at the seam's ends, and 0 deletions.
 `tstamp/compare_body.py` reads the compiled `component/timestamp_truncate`
 section out of each object (`llvm-objcopy -O binary --only-section`): the
 frozen-body component is **byte-identical** to the object the retained view
