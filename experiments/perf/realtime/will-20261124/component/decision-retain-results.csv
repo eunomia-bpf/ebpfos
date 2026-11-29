@@ -69,3 +69,4 @@ task_visitor_component_closure_producer,2485,1795926642020157035,0,13.065,10,0,0
 task_visitor_component_closure_scoped_cpa_zero_pte,2487,1795926784283407137,1,332.566,10,1,0
 immutable_source_export_single_component_producer,2491,1795927575137179115,0,10.664,10,0,0
 immutable_source_export_scoped_interrupted_qmp_pinning,2492,1795927662075196788,1,3150.096,10,6,6
+immutable_source_export_scoped_original_remaining_arms,2508,1795931645186978480,1,17898.137,10,30,30

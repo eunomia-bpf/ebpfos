@@ -3592,3 +3592,107 @@ fixed ten-root package. Its sole timed work is the33unattempted original
 arms. The underlying QMP latency remains unexplained and its timeout is not
 changed. There is no new guest result or final performance conclusion from
 selection; continuation-2508.json retains the compact request evidence.
+
+## Original scoped cohort final observations, 2026-11-29
+
+The named earlier malformed removal is __rmqueue_pcplist+0x7eb; the
+post-mutation state at+0x7f2 retains a stale head, followed by another
+removal of the poisoned node at+0x7eb. This precedes the decision-put/kfree
+failure and does not prove a decision double free. The source defect is
+the operation-slot whole-page view alias: x86_topology and pgd_list share
+the same Native data page. The corrected component visits callback text
+instead, includes Native's frozen-LTO visitor callers, owns collected
+change payloads, and resolves immutable source callables from the existing
+component.entry tag rather than rereading a mutable live slot. These
+source/emitted defects and their repairs are described above. The actual
+first corrupting writer has not been traced.
+
+2508/trial1795931645186978480 ends10:52:23UTC,return1/17,898.137s,
+peakPSS2,878,726,144B without exceeding its8GiB memory reference. All40
+original arms have now been attempted once. It reuses2492's six completed
+arms and retained failed seventh attempt, then attempts only the33original
+remaining arms:30 complete and three fail. Final scope-windows.csv has40
+unique rows and scope-pairs.csv has20 rows. The final RuntimeError follows
+table writing and reports the retained infrastructure failures, as intended
+by the continuation fix; it is not an early cohort abort. Nothing is left
+unattempted and no arm is repeated.
+
+The four missing arms are01-native-process,01-native-workloads,
+03-aot-process and08-native-workloads. All fail in host pin_vcpus/QMP
+qmp_capabilities reply reading. Each retained serial is264B/eight lines,
+with no application, timed-start or completion marker; no metrics or guest
+export exist. Serial consumption stops in the host callback, so these
+prefixes do not establish all guest progress. Missing results stay missing.
+The QMP delay is not diagnosed or repaired by continuing the other arms.
+
+All36 completed guests publish the same ten bootstrap roots as trusted,
+return0,linked10/restored0,publication/restoration errors0 and findings0.
+The existing global shared-entry owner encloses both nested publishers with
+keep_published=True until guest shutdown. The exported bootstrap.ready is
+an empty signal file: its presence, not nonempty contents, records readiness.
+All36 loop receipts retain1020trusted/0verified,853/853entry publication/
+restoration and53/53operation tables,publication/restoration errors0,
+outerreturn-2 and150pipeline findings. This is partial-package execution;
+it is not a completely successful binding of every requested entry.
+
+All36 guest exports complete0. Their retained kernel logs total505,454B/
+9,085lines with zero WARNING/BUG/Oops headers or CPA records. This is finite
+evidence that the corrected component clears the previous publication/
+startup fault, not a proof of absence of allocator corruption or execution
+of every bound function. All18workloads arms have command statuses0.
+All18process arms retain controller-manager status1 and other statuses0;
+in process mode that command includes the scoped publisher wrapper. No
+unobserved controller exit cause is assigned.34arms return joint position
+[1.0];09-aot-workloads and09-native-workloads return[0.0], despite their
+zero command statuses. These two observations are not removed or rerun.
+
+Duration correction: the existing ROS2 interference branch requests
+pgbench10s and stress15s; all36 metrics record requested_duration_seconds10.
+The generic config's duration_seconds60 is used by the cyclic workload,
+not this ROS2 branch. Earlier descriptions here and in the notebook calling
+the scoped ROS2 workload60s were inaccurate. Its original commands and
+settings are unchanged. Controller statistics cover the existing signal-
+marked interval, including the commands and waits within those marks.
+
+The requested observed measurements, alongside the retained comparisons,
+are below. For each new group, misses/samples are summed over available
+arms; execution p99,completion p99 and TPS are medians of per-arm values;
+completion max is the largest observed value in the group. These are not
+pooled percentiles or a paired estimate. Times are microseconds. The old
+three rows are individual retained runs with differing host conditions.
+
+| job / image / scope | observed arms | execution >1000us / samples | execution p99 | completion p99 / observed max | pgbench TPS |
+|---|---:|---:|---:|---:|---:|
+|1704 global Native|1|20/15394|258.286|1311.389/6195.458|748.833055|
+|1725 Native control|1|143/18849|873.789|3781.700/896456.400|265.190000|
+|2009 Debian PREEMPT_RT|1|20/18555|189.990|1244.530/130784.665|962.421830|
+|2492+2508 Native workloads|8/10|496/138505|467.779|2924.035/1182667.144|343.353524|
+|2492+2508 Native process|9/10|941/160379|428.201|3439.693/4764790.301|391.087071|
+|2492+2508 AOT workloads|10/10|723/177060|426.575|2975.566/2186679.251|395.544851|
+|2492+2508 AOT process|9/10|588/166086|484.293|3278.202/673936.619|370.079179|
+
+There are642,030observed execution samples,2,748over1000us and634,367
+observed completion intervals. Statistics also report43,628missing attempts;
+neither these nor the four missing arms count as meeting a deadline.
+Execution is the existing controller_manager.total_time read/update/write
+steady-clock measurement excluding sleep; source Statistics header stamps
+measure observed completion intervals. Host load1 maxima range4.26–26.35,
+and summed vCPU runnable wait ranges1,726.080–123,800.541ms. No host wait is
+subtracted and no quiet-host selection is made.
+
+The original cohort is finished, with incomplete observations and no
+established scoped performance benefit. Existing timing_usable remains
+false for all40rows; this does not suppress the raw values above and is
+not a publication gate. Verifier/site results stay independent, and old
+component verdicts are not transferred to the final ten-root component.
+The frozen kernel,Native,images,benchmark commands and paper are unchanged.
+
+The final compact record is
+[summary.json](component/recording-results/source-export-scoped-run-2492/summary.json),
+with all40[window rows](component/recording-results/source-export-scoped-run-2492/scope-windows.csv),
+all20[pair rows](component/recording-results/source-export-scoped-run-2492/scope-pairs.csv)
+and2508's request/receipt beside it. The earlier progress.json remains the
+historical interruption checkpoint, superseded by this final summary.
+Full compressed guest output,statistics,host tracebacks and queue resource
+records stay in the original store. No additional guest,build or timing
+cohort is needed to finish this collection.
