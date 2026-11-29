@@ -15,5 +15,13 @@
     "roots": [
       "__rmqueue_pcplist"
     ]
+  },
+  {
+    "source": "kernel/ebpfos/operations.c",
+    "recipe": "kernel/ebpfos/.operations.o.cmd",
+    "definition": "experiments/perf/realtime/will-20261124/component/operation-text.c",
+    "roots": [
+      "bpf_operations_visit_changes"
+    ]
   }
 ]

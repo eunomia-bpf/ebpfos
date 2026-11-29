@@ -3152,3 +3152,13 @@ of the same component, with the proposed pointer_change imported into it,
 repairs this concrete frozen-LTO caller gap. The underlying data-page alias
 finding remains, but2453 does not establish that its correction executed.
 No unchanged timed arm or guest observation replay follows this failure.
+
+operation-text.c now supplies the same operation visitor body as the frozen
+source, as a fourth source unit in the existing component producer. Its
+selection loop, program ownership and error propagation stay unchanged;
+the component's existing provider importer brings the proposed pointer
+helper into this root. This addresses Native's inlined old implementation
+without rebuilding Native or adding another compiler path. The actual
+emitted visitor must establish five-byte text-address visits before another
+scoped run. The existing seven-root package remains untouched while2454
+reads it; the next producer is scheduled after that reader terminates.
