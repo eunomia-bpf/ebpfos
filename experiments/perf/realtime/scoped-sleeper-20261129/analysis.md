@@ -63,12 +63,12 @@ the actual generated shell parse precede the guest job.
 |---|---|
 | Producer / emitted closure | 2643 completes0; two text roots with proposed sleeper helper |
 | Host preparation | original40 plans match; four previews/14shells parse0 |
-| Scoped cohort / publication | pending |
-| Execution >1000us / observed samples | pending |
-| Execution p99; completion p99/max | pending |
-| pgbench TPS | pending |
+| Scoped cohort / publication | 2650: all40attempted;36exports; both proposed roots trusted/published; OOM in all36 |
+| Execution >1000us / observed samples | 464/270671 across18process arms; workloads timing absent |
+| Execution p99; completion p99/max | descriptive values below; interference was killed |
+| pgbench TPS | descriptive values below; no established benefit |
 
-Limits: no measured gain yet. A synchronous-expiry decision does not change
+Limits: the first cohort does not establish a gain. A synchronous-expiry decision does not change
 CPU priority, period or affinity and cannot eliminate unrelated interrupts,
 host scheduling, statistics loss or slow application callbacks. The missing
 and nonzero-status arms remain beside results, including the control
@@ -113,3 +113,61 @@ claimed from selection. The selected request is retained beside
 scoped-selection-2650.json. Terminal collection will retain all40rows,
 missing observations, loop findings, positions, controller statuses and host
 contention before comparing the requested metrics with1725 and2009.
+
+2650 ends17:38:34UTC,return1/21,221.400s,peakPSS5,529,851,904B without
+exceeding the host8GiB reference. All40original arms were attempted once;
+40window rows and20pair rows were written before the expected retained-
+infrastructure-failure exception. Four QMP reply timeouts have no final
+metrics:00-aot-workloads,03-native-process,03-native-workloads and
+08-aot-process.36guest exports complete0; only18process arms have timed
+controller statistics. No arm is repeated to obtain a successful exit.
+
+Both proposed roots actually load trusted and publish in all36exports.
+The ten-root bootstrap also publishes10/0restored with errors0/findings0
+and its ready marker. Loop receipts record1019trusted,852entries/52tables,
+zero restored,errors0,return0 and152findings. These are retained publication-
+stage receipts; interrupted/killed commands and zero restoration do not
+establish a completed successful transaction. All18process manager wrappers
+return137; their other command statuses are0 and positions[1.0]. The18
+workloads arms have missing command/timing/TPS observations, with only15
+spawner0statuses retained. No timing_usable row is true.
+
+All36kernel logs have OOM evidence:18workloads logs identify image-link as
+the killed process before any timed-start marker;18process logs identify
+1,732stress-ng-vm kills. Their2,424,275B/28,037lines have zero WARNING,
+BUG,Oops or CPA headers. The stress victims reduce the requested interfering
+load, so the lower process timings cannot establish a timer improvement.
+The recorded stress victims alone do not identify why manager returned137.
+
+| Observation | timed arms | execution >1000us / samples | execution p99 us | completion p99 / max us | pgbench TPS |
+|---|---:|---:|---:|---:|---:|
+|1725 Native control|1|143/18849|873.789|3781.700/896456.400|265.190000|
+|2009 Debian PREEMPT_RT|1|20/18555|189.990|1244.530/130784.665|962.421830|
+|2650 Native process,OOM affected|9|397/133654|231.698|3213.426/14336.779|699.112896|
+|2650 AOT process,OOM affected|9|67/137017|175.294|1230.295/7339.884|695.418576|
+|2650 Native/AOT workloads|0/18exports|missing|missing|missing|missing|
+
+Counts are summed; new p99/TPS values are per-arm medians and completion
+max is the group maximum, not pooled percentiles. The old rows are retained
+individual runs. Statistics report4,470missing attempts and269,533observed
+completion intervals. Host load1 maxima range4.27–14.05 and summed vCPU
+runnable wait1,646.355–42,362.839ms; neither is subtracted or filtered.
+
+Named producer defect: --base-package called image.prepare with its default
+unpacked transport and without the Native-BTF metadata used by the control's
+existing pack_runtime. The740actual control objects total44,128,807stored
+bytes/159,354,752decoded bytes after that packer's stripping/coalescing/gzip.
+The new package instead staged2,543,714,376unstripped/uncompressed object
+bytes into the unchanged4GiB guest. This is a concrete input-packaging
+regression, not permission to increase memory, reduce stress or tune timing.
+The original package also uses aot.vmlinux to resolve named operation
+providers; omitting it can change those descriptors, independently of the
+two replaced timer bodies. The corrective preparation must reuse these
+existing packing steps and retain every other runtime input representation.
+
+The complete failed-group tables,queue receipt,observations and before-repair
+package metadata are retained in [cohort-2650](cohort-2650/summary.json).
+Raw guest outputs remain in the original store. No gain is claimed and no
+conclusion about expiry-branch hit frequency follows. A correction of this
+named producer regression can reuse the existing compiled timer objects;
+it requires no image/compiler build or benchmark change.
