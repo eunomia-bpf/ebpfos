@@ -191,18 +191,19 @@ the one before it:
   `.../view-frozen` for 2423, and those two packages resolve
   `tstamp-timestamp_truncate.o.gz` to different files.
 
-The gate is re-checked for all three arms at 01:49-01:52, and each prepare
-path answers `syntax: passed` with its package resolved. The re-check writes
+The gate is re-checked for all three arms at 01:49-01:52, each prepare path
+answering `syntax: passed` and naming the package its arm loads (none for
+2368, `.../view` for 2369, `.../view-frozen` for 2423). The re-check writes
 its prepared files -- `container.sh`, `container-files.json`, `launch.sh`,
-`switch-workload.json`, `scoped-services.sh` and the helpers it shares with
-the other arms -- into the arm's own run directory, overwriting them with text
-that regenerates: a replay into a fresh name reproduces all eleven of 2369's
-files and the ten of 2368's with no difference; of 2423's eleven, ten are
-byte-identical to 2369's and `switch-workload.json` differs only in its
-`package`, `.../view-frozen` against `.../view`. The measured raw output is
-untouched: each arm's `run/` stops at its last guest stamp (22:58:40,
-23:02:09, 01:30:38) and its `run-output.tar.gz` keeps the same stamp,
-22:58:40, 23:02:08 and 01:30:37.
+`switch-workload.json`, `scoped-services.sh` on the two arms that scope a
+package, and the helpers it shares with the other arms -- into the arm's own
+run directory, overwriting them with text that regenerates: a replay into a
+fresh name reproduces all eleven of 2369's files and the ten of 2368's with no
+difference; of 2423's eleven, ten are byte-identical to 2369's and
+`switch-workload.json` differs only in its `package`, `.../view-frozen`
+against `.../view`. The measured raw output is untouched: each arm's `run/`
+stops at its last guest stamp (22:58:40, 23:02:09, 01:30:38) and its
+`run-output.tar.gz` keeps the same stamp, 22:58:40, 23:02:08 and 01:30:37.
 
 2423's `preparation/` carries the re-check's 01:50:16 stamp because it records
 only the first prepare into that name; 2368 and 2369 had each already written
