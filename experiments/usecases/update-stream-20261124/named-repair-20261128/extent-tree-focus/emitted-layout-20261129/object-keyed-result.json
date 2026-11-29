@@ -6,7 +6,12 @@
   "host_controls": [
     {"job":2814,"trial":"1795978662485453031","returncode":1,"cause":"Original complete record shape occurs in a callee argument,not a direct owner-slot GEP;the wrapper then loses that compiler diagnostic in a NoneType epoch exception.","raw":"attempt-2814/host"},
     {"job":2816,"trial":"1795978808990284569","returncode":0,"result":"1 passed in50.93s;public API,actual O2 optimized Native body,whole-record call chain,independent original callers,returned alias and supplied side-storage reconstruction.","raw":"attempt-2816/host"},
-    {"job":2818,"trial":"1795979075095797122","returncode":0,"result":"1 passed in55.73s;common pointer-operand relocation retains select and PHI between retained and added field addresses. Both choices update the intended field;values19 and22. PHI operand addresses are generated in the corresponding predecessor.","raw":"host"}
+    {"job":2818,"trial":"1795979075095797122","returncode":0,"result":"1 passed in55.73s;common pointer-operand relocation retains select and PHI between retained and added field addresses. Both choices update the intended field;values19 and22. PHI operand addresses are generated in the corresponding predecessor.","raw":"host"},
+    {"job":2823,"trial":"1795979860055613437","returncode":0,"result":"1 passed in47.37s;embedded-member input has Source origin16 but Native origin8. O2 body recovers the original parent,returns122 and preserves its returned alias. Final original values15/21.","generated_artifacts":"pytest temporary generation was automatically cleaned before archival;original queue log and receipt remain"},
+    {"job":2825,"trial":"1795980005827063973","returncode":0,"result":"1 passed in50.07s;stored aliases,pointer equality and address observations retain the original object and invoke no side lookup.","generated_artifacts":"pytest temporary generation was automatically cleaned before archival;original queue log and receipt remain"},
+    {"job":2828,"trial":"1795980201905002190","returncode":0,"result":"1 passed in48.59s;described Native factory result is relocated. Factory returns48,constructors remain3,and final original values17/21.","raw":"attempt-2828/host"},
+    {"job":2830,"trial":"1795980428652040229","returncode":0,"result":"1 passed in49.14s;public record-only API needs no fabricated opaque owner slot. Typed record loads and factory results preserve Native geometry.","raw":"attempt-2830/host"},
+    {"job":2833,"trial":"1795980893305512551","returncode":0,"result":"1 passed in69.65s;two volatile owner-slot loads have no local value locations in their choice function. The common typed GEP after their merge recovers both inputs. Both choices return7/17 without side lookup.","raw":"attempt-2833/host"}
   ],
   "values": {"first_step":20,"same_object_owner_step":32,"other_object_step":38,"reconstructed_side_step":21,"constructors":3,"final_original_values":[13,21],"unchanged_padding":[99,199]},
   "observations": [
@@ -19,10 +24,8 @@
     {"job":2817,"trial":"1795978861236765963","returncode":1,"cause":"constant field addresses feed a pointer select","report":"attempt-2817/object-fields.json"},
     {"job":2819,"trial":"1795979133133829712","returncode":1,"cause":"access crosses a source field boundary","report":"attempt-2819/object-fields.json","detail":"The earlier field-address select passes. Exact memory instruction,offset,width and root relationship are not present in this old diagnostic;dc5e112f5a retains them in the next preparation."}
   ],
-  "pending": [
-    {"job":2820,"trial":"1795979245568588966","kind":"kvm","config":"object-keyed-kvm-config.json","inputs":"Already-produced2818 executables. Paths and image exist;CLI syntax reviewed. No dry-run switch. Requested2048MiB/fourCPUs."},
-    {"job":2821,"trial":"1795979246469453185","kind":"host-build","target":"object-fields","question":"Build only the existing common diagnostic change in the shared toolchain."},
-    {"job":2822,"trial":"1795979257166745440","kind":"real-preparation","after":2821,"question":"Retain the exact failing memory-span instruction using the same real Source input and object-keyed command."}
-  ],
-  "scope": "Native host compiler-value control. Its two-slot lookup and first-use/free boundary are supplied by the harness. No production lookup service,real object lifetime hooks,BPF execution,real prepared module,kernel publication or application repair is established. The real probe supplies only an external lookup declaration and still fails before output."
+  "kvm": {"job":2820,"trial":"1795979245568588966","returncode":0,"config":"object-keyed-kvm-config.json","inputs":"Already-produced2818 executables;no rebuild. Paths and image inspected before submit;CLI syntax reviewed,no dry-run switch.","keyed_rc":0,"fused_rc":0,"separate_rc":0,"launch_rc":0,"stderr_empty":true,"memory_mib_requested":2048,"memory_mib_effective":3072,"cpus":4,"free_mib_before":25501,"raw":"kvm"},
+  "diagnostic_build": {"job":2821,"trial":"1795979246469453185","returncode":0,"target":"object-fields","scope":"Existing shared CMake target only;no kernel or image build."},
+  "real_result": "SBI-only2826 and both-record2834 prepare IR successfully. See source-owner-preparation.json for complete attempts,selected reports and the2822 data-retention incident.",
+  "scope": "Produced Native compiler-value controls. Guest2820 covers2818 only;later container,alias,factory and record-only extensions have host controls here. Its two-slot lookup and first-use/free boundary are supplied by the harness. Real2834 now prepares both records but supplies only external lookup declarations. No production lookup service,real object lifetime hooks,BPF execution,kernel publication or application repair is established."
 }

@@ -1,0 +1,181 @@
+define internal ptr @ext4_alloc_inode(ptr noundef %0) #1 align 16 !dbg !78433 !ebpfos.source.scopes !78443 {
+  tail call void @llvm.dbg.value(metadata ptr %0, metadata !78435, metadata !DIExpression()), !dbg !78445
+  tail call void @llvm.dbg.value(metadata ptr null, metadata !78436, metadata !DIExpression()), !dbg !78445
+  tail call void @llvm.dbg.value(metadata ptr null, metadata !78437, metadata !DIExpression()), !dbg !78446
+  %2 = load ptr, ptr @ext4_inode_cachep, align 8, !dbg !78447
+  %3 = getelementptr inbounds %struct.super_block.193, ptr %0, i64 0, i32 52, !dbg !78447
+  %4 = tail call noalias align 8 ptr @kmem_cache_alloc_lru_noprof(ptr noundef %2, ptr noundef %3, i32 noundef 3136) #29, !dbg !78447
+  tail call void @llvm.dbg.value(metadata ptr %4, metadata !78437, metadata !DIExpression()), !dbg !78446
+  tail call void @llvm.dbg.value(metadata ptr %4, metadata !78437, metadata !DIExpression()), !dbg !78446
+  tail call void @llvm.dbg.value(metadata ptr %4, metadata !78436, metadata !DIExpression()), !dbg !78445
+  %5 = icmp eq ptr %4, null, !dbg !78448
+  br i1 %5, label %91, label %6, !dbg !78450
+
+6:                                                ; preds = %1
+  %7 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 17, !dbg !78451
+  tail call void @llvm.dbg.value(metadata ptr %7, metadata !78452, metadata !DIExpression()), !dbg !78459
+  tail call void @llvm.dbg.value(metadata i64 1, metadata !78458, metadata !DIExpression()), !dbg !78459
+  tail call void @llvm.dbg.value(metadata ptr %7, metadata !78461, metadata !DIExpression()), !dbg !78465
+  tail call void @llvm.dbg.value(metadata i64 2, metadata !78464, metadata !DIExpression()), !dbg !78465
+  %8 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 17, i32 35, !dbg !78467
+  call void @llvm.dbg.value(metadata ptr %8, metadata !77753, metadata !DIExpression()), !dbg !78468
+  call void @llvm.dbg.value(metadata i64 2, metadata !77759, metadata !DIExpression()), !dbg !78468
+  call void @llvm.dbg.value(metadata ptr %8, metadata !77762, metadata !DIExpression()), !dbg !78470
+  call void @llvm.dbg.value(metadata i64 2, metadata !77765, metadata !DIExpression()), !dbg !78470
+  tail call void @llvm.dbg.value(metadata ptr %8, metadata !77768, metadata !DIExpression()), !dbg !78472
+  tail call void @llvm.dbg.value(metadata i64 2, metadata !77772, metadata !DIExpression()), !dbg !78472
+  %9 = getelementptr i8, ptr %4, i64 224, !dbg !78474
+  %10 = getelementptr i8, ptr %9, i64 280, !dbg !78474
+  store volatile i64 2, ptr %10, align 8, !dbg !78474
+  %11 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 5, !dbg !78475
+  %12 = getelementptr i8, ptr %4, i64 80, !dbg !78476
+  store i64 0, ptr %12, align 8, !dbg !78476
+  %13 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 13, !dbg !78477
+  %14 = getelementptr i8, ptr %4, i64 176, !dbg !78477
+  store i32 0, ptr %14, align 8, !dbg !78477
+  %15 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 23, !dbg !78479
+  %16 = getelementptr i8, ptr %4, i64 824, !dbg !78480
+  store ptr null, ptr %16, align 8, !dbg !78480
+  %17 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 21, !dbg !78481
+  call void @llvm.dbg.value(metadata ptr %17, metadata !74811, metadata !DIExpression()), !dbg !78482
+  call void @llvm.dbg.value(metadata i32 0, metadata !74816, metadata !DIExpression()), !dbg !78482
+  call void @llvm.dbg.value(metadata ptr %17, metadata !74819, metadata !DIExpression()), !dbg !78484
+  call void @llvm.dbg.value(metadata i32 0, metadata !74822, metadata !DIExpression()), !dbg !78484
+  tail call void @llvm.dbg.value(metadata ptr %17, metadata !74825, metadata !DIExpression()), !dbg !78486
+  tail call void @llvm.dbg.value(metadata i32 0, metadata !74828, metadata !DIExpression()), !dbg !78486
+  %18 = getelementptr i8, ptr %4, i64 816, !dbg !78488
+  store volatile i32 0, ptr %18, align 8, !dbg !78488
+  %19 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 24, !dbg !78489
+  %20 = getelementptr i8, ptr %4, i64 832, !dbg !78489
+  store i32 0, ptr %20, align 8, !dbg !78489
+  %21 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 24, i32 0, i32 1, !dbg !78489
+  %22 = getelementptr i8, ptr %4, i64 832, !dbg !78489
+  %23 = getelementptr i8, ptr %22, i64 4, !dbg !78489
+  store i32 0, ptr %23, align 4, !dbg !78489
+  %24 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 25, !dbg !78491
+  %25 = getelementptr i8, ptr %4, i64 840, !dbg !78492
+  tail call void @ext4_es_init_tree(ptr noundef %25) #29, !dbg !78492
+  %26 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 26, !dbg !78493
+  %27 = getelementptr i8, ptr %4, i64 856, !dbg !78493
+  store i32 0, ptr %27, align 8, !dbg !78493
+  %28 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 26, i32 0, i32 1, !dbg !78493
+  %29 = getelementptr i8, ptr %4, i64 856, !dbg !78493
+  %30 = getelementptr i8, ptr %29, i64 4, !dbg !78493
+  store i32 0, ptr %30, align 4, !dbg !78493
+  %31 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 27, !dbg !78495
+  tail call void @llvm.dbg.value(metadata ptr %31, metadata !68549, metadata !DIExpression()), !dbg !78496
+  %32 = getelementptr i8, ptr %4, i64 864, !dbg !78498
+  %33 = getelementptr i8, ptr %4, i64 864, !dbg !78498
+  store volatile ptr %32, ptr %33, align 8, !dbg !78498
+  %34 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 27, i32 1, !dbg !78499
+  %35 = getelementptr i8, ptr %4, i64 864, !dbg !78499
+  %36 = getelementptr i8, ptr %4, i64 864, !dbg !78499
+  %37 = getelementptr i8, ptr %36, i64 8, !dbg !78499
+  store volatile ptr %35, ptr %37, align 8, !dbg !78499
+  %38 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 28, !dbg !78500
+  %39 = getelementptr i8, ptr %4, i64 880, !dbg !78501
+  store i32 0, ptr %39, align 8, !dbg !78501
+  %40 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 29, !dbg !78502
+  %41 = getelementptr i8, ptr %4, i64 884, !dbg !78503
+  store i32 0, ptr %41, align 4, !dbg !78503
+  %42 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 30, !dbg !78504
+  %43 = getelementptr i8, ptr %4, i64 888, !dbg !78505
+  store i32 0, ptr %43, align 8, !dbg !78505
+  %44 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 31, !dbg !78506
+  %45 = getelementptr i8, ptr %4, i64 896, !dbg !78507
+  store i64 0, ptr %45, align 8, !dbg !78507
+  %46 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 22, !dbg !78508
+  %47 = getelementptr i8, ptr %4, i64 820, !dbg !78509
+  store i32 0, ptr %47, align 4, !dbg !78509
+  %48 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 37, !dbg !78510
+  %49 = getelementptr i8, ptr %4, i64 928, !dbg !78510
+  store i32 0, ptr %49, align 8, !dbg !78510
+  %50 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 33, !dbg !78512
+  %51 = getelementptr i8, ptr %4, i64 912, !dbg !78513
+  tail call void @ext4_init_pending_tree(ptr noundef %51) #29, !dbg !78513
+  %52 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 18, !dbg !78514
+  %53 = getelementptr i8, ptr %4, i64 760, !dbg !78515
+  store ptr null, ptr %53, align 8, !dbg !78515
+  %54 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 39, !dbg !78516
+  tail call void @llvm.dbg.value(metadata ptr %54, metadata !68549, metadata !DIExpression()), !dbg !78517
+  %55 = getelementptr i8, ptr %4, i64 936, !dbg !78519
+  %56 = getelementptr i8, ptr %4, i64 936, !dbg !78519
+  store volatile ptr %55, ptr %56, align 8, !dbg !78519
+  %57 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 39, i32 1, !dbg !78520
+  %58 = getelementptr i8, ptr %4, i64 936, !dbg !78520
+  %59 = getelementptr i8, ptr %4, i64 936, !dbg !78520
+  %60 = getelementptr i8, ptr %59, i64 8, !dbg !78520
+  store volatile ptr %58, ptr %60, align 8, !dbg !78520
+  %61 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 38, !dbg !78521
+  %62 = getelementptr i8, ptr %4, i64 932, !dbg !78521
+  store i32 0, ptr %62, align 4, !dbg !78521
+  %63 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 41, !dbg !78523
+  %64 = getelementptr i8, ptr %4, i64 984, !dbg !78524
+  store i32 0, ptr %64, align 8, !dbg !78524
+  %65 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 42, !dbg !78525
+  %66 = getelementptr i8, ptr %4, i64 988, !dbg !78526
+  store i32 0, ptr %66, align 4, !dbg !78526
+  %67 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 40, !dbg !78527
+  %68 = getelementptr i8, ptr %4, i64 952, !dbg !78527
+  store i64 4503599625273344, ptr %68, align 8, !dbg !78527
+  %69 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 40, i32 1, !dbg !78527
+  tail call void @llvm.dbg.value(metadata ptr %69, metadata !68549, metadata !DIExpression()), !dbg !78530
+  %70 = getelementptr i8, ptr %4, i64 952, !dbg !78531
+  %71 = getelementptr i8, ptr %70, i64 8, !dbg !78531
+  %72 = getelementptr i8, ptr %4, i64 952, !dbg !78531
+  %73 = getelementptr i8, ptr %72, i64 8, !dbg !78531
+  store volatile ptr %71, ptr %73, align 8, !dbg !78531
+  %74 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 40, i32 1, i32 1, !dbg !78532
+  %75 = getelementptr i8, ptr %4, i64 952, !dbg !78532
+  %76 = getelementptr i8, ptr %75, i64 8, !dbg !78532
+  %77 = getelementptr i8, ptr %4, i64 952, !dbg !78532
+  %78 = getelementptr i8, ptr %77, i64 16, !dbg !78532
+  store volatile ptr %76, ptr %78, align 8, !dbg !78532
+  %79 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 40, i32 2, !dbg !78527
+  %80 = getelementptr i8, ptr %4, i64 952, !dbg !78527
+  %81 = getelementptr i8, ptr %80, i64 24, !dbg !78527
+  store ptr @ext4_end_io_rsv_work, ptr %81, align 8, !dbg !78527
+  %82 = getelementptr i8, ptr %4, i64 224, !dbg !78533
+  tail call void @ext4_fc_init_inode(ptr noundef %82) #29, !dbg !78533
+  %83 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 14, !dbg !78534
+  %84 = getelementptr i8, ptr %4, i64 180, !dbg !78534
+  store i32 0, ptr %84, align 4, !dbg !78534
+  %85 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 19, !dbg !78536
+  %86 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %4, i64 0, i32 17, i32 43, !dbg !78537
+  %87 = getelementptr i8, ptr %4, i64 768, !dbg !78538
+  %88 = getelementptr i8, ptr %4, i64 224, !dbg !78538
+  %89 = getelementptr i8, ptr %88, i64 328, !dbg !78538
+  tail call void @mmb_init(ptr noundef %87, ptr noundef %89) #29, !dbg !78538
+  %90 = getelementptr i8, ptr %4, i64 224, !dbg !78539
+  br label %91, !dbg !78539
+
+91:                                               ; preds = %6, %1
+  %92 = phi ptr [ %90, %6 ], [ null, %1 ], !dbg !78445
+  ret ptr %92, !dbg !78540
+}
+define internal void @init_once.20843(ptr noundef %0) #1 align 16 !dbg !79893 !ebpfos.source.scopes !79899 {
+  tail call void @llvm.dbg.value(metadata ptr %0, metadata !79897, metadata !DIExpression()), !dbg !79901
+  tail call void @llvm.dbg.value(metadata ptr %0, metadata !79898, metadata !DIExpression()), !dbg !79901
+  %2 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %0, i64 0, i32 7, !dbg !79902
+  tail call void @llvm.dbg.value(metadata ptr %2, metadata !68549, metadata !DIExpression()), !dbg !79903
+  %3 = getelementptr i8, ptr %0, i64 120, !dbg !79905
+  %4 = getelementptr i8, ptr %0, i64 120, !dbg !79905
+  store volatile ptr %3, ptr %4, align 8, !dbg !79905
+  %5 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %0, i64 0, i32 7, i32 0, i32 1, !dbg !79906
+  %6 = getelementptr i8, ptr %0, i64 120, !dbg !79906
+  %7 = getelementptr i8, ptr %0, i64 120, !dbg !79906
+  %8 = getelementptr i8, ptr %7, i64 8, !dbg !79906
+  store volatile ptr %6, ptr %8, align 8, !dbg !79906
+  %9 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %0, i64 0, i32 6, !dbg !79907
+  %10 = getelementptr i8, ptr %0, i64 88, !dbg !79907
+  tail call void @__init_rwsem(ptr noundef %10, ptr nonnull poison, ptr nonnull poison) #29, !dbg !79907
+  %11 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %0, i64 0, i32 16, !dbg !79909
+  %12 = getelementptr i8, ptr %0, i64 192, !dbg !79909
+  tail call void @__init_rwsem(ptr noundef %12, ptr nonnull poison, ptr nonnull poison) #29, !dbg !79909
+  %13 = getelementptr inbounds %struct.ext4_inode_info.419, ptr %0, i64 0, i32 17, !dbg !79911
+  %14 = getelementptr i8, ptr %0, i64 224, !dbg !79912
+  tail call void @inode_init_once(ptr noundef %14) #29, !dbg !79912
+  %15 = getelementptr i8, ptr %0, i64 224, !dbg !79913
+  tail call void @ext4_fc_init_inode(ptr noundef %15) #29, !dbg !79913
+  ret void, !dbg !79914
+}
