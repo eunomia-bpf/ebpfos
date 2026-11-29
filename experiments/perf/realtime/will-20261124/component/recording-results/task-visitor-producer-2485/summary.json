@@ -1,0 +1,39 @@
+{
+  "job": 2485,
+  "trial": "1795926642020157035",
+  "source_commit": "79f1b51cc3",
+  "started": "2026-11-29T04:30:42.818703504Z",
+  "ended": "2026-11-29T04:30:55.884013034Z",
+  "returncode": 0,
+  "elapsed_seconds": 13.065,
+  "peak_pss_bytes": 545888256,
+  "aggregate_budget_exceeded": false,
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8,
+  "address_space_limit_bytes": 12884901888,
+  "available_memory_gib_before_submission": 20,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "source_units": 5,
+  "publication_roots": 10,
+  "all_bound_text_targets": true,
+  "all_package_tiers": "trusted",
+  "task_visitor_definition_equal_to_original_excluding_comment": true,
+  "link_object": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/bound/emitted-4.o",
+  "emitted_instructions": {
+    "bpf_kernel_rule_link_create": 290,
+    "collect_change": 120,
+    "bpf_operations_visit_changes": 48,
+    "ebpfos_rule_task_visit_changes": 25,
+    "ebpfos_ptview_pointer_change": 24
+  },
+  "emitted_closure": {
+    "task_visitor_defined_in_link_object": true,
+    "task_visitor_call_relocation": "0x390",
+    "collector_address_relocations": ["0x318", "0x380"],
+    "prepare_call_relocation": "0x3c8",
+    "collector_allocation_call": "kvrealloc_node_align_noprof",
+    "consumer_free_call": "kvfree"
+  },
+  "boundary": "Compiled closure only. The task visitor's unchanged body now resides beside the collector. Whether this removes the named2481CPA publication failure remains unproved. One persistent output replaces its previous contents after the previous reader ended; no image, Native, kernel, benchmark setting or paper change."
+}

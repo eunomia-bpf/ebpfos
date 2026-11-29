@@ -3425,3 +3425,16 @@ changing the collector algorithm. It is a transport repair candidate for
 the named2481address failure, not proof that this boundary caused the failure.
 Actual compiled closure must precede any guest; no unchanged observation or
 timed replay is submitted. The existing one persistent output is reused.
+
+2485ends04:30:55UTC,return0/13.065s,peakPSS545,888,256B without exceeding
+its8GiB reference. The same persistent producer output now contains ten
+trusted text roots across five source units. emitted-4.o defines the
+25-instruction task visitor alongside the120-instruction collector and the
+290-instruction link root. The existing link relocation0x390 resolves to
+that in-object definition; collector-address relocations0x318/0x380 and
+prepare0x3c8 remain. The source definition equals the frozen original after
+excluding its explanatory comment. The first comparison included the new
+comment and returned false; comparing the actual definition returns true.
+Allocation/free remain kvrealloc/kvfree. Full raw stays in the store;
+task-visitor-producer-2485/summary.json records the compiled closure. This
+does not establish runtime correctness or identify the bad address's origin.
