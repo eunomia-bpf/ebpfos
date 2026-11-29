@@ -5,7 +5,8 @@
     "definition": "experiments/perf/realtime/will-20261124/component/decision-retain.c",
     "roots": [
       "ebpfos_rule_decision_put",
-      "ebpfos_rule_bind_view"
+      "ebpfos_rule_bind_view",
+      "bpf_kernel_rule_link_create"
     ]
   },
   {

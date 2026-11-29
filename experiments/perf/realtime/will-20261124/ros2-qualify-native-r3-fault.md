@@ -3241,3 +3241,44 @@ scoped-run-2467/summary.json.2468 ordinary/site is still independent.
 The next step diagnoses this actual publication-address defect from retained
 output and source; neither this timed arm nor an unchanged observer guest
 is repeated.
+
+2468 ends03:31:59UTC,return0/389.467s,peakPSS6,542,903,296B. Both
+original/candidate final records and submitted-input captures exist, but the
+direct normal load has no diagnostic, syscall_executed/load_error null and
+load_infrastructure status (candidate child status9). No rejection cause or
+acceptance is inferred. Retained collect/review return0/two open. Candidate's
+actual72-instruction capture has the internal helper at48, its call at32,
+original/target loads53/54, size5 at69 and callx70. It agrees with the emitted
+closure but does not expose the actual2467 callback addresses. The small
+record is callback-visitor-sites-run-2468/summary.json; full raw stays in the
+original store. These results never decide publication.
+
+Host inspection of the retained candidate's operation requests and the frozen
+Native ELF finds all527selected original callback slots initially canonical.
+The four x86_topology slots resolve exactly to tl_smt_mask/cpu_smt_flags/
+tl_pkg_mask/x86_sched_itmt_flags. This is a static input observation, not a
+read of their2467 runtime values. CPA's noncanonical primary address remains
+unattributed; its reliable stack is __change_page_attr_set_clr+0xa61 ->
+change_page_attr_set_clr+0x123 -> ebpfos_ptview_prepare+0x1c5. The intervening
+question-mark vmap frames are not promoted to callers.
+
+A separate concrete source defect is now established in the proposed path:
+pointer_change passes its five-byte stack instruction to collect_change,
+which stores the pointer without copying. rule_prepare_view consumes it only
+after both operation/task visitors return, after that stack lifetime ends.
+The corrected collector copies every page-sized part into the same owned
+changes allocation. Contiguous metadata still has the frozen consumer's
+layout; payload slots follow its capacity. At existing capacity growth,
+memmove relocates previous payloads before their pointers are rebased. The
+unchanged rule_prepare_view frees that whole allocation after prepare. The
+existing allocation failure branch remains the only allocation error branch;
+no address predicate, admission gate or call-path check is added.
+
+Frozen Native inlines rule_prepare_view into bpf_kernel_rule_link_create and
+takes collect_change's address. This unchanged link caller is therefore the
+ninth root of the same existing component producer, compiled with the owned
+collector and proposed operation/pointer closure. This repairs a definite
+buffer-lifetime error, but is not claimed as the unique cause of2467's
+noncanonical address. Producer dry-run passes; actual closure compilation,
+trusted publication and scoped completion remain to be established. No new
+image, Native, kernel, benchmark setting, paper edit or observation guest.
