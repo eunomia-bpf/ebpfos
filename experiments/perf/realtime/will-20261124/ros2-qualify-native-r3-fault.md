@@ -3315,3 +3315,26 @@ nine-root execution or new metric is claimed from selection. Small evidence
 is owned-changes-scoped-start-2475/selection.json. The next step consumes
 actual publication, fault/completion and scoped output, without replaying an
 unchanged failure or treating standalone diagnostics as a publication gate.
+
+2475 ends04:02:04UTC,return1/336.517s,peakPSS1,786,226,688B without
+exceeding its8GiB reference. Bootstrap actually publishes all nine trusted
+text roots with return0/linked9/pipeline_bugs0, and its global ready holder
+persists through guest shutdown. The subsequent loop loads1,020trusted
+programs but publishes none: return-ENOMEM(-12),linked0/operations0,
+pipeline_bugs150. No ROS2 controller or workload starts. Guest export reaches
+the completion marker and returns0/298.292s; the report fails on missing
+controller-manager.txt.gz. All requested new metrics remain absent.
+
+The295-line/16,402B kernel log has no BUG/Oops and one allocation warning,
+__alloc_frozen_pages_noprof+0x161: order11. The actual caller chain reaches
+collect_change+0xa4 through krealloc_node_align_noprof and the large kmalloc
+path. This is a concrete defect introduced by the owned-buffer repair:
+capacity1024 times4120bytes requests4,218,880physically contiguous bytes,
+which requires order11 and exceeds the frozen allocator's supported order.
+The former PCP/PGD and noncanonical CPA faults are absent in this log; no
+workload execution follows, so neither absence establishes complete repair.
+Full raw stays in the original store; owned-changes-scoped-run-2475/summary.json
+and the CSV retain the compact result immediately. The next source change
+uses existing kvrealloc and its matching kvfree in the same collector and
+consumer closure. No image, allocator budget, benchmark setting, paper or
+publication predicate changes; independent2476 still reads the current package.
