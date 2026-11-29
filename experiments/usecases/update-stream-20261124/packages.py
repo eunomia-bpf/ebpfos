@@ -299,6 +299,44 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
     return result
 
 
+def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
+    """Repackage emitted ELF only; do not restore Source or regenerate stages."""
+    import gzip
+    from concurrent.futures import ThreadPoolExecutor
+    from runtime.link.image import link_objects,prepare
+    from tools.aot.outputs import retained_gzip_path
+    from tools.toolchain import path as tool_path
+    records=[]
+    for number in stages:
+        folder=tree/STREAM/f'stage-{number:02}'/'component-version'
+        entries=json.loads((folder/'entries.json').read_text())
+        objects=list(dict.fromkeys(retained_gzip_path(row['object'])for row in entries))
+        def size(path):
+            with path.open('rb')as stream:compressed=stream.read(2)==b'\x1f\x8b'
+            if not compressed:return path.stat().st_size
+            total=0
+            with gzip.open(path,'rb')as stream:
+                while block:=stream.read(1024*1024):total+=len(block)
+            return total
+        with ThreadPoolExecutor(max_workers=jobs)as pool:sizes=list(pool.map(size,objects))
+        record=dict(stage=number,input_objects=len(objects),input_bytes=sum(sizes),
+            estimated_additional_bytes=8*sum(sizes)+128*1024*1024,
+            estimate='eight input byte sets plus128MiB metadata allowance; actual linked output reported separately',
+            Source_frontends=0,LLVM_emissions=0,image_compilation=0,guest=False)
+        if not dry_run:
+            destination=out/f'stage-{number:02}';destination.mkdir(parents=True,exist_ok=True)
+            linked=link_objects(entries,destination/'elf-link',linker=tool_path('elf-link'),jobs=jobs)
+            (destination/'entries.json').write_text(json.dumps(linked,indent=2)+'\n')
+            prepare(linked,destination/'package',pack_objects=True)
+            record.update(entries=len(linked),linked_object_bytes=(destination/'elf-link/linked.o').stat().st_size,
+                          package=str(destination/'package'))
+            (destination/'result.json').write_text(json.dumps(record,indent=2)+'\n')
+        records.append(record)
+    result=dict(records=records,dry_run=dry_run)
+    if not dry_run:(out/'elf-link-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    return result
+
+
 def stream_plans(tree,out,repairs=()):
     """Describe retained inputs without recompiling or hashing their objects."""
     from concurrent.futures import ThreadPoolExecutor
@@ -523,6 +561,7 @@ def main():
     parser.add_argument('--retry-stream-failures',action='store_true',help='repair retained provider paths and re-emit only failed components')
     parser.add_argument('--package-produced-stream',action='store_true',help='refresh manifest and packages from current producer records without emission')
     parser.add_argument('--repair-output-aliases',action='store_true',help='rebind collided retained module outputs without Source compilation')
+    parser.add_argument('--link-produced-stream',action='store_true',help='link retained emitted objects without Source or LLVM emission')
     parser.add_argument('--coalesce-version',action='store_true',help='emit each version as one existing multi-entry component/BTF module')
     parser.add_argument('--refresh-function',action='append',default=[])
     parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
@@ -544,6 +583,10 @@ def main():
         result = compare_stream_packages(args.compare_stream_packages, args.stream_baseline_steps,
                                         args.out, dry_run=args.dry_run)
         print(json.dumps(result))
+        return
+    if args.link_produced_stream:
+        print(json.dumps(link_produced_stream(args.tree.resolve(),args.out.resolve(),
+            list(map(int,args.stage)),jobs=args.jobs,dry_run=args.dry_run)))
         return
     if args.repair_stream:
         result=repair_stream(args.tree.resolve(),args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run,

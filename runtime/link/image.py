@@ -19,7 +19,7 @@ import zlib
 
 from tools.aot.elf import rename_repeated_sections
 from tools.aot.frames import frames
-from tools.aot.outputs import point
+from tools.aot.outputs import point,retained_gzip_path
 from .components import source_identity
 from .pipeline import codegen_flags, emit, run, stage
 
@@ -245,9 +245,29 @@ def source_copies(entries, catalog):
     return annotated
 
 
+def link_objects(entries,out,*,linker,jobs):
+    """Link existing runtime objects with libbpf; retain each entry's scope."""
+    from tools.common import thread_map
+    from tools.aot.outputs import compress_retained
+    out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    objects=list(dict.fromkeys(retained_gzip_path(row['object'])for row in entries))
+    inputs=[out/('input-'+str(index)+'.o')for index in range(len(objects))]
+    def unpack(item):
+        source,destination=item
+        pack_object(source,destination,compress=False)
+    with thread_map(unpack,list(zip(objects,inputs)),jobs=jobs)as work:list(work)
+    linked=out/'linked.o'
+    try:
+        run(out,'elf-link',[linker,linked,*inputs])
+        return [dict(row,object=str(linked.resolve()))for row in entries]
+    finally:
+        compress_retained([p for p in [*inputs,linked]if p.exists()],out/'retention',
+                          jobs=jobs,codec='gzip',level=1,keep_name=True)
+
+
 def pack_object(path, destination, *, compress=True):
     """Retain runtime ELF bytes, optionally packed, without changing its plan."""
-    path, destination = Path(path), Path(destination)
+    path, destination = retained_gzip_path(path), Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     # DWARF belongs to the retained compiler/native inputs. The loader
     # needs code, symbols, BTF and stack records in its runtime copy.

@@ -208,18 +208,20 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     assert load_sections({**files,snapshot.name:str(nonterminated)})=={'entry-0':{'entry':'.text'}}
     # Several entry bindings can share one compressed IR. The streaming
     # binder restores it for the complete group, preserving input order.
-    from tools.aot.bind_koperations import prepare as bind_retained
+    from tools.aot.bind_koperations import prepare as bind_retained,TargetBindings
     shared_ir=tmp_path/'shared-load.bc';shared_ir.write_bytes(b'captured component IR')
     compress_retained([shared_ir],tmp_path/'shared-retention',jobs=2)
     observed=[]
-    def binding_observation(ir,program,output):
-        observed.append((program,Path(ir).read_bytes()))
-        return {}
+    class ModuleBindings(TargetBindings):
+        def __init__(self):pass
+        def __call__(self,ir,program,output):
+            observed.append((program,Path(ir).read_bytes()))
+            return {}
     shared_entries=[dict(object=str(snapshot),program='entry',target=target,tier='auto',load_ir=str(shared_ir))
                     for target in ('second_target','first_target')]
     shared_out=tmp_path/'shared-binding'
-    bind_retained(shared_entries,binding_observation,shared_out,jobs=2,retain_load_ir=True)
-    assert observed==[('entry',b'captured component IR')]*2
+    bind_retained(shared_entries,ModuleBindings(),shared_out,jobs=2,retain_load_ir=True)
+    assert observed==[('entry',b'captured component IR')]
     assert not shared_ir.exists() and shared_ir.with_name(shared_ir.name+'.zst').exists()
     assert [row['target']for row in json.loads((shared_out/'entries.json').read_text())]==['second_target','first_target']
     # Replayed components use the same transaction preparer, including its

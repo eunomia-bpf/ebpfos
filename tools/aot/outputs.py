@@ -34,6 +34,12 @@ def point(link, target):
     os.replace(pending, link)
 
 
+def retained_gzip_path(path):
+    """Read a logical output or its in-place lossless gzip representation."""
+    path=Path(path).resolve()
+    return path if path.exists() else path.with_name(path.name+'.gz')
+
+
 def set_aside(path):
     """Move an output that no longer holds to <name>.previous; nothing is deleted."""
     path = Path(path)

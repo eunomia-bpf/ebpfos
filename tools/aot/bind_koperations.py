@@ -151,8 +151,11 @@ def prepare(entries, bindings, output, *, codegen=None, original_entries=None, j
             # Every root belongs to this same module and shares its globals.
             # Union the module's existing operation bindings, then emit one
             # object. Per-root copies would create separate mutable data maps.
+            # The production census exports module-wide named metadata;
+            # reading the same module again for each root changes no binding.
             resolved={}
-            for index,entry in group:
+            selected=group[:1]if isinstance(bindings,TargetBindings)else group
+            for index,entry in selected:
                 resolved.update(bindings(ir,entry['program'],output/f'bindings-{index}')if callable(bindings)else bindings)
             bound=one(group[0],resolved=resolved);result=[]
             for index,entry in group:
