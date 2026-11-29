@@ -196,7 +196,7 @@ Field *sourceGepField(const GEPOperator &gep,std::map<std::string,Field> &fields
  return nullptr;
 }
 std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,const DataLayout &layout,
- const std::set<User *> *boundCalls=nullptr) {
+ const std::set<User *> *boundCalls=nullptr,uint64_t origin=0) {
  std::vector<Access> result;std::set<Value *> seen;
  std::set<std::pair<Instruction *,unsigned>> operands;
  SmallVector<Value *,16> pending{root};
@@ -220,14 +220,15 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
     if(!gep->hasAllConstantIndices()) {
      layout_metadata::RecordAddress location(cast<Value>(user),layout);
      auto *field=sourceGepField(*gep,fields);
-     auto *origin=location.base;
-     if(auto *intrinsic=dyn_cast<IntrinsicInst>(origin);intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address)origin=intrinsic->getArgOperand(0);
-     if(origin==root&&field&&isa<GetElementPtrInst>(user)) {
-      Access access{cast<Instruction>(user),field,location.constant.getZExtValue()-field->offset,Access::FusedField};
+     auto *addressBase=location.base;
+     if(auto *intrinsic=dyn_cast<IntrinsicInst>(addressBase);intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address)addressBase=intrinsic->getArgOperand(0);
+     if(addressBase==root&&field&&isa<GetElementPtrInst>(user)) {
+      Access access{cast<Instruction>(user),field,location.constant.getZExtValue()+origin-field->offset,Access::FusedField};
       for(auto &[index,stride]:location.variables)access.terms.push_back({index,stride});
       access.origin=access.instruction->getFunction();result.push_back(std::move(access));continue;
      }
      int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(value,offset,layout);
+     offset+=origin;
      if(auto *intrinsic=dyn_cast<IntrinsicInst>(base);intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address)base=intrinsic->getArgOperand(0);
      for(Value *anchor=value;auto *parent=dyn_cast<GEPOperator>(anchor);anchor=parent->getPointerOperand())
       if((field=sourceGepField(*parent,fields)))break;
@@ -253,6 +254,7 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
     // representation. Rebase this operand, leaving other uses and arguments
     // of the same call independent, including multiple fields of one record.
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(value,offset,layout);
+    offset+=origin;
     if(auto *intrinsic=dyn_cast<IntrinsicInst>(base);intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address)base=intrinsic->getArgOperand(0);
     Field *field=nullptr;
     for(Value *anchor=value;auto *parent=dyn_cast<GEPOperator>(anchor);anchor=parent->getPointerOperand())
@@ -260,6 +262,14 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
     if(!field&&isa<GEPOperator>(value))for(auto &[name,candidate]:fields)
      if(offset>=0&&uint64_t(offset)>=candidate.offset&&uint64_t(offset)-candidate.offset<candidate.size)field=&candidate;
     bool projected=false;
+    if(origin&&base==root&&!offset)
+     for(auto &use:endpoint->operands())if(use.get()==value&&(!call||call->isArgOperand(&use))) {
+      if(operands.insert({endpoint,use.getOperandNo()}).second) {
+       Access access{endpoint,nullptr,0,Access::PointerOperand};access.operand=use.getOperandNo();
+       result.push_back(std::move(access));
+      }
+      projected=true;
+     }
     if(base==root&&field&&offset>=0&&uint64_t(offset)>=field->offset&&uint64_t(offset)-field->offset<field->size)
      for(auto &use:endpoint->operands())if(use.get()==value&&(!call||call->isArgOperand(&use))) {
       if(operands.insert({endpoint,use.getOperandNo()}).second) {
@@ -281,6 +291,7 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
     throw std::runtime_error("escaping, pointer-store or aggregate object reference needs another policy");
    }
    int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
+   offset+=origin;
    if(auto *intrinsic=dyn_cast<IntrinsicInst>(base);
       intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address)
     base=intrinsic->getArgOperand(0);

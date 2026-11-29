@@ -3,6 +3,7 @@
 #include "field_records.h"
 #include "pointer_core.h"
 #include "../component_link/unit_types.h"
+#include <optional>
 
 namespace {
 Function *recordFunction(Value *root) {
@@ -40,6 +41,7 @@ DICompositeType *rootRecord(Value *root,bool required=true,DICompositeType *expe
  DICompositeType *result=nullptr;
  auto inspect=[&](auto &value) {
   if(!llvm::is_contained(value.location_ops(),root))return;
+  if(!value.getExpression()->getElements().empty())return;
   auto *record=pointerRecord(value.getVariable()->getType());if(!record)return;
   result=record;
  };
@@ -127,8 +129,27 @@ std::vector<Instruction *> ownerRoots(Function &function,StringRef owner,StringR
  for(auto *value:mergedRecordRoots(function,initial))result.push_back(cast<Instruction>(value));
  return result;
 }
+std::optional<uint64_t> containerOrigin(Value *root,DICompositeType *state) {
+ std::optional<uint64_t> result;
+ auto inspect=[&](auto &value) {
+  if(pointerRecord(value.getVariable()->getType())!=state)return;
+  auto expression=value.getExpression()->getElements();
+  if(llvm::is_contained(value.location_ops(),root)&&expression.size()==4&&expression[0]==dwarf::DW_OP_constu&&
+     expression[2]==dwarf::DW_OP_minus&&expression[3]==dwarf::DW_OP_stack_value)result=expression[1];
+  if(expression.empty())for(auto *location:value.location_ops()) {
+   int64_t offset=0;
+   if(GetPointerBaseWithConstantOffset(location,offset,recordFunction(root)->getParent()->getDataLayout())==root&&offset<0)
+    result=uint64_t(-offset);
+  }
+ };
+ for(auto &instruction:instructions(*recordFunction(root))) {
+  if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))inspect(*value);
+  for(auto &value:instruction.getDbgValueRange())inspect(value);
+ }
+ return result;
+}
 std::vector<Value *> objectRoots(Function &function,StringRef owner,StringRef slot,
- DICompositeType *state,StructType *shape) {
+ DICompositeType *state,StructType *shape,std::map<Value *,uint64_t> &origins) {
  if(function.isDeclaration())return {};
  auto loads=roots(function,owner,slot);SmallVector<Value *,8> initial;
  for(auto *load:loads) {
@@ -158,8 +179,11 @@ std::vector<Value *> objectRoots(Function &function,StringRef owner,StringRef sl
    }
   }
   if(described)initial.push_back(&argument);
+  else if(auto offset=containerOrigin(&argument,state))origins[&argument]=*offset;
  }
- return mergedRecordRoots(function,initial);
+ auto result=mergedRecordRoots(function,initial);
+ for(auto &[root,offset]:origins)result.push_back(root);
+ return result;
 }
 StructType *ownerShape(Module &module,StringRef owner,StringRef slot,DICompositeType *state) {
  // One configured owner slot denotes the same Source record throughout its
@@ -183,9 +207,10 @@ StructType *ownerShape(Module &module,StringRef owner,StringRef slot,DIComposite
  }
  return nullptr;
 }
-void debugRoot(Function &function,Value *root,DIType *type) {
+void debugRoot(Function &function,Value *root,DIType *type,DICompositeType *source=nullptr) {
  DenseMap<DILocalVariable *,DILocalVariable *> replacements;
  auto retain=[&](DILocalVariable *variable) {
+  if(source&&pointerRecord(variable->getType())!=source)return;
   if(!replacements.count(variable))replacements[variable]=DILocalVariable::get(function.getContext(),
    variable->getScope(),variable->getName(),variable->getFile(),variable->getLine(),type,
    variable->getArg(),variable->getFlags(),variable->getAlignInBits(),variable->getAnnotations());
@@ -209,6 +234,29 @@ void debugRoot(Function &function,Value *root,DIType *type) {
  }
  scope->replaceRetainedNodes(MDTuple::get(function.getContext(),retained));
 }
+void debugContainer(Value *incoming,Value *parent,uint64_t offset,DICompositeType *state) {
+ auto replace=[&](auto &value) {
+  if(pointerRecord(value.getVariable()->getType())!=state)return;
+  auto expression=value.getExpression()->getElements();
+  if(llvm::is_contained(value.location_ops(),incoming)&&expression.size()==4&&expression[0]==dwarf::DW_OP_constu&&expression[1]==offset&&
+     expression[2]==dwarf::DW_OP_minus&&expression[3]==dwarf::DW_OP_stack_value) {
+   value.replaceVariableLocationOp(incoming,parent);
+   value.setExpression(DIExpression::get(parent->getContext(),{}));
+  }else if(expression.empty()) {
+   Value *matched=nullptr;
+   for(auto *location:value.location_ops()) {
+    int64_t displacement=0;
+    if(GetPointerBaseWithConstantOffset(location,displacement,recordFunction(incoming)->getParent()->getDataLayout())==incoming&&
+       displacement==-int64_t(offset))matched=location;
+   }
+   if(matched)value.replaceVariableLocationOp(matched,parent);
+  }
+ };
+ for(auto &instruction:instructions(*recordFunction(incoming))) {
+  if(auto *value=dyn_cast<DbgVariableIntrinsic>(&instruction))replace(*value);
+  for(auto &value:instruction.getDbgValueRange())replace(value);
+ }
+}
 }
 namespace {
 void relocateRootFields(Module &module,Value *root,DICompositeType *oldState,
@@ -219,8 +267,13 @@ void relocateRootFields(Module &module,Value *root,DICompositeType *oldState,
  if(auto *instruction=dyn_cast<Instruction>(root))
   for(auto kind:{LLVMContext::MD_dereferenceable,LLVMContext::MD_dereferenceable_or_null,
                 LLVMContext::MD_align,LLVMContext::MD_nonnull})instruction->setMetadata(kind,nullptr);
- DIBuilder debug(module,true);debugRoot(*recordFunction(root),root,debug.createPointerType(oldState,64));debug.finalize();
+ DIBuilder debug(module,true);debugRoot(*recordFunction(root),root,debug.createPointerType(oldState,64),newState);debug.finalize();
  for(auto access:memory) {
+  if(!access.field) {
+   rebaseFieldAddress(access,root,layout.getABITypeAlign(oldShape));
+   report.push_back(json::Object{{"function",access.function()->getName()},{"type",newState->getName()},{"field","$object"},{"side",false}});
+   continue;
+  }
   IRBuilder<> builder(access.insertion());auto &old=oldFields.at(access.field->name);
   auto *address=relocatedFieldPointer(builder,module,newShape,root,*access.field,old,
    memberIndex(newState,access.field->name),newState);

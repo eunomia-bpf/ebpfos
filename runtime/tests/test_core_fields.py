@@ -293,6 +293,9 @@ word unrelated(void){return untouched.pointer!=0;}
             '__attribute__((noinline)) word key_step(struct state *p,word n){p->value+=n;'+addition+
             ('return p->value+p->added;}' if label=='new' else 'return p->value;}')+
             '__attribute__((noinline)) word key_chain(struct state *p,word n){return key_step(p,n);}'
+            'word key_from_member(word *member){struct state *p=(struct state*)((char*)member-__builtin_offsetof(struct state,value));'
+            'p->value+=2;return p->padding+p->value'+('+p->added;}' if label=='new' else ';}')+
+            'struct state *key_parent(word *member){struct state *p=(struct state*)((char*)member-__builtin_offsetof(struct state,value));return p;}'
             'word key_owner(struct owner *o,word n){return key_chain(o->data,n);}')
         subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/('key-'+label+'.bc')],check=True)
     prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='object-keyed-owner'),
@@ -307,6 +310,8 @@ word unrelated(void){return untouched.pointer!=0;}
         body=re.search(r'^define[^\n]*@'+name+r'\([^\n]*\).*?^}',emitted,re.M|re.S)[0]
         assert '@key_lookup(' not in body
     assert any(row['function']=='key_step' and row['side'] for row in detail['accesses'])
+    assert any(row['function']=='key_from_member' and row['source_origin']==16 for row in detail['accesses'])
+    assert any(row['function']=='key_parent' and row['field']=='$object' for row in detail['accesses'])
     chain=next(line for line in emitted.splitlines() if line.startswith('define') and '@key_chain(' in line)
     attribute=re.search(r'#(\d+)',chain)[1]
     attributes=re.search(r'^attributes #'+attribute+r' = \{([^\n]*)',emitted,re.M)[1]
@@ -325,12 +330,14 @@ word unrelated(void){return untouched.pointer!=0;}
         'for(unsigned i=0;i<2;++i)if(!slots[i].live){if(generated(key,&slots[i].data,0))return 0;'
         'slots[i].key=key;slots[i].live=1;++constructors;return &slots[i].data;}return 0;}'
         'word key_read(struct original*);void *key_identity(struct original*);word key_step(struct original*,word);word key_owner(struct owner*,word);'
+        'word key_from_member(word*);void *key_parent(word*);'
         'int main(void){struct original a={99,7},b={199,17};struct owner owner={&a},other={&b};'
         'if(key_read(&a)!=7 || key_identity(&a)!=&a || lookups || owner.data!=&a)return 1;'
         'if(key_step(&a,2)!=20 || key_owner(&owner,3)!=32 || key_owner(&other,4)!=38 || constructors!=2)return 2;'
         'unsigned before=lookups;if(key_read(&a)!=12 || key_identity(&b)!=&b || lookups!=before)return 3;'
         'slots[0].live=0;if(key_owner(&owner,1)!=21 || constructors!=3)return 4;'
-        'return owner.data!=&a || other.data!=&b || a.padding!=99 || b.padding!=199 || a.value!=13 || b.value!=21;}')
+        'if(key_from_member(&a.value)!=122 || key_parent(&a.value)!=&a || constructors!=3)return 5;'
+        'return owner.data!=&a || other.data!=&b || a.padding!=99 || b.padding!=199 || a.value!=15 || b.value!=21;}')
     executable=tmp_path/'key-check'
     optimized=tmp_path/'key-optimized.bc'
     subprocess.run(['opt-18','-passes=default<O2>',routed['ir'],'-o',optimized],check=True)

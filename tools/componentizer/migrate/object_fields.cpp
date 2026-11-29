@@ -28,7 +28,7 @@ int main(int argc,char **argv) {
   if(!oldShape)throw std::runtime_error("original owner module has no complete data-slot shape");
   if(!newShape)throw std::runtime_error("candidate owner module has no complete data-slot shape");
   
-  struct Plan {Value *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;};
+  struct Plan {Value *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;uint64_t origin;Value *native;};
   std::vector<Plan> plans;std::map<std::string,Field> additions;std::map<std::string,APInt> defaults;
   std::string lookup;
   for(int i=9;i<argc;++i) {
@@ -40,7 +40,8 @@ int main(int argc,char **argv) {
   }
   for(auto &function:*after) {
    std::vector<Value *> current;
-   if(!lookup.empty())current=objectRoots(function,argv[5],argv[6],newState,newShape);
+   std::map<Value *,uint64_t> origins;
+   if(!lookup.empty())current=objectRoots(function,argv[5],argv[6],newState,newShape,origins);
    else for(auto *root:ownerRoots(function,argv[5],argv[6])) {
      auto *record=rootRecord(root,false,newState);
      if(!record||record==newState)current.push_back(root);
@@ -61,20 +62,40 @@ int main(int argc,char **argv) {
      additions[name]=field;
     }
     // Access carries pointers into its field map; rebuild after moving maps.
-    plans.push_back({root,std::move(oldFields),std::move(fields),{},oldShape});
-    plans.back().memory=accesses(root,plans.back().newFields,layout,&bound);
+    plans.push_back({root,std::move(oldFields),std::move(fields),{},oldShape,origins[root],root});
+    plans.back().memory=accesses(root,plans.back().newFields,layout,&bound,origins[root]);
     oldFields=recordFields(oldShape,oldState,before->getDataLayout());
    }
   }
   std::set<Value *> allowed;std::set<StructType *> shapes;
   for(auto &plan:plans){allowed.insert(plan.root);shapes.insert(newShape);}
+  auto parentPointer=[&](Plan &plan,StructType *view,const std::map<std::string,unsigned> &indexes) {
+   if(!plan.origin)return plan.root;
+   IRBuilder<> builder(&*recordFunction(plan.root)->getEntryBlock().getFirstInsertionPt());
+   std::string name;
+   for(auto &[key,field]:plan.newFields)
+    if(plan.origin>=field.offset&&plan.origin-field.offset<field.size)name=key;
+   auto within=plan.origin-plan.newFields.at(name).offset;
+   Value *parent;
+   if(auto old=plan.oldFields.find(name);old!=plan.oldFields.end())
+    parent=builder.CreateGEP(builder.getInt8Ty(),plan.root,builder.getInt64(-int64_t(old->second.offset+within)),"native.container");
+   else {
+    auto offset=layout.getStructLayout(view)->getElementOffset(indexes.at(name))+within;
+    auto *side=builder.CreateGEP(builder.getInt8Ty(),plan.root,builder.getInt64(-int64_t(offset)));
+    parent=builder.CreateLoad(builder.getPtrTy(),side,"native.container");
+   }
+   debugContainer(plan.root,parent,plan.origin,newState);
+   return parent;
+  };
   if(additions.empty()) {
    // An opaque owner slot still contains the original allocation. Rebuild
    // addresses only; there is no side view, constructor or first-use change.
    json::Array rewritten;
-   for(auto &plan:plans)
-    relocateRootFields(*after,plan.root,oldState,newState,plan.oldShape,
+   for(auto &plan:plans) {
+    plan.native=parentPointer(plan,nullptr,{});
+    relocateRootFields(*after,plan.native,oldState,newState,plan.oldShape,
      newShape,plan.oldFields,plan.memory,rewritten);
+   }
    lowerFieldRelocations(*after);
    
    std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
@@ -113,25 +134,32 @@ int main(int argc,char **argv) {
     for(auto kind:{LLVMContext::MD_dereferenceable,LLVMContext::MD_dereferenceable_or_null,
                    LLVMContext::MD_align,LLVMContext::MD_nonnull})instruction->setMetadata(kind,nullptr);
    auto *function=recordFunction(plan.root);
-   debugRoot(*function,plan.root,lookup.empty()?viewPointer:nativePointer);
+   plan.native=parentPointer(plan,view,indexes);
+   debugRoot(*function,plan.native,lookup.empty()?viewPointer:nativePointer,lookup.empty()?nullptr:newState);
    if(auto *argument=dyn_cast<Argument>(plan.root)) {
     for(auto kind:{Attribute::Dereferenceable,Attribute::DereferenceableOrNull,Attribute::Alignment})argument->removeAttr(kind);
-    signatures[function][argument->getArgNo()+1]=nativePointer;
+    if(!plan.origin)signatures[function][argument->getArgNo()+1]=nativePointer;
    }
    if(!lookup.empty())for(auto *user:plan.root->users())if(auto *call=dyn_cast<CallBase>(user))
     for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==plan.root)
      for(auto kind:{Attribute::Dereferenceable,Attribute::DereferenceableOrNull,Attribute::Alignment})call->removeParamAttr(i,kind);
+   if(!lookup.empty()&&!plan.origin)for(auto *user:plan.root->users())
+    if(auto *returned=dyn_cast<ReturnInst>(user);returned&&returned->getReturnValue()==plan.root)
+     signatures[function][0]=nativePointer;
    for(auto access:plan.memory) {
-    IRBuilder<> builder(access.insertion());Value *pointer;Align available(1);bool added=indexes.count(access.field->name);
-    if(added) {
+    IRBuilder<> builder(access.insertion());Value *pointer;Align available(1);bool added=access.field&&indexes.count(access.field->name);
+    if(!access.field) {
+     pointer=plan.native;available=layout.getABITypeAlign(plan.oldShape);
+     if(isa<ReturnInst>(access.instruction))signatures[function][0]=nativePointer;
+    }else if(added) {
      Value *side=plan.root;
      if(!lookup.empty()) {
-      side=builder.CreateCall(lookupFunction,{plan.root},"side.lookup");
+      side=builder.CreateCall(lookupFunction,{plan.native},"side.lookup");
       lookupUsers.insert(function);
      }
      pointer=builder.CreateStructGEP(view,side,indexes.at(access.field->name));available=layout.getABITypeAlign(access.field->type);
     }else {
-     Value *original=lookup.empty()?builder.CreateLoad(builder.getPtrTy(),plan.root,"side.original"):plan.root;
+     Value *original=lookup.empty()?builder.CreateLoad(builder.getPtrTy(),plan.root,"side.original"):plan.native;
      pointer=builder.CreateGEP(builder.getInt8Ty(),original,builder.getInt64(plan.oldFields.at(access.field->name).offset));
      available=commonAlignment(layout.getABITypeAlign(plan.oldShape),plan.oldFields.at(access.field->name).offset);
     }
@@ -150,8 +178,8 @@ int main(int argc,char **argv) {
     }
     clearFieldMemoryAliases(*instruction);
     }
-    accessesReport.push_back(json::Object{{"function",access.function()->getName()},{"field",access.field->name},{"side",added},
-     {"field_offset",int64_t(access.within)},{"address_kind",int64_t(access.address)},{"index_terms",int64_t(access.terms.size())}});
+    accessesReport.push_back(json::Object{{"function",access.function()->getName()},{"field",access.field?access.field->name:"$object"},{"side",added},
+     {"field_offset",int64_t(access.within)},{"source_origin",int64_t(plan.origin)},{"address_kind",int64_t(access.address)},{"index_terms",int64_t(access.terms.size())}});
    }
   }
   for(auto &[function,replacements]:signatures)pointerSignature(*function,replacements);
