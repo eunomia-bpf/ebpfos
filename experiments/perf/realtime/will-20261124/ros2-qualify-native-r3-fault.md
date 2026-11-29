@@ -3514,3 +3514,26 @@ this reader runs. Small selection is source-export-scoped-start-2492/
 selection.json. No new verifier/site verdict is transferred from prior
 components or used as a publication gate. The source-address correction's
 actual publication/workload result is still pending; no new metric is claimed.
+
+2492is still Running at05:13:20UTC. Its first three original arms export
+complete ROS2 results:00-native-workloads,00-native-process and
+00-aot-workloads. Each actually publishes all ten trusted bootstrap roots,
+then links/restores853loop entries and53operation tables, with publication
+and restoration errors0. Loop return-2 and150pipeline findings remain;
+these are partial-package executions, not completely successful publication
+of every requested entry. The exported bootstrap ready marker and restored0
+agree with its holder remaining through the guest's lifetime.
+
+All three kernels record zero warnings,BUG,Oops and CPA zero-PTE records.
+Each arm observes joint position[1.0] and produces every requested timing/TPS
+field. Native-workloads and AOT-workloads have all command statuses0;
+Native-process retains controller-manager status1 and all other statuses0.
+Its controller log contains one error and a SIGINT/shutdown sequence but no
+termination exception; no unobserved cause is assigned to its exit status.
+The corrected source-export transport therefore passes the former
+publication/startup failure in these finite runs. It does not identify the
+historical first corrupting write, prove execution of every bound entry or
+establish a performance gain. Timing values remain in the actual per-arm
+metrics until this original40-arm cohort finishes. Raw and scripts are
+unchanged;00-aot-process is active and no arm is repeated. The compact
+checkpoint is source-export-scoped-run-2492/progress.json.
