@@ -1,0 +1,34 @@
+{
+  "records": [
+    {
+      "stage": 14,
+      "root_source_files": 5,
+      "decoded_input_bytes": 7755492,
+      "planning_allowance_bytes": 196261664
+    },
+    {
+      "stage": 16,
+      "root_source_files": 5,
+      "decoded_input_bytes": 7755492,
+      "planning_allowance_bytes": 196261664
+    },
+    {
+      "stage": 17,
+      "root_source_files": 5,
+      "decoded_input_bytes": 7755492,
+      "planning_allowance_bytes": 196261664
+    },
+    {
+      "stage": 18,
+      "root_source_files": 5,
+      "decoded_input_bytes": 7755492,
+      "planning_allowance_bytes": 196261664
+    }
+  ],
+  "planning_allowance_bytes": 785046656,
+  "Source_frontends": 0,
+  "whole_stage_regeneration": false,
+  "lower_functions": [
+    "ext4_get_inode_loc_noio"
+  ]
+}
