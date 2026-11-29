@@ -46,3 +46,10 @@ kernel callers (`tools/aot/tree.py`, `prepare.py`, `recover.py`) run only
 
 Location of the current rule: this lesson plus the coordinator's 2026-11-29
 03:00 UTC note; no tool enforces it, so each caller sets the variable.
+
+The digest's own token check is
+`experiments/measure/paper-host-analyses-20261122/check-digest-tokens.py`: it
+counts a token as cited when this repository, the kernel submodule, or a
+retained patch file answers, guards every kernel query, and names the one
+token the digest itself calls unretainable (`621aff8d1b`, a source-tree
+object). 154 tokens, 0 unresolved; a planted dead token fails it.
