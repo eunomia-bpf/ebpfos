@@ -47,6 +47,10 @@ Function *objectSideService(Module &module,DIBuilder &debug,DIFile *file,
  if(initialize->hasFnAttribute(Attribute::NoRedZone))function->addFnAttr(Attribute::NoRedZone);
  IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
  builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));
+ function->getArg(0)->setName("object");
+ debug.insertDbgValueIntrinsic(function->getArg(0),
+  debug.createParameterVariable(scope,"object",1,file,1,voidPointer,true),
+  debug.createExpression(),DILocation::get(context,1,0,scope),builder.GetInsertBlock());
  auto *key=builder.CreateAlloca(builder.getInt64Ty());builder.CreateStore(builder.CreatePtrToInt(function->getArg(0),builder.getInt64Ty()),key);
  auto helper=[&](unsigned id,Type *returnType,ArrayRef<Value *> arguments) {
   SmallVector<Type *,4> types;for(auto *argument:arguments)types.push_back(argument->getType());
@@ -282,6 +286,13 @@ int main(int argc,char **argv) {
   auto *voidPointer=debug.createPointerType(nullptr,layout.getPointerSizeInBits());auto *integer=debug.createBasicType("int",32,dwarf::DW_ATE_signed);
   auto *scope=debug.createFunction(cu,init->getName(),init->getName(),file,1,debug.createSubroutineType(debug.getOrCreateTypeArray({integer,voidPointer,voidPointer,voidPointer})),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
   init->setSubprogram(scope);builder.SetInsertPoint(BasicBlock::Create(context,"entry",init));builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));
+  for(unsigned index=0;index<3;++index) {
+   const char *name=index==0?"object":index==1?"storage":"context";
+   init->getArg(index)->setName(name);
+   debug.insertDbgValueIntrinsic(init->getArg(index),
+    debug.createParameterVariable(scope,name,index+1,file,1,voidPointer,true),
+    debug.createExpression(),DILocation::get(context,1,0,scope),builder.GetInsertBlock());
+  }
   builder.CreateStore(init->getArg(0),builder.CreateStructGEP(view,init->getArg(1),0));
   for(auto &[name,field]:additions) {
    Constant *value=ConstantInt::get(context,defaults.at(name).zextOrTrunc(layout.getTypeSizeInBits(field.type).getFixedValue()));
