@@ -1,0 +1,20 @@
+{
+  "named_fault_job": 2616,
+  "native_elf": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "source_object": "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-12-20261129/stage-12/package/object-0.o.gz",
+  "method": "parallel existing bpftool/libbpf BTF decoding;compare struct byte size and every member name/bit offset/bitfield size",
+  "matches": {
+    "inode": true,
+    "ext4_inode_info": true,
+    "super_block": true,
+    "ext4_sb_info": true
+  },
+  "distinct_layouts_per_type": {
+    "native": 1,
+    "source": 1
+  },
+  "inode_size_bytes": 536,
+  "inode_writeback_list_bit_offset": 1984,
+  "native_fault": "sb_clear_inode_writeback+0x47/0x90;list deletion writes through previous pointer",
+  "scope": "readonly diagnostic;not proof of actual GEP/type equivalence or identity of corrupting writer;no runtime/layout change"
+}
