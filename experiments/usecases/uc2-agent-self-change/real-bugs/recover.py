@@ -563,15 +563,20 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
         production = by_gap.get((pair["pair"], "old"))
         # The overlay records the actual historical translation unit used by the producer.
         input_path = kernel / file
+        overlays = []
+        origin_files = before.get("origin", {}).get("files")
+        if origin_files:
+            overlays.append(Path(origin_files).parent.parent / "source-overlay.json")
         if production:
             preparation = Path(production["evidence"])
             original = next((r for r in producer if r["pair"] == pair["pair"] and r["version"] == "old"), None)
             if original:
-                overlay = Path(original["preparation"]).parent / "old/source-overlay.json"
-                if overlay.is_file():
-                    for root in json.loads(overlay.read_text()).get("roots", []):
-                        if root.get("name") == str(input_path):
-                            input_path = Path(root["external-contents"])
+                overlays.append(Path(original["preparation"]).parent / "old/source-overlay.json")
+        for overlay in overlays:
+            if overlay.is_file():
+                for root in json.loads(overlay.read_text()).get("roots", []):
+                    if root.get("name") == str(input_path):
+                        input_path = Path(root["external-contents"])
         if not input_path.is_file():
             return row
         old_line, correspondence = source_line_correspondence(
