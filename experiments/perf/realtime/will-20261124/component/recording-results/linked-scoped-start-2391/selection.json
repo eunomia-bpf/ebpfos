@@ -1,0 +1,40 @@
+{
+  "source_commit": "e7ebb86367",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "available_gib_before_submission": 23,
+  "jobs": [
+    {
+      "job": "2391",
+      "trial": "1795911103353519601",
+      "request": "/workspaces/store/queue/job-2391/trials/1795911103353519601/request.json",
+      "selected_request_matches": true,
+      "lane": "VERIFY",
+      "group": "kvm",
+      "memory_gib": 8,
+      "address_space_limit_bytes": 12884901888,
+      "status_at_selection": "Running",
+      "selected_start_utc": "2026-11-29T00:11:44.133120620Z",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-linked",
+      "planned_arms": 40,
+      "reason": "Continue the original scoped set after correcting the named cross-unit Native bind import and recursive mmap_lock mechanism."
+    },
+    {
+      "job": "2392",
+      "trial": "1795911104346469960",
+      "request": "/workspaces/store/queue/job-2392/trials/1795911104346469960/request.json",
+      "selected_request_matches": true,
+      "lane": "VERIFY",
+      "group": "kvm",
+      "memory_gib": 8,
+      "address_space_limit_bytes": 12884901888,
+      "status_at_selection": "Queued",
+      "out": "/workspaces/store/trees/edit-loop-native/raw/ptview-linked-sites-20261129",
+      "purpose": "Independent original/corrected ordinary-verifier and site reports beside trusted publication; no publication dependency."
+    }
+  ],
+  "bootstrap": "One global five-root trusted bootstrap publishes first, signals readiness before map-create/scoped publishers and keeps its background owner through guest shutdown.",
+  "settings": "Original1640 arm order, commands, workloads, 1000us period, timing, placement, bounds and retained loop are unchanged; fresh output name preserves all earlier attempts.",
+  "final_evidence": false,
+  "new_scoped_metrics": false,
+  "boundary": "Queue Running is not boot, executed publication, allocator repair or arm completion. Both actual selected queue commands resolve to these exact requests. Do not mutate the shared package while these jobs use it. Full raw remains outside Git; only small summaries are committed."
+}

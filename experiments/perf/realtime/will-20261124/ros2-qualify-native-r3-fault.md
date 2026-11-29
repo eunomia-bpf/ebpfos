@@ -2654,3 +2654,15 @@ preparation results, not executed repair or performance evidence. The next
 scoped attempt continues after the named cross-unit Native-call bug; original
 commands, workload placement, timing settings and bounds remain. Full raw
 stays outside Git; compact result: linked-producer-2389-2390/summary.json.
+
+2391/trial1795911103353519601 starts00:11:44UTC on e7ebb86367,
+selected VERIFY/kvm/8GiB reference with12GiB address-space bound and23GiB
+available at preflight. Its actual command is the original1640scoped set
+with the corrected component and fresh20261129-verify-ros2-scopes-linked
+output. The global trusted bootstrap still owns all five roots through
+guest shutdown, before map-create and the scoped loop publishers. No
+observation probe, quiet-host lock, setting or image changes. Independent
+normal/site2392/trial1795911104346469960 is queued with the same resource
+declaration and no success dependency on2391. Both selected queue commands
+name their exact retained requests. Actual publication, completed arms and
+performance remain pending. Selection: linked-scoped-start-2391/selection.json.
