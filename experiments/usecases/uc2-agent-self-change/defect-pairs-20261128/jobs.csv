@@ -86,3 +86,4 @@ job,task,returncode,receipt
 2813,RETAINED_DIAGNOSTIC_REPLAY,0,/workspaces/store/queue/job-2813/trials/1795978606592108852/receipt.json
 2815,RETAINED_REPORT_FAULT,1,/workspaces/store/queue/job-2815/trials/1795978743092294359/receipt.json
 2827,RETAINED_REPORT_ROW_MAPPING,0,/workspaces/store/queue/job-2827/trials/1795980060167865500/receipt.json
+2829,RETAINED_SUMMARY_TYPES,0,/workspaces/store/queue/job-2829/trials/1795980417666675468/receipt.json

@@ -634,8 +634,8 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
             old_verified=sum(row["old_verdict"] == "verified" for row in pair_rows),
             old_verdict_open=sum(row["old_verdict"] not in {"rejected", "verified"}
                                  for row in pair_rows),
-            pre_refusal_hunk_matches_confirmed=sum(row["changed_hunk"] == "1" for row in pair_rows),
-            pre_refusal_hunk_nonmatches_confirmed=sum(row["changed_hunk"] == "0" for row in pair_rows),
+            pre_refusal_hunk_matches_confirmed=sum(str(row["changed_hunk"]) == "1" for row in pair_rows),
+            pre_refusal_hunk_nonmatches_confirmed=sum(str(row["changed_hunk"]) == "0" for row in pair_rows),
             pre_refusal_location_open=summary["correspondence_open"],
             retained_log_unavailable=sum(row["correspondence"] == "RETAINED_LOG_UNAVAILABLE"
                                          for row in pair_rows),

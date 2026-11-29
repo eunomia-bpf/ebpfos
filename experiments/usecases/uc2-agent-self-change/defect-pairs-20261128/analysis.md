@@ -143,3 +143,24 @@ Pair 95: `copy_process`; job 2660 rc 0; old/new `rejected`/-13; PC 25; kernel/fo
 结论：第 97 对的 Native 存储加载缺口关闭，两侧均为 REJECTED；本次修复没有增加确认改动命中。逐对代码、指令及行号见 source-native-storage-evidence-20261129/pair-verdicts.csv，原始加载输出保留在树的 replay-source-native-storage 目录。
 
 加载缺口的配置上下文另见 frozen-component-context-20261129.csv：12 对前端缺口对应的组件在冻结 Kbuild 配置中未启用；第 32 对目标函数受关闭的 CONFIG_PROC_PAGE_MONITOR 控制。第 33、35 对的前端日志为头文件备用定义重定义，当前 CONFIG_ACPI_CPPC_LIB 未设置，相关头文件位置为 234、209。该表记录 13 对的双侧配置与声明上下文，不替代加载结果；未改动配置，也未再次执行这些配对。
+
+## 2026-11-29 RETAINED_DIAGNOSTICS
+
+| code | count |
+|---|---:|
+| PAIRS | 103 |
+| LOAD_COMPLETE | 85 |
+| VERDICT_PAIRS | 87 |
+| LOAD_OPEN | 18 |
+| HUNK_MATCH_CONFIRMED | 1 |
+| HUNK_NONMATCH_CONFIRMED | 60 |
+| CORRESPONDENCE_OPEN | 2 |
+| FINAL_COUNT_AVAILABLE | 0 |
+
+`KVM2813_RC0`, `REPORT2815_RC1`, `REPORT2827_RC0`, `REPORT2829_RC0`. `REPORT2815`: `UnboundLocalError`, `recover.py:435`; `REPORT2829`: `SUMMARY_VALUE_TYPES`.
+
+`TYPE_CORRESPONDENCE=12`, `SOURCE_ENTRY=1`, `NATIVE_OR_PROVIDER_SYMBOL=2`, `GUEST_OOM=3`. `FROZEN_CONFIG`, `NATIVE_SYMBOL_ABSENT`, `GUEST_OOM`: `LOAD_OPEN`; `HUNK_CONFIRMED` excludes `LOAD_OPEN`.
+
+`trace_event_update_all`: `PC18`, `NO_INSTRUCTION_LOCATION`; `rb_iter_reset`: `PC1`, `kernel/trace/ring_buffer.c:5422`, `TYPE_CORRESPONDENCE`. `bpf_bprintf_prepare`: `PC61`, `kernel/bpf/helpers.c:848`, `OLD_HUNK=848,1`, `NEW_HUNK=848,7`, `HUNK_MATCH=1`.
+
+[retained-log-evidence-20261129/pair-verdicts.csv](retained-log-evidence-20261129/pair-verdicts.csv), [retained-log-evidence-20261129/version-load-gap-counts.csv](retained-log-evidence-20261129/version-load-gap-counts.csv).

@@ -1,2 +1,2 @@
 pairs,old_rejected,old_verified,old_verdict_open,pre_refusal_hunk_matches_confirmed,pre_refusal_hunk_nonmatches_confirmed,pre_refusal_location_open,retained_log_unavailable,instruction_index_unavailable,source_position_unavailable,unresolved_pairs,final_count_available,final_count,final_count_scope,all_correspondences_resolved,raw_verdict_pairs,load_complete_pairs,load_incomplete_pairs,kernel_native_provider_gap_pairs,program_level_refusals
-103,70,17,16,1,38,24,23,0,1,42,1,1,CONFIRMED_OBSERVED_MATCHES,0,87,85,18,2,7
+103,70,17,16,1,60,2,0,0,1,20,0,1,CONFIRMED_MATCHES_ONLY,0,87,85,18,2,7
