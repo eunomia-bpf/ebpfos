@@ -5,14 +5,15 @@
       "stage": "stage-04",
       "commit": "3fb803cdfbb1a2c31a77b1c0e6b6e2022f29af97",
       "status": "projected",
-      "entries": 2,
+      "entries": 92,
       "prefix_complete": "True",
       "package": "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-04/package",
       "files": 9,
       "subsystem": "ext4",
       "subject": "ext4: Use %pe to print PTR_ERR()",
       "aliases": [],
-      "cause": ""
+      "cause": "",
+      "expected_entries_source": "current packaged image.tsv at diagnostic preparation; exact load records reported separately"
     }
   ],
   "segment_seconds": 30,
