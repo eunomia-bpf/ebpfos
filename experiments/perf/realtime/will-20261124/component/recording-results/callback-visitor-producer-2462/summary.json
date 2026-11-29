@@ -1,0 +1,43 @@
+{
+  "job": 2462,
+  "trial": "1795920402632366651",
+  "request": "/workspaces/store/queue/job-2462/trials/1795920402632366651/request.json",
+  "source_commit": "7600fa3ac3",
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8,
+  "address_space_limit_bytes": 12884901888,
+  "started": "2026-11-29T02:52:23.037314304Z",
+  "ended": "2026-11-29T02:52:56.305131183Z",
+  "returncode": 0,
+  "elapsed_seconds": 33.268,
+  "peak_pss_bytes": 410856448,
+  "aggregate_budget_exceeded": false,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "roots": ["ebpfos_ptview_bind", "ebpfos_ptview_mm_free", "ebpfos_ptview_pointer_change", "ebpfos_ptview_mm_retain", "ebpfos_rule_decision_put", "ebpfos_rule_bind_view", "__rmqueue_pcplist", "bpf_operations_visit_changes"],
+  "all_bound_text_targets": true,
+  "all_package_tiers": "trusted",
+  "visitor_object": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/bound/bound-7.o",
+  "emitted_closure": {
+    "visitor_instructions": 48,
+    "proposed_pointer_helper_instructions": 24,
+    "helper_defined_in_same_object": true,
+    "visitor_helper_call_instruction": 32,
+    "helper_visitor_call_instruction": 22,
+    "helper_visitor_size": 5,
+    "helper_behavior": "Loads original callback and proposed target from shared slots; emits E9/rel32; invokes the visitor on the original callback text address. The helper is defined in .text, not an old Native kfunc import."
+  },
+  "preparation": {
+    "scoped_dry_run_returncode": 0,
+    "plans": 40,
+    "previews": 4,
+    "staged_shells": 14,
+    "shell_parse_failures": 0,
+    "ordinary_site_dry_run_returncode": 0,
+    "ordinary_site_new_requests": 2,
+    "ordinary_site_missing_inputs": 0,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-callback-visitor-dry-run.json",
+    "bootstrap": "Global image-link, ready child before after-bootstrap.sh, background holder alive through guest shutdown."
+  },
+  "boundary": "Producer and emitted closure only. Native's real direct call to bpf_operations_visit_changes now has a publication root covering the frozen LTO gap. Actual trusted publication and scoped completion remain pending. One persistent output replaces its prior component; no image, Native, kernel, benchmark settings or paper changes."
+}

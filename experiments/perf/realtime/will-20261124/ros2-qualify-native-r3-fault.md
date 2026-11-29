@@ -3173,3 +3173,38 @@ comparison confirms the new visitor body is identical to the original after
 its explanatory comment; only the component's proposed-callee composition
 changes its behavior. Actual emitted closure and any next scoped launch
 remain pending. No new guest is submitted in this step.
+
+2462 ends02:52:56UTC,return0/33.268s,peakPSS410,856,448B. All eight
+publication roots have text_target=true and trusted package rows. Actual
+bound-7.o defines both bpf_operations_visit_changes (48instructions) and
+the proposed pointer helper (24instructions). The visitor's instruction32
+calls that in-object helper; the helper loads the original callback and
+proposed target, constructs E9/rel32 and invokes the visitor with size5.
+There is no unresolved old Native pointer-helper import. This closes the
+specific emitted-callee gap identified after2453, but is not yet executed
+publication or a repaired timed result. The small producer record is
+callback-visitor-producer-2462/summary.json; full producer raw stays in the
+one persistent store output.
+
+2454 ends02:52:22UTC,outer0/620.735s but inner guest1. The33-line/1,226B
+uncompressed transcript has13load starts and10progress completions. All
+seven candidate progress codes appear (retain/decision_put0, the other
+five-13); original retain0/mm_free-13/allocator-22 also appear. They lack
+final verifier logs and submitted-input captures, so remain progress rather
+than complete verdicts or named rejection causes. Retained collect/review
+both return0 and leave14incomplete/14open. No new guest is used for this
+readback. Full compressed raw and selected trial remain at their original
+paths; callback-text-sites-run-2454/summary.json records the compact result.
+These results never gate trusted publication. The next ordinary/site request
+covers only the newly added visitor's original/candidate objects; unchanged
+seven-root requests are not repeated to fill missing records.
+
+Original scoped preparation against the actual eight-root package returns0:
+40plans/four previews/14actual generated shells all parse. Bootstrap's
+global image-link runs a ready child before after-bootstrap.sh and its
+background holder remains alive through guest shutdown. The independent
+visitor-only ordinary/site dry-run returns0/two requests/no missing inputs.
+The original1640commands,1000us period,60s duration,5s warmup,10pairs,
+4CPUs/4096MiB and existing host contention policy stay unchanged. Only the
+named LTO-caller repair and fresh raw destination differ from2453. No new
+execution or deadline/p99/interval/TPS result follows from preparation.
