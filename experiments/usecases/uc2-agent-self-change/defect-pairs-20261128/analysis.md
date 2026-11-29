@@ -89,3 +89,11 @@ Pair 95: `copy_process`; job 2660 rc 0; old/new `rejected`/-13; PC 25; kernel/fo
 - callback-provider-producer.csv; callback-provider-native-gaps.csv; callback-provider-evidence-20261129/pair-verdicts.csv.
 - 103 pairs: 85 DECIDED; 18 OPEN. Remaining pairs: TYPE_CORRESPONDENCE 12; SOURCE_ENTRY 1; CODEGEN 1; NATIVE_DATA_ABSENT 1; GUEST_OOM 3. No image, Native, kernel or benchmark changes.
 - Pre-fix refusal correspondence: 1 CONFIRMED_HUNK_MATCH; 31 CONFIRMED_HUNK_NONMATCH; 36 LOCATION_OPEN. The confirmed count is 1; unresolved locations remain open.
+
+2026-11-29 subprogram-refusal:
+
+- d6ad010acd + f976b87410: normalized loaded instruction ranges; program_inputs/refusal_location; no verdict change or cohort replay.
+- 2682: TEST_ENTRYPOINT_MODULE/1; 2683: HOST_PROOF/0; 2684: RETAINED_REPORT/0.
+- subprogram-evidence-20261129/pair-verdicts.csv; subprogram-refusal-sites.csv: pairs 13, 14, 20, 34, 70; five HUNK_NONMATCH correspondences closed from retained KVM captures and source overlays.
+- 103 pairs: 85 DECIDED; 18 OPEN. Pre-fix refusal: 1 CONFIRMED_HUNK_MATCH; 36 CONFIRMED_HUNK_NONMATCH; 31 LOCATION_OPEN (26 RETAINED_LOG_UNAVAILABLE, 4 INSTRUCTION_INDEX_UNAVAILABLE, 1 DEBUG_LINE_ZERO).
+- The confirmed hunk-match count remains 1; 49 pairs retain an open verdict or refusal-location correspondence.

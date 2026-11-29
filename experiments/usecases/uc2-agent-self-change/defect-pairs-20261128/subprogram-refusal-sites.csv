@@ -1,0 +1,6 @@
+pair,commit,function,old_verdict,new_verdict,refused_function,refused_instruction,source_file,compiled_line,old_line,old_hunk_start,old_hunk_count,new_hunk_start,new_hunk_count,changed_hunk,correspondence
+13,3b3e0a6ee5bb3ac000f135beef26b2b7ed1a771a,rb_allocate_cpu_buffer,rejected,rejected,__wk_btf_72625f72616e67655f627566666572,830,kernel/trace/ring_buffer.c,1675,1675,,,,,0,MATCHED_LINES
+14,c4d0c93d246945898d4ee33c42179e083b88ca0e,rb_allocate_cpu_buffer,rejected,rejected,__wk_btf_72625f72616e67655f627566666572,828,kernel/trace/ring_buffer.c,1675,1675,,,,,0,MATCHED_LINES
+20,7568e9e717e7540bd05bcc007f5d76fcaff3cdff,ring_buffer_subbuf_order_set,rejected,rejected,__wk_btf_667265655f6275666665725f70616765,698,kernel/trace/ring_buffer.c,379,379,,,,,0,MATCHED_LINES
+34,6f9fe8087bf13c577d63d6553999af34920daccd,rb_allocate_cpu_buffer,rejected,rejected,__wk_btf_72625f72616e67655f627566666572,826,kernel/trace/ring_buffer.c,1675,1675,,,,,0,EXACT_FILE
+70,55363fa0a04524d11efeaadee734d2db1756ed27,rt_mutex_start_proxy_lock,rejected,rejected,__wk_btf_72656d6f76655f776169746572,175,kernel/locking/rtmutex.c,543,537,,,,,0,MATCHED_LINES
