@@ -330,6 +330,68 @@ def producer_load_plan(pairs, components, out, tree=None):
     return versions
 
 
+def retained_fix_text(tree, commit, relative):
+    path = Path(tree) / 'inputs/real-fixes' / commit / relative
+    compressed = Path(str(path) + '.gz')
+    if compressed.is_file():
+        return gzip.decompress(compressed.read_bytes()).decode()
+    if path.is_file():
+        return path.read_text()
+    return None
+
+
+def retained_fix_patch(tree, commit, source):
+    import re
+
+    text = retained_fix_text(tree, commit, 'change.patch')
+    if text is None:
+        return None
+    header = f'diff --git a/{source} b/{source}\n'
+    return ''.join(section for section in re.split(r'(?=^diff --git )', text,
+                                                   flags=re.MULTILINE)
+                   if section.startswith(header))
+
+
+def retained_fix_hunks(patch):
+    import re
+
+    groups = []
+    current = None
+    before = after = 0
+
+    def finish():
+        nonlocal current
+        if current is not None:
+            a, b, old_count, new_count = current
+            groups.append((a if old_count else max(0, a - 1), old_count,
+                           b if new_count else max(0, b - 1), new_count))
+            current = None
+
+    for line in patch.splitlines():
+        match = re.match(r'@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@', line)
+        if match:
+            finish()
+            before, after = int(match.group(1)), int(match.group(3))
+        elif line.startswith(' '):
+            finish()
+            before += 1
+            after += 1
+        elif line.startswith('-') and not line.startswith('---'):
+            if current is None:
+                current = [before, after, 0, 0]
+            current[2] += 1
+            before += 1
+        elif line.startswith('+') and not line.startswith('+++'):
+            if current is None:
+                current = [before, after, 0, 0]
+            current[3] += 1
+            after += 1
+        elif line.startswith('diff --git '):
+            finish()
+    finish()
+    return groups
+
+
 def source_line_correspondence(compiled, historical, line):
     import difflib
 
@@ -346,7 +408,8 @@ def source_line_correspondence(compiled, historical, line):
     return None, 'TYPE_CORRESPONDENCE'
 
 
-def defect_replay_report(replays, record, out, dry_run=False):
+def defect_replay_report(replays, record, out, dry_run=False, tree=None):
+    tree = Path(tree or '/workspaces/store/trees/edit-loop-native')
     """Join retained verdicts with direct replays and report changed-line locations."""
     import re
     from concurrent.futures import ThreadPoolExecutor
@@ -367,10 +430,7 @@ def defect_replay_report(replays, record, out, dry_run=False):
             versions[(str(origin["pair"]), origin["version"])] = row
     kernel = Path("kernel").resolve()
 
-    def git(*args):
-        result = subprocess.run(["git", "--no-lazy-fetch", "-C", str(kernel), *args],
-                                capture_output=True, text=True)
-        return result.stdout if result.returncode == 0 else None
+    
 
     def gaps(row):
         key = (row["pair"], row["version"])
@@ -468,7 +528,13 @@ def defect_replay_report(replays, record, out, dry_run=False):
             return row
         file = file.removeprefix("/ebpfos/source/").removeprefix(str(kernel) + "/")
         row.update(source_file=file, compiled_line=line, correspondence="TYPE_CORRESPONDENCE")
-        old = git("show", pair["commit"] + "^:" + file)
+        patch = retained_fix_patch(tree, pair['commit'], file)
+        if patch is None:
+            return row
+        if not patch:
+            row.update(changed_hunk=0, correspondence='FILE_UNCHANGED')
+            return row
+        old = retained_fix_text(tree, pair['commit'], 'old/' + file)
         if old is None:
             return row
         production = by_gap.get((pair["pair"], "old"))
@@ -490,9 +556,8 @@ def defect_replay_report(replays, record, out, dry_run=False):
         if old_line is None:
             return row
         row.update(old_line=old_line, changed_hunk=0, correspondence=correspondence)
-        patch = git("diff", "--no-ext-diff", "--unified=0", pair["commit"] + "^", pair["commit"], "--", file)
-        for old_start, old_count, new_start, new_count in re.findall(
-                r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", patch or "", re.M):
+        
+        for old_start, old_count, new_start, new_count in retained_fix_hunks(patch):
             a, b, c, d = int(old_start), int(old_count or 1), int(new_start), int(new_count or 1)
             if a <= line < a + b:
                 row.update(old_hunk_start=a, old_hunk_count=b, new_hunk_start=c,
@@ -551,7 +616,7 @@ def main():
     parser.add_argument("--defect-out", type=Path)
     args = parser.parse_args()
     if args.defect_replay:
-        summary = defect_replay_report(args.defect_replay, args.defect_record, args.defect_out or args.defect_record, args.dry_run)
+        summary = defect_replay_report(args.defect_replay, args.defect_record, args.defect_out or args.defect_record, args.dry_run, tree=args.tree)
         print(json.dumps(summary))
         return
     if args.producer_pairs:
