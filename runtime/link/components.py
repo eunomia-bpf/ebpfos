@@ -257,18 +257,32 @@ class Components:
                     if allocated:names.add(row['function']);cells.update(allocated)
             selected=[c for c in groups if names.intersection(c['members'])]
             if not selected:continue
-            merged=dict(selected[0],id='source-storage:'+owner,kind='source-storage',storage_owner=owner,
-                        storage_cells=sorted(cells),storage_consumers=sorted(names))
-            for key in ('members','entry_points','private_members'):
-                merged[key]=sorted({name for c in selected for name in c.get(key,[])})
-            for key in ('entry_bindings','bindings','operations_tables','callable_bindings'):
-                values=[]
-                for c in selected:
-                    for row in c.get(key,[]):
-                        if row not in values:values.append(row)
-                if values:merged[key]=values
+            merged=self.merge_groups(selected,'source-storage:'+owner,'source-storage')
+            merged.update(storage_owner=owner,storage_cells=sorted(cells),storage_consumers=sorted(names))
             groups=[c for c in groups if c not in selected]+[merged]
         return Components(dict(self.catalog,components=groups))
+
+    @staticmethod
+    def merge_groups(groups, identity, kind):
+        merged=dict(groups[0],id=identity,kind=kind)
+        for key in ('members','entry_points','source_functions','storage_cells','storage_consumers'):
+            values=sorted({name for group in groups for name in group.get(key,[])})
+            if values:merged[key]=values
+        for key in ('entry_bindings','bindings','operations_tables','callable_bindings'):
+            values=[]
+            for group in groups:
+                for row in group.get(key,[]):
+                    if row not in values:values.append(row)
+            if values:merged[key]=values
+        merged['private_members']=sorted(set(merged['members'])-set(merged['entry_points']))
+        return merged
+
+    def coalesced(self, identity, *, source_members=()):
+        if not self.list():return self
+        merged=self.merge_groups(self.list(),identity,'source-version')
+        merged['members']=sorted(set(merged['members'])|set(source_members))
+        merged['private_members']=sorted(set(merged['members'])-set(merged['entry_points']))
+        return Components(dict(self.catalog,components=[merged]))
 
     def get(self, name):
         return next(c for c in self.list() if c['id'] == name)

@@ -62,12 +62,14 @@ def compare_stream_packages(manifest, baseline_steps, out, *, dry_run=False):
     return result
 
 
-def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,source_identities=None,input_port=None):
+def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,source_identities=None,input_port=None,
+                          include_changed_providers=False):
     """Refresh selected retained Source products in their original make trees."""
     import lzma
     from concurrent.futures import ThreadPoolExecutor
     from tools.aot.outputs import restore_retained
     identities=json.loads(Path(source_identities).read_text())['functions']if source_identities else []
+    stream_rows={row['commit']:row for row in csv.DictReader((ROOT/'experiments/usecases/update-stream-20261124/stream.csv').open())}
     grouped={};indexes=set();ports={}
     if input_port:
         from importlib import import_module
@@ -98,6 +100,14 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
         indexes.add(index)
         data=index.read_text()if index.exists()else lzma.decompress(Path(str(index)+'.xz').read_bytes()).decode()
         rows=list(csv.DictReader(data.splitlines(),delimiter='\t'))
+        additions={}
+        if include_changed_providers:
+            projection=json.loads((folder/'projection.json').read_text())
+            for commit in set(projection.get('applied_runtime_stages',[]))|{projection['commit']}:
+                for spelling in stream_rows[commit].get('functions','').split(';'):
+                    if ':'not in spelling:continue
+                    logical,name=spelling.rsplit(':',1)
+                    additions.setdefault(logical,set()).add(name)
         selected={str(Path(row['unit']).parent.parent.parent)for row in rows
                   if not functions or row['function']in functions}
         for row in rows:
@@ -106,10 +116,19 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
             unit=path.parent;proposal=unit.parent.parent
             if str(proposal)not in selected:continue
             if not (proposal/'proposal.mk').exists():continue
+            extra=[]
+            if include_changed_providers:
+                logical=str(proposal.relative_to(folder/'producer/candidate-units'))
+                description=json.loads((proposal/'proposal.json').read_text());known=set(description['functions'])
+                alias_file=proposal/'source-identity-map.json'
+                if alias_file.exists():known.update(row['source_function']for row in json.loads(alias_file.read_text())['functions'])
+                extra=sorted(additions.get(logical,set())-known)
+                if not extra:continue
             replacement=port_fields(proposal,folder)
             if replacement is None:continue
             item=grouped.setdefault(str(proposal),dict(proposal=str(proposal),units=[],functions=[]))
             item.update(replacement)
+            if extra:item['additional_functions']=extra
             item['units'].append(str(unit));item['functions'].append(row['function'])
         if input_port:
             # A failed frontend has a retained proposal but no extracted unit
@@ -158,11 +177,13 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
                       original_file=row['file'],original_unit=row['unit'])
                  for row in identities if row['status']=='definition' and
                  row['function']in description['functions'] and row['source_function']!=row['function']]
-        if aliases or input_port:
+        existing_aliases=proposal/'source-identity-map.json'
+        if not aliases and existing_aliases.exists():aliases=json.loads(existing_aliases.read_text())['functions']
+        if aliases or input_port or item.get('additional_functions'):
             from runtime.link.source_proposal import prepare
             mapping=proposal/'source-identity-map.json'
             mapping.write_text(json.dumps(dict(functions=aliases),indent=2)+'\n')
-            units=prepare(tree,Path(description['recipe']),description['functions'],proposal,
+            units=prepare(tree,Path(description['recipe']),sorted(set(description['functions'])|set(item.get('additional_functions',[]))),proposal,
                 source=Path(source),
                 overlay=Path(item['source_overlay'])if input_port else
                     Path(description['requested_overlay'])if description.get('requested_overlay')else None,
@@ -195,6 +216,8 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
                    for row in item['units']}
             for row in rows:
                 if row['function']in local:row['unit']=local[row['function']]
+            known={row['function']for row in rows}
+            rows.extend(dict(function=name,unit=path)for name,path in sorted(local.items())if name not in known)
             with index.open('w',newline='')as stream:
                 writer=csv.DictWriter(stream,['function','unit'],delimiter='\t',lineterminator='\n')
                 writer.writeheader();writer.writerows(rows)
@@ -205,7 +228,7 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
 
 
 def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=(),package_only=False,
-                  changed_inputs=(),repair_output_aliases=False):
+                  changed_inputs=(),repair_output_aliases=False,coalesce_version=False):
     """Named-fault continuation of the existing ordered stream producer."""
     from importlib import import_module
     from runtime.link.image import prepare
@@ -249,7 +272,7 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
             ROOT/'experiments/usecases/update-stream-20261124/stream.csv',tree/STREAM,row['order'],
             tree/'raw/ext4-native-runtime-inputs-2470/entries.json',jobs=jobs,reuse_source_units=True,
             storage_owners=['fs/ext4/fast_commit.c'],retry_failures=retry_failures,
-            refreshed_members=changed_by_stage.get(row['order'],()))
+            refreshed_members=changed_by_stage.get(row['order'],()),coalesce_version=coalesce_version)
         alias_repair=producer.repair_binding_outputs(tree,tree/STREAM/row['stage'],jobs=jobs)if repair_output_aliases else None
         folder=tree/STREAM/row['stage']/'component-version'
         entries=json.loads((folder/'entries.json').read_text())
@@ -495,10 +518,12 @@ def main():
     parser.add_argument('--stream-baseline-steps', type=Path,
                         default=ROOT/'experiments/usecases/update-stream-20261124/continuous-20261128/ext4-2317/stream-steps.csv')
     parser.add_argument('--refresh-stream-inputs',action='store_true',help='resume selected Source stages in their existing proposal make trees')
+    parser.add_argument('--include-changed-providers',action='store_true',help='extract changed Source definitions omitted from the Native holder selection')
     parser.add_argument('--repair-stream',action='store_true',help='refresh and recompose the named-fault stream through the existing producer')
     parser.add_argument('--retry-stream-failures',action='store_true',help='repair retained provider paths and re-emit only failed components')
     parser.add_argument('--package-produced-stream',action='store_true',help='refresh manifest and packages from current producer records without emission')
     parser.add_argument('--repair-output-aliases',action='store_true',help='rebind collided retained module outputs without Source compilation')
+    parser.add_argument('--coalesce-version',action='store_true',help='emit each version as one existing multi-entry component/BTF module')
     parser.add_argument('--refresh-function',action='append',default=[])
     parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
     parser.add_argument('--stream-input-port',type=Path,help='apply a retained input-only port and refresh only its proposed translation units')
@@ -524,13 +549,14 @@ def main():
         result=repair_stream(args.tree.resolve(),args.out.resolve(),jobs=args.jobs,dry_run=args.dry_run,
                              retry_failures=args.retry_stream_failures,stages=list(map(int,args.stage)),
                              package_only=args.package_produced_stream,changed_inputs=args.stream_changed_inputs,
-                             repair_output_aliases=args.repair_output_aliases)
+                             repair_output_aliases=args.repair_output_aliases,coalesce_version=args.coalesce_version)
         print(json.dumps(result))
         return
     if args.refresh_stream_inputs:
         result=refresh_stream_inputs(args.tree.resolve(),args.out.resolve(),
             list(map(int,args.stage)),set(args.refresh_function),jobs=args.jobs,dry_run=args.dry_run,
-            source_identities=args.stream_source_identities,input_port=args.stream_input_port)
+            source_identities=args.stream_source_identities,input_port=args.stream_input_port,
+            include_changed_providers=args.include_changed_providers)
         print(json.dumps(result))
         return
     if args.stream_plans:

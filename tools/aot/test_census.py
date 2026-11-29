@@ -773,6 +773,15 @@ def test_source_pass_failure_is_recorded_without_blocking_independent_functions(
     pending,reused,retained_native=retry_inputs(moved,retry)
     assert pending=={'function:failed','function:boot','function:other'}
     assert reused==[saved[1]] and retained_native==native
+    left=dict(id='left',kind='function',members=['root','helper'],entry_points=['root'],
+        entry_bindings=[dict(function='root',target='native_root')],bindings=[])
+    right=dict(id='right',kind='operations',members=['callback','helper'],entry_points=['callback'],
+        entry_bindings=[],bindings=[dict(function='callback',variable='callbacks',field='run')])
+    joined=Components(dict(components=[left,right])).coalesced('version',source_members=['new_provider']).list()
+    assert len(joined)==1 and joined[0]['entry_points']==['callback','root']
+    assert joined[0]['members']==['callback','helper','new_provider','root']
+    assert joined[0]['private_members']==['helper','new_provider']
+    assert joined[0]['entry_bindings']==left['entry_bindings'] and joined[0]['bindings']==right['bindings']
     # Pool-free bound outputs resolve to emitted-N.o. Rebinding a new group
     # must leave those retained objects and the sidecars at their old paths.
     from tools.aot.bind_koperations import next_binding_index

@@ -112,6 +112,34 @@ def main():
                       '--members', opaque/'members', '--entry', 'root',
                       '--out', opaque/'linked.bc', '--graph', opaque/'calls.tsv']
         assert 'compiled_argument_extensions helper attributes=1' in run([*invocation], record=args.out / 'commands.log').stdout
+        # Source-only cross-TU providers must not remain unavailable Native
+        # imports; actual Native imports retain their existing boundary.
+        providers=work/'source-providers';providers.mkdir()
+        (providers/'caller.ll').write_text('''target triple = "bpfel-unknown-none"
+declare i64 @source_only(i64) section ".ksyms"
+declare i64 @native_kept(i64) section ".ksyms"
+define i64 @caller(i64 %x) {
+ %a = call i64 @source_only(i64 %x)
+ %b = call i64 @native_kept(i64 %a)
+ ret i64 %b
+}
+''')
+        (providers/'provider.ll').write_text('''target triple = "bpfel-unknown-none"
+define i64 @source_only(i64 %x) { ret i64 %x }
+define i64 @native_kept(i64 %x) { ret i64 %x }
+''')
+        for name in ('caller','provider'):
+            run(['llvm-as',providers/(name+'.ll'),'-o',providers/(name+'.bc')],record=args.out/'commands.log')
+        (providers/'units.tsv').write_text('function\tunit\ncaller\t'+str(providers/'caller.bc')+
+            '\nsource_only\t'+str(providers/'provider.bc')+'\nnative_kept\t'+str(providers/'provider.bc')+'\n')
+        (providers/'members').write_text('caller\nsource_only\nnative_kept\n')
+        (providers/'native-symbols').write_text('native_kept\n')
+        report=run([args.linker.resolve(),'--units',providers/'units.tsv','--compiled-units',
+            '--members',providers/'members','--entry','caller','--native-symbols',providers/'native-symbols',
+            '--out',providers/'linked.bc','--graph',providers/'calls.tsv'],record=args.out/'commands.log').stdout
+        text=run(['llvm-dis',providers/'linked.bc','-o','-'],record=args.out/'commands.log').stdout
+        assert 'source_only_import source_only' in report
+        assert 'call i64 @source_only('in text and 'call i64 @native_kept___ebpfos_link_import('in text
         (opaque/'driver.c').write_text(DRIVER.replace('6*x+15','13*x+7') +
             '\nunsigned long _copy_from_user(void *to,const void *from,unsigned long n){return 0;}\n'
             '_Bool is_vmalloc_addr(const void *p){return 0;}\n')

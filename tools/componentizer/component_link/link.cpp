@@ -46,6 +46,8 @@
 #include <vector>
 #include <zlib.h>
 using namespace llvm;
+static cl::opt<std::string> NativeSymbols("native-symbols", cl::init(""),
+    cl::desc("Native callable symbols; selected Source-only definitions replace unavailable imports"));
 static cl::opt<std::string> Input("input"), Units("units"), Members("members"),
     Output("out"), Graph("graph"), Manifest("manifest"), Component("component"),
     PlanOutput("plan-out"),
@@ -515,6 +517,11 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       errs() << "component unit pass pipeline: " << toString(std::move(error)) << '\n';
       return nullptr;
     }
+  std::set<std::string> nativeSymbols;
+  if(!NativeSymbols.empty()) {
+    std::ifstream inventory(NativeSymbols);
+    nativeSymbols=ebpfos::readNameList(inventory);
+  }
   auto prepareUnit = [&](const std::string &symbol) -> std::unique_ptr<Module> {
     auto found = paths.find(symbol);
     if (found == paths.end()) { errs() << "missing member unit: " << symbol << '\n'; return nullptr; }
@@ -594,9 +601,17 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
       // that binding across LLVM's declaration/definition coalescing. Only
       // existing imports are renamed; ordinary source calls keep their bodies.
       for(Function &function:*unit) {
-        if(!function.isDeclaration() || function.getSection()!=".ksyms" ||
-            !members.count(function.getName().str()))continue;
+        if(!function.isDeclaration() || function.getSection()!=".ksyms")continue;
         StringRef essential=ebpfos::nativeImportTarget(function);
+        if(!NativeSymbols.empty() && !nativeSymbols.count(essential.str()) &&
+            members.count(essential.str()) && paths.count(essential.str())) {
+          std::string sourceName=essential.str();
+          function.setSection("");function.setMetadata("ebpfos.native.entry",nullptr);
+          function.setName(sourceName);
+          outs()<<"source_only_import "<<sourceName<<'\n';
+          continue;
+        }
+        if(!members.count(function.getName().str()))continue;
         std::string prefix=(essential+"___ebpfos_link_import").str(),name=prefix;
         for(unsigned suffix=0;unit->getNamedValue(name) || members.count(name);)
           name=prefix+std::to_string(++suffix);

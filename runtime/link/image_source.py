@@ -182,6 +182,9 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
             member_list.write_text(''.join(name+'\n' for name in members))
             commands = [('compose', [str(linker), '--units', str(units), '--compiled-units',
                 '--members', str(member_list), '--out', str(lowered), '--graph', str(scratch/'calls.tsv'),
+                *(['--native-symbols',str(Path(environment['EBPFOS_NATIVE_IMAGE']).with_name('native-callable-symbols.txt'))]
+                  if environment and environment.get('EBPFOS_NATIVE_IMAGE') and
+                    Path(environment['EBPFOS_NATIVE_IMAGE']).with_name('native-callable-symbols.txt').is_file()else[]),
                 *[arg for name in names for arg in ('--entry', name)]])]
         for index, transform in enumerate(transforms):
             transformed = scratch/('transformed-'+str(index)+'.bc')

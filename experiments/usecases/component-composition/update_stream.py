@@ -285,7 +285,7 @@ def repair_binding_outputs(tree,folder,*,jobs=2,dry_run=False):
 def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
                   native_formals=None,native_pointer_fields=None,reuse_source_units=False,
                   native_unit_library=None,component_catalog=None,storage_owners=(),retry_failures=False,
-                  refreshed_members=()):
+                  refreshed_members=(),coalesce_version=False):
     """Use the existing Source, composition, emission and target-binding paths."""
     from importlib import import_module
     from runtime.link.components import Components
@@ -295,7 +295,7 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     record=json.loads(projection.read_text())
     if reuse_source_units and not refreshed_members:
         reused=reusable_stage_outputs(tree,projection.parent,plan,entries_path)
-        if reused is not None:return reused
+        if reused is not None and(not coalesce_version or reused.get('coalesced_version')):return reused
     versions={r['commit']:r for r in csv.DictReader(plan.open())}
     changed=set()
     for identity in record.get('applied_runtime_stages',[]):
@@ -378,7 +378,13 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     if storage_owners:
         catalog=catalog.with_source_storage(units,storage_owners)
         result['source_storage_owners']=list(storage_owners)
+    if coalesce_version:
+        with units.open()as stream:available={row['function']for row in csv.DictReader(stream,delimiter='\t')}
+        catalog=catalog.coalesced('source-version:'+record['commit'],source_members=changed&available)
+        result['coalesced_version']=True
+        result['selected_components']=len(catalog.list())
     compiler=tree/'compiler';emitted=projection.parent/'component-version'
+    previous_entries=json.loads((emitted/'entries.json').read_text())if (emitted/'entries.json').exists()else[]
     pending=None;retained=[]
     if retry_failures:
         from runtime.link.image_source import retry_inputs
@@ -396,7 +402,8 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     replaced=[]
     if (emitted/'catalog.json').exists():
         old_groups=Components.open(emitted/'catalog.json').list()
-        ordinals=[i for i,group in enumerate(old_groups)if pending is None or group['id']in pending]
+        ordinals=sorted({i for i,group in enumerate(old_groups)if pending is None or group['id']in pending}|
+                        {i for i,group in enumerate(catalog.list())if pending is None or group['id']in pending})
         for ordinal in ordinals:
             for directory in (emitted/f'component-{ordinal}',emitted/'source'/f'component-{ordinal}'):
                 replaced.extend(producer.current_producer_outputs(directory))
@@ -419,7 +426,7 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     if to_bind:
         from tools.aot.bind_koperations import TargetBindings,prepare as bind,next_binding_index
         bindings=TargetBindings(tree/'inputs/aot.vmlinux',census=compiler/'census-unit',ids=compiler/'koperation-ids')
-        offset=next_binding_index(retained)
+        offset=next_binding_index(retained+previous_entries)
         bind(to_bind,bindings,emitted,codegen=compiler/'bpf-codegen',jobs=jobs,
              source_invariants=False,bind_pools=True,retain_load_ir=True,index_offset=offset)
         entries=json.loads((emitted/'entries.json').read_text())
