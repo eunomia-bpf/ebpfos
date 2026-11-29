@@ -21,11 +21,13 @@ script splices one definition into one flat copy of `fs/inode.c` at the
 definition's own span and takes the ordinary binding and packaging steps. The
 frozen-body file (`tstamp/timestamp_truncate.frozen.c`) holds that one
 function as the tree spells it -- its 9-line doc comment and its 20-line body,
-29 lines, every one of them the tree's own -- under a five-line note, with a
-blank line between. Spliced into a flat copy it leaves the translation unit
+29 lines, every one of them the tree's own -- under a five-line note, with two
+blank lines between. Spliced into a flat copy it leaves the translation unit
 the tree's file token for token once comments are removed; `diff` against the
 whole file reads 7 insertions, of which five are the note and two the blank
-lines at the seam's ends, and 0 deletions.
+lines at the seam (one after the note, one after the function), and 0
+deletions.
+
 `tstamp/compare_body.py` reads the compiled `component/timestamp_truncate`
 section out of each object (`llvm-objcopy -O binary --only-section`): the
 frozen-body component's is **byte-identical** to the one the retained view
@@ -343,6 +345,7 @@ could reach": 528b383d (`__detach_mounts`) is a second, reachable one that was
 not run, and its result would be a race rate rather than a verdict; the
 selection argument is why this one is the verdict-shaped candidate, not that
 the others cannot be reached.
+
 No runtime check, admission rule, tuning, extra test variant or repeated
 cohort was added; the paper, design and the six numbers are untouched. Raw
 archives stay under one brace-expanded path:
