@@ -147,6 +147,7 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
         if (status.st_dev,status.st_ino)in opened:
             skipped.append(dict(source=str(path),before_bytes=status.st_size));continue
         groups.setdefault((status.st_dev,status.st_ino),[]).append(path)
+    record_lock=threading.Lock()
     def one(group):
         path=group[0]
         original_status=path.stat();size=original_status.st_size
@@ -196,15 +197,17 @@ def compress_retained(paths, result, *, jobs, level=3, recompress=False,codec='z
             if not in_place:alias.rename(retained)
             records.append(dict(source=str(alias),retained=str(retained),before_bytes=size,
                 after_bytes=compressed,shares=str(destination)))
+        with record_lock:
+            for row in records:stream.write(json.dumps(row)+'\n')
+            stream.flush()
         return records
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        import gzip
-        record_path=result/('files.jsonl.gz'if codec=='gzip'else'files.jsonl')
-        with (gzip.open(record_path,'at')if codec=='gzip'else record_path.open('a')) as stream:
+    import gzip
+    record_path=result/('files.jsonl.gz'if codec=='gzip'else'files.jsonl')
+    with (gzip.open(record_path,'at')if codec=='gzip'else record_path.open('a')) as stream:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
             records=[]
             for group in pool.map(one,groups.values()):
-                for row in group:
-                    records.append(row);stream.write(json.dumps(row)+'\n');stream.flush()
+                records.extend(group)
     summary=dict(files=len(records),codec=codec,level=level,before_bytes=sum(r['before_bytes'] for r in records),
         after_bytes=sum(r['after_bytes'] for r in records),volume_before=before,volume_after=volume(),
         skipped_open=skipped)

@@ -94,6 +94,17 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert saved.namelist()==['component/body.bc.gz.gz']
         assert gzip.decompress(saved.read(saved.namelist()[0]))==live.read_bytes()
     assert older.read_bytes()==b'older retained bytes'and (nested/'files.json').is_file()
+    failed=tmp_path/'failed.zip';failed.write_bytes(b'failure fixture')
+    completed=tmp_path/'completed.bc';completed.write_bytes(second)
+    real_open=Path.open
+    def interrupted(path,*args,**kwargs):
+        if path==failed and args and args[0]=='rb':raise MemoryError('retained failed attempt')
+        return real_open(path,*args,**kwargs)
+    with patch.object(Path,'open',interrupted),pytest.raises(MemoryError):
+        compress_retained([failed,completed],tmp_path/'partial-retention',jobs=2,codec='gzip',level=1)
+    with gzip.open(tmp_path/'partial-retention/files.jsonl.gz','rt')as records:
+        assert [json.loads(line)['source']for line in records]==[str(completed)]
+    assert failed.read_bytes()==b'failure fixture'
     from tools.aot.census_export import guest_capacity
     gib = 1 << 30
     cores = max(1, (os.cpu_count() or 4)//4)
