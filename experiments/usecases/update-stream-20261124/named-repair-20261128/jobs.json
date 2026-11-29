@@ -2942,5 +2942,88 @@
       "cleanup": true,
       "scratch": "/var/tmp/ebpfos/job-2505"
     }
+  },
+  {
+    "job": 2506,
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-29T05:49:51.248773761Z",
+        "start": "2026-11-29T05:49:51.369814544Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2506/trials/1795931390777926137/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/perf/driver-upgrade/network.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--run",
+        "20261129-update-stream-evidence-memory-repair",
+        "--image",
+        "native",
+        "--package",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-packages-20261125/stage-04/package",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--update-stream",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-directory-repair-20261129/upstream-repaired.json",
+        "--postgres-data-disk",
+        "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+        "--segment-seconds",
+        "30",
+        "--switch-markers",
+        "--record-update-memory"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "kvm",
+      "priority": 0,
+      "memory_gib": 12.0,
+      "task": "2506",
+      "key": "job-2506",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2506"
+    }
+  },
+  {
+    "job": 2507,
+    "status": {
+      "Stashed": {
+        "enqueue_at": null
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2507/trials/1795931439886172607/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+        "--source",
+        "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261129-update-stream-evidence-memory-repair",
+        "--out",
+        "experiments/usecases/update-stream-20261124/named-repair-20261128/evidence-memory-rerun",
+        "--primary",
+        "postgres",
+        "--stream-plan",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-directory-repair-20261129/upstream-repaired.json"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2507",
+      "key": "job-2507",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2507"
+    }
   }
 ]
