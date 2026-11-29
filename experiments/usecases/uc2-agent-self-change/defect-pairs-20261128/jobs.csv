@@ -80,3 +80,4 @@ job,task,returncode,receipt
 2787,PAIR100_COMPONENT_FRONTEND_REPLAY,0,/workspaces/store/queue/job-2787/trials/1795975435492401082/receipt.json
 2790,COMPONENT_FRONTEND_REPORT_DUPLICATE_INPUT,0,/workspaces/store/queue/job-2790/trials/1795975597443707500/receipt.json
 2793,COMPONENT_FRONTEND_REPORT_STALE_PRODUCER,0,/workspaces/store/queue/job-2793/trials/1795975671573890290/receipt.json
+2796,COMPONENT_FRONTEND_REPORT,0,/workspaces/store/queue/job-2796/trials/1795975807211254228/receipt.json
