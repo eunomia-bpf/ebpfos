@@ -1,0 +1,43 @@
+{
+  "job": 2478,
+  "trial": "1795925122664533882",
+  "request": "/workspaces/store/queue/job-2478/trials/1795925122664533882/request.json",
+  "source_commit": "7e2398001e",
+  "started": "2026-11-29T04:10:02.439602963Z",
+  "ended": "2026-11-29T04:10:27.753621436Z",
+  "returncode": 0,
+  "elapsed_seconds": 25.314,
+  "peak_pss_bytes": 601678848,
+  "aggregate_budget_exceeded": false,
+  "lane": "VERIFY",
+  "group": "heavy",
+  "memory_gib": 8,
+  "address_space_limit_bytes": 12884901888,
+  "dependencies": [2476],
+  "package": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/package",
+  "publication_roots": 9,
+  "all_bound_text_targets": true,
+  "all_package_tiers": "trusted",
+  "link_object": "/workspaces/store/trees/edit-loop-native/raw/ptview-retain-20261128/bound/emitted-4.o",
+  "emitted_closure": {
+    "link_instructions": 290,
+    "collector_instructions": 120,
+    "operation_visitor_instructions": 48,
+    "pointer_helper_instructions": 24,
+    "collector_allocation_call": "kvrealloc_node_align_noprof",
+    "collector_allocation_call_relocation": "0xf0",
+    "consumer_free_calls": ["kvfree@0x348", "kvfree@0x3e0", "kvfree@0x558"],
+    "collector_address_relocations": ["0x318", "0x380"],
+    "prepare_call_relocation": "0x3c8"
+  },
+  "preparation": {
+    "scoped_dry_run_returncode": 0,
+    "plans": 40,
+    "previews": 4,
+    "staged_shells": 14,
+    "shell_parse_failures": 0,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-noncontiguous-dry-run.json",
+    "bootstrap": "Global image-link, ready child before after-bootstrap.sh, background holder through guest shutdown."
+  },
+  "boundary": "Producer and actual emitted allocation/free closure only. One persistent output replaced after its previous reader ended. No new guest publication or scoped metric yet; frozen image, Native, kernel, benchmark settings and paper unchanged."
+}

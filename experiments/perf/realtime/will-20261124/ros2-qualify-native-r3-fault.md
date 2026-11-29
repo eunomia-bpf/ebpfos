@@ -3357,3 +3357,31 @@ matching free API.16GiB was available before submission. Small selection is
 noncontiguous-producer-start-2478/selection.json. The next step verifies the
 actual emitted kvrealloc/kvfree calls before preparing one scoped run after
 this named allocation repair. No new guest is submitted from preparation alone.
+
+2478 ends04:10:27UTC,return0/25.314s,peakPSS601,678,848B against its8GiB
+reference. It replaces the same single output after2476ends. All nine roots
+remain text targets and packaged trusted. Actual emitted-4.o contains the
+120-instruction collector and290-instruction link root: allocation relocation
+0xf0 calls kvrealloc_node_align_noprof; consumer cleanup relocations0x348,
+0x3e0 and0x558 call kvfree. Both collector address relocations and the deferred
+prepare call remain present. This proves the compiled allocation/free closure,
+not runtime success. noncontiguous-producer-2478/summary.json and the CSV
+retain the compact result; full raw remains in the store.
+
+2476 ends04:09:59UTC,outer0/474.800s,peakPSS6,537,327,616B. Its retained
+old candidate actually executes normal BPF_PROG_LOAD and is rejected-22 at
+instruction229: bpf_unspec#0, from percpu-refcount.h:333 in the link root's
+generation-release path (109processed instructions,stack80+32+24+8). Original
+has no direct-load diagnostic and remains load_infrastructure. Inner replay
+return137 coexists with export0/completion-marker469.595s and both final
+records; it does not erase the candidate's captured rejection. Retained
+collect/review return0,originalsiteopen/candidatesiterejected. These verdicts
+belong to the prior component, never gate publication and are not transferred
+to the new allocator version. No unchanged diagnostic guest is repeated.
+Small result is owned-changes-sites-run-2476/summary.json.
+
+The repaired package passes original1640scoped preparation:40plans/four
+previews/14generated shells parse successfully. Global bootstrap ready/owner
+lifetime and original commands/settings remain unchanged. This named
+allocation repair is ready for its single scoped run; no new execution,
+deadline,p99,completion interval or TPS result follows from preparation.
