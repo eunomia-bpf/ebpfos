@@ -1083,5 +1083,231 @@
         ]
       }
     ]
-  }
+  },
+  "provider_component_retry_jobs": [
+    {
+      "stage": 13,
+      "job": "2751",
+      "request_path": "/workspaces/store/queue/job-2751/trials/1795969418444353347/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-13-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-13"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2751",
+        "key": "job-2751",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2751"
+      },
+      "receipt": {
+        "job": "2751",
+        "key": "job-2751",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2751/trials/1795969418444353347/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T16:23:56.734965292Z",
+              "start": "2026-11-29T16:23:56.923767173Z",
+              "end": "2026-11-29T16:25:07.728017246Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795969508.21972,
+        "returncode": 0
+      },
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-13",
+      "producer_failures": [],
+      "native_exceptions": [],
+      "entries": 3,
+      "kernel_CC_LD_AR_lines": [],
+      "native_exports": 3
+    },
+    {
+      "stage": 16,
+      "job": "2752",
+      "request_path": "/workspaces/store/queue/job-2752/trials/1795969436876606104/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-16-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-16"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2752",
+        "key": "job-2752",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2752"
+      },
+      "receipt": {
+        "job": "2752",
+        "key": "job-2752",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2752/trials/1795969436876606104/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T16:23:58.448917064Z",
+              "start": "2026-11-29T16:23:58.712781819Z",
+              "end": "2026-11-29T16:25:08.688290251Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795969509.2835252,
+        "returncode": 0
+      },
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-16",
+      "producer_failures": [],
+      "native_exceptions": [],
+      "entries": 3,
+      "kernel_CC_LD_AR_lines": [],
+      "native_exports": 3
+    },
+    {
+      "stage": 17,
+      "job": "2753",
+      "request_path": "/workspaces/store/queue/job-2753/trials/1795969438581585204/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-17-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-17"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2753",
+        "key": "job-2753",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2753"
+      },
+      "receipt": {
+        "job": "2753",
+        "key": "job-2753",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2753/trials/1795969438581585204/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T16:23:59.379424314Z",
+              "start": "2026-11-29T16:25:07.877990619Z",
+              "end": "2026-11-29T16:25:42.746417451Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795969543.521134,
+        "returncode": 0
+      },
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-17",
+      "producer_failures": [],
+      "native_exceptions": [],
+      "entries": 3,
+      "kernel_CC_LD_AR_lines": [],
+      "native_exports": 3
+    },
+    {
+      "stage": 18,
+      "job": "2754",
+      "request_path": "/workspaces/store/queue/job-2754/trials/1795969439509810850/request.json",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "runtime.link.image_source",
+          "--config",
+          "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/source-logical-real-stage-18-recipe.json",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-18"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2754",
+        "key": "job-2754",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2754"
+      },
+      "receipt": {
+        "job": "2754",
+        "key": "job-2754",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2754/trials/1795969439509810850/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T16:24:00.029848176Z",
+              "start": "2026-11-29T16:25:08.978034528Z",
+              "end": "2026-11-29T16:25:43.542265810Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795969550.4549744,
+        "returncode": 0
+      },
+      "out": "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-native-provider-components-20261129/stage-18",
+      "producer_failures": [],
+      "native_exceptions": [],
+      "entries": 3,
+      "kernel_CC_LD_AR_lines": [],
+      "native_exports": 3
+    }
+  ]
 }
