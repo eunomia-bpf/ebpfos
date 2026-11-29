@@ -416,6 +416,8 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
     from verifier.tools.componentizer.effects import sites
 
     record, out = Path(record), Path(out)
+    version_map_path = record / "retained-version-correspondence.csv"
+    version_map = {row["files"]: row["source_version"] for row in csv.DictReader(version_map_path.open())} if version_map_path.is_file() else {}
     baseline = record.parent / "real-bugs/final-isolation-20261122"
     pairs = list(csv.DictReader((baseline / "pairs.csv").open()))
     producer = list(csv.DictReader((record / "producer-versions.csv").open()))
@@ -427,6 +429,10 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
     for replay in replays:
         for row in sites.collect(Path(replay))["versions"]:
             origin = row["origin"]
+            source_version = version_map.get(origin.get("files"))
+            if source_version:
+                origin = dict(origin, recorded_version=origin["version"], version=source_version)
+                version = dict(version, origin=origin)
             versions[(str(origin["pair"]), origin["version"])] = row
     kernel = Path("kernel").resolve()
 
@@ -549,7 +555,7 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
         file, line = coordinates.pop()
         if not file or not line:
             return row
-        file = file.removeprefix("/ebpfos/source/").removeprefix(str(kernel) + "/")
+        file = file.removeprefix("/ebpfos/source/").removeprefix(str(kernel) + "/").removeprefix(str(tree / "kernel") + "/")
         row.update(source_file=file, compiled_line=line, correspondence="TYPE_CORRESPONDENCE")
         patch = retained_fix_patch(tree, pair['commit'], file)
         if patch is None:
@@ -575,7 +581,7 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
         for overlay in overlays:
             if overlay.is_file():
                 for root in json.loads(overlay.read_text()).get("roots", []):
-                    if root.get("name") == str(input_path):
+                    if str(Path(root.get("name", "")).resolve()) == str(input_path.resolve()):
                         input_path = Path(root["external-contents"])
         if not input_path.is_file():
             return row
