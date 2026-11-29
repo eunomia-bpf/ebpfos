@@ -517,9 +517,13 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
         row["correspondence"] = "NO_INSTRUCTION_LOCATION"
         if instruction is None:
             return row
-        report = sites.program_report(before)
-        locations = [x["source"] for x in report.get("reached_sources", [])
-                     if x.get("function") == function and x.get("instruction") == instruction]
+        functions, raw = program_inputs(before)
+        refusal = refusal_location(functions, int(instruction))
+        locations = []
+        if refusal:
+            function = refusal["function"]
+            row["refused_function"] = function
+            locations = [refusal["source"]]
         coordinates = {(x.get("file"), x.get("line")) for x in locations}
         if len(coordinates) != 1:
             return row

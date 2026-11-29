@@ -32,7 +32,28 @@ int replace(struct cell *p,struct cell **old) { return __atomic_compare_exchange
 '''
 
 
+def refusal_location_cases():
+    from verifier.tools.componentizer.effects.sites import refusal_location
+    exit_instruction = bytes.fromhex("9500000000000000")
+    functions = [
+        dict(function="entry", program_start=0, code=exit_instruction * 2,
+             lines=[dict(instruction=0, file="kernel/sample.c", line=10)]),
+        dict(function="helper", program_start=2, code=exit_instruction * 3,
+             lines=[dict(instruction=0, file="kernel/sample.c", line=0),
+                    dict(instruction=1, file="kernel/sample.c", line=25)]),
+    ]
+    assert refusal_location(functions, 1)["function"] == "entry"
+    assert refusal_location(functions, 2)["source"]["line"] == 0
+    refusal = refusal_location(functions, 3)
+    assert refusal["function"] == "helper"
+    assert refusal["instruction"] == 3
+    assert refusal["source"]["line"] == 25
+    assert refusal_location(functions, 5) is None
+    assert refusal_location(functions, None) is None
+
+
 def main():
+    refusal_location_cases()
     p = argparse.ArgumentParser(description=__doc__)
     for name in ('field-reader', 'protocol-reader', 'out'):
         p.add_argument('--' + name, type=Path, required=True)

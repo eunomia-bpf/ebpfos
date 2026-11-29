@@ -261,6 +261,17 @@ def location(function, pc):
     return previous[-1] if previous else None
 
 
+def refusal_location(functions, instruction):
+    if not isinstance(instruction, int):
+        return None
+    for function in functions:
+        start = function.get("program_start", 0)
+        if start <= instruction < start + len(function["code"]) // 8:
+            return dict(function=function["function"], instruction=instruction,
+                        source=location(function, instruction - start) or {})
+    return None
+
+
 def source_path(name, known):
     candidate = name.rsplit('/source/', 1)[-1]
     return candidate if candidate in known else name
@@ -311,6 +322,18 @@ def site_record(function, analysis, pc):
     return row
 
 
+def program_inputs(record):
+    if not record.get("submitted_inputs"):
+        return [], {}
+    functions = captured_functions(read(record['submitted_inputs'][0]))
+    verdicts = read(record['verdict_file'])
+    raw = next(item for item in verdicts if (item['object'], item['program'], item['function']) ==
+               (record['origin']['object'], record['origin']['program'], record['origin']['function']))
+    from verifier.tools.componentizer.effects.trace import normalized_functions
+    functions = normalized_functions(raw['diagnostic'], functions)
+    return functions, raw
+
+
 def program_report(record):
     """Map emitted notes into the observed normalized stream and retained BTF."""
     result = dict(record, sites=[], writes=[], stack_reads=[], calls=[], control_flow=[], coverage_gaps=[], return_views=[], protocol_witnesses=[], reached_sources=[])
@@ -320,12 +343,8 @@ def program_report(record):
         result['coverage_gaps'].append('exactly one unambiguous submitted-input capture is required')
         return result
     try:
-        functions = captured_functions(read(record['submitted_inputs'][0]))
-        verdicts = read(record['verdict_file'])
-        raw = next(item for item in verdicts if (item['object'], item['program'], item['function']) ==
-                   (record['origin']['object'], record['origin']['program'], record['origin']['function']))
-        from verifier.tools.componentizer.effects.trace import normalized_functions
-        functions = normalized_functions(raw['diagnostic'], functions)
+        functions, raw = program_inputs(record)
+        result["refusal_site"] = refusal_location(functions, raw.get("instruction"))
         table = record.get('boundary_table', {})
         original = table.get('original', {})
         root_path = original.get('path')
