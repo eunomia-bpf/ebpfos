@@ -131,6 +131,7 @@ static uint64_t *koperation_shifts;
 struct image_method {char *field, *marker;struct entry *entry;};
 struct image_table {
  char *name, *section;int fd;uint32_t offset, root, size;
+ bool populated;int population_error;
  struct image_method *methods;size_t count;
  struct image_table *next;
 };
@@ -558,6 +559,7 @@ static int populate_image_tables(int **out, size_t *out_count)
   }
   if (!error && loaded) error = rt_btf_operations_populate(table->fd, table->size, methods, loaded);
   free(methods);
+  table->population_error = error;table->populated = !error && loaded;
   if (error) {
    fprintf(stderr, "populate operations %s: %s (%d)\n", table->name, strerror(-error), error);
    if (!first_error) first_error = error;
@@ -1126,6 +1128,11 @@ int main(int argc, char **argv)
  if (link < 0) {rc = publication_error = -errno;goto done;}
  printf("linked\t%zu\n", linked_count);
  published = true;
+ /* The child announces readiness after this receipt describes the actual
+  * published tables. A controller can retain their existing map FDs before
+  * detaching the staging scope, just as it retains the program FDs. */
+ if (result_path) write_tier_result(result_path, 0, true, false,
+     (cgroup || process_scope || object_scope) ? "kernel_rule" : "entry_link", true, 0, 0);
  pid_t child = fork();
  if (child < 0) {rc = -errno;goto done;}
  if (!child) {

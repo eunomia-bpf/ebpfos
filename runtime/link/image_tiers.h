@@ -196,17 +196,26 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
  }
  size_t operation_tables = 0;
  for (struct image_table *table = tables; table; table = table->next) {
-  bool populated = false;
-  for (size_t i = 0; i < table->count; ++i) populated |= table->methods[i].entry->fd >= 0;
-  if (table->fd >= 0 && populated) ++operation_tables;
+  if (table->populated) ++operation_tables;
  }
  fprintf(file, "{\"linked_operations\":%zu,\"restored_operations\":%zu,",
          published ? operation_tables : 0, restored ? operation_tables : 0);
  fprintf(file, "\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"
          "\"loaded_programs\":{\"verified\":%zu,\"trusted\":%zu}",
          rc, published ? bound : 0, restored ? bound : 0, loaded[0], loaded[1]);
- fprintf(file, ",\"publication_attempted\":%s,\"publication_error\":%d,\"restoration_error\":%d,\"functions\":[",
+ fprintf(file, ",\"publication_attempted\":%s,\"publication_error\":%d,\"restoration_error\":%d,\"operations_tables\":[",
          attempted ? "true" : "false", publication_error, restoration_error);
+ bool first_table = true;
+ for (struct image_table *table = tables; table; table = table->next) {
+  struct bpf_map_info info = {};uint32_t bytes = sizeof(info);
+  int query = table->fd < 0 ? -EBADF : bpf_map_get_info_by_fd(table->fd, &info, &bytes);
+  if (!first_table) fputc(',', file);first_table = false;
+  fputs("{\"name\":", file);json_string(file, table->name);
+  fprintf(file, ",\"target_id\":%u,\"map_id\":%u,\"populated\":%s,\"population_error\":%d,\"map_info_error\":%d}",
+      table->root, info.id, table->populated ? "true" : "false", table->population_error,
+      table->fd < 0 ? -EBADF : query ? -errno : 0);
+ }
+ fputs("],\"functions\":[", file);
  for (size_t i = 0; i < nfunction_members;) {
   size_t end = i + 1;unsigned tier = member_tier(&function_members[i]);
   while (end < nfunction_members && !strcmp(function_members[i].name, function_members[end].name)) {

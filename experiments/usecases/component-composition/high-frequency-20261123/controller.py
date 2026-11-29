@@ -280,6 +280,7 @@ def stream_segments(args):
     manifest=json.loads(args.update_stream.read_text())
     lib=C.CDLL(str(args.library),use_errno=True)
     lib.bpf_link_get_fd_by_id.argtypes=[C.c_uint32]
+    lib.bpf_map_get_fd_by_id.argtypes=[C.c_uint32]
     lib.rt_kernel_rule_query_program.argtypes=[C.c_char_p,C.c_uint64,C.c_uint32,C.c_void_p,C.c_uint32]
     lib.rt_kernel_rule_link.argtypes=[C.c_int,C.POINTER(Version),C.c_uint32,C.c_int]
     lib.rt_kernel_rule_update.argtypes=[C.c_int,C.c_int,C.c_int]
@@ -290,9 +291,9 @@ def stream_segments(args):
     lib.btf__free.argtypes=[C.c_void_p]
     types=lib.btf__load_vmlinux_btf();checked(lib.libbpf_get_error(types),'stream native BTF')
     result=dict(steps=[],transitions=[],selections=[],staging=[],operations=0,
-                scope='cumulative loaded entry versions; table-only bodies are not text bindings; '
+                scope='cumulative loaded entry and operations versions; table-only bodies are not text bindings; '
                       'program holders survive to guest shutdown, no physical reclamation claim')
-    opened=[];versions=[];arrays=[];policies=[];current={};link=-1
+    opened=[];versions=[];arrays=[];policies=[];current={};current_operations={};link=-1
     marker=args.marker.open('w',buffering=1)
     def save():args.result.write_text(json.dumps(result,indent=2)+'\n')
     def window(index,variant):
@@ -303,7 +304,7 @@ def stream_segments(args):
         # A single rule holds every cumulative snapshot; only policy changes
         # occur between live windows, without restoring the image in between.
         for index,row in enumerate(manifest['records']):
-            step=dict(row,index=index+1,applied=False,staged=False,functions=[],errors=[])
+            step=dict(row,index=index+1,applied=False,staged=False,functions=[],operations=[],errors=[])
             result['steps'].append(step)
             if row.get('package'):
                 folder=args.result.parent/('stream-'+str(index));folder.mkdir(exist_ok=True)
@@ -321,7 +322,13 @@ def stream_segments(args):
                             inventory=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
                             retained,held=retain_version(lib,inventory,loader.pid,row['commit'],folder/'retained.json')
                             opened.extend(retained.values());step['retained_version']=held
-                            loaded_rows=json.loads(receipt.read_text()).get('functions',[])
+                            staged_receipt=json.loads(receipt.read_text())
+                            loaded_rows=staged_receipt.get('functions',[])
+                            for table in staged_receipt.get('operations_tables',[]):
+                                if not table['populated']:continue
+                                fd=checked(lib.bpf_map_get_fd_by_id(table['map_id']),'stream operations map')
+                                opened.append(fd);current_operations[table['target_id']]=fd
+                                step['operations'].append(table)
                             loads={copy['load']['program']:copy['load'] for function in loaded_rows
                                    for copy in function.get('copies',[]) if copy.get('load')}
                             plan=[line.split('\t')for line in Path('/stream/'+str(index)+'/image.tsv').read_text().splitlines()if line]
@@ -357,8 +364,10 @@ def stream_segments(args):
                 else:step['errors'].append('loader produced no receipt')
             else:step['errors'].append(row.get('cause','no produced package'))
             array=(Function*len(current))(*current.values());arrays.append(array)
-            versions.append(Version(0,0,0,len(current),0,C.addressof(array),0))
+            operations=(C.c_int*len(current_operations))(*current_operations.values());arrays.append(operations)
+            versions.append(Version(len(operations),0,C.addressof(operations),len(current),0,C.addressof(array),0))
             step['cumulative_bound_functions']=len(current)
+            step['cumulative_operations']=len(current_operations)
             save()
         for selection in range(len(versions)+1):
             fd=checked(lib.rt_kernel_rule_query_program(None,0,selection,None,0),'stream selection')
@@ -381,6 +390,7 @@ def stream_segments(args):
             if rc==0:selected=index
             changed=[f for f in step['functions']if f['program_id'] and f['target_btf_id']>0 and not f['table_only']]
             step.update(applied=rc==0 and step['staged']and bool(changed),bound_entries=len(changed),
+                        operations_applied=rc==0 and step['staged']and bool(step['operations']),
                         selection_returncode=rc,selection_errno=error)
             if rc:step['errors'].append('policy update errno '+str(error))
             result['selections'].append(dict(segment=index,variant=variant,selected_version=selected))
@@ -390,7 +400,8 @@ def stream_segments(args):
         result['transitions'].append(dict(index=len(versions)+1,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,errno=C.get_errno()if rc<0 else 0))
         switch_marker(args,marker,'update_end',len(versions)+1,'image')
         result['rollback_returncode']=rc;save();window(len(versions)+1,'image')
-        result.update(segments=len(versions)+2,functions=len(current),component_loads=sum(s['staged']for s in result['steps']),policy_loads=len(policies))
+        result.update(segments=len(versions)+2,functions=len(current),operations=len(current_operations),
+                      component_loads=sum(s['staged']for s in result['steps']),policy_loads=len(policies))
         return result
     finally:
         if link>=0:
