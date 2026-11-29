@@ -244,18 +244,20 @@ and restored, `load_error` 0, `tier`/`execution_tier` verified, target BTF
 106547, with 1,368 verified / 0 trusted / 0 refused, 1,334 entries published
 and restored, errors 0. The outside arm publishes nothing, so it has no entry,
 counts or receipt to report. The two inside arms are therefore identical in
-mechanism and receipt; the one semantic difference is the spliced definition
-(each arm's command also names its own `--view-package`, `--run` and `--out`,
-and each package carries the object under its own key, but nothing else in the
-selection moves), and only the arm carrying the post-v7.1.8 body changes the
-answer. The frozen-text control answers exactly as the arm with no publication
-at all, which is what makes the body text the single differing input. The
-compiled sections agree with the answers: the frozen-body component's
-`component/timestamp_truncate` section is byte-identical to the retained
-view's object, 280 bytes either way (`body-compare.csv`, `compare_body.py`),
-so that arm republishes the image's own machine code. The fixed body's section
-is 264 bytes and differs from the retained one in 106 of them, so it is the
-only body whose instructions differ.
+mechanism and receipt apart from the spliced definition: same package shape,
+same `--scope-from-start` and `--load-verified-tiers`, the same `publication`,
+`activation` and `load_verified_tiers` in `switch-workload.json`, the same
+three workloads, and a byte-identical `launch.sh`; each arm's command names
+its own `--view-package`, `--run` and `--out`, and each package carries the
+object under its own key, but nothing else in the selection moves. Only the
+arm carrying the post-v7.1.8 body changes the answer. The frozen-text control
+answers exactly as the arm with no publication at all, which is what makes the
+body text the single differing input. The compiled sections agree with the
+answers: the frozen-body component's `component/timestamp_truncate` section is
+byte-identical to the retained view's object, 280 bytes either way
+(`body-compare.csv`, `compare_body.py`), so that arm republishes the image's
+own machine code. The fixed body's section is 264 bytes and differs from the
+retained one in 106 of them, so it is the only body whose instructions differ.
 
 Integrity and workload status: in all three arms container-overlay,
 container-root, container-files, container-server, all three client and worker
