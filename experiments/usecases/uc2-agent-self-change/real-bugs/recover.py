@@ -311,7 +311,7 @@ def producer_load_plan(pairs, components, out, tree=None):
             requests.append(dict(id=identity, baseline=identity,
                                  family='upstream-fix-pair', pair=int(row['pair']),
                                  commit=row['commit'], version=version,
-                                 functions=[row['function']], files=str(files)))
+                                 functions=[row['function']], files=half.get('files', '')))
     with (out / 'producer-versions.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, lineterminator='\n', fieldnames=list(versions[0]) if versions else
                                 ['pair', 'commit', 'function', 'version', 'status',
