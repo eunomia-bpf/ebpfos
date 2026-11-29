@@ -369,6 +369,78 @@
       "receipt": "/workspaces/store/queue/job-2880/trials/1795985468100573600/receipt.json",
       "log": "/workspaces/store/queue/job-2880/trials/1795985468100573600/worker.log",
       "observation": "Existing one host test passes;aggregate execution and generated object byte extent changes. 1 passed in 54.35s"
+    },
+    {
+      "job": 2881,
+      "trial": "1795985575777983978",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2881/trials/1795985575777983978/receipt.json",
+      "log": "/workspaces/store/queue/job-2881/trials/1795985575777983978/worker.log",
+      "observation": "Compiler build fails:initializer linkage set before initializer declaration;no control execution"
+    },
+    {
+      "job": 2882,
+      "trial": "1795985689620624224",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2882/trials/1795985689620624224/receipt.json",
+      "log": "/workspaces/store/queue/job-2882/trials/1795985689620624224/worker.log",
+      "observation": "Existing one host test passes78.16s:aggregate execution,original extents,and duplicate generated helper/map LLVM-link plus BPF emission"
+    },
+    {
+      "job": 2883,
+      "trial": "1795985808960400860",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2883/trials/1795985808960400860/receipt.json",
+      "log": "/workspaces/store/queue/job-2883/trials/1795985808960400860/worker.log",
+      "observation": "super original Source regenerated with weak shared services and exact Native byte extents"
+    },
+    {
+      "job": 2884,
+      "trial": "1795985811632082016",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2884/trials/1795985811632082016/receipt.json",
+      "log": "/workspaces/store/queue/job-2884/trials/1795985811632082016/worker.log",
+      "observation": "extents Source prepared"
+    },
+    {
+      "job": 2885,
+      "trial": "1795985816372013036",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2885/trials/1795985816372013036/receipt.json",
+      "log": "/workspaces/store/queue/job-2885/trials/1795985816372013036/worker.log",
+      "observation": "ialloc Source prepared"
+    },
+    {
+      "job": 2886,
+      "trial": "1795985847345973662",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2886/trials/1795985847345973662/receipt.json",
+      "log": "/workspaces/store/queue/job-2886/trials/1795985847345973662/worker.log",
+      "observation": "inode Source prepared"
+    },
+    {
+      "job": 2887,
+      "trial": "1795985860913606278",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2887/trials/1795985860913606278/receipt.json",
+      "log": "/workspaces/store/queue/job-2887/trials/1795985860913606278/worker.log",
+      "observation": "namei Source prepared:EI16B,SBI offset-only0B"
+    },
+    {
+      "job": 2888,
+      "trial": "1795985877095302538",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2888/trials/1795985877095302538/receipt.json",
+      "log": "/workspaces/store/queue/job-2888/trials/1795985877095302538/worker.log",
+      "observation": "hash Source unchanged under actual source use scope"
+    },
+    {
+      "job": 2889,
+      "trial": "1795985903224423148",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2889/trials/1795985903224423148/receipt.json",
+      "log": "/workspaces/store/queue/job-2889/trials/1795985903224423148/worker.log",
+      "observation": "fast_commit Source prepared"
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -595,10 +667,7 @@
       "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-inode/layout-update.json",
       "status": "prepared"
     },
-    "pending_repair": [
-      "namei",
-      "hash"
-    ],
+    "pending_repair": [],
     "scope": "Native ABI projection can erase full IR struct shapes while complete Source field metadata remains. Shared descriptor reconstruction is now committed;actual retries pending.",
     "extents": {
       "status": "prepared",
@@ -689,5 +758,146 @@
     "observation": "The __side_ext4_inode_info.original BTF pointer targets type223,kind7 FWD ext4_inode_info,size0. Loader rt_side_maps_prepare cannot derive the old1000-byte extent and returns-EINVAL before program loading.",
     "compiler_repair": "Generated map original pointers describe the exact old byte-array extent,which survives forward-declaration pruning. No payload size or Native address change.",
     "validation": "Host2880 passes;real regeneration/cold-load repair pending"
+  },
+  "hash_scope_correction": {
+    "original_reference_complete_records": [],
+    "proposed_header_complete_records": [
+      "ext4_inode_info",
+      "ext4_sb_info"
+    ],
+    "source": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-16/projection/new/0010-hash.c",
+    "observation": "Earlier notes attributed absent requested layouts to candidate metadata. That attribution was incorrect:the missing complete records are in the frozen Native hash TU. Proposed hash.c does not access either internal-record member;keep its Source unchanged. Headers do retain both complete descriptions.",
+    "scope": "C-body and retained LLVM inspection,not a proof of all image-source users"
+  },
+  "shared_extent_preparations": {
+    "super": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-super-shared-extents/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-super-shared-extents/0/object-1/object-fields.bc",
+      "fields": [
+        {
+          "state": "ext4_inode_info",
+          "side_bytes": 16,
+          "release_sites": [
+            {
+              "argument": 1,
+              "function": "ext4_free_in_core_inode",
+              "release": "kmem_cache_free"
+            }
+          ]
+        },
+        {
+          "state": "ext4_sb_info",
+          "side_bytes": 112,
+          "release_sites": [
+            {
+              "argument": 0,
+              "function": "ext4_fill_super",
+              "release": "kfree"
+            },
+            {
+              "argument": 0,
+              "function": "ext4_fill_super",
+              "release": "kfree"
+            },
+            {
+              "argument": 0,
+              "function": "ext4_put_super",
+              "release": "kfree"
+            }
+          ]
+        }
+      ]
+    },
+    "extents": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-extents-shared-extents/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-extents-shared-extents/0/object-1/object-fields.bc",
+      "fields": [
+        {
+          "state": "ext4_inode_info",
+          "side_bytes": 16,
+          "release_sites": []
+        },
+        {
+          "state": "ext4_sb_info",
+          "side_bytes": 112,
+          "release_sites": []
+        }
+      ]
+    },
+    "fast_commit": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-fast_commit-shared-extents/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-fast_commit-shared-extents/0/object-1/object-fields.bc",
+      "fields": [
+        {
+          "state": "ext4_inode_info",
+          "side_bytes": 16,
+          "release_sites": []
+        },
+        {
+          "state": "ext4_sb_info",
+          "side_bytes": 112,
+          "release_sites": []
+        }
+      ]
+    },
+    "inode": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-inode-shared-extents/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-inode-shared-extents/0/object-1/object-fields.bc",
+      "fields": [
+        {
+          "state": "ext4_inode_info",
+          "side_bytes": 16,
+          "release_sites": []
+        },
+        {
+          "state": "ext4_sb_info",
+          "side_bytes": 112,
+          "release_sites": []
+        }
+      ]
+    },
+    "ialloc": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-ialloc-shared-extents/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-ialloc-shared-extents/0/object-1/object-fields.bc",
+      "fields": [
+        {
+          "state": "ext4_inode_info",
+          "side_bytes": 16,
+          "release_sites": []
+        },
+        {
+          "state": "ext4_sb_info",
+          "side_bytes": 112,
+          "release_sites": []
+        }
+      ]
+    },
+    "namei": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-namei-shared-extents/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-namei-shared-extents/0/object-1/object-fields.bc",
+      "fields": [
+        {
+          "state": "ext4_inode_info",
+          "side_bytes": 16,
+          "release_sites": []
+        },
+        {
+          "state": "ext4_sb_info",
+          "side_bytes": 0
+        }
+      ]
+    },
+    "hash": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-hash-shared-extents/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/hash.c/source.bc",
+      "fields": []
+    }
   }
 }
