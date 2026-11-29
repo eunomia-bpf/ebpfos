@@ -6,3 +6,4 @@ job,code,guest_returncode,oom_kills,versions,incomplete,load_infrastructure,reje
 2471,GUEST_OOM,137,3,1,0,1,0,NO_NEW_REPLAY,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-oom-load006/native/load-006/guest/run/kernel.log.gz
 2669,STALE_PRODUCER,0,0,2,0,2,0,UNITS_REFRESH_2674_PRODUCER_2675_NATIVE_REPLAY_2676,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/replay-callback-provider/aot/load-000/verdict/verifications.json
 2682,TEST_ENTRYPOINT_MODULE,,,0,,,,MODULE_ENTRYPOINT_2683,/workspaces/store/queue/job-2682/trials/1795961640067409461/worker.log
+2790,REPORT_INPUT_DUPLICATE,0,0,0,0,0,0,REPORT_UNIQUE_REPLAY_INPUTS,/workspaces/store/trees/edit-loop-native/raw/defect-pairs-20261129/component-frontend-report-submission.json

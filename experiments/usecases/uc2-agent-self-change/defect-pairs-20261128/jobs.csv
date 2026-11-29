@@ -78,3 +78,5 @@ job,task,returncode,receipt
 2774,PAIR100_RAW_CALLER_MODEL,0,/workspaces/store/queue/job-2774/trials/1795974318166122101/receipt.json
 2781,PAIR100_PRODUCER_COMPONENT_FRONTEND,0,/workspaces/store/queue/job-2781/trials/1795974994220439931/receipt.json
 2787,PAIR100_COMPONENT_FRONTEND_REPLAY,0,/workspaces/store/queue/job-2787/trials/1795975435492401082/receipt.json
+2790,COMPONENT_FRONTEND_REPORT_DUPLICATE_INPUT,0,/workspaces/store/queue/job-2790/trials/1795975597443707500/receipt.json
+2793,COMPONENT_FRONTEND_REPORT_STALE_PRODUCER,0,/workspaces/store/queue/job-2793/trials/1795975671573890290/receipt.json

@@ -1523,7 +1523,7 @@
       "functions": [
         "arena_alloc_pages"
       ],
-      "files": ""
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/old/package/files.json"
     },
     {
       "id": "DF100-new",
@@ -1535,7 +1535,7 @@
       "functions": [
         "arena_alloc_pages"
       ],
-      "files": ""
+      "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/fb66e20130f95a93ffea1677252526a9e39170b2/kernel_bpf_arena.c/new/package/files.json"
     },
     {
       "id": "DF101-old",
@@ -1585,6 +1585,5 @@
       ],
       "files": "/workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/components/da1d615ce49a47986a8864e2371a26e97861085c/kernel_bpf_verifier.c/new/package/files.json"
     }
-  ],
-  "retain_live_log": true
+  ]
 }
