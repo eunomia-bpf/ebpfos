@@ -39,8 +39,7 @@ Value *relocatedFieldPointer(IRBuilder<> &builder,Module &module,Type *source,
  return builder.CreateGEP(builder.getInt8Ty(),base,builder.getInt64(native.offset));
 }
 void clearFieldAliases(Instruction &instruction) {
- for(auto kind:{LLVMContext::MD_tbaa,LLVMContext::MD_tbaa_struct,
-                LLVMContext::MD_alias_scope,LLVMContext::MD_noalias})instruction.setMetadata(kind,nullptr);
+ clearFieldMemoryAliases(instruction);
 }
 DICompositeType *pointerRecord(DIType *type) {
  auto *pointer=dyn_cast_or_null<DIDerivedType>(plain(type));
@@ -210,9 +209,11 @@ void relocatePointerFields(Module &before,Module &after,json::Array &rewritten,F
     auto *pointer=relocatedFieldPointer(builder,after,newShape,&argument,*access.field,
      previous.at(access.field->name),memberIndex(next,access.field->name),next);
     pointer=fieldSlicePointer(builder,pointer,access);
+    auto available=fieldSliceAlignment(commonAlignment(before.getDataLayout().getABITypeAlign(oldShape),previous.at(access.field->name).offset),access);
+    bool address=rebaseFieldAddress(access,pointer,available);
+    if(!address) {
     if(auto *store=dyn_cast<StoreInst>(access.instruction))store->setOperand(1,pointer);
     else access.instruction->setOperand(0,pointer);
-    auto available=commonAlignment(before.getDataLayout().getABITypeAlign(oldShape),previous.at(access.field->name).offset+access.within);
     if(auto *load=dyn_cast<LoadInst>(access.instruction)) {
      load->setAlignment(std::min(load->getAlign(),available));
     } else if(auto *store=dyn_cast<StoreInst>(access.instruction)) {
@@ -223,6 +224,7 @@ void relocatePointerFields(Module &before,Module &after,json::Array &rewritten,F
      atomic->setAlignment(std::min(atomic->getAlign(),available));
     }
     clearFieldAliases(*access.instruction);
+    }
     rewritten.push_back(json::Object{{"function",function.getName()},{"type",next->getName()},{"argument",int64_t(index)},
      {"field",access.field->name},{"source_offset",int64_t(access.field->offset+access.within)},
      {"native_offset",int64_t(previous.at(access.field->name).offset+access.within)}});

@@ -87,7 +87,9 @@ int main(int argc,char **argv) {
     pointer=fieldSlicePointer(builder,pointer,access);
     Align available=sides.count(access.field->name) ? layout.getABITypeAlign(access.field->type) :
       commonAlignment(plan.before.global->getAlign().valueOrOne(),plan.before.fields.at(access.field->name).offset);
-    available=commonAlignment(available,access.within);
+    available=fieldSliceAlignment(available,access);
+    bool projected=rebaseFieldAddress(access,pointer,available);
+    if(!projected) {
     if(auto *load=dyn_cast<LoadInst>(access.instruction)){
      if(load->isAtomic()&&load->getAlign()>available)throw std::runtime_error("native atomic field alignment is insufficient");
      load->setOperand(0,pointer);load->setAlignment(std::min(load->getAlign(),available));
@@ -100,8 +102,9 @@ int main(int argc,char **argv) {
       throw std::runtime_error("native atomic field alignment is insufficient");
      access.instruction->setOperand(0,pointer);
     }
+    }
     rewritten.push_back(json::Object{{"object",object},{"field",access.field->name},
-       {"function",access.instruction->getFunction()->getName().str()},{"side",sides.count(access.field->name)!=0}});
+       {"function",access.function()->getName().str()},{"side",sides.count(access.field->name)!=0}});
    }
    source->replaceAllUsesWith(native);source->eraseFromParent();native->setName(object);
   }

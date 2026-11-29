@@ -117,7 +117,9 @@ int main(int argc,char **argv) {
      pointer=builder.CreateGEP(builder.getInt8Ty(),original,builder.getInt64(plan.oldFields.at(access.field->name).offset));
      available=commonAlignment(layout.getABITypeAlign(plan.oldShape),plan.oldFields.at(access.field->name).offset);
     }
-    pointer=fieldSlicePointer(builder,pointer,access);available=commonAlignment(available,access.within);
+    pointer=fieldSlicePointer(builder,pointer,access);available=fieldSliceAlignment(available,access);
+    bool projected=rebaseFieldAddress(access,pointer,available);
+    if(!projected) {
     auto *instruction=access.instruction;
     if(auto *load=dyn_cast<LoadInst>(instruction)) {
      load->setOperand(0,pointer);load->setAlignment(std::min(load->getAlign(),available));
@@ -128,9 +130,10 @@ int main(int argc,char **argv) {
      else {auto *compare=cast<AtomicCmpXchgInst>(instruction);compare->setAlignment(std::min(compare->getAlign(),available));}
      instruction->setOperand(0,pointer);
     }
-    for(auto kind:{LLVMContext::MD_tbaa,LLVMContext::MD_tbaa_struct,LLVMContext::MD_alias_scope,LLVMContext::MD_noalias})instruction->setMetadata(kind,nullptr);
-    accessesReport.push_back(json::Object{{"function",instruction->getFunction()->getName()},{"field",access.field->name},{"side",added},
-     {"field_offset",int64_t(access.within)}});
+    clearFieldMemoryAliases(*instruction);
+    }
+    accessesReport.push_back(json::Object{{"function",access.function()->getName()},{"field",access.field->name},{"side",added},
+     {"field_offset",int64_t(access.within)},{"address_kind",int64_t(access.address)},{"index_terms",int64_t(access.terms.size())}});
    }
   }
   IRBuilder<> builder(context);auto *pointer=builder.getPtrTy();auto *init=Function::Create(FunctionType::get(builder.getInt32Ty(),{pointer,pointer,pointer},false),GlobalValue::ExternalLinkage,argv[8],*after);

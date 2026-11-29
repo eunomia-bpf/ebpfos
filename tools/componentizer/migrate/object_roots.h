@@ -128,7 +128,9 @@ void relocateRootFields(Module &module,LoadInst *root,DICompositeType *oldState,
   auto *address=relocatedFieldPointer(builder,module,newShape,root,*access.field,old,
    memberIndex(newState,access.field->name),newState);
   address=fieldSlicePointer(builder,address,access);
-  Align available=commonAlignment(layout.getABITypeAlign(oldShape),old.offset+access.within);
+  Align available=fieldSliceAlignment(commonAlignment(layout.getABITypeAlign(oldShape),old.offset),access);
+  bool projected=rebaseFieldAddress(access,address,available);
+  if(!projected) {
   auto *instruction=access.instruction;
   if(auto *load=dyn_cast<LoadInst>(instruction)) {
    load->setOperand(0,address);load->setAlignment(std::min(load->getAlign(),available));
@@ -140,7 +142,8 @@ void relocateRootFields(Module &module,LoadInst *root,DICompositeType *oldState,
    instruction->setOperand(0,address);
   }
   clearFieldAliases(*instruction);
-  json::Object row{{"function",instruction->getFunction()->getName()},{"type",newState->getName()},
+  }
+  json::Object row{{"function",access.function()->getName()},{"type",newState->getName()},
    {"field",access.field->name},{"side",false},{"source_offset",int64_t(access.field->offset+access.within)},{"native_offset",int64_t(old.offset+access.within)}};
   if(!owner.empty()){row["owner"]=owner;row["data_field"]=slot;row["owner_argument"]=int64_t(argument);}
   report.push_back(std::move(row));

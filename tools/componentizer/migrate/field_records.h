@@ -50,7 +50,7 @@ std::map<std::string,uint64_t> offsets(GlobalVariable &global) {
   if(field->getTag()==dwarf::DW_TAG_member)result[layout_metadata::memberName(field)]=field->getOffsetInBits();
  return result;
 }
-struct Field {std::string name;uint64_t offset,size;unsigned index;DIType *debug;Type *type;};
+struct Field {std::string name;uint64_t offset,size;unsigned index;DIType *debug;Type *type;StructType *owner=nullptr;};
 bool scalarInteger(const Field &field) {
  auto *scalar=dyn_cast_or_null<DIBasicType>(plain(field.debug));
  return scalar && (field.size==1||field.size==2||field.size==4||field.size==8) &&
@@ -88,6 +88,7 @@ std::map<std::string,Field> recordFields(StructType *type,DICompositeType *debug
       layout.getTypeAllocSizeInBits(type->getElementType(i))==bits)index=i;
   if(index==type->getNumElements())throw std::runtime_error("source field has no exact IR cell");
   Field field{layout_metadata::memberName(member),member->getOffsetInBits()/8,bits/8,index,member->getBaseType(),type->getElementType(index)};
+  field.owner=type;
   result.emplace(field.name,field);
  }
  return result;
@@ -104,9 +105,76 @@ bool retention(User *value,std::set<User *> seen={}) {
  for(auto *user:value->users())if(!retention(user,seen))return false;
  return true;
 }
-struct Access {Instruction *instruction;Field *field;uint64_t within=0;};
+struct Access {
+ Instruction *instruction;Field *field;uint64_t within=0;
+ // FieldBase changes only a dynamic GEP's base. FusedField carries the
+ // original byte-index terms after removing the logical record displacement.
+ enum Address {Memory,FieldBase,FusedField} address=Memory;
+ SmallVector<std::pair<Value *,APInt>,4> terms;
+ Function *origin=nullptr;
+ Function *function()const{return origin?origin:instruction->getFunction();}
+};
 Value *fieldSlicePointer(IRBuilder<> &builder,Value *field,const Access &access) {
- return access.within?builder.CreateGEP(builder.getInt8Ty(),field,builder.getInt64(access.within)):field;
+ Value *offset=builder.getInt64(access.within);
+ for(auto &[index,stride]:access.terms)
+  offset=builder.CreateAdd(offset,builder.CreateMul(builder.CreateSExtOrTrunc(index,builder.getInt64Ty()),ConstantInt::get(builder.getContext(),stride)));
+ return access.within||!access.terms.empty()?builder.CreateGEP(builder.getInt8Ty(),field,offset):field;
+}
+Align fieldSliceAlignment(Align available,const Access &access) {
+ available=commonAlignment(available,access.within);
+ for(auto &[index,stride]:access.terms)available=commonAlignment(available,stride.getZExtValue());
+ return available;
+}
+void clearFieldMemoryAliases(Instruction &instruction) {
+ for(auto kind:{LLVMContext::MD_tbaa,LLVMContext::MD_tbaa_struct,
+               LLVMContext::MD_alias_scope,LLVMContext::MD_noalias})instruction.setMetadata(kind,nullptr);
+}
+void relocatedAddressUsers(Value *address,Align available,const DataLayout &layout) {
+ SmallVector<Value *,16> pending{address};std::set<Value *> seen;
+ while(!pending.empty()) {
+  auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+  layout_metadata::RecordAddress location(value,layout);
+  auto alignment=commonAlignment(available,location.constant.getZExtValue());
+  for(auto &[index,stride]:location.variables)alignment=commonAlignment(alignment,stride.getZExtValue());
+  for(auto *user:value->users()) {
+   if(isa<GEPOperator>(user)||isa<PHINode>(user)||isa<SelectInst>(user)||isa<CastInst>(user)) {
+    if(cast<Value>(user)->getType()->isPointerTy())pending.push_back(cast<Value>(user));
+    continue;
+   }
+   Instruction *memory=nullptr;
+   if(auto *load=dyn_cast<LoadInst>(user);load&&load->getPointerOperand()==value) {
+    load->setAlignment(std::min(load->getAlign(),alignment));memory=load;
+   }else if(auto *store=dyn_cast<StoreInst>(user);store&&store->getPointerOperand()==value) {
+    store->setAlignment(std::min(store->getAlign(),alignment));memory=store;
+   }else if(auto *atomic=dyn_cast<AtomicRMWInst>(user);atomic&&atomic->getPointerOperand()==value) {
+    atomic->setAlignment(std::min(atomic->getAlign(),alignment));memory=atomic;
+   }else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(user);atomic&&atomic->getPointerOperand()==value) {
+    atomic->setAlignment(std::min(atomic->getAlign(),alignment));memory=atomic;
+   }else if(auto *call=dyn_cast<CallBase>(user)) {
+    for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==value)
+     if(auto original=call->getParamAlign(i))call->addParamAttr(i,Attribute::getWithAlignment(call->getContext(),std::min(*original,alignment)));
+    memory=call;
+   }
+   if(memory)clearFieldMemoryAliases(*memory);
+  }
+ }
+}
+bool rebaseFieldAddress(const Access &access,Value *pointer,Align available) {
+ if(access.address==Access::Memory)return false;
+ auto *gep=cast<GetElementPtrInst>(access.instruction);
+ if(access.address==Access::FieldBase)gep->setOperand(0,pointer);
+ relocatedAddressUsers(gep,available,gep->getModule()->getDataLayout());
+ if(access.address==Access::FusedField){gep->replaceAllUsesWith(pointer);gep->eraseFromParent();}
+ return true;
+}
+Field *sourceGepField(const GEPOperator &gep,std::map<std::string,Field> &fields) {
+ if(gep.getNumIndices()<2)return nullptr;
+ auto first=gep.idx_begin();auto *element=dyn_cast<ConstantInt>(first->get());
+ auto *member=dyn_cast<ConstantInt>((first+1)->get());
+ if(!element||!element->isZero()||!member)return nullptr;
+ for(auto &[name,field]:fields)
+  if(gep.getSourceElementType()==field.owner&&member->getZExtValue()==field.index)return &field;
+ return nullptr;
 }
 std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,const DataLayout &layout,
  const std::set<User *> *boundCalls=nullptr) {
@@ -127,7 +195,30 @@ std::vector<Access> accesses(Value *root,std::map<std::string,Field> &fields,con
       ((compare->getOperand(0)==value&&isa<ConstantPointerNull>(compare->getOperand(1)))||
        (compare->getOperand(1)==value&&isa<ConstantPointerNull>(compare->getOperand(0)))))continue;
    if(auto *gep=dyn_cast<GEPOperator>(user)) {
-    if(gep->getPointerOperand()!=value||!gep->hasAllConstantIndices())throw std::runtime_error("dynamic object reference needs another side-storage policy");
+    if(gep->getPointerOperand()!=value)throw std::runtime_error("dynamic object reference needs another side-storage policy");
+    if(!gep->hasAllConstantIndices()) {
+     layout_metadata::RecordAddress location(cast<Value>(user),layout);
+     auto *field=sourceGepField(*gep,fields);
+     auto *origin=location.base;
+     if(auto *intrinsic=dyn_cast<IntrinsicInst>(origin);intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address)origin=intrinsic->getArgOperand(0);
+     if(origin==root&&field&&isa<GetElementPtrInst>(user)) {
+      Access access{cast<Instruction>(user),field,location.constant.getZExtValue()-field->offset,Access::FusedField};
+      for(auto &[index,stride]:location.variables)access.terms.push_back({index,stride});
+      access.origin=access.instruction->getFunction();result.push_back(std::move(access));continue;
+     }
+     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(value,offset,layout);
+     if(auto *intrinsic=dyn_cast<IntrinsicInst>(base);intrinsic&&intrinsic->getIntrinsicID()==Intrinsic::threadlocal_address)base=intrinsic->getArgOperand(0);
+     for(Value *anchor=value;auto *parent=dyn_cast<GEPOperator>(anchor);anchor=parent->getPointerOperand())
+      if((field=sourceGepField(*parent,fields)))break;
+     if(!field)for(auto &[name,candidate]:fields)
+      if(offset>=0&&uint64_t(offset)>=candidate.offset&&uint64_t(offset)-candidate.offset<candidate.size&&gep->getSourceElementType()!=candidate.owner)field=&candidate;
+     if(base==root&&field&&gep->getSourceElementType()!=field->owner&&isa<GetElementPtrInst>(user)) {
+      Access access{cast<Instruction>(user),field,uint64_t(offset)-field->offset,Access::FieldBase};
+      access.origin=access.instruction->getFunction();result.push_back(std::move(access));continue;
+     }
+     errs()<<"field reference: "<<*user<<'\n';
+     throw std::runtime_error("dynamic object reference needs another side-storage policy");
+    }
     pending.push_back(cast<Value>(user));continue;
    }
    Instruction *memory=dyn_cast<Instruction>(user);Value *pointer=nullptr;Type *type=nullptr;
@@ -180,7 +271,24 @@ void originalWrites(Record &before,const DataLayout &layout,GlobalVariable *nati
  }
  for(auto access:memory) {
   if(isa<LoadInst>(access.instruction))continue;
-  auto *function=next.getFunction(access.instruction->getFunction()->getName());
+  if(access.address!=Access::Memory) {
+   bool writes=false;SmallVector<Value *,16> pending{access.instruction};std::set<Value *> seen;
+   while(!pending.empty()&&!writes) {
+    auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for(auto *user:value->users()) {
+     if(isa<GEPOperator>(user)||isa<PHINode>(user)||isa<SelectInst>(user)||isa<CastInst>(user)) {
+      if(cast<Value>(user)->getType()->isPointerTy())pending.push_back(cast<Value>(user));
+     }else if(auto *store=dyn_cast<StoreInst>(user))writes|=store->getPointerOperand()==value;
+     else if(auto *atomic=dyn_cast<AtomicRMWInst>(user))writes|=atomic->getPointerOperand()==value;
+     else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(user))writes|=atomic->getPointerOperand()==value;
+     else if(auto *call=dyn_cast<CallBase>(user);call&&!call->onlyReadsMemory())
+      for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==value)
+       writes|=!call->paramHasAttr(i,Attribute::ReadOnly)&&!call->paramHasAttr(i,Attribute::ReadNone);
+    }
+   }
+   if(!writes)continue;
+  }
+  auto *function=next.getFunction(access.function()->getName());
   if(!function||function->isDeclaration())continue;
   SmallVector<Metadata *,8> writes;
   if(auto *existing=function->getMetadata("ebpfos.side.writes"))

@@ -210,6 +210,69 @@ word unrelated(void){return untouched.pointer!=0;}
     subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)
     subprocess.run([executable],check=True)
 
+    # Both fused record/array GEPs and separate array GEPs keep the original
+    # variable index and field address passed to an ordinary source callee.
+    kinds=set()
+    dynamic_types='typedef unsigned long word;struct slots {word retained[5];};'
+    for mode in ('fused','separate'):
+        for label,fields,body in [
+            ('old','word padding;struct slots slots;word value;','return p->slots.retained[i]+p->value;'),
+            ('new','word added[5];word padding;struct slots slots;word value;',
+             'return dynamic_bump(&p->slots.retained[i])+dynamic_bump(&p->added[i])+p->value;')]:
+            path=tmp_path/(mode+'-dynamic-'+label+'.c')
+            path.write_text(dynamic_types+'struct state {'+fields+'};struct owner {struct state *data;};'
+                '__attribute__((noinline)) word dynamic_bump(word *p){*p+=3;return *p;}'
+                'word dynamic_entry(struct owner *o,unsigned i){struct state *p=o->data;'+body+'}')
+            output=tmp_path/(mode+'-dynamic-'+label+'.bc')
+            command=['clang-18','-O0','-Xclang','-disable-O0-optnone'] if mode=='separate' and label=='new' else ['clang-18','-O1']
+            subprocess.run([*command,'-g','-emit-llvm','-c',path,'-o',output],check=True)
+            if mode=='separate' and label=='new':
+                promoted=tmp_path/(mode+'-dynamic-promoted.bc')
+                subprocess.run(['opt-18','-passes=mem2reg',output,'-o',promoted],check=True)
+                output=promoted
+        prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id=mode+'-dynamic-owner'),
+            original_ir=tmp_path/(mode+'-dynamic-old.bc'),new_ir=output,types={'state':'state'},
+            object_fields={'state':dict(owner='owner',data_field='data',initializer='dynamic_initialize',
+                defaults={'added':sum((10+i)<<(64*i) for i in range(5))})})],
+            work=tmp_path/(mode+'-dynamic-side'),tools=object_tool.parent)
+        assert prepared['status']=='prepared' and prepared['strategy']=='fields'
+        routed=prepared['versions'][0];detail=routed['object_fields'][0]
+        kinds.update(row['address_kind'] for row in detail['accesses'])
+        main=tmp_path/(mode+'-dynamic-main.c')
+        main.write_text(dynamic_types+'struct original {word padding;struct slots slots;word value;};'
+            'struct view {void *original;word added[5];};struct owner {void *data;};'
+            'word dynamic_entry(struct owner*,unsigned);int generated(void*,void*,void*) __asm__("'+detail['initializer']+'");'
+            'int main(void){struct original original={99,{{7,8,9,10,11}},7};struct view view={0};struct owner owner={&view};'
+            'if(generated(&original,&view,0))return 1;'
+            'for(unsigned round=1;round<=2;++round)for(unsigned i=0;i<5;++i)'
+            'if(dynamic_entry(&owner,i)!=24+2*i+6*round || original.slots.retained[i]!=7+i+3*round || view.added[i]!=10+i+3*round)return 2;'
+            'return original.padding!=99 || original.value!=7;}')
+        executable=tmp_path/(mode+'-dynamic-check')
+        subprocess.run(['clang-18',routed['ir'],main,'-o',executable],check=True)
+        subprocess.run([executable],check=True)
+    assert {1,2}<=kinds
+
+    for label,fields in [('old','word value;word slots[5];'),('new','word slots[5];word value;')]:
+        path=tmp_path/('dynamic-static-'+label+'.c')
+        path.write_text('typedef unsigned long word;struct state {'+fields+'};'
+            'struct state state={.value=7,.slots={10,11,12,13,14}};'
+            'word dynamic_write(unsigned i){state.slots[i]+=3;return state.slots[i]+state.value;}'
+            'word dynamic_read(unsigned i){return state.slots[i];}')
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',path,'-o',tmp_path/('dynamic-static-'+label+'.bc')],check=True)
+    output=tmp_path/'dynamic-static-layout.bc'
+    subprocess.run([tool,tmp_path/'dynamic-static-old.bc',tmp_path/'dynamic-static-new.bc',output,tmp_path/'dynamic-static.json'],check=True)
+    emitted=subprocess.check_output(['llvm-dis-18',output,'-o','-'],text=True)
+    read_definition=next(line for line in emitted.splitlines() if line.startswith('define') and '@dynamic_read(' in line)
+    write_definition=next(line for line in emitted.splitlines() if line.startswith('define') and '@dynamic_write(' in line)
+    assert '!ebpfos.side.writes' not in read_definition and '!ebpfos.side.writes' in write_definition
+    main=tmp_path/'dynamic-static-main.c'
+    main.write_text('typedef unsigned long word;struct state {word value,slots[5];};'
+        'struct state state={7,{10,11,12,13,14}};word dynamic_write(unsigned);word dynamic_read(unsigned);'
+        'int main(void){for(unsigned i=0;i<5;++i)if(dynamic_write(i)!=20+i || dynamic_read(i)!=13+i)return 1;return state.value!=7;}')
+    executable=tmp_path/'dynamic-static-check'
+    subprocess.run(['clang-18',output,main,'-o',executable],check=True)
+    subprocess.run([executable],check=True)
+
     # A candidate's source declaration need not repeat Native TLS storage.
     # Preserve the actual original allocation's storage class in its import.
     for label,fields,storage in [('tls-old','word value,other;','__thread '),
