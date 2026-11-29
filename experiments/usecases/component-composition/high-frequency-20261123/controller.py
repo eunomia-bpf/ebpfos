@@ -280,6 +280,13 @@ def image_segments(args):
         finally:args.result.write_text(json.dumps(result,indent=2)+'\n')
 
 
+def receipt_loads(receipt):
+    """Read both full-copy and shared-entry transaction evidence."""
+    if 'entry_loads'in receipt:return receipt['entry_loads']
+    return [copy['load']for function in receipt.get('functions',[])
+            for copy in function.get('copies',[])if copy.get('load')]
+
+
 def stream_receipt_summary(path):
     """Decode the full receipt in a short-lived process, retaining it raw."""
     full=json.loads(path.read_text())
@@ -287,8 +294,9 @@ def stream_receipt_summary(path):
         'loaded_programs','linked_entries','restored_entries','refused','operations_tables')}
     summary['operations_tables']=full.get('operations_tables',[])
     keys=('object','program','program_id','load_error','execution_tier')
-    summary['functions']=[dict(copies=[dict(load={key:load.get(key)for key in keys})
-        for copy in function.get('copies',[])if(load:=copy.get('load'))])for function in full.get('functions',[])]
+    loads={tuple(load.get(key)for key in keys):{key:load.get(key)for key in keys}
+           for load in receipt_loads(full)}
+    summary['functions']=[dict(copies=[dict(load=load)for load in loads.values()])]
     return summary
 
 
@@ -353,7 +361,7 @@ def stream_segments(args):
                 group=Path('/sys/fs/cgroup/update-stream-'+str(index));group.mkdir(exist_ok=True)
                 ready=folder/'ready';release=folder/'release';receipt=folder/'publication.json'
                 shell=f'/bin/busybox touch {ready}; while [ ! -e {release} ]; do /bin/busybox sleep .05; done'
-                command=['/image-link','--result',str(receipt),'--jit-metadata','--cgroup',str(group),
+                command=['/image-link','--result',str(receipt),'--compact-receipt','--jit-metadata','--cgroup',str(group),
                     '/stream/'+str(index)+'/image.tsv','--','/bin/busybox','sh','-c',shell]
                 begin=time.monotonic_ns()
                 with (folder/'loader.log').open('wb')as log:

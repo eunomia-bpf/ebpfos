@@ -336,7 +336,7 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
             linked=link_objects(entries,destination/'elf-link',linker=tool_path('elf-link'),jobs=jobs)
             (destination/'entries.json').write_text(json.dumps(linked,indent=2)+'\n')
             prepare(linked,destination/'package',pack_objects=True)
-            record.update(entries=len(linked),linked_object_bytes=Path(linked[0]['object']).stat().st_size,
+            record.update(entries=len(linked),cause='',linked_object_bytes=Path(linked[0]['object']).stat().st_size,
                           package=str(destination/'package'))
             (destination/'result.json').write_text(json.dumps(record,indent=2)+'\n')
         records.append(record)
@@ -346,6 +346,35 @@ def link_produced_stream(tree,out,stages,*,jobs=2,dry_run=False):
         (out/'upstream-repaired.json').write_text(json.dumps(dict(base,records=records,
             named_fault_rerun_of=2317,complete_production=True),indent=2)+'\n')
     return result
+
+
+def load_linked_packages(tree,out,packages,*,dry_run=False):
+    """Focused Native KVM load/publication/withdrawal; no application timing."""
+    import tempfile,gzip
+    from tools.kvm_guest import guest
+    from tools.toolchain import path as tool_path
+    files={};commands=[]
+    for index,package in enumerate(packages):
+        manifest=json.loads((Path(package)/'files.json').read_text())
+        files.update({'packages/'+str(index)+'/'+name:Path(source)for name,source in manifest.items()})
+        commands.append('/bin/busybox mkdir -p /sys/fs/cgroup/focus-'+str(index)+"\n"+
+            '/bin/busybox cat /proc/meminfo > /output/before-'+str(index)+'.meminfo\n'+
+            '/image-link --result /output/focus-'+str(index)+'.json --compact-receipt --jit-metadata '+
+            '--cgroup /sys/fs/cgroup/focus-'+str(index)+' /packages/'+str(index)+'/image.tsv '+
+            '-- /bin/busybox true > /output/focus-'+str(index)+'.log 2>&1\n'+
+            '/bin/busybox echo $? > /output/focus-'+str(index)+'.rc\n'+
+            '/bin/busybox cat /proc/meminfo > /output/after-'+str(index)+'.meminfo\n'+
+            '/bin/busybox gzip -1 /output/focus-'+str(index)+'.json /output/focus-'+str(index)+'.log\n')
+    if dry_run:return dict(packages=list(map(str,packages)),payload_bytes=sum(p.stat().st_size for p in files.values()),
+        memory_mib=2048,cpus=4,application_timing=False,image_compilation=0,dry_run=True)
+    files['image-link']=tool_path('image-link')
+    script='/bin/busybox mkdir -p /sys/fs/cgroup\n/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'+''.join(commands)
+    out.mkdir(parents=True,exist_ok=True)
+    result=guest(Path(tempfile.gettempdir())/'linked-load-focus',out,tree/'inputs/native.bzImage',files,script,
+        'load',memory_mib=2048,cpus=4,timeout_seconds=600,retire_staging=True)
+    (out/'guest-result.json').write_text(json.dumps(dict(result=result,packages=list(map(str,packages)),
+        scope='focused load/publication/withdrawal in empty cgroups; no application execution or timing claim'),indent=2)+'\n')
+    return dict(output=str(out),packages=list(map(str,packages)),application_timing=False)
 
 
 def stream_plans(tree,out,repairs=()):
@@ -577,6 +606,7 @@ def main():
     parser.add_argument('--retry-stream-failures',action='store_true',help='repair retained provider paths and re-emit only failed components')
     parser.add_argument('--package-produced-stream',action='store_true',help='refresh manifest and packages from current producer records without emission')
     parser.add_argument('--repair-output-aliases',action='store_true',help='rebind collided retained module outputs without Source compilation')
+    parser.add_argument('--load-linked-package',type=Path,action='append',default=[],help='focused load of retained packages in one Native guest; no workload timing')
     parser.add_argument('--link-produced-stream',action='store_true',help='link retained emitted objects without Source or LLVM emission')
     parser.add_argument('--coalesce-version',action='store_true',help='emit each version as one existing multi-entry component/BTF module')
     parser.add_argument('--refresh-function',action='append',default=[])
@@ -599,6 +629,10 @@ def main():
         result = compare_stream_packages(args.compare_stream_packages, args.stream_baseline_steps,
                                         args.out, dry_run=args.dry_run)
         print(json.dumps(result))
+        return
+    if args.load_linked_package:
+        print(json.dumps(load_linked_packages(args.tree.resolve(),args.out.resolve(),
+            args.load_linked_package,dry_run=args.dry_run)))
         return
     if args.link_produced_stream:
         print(json.dumps(link_produced_stream(args.tree.resolve(),args.out.resolve(),

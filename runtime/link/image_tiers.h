@@ -215,7 +215,16 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
       table->root, info.id, table->populated ? "true" : "false", table->population_error,
       table->fd < 0 ? -EBADF : query ? -errno : 0);
  }
- fputs("],\"functions\":[", file);
+ fputs("]", file);
+ if (compact_receipt) {
+  fputs(",\"entry_loads\":[", file);
+  for (size_t i = 0; i < count; ++i) {
+   if (i) fputc(',', file);
+   entry_receipt(file, &entries[i], mechanism, attempted, published, restored);
+  }
+  fputs("]", file);
+ }
+ fputs(",\"functions\":[", file);
  for (size_t i = 0; i < nfunction_members;) {
   size_t end = i + 1;unsigned tier = member_tier(&function_members[i]);
   while (end < nfunction_members && !strcmp(function_members[i].name, function_members[end].name)) {
@@ -230,7 +239,11 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
   for (size_t j = i; j < end; ++j) {
    if (j != i) fputc(',', file);
    if (function_members[j].entry) {
-    fputs("{\"load\":", file);entry_receipt(file, function_members[j].entry, mechanism, attempted, published, restored);
+    if (compact_receipt)
+     fprintf(file,"{\"load_ref\":%zu",(size_t)(function_members[j].entry-entries));
+    else {
+     fputs("{\"load\":", file);entry_receipt(file, function_members[j].entry, mechanism, attempted, published, restored);
+    }
     if (*function_members[j].reason) {
      fputs(",\"reason\":", file);json_string(file, function_members[j].reason);
     }

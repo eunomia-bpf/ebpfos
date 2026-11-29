@@ -93,6 +93,7 @@ static bool load_verified_tiers;
 static bool verify_trusted;
 static bool private_prototypes; /* Load-only comparison; no execution or export. */
 static bool observe_jit;
+static bool compact_receipt;
 /* Optional cold-path observations, outside application execution. Clock and
  * query failures are reported without altering load/publication outcomes. */
 static int64_t observation_ns(void)
@@ -968,6 +969,7 @@ int main(int argc, char **argv)
   if (!result_path) {perror("result path");return 1;}
   arg += 2;
  }
+ if (argc > arg && !strcmp(argv[arg], "--compact-receipt")) {compact_receipt = true;++arg;}
  if (argc > arg && !strcmp(argv[arg], "--jit-metadata")) {observe_jit = true;++arg;}
  if (argc > arg && !strcmp(argv[arg], "--load-verified-tiers")) {load_verified_tiers = true;++arg;}
  if (argc > arg && !strcmp(argv[arg], "--keep-native")) {keep_native_components = true;++arg;}
@@ -988,7 +990,7 @@ int main(int argc, char **argv)
  }
  if (argc > arg && !strcmp(argv[arg], "--objects")) {object_scope = true;++arg;}
  if (argc < arg+3 || strcmp(argv[arg+1], "--")) {
-  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--load-verified-tiers] [--keep-native] [--verified-only] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] [--process-tree PID] [--objects] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
+  fprintf(stderr, "usage: image-link [--result PATH] [--compact-receipt] [--jit-metadata] [--load-verified-tiers] [--keep-native] [--verified-only] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] [--process-tree PID] [--objects] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);

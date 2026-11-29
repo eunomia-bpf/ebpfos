@@ -1,7 +1,11 @@
 """Read the original live windows and request timestamps; run no application."""
 import argparse,bisect,csv,gzip,json,lzma,statistics,tarfile
+import sys
+from importlib import import_module
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+receipt_loads=import_module('experiments.usecases.component-composition.high-frequency-20261123.controller').receipt_loads
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--primary',choices=['http','postgres'],default='http');p.add_argument('--switching-only',action='store_true',help='report the existing high-frequency diagnostic without a benefit verdict');p.add_argument('--switches',type=int,default=10);p.add_argument('--m10',action='store_true',help='read the existing four-family M10 phase observations');p.add_argument('--stream-plan',type=Path,help='report ordered versions, failures and their application windows');p.add_argument('--producer-failures',type=Path,help='existing per-commit producer report, joined only for absent packages');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 if a.stream_plan:
     stream_plan=json.loads(a.stream_plan.read_text());a.switching_only=True;a.switches=len(stream_plan['records'])+1
@@ -185,15 +189,13 @@ if a.stream_plan:
             prior=producer_failures[planned['commit']]
             errors.append('retained current-source producer: '+prior.get('cause',''))
         receipt=read_json(a.source/('guest/stream-'+str(index-1)+'/publication.json'),{})
-        unique_loads={(copy['load'].get('object'),copy['load']['program']):copy['load']
-                      for function in receipt.get('functions',[])for copy in function.get('copies',[])if copy.get('load')}
+        unique_loads={(load.get('object'),load['program']):load for load in receipt_loads(receipt)}
         for (obj,program),load in unique_loads.items():
             load_rows.append(dict(index=index,commit=planned['commit'],object=obj,program=program,
                 program_id=load.get('program_id'),load_error=load.get('load_error'),execution_tier=load.get('execution_tier')))
             if load.get('load_error')not in (None,0):
                 errors.append(str(obj)+'/'+program+': final load_error='+str(load['load_error']))
-        loads={copy['load']['program']:copy['load'] for function in receipt.get('functions',[])
-               for copy in function.get('copies',[])if copy.get('load')}
+        loads={load['program']:load for load in receipt_loads(receipt)}
         log_path=a.source/('guest/stream-'+str(index-1)+'/loader.log.gz')
         if not log_path.exists()and Path(str(log_path)+'.gz').exists():log_path=Path(str(log_path)+'.gz')
         diagnostics=[]

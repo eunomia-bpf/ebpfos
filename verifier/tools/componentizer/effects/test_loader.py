@@ -116,6 +116,11 @@ def controls(out, *, reader=None, checker=None):
     assert summary['functions'][0]['copies'][0]['load']==dict(object='object.o',program='entry',
         program_id=42,load_error=0,execution_tier='trusted')
     assert summary['operations_tables']==full['operations_tables']
+    shared=dict(full,entry_loads=[full['functions'][0]['copies'][0]['load']],
+                functions=[dict(copies=[dict(load_ref=0)for _ in range(4096)])])
+    receipt.write_text(json.dumps(shared));assert holder.read_stream_receipt(receipt)==summary
+    assert holder.receipt_loads(shared)==[full['functions'][0]['copies'][0]['load']]
+    receipt.write_bytes(original)
     kept=holder.retain_stream_evidence([receipt])
     assert gzip.decompress(Path(kept[0]['path']).read_bytes())==original
     assert kept[0]['original_bytes']==len(original) and not receipt.exists()
