@@ -955,6 +955,9 @@ tool(image-link OPT 2 NO_LLVM STATIC
   LIBRARIES pthread
   SOURCES runtime/link/image_link.c runtime/link/entry_bpf.c
           runtime/link/kernel_rule.c runtime/link/cgroup_rule.c)
+tool(object-side-map-check OPT 2 NO_LLVM STATIC
+  INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/tools/include/uapi" "${KERNEL_SOURCE}/include/uapi"
+  SOURCES runtime/tests/object_side_map_check.c)
 tool(libcomponent.so OPT 2 PLUGIN NO_LLVM
   OPTIONS -g -Wall -Wextra -Werror
   INCLUDES "${KERNEL_SOURCE}/tools/include/uapi" "${KERNEL_SOURCE}/include/uapi"

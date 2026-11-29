@@ -728,6 +728,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Verification/load anchors; the entry link targets the named subprograms. | [scalar_leaf_entry.bpf.c](../runtime/tests/scalar_leaf_entry.bpf.c) |
 | Exercise side fields.bpf controls; entry points `add`, `read_value`. | [side_fields.bpf.c](../runtime/tests/side_fields.bpf.c) |
 | Exercise side fields check controls; entry points `set_pointer`, `check`, `values`. | [side_fields_check.c](../runtime/tests/side_fields_check.c) |
+| Exercise generated object-keyed hash lookup, shared and pinned map FDs, explicit forget and reused object addresses in a guest. | [object_side_map_check.c](../runtime/tests/object_side_map_check.c) |
 | Exercise side fields fixture controls; entry points `guard_set`, `retained_valid`. | [side_fields_fixture.c](../runtime/tests/side_fields_fixture.c) |
 | Exercise side fields functions controls. | [side_fields_functions.h](../runtime/tests/side_fields_functions.h) |
 | Exercise state contract fixture controls; entry points `inode_call`, `sock_call`, `release`. | [state_contract_fixture.c](../runtime/tests/state_contract_fixture.c) |
