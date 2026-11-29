@@ -242,7 +242,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         folder = output/str(index)
         folder.mkdir(exist_ok=True)
         source, load, obj = (folder/n for n in ('source.bc', 'load.bc', 'program.o'))
-        input_object = retained_gzip_path(standalone) if standalone is not None else None
+        input_object = retained_gzip_path(row["object"]) if row.get("object") else None
         cached_object = retained_gzip_path(obj)
         record = dict(id=index, function=name, native_sections=';'.join(functions.get(name, [])),
                       status='', error='')
