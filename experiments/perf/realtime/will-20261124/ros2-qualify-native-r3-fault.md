@@ -3574,3 +3574,21 @@ Only the original33unattempted arms follow01-native-process. QMP timeout,
 pinning, guest commands, period, duration, settings, component and frozen
 artifacts are unchanged. No new publication predicate or timing definition
 is introduced. The continuation is part of the original cohort, not a replay.
+
+Committed runner preparation passes AST and the actual existing dry-run:
+the original40plans remain identical, six completed metrics are reused,
+the attempted incomplete seventh arm is retained, and33remaining plans start
+at01-native-workloads. All14preview shells parse. Retained incomplete rows
+are labelled retained_incomplete, rather than attributing a synthetic replay
+exception to the original guest; the original TimeoutError remains in its
+queue traceback and progress record. No synthetic metrics file is written
+for the failed attempt. These are host preparation facts, not guest proof.
+
+2508/trial1795931645186978480 starts05:54:05UTC on144c2be259,VERIFY/kvm8GiB
+reference and12GiB address-space limit;19GiB was available before submission.
+The actual live command names the exact trial request and original CLI plus
+--resume-after-arm01-native-process. It reuses the same raw destination and
+fixed ten-root package. Its sole timed work is the33unattempted original
+arms. The underlying QMP latency remains unexplained and its timeout is not
+changed. There is no new guest result or final performance conclusion from
+selection; continuation-2508.json retains the compact request evidence.
