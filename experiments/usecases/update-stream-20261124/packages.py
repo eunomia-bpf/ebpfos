@@ -103,7 +103,10 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
     manifest=json.loads((ROOT/'experiments/usecases/update-stream-20261124/continuous-20261128/upstream-ext4.json').read_text())
     if stages:manifest['records']=[row for row in manifest['records']if row['order']in stages]
     numbers=[r['order']for r in manifest['records']]
-    functions={'ext4_split_extent_at','ext4_fc_destroy_dentry_cache','ext4_fc_init_dentry_cache','ext4fs_dirhash'}
+    # Constant-pool preservation belongs to every retained Source provider,
+    # including super.c callees in a fast-commit composition. Refresh the
+    # existing TU products as a class instead of only the named entry roots.
+    functions=set()
     if dry_run:
         return dict(stages=numbers,refresh={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs,dry_run=True),
                     storage_owners=['fs/ext4/fast_commit.c'],Source_frontends_requested=False,
