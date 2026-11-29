@@ -172,11 +172,11 @@ changed against the one before it:
 - 2368 aot-out: no publication. The only arm without a view.
 - 2369 aot-census-view: adds the 1,368-row view with `timestamp_truncate`
   replaced by the post-v7.1.8 body; nothing else changes.
-- 2423 aot-census-view-frozen: same view and same receipt as 2369; the only
-  change is the spliced definition, whose compiled section is byte-identical
-  to the object the retained view already publishes. The receipt alone cannot
-  show this, since both arms list the same object basename and the same
-  1,334/1,368 counts; what separates them is each arm's own
+- 2423 aot-census-view-frozen: same 1,368-name selection and same receipt as
+  2369; the only change is the spliced definition, whose compiled section is
+  byte-identical to the object the retained view already publishes. The receipt
+  alone cannot show this, since both arms list the same object basename and the
+  same 1,334/1,368 counts; what separates them is each arm's own
   `switch-workload.json`, whose `package` is `.../view` for 2369 and
   `.../view-frozen` for 2423, and those two packages resolve
   `tstamp-timestamp_truncate.o.gz` to different files.
