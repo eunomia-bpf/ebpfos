@@ -288,6 +288,8 @@ static inline int rt_btf_operations_populate(int map, uint32_t size,
   memcpy((char *)value + methods[i].offset, &fd, sizeof(fd));
  }
  int error = bpf_map_update_elem(map, &key, value, BPF_ANY);
+ /* The syscall wrapper returns -1 and errno; link callers retain -errno. */
+ if (error) error = -errno;
  free(value);return error;
 }
 #endif
