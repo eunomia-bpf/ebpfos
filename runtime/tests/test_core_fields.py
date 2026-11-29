@@ -168,10 +168,10 @@ word unrelated(void){return untouched.pointer!=0;}
 
     # Interior atomic/scalar accesses stay within their retained field or
     # added aggregate, with the original object and side payload disjoint.
-    types='typedef unsigned long word;struct flags {unsigned low,high;};struct stats {word count;struct {word total,latest;} nested;};'
+    types='typedef unsigned long word;struct empty {};struct flags {unsigned low,high;};struct stats {word count;struct {word total,latest;} nested;};'
     for label,fields,body in [
-        ('aggregate-old','word padding,value;struct flags flags;','return p->value+p->flags.high;'),
-        ('aggregate-new','word padding;struct stats stats;word value;struct flags flags;',
+        ('aggregate-old','word padding;struct empty empty;word value;struct flags flags;','return p->value+p->flags.high;'),
+        ('aggregate-new','word padding;struct stats stats;struct empty empty;word value;struct flags flags;',
          '__atomic_fetch_add(&p->stats.count,x,__ATOMIC_SEQ_CST);p->stats.nested.total+=p->value;'
          'p->flags.high+=2;p->stats.nested.latest^=p->flags.high;'
          'return p->stats.count+p->stats.nested.total+p->stats.nested.latest+p->value;')]:
@@ -189,10 +189,10 @@ word unrelated(void){return untouched.pointer!=0;}
     assert {row['field_offset'] for row in detail['accesses'] if row['field']=='stats'}=={0,8,16}
     assert any(row['field']=='flags' and row['field_offset']==4 and not row['side'] for row in detail['accesses'])
     main=tmp_path/'aggregate-main.c'
-    main.write_text(types+'struct original {word padding,value;struct flags flags;};'
+    main.write_text(types+'struct original {word padding;struct empty empty;word value;struct flags flags;};'
         'struct view {void *original;struct stats stats;};struct owner {void *data;};'
         'word aggregate_entry(struct owner*,word);int generated(void*,void*,void*) __asm__("'+detail['initializer']+'");'
-        'int main(void){struct original original={99,7,{5,6}};struct view view={0};struct owner owner={&view};'
+        'int main(void){struct original original={.padding=99,.value=7,.flags={5,6}};struct view view={0};struct owner owner={&view};'
         'if(generated(&original,&view,0) || view.stats.count!=5 || view.stats.nested.total!=7 || view.stats.nested.latest!=9)return 1;'
         'return aggregate_entry(&owner,3)!=30 || original.padding!=99 || original.value!=7 || '
         'original.flags.low!=5 || original.flags.high!=8 || view.stats.count!=8 || view.stats.nested.total!=14 || view.stats.nested.latest!=1;}')

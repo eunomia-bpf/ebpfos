@@ -79,7 +79,7 @@ std::map<std::string,Field> recordFields(StructType *type,DICompositeType *debug
   if(member->getTag()!=dwarf::DW_TAG_member)continue;
   auto bits=member->getSizeInBits();
   if(!member->getBaseType()||member->isBitField()||
-     member->getOffsetInBits()%8||!bits||bits%8)
+     member->getOffsetInBits()%8||bits%8)
    throw std::runtime_error("field relocation needs complete byte-aligned members");
   unsigned index=type->getNumElements();
   for(unsigned i=0;i<type->getNumElements();++i)
