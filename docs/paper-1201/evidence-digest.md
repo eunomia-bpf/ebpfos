@@ -367,8 +367,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
     - "zero run-time checks on ordinary calls"：只有 5 个命名位置的静态反汇编。
     - 摘要本身还有两个 \todo：组件级替换、用例的测量结果。
 11. **case study 缺计划里的决定性数字（11-27/28 后只剩漏洞与作用域臂）：**
-    - case 3：已有 PREEMPT_RT 对照（`will-20261127/preempt-rt.md`，4c0229a235），缺"共享 vs 作用域"的对比（2152 超时、per-process 臂被 `ebpfos_ptview_bind` 发布故障阻塞）；
-    - case 5：3 个 CVE 复现程序仍 “to prepare”；gVisor 容器臂（2008）、verified 视图臂（1622）、VM 对照（`gvisor-vm-20261124`）与 7.1.8 后 memfd 回归（2306/2307）都已跑；
+    - case 3：已有 PREEMPT_RT 对照（`will-20261127/preempt-rt.md`，4c0229a235），缺"共享 vs 作用域"的对比（2152 超时；per-process 臂 11-29 已执行到 Native `__rmqueue_pcplist+0x7eb` 但 0 个完成臂，见 §八 3 正文）；
+    - case 5：3 个 CVE 复现程序仍 “to prepare”；gVisor 容器臂（2008）、verified 视图臂（1622）、**视图内外真正不同的 `tstamp` 程序（`RESULT` cleared→kept，8412396e79）**、VM 对照（`gvisor-vm-20261124`）与 7.1.8 后 memfd 回归（2306/2307）都已跑；
     - case 2：真实 agent 的任务时间与第一次保留的收益**都有**了（5 个 kept 组，首个 1623 距 producer 1452 共 25,777.788270558 s，78289b0587）；
     - case 4：完整请求的收益测出来是代价（1.672/1.559），但两类 URI 共存 2303 测得正收益（选中 +58,616.10 req/s、其他 +12,645.91，KEEP），整驱动在线 2235 也是正（p99 −4.61% / 吞吐 +4.36%）——三种情形要分别写，不能合成一句"收益是代价"。
 
