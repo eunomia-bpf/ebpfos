@@ -309,11 +309,17 @@ if a.stream_plan:
                 elif line.startswith('RIP:'):
                     fields=line.split()
                     if len(fields)>1 and '+'in fields[1]:diagnostics.append('fault location '+fields[1].split(':',1)[-1])
+        guest_status={name:read_json(a.source/('guest/'+name))for name in
+            ('launch.rc','segment-loader.rc','segment-pgbench.rc','segment-pg-check.rc')}
         summary['incomplete_run']=dict(host_error=read_json(a.source/'host-error.json'),
             guest_export_present=(a.source/'guest-output.tar.gz').exists(),
             controller_receipt_present=bool(controller),
             serial_fault_diagnostics=list(dict.fromkeys(diagnostics)),
-            integrity='final PostgreSQL/Redis checks unavailable; host windows do not establish integrity',
+            guest_application_returncodes=guest_status,
+            integrity=('PostgreSQL check returned '+str(guest_status['segment-pg-check.rc'])+
+                       '; final Redis comparison unavailable; host windows do not establish integrity'
+                       if guest_status['segment-pg-check.rc']is not None else
+                       'final PostgreSQL/Redis checks unavailable; host windows do not establish integrity'),
             application='host request windows recovered from retained worker samples'if recovered_host_windows else'no recovered host windows')
         if not list((a.source/'guest').glob('segment-pgbench.*.gz')):summary['pg_transaction_rows']=None
 supporting=read_json(a.source/'guest/map-create-publication.json')

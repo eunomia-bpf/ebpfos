@@ -177,6 +177,8 @@ def controls(out, *, reader=None, checker=None):
     network.merge_stream_progress(progress,holder.stream_progress(dict(transitions=[dict(
         index=1,begin_ns=100,end_ns=200,returncode=0,errno=0)]),step))
     (failed/'stream-progress.json').write_text(json.dumps(progress))
+    (failed/'guest').mkdir()
+    (failed/'guest/segment-pg-check.rc.gz').write_bytes(gzip.compress(b'0\n'))
     execution=subprocess.run([sys.executable,ROOT/'experiments/final-real-applications/upstream-live-20261128/live-report.py',
         '--source',failed,'--out',report,'--primary','postgres','--stream-plan',plan],capture_output=True,text=True)
     assert execution.returncode==0,execution.stderr
@@ -185,6 +187,9 @@ def controls(out, *, reader=None, checker=None):
     assert observed['per_step'][0]['bound_entries']==1 and observed['pg_transaction_rows']is None
     assert observed['client_errors']==[dict(detail='connection closed')]
     assert observed['http_continuity_failures']==1
+    assert observed['incomplete_run']['guest_application_returncodes']['segment-pg-check.rc']==0
+    assert 'PostgreSQL check returned 0'in observed['incomplete_run']['integrity']
+    assert observed['keys_checked']is None
     from runtime.measure import host_contention as observations
     definitions=out/'stream-definitions.json';definitions.write_text(json.dumps([dict(program='entry',function='body')]))
     stop=out/'stream-stopped';stop.touch();counts=out/'program-counts.jsonl.gz'
