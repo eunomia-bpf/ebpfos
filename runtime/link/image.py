@@ -299,13 +299,23 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,priv
                            if 0<image.symbol_sections[index]<len(image.sections)and
                            image.sections[image.symbol_sections[index]].name in ('license','version')and
                            symbol[1]>>4 and image.symbol_name(symbol))
-            if private:
+            if private or private_namespace:
                 # ELF and BTF describe the same private implementation symbols.
                 # Keep BTF references (including declaration tags) remappable.
                 names=set(private)
                 for section in image.sections:
                     if section.name!='.BTF':continue
                     strings,records,_=btf_records(section.data)
+                    native_names=set()
+                    for offset,info,_,payload in records:
+                        if (info>>24)&31==15 and strings[offset:strings.index(0,offset)]==b'.ksyms':
+                            for identity,_,_ in struct.iter_unpack('<III',payload):
+                                name=records[identity-1][0]
+                                native_names.add(strings[name:strings.index(0,name)].decode())
+                    if private_namespace:
+                        undefined={image.symbol_name(symbol)for index,symbol in enumerate(image.symbols)
+                                   if image.symbol_sections[index]==0 and symbol[1]>>4}
+                        renamed.update({name:name+'___'+private_namespace for name in native_names&undefined})
                     data=bytearray(section.data)
                     string_start=struct.unpack_from('<I',data,4)[0]+struct.unpack_from('<I',data,16)[0]
                     offsets={}
@@ -322,7 +332,7 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,priv
                                 struct.pack_into('<I',data,position+4,info&~0xffff)
                             elif kind==14:struct.pack_into('<I',data,position+12,0)
                         value=renamed.get(identity,identity)
-                        if kind==12 and identity in function_names and value!=spelling:
+                        if kind in(12,14) and (identity in function_names or spelling in native_names)and value!=spelling:
                             if value not in offsets:
                                 length=struct.unpack_from('<I',data,20)[0]
                                 encoded=value.encode()+b'\0'
@@ -332,8 +342,9 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,priv
                         position+=12+len(payload)
                     section.data=bytes(data)
                 image.write(stripped)
-                subprocess.run(['llvm-objcopy-18',*['--localize-symbol='+name for name in private],
-                                stripped],check=True)
+                if private:
+                    subprocess.run(['llvm-objcopy-18',*['--localize-symbol='+name for name in private],
+                                    stripped],check=True)
                 if renamed:
                     subprocess.run(['llvm-objcopy-18',*['--redefine-sym='+name+'='+value
                                     for name,value in renamed.items()],stripped],check=True)

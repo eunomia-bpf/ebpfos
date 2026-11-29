@@ -175,9 +175,10 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     # that exact object when a producer is re-emitted or retired for space.
     from tools.aot.sections import read_entry_program, load_sections
     original, obj = source/'retiring.c', source/'retiring.o'
-    original.write_text('__attribute__((noinline)) int implementation(int x){return x+1;}\n'
+    original.write_text('extern int kernel_callback(int) __attribute__((section(".ksyms")));\n'
+        '__attribute__((noinline)) int implementation(int x){return x+1;}\n'
         '__attribute__((section("component/entry"))) '
-        'int entry(void *ctx){return implementation(6);}\n'
+        'int entry(void *ctx){return kernel_callback(implementation(6));}\n'
         'const char records[] __attribute__((section(".BPF.native_sections"),used))='
         '"entry\\0.text";\n'
         'const char operations[] __attribute__((section(".BPF.koperations"),used))='
@@ -212,6 +213,8 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert (old['kind'],old['target'])==(current['kind'],current['target'])
         if old['kind']==12 and old['name']=='implementation':
             assert current['name']=='implementation___object0' and current['count']==0
+        elif old['kind']==12 and old['name']=='kernel_callback':
+            assert current['name']=='kernel_callback___object0' and current['count']==old['count']
         else:assert current['name']==old['name']
         if old['kind']==14 and old['name']=='LICENSE':assert current['payload']==b'\0'*4
         else:assert current['payload']==old['payload']
