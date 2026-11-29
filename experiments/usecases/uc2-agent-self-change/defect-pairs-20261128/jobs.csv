@@ -14,3 +14,4 @@ job,task,returncode,receipt
 2469,OOM_SINGLE_REPLAY,0,/workspaces/store/queue/job-2469/trials/1795921713327256521/receipt.json
 2470,OOM_KILLED_REPLAY,0,/workspaces/store/queue/job-2470/trials/1795921793619814609/receipt.json
 2471,OOM_LOAD006_REPLAY,0,/workspaces/store/queue/job-2471/trials/1795922075056207168/receipt.json
+2483,OFFLINE_REPORT,,/workspaces/store/queue/job-2483/trials/1795926489112843424/receipt.json
