@@ -529,6 +529,70 @@
       "receipt": "/workspaces/store/queue/job-2900/trials/1795986743108894542/receipt.json",
       "log": "/workspaces/store/queue/job-2900/trials/1795986743108894542/worker.log",
       "observation": "Archive-input host control;see exact worker result;1 passed in 8.98s"
+    },
+    {
+      "job": 2901,
+      "trial": "1795986926599312164",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2901/trials/1795986926599312164/receipt.json",
+      "log": "/workspaces/store/queue/job-2901/trials/1795986926599312164/worker.log",
+      "observation": "Six canonical Source refreshes returned zero; super.c extraction TSV has only 39 rows and retains stale private providers. Its last extraction log has no completion line; interrupted cause not attributed. No application execution."
+    },
+    {
+      "job": 2902,
+      "trial": "1795993065287073761",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2902/trials/1795993065287073761/receipt.json",
+      "log": "/workspaces/store/queue/job-2902/trials/1795993065287073761/worker.log",
+      "observation": "Host fixture did not execute: repository pytest dependency absent."
+    },
+    {
+      "job": 2903,
+      "trial": "1795993397896339322",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2903/trials/1795993397896339322/receipt.json",
+      "log": "/workspaces/store/queue/job-2903/trials/1795993397896339322/worker.log",
+      "observation": "All 30 Source layout preparations for stages 12,13,14,16,17 across six translation units prepared; no lowering or execution."
+    },
+    {
+      "job": 2904,
+      "trial": "1795993450484401278",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2904/trials/1795993450484401278/receipt.json",
+      "log": "/workspaces/store/queue/job-2904/trials/1795993450484401278/worker.log",
+      "observation": "Global lifetime component command returns zero but composition reports duplicate mutable __side_objects_ext4_inode_info; no executable component."
+    },
+    {
+      "job": 2906,
+      "trial": "1795993475320015610",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2906/trials/1795993475320015610/receipt.json",
+      "log": "/workspaces/store/queue/job-2906/trials/1795993475320015610/worker.log",
+      "observation": "Restored requirements-test.txt host dependencies; no kernel or benchmark change."
+    },
+    {
+      "job": 2907,
+      "trial": "1795994132841644020",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2907/trials/1795994132841644020/receipt.json",
+      "log": "/workspaces/store/queue/job-2907/trials/1795994132841644020/worker.log",
+      "observation": "Existing extractor inventory finds all four selected private lifetime roots; no body emission."
+    },
+    {
+      "job": 2908,
+      "trial": "1795994439972473776",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2908/trials/1795994439972473776/receipt.json",
+      "log": "/workspaces/store/queue/job-2908/trials/1795994439972473776/worker.log",
+      "observation": "Host test fails before weak transport control: owner pointer representation follows changed pointee; fixture incorrectly treated owner as unchanged. Corrected fixture uses independent stable record."
+    },
+    {
+      "job": 2909,
+      "trial": "1795994441100064392",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2909/trials/1795994441100064392/receipt.json",
+      "log": "/workspaces/store/queue/job-2909/trials/1795994441100064392/worker.log",
+      "observation": "Existing extractor emits all four selected lifetime bodies successfully in unique diagnostic directory; canonical partial manifest still requires producer refresh."
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -1063,5 +1127,31 @@
       }
     ],
     "scope": "Canonical Source updated;named weak-map BTF repair requires next prepared generation;no execution claim"
+  },
+  "retained_family_preparation": {
+    "job": 2903,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/retained-layout-versions",
+    "stages": [
+      12,
+      13,
+      14,
+      16,
+      17
+    ],
+    "translation_units": [
+      "super",
+      "extents",
+      "fast_commit",
+      "inode",
+      "ialloc",
+      "namei"
+    ],
+    "prepared": 30,
+    "scope": "Source layout preparation only; original stream cohorts are not replayed"
+  },
+  "producer_repairs": {
+    "weak_transport": "0660a63a31",
+    "atomic_extraction_manifest": "a94fc6e080",
+    "scope": "Ordinary weak linkage transport and manifest completion; no application repair claim"
   }
 }
