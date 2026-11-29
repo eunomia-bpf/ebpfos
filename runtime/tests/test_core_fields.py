@@ -376,7 +376,8 @@ word unrelated(void){return untouched.pointer!=0;}
             'static void *(*find)(void*,const void*)=(void*)1;'
             '__attribute__((noinline)) word service_step(struct state *p){p->value+='+str(delta)+';'+
             ('p->added+='+str(3*delta)+';return p->value+p->added;}' if addition else 'return p->value;}')+
-            '__attribute__((section("socket"),used)) int probe(void *ctx){unsigned key=0;struct state *p=find(&originals,&key);if(!p)return 0;return service_step(p);}'
+            '__attribute__((noinline)) word service_from_member(word *member){return service_step((struct state*)((char*)member-__builtin_offsetof(struct state,value)));}'
+            '__attribute__((section("socket"),used)) int probe(void *ctx){unsigned key=0;struct state *p=find(&originals,&key);if(!p)return 0;return service_from_member(&p->value);}'
             '__attribute__((section("socket"),used)) int probe_second(void *ctx){unsigned key=1;struct state *p=find(&originals,&key);if(!p)return 0;return service_step(p);}'
             '__attribute__((noinline)) word release(void *p){return ((volatile struct original *)p)->padding;}'
             '__attribute__((section("socket"),used)) int forget(void *ctx){unsigned key=0;struct state *p=find(&originals,&key);if(!p)return 0;release(p);return 0;}'
