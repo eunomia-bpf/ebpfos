@@ -1776,6 +1776,7 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
             toolchain.path('bpf-codegen'), reuse_prepared=output)
     assert not packaged
+    settled = (output/'7/inputs.json').stat().st_mtime
     os.utime(image, (settled+1, settled+1))
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
             toolchain.path('bpf-codegen'), reuse_prepared=output)
