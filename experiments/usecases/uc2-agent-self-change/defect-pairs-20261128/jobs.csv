@@ -69,3 +69,7 @@ job,task,returncode,receipt
 2763,SOURCE_WITNESS_RANGE_BUILD,0,/workspaces/store/queue/job-2763/trials/1795973307546309098/receipt.json
 2764,SOURCE_WITNESS_RANGE_UNIT,0,/workspaces/store/queue/job-2764/trials/1795973456642814389/receipt.json
 2765,PAIR100_PRODUCER_CALLER_RANGES,0,/workspaces/store/queue/job-2765/trials/1795973480985372953/receipt.json
+2766,SOURCE_WITNESS_SSA_BUILD,0,/workspaces/store/queue/job-2766/trials/1795973724052391077/receipt.json
+2767,SOURCE_WITNESS_SSA_UNIT_BUILD,0,/workspaces/store/queue/job-2767/trials/1795973808413950119/receipt.json
+2768,SOURCE_WITNESS_SSA_UNIT,0,/workspaces/store/queue/job-2768/trials/1795973817639267666/receipt.json
+2769,PAIR100_PRODUCER_SSA_CALLER_RANGES,0,/workspaces/store/queue/job-2769/trials/1795973826464554891/receipt.json
