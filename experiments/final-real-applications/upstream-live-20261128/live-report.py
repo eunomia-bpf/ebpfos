@@ -6,7 +6,7 @@ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source',type=Pa
 if a.stream_plan:
     stream_plan=json.loads(a.stream_plan.read_text());a.switching_only=True;a.switches=len(stream_plan['records'])+1
 def read_json(path,default=None):
- for ext,reader in [('',lambda p:p.read_bytes()),('.gz',lambda p:gzip.decompress(p.read_bytes())),('.xz',lambda p:lzma.decompress(p.read_bytes()))]:
+ for ext,reader in [('',lambda p:p.read_bytes()),('.gz',lambda p:gzip.decompress(p.read_bytes())),('.gz.gz',lambda p:gzip.decompress(gzip.decompress(p.read_bytes()))),('.xz',lambda p:lzma.decompress(p.read_bytes()))]:
   candidate=Path(str(path)+ext)
   if candidate.exists():return json.loads(reader(candidate))
  return default
@@ -195,9 +195,12 @@ if a.stream_plan:
         loads={copy['load']['program']:copy['load'] for function in receipt.get('functions',[])
                for copy in function.get('copies',[])if copy.get('load')}
         log_path=a.source/('guest/stream-'+str(index-1)+'/loader.log.gz')
+        if not log_path.exists()and Path(str(log_path)+'.gz').exists():log_path=Path(str(log_path)+'.gz')
         diagnostics=[]
         if log_path.exists():
-            diagnostics=list(dict.fromkeys(line for line in gzip.decompress(log_path.read_bytes()).decode(errors='replace').splitlines()
+            data=gzip.decompress(log_path.read_bytes())
+            if log_path.name.endswith('.gz.gz'):data=gzip.decompress(data)
+            diagnostics=list(dict.fromkeys(line for line in data.decode(errors='replace').splitlines()
                 if 'failed to find BTF for extern' in line or 'failed to find the address for kernel symbol' in line
                 or 'variable args is unsupported' in line or 'pipeline bug: load ' in line))
         for member in functions:

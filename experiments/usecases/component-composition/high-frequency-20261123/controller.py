@@ -11,6 +11,7 @@ import gzip
 import json
 import os
 import signal
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -279,6 +280,38 @@ def image_segments(args):
         finally:args.result.write_text(json.dumps(result,indent=2)+'\n')
 
 
+def stream_receipt_summary(path):
+    """Decode the full receipt in a short-lived process, retaining it raw."""
+    full=json.loads(path.read_text())
+    summary={key:full.get(key)for key in ('returncode','publication_error','restoration_error',
+        'loaded_programs','linked_entries','restored_entries','refused','operations_tables')}
+    summary['operations_tables']=full.get('operations_tables',[])
+    keys=('object','program','program_id','load_error','execution_tier')
+    summary['functions']=[dict(copies=[dict(load={key:load.get(key)for key in keys})
+        for copy in function.get('copies',[])if(load:=copy.get('load'))])for function in full.get('functions',[])]
+    return summary
+
+
+def read_stream_receipt(path):
+    return json.loads(subprocess.check_output([sys.executable,str(Path(__file__).resolve()),
+        '--stream-receipt-summary',str(path)]))
+
+
+def retain_stream_evidence(paths):
+    """Keep each closed evidence file losslessly compressed on guest RAMFS."""
+    retained=[]
+    for path in paths:
+        if not path.is_file():continue
+        status=path.stat();pending=path.with_name(path.name+'.compressing')
+        with path.open('rb')as source,pending.open('wb')as raw:
+            with gzip.GzipFile(filename='',mode='wb',fileobj=raw,compresslevel=1,mtime=0)as target:
+                shutil.copyfileobj(source,target,1024*1024)
+        os.replace(pending,path);target=path.with_name(path.name+'.gz');path.rename(target)
+        os.utime(target,ns=(status.st_atime_ns,status.st_mtime_ns))
+        retained.append(dict(path=str(target),original_bytes=status.st_size,retained_bytes=target.stat().st_size))
+    return retained
+
+
 def stream_segments(args):
     """Select retained cumulative versions with the existing rule API.
 
@@ -331,7 +364,7 @@ def stream_segments(args):
                             inventory=json.loads(subprocess.check_output([str(args.bpftool),'-j','prog','show']))
                             retained,held=retain_version(lib,inventory,loader.pid,row['commit'],folder/'retained.json')
                             opened.extend(retained.values());step['retained_version']=held
-                            staged_receipt=json.loads(receipt.read_text())
+                            staged_receipt=read_stream_receipt(receipt)
                             loaded_rows=staged_receipt.get('functions',[])
                             for table in staged_receipt.get('operations_tables',[]):
                                 if not table['populated']:continue
@@ -366,11 +399,13 @@ def stream_segments(args):
                         step['loader_returncode']=loader.wait()
                 step['staging_ns']=time.monotonic_ns()-begin
                 if receipt.exists():
-                    full=json.loads(receipt.read_text())
+                    full=read_stream_receipt(receipt)
                     step['receipt']={k:full.get(k)for k in ('returncode','publication_error','restoration_error',
                         'loaded_programs','linked_entries','restored_entries','refused')}
                     # Keep full diagnostics in the receipt file, never dump verifier states.
                 else:step['errors'].append('loader produced no receipt')
+                step['evidence_retention']=retain_stream_evidence([receipt,folder/'loader.log',
+                    folder/'retained.json',folder/'retained.json.acquired.json'])
             else:step['errors'].append(row.get('cause','no produced package'))
             array=(Function*len(current))(*current.values());arrays.append(array)
             operations=(C.c_int*len(current_operations))(*current_operations.values());arrays.append(operations)
@@ -627,6 +662,7 @@ def main():
     parser.add_argument('--retained-version',default='ext4/upstream-native-2470')
     parser.add_argument('--retention-result',type=Path,default=Path('/output/retained-version.json'))
     parser.add_argument('--hold-program-fds',type=Path,help=argparse.SUPPRESS)
+    parser.add_argument('--stream-receipt-summary',type=Path,help=argparse.SUPPRESS)
     parser.add_argument('--retained-command',nargs=argparse.REMAINDER,
         help='hold the parent loader programs until guest shutdown, then exec this workload')
     parser.add_argument('--retention-plan',action='store_true',help='host data only, from retained observations')
@@ -654,6 +690,7 @@ def main():
             function_record_bytes=C.sizeof(Function),retain_stored_addresses=args.retain_stored_addresses,
             stored_selection=chosen and dict(sites=chosen['sites'],objects=len(chosen['objects']),programs=len(chosen['programs'])),
             retention_result=str(args.retention_result),build=False,guest_syscalls=False)))
+    elif args.stream_receipt_summary:print(json.dumps(stream_receipt_summary(args.stream_receipt_summary)))
     elif args.hold_program_fds:hold_program_fds(args.hold_program_fds,args.retention_result)
     elif args.retained_command:retained_command(args)
     elif args.retention_plan:

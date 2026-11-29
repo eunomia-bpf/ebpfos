@@ -593,7 +593,7 @@ def segmented_publication_script(a,captures=None):
     command=child if getattr(a,'image_only_segments',False)else('/image-link --result /output/tx-1-1.json --jit-metadata '+
         ('--load-verified-tiers 'if getattr(a,'load_verified_tiers',False)else'')+'/switch/image.tsv -- '+child)
     if getattr(a,'update_stream',None):
-        command=control.replace('--entry-segments','--update-stream /update-stream.json')
+        command='/bin/busybox setsid '+control.replace('--entry-segments','--update-stream /update-stream.json')
     return '''(
 while [ ! -f /output/host-load-active ] && [ ! -f /output/host-finished ]; do $bb sleep .05; done
 round=1; rule=1
@@ -617,7 +617,12 @@ segment_build_pid=$!
 $bb touch /output/segment-workloads-ready
 '''if a.build_data_disk else'')+'''
 wait "$loader_pid"
-echo $? > /output/segment-loader.rc
+loader_rc=$?
+echo "$loader_rc" > /output/segment-loader.rc
+'''+('''if [ "$loader_rc" -ne 0 ]; then
+ $bb kill -KILL "-$loader_pid" 2>/dev/null || :
+fi
+'''if getattr(a,'update_stream',None)else'')+'''
 '''+('''$bb cat /proc/meminfo > /output/segment-meminfo-after-loader
 '''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
 kill "$monitor_pid" "$tail_pid" 2>/dev/null
@@ -714,7 +719,7 @@ done
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
         script=script.replace(' CS2_WORKLOAD_START)',
             ' COMPOSE_WITNESS_GO) $bb touch /output/m10-go-$2-$3 ;;\n COMPOSE_WITNESS_RELEASE) $bb touch /output/m10-release-$2-$3 ;;\n COMPOSE_WITNESS_CLOSED) $bb touch /output/m10-closed ;;\n COMPOSE_RETIRED_GO) $bb touch /output/m10-retired-go-$2 ;;\n COMPOSE_RETIRED_RELEASE) $bb touch /output/m10-retired-release-$2 ;;\n CS2_WORKLOAD_START)')
-        return observed_launch(script)
+        return observed_launch(script,compress_counts=bool(getattr(a,'update_stream',None)))
     if a.package:
         captures=None
         if getattr(a,'capture_loader',False):
@@ -750,7 +755,7 @@ done
                 'baseline',a.image,a.run,'rollback',None)+'snapshot after\n')
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
                               diagnostic+'$bb touch /output/upgrade-done\necho CS2_NETWORK_READY > /dev/console')
-    return observed_launch(script)
+    return observed_launch(script,compress_counts=bool(getattr(a,'update_stream',None)))
 
 
 def switch_syscall_times(out):

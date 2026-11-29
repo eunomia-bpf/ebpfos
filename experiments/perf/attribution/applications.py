@@ -202,7 +202,7 @@ done
 '''
 
 
-def observed_launch(text, *, describe_system=False):
+def observed_launch(text, *, describe_system=False,compress_counts=False):
     """Bracket the complete application arm with the shared load observer."""
     return ((system_description() if describe_system else '')+
             '/bin/busybox cat /proc/meminfo > /output/meminfo-before-apps\n'
@@ -210,7 +210,8 @@ def observed_launch(text, *, describe_system=False):
             'echo $? > /output/bpf-stats-enable.rc\n'
             'PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.12 /measure-observations.py '
             '--guest-bpf-stats --definitions /definition-programs.json --stop-file /output/program-counts-stop '
-            '> /output/program-counts.jsonl 2>/output/program-counts.stderr &\n'
+            +('--output /output/program-counts.jsonl.gz > /output/program-counts.stdout 'if compress_counts else'> /output/program-counts.jsonl ')+
+            '2>/output/program-counts.stderr &\n'
             'stats_pid=$!\n'
             '/bin/busybox cat /proc/stat > /output/contention-start.stat\n'
             'echo CASE_APPLICATIONS_START > /dev/console\n'+text+

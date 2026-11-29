@@ -102,6 +102,32 @@ def controls(out, *, reader=None, checker=None):
         dict(id=2,name='other-version',pids=[dict(pid=11)],bytes_jited=500,bytes_memlock=4096)],10,'candidate')
     assert len(plan['programs']) == 1 and plan['bytes_jited'] == 100 and plan['bytes_memlock'] == 4096
     rows.append(dict(case='holder-version-id-and-memory', result='pass', detail='distinct program IDs counted once; other loader excluded'))
+    # A stream controller needs only IDs and outcomes from its large receipt;
+    # a fresh child decodes it, and every full evidence byte stays retained.
+    import gzip
+    from unittest.mock import patch
+    receipt=out/'stream-receipt.json'
+    full=dict(returncode=0,operations_tables=[dict(populated=True,map_id=23,target_id=9)],
+        functions=[dict(scope_records={'large':'source detail '*1024},copies=[dict(load=dict(
+            object='object.o',program='entry',program_id=42,load_error=0,execution_tier='trusted',
+            diagnostic='full retained diagnostic'))])])
+    original=json.dumps(full).encode();receipt.write_bytes(original)
+    summary=holder.read_stream_receipt(receipt)
+    assert summary['functions'][0]['copies'][0]['load']==dict(object='object.o',program='entry',
+        program_id=42,load_error=0,execution_tier='trusted')
+    assert summary['operations_tables']==full['operations_tables']
+    kept=holder.retain_stream_evidence([receipt])
+    assert gzip.decompress(Path(kept[0]['path']).read_bytes())==original
+    assert kept[0]['original_bytes']==len(original) and not receipt.exists()
+    from runtime.measure import host_contention as observations
+    definitions=out/'stream-definitions.json';definitions.write_text(json.dumps([dict(program='entry',function='body')]))
+    stop=out/'stream-stopped';stop.touch();counts=out/'program-counts.jsonl.gz'
+    sample=dict(monotonic_ns=123,programs=[dict(id=42,name='entry',run_cnt=7)],errors=[])
+    with patch.object(observations,'guest_program_snapshot',return_value=sample):
+        observations.sample_guest_programs(definitions,stop,.1,counts)
+    with gzip.open(counts,'rt')as stream:observed=json.loads(stream.read())
+    assert observed['monotonic_ns']==123 and observed['programs'][0]['run_cnt']==7
+    assert observed['positive_named_definitions_observed']==['body']
     # Exercise only the userspace witness. Host files cannot establish that
     # the frozen guest dispatched a private callback or retained BPF code.
     import time
@@ -144,6 +170,16 @@ def controls(out, *, reader=None, checker=None):
     assert '--jit-metadata --load-verified-tiers /switch/image.tsv' in mixed
     shell.with_name('verified-segments.sh').write_text(mixed)
     subprocess.run(['sh','-n',str(shell.with_name('verified-segments.sh'))],check=True)
+    segment_args.update_stream=Path('/update-stream.json')
+    streamed=network.segmented_publication_script(segment_args)
+    assert '/bin/busybox setsid /usr/bin/python3.12 /segment-control.py' in streamed
+    assert '$bb kill -KILL "-$loader_pid"' in streamed
+    shell.with_name('stream-segments.sh').write_text(streamed)
+    subprocess.run(['sh','-n',str(shell.with_name('stream-segments.sh'))],check=True)
+    from experiments.perf.attribution.applications import observed_launch
+    gzip_launch=observed_launch(streamed,compress_counts=True)
+    assert '--output /output/program-counts.jsonl.gz' in gzip_launch
+    subprocess.run(['sh','-n'],input=gzip_launch,text=True,check=True)
     rows.append(dict(case='callback-post-loader-barrier',result='pass',
         detail='post-rollback I/O follows the original loader exit; shell syntax valid; timed segment settings unchanged'))
     from tools.aot.prepare import census_tiers

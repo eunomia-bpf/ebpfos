@@ -377,20 +377,23 @@ def positive_program_definitions(programs, names):
     return observed, ambiguous
 
 
-def sample_guest_programs(definitions, stop_file, interval):
+def sample_guest_programs(definitions, stop_file, interval, output=None):
     """Keep positive named definitions as observations, never total AOT coverage."""
     names = json.loads(definitions.read_text())
     observed = set()
-    while True:
-        sample = guest_program_snapshot()
-        current, ambiguous = positive_program_definitions(sample['programs'],names)
-        observed.update(current)
-        sample.update(positive_named_definitions_observed=sorted(observed),
-                      ambiguous_positive_programs=ambiguous,total_executed_definitions=None)
-        print(json.dumps(sample),flush=True)
-        if stop_file.exists():
-            break
-        time.sleep(interval)
+    import sys
+    from contextlib import nullcontext
+    with (gzip.open(output,'wt',compresslevel=1)if output else nullcontext(sys.stdout))as stream:
+        while True:
+            sample = guest_program_snapshot()
+            current, ambiguous = positive_program_definitions(sample['programs'],names)
+            observed.update(current)
+            sample.update(positive_named_definitions_observed=sorted(observed),
+                          ambiguous_positive_programs=ambiguous,total_executed_definitions=None)
+            print(json.dumps(sample),file=stream,flush=True)
+            if stop_file.exists():
+                break
+            time.sleep(interval)
 
 
 def cohort_table(cohorts, output):
@@ -1059,7 +1062,7 @@ if __name__ == '__main__':
                     if type_id==args.function_type_id:
                         print('jit',args.jit_name,row['id'],format(address,'x'),length,'btf_function',0,sep='\t')
     elif args.guest_bpf_stats:
-        sample_guest_programs(args.definitions,args.stop_file,args.interval)
+        sample_guest_programs(args.definitions,args.stop_file,args.interval,args.output)
     else:
         print(json.dumps(dict(rows=cohort_table(args.cohort, args.output),
                               output=str(args.output), scope='retained observations; no timing correction or outlier exclusion')))
