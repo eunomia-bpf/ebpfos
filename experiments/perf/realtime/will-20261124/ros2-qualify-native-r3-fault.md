@@ -3438,3 +3438,20 @@ comment and returned false; comparing the actual definition returns true.
 Allocation/free remain kvrealloc/kvfree. Full raw stays in the store;
 task-visitor-producer-2485/summary.json records the compiled closure. This
 does not establish runtime correctness or identify the bad address's origin.
+
+The actual ten-root package passes original1640scoped preparation with
+40plans/four previews/14generated shells parsing successfully.2487/trial
+1795926784283407137 starts04:33:04UTC on4304b50597,VERIFY/kvm8GiB reference
+and12GiB address-space limit;20GiB was available before submission. Its
+actual live queue command resolves to the exact trial request and unchanged
+original40-arm CLI. The first queue lookup mistakenly selected adjacent2486;
+the subsequent lookup explicitly selects2487and confirms its real request,
+lane,group,memory,cwd and Running state. No execution claim uses2486.
+Global bootstrap ready precedes scoped publication and its owner remains
+through guest shutdown. The one package stays fixed while2487reads it.
+No standalone diagnostic guest is repeated. This is the changed component's
+single scoped attempt after the named publication-address failure, with the
+callback-boundary attribution still explicitly hypothetical. No new
+publication success, deadline, p99, completion interval or TPS is yet claimed.
+Small selection is task-visitor-scoped-start-2487/selection.json; full raw
+stays in20261129-verify-ros2-scopes-task-visitor.
