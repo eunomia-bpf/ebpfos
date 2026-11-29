@@ -1,0 +1,53 @@
+{
+  "job": 2655,
+  "trial": "1795953340822380998",
+  "request": {
+    "command": [
+      "prlimit",
+      "--as=8589934592",
+      "--",
+      "python3",
+      "experiments/usecases/update-stream-20261124/packages.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-controller-loaded-exit-20261129",
+      "--load-linked-package",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-linked-stage-12-20261129/stage-12/package",
+      "--load-linked-package",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-13-20261129/stage-13/package",
+      "--load-linked-package",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-14-20261129/stage-14/package",
+      "--load-linked-package",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-16-20261129/stage-16/package",
+      "--load-linked-package",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-17-20261129/stage-17/package",
+      "--load-linked-package",
+      "/workspaces/store/trees/edit-loop-native/raw/update-stream-native-seq-stage-18-20261129/stage-18/package",
+      "--load-linked-controller-plan",
+      "/workspaces/repository/experiments/usecases/update-stream-20261124/named-repair-20261128/extent-tree-focus/controller-loaded-exit-plan.json",
+      "--map-create-package",
+      "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native"
+    ],
+    "cwd": "/workspaces/repository",
+    "lane": "USECASE",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 8.0,
+    "task": "2655",
+    "key": "job-2655",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-2655"
+  },
+  "memory_available_gib_before_launch": 23,
+  "dry_run": {
+    "returncode": 0,
+    "payload_bytes": 51543212,
+    "memory_mib": 2048,
+    "cpus": 4,
+    "application_timing": false,
+    "image_compilation": 0
+  },
+  "result_at_submission": null,
+  "scope": "named2631 controller exit139 isolation;same six retained packages with no applications,Source compilation or timed windows;faulthandler enabled"
+}
