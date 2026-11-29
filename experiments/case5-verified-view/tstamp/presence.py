@@ -2,8 +2,8 @@
 
 A fix can only make the verified view differ if the frozen image lacks it. For
 each fix that touches a published name, this compares the patch's own changed
-lines against the frozen kernel sources: every line the patch adds should be
-there and every line it removes should be gone when the fix is in the image.
+lines against the frozen kernel sources: the lines the patch adds exist there
+only if the fix was applied, so how many of them are present is the test.
 
 Short and boilerplate lines (braces, declarations, include lines) occur in
 unrelated code, so they are skipped; the longest few distinctive lines are
@@ -17,6 +17,14 @@ removed line can be missing because the tree is older, not because the fix is
 applied. A deletion-only patch, which has no added line to test, is
 `deletion-applied` or `deletion-absent`; one with no measurable line is
 `unmeasured`.
+
+Matching lines are not proof a fix landed, because a fix can restore text that
+existed before the commit it repairs. So a fix that declares a base commit
+(`Fixes:` in its message) which is itself one of the candidates is judged
+against it: if the base is not wholly in the image, the fix cannot be either,
+and it is marked `base-absent` with the base it needs. a522dd871024 is the one
+such case here -- it adds the two lines its own base, 669bb5af15d4, changed,
+but that base reads partial 1/4, so the image predates both.
 
     presence.py --index <upstream-index.json> --publication publication-1622.csv \
                 --kernel <kernel tree> --out presence.csv
@@ -65,11 +73,14 @@ def main():
                 if target.is_file() else None
         return cache[path]
 
+    entries = json.loads(args.index.read_text())
+    candidates = [e for e in entries
+                  if set(e['functions']) & published]
+    # A fix's `Fixes:` ref is a 12-char abbreviation; resolve it to a candidate.
+    by_short = {e['commit'][:12]: e for e in candidates}
     rows = []
-    for entry in json.loads(args.index.read_text()):
+    for entry in candidates:
         touched = sorted(set(entry['functions']) & published)
-        if not touched:
-            continue
         patch_text = Path(entry['patch']).read_text(errors='replace')
         message = patch_text.split('\ndiff --git')[0]
         added = removed = 0
@@ -107,15 +118,29 @@ def main():
             verdict = 'deletion-applied' if removed_hit == removed else 'deletion-absent'
         else:
             verdict = 'unmeasured'
+        bases = [by_short[f[:12]] for f in (entry.get('fixes') or [])
+                 if f[:12] in by_short]
         rows.append(dict(commit=entry['commit'], merged=entry['merged_date'][:10],
                          functions=' '.join(touched), verdict=verdict,
                          added=f'{added_hit}/{added}', removed=f'{removed_hit}/{removed}',
+                         base=' '.join(b['commit'][:12] for b in bases),
                          absent_files=' '.join(missing_files),
                          refactor='yes' if 'No functional changes' in message else 'no',
-                         selftests=' '.join(Path(p).name for p in (entry.get('userspace_test_paths') or []))))
+                         selftests=' '.join(Path(p).name for p in (entry.get('userspace_test_paths') or [])),
+                         _bases=[b['commit'] for b in bases]))
+    # Matching lines do not prove a fix landed: a fix can restore text an earlier
+    # commit changed. If a fix declares a base that is itself a candidate, and
+    # that base is not wholly in the image, the fix cannot be either.
+    settled = {r['commit']: r['verdict'] for r in rows}
+    for row in rows:
+        blocking = [b for b in row['_bases']
+                    if settled[b] not in ('in-image', 'deletion-applied')]
+        if blocking:
+            row['verdict'] = 'base-absent'
+            row['base'] = ' '.join(b[:12] for b in blocking)
     rows.sort(key=lambda r: (r['merged'], r['commit']))
     columns = ('commit', 'merged', 'functions', 'verdict', 'added', 'removed',
-               'refactor', 'selftests', 'absent_files')
+               'base', 'refactor', 'selftests', 'absent_files')
     with args.out.open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=columns, extrasaction='ignore')
         writer.writeheader()
@@ -125,7 +150,8 @@ def main():
         counts[row['verdict']] = counts.get(row['verdict'], 0) + 1
     print(json.dumps(dict(touching_published=len(rows), verdicts=counts), indent=1))
     for row in rows:
-        if row['verdict'] in ('in-image', 'deletion-applied', 'deletion-absent', 'unmeasured'):
+        if row['verdict'] in ('in-image', 'base-absent', 'deletion-applied',
+                               'deletion-absent', 'unmeasured'):
             print(f"{row['verdict']:16} {row['commit'][:12]} {row['functions']} "
                   f"added {row['added']} removed {row['removed']} {row['absent_files']}")
 
