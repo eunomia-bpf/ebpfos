@@ -2657,3 +2657,11 @@ def test_diagnostics_reader_accepts_plain_and_gzipped_records(tmp_path):
     (tmp_path/'diagnostics.json.gz').unlink()
     with __import__('pytest').raises(FileNotFoundError):
         census_diagnostics(tmp_path)
+    # The same rule serves another retained name, the extraction index.
+    from tools.common import retained_json
+    json.dump(rows, open(tmp_path/'index.json', 'w'))
+    assert retained_json(tmp_path, 'index.json') == rows
+    with gzip.open(tmp_path/'index.json.gz', 'wt') as stream:
+        json.dump(rows, stream)
+    (tmp_path/'index.json').unlink()
+    assert retained_json(tmp_path, 'index.json') == rows

@@ -101,7 +101,8 @@ def lower_batch(compiler, native, records, jobs):
 
 def collect(units, sources):
     """compilation.json for preparation, with each unit's function from the extraction index."""
-    functions = {row['name']: row['function'] for row in json.loads((Path(sources)/'index.json').read_text())}
+    from tools.common import retained_json
+    functions = {row['name']: row['function'] for row in retained_json(Path(sources), 'index.json')}
     names = sorted(path.stem for path in Path(sources).glob('*.bc'))
     def one(name):
         return dict(json.loads((Path(units)/name/'result.json').read_text()), function=functions[name])
