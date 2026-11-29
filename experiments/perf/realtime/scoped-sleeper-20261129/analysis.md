@@ -205,3 +205,15 @@ OOM recovery and the timer's benefit is still required; the payload result
 alone is not such evidence. The old group's additional failed definition
 is watchdog_check_skew_remote/load_error-2, compared with its retained
 control load; old/new loop findings remain explicit rather than removed.
+
+The named-defect corrective cohort2780/trial1795974956486205983 starts
+17:55:58UTC on adeef425d4,VERIFY/kvm8GiB reference and12GiB address-space
+limit;26GiB is available before submission. Actual selected command,
+request,lane,group and cwd match. It runs the original40plans with the
+corrected compact package and unchanged timer code,global bootstrap,
+map-create holders,4vCPU4096MiB guest,commands and timing definitions.
+There is no quiet-host condition or workload reduction. Both packages stay
+fixed until this reader finishes. This is a repair of the demonstrated
+packing regression;2650's data stays separate. No guest recovery or timing
+benefit follows from selection. The request and
+[selection record](corrective-selection-2780.json) are retained here.
