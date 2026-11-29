@@ -192,7 +192,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 已有证据：
 - c642 上 1910–1921（final-20261122）：选中进程映射 page 0 在 7/7 次启动中成功，peer 0/7，两镜像都是，trusted 层。
-- PostgreSQL 绑定臂中位 1414.72/1669.16 TPS（Native 2023 / AOT 2030，各三窗 30 s、发布/恢复错误 0、receipt 记 verified 0 / trusted 1；`final-current-20261123/analysis.md`）。整机臂 1417.98/1521.63 TPS 来自更早的另一批共享主机窗口，记录原文"these observations support successful bound application execution, **not a paired causal speedup**"；同文件还限定：这一臂只特化 socket 分配路径上的 `sk_alloc`，**不测** page-cache 分配策略，也不代表 PostgreSQL 的每一次分配。
+- PostgreSQL 绑定臂中位 **Native 1414.718661 / AOT 1669.156579 TPS**（2023 / 2030，各三次启动、10 s 预热 + 30 s 测量、发布/恢复错误 0、receipt 记 verified 0 / trusted 1；**六次启动各自的数都在记录里，离散很大**：Native 1414.718661 / 1207.107806 / 1703.980046、AOT 1718.222051 / 1642.116313 / 1669.156579，所以这两个中位不是稳定值；AOT 的 2030 还是修掉"90 s readiness 轮询超时"之后才完成的（原 2024 三次都超时、loader 其实已在起服务）——`final-current-20261123/analysis.md`）。整机臂 1417.98/1521.63 TPS 来自更早的另一批共享主机窗口，记录原文"these observations support successful bound application execution, **not a paired causal speedup**"；同文件还限定：这一臂只特化 socket 分配路径上的 `sk_alloc`，**不测** page-cache 分配策略，也不代表 PostgreSQL 的每一次分配。
 - 调试：nginx 原版/调试版吞吐 0.959（Native）和 1.018（AOT），都是单窗口，主机峰值 11.35/36.22。Native 2209（nginx PID 109）和 AOT 2216（PID 100）都是注入的 `prev->next` 损坏被**镜像里 Linux 自己的 `__list_del_entry_valid_or_report`（BTF 函数 565）**接住、内核打出 `list_del corruption` WARNING 且检查器返回 false。但**"机器继续运行"是 debugger 做的**：它恢复 8 字节链接并把返回寄存器强制改成 true，同一 guest 才跑完 nginx/PG/Redis 与完整性检查。记录原话 "Detection comes from the Linux checker; the repair is the debugger's"——两件事不能合成一句（`debug-20261123/analysis.md`、`summary.md` 第 58–64 行）。同一记录还限定：入口命中只证明该组件执行了，不证明每个内部检查器都跑了；shmem list-add 路径依赖透明大页，此镜像关闭 THP。
 - Wine64 共 16,384 个值全部一致。
 - 汇总在 summary.md（1b94a0d705）。
