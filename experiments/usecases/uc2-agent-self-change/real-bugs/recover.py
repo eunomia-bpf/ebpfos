@@ -501,9 +501,13 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
                 if len(codes) == 1:
                     row[side + '_load_error'] = codes.pop()
             row[side + "_load_gap"] = by_gap.get((str(pair["pair"]), side), {}).get("gap", "NONE")
+            row[side + "_refusal_scope"] = ((value or {}).get("refusal_scope") or sites.refusal_scope(pair.get(side + "_reason", ""), None)) if row[side + "_verdict"] == "rejected" else "NONE"
         row.update(refused_function="", refused_instruction="", source_file="", compiled_line="",
                    old_line="", old_hunk_start="", old_hunk_count="", new_hunk_start="",
                    new_hunk_count="", changed_hunk="", correspondence="NOT_REFUSED")
+        if row["old_refusal_scope"] == "PROGRAM":
+            row["correspondence"] = "PROGRAM_LEVEL_REFUSAL"
+            return row
         before = versions.get((pair["pair"], "old"))
         if not before or before.get("verdict") != "rejected":
             if row["old_verdict"] == "rejected":
@@ -582,9 +586,8 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
     summary = dict(pairs=len(pair_rows), version_slots=len(gap_rows),
                    fully_decided=sum(r["old_verdict"] in {"verified", "rejected"} and r["new_verdict"] in {"verified", "rejected"} and r["old_load_gap"] == "NONE" and r["new_load_gap"] == "NONE" for r in pair_rows),
                    changed_hunk_pairs=sum(r["changed_hunk"] == 1 for r in pair_rows),
-                   correspondence_open=sum(r["old_verdict"] == "rejected" and
-                                           r["changed_hunk"] == "" for r in pair_rows), verdict_pairs=sum(r["old_verdict"] in ("verified", "rejected") and
-                                     r["new_verdict"] in ("verified", "rejected") for r in pair_rows))
+                   correspondence_open=sum(((r['old_verdict'] == 'rejected' and r['changed_hunk'] == '') and r['old_refusal_scope'] != 'PROGRAM' for r in pair_rows)), verdict_pairs=sum(r["old_verdict"] in ("verified", "rejected") and
+                                     r["new_verdict"] in ("verified", "rejected") for r in pair_rows), program_level_refusals=sum(r["old_refusal_scope"] == "PROGRAM" for r in pair_rows))
     if not dry_run:
         out.mkdir(parents=True, exist_ok=True)
         for name, rows in (("version-load-gaps.csv", gap_rows), ("version-load-gap-counts.csv", counts),

@@ -173,6 +173,14 @@ def native_provider_gap(diagnostic):
     return match.group(1) if match else ""
 
 
+def refusal_scope(diagnostic, instruction):
+    if isinstance(instruction, int):
+        return "INSTRUCTION"
+    if native_provider_gap(diagnostic) or re.search('recursive\\ call\\ from\\ .*?\\(\\)\\ to\\ .*?\\(\\)', diagnostic):
+        return "PROGRAM"
+    return "UNAVAILABLE"
+
+
 def collect(out):
     reports = []
     for replay_path in sorted(Path(out).glob('*/replay.json')):
@@ -213,7 +221,8 @@ def collect(out):
                     input_error=error or '; '.join(capture_errors),
                     notes=notes(verdict.get('diagnostic', '')),
                     site_coverage='emitted notes only; A notes are subprogram-deduplicated',
-                                     native_provider=native_provider_gap(verdict.get("diagnostic", ""))))
+                                     native_provider=native_provider_gap(verdict.get("diagnostic", "")),
+                                     refusal_scope=refusal_scope(verdict.get("diagnostic", ""), verdict.get("instruction"))))
     return dict(report_only=True, versions=reports)
 
 
