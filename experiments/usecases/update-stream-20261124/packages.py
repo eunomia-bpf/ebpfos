@@ -282,9 +282,13 @@ def stream_plans(tree,out,repairs=()):
                 package=repair.get('package'),source_kernel=repair['source_kernel'],
                 entries=len(repair['entries']),layout_repair_result=repair['result'],
                 preparation='current-source repair: '+repair['status'])
+    # The completed stream retains the exact commit-time ordering already
+    # used for these inputs. Reading an upstream object from the partial
+    # kernel clone can lazily download a large pack, even for just a date.
+    saved=json.loads((ROOT/'experiments/usecases/update-stream-20261124/continuous-20261128/real-fixes.json').read_text())
+    timestamps={row['commit']:row['commit_unix']for row in saved['records']}
     def dated(row):
-        stamp=subprocess.check_output(['git','-C',str(tree/'kernel'),'show','-s','--format=%ct',row['commit']],text=True).strip()
-        return dict(row,commit_unix=int(stamp),cause=row.get('preparation',''))
+        return dict(row,commit_unix=timestamps[row['commit']],cause=row.get('preparation',''))
     with ThreadPoolExecutor(max_workers=16)as pool:fixes=list(pool.map(dated,fixes))
     fixes.sort(key=lambda row:(row['commit_unix'],row['commit']))
     out.mkdir(parents=True,exist_ok=True)
