@@ -158,8 +158,10 @@ class GuestLifecycle(unittest.TestCase):
         context=TaskContext.__new__(TaskContext)
         context.context=dict(percpu_offset=32,comm_offset=16,pid_offset=0,tgid_offset=4,
             cgroups_offset=40,dfl_cgrp_offset=8,kn_offset=16,id_offset=24)
-        task_memory={gs+32:task,task:123|(120<<32),task+16:int.from_bytes(b'cc1\0\0\0\0\0','little'),
+        task_memory={gs+32:task,task:123|(120<<32),task+8:0,task+16:int.from_bytes(b'cc1\0\0\0\0\0','little'),
             task+24:0,task+40:task+256,task+264:task+512,task+528:task+768,task+792:271}
+        task_bytes={address+i:byte for address,value in task_memory.items()
+                    for i,byte in enumerate(value.to_bytes(8,'little'))}
         class Monitor:
             def __init__(self,path): pass
             def command(self,name,arguments=None):
@@ -170,9 +172,10 @@ class GuestLifecycle(unittest.TestCase):
                                 (regs['RIP'],regs['RSP'],regs['RBP'],gs))
                     if arguments['command-line'].startswith('x '):
                         fields=arguments['command-line'].split();address=int(fields[-1],16)
-                        if address in task_memory:
-                            size=int(fields[1][1:-2]);return '%016x: '%address+' '.join(
-                                '0x%016x'%task_memory[address+8*i]for i in range(size))
+                        size=int(fields[1][1:-2])
+                        if all(address+i in task_bytes for i in range(size*8)):
+                            return '%016x: '%address+' '.join('0x%016x'%int.from_bytes(
+                                bytes(task_bytes[address+8*i+j]for j in range(8)),'little')for i in range(size))
                         return 'Cannot access memory'
                     return ''
             def close(self): commands.append('close')
