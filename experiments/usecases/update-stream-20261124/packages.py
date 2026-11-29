@@ -70,6 +70,15 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
     from tools.aot.outputs import restore_retained
     identities=json.loads(Path(source_identities).read_text())['functions']if source_identities else []
     stream_rows={row['commit']:row for row in csv.DictReader((ROOT/'experiments/usecases/update-stream-20261124/stream.csv').open())}
+    # Macro-generated definitions can be absent from the original Native
+    # function inventory and the patch's named C functions. A source-qualified
+    # request selects its existing retained TU without guessing a provider.
+    qualified={}
+    for value in functions:
+        if ':'in value:
+            logical,name=value.rsplit(':',1)
+            qualified.setdefault(logical,set()).add(name)
+    functions={value for value in functions if ':'not in value}
     grouped={};indexes=set();ports={}
     if input_port:
         from importlib import import_module
@@ -109,7 +118,7 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
                     logical,name=spelling.rsplit(':',1)
                     additions.setdefault(logical,set()).add(name)
         selected={str(Path(row['unit']).parent.parent.parent)for row in rows
-                  if not functions or row['function']in functions}
+                  if (not functions and not qualified)or row['function']in functions}
         for row in rows:
             path=Path(row['unit'])
             if not path.is_relative_to(folder/'producer'):continue
@@ -136,6 +145,20 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
             if extra and functions and not functions.intersection(known):
                 item['lower_functions']=extra;item['functions']=extra
             else:item['units'].append(str(unit));item['functions'].append(row['function'])
+        for logical,names in qualified.items():
+            proposal=folder/'producer/candidate-units'/logical
+            definition=proposal/'proposal.json'
+            if not definition.exists():continue
+            description=json.loads(definition.read_text());known=set(description['functions'])
+            additional=names-known
+            existing=[row for row in rows if row['function']in names and
+                      Path(row['unit']).is_relative_to(proposal)]
+            item=grouped.setdefault(str(proposal),dict(proposal=str(proposal),units=[],functions=[]))
+            item['units']=sorted(set(item['units'])|{str(Path(row['unit']).parent)for row in existing})
+            item['functions']=sorted(set(item['functions'])|names)
+            if additional:
+                item['additional_functions']=sorted(set(item.get('additional_functions',[]))|additional)
+                if not item['units']:item['lower_functions']=item['additional_functions']
         if input_port:
             # A failed frontend has a retained proposal but no extracted unit
             # path in the inventory. Refresh its requested source too; successful
@@ -619,7 +642,7 @@ def main():
     parser.add_argument('--map-create-package',type=Path,help='reuse the existing Native map_create component bootstrap for focused loading')
     parser.add_argument('--link-produced-stream',action='store_true',help='link retained emitted objects without Source or LLVM emission')
     parser.add_argument('--coalesce-version',action='store_true',help='emit each version as one existing multi-entry component/BTF module')
-    parser.add_argument('--refresh-function',action='append',default=[])
+    parser.add_argument('--refresh-function',action='append',default=[],help='existing provider name or source/path.c:name for a new definition in a retained TU')
     parser.add_argument('--stream-source-identities',type=Path,help='retained Native C declarations for static-name restoration before lowering')
     parser.add_argument('--stream-input-port',type=Path,help='apply a retained input-only port and refresh only its proposed translation units')
     parser.add_argument('--stream-changed-inputs',type=Path,action='append',default=[],help='refresh results whose changed Source members need every holding component re-emitted')

@@ -17,6 +17,23 @@ from tools.aot.census import prepare
 
 
 def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
+    # Generated Source definitions need not have existed in the old Native
+    # inventory. An explicit retained-TU request lowers only the new names.
+    from importlib import import_module
+    stream=import_module('experiments.usecases.update-stream-20261124.packages')
+    tree=tmp_path/'refresh-tree';stage=tree/stream.STREAM/'stage-13'
+    proposal=stage/'producer/candidate-units/fs/example.c'
+    unit=proposal/'compiled/0';unit.mkdir(parents=True)
+    (proposal/'proposal.json').write_text(json.dumps(dict(functions=['old_root'])))
+    index=stage/'producer/candidate-units.tsv'
+    index.write_text('function\tunit\nold_root\t'+str(unit/'lowered.bc')+'\n')
+    (stage/'production-result.json').write_text(json.dumps(dict(source_units=str(index))))
+    result=stream.refresh_stream_inputs(tree,tmp_path/'refresh-plan',[13],
+        {'fs/example.c:generated_iterator','fs/example.c:generated_stub'},dry_run=True)
+    assert len(result['records'])==1
+    request=result['records'][0]
+    assert request['additional_functions']==request['lower_functions']==['generated_iterator','generated_stub']
+    assert request['units']==[] and json.loads((proposal/'proposal.json').read_text())['functions']==['old_root']
     # After replacing a retained producer input, logical-path restoration
     # selects its newest bytes and preserves the previous raw input.
     from tools.aot.outputs import compress_retained,restore_retained
