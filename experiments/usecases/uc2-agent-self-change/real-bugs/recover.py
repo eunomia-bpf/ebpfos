@@ -481,6 +481,12 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
         provider = (version or {}).get("native_provider", "")
         if provider:
             result.update(gap="NATIVE_OR_PROVIDER_SYMBOL", symbol=provider)
+        if result["gap"] == "LOAD_DIAGNOSTIC_OTHER":
+            guest_log = Path(result["evidence"]).parent.parent / "guest/run/kernel.log.gz"
+            if guest_log.is_file():
+                with gzip.open(guest_log, "rt", errors="replace") as stream:
+                    if any("Out of memory:" in line or "Killed process" in line for line in stream):
+                        result["gap"] = "GUEST_OOM"
         return result
 
     gap_rows = list(map(gaps, producer))
