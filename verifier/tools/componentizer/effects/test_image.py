@@ -33,6 +33,9 @@ int replace(struct cell *p,struct cell **old) { return __atomic_compare_exchange
 
 
 def refusal_location_cases():
+    from verifier.tools.componentizer.effects.sites import native_provider_gap
+    assert native_provider_gap('cannot find address for kernel function missing_provider\n') == "missing_provider"
+    assert native_provider_gap("instruction refusal") == ""
     from verifier.tools.componentizer.effects.sites import refusal_location
     exit_instruction = bytes.fromhex("9500000000000000")
     functions = [

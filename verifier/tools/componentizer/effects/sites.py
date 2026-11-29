@@ -168,6 +168,11 @@ def replay(config, tree, out, image, *, dry_run=False, prepare_only=False):
     return result
 
 
+def native_provider_gap(diagnostic):
+    match = re.search('cannot\\ find\\ address\\ for\\ kernel\\ function\\ ([A-Za-z_][A-Za-z0-9_]*)', diagnostic)
+    return match.group(1) if match else ""
+
+
 def collect(out):
     reports = []
     for replay_path in sorted(Path(out).glob('*/replay.json')):
@@ -207,7 +212,8 @@ def collect(out):
                     control_load_error=verdict.get('control_load_error'),
                     input_error=error or '; '.join(capture_errors),
                     notes=notes(verdict.get('diagnostic', '')),
-                    site_coverage='emitted notes only; A notes are subprogram-deduplicated'))
+                    site_coverage='emitted notes only; A notes are subprogram-deduplicated',
+                                     native_provider=native_provider_gap(verdict.get("diagnostic", ""))))
     return dict(report_only=True, versions=reports)
 
 

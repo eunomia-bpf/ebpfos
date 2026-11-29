@@ -478,6 +478,9 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
             result["evidence"] = version["verdict_file"]
         elif version is None:
             result["gap"] = "NO_VERSION_RECORD"
+        provider = version.get("native_provider", "")
+        if provider:
+            result.update(gap="NATIVE_OR_PROVIDER_SYMBOL", symbol=provider)
         return result
 
     gap_rows = list(map(gaps, producer))
@@ -497,6 +500,7 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
                          if entry['status'] == row[side + '_verdict']}
                 if len(codes) == 1:
                     row[side + '_load_error'] = codes.pop()
+            row[side + "_load_gap"] = by_gap.get((str(pair["pair"]), side), {}).get("gap", "NONE")
         row.update(refused_function="", refused_instruction="", source_file="", compiled_line="",
                    old_line="", old_hunk_start="", old_hunk_count="", new_hunk_start="",
                    new_hunk_count="", changed_hunk="", correspondence="NOT_REFUSED")
@@ -576,11 +580,11 @@ def defect_replay_report(replays, record, out, dry_run=False, tree=None):
         members = [r for r in gap_rows if r["gap"] == gap]
         counts.append(dict(gap=gap, version_slots=len(members), pairs=len({r["pair"] for r in members})))
     summary = dict(pairs=len(pair_rows), version_slots=len(gap_rows),
-                   fully_decided=sum(r["old_verdict"] in ("verified", "rejected") and
-                                     r["new_verdict"] in ("verified", "rejected") for r in pair_rows),
+                   fully_decided=sum(r["old_verdict"] in {"verified", "rejected"} and r["new_verdict"] in {"verified", "rejected"} and r["old_load_gap"] == "NONE" and r["new_load_gap"] == "NONE" for r in pair_rows),
                    changed_hunk_pairs=sum(r["changed_hunk"] == 1 for r in pair_rows),
                    correspondence_open=sum(r["old_verdict"] == "rejected" and
-                                           r["changed_hunk"] == "" for r in pair_rows))
+                                           r["changed_hunk"] == "" for r in pair_rows), verdict_pairs=sum(r["old_verdict"] in ("verified", "rejected") and
+                                     r["new_verdict"] in ("verified", "rejected") for r in pair_rows))
     if not dry_run:
         out.mkdir(parents=True, exist_ok=True)
         for name, rows in (("version-load-gaps.csv", gap_rows), ("version-load-gap-counts.csv", counts),
