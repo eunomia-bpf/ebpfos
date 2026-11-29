@@ -58,7 +58,7 @@ def original_facts(entries, codegen, out, *, jobs=None):
 def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
             bitcode=None, direct_call_closure=False, original=False, codegen_options=None,
             lower_only=False, source_identities=None, native_formals=None, native_entry_abi=False,
-            native_pointer_fields=None,reuse_frontend=False):
+            native_pointer_fields=None,reuse_frontend=False,lower_functions=None):
     """original: also compile the unmodified translation unit and give the change
     only that original's unchecked field paths (option B, docs/design/verifier-scope.md).
     Without it a change carries no source tags, so its pointers stay nullable; the
@@ -103,7 +103,8 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         native_formals=str(native_formals),native_entry_abi=native_entry_abi,
         native_pointer_fields=str(native_pointer_fields),
         direct_call_closure=direct_call_closure,reuse_frontend=reuse_frontend,
-        frontend=list(map(str, argv))))+chr(10))
+        frontend=list(map(str, argv)),
+        **(dict(lower_functions=lower_functions)if lower_functions is not None else{})))+chr(10))
     makefile = out/'proposal.mk'
     dependencies = [definition, inputs/'native.vmlinux', Path(__file__).resolve()]
     if bitcode is None:
@@ -161,7 +162,7 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
              chr(9)+shlex.join([str(compiler/'units'), '--input', str(frontend),
                  '--out', str(extracted), '--native-pointer-results',
                  '--native-symbols', str(inputs/'native-callable-symbols.txt'),
-                 '--select-function='+','.join(functions),
+                 '--select-function='+','.join(functions if lower_functions is None else lower_functions),
                  *(['--direct-call-closure'] if direct_call_closure else [])]), '']
     # Reuse the producer's generated pass groups and all dependency edges.
     # Rebase only their candidate input/output prefixes, leaving compiler,

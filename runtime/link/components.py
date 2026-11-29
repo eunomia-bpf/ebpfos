@@ -233,6 +233,31 @@ class Components:
     def list(self, *, kind=None):
         return [c for c in self.catalog['components'] if kind is None or c['kind'] == kind]
 
+    def with_source_providers(self,units,native_symbols,compiled):
+        """Include available Source-only callees from retained compiler graphs."""
+        with Path(units).open()as stream:
+            providers={row['function']for row in csv.DictReader(stream,delimiter='\t')}
+        native=set(Path(native_symbols).read_text().splitlines())
+        compiled=Path(compiled)
+        old=Components.open(compiled/'catalog.json').list()if (compiled/'catalog.json').exists()else[]
+        positions={row['id']:index for index,row in enumerate(old)}
+        groups=[]
+        for original in self.list():
+            group=dict(original);position=positions.get(group['id'])
+            graph=compiled/'source'/('component-'+str(position))/'calls.tsv'
+            additional=set()
+            if position is not None and graph.exists():
+                with graph.open()as stream:
+                    for row in csv.DictReader(stream,delimiter='\t'):
+                        name=row['callee']
+                        if name in providers and name not in native:additional.add(name)
+            if additional:
+                group['members']=sorted(set(group['members'])|additional)
+                group['source_functions']=sorted(set(group.get('source_functions',[]))|additional)
+                group['private_members']=sorted(set(group['members'])-set(group.get('entry_points',[])))
+            groups.append(group)
+        return Components(dict(self.catalog,components=groups))
+
     def with_source_storage(self, units, owners):
         """Publish an explicitly selected source storage owner's holders together.
 

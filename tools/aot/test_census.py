@@ -825,6 +825,15 @@ def test_source_pass_failure_is_recorded_without_blocking_independent_functions(
         dict(object='/raw/emitted-0.o',constant_pool='/raw/constants-19.o')])==20
     (retry/'emitted-24.o').write_bytes(b'retained raw output')
     assert next_binding_index([],retry)==25
+    graph=retry/'source/component-0';graph.mkdir(parents=True)
+    (graph/'calls.tsv').write_text('caller\tcallee\tkind\nboot\tnew_provider\timport_boundary\n'
+                                  'boot\tnative_provider\timport_boundary\n')
+    units=retry/'providers.tsv';units.write_text('function\tunit\nnew_provider\tnew.bc\nnative_provider\tnative.bc\n')
+    symbols=retry/'native-symbols';symbols.write_text('native_provider\n')
+    expanded=catalog.with_source_providers(units,symbols,retry).list()
+    assert expanded[0]['members']==['boot','new_provider']
+    assert expanded[0]['private_members']==['boot','new_provider']
+    assert 'native_provider'not in expanded[0]['members']and expanded[1:]==groups[1:]
 
 
 @pytest.mark.parametrize('returncode', [1])

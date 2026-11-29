@@ -114,7 +114,10 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
             path=Path(row['unit'])
             if not path.is_relative_to(folder/'producer'):continue
             unit=path.parent;proposal=unit.parent.parent
-            if str(proposal)not in selected:continue
+            if not proposal.is_relative_to(folder/'producer/candidate-units'):continue
+            logical=str(proposal.relative_to(folder/'producer/candidate-units'))
+            if str(proposal)not in selected and not(include_changed_providers and
+                functions.intersection(additions.get(logical,set()))):continue
             if not (proposal/'proposal.mk').exists():continue
             extra=[]
             if include_changed_providers:
@@ -123,13 +126,16 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
                 alias_file=proposal/'source-identity-map.json'
                 if alias_file.exists():known.update(row['source_function']for row in json.loads(alias_file.read_text())['functions'])
                 extra=sorted(additions.get(logical,set())-known)
+                if functions:extra=sorted(set(extra)&functions)
                 if not extra:continue
             replacement=port_fields(proposal,folder)
             if replacement is None:continue
             item=grouped.setdefault(str(proposal),dict(proposal=str(proposal),units=[],functions=[]))
             item.update(replacement)
             if extra:item['additional_functions']=extra
-            item['units'].append(str(unit));item['functions'].append(row['function'])
+            if extra and functions and not functions.intersection(known):
+                item['lower_functions']=extra;item['functions']=extra
+            else:item['units'].append(str(unit));item['functions'].append(row['function'])
         if input_port:
             # A failed frontend has a retained proposal but no extracted unit
             # path in the inventory. Refresh its requested source too; successful
@@ -191,7 +197,8 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
                 native_entry_abi=description.get('native_entry_abi',False),
                 native_formals=Path(description['native_formals'])if description.get('native_formals')else None,
                 native_pointer_fields=Path(description['native_pointer_fields'])if description.get('native_pointer_fields')else None,
-                direct_call_closure=description.get('direct_call_closure',False))
+                direct_call_closure=description.get('direct_call_closure',False),
+                lower_functions=item.get('lower_functions'))
             return dict(item,returncode=0,units=units,source_name_restoration=str(mapping))
         argv=['make','-f',str(proposal/'proposal.mk'),'T='+str(tree),
               'C='+str(tree/'compiler'),'NATIVE='+str(tree/'inputs/native.vmlinux'),

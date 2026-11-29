@@ -378,6 +378,8 @@ def produce_stage(tree,plan,out,number,entries_path,*,jobs=2,dry_run=False,
     if storage_owners:
         catalog=catalog.with_source_storage(units,storage_owners)
         result['source_storage_owners']=list(storage_owners)
+    catalog=catalog.with_source_providers(units,tree/'inputs/native-callable-symbols.txt',
+                                         projection.parent/'component-version')
     if coalesce_version:
         with units.open()as stream:available={row['function']for row in csv.DictReader(stream,delimiter='\t')}
         catalog=catalog.coalesced('source-version:'+record['commit'],source_members=changed&available)
