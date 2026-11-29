@@ -133,7 +133,7 @@ word unrelated(void){return untouched.pointer!=0;}
     assert {row['field'] for row in description['field_changes'] if row['kind']=='added'}=={'extra','fraction','marker'}
     from runtime.link.component_version import ComponentVersion
     object_tool=toolchain.path('object-fields')
-    prepared=ComponentVersion.prepare_layouts([dict(component=dict(id='typed-owner'),
+    prepared=ComponentVersion.prepare_layout_update([dict(component=dict(id='typed-owner'),
         original_ir=tmp_path/'side-old.bc',new_ir=tmp_path/'side-new.bc',types={'state':'state'},
         object_fields={'state':dict(owner='owner',data_field='data',initializer='initialize',
                                    defaults={'extra':42,'fraction':0x3f800000,'marker':0})})],
