@@ -441,6 +441,94 @@
       "receipt": "/workspaces/store/queue/job-2889/trials/1795985903224423148/receipt.json",
       "log": "/workspaces/store/queue/job-2889/trials/1795985903224423148/worker.log",
       "observation": "fast_commit Source prepared"
+    },
+    {
+      "job": 2890,
+      "trial": "1795986096099971654",
+      "returncode": 1,
+      "receipt": "/workspaces/store/queue/job-2890/trials/1795986096099971654/receipt.json",
+      "log": "/workspaces/store/queue/job-2890/trials/1795986096099971654/worker.log",
+      "observation": "Kernel fixture fails at libbpf open:linkonce-ODR map has no BTF VAR/DATASEC entry;no verifier/program invocation"
+    },
+    {
+      "job": 2891,
+      "trial": "1795986097156213025",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2891/trials/1795986097156213025/receipt.json",
+      "log": "/workspaces/store/queue/job-2891/trials/1795986097156213025/worker.log",
+      "observation": "Six Source TUs lowered through existing canonical make trees,Source frontends0;this attempted generation still has named linkonce-map BTF defect"
+    },
+    {
+      "job": 2892,
+      "trial": "1795986400908028715",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2892/trials/1795986400908028715/receipt.json",
+      "log": "/workspaces/store/queue/job-2892/trials/1795986400908028715/worker.log",
+      "observation": "Existing one host test passes115.90s;ordinary weak map has allocated BTF VAR/DATASEC and LLVM coalesces helper/map definitions"
+    },
+    {
+      "job": 2893,
+      "trial": "1795986685905325198",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2893/trials/1795986685905325198/receipt.json",
+      "log": "/workspaces/store/queue/job-2893/trials/1795986685905325198/worker.log",
+      "observation": "Frozen-kernel ordinary weak map control passes0;ordinary -13 beside actual trusted1,all lifetime/sharing goldens unchanged"
+    },
+    {
+      "job": 2894,
+      "trial": "1795986688001140508",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2894/trials/1795986688001140508/receipt.json",
+      "log": "/workspaces/store/queue/job-2894/trials/1795986688001140508/worker.log",
+      "observation": "namei archived original Source regenerated with ordinary weak map"
+    },
+    {
+      "job": 2895,
+      "trial": "1795986696288108017",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2895/trials/1795986696288108017/receipt.json",
+      "log": "/workspaces/store/queue/job-2895/trials/1795986696288108017/worker.log",
+      "observation": "ialloc archived original Source regenerated"
+    },
+    {
+      "job": 2896,
+      "trial": "1795986725347777861",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2896/trials/1795986725347777861/receipt.json",
+      "log": "/workspaces/store/queue/job-2896/trials/1795986725347777861/worker.log",
+      "observation": "extents archived original Source regenerated"
+    },
+    {
+      "job": 2897,
+      "trial": "1795986738344973085",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2897/trials/1795986738344973085/receipt.json",
+      "log": "/workspaces/store/queue/job-2897/trials/1795986738344973085/worker.log",
+      "observation": "inode original ABI-projected Source regenerated"
+    },
+    {
+      "job": 2898,
+      "trial": "1795986741452522797",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2898/trials/1795986741452522797/receipt.json",
+      "log": "/workspaces/store/queue/job-2898/trials/1795986741452522797/worker.log",
+      "observation": "fast_commit archived original Source regenerated"
+    },
+    {
+      "job": 2899,
+      "trial": "1795986742387173826",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2899/trials/1795986742387173826/receipt.json",
+      "log": "/workspaces/store/queue/job-2899/trials/1795986742387173826/worker.log",
+      "observation": "super original ABI-projected Source regenerated"
+    },
+    {
+      "job": 2900,
+      "trial": "1795986743108894542",
+      "returncode": 0,
+      "receipt": "/workspaces/store/queue/job-2900/trials/1795986743108894542/receipt.json",
+      "log": "/workspaces/store/queue/job-2900/trials/1795986743108894542/worker.log",
+      "observation": "Archive-input host control;see exact worker result;1 passed in 8.98s"
     }
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129",
@@ -899,5 +987,81 @@
       "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/hash.c/source.bc",
       "fields": []
     }
+  },
+  "weak_map_kernel_control": {
+    "job": 2893,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/kvm-weak-maps",
+    "controller_returncode": 0,
+    "launch_returncode": 0,
+    "scope": "Generated ordinary weak map service and kernel array-object lifetime control;not Native ext4 callbacks or applications"
+  },
+  "weak_map_source_preparations": {
+    "super": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-super-weak-maps/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-super-weak-maps/0/object-1/object-fields.bc"
+    },
+    "extents": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-extents-weak-maps/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-extents-weak-maps/0/object-1/object-fields.bc"
+    },
+    "fast_commit": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-fast_commit-weak-maps/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-fast_commit-weak-maps/0/object-1/object-fields.bc"
+    },
+    "inode": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-inode-weak-maps/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-inode-weak-maps/0/object-1/object-fields.bc"
+    },
+    "ialloc": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-ialloc-weak-maps/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-ialloc-weak-maps/0/object-1/object-fields.bc"
+    },
+    "namei": {
+      "status": "prepared",
+      "report": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-namei-weak-maps/layout-update.json",
+      "ir": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/source-namei-weak-maps/0/object-1/object-fields.bc"
+    }
+  },
+  "prior_shared_source_lowering": {
+    "job": 2891,
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-side-map-20261129/shared-source-lowering",
+    "records": [
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/inode.c",
+        "previous_records": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/inode.c/previous-runs/1795986109798986732.zip",
+        "Source_frontends": 0
+      },
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/namei.c",
+        "previous_records": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/namei.c/previous-runs/1795986106234665415.zip",
+        "Source_frontends": 0
+      },
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c",
+        "previous_records": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/super.c/previous-runs/1795986216745946609.zip",
+        "Source_frontends": 0
+      },
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/extents.c",
+        "previous_records": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/extents.c/previous-runs/1795986336168806548.zip",
+        "Source_frontends": 0
+      },
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/fast_commit.c",
+        "previous_records": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/fast_commit.c/previous-runs/1795986450670224750.zip",
+        "Source_frontends": 0
+      },
+      {
+        "proposal": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/ialloc.c",
+        "previous_records": "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-18/producer/candidate-units/fs/ext4/ialloc.c/previous-runs/1795986455383405591.zip",
+        "Source_frontends": 0
+      }
+    ],
+    "scope": "Canonical Source updated;named weak-map BTF repair requires next prepared generation;no execution claim"
   }
 }
