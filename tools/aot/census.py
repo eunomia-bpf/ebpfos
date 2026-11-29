@@ -20,7 +20,7 @@ from tools.aot.sections import read_entry_program, read_source_origins
 from tools.aot.prepare import prepare as prepare_export
 from tools.aot.reemit import PREPARATION_FIELDS
 from tools.aot.link import read_tiers, write_tiers
-from tools.aot.outputs import point, publish, replace_if_changed, set_aside
+from tools.aot.outputs import point, publish, replace_if_changed, set_aside, retained_gzip_path
 
 
 def bitcode_names(*paths):
@@ -242,6 +242,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         folder = output/str(index)
         folder.mkdir(exist_ok=True)
         source, load, obj = (folder/n for n in ('source.bc', 'load.bc', 'program.o'))
+        input_object = retained_gzip_path(standalone) if standalone is not None else None
+        cached_object = retained_gzip_path(obj)
         record = dict(id=index, function=name, native_sections=';'.join(functions.get(name, [])),
                       status='', error='')
         source_providers = providers
@@ -266,7 +268,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                     point(load, previous_load)
                 if not reemit_codegen:
                     previous_object = (Path(reuse_prepared)/str(index)/obj.name).resolve()
-                    if obj != previous_object:
+                    if (obj != previous_object and (input_object is None or not input_object.is_file() or (cached_object.is_file() and cached_object.stat().st_mtime_ns >= input_object.stat().st_mtime_ns))):
                         point(obj, previous_object)
                     record['status'] = 'prepared'
                     entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
@@ -311,7 +313,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                         point(load, previous_load)
                     if not reemit_codegen:
                         previous_object = (Path(reuse_prepared)/str(index)/obj.name).resolve()
-                        if obj != previous_object:
+                        if (obj != previous_object and (input_object is None or not input_object.is_file() or (cached_object.is_file() and cached_object.stat().st_mtime_ns >= input_object.stat().st_mtime_ns))):
                             point(obj, previous_object)
                         record['status'] = 'prepared'
                         entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
