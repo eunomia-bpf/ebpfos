@@ -1070,9 +1070,11 @@
   {
     "job": 2407,
     "status": {
-      "Running": {
+      "Done": {
         "enqueued_at": "2026-11-29T00:41:16.414373887Z",
-        "start": "2026-11-29T02:12:41.213932638Z"
+        "start": "2026-11-29T02:12:41.213932638Z",
+        "end": "2026-11-29T02:13:42.853308937Z",
+        "result": "Success"
       }
     },
     "request_path": "/workspaces/store/queue/job-2407/trials/1795912875939858298/request.json",
@@ -1410,8 +1412,11 @@
   {
     "job": 2439,
     "status": {
-      "Queued": {
-        "enqueued_at": "2026-11-29T01:48:35.046170852Z"
+      "Done": {
+        "enqueued_at": "2026-11-29T01:48:35.046170852Z",
+        "start": "2026-11-29T02:13:42.977423734Z",
+        "end": "2026-11-29T02:17:40.439146706Z",
+        "result": "Killed"
       }
     },
     "request_path": "/workspaces/store/queue/job-2439/trials/1795916914481344063/request.json",
@@ -1601,6 +1606,88 @@
       "lane": "USECASE",
       "group": "light",
       "memory_gib": 4.0
+    }
+  },
+  {
+    "job": 2448,
+    "status": {
+      "Done": {
+        "enqueued_at": "2026-11-29T02:18:00.359968345Z",
+        "start": "2026-11-29T02:18:00.423921804Z",
+        "end": "2026-11-29T02:18:25.721224663Z",
+        "result": "Success"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2448/trials/1795918679789834377/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=4294967296",
+        "--",
+        "python3",
+        "experiments/usecases/component-composition/prepare.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--restore-records",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-10/producer/candidate-units",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-c642-20261124/stage-11/producer/candidate-units",
+        "--record-suffix",
+        ".bc",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-provider-complete-20261129/early-retention-restoration"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "light",
+      "priority": 0,
+      "memory_gib": 4.0,
+      "task": "2448",
+      "key": "job-2448",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2448"
+    }
+  },
+  {
+    "job": 2449,
+    "status": {
+      "Running": {
+        "enqueued_at": "2026-11-29T02:18:50.512658750Z",
+        "start": "2026-11-29T02:18:50.698504410Z"
+      }
+    },
+    "request_path": "/workspaces/store/queue/job-2449/trials/1795918728586777185/request.json",
+    "request": {
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/usecases/update-stream-20261124/packages.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-static-names-08-09-20261129",
+        "--refresh-stream-inputs",
+        "--stage",
+        "8",
+        "--stage",
+        "9",
+        "--refresh-function",
+        "ext4_init_journal_params",
+        "--stream-source-identities",
+        "/workspaces/store/trees/edit-loop-native/raw/update-stream-source-identities-20261129/source-identities.json",
+        "--jobs",
+        "2"
+      ],
+      "cwd": "/workspaces/repository",
+      "lane": "USECASE",
+      "group": "heavy",
+      "priority": 0,
+      "memory_gib": 12.0,
+      "task": "2449",
+      "key": "job-2449",
+      "cleanup": true,
+      "scratch": "/var/tmp/ebpfos/job-2449"
     }
   }
 ]
