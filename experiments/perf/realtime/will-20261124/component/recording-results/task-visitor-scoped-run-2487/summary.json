@@ -1,0 +1,48 @@
+{
+  "job": 2487,
+  "trial": "1795926784283407137",
+  "source_commit": "4304b50597",
+  "started": "2026-11-29T04:33:04.913724007Z",
+  "ended": "2026-11-29T04:38:37.479615235Z",
+  "returncode": 1,
+  "elapsed_seconds": 332.566,
+  "peak_pss_bytes": 1881111552,
+  "aggregate_budget_exceeded": false,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-task-visitor",
+  "planned_arms": 40,
+  "attempted_arms": ["00-native-workloads"],
+  "completed_workload_arms": 0,
+  "bootstrap": {
+    "returncode": 0,
+    "publication_error": 0,
+    "linked_entries": 10,
+    "loaded_programs": {"verified": 0, "trusted": 10},
+    "pipeline_bugs": 0
+  },
+  "loop_publication": {
+    "returncode": -14,
+    "publication_error": -14,
+    "linked_entries": 0,
+    "linked_operations": 0,
+    "loaded_programs": {"verified": 0, "trusted": 1020},
+    "pipeline_bugs": 150
+  },
+  "kernel_log": {
+    "bytes": 16091,
+    "lines": 290,
+    "warning_records": 1,
+    "bug_records": 0,
+    "oops_records": 0,
+    "warning_function": "__cpa_process_fault+0x50c/0x6d0",
+    "prepare_frame": "ebpfos_ptview_prepare+0x1c5/0x440",
+    "link_frame": "bpf_kernel_rule_link_create+0x248/0x1000",
+    "cpa_zero_pte_address": "0x0"
+  },
+  "guest_export": {"returncode": 0, "elapsed_seconds": 291.6356677841395, "stop_reason": "guest completion marker"},
+  "execution_over_1000_us": null,
+  "execution_p99_us": null,
+  "completion_interval_p99_us": null,
+  "completion_interval_max_us": null,
+  "pgbench_tps": null,
+  "boundary": "The unchanged task visitor compiled into the component does not clear the CPA address failure. This result does not support the Native callback boundary hypothesis. No ROS2 workload starts and no new metric exists. Preserve raw output; do not repeat this unchanged candidate."
+}

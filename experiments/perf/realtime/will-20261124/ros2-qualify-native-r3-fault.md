@@ -3455,3 +3455,15 @@ callback-boundary attribution still explicitly hypothetical. No new
 publication success, deadline, p99, completion interval or TPS is yet claimed.
 Small selection is task-visitor-scoped-start-2487/selection.json; full raw
 stays in20261129-verify-ros2-scopes-task-visitor.
+
+2487ends04:38:37UTC,return1/332.566s,peakPSS1,881,111,552B without
+exceeding its8GiB reference. Bootstrap publishes all ten trusted roots with
+return0/linked10/pipeline_bugs0. Loop publication again returns-EFAULT(-14)
+after1,020trusted loads,linked0/operations0/pipeline_bugs150. The290-line/
+16,091B kernel log records one CPA zero-PTE warning at the same prepare and
+proposed-link offsets as2481, this time with address0. There is no BUG/Oops.
+Export completes0/291.636s; controller-manager.txt.gz is absent and no ROS2
+workload starts. The callback-boundary hypothesis is not supported by this
+result. No requested deadline/p99/interval/TPS metric exists. Full raw stays
+in the store; task-visitor-scoped-run-2487/summary.json and the CSV retain
+this result. No unchanged component or observation guest is repeated.

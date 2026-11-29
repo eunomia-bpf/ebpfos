@@ -66,3 +66,4 @@ owned_change_bytes_ordinary_site_helper_zero_rejection,2476,1795924217574147242,
 noncontiguous_change_bytes_single_component_producer,2478,1795925122664533882,0,25.314,9,0,0
 noncontiguous_change_bytes_scoped_cpa_zero_pte,2481,1795925601357328503,1,316.272,9,1,0
 task_visitor_component_closure_producer,2485,1795926642020157035,0,13.065,10,0,0
+task_visitor_component_closure_scoped_cpa_zero_pte,2487,1795926784283407137,1,332.566,10,1,0
