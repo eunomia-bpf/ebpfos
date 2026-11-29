@@ -28,3 +28,7 @@ job,kind,returncode,complete,observed_windows,observed_step_receipts,applied_sha
 2627,embedded-AOT-loader-build,0,True,,,,,,image_export and existing worker fixture compile;no image generation/install
 2628,embedded-worker-control-invalid-invocation,134,False,,,,,,missing two required fixture arguments;argc assertion;no kernel execution
 2629,embedded-worker-control-corrected-invocation,0,True,,,,,,existing fixture with losses1/census0;parallel object retry and CPU-budget cases pass
+2634,public-Source-linkage-old-host-control,1,False,,,,,,old linker retains unresolved public declaration;named defect reproduced
+2635,public-Source-linkage-linker-build,0,True,,,,,,shared incremental linker build only;no Native/image rebuild
+2636,public-Source-linkage-KVM-missing-debug,1,False,,,,,,host behavior/BPF emission pass;KVM fixture missing BTF.ext function info;no execution
+2637,public-Source-linkage-corrected-KVM,0,True,,,,,,two actual BPF test_run objects;both link orders;shared public writes/read and distinct local cells;not static-call/application proof

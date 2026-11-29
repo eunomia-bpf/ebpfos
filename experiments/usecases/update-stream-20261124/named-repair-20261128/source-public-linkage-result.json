@@ -1,0 +1,223 @@
+{
+  "jobs": [
+    {
+      "job": 2634,
+      "trial": "1795951605434852442",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=4294967296",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-public-storage-old-20261129",
+          "--source-imports-only"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "light",
+        "priority": 0,
+        "memory_gib": 4.0,
+        "task": "2634",
+        "key": "job-2634",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2634"
+      },
+      "receipt": {
+        "job": "2634",
+        "key": "job-2634",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2634/trials/1795951605434852442/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "light",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:26:46.131122659Z",
+              "start": "2026-11-29T11:26:46.259947455Z",
+              "end": "2026-11-29T11:26:47.618696339Z",
+              "result": {
+                "Failed": 1
+              }
+            }
+          }
+        },
+        "ended": 1795951608.211154,
+        "returncode": 1
+      },
+      "worker_log": "/workspaces/store/queue/job-2634/trials/1795951605434852442/worker.log"
+    },
+    {
+      "job": 2635,
+      "trial": "1795951616509980316",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "-m",
+          "tools.toolchain",
+          "linker",
+          "--jobs",
+          "4"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "heavy",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2635",
+        "key": "job-2635",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2635"
+      },
+      "receipt": {
+        "job": "2635",
+        "key": "job-2635",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2635/trials/1795951616509980316/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "heavy",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:26:57.077534051Z",
+              "start": "2026-11-29T11:26:57.202532812Z",
+              "end": "2026-11-29T11:27:40.435729313Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795951660.8009586,
+        "returncode": 0
+      },
+      "worker_log": "/workspaces/store/queue/job-2635/trials/1795951616509980316/worker.log"
+    },
+    {
+      "job": 2636,
+      "trial": "1795951700232555869",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-public-storage-fixed-20261129",
+          "--source-imports-only",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2636",
+        "key": "job-2636",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2636"
+      },
+      "receipt": {
+        "job": "2636",
+        "key": "job-2636",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2636/trials/1795951700232555869/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:28:20.725917968Z",
+              "start": "2026-11-29T11:28:20.850451585Z",
+              "end": "2026-11-29T11:28:28.871727160Z",
+              "result": {
+                "Failed": 1
+              }
+            }
+          }
+        },
+        "ended": 1795951709.2420678,
+        "returncode": 1
+      },
+      "worker_log": "/workspaces/store/queue/job-2636/trials/1795951700232555869/worker.log"
+    },
+    {
+      "job": 2637,
+      "trial": "1795951754585535573",
+      "request": {
+        "command": [
+          "prlimit",
+          "--as=8589934592",
+          "--",
+          "python3",
+          "tools/componentizer/whole_kernel/test-function-units.py",
+          "--splitter",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/function-units",
+          "--linker",
+          "/workspaces/.agent-state/toolchain/llvm-bpf/bin/linker",
+          "--out",
+          "/workspaces/store/trees/edit-loop-native/raw/update-stream-public-storage-debug-20261129",
+          "--source-imports-only",
+          "--kernel-image",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+        ],
+        "cwd": "/workspaces/repository",
+        "lane": "USECASE",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 8.0,
+        "task": "2637",
+        "key": "job-2637",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-2637"
+      },
+      "receipt": {
+        "job": "2637",
+        "key": "job-2637",
+        "snapshot": null,
+        "lane": "USECASE",
+        "task": {
+          "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2637/trials/1795951754585535573/request.json --home /workspaces/store/queue",
+          "path": "/workspaces/repository",
+          "group": "kvm",
+          "priority": 0,
+          "status": {
+            "Done": {
+              "enqueued_at": "2026-11-29T11:29:15.161739679Z",
+              "start": "2026-11-29T11:29:15.283740283Z",
+              "end": "2026-11-29T11:29:23.348990434Z",
+              "result": "Success"
+            }
+          }
+        },
+        "ended": 1795951763.7221785,
+        "returncode": 0
+      },
+      "worker_log": "/workspaces/store/queue/job-2637/trials/1795951754585535573/worker.log"
+    }
+  ],
+  "old_control_failure": "2634 public Source definition renamed away from cross-TU declaration",
+  "initial_KVM_failure": "2636 fixture lacks BTF.ext function info for z_writer;no BPF execution",
+  "corrected_KVM": "2637 two BPF objects loaded and test_run returns0 for shared writes/read and distinct local cells in both link orders",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/update-stream-public-storage-debug-20261129/storage-kvm/run",
+  "mutable_static_call_repaired": false,
+  "application_outcome": null
+}
