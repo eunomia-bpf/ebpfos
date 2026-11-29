@@ -210,13 +210,22 @@ cgroup (`0::/case4-nginx`).
 | aot-census-view-frozen | 9004.80 | 12.18 | 11353.44 | 9.00 | 713.084398 | 22.438 | 8.95 | 217.57 | 30.11 |
 
 One boot per arm, three 30 s windows, the one shared 4-vCPU guest; the values
-are absolute observations, not a paired throughput comparison. The two arms
-with the higher vCPU runqueue wait (172.46 and 217.57 ms) also have the higher
-nginx p99 (34.99 and 12.18 ms) and the lower nginx rps, but host load alone
-does not order the three, so nothing here is attributed to the published body.
-The frozen-text arm sits between the other two on every service number, which
-is what one expects if the publication path itself, not the body, carries the
-service-side cost.
+are absolute observations, not a paired throughput comparison. Runqueue wait and
+nginx p99 agree on their top two: the two arms waiting longest (217.57 and
+172.46 ms) are also the two with the worst nginx p99 (34.99 and 12.18 ms). They
+do not agree on nginx rps, where those same two arms hold the lowest and the
+highest values. Neither do the remaining numbers: aot-census-view is highest on
+peer rps and pg TPS, lowest on pg p99 and load1, second on nginx rps and lowest
+on nginx p99. Host conditions alone do not order the three, so nothing here is
+attributed to the published body.
+
+The frozen-text arm does not sit between the other two on every number: it is
+last on nginx rps and pg TPS, first on pg p99 and load1, and last on peer rps
+only because the view arm trades peer rps against nginx rps. It carries as much
+service-side variation as a differing body would. The two view arms differ from
+each other on every service number, and yet the frozen replay reproduces
+aot-out's `cleared` result while the fixed body does not, so the service columns
+hold no body effect to attribute -- only run-to-run host variation.
 
 ## Limits
 
