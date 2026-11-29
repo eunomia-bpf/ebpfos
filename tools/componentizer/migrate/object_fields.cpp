@@ -22,24 +22,10 @@ int main(int argc,char **argv) {
   // every function that starts using it in the candidate. Reuse one complete
   // original owner-slot shape across all candidate readers, including new
   // functions and old functions whose original body did not read the slot.
-  StructType *oldShape=nullptr;
-  for(auto &function:*before) {
-   for(auto *root:roots(function,argv[5],argv[6]))
-    if(rootRecord(root,false,oldState)==oldState)
-     if(auto *shape=rootShape(root,oldState,before->getDataLayout(),false)){oldShape=shape;break;}
-   // Captured frontend IR can retain out-of-line accessors and argument
-   // allocas. Their Source return type and the caller's complete GEP shape
-   // describe the same record without first optimizing the reference module.
-   if(!oldShape)for(auto &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
-    auto *callee=call->getCalledFunction();auto *scope=callee?callee->getSubprogram():nullptr;
-    if(!scope||!scope->getType())continue;
-    auto signature=scope->getType()->getTypeArray();
-    if(signature.size()&&pointerRecord(signature[0])==oldState)
-     if(auto *shape=rootShape(call,oldState,before->getDataLayout(),false)){oldShape=shape;break;}
-   }
-   if(oldShape)break;
-  }
+  auto *oldShape=ownerShape(*before,argv[5],argv[6],oldState);
+  auto *newShape=ownerShape(*after,argv[5],argv[6],newState);
   if(!oldShape)throw std::runtime_error("original owner module has no complete data-slot shape");
+  if(!newShape)throw std::runtime_error("candidate owner module has no complete data-slot shape");
   
   struct Plan {LoadInst *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;};
   std::vector<Plan> plans;std::map<std::string,Field> additions;std::map<std::string,APInt> defaults;
@@ -50,11 +36,14 @@ int main(int argc,char **argv) {
   }
   for(auto &function:*after) {
    auto candidates=roots(function,argv[5],argv[6]);std::vector<LoadInst *> current;
-   for(auto *root:candidates)if(rootRecord(root,true,newState)==newState)current.push_back(root);
+   for(auto *root:candidates) {
+    auto *record=rootRecord(root,false,newState);
+    if(!record||record==newState)current.push_back(root);
+   }
    if(current.empty())continue;
    auto oldFields=recordFields(oldShape,oldState,before->getDataLayout());
    for(auto *root:current) {
-    auto *newShape=rootShape(root,newState,layout);auto fields=recordFields(newShape,newState,layout);
+    auto fields=recordFields(newShape,newState,layout);
     for(auto &[name,field]:oldFields) {
      auto found=fields.find(name);
      if(found==fields.end()||!sameFieldType(field,found->second))throw std::runtime_error("retained field representation changed");
@@ -69,14 +58,14 @@ int main(int argc,char **argv) {
    }
   }
   std::set<Value *> allowed;std::set<StructType *> shapes;
-  for(auto &plan:plans){allowed.insert(plan.root);shapes.insert(rootShape(plan.root,newState,layout));}
+  for(auto &plan:plans){allowed.insert(plan.root);shapes.insert(newShape);}
   if(additions.empty()) {
    // An opaque owner slot still contains the original allocation. Rebuild
    // addresses only; there is no side view, constructor or first-use change.
    json::Array rewritten;
    for(auto &plan:plans)
     relocateRootFields(*after,plan.root,oldState,newState,plan.oldShape,
-     rootShape(plan.root,newState,layout),plan.oldFields,plan.memory,rewritten);
+     newShape,plan.oldFields,plan.memory,rewritten);
    lowerFieldRelocations(*after);
    
    std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();

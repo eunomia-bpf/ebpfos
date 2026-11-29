@@ -87,6 +87,26 @@ std::vector<LoadInst *> roots(Function &function,StringRef owner,StringRef membe
  }
  return result;
 }
+StructType *ownerShape(Module &module,StringRef owner,StringRef slot,DICompositeType *state) {
+ // One configured owner slot denotes the same Source record throughout its
+ // module. Offset-zero readers can contain only a load, with no named local
+ // or typed GEP; recover their representation from another complete user.
+ for(auto &function:module) {
+  for(auto *root:roots(function,owner,slot))
+   if(rootRecord(root,false,state)==state)
+    if(auto *shape=rootShape(root,state,module.getDataLayout(),false))return shape;
+  // Unoptimized reference modules retain out-of-line accessors, whose Source
+  // return type and complete caller GEP describe that same owner record.
+  for(auto &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+   auto *callee=call->getCalledFunction();auto *scope=callee?callee->getSubprogram():nullptr;
+   if(!scope||!scope->getType())continue;
+   auto signature=scope->getType()->getTypeArray();
+   if(signature.size()&&pointerRecord(signature[0])==state)
+    if(auto *shape=rootShape(call,state,module.getDataLayout(),false))return shape;
+  }
+ }
+ return nullptr;
+}
 void debugRoot(Function &function,Value *root,DIType *type) {
  DenseMap<DILocalVariable *,DILocalVariable *> replacements;
  auto retain=[&](DILocalVariable *variable) {
