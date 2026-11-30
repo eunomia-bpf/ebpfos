@@ -1,6 +1,6 @@
 # Concurrent Git operations needed explicit-path commits and retries
 
-November27 USECASE03c40ede30 repeats the shared-document race: staging the
+November27 commit 03c40ede30 repeats the shared-document race: staging the
 whole todo after inspecting its diff captured VERIFY's concurrently added
 block-index preparation paragraph. Its bytes remain unchanged and VERIFY's
 4952922fd9 supplies the companion sources and validation ownership. The
@@ -764,7 +764,7 @@ three-way conflict showed an empty base block. An incoming side that is exactly
 an appended suffix can also join pending text when its previous final paragraph
 was edited; retain that pending paragraph and append only the incoming suffix.
 No pending text was selected
-for the committed merge or discarded from the working document.
+for the committed merge or removed from the working document.
 
 AOTINIT's [boot PoC](../../experiments/aot/a3c/analysis.md) also finds shared
 checkout test races: xdist workers discover different files or methods while
@@ -793,7 +793,7 @@ when reporting a separate trailing orchestration error.
 
 ## The shared index can change between add and commit (2026-11-16)
 
-USECASE explicitly added two real-time report files, then ordinary `git commit`
+The application task explicitly added two real-time report files, then ordinary `git commit`
 captured another lane's 158 already-staged archive moves as well. Published
 `d2bc86e465` contains the two report files and those byte-preserving R100
 renames. Staging explicit paths does not restrict what ordinary commit takes
@@ -803,7 +803,7 @@ owned changes in this session, `git commit --only -- <explicit own paths>`
 keeps unrelated staged paths outside that commit. This is a response to the
 observed shared-index race, not a new automated gate or classification rule.
 
-On November 19, USECASE's `git add` named only its analysis, but ordinary
+On November 19, the application task's `git add` named only its analysis, but ordinary
 `git commit` also included another lane's two staged legacy-script removals
 (9418d4bf66). Explicit staging alone does not isolate a shared index. The
 companion migration landed in CONFIGS cf88dbf49b; CORE subsequently removed
@@ -814,10 +814,10 @@ for their owner. Check the actual commit paths before publishing, particularly
 when another lane is moving files.
 
 
-2026-11-20T04:42:51Z: USECASE graph control 1669 was submitted after a live shared Git index lock made the preceding commit fail. The shell continued to the submission because dependent commands did not stop on that failure. Its successful raw output remains an uncommitted-source diagnostic. Commit ad615aa88f then succeeded after the lock cleared naturally; committed-source control 1670 passed. Later dependent commit, dry-run and submission commands stop on the first failed command. The receipts are in experiments/unapproved-checks/tools-results.csv.
+2026-11-20T04:42:51Z: the application graph control 1669 was submitted after a live shared Git index lock made the preceding commit fail. The shell continued to the submission because dependent commands did not stop on that failure. Its successful raw output remains an uncommitted-source diagnostic. Commit ad615aa88f then succeeded after the lock cleared naturally; committed-source control 1670 passed. Later dependent commit, dry-run and submission commands stop on the first failed command. The receipts are in experiments/unapproved-checks/tools-results.csv.
 
 
-2026-11-20T07:56:52Z: USECASE repeated the shared-index trap in e43fd75ec3: explicit add selected the native-extraction removal, while ordinary commit also captured concurrent staged network results, image-observation records and measurement-reader changes. CORE and CONFIGS were told the exact commit in the local coordination file and their lane inboxes. The committed foreign bytes stayed intact, and subsequent commits used git commit --only with owned paths. The source change's host controls passed separately; that does not attribute the other lanes' work or their validation to USECASE.
+2026-11-20T07:56:52Z: the application task repeated the shared-index trap in e43fd75ec3: explicit add selected the native-extraction removal, while ordinary commit also captured concurrent staged network results, image-observation records and measurement-reader changes. The affected contributors were told the exact commit in the local coordination file and their lane inboxes. The committed foreign bytes stayed intact, and subsequent commits used git commit --only with owned paths. The source change's host controls passed separately; that does not attribute the other lanes' work or their validation to the application task.
 
 On November24,the shared main had VERIFY commits while another lane's
 new prepare.py was already on origin/main and remained locally untracked
@@ -832,10 +832,10 @@ case differs from an already staged foreign change or two independent
 implementations; it does not resolve their conflicts automatically.
 
 On November26,VERIFY's f15ede2a53 repeated the shared-document case:
-an unrelated USECASE progress paragraph arrived in docs/paper-1201/todo.md
+an unrelated application progress paragraph arrived in docs/paper-1201/todo.md
 between inspection and commit. Explicit paths and commit --only selected
 the whole current file,including that paragraph. Its bytes and history
-remain intact;the paragraph and its validation belong to USECASE.
+remain intact;the paragraph and its validation belong to the application author.
 For a shared document,stage the reviewed owned hunk and commit that index;
 commit --only would reread the whole working file and lose that isolation.
 This is the existing ownership lesson,not a new check or workflow gate.

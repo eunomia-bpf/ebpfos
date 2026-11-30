@@ -56,7 +56,7 @@ queued behind live measurement 1075. The surviving shell started profiler
 2564888, tree runner 2564895 and make 2567047. Configuration completed and
 Native compilation began outside the intended queue order.
 
-USECASE listed descendants by that exact parent relation, stopped the listed
+The application task listed descendants by that exact parent relation, stopped the listed
 tree, refreshed the exact PID list, and killed those obsolete processes only.
 All raw build outputs remain. The installed Native and AOT image timestamps
 read after the stop were November 15 14:54:46 and 17:52:02, both before this
@@ -198,7 +198,7 @@ producer session has stopped. No image, kernel or guest setting changed.
 
 ## Durable cancellation cleanup across nested sessions (2026-11-28)
 
-USECASE's Redis investigation found the same defect outside the original
+The Redis investigation found the same defect outside the original
 one-session assumption. Cancelled2125/2127-associated Python/QEMU processes
 were reparented and remained visible in2134's timed host snapshots;the queue
 listed2running jobs while4QEMUs competed. The retained first control preceded
