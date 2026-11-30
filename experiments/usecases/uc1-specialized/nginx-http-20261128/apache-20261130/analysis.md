@@ -1,23 +1,59 @@
-# Apache static HTTP with a scoped receive component
+# Apache scoped receive fast path beside nginx
 
-RQ7/RQ3: can the retained kernel receive fast path benefit a third real service while its neighbour runs the original? This expands the existing nginx/Redis application evidence, without changing an existing cohort or tuning its component. The largest plausible result is application-independent usefulness of a per-service immutable response component, not general mutable HTTP acceleration.
+The existing HTTP receive component also benefits Apache on the frozen image. Across five alternating control/candidate pairs, Apache's median paired throughput increase is 622.1143% (7.221143 times control), or 85,848.41 req/s. Its median paired p99 difference is -6.76 ms. The nginx neighbour retains its original kernel policy and improves by a median 97.7139%, with p99 difference -4.62 ms. All ten arms completed once, without replacements or exclusions.
 
-Reuse the exact retained two-root package from nginx's experiment, on the same frozen Native image. No kernel, toolchain, component or image build. Apache2.4.58Ubuntu binary and APR runtime are staged from official Ubuntu debs into the one app base. Event MPM serves4096zero bytes at127.0.0.1:8080. Its real response is captured through the forced-userland path and fed to the existing immutable map;HTTP Date remains dynamic. Apache master/workers joinapachecgroup before accepting. nginx at8081 remains outside that scope. Both clients use unchanged wrk4.2.0 4threads/32connections/30seconds concurrently. Defaults and candidacy apply identically to both arms.
+This answers RQ7/RQ3 for a third real service, a fixed immutable HTTP request, and the recorded normal lifecycle. It does not establish a general HTTP accelerator or isolate the cause of every part of the measured speedup.
 
-One finite preflight uses the retained byte comparisons, fallback forms and two actual fast GET counters. Then run the existing five alternating control/candidate pairs once. Report all arms, primary Apache rps/p99 and neighbour nginx rps/p99, actual fast-reply counters, publication/restore and shutdown/integrity, including failures. No keep/discard rule or magnitude threshold. Mixed or lower performance limits this service/workload and remains reported. Shared-host variation and approximate queued/completed counters remain limitations.
+## Setup and command
 
-Baseline is the actual Apache with no component;the matched run is necessary to know its performance. The adjacent unchanged nginx demonstrates the other scope, not another proposed baseline. The published nginx/Redis results do not settle Apache's serving path and lifecycle. No competing eBPF implementation is a candidate. Protocol/userland setup are dependencies of this one comparison, not scientific results.
+Same frozen Native kernel c6426300d8, 4-vCPU/2048-MiB KVM guests pinned to host CPUs 0-3. The exact retained nginx package raw/nginx-http-component-20261128/package is reused: inet_accept and tcp_close roots, two trusted programs, zero verified. No image, kernel, toolchain or component compilation. Apache master/workers run in /apache; nginx at port 8081 stays in root cgroup. Each receives concurrent wrk 4.2.0 traffic with four threads, 32 connections and 30-second measurement. Apache has a five-second warmup; the neighbour is unprewarmed in both arms. The unchanged component handles the 40-byte GET on port 8080, using Apache's actual captured response, an immutable 4096-byte object and dynamic Date.
 
-Commands: existing nginx-http-20261128/run.py --tree /workspaces/store/trees/edit-loop-native --package /workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package --out <tree>/raw/apache-http-20261130/<preflight|cohort> --server apache, with --preflight or --cohort respectively. Userspace staging uses the same runner --prepare-apache. Host --prepare-only precedes each guest command. Raw guest logs remain compressed;no paper edits.
+Apache event MPM comes from Ubuntu apache2-bin 2.4.58-1ubuntu8.20, APR 1.7.2-3.1ubuntu0.1 and APR-util 1.6.3-1.1ubuntu7.1. Job 2927 staged 1539 kB of official packages into the one application base without installing a service. Plan review identified mod_dir/DirectoryIndex and DefaultRuntimeDir; these were supplied before the first guest. Host shell/dependency dry runs passed before guest jobs. The runtime repair later supplied UID/GID 65534 account records and libgcc_s.so.1.
 
-Sources: Ubuntu archive packages and [Apache event MPM](https://httpd.apache.org/docs/2.4/mod/event.html);the established wrk workload is retained. Plan review and actual setup pending.
+Command: python3 experiments/usecases/uc1-specialized/nginx-http-20261128/run.py --tree /workspaces/store/trees/edit-loop-native --package /workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package --out /workspaces/store/trees/edit-loop-native/raw/apache-http-20261130/cohort --server apache --cohort
 
-Fresh plan review found missing mod_dir/DirectoryIndex and Debian RuntimeDir. The committed adapter includes mod_dir.so,DirectoryIndex index.html,DefaultRuntimeDir /tmp/nginx. Scope,actual Apache response template and concurrent neighbour arrangement reviewed. Userspace job2927 returned0,official packages apache2-bin2.4.58-1ubuntu8.20,APR1.7.2-3.1ubuntu0.1,APR-util1.6.3-1.1ubuntu7.1,1539kB downloaded;apt emitted its ordinary root-download sandbox warning,retained. Host preflight --prepare-only returned0. No image/component compilation. Finite guest preflight pending.
+## All pairs
 
-Finite preflight2929/TR1796037412930508191 returned1 before template capture:ConnectionReset104. Its prepublication Native warmup completed1request/5.01s,0.20req/s,39readerrors,1timeout;the empty zero latency distribution is not a latency measurement. Loaded2trusted roots,published/restored2/2,publication/restoration errors0;normal shutdown0 and0socket entries. No timed cohort launched. Apache ErrorLog was outside/output;the next named diagnostic records it inside/output and runs the original server without a component, isolating this pre-existing Native warmup failure. Raw2929retained.
+Apache
 
-Native diagnostic2931/TR1796037537867584874 returned1:0requests/5.01s,81readerrors,0timeouts;no component loaded. Captured Apache log identifies31getpwuid failures forUID65534,31childAbort notices and31missinglibgcc_s unwind messages. This is guest userspace packaging,not a kernel or component verdict. The adapter now supplies nobody/nogroup guest account records and the hostlibgcc_s.so.1 through the existing ELF runtime closure. Apache MPM,client load,image,component and measurement settings remain the same. Earlier2929/2931raw failures remain;no timed cohort has run.
+|Pair|Control req/s|Candidate req/s|Change %|Control p99 ms|Candidate p99 ms|Change ms|
+|---|---:|---:|---:|---:|---:|---:|
+|0|8461.94|99101.37|1071.1424|50.47|2.85|-47.62|
+|1|13562.92|97071.03|615.7089|8.71|2.57|-6.14|
+|2|13799.46|99647.87|622.1143|9.27|3.08|-6.19|
+|3|14158.94|95879.72|577.1674|9.11|2.35|-6.76|
+|4|10851.66|96899.32|792.9447|17.88|2.28|-15.60|
 
-Finite repaired preflight2935/TR1796037722048475257 returned0. Two established fastGETs incremented actual counters by2hits/8604bytes with0worker wakeups. Before/after byte comparison,7fallback forms and fragmented request matched the real Apache oracle;integrity mismatches0. Loaded2trusted/published2/restored2,publication/restoration errors0. Normal shutdown0,0remaining processes/0socket entries. Apache log now contains normal startup/shutdown notices;earlier31aborts do not recur. Apache master/workers report0::/apache,nginx neighbour0::/. Native warmup68029requests/5.10s,13340.72req/s,p9913.92ms is setup evidence,not a timed-cohort result. Existing libbpf section/legacy-stack diagnostics remain in raw stderr.
+Original-policy nginx neighbour
 
-The cohort host dry run prepares separate control/candidate plans under raw/apache-http-20261130/cohort-host-plan;the timed cohort uses its fresh raw/apache-http-20261130/cohort path. This avoids populating the actual arm directories before the runner starts. Five alternating pairs run once;all arm values and errors are reported.
+|Pair|Control req/s|Candidate req/s|Change %|Control p99 ms|Candidate p99 ms|Change ms|
+|---|---:|---:|---:|---:|---:|---:|
+|0|9860.68|23723.41|140.5859|47.94|4.84|-43.10|
+|1|11941.39|23049.70|93.0236|9.35|4.74|-4.61|
+|2|12155.98|24034.06|97.7139|9.68|5.06|-4.62|
+|3|11099.02|22869.68|106.0513|10.35|4.89|-5.46|
+|4|16761.05|22828.63|36.2005|6.91|4.99|-1.92|
+
+These are medians of paired differences and percentages, not ratios of pooled medians. The neighbour throughput difference is +11,770.66 req/s. Apache p99 percentage difference has median -74.2042%; neighbour p99 percentage difference has median -49.3048%. Shared-resource relief is consistent with neighbour improvement, but this is not an independently isolated causal result.
+
+## Execution, integrity and measurement boundaries
+
+All five candidate loads report two trusted programs, zero verified, publication/restoration 2/2 and all related errors/return codes 0. All ten arms have zero file-integrity mismatches; all twenty before/after actual-server response comparisons match exactly at 4302 bytes. Normal shutdown returns 0, ending with zero Apache processes and zero socket records. Both services' raw wrk logs have no socket or non-2xx/3xx error lines. Apache logs contain normal notices; kernel logs contain no WARNING/BUG/Oops/panic fault headers. Candidate stderr retains existing libbpf section and legacy-stack diagnostics; it is not empty. Trusted execution is not a verifier proof.
+
+Candidate clients completed 14,699,748 requests; the kernel queued 14,699,889 replies, 141 more (23-32 per arm). Queue and completion counters have different stopping boundaries, including final unread replies. Their ratio is an approximate engagement observation, not an exact completed-request fast-path fraction. No ratio clamp or counter-driven repeat was used.
+
+Finite preflight 2935 returned 0: two actual fast GETs, 8604 response bytes, seven fallback forms plus fragmented input matching Apache, zero integrity mismatches, two trusted programs published/restored 2/2, normal shutdown 0 and zero remaining process/socket records. Its sched_wakeup filter selected seven process leader IDs from cgroup.procs. Zero matching wakeups covers those leader IDs only; event MPM worker TIDs were not fully covered. It does not establish zero worker-thread wakeups or any timed-cohort wakeup result. Its native warmup completed 68,029 requests in 5.10 s, 13,340.72 req/s, p99 13.92 ms; these are setup observations.
+
+Per-arm maximum host load1 ranges from 4.96 to 10.05. Summed four-vCPU runqueue wait ranges from 15.244 to 36,550.160 ms. Pair0 control has 36,550.160 ms versus candidate 15.244 ms. Other controls have 35.887-106.391 ms; other candidates have 16.768-22.040 ms. Every arm remains reported. Shared-host variation prevents attributing the complete measured speedup or neighbour gain to isolation alone, or claiming a stable cross-host factor. Guest CPU counters are absent (null), although host observations are retained.
+
+The measured scope is one fixed 40-byte GET, one immutable 4096-byte object, this Apache version and its recorded event-MPM/keepalive settings. It does not establish mutable-file invalidation, arbitrary HTTP/TLS/HTTP2, persistent installation or arbitrary-kill callback safety.
+
+## Earlier failed preflights and review
+
+2929 returned 1 on template-oracle ConnectionReset104. Its prepublication native warmup completed one request in 5.01 s: 0.20 req/s, 39 read errors and one timeout. The empty zero-latency distribution is not a latency result. It loaded two trusted roots, published/restored 2/2 with zero publication/restoration errors, and shut down with zero socket records.
+
+2931 ran the native server without a component and returned 1: zero requests in 5.01 s, 81 read errors, zero timeouts. Its captured Apache log contains 31 UID65534 lookup failures, 31 child abort notices and 31 missing-libgcc_s unwind messages. Normal shutdown returned 0 with zero sockets. Repair df91405087 supplied the guest account records and unwind library; these errors did not recur in 2935 or the timed cohort. Both original failures and all their raw logs remain preserved.
+
+A fresh independent reviewer recomputed all twenty Apache/neighbour wrk logs and confirmed every RPS/p99 and paired statistic. Input size/mtime records agree for the frozen image, Apache, wrk and candidate objects; actual 4-vCPU/2048-MiB KVM pinning and cgroups were confirmed. The review supports this fixed-request third-service result as additional RQ evidence, subject to the counter, wakeup, host-variation and lifecycle boundaries above. No repeat was requested or run.
+
+Raw evidence is reachable through untracked results/apache-http-20261130, a link to the one persistent tree raw/apache-http-20261130, including earlier failures and cohort. Queue 2937/trial1796037888630484709 returned 0. Raw guest logs remain compressed. Full arm, counter, host and paired numbers are in results.csv; no result selection rule is applied. No paper edit or benchmark/image rebuild occurred.

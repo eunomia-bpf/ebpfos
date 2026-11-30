@@ -4,5 +4,55 @@ host,preflight-prepare-only,0,,candidate,,,,shell syntax and dependency staging
 2929,finite-preflight,1,,candidate,apache,,,template oracle ConnectionReset104;2trusted roots published2/restored2;shutdown0/sockets0
 2929,native-warmup,0,,before-publication,apache,0.2,0,1request/5.01s;39readerrors;1timeout;zero-latency empty distribution is not a latency result
 2931,native-runtime-diagnostic,1,,control,apache,0,,0requests/5.01s;81readerrors;31getpwuid errors/31abort notices/31missinglibgcc unwind messages;shutdown0
-2935,finite-preflight,0,,candidate,apache,,,2fastGET/8604bytes;0workerwakeups;7fallbackforms+fragment equal;0integritymismatches;2trusted/published2/restored2;shutdown0/pids0/sockets0
+2935,finite-preflight,0,,candidate,apache,,,2fastGET/8604bytes;0leader-ID wakeups;worker-thread coverage unobserved;7fallbackforms+fragment equal;0integritymismatches;2trusted/published2/restored2;shutdown0/pids0/sockets0
 2935,native-warmup,0,,before-publication,apache,13340.72,13.92,68029requests/5.10s;diagnostic warmup not timed-cohort result
+2937,timed-arm,0,0,control,apache,8461.94,50.47,Apache /apache;neighbour root;pair-00-control
+2937,timed-arm,0,0,control,nginx-neighbour,9860.68,47.94,Apache /apache;neighbour root;pair-00-control
+2937,runtime-counters,0,0,control,apache,,,completed=254610;queued=0;queued_bytes=0;integrity=0;shutdown=0;processes=0;sockets=0;published=None;restored=None
+2937,host-observation,0,0,control,host,,,max_load1=6.9;vcpu_runqueue_wait_ms=36550.159977;samples=27
+2937,timed-arm,0,0,candidate,apache,99101.37,2.85,Apache /apache;neighbour root;pair-00-candidate
+2937,timed-arm,0,0,candidate,nginx-neighbour,23723.41,4.84,Apache /apache;neighbour root;pair-00-candidate
+2937,runtime-counters,0,0,candidate,apache,,,completed=2983016;queued=2983041;queued_bytes=12833042382;integrity=0;shutdown=0;processes=0;sockets=0;published=2;restored=2
+2937,host-observation,0,0,candidate,host,,,max_load1=5.9;vcpu_runqueue_wait_ms=15.24418;samples=27
+2937,timed-arm,0,1,candidate,apache,97071.03,2.57,Apache /apache;neighbour root;pair-01-candidate
+2937,timed-arm,0,1,candidate,nginx-neighbour,23049.7,4.74,Apache /apache;neighbour root;pair-01-candidate
+2937,runtime-counters,0,1,candidate,apache,,,completed=2920636;queued=2920666;queued_bytes=12564705132;integrity=0;shutdown=0;processes=0;sockets=0;published=2;restored=2
+2937,host-observation,0,1,candidate,host,,,max_load1=4.96;vcpu_runqueue_wait_ms=20.21907;samples=27
+2937,timed-arm,0,1,control,apache,13562.92,8.71,Apache /apache;neighbour root;pair-01-control
+2937,timed-arm,0,1,control,nginx-neighbour,11941.39,9.35,Apache /apache;neighbour root;pair-01-control
+2937,runtime-counters,0,1,control,apache,,,completed=408057;queued=0;queued_bytes=0;integrity=0;shutdown=0;processes=0;sockets=0;published=None;restored=None
+2937,host-observation,0,1,control,host,,,max_load1=5.11;vcpu_runqueue_wait_ms=60.55986;samples=27
+2937,timed-arm,0,2,control,apache,13799.46,9.27,Apache /apache;neighbour root;pair-02-control
+2937,timed-arm,0,2,control,nginx-neighbour,12155.98,9.68,Apache /apache;neighbour root;pair-02-control
+2937,runtime-counters,0,2,control,apache,,,completed=415007;queued=0;queued_bytes=0;integrity=0;shutdown=0;processes=0;sockets=0;published=None;restored=None
+2937,host-observation,0,2,control,host,,,max_load1=6.61;vcpu_runqueue_wait_ms=106.390729;samples=28
+2937,timed-arm,0,2,candidate,apache,99647.87,3.08,Apache /apache;neighbour root;pair-02-candidate
+2937,timed-arm,0,2,candidate,nginx-neighbour,24034.06,5.06,Apache /apache;neighbour root;pair-02-candidate
+2937,runtime-counters,0,2,candidate,apache,,,completed=2999271;queued=2999302;queued_bytes=12902997204;integrity=0;shutdown=0;processes=0;sockets=0;published=2;restored=2
+2937,host-observation,0,2,candidate,host,,,max_load1=7.7;vcpu_runqueue_wait_ms=20.81222;samples=27
+2937,timed-arm,0,3,candidate,apache,95879.72,2.35,Apache /apache;neighbour root;pair-03-candidate
+2937,timed-arm,0,3,candidate,nginx-neighbour,22869.68,4.89,Apache /apache;neighbour root;pair-03-candidate
+2937,runtime-counters,0,3,candidate,apache,,,completed=2883442;queued=2883474;queued_bytes=12404705148;integrity=0;shutdown=0;processes=0;sockets=0;published=2;restored=2
+2937,host-observation,0,3,candidate,host,,,max_load1=10.05;vcpu_runqueue_wait_ms=22.04022;samples=27
+2937,timed-arm,0,3,control,apache,14158.94,9.11,Apache /apache;neighbour root;pair-03-control
+2937,timed-arm,0,3,control,nginx-neighbour,11099.02,10.35,Apache /apache;neighbour root;pair-03-control
+2937,runtime-counters,0,3,control,apache,,,completed=425923;queued=0;queued_bytes=0;integrity=0;shutdown=0;processes=0;sockets=0;published=None;restored=None
+2937,host-observation,0,3,control,host,,,max_load1=7.73;vcpu_runqueue_wait_ms=35.88709;samples=27
+2937,timed-arm,0,4,control,apache,10851.66,17.88,Apache /apache;neighbour root;pair-04-control
+2937,timed-arm,0,4,control,nginx-neighbour,16761.05,6.91,Apache /apache;neighbour root;pair-04-control
+2937,runtime-counters,0,4,control,apache,,,completed=326264;queued=0;queued_bytes=0;integrity=0;shutdown=0;processes=0;sockets=0;published=None;restored=None
+2937,host-observation,0,4,control,host,,,max_load1=7.73;vcpu_runqueue_wait_ms=39.81396;samples=27
+2937,timed-arm,0,4,candidate,apache,96899.32,2.28,Apache /apache;neighbour root;pair-04-candidate
+2937,timed-arm,0,4,candidate,nginx-neighbour,22828.63,4.99,Apache /apache;neighbour root;pair-04-candidate
+2937,runtime-counters,0,4,candidate,apache,,,completed=2913383;queued=2913406;queued_bytes=12533472612;integrity=0;shutdown=0;processes=0;sockets=0;published=2;restored=2
+2937,host-observation,0,4,candidate,host,,,max_load1=5.7;vcpu_runqueue_wait_ms=16.76756;samples=28
+2937,paired-difference,0,0,candidate-minus-control,apache,90639.43,-47.62,rps_percent=1071.142433059;p99_percent=-94.353081038
+2937,paired-difference,0,1,candidate-minus-control,apache,83508.11,-6.140000000000001,rps_percent=615.708932885;p99_percent=-70.493685419
+2937,paired-difference,0,2,candidate-minus-control,apache,85848.41,-6.1899999999999995,rps_percent=622.114271138;p99_percent=-66.774541532
+2937,paired-difference,0,3,candidate-minus-control,apache,81720.78,-6.76,rps_percent=577.167358573;p99_percent=-74.204171240
+2937,paired-difference,0,4,candidate-minus-control,apache,86047.66,-15.6,rps_percent=792.944673902;p99_percent=-87.248322148
+2937,paired-difference,0,0,candidate-minus-control,nginx-neighbour,13862.73,-43.099999999999994,rps_percent=140.585943363;p99_percent=-89.904046725
+2937,paired-difference,0,1,candidate-minus-control,nginx-neighbour,11108.310000000001,-4.609999999999999,rps_percent=93.023592731;p99_percent=-49.304812834
+2937,paired-difference,0,2,candidate-minus-control,nginx-neighbour,11878.080000000002,-4.62,rps_percent=97.713882385;p99_percent=-47.727272727
+2937,paired-difference,0,3,candidate-minus-control,nginx-neighbour,11770.66,-5.46,rps_percent=106.051345074;p99_percent=-52.753623188
+2937,paired-difference,0,4,candidate-minus-control,nginx-neighbour,6067.580000000002,-1.92,rps_percent=36.200476700;p99_percent=-27.785817656
