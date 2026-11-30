@@ -1,0 +1,3 @@
+panel,label,value,unit,statistic,n,lower,upper,job,record,commit,source_field,conditions,source_notes
+scan time delta,file-scoped component,-93.107,ms,published paired median,5,,,2261/2262,experiments/usecases/mballoc-policy-20261124/pg-cohort-runnerfix-2261/interpretation.md,693995ca44,published paired median,5 pairs; scan-time gain and TPS cost both retained. Extent geometry differs in two recorded comparisons.,
+PostgreSQL TPS delta,file-scoped component,-18.032753,transactions/s,published paired median,5,,,2261/2262,experiments/usecases/mballoc-policy-20261124/pg-cohort-runnerfix-2261/interpretation.md,693995ca44,published paired median,5 pairs; scan-time gain and TPS cost both retained. Extent geometry differs in two recorded comparisons.,
