@@ -12,7 +12,7 @@ The original symbol's calling convention and binding must be preserved.
 Relocations use ELF RELA and name native symbols; instruction addresses must
 not be frozen to addresses in the verification guest. JIT output must also
 carry its patch-site and unwind records. A section with another native body
-cannot be discarded on behalf of just one function.
+cannot be omitted on behalf of just one function.
 
 Build and boot through the shared persistent make tree:
 
