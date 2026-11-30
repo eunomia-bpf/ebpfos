@@ -1059,8 +1059,7 @@ $bb ip addr add 10.71.0.15/24 dev eth0
 for interval in 5000 10000 20000; do
  echo "TCP_DELAY_SET $interval" > /dev/console
  while read -r reply; do [ "$reply" = "TCP_DELAY_GO $interval" ] && break; done < /dev/ttyS0
- $bb ping -c 20 -i .05 -W 2 10.71.0.2 > /output/ping-$interval 2>&1
- echo $? > /output/ping-$interval.rc
+ if $bb ping -c 20 -i .05 -W 2 10.71.0.2 > /output/ping-$interval 2>&1; then echo 0; else echo $?; fi > /output/ping-$interval.rc
 done
 '''
     subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
@@ -1073,16 +1072,21 @@ done
     settings=[]
     with tempfile.TemporaryDirectory(prefix='tcp-delay-',dir='/var/tmp')as temporary:
         qmp_path=Path(temporary)/'qmp.sock'
-        def callback(process,line):
-            if not line.startswith(b'TCP_DELAY_SET '):return
-            interval=int(line.split()[1]);qmp=QMP(qmp_path)
-            try:
-                qmp.command('qom-set',dict(path='/objects/fb0',property='interval',value=interval))
-                actual=qmp.command('qom-get',dict(path='/objects/fb0',property='interval'))
-                settings.append(dict(requested_us=interval,actual_us=actual,host_monotonic=time.monotonic()))
-                (out/'settings.json').write_text(json.dumps(settings,indent=2)+'\n')
-            finally:qmp.close()
-            process.stdin.write(f'TCP_DELAY_GO {interval}\n'.encode());process.stdin.flush()
+        seen=bytearray()
+        def callback(process,data):
+            # Shared guest transport delivers chunks, not complete lines.
+            seen.extend(data)
+            for match in re.finditer(rb'TCP_DELAY_SET (\d+)\r?\n',seen):
+                interval=int(match[1])
+                if any(row['requested_us']==interval for row in settings):continue
+                qmp=QMP(qmp_path)
+                try:
+                    qmp.command('qom-set',dict(path='/objects/fb0',property='interval',value=interval))
+                    actual=qmp.command('qom-get',dict(path='/objects/fb0',property='interval'))
+                    settings.append(dict(requested_us=interval,actual_us=actual,host_monotonic=time.monotonic()))
+                    (out/'settings.json').write_text(json.dumps(settings,indent=2)+'\n')
+                finally:qmp.close()
+                process.stdin.write(f'TCP_DELAY_GO {interval}\n'.encode());process.stdin.flush()
         options=['-netdev','user,id=selected,net=10.71.0.0/24',
                  '-device','virtio-net-pci,netdev=selected,mac=52:54:00:71:00:01',
                  '-object','filter-buffer,id=fb0,netdev=selected,queue=all,interval=5000',

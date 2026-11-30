@@ -150,3 +150,12 @@ errors. Periodic batching, serial phase boundaries, ordering/cache and
 shared-host contention remain limitations. A fresh plan review precedes the
 preflight; a fresh result review follows the completed cohort. Paper files
 stay paused; hand off this report for evaluation-index updates.
+
+First RTT preflight job2997 reaches the first TCP_DELAY_SET marker but has
+0 QOM-setting records and0 completed RTT cells. Named runner defect: the
+shared guest callback delivers serial byte chunks, while calibration
+incorrectly treated each chunk as one line. Retain that attempt. The fix
+accumulates chunks, recognizes complete marker lines and handles each
+requested setting once; ping exit statuses are retained even on failure.
+The revised shell dry run passes before the second preflight. This repairs
+the measurement path; it does not change the three requested intervals.
