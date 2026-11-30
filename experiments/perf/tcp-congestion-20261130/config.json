@@ -1,0 +1,43 @@
+{
+  "question": "Publish complete upstream CUBIC to nginx sockets while Redis sockets keep the image implementation under actual netem.",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "upstream": "v6.12",
+  "upstream_source": "https://raw.githubusercontent.com/torvalds/linux/v6.12/net/ipv4/tcp_cubic.c",
+  "source": "net/ipv4/tcp_cubic.c",
+  "recipe": "net/ipv4/.tcp_cubic.o.cmd",
+  "source_patch": "experiments/perf/tcp-congestion-20261130/tcp_cubic-v6.12.patch",
+  "functions": [
+    "cubictcp_init",
+    "cubictcp_recalc_ssthresh",
+    "cubictcp_cong_avoid",
+    "cubictcp_state",
+    "cubictcp_cwnd_event_tx_start",
+    "cubictcp_acked"
+  ],
+  "whole_implementation": "All six CUBIC-specific callbacks, with upstream private helper bodies compiled from the same translation unit; the generic tcp_reno_undo_cwnd dependency remains unchanged.",
+  "abi_port": "Frozen callback API delivers TX_START via one-argument cwnd_event_tx_start. Adapt the upstream event callback to that existing signature and rename its ops/BTF references; no new hook or runtime guard. Remaining functions use v6.12 source.",
+  "private_state": "struct bictcp text identical between upstream and frozen image; existing socket private-storage layout remains unchanged.",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/tcp-cubic-v6.12-20261130/package",
+  "scope": "nginx socket object contexts via existing --objects and nginx cgroup; Redis remains default. Verify actual socket selection/publication observations.",
+  "applications": [
+    "nginx",
+    "redis"
+  ],
+  "phases": [
+    "image",
+    "upstream-nginx",
+    "restored-image"
+  ],
+  "nginx_response_bytes": 1048576,
+  "redis_value_bytes": 65536,
+  "duration_seconds": 30,
+  "netem": {
+    "delay_ms": 20,
+    "rate_mbit": 25,
+    "loss_percent": 0.1
+  },
+  "guest_vcpus": 4,
+  "guest_memory_mib": 4096,
+  "netem_location": "Requires coordinator isolated host shaping path. Frozen guest CONFIG_NET_SCHED unset; Workspace unshare -n denied. No shared-interface shaping and no synthetic delay substitute.",
+  "replay": false
+}
