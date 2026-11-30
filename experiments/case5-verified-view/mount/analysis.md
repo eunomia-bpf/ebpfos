@@ -278,3 +278,10 @@ changed clone_mnt component and1368-row verified view from2957 are reused;
 there is no component, kernel or image rebuild. This is a new supplied
 upstream program, not a replay of the earlier three-command program.
 Build and both guest-arm results remain pending at this preparation step.
+
+Userspace build3064 (exact trial1796059190813313860) returns0 and ELF
+inspection0, producing40864 bytes. Both unchanged-service application-arm
+host dry runs pass syntax and package resolution. The inside dry run uses
+the retained view-clone-mnt-imports package; the outside publishes nothing.
+The earlier20-row table contains4 measured program pairs/3 different exits;
+the new upstream program has no runtime claim until its guest outputs exist.
