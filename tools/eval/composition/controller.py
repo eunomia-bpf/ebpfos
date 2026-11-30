@@ -643,7 +643,7 @@ def libmicro_loop(args):
                 if first&(1<<15):
                     while pages<1024 and struct.unpack('Q',flags.read(8))[0]&(1<<16):pages+=1
             observation=dict(present=bool(entry&(1<<63)),first_kpageflags=first,compound_pages=pages,
-                order=pages.bit_length()-1 if pages&(pages-1)==0 else None,
+                order=pages.bit_length()-1 if entry&(1<<63)and pfn and pages&(pages-1)==0 else None,
                 scope=Path('/proc/self/cgroup').read_text())
     except Exception as error:observation['error']=repr(error)
     Path('/output/libmicro-folio.json').write_text(json.dumps(observation)+'\n')
