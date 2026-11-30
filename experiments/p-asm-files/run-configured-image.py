@@ -224,7 +224,7 @@ def main():
             build/'original', '--inventory'], 'inventory.gz', image_parse=True)
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
     if len(original) != wk.TOTAL: raise RuntimeError(f'canonical body count {len(original)}')
-    invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py', '--out',
+    invoke(['python3', ROOT/'tools/aot/prepare_batch.py', '--out',
             build/'assembly-catalog.json'], 'assembly-catalog.gz')
     with tarfile.open(ROOT/'results/p-asm-files-20261007.tar.gz') as archive:
         elf = archive.extractfile('p-asm-files-20261007/image.elf').read()

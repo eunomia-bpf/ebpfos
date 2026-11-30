@@ -398,7 +398,7 @@ def main():
     elif a.vfs_only:MODULES=MODULES[1:]
     image=a.kernel_build;definition=a.native_set;metadata=a.definition_json;complete=[]
     controller=ROOT/'.build/wk-whole-kernel'/(a.raw.name+'-scoped.py')
-    if not controller.exists():controller.write_bytes((ROOT/'experiments/wk-busybox-open/scoped.py').read_bytes())
+    if not controller.exists():controller.write_bytes((ROOT/'tools/eval/busybox_scope.py').read_bytes())
     (a.raw/'scoped.py.gz').write_bytes(gzip.compress(controller.read_bytes(),mtime=0))
     packed(a.raw/'launch.json.gz',dict(revision=a.revision,image=str(image),native_set=str(definition),guest_cpus=4,guest_memory_mb=4096,compile_workers=a.jobs,load_preparation_workers=a.load_jobs,scope='; '.join(module for _,module in MODULES)+'; no new whole-image batch',entries_executed=False))
     for label,module in MODULES:

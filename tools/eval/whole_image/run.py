@@ -1202,7 +1202,7 @@ def run_once(args):
         from single_pass_benchmark import restore_prepared
         prepared = restore_prepared(build, run, snapshot)
     else:
-        rc, text = invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py',
+        rc, text = invoke(['python3', ROOT/'tools/aot/prepare_batch.py',
             '--out', build/'assembly-catalog.json'], run/'assembly-catalog.gz')
         if rc: raise RuntimeError(text)
         assembly_source = prepare_native_set(build, run, CANONICAL/'linked-ir.bc',catalog=PRESERVE_SOURCE_BODIES)

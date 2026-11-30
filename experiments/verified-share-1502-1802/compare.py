@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT))
 from tools.aot.link import read_tiers, write_tiers
 from tools.eval.whole_image.verifier_diagnostics import verifier_failure
 
-spec = importlib.util.spec_from_file_location('retained_compare', ROOT/'experiments/verifier/2026-11-08-raise-verified/census_compare.py')
+spec = importlib.util.spec_from_file_location('retained_compare', ROOT/'tools/eval/census_compare.py')
 retained = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(retained)
 RAW = Path('/workspaces/store/trees/edit-loop-native/raw')

@@ -47,7 +47,7 @@ if not args.kop_bindings_plugin:
 try:
     with ThreadPoolExecutor(max_workers=2) as pool:
         for future in [pool.submit(invoke, command, log) for command, log in compile_jobs]: future.result()
-    invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py', '--out', args.out/'catalog.json'],
+    invoke(['python3', ROOT/'tools/aot/prepare_batch.py', '--out', args.out/'catalog.json'],
            args.out/'prepare.log')
     with tarfile.open(args.image_archive) as archive:
         image = archive.extractfile(args.image_member).read()

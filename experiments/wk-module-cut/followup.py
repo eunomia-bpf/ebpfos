@@ -25,7 +25,7 @@ def coalesced_revision(requested):
     head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     paths=subprocess.check_output(['git','diff','--name-only',requested,head],cwd=ROOT,text=True).splitlines()
     recipes={'tools/eval/whole_image/run.py','tools/eval/whole_image/pipeline.py',
-             'tools/eval/whole_image/hub_sources.py','experiments/wk-busybox-open/scoped.py',
+             'tools/eval/whole_image/hub_sources.py','tools/eval/busybox_scope.py',
              'tools/eval/whole_image/terminal_authority.py'}
     changed=any(path in recipes or (path.startswith(('tools/componentizer/','tools/ownership/'))
         and Path(path).suffix in {'.c','.cpp','.h','.inc','.def','.py'}
@@ -117,7 +117,7 @@ def launch(state,revision,evidence):
     parent=ROOT/'.build/wk-whole-kernel'/(name+'-run.py')
     parent.write_bytes((ROOT/'experiments/wk-module-cut/run.py').read_bytes())
     controller=ROOT/'.build/wk-whole-kernel'/(name+'-scoped.py')
-    controller.write_bytes(subprocess.check_output(['git','show',revision+':experiments/wk-busybox-open/scoped.py'],cwd=ROOT))
+    controller.write_bytes(subprocess.check_output(['git','show',revision+':tools/eval/busybox_scope.py'],cwd=ROOT))
     with (Path(state['output'])/'counts.csv').open() as stream:
         baseline=next(row for row in csv.DictReader(stream) if row['module']=='kernel/sched')
     rows=[dict(metric=key,value=value) for key,value in dict(compiler=revision,image=image_path,

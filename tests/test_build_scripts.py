@@ -364,7 +364,7 @@ def _encoder_arguments(root, monkeypatch):
         assert command[command.index('--pahole-binary')+1] == str(root/'tree-path/pahole')
         assert 'env' not in run.call_args.kwargs
 
-        storage = importlib.import_module('experiments.v-linking.l9.module-storage.prepare')
+        storage = importlib.import_module('tools.eval.module_storage')
         out = root/'storage-records'
         out.mkdir()
         (out/'producer.json').write_text(json.dumps(dict(state=dict(encoder=str(selected)),

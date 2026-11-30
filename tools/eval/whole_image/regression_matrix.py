@@ -184,7 +184,7 @@ def framework(config,work):
     for name in ('__main__.py','cli.py','commands.py'):
         shutil.copyfile(ROOT/'tools/eval'/name,package/name)
     if config.get('historical_boundary_writer'):
-        writer=target/'experiments/wk-busybox-open/scoped.py';writer.parent.mkdir(exist_ok=True)
+        writer=target/'tools/eval/busybox_scope.py';writer.parent.mkdir(exist_ok=True)
         writer.write_bytes(gzip.decompress(Path(config['historical_boundary_writer']).read_bytes()))
     return target
 

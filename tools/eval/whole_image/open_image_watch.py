@@ -56,7 +56,7 @@ def compiler_entries(data):
 
 def compiler_key(revision):
     data=subprocess.check_output(['git','ls-tree','-rz',revision,'--','tools/componentizer',
-        'tools/componentizer/btf','tools/eval/whole_image','archive/experiments/wk-whole-kernel','experiments/wk-busybox-open/scoped.py',
+        'tools/componentizer/btf','tools/eval/whole_image','archive/experiments/wk-whole-kernel','tools/eval/busybox_scope.py',
         'experiments/p-asm-files','archive/experiments/p-asm-files','tools/kvm_guest','tools/kvm_guest.py'],cwd=ROOT)
     return b'\0'.join(compiler_entries(data)).decode()
 

@@ -18,7 +18,7 @@ def prepare():
  for label,p in [('controller.log',work/'sched/controller.log'),('module-controller.log',work/'module-controller.log')]:pack(saved/(label+'.gz'),p.read_bytes())
  controller=ROOT/'.build/wk-whole-kernel'/(raw.name+'-scoped.py');old=controller.read_text();pack(saved/'scoped.py.gz',old.encode())
  # Only the host checkpoint reader and optional accounting restore change.
- current=(ROOT/'experiments/wk-busybox-open/scoped.py').read_text()
+ current=(ROOT/'tools/eval/busybox_scope.py').read_text()
  def function(text,name):
   n=next(n for n in ast.parse(text).body if isinstance(n,ast.FunctionDef)and n.name==name)
   lines=text.splitlines(keepends=True);return ''.join(lines[n.lineno-1:n.end_lineno])

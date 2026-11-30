@@ -2223,7 +2223,7 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
     # A successful load can have no diagnostic text. Comparing changed rows
     # still completes, while nonempty diagnostic tails retain their limit.
     import io
-    comparison = runpy.run_path('experiments/verifier/2026-11-08-raise-verified/census_compare.py')
+    comparison = runpy.run_path('tools/eval/census_compare.py')
     for label, states, diagnostics in (
         ('old', ['rejected', 'verified', 'rejected'], ['old refusal', ' \n ', 'first\n'+'x'*200]),
         ('new', ['verified', 'rejected', 'rejected'], ['', 'new refusal', 'last\n'+'y'*200]),

@@ -1279,7 +1279,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             # A retained launcher must configure the migrated receiver rather
             # than leave its old environment-only input selection behind.
             from importlib import import_module
-            storage = import_module('experiments.v-linking.l9.module-storage.prepare')
+            storage = import_module('tools.eval.module_storage')
             inputs = root/'storage'
             inputs.mkdir()
             with patch.object(storage.subprocess, 'call', return_value=7) as launch:

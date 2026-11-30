@@ -117,7 +117,7 @@ class DurableCensus(unittest.TestCase):
 
 class CompressedImageInput(unittest.TestCase):
     def test_in_memory_payload_matches_and_does_not_create_an_elf_file(self):
-        from image_input import compressed_elf
+        from tools.aot.image_input import compressed_elf
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory);image=work/'image.bzImage';elf=b'\x7fELFexact native source'
             image.write_bytes(b'boot prefix'+lzma.compress(elf)+b'trailer')
@@ -125,7 +125,7 @@ class CompressedImageInput(unittest.TestCase):
             self.assertEqual([p.name for p in work.iterdir()],['image.bzImage'])
 
     def test_corrupt_payload_is_not_a_source_image(self):
-        from image_input import compressed_elf
+        from tools.aot.image_input import compressed_elf
         with tempfile.TemporaryDirectory() as directory:
             image=Path(directory)/'image';image.write_bytes(b'prefix\xfd7zXZ\x00broken')
             with self.assertRaisesRegex(ValueError,'no original compressed ELF'):
