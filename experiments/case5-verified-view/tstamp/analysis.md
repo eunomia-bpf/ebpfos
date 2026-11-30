@@ -722,3 +722,15 @@ the service numbers are observations without an isolated performance-cause
 claim. The 19-row table now has 4 measured changed-component program pairs,
 3 with differing exits: 2 verified changed-body differences and this trusted
 changed-body difference. All earlier preparation failures and runs remain.
+
+For 08471914d6bb, frozen alloc_mnt_ns contains ns_tree_gen_id(new_ns),
+and setup_net assigns net_cookie with ns_tree_gen_id(net). The production
+edits can use the existing definition-input route: remove that allocation
+call from alloc_mnt_ns, and read to_ns_common(net)->ns_id in setup_net.
+The two definitions contain 34 and 33 lines; both host CLI dry runs return0.
+The earlier source-patch failures3039/3040 remain recorded. No namespace
+header, kernel, image, Native or compiler change is made. The upstream
+ns_test.c assertions inspect nonzero namespace IDs in Landlock denial audit
+and trace events. CONFIG_SECURITY_LANDLOCK is unset in the frozen isolation
+configuration, so these source preparations alone cannot enable that
+upstream runtime test. Host packages and actual runtime tiers remain pending.
