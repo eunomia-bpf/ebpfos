@@ -78,5 +78,8 @@
         "missing": []
       }
     ]
-  }
+  },
+  "job": "2528",
+  "receipt": "/workspaces/store/queue/job-2528/trials/1796082220438557331/receipt.json",
+  "source_commit": "ac64e2c18b34bf602d0d51c8da61560d9814ff06"
 }
