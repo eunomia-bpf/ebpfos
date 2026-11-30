@@ -665,3 +665,13 @@ Their exact trial paths remain in upstream-tests.csv. Both preparations
 use the frozen recipe and headers. The earlier source-patch jobs 3043 and
 3044 remain rc1 with zero entries. These host packages establish no actual
 load tier or functional result; this step adds zero guests.
+
+The BTF functional runner uses the upstream union ?foo BTF payload and
+expected acceptance from bed1986a1932, the upstream nonprintable FWD
+payload (INT plus __\7skb FWD, expected Invalid name), and a plain-name
+control. post718-20261128/btf_names.c issues BPF_BTF_LOAD directly for
+these three assertions; it is a focused extraction, not the complete
+upstream test_progs suite. It does not exercise symbol sanitization in
+bpf_prog_ksym_set_name. The existing case5 builder/stager accepts this
+BTF group. The existing retained-view helper can append absent functions
+with a verified request; actual loader tiers remain guest results.
