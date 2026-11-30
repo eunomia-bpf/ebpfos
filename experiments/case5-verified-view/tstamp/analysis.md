@@ -734,3 +734,32 @@ ns_test.c assertions inspect nonzero namespace IDs in Landlock denial audit
 and trace events. CONFIG_SECURITY_LANDLOCK is unset in the frozen isolation
 configuration, so these source preparations alone cannot enable that
 upstream runtime test. Host packages and actual runtime tiers remain pending.
+
+Definition preparations3061 (alloc_mnt_ns, exact trial1796058639902970911)
+and3062 (setup_net, exact trial1796058640816119126) are queued as VIEW
+heavy jobs with 4GiB memory references. Available host memory is28GiB before
+submission. Both read the committed definitions and frozen recipes/headers.
+No new guest is submitted, and no runtime exit or tier is inferred from
+these requests. The original source-patch jobs3039/3040 remain rc1.
+
+Both definition preparations finish rc0:3061 and3062 each produce one
+bound entry and package. Their original source-patch attempts3039/3040
+remain rc1 with zero entries. No guest arm is added: the frozen image has
+CONFIG_SECURITY_LANDLOCK unset, and the upstream runtime assertions require
+Landlock denial audit/trace events. The packages establish compilation and
+binding only; execution tier and publication remain unmeasured. The runtime
+table stays at4 measured program pairs/3 different exits, including the
+trusted BTF pair, with no completed cohort repeated.
+
+Source attribution for the remaining functional batch is separate from
+runtime observations. In695e1408eb90 the modified body is
+__dev_forward_skb2; ____dev_forward_skb is its unchanged callee in the
+hunk context. The table now names that actual body. For7f0f66c069ae,
+the frozen core.c already defines bpf_jit_supports_callx returning false
+and accepts the callx opcode in bpf_opcode_in_insntable; the upstream weak
+function addition is not a missing changed definition here. Forec274bb4665c,
+frozen include/linux/bpf.h contains zero timed_may_goto occurrences and
+core.c has neither newly added save nor restore definition. A replacement
+of __bpf_prog_free alone does not provide the new auxiliary field and
+callback state. These are source observations, not guest test outcomes;
+all original projection failures and the completed runtime rows remain.
