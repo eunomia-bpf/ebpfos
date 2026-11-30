@@ -70,3 +70,33 @@ BUG or Oops records. Queue interval 100.844 s, return 0, sampled peak
 PSS 1161749504 B versus 12 GiB reference, no reference overrun. Full
 compressed raw output stays at raw/realtime/20261130-verify-next-buddy-scopes.
 The retained-row report reducer also supports later re-reading without a guest.
+
+
+## Normal-verifier component diagnostics, 2026-11-30
+
+The coordinator19:10 task asks whether existing headline replacements can
+load through the normal verifier. Eight retained package maps supply11 root
+programs: sched_tick; HTTP inet_accept/tcp_close; Memcached
+inet_accept/tcp_close; slab kmem_cache_free/kfree; NEXT_BUDDY and
+WAKEUP_PREEMPTION wakeup_preempt_fair versions; NI_RANDOM
+pick_next_task_fair; TTWU_QUEUE ttwu_queue_wakelist. The request data is in
+normal-verifier-requests.json. Existing trusted service results remain
+unchanged; they are not normal-verifier observations.
+
+Use tools.aot.prepare to join retained object maps without recompilation,
+first with --dry-run. All diagnostic entries request verified; this avoids
+carrying a trusted-only entry contract into a normal proof. One
+tools.aot.export --verify-only guest loads the11 entries in parallel on the
+frozen native image with the retained image_export. It publishes nothing
+and exports no JIT bodies. Record each normal result and first diagnostic;
+refusals and incomplete results remain alongside successes. This dependency
+step adds no service or scientific performance result. Raw data goes under
+tree/raw/headline-normal-verifier-20261130.
+
+The code scope is replacement definitions only when their own code causes
+the refusal, preserving behavior. The verifier, image, unchanged functions
+and existing service protocols remain fixed. A component that moves to
+verified gets its existing service measurement once, retaining every number.
+A refusal in unchanged Linux code bounds this task rather than authorizing
+a compiler/verifier/image modification. A fresh read-only plan review is
+in progress before guest submission.

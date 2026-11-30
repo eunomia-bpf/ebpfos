@@ -1,0 +1,61 @@
+[
+  {
+    "component": "preempt-none-20261130",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/preempt-none-20261130/package/files.json",
+    "functions": [
+      "sched_tick"
+    ]
+  },
+  {
+    "component": "nginx-http-component-20261128",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package/files.json",
+    "functions": [
+      "inet_accept",
+      "tcp_close"
+    ]
+  },
+  {
+    "component": "memcached-tcp-20261130/component",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/memcached-tcp-20261130/component/package/files.json",
+    "functions": [
+      "inet_accept",
+      "tcp_close"
+    ]
+  },
+  {
+    "component": "slab-free-zeroing-20261130",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/slab-free-zeroing-20261130/package/files.json",
+    "functions": [
+      "kmem_cache_free",
+      "kfree"
+    ]
+  },
+  {
+    "component": "scheduler-next-buddy-20261130",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/scheduler-next-buddy-20261130/package/files.json",
+    "functions": [
+      "wakeup_preempt_fair"
+    ]
+  },
+  {
+    "component": "scheduler-ni-random-off-20261130",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ni-random-off-20261130/package/files.json",
+    "functions": [
+      "pick_next_task_fair"
+    ]
+  },
+  {
+    "component": "scheduler-wakeup-off-20261130",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/scheduler-wakeup-off-20261130/package/files.json",
+    "functions": [
+      "wakeup_preempt_fair"
+    ]
+  },
+  {
+    "component": "scheduler-ttwu-off-retained-20261130",
+    "files": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ttwu-off-retained-20261130/package/files.json",
+    "functions": [
+      "ttwu_queue_wakelist"
+    ]
+  }
+]
