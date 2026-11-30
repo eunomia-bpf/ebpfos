@@ -1,1 +1,0 @@
-{"command": ["python3", "verifier/tools/componentizer/effects/test_loader.py", "--out", "results/m10-export-controls-20261124"], "cwd": "/workspaces/repository", "lane": "VERIFY", "group": "light", "priority": 0, "memory_gib": 4.0, "task": "1368", "key": "job-1368", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1368"}

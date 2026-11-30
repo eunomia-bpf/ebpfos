@@ -1,1 +1,0 @@
-{"command": ["python3", "experiments/case5-verified-view/gvisor-vm-20261124/gvisor_vm.py", "--arm", "gvisor", "--run", "20261125-will-case5-gvisor-02"], "cwd": "/workspaces/repository", "lane": "assistant-GVISOR", "group": "kvm", "priority": 0, "memory_gib": 4.0, "task": "1560", "key": "job-1560", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1560"}

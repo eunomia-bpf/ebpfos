@@ -1,1 +1,0 @@
-{"command": ["python3", "-m", "pytest", "tools/aot/test_census.py::test_aot_plan_keeps_the_production_target_binding", "-q"], "cwd": "/workspaces/repository", "lane": "VERIFY", "group": "light", "priority": 0, "memory_gib": 2.0, "task": "1466", "key": "job-1466", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1466"}

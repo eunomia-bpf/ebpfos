@@ -1,1 +1,0 @@
-{"command": ["sh", "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next4-ra-async-build.sh"], "cwd": "/workspaces/repository", "lane": "USECASE", "group": "kvm", "priority": 0, "memory_gib": 8, "task": "1742", "key": "job-1742", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1742"}

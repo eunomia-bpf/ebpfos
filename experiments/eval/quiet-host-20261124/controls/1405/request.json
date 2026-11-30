@@ -1,1 +1,0 @@
-{"command": ["python3", "-m", "unittest", "tools.eval.test_measure.Measurement.test_published_function_counts_follow_the_measured_image"], "cwd": "/workspaces/repository", "lane": "VERIFY", "group": "light", "priority": 0, "memory_gib": 2.0, "task": "1405", "key": "job-1405", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1405"}

@@ -1,0 +1,3 @@
+path,raw_store,kind,bytes,job,returncode
+experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1792/receipt.json,/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1792/receipt.json,receipt,522,1792,0
+experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1792/request.json,/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/usecases/uc2-agent-self-change/will-agent-20261124/next4-postdefect-timing-result/1792/request.json,request,342,,

@@ -1,1 +1,0 @@
-{"command": ["python3", "-m", "unittest", "test_owned_rows.OwnedRowTests.test_gitlink_updates_the_index_and_preserves_foreign_stage"], "cwd": "/workspaces/repository/tools/eval/whole_image", "lane": "USECASE", "group": "light", "priority": 0, "memory_gib": 1, "task": "1609", "key": "job-1609", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1609"}

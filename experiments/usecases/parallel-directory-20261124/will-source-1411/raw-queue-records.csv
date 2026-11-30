@@ -1,0 +1,3 @@
+path,raw_store,kind,bytes,job,returncode
+experiments/usecases/parallel-directory-20261124/will-source-1411/receipt.json,/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/usecases/parallel-directory-20261124/will-source-1411/receipt.json,receipt,523,1411,0
+experiments/usecases/parallel-directory-20261124/will-source-1411/request.json,/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/usecases/parallel-directory-20261124/will-source-1411/request.json,request,542,,

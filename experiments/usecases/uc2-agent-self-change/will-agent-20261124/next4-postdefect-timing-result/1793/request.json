@@ -1,1 +1,0 @@
-{"command": ["prlimit", "--as=12884901888", "--", "sh", "experiments/usecases/uc2-agent-self-change/will-agent-20261124/run-next4-ra-sync-build.sh"], "cwd": "/workspaces/repository", "lane": "USECASE", "group": "kvm", "priority": 0, "memory_gib": 12, "task": "1793", "key": "job-1793", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1793"}

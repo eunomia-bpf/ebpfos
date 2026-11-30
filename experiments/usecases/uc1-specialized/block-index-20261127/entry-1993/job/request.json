@@ -1,1 +1,0 @@
-{"command": ["python3", "experiments/usecases/uc1-specialized/block-index-20261127/run.py", "entry", "--out", "/workspaces/store/trees/edit-loop-native/raw/block-index-entry-20261127"], "cwd": "/workspaces/repository", "lane": "VERIFY", "group": "heavy", "priority": 0, "memory_gib": 6.0, "task": "1993", "key": "job-1993", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1993"}

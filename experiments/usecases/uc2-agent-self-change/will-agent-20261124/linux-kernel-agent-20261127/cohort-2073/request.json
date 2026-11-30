@@ -1,1 +1,0 @@
-{"command": ["prlimit", "--as=12884901888", "--", "sh", "experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/run-zero-word8-five.sh"], "cwd": "/workspaces/repository", "lane": "VERIFY", "group": "kvm", "priority": 0, "memory_gib": 8.0, "task": "2073", "key": "job-2073", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-2073"}

@@ -1,0 +1,5 @@
+path,raw_store,kind,bytes,job,returncode
+experiments/perf/realtime/will-20261124/current-kilted-1393/job-1393/receipt.json,/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/perf/realtime/will-20261124/current-kilted-1393/job-1393/receipt.json,receipt,523,1393,0
+experiments/perf/realtime/will-20261124/current-kilted-1393/job-1393/request.json,/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/perf/realtime/will-20261124/current-kilted-1393/job-1393/request.json,request,471,,
+experiments/perf/realtime/will-20261124/current-kilted-1393/job-1394/receipt.json,/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/perf/realtime/will-20261124/current-kilted-1393/job-1394/receipt.json,receipt,523,1394,0
+experiments/perf/realtime/will-20261124/current-kilted-1393/job-1394/request.json,/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/perf/realtime/will-20261124/current-kilted-1393/job-1394/request.json,request,304,,

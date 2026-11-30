@@ -1,1 +1,0 @@
-{"command": ["/workspaces/store/trees/edit-loop-native/build/redis-protocol-check"], "cwd": "/workspaces/repository", "lane": "USECASE", "group": "light", "priority": 0, "memory_gib": 1.0, "task": "2020", "key": "job-2020", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-2020"}
