@@ -658,3 +658,10 @@ four-line sanitizing loop and ctype include. The two inputs have 20 and
 The source-patch failures 3043/3044 remain recorded; this input form changes
 only these proposed C definitions and uses the same frozen recipe/headers.
 No new verifier rule or compiler transformation is introduced.
+
+Definition jobs 3050 and 3051 return 0, with one bound entry and package
+for btf_name_valid_identifier and bpf_prog_ksym_set_name respectively.
+Their exact trial paths remain in upstream-tests.csv. Both preparations
+use the frozen recipe and headers. The earlier source-patch jobs 3043 and
+3044 remain rc1 with zero entries. These host packages establish no actual
+load tier or functional result; this step adds zero guests.
