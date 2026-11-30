@@ -2,3 +2,21 @@ job,stage,returncode,application,segment,tps,p99_ms,note
 host,producer-dry-run,0,,,,,one complete sched_tick root; no guest or image build
 2920,component-preparation,0,,,,,one prepared sched_tick entry; 20.64s queue runtime
 host,network-dry-run,0,,,,,8 vCPUs;128 clients;8 threads;simple-update;max_connections160;two scoped publications
+2925,application-window,0,http/selected,0,1358.3884341763116,13.940332,image
+2925,application-window,0,http/peer,0,871.1367798389697,18.260893,image
+2925,application-window,0,redis/selected,0,1091.5919445360691,24.225098,image
+2925,application-window,0,redis-get/selected,0,1095.5316248986705,23.774178,image
+2925,application-window,0,http/selected,1,1576.4905100411509,13.779749,scoped tick candidate
+2925,application-window,0,http/peer,1,927.6392651365888,17.473187,scoped tick candidate
+2925,application-window,0,redis/selected,1,780.3219453201398,35.231429,scoped tick candidate
+2925,application-window,0,redis-get/selected,1,781.7775846805539,35.29542,scoped tick candidate
+2925,application-window,0,http/selected,2,1410.5303445137122,13.096075,image
+2925,application-window,0,http/peer,2,859.0769418053799,16.6984,image
+2925,application-window,0,redis/selected,2,1050.626289306168,25.673359,image
+2925,application-window,0,redis-get/selected,2,1060.8265445421503,25.882332,image
+2925,application-window,0,postgres/selected,0,6168.250396732852,82.118,image
+2925,application-window,0,postgres/selected,1,6533.066471026318,66.205,scoped tick candidate
+2925,application-window,0,postgres/selected,2,6415.870976620798,61.995,image
+2925,policy-update,0,,1,,,3.192214 ms
+2925,policy-update,0,,2,,,8.437666 ms
+2925,postgres-integrity,0,postgres,,,,612079 transactions;0 failures;amcheck0;3/3 windows;1 root;2 policy loads

@@ -19,3 +19,21 @@ Sources: [upstream](https://github.com/torvalds/linux/blob/v6.19/kernel/sched/co
 Status: ec32486d85 pushed. Heavy job2920 returned0 in20.64s and produced one sched_tick entry. Host producer and network shell dry runs returned0. The final cohort is also the real-path preflight: every window, including partial or failing windows, remains reported. Service measurements pending.
 
 The shared segmented controller now recovers scoped kernel_rule members from the existing loader receipt and producer plan, using the same loaded-members adapter as the update stream. bpftool exposes members directly only for global entry links. This named execution defect was repaired before the first guest. Package has1 trusted BPF root,55,047 stored bytes across5 files.
+
+## Cohort2925: all observed windows
+
+One boot,8 online guest CPUs,128 pgbench clients/8threads,30s per segment. Native/image/candidate inputs are unchanged during the three windows. PostgreSQL postmaster reports0::/database;final nginx/Redis masters report0::/. Scoped rule records cgroup ID13 and image/candidate/image policy IDs20/21/20;1function,0operations,2 policy loads,2successful updates,successful final detach. This establishes loading and rule selection; no hardware instruction witness of sched_tick was collected.
+
+|Service|Image before req/s|Candidate req/s|Image after req/s|p99 before ms|p99 candidate ms|p99 after ms|
+|---|---:|---:|---:|---:|---:|---:|
+|postgres/selected|6168.250397|6533.066471|6415.870977|82.118000|66.205000|61.995000|
+|http/selected|1358.388434|1576.490510|1410.530345|13.940332|13.779749|13.096075|
+|http/peer|871.136780|927.639265|859.076942|18.260893|17.473187|16.698400|
+|redis/selected|1091.591945|780.321945|1050.626289|24.225098|35.231429|25.673359|
+|redis-get/selected|1095.531625|781.777585|1060.826545|23.774178|35.295420|25.882332|
+
+PostgreSQL candidate/image TPS ratios1.059144 and1.018266;their descriptive median is1.038705. Transaction p99 ratios0.806218 and1.067909. Redis SET p99 ratios1.454336 and1.372295;GET ratios1.484612 and1.363688. Neighbour policy stays default but shared CPU/resource effects remain. Selected nginx p99 ratios0.988481 and1.052204. No isolated policy-causality or cross-host scaling conclusion.
+
+612079total pgbench transactions,0failed;guest pgbench exit0,amcheck exit0,controller exit0. Three complete windows;transaction-log parser errors0. Two actual rule update durations3.192214ms and8.437666ms. Host load1 spans12.70–14.22;sum of eight vCPU runqueue waits59.01–61.04s per30s window, with host0–3 experiencing more wait than4–7. Candidate is trusted eBPF while image is Native, so measured difference includes execution-layer effects. Adjacent pairs share a candidate window and are not repetitions.
+
+Raw: /workspaces/store/trees/edit-loop-native/raw/driver-upgrade/preempt-none-20261130. Queue receipt job2925/trial1796036707708213809 returned0 in167.251s. Source/preparation and application commands are in preceding records and raw launch.sh;5package files total55047bytes. Independent result review pending.
