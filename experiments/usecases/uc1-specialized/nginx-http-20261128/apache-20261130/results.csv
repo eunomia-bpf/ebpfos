@@ -1,3 +1,5 @@
 job,stage,returncode,pair,arm,application,rps,p99_ms,note
 2927,userspace-staging,0,,,,,,apache2-bin2.4.58-1ubuntu8.20;APR1.7.2-3.1ubuntu0.1;APR-util1.6.3-1.1ubuntu7.1;1539kB download;no kernel compile
 host,preflight-prepare-only,0,,candidate,,,,shell syntax and dependency staging
+2929,finite-preflight,1,,candidate,apache,,,template oracle ConnectionReset104;2trusted roots published2/restored2;shutdown0/sockets0
+2929,native-warmup,0,,before-publication,apache,0.2,0,1request/5.01s;39readerrors;1timeout;zero-latency empty distribution is not a latency result

@@ -58,7 +58,7 @@ DirectoryIndex index.html
 User #65534
 Group #65534
 DocumentRoot /tmp/nginx/html
-ErrorLog /tmp/nginx/logs/error.log
+ErrorLog /output/apache-error.log
 KeepAlive On
 MaxKeepAliveRequests 0
 KeepAliveTimeout 3600
