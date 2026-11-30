@@ -239,7 +239,9 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 ## 二、五个 case study（计划里的决定性数字取自 eval.tex 各段的 "The deciding number"）
 
-### Case 1 按进程的内核配置 —— 部分（功能完成，决定性数字不全）
+### Case 1 按进程的内核配置
+
+**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。
 
 计划的决定性数字：
 - 其他进程相对各自最佳整机配置的吞吐和延迟；
@@ -304,7 +306,9 @@ DATA 从十份原 run-output.tar.gz 的官方 memcached.json / nginx-peer.txt �
 
 **11-30 ext4 cached overwrite 准备（8e137a7b88、0562f0a5d2）**：已提交 CSV 的四项准备结果均为 rc **0**：host component dry-run 为 **1** requested root；guest-launch dry-run 为 **3** planned windows，配置 **4 vCPU / 2 GiB**、snapshot ext4；job **2985** 生成 **1** 个官方 libMicro pwrite 静态程序（固定 revision f5dbb6e036398048f079c989e214a6d72aaa9aba）；job **2986** 为 stable a11dedb18cd0 的完整 `ext4_block_write_begin` 生成 **1 entry**，package present，不重建 image。该 CSV 发布点尚无 guest 性能或 folio-order 观测；analysis 中的 queued 文字早于这两个已提交完成行。planned image/fixed/image 三个 30 s 窗口不是执行结果，masked PFN/nonpresent mapping 的 folio order 保留为 unknown。
 
-### Case 2 agent 以普通用户改自己的内核 —— 部分
+### Case 2 agent 以普通用户改自己的内核
+
+**应用结果概述**：提案 1875 的 LLVMCore 五对构建时间差中位 **−40.947779 s（−4.9%）**（2026，4e5f4d5fd6），整内核五对 **−1.573127 s（0.84%）**（2011，e63071434f），npm 完整五对 **+19.159 s**（2064，4bed2cc9fa）；按负载发布据此让 Linux/LLVM 选该函数、npm 保留原函数。其余完整 libbpf 组含 1875 的 −16.950225115 s，两个 verified 全内核候选分别 +19.257882332/+7.360024626 s，冷读/匿名映射候选 +32.286604292/+32.878661572 s，brk 四个完整配对另逐项保留。单次启动 2923 的 Linux/LLVM/npm 原版→split 为 315.402338→173.177773、435.891125→290.693888、211.059170→103.026302 s（a7bd215386、40cf9aeac6）；未换函数的 npm 也快 51.186%，次序、无 cache flush 与共享主机条件随数值报告。这些应用时间与普通/站点诊断各自列在下文和 §九，verified 与 trusted 发布均有实测。
 
 计划的决定性数字：
 - 任务时间；
@@ -337,7 +341,9 @@ DATA 从十份原 run-output.tar.gz 的官方 memcached.json / nginx-peer.txt �
 
 **2923 的缓存与输出条件补充（40cf9aeac6，未新增运行）**：原版先跑、split 后跑，两阶段使用同三块只读 workload disk、相同 cgroup 路径和各自新建的独立 writable overlay/build output；**未执行 cache flush**，第二阶段可复用前阶段读入的 guest page cache / executable pages，host cache residency 未测。原版产物留在第一组 overlay，未作为 split 的构建产物复用。其原版/后跑次序、213.99/103.54 s 三负载重叠、npm 未换函数仍快 51.186% 等条件与原有六项 wall time 一并保留。
 
-### Case 3 实时控制环和通用负载并存 —— 部分
+### Case 3 实时控制环和通用负载并存
+
+**应用结果概述**：packed AOT 的作用域臂相对同镜像 workloads 臂，配对 PostgreSQL TPS 中位比 **1.276766（+27.68%）**、控制环完成间隔 p99 比 **0.764823（−23.52%）**，执行 p99 比 1.195978（+19.60%）；Native 对应 TPS 1.061280、完成间隔 p99 0.905062（2780/2905，4147d24737）。source-export 的 Native 执行 p99 比 0.912700、TPS 1.047597，AOT 完成间隔 p99 比 0.614015、TPS 0.941760（2492/2508，ae28257fe7）。这些配对值与全部绝对值并列：packed 39 份 metrics、1 臂缺失；旧 ROS2 十对 19/20 到位（2153），2650 的 36 份导出均有 OOM 且 workloads 臂缺计时。历史整机组件超期 20/15,394（0.130%）与 PREEMPT_RT 20/18,555（0.108%）、Native 143/18,849（0.759%）分别来自单次非配对运行（1704/2009/1725，4c0229a235）；执行 p99/TPS、故障和缺失值一并列在下文，case 3 按现有数字收尾。
 
 计划的决定性数字：控制环的最坏和尾部延迟相对周期；通用负载的吞吐。
 
@@ -388,7 +394,9 @@ DATA 从十份原 run-output.tar.gz 的官方 memcached.json / nginx-peer.txt �
 
 source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 执行 p99 高 10.37%、完成间隔 p99 低 38.60%、TPS 低 5.82%。packed 的 Native/AOT 完成间隔 p99 低 9.49%/23.52%、TPS 高 6.13%/27.68%，执行 p99 高 16.82%/19.60%。这些同主机配对数字与 1725、2009 的历史参照分别报告；2650 的 OOM 与全部缺失值均保留。case 3 按现有数字收尾。
 
-### Case 4 运行中的应用按文件、按请求切换实现 —— 部分（按请求的完整代价为负；两类 URI 共存 2303 与整驱动 2235 为正）
+### Case 4 运行中的应用按文件、按请求切换实现
+
+**应用结果概述**：同一 nginx 的两类 URI 共存时，选中固定 GET 五对吞吐差中位 **+58,616.10 req/s（+296.601756%）**、p99 −1.000 ms，委派原服务的另一类 **+12,645.91 req/s**、p99 −0.070 ms（2303，93d11219ec）；五候选各 trusted 2、发布恢复 2/2、错误 0。其余结果同时保留：整 virtio-net 在线换上使选中 HTTP +4.357115%、p99 −4.608415%（2235，152d7924d0）；较早完整请求代价比 1.672/1.559，其他请求 0.902/0.953，994,872 响应 0 错；按文件 40 句柄/38 次比较 0 错；mballoc 五对 scan/TPS 收益为 −93.107 ms/−18.032753 TPS，候选较慢（2261/2262，693995ca44）。两个 PostgreSQL 组合在 2251 第 1 窗为 541.364003/553.063945 TPS，上游 ext4 五对为 −32.625 TPS（2259）；每项作用域、缺失和性能方向随下文记录保留，固定两类 URI 的共存结果只覆盖该负载。
 
 计划的决定性数字：选中文件和请求上的收益；其他文件和请求上的代价；一次跑通所有切换。
 
@@ -407,7 +415,9 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 - 按文件的运行是同一函数体，不说明收益。
 - 都在 trusted 层（2235 也是 trusted）。
 
-### Case 5 给不受信容器的 verified 内核视图 —— 部分（有 gVisor 与 VM 对照、程序清单和一次回归；缺 3 个 CVE 运行比较；新增 verified mount 功能，trusted 结果并列）
+### Case 5 给不受信容器的 verified 内核视图
+
+**应用结果概述**：verified 视图中的 nginx 为 **5,932.42 req/s**，gVisor 为 **637.83 req/s（相差 9.30 倍）**、Native 视图外为 **8,778.70 req/s**（1622/2008/1618，370426148f）；各臂单次运行，AOT 与 host 负载不同，该倍数是独立绝对观测之比。相同镜像的 1674 三臂里，视图内 nginx 5,084.03 req/s、PostgreSQL 453.55 TPS，相对 aot-out 分别 −10.9%/+3.8%，26/26 程序退出码相同（5dff35bfb0）。功能方面，timestamp 三臂只换修正体便由 rc 1 变 0（2368/2369/2423），clone_mnt 由可复制 rc 0 变 EINVAL/test rc 1（2945/2957）；两次修正视图均 1,368 verified/0 trusted、1,334 发布恢复、错误 0（8412396e79、45ea027319、65d7797dfe）。另有 gVisor/stock-VM/Native 多窗、13 个共享程序、9 项上游 source/test 记录及 trusted clone_mnt 臂，数值见下文；3 个 CVE 当前为源码观察/未运行，未赋运行结论。
 
 计划的决定性数字：
 - 每个漏洞在视图内的结果；
@@ -800,7 +810,7 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | socket-backlog 官方 Neper 准备 | 2977 | `experiments/usecases/uc1-specialized/backlog-regression-20261130/analysis.md`、`results.csv`（2aea4db1c2） | official tcp_stream static build rc 0；getaddrinfo static-link warning 保留；未启动 guest，throughput/p99 未测 |
 | 完整 upstream CUBIC 单组件准备 | 2973 | `experiments/perf/tcp-congestion-20261130/analysis.md`（a7bfb293e4） | producer rc 0、13.400233362 s、6/6 callbacks；.o bytes 按 init/event/cong_avoid/recalc_ssthresh/state/acked 为 11,376/23,856/55,296/24,008/10,832/29,480，合计 154,848；image_build/guest/publication false，未测 verifier 或 socket 执行 |
 | CUBIC bulk/scoped host runner 诊断 | host（无 TCP guest） | `experiments/perf/tcp-congestion-20261130/analysis.md`（a7bfb293e4） | 两脚本 8,598/8,791 B，busybox sh -n 通过；reducer 12 行、保留 34 s late response、使用 30 s 分母；TCP guest 0、throughput/p99 未测；20 ms/25 Mbit/s/0.1% loss 的实际包路径 netem 仍为资源依赖 |
-| 上游 NEXT_BUDDY 整机与作用域 | 2932 producer / 2936 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`results.csv`（1f32d1e873） | off / on / nginx-only：nginx 15,379.62 / 16,235.99 / 9,001.65 req/s、p99 98.630 / 52.910 / 98.690 ms；PG 51,286.705400 / 54,286.696209 / 24,978.404606 TPS、平均 4.875 / 4.605 / 10.009 ms；六命令 rc 0、错误 0；两 publisher 各 trusted 1、发布恢复 1/1；load1 max 6.9 |
+| 上游 NEXT_BUDDY 整机与作用域 | 2932 producer / 2936 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`results.csv`（1f32d1e873、40a0d39bb4） | off / on / nginx-only：nginx 15,379.62 / 16,235.99 / 9,001.65 req/s、p99 98.630 / 52.910 / 98.690 ms；PG 51,286.705400 / 54,286.696209 / 24,978.404606 TPS、平均 4.875 / 4.605 / 10.009 ms；六命令 rc 0、错误 0；两 publisher 各 trusted 1、发布恢复 1/1；load1 max 6.9；同一 guest 按 off/on/split 顺序，服务/数据库持续存活，各 5 s 预热/20 s 计时，实际重叠 20.79/20.14/20.16 s；nginx server/client 同 scope，PG server/client 保留 default，无新运行 |
 | virtio-net 换成 v7.2-rc1（十对交替） | 2324/2325（11-23） | `virtio-ten-pairs-20261123/analysis.md`（acd954a799） | 101 个程序（96 入口 + 6 操作表）、40 臂干净、HTTP/Redis 字节 0 错；上游/镜像中位 Native 吞吐 0.983（p99 1.030）、AOT 0.995（0.993） |
 | virtio-net 同一次启动 11 段 10 次切换 | 2423（AOT）、2424（Native） | `component-within-boot-20261123/analysis.md`（9644c7d158） | 选中 HTTP 吞吐 Native 0.992269、AOT 1.035117；p99 1.026654、0.997394 |
 | 上游 virtio-net 在线换上 | 2235 | `upstream-live-20261128/analysis.md`（152d7924d0） | 五对不重叠窗口选中 HTTP p99 差中位 **−0.482290 ms（−4.608415%）**、吞吐 **+4.357115%**；trusted 101；入口 96/96、操作表 6/6、错误 0 |
