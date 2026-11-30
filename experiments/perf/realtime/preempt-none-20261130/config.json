@@ -17,5 +17,19 @@
   "segment_seconds": 30,
   "switches": 2,
   "memory_mib": 4096,
-  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/preempt-none-20261130"
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/preempt-none-20261130",
+  "continuation_256": {
+    "assignment": "coordinator 2026-11-30 14:30UTC item2",
+    "host_cpus": 16,
+    "frozen_max_guest_vcpus": 8,
+    "guest_vcpus": 8,
+    "postgres_clients": 256,
+    "postgres_threads": 8,
+    "max_connections": 288,
+    "memory_mib": 4096,
+    "segment_seconds": 30,
+    "switches": 2,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/preempt-none-20261130/package",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/preempt-none-256-20261130"
+  }
 }
