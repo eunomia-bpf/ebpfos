@@ -49,7 +49,7 @@
 
 PG 候选 TPS 对前/后分别 **+7.931096%/+13.239593%**，两个比较共用候选窗，不是独立重复。共 **1,012,576 transactions/0 failed**，窗内 **994,277**、窗外 **18,299**；pgbench/amcheck/controller **0/0/0**，**8,000** Redis keys 一致、HTTP continuity/client errors **0**、**35,937** 个 late network completions 保留。实际 PG cgroup/database、邻居 root，rule cgroup **13**；**1 trusted/0 verified、发布恢复1/1/错误0、两次更新3.131498/13.060276 ms、detach0**。该 tick lazy-to-immediate 特化不是完整 PREEMPT_NONE 或 16 核/96 核 scaling。
 
-每窗 **8/8** vCPU 可读，runqueue wait **0.733400/0.688625/0.473066 s**，load1 max **9.26/9.59/10.13**；whole-run 末尾缺 **8** 个 vCPU samples，wait **3.278945 s** 只覆盖 **109.481938 s** 最后可读区间，而非 **115.474442 s** 全程。原 **5 s** warmup 处理 **0 transactions/0 failed（NaN percentage）**，未建立有效预热；**6** 条 missing proc-children 诊断保留。PG 按 guest realtime 的事务完成时刻分窗，网络按 host issue time/UART 边界；Native/BPF、主机变化、没有 hardware entry witness 的限制均在。DATA 重读全部 **1,012,576** 条 pgbench 原日志，重新分窗并复算三项 TPS/p99，与提交 CSV 一致；**15** 个服务窗口与 raw segments.csv、发布恢复回执也相符。source 的独立结果复核在此发布点仍 pending。
+每窗 **8/8** vCPU 可读，runqueue wait **0.733400/0.688625/0.473066 s**，load1 max **9.26/9.59/10.13**；whole-run 末尾缺 **8** 个 vCPU samples，wait **3.278945 s** 只覆盖 **109.481938 s** 最后可读区间，而非 **115.474442 s** 全程。原 **5 s** warmup 处理 **0 transactions/0 failed（NaN percentage）**，未建立有效预热；**6** 条 missing proc-children 诊断保留。PG 按 guest realtime 的事务完成时刻分窗，网络按 host issue time/UART 边界；Native/BPF、主机变化、没有 hardware entry witness 的限制均在。DATA 重读全部 **1,012,576** 条 pgbench 原日志，重新分窗并复算三项 TPS/p99，与提交 CSV 一致；**15** 个服务窗口与 raw segments.csv、发布恢复回执也相符。448272ae92 发布点的独立结果复核仍 pending；随后 2b57a39bdf 已完成，复算8份PG日志和16个network arrays（536,714 observations），15窗与计数/比值一致，database stop0、BUG/Oops/panic/OOM0。97次program观察中79次含sched_tick，但run_cnt/run_time_ns均0，仍无硬件入口执行证明。
 
 **11-30 上游 NEXT_BUDDY 决策函数的整机/作用域比较（2932 producer、2936，1f32d1e873）**：`experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`。同一四 vCPU / 8,192 MiB guest 中 nginx（200 连接）与只读 PostgreSQL（scale 1、250 clients）并发，每阶段预热 5 s、计时 20 s；三个阶段各两项命令与 controller 全返回 0，socket/HTTP/事务错误 0。global-on 和 nginx-only 各加载 trusted 1、发布恢复 1/1、findings 0；服务与客户端均记录在对应 cgroup。下面六项应用观测都保留；同次启动有阶段顺序与共享调度状态，主机 load1 max 6.9、vCPU runnable wait 49,930.784506 ms，日志 OOM/WARNING/BUG/Oops 0。
 
@@ -116,6 +116,16 @@ host readelf 记录没有从镜像导入 private CUBIC algorithm body，保留 s
 **inode callback witness 的启动前记录（2506，977bc74137）**：shell dry-run 通过，staging libcomponent.so 在 guest 启动前因本地 `.build/toolchain` alias 缺失返回 **1**；guest_started **false**、CC/LD/AR **0/0/0**。实现 lane 用 symlink 接回唯一保留 toolchain，未构建或复制库；该次没有 callback outcome，不把准备失败当作 guest 故障。
 
 **CUBIC RTT 准备的当前观测（2997，d3bec3453a）**：协调员已将待测 packet path 从 tc/netem 改为 QEMU filter-buffer/queue=all 的周期批量 flush；它不代表恒定 delay/rate/loss。计划读回 **5,000/10,000/20,000 µs** 并各 ping **20** 次。首个真实 preflight 到达 TCP_DELAY_SET marker，但 QOM-setting records **0**、completed RTT cells **0**，该 source 未列 terminal rc；原因是 callback 接收 serial chunks，reader 却按整行处理，修正后 host shell dry-run 通过。该条未产生实际 RTT 或应用比较，也不宣称 **25 Mbit/s / 0.1% loss**；六回调 producer 的原计数和无 TCP cohort 的状态分别保留。
+
+**QEMU RTT 与 TCP 算法准备（9ca60fc34e）**：2997 最终 rc **1**、**185.561461887 s**，first marker **1**、QOM settings/RTT cells/application measurements **0/0/0**；原失败保留。3000 rc **0**、**10.483148745 s**，4 vCPU/4,096 MiB、QEMU **8.2.2（Debian1:8.2.2+ds-0ubuntu1.18）**，QOM readback 与各请求 interval 相符：
+
+| Buffer interval µs | sent/received/samples | mean RTT ms | min ms | max/p99 ms | ping rc |
+|---|---:|---:|---:|---:|---:|
+| 5000 | 20/20/20 | 3.82305 | 0.651 | 10.052 | 0 |
+| 10000 | 20/20/20 | 7.1886 | 0.582 | 10.542 | 0 |
+| 20000 | 20/20/20 | 13.94275 | 8.345 | 19.635 | 0 |
+
+这些是 gateway ICMP RTT，不是带载服务 TCP RTT、吞吐或恒定 20 ms delay。3002 rc **0**，Components.discover 的 operations:cubictcp 为 **6 members/6 automatic field bindings/0 text entry bindings**；全 discovery **20,304 components/101,415,550 B**。3004 rc **0**，复用已生成对象和 compiler component，package-operations 为 **6 table entries/6 operations rows（442 B）**，未重新 emit 算法。3007 rc **0**、**8.396773995 s**，BBR **9/9 callbacks、9 standalone entries/266,208 unbound object B**；因镜像没有 BBR，全部 text_target=false。以上 rc 与保留 receipt 一致；编译和打包没有建立 resident BBR target、load、state transition 或 socket 执行。冻结 PTVIEW/AUTOBIND=y、PLT 未启用，普通服务 socket 如何取得 candidate operations map 的路径仍未建立；未作 CUBIC/BBR 应用性能归因，未改 image/内核配置或加手工 socket hook。
 
 ### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺漏洞/作用域臂）
 
@@ -355,7 +365,16 @@ DATA 从十份原 run-output.tar.gz 的官方 memcached.json / nginx-peer.txt �
 
 folio observer 仍为 tracefs **EINVAL/define**、order **unknown**；没有 per-entry hardware witness。program **6** 被观测 **87** 次，但 run_cnt/run_time_ns 均 **0**，两者都不能推断执行与否。libMicro 的实际 self-cgroup 未导出，已有证据是 startup echo0、exec/fork 继承与 rule cgroup **13**，邻居 after/rollback 的 cgroup 文件实际为 root。pwrite 只检查返回 **1024**，**没有 file-content oracle**。因此这条是具名官方负载上的 scoped repair 比较，尚未证实大 folio 回归被重现或消除，也未分离 0.010 µs 的因果来源；arena compat 隔离不提供验证或安全证明。独立结果复核已完成（8636bb854a）；DATA 重读原 archive 的 **28,971** 份 vendor median/sample/size 与 stderr、重算全部 invocation 时钟归属及三个窗口，并核对 **12** 个邻居窗口/host 字段与提交 CSV 一致。
 
-**UDP reconnect 修正的准备计划（f931623810，运行结果0行）**：`udp-reconnect-regression-20261130/results.csv` 目前仅表头。计划把完整 `udp_lib_hash4` 修正和作者发布的单文件 benchmark 交给既有 producer/runner，官方协议为 **500 sockets/200,000 次64 B send attempts**；这是 offered send/lookup cost，接收队列刻意不 drain，不代表成功交付吞吐。4 vCPU/2 GiB、三个30s窗和原策略 nginx/Redis 邻居尚为计划，没有本地 pps、功能或 tier 数字；不把上游结果当成本机观察。
+**UDP reconnect 修正的准备计划（f931623810，运行结果0行）**：`udp-reconnect-regression-20261130/results.csv` 在该计划发布点仅表头。计划把完整 `udp_lib_hash4` 修正和作者发布的单文件 benchmark 交给既有 producer/runner，官方协议为 **500 sockets/200,000 次64 B send attempts**；这是 offered send/lookup cost，接收队列刻意不 drain，不代表成功交付吞吐。4 vCPU/2 GiB、三个30s窗和原策略 nginx/Redis 邻居尚为计划，没有本地 pps、功能或 tier 数字；不把上游结果当成本机观察。
+
+**UDP reconnect 准备与有限预检（3008/3009/3012，ef417f4663、f62974b941）**：3008 rc0、1个作者原始C静态程序；3009 rc0、1个完整 udp_lib_hash4 entry/package；host launch dry-run0、3 planned windows，scope/publisher/controller 同为 /udp-hash4。3012真实KVM preflight rc0，三个短窗的官方 reported send-attempt pps 为 **205,673.5/668,581/201,920**，完整落窗 **2/6/2**；共 **15** invocations、非零exit **0**、非空stderr **0**，实际context /udp-hash4、**1trusted/0verified、发布恢复1/1/错误0、loop0/controller0**。这是一组setup观察，尚非30s cohort；官方code可能提前send break仍以声明200,000/elapsed报pps，rc0本身不证明实际send/lookup次数或成功交付，arena隔离不提供验证。邻居短窗同样保留：
+
+| 原策略邻居 | Before req/s | Fixed req/s | After req/s | Before p99 ms | Fixed p99 ms | After p99 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| http/selected | 1060.830932 | 858.235070 | 897.627544 | 11.410576 | 14.495519 | 12.860245 |
+| http/peer | 1046.259079 | 966.672978 | 865.776244 | 12.003047 | 12.969107 | 12.711642 |
+| redis/selected | 1178.134353 | 821.780161 | 977.979687 | 11.366634 | 19.421290 | 16.235104 |
+| redis-get/selected | 1182.505909 | 836.918216 | 978.703580 | 11.604150 | 19.559103 | 15.423997 |
 
 ### Case 2 agent 以普通用户改自己的内核
 
@@ -468,7 +487,7 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 
 ### Case 5 给不受信容器的 verified 内核视图
 
-**应用结果概述**：verified 视图中的 nginx 为 **5,932.42 req/s**，gVisor 为 **637.83 req/s（相差 9.30 倍）**、Native 视图外为 **8,778.70 req/s**（1622/2008/1618，370426148f）；各臂单次运行，AOT 与 host 负载不同，该倍数是独立绝对观测之比。相同镜像的 1674 三臂里，视图内 nginx 5,084.03 req/s、PostgreSQL 453.55 TPS，相对 aot-out 分别 −10.9%/+3.8%，26/26 程序退出码相同（5dff35bfb0）。功能方面，timestamp 三臂只换修正体便由 rc 1 变 0（2368/2369/2423），clone_mnt 由可复制 rc 0 变 EINVAL/test rc 1（2945/2957）；两次修正视图均 1,368 verified/0 trusted、1,334 发布恢复、错误 0（8412396e79、45ea027319、65d7797dfe）。另有 gVisor/stock-VM/Native 多窗、13 个共享程序、9 项上游 source/test 记录及 trusted clone_mnt 臂，数值见下文；3 个 CVE 当前为源码观察/未运行，未赋运行结论。 六个新 host 组件准备为四项各1entry、两项rc1/0entry，尚未新增 guest 比较（2989–2994，bbdc3d2cd7）。
+**应用结果概述**：verified 视图中的 nginx 为 **5,932.42 req/s**，gVisor 为 **637.83 req/s（相差 9.30 倍）**、Native 视图外为 **8,778.70 req/s**（1622/2008/1618，370426148f）；各臂单次运行，AOT 与 host 负载不同，该倍数是独立绝对观测之比。相同镜像的 1674 三臂里，视图内 nginx 5,084.03 req/s、PostgreSQL 453.55 TPS，相对 aot-out 分别 −10.9%/+3.8%，26/26 程序退出码相同（5dff35bfb0）。功能方面，timestamp 三臂只换修正体便由 rc 1 变 0（2368/2369/2423），clone_mnt 由可复制 rc 0 变 EINVAL/test rc 1（2945/2957）；两次修正视图均 1,368 verified/0 trusted、1,334 发布恢复、错误 0（8412396e79、45ea027319、65d7797dfe）。另有 gVisor/stock-VM/Native 多窗、13 个共享程序、9 项上游 source/test 记录及 trusted clone_mnt 臂，数值见下文；3 个 CVE 当前为源码观察/未运行，未赋运行结论。 六个新 host 组件准备为四项各1entry、两项rc1/0entry，该准备阶段尚未新增 guest 比较（2989–2994，bbdc3d2cd7）。 此后idmapped_mounts两臂3005/3006均rc1/TAP0pass6fail，inside确为1,368verified/0trusted；当前3对程序比较/2对退出码不同（b2fd705959）。
 
 计划的决定性数字：
 - 每个漏洞在视图内的结果；
@@ -508,7 +527,7 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 
 这些是 host 准备结果，没有 runtime tier/test verdict，guest 比较仍 **2 对/2 差异**。2987 最终 rc **1**、patch request aca39607c173 非零，留下 **4,619 patches/71 comparison pages**；最终 index 仍为较早的 **1,297 records**。中间 patch、member、context、listing 的数量继续按各自阶段和分母保留。
 
-测试表共 **9 项** source/test/configuration 记录，只有下面 **2 对**是完成的 changed-component 比较，**2 对均有功能差异**；它们的两次 inside publication 均为 **1,368 verified / 0 trusted**。没有新增 guest；2957 与 2369 的服务窗口仍是各自独立观测。
+4a8625f3e5 发布时，测试表共 **9 项** source/test/configuration 记录，当时只有下面 **2 对**是完成的 changed-component 比较，**2 对均有功能差异**；它们的两次 inside publication 均为 **1,368 verified / 0 trusted**。该阶段没有新增 guest；2957 与 2369 的服务窗口仍是各自独立观测。后续3005/3006结果见下，当前为3对比较/2对退出码不同。
 
 | 上游条目 / 程序 | 保留结果或源码前提 |
 |---|---|
@@ -520,9 +539,18 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 | `7eb84d54fac5` / `mnt_get_count` | CONFIG_DEBUG_FS 未启用；本条运行结果未测 |
 | `077ab8985ee2` / `casefold_copy_up` | CONFIG_UNICODE 未启用；本条运行结果未测 |
 | `15da1e4978dd` / `memory_min_reclaim` | CONFIG_LRU_GEN 未启用；published mem_cgroup_calculate_protection 是 enclosing context，新增 helper/changed shrink_one 尚无本地运行结果 |
-| `21b9aa3b8025` / `idmapped_mounts` | 同 merge series 有 idmapped_mounts.c（1ec284f38b9f）；冻结 ovl_fs_type 只有 FS_USERNS_MOUNT、无 FS_ALLOW_IDMAP；独立 permission body 不启用 idmapped overlay，运行结果未测 |
+| `21b9aa3b8025` / `idmapped_mounts` | 同 merge series 有 idmapped_mounts.c（1ec284f38b9f）；冻结 ovl_fs_type 只有 FS_USERNS_MOUNT、无 FS_ALLOW_IDMAP；后续3005/3006 rc1/1、TAP0/6各一次，inside实际verified；单个permission body未提供idmapped支持（b2fd705959） |
 
 完整服务/host 数字保留在 upstream-tests.csv。原 layer-FD 程序在 1618 outside / 1622 inside 为 **rc 1/1**，用的是冻结定义，未作为新的 permission-body 比较。hunk context 用于定位候选，源码前提和未执行结果分别保留。
+
+**idmapped overlayfs 的内外程序比较（3003/3005/3006，b2fd705959）**：3003 对未改动上游 1ec284f38b9f 的程序构建/ELF rc **0/0**，binary **58,944 B**，两臂 host prepare 均通过。4 vCPU/4,096 MiB；outside/inside 的 runner receipts 均 **0**，程序 rc 却均 **1**，TAP 各 **0 pass/6 fail**：5项 ovl_idmap −1、userns项 mount_setattr EINVAL，未到后续 ownership assertions。冻结 overlay 缺 FS_ALLOW_IDMAP，单个 ovl_permission 修正没有提供该支持。
+
+| Arm/job | nginx req/s / p99 ms | Peer req/s / p99 ms | PostgreSQL TPS / p99 ms | load1 max | vCPU wait ms / span s / samples |
+|---|---:|---:|---:|---:|---:|
+| outside3005 | 7811.73 / 28.55 | 8107.64 / 29.60 | 379.441766 / 178.982 | 5.39 | 32527.828389 / 31.071777996 / 28 |
+| inside3006 | 7363.65 / 126.32 | 9097.24 / 88.19 | 483.819885 / 233.858 | 16.04 | 21024.244337 / 30.614568459 / 26 |
+
+inside 的 ovl_permission 实际 **tier/execution_tier=verified、verified_error0、target-binding error0、published/restored true**；view为 **1,368verified/0trusted/0native、1,334发布恢复、publication/restoration errors0、refused0/pipeline_bugs0**。两臂 launch/container overlay/root/server/files/publication rc及HTTP error counters均 **0**。独立窗口与host变化一起保留，不由服务差值作因果归因。九项source/test表当前有 **3** 对 changed-component 程序比较、**2** 对退出码不同；timestamp、clone_mnt与这条 **1/1** 结果并列。
 
 **11-30 mount 函数版本比较（2916–2918、2942、2945–2946，6241e2659a、8f95973907）**：`experiments/case5-verified-view/mount/analysis.md`、`results.csv`。冻结 c642、四 vCPU / 4,096 MiB。2916–2918 三臂的 clone_mnt 均为冻结体；2917 的 fixed 指 timestamp_truncate，三者不是 mount 修复比较。2942 编译 1 个 clone_mnt 组件、rc 0，2945/2946 各运行一次。
 
@@ -879,12 +907,16 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | NI_RANDOM 整机与作用域 | 2944 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`、`newidle-results.csv`（e5f0e0d7dd） | on/off/split：nginx 18,897.15/20,972.18/20,201.48 req/s，p99 80.72/51.02/45.04 ms；CockroachDB 1,736.2/1,561.7/1,654.5 ops/s，p99 486.5/352.3/318.8 ms；99,082 operations、应用错误 0、六命令 rc 0；两 publisher 各 trusted 1、verified 0、发布恢复 1/1；load1 max 19.77 |
 | PostgreSQL tick policy 单组件准备 | 2920 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（ec32486d85、a772145b45） | producer rc 0、20.64 s、1 个 sched_tick entry；package 5 文件 / 55,047 B；producer/network dry-run rc 0 |
 | PostgreSQL 作用域 tick preemption | 2925 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（3cb3b5248e、047562b547） | 8 guest CPU，image/candidate/image 三个 30 s 窗口；PG 6,168.250397/6,533.066471/6,415.870977 TPS，p99 82.118/66.205/61.995 ms；候选对前/后 PG TPS 比 1.059144/1.018266；Redis SET p99 比 1.454336/1.372295、GET 1.484612/1.363688；trusted 1 根、2 policy loads/2 updates、detach 成功，更新 3.192214/8.437666 ms；612,079 事务/0 失败（窗内 573,784、窗外 38,295），amcheck 0、8,000 keys 一致；host load1 12.70–14.22、8 vCPU queue 59.01–61.04 s/窗；全部服务数与边界见 §一 |
-| PostgreSQL 256-client 作用域 tick | 3001 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（448272ae92） | 8vCPU/4GiB、256clients/8threads；PG10,902.031723/11,766.682314/10,390.961341TPS、p99 72.100/52.109/79.076ms；候选对前/后+7.931096%/+13.239593%；1,012,576tx/0failed，窗内994,277/窗外18,299；1trusted/0verified、pubrestore1/1/error0、两update3.131498/13.060276ms、detach0；15服务窗见§一；warmup0tx、6proc诊断、末尾8vCPU缺失均保留 |
+| PostgreSQL 256-client 作用域 tick | 3001 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（448272ae92、2b57a39bdf） | 8vCPU/4GiB、256clients/8threads；PG10,902.031723/11,766.682314/10,390.961341TPS、p99 72.100/52.109/79.076ms；候选对前/后+7.931096%/+13.239593%；1,012,576tx/0failed，窗内994,277/窗外18,299；1trusted/0verified、pubrestore1/1/error0、两update3.131498/13.060276ms、detach0；15服务窗见§一；warmup0tx、6proc诊断、末尾8vCPU缺失均保留 |
 | socket-backlog 单组件准备 | 2976 | `experiments/usecases/uc1-specialized/backlog-regression-20261130/analysis.md`、`results.csv`（2aea4db1c2） | producer rc 0、1 个 __release_sock entry；源码/configuration 中 _cond_resched return 0、__might_resched 空，预期 yield 不参与；未启动 guest，throughput/p99 未测 |
 | socket-backlog 官方 Neper 准备 | 2977 | `experiments/usecases/uc1-specialized/backlog-regression-20261130/analysis.md`、`results.csv`（2aea4db1c2） | official tcp_stream static build rc 0；getaddrinfo static-link warning 保留；未启动 guest，throughput/p99 未测 |
 | 完整 upstream CUBIC 单组件准备 | 2973 | `experiments/perf/tcp-congestion-20261130/analysis.md`（a7bfb293e4） | producer rc 0、13.400233362 s、6/6 callbacks；.o bytes 按 init/event/cong_avoid/recalc_ssthresh/state/acked 为 11,376/23,856/55,296/24,008/10,832/29,480，合计 154,848；image_build/guest/publication false，未测 verifier 或 socket 执行 |
 | CUBIC bulk/scoped host runner 诊断 | host（无 TCP guest） | `experiments/perf/tcp-congestion-20261130/analysis.md`（a7bfb293e4） | 两脚本 8,598/8,791 B，busybox sh -n 通过；reducer 12 行、保留 34 s late response、使用 30 s 分母；TCP guest 0、throughput/p99 未测；20 ms/25 Mbit/s/0.1% loss 的实际包路径 netem 仍为资源依赖 |
-| CUBIC QEMU packet-buffer RTT preflight | 2997 | `experiments/perf/tcp-congestion-20261130/analysis.md`（d3bec3453a） | 到达首个TCP_DELAY_SET marker，QOM-setting记录0/完成RTT cells0，记录未列terminal rc；serial chunks被误当整行，reader随后修正；5,000/10,000/20,000us是请求interval，未观测RTT，不作nginx/Redis性能或25Mbit/s/0.1%loss结论 |
+| CUBIC QEMU packet-buffer RTT preflight | 2997 | `experiments/perf/tcp-congestion-20261130/analysis.md`（d3bec3453a、9ca60fc34e） | 到达首个TCP_DELAY_SET marker，QOM-setting记录0/完成RTT cells0，早期记录未列terminal rc；后续rc1/185.561461887s；serial chunks被误当整行，reader随后修正；5,000/10,000/20,000us是请求interval，未观测RTT，不作nginx/Redis性能或25Mbit/s/0.1%loss结论 |
+| QEMU packet-buffer gateway RTT calibration | 3000 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`rtt-calibration.csv`、`receipt-3000.json`（9ca60fc34e） | rc0/10.483148745s，4vCPU/4096MiB/QEMU8.2.2；5000/10000/20000us各20/20ping，mean3.82305/7.1886/13.94275ms，min0.651/0.582/8.345，max=p9910.052/10.542/19.635ms；ICMP校准非TCP服务结果 |
+| CUBIC operations 自动发现 | 3002 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3002.json`（9ca60fc34e） | rc0，cubictcp6members/6field bindings/0text bindings；全discovery20,304components/101,415,550B；没有socket执行结论 |
+| CUBIC operations 表打包 | 3004 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3004.json`（9ca60fc34e） | rc0，6table entries/6operations rows/442B；复用已emit对象，未重发算法代码；socket owner路径待建立 |
+| BBR source callback emission | 3007 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3007.json`（9ca60fc34e） | rc0/8.396773995s，9/9callbacks、9standalone entries/266,208unbound object B，全部text_target=false；非resident target/load/运行结果 |
 | 上游 NEXT_BUDDY 整机与作用域 | 2932 producer / 2936 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`results.csv`（1f32d1e873、40a0d39bb4） | off / on / nginx-only：nginx 15,379.62 / 16,235.99 / 9,001.65 req/s、p99 98.630 / 52.910 / 98.690 ms；PG 51,286.705400 / 54,286.696209 / 24,978.404606 TPS、平均 4.875 / 4.605 / 10.009 ms；六命令 rc 0、错误 0；两 publisher 各 trusted 1、发布恢复 1/1；load1 max 6.9；同一 guest 按 off/on/split 顺序，服务/数据库持续存活，各 5 s 预热/20 s 计时，实际重叠 20.79/20.14/20.16 s；nginx server/client 同 scope，PG server/client 保留 default，无新运行 |
 | virtio-net 换成 v7.2-rc1（十对交替） | 2324/2325（11-23） | `virtio-ten-pairs-20261123/analysis.md`（acd954a799） | 101 个程序（96 入口 + 6 操作表）、40 臂干净、HTTP/Redis 字节 0 错；上游/镜像中位 Native 吞吐 0.983（p99 1.030）、AOT 0.995（0.993） |
 | virtio-net 同一次启动 11 段 10 次切换 | 2423（AOT）、2424（Native） | `component-within-boot-20261123/analysis.md`（9644c7d158） | 选中 HTTP 吞吐 Native 0.992269、AOT 1.035117；p99 1.026654、0.997394 |
@@ -948,6 +980,10 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 ext4/libMicro tracefs preflight | 2995 | `ext4-overwrite-regression-20261130/analysis.md`、`results.csv`（91e7e48196） | rc0、3 windows/发布恢复1/1；工作负载正常，observer EINVAL、folio order unknown；CSV未给每窗数值，非30s cohort |
 | case 1 ext4/libMicro adapter preflight | 2996 | `ext4-overwrite-regression-20261130/analysis.md`、`results.csv`（91e7e48196） | rc1、observer EINVAL且driver NameError(target)，本地修正4efe8368c1；该次没有完成的30s cohort，不补每窗值或folio order |
 | case 1 ext4/libMicro repair 三窗 cohort | 2998 | `experiments/usecases/uc1-specialized/ext4-overwrite-regression-20261130/analysis.md`、`results.csv`（20b0afadbb、8636bb854a） | 4vCPU/2GiB，image/fixed/image各30s；median0.253/0.263/0.253us/call，修正窗+0.010us/+3.952569%成本；完整落窗9,075/9,942/9,680，总28,971/rc0，225负/1零/268窗外/6跨界；1trusted/0verified、发布恢复1/1、两update0/detach0；12邻居窗口、host/6条observer诊断见§二；folio unknown，无逐入口见证或file-content oracle |
+| case 1 UDP official benchmark 准备 | 3008 | `experiments/usecases/uc1-specialized/udp-reconnect-regression-20261130/results.csv`（ef417f4663） | rc0、1 static binary，作者原始C；尚非应用运行 |
+| case 1 UDP reconnect component 准备 | 3009 | `udp-reconnect-regression-20261130/results.csv`（ef417f4663） | rc0、1 udp_lib_hash4 entry/package，冻结NativeABI |
+| case 1 UDP adapter host dry-run | host | `udp-reconnect-regression-20261130/results.csv`（ef417f4663） | rc0、3 planned windows，scope/publisher/controller均/udp-hash4 |
+| case 1 UDP reconnect finite preflight | 3012 | `udp-reconnect-regression-20261130/analysis.md`、`results.csv`（f62974b941） | rc0，reported-send-attempt pps205,673.5/668,581/201,920，contained2/6/2，总15invocations/非零exit0/非空stderr0；1trusted0verified、pubrestore1/1/errors0、loop/controller0；12邻居短窗见§二，非30s cohort或成功交付吞吐 |
 | case 1 Apache 应用准备 | 2927 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 0；Apache 2.4.58-1ubuntu8.20、APR 1.7.2-3.1ubuntu0.1、APR-util 1.6.3-1.1ubuntu7.1，1,539 kB 包；未编译组件/镜像 |
 | case 1 Apache 首次 preflight | 2929 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1、ConnectionReset104；原版预热 1 请求/5.01 s（0.20 req/s）、39 read errors / 1 timeout，时延样本缺失；trusted 2、发布恢复 2/2、错误 0；关闭后 sockets 0 |
 | case 1 Apache 原版诊断 | 2931 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1；0 请求/5.01 s、81 read errors / 0 timeout；31 UID 查找失败、31 child abort、31 缺 libgcc_s unwind；无组件；正常关闭 0 / sockets 0 |
@@ -1043,7 +1079,10 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 5 __detach_mounts host准备回执 | 2992 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（bbdc3d2cd7） | rc1、0entry；projection/new/namespace.c缺失，FileNotFoundError在compiler前；无新增guest/tier/test结论 |
 | case 5 ovl_create_real host准备回执 | 2993 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（bbdc3d2cd7） | rc0、1entry；bound package present；无新增guest/tier/test结论 |
 | case 5 ovl_permission host准备回执 | 2994 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（bbdc3d2cd7） | rc0、1entry；bound package present；无新增guest/tier/test结论 |
-| case 5 发布源码索引与 presence 探针范围 | 无 guest（host dry-run） | `experiments/case5-verified-view/tstamp/analysis.md`（541f3dec16、04e1e17e65、4a8625f3e5） | 历史 26 路径索引 401 commits、63 条匹配 published names；1,368 个 verified names 来自 315 源文件，host dry-run functions 1,368/source_files 315、guest/build false，单路径 override 1；presence 取至少 24 字符、每文件/侧至多 4 行，22/63 漏取新增行；43 absent/17 partial/2 deletion-only/1 base-absent 为样本标签，新增 guest 0，扩展索引的 runtime 差异未测 ；upstream-tests.csv 9 条记录，2 对 changed-component 完成且均不同，inside 均 1,368 verified / 0 trusted |
+| case 5 upstream idmapped_mounts 构建 | 3003 | `experiments/case5-verified-view/tstamp/analysis.md`（b2fd705959） | build/ELF rc0/0、未修改上游程序58,944B；两臂host prepare通过 |
+| case 5 idmapped_mounts 视图外 | 3005 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（b2fd705959） | runner0、programrc1、TAP0pass/6fail；nginx7,811.73/p9928.55ms、peer8,107.64/29.60、PG379.441766TPS/178.982ms；load1max5.39、queue32,527.828389ms/31.071777996s/28samples；HTTP errors0 |
+| case 5 idmapped_mounts permission 修正体视图内 | 3006 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（b2fd705959） | runner0、programrc1、TAP0pass/6fail；实际ovl_permission verified_error0、view1,368verified/0trusted/0native、1,334发布恢复/errors0；nginx7,363.65/p99126.32ms、peer9,097.24/88.19、PG483.819885TPS/233.858ms；load1max16.04、queue21,024.244337ms/30.614568459s/26samples；同为idmap阶段失败 |
+| case 5 发布源码索引与 presence 探针范围 | 无 guest（host dry-run） | `experiments/case5-verified-view/tstamp/analysis.md`（541f3dec16、04e1e17e65、4a8625f3e5） | 历史 26 路径索引 401 commits、63 条匹配 published names；1,368 个 verified names 来自 315 源文件，host dry-run functions 1,368/source_files 315、guest/build false，单路径 override 1；presence 取至少 24 字符、每文件/侧至多 4 行，22/63 漏取新增行；43 absent/17 partial/2 deletion-only/1 base-absent 为样本标签，新增 guest 0，扩展索引的 runtime 差异未测 ；upstream-tests.csv初版9 条记录，2 对 changed-component 完成且均不同，inside 均 1,368 verified / 0 trusted |
 | case 5 timestamp 视图外 | 2368 | `experiments/case5-verified-view/tstamp/analysis.md`、`arms.csv`（8412396e79、45ea027319） | max_nsec/min_nsec 0/0，RESULT=cleared、rc 1；nginx 10,573.31 req/s、PG 743.380384 TPS；独立启动的绝对观测 |
 | case 5 timestamp 修好体视图内 | 2369 | `experiments/case5-verified-view/tstamp/analysis.md`、`body-compare.csv`（8412396e79、45ea027319） | max_nsec/min_nsec 123456789/123456789，RESULT=kept、rc 0；1,368 verified / 0 trusted、1,334 发布恢复、错误 0；组件 264 B（与冻结体 106 B 不同）；nginx 9,661.85 req/s、PG 776.244244 TPS |
 | case 5 timestamp 冻结体视图内 | 2423（与 11-23 virtio job 同号） | `experiments/case5-verified-view/tstamp/analysis.md`、`body-compare.csv`（45ea027319、2ccebedf47） | max_nsec/min_nsec 0/0，RESULT=cleared、rc 1；与 2369 同一视图与 publication receipt，只换函数文本；冻结组件与已发布原对象同为 280 B 且字节相同；三臂完整性 rc 全 0 |
