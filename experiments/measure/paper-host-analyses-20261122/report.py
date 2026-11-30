@@ -16,8 +16,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT/'experiments/usecases/component-composition'))
-from alternate import scan
+from tools.eval.composition.alternate import scan
 from tools.aot.link import read_tiers, write_tiers
 from tools.eval.measure import failure_classes, publication_outcome
 from tools.common import thread_map, write_csv, read_packed_json
