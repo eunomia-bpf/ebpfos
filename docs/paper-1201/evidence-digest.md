@@ -1564,6 +1564,8 @@ Apache fast-hit多 **29**，share **1.0000173070369816**是counter/window边界�
 | 9/upstream/build/selected | 4/0.13246790133489944 | 8584.764409/7886.6728915/8584.764409 |  | 30.195994347999658/8.65/24236.336933/4 |
 | 10/image/build/selected | 4/0.13211476118978704 | 9344.764399/7883.2802605/9344.764399 |  | 30.276707643999544/9.03/24412.724354/4 |
 
+**BBR fresh-socket adapter与guest shape准备**（5f91cab0d7、7fb85fc5f7）：每phase独立16clients（8HTTP/4SET/4GET）、connection barrier后计时，warmup/payload/identity/SET/GET/WAIT/final keys分别保留；rollback marker与restore测量start分开。Cold/transition/WAIT不进主分母但保留错误；phase-* raw completion stamps按实际spans分箱，每窗completions_after_end与legacy initial-start+seconds aggregate late_completions分开。全局发布沿用retained-command/whole-version FD handoff，含Source allocation的所有loader-owned programs由现有holder持至VM shutdown，entry links正常恢复。Untimed keepalive后读accepted（不是listener）socket TCP_CONGESTION和bbr_main ops/name；snapshot rc0本身不是算法执行证据。Host parsed **9755B shell**、Python syntax/observer compile通过、fresh review通过；**3092producer排队**，actualmaps/callbacks/guest未测。Executable明确 **4vCPU/4096MiB**，捕获原CLI memory默认 **2048MiB**与config几何不一致、在新guest前修正；dry-run再过、final review0remaining blockers，没有guest rerun或新kernel baseline。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1669,6 +1671,7 @@ Apache fast-hit多 **29**，share **1.0000173070369816**是counter/window边界�
 | scheduler additional source screening | host / discovery | `experiments/usecases/uc1-specialized/backlog-regression-20261130/analysis.md`（90d185f0a9） | 312records→106nonmerge/2named-workload messages，h_curr0；broaderPG7/schbench0/tbench0/newidle-latency0、10额外CPUfix msgs；外部1024clients96CPUarm64/0.38×非本机，component/guest0/0。旧筛选阶段与后续EEVDF admission分开 |
 | upstream EEVDF augmentation host准备与review | host | `experiments/usecases/uc1-specialized/eevdf-augmentation-20261130/analysis.md`（598dcd0738、3020c993c8） | producerdry0/projection0、2upstream patches一component/3requested roots，62lines2085B+1117Bmacro/Native rotate172B；review通过但actual graph/tier/guest未测，current-task共享tree且rollback不reset state；计划8vCPU4GiB/256clients8threads/3×3s后3×30s |
 | BBR socket local-port路线准备 | host / coordinator19:25 plan | `experiments/perf/tcp-congestion-20261130/analysis.md`（6cb4b7c599） | target8080/Redis6379、18requested bodies/9callbacks，实际data-map read/emit/tier/guest未测；port policy不称creating-cgroup isolation，所有owners持VM lifetime；4vCPU4GiB/2×20msbuffers/3×30s/fresh8HTTP4SET4GET计划，旧owner缺失与失败保留 |
+| BBR fresh-socket adapter与guest shape准备 | host / producer3092请求 | `experiments/perf/tcp-congestion-20261130/analysis.md`（5f91cab0d7、7fb85fc5f7） | 每phase16freshclients、barrier后计时/每窗late counts、9755B shell dry/Python/observer compile通过；所有loader owners持VM lifetime，算法观测待actual guest；CLI明确4vCPU4096MiB（原默认2048在执行前纠正）/final review0blockers，非新BBR性能 |
 
 ### 9.4 五个 case study
 
