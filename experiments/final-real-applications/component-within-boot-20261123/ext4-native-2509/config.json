@@ -1,0 +1,10 @@
+{
+  "job": 2509,
+  "trial": "1796051186399999771",
+  "reader_job": 2510,
+  "reader_trial": "1796055321584886774",
+  "kernel": "c6426300d8",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261130-ext4-native-callback-inode-fields",
+  "performance_claim": false,
+  "extra_program_fd_holder": false
+}
