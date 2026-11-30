@@ -57,6 +57,22 @@ global-on 两负载吞吐均高于 default；作用域阶段两者吞吐均低�
 
 这是同次启动的顺序观测，包含数据库演进、共享 runqueue 与主机争用；发布与成员关系不证明每个 idle CPU 选中的函数体，trusted 执行不提供 verifier 证明。host load1 max 19.77、81 个样本、vCPU runnable wait 89,420.135437 ms / 93.51618857 s，内核 OOM/WARNING/BUG/Oops 0。此前 2939 投影路径错误 rc 1 / 0.488 s、2941 无独立符号的零 entry 结果 rc 0 / 7.078 s 均保留；2943 选择原有 resident caller 后产出 1 entry、rc 0 / 18.224 s（514e385049、e5f0e0d7dd）。
 
+**11-30 PostgreSQL 的作用域 tick preemption（2920 producer / 2925，047562b547、3cb3b5248e）**：`experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`。同次启动 **8 个在线 guest CPU**、pgbench -N / 128 clients / 8 threads；image/candidate/image 各 30 s，HTTP/Redis 客户端连续运行。候选仅特化 sched_tick 的 lazy-to-immediate 分支，保留其他 reschedule 路径；这是每作用域的 tick 语义，不是完整 PREEMPT_NONE 或另一套 scheduler。PostgreSQL 位于 /database，nginx/Redis master 留 root；下表 selected/peer 是原客户端标签。
+
+| 服务 / 客户端标签 | image-before rate | candidate rate | image-after rate | p99 before ms | p99 candidate ms | p99 after ms |
+|---|---:|---:|---:|---:|---:|---:|
+| postgres/selected | 6168.250397 | 6533.066471 | 6415.870977 | 82.118000 | 66.205000 | 61.995000 |
+| http/selected | 1358.388434 | 1576.490510 | 1410.530345 | 13.940332 | 13.779749 | 13.096075 |
+| http/peer | 871.136780 | 927.639265 | 859.076942 | 18.260893 | 17.473187 | 16.698400 |
+| redis/selected | 1091.591945 | 780.321945 | 1050.626289 | 24.225098 | 35.231429 | 25.673359 |
+| redis-get/selected | 1095.531625 | 781.777585 | 1060.826545 | 23.774178 | 35.295420 | 25.882332 |
+
+PostgreSQL rate 单位 TPS，其余为 req/s。候选/前后 image 的 PG TPS 比 **1.059144/1.018266**（两个相邻比较的描述中位 **1.038705**），p99 比 **0.806218/1.067909**；Redis SET p99 比 **1.454336/1.372295**、GET **1.484612/1.363688**，HTTP selected **0.988481/1.052204**。该窗口中 PG 吞吐更高，Redis 吞吐更低、尾延迟更高；各负载数字同时报告。
+
+实际 1 个 trusted 根、0 operations、2 policy loads、2 次成功更新，cgroup 13、policy IDs 20/21/20，最终 detach 成功；更新耗时 **3.192214/8.437666 ms**。612,079 总事务、失败 0，573,784 位于计时窗、38,295 在窗外；pgbench/amcheck/controller rc 0、parser errors 0、8,000 Redis key 比较一致、HTTP continuity failures 0。网络仍留 53,658 个 late completions，controller stderr 留 6 个 /proc task children 观测错误；98 条 program 观测里 78 条关联 sched_tick id 6，但 run_cnt/run_time_ns 全 0，未采集硬件入口 witness。
+
+host load1 12.70–14.22，8 个 vCPU 每个 30 s 窗口合计 runnable wait 59.01–61.04 s；候选为 trusted eBPF、image 为 Native，执行层与共享 CPU 影响并存。两个相邻比较共用 candidate 窗口，不是独立重复；PG 按完成的 guest realtime 归窗，网络按请求发起的 host time 与 UART 边界归窗。2925 job rc 0、167.251 s；2920 producer rc 0、20.64 s、1 entry，package 5 文件 / 55,047 B。独立结果复算与原日志相符；原始失败和诊断仍在，未因混合数字重复运行。
+
 ### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺漏洞/作用域臂）
 
 见第二节。
@@ -708,6 +724,8 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | NI_RANDOM 原函数 producer | 2941 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`（514e385049） | rc 0、7.078 s、0 entry；sched_balance_newidle 在冻结 Native 内无独立符号，相关决策已内联 |
 | NI_RANDOM resident caller producer | 2943 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`（e5f0e0d7dd） | rc 0、18.224 s、peak PSS 480,728,064 B；产出原有 pick_next_task_fair 的 1 entry，无新增 native entry 或镜像构建 |
 | NI_RANDOM 整机与作用域 | 2944 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`、`newidle-results.csv`（e5f0e0d7dd） | on/off/split：nginx 18,897.15/20,972.18/20,201.48 req/s，p99 80.72/51.02/45.04 ms；CockroachDB 1,736.2/1,561.7/1,654.5 ops/s，p99 486.5/352.3/318.8 ms；99,082 operations、应用错误 0、六命令 rc 0；两 publisher 各 trusted 1、verified 0、发布恢复 1/1；load1 max 19.77 |
+| PostgreSQL tick policy 单组件准备 | 2920 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（ec32486d85、a772145b45） | producer rc 0、20.64 s、1 个 sched_tick entry；package 5 文件 / 55,047 B；producer/network dry-run rc 0 |
+| PostgreSQL 作用域 tick preemption | 2925 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（3cb3b5248e、047562b547） | 8 guest CPU，image/candidate/image 三个 30 s 窗口；PG 6,168.250397/6,533.066471/6,415.870977 TPS，p99 82.118/66.205/61.995 ms；候选对前/后 PG TPS 比 1.059144/1.018266；Redis SET p99 比 1.454336/1.372295、GET 1.484612/1.363688；trusted 1 根、2 policy loads/2 updates、detach 成功，更新 3.192214/8.437666 ms；612,079 事务/0 失败（窗内 573,784、窗外 38,295），amcheck 0、8,000 keys 一致；host load1 12.70–14.22、8 vCPU queue 59.01–61.04 s/窗；全部服务数与边界见 §一 |
 | 上游 NEXT_BUDDY 整机与作用域 | 2932 producer / 2936 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`results.csv`（1f32d1e873） | off / on / nginx-only：nginx 15,379.62 / 16,235.99 / 9,001.65 req/s、p99 98.630 / 52.910 / 98.690 ms；PG 51,286.705400 / 54,286.696209 / 24,978.404606 TPS、平均 4.875 / 4.605 / 10.009 ms；六命令 rc 0、错误 0；两 publisher 各 trusted 1、发布恢复 1/1；load1 max 6.9 |
 | virtio-net 换成 v7.2-rc1（十对交替） | 2324/2325（11-23） | `virtio-ten-pairs-20261123/analysis.md`（acd954a799） | 101 个程序（96 入口 + 6 操作表）、40 臂干净、HTTP/Redis 字节 0 错；上游/镜像中位 Native 吞吐 0.983（p99 1.030）、AOT 0.995（0.993） |
 | virtio-net 同一次启动 11 段 10 次切换 | 2423（AOT）、2424（Native） | `component-within-boot-20261123/analysis.md`（9644c7d158） | 选中 HTTP 吞吐 Native 0.992269、AOT 1.035117；p99 1.026654、0.997394 |
