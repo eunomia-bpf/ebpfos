@@ -15,7 +15,7 @@
 | KV fast path | Redis GET五对 **+144.9179% / −2.016ms**；immutable Memcached **+115.056840% / −0.368ms**。 | 2144/2984 | [Redis](../../experiments/usecases/uc1-specialized/redis-tcp-20261127/analysis.md) · `364b9e50cc`；[Memcached](../../experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md) · `ecc5e7fd3e` 另3089单candidate：64,157.31GET/s、p999.343ms、实际1verified1trusted（74d67cdda4）；非新配对ratio。 |
 | case 2 自改作用域 | 提案1875：LLVM **−40.947779s**，Linux **−1.573127s**；npm **+19.159s**（套件105/107 passed）。 | 2026/2011/2064 | [LLVM](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/llvm-1875-plan.md) · `4e5f4d5fd6`；[Linux](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-1875-plan.md) · `e63071434f`；[npm](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/npm-1875-plan.md) · `4bed2cc9fa` |
 | case 3 共存 | packed AOT保留计时9对：PG **+27.68%**、完成间隔p99 **−23.52%**，执行p99 **+19.60%**。 | 2780/2905 | [packed](../../experiments/perf/realtime/scoped-sleeper-20261129/packed-summary.json) · `4147d24737` |
-| case 4 请求 | 固定两类URI五对：selected **+296.601756%**、p99 **−1.000ms**；原服务类 **+12,645.91req/s**。 | 2303 | [URI](../../experiments/usecases/uc1-specialized/request-http-20261123/cohort-2303/analysis.md) · `93d11219ec`  callback诊断2509：100post-loader inode matches/58object-write matches/0PID-write matches、42来源unknown（a740570132，见§九）。  2512另有800published保留/42unpublished消失、101post-loader triples中100inode/42write匹配（12d1aab6a7，单次功能资格）。 |
+| case 4 请求 | 固定两类URI五对：selected **+296.601756%**、p99 **−1.000ms**；原服务类 **+12,645.91req/s**。 | 2303 | [URI](../../experiments/usecases/uc1-specialized/request-http-20261123/cohort-2303/analysis.md) · `93d11219ec`  callback诊断2509：100post-loader inode matches/58object-write matches/0PID-write matches、42来源unknown（a740570132，见§九）。  2512另有800published保留/42unpublished消失、101post-loader triples中100inode/42write匹配（12d1aab6a7，单次功能资格）。  AOT2515亦800保留/42消失、101triples/100inode/53write（a67d62806b），两镜像分别单次功能资格。 |
 | case 5 应用 | nginx verified-view **5,932.42** vs gVisor **637.83req/s**（观测比9.30，各1臂，非配对）。 | 1622/2008 | [view/gVisor](../../experiments/case5-verified-view/gvisor-20261127/analysis.md) · `370426148f` |
 | view 功能 | timestamp **rc1→0→1**（外/修正/冻结）；clone_mnt允许copy→**EINVAL（test rc0→1）**。inside请求 **1,368verified/0trusted**、绑定1,334；BTF **rc1→0** 的改变体为trusted，inside **1,368verified/2trusted**；完整mount程序 **1pass5fail→6pass0fail**，改变体verified。 | 2368/2369/2423；2945/2957；3058/3059；3065/3066 | [timestamp](../../experiments/case5-verified-view/tstamp/analysis.md) · `45ea027319`；[mount](../../experiments/case5-verified-view/mount/analysis.md) · `65d7797dfe`；[BTF](../../experiments/case5-verified-view/tstamp/analysis.md) · `66e795c644`；[上游mount](../../experiments/case5-verified-view/mount/analysis.md) · `323f2ec422` |
 | scheduler feature | NI_RANDOM on→split：nginx p99 **80.72→45.04ms**；CockroachDB **1,736.2→1,654.5ops/s**、p99 **486.5→318.8ms**。 | 2944 | [NI_RANDOM](../../experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md) · `e5f0e0d7dd` |
@@ -1651,7 +1651,86 @@ Reader2513rc0/requested attachments missing0；DATA重数101callback rows得到1
 | 9/upstream/build/selected | 4/0.13243913620791092 | 8379.337477/8006.1025515/8379.337477 |  | 30.20255276899843/8.93/24162.725861/4 |
 | 10/image/build/selected | 3/0.10048766702658135 | 8633.250061/7980.98057/8633.250061 |  | 29.854409887000656/9.44/23816.125811/4 |
 
-**AOT target-image binding准备**（d70d75a255）：沿现有CLI将release2294 retained load IR对frozen AOT image重绑，经原BPF codegen与bind-pools/jobs4，既有image/C frontend不重建；配置binding_dry_run_pending=true，无新binding/guest/actual tier回执。CLI filesystem包指向原AOT2394，复制来的input_package描述仍写Native2470，二者分开记录，不能用该描述声称实际使用哪个新产物。计划11segments/10transitions×30s、同400/200MiB raw/export估计；不是Native2512的AOT实测重放结果。
+**AOT target-image binding准备**（d70d75a255）：沿现有CLI将release2294 retained load IR对frozen AOT image重绑，经原BPF codegen与bind-pools/jobs4，既有image/C frontend不重建；在d70d75a255阶段配置binding_dry_run_pending=true，当时无新binding/guest/actual tier回执。CLI filesystem包指向原AOT2394，复制来的input_package描述仍写Native2470，二者分开记录，不能用该描述声称实际使用哪个新产物。计划11segments/10transitions×30s、同400/200MiB raw/export估计；不是Native2512的AOT实测重放结果。
+
+**Retained IR AOT binding2514**（ae13a0a004、07766f2419）：原2294 load IR解码后，经既有TargetBindings/BPF emitter/pool/runtime packaging对frozen aot.vmlinux重绑；1entry_alloc module、210bindings、rc0。Source compilations0/image_buildfalse、CC/LD/AR0/0/0；**component_codegen=true**，这是既有组件例外的BPF重新发出，不能称“零编译”。Runtime metadata的auto只是请求层，实际tier由随后guest回执给出。此阶段无guest；AOT2394 filesystem/map_create仍复用。
+
+**AOT release2294 qualification2515**（a67d62806b）：c6426300d8 AOT、原2394 filesystem/map_create、2514重新发出的2294组件；4vCPU2GiB/CPUs0–3、11×30s segments/10updates，functional pass。Repair实际 **1trusted/0verified**，filesystem **842trusted/0verified**，entries800/800、maps36/36、pub/restore/pipeline errors0；8000keys/0mismatch/0clienterror、42builds/0build-ELF-validationerrors、loader/build-loop/pgbench/pg_amcheck全0，CC/LD/AR0/0/0。Auto metadata不提升为verified；trusted是隔离而非verification。
+
+Before/live/rollback candidate存在 **0/842/800**，带userspace PID owner的program数 **0/842/0**；回滚 **800published在/0不在，0unpublished在/42不在**，非userspace candidate FD holder。实际global repair program/link/member在三个快照持续存在；unfinished bootstrap receipt false/linked0不作最终link判定。Published候选reported JIT **24205387B**、memlock **14647296B**，repair **3881/8192B**独立列出，不相加当physical RAM。DATA重数842program rows与101callback rows：**101**complete post-loader triples、**100**direct kept-file inode/device、**53**same-file unique write interval、**1**旧PID/time相关；**47**个file identity无唯一write interval、另 **1**个triple未归属kept file。全部1744queue boundaries匹配/unreturned0，release errors0/callback errors2，constructor return/process_one_work probe仍EINVAL。800个已发布候选的保守guest-lifetime retention与callback完成得到本run观察；不证明private corrected-worker执行、完整escape closure、physical reclamation或历史2472 last-free journal。
+
+Reader2516rc0/requested attachments missing0（1e71c77daf、a67d62806b）；Native2512与AOT2515是现有修复的两次功能资格，不是配对性能cohort。原2295/2509和ROS2作用域实现保持各自证据边界。
+
+2515 HTTP330s selected **2362709requests/maxgap638.577238ms**、peer **2226019/maxgap445.292510ms**、connectionerrors0/passedTrue；gap不当kernel pause。Host全protocol **1042.0886104s/882samples/maxload11.17/vCPUwait720331.19277ms**。MemTotal **2024684KiB**，before/after available **1495532/342380KiB**、Slab **10776/791264KiB**。以下66segment/application观察原样保留，无性能收益宣称。
+
+| segment / variant / app / side | requests / rate | p99 / median / max ms | completions after end | duration s / host maxload / wait ms / readable vCPUs |
+|---|---|---|---|---|
+| 0/image/http/selected | 82644/2784.963819757704 | 7.973709/0.726403/140.607823 | 4 | 29.675071329002094/10.2/23626.500566/4 |
+| 0/image/http/peer | 59816/2015.698609005213 | 10.237463/1.174916/140.882625 | 4 | 29.675071329002094/10.2/23626.500566/4 |
+| 0/image/redis/selected | 26146/881.076230959113 | 27.123175/2.2239055/141.562114 | 4 | 29.675071329002094/10.2/23626.500566/4 |
+| 0/image/redis-get/selected | 26510/893.3424188298816 | 27.124146/2.163039/141.944302 | 4 | 29.675071329002094/10.2/23626.500566/4 |
+| 1/upstream/http/selected | 77868/2620.6828971340083 | 8.301221/0.7751415/446.481037 | 4 | 29.71286609500021/9.51/23520.324218/4 |
+| 1/upstream/http/peer | 65288/2197.2972849962134 | 9.851221/0.97593/445.290156 | 4 | 29.71286609500021/9.51/23520.324218/4 |
+| 1/upstream/redis/selected | 23829/801.9758149150651 | 28.657233/2.447453/351.062153 | 4 | 29.71286609500021/9.51/23520.324218/4 |
+| 1/upstream/redis-get/selected | 23865/803.1874112614054 | 27.952116/2.423198/350.925366 | 4 | 29.71286609500021/9.51/23520.324218/4 |
+| 2/image/http/selected | 78724/2610.0819904338837 | 8.33552/0.7988785/170.42778 | 4 | 30.161504615000013/9.34/23877.237295/4 |
+| 2/image/http/peer | 66435/2202.642104497676 | 9.063131/1.053406/176.685771 | 4 | 30.161504615000013/9.34/23877.237295/4 |
+| 2/image/redis/selected | 25868/857.6495214743115 | 25.947778/2.447416/170.797188 | 4 | 30.161504615000013/9.34/23877.237295/4 |
+| 2/image/redis-get/selected | 26046/863.5510838224802 | 25.780992/2.4196565/174.188538 | 4 | 30.161504615000013/9.34/23877.237295/4 |
+| 3/upstream/http/selected | 75611/2504.1776556198524 | 8.764025/0.850089/245.072515 | 4 | 30.193944039998314/9.04/24063.34188/4 |
+| 3/upstream/http/peer | 69697/2308.3105641207876 | 9.08991/0.951191/193.82953 | 4 | 30.193944039998314/9.04/24063.34188/4 |
+| 3/upstream/redis/selected | 26804/887.7276835544369 | 28.150885/2.053757/411.594865 | 4 | 30.193944039998314/9.04/24063.34188/4 |
+| 3/upstream/redis-get/selected | 27060/896.2062049314678 | 28.184667/2.0452385/411.569187 | 4 | 30.193944039998314/9.04/24063.34188/4 |
+| 4/image/http/selected | 78336/2640.7046014908187 | 8.513023/0.78769/165.635856 | 4 | 29.664809898000385/8.74/23949.038732/4 |
+| 4/image/http/peer | 69286/2335.6293277534323 | 9.433667/0.928859/164.538453 | 4 | 29.664809898000385/8.74/23949.038732/4 |
+| 4/image/redis/selected | 24934/840.5245166152481 | 24.286716/2.571013/179.207541 | 4 | 29.664809898000385/8.74/23949.038732/4 |
+| 4/image/redis-get/selected | 25105/846.2889223400098 | 24.264597/2.553611/179.057346 | 4 | 29.664809898000385/8.74/23949.038732/4 |
+| 5/upstream/http/selected | 71274/2343.5516083236694 | 8.709837/0.9058925/588.288113 | 4 | 30.41281435700148/8.76/23972.377769/4 |
+| 5/upstream/http/peer | 73213/2407.307628310475 | 8.377653/0.911291/322.170172 | 4 | 30.41281435700148/8.76/23972.377769/4 |
+| 5/upstream/redis/selected | 24988/821.6273478237765 | 33.989211/2.070611/590.115712 | 4 | 30.41281435700148/8.76/23972.377769/4 |
+| 5/upstream/redis-get/selected | 24972/821.101253796036 | 34.055304/2.108367/590.358524 | 4 | 30.41281435700148/8.76/23972.377769/4 |
+| 6/image/http/selected | 76627/2584.102656283801 | 8.754739/0.817503/116.446718 | 4 | 29.65323371100021/8.57/23355.216276/4 |
+| 6/image/http/peer | 65223/2199.52402613698 | 9.561311/1.034108/116.559605 | 4 | 29.65323371100021/8.57/23355.216276/4 |
+| 6/image/redis/selected | 27755/935.9856085342881 | 27.362737/1.991555/122.641666 | 4 | 29.65323371100021/8.57/23355.216276/4 |
+| 6/image/redis-get/selected | 28189/950.6214490712682 | 27.113159/1.958285/122.556444 | 4 | 29.65323371100021/8.57/23355.216276/4 |
+| 7/upstream/http/selected | 73009/2402.370430318337 | 9.021083/0.876747/432.580035 | 4 | 30.390400697000587/8.36/24332.073696/4 |
+| 7/upstream/http/peer | 72881/2398.1585740392384 | 8.575801/0.896343/281.165034 | 4 | 30.390400697000587/8.36/24332.073696/4 |
+| 7/upstream/redis/selected | 26921/885.8389288252127 | 30.811338/1.989882/501.257527 | 4 | 30.390400697000587/8.36/24332.073696/4 |
+| 7/upstream/redis-get/selected | 27193/894.7891234182985 | 30.831823/1.981729/501.734836 | 4 | 30.390400697000587/8.36/24332.073696/4 |
+| 8/image/http/selected | 70254/2363.404086069627 | 8.900064/0.9598885/36.918038 | 4 | 29.72576734299946/8.14/23587.110227/4 |
+| 8/image/http/peer | 71242/2396.641243199994 | 8.22726/0.9552115/37.671712 | 4 | 29.72576734299946/8.14/23587.110227/4 |
+| 8/image/redis/selected | 29156/980.8325438188009 | 22.228773/2.1663095/184.725822 | 4 | 29.72576734299946/8.14/23587.110227/4 |
+| 8/image/redis-get/selected | 29488/992.0013051217177 | 22.205834/2.1850245/182.934186 | 4 | 29.72576734299946/8.14/23587.110227/4 |
+| 9/upstream/http/selected | 71718/2369.014114948988 | 8.875677/0.8709885/398.584694 | 4 | 30.273352761996648/8.37/23583.768053/4 |
+| 9/upstream/http/peer | 66114/2183.9008226071196 | 9.134299/1.0023765/401.246493 | 4 | 30.273352761996648/8.37/23583.768053/4 |
+| 9/upstream/redis/selected | 27979/924.2121353378195 | 29.109693/1.807686/667.098006 | 4 | 30.273352761996648/8.37/23583.768053/4 |
+| 9/upstream/redis-get/selected | 28170/930.5213142880867 | 28.851429/1.813473/666.45627 | 4 | 30.273352761996648/8.37/23583.768053/4 |
+| 10/image/http/selected | 71494/2371.7957954012736 | 8.872427/0.935564/72.517284 | 4 | 30.143404477999866/9.08/23963.241106/4 |
+| 10/image/http/peer | 70633/2343.2323330150525 | 8.610554/0.95054/44.895533 | 4 | 30.143404477999866/9.08/23963.241106/4 |
+| 10/image/redis/selected | 27578/914.8933399386847 | 24.749532/2.2847865/136.441146 | 4 | 30.143404477999866/9.08/23963.241106/4 |
+| 10/image/redis-get/selected | 27554/914.0971458652011 | 24.827188/2.300792/135.082779 | 4 | 30.143404477999866/9.08/23963.241106/4 |
+| 0/image/postgres/selected | 13782/464.43022317289433 | 206.504/20.7215/616.77 |  | 29.675071329002094/10.2/23626.500566/4 |
+| 1/upstream/postgres/selected | 12539/422.0057385211298 | 282.262/19.707/871.605 |  | 29.71286609500021/9.51/23520.324218/4 |
+| 2/image/postgres/selected | 13786/457.0726883811991 | 203.252/20.646/624.99 |  | 30.161504615000013/9.34/23877.237295/4 |
+| 3/upstream/postgres/selected | 13005/430.7155097979948 | 238.824/20.118/710.737 |  | 30.193944039998314/9.04/24063.34188/4 |
+| 4/image/postgres/selected | 12056/406.40745858319684 | 247.761/23.149/578.411 |  | 29.664809898000385/8.74/23949.038732/4 |
+| 5/upstream/postgres/selected | 12620/414.956664380345 | 271.751/18.9245/716.213 |  | 30.41281435700148/8.76/23972.377769/4 |
+| 6/image/postgres/selected | 13449/453.5424409719921 | 229.619/19.245/652.088 |  | 29.65323371100021/8.57/23355.216276/4 |
+| 7/upstream/postgres/selected | 11906/391.7684442105785 | 265.894/21.7945/718.99 |  | 30.390400697000587/8.36/24332.073696/4 |
+| 8/image/postgres/selected | 13046/438.8784938489531 | 219.432/20.9665/581.268 |  | 29.72576734299946/8.14/23587.110227/4 |
+| 9/upstream/postgres/selected | 13233/437.1170944967785 | 236.144/19.841/755.062 |  | 30.273352761996648/8.37/23583.768053/4 |
+| 10/image/postgres/selected | 12635/419.1630049360099 | 229.445/22.082/679.162 |  | 30.143404477999866/9.08/23963.241106/4 |
+| 0/image/build/selected | 4/0.13479327330515 | 8213.295317/7923.579685/8213.295317 |  | 29.675071329002094/10.2/23626.500566/4 |
+| 1/upstream/build/selected | 4/0.13462181626003022 | 8526.525526/8212.890305500001/8526.525526 |  | 29.71286609500021/9.51/23520.324218/4 |
+| 2/image/build/selected | 4/0.13261937861053216 | 7909.160737/7797.7915864999995/7909.160737 |  | 30.161504615000013/9.34/23877.237295/4 |
+| 3/upstream/build/selected | 4/0.13247689651610758 | 8669.554539/7995.9792695/8669.554539 |  | 30.193944039998314/9.04/24063.34188/4 |
+| 4/image/build/selected | 3/0.10112992499581873 | 8057.426923/7990.689387/8057.426923 |  | 29.664809898000385/8.74/23949.038732/4 |
+| 5/upstream/build/selected | 4/0.13152350693513312 | 8653.696705/7891.078127000001/8653.696705 |  | 30.41281435700148/8.76/23972.377769/4 |
+| 6/image/build/selected | 4/0.13489253951133678 | 8275.687637/7959.726619/8275.687637 |  | 29.65323371100021/8.57/23355.216276/4 |
+| 7/upstream/build/selected | 4/0.1316205087218473 | 8433.563649/7899.4274184999995/8433.563649 |  | 30.390400697000587/8.36/24332.073696/4 |
+| 8/image/build/selected | 3/0.1009225418938264 | 8026.272863/7982.681398/8026.272863 |  | 29.72576734299946/8.14/23587.110227/4 |
+| 9/upstream/build/selected | 4/0.13212940209983481 | 8427.171049/8219.2630025/8427.171049 |  | 30.273352761996648/8.37/23583.768053/4 |
+| 10/image/build/selected | 4/0.13269901224725283 | 11167.847128/8028.5530094999995/11167.847128 |  | 30.143404477999866/9.08/23963.241106/4 |
 
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
@@ -2017,7 +2096,10 @@ Reader2513rc0/requested attachments missing0；DATA重数101callback rows得到1
 | existing release2294 object-field qualification请求 | 2512（请求） | `experiments/final-real-applications/component-within-boot-20261123/native-release-2294-object-fields-config.json`（953dd4782b、c223640532） | 原2470+2294 bootstrap/map_create holder、11segments10transitions×30s计划；4项host validation记录0，raw/export估计419430400/209715200B；guest/tier/service/callback实际结果未发布、非0；graph保留guest lifetime，无物理回收测量 | [K42][prior-k42]；把Linux释放组件与现有对象观察器组合成本行真实应用请求，执行与回收结论待实际记录。 |
 | existing release2294 Native保守保留与文件callback资格 | 2512 | `experiments/final-real-applications/component-within-boot-20261123/ext4-native-2512/analysis.md`、`results.csv`、`native-candidate-retention.csv`（12d1aab6a7） | pass/11segments10updates、842trusted0verified、800/800 entries36/36maps/errors0；8000keys0mismatch/44builds0error；回滚800published在/42unpublished不在/0candidate PID owners；101triples/100inode/42object-write/2PID-time、1file归属未知；1795boundary joins，reportedJIT24217537B/memlock14647296B分开非RAM；完整66metrics见上 | [K42][prior-k42]；给出现存Linux释放修复的保守code retention与loader退出后kept-file回调完成，限本次直接观测。 |
 | existing release2294 Native reader与repair inventories | 2513 | `experiments/final-real-applications/component-within-boot-20261123/ext4-native-2512/native-repair-snapshots.json`、`native-retention-summary.json`、`native-post-loader-callbacks.csv`（e95ed9ad48、0ccdfe1a23、12d1aab6a7） | reader0/缺附件0；现有exporter增42lines/既有canonical source-reader import修正，3snapshots：candidate0/842/800、PIDowners0/842/0，prog6/global link1/member6持续在；bootstrapJIT3881B/memlock8192B，源早期receipt false/linked0非最终linkstate；DATA842rows/3snapshots/101callbacks/pub receipt复核一致 | [K42][prior-k42]；增加Linux已有组件保留状态的逐程序及entry-link观察，物理回收与private-worker执行仍未直接证明。 |
-| AOT release2294 retained-IR target binding准备 | host / binding dry待回执 | `experiments/final-real-applications/component-within-boot-20261123/aot-release-2294-object-fields-config.json`（d70d75a255） | 现有target-image CLI/BPFcodegen/bind-pools/jobs4；CLI选AOT2394包，input_package复制描述仍写Native2470；11segments10transitions×30s计划、binding_dry_run_pending=true，binding/guest/tier均未测，不称编译完成；无image/C frontend重建 | [K42][prior-k42]；把既有Linux组件复用推进到AOT目标输入的本行绑定准备，实际产物与运行随后验证。 |
+| AOT release2294 retained-IR target binding准备 | host / binding dry待回执 | `experiments/final-real-applications/component-within-boot-20261123/aot-release-2294-object-fields-config.json`（d70d75a255） | 现有target-image CLI/BPFcodegen/bind-pools/jobs4；CLI选AOT2394包，input_package复制描述仍写Native2470；11segments10transitions×30s计划、d70阶段binding_dry_run_pending=true，当时binding/guest/tier均未测，不称编译完成；无image/C frontend重建 | [K42][prior-k42]；把既有Linux组件复用推进到AOT目标输入的本行绑定准备，实际产物与运行随后验证。 |
+| existing release2294 retained-IR AOT binding | 2514 / 2515请求 | `experiments/final-real-applications/component-within-boot-20261123/release-2294-aot-binding-2514/analysis.md`、`results.csv`（ae13a0a004、07766f2419） | rc0/1module210bindings、sourcecompile0/imagebuildfalse/CCLDAR0；component_codegen=true，既有BPF重新发出非零编译；runtime auto非actualverified，此阶段guest0；随后复用AOT2394包 | [K42][prior-k42]；复用现有Linux组件IR并对目标AOT输入绑定，产物和实际guest准入分阶段报告。 |
+| existing release2294 AOT保守保留与文件callback资格 | 2515 | `experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2515/analysis.md`、`results.csv`（a67d62806b） | pass/11segments10updates；repair1trusted0verified/filesystem842trusted0verified，800/800 entries36/36maps/errors0；8000keys0错42builds0错；800published保留42unpublished消失/0PIDowners，101triples100inode53write1PID、1744boundaries/unreturned0；JIT24205387B/memlock14647296B分开，非physical reclaim | [K42][prior-k42]；在冻结AOT镜像资格化同一现存保守修复和kept-file callback完成，不把单次功能观察扩成完整寿命保证。 |
+| existing release2294 AOT host reader | 2516 | `experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2515/aot-candidate-retention.csv`、`aot-repair-snapshots.json`、`aot-post-loader-callbacks.csv`（1e71c77daf、a67d62806b） | reader0/缺附件0；DATA842program rows/101callback rows重数：800/42与101/100/53/1一致，JIT/memlock逐行求和匹配；3repair snapshots保留program/link/member与0/842/800候选数，unfinished bootstrap receipt非最终link状态；66segment metrics保留 | [K42][prior-k42]；增加AOT运行时现存组件和candidate图的逐程序观察，保留未直接追踪private worker与物理回收的边界。 |
 
 ### 9.6 verifier 研究
 
