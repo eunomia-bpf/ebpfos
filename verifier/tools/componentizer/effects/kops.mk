@@ -5,14 +5,14 @@ KOPS_CONFIG := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../../../../experim
 .PHONY: kops-case5-graph
 kops-case5-graph:
 	mkdir -p $(RAW)/case5-graph-$(KOPS_RUN)
-	$(PYTHON) -m experiments.case5-verified-view.paths --scan-only \
+	$(PYTHON) -m tools.eval.view_paths --scan-only \
 	  --vmlinux $(T)/inputs/native.vmlinux \
 	  --root ovl_read_iter --root ovl_write_iter --root ovl_fsync --root ovl_mmap \
 	  --root ovl_lookup --root ovl_permission \
 	  --root ovl_copy_up --root ovl_copy_up_flags --root ovl_copy_up_start \
 	  --out $(RAW)/case5-graph-$(KOPS_RUN)/paths
 kops-case5-summary:
-	$(PYTHON) -m experiments.case5-verified-view.paths \
+	$(PYTHON) -m tools.eval.view_paths \
 	  --table experiments/case5-verified-view/read-write-fsync.csv \
 	  --table experiments/case5-verified-view/copy-up.csv \
 	  --table experiments/case5-verified-view/lookup-permission.csv \

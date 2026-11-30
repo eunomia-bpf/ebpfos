@@ -534,7 +534,7 @@ echo $? > /output/stress.rc
         if config['page_lifecycle_ring'] == 'perf':
             import inspect
             from importlib import import_module
-            observer = import_module('experiments.perf.realtime.will-20261124.component.diagnostic')
+            observer = import_module('tools.eval.composition.realtime_diagnostic')
             helper = output/'pcp-head-watch.py'
             helper.write_text(inspect.getsource(observer.guest_head_watch)+
                               '\nguest_head_watch('+repr(config.get('pcp_watch_seeds', []))+', refill='+

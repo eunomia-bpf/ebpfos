@@ -87,7 +87,7 @@ def reproduce_recorded(tree, out):
         definition=out/(name+'-image.c');definition.write_text(original[begin:end]+'\n')
         for label,body in [('image',definition),('changed',Path(__file__).with_name('agent-variants')/(name+'.c'))]:
             folder=out/name/label
-            command=[sys.executable,str(root/'experiments/perf/realtime/will-20261124/component/prepare.py'),
+            command=[sys.executable,str(root/'tools/eval/composition/realtime_prepare.py'),
                 '--tree',str(tree),'--out',str(folder),'--definition',str(body),
                 '--source',source,'--recipe',str(Path(source).parent/('.'+Path(source).stem+'.o.cmd')),
                 '--roots',name]

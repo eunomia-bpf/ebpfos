@@ -7,7 +7,7 @@ from tools.eval.workloads.realtime import execute
 from tools.toolchain import HOME
 from elftools.elf.elffile import ELFFile
 p=argparse.ArgumentParser();p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--prepare-only',action='store_true');a=p.parse_args();a.preflight=False;a.package=a.tree/'raw/nginx-http-component-20261128/package'
-source=ROOT/'experiments/usecases/uc1-specialized/nginx-http-20261128/run.py';spec=importlib.util.spec_from_file_location('nginx_cohort',source);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+source=ROOT/'tools/eval/workloads/nginx.py';spec=importlib.util.spec_from_file_location('nginx_cohort',source);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 files,script=module.prepare(a,'control',a.out)
 script=script.replace('/usr/bin/python3.12 /guest-run.py control cohort','/usr/bin/python3.12 /live.py')
 files.update({'live.py':HERE/'guest.py','observer.py':HERE/'observer.py','guest_run.py':source.parent/'guest-run.py'})

@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT=Path('/workspaces/repository')
 sys.path.insert(0,str(ROOT))
-VIEW=ROOT/'experiments/case5-verified-view/view.py'
+VIEW=ROOT/'tools/eval/views.py'
 STATE=Path('/workspaces/.agent-state/claude-sub/GVISOR')
 TREE=Path('/workspaces/store/trees/edit-loop-native')
 NGINX=['nginx','-p','/tmp/nginx/','-c','/tmp/nginx/nginx.conf']

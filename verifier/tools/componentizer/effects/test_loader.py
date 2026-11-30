@@ -887,7 +887,7 @@ def operation_record_controls():
         assert list(read_records([probe]))==[dict(kind='probe',time_ns=7)]
     rows.append(dict(case='operation-trace-task-clock-parser',result='pass',detail='integer trace clock and explicit task record preserve identity without floating clock conversion'))
     from importlib import import_module
-    select=import_module('experiments.case5-verified-view.view').selection
+    select=import_module('tools.eval.views').selection
     definition=dict(function='safe',match='exact',published_verified='1',published_tier='verified')
     accepted,excluded=select([definition,dict(definition,function='trusted',published_verified='0',published_tier='trusted'),
         dict(definition,function='unknown',published_verified='',published_tier='unknown'),dict(definition,function='absent',match='absent')])

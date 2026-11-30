@@ -6,12 +6,12 @@ from tools.eval.workloads.applications import runtime_dependencies
 from tools.eval.workloads.realtime import execute
 from tools.toolchain import HOME
 p=argparse.ArgumentParser();p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--mode',choices=['midrun','dual'],required=True);p.add_argument('--prepare-only',action='store_true');p.add_argument('--package',type=Path);p.add_argument('--takeover',action='store_true');a=p.parse_args();a.preflight=False;a.package=a.package or a.tree/'raw/redis-tcp-receive-r28-r3-20261127/package'
-source=ROOT/'experiments/usecases/uc1-specialized/redis-tcp-20261127/receive-path/run.py';spec=importlib.util.spec_from_file_location('redis_cohort',source);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+source=ROOT/'tools/eval/workloads/tcp_receive.py';spec=importlib.util.spec_from_file_location('redis_cohort',source);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 files,script=module.prepare(a,'control',a.out);script=script.replace('/usr/bin/python3.12 /guest-get.py control cohort','/usr/bin/python3.12 /redis-live.py '+a.mode)
 files.update({'redis-live.py':HERE/'redis-guest.py','observer.py':HERE/'observer.py','redis_bpf.py':source.parent/'guest-get.py','redis-observer-layout.json':HERE/'redis-observer-layout.json'})
 if a.takeover:
  files['redis_live_base.py']=HERE/'redis-guest.py'
- files['redis-live.py']=ROOT/'experiments/usecases/uc1-specialized/redis-tcp-20261127/live-takeover/guest.py'
+ files['redis-live.py']=ROOT/'tools/eval/workloads/tcp_takeover.py'
 files.update({'switch/'+name:Path(path)for name,path in json.loads((a.package/'files.json').read_text()).items()})
 loader=HOME/'llvm-bpf/bin/image-link';files['usr/local/bin/image-link']=loader;files.update(runtime_dependencies({'usr/local/bin/image-link':loader},()))
 if a.mode=='dual':

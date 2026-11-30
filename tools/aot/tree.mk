@@ -743,7 +743,7 @@ percpu-bodies:
 USECASE_RUN ?= $(RUNG)-$$(date -u +%Y%m%dT%H%M%SZ)
 usecase-live-proof usecase-live-controls: native
 	$(MAKE) -f runtime/measure/Makefile T=$(T) $(IN)/workloads/entry-branches
-	$(PYTHON) experiments/usecases/uc1-specialized/live-crash/run.py --tree $(T) --workers $(JOBS) --out $(RAW)/$@-$(USECASE_RUN) $(if $(filter usecase-live-controls,$@),--controls-only,)
+	$(PYTHON) tools/eval/specialization/live_crash.py --tree $(T) --workers $(JOBS) --out $(RAW)/$@-$(USECASE_RUN) $(if $(filter usecase-live-controls,$@),--controls-only,)
 
 usecase-headroom: aot
 	$(MAKE) -f runtime/measure/Makefile T=$(T) all
