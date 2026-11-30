@@ -93,6 +93,13 @@ $bb sh -c 'echo 0 > /sys/fs/cgroup/unbound/cgroup.procs; exec unbound -c /tmp/un
 """
 
 
+def haproxy_files(applications):
+ files={'usr/sbin/haproxy':applications/'usr/sbin/haproxy'}
+ for family in ('liblua5.4.so*','libpcre2-8.so*','libssl.so*','libcrypto.so*','libsystemd.so*','libcrypt.so*'):
+  for source in (applications/'usr/lib/x86_64-linux-gnu').glob(family):files[str(source.relative_to(applications))]=source
+ return files|runtime_dependencies(files,((applications,''),))
+
+
 def apache_files(applications):
  files={'usr/sbin/apache2':applications/'usr/sbin/apache2',
         'lib/x86_64-linux-gnu/libgcc_s.so.1':Path('/lib/x86_64-linux-gnu/libgcc_s.so.1')}
@@ -150,12 +157,45 @@ CONF
 $bb sh -c 'echo 0 > /sys/fs/cgroup/apache/cgroup.procs; exec /usr/sbin/apache2 -f /tmp/apache.conf -k start'
 """
 
+HAPROXY_SETUP=NGINX.split('wrk --latency',1)[0].replace('/tmp/nginx/','/tmp/backend-nginx/').replace('127.0.0.1:8080','127.0.0.1:18080')+"""
+cat > /tmp/haproxy.conf <<'CONF'
+global
+ nbthread 4
+defaults
+ mode tcp
+ timeout connect 5s
+ timeout client 60s
+ timeout server 60s
+frontend relay
+ bind 127.0.0.1:8080
+ default_backend origin
+backend origin
+ server origin 127.0.0.1:18080
+CONF
+/usr/sbin/haproxy -vv > /output/haproxy-version
+/usr/sbin/haproxy -c -f /tmp/haproxy.conf > /output/haproxy-config-check 2>&1
+$bb sh -c 'echo 0 > /sys/fs/cgroup/haproxy/cgroup.procs; exec /usr/sbin/haproxy -db -f /tmp/haproxy.conf' > /output/haproxy.stdout 2>/output/haproxy.stderr &
+echo $! > /tmp/haproxy.pid
+/usr/bin/python3.12 - <<'READY'
+import socket,time
+end=time.monotonic()+5
+while True:
+ try:socket.create_connection(("127.0.0.1",8080),timeout=1).close();break
+ except OSError:
+  if time.monotonic()>=end:raise
+  time.sleep(.05)
+READY
+"""
+
 def prepare(a,arm,out):
  out.mkdir(parents=True,exist_ok=True)
  files=application_files(Path('/workspaces/store/apps/static'),('nginx',),'postgres')
  if a.server=='apache':files.update(apache_files(Path('/workspaces/store/apps/static')))
  if a.server=='memcached':files.update(memcached_files(Path('/workspaces/store/apps/static')))
  if a.server=='unbound':files.update(unbound_files(Path('/workspaces/store/apps/static')))
+ if a.server=='haproxy':
+  files.update(haproxy_files(Path('/workspaces/store/apps/static')))
+  files['haproxy_guest.py']=ROOT/'experiments/usecases/uc1-specialized/haproxy-tcp-20261130/haproxy_guest.py'
  files.update(python_runtime_files());files['guest-run.py']=HERE/'guest-run.py';files['guest_http.py']=HERE/'guest-http.py'
  files['redis_bpf.py']=ROOT/'tools/eval/workloads/tcp_receive_guest.py'
  if arm=='candidate':
@@ -170,9 +210,9 @@ def prepare(a,arm,out):
   normal_option='--load-verified-tiers ' if 'verified' in tiers and tiers<={'verified','trusted'} else ''
   run='/usr/local/bin/image-link --result /output/publication.json --jit-metadata '+normal_option+'--cgroup /sys/fs/cgroup/nginx /switch/image.tsv -- '+run
  config=NGINX.split('wrk --latency',1)[0].replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n',"$bb sh -c 'echo 0 > /sys/fs/cgroup/nginx/cgroup.procs; exec nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf'\n")
- if a.server in ('apache','memcached','unbound'):
+ if a.server in ('apache','memcached','unbound','haproxy'):
   neighbour=NGINX.split('wrk --latency',1)[0].replace('/tmp/nginx/','/tmp/peer-nginx/').replace('127.0.0.1:8080','127.0.0.1:8081')
-  config={'apache':APACHE_SETUP,'memcached':MEMCACHED_SETUP,'unbound':UNBOUND_SETUP}[a.server]+neighbour
+  config={'apache':APACHE_SETUP,'memcached':MEMCACHED_SETUP,'unbound':UNBOUND_SETUP,'haproxy':HAPROXY_SETUP}[a.server]+neighbour
  if a.request_classes:
   config+="/usr/bin/python3.12 -c 'from pathlib import Path; Path(\"/tmp/nginx/html/other.dat\").write_bytes(bytes(range(256))*32)'\n"
  script=SETUP+"""
@@ -200,16 +240,19 @@ exit "$status"
   script=script.replace(warm,'wrk --latency -t2 -c16 -d5s http://127.0.0.1:8080/ > /output/nginx-warm.txt 2>/output/nginx-warm.stderr &\nwarm_selected=$!\nwrk --latency -t2 -c16 -d5s http://127.0.0.1:8080/other.dat > /output/nginx-other-warm.txt 2>/output/nginx-other-warm.stderr &\nwarm_other=$!\nwait "$warm_selected"\nwait "$warm_other"')
   quit='nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :'
   script=script.replace(quit,'/usr/bin/python3.12 /guest-run.py after-restore > /output/after-withdraw.stdout 2>/output/after-withdraw.stderr\npost_status=$?\nif [ "$post_status" -ne 0 ]; then status=$post_status; fi')
- if a.server in ('apache','memcached','unbound'):
+ if a.server in ('apache','memcached','unbound','haproxy'):
   script=script.replace('/sys/fs/cgroup/nginx','/sys/fs/cgroup/'+a.server)
   if a.server in ('memcached','unbound'):
    script=script.replace('wrk --latency -t4 -c32 -d5s http://127.0.0.1:8080/ > /output/nginx-warm.txt 2>/output/nginx-warm.stderr',
        '/usr/bin/python3.12 /guest-run.py warm setup '+a.server+' > /output/nginx-warm.txt 2>/output/nginx-warm.stderr',1)
   quit=('/usr/sbin/apache2 -f /tmp/apache.conf -k graceful-stop'if a.server=='apache'else'if [ -r /tmp/memcached.pid ]; then $bb kill -TERM $($bb cat /tmp/memcached.pid); fi')
   script=script.replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :',
-      (quit if a.server!='unbound'else'if [ -r /tmp/unbound.pid ]; then $bb kill -TERM $($bb cat /tmp/unbound.pid); fi')+' > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :\n'+
+      ('/bin/busybox kill -TERM $($bb cat /tmp/haproxy.pid)'if a.server=='haproxy'else quit if a.server!='unbound'else'if [ -r /tmp/unbound.pid ]; then $bb kill -TERM $($bb cat /tmp/unbound.pid); fi')+' > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :\n'+
       '$bb cat /proc/$($bb cat /tmp/peer-nginx/nginx.pid)/cgroup > /output/peer-cgroup 2>/output/peer-cgroup.stderr || :\n'+
       'nginx -p /tmp/peer-nginx/ -c /tmp/peer-nginx/nginx.conf -s quit')
+ if a.server=='haproxy':
+  script=script.replace('nginx -p /tmp/peer-nginx/ -c /tmp/peer-nginx/nginx.conf -s quit',
+   'nginx -p /tmp/peer-nginx/ -c /tmp/peer-nginx/nginx.conf -s quit\n$bb cat /proc/$($bb cat /tmp/backend-nginx/nginx.pid)/cgroup > /output/backend-cgroup\nnginx -p /tmp/backend-nginx/ -c /tmp/backend-nginx/nginx.conf -s quit')
  subprocess.run(['sh','-n'],input=script,text=True,check=True)
  (out/'launch.sh').write_text(script)
  (out/'prepared.json').write_text(json.dumps(dict(arm=arm,service=a.server,preflight=a.preflight,request_classes=a.request_classes,memcached_mix=a.memcached_mix,tree=str(a.tree),package=str(a.package) if arm=='candidate' else None,guest_memory_mib=2048,cpus=4,host_cpus=[0,1,2,3],files={k:str(v) for k,v in files.items()}),indent=2)+'\n')
@@ -221,7 +264,7 @@ def read(out,name):
 def run_arm(a,arm,out):
  files,script=prepare(a,arm,out)
  if a.prepare_only:return dict(arm=arm,status='prepared')
- row=dict(arm=arm,service=a.server,memcached_mix=a.memcached_mix,expected_entries=3 if a.memcached_mix else 2,out=str(out),preflight=a.preflight,package=str(a.package)if arm=='candidate'else None)
+ row=dict(arm=arm,service=a.server,memcached_mix=a.memcached_mix,expected_entries=3 if a.memcached_mix or a.server=='haproxy' else 2,out=str(out),preflight=a.preflight,package=str(a.package)if arm=='candidate'else None)
  try:
   execute(a.tree,out,'native',dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),30,files,script,timeout_seconds=600)
   data=read(out,'http-result.json');row['result']=json.loads(data) if data else None
@@ -273,7 +316,7 @@ def valid(row):
 def main():
  import argparse,statistics
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--server',choices=('nginx','apache','memcached','unbound'),default='nginx');p.add_argument('--prepare-haproxy',action='store_true');p.add_argument('--prepare-unbound',action='store_true');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--prepare-memcached',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--server',choices=('nginx','apache','memcached','unbound','haproxy'),default='nginx');p.add_argument('--prepare-haproxy',action='store_true');p.add_argument('--prepare-unbound',action='store_true');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--prepare-memcached',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--memcached-mix',help='official memtier SET:GET ratio with monotonic template invalidation')
  p.add_argument('--request-classes',action='store_true',help='compare selected and other HTTP classes with the same total4threads/32connections');p.add_argument('--resume',action='store_true',help='resume uncompleted arms only after an explicitly recorded named bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
  if a.prepare_haproxy:return prepare_haproxy(Path('/workspaces/store/apps/static'),a.prepare_only)

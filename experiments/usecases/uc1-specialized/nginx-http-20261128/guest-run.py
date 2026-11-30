@@ -4,7 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from guest_http import response,read_response
 from redis_bpf import map_open,map_update,map_lookup,bpf
-SERVER='unbound'if'unbound'in sys.argv[3:]else'memcached'if'memcached'in sys.argv[3:]else'apache'if'apache'in sys.argv[3:]else'nginx'
+SERVER='haproxy'if'haproxy'in sys.argv[3:]else'unbound'if'unbound'in sys.argv[3:]else'memcached'if'memcached'in sys.argv[3:]else'apache'if'apache'in sys.argv[3:]else'nginx'
 PORT=5353 if SERVER=='unbound'else 11211 if SERVER=='memcached'else 8080
 MIX=next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith('memcached-mix=')),None)
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
@@ -181,7 +181,7 @@ def live_pids():
 
 def shutdown(result,candidate):
   command=['/usr/sbin/apache2','-f','/tmp/apache.conf','-k','graceful-stop']if SERVER=='apache'else['nginx','-p','/tmp/nginx/','-c','/tmp/nginx/nginx.conf','-s','quit']
-  if SERVER in ('memcached','unbound'):command=['/bin/busybox','kill','-TERM',Path('/tmp/'+SERVER+'.pid').read_text().strip()]
+  if SERVER in ('memcached','unbound','haproxy'):command=['/bin/busybox','kill','-TERM',Path('/tmp/'+SERVER+'.pid').read_text().strip()]
   shutdown=subprocess.run(command,capture_output=True,text=True)
   result['shutdown_returncode']=shutdown.returncode;drain=[];start=time.monotonic()
   while True:
@@ -376,6 +376,9 @@ def dns_main():
 
 
 def main():
+ if SERVER=='haproxy':
+  import haproxy_guest
+  return haproxy_guest.main(sys.modules[__name__])
  if SERVER=='unbound':return dns_main()
  if MIX:return mutable_main()
  candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight';classes=len(sys.argv)>3 and sys.argv[3]=='request-classes';result=dict(candidate=candidate,service=SERVER,preflight=preflight,returncode=1)
