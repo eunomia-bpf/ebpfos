@@ -2291,3 +2291,7 @@ original job numbers and counts rather than changing the source records.
 - 2026-11-29 ~23:35 UTC，operator：「will 为啥磁盘塞满? 都是傻」
 
 - 2026-11-29 ~23:45 UTC，operator（针对协调员列出的两个快照 coordinator-20261118 306 GB、expand-689342251008 268 GB）：「立刻删掉」以及「别跑了, 统计整理数据, 然后看看还差啥」。协调员据此：停止所有 lane 和队列作业，删除这两个快照，然后整理现有数据并列出缺口。
+
+- 2026-11-29 ~23:55 UTC，operator：「看看历史上总共都做了啥? 包括之前的 POC 和所有内容, 以及现在的所有实验数据」
+
+- 2026-11-30 ~00:20 UTC，operator（协调员说明原地清除快照需要约 270 GB 临时空间之后）：「必须想办法删掉, 然后恢复 workspace 在 will 本地的状态, 反正你想办法」。协调员据此：will 到 um760 的 pod 网络实测约 9 MB/s，搬到别的节点要 20 小时以上，因此在 will 本地处理。Workspace 暂停（Deployment 缩到 0），卷单独挂在 will 上，按 64 MiB 分块读出、丢弃、写回卷头（每块先写入 will 本地日志并落盘）。两个快照已标记删除，丢弃会同时清掉它们在这一段的数据，快照里的数据就这样移进卷头，然后删除快照记录，最后在 will 上恢复 Workspace。记录：spark-manage docs/configuration-decisions/2026-11-30-ebpfos-dev-snapshot-flatten.md。
