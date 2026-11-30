@@ -35,7 +35,30 @@
         "input_shell_preparation": 0
       },
       "job": 2517,
-      "trial": "1796075127931352152"
+      "trial": "1796075127931352152",
+      "result": {
+        "job": 2517,
+        "trial": "1796075127931352152",
+        "image": "native",
+        "queue_returncode": 1,
+        "guest_export": 1,
+        "ros2_controller_log": 0,
+        "ros2_metrics_available": 0,
+        "loaded_trusted": 1026,
+        "loaded_verified": 0,
+        "published_entries": 857,
+        "restored_entries": 857,
+        "published_operations": 53,
+        "restored_operations": 53,
+        "publication_returncode": 139,
+        "publication_error": 0,
+        "restoration_error": 0,
+        "last_serial_linked": 518,
+        "kernel_oops_headers": 0,
+        "kernel_bug_headers": 0,
+        "userspace_segfault_records": 1,
+        "cc_ld_ar_steps": 0
+      }
     },
     {
       "previous_job": 2407,
@@ -72,7 +95,30 @@
         "input_shell_preparation": 0
       },
       "job": 2518,
-      "trial": "1796075128735918545"
+      "trial": "1796075128735918545",
+      "result": {
+        "job": 2518,
+        "trial": "1796075128735918545",
+        "image": "aot",
+        "queue_returncode": 1,
+        "guest_export": 0,
+        "ros2_controller_log": 0,
+        "ros2_metrics_available": 0,
+        "loaded_trusted": null,
+        "loaded_verified": null,
+        "published_entries": null,
+        "restored_entries": null,
+        "published_operations": null,
+        "restored_operations": null,
+        "publication_returncode": null,
+        "publication_error": null,
+        "restoration_error": null,
+        "last_serial_linked": 518,
+        "kernel_oops_headers": 1,
+        "kernel_bug_headers": 1,
+        "userspace_segfault_records": 0,
+        "cc_ld_ar_steps": 0
+      }
     }
   ],
   "guest_memory_mib": 4096,

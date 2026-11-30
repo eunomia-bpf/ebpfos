@@ -349,7 +349,9 @@ def ros2_metrics(output, image):
         metrics['reported_joint_state_rates_hz'] = list(map(float, re.findall(r'average rate:\s*([\d.]+)', text)))
         gaps = re.findall(r'max:\s*([\d.]+)s', text)
         metrics['max_reported_state_delivery_gap_ms'] = 1000*max(map(float, gaps)) if gaps else None
-    text = read(run, 'controller-manager.txt')
+    # A publication child can exit before starting the controller. Preserve
+    # that arm's missing statuses and publication receipt in the report.
+    text = read(run, 'controller-manager.txt') if (run/'controller-manager.txt.gz').is_file() else ''
     periods = re.findall(r'loop took ([\d.]+) ms', text)
     metrics['max_logged_overrun_loop_ms'] = max(map(float, periods), default=None)
     metrics['interfering_load'] = (run/'database-client.rc.gz').is_file()

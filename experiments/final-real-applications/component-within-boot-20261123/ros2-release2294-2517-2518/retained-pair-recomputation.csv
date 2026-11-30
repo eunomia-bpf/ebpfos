@@ -1,0 +1,11 @@
+image,metric,observed_pairs,median
+native,execution_p99_us_scoped_over_shared,8,0.9127002928772601
+native,execution_max_us_scoped_over_shared,8,1.621073215779653
+native,inter_completion_p99_us_scoped_over_shared,8,1.0233164716977439
+native,inter_completion_max_us_scoped_over_shared,8,0.6726880405259481
+native,postgres_tps_scoped_over_shared,8,1.0475970404324884
+aot,execution_p99_us_scoped_over_shared,9,1.1037487139917697
+aot,execution_max_us_scoped_over_shared,9,2.266645237115363
+aot,inter_completion_p99_us_scoped_over_shared,9,0.6140154932253791
+aot,inter_completion_max_us_scoped_over_shared,9,0.49016487428270317
+aot,postgres_tps_scoped_over_shared,9,0.9417601200292833

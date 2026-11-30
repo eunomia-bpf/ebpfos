@@ -1,0 +1,54 @@
+[
+  {
+    "line": 14,
+    "text": "linked\t1"
+  },
+  {
+    "line": 3682,
+    "text": "control_ns\tpublish\t82519332"
+  },
+  {
+    "line": 3683,
+    "text": "control_at_ns\tpublish\t171866269980\t171948789312"
+  },
+  {
+    "line": 3684,
+    "text": "linked\t518"
+  },
+  {
+    "line": 3685,
+    "text": "BUG: kernel NULL pointer dereference, address: 0000000000000008"
+  },
+  {
+    "line": 3689,
+    "text": "Oops: Oops: 0002 [#1] SMP"
+  },
+  {
+    "line": 3691,
+    "text": "RIP: 0010:__rmqueue_pcplist+0x9d1/0xaf0"
+  },
+  {
+    "line": 3708,
+    "text": " copy_table+0x78/0xe0"
+  },
+  {
+    "line": 3709,
+    "text": " .__bpf_native_ebpfos_ptview_bind_1_1+0x161/0x34c"
+  },
+  {
+    "line": 3710,
+    "text": " ebpfos_rule_bind_view+0xe1/0x160"
+  },
+  {
+    "line": 3711,
+    "text": " task_rule_resolve+0xd7/0x1a0"
+  },
+  {
+    "line": 3715,
+    "text": "RIP: 0033:0x4e59e1"
+  },
+  {
+    "line": 3727,
+    "text": "RIP: 0010:__rmqueue_pcplist+0x9d1/0xaf0"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "source": "experiments/perf/realtime/will-20261124/component/recording-results/source-export-scoped-run-2492",
+  "source_summary": "Original cohort finished; observations incomplete",
+  "window_rows": 40,
+  "unique_windows": 40,
+  "pair_rows": 20,
+  "attempted_arms": 40,
+  "completed_exports": 36,
+  "infrastructure_missing_arms": [
+    "01-native-process",
+    "01-native-workloads",
+    "03-aot-process",
+    "08-native-workloads"
+  ],
+  "execution_samples": 642030,
+  "execution_over_1000us": 2748,
+  "completion_intervals": 634367,
+  "missing_statistics_attempts": 43628,
+  "local_original_raw_available": false,
+  "local_original_package_available": false,
+  "new_guest": false,
+  "new_compilation": false,
+  "action": "Use the retained original final cohort; no replacement cohort or unchanged qualification."
+}
