@@ -268,3 +268,51 @@ publication receipts. This tests new nonresident callbacks/table admission
 without executing BBR on CUBIC state. It is a dependency of the requested
 BBR comparison; the comparison still needs valid fresh-state/socket scope.
 No application metric is claimed from that load preflight.
+
+## First application/load attempts: every retained observation
+
+CUBIC cohort3017 exited1 after170.217014345s. All three requested timing
+windows and12 operation rows are retained; the requested-upstream label
+records intent, not successful substitution. Main rows:
+
+| Requested phase | nginx RPS | nginx p99 ms | Redis combined ops/s | Redis p99 ms |
+|---|---:|---:|---:|---:|
+| image | 19.466666667 | 719.396532 | 113.8 | 108.346433 |
+| requested upstream | 19.8 | 435.701306 | 118.4 | 73.291100 |
+| restored | 19.728074661 | 413.902747 | 118.868314723 | 71.770668 |
+
+HTTP continuity errors0. Redis has4 WAIT acknowledgement failures and256
+writer-key mismatches among512 checked keys, with replication sync deltas0.
+The full error/key lists stay in compressed host-results; error counts are
+whole-connection lifetime and cannot be attributed to each timing window.
+CUBIC loaded6trusted/0verified programs, but operations population=-22,
+root/map IDs0, linked/restored0. No candidate hardware hit. No measured
+algorithm replacement or benefit follows from these three rows. Inventory
+function_counts.verified=6 is not the actual trusted execution tier.
+
+BBR load-only3018 worker exits0 in4.455794021s, but controller=1 and
+transaction return=-22. All9 programs load trusted/0verified; root/map0,
+population=-22, linked/restored0. No BBR code/socket/performance claim.
+Worker success alone does not mean publication. All receipts are retained.
+
+Fresh independent review recomputed12/12 phase rows exactly, and confirmed
+primary drain10526422.783140052 before witness arming10526422.974984005.
+It identified the named packaging defect: both metadata-only packages have
+zero actual operations maps (CUBIC0/6 objects, BBR0/9). TSV annotations do
+not emit .maps/__ops_*; image_link never prepares the table root/fd, then
+root0 slot lookup returns EINVAL. This repairs the earlier interpretation
+of table-preparation success while preserving all its output counts.
+
+Repair3020 uses the existing full image_source.compile_components and
+native-component packager on retained lowered units, then normal target
+binding and image.prepare. It does not change algorithm C, the kernel,
+verifier, clients, metrics or thresholds. Verify map emission/load before
+the next application attempt. This is a named packaging bug, not an
+unchanged replay; all earlier failed rows remain alongside it.
+
+The runner also prematurely raised on workload failure before writing the
+transaction summary. network_report now writes that summary before exit1;
+--report-only recomputes it from retained host/guest records with no guest.
+This retained-data invocation reports passed=false and upgrade_executed=false,
+keeping correctness and table errors visible. Timing CSV/latency files are
+unchanged; no correctness condition was weakened or deadline increased.

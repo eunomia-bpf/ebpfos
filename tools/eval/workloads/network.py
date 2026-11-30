@@ -1146,6 +1146,68 @@ done
     print(json.dumps(dict(raw=str(out),rows=rows)))
 
 
+def network_report(a,out,host_report,phase_events):
+    """Publish retained outcomes before returning a workload failure."""
+    if gzip.decompress((out/'guest/complete.gz').read_bytes()).strip()!=b'baseline-complete': raise ValueError('guest incomplete')
+    if a.within_boot_switches and (a.build_data_disk or a.postgres_data_disk):within_boot_guest_results(out,phase_events,include_build=bool(a.build_data_disk))
+    devices={}
+    for side in ('selected','peer'):
+        driver=gzip.decompress((out/f'guest/{side}-driver-after.gz').read_bytes()).decode()
+        if not driver.rstrip().endswith('/virtio_net'): raise ValueError('traffic was not on virtio-net')
+        counters={phase:dict((key,int(value)) for key,value in (line.split() for line in gzip.decompress((out/f'guest/{side}-counters-{phase}.gz').read_bytes()).decode().splitlines())) for phase in ('before','after')}
+        delta={key:counters['after'][key]-counters['before'][key] for key in counters['before']}
+        if min(delta['rx_packets'],delta['tx_packets'])<=0: raise ValueError('virtio device traffic absent')
+        device={phase:gzip.decompress((out/f'guest/{side}-device-{phase}.gz').read_bytes()).decode().strip() for phase in ('before','after')}
+        if device['before'] != device['after']: raise ValueError('device identity changed')
+        devices[side]=dict(driver=driver.strip(),device=device['after'],counters=counters,delta=delta)
+    transactions=[]
+    for path in sorted((out/'guest').glob('tx-*.json.gz')):
+        transactions.append(dict(file=path.name,receipt=json.loads(gzip.decompress(path.read_bytes()))))
+    executed=any(r['receipt'].get('publication_attempted') and
+                 (r['receipt'].get('linked_entries',0) or r['receipt'].get('linked_operations',0))
+                 for r in transactions)
+    if a.update_stream:
+        stream_result=out/'guest/segment-controller.json.gz'
+        if stream_result.exists():
+            executed=any(r.get('applied') for r in json.loads(gzip.decompress(stream_result.read_bytes())).get('steps',[]))
+    experimental=bool(a.package)and not a.image_only_segments
+    result=dict(baseline_only=not experimental,upgrade_requested=experimental,
+                input_package_staged=bool(a.package),image_only_control=a.image_only_segments,
+                upgrade_executed=bool(executed),transactions=transactions,phase_events=phase_events,
+                phase_scope='host-received serial notifications; transition bins retained; not exact guest switch instants',
+                rule_count_requested=a.rules if experimental else 0,
+                untimed_body_observer=a.witness,
+                passed=bool(host_report.get('passed')) and not (out/'host-error.json').exists(),raw=str(out),devices=devices,
+                host_affinity=None if getattr(a,'report_only',False) else sorted(os.sched_getaffinity(0)),
+                host_affinity_requested=a.cpus,affinity_contract='shared pool inherited by QEMU, replica and host workers; retained-only report leaves unrecorded affinity unknown')
+    if a.m10_pair:
+        from importlib import import_module
+        pair=json.loads(a.m10_pair.read_text())
+        m10=import_module('tools.eval.composition.scoped')
+        result['m10']=m10.analyze(out,a.m10_rounds,pair,pair['components'],False)
+        status=out/'guest/m10-controller.rc.gz'
+        result['m10_controller_returncode']=int(gzip.decompress(status.read_bytes()))if status.exists()else None
+        result['passed']=result['passed']and result['m10_controller_returncode']==0 and all(str(row['loader_rc'])=='0' for row in result['m10']['phases'])
+    if a.libmicro_data_disk:result['libmicro']=within_boot_libmicro_results(out,phase_events)
+    if a.udp_hash4:result['udp_hash4']=within_boot_libmicro_results(out,phase_events,'udp-hash4')
+    if a.within_boot_switches:
+        result['within_boot']=json.loads((out/'within-boot-summary.json').read_text())
+        result['controller']=json.loads(gzip.decompress((out/'guest/segment-controller.json.gz').read_bytes()))if(out/'guest/segment-controller.json.gz').exists()else None
+        result['workload_status']={name:(gzip.decompress((out/'guest'/(name+'.gz')).read_bytes()).decode().strip()
+            if(out/'guest'/(name+'.gz')).exists()else None)for name in ['segment-loader.rc','segment-build-loop.rc','segment-pgbench.rc','segment-pg-check.rc','libmicro-loop.rc','udp-hash4-loop.rc']}
+        statuses=[int(result['workload_status'][name])for name in ['segment-loader.rc','segment-build-loop.rc','segment-pg-check.rc','libmicro-loop.rc','udp-hash4-loop.rc']if result['workload_status'][name]is not None]
+        result['controller_returncode']=next((rc for rc in statuses if rc),0)
+        result['passed']=result['passed']and result['controller_returncode']==0
+    if a.measured_window:
+        (out/'result.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))
+        print(json.dumps({key:result[key]for key in ('passed','baseline_only','upgrade_executed','raw')}))
+    else:
+        (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+        print(json.dumps(result))
+    if not result['passed']:raise SystemExit(1)
+    if a.within_boot_switches:raise SystemExit(result['controller_returncode'])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree',type=Path,required=True)
@@ -1169,6 +1231,7 @@ def main():
     parser.add_argument('--scope-pair', action='store_true')
     parser.add_argument('--delay-calibration',action='store_true',help='guest ping RTT at QEMU buffer intervals5/10/20ms')
     parser.add_argument('--filter-buffer-us',type=int,default=0,help='QEMU guest NIC periodic buffering;0 leaves it absent')
+    parser.add_argument('--report-only',action='store_true',help='report retained network run without a guest')
     parser.add_argument('--congestion-config',type=Path,help='whole TCP component socket scope and bulk payloads')
     parser.add_argument('--capture-loader',action='store_true',help='read exposed binding/rule/provider/reference interfaces before/live/after rollback')
     parser.add_argument('--load-verified-tiers',action='store_true',help='explicit item24 arm: stock-verifier loads for manifest verified entries; receipt records actual execution tiers')
@@ -1214,6 +1277,10 @@ def main():
     parser.add_argument('--m10-rounds',type=int,default=13)
     a=parser.parse_args()
     if a.delay_calibration:return delay_calibration(a)
+    if a.report_only:
+        out=a.tree/'raw/driver-upgrade'/a.run
+        report=json.loads((out/'host-results.json').read_text())
+        return network_report(a,out,report,report.get('measurement_window',{}).get('events',[]))
     congestion=json.loads(a.congestion_config.read_text())if a.congestion_config else None
     if a.prepare_udp_hash4:return prepare_udp_hash4(a.applications,a.dry_run)
     if a.prepare_libmicro:return prepare_libmicro(a.applications,a.dry_run)
@@ -1517,63 +1584,7 @@ def main():
         if thread and thread.is_alive():
             state['error'] = 'host workload thread did not stop'
             (out/'host-error.json').write_text(json.dumps(state, default=str)+'\n')
-    if state.get('error') or not state.get('report',{}).get('passed'): raise ValueError('CS2 network baseline failed; raw retained')
-    if gzip.decompress((out/'guest/complete.gz').read_bytes()).strip()!=b'baseline-complete': raise ValueError('guest incomplete')
-    if a.within_boot_switches and (a.build_data_disk or a.postgres_data_disk):within_boot_guest_results(out,phase_events,include_build=bool(a.build_data_disk))
-    devices={}
-    for side in ('selected','peer'):
-        driver=gzip.decompress((out/f'guest/{side}-driver-after.gz').read_bytes()).decode()
-        if not driver.rstrip().endswith('/virtio_net'): raise ValueError('traffic was not on virtio-net')
-        counters={phase:dict((key,int(value)) for key,value in (line.split() for line in gzip.decompress((out/f'guest/{side}-counters-{phase}.gz').read_bytes()).decode().splitlines())) for phase in ('before','after')}
-        delta={key:counters['after'][key]-counters['before'][key] for key in counters['before']}
-        if min(delta['rx_packets'],delta['tx_packets'])<=0: raise ValueError('virtio device traffic absent')
-        device={phase:gzip.decompress((out/f'guest/{side}-device-{phase}.gz').read_bytes()).decode().strip() for phase in ('before','after')}
-        if device['before'] != device['after']: raise ValueError('device identity changed')
-        devices[side]=dict(driver=driver.strip(),device=device['after'],counters=counters,delta=delta)
-    transactions=[]
-    for path in sorted((out/'guest').glob('tx-*.json.gz')):
-        transactions.append(dict(file=path.name,receipt=json.loads(gzip.decompress(path.read_bytes()))))
-    executed=any(r['receipt'].get('publication_attempted') and
-                 (r['receipt'].get('linked_entries',0) or r['receipt'].get('linked_operations',0))
-                 for r in transactions)
-    if a.update_stream:
-        stream_result=out/'guest/segment-controller.json.gz'
-        if stream_result.exists():
-            executed=any(r.get('applied') for r in json.loads(gzip.decompress(stream_result.read_bytes())).get('steps',[]))
-    experimental=bool(a.package)and not a.image_only_segments
-    result=dict(baseline_only=not experimental,upgrade_requested=experimental,
-                input_package_staged=bool(a.package),image_only_control=a.image_only_segments,
-                upgrade_executed=bool(executed),transactions=transactions,phase_events=phase_events,
-                phase_scope='host-received serial notifications; transition bins retained; not exact guest switch instants',
-                rule_count_requested=a.rules if experimental else 0,
-                untimed_body_observer=a.witness,
-                passed=True,raw=str(out),devices=devices,
-                host_affinity=sorted(os.sched_getaffinity(0)),affinity_contract='shared pool inherited by QEMU, replica and host workers')
-    if a.m10_pair:
-        from importlib import import_module
-        pair=json.loads(a.m10_pair.read_text())
-        m10=import_module('tools.eval.composition.scoped')
-        result['m10']=m10.analyze(out,a.m10_rounds,pair,pair['components'],False)
-        status=out/'guest/m10-controller.rc.gz'
-        result['m10_controller_returncode']=int(gzip.decompress(status.read_bytes()))if status.exists()else None
-        result['passed']=result['passed']and result['m10_controller_returncode']==0 and all(str(row['loader_rc'])=='0' for row in result['m10']['phases'])
-    if a.libmicro_data_disk:result['libmicro']=within_boot_libmicro_results(out,phase_events)
-    if a.udp_hash4:result['udp_hash4']=within_boot_libmicro_results(out,phase_events,'udp-hash4')
-    if a.within_boot_switches:
-        result['within_boot']=json.loads((out/'within-boot-summary.json').read_text())
-        result['controller']=json.loads(gzip.decompress((out/'guest/segment-controller.json.gz').read_bytes()))if(out/'guest/segment-controller.json.gz').exists()else None
-        result['workload_status']={name:(gzip.decompress((out/'guest'/(name+'.gz')).read_bytes()).decode().strip()
-            if(out/'guest'/(name+'.gz')).exists()else None)for name in ['segment-loader.rc','segment-build-loop.rc','segment-pgbench.rc','segment-pg-check.rc','libmicro-loop.rc','udp-hash4-loop.rc']}
-        statuses=[int(result['workload_status'][name])for name in ['segment-loader.rc','segment-build-loop.rc','segment-pg-check.rc','libmicro-loop.rc','udp-hash4-loop.rc']if result['workload_status'][name]is not None]
-        result['controller_returncode']=next((rc for rc in statuses if rc),0)
-        result['passed']=result['passed']and result['controller_returncode']==0
-    if a.measured_window:
-        (out/'result.json.gz').write_bytes(gzip.compress(json.dumps(result).encode()))
-        print(json.dumps({key:result[key]for key in ('passed','baseline_only','upgrade_executed','raw')}))
-    else:
-        (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
-        print(json.dumps(result))
-    if a.within_boot_switches:raise SystemExit(result['controller_returncode'])
+    network_report(a,out,state.get('report',{}),phase_events)
 
 
 if __name__=='__main__': main()
