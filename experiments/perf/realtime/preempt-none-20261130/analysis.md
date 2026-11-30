@@ -16,4 +16,6 @@ Plan review: a fresh read-only reviewer identified max_connections, missing -N a
 
 Sources: [upstream](https://github.com/torvalds/linux/blob/v6.19/kernel/sched/core.c), [AWS report](https://lkml.iu.edu/hypermail/linux/kernel/2604.0/05932.html), [maintainer](https://lkml.iu.edu/2604.0/06091.html), [pgbench](https://www.postgresql.org/docs/current/pgbench.html).
 
-Status: preparation pending; service measurements pending.
+Status: ec32486d85 pushed. Heavy job2920 returned0 in20.64s and produced one sched_tick entry. Host producer and network shell dry runs returned0. The final cohort is also the real-path preflight: every window, including partial or failing windows, remains reported. Service measurements pending.
+
+The shared segmented controller now recovers scoped kernel_rule members from the existing loader receipt and producer plan, using the same loaded-members adapter as the update stream. bpftool exposes members directly only for global entry links. This named execution defect was repaired before the first guest. Package has1 trusted BPF root,55,047 stored bytes across5 files.

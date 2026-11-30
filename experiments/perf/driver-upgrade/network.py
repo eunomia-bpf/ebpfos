@@ -444,6 +444,7 @@ snapshot() {
   pid=$($bb cat "$file")
   echo "$file $pid" >> /output/server-processes-$1
   $bb cat /proc/$pid/stat >> /output/server-processes-$1
+  $bb cat /proc/$pid/cgroup >> /output/server-cgroups-$1
   for child in $($bb cat /proc/$pid/task/$pid/children); do $bb cat /proc/$child/stat >> /output/server-processes-$1; done
  done
  for side in selected peer; do
@@ -592,6 +593,8 @@ def segmented_publication_script(a,captures=None):
     control=('/usr/bin/python3.12 /segment-control.py --entry-segments --library /libcomponent.so --marker /dev/console '
         '--segment-seconds '+str(a.segment_seconds)+' --switches '+str(a.within_boot_switches)+
         (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk or getattr(a,'postgres_data_disk',None) else''))
+    if getattr(a,'selection_cgroup',None):
+        control+=' --selection-cgroup '+shlex.quote(a.selection_cgroup)+' --bootstrap-receipt /output/tx-1-1.json --bootstrap-plan /switch/image.tsv'
     if getattr(a,'retain_stored_addresses',False):
         control+=' --retain-stored-addresses --retained-version '+shlex.quote(a.retained_version)
         if getattr(a,'stored_site_inventory',None):
@@ -602,7 +605,9 @@ def segmented_publication_script(a,captures=None):
     if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False)):control+=' --record-update-memory'
     child=('$bb sh -c '+shlex.quote(captures['live']+'\nexec '+control)+' sh 1 1')if captures else control
     command=child if getattr(a,'image_only_segments',False)else('/image-link --result /output/tx-1-1.json --jit-metadata '+
-        ('--load-verified-tiers 'if getattr(a,'load_verified_tiers',False)else'')+'/switch/image.tsv -- '+child)
+        ('--load-verified-tiers 'if getattr(a,'load_verified_tiers',False)else'')+
+        ('--cgroup '+shlex.quote(a.selection_cgroup)+' 'if getattr(a,'selection_cgroup',None)else'')+
+        '/switch/image.tsv -- '+child)
     if getattr(a,'update_stream',None):
         command='/bin/busybox setsid '+control.replace('--entry-segments','--update-stream /update-stream.json')
     return '''(
@@ -664,6 +669,16 @@ upgrade_pid=$!
 def segment_database(a):
     from experiments.perf.attribution.applications import application_launch
     database=application_launch(('database',),'postgres',5,330,1000000)[len(SETUP):].replace('/tmp/pgbench','/output/segment-pgbench')
+    clients=getattr(a,'postgres_clients',16);threads=getattr(a,'postgres_threads',4)
+    database=database.replace('-c16 -j4 ',f'-c{clients} -j{threads} ')
+    if getattr(a,'postgres_workload','tpcb-like')=='simple-update':
+        database=database.replace('pgbench --random-seed','pgbench -N --random-seed')
+    if clients>100:
+        database=database.replace('-c shared_buffers=128MB',f'-c shared_buffers=128MB -c max_connections={clients+32}')
+    if getattr(a,'selection_cgroup',None):
+        prefix=('$bb sh -c '+shlex.quote('echo 0 > "$1/cgroup.procs"; shift; exec "$@"')+
+                ' sh '+shlex.quote(a.selection_cgroup)+' ')
+        database=database.replace("su -s /bin/sh -c 'pg_ctl",prefix+"su -s /bin/sh -c 'pg_ctl",1)
     timed=next(line for line in database.splitlines()if line.startswith('pgbench ')and'/output/database.txt'in line)
     before=database.split(timed,1)[0]
     return before.replace('/tmp/pg','/data/pg'),timed.replace('/tmp/pg','/data/pg')
@@ -672,7 +687,16 @@ def segment_database(a):
 def segment_postgres_setup(a):
     # Reuse the canonical data input through the existing QEMU snapshot path.
     device='/dev/vdb'if a.workload_disk else'/dev/vda'
-    return '$bb mkdir -p /data\n$bb mount -t ext4 '+device+' /data\n'+segment_database(a)[0]
+    scope=''
+    if getattr(a,'selection_cgroup',None):
+        scope=('$bb mkdir -p /sys/fs/cgroup\n$bb mount -t cgroup2 none /sys/fs/cgroup\n'+
+               '$bb mkdir -p '+shlex.quote(a.selection_cgroup)+'\n')
+    observation=''
+    if getattr(a,'selection_cgroup',None):
+        observation=('$bb cat /data/pg/data/postmaster.pid > /output/database-postmaster.pid\n'+
+                     '$bb cat /proc/$($bb head -n1 /data/pg/data/postmaster.pid)/cgroup > /output/database-cgroup\n'+
+                     '$bb cat /proc/cpuinfo > /output/guest-cpuinfo\n')
+    return scope+'$bb mkdir -p /data\n$bb mount -t ext4 '+device+' /data\n'+segment_database(a)[0]+observation
 
 
 def segment_build_setup(a):
@@ -894,6 +918,11 @@ def main():
     parser.add_argument('--image',choices=('native','aot'),required=True)
     parser.add_argument('--seconds',type=int,default=30)
     parser.add_argument('--cpus',default='0-3')
+    parser.add_argument('--guest-vcpus',type=int,default=4,help='vCPUs within the frozen kernel NR_CPUS limit')
+    parser.add_argument('--selection-cgroup',help='scope the segmented component and PostgreSQL postmaster to this guest cgroup')
+    parser.add_argument('--postgres-clients',type=int,default=16)
+    parser.add_argument('--postgres-threads',type=int,default=4)
+    parser.add_argument('--postgres-workload',choices=('tpcb-like','simple-update'),default='tpcb-like')
     parser.add_argument('--cpu',help='QEMU CPU model for fidelity controls; shared guest default when omitted')
     parser.add_argument('--package', type=Path, help='prepared whole-component candidate; no compilation')
     parser.add_argument('--peer-package', type=Path, help='second composition on the peer HTTP server')
@@ -1033,7 +1062,7 @@ def main():
                                            out,files,script,name='bootstrap',keep_published=True)
     (out/'launch.sh').write_text(script)
     subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
-    record_inputs(a.tree,out,4,extra=[Path(__file__),out/'launch.sh',*files.values()])
+    record_inputs(a.tree,out,a.guest_vcpus,extra=[Path(__file__),out/'launch.sh',*files.values()])
     ports={}
     for name in ['selected','peer','redis','replica']:
         port=free_port()
@@ -1097,7 +1126,7 @@ def main():
         nonlocal thread,diagnostic_worker
         if a.within_boot_switches and not pinned:
             from tools.kvm_guest.memory import pin_vcpus
-            pinned.extend(pin_vcpus(qmp,[0,1,2,3]));(out/'pinning.json').write_text(json.dumps(pinned,indent=2)+'\n')
+            pinned.extend(pin_vcpus(qmp,list(range(a.guest_vcpus))));(out/'pinning.json').write_text(json.dumps(pinned,indent=2)+'\n')
         seen.extend(data)
         phase_bytes.extend(data)
         while b'\n' in phase_bytes:
@@ -1181,7 +1210,7 @@ def main():
     try:
         startup=json.loads(a.update_stream.read_text()).get('startup_seconds',120)if a.update_stream else 120
         guest(out/'staging',out,a.tree/'inputs'/(a.image+'.bzImage'),files,script,'guest',
-              memory_mib=a.memory_mib,cpus=4,timeout_seconds=max(180,a.seconds+startup),on_serial=callback,
+              memory_mib=a.memory_mib,cpus=a.guest_vcpus,timeout_seconds=max(180,a.seconds+startup),on_serial=callback,
               extra_qemu_args=options,retire_staging=True,staging_root=Path(payload_directory.name)if payload_directory else out/'staging')
     finally:
         stop.set()

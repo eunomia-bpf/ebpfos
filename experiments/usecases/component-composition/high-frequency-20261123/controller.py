@@ -309,6 +309,19 @@ def read_stream_receipt(path):
         '--stream-receipt-summary',str(path)]))
 
 
+def loaded_members(receipt,plan,types,lib):
+    """Recover the existing producer's text targets from a scoped receipt."""
+    loads={copy['load']['program']:copy['load'] for function in receipt.get('functions',[])
+           for copy in function.get('copies',[]) if copy.get('load')}
+    for line in plan.read_text().splitlines():
+        if not line:continue
+        entry=line.split('\t');load=loads.get(entry[1],{})
+        yield dict(target=entry[2],program=entry[1],program_id=load.get('program_id'),
+                   target_btf_id=lib.btf__find_by_name_kind(types,entry[2].encode(),12),
+                   table_only=len(entry)>6 and entry[6]=='table',
+                   load_error=load.get('load_error'),execution_tier=load.get('execution_tier'))
+
+
 def retain_stream_evidence(paths):
     """Keep each closed evidence file losslessly compressed on guest RAMFS."""
     retained=[]
@@ -417,27 +430,18 @@ def stream_segments(args):
                             retained,held=retain_version(lib,inventory,loader.pid,row['commit'],folder/'retained.json')
                             opened.extend(retained.values());step['retained_version']=held
                             staged_receipt=read_stream_receipt(receipt)
-                            loaded_rows=staged_receipt.get('functions',[])
                             for table in staged_receipt.get('operations_tables',[]):
                                 if not table['populated']:continue
                                 fd=checked(lib.bpf_map_get_fd_by_id(table['map_id']),'stream operations map')
                                 opened.append(fd);current_operations[table['target_id']]=fd
                                 step['operations'].append(table)
-                            loads={copy['load']['program']:copy['load'] for function in loaded_rows
-                                   for copy in function.get('copies',[]) if copy.get('load')}
-                            plan=[line.split('\t')for line in Path('/stream/'+str(index)+'/image.tsv').read_text().splitlines()if line]
-                            for entry in plan:
-                                load=loads.get(entry[1],{})
-                                identity=load.get('program_id');btf=lib.btf__find_by_name_kind(types,entry[2].encode(),12)
-                                table_only=len(entry)>6 and entry[6]=='table'
-                                member=dict(target=entry[2],program=entry[1],program_id=identity,
-                                            target_btf_id=btf,table_only=table_only,
-                                            load_error=load.get('load_error'),execution_tier=load.get('execution_tier'))
+                            for member in loaded_members(staged_receipt,Path('/stream/'+str(index)+'/image.tsv'),types,lib):
+                                identity=member['program_id'];btf=member['target_btf_id'];table_only=member['table_only']
                                 step['functions'].append(member)
                                 if identity in retained and btf>0 and not table_only:
                                     current[btf]=Function(0,btf,retained[identity])
                                 elif not table_only:
-                                    step['errors'].append(entry[2]+': load_error='+str(load.get('load_error'))+' native_btf='+str(btf))
+                                    step['errors'].append(member['target']+': load_error='+str(member['load_error'])+' native_btf='+str(btf))
                             links=json.loads(subprocess.check_output([str(args.bpftool),'-j','link','show']))
                             stage_link=next(p for p in links if p.get('type')=='kernel_rule' and
                                             any(owner['pid']==loader.pid for owner in p.get('pids',[])))
@@ -524,8 +528,17 @@ def entry_segments(args):
     lib.rt_component_link_detach.argtypes=[C.c_int]
     lib.rt_component_rule_info.argtypes=[C.c_int,C.POINTER(C.c_uint64),C.POINTER(C.c_uint32),C.POINTER(C.c_uint32),C.POINTER(C.c_uint32)]
     inventory=json.loads(subprocess.check_output([str(args.bpftool),'-j','link','show']))
-    original=next(row for row in inventory if row.get('type')=='entry' and
+    original=next(row for row in inventory if row.get('type')==('kernel_rule'if args.selection_cgroup else'entry') and
         any(p['pid']==os.getppid() for p in row.get('pids',[])))
+    if args.selection_cgroup:
+        types=native_btf(lib)
+        try:
+            receipt=read_stream_receipt(args.bootstrap_receipt)
+            original['members']=[dict(target_btf_id=row['target_btf_id'],prog_id=row['program_id'])
+                for row in loaded_members(receipt,args.bootstrap_plan,types,lib)
+                if row['program_id']is not None and row['target_btf_id']>0 and not row['table_only']]
+            original['operations_ids']=[row['map_id']for row in receipt.get('operations_tables',[])if row['populated']]
+        finally:lib.btf__free(types)
     args.result.with_name('segment-bootstrap-link.json').write_text(json.dumps(original,indent=2)+'\n')
     opened=[];link=-1;result={};retained={};scope=0
     marker=args.marker.open('w',buffering=1)
@@ -703,6 +716,8 @@ def main():
     parser.add_argument('--callback-rounds',type=int,default=10,help='untimed witness write rounds; host control uses one, guest default remains ten')
     parser.add_argument('--bpftool',type=Path,default=Path('/usr/local/bin/bpftool'))
     parser.add_argument('--switches',type=int,default=10)
+    parser.add_argument('--bootstrap-receipt',type=Path,help='existing outer loader receipt for a scoped segmented graph')
+    parser.add_argument('--bootstrap-plan',type=Path,help='existing producer image.tsv for that scoped graph')
     parser.add_argument('--selection-cgroup',type=Path,help='reuse the existing cgroup rule API for this prepared graph')
     parser.add_argument('--switch-markers',action='store_true',help='record application-observed transition brackets on the existing marker stream')
     parser.add_argument('--segment-seconds',type=float,default=30)

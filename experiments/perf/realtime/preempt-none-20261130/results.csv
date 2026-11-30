@@ -1,1 +1,4 @@
 job,stage,returncode,application,segment,tps,p99_ms,note
+host,producer-dry-run,0,,,,,one complete sched_tick root; no guest or image build
+2920,component-preparation,0,,,,,one prepared sched_tick entry; 20.64s queue runtime
+host,network-dry-run,0,,,,,8 vCPUs;128 clients;8 threads;simple-update;max_connections160;two scoped publications
