@@ -1,1 +1,4 @@
 job,stage,returncode,segment,application,value,unit,note
+3008,official-benchmark-build,0,,udp-hash4,1,static-binary,author original C only;pinnedeb25ff37449b900473f2c1562e5271ccf4ae9f9f
+3009,component-producer,0,,udp_lib_hash4,1,entry,upstream5fd0783b99d4;package present;frozenNativeABI
+host,preflight-dry-run,0,,udp-hash4,3,planned-windows,actual adapter review confirmed;scope andpublicationboth/udp-hash4
