@@ -151,6 +151,44 @@ def within_boot_results(out,clients,events,switches,requested_seconds=30):
     return summary
 
 
+def within_boot_libmicro_results(out,events):
+    """Report official invocation medians without assigning cross-window work."""
+    windows=[w for w in segment_windows(events)if 'begin'in w and'end'in w];rows=[]
+    source=out/'guest/segment-libmicro.jsonl.gz'
+    if source.exists():
+        for line in gzip.decompress(source.read_bytes()).decode().splitlines():
+            invocation=json.loads(line);index=invocation['iteration']
+            path=out/('guest/libmicro-'+str(index)+'.txt.gz')
+            text=gzip.decompress(path.read_bytes()).decode()if path.exists()else''
+            match=next((line.split()for line in text.splitlines()if line.startswith('pwrite_u1k ')),None)
+            overlaps=[];contained=None
+            for w in windows:
+                begin=w['begin']['guest_monotonic_ns'];end=w['end']['guest_monotonic_ns']
+                overlap=max(0,min(end,invocation['end_ns'])-max(begin,invocation['begin_ns']))
+                if overlap:overlaps.append(dict(segment=w['segment'],overlap_ns=overlap))
+                if begin<=invocation['begin_ns']and invocation['end_ns']<=end:contained=w
+            rows.append(dict(iteration=index,begin_ns=invocation['begin_ns'],end_ns=invocation['end_ns'],
+                returncode=invocation['returncode'],usecs_per_call=float(match[3])if match else None,
+                samples=int(match[4])if match else None,
+                segment=contained['segment']if contained else None,variant=contained['variant']if contained else None,
+                overlaps=json.dumps(overlaps),raw=str(path)))
+    if rows:
+        with(out/'libmicro-invocations.csv').open('w')as stream:
+            writer=csv.DictWriter(stream,list(rows[0]));writer.writeheader();writer.writerows(rows)
+    summary=[]
+    for w in windows:
+        values=[r['usecs_per_call']for r in rows if r['segment']==w['segment']and r['usecs_per_call']is not None]
+        summary.append(dict(segment=w['segment'],variant=w['variant'],contained_invocations=len(values),
+            median_invocation_usecs_per_call=statistics.median(values)if values else None,
+            min_invocation_usecs_per_call=min(values)if values else None,max_invocation_usecs_per_call=max(values)if values else None))
+    if summary:
+        with(out/'libmicro-segments.csv').open('w')as stream:
+            writer=csv.DictWriter(stream,list(summary[0]));writer.writeheader();writer.writerows(summary)
+    return dict(invocations=len(rows),not_fully_contained=sum(r['segment']is None for r in rows),
+                errors=sum(r['returncode']!=0 for r in rows),windows=summary,
+                metric='Median of official per-invocation median usecs/call; crossing invocations retained separately')
+
+
 def within_boot_guest_results(out,events,*,include_build=True):
     """Add the same libbpf task and pgbench transaction logs to segment rows."""
     path=out/'segments.csv'
@@ -1384,12 +1422,13 @@ def main():
         status=out/'guest/m10-controller.rc.gz'
         result['m10_controller_returncode']=int(gzip.decompress(status.read_bytes()))if status.exists()else None
         result['passed']=result['passed']and result['m10_controller_returncode']==0 and all(str(row['loader_rc'])=='0' for row in result['m10']['phases'])
+    if a.libmicro_data_disk:result['libmicro']=within_boot_libmicro_results(out,phase_events)
     if a.within_boot_switches:
         result['within_boot']=json.loads((out/'within-boot-summary.json').read_text())
         result['controller']=json.loads(gzip.decompress((out/'guest/segment-controller.json.gz').read_bytes()))if(out/'guest/segment-controller.json.gz').exists()else None
         result['workload_status']={name:(gzip.decompress((out/'guest'/(name+'.gz')).read_bytes()).decode().strip()
-            if(out/'guest'/(name+'.gz')).exists()else None)for name in ['segment-loader.rc','segment-build-loop.rc','segment-pgbench.rc','segment-pg-check.rc']}
-        statuses=[int(result['workload_status'][name])for name in ['segment-loader.rc','segment-build-loop.rc','segment-pg-check.rc']if result['workload_status'][name]is not None]
+            if(out/'guest'/(name+'.gz')).exists()else None)for name in ['segment-loader.rc','segment-build-loop.rc','segment-pgbench.rc','segment-pg-check.rc','libmicro-loop.rc']}
+        statuses=[int(result['workload_status'][name])for name in ['segment-loader.rc','segment-build-loop.rc','segment-pg-check.rc','libmicro-loop.rc']if result['workload_status'][name]is not None]
         result['controller_returncode']=next((rc for rc in statuses if rc),0)
         result['passed']=result['passed']and result['controller_returncode']==0
     if a.measured_window:
