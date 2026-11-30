@@ -227,6 +227,6 @@ The [mergeable-byte comparison and CSVs](../../archive/experiments/rt-linking/re
 
 `native_private_values.cpp ... --addresses` also records current refusal leaves and direct data-target linkage/definition facts for private shapes and public definitions. It handles described declarations without assuming an initializer. The [data-address comparison and CSVs](../../archive/experiments/rt-linking/data-addresses-20261027/analysis.md) clear ten conditional whole-image private-value subchecks and four public-storage checks without losses, while retaining actual source plans on all frozen lists. The mode grants no original alias or installed binding.
 
-Image preparation uses the queued `experiments/edit-loop/pipeline_run.sh`
+Image preparation uses the queued `tools/aot/pipeline_run.sh`
 and `tools/aot/tree.mk`. Run `make kernel-image RUNG=01-minimal`;
 measurement consumes the tree's `inputs/measurement.json`.

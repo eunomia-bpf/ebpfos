@@ -11,4 +11,4 @@ fi
 : "${RUNG:?set RUNG to the configuration being measured}"
 tree=$1 out=$2
 root=$(cd "$(dirname "$0")/../.." && pwd)
-exec sh "$root/experiments/edit-loop/pipeline_run.sh" "$tree" "$out" native units export boot
+exec sh "$root/tools/aot/pipeline_run.sh" "$tree" "$out" native units export boot

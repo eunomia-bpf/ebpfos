@@ -39,7 +39,7 @@ check-submodule:
 	}
 
 kernel-image: check-submodule
-	@$(PYTHON) -m tools.jobs submit --heavy --lane "$(LANE)" -- env RUNG="$(RUNG)" JOBS="$(JOBS)" sh experiments/edit-loop/pipeline_run.sh "$(TREE)" "$(TREE)/raw/$(RUN_ID)" config boot
+	@$(PYTHON) -m tools.jobs submit --heavy --lane "$(LANE)" -- env RUNG="$(RUNG)" JOBS="$(JOBS)" sh tools/aot/pipeline_run.sh "$(TREE)" "$(TREE)/raw/$(RUN_ID)" config boot
 
 bpftool: check-submodule
 	@mkdir -p "$(BPFTOOL_OUT)"

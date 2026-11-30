@@ -20,7 +20,7 @@ an address-space limit of 20 GiB per process through `prlimit --as`.
 The submission prints the task ID and receipt path. Write that ID to the lane's
 existing `wait-job` file and end the turn; its loop uses `pueue wait` to resume it.
 Images are built only by `tools/aot/tree.mk`, through the queued
-`experiments/edit-loop/pipeline_run.sh`. `make kernel-image` (also
+`tools/aot/pipeline_run.sh`. `make kernel-image` (also
 `make busybox-kernel`) submits that path for `RUNG` in the shared
 `/workspaces/store/trees/edit-loop-native` tree.
 `tools.eval measure --config TREE/inputs/measurement.json` consumes its

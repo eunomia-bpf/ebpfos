@@ -30,7 +30,7 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
     for target in ['kernel-image', 'busybox-kernel']:
         command = subprocess.check_output(['make', '-n', target, 'LANE=AUDIT'], cwd=ROOT, text=True)
         assert 'tools.jobs submit --heavy' in command
-        assert 'experiments/edit-loop/pipeline_run.sh' in command
+        assert 'tools/aot/pipeline_run.sh' in command
         assert 'config boot' in command
     # The LLVM-format adapter and direct helper entry consume the same
     # explicit configuration, including a path that needs shell quoting.
@@ -79,7 +79,7 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
         context = ['--function-events', str(selected)] if selected else []
         with monkeypatch.context() as isolated:
             isolated.setenv('PATH', str(commands)+os.pathsep+os.defpath)
-            subprocess.run(['sh', ROOT/'experiments/edit-loop/pipeline_run.sh', tree,
+            subprocess.run(['sh', ROOT/'tools/aot/pipeline_run.sh', tree,
                 tmp_path/'pipeline-records', *context, 'record-only'], check=True, capture_output=True)
             subprocess.run(['sh', ROOT/'experiments/edit-loop/tree_steps.sh', tree,
                 tmp_path/'step-records', *context, 'record-only'], check=True, capture_output=True)

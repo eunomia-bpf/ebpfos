@@ -23,5 +23,5 @@ exec python3 -m tools.jobs submit --kvm --lane VERIFIED --memory-gib 20 -- \
   CENSUS_DIR="$census" \
   CENSUS_MEMORY_MIB=6144 CENSUS_LOAD_JOBS=4 CENSUS_LOAD_CPU_SECONDS=60 \
   CENSUS_VERIFIER_INPUTS="$tree/build/kernel/bpf/verifier.o $tree/build/kernel/bpf/core.o" \
-  sh "$shared/experiments/edit-loop/pipeline_run.sh" "$tree" \
+  sh "$shared/tools/aot/pipeline_run.sh" "$tree" \
   "$tree/raw/steps-verified-census-$(basename "$census")" verified-census

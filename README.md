@@ -56,7 +56,7 @@ make kernel-image      # queues the image build for one configuration
 make busybox-kernel    # adds the BusyBox guest image
 ```
 
-`make kernel-image` drives [`tools/aot/tree.mk`](tools/aot/README.md) through [`experiments/edit-loop/pipeline_run.sh`](experiments/edit-loop/) in one persistent build tree. Each configuration in [`configs/`](configs/README.md) publishes its results under `experiments/measure/rungs/<configuration>/`. [tools/README.md](tools/README.md) describes the tree layout and the job rules.
+`make kernel-image` drives [`tools/aot/tree.mk`](tools/aot/README.md) through [`tools/aot/pipeline_run.sh`](tools/aot/) in one persistent build tree. Each configuration in [`configs/`](configs/README.md) publishes its results under `experiments/measure/rungs/<configuration>/`. [tools/README.md](tools/README.md) describes the tree layout and the job rules.
 
 ### Run the tests
 

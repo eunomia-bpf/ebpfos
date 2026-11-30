@@ -368,7 +368,7 @@ def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config
     # so no lane carries a second copy of the target loop. The steps' rc and
     # wall time are read back from the record tree_steps.sh writes.
     started = time.time()
-    code = subprocess.call(['sh', str(ROOT/'experiments/edit-loop/pipeline_run.sh'),
+    code = subprocess.call(['sh', str(ROOT/'tools/aot/pipeline_run.sh'),
                             str(tree), str(out), '--rung', rung, '--jobs', str(jobs), *targets], cwd=str(ROOT))
     state['steps'] = step_times(out/'times.txt') or [
         dict(target=target, rc=code, seconds=None) for target in targets]

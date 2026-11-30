@@ -26,7 +26,7 @@ def function_inputs(arguments):
 def run_tree(name, output, target):
     from tools.eval.function_table import event_journal
     journal = event_journal()
-    subprocess.run(['sh', str(rung.ROOT/'experiments/edit-loop/pipeline_run.sh'),
+    subprocess.run(['sh', str(rung.ROOT/'tools/aot/pipeline_run.sh'),
                     '/workspaces/store/trees/edit-loop-native', str(output.resolve()),
                     *(['--function-events', str(journal)] if journal else []),
                     'config', target], cwd=rung.ROOT,
@@ -803,7 +803,7 @@ def test_a_rung_switch_waits_for_its_marker_and_records_every_step(tmp_path):
     with patch.object(aot_tree.subprocess, 'call', return_value=0) as call:
         assert aot_tree.wait_and_build(tmp_path/'tree', '03-filesystems', marker, record, timeout=1) == 0
     command = call.call_args.args[0]
-    assert command[:4] == ['sh', str(aot_tree.ROOT/'experiments/edit-loop/pipeline_run.sh'), str(tmp_path/'tree'), str(record)]
+    assert command[:4] == ['sh', str(aot_tree.ROOT/'tools/aot/pipeline_run.sh'), str(tmp_path/'tree'), str(record)]
     assert command[4:] == ['--rung','03-filesystems','--jobs','16','config','boot']
     state = json.loads((record/'wait.json').read_text())
     assert [step['target'] for step in state['steps']] == ['config', 'boot']
