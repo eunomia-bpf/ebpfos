@@ -6,3 +6,4 @@ host,client-runtime-diagnostic,127,,,memtier,,,remaining missinglibevent-core-2.
 2978,event-core-staging,0,,,memcached,,,official runtime dependencies staged;host client loads
 2979,component-producer,0,,,memcached,,,2entries inet_accept/tcp_close;port11211 and noHTTPDate
 host,preflight-prepare-only,0,,,memcached,,,startup readiness repair and actual adapter;no guest yet
+2982,candidate-preflight,0,,,memcached,234931.97,0.551,234986GET misses0;2fastGET564B;2trusted pubrestore2/2 errors0;integrity0;drain0.101455s pids0 sockets0;leaderwakeups0
