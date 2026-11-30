@@ -35,7 +35,8 @@ def prepare_apache(applications, plan_only=False):
 
 
 def apache_files(applications):
- files={'usr/sbin/apache2':applications/'usr/sbin/apache2'}
+ files={'usr/sbin/apache2':applications/'usr/sbin/apache2',
+        'lib/x86_64-linux-gnu/libgcc_s.so.1':Path('/lib/x86_64-linux-gnu/libgcc_s.so.1')}
  for folder,pattern in [('usr/lib/apache2/modules','*.so'),('usr/lib/x86_64-linux-gnu','libapr*')]:
   files.update({str(p.relative_to(applications)):p for p in (applications/folder).glob(pattern)if p.is_file()})
  files.update(runtime_dependencies(files,((applications,''),)))
@@ -43,6 +44,8 @@ def apache_files(applications):
 
 
 APACHE_SETUP="""
+echo 'nobody:x:65534:65534:nobody:/nonexistent:/bin/false' >> /etc/passwd
+echo 'nogroup:x:65534:' >> /etc/group
 mkdir -p /tmp/nginx/html /tmp/nginx/logs
 /bin/busybox dd if=/dev/zero of=/tmp/nginx/html/index.html bs=4096 count=1 2>/dev/null
 cat > /tmp/apache.conf <<'CONF'
@@ -55,8 +58,8 @@ LoadModule mpm_event_module /usr/lib/apache2/modules/mod_mpm_event.so
 LoadModule authz_core_module /usr/lib/apache2/modules/mod_authz_core.so
 LoadModule dir_module /usr/lib/apache2/modules/mod_dir.so
 DirectoryIndex index.html
-User #65534
-Group #65534
+User nobody
+Group nogroup
 DocumentRoot /tmp/nginx/html
 ErrorLog /output/apache-error.log
 KeepAlive On

@@ -3,3 +3,4 @@ job,stage,returncode,pair,arm,application,rps,p99_ms,note
 host,preflight-prepare-only,0,,candidate,,,,shell syntax and dependency staging
 2929,finite-preflight,1,,candidate,apache,,,template oracle ConnectionReset104;2trusted roots published2/restored2;shutdown0/sockets0
 2929,native-warmup,0,,before-publication,apache,0.2,0,1request/5.01s;39readerrors;1timeout;zero-latency empty distribution is not a latency result
+2931,native-runtime-diagnostic,1,,control,apache,0,,0requests/5.01s;81readerrors;31getpwuid errors/31abort notices/31missinglibgcc unwind messages;shutdown0
