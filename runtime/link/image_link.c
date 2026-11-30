@@ -796,7 +796,7 @@ static int load_object_attempt_inner(struct object *object)
   * kernel actually ran is read below from bpf_prog_info, since those two now
   * differ for every definition the exporter marked verified. Before this, the
   * receipt called the label the loaded tier, so a trusted execution of a
-  * verified-labelled body was counted as "verified loaded" (USECASE, 18:40). */
+  * verified-labelled body was counted as "verified loaded" (18:40). */
   entry->program_type = loaded->program_type;entry->attach_type = loaded->attach_type;
   entry->program_flags = loaded->program_flags;entry->attach_id = loaded->attach_id;
   entry->prototype_entry_changed = loaded->prototype_entry_changed;

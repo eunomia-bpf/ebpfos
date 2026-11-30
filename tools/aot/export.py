@@ -573,7 +573,7 @@ def main():
     parser.add_argument('--run', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--native', type=Path, required=True,
-                        help='AOTLINK native vmlinux.o before its objtool pass')
+                        help='Native vmlinux.o before its objtool pass')
     parser.add_argument('--objtool', type=Path, required=True)
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--source-config', type=Path, required=True,

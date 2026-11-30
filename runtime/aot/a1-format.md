@@ -1,12 +1,12 @@
 # A1 object interface
 
-AOTJIT produces ELF64, little endian, `ET_REL`, `EM_X86_64`, using the image's
-`arch/x86/net/bpf_jit_comp.c`. AOTLINK consumes these ordinary objects; it must
+The JIT exporter produces ELF64, little endian, `ET_REL`, `EM_X86_64`, using the image's
+`arch/x86/net/bpf_jit_comp.c`. The AOT linker consumes these ordinary objects; it must
 not copy bytes from a loaded JIT allocation or bind their guest addresses.
 
 Each function has one executable, allocated `.text.<original-name>` section,
 aligned to 16 bytes, and a global `STT_FUNC` symbol with its original name,
-entry offset zero and complete size. AOTLINK retains the configured native
+entry offset zero and complete size. The AOT linker retains the configured native
 prefix padding before that symbol when replacing its body; that prefix is
 not part of the exported function and is not executed at entry. Names come from the program's BTF
 function record, rather than the shortened BPF program name. Ordinary ELF
@@ -30,7 +30,7 @@ Native source tables cannot be copied with their old instruction offsets:
 the compiler/JIT must supply the new instruction locations.
 
 BTF IDs which are materialized in machine instructions require a symbolic
-ID reference. AOTLINK resolves those against the final BTF before final link;
+ID reference. The AOT linker resolves those against the final BTF before final link;
 a numeric ID from the build guest is not a final-image ID. Kfunc IDs used
 only by the verifier become ordinary calls to their named kernel functions.
 
@@ -64,7 +64,7 @@ patch-site descriptions, preserves original init/noinstr placement and
 runs objtool. Native static calls retain `__SCT__`/`__SCK__` references so
 objtool emits `.static_call_sites` using the kernel's own rules.
 
-For the final kernel objtool pass, AOTLINK must regenerate objtool-owned
+For the final kernel objtool pass, The AOT linker must regenerate objtool-owned
 records for the combined image, including the retained native bodies. Remove
 the per-object `.orc_unwind*`, `.static_call_sites`, `.return_sites`,
 `.retpoline_sites`, `.call_sites` and `.ibt_endbr_seal` sections and their
@@ -72,7 +72,7 @@ relocations before that pass. Keep the actual alternatives, jump-label and
 exception records. Otherwise objtool sees a partial pre-existing table and
 skips generation for the rest of the image.
 
-AOTLINK retains the configured native prefix padding and leaves call-depth
+The AOT linker retains the configured native prefix padding and leaves call-depth
 accounting to boot's `__call_sites` patching. It emits configured return and
 indirect thunks for objtool/boot specialization. It does not freeze an ITS
 allocation or a CPU-selected BMI2 instruction from the build guest.
@@ -81,7 +81,7 @@ Explicit operand descriptions must name the value seen by the verifier:
 64-bit references are checked against the named kernel symbol plus addend.
 Scalar IDs use `__ebpfos_btf_id_<kind>__<name>` (func, struct, union, var,
 typedef or enum) and must match that vmlinux BTF ID in the build guest.
-AOTLINK resolves that named kind against the final image BTF. Arbitrary
+The AOT linker resolves that named kind against the final image BTF. Arbitrary
 scalar substitution is refused. These are export/link checks only.
 
 The current exporter refuses opaque KOperation encoders without relocation
@@ -99,7 +99,7 @@ The site descriptions still supply the kernel key, branch orientation and
 BPF target index. This changes encoding width, with no inserted check.
 
 Native patch-table layouts come from the image's BTF, including its
-configured `struct bug_entry`. AOTLINK now resolves those layouts and rebases
+configured `struct bug_entry`. The AOT linker now resolves those layouts and rebases
 references into compacted native tables. The earlier layout refusals remain
 in `results/aot-a1/link.log` and `link-2.log`; `link-3.log` records the repaired
 host link.
@@ -116,10 +116,10 @@ object matches the earlier `/workspaces/aotjit-inputs/objects/` batch byte for
 byte. Its producer uses `/workspaces/aotjit-inputs/source`, based on the
 published f8028eed89ee kernel commit plus the symbolic-origin fix published
 as kernel commit 01e888d2e074. The
-matched image also includes AOTLINK's bee26eb6c2df init-section tool fix;
+matched image also includes the AOT linker's bee26eb6c2df init-section tool fix;
 that changes modpost/objtool section handling and leaves the JIT unchanged.
 
-The first boot of AOTLINK's defconfig pilot failed in task release:
+The first boot of the AOT linker's defconfig pilot failed in task release:
 `__put_task_struct_rcu_cb` in the W2 source input subtracts 0x7f0, while the
 defconfig native body subtracts 0xb38. This is a real source-layout mismatch,
 not a JIT relocation or frame failure. Raw output and both disassemblies are

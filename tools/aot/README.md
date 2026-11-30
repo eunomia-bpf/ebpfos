@@ -1,7 +1,8 @@
 # Ahead-of-time image linking
 
-AOTLINK owns the native section replacement and image build. AOTJIT owns
-emission from the upstream x86 BPF JIT. Neither path runs a second JIT.
+The AOT linker handles native section replacement and image builds.
+The export collector emits code through the upstream x86 BPF JIT.
+Both paths use that same JIT.
 
 The input between them is x86-64 ELF ET_REL, using the original native function
 symbol and one executable section per function. The ordinary section is

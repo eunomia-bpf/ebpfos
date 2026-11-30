@@ -360,7 +360,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
     def test_mixed_runtime_receipt_keeps_the_healthy_siblings_evidence(self):
         # The loader carries on past an object that fails to load and writes the
         # healthy entries' publication and restoration into the same receipt
-        # (USECASE 33111e3a39). A nonzero aggregate returncode must not blank
+        # (33111e3a39). A nonzero aggregate returncode must not blank
         # every row: the broken definition names its own errno, its restored
         # sibling keeps its live number, and the stage says it failed.
         with tempfile.TemporaryDirectory() as directory:
@@ -534,7 +534,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
             # never named is still its native body.
             self.assertEqual([row['tier'] for row in failed_tiers],['unknown','native'])
             # The loader carries on past a failed object and keeps its healthy
-            # siblings' answers in one mixed receipt (USECASE 33111e3a39).
+            # siblings' answers in one mixed receipt (33111e3a39).
             receipt.update(returncode=-4001,publication_error=0,restoration_error=0)
             receipt['functions']=[
                 dict(function='f',tier='pipeline_bug',copies=covered([dict(load=dict(

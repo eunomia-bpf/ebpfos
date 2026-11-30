@@ -163,7 +163,7 @@ static void entry_receipt(FILE *file, const struct entry *entry,
          entry->tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified");
  /* The verdict label above is the ledger. The kernel's own answer is reported
   * beside it, because since every definition loads trusted the two differ and
-  * only this one says what executed (USECASE, 2026-11-14 18:40). */
+  * only this one says what executed (2026-11-14 18:40). */
  if (entry->fd >= 0) {
   fprintf(file, ",\"execution_tier\":");
   json_string(file, entry->execution_tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified");
@@ -195,7 +195,7 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
   if (entries[i].fd >= 0 && entries[i].load_index == i)
    /* What the load answered, not the manifest's label: this count says what
     * ran, and since every definition loads trusted the two now differ.
-    * USECASE found this reporting verified 1 / trusted 0 for runs whose
+    * A retained run reported verified 1 / trusted 0 for runs whose
     * programs all executed trusted (2026-11-14 18:40). */
    ++loaded[entries[i].execution_tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
   if (entry_bound(&entries[i])) ++bound;

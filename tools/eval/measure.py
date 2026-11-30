@@ -508,7 +508,7 @@ def publication_outcome(row):
             cause = 'native_load_error:'+str(load['native_error'])
         elif load.get('load_error'):
             # The loader carries on past a failed object and records its own
-            # errno for that object's entries (USECASE 33111e3a39), so a
+            # errno for that object's entries (33111e3a39), so a
             # sibling that loaded and restored keeps its evidence.
             cause = 'load_error:'+str(load['load_error'])
         elif not load.get('program_id'):
@@ -580,7 +580,7 @@ def replacement_rows(spec, raw, arm, boot_command, definitions, live_root=None):
     # The loader now carries on past an object that fails to load: that
     # object's entries name its own load error, and every healthy sibling in
     # the same receipt keeps the publication and restoration it actually
-    # completed (USECASE 33111e3a39). So a nonzero returncode is not proof
+    # completed (33111e3a39). So a nonzero returncode is not proof
     # that the whole transaction is unknown; each definition's copies say
     # what happened to it, and only a definition the receipt does not name is
     # unknown. The workload still ran, so its output is compared either way.
@@ -845,7 +845,7 @@ def measure(config, output, raw, *, completed=None, resume=False, live_raw=None)
                     # healthy entries' publication and restoration in the same
                     # receipt; a nonzero aggregate returncode is a fact about
                     # part of the transaction, not proof that all of it is
-                    # unknown (USECASE 33111e3a39).
+                    # unknown (33111e3a39).
                     transaction = ('' if not receipt['returncode'] else
                         'runtime transaction reported failures: returncode='+str(receipt['returncode'])+
                         ', publication_error='+str(receipt.get('publication_error', 'unrecorded'))+
