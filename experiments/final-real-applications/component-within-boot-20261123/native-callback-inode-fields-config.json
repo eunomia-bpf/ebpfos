@@ -1,0 +1,66 @@
+{
+  "command": [
+    "python3",
+    "tools/eval/workloads/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261130-ext4-native-callback-inode-fields",
+    "--image",
+    "native",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+    "--within-boot-switches",
+    "10",
+    "--segment-seconds",
+    "30",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+    "--capture-loader",
+    "--capture-jit-program",
+    "ext4_alloc_inode",
+    "--capture-jit-program",
+    "ext4_destroy_inode",
+    "--capture-release-trace-offset",
+    "72",
+    "--callback-witness"
+  ],
+  "scope": "Untimed existing kept-inode application witness with frozen-BTF inode/device fields and queue return trace; no extra BPF holder",
+  "frozen_bpf_prog_btf": {
+    "id": 73336,
+    "size": 96,
+    "bpf_func_bits_offset": 576,
+    "bpf_func_byte_offset": 72
+  },
+  "trace_symbols": [
+    "entry_release_work",
+    "entry_free",
+    "bpf_entry_code_put",
+    "bpf_prog_free",
+    "bpf_jit_free"
+  ],
+  "input_package": "immutable actual Native2470 package; no recompilation",
+  "previous_job": 2507,
+  "additional_raw_estimate_bytes": 419430400,
+  "export_estimate_bytes": 209715200,
+  "previous_export_job": 2497,
+  "probe_control_job": 2503,
+  "validation": {
+    "cli_dry_run": 0,
+    "generated_shell_syntax": 0,
+    "extra_program_fd_holder": false
+  },
+  "toolchain_alias": ".build/toolchain -> /workspaces/.agent-state/toolchain",
+  "observed_native_offsets": {
+    "work_relative_to_inode": 728,
+    "inode_number_relative_to_work": -680,
+    "inode_superblock_relative_to_work": -704,
+    "superblock_device": 16
+  }
+}

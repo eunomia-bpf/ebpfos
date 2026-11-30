@@ -172,9 +172,15 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
                 observations.append(dict(definition=definition,error=None))
             except OSError as error:observations.append(dict(definition=definition,error=str(error)))
         member=callback_offsets['function']-callback_offsets['work']
-        for event,symbol,argument in [('queue','__queue_work',3),('execute','process_one_work',2)]:
-            definition=(f'p:usecase_callback/{event} {symbol} work=$arg{argument}:x64 '
+        for event,symbol,argument,kind in [('queue','__queue_work',3,'p'),
+                ('queue_return','__queue_work',3,'r'),('execute','process_one_work',2,'p')]:
+            definition=(f'{kind}:usecase_callback/{event} {symbol} work=$arg{argument}:x64 '
                         f'callback=+{member}($arg{argument}):x64\n')
+            if 'inode_number'in callback_offsets:
+                definition=(definition.rstrip()+
+                    f' inode_number={callback_offsets["inode_number"]:+d}($arg{argument}):u64'+
+                    f' device=+{callback_offsets["superblock_device"]}'
+                    f'({callback_offsets["inode_superblock"]:+d}($arg{argument})):u32\n')
             try:
                 append_trace_definition(trace/'kprobe_events',definition)
                 location=trace/'events/usecase_callback'/event
@@ -1034,6 +1040,7 @@ if __name__ == '__main__':
     parser.add_argument('--capture-release-trace-offset',type=int)
     parser.add_argument('--capture-callback-work-offset',type=int)
     parser.add_argument('--capture-callback-function-offset',type=int)
+    parser.add_argument('--capture-callback-object-offsets',type=json.loads)
     parser.add_argument('--guest-jit-details',action='store_true')
     parser.add_argument('--program-id',type=int)
     parser.add_argument('--function-type-id',type=int)
@@ -1052,7 +1059,8 @@ if __name__ == '__main__':
         if args.dry_run:print(json.dumps(dict(moment=args.moment,report_only=True,guest_reads=False)))
         else:print(json.dumps(guest_loader_capture(args.output,args.moment,args.bpftool,args.transaction,
             jit_programs=args.capture_jit_program,release_trace_offset=args.capture_release_trace_offset,
-            callback_offsets=dict(work=args.capture_callback_work_offset,function=args.capture_callback_function_offset)
+            callback_offsets=dict(work=args.capture_callback_work_offset,function=args.capture_callback_function_offset,
+                **(args.capture_callback_object_offsets or {}))
                 if args.capture_callback_work_offset is not None else None)))
     elif args.perf_report:
         if args.dry_run:print(json.dumps(dict(report_only=True,guest=False,output=str(args.output))))

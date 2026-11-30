@@ -930,9 +930,13 @@ done
             if getattr(a,'callback_witness',False):
                 from tools.aot.tasks import struct_members
                 offsets=struct_members(a.tree/'inputs'/(a.image+'.vmlinux'),
-                    dict(ext4_inode_info=['vfs_inode','i_rsv_conversion_work'],work_struct=['func']))
+                    dict(ext4_inode_info=['vfs_inode','i_rsv_conversion_work'],work_struct=['func'],
+                         inode=['i_ino','i_sb'],super_block=['s_dev']))
                 work=offsets['ext4_inode_info.i_rsv_conversion_work']-offsets['ext4_inode_info.vfs_inode']
-                callback_offsets=dict(work=work,function=work+offsets['work_struct.func'])
+                callback_offsets=dict(work=work,function=work+offsets['work_struct.func'],
+                    inode_number=offsets['inode.i_ino']-work,
+                    inode_superblock=offsets['inode.i_sb']-work,
+                    superblock_device=offsets['super_block.s_dev'])
             captures={moment:loader_capture_command(a.package.parent.name,a.image,a.run,moment,
                 '/output/tx-'+('$1-$2' if moment=='live' else '$round-$rule')+'.json',
                 '$1-$2' if moment=='live' else '$round-$rule',

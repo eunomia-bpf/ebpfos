@@ -392,6 +392,8 @@ def loader_capture_command(label, image, run, moment, transaction, sequence='', 
     if callback_offsets:
         options+=' --capture-callback-work-offset '+str(callback_offsets['work'])
         options+=' --capture-callback-function-offset '+str(callback_offsets['function'])
+        members={key:value for key,value in callback_offsets.items()if key not in ('work','function')}
+        if members:options+=' --capture-callback-object-offsets '+shlex.quote(json.dumps(members))
     setup=''
     if moment=='live' and release_trace_offset is not None:
         from runtime.measure.native_trace import tracefs_mount
