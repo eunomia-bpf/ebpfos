@@ -35,3 +35,30 @@ Actual command uses scheduler-scopes --scheduler-config <this config>
 All phase scripts and input paths will be checked by --dry-run before
 queueing the guest. Task-triggered scope, shared runqueue state and fixed
 order remain in interpretation; no extra baseline/repetition was requested.
+
+## Executed result
+
+Producer3011 completed0 in13.719013022s,1 deciding entry. Dry run parsed4
+shells/738 inputs. Guest3013 completed0 in113.342054687s, one real KVM
+4-vCPU8192-MiB boot, affinity0-3, TSC before/after. All6 warmup,6 timed and
+3 controllers0; HTTP/PG errors0. Both publications linked/restored1/1,
+actual trusted1/verified0, publication/restoration/pipeline errors0.
+Arena/compat isolation is not verification.
+
+| Phase | nginx RPS | p99 ms | PG TPS | Mean ms |
+|---|---:|---:|---:|---:|
+| global-on/image | 13776.89 | 120.44 | 38987.931122 | 6.412 |
+| global-off/component | 11727.57 | 81.69 | 39548.141959 | 6.321 |
+| nginx-on/PG-off | 4743.20 | 260.41 | 18524.314289 | 13.496 |
+
+Global-off vs on: nginx throughput-14.875%,p99-32.174%; PG TPS+1.437%.
+Scoped vs on throughput-65.571%/-52.487%. Every row is reported. Fixed
+order/cache, current-task selection and shared runqueue/host contention
+bound causality; this does not establish isolated benefit or full callback
+engagement. Host load1 max7.81, accumulated vCPU wait78952.225276ms;
+guest steal0 does not imply no contention. Two candidate arms have19/15
+samples with run_cnt0, proving neither execution nor absence; no direct
+callback witness. Inventory function_counts.verified=1 differs from actual
+loaded_programs.trusted=1; report actual tier, logs say safety proof skipped.
+Independent raw wrk/PG recomputation matches6/6 rows, no metric bug found,
+no unchanged replay. Raw and receipts are in wakeup-* and raw path above.

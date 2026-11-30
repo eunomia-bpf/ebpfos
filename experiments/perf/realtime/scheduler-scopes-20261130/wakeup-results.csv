@@ -1,0 +1,7 @@
+phase,application,throughput,latency_ms,latency_metric,returncode,errors,start_uptime,end_uptime,cgroup,publication_rc,linked,restored,tiers
+global-on,nginx,13776.89,120.44,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",20.28 28.69,40.57 28.93,0::/sched-nginx,,,,{}
+global-on,postgres,38987.931122,6.412,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",20.28 28.70,40.56 28.92,0::/sched-postgres,,,,{}
+global-off,nginx,11727.57,81.69,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",46.58 31.50,66.69 31.72,0::/sched-nginx,0,1,1,"{""trusted"": 1, ""verified"": 0}"
+global-off,postgres,39548.141959,6.321,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",46.58 31.50,66.69 31.72,0::/sched-postgres,0,1,1,"{""trusted"": 1, ""verified"": 0}"
+nginx-on-postgres-off,nginx,4743.2,260.41,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",72.15 31.97,92.52 32.79,0::/sched-nginx,0,1,1,"{""trusted"": 1, ""verified"": 0}"
+nginx-on-postgres-off,postgres,18524.314289,13.496,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",72.16 31.97,92.58 32.80,0::/sched-postgres,0,1,1,"{""trusted"": 1, ""verified"": 0}"
