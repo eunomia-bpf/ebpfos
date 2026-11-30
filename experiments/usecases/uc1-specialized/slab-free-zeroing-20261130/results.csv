@@ -19,3 +19,4 @@ host,network-preflight-dry-run,0,,,,,3x3seconds/8vCPU/256clients;no guest yet
 3072,finite-preflight,0,postgres/selected,2,9078.159861085569,123.816,scoped;3seconds setup observation
 3072,finite-preflight-status,0,allservices,all3,,,2callerroots;1graph3policies;2updates57.807010/0.575224ms;detach0;PG/loader/amcheck0;8000Rediskeys0mismatch;clienterrors0
 host,cohort-dry-run,0,allservices,,,,3x30s/8vCPU256clients;no guest execution
+3072,actual-load-tier,0,allservices,all3,,,2trusted0verified/2published2restored;loaderdescriptivekfreepipeline_bugs1;hostlate_completions83555
