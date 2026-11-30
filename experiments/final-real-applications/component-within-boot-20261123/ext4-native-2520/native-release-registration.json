@@ -1,0 +1,65 @@
+[
+  {
+    "definition": "p:usecase_release/entry_release_control entry_release_work \n",
+    "stage": "enabled",
+    "written": 60,
+    "error": null
+  },
+  {
+    "definition": "p:usecase_release/entry_free_control entry_free \n",
+    "stage": "enabled",
+    "written": 49,
+    "error": null
+  },
+  {
+    "definition": "p:usecase_release/code_put_control bpf_entry_code_put \n",
+    "stage": "enabled",
+    "written": 55,
+    "error": null
+  },
+  {
+    "definition": "p:usecase_release/prog_free_control bpf_prog_free \n",
+    "stage": "enabled",
+    "written": 51,
+    "error": null
+  },
+  {
+    "definition": "p:usecase_release/jit_free_control bpf_jit_free \n",
+    "stage": "enabled",
+    "written": 49,
+    "error": null
+  },
+  {
+    "definition": "p:usecase_release/entry_release entry_release_work argument=%di:x64\n",
+    "stage": "enabled",
+    "written": 68,
+    "error": null
+  },
+  {
+    "definition": "p:usecase_release/entry_free entry_free argument=%di:x64\n",
+    "stage": "enabled",
+    "written": 57,
+    "error": null
+  },
+  {
+    "definition": "p:usecase_release/code_put bpf_entry_code_put argument=%di:x64\n",
+    "stage": "enabled",
+    "written": 63,
+    "error": null
+  },
+  {
+    "definition": "p:usecase_release/prog_free bpf_prog_free argument=%di:x64 function_candidate=+72(%di):x64\n",
+    "stage": "enabled",
+    "written": 91,
+    "error": null
+  },
+  {
+    "definition": "p:usecase_release/jit_free bpf_jit_free argument=%di:x64 function_candidate=+72(%di):x64\n",
+    "stage": "enabled",
+    "written": 89,
+    "error": null
+  },
+  {
+    "trace_reader_pid": 18894
+  }
+]

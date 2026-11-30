@@ -84,5 +84,14 @@
   "trace_join": "Actual same-boot BTF/JIT addresses joined to captured kallsyms symbols and stock workqueue queue/start/end records. Missing symbols/events remain observation gaps.",
   "additional_raw_estimate_bytes": 419430400,
   "job": 2520,
-  "trial": "1796076737608762167"
+  "trial": "1796076737608762167",
+  "actual_result": {
+    "queue_returncode": 1,
+    "report": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2520",
+    "result_commit": "97e90a49f5",
+    "private_release_worker_triples": 3,
+    "builds": 40,
+    "valid_builds": 39,
+    "guest_oom_kills": 1
+  }
 }

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python3",
+    "experiments/measure/paper-host-analyses-20261122/report.py",
+    "component-application-results",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--manifest",
+    "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2520-export-config.json",
+    "--out",
+    "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2520"
+  ],
+  "dry_run": 0,
+  "source_job": 2520,
+  "source_trial": "1796076737608762167",
+  "host_only": true,
+  "job": 2522,
+  "trial": "1796078189853169971",
+  "initial_reader": {
+    "job": 2521,
+    "trial": "1796078087043586151",
+    "returncode": 0,
+    "observation_gap": "Start/end stock events use function NAME, unlike queue function=NAME; original three derived outputs retained under reader-2521-initial"
+  }
+}
