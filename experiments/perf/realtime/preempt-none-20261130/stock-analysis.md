@@ -70,3 +70,27 @@ stock binary identity. It requests explicit seconds300,exactly5forward
 pairs,distinct Native controls and the denominators above. Scope: necessary
 boot binary/command-line/clock selection only in the existing runner; all
 kernel/compiler/image artifacts frozen. Finite preflight pending.
+
+## Finite stock preflight3080
+
+Job3080 returned0 in79.897761858s; actual stock clock kvm-clock before/after. The image-only path loaded/published0components. Three3s requested windows completed; pgbench,amcheck,controller andguest launch rc0; host passedtrue,HTTP continuity/errors0,7277Redis keys matched,replication resync delta0. These setup observations are not the formal comparison. Raw: raw/driver-upgrade/stock-scope-preflight-20261130.
+
+| Segment | Service/side | Rate/s | p99 ms |
+|---|---|---:|---:|
+| 0 | http/selected | 465.376932 | 91.387145 |
+| 0 | http/peer | 424.392032 | 75.3516 |
+| 0 | redis/selected | 223.764334 | 304.047979 |
+| 0 | redis-get/selected | 225.416951 | 302.832187 |
+| 1 | http/selected | 216.511495 | 194.679436 |
+| 1 | http/peer | 95.435988 | 559.980774 |
+| 1 | redis/selected | 22.505800 | 1397.01765 |
+| 1 | redis-get/selected | 23.075567 | 1396.135113 |
+| 2 | http/selected | 731.010941 | 33.418845 |
+| 2 | http/peer | 491.101313 | 51.08595 |
+| 2 | redis/selected | 206.063456 | 104.341342 |
+| 2 | redis-get/selected | 208.054408 | 91.402236 |
+| 0 | postgres/selected | 0.000000 | undefined (0 transactions) |
+| 1 | postgres/selected | 220.755138 | 3780.462 |
+| 2 | postgres/selected | 8417.907163 | 176.849 |
+
+All15rows retained in stock-preflight-results.csv. PostgreSQL warmup completed0transactions; timed total26930 with0failures,26081 assigned to windows and849outside. Its first window has0transactions andno p99, the next705/25376; initialconnection2903.954ms. The raw logs parse without error or missing populations. A report formatting attempt initially rejected the empty p99 field; the report now states undefined instead of inventing a value. No guest replay. The full command matrix remains unchanged after this real-path preflight.
