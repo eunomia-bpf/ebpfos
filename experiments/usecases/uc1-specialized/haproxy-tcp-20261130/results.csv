@@ -1,0 +1,3 @@
+job,stage,returncode,application,arm,throughput,p99_ms,note
+3116,application-preparation,0,haproxy,,,,seven official packages;5487kB;no guest
+host,version,0,haproxy,,,,2.8.30;not guest execution
