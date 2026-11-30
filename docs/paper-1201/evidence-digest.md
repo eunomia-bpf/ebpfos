@@ -17,7 +17,7 @@
 | case 5 应用 | nginx verified-view **5,932.42** vs gVisor **637.83req/s**（观测比9.30，各1臂，非配对）。 | 1622/2008 | [view/gVisor](../../experiments/case5-verified-view/gvisor-20261127/analysis.md) · `370426148f` |
 | view 功能 | timestamp **rc1→0→1**（外/修正/冻结）；clone_mnt允许copy→**EINVAL（test rc0→1）**。inside请求 **1,368verified/0trusted**、绑定1,334；BTF **rc1→0** 的改变体为trusted，inside **1,368verified/2trusted**；完整mount程序 **1pass5fail→6pass0fail**，改变体verified。 | 2368/2369/2423；2945/2957；3058/3059；3065/3066 | [timestamp](../../experiments/case5-verified-view/tstamp/analysis.md) · `45ea027319`；[mount](../../experiments/case5-verified-view/mount/analysis.md) · `65d7797dfe`；[BTF](../../experiments/case5-verified-view/tstamp/analysis.md) · `66e795c644`；[上游mount](../../experiments/case5-verified-view/mount/analysis.md) · `323f2ec422` |
 | scheduler feature | NI_RANDOM on→split：nginx p99 **80.72→45.04ms**；CockroachDB **1,736.2→1,654.5ops/s**、p99 **486.5→318.8ms**。 | 2944 | [NI_RANDOM](../../experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md) · `e5f0e0d7dd` |
-| 作用域tick/PG | 256 clients三窗TPS **10,902.03/11,766.68/10,390.96**；候选对前/后 **+7.931096%/+13.239593%**（单boot）。 | 3001 | [sched_tick](../../experiments/perf/realtime/preempt-none-20261130/analysis.md) · `448272ae92` |
+| 作用域tick/PG | 256 clients三窗TPS **10,902.03/11,766.68/10,390.96**；候选对前/后 **+7.931096%/+13.239593%**；3070 global/scoped对image **+13.437825%/+9.436436%**，scoped对global **−3.527386%**，未见global邻居吞吐损失（固定顺序）。 | 3001；3070 | [sched_tick](../../experiments/perf/realtime/preempt-none-20261130/analysis.md) · `448272ae92`；[global/scoped](../../experiments/perf/realtime/preempt-none-20261130/analysis.md) · `64c1aa006e` |
 | regression pins | UDP **4.928643×/3.556751× reported-attempt pps**（非交付）；ext4 **+0.010µs/call/+3.952569%**（folio未知）。 | 3015/2998 | [UDP](../../experiments/usecases/uc1-specialized/udp-reconnect-regression-20261130/analysis.md) · `64842d2dbb`；[ext4](../../experiments/usecases/uc1-specialized/ext4-overwrite-regression-20261130/analysis.md) · `8636bb854a` |
 | mutable fallback | 三mix Total **−3.612468%/−16.307677%/−5.860952%**；30个final值均匹配Native；3入口组件保留，非持续mutable加速。 | 3022–3024 | [mutable](../../experiments/usecases/uc1-specialized/memcached-mutable-20261130/analysis.md) · `883480240b` |
 | TCP task view | CUBIC **6/6 entries+1/1 ops** 回滚；**1 nginx socket** callback命中；仍有 **4 WAIT/256of512键不符**，job1。 | 3035 | [CUBIC](../../experiments/perf/tcp-congestion-20261130/analysis.md) · `a08e297386` |
@@ -1166,7 +1166,35 @@ inside nginx **10,172.57 req/s / p99 9.39ms**，peer **12,292.61 / 8.49ms**，PG
 | scoped | redis-get/selected | 1500.2630730750175 | 10.297059 | 2.6675321627408266 |
 | scoped | redis/selected | 1494.6398981384543 | 10.046533 | 2.6675321627408266 |
 
-**预检状态与下一阶段**：5s PG warmup **0transactions**，不能称已有效预热；network clients errors **0**、**8,000 Redis keys/0mismatch**、**70,999** 个测量窗外network completions保留。上述短窗不取代正式cohort，不从固定顺序/共享host/驻留graph成本推出独立因果。计划30s/window的host dry-run另 **rc0**，记录于raw/preempt-global-scoped-256-20261130/cohort-host-plan.json；该host记录没有guest执行，正式结果待发布。
+**预检状态与下一阶段**：5s PG warmup **0transactions**，不能称已有效预热；network clients errors **0**、**8,000 Redis keys/0mismatch**、原host **late_completions=70,999** 保留（initial network start+9s之后的completion，非issue-time窗外population）；96,452条raw network按issue-time为窗内48,914/窗外47,538，另48条跨各自window end。上述短窗不取代正式cohort，不从固定顺序/共享host/驻留graph成本推出独立因果。计划30s/window的host dry-run另 **rc0**，记录于raw/preempt-global-scoped-256-20261130/cohort-host-plan.json；该host记录没有guest执行，正式结果待发布。
+
+**USECASE同boot image/global/PG-only tick正式cohort**（3070，64c1aa006e，trial1796060477568374393）：worker **rc0**，8vCPU/4GiB/256clients/8threads，同一冻结image/package，三个请求30s窗依次image/global/database cgroup13；image policy0仍持有同一resident graph，初始staging及bootstrap restore在测量前。这里只改sched_tick lazy→immediate分支，不是完整PREEMPT_NONE。actual receipt为 **1trusted/0verified、1/1发布恢复、相关errors0**，trusted compat提供隔离而非验证；controller **1component load/3policies/2updates（25.468783/1.534128ms）/detach0**。PG在/database，邻居root；policy选择不等于指令命中。
+
+按同cohort观察：global PG对image **+13.437825%**，scoped对image **+9.436436%**、对global **−3.527386%**。global HTTP/Redis吞吐也都高于image，本次未观测global neighbour penalty。scoped对global，HTTP selected/peer吞吐 **−2.988057%/−1.506661%**，Redis SET/GET **+1.140180%/+1.609527%**；p99差分别 **+0.236745/−0.569685/−1.001116/−1.251891ms**，PG **+5.276ms**。这是单次固定顺序相邻窗观察，不赋独立因果或重复样本；没有最终image窗，cache/初态/时间与选择混杂，保留baseline约1s network stalls。以下15行保持原CSV全精度，计数来自同一原始分窗：
+
+| phase | application | 窗内计数 | rate（CSV tps） | p99 ms | CSV时长s（网络host/PG guest realtime） | vCPU wait ms |
+|---|---|---:|---:|---:|---:|---:|
+| image | http/peer | 36079 | 1212.296738949214 | 10.68354 | 29.76086534000933 | 465.02633 |
+| image | http/selected | 40485 | 1360.3435094198544 | 8.825355 | 29.76086534000933 | 465.02633 |
+| image | postgres/selected | 294725 | 9820.37977829969 | 126.632 | 30.011568458 | 465.02633 |
+| image | redis-get/selected | 39331 | 1321.567755193091 | 15.229041 | 29.76086534000933 | 465.02633 |
+| image | redis/selected | 39197 | 1317.0651979431896 | 15.342234 | 29.76086534000933 | 465.02633 |
+| global | http/peer | 40115 | 1342.5418601856225 | 9.752387 | 29.879887688905 | 314.44265 |
+| global | http/selected | 44380 | 1485.2800138361692 | 8.141298 | 29.879887688905 | 314.44265 |
+| global | postgres/selected | 334392 | 11140.025267588957 | 73.895 | 30.017167104 | 314.44265 |
+| global | redis-get/selected | 43218 | 1446.3909787735818 | 14.292597 | 29.879887688905 | 314.44265 |
+| global | redis/selected | 43270 | 1448.1312798262966 | 14.222855 | 29.879887688905 | 314.44265 |
+| scoped | http/peer | 39708 | 1322.3143053144324 | 9.182702 | 30.029169192537665 | 358.24251 |
+| scoped | http/selected | 43269 | 1440.8990046502008 | 8.378043 | 30.029169192537665 | 358.24251 |
+| scoped | postgres/selected | 322615 | 10747.073600648768 | 79.171 | 30.018869507 | 358.24251 |
+| scoped | redis-get/selected | 44133 | 1469.6710294258548 | 13.040706 | 30.029169192537665 | 358.24251 |
+| scoped | redis/selected | 43982 | 1464.6425852810357 | 13.221739 | 30.029169192537665 | 358.24251 |
+
+**完整性、population与host**：PG **995,495 tx/0failures**，按completion timestamp **951,732窗内+43,763窗外**，parse errors/missing populations **0/0**；pgbench/loader/amcheck/shutdown **0**，5s warmup仍 **0tx**。Redis **8,000 keys/0mismatch**、client/HTTP continuity errors **0**，replication full/partial resync increments **0**。network **550,953 raw =497,167 issue-time窗内+53,786窗外**，另 **48** 条窗内请求跨自己的window end；旧host **late_completions=99,020** 是initial network start+90s后的completion，阈值早于最后segment结束，不能当窗外population或与上述人数相加。3069旧值 **70,999** 同理保留并更正含义：**96,452 raw=48,914 issue-inside+47,538outside、48crossend**；DATA另读原PG日志为 **132,290 total=95,796 completion-inside+36,494outside**，各阶段不互相求和。
+
+每窗host load1 max **6.35/7.62/8.02**，vCPU wait **465.026330/314.442650/358.242510ms**；whole marker-window记录wait **2,525.841040ms**，teardown后 **8** 个final vCPU samples均缺失。网络host窗 **29.760865/29.879888/30.029169s**，PG guest realtime窗 **30.011568/30.017167/30.018870s**；没有改成统用30s分母。**103** program observations、**82** 含sched_tick，run_cnt/run_time_ns均0、observer errors0；这些零值不能证明执行或未执行。program-counter rc0，kernel log BUG/Oops/panic/OOM/WARNING **0**。
+
+源RESULT REVIEW完成；DATA再从原始 **32个network arrays+16个PG日志** 独立重算正式和预检共 **30/30 metric rows** 的rate/p99与population，均与CSV匹配，并核对3070 worker0及actual receipt1trusted/0verified/1/1/errors0。raw在`raw/driver-upgrade/preempt-global-scoped-256-20261130/{preflight,cohort}`；network按issue-time、PG按completion realtime分窗。旧3069短窗、3001 image/scoped/image及全部状态仍保留，没有重复cohort。
 
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
@@ -1384,8 +1412,9 @@ inside nginx **10,172.57 req/s / p99 9.39ms**，peer **12,292.61 / 8.49ms**，PG
 | case 3 TTWU_QUEUE used入口host产物 | 3055 | `experiments/perf/realtime/scheduler-scopes-20261130/ttwu-analysis.md`、`ttwu-receipt-3055.json`（631fe5bcf0） | rc0/15.634s、1真实text-target entry；4shell host dry-run通过，Native ABI/源码scope保留；guest0、实际tier/服务性能未测，scope是current waker |
 | case 3 TTWU_QUEUE服务三窗 | 3056 | `experiments/perf/realtime/scheduler-scopes-20261130/ttwu-analysis.md`、`ttwu-results.csv`、`ttwu-output-3056.tar.gz`（2423a9ad29） | rc0/101.630666013s，4vCPU/8192MiB；nginx15261.37/17893.26/13835.18rps、p99145.99/34.97/38.26ms，PG51712.568260/87775.583799/89609.926130TPS、mean4.834/2.848/2.790ms；两发布各1trusted0verified、pubrestore1/1/errors0；15statuses0但PGwarm tx0/308856/303589，query532非body-hit，全部比较/初态/host限界见上文 |
 | case 3 image/global/PG-only tick计划与review | host / plan review（guest结果待返回） | `experiments/perf/realtime/preempt-none-20261130/analysis.md`（3cbfc9ee75、14fb0aab4f） | 复用package/8vCPU4GiB/256clients8threads/max_connections288，计划3×3s setup后3×30s窗；同一resident graph的Native0/global1/database1 policy，review无blocking issue；无新guest结果/性能数，非完整PREEMPT_NONE构建 |
-| case 3 image/global/scoped有限KVM预检 | 3069 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（e3f6482bde） | rc0、1resident function/3policies/1component load/2updates7.249424和3.215391ms/detach0；3s窗PG10370.449203/10658.947470/10829.773062TPS、p9961.866/51.511/50.518ms，完整15应用窗及真实hostseconds见上表；PG256clients8threads、cgroup13，amcheck/pgbench/loader0，warm0tx、8000Rediskeys0mismatch/networkerrors0/70999late；非30s正式cohort |
+| case 3 image/global/scoped有限KVM预检 | 3069 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（e3f6482bde、64c1aa006e） | rc0、1resident function/3policies/1component load/2updates7.249424和3.215391ms/detach0；3s窗PG10370.449203/10658.947470/10829.773062TPS、p9961.866/51.511/50.518ms，完整15应用窗及真实hostseconds见上表；PG256clients8threads、cgroup13，amcheck/pgbench/loader0，warm0tx、8000Rediskeys0mismatch/networkerrors0/legacy late70999（非窗外数）；96452raw=48914issue-inside+47538outside，48crossend；非30s正式cohort |
 | case 3 global/scoped正式cohort host dry-run | host | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（e3f6482bde） | rc0；3×30s/8vCPU/256clients exact host plan保留，未据此声称guest执行或正式性能结果 |
+| case 3 image/global/PG-only tick正式三窗 | 3070 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（64c1aa006e） | worker0/8vCPU4GiB/256clients8threads；PG9820.379778/11140.025268/10747.073601TPS、p99126.632/73.895/79.171，全部15应用窗/计数/时长见上表；1trusted0verified/pubrestore1/1/errors0、1load3policies2updates25.468783/1.534128ms/detach0；995495PGtx0fail/951732inside43763outside，550953network/497167issue-inside53786outside/48crossend、legacy99020非窗外数；warm0tx/8finalvCPU缺样，固定顺序不赋因果 |
 | case 3 ROS2 十对（同源 unroll4 对照） | 2153 | `ros2-scoped-20261123/analysis.md`（10c8e95a68） | 19/20 次回到目标位置；AOT/Native 最大日志超限比中位 **1.661782**、状态送达间隔比 1.15625、PostgreSQL 成本比 **1.109023**；每臂 receipt −1、848 条 pipeline findings、681 trusted / 0 verified |
 | case 3 PREEMPT_RT 对照 | 2009 | `will-20261127/preempt-rt.md`（4c0229a235） | 官方 7.1.8 RT：超期 **20/18,555（0.108%）**、执行 p99 **189.99 µs**、完成间隔 p99 1.245 ms / 最大 130.785 ms、PG 962.42 TPS；load1 3.41 |
 | case 3 Native 对照 | 1725 | `will-20261127/preempt-rt.md`（4c0229a235） | 143/18,849（0.759%）、执行 p99 873.79 µs、完成间隔 p99 3.781 ms / 最大 896.456 ms、PG 265.19 TPS；load1 7.60 |
