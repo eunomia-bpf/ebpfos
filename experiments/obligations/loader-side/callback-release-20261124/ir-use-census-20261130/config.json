@@ -35,5 +35,7 @@
     "expected_store_function": "ext4_alloc_inode",
     "expected_store_records": 1
   },
-  "initial_pilot_error": "zstd executable absent; installed libzstd reader used in pilot-2; original failure retained"
+  "initial_pilot_error": "zstd executable absent; installed libzstd reader used in pilot-2; original failure retained",
+  "job": 2519,
+  "trial": "1796076171148145068"
 }

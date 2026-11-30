@@ -25,8 +25,8 @@ retains the separate function-address constant array use; that occurrence
 is not counted as an independently demonstrated persistent callback store.
 
 The full 692-module command and memory reference are in [config.json](config.json).
-Its dry-run resolves all 692 inputs. Full results follow from the queued
-read-only job; the pilot's counts are not extrapolated. CC/LD/AR are all zero.
+Its dry-run resolves all 692 inputs. Full results follow from read-only job 2519, trial
+1796076171148145068; the pilot's counts are not extrapolated. CC/LD/AR are all zero.
 
 This census observes first-use edges in the retained final IR. It does not
 follow a stored pointer through subsequent loads, copies, control-flow merges,
