@@ -304,7 +304,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 ### Case 1 按进程的内核配置
 
-**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。 UDP reconnect官方reported send-attempt pps三窗123,555/608,958.5/171,212，修正对前后image描述比4.928643×/3.556751×，邻居相对前窗改善/后窗成本并列（3015，64842d2dbb）。
+**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。 UDP reconnect官方reported send-attempt pps三窗123,555/608,958.5/171,212，修正对前后image描述比4.928643×/3.556751×，邻居相对前窗改善/后窗成本并列（3015，64842d2dbb）。 Mutable Memcached预检278比较0不符、实际3trusted/发布恢复3/3，首次SET后invalid1且后续返回新值；1s客户端86,880.58ops/s/p991.079ms只作setup（3021，31f4613bf3）。
 
 计划的决定性数字：
 - 其他进程相对各自最佳整机配置的吞吐和延迟；
@@ -421,6 +421,20 @@ folio observer 仍为 tracefs **EINVAL/define**、order **unknown**；没有 per
 **Mutable Memcached host 准备与adapter复核（6963c4690d、aa11c4e269）**：mix **1:9** 的control prepare-only rc **0**（shell syntax/pycompile0）；candidate在producer **3019** 产物尚未出现时 prepare-only rc **1**，缺 package/files.json。这是pending product依赖，guest尚未提交，没有ops/p99或真实SET/GET结果。候选完整host dry-run及加载/正确性需实际产物后给出。
 
 独立adapter follow-up已完成，保留实际观测边界：oracle计划读 **pad0 before SET / pad1 after STORED**，before-userspace-parse次序来自源码，不由ACK前后采样单独证明。fresh GET batch是 **32请求/8workers**，不是32个同时读；官方 --random-data令timed SET改变256B内容，fast_path_share诊断分母是Totals（GET+SET），不是completed GET count。review没有新增baseline/matrix，也没有把代码复核当作KVM正确性；原三mix各五对的负载计划与immutable2.150568倍记录分别保留。
+
+**Mutable Memcached 实际包与写后读预检（3019/3021，ec5f9c9edb、31f4613bf3）**：producer3019 rc **0**，实际package **3 entries：inet_accept/tcp_recvmsg/tcp_close**；产物出现后的candidate prepare-only **0**。先前candidate缺package的host rc1独立保留。真实KVM preflight3021 rc **0**：先有 **2 actual cached GET/564 B**，legacy SET之前pad **0**，STORED之后pad **1**；**8** 次不同值变化以及fragment/pipeline/noreply路径，**278** 次比较/不符 **0**。32 fresh GET经8 workers安排，连同old/writer读取保留实际响应，不把这组当作32个同时读或完整coherence证明。
+
+DATA重读原 mutable-oracle.json 的 **278** 条wire记录：每条actual都是 **282 B**，包住各自 **256 B** expected value；逐字节与完整VALUE/END响应一致，所有equal字段为true。8条SET ACK均为STORED，invalid_after_writes为 **8个1**，two_get_stats_delta实际为hits **2**/bytes **564**。这是采样的SET前/ACK后状态，before-userparse的次序仍由源码建立，而不是ACK前后采样单独证明。
+
+官方memtier的 **1 s、SET:GET=1:9** setup统计如下；不是完整matrix或候选/对照性能比：
+
+| 官方JSON项 | Count | Ops/s | p99 ms | Misses/s | Connection errors |
+|---|---:|---:|---:|---:|---:|
+| Totals | 86,942 | 86,880.58 | 1.079 | 0.0 | 0 |
+| Gets | 78,234 | 78,178.73 | 1.071 | 0.0 | 0 |
+| Sets | 8,708 | 8,701.85 | 1.087 | 0.0 | 0 |
+
+实际 **3trusted/0verified、发布恢复3/3/errors0、final invalid1**，launch/controller/shutdown均 **0**，结束pids/sockets **0/0**、drain **0.104558616 s**。最后drain记录为空进程/socket0；publication与vendor JSON均由原archive核对。Arena compat隔离不提供verifier证明，mutable路径在首次失效后持续native，没有以这次正确性预检宣称持续mutable-cache加速。三种mix的control/candidate共 **6** 个真实包host cohort plans全部 **0**，各比率完整矩阵已排队；31f4613bf3发布点没有matrix计时行，不填入假设吞吐。
 
 ### Case 2 agent 以普通用户改自己的内核
 
@@ -1024,6 +1038,10 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 Memcached 五对与原策略 nginx | 2984 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（ecc5e7fd3e、cae6269ccd、8e137a7b88） | 五对十个 30 s 臂一次完成、rc 0；Memcached 配对中位 **+55,589.16 GET/s（+115.056840%，2.150568×）/ p99 −0.368 ms（−12.782216%）**；nginx peer **+2,380.65 req/s（+11.555370%）/ −1.06 ms（−17.905405%）**；22,803,635 GET / misses 0，candidate 15,565,978 / 4,389,605,796 B；trusted 2/verified 0、发布恢复 2/2、错误 0；drain 0.052633–0.893935 s、pids/sockets 0；10+10 条 post-timing cleanup 诊断、8 个 final vCPU 观察缺失均保留；逐对值与 host 限界见 §二 |
 | case 1 mutable Memcached control host准备 | host | `experiments/usecases/uc1-specialized/memcached-mutable-20261130/results.csv`、`analysis.md`（6963c4690d） | mix1:9，control prepare-only rc0、shell syntax/pycompile0；无guest/ops/p99观测 |
 | case 1 mutable Memcached candidate产物依赖 | host / producer3019待产物 | `memcached-mutable-20261130/results.csv`、`analysis.md`（6963c4690d） | mix1:9，candidate prepare-only rc1、package/files.json不存在；pending product依赖，非guest或verifier结果 |
+| case 1 mutable Memcached 三入口producer | 3019 | `experiments/usecases/uc1-specialized/memcached-mutable-20261130/results.csv`、`analysis.md`（ec5f9c9edb） | rc0、实际3entries inet_accept/tcp_recvmsg/tcp_close、package present |
+| case 1 mutable Memcached 实际包host准备 | host | `memcached-mutable-20261130/results.csv`、`analysis.md`（ec5f9c9edb） | candidate mix1:9 prepare-only0，使用实际3entry package；更早before-product rc1另列 |
+| case 1 mutable Memcached 写后读KVM预检 | 3021 | `memcached-mutable-20261130/results.csv`、`analysis.md`（31f4613bf3） | rc0，2fastGET/564B、pad0beforeSET/1afterACK，8valuechanges/278comparisons/0mismatch；3trusted0verified、pubrestore3/3/errors0，finalinvalid1；1s1:9共86,942ops/86,880.58ops/s/p991.079ms/misses0，pids/socket0/0、drain0.104558616s；分项GET/SET见§二，非matrix性能比 |
+| case 1 mutable Memcached 六个host cohort plans | host | `memcached-mutable-20261130/results.csv`、`analysis.md`（31f4613bf3） | 三mix的control/candidate共6plans rc0，真实package、诊断目录与cohort raw路径分开；无matrix计时行 |
 | case 1 ext4 component dry-run | host，无 guest | `ext4-overwrite-regression-20261130/results.csv`（8e137a7b88） | rc 0，1 requested root；完整 stable 函数对冻结 headers 的准备检查 |
 | case 1 ext4/libMicro guest-launch dry-run | host，无 guest | `ext4-overwrite-regression-20261130/results.csv`（8e137a7b88） | rc 0，3 planned windows；4 vCPU / 2 GiB、snapshot ext4、官方 CLI 与完整调用窗口分配；计划窗口不是执行结果 |
 | case 1 official libMicro pwrite 构建 | 2985，无 guest | `ext4-overwrite-regression-20261130/results.csv`（0562f0a5d2） | rc 0，1 static binary；固定 revision f5dbb6e036398048f079c989e214a6d72aaa9aba，Linux make target；无 us/call 结果 |
