@@ -153,3 +153,22 @@ unconditional loader flag would also affect auto requests;that pre-commit
 issue is corrected by the explicit-verified selection above. The final
 review closes that finding with0 remaining blockers. Actual service
 execution tiers and metrics remain pending until the new cohort completes.
+
+
+The HTTP/Memcached infrastructure failure is named by export.stderr:
+libbpf auto-pin of uc1_http_sock and uc1_http_zero fails because
+/sys/fs/bpf is not a BPF filesystem (-22). The objects are valid ELF
+(HTTP93760/36840B,Memcached59144/36840B),not compressed transport.
+The shared diagnostic exporter now mounts bpffs before invoking its
+unchanged loader. This guest setup correction changes1 exporter line;
+no program/verifier/image code changes. Rerun only these four entries,
+in separate HTTP and Memcached guests so their same-named pinned maps
+remain in separate namespaces. The original four infrastructure rows
+and diagnostic3084 remain.
+
+TTWU service3085/trial1796066415533175227 is submitted with the exact
+unchanged ttwu-config workload,normal-request package,VIEW/kvm/10GiB
+reference. Available host memory before submission27GiB. Actual receipt
+and publication/service observations are pending. Commit529f6c27da was
+pushed after shared foreign paper edits prevented git pull --rebase;
+the existing integrate_remote path preserved those edits.

@@ -482,7 +482,7 @@ def export_units(files, args):
             prefix = ('PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.12 /census-load.py '
                       '--plan /image.tsv --out /output/verbose --level %d --cpu-seconds %d -- '
                       % (getattr(args,'verifier_log_level',None) or 21,getattr(args,'load_cpu_seconds',60)))
-        launch = prefix+'/image_export'+mode+' /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
+        launch = '/bin/busybox mkdir -p /sys/fs/bpf\n/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'+prefix+'/image_export'+mode+' /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
             scratch = Path(temporary)
             if incremental:
