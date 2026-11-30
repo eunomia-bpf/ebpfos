@@ -277,7 +277,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 ### Case 1 按进程的内核配置
 
-**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。
+**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。 UDP reconnect官方reported send-attempt pps三窗123,555/608,958.5/171,212，修正对前后image描述比4.928643×/3.556751×，邻居相对前窗改善/后窗成本并列（3015，64842d2dbb）。
 
 计划的决定性数字：
 - 其他进程相对各自最佳整机配置的吞吐和延迟；
@@ -375,6 +375,19 @@ folio observer 仍为 tracefs **EINVAL/define**、order **unknown**；没有 per
 | http/peer | 1046.259079 | 966.672978 | 865.776244 | 12.003047 | 12.969107 | 12.711642 |
 | redis/selected | 1178.134353 | 821.780161 | 977.979687 | 11.366634 | 19.421290 | 16.235104 |
 | redis-get/selected | 1182.505909 | 836.918216 | 978.703580 | 11.604150 | 19.559103 | 15.423997 |
+
+**UDP reconnect 完整 cohort（3015，64842d2dbb）**：4 vCPU/2 GiB、冻结 Native/c642、同一次真实 KVM 的 image/fixed/image 三个30s窗，官方 buggy 500 200000 协议。reported send-attempt pps 中位为 **123,555/608,958.5/171,212**，修正窗对前/后 image 的描述比为 **4.928643×/3.556751×（+392.864311%/+255.675128%）**；完整落窗 **13/72/24**，最小 **62,240/423,508/124,748**、最大 **225,237/744,115/210,448 pps**。全部 **113** 次 invocation rc0/stderr空；**109** 次完整落窗、**4** 次partial/crossing（inv0/14/87/112）分开保留，wholly outside **0**。官方reported attempts不代表成功交付或已确认lookup次数；ENOBUFS不计数且接收队列刻意不drain，rc0不提供全包成功结论。
+
+| 原策略邻居 | Before req/s | Fixed req/s | After req/s | Before p99 ms | Fixed p99 ms | After p99 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| http/selected | 754.539539 | 909.522197 | 943.752889 | 18.683994 | 14.950468 | 13.027698 |
+| http/peer | 833.765521 | 913.921499 | 974.132894 | 17.597733 | 14.797125 | 12.602899 |
+| redis/selected | 536.458719 | 893.691379 | 929.286220 | 33.019201 | 20.934891 | 20.393280 |
+| redis-get/selected | 544.632562 | 887.692332 | 937.045615 | 32.308106 | 20.723107 | 19.893010 |
+
+邻居相对 first image 吞吐更高/p99更低，相对 last image 吞吐更低/p99更高，两个方向均保留。实际 benchmark context /udp-hash4、邻居root；**1trusted/0verified、发布恢复1/1/errors0、更新3.165147/1.137474ms、detach0**。8,000 Redis keys一致、HTTP continuity/clienterrors0，20,339 late completions保留，kernel BUG/Oops/panic/WARNING0。6条proc-children缺失及tail早于log创建的诊断均保留，log随后出现并被follow。窗口host load1 max **8.41/8.61/8.00**、四vCPU wait **44.022543/19.023994/20.422555s**；whole-run缺4个final samples，97.590686s wait只覆盖最后可读104.543166s，而非105.355044s全程。首窗wait更高，完整倍数未被单独归因于修正。
+
+独立结果复核已重算113份输出与16份邻居数组（312,794 observations）；DATA另重读全部113份vendor pps、按时钟重算109次归属及4次partial、三个中位/min/max，12个邻居窗口/host字段与CSV、发布恢复回执吻合。93次program观察中82次含id5，runstats均0，仍无硬件入口执行见证，也无UDP交付内容oracle。该结果支持具名负载的scoped repair描述，Native/BPF/shared-host/单cohort的因果限制保留；arena compat隔离不提供验证或安全证明。
 
 ### Case 2 agent 以普通用户改自己的内核
 
@@ -984,6 +997,7 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 UDP reconnect component 准备 | 3009 | `udp-reconnect-regression-20261130/results.csv`（ef417f4663） | rc0、1 udp_lib_hash4 entry/package，冻结NativeABI |
 | case 1 UDP adapter host dry-run | host | `udp-reconnect-regression-20261130/results.csv`（ef417f4663） | rc0、3 planned windows，scope/publisher/controller均/udp-hash4 |
 | case 1 UDP reconnect finite preflight | 3012 | `udp-reconnect-regression-20261130/analysis.md`、`results.csv`（f62974b941） | rc0，reported-send-attempt pps205,673.5/668,581/201,920，contained2/6/2，总15invocations/非零exit0/非空stderr0；1trusted0verified、pubrestore1/1/errors0、loop/controller0；12邻居短窗见§二，非30s cohort或成功交付吞吐 |
+| case 1 UDP reconnect 完整三窗 | 3015 | `experiments/usecases/uc1-specialized/udp-reconnect-regression-20261130/analysis.md`、`results.csv`（64842d2dbb） | 4vCPU/2GiB，reported-send-attempt pps123,555/608,958.5/171,212，修正对前/后4.928643×/3.556751×；contained13/72/24，总113rc0/stderr0、109完整+4partial/0whollyoutside；1trusted0verified、pubrestore1/1/errors0、更新3.165147/1.137474ms；12邻居窗/host/诊断见§二；非交付吞吐或完整因果证明 |
 | case 1 Apache 应用准备 | 2927 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 0；Apache 2.4.58-1ubuntu8.20、APR 1.7.2-3.1ubuntu0.1、APR-util 1.6.3-1.1ubuntu7.1，1,539 kB 包；未编译组件/镜像 |
 | case 1 Apache 首次 preflight | 2929 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1、ConnectionReset104；原版预热 1 请求/5.01 s（0.20 req/s）、39 read errors / 1 timeout，时延样本缺失；trusted 2、发布恢复 2/2、错误 0；关闭后 sockets 0 |
 | case 1 Apache 原版诊断 | 2931 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1；0 请求/5.01 s、81 read errors / 0 timeout；31 UID 查找失败、31 child abort、31 缺 libgcc_s unwind；无组件；正常关闭 0 / sockets 0 |
