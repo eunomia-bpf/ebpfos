@@ -1,0 +1,36 @@
+{
+  "question": "TTWU_QUEUE on/off and nginx-on PostgreSQL-off, with both real services in one boot.",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "target": "ttwu_queue_wakelist",
+  "source": "kernel/sched/core.c",
+  "recipe": "kernel/sched/.core.o.cmd",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ttwu-off-retained-20261130/package",
+  "change": "Force the existing TTWU_QUEUE guard off; the original caller follows its synchronous activation path. The existing entry is marked used so the frontend retains its now constant-false body.",
+  "phases": [
+    "global-on",
+    "global-off",
+    "nginx-on-postgres-off"
+  ],
+  "nginx_connections": 200,
+  "nginx_threads": 4,
+  "postgres_clients": 250,
+  "postgres_threads": 4,
+  "postgres_scale": 1,
+  "postgres_query": "read-only",
+  "warmup_seconds": 5,
+  "duration_seconds": 20,
+  "guest_memory_mib": 8192,
+  "timeout_seconds": 600,
+  "cpus": 4,
+  "repeat": false,
+  "global_setting": "Frozen non-RT default TTWU_QUEUE on. Global-off uses one Source component globally; scoped phase uses it only in PostgreSQL task/cgroup view.",
+  "primary_sources": [
+    "https://lkml.iu.edu/2110.0/04072.html"
+  ],
+  "scope": "Server and client tasks belong to each workload cgroup. The selection follows current waker task/cgroup view, not every wakee or softirq. No prediction of the upstream RT latency effect on these services.",
+  "source_patch": "experiments/perf/realtime/scheduler-scopes-20261130/ttwu-off.patch",
+  "default_phase": "global-on",
+  "scoped_phase": "nginx-on-postgres-off",
+  "scoped_application": "postgres",
+  "hypothesis": "Queued wakeups trade runqueue lock contention for deferred wakeup work. This exploratory service pair tests whether nginx throughput and PostgreSQL latency respond differently; all signs and errors are reported."
+}

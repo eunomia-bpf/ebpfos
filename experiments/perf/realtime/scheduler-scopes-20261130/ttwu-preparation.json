@@ -1,0 +1,81 @@
+{
+  "target": "ttwu_queue_wakelist",
+  "source": "/workspaces/repository/kernel/kernel/sched/core.c",
+  "definition": null,
+  "recipe": "kernel/sched/.core.o.cmd",
+  "source_patch": "experiments/perf/realtime/scheduler-scopes-20261130/ttwu-off.patch",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "original_field_facts": true,
+  "native_entry_abi": true,
+  "functions": [
+    "ttwu_queue_wakelist"
+  ],
+  "definitions": {},
+  "preamble": null,
+  "original_callee_imports": [],
+  "support_functions": [],
+  "entry_functions": [
+    "ttwu_queue_wakelist"
+  ],
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "core.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file core.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file core.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "package": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ttwu-off-retained-20261130/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ttwu-off-retained-20261130/core.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ttwu-off-retained-20261130/source-overlay.json",
+  "entries": [
+    {
+      "object": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ttwu-off-retained-20261130/bound/bound-0.o",
+      "program": "ttwu_queue_wakelist",
+      "target": "ttwu_queue_wakelist",
+      "tier": "auto",
+      "source_sections": [
+        ".text.ttwu_queue_wakelist"
+      ],
+      "text_target": true,
+      "scope_records": {
+        "ttwu_queue_wakelist": {
+          "source_origins": {
+            "ttwu_queue_wakelist": {
+              "compiler_generated": false,
+              "definition": {
+                "file": "/ebpfos/source/kernel/sched/core.c",
+                "line": 3958,
+                "linkage_name": "",
+                "name": "ttwu_queue_wakelist",
+                "unit": "/ebpfos/source/kernel/sched/core.c"
+              },
+              "inlined": [],
+              "instructions_without_location": 0,
+              "locations_without_source_scope": 0,
+              "outlined_source_gaps": null,
+              "source_owners": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

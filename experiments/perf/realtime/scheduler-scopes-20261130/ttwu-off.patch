@@ -1,0 +1,15 @@
+--- a/core.c
++++ b/core.c
+@@ -3955,9 +3955,9 @@
+ 	return false;
+ }
+ 
+-static bool ttwu_queue_wakelist(struct task_struct *p, int cpu, int wake_flags)
+-{
+-	if (sched_feat(TTWU_QUEUE) && ttwu_queue_cond(p, cpu)) {
++static __attribute__((used)) bool ttwu_queue_wakelist(struct task_struct *p, int cpu, int wake_flags)
++{
++	if (false && ttwu_queue_cond(p, cpu)) {
+ 		sched_clock_cpu(cpu); /* Sync clocks across CPUs */
+ 		__ttwu_queue_wakelist(p, cpu, wake_flags);
+ 		return true;
