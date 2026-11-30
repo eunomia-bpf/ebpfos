@@ -467,3 +467,20 @@ files; test-message delay patches are not proposal inputs. Namespace and
 overlayfs headers remain the frozen inputs, so header/layout dependencies
 will appear as actual preparation results. These are host component jobs;
 the table's guest exit-code cells stay unchanged until a guest runs.
+
+
+Job2981 returns1 on a nonzero patch request for ff7c73fca793. Its raw
+cache contains2854patches and30comparison pages. The same API request
+subsequently returns0 and3265bytes; job2987 resumes with the retained
+cache. An intermediate cache scan finds18614member commits and185
+published hunk-context candidates, with the same3inline C and4shell
+program matches. These are intermediate inventory numbers.
+
+The six committed source proposals pass their existing producer CLI host
+dry runs and enter the heavy queue as2989(528b383dc35d),2990(8189ab688f5a),
+2991(7eb84d54fac5,two roots),2992(01cbebb42070),2993(077ab8985ee2),and
+2994(21b9aa3b8025). Each exact trial request names laneVIEW and its own
+source patch; the requested memory reference is4GiB and observed available
+memory before submission is24GiB. Their receipts are pending at this
+record. The table has separate preparation job, return code, entry count
+and stage columns; it still contains2measured guest pairs and2differences.
