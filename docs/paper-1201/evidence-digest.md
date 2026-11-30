@@ -35,6 +35,8 @@
 - ext4 Native 的同一次启动比较 2472 在回滚后 panic，跳进 int3 填充的已释放代码。见第 8 项和 RQ4。
 - ~~两组合运行（2385/2400）是不计时的功能窗口，没有"两个组合同时运行时各自表现"的数字。~~ **11-28 有了（2251，`dual-pg-2251/interpretation.md`，0b26b3fbba）**：两个 PostgreSQL 作用域同时在线，30 s 三窗、各自分别记 TPS 与 p99——第 1 窗 A（上游）541.364003 TPS / 142.917 ms、B（镜像）553.063945 / 132.297 ms。限制同记录原文：**一个作用域演示、不是五对、不作单窗因果判定**；B 不是从 boot 起未处理（两服务在计时前都已初始化，A 的候选在未计时的全局引导期对 B 可见）；第三窗 A 只有保留行（"at least 558.164972"），A/B 的最终统计被截断。
 
+**PostgreSQL 256-client 接续计划（67d6803f55，尚无新运行）**：同一 sched_tick 组件准备复用到 **256 clients / 8 threads、max_connections 288、4 GiB、8 guest CPUs** 的 image/candidate/image 三个 30 s 窗口。host 有 **16 CPUs**，冻结 CONFIG_NR_CPUS=**8**，所以该计划不是 16 核或 96 核扩展结果；先前 **128-client** 的 2925 数字保留。新计划的 TPS/p99、邻居、scope/tier、更新恢复及 host 数值要由实际新运行给出，此发布点无新结果行，不以旧 cohort 填充。
+
 **11-30 上游 NEXT_BUDDY 决策函数的整机/作用域比较（2932 producer、2936，1f32d1e873）**：`experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`。同一四 vCPU / 8,192 MiB guest 中 nginx（200 连接）与只读 PostgreSQL（scale 1、250 clients）并发，每阶段预热 5 s、计时 20 s；三个阶段各两项命令与 controller 全返回 0，socket/HTTP/事务错误 0。global-on 和 nginx-only 各加载 trusted 1、发布恢复 1/1、findings 0；服务与客户端均记录在对应 cgroup。下面六项应用观测都保留；同次启动有阶段顺序与共享调度状态，主机 load1 max 6.9、vCPU runnable wait 49,930.784506 ms，日志 OOM/WARNING/BUG/Oops 0。
 
 | 2936 设置 | nginx req/s | nginx p99 ms | PostgreSQL TPS | 平均延迟 ms |
@@ -251,7 +253,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 ### Case 1 按进程的内核配置
 
-**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。
+**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。
 
 计划的决定性数字：
 - 其他进程相对各自最佳整机配置的吞吐和延迟；
@@ -317,6 +319,27 @@ DATA 从十份原 run-output.tar.gz 的官方 memcached.json / nginx-peer.txt �
 **11-30 ext4 cached overwrite 准备（8e137a7b88、0562f0a5d2）**：已提交 CSV 的四项准备结果均为 rc **0**：host component dry-run 为 **1** requested root；guest-launch dry-run 为 **3** planned windows，配置 **4 vCPU / 2 GiB**、snapshot ext4；job **2985** 生成 **1** 个官方 libMicro pwrite 静态程序（固定 revision f5dbb6e036398048f079c989e214a6d72aaa9aba）；job **2986** 为 stable a11dedb18cd0 的完整 `ext4_block_write_begin` 生成 **1 entry**，package present，不重建 image。该 CSV 发布点尚无 guest 性能或 folio-order 观测；analysis 中的 queued 文字早于这两个已提交完成行。planned image/fixed/image 三个 30 s 窗口不是执行结果，masked PFN/nonpresent mapping 的 folio order 保留为 unknown。
 
 **ext4 finite preflight 的实际记录（2988/2995/2996，91e7e48196）**：2988 rc **0**，三个 **3 s** image/fixed/image 窗口的 contained official libMicro invocations **1,177/994/1,043**，usecs/call 中位各 **0.273/0.273/0.273**；负的 individual timer-adjusted medians 也留在 raw。实际 **1 trusted/0 verified、发布恢复1/1、两次 update0/detach0**。folio observer 因冻结 PROC_PAGE_MONITOR 接口不存在报 FileNotFound，order 为 unknown。2995 rc **0**，正常完成三窗/发布恢复1/1，observer 为 tracefs EINVAL，未发布每窗数值；2996 rc **1**，仍有 observer EINVAL，并发生 driver NameError(target)，本地 adapter 随后修正（4efe8368c1）。这三次按序保留，均非完整 30 s cohort；folio order 没有可用观测，不能由准备完成推断 large-folio 回归已被触发。
+
+**ext4 修正体的一次完整 cohort（2998，20b0afadbb、8636bb854a）**：冻结 c642/Native、4 vCPU/2 GiB、同一次真实 KVM 的 image/fixed/image 三个 30 s 窗口；完整 stable a11dedb18cd0 的 `ext4_block_write_begin` 只发布给 /libmicro，网络邻居保留 image。官方 libMicro pwrite_u1k、每 invocation 200 samples、1,024 B pwrite，报告 invocation medians 的中位数：
+
+| 窗口 | usecs/call 中位 | 完整落窗 invocations | invocation 中位最小/最大 usecs/call |
+|---|---:|---:|---:|
+| image before | 0.253 | 9,075 | −5.055 / 0.793 |
+| scoped fixed | 0.263 | 9,942 | −2.388 / 0.573 |
+| image after | 0.253 | 9,680 | −5.683 / 0.563 |
+
+修正窗比前后两个 image 窗均 **+0.010 µs/call（+3.952569%）**；计时越低越好，这一观察是成本。未将其倒数称为吞吐。全部 **28,971** 次 invocation rc **0**，**225** 个负的 timer-adjusted vendor medians 与 **1** 个零值保留；**268** 次窗外、**6** 次跨界分别保留时钟和 overlap，不整次归进某窗。短 invocation、默认 batch、计时量化和开销修正均影响解释。
+
+| 原策略邻居 | Before req/s | Fixed req/s | After req/s | Before p99 ms | Fixed p99 ms | After p99 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| http/selected | 774.313336 | 785.121934 | 790.363398 | 15.752054 | 15.350876 | 15.945498 |
+| http/peer | 782.737416 | 792.700718 | 783.136524 | 15.644802 | 15.356816 | 16.416007 |
+| redis/selected | 787.885465 | 840.644037 | 820.013845 | 18.808747 | 16.056220 | 17.951860 |
+| redis-get/selected | 780.564539 | 829.559649 | 821.297122 | 18.561082 | 16.530530 | 17.668794 |
+
+实际 **1 trusted/0 verified、发布恢复1/1、两次 policy update0（0.575652/0.091762 ms）、detach0**，official loop/loader 均 **0**；**8,000** Redis keys 一致、HTTP continuity/client errors **0**、kernel BUG/Oops/panic/WARNING **0**。窗口 host load1 max **9.27/8.72/9.77**，各 4/4 vCPU 可读、runqueue wait **22.159198/21.192530/21.708660 s**。全程末尾缺 **4** 个 vCPU samples，整运行 wait **71.369001 s** 只覆盖最后可读 **105.561 s**，不是完整 **116.378 s**；与窗口值分开报告。controller 保留 **6** 条 missing /proc/*/task/*/children；逐 invocation stderr 全为官方 Running duration 提示。
+
+folio observer 仍为 tracefs **EINVAL/define**、order **unknown**；没有 per-entry hardware witness。program **6** 被观测 **87** 次，但 run_cnt/run_time_ns 均 **0**，两者都不能推断执行与否。libMicro 的实际 self-cgroup 未导出，已有证据是 startup echo0、exec/fork 继承与 rule cgroup **13**，邻居 after/rollback 的 cgroup 文件实际为 root。pwrite 只检查返回 **1024**，**没有 file-content oracle**。因此这条是具名官方负载上的 scoped repair 比较，尚未证实大 folio 回归被重现或消除，也未分离 0.010 µs 的因果来源；arena compat 隔离不提供验证或安全证明。独立结果复核已完成（8636bb854a）；DATA 重读原 archive 的 **28,971** 份 vendor median/sample/size 与 stderr、重算全部 invocation 时钟归属及三个窗口，并核对 **12** 个邻居窗口/host 字段与提交 CSV 一致。
 
 ### Case 2 agent 以普通用户改自己的内核
 
@@ -893,7 +916,8 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 ext4_block_write_begin producer | 2986，无 guest | `ext4-overwrite-regression-20261130/results.csv`（0562f0a5d2） | rc 0，1 entry、package present；stable a11dedb18cd0，无 image rebuild；guest 性能、实际 folio order 尚无观测 |
 | case 1 ext4/libMicro finite preflight 三窗 | 2988 | `experiments/usecases/uc1-specialized/ext4-overwrite-regression-20261130/analysis.md`、`results.csv`（91e7e48196） | rc0、3×3s；contained invocations1,177/994/1,043，median0.273/0.273/0.273us/call；1trusted/0verified、pubrestore1/1、两update0/detach0；FileNotFound/PROC_PAGE_MONITOR缺失，folio order unknown，负的逐invocation调整中位保留 |
 | case 1 ext4/libMicro tracefs preflight | 2995 | `ext4-overwrite-regression-20261130/analysis.md`、`results.csv`（91e7e48196） | rc0、3 windows/发布恢复1/1；工作负载正常，observer EINVAL、folio order unknown；CSV未给每窗数值，非30s cohort |
-| case 1 ext4/libMicro adapter preflight | 2996 | `ext4-overwrite-regression-20261130/analysis.md`、`results.csv`（91e7e48196） | rc1、observer EINVAL且driver NameError(target)，本地修正4efe8368c1；没有完成的30s cohort，不补每窗值或folio order |
+| case 1 ext4/libMicro adapter preflight | 2996 | `ext4-overwrite-regression-20261130/analysis.md`、`results.csv`（91e7e48196） | rc1、observer EINVAL且driver NameError(target)，本地修正4efe8368c1；该次没有完成的30s cohort，不补每窗值或folio order |
+| case 1 ext4/libMicro repair 三窗 cohort | 2998 | `experiments/usecases/uc1-specialized/ext4-overwrite-regression-20261130/analysis.md`、`results.csv`（20b0afadbb、8636bb854a） | 4vCPU/2GiB，image/fixed/image各30s；median0.253/0.263/0.253us/call，修正窗+0.010us/+3.952569%成本；完整落窗9,075/9,942/9,680，总28,971/rc0，225负/1零/268窗外/6跨界；1trusted/0verified、发布恢复1/1、两update0/detach0；12邻居窗口、host/6条observer诊断见§二；folio unknown，无逐入口见证或file-content oracle |
 | case 1 Apache 应用准备 | 2927 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 0；Apache 2.4.58-1ubuntu8.20、APR 1.7.2-3.1ubuntu0.1、APR-util 1.6.3-1.1ubuntu7.1，1,539 kB 包；未编译组件/镜像 |
 | case 1 Apache 首次 preflight | 2929 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1、ConnectionReset104；原版预热 1 请求/5.01 s（0.20 req/s）、39 read errors / 1 timeout，时延样本缺失；trusted 2、发布恢复 2/2、错误 0；关闭后 sockets 0 |
 | case 1 Apache 原版诊断 | 2931 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1；0 请求/5.01 s、81 read errors / 0 timeout；31 UID 查找失败、31 child abort、31 缺 libgcc_s unwind；无组件；正常关闭 0 / sockets 0 |
