@@ -155,7 +155,7 @@ exit "$status"
   if a.server=='memcached':
    script=script.replace('wrk --latency -t4 -c32 -d5s http://127.0.0.1:8080/ > /output/nginx-warm.txt 2>/output/nginx-warm.stderr',
        '/usr/bin/python3.12 /guest-run.py warm setup memcached > /output/nginx-warm.txt 2>/output/nginx-warm.stderr',1)
-  quit=('/usr/sbin/apache2 -f /tmp/apache.conf -k graceful-stop'if a.server=='apache'else'$bb kill -TERM $($bb cat /tmp/memcached.pid)')
+  quit=('/usr/sbin/apache2 -f /tmp/apache.conf -k graceful-stop'if a.server=='apache'else'if [ -r /tmp/memcached.pid ]; then $bb kill -TERM $($bb cat /tmp/memcached.pid); fi')
   script=script.replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :',
       quit+' > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :\n'+
       '$bb cat /proc/$($bb cat /tmp/peer-nginx/nginx.pid)/cgroup > /output/peer-cgroup 2>/output/peer-cgroup.stderr || :\n'+

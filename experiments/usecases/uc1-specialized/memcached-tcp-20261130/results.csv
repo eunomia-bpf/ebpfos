@@ -29,3 +29,5 @@ host,preflight-prepare-only,0,,,memcached,,,startup readiness repair and actual 
 2984,cohort,0,4,candidate,nginx-original-neighbour,22982.76,4.86,root cgroup;concurrent wrk4threads32connections30s
 2984,paired-median,0,all5,candidate-control,memcached,55589.159999999996,-0.3679999999999999,throughput_pct=115.05684005553611
 2984,paired-median,0,all5,candidate-control,nginx-original-neighbour,2380.649999999998,-1.0599999999999996,throughput_pct=11.555369814062733
+2984,post-timing-cleanup,0,all10,all,memcached,,,10missingPIDfile+10kill-noPID diagnostics after normal shutdown/drain;raw retained
+2984,host-observation,0,1and3,control,host,,,8missing final vCPU observations;runqueue waits are last-readable intervals
