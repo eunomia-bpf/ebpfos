@@ -4,6 +4,8 @@
 
 供operator挑选的应用与功能数字；完整逐臂、失败和准备记录均在§九。
 
+[可绘图数据与PDF](figures/)：29个CSV、551行、41个来源提交；每行保留job/record/commit/source_field及指标/统计/范围/条件。对应29张PDF由单一[matplotlib脚本](figures/plot.py)生成：`python3 docs/paper-1201/figures/plot.py`（依赖matplotlib）。图中范围是观察范围而非CI，缺失臂显示N/A；各配置六数沿用MEASURE定义。
+
 | 范围 | 已测数字与比较条件 | Job | 记录 · commit |
 |---|---|---|---|
 | 整镜像 | 每负载10对；Native/AOT吞吐成本比 nginx **1.142**、PG **1.058**、Redis GET/SET **1.014/1.067**。 | 1950–1952 | [nginx](../../experiments/final-real-applications/nginx-1950/analysis.md) · `22c261a3be`；[PG](../../experiments/final-real-applications/postgres-1951/analysis.md)；[Redis](../../experiments/final-real-applications/redis-1952/analysis.md) · `b8975db07e` |

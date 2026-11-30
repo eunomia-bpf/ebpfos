@@ -947,3 +947,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA（20:30 figures任务）：新增figures下29CSV/551rows，每行job/record/commit/source_field和单位/统计/样本数/范围/条件。固定六数从4个MEASURE终局行复制，涵盖AOT/Native成本、切换/并发、五cases、整组件/更新流、fast paths、scheduler、regression pins、view和actual verified-tier loads；配对范围非CI，单臂/顺序窗/失败和缺失分开，空值非0。数据逐格对源并查提交，不运行新guest；绘图脚本和PDF随后完成，正文未改。
 
 2026-11-30 DATA figures源重核：normal诊断CSV的HTTP/Mem重试使用短名，按原组件别名+function/program归并后最新11identities=3verified/8rejected/0infra，历史15attempts=3/8/4保持；图表CSV补明alias映射。UDP/ext4 benchmark行用contained invocation median，HTTP/Redis行用issue-window count/seconds，不混称median。n为本行明确汇总的输入/配对数，未知底层请求样本数不据此补造。
+
+2026-11-30 DATA figures完成：29CSV/551rows/41source commits，plot.py106lines、并行渲染29PDF；294直接source cells精确一致，所有来源提交存在。4张总览逐图检查+DNS/ROS2/verified-tier放大复核；29PDF单页、非空、文本边界0裁切；最新11roots=3verified8rejected0infra/历史15=3/8/4保留，缺失AOT pair为N/A无数值轴。命令python3 docs/paper-1201/figures/plot.py；matplotlib运行依赖，PDF检查仅用PyMuPDF；未改正文/内核/镜像或运行guest。
