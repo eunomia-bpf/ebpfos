@@ -1,0 +1,1 @@
+{"command": ["python3", "experiments/perf/realtime/preempt-none-20261130/stock-comparison.py"], "cwd": "/workspaces/repository", "lane": "VERIFY", "group": "kvm", "priority": 0, "memory_gib": 6.0, "task": "3081", "key": "job-3081", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-3081"}

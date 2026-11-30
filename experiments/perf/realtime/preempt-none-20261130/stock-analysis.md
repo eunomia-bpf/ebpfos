@@ -1,5 +1,7 @@
 # Stock configuration and scoped tick comparison
 
+Current status: the coordinator19:05/19:12 instruction cancelled these planned comparisons and the repeated preemption pairs. No further prebuilt/unmodified-kernel comparison runs. Existing Native versus Native-plus-component results remain the use-case comparison. Both3080and3081numbers below are retained records, not grounds to restart this cancelled matrix.
+
 Coordinator18:45/19:00 request. RQ6: 跑成eBPF相比原生的代价？
 RQ7: 按作用域的内核能满足真实需求吗？ This headline comparison addresses
 whether Native/stock gaps reflect configuration, and whether the scoped
@@ -17,7 +19,7 @@ AOT and sched_tick package. No compilation/image replacement. Shape from
 8threads,-N/-Mprepared,max_connections288,snapshot-backed ext4 input.
 Continuous HTTP/Redis neighbours remain root; PostgreSQL in/database.
 The existing5s warmup stays unchanged; its actual transaction count is
-reported, including0. All commands are in stock-config.json.
+reported, including0. Requested commands are archived in stock-requested-commands.json.gz as historical input; the active configuration and launcher were removed.
 
 Four matched baseline boots, each3x30s image-only windows, no graph:
 stock shipped/kernel-default clock; stock with
@@ -38,9 +40,9 @@ full PREEMPT_NONE build. Actual tier,selection,updates/detach are recorded.
 
 Host dry-run then finite stock-shipped3x3s real preflight verifies ext4,
 virtio and services. Its numbers are setup observations. Existing Native/
-AOT service paths need no separate smoke. stock-comparison.py runs all5
+AOT service paths need no separate smoke. The removed stock-comparison.py launcher was prepared to run all5
 formal commands sequentially through the existing CLI, continuing independent
-arms after a failure and retaining each returncode. Raw output is shared
+arms after a failure and retaining each returncode. It is no longer runnable. Raw output is shared
 raw/driver-upgrade/stock-scope-<arm>-20261130, linked from ignored results.
 
 Metrics: pgbench TPS/transactionp99 from raw transaction logs; HTTP/Redis
@@ -94,3 +96,42 @@ Job3080 returned0 in79.897761858s; actual stock clock kvm-clock before/after. Th
 | 2 | postgres/selected | 8417.907163 | 176.849 |
 
 All15rows retained in stock-preflight-results.csv. PostgreSQL warmup completed0transactions; timed total26930 with0failures,26081 assigned to windows and849outside. Its first window has0transactions andno p99, the next705/25376; initialconnection2903.954ms. The raw logs parse without error or missing populations. A report formatting attempt initially rejected the empty p99 field; the report now states undefined instead of inventing a value. No guest replay. The full command matrix remains unchanged after this real-path preflight.
+
+## Stopped job3081: all retained numbers
+
+The coordinator stopped3081. Queue status Killed,receipt returncode1,
+151.077300026s between start/end. No matrix arm finished its full report;
+no stock-adjusted,Native,AOT orfive-pair arm began. The first stock boot
+emitted all3segment-end markers and host workers retained12network rows.
+PostgreSQL final logs andguest export are absent; there is no retained PG
+rate/p99 for these windows and no complete cross-kernel comparison.
+
+Host-side report passedtrue:0errors,0HTTPcontinuityfailures,all8000Redis
+keys matched,0resync deltas. This does not establish the missing guest-side
+checks or arm completion. Six journaled process identities were checked by
+PID andstart_ticks after cancellation;0matching non-zombie processes remain.
+Raw directory: raw/driver-upgrade/stock-scope-stock-shipped-20261130;
+results/stock-scope-stock-shipped-20261130 links it (untracked).
+
+| Segment | Service/side | Requests | Rate/s | p99 ms |
+|---|---|---:|---:|---:|
+| 0 | http/selected | 21916 | 733.527600 | 29.24832 |
+| 0 | http/peer | 24132 | 807.697027 | 29.22056 |
+| 0 | redis/selected | 7825 | 261.902421 | 81.284087 |
+| 0 | redis-get/selected | 7824 | 261.868952 | 78.45571 |
+| 1 | http/selected | 31006 | 1031.109022 | 21.309707 |
+| 1 | http/peer | 31491 | 1047.237767 | 21.097253 |
+| 1 | redis/selected | 11484 | 381.902084 | 67.620051 |
+| 1 | redis-get/selected | 11547 | 383.997158 | 67.866815 |
+| 2 | http/selected | 30565 | 1012.850114 | 22.972601 |
+| 2 | http/peer | 30509 | 1010.994410 | 22.237346 |
+| 2 | redis/selected | 10771 | 356.924868 | 78.341754 |
+| 2 | redis-get/selected | 10887 | 360.768827 | 75.293756 |
+
+One cleanup commit removes the added stock-comparison.py launcher and active
+stock-config.json, archives its input bytes, and removes only the stock boot
+binary/argument/clock adapters added to network.py and kvm_guest. Existing
+Native/AOT paths and all other lanes' edits stay intact. The two modules
+pass Python syntax compilation. No new guest,compiler orimage operation.
+The BBR creating-socket owner prerequisite remains the published layout gap
+(e07a888f3f); the cancelled comparison supplies no route around it.

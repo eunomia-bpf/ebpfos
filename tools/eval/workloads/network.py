@@ -1228,9 +1228,6 @@ def main():
     parser.add_argument('--prepare-neper',action='store_true',help='prepare the official tcp_stream benchmark in the canonical app base')
     parser.add_argument('--run',required=True)
     parser.add_argument('--image',choices=('native','aot'),required=True)
-    parser.add_argument('--boot-image',type=Path,help='retained kernel binary override; no build')
-    parser.add_argument('--guest-kernel-args',default='',help='additional kernel command line')
-    parser.add_argument('--kernel-clock-default',action='store_true',help='leave kernel clock selection unforced')
     parser.add_argument('--seconds',type=int,default=30)
     parser.add_argument('--cpus',default='0-3')
     parser.add_argument('--guest-vcpus',type=int,default=4,help='vCPUs within the frozen kernel NR_CPUS limit')
@@ -1396,7 +1393,7 @@ def main():
                                            out,files,script,name='bootstrap',keep_published=True)
     (out/'launch.sh').write_text(script)
     subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
-    record_inputs(a.tree,out,a.guest_vcpus,extra=[Path(__file__),out/'launch.sh',*files.values(),*([a.boot_image]if a.boot_image else[])])
+    record_inputs(a.tree,out,a.guest_vcpus,extra=[Path(__file__),out/'launch.sh',*files.values()])
     ports={}
     for name in ['selected','peer','redis','replica']:
         port=free_port()
@@ -1571,9 +1568,8 @@ def main():
     payload_directory=tempfile.TemporaryDirectory(prefix='segment-payload-',dir='/var/tmp')if a.within_boot_switches else None
     try:
         startup=json.loads(a.update_stream.read_text()).get('startup_seconds',120)if a.update_stream else 120
-        guest(out/'staging',out,a.boot_image or a.tree/'inputs'/(a.image+'.bzImage'),files,script,'guest',
+        guest(out/'staging',out,a.tree/'inputs'/(a.image+'.bzImage'),files,script,'guest',
               memory_mib=a.memory_mib,cpus=a.guest_vcpus,timeout_seconds=max(180,a.seconds+startup),on_serial=callback,
-              kernel_args=a.guest_kernel_args,require_tsc=not a.kernel_clock_default,
               extra_qemu_args=options,retire_staging=True,staging_root=Path(payload_directory.name)if payload_directory else out/'staging')
     finally:
         stop.set()
