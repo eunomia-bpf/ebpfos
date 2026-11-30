@@ -651,3 +651,11 @@ canonical_paths_rt_data_all_parts,2
 canonical_paths_rt_data_data_analysis,1
 canonical_paths_rt_data_analysis_gaps,4
 forwarding_commit_net_lines,-382
+retirement_canonical_real_moves,2
+retirement_original_report_bytes,693
+retirement_original_csv_bytes,586
+retirement_original_csv_rows,5
+retirement_referenced_compressed_indexes,13
+retirement_compressed_indexes_scanned,49938
+retirement_forwarders_created,0
+retirement_new_executions,0
