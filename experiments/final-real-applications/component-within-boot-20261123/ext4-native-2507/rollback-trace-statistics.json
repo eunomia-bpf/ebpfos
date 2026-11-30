@@ -1,0 +1,42 @@
+{
+  "cpu1": {
+    "entries": "0",
+    "overrun": "0",
+    "commit overrun": "0",
+    "bytes": "0",
+    "oldest event ts": "844.503182",
+    "now ts": "854.240051",
+    "dropped events": "0",
+    "read events": "2232"
+  },
+  "cpu2": {
+    "entries": "0",
+    "overrun": "0",
+    "commit overrun": "0",
+    "bytes": "0",
+    "oldest event ts": "824.040863",
+    "now ts": "854.240304",
+    "dropped events": "0",
+    "read events": "2040"
+  },
+  "cpu0": {
+    "entries": "0",
+    "overrun": "0",
+    "commit overrun": "0",
+    "bytes": "64",
+    "oldest event ts": "843.490478",
+    "now ts": "854.240655",
+    "dropped events": "0",
+    "read events": "1861"
+  },
+  "cpu3": {
+    "entries": "0",
+    "overrun": "0",
+    "commit overrun": "0",
+    "bytes": "148",
+    "oldest event ts": "810.621445",
+    "now ts": "854.238189",
+    "dropped events": "0",
+    "read events": "1861"
+  }
+}

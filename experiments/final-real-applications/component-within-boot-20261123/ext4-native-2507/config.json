@@ -1,0 +1,10 @@
+{
+  "job": 2507,
+  "trial": "1796049349213263345",
+  "reader_job": 2508,
+  "reader_trial": "1796050873150680607",
+  "kernel": "c6426300d8",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261130-ext4-native-callback-kept-inodes-inputs",
+  "extra_program_fd_holder": false,
+  "performance_claim": false
+}

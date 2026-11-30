@@ -1,0 +1,3 @@
+image,run,side,requests,seconds,max_response_gap_ns,connection_errors,passed
+native,20261130-ext4-native-callback-kept-inodes-inputs,selected,2880662,330.0,4235525654,0,True
+native,20261130-ext4-native-callback-kept-inodes-inputs,peer,2945928,330.0,672831897,0,True

@@ -1,0 +1,46 @@
+{
+  "offsets": {
+    "work": 728,
+    "function": 752
+  },
+  "observations": [
+    {
+      "definition": "r:usecase_callback/inode_158_18446744072099236268 0xffffffffa00489ac inode=$retval:x64 callback=+752($retval):x64\n",
+      "error": "[Errno 22] Invalid argument"
+    },
+    {
+      "definition": "p:usecase_callback/queue __queue_work work=$arg3:x64 callback=+24($arg3):x64\n",
+      "error": null,
+      "enabled": true
+    },
+    {
+      "definition": "p:usecase_callback/execute process_one_work work=$arg2:x64 callback=+24($arg2):x64\n",
+      "error": "[Errno 22] Invalid argument"
+    },
+    {
+      "event": "workqueue_queue_work",
+      "addresses": [
+        18446744072104615936
+      ],
+      "error": null
+    },
+    {
+      "event": "workqueue_execute_start",
+      "addresses": [
+        18446744072104615936
+      ],
+      "error": null
+    },
+    {
+      "event": "workqueue_execute_end",
+      "addresses": [
+        18446744072104615936
+      ],
+      "error": null
+    }
+  ],
+  "callbacks": [
+    18446744072104615936
+  ],
+  "scope": "trace observations only; failed registration or absent constructor join stays open"
+}
