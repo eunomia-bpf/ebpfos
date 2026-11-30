@@ -312,7 +312,7 @@ For the M2 recipe, requiring later headers unconditionally would break older fro
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns explicit-path concurrent work and honest identities; [implementation disk policy](../implementation.md) forbids canonical copies. [Design Compilation](../design.md) assigns product compilation to C++ LLVM/libbpf. Snapshot dependencies belong in the orchestration, not duplicated repository rules.
+The [implementation disk policy](../implementation.md) forbids canonical copies. [Design Compilation](../design.md) assigns product compilation to C++ LLVM/libbpf. Snapshot dependencies belong in the orchestration, not duplicated repository rules.
 
 M2's [recorded decision](https://github.com/eunomia-bpf/ebpfos/blob/6e04ccb0873a6d6cce7035f410865dd5d9a642b5/docs/history/m2-busybox-unified-rounds.md) preserved the original recipe and recorded preparation separately from function outcomes. That distinction fits current [Design Measurement](../design.md); the retired unified native route receives no end-state admission credit.
 
@@ -398,7 +398,7 @@ comparison; [analysis/CSV](../../experiments/p-asm-files/BATCH.md). Relative
 include dependencies belong to a compiler snapshot just as shared libraries
 belong to a frozen executable. This adds no product check or runtime gate.
 
-[AGENTS.md](../../AGENTS.md) owns honest experiment scope, and [Design Measurement](../design.md) owns matched source/compiler comparisons. The repaired snapshot contains compiler source, not duplicate canonical assets.
+[Design Measurement](../design.md) specifies matched source/compiler comparisons. The repaired snapshot contains compiler source, not duplicate canonical assets.
 
 #### Notice it early
 
@@ -693,7 +693,7 @@ tags, and default signed `char` differed from Linux's unsigned convention.
 Strict source comparison refuses these actual descriptions. Config first and
 `-funsigned-char` preserve the source contract; complete preprocessed kernel
 declarations stay compressed with the experiment. No source annotation is
-discarded to force compatibility.
+omitted to force compatibility.
 
 The October 12 [native-window differential/CSVs](../../archive/experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
 builds its external oracle module against isolated original source and
@@ -985,7 +985,7 @@ and [class report](../../archive/experiments/sc-static-calls/SCHEDULER-REFERENCE
 
 The [shared compiled-import proof/CSVs](../../archive/experiments/sc-static-calls/COMPILED-CODE-ABI-20261015.md) initially failed its standalone build because the moved helper dereferenced Module with only its forward declaration available. Include llvm/IR/Module.h in the shared header itself. The linker also needs the repository's existing kernel/tools/lib and kernel/tools/include roots for libbpf declarations. Frozen final builds and both initial failures remain in `results/sc-compiled-abi-20261015/`.
 
-The October15 [composed native storage refresh/CSV](../../archive/experiments/u-imports/composed-storage-20261015/analysis.md) reapplies the existing C++ VAR-alias rule to a later common image whose encoder output was stale. All156 eligible VAR targets normalize without renumbering types or changing prototypes/code/data;26 KVM loads recover the two remaining rwlock admissions, retain eleven positives and lose zero. Retained-BTF relinking now consumes that actual input directly, instead of first depending on a pruned DWARF encoder whose output would be discarded. Seven host controls preserve fresh encoding/error behavior and retained idempotence. A final clean-source rebuild reproduces both complete image files; unrelated shared helper symlink work stays excluded. One existing registry group replaces the older fourteen-group accounting assumption. No runtime execution or cost is inferred.
+The October15 [composed native storage refresh/CSV](../../archive/experiments/u-imports/composed-storage-20261015/analysis.md) reapplies the existing C++ VAR-alias rule to a later common image whose encoder output was stale. All156 eligible VAR targets normalize without renumbering types or changing prototypes/code/data;26 KVM loads recover the two remaining rwlock admissions, retain eleven positives and lose zero. Retained-BTF relinking now consumes that actual input directly, instead of first depending on a pruned DWARF encoder whose output would be unused. Seven host controls preserve fresh encoding/error behavior and retained idempotence. A final clean-source rebuild reproduces both complete image files; unrelated shared helper symlink work stays excluded. One existing registry group replaces the older fourteen-group accounting assumption. No runtime execution or cost is inferred.
 
 
 The [SC full indirect-class check/CSVs](../../archive/experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)

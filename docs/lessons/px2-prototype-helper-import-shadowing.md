@@ -82,7 +82,7 @@ remain compressed. No guest program changed or guest run was repeated.
 
 ## Decision and rule location
 
-The [direction runner](../../experiments/proto/archive/loops/loop-counter-direction/run.py) and [width runner](../../experiments/proto/archive/loops/loop-counter-width/run.py) explicitly load the shared helper. The general raw-evidence obligation remains in [AGENTS.md](../../AGENTS.md#execution-evidence); no product admission rule was added.
+The [direction runner](../../experiments/proto/archive/loops/loop-counter-direction/run.py) and [width runner](../../experiments/proto/archive/loops/loop-counter-width/run.py) explicitly load the shared helper. This helper repair adds no product admission rule.
 
 ## Notice it early
 

@@ -18,7 +18,7 @@ Keeping raw zero readings with unresolved cost is honest and inexpensive. A virt
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns honest execution evidence; [Design Performance](../design.md) owns measured costs. The diagnostic reports early timing as unresolved.
+[Design Performance](../design.md) specifies measured costs. The diagnostic reports early timing as unresolved.
 
 ## Notice it early
 

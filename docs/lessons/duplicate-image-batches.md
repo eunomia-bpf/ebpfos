@@ -16,7 +16,7 @@ Independent full batches simplify local experiments but increase peak RAM, guest
 
 ## Decision and rule location
 
-[Implementation Current phase](../../archive/history/2026-10-25-implementation-before-organization.md) says WK is the only full run. Focused checks cover only touched functions; [AGENTS.md](../../AGENTS.md) still requires genuine execution evidence for execution claims.
+[Implementation Current phase](../../archive/history/2026-10-25-implementation-before-organization.md) says WK is the only full run. Focused checks cover only touched functions; execution claims require the actual execution records.
 
 ## Notice it early
 

@@ -395,9 +395,9 @@ Staging an entire shared file is convenient but can publish unfinished dependenc
 
 ## Decision and rule location
 
-[AGENTS.md Git workflow](../../AGENTS.md) owns main-only, explicit staging, lock waiting and commit/push requirements. This lesson adds no new rule.
+Concurrent explicit-path commits still share an index. This lesson adds no new rule.
 
-The October 5 repair restored the implementation already exercised in the guest. Today's [AGENTS.md Git workflow](../../AGENTS.md) owns verified explicit-path commits and preserving concurrent work; its execution-evidence rule limits claims to the actual tested source. No new product gate or provenance list is needed. [Historical kernel repair](https://github.com/eunomia-bpf/ebpfos-linux/commit/f69c1b89772c6ea2167e45b739b81f1e073715f1).
+The October 5 repair restored the implementation already exercised in the guest. Execution evidence applies to the actual tested source. No new product gate or provenance list is needed. [Historical kernel repair](https://github.com/eunomia-bpf/ebpfos-linux/commit/f69c1b89772c6ea2167e45b739b81f1e073715f1).
 
 ## Notice it early
 
@@ -414,7 +414,7 @@ pass 132 host tests and match the entire 49-function measured recipe; no
 new compiler/KVM result comes from the snapshot readback. Original and fixed
 orders and logs are compressed in the cited raw. Verify the selected commit's
 behavior and source dependencies, including command order, rather than assuming
-that an edited hunk preserves the passing worktree. AGENTS.md owns the rule.
+that an edited hunk preserves the passing worktree.
 
 The [packed-result publication/CSVs](../../experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.md)
 repeats the unchecked-command sequence in `d06a1fb36`: Python's CSV writer
