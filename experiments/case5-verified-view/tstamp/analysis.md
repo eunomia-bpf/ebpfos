@@ -385,3 +385,27 @@ archives stay under one brace-expanded path:
 `/workspaces/store/trees/edit-loop-native/raw/{case5-tstamp-20261128,usecase-applications/case5-tstamp-2026112*,usecase-applications/case5-dryreplay-*}`.
 It covers the arm and prepare trees and the two review trees the replays were
 written to.
+
+
+## 2026-11-30 publication-source inventory
+
+The retained 2026-11-28 index covers 401 commits from 26 requested paths;
+63 records name a published function. Those are the historical selection
+numbers above. Publication 1622 contains 1,368 verified names originating
+in 315 distinct source files. The 26-path index does not cover that full
+source set.
+
+The existing tools.eval.views upstream-index entry now defaults to all
+315 publication source files. Its cutoff is explicit and each listing
+cache includes the cutoff date. The configured GitHub CLI supplies API
+requests through its existing login; no credential is copied or printed.
+The 2026-11-30 inventory is written under the persistent tree's
+raw/case5-upstream-20261130, preserving the retained index and patches.
+Its host dry run reports functions=1368, source_files=315, guest=false,
+build=false; the single-path override reports source_files=1.
+
+This inventory step does not execute a guest. timestamp_truncate remains
+outside rc1 / inside rc0; clone_mnt remains outside job2945 rc0 / verified
+inside job2957 rc1. Both functional differences and all earlier measured
+arms remain in their existing CSVs. Further inventory rows need individual
+source/test and runtime results before contributing to a difference count.

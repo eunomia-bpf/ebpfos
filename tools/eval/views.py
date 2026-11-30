@@ -7,9 +7,12 @@ policy are separate records.
 import argparse
 from collections import Counter,defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone
 import csv
 import json
 import os
+import shutil
+import subprocess
 from pathlib import Path
 import sys
 
@@ -40,9 +43,11 @@ def upstream_index(args):
         rows.append(dict(function=item['function'],source=row['source'].replace('/ebpfos/source/',''),
             tier=item['tier'],copies=len(item['copies']),
             bound=sum(bool((c['load'].get('publication')or {}).get('published')) for c in item['copies'])))
-    paths=args.upstream_path or ['fs/overlayfs']
+    paths=args.upstream_path or sorted({r['source'] for r in rows if r['tier']=='verified'})
+    until=args.upstream_until
+    listing_stamp=until[:10].replace('-','')
     if args.dry_run:
-        print(json.dumps(dict(functions=len(rows),paths=paths,guest=False,build=False)));return
+        print(json.dumps(dict(functions=len(rows),source_files=len(paths),until=until,guest=False,build=False)));return
     args.out.mkdir(parents=True,exist_ok=True)
     with (args.out/'publication-1622.csv').open('w',newline='')as stream:
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
@@ -51,11 +56,14 @@ def upstream_index(args):
         result=[]
         for page in range(1,20):
             url='https://api.github.com/repos/torvalds/linux/commits?'+urlencode(dict(
-                path=path,since='2026-08-09T00:00:00Z',until='2026-11-28T23:59:59Z',per_page=100,page=page))
-            target=args.out/('listing-'+path.replace('/','_')+'-'+str(page)+'.json')
+                path=path,since='2026-08-09T00:00:00Z',until=until,per_page=100,page=page))
+            target=args.out/('listing-'+listing_stamp+'-'+path.replace('/','_')+'-'+str(page)+'.json')
             if target.exists():items=json.loads(target.read_text())
             else:
-                with urlopen(url,timeout=60)as response:body=response.read()
+                if shutil.which('gh'):
+                    body=subprocess.run(['gh','api',url],check=True,capture_output=True).stdout
+                else:
+                    with urlopen(url,timeout=60)as response:body=response.read()
                 target.write_bytes(body);items=json.loads(body)
             result.extend(items)
             if len(items)<100:break
@@ -542,6 +550,8 @@ def main():
     parser.add_argument('--out',type=Path)
     parser.add_argument('--upstream-index',action='store_true')
     parser.add_argument('--upstream-path',action='append')
+    parser.add_argument('--upstream-until',default=datetime.now(timezone.utc).strftime('%Y-%m-%dT23:59:59Z'),
+        help='upstream listing cutoff in UTC; default is today')
     parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--tree',type=Path,default=Path('/workspaces/store/trees/edit-loop-native'))
     parser.add_argument('--prepare-runtime',action='store_true')
