@@ -260,6 +260,13 @@ def events(path, *, event_names=None, decode_fields=False):
                        event=fields['event'], detail=fields['detail'])
             if decode_fields:
                 row['_fields'] = dict(DETAIL_FIELDS.findall(row['detail']))
+                # Stock workqueue start/end print "function NAME", while
+                # queue_work prints "function=NAME". Retain one field spelling
+                # for the same callback identity across the three events.
+                if row['event'] in ('workqueue_execute_start','workqueue_execute_end'):
+                    function = row['detail'].partition(' function ')[2].split()
+                    if function:
+                        row['_fields']['function'] = function[0]
             yield row
 
 
