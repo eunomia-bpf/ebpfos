@@ -282,7 +282,25 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 **Memcached 的运行依赖、组件与 KVM preflight（2978/2979/2982，dcb62ce905、b9869f66a7）**：2978 运行依赖 staging rc **0**，host client 已可加载；2979 producer rc **0**、产出 inet_accept/tcp_close **2 entries**。host pycompile 与独立 prepare-only 均 rc **0**，seed 在真实 11211 连接可用后才写入，修正的是 daemonize/listen 的准备竞态。
 
-2982 KVM preflight rc **0**：**2 个实际 fast GET / 564 B**，五种替代形式、fragment 和发布前后响应与原版匹配，完整性不符 **0**。官方 memtier **1 s** setup load 完成 **234,986 GET、234,931.97 ops/s、p99 0.551 ms、misses 0**；kernel queued **234,986 回复 / 66,266,052 B**。实际 **2 trusted / 0 verified、发布恢复 2/2、错误 0**；shutdown **0**、drain **0.101455 s**、结束进程/socket **0/0**，nginx peer 在 root cgroup。wakeup **0** 只覆盖记录的 leader IDs。这是一秒准备观测，五对 cohort 的吞吐/p99 尚未发布，不提供候选相对原版的性能比或 verifier 证明。
+2982 KVM preflight rc **0**：**2 个实际 fast GET / 564 B**，五种替代形式、fragment 和发布前后响应与原版匹配，完整性不符 **0**。官方 memtier **1 s** setup load 完成 **234,986 GET、234,931.97 ops/s、p99 0.551 ms、misses 0**；kernel queued **234,986 回复 / 66,266,052 B**。实际 **2 trusted / 0 verified、发布恢复 2/2、错误 0**；shutdown **0**、drain **0.101455 s**、结束进程/socket **0/0**，nginx peer 在 root cgroup。wakeup **0** 只覆盖记录的 leader IDs。这是一秒准备观测，不提供候选相对原版的性能比或 verifier 证明；后续 2984 五对结果见下。
+
+**11-30 Memcached 五对 cohort（2984，ecc5e7fd3e、cae6269ccd）**：同一 immutable 256 B / flags 0 / TTL 0 ASCII GET key，官方 memtier 4 threads × 8 clients、pipeline 1，原策略 nginx 并发；五对十个 30 s 臂各完成一次、job rc **0**。作用域外 peer 始终保留 root/image 策略。
+
+| Pair | Image GET/s | Scoped GET/s | Image p99 ms | Scoped p99 ms | nginx image/scoped req/s | nginx image/scoped p99 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 48294.28 | 103950.31 | 2.927 | 2.511 | 20407.12/22605.75 | 6.59/5.91 |
+| 1 | 48314.52 | 103903.68 | 2.879 | 2.511 | 20593.87/22603.58 | 6.19/4.80 |
+| 2 | 47941.14 | 106210.02 | 2.927 | 2.623 | 20116.76/23166.28 | 5.90/5.04 |
+| 3 | 46776.17 | 100561.12 | 2.975 | 2.639 | 20534.57/23208.69 | 5.92/4.85 |
+| 4 | 49924.92 | 104234.26 | 2.815 | 2.431 | 20602.11/22982.76 | 5.92/4.86 |
+
+**逐对差的中位数**：Memcached **+55,589.16 GET/s、+115.056840%（2.150568×）**，p99 **−0.368 ms / −12.782216%**；原策略 nginx **+2,380.65 req/s / +11.555370%**，p99 **−1.06 ms / −17.905405%**。邻居保留策略的同时性能改善，减少 server 工作带来的共享资源释放是可能因素，未单独分离其因果贡献。
+
+全部 **22,803,635 GET** 完成，其中 candidate **15,565,978**；候选每臂的 queued counter 等于官方 Count、每回复 **282 B**，queued bytes 合计 **4,389,605,796 B**。这是本组计数一致的观察。所有臂 misses **0**、client commands rc **0**、before/after **20** 次字节比较相同、integrity **0**；五候选各 **2 trusted / 0 verified、发布恢复 2/2、错误 0**。in-guest shutdown **0**，结束进程/socket **0/0**，drain **0.052633–0.893935 s**。trusted/arena compat 的隔离结果不提供 verifier 证明；expiry、LRU/hit statistics 或可变 key 语义未由该 immutable GET 组建立。
+
+原始诊断同时保留：十臂各有 **1** 条 missing pidfile 与 **1** 条 kill-without-PID，合计 **10+10** 条，出现在成功的 in-guest shutdown/drain 已移除 pidfile 之后；属于 post-timing 冗余 cleanup，未删除任何臂。host load1 max **3.30–6.26**，可读 runqueue wait **14.75672–28.43456 ms**；pair **1/control、3/control** 缺全部 4 个 final vCPU samples（共 **8** 个缺失观察），其值只覆盖最后可读区间，不能当作精确全窗总值。Native/BPF 与共享主机效应仍在；wakeup 观察仍限于先前记录的 leader IDs。
+
+DATA 从十份原 run-output.tar.gz 的官方 memcached.json / nginx-peer.txt 重读，20 项服务 rate/p99 与 results.csv 全相同；实际 publication 的 trusted 计数、发布/恢复与最后 drain 也已核对。上述百分比均为五个逐对百分比的中位数。
 
 ### Case 2 agent 以普通用户改自己的内核 —— 部分
 
@@ -830,10 +848,11 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 Memcached client 运行依赖诊断 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（2bbd07fd9c） | client --version rc 127；缺 libevent core/extra/pthreads/openssl 四项运行依赖；同一 staging 已补依赖；rps/p99 未测 |
 | case 1 Memcached libevent runtime 准备 | 2972 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（bad62b714f） | rc 0；暂存 4 个 libevent 包，随后发现的 libevent-core 传递依赖已加入 staging；host component dry-run rc 0；无 guest 吞吐/p99 |
 | case 1 Memcached client 传递依赖诊断 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（bad62b714f） | client rc 127，残留缺 libevent-core-2.1.so.7；原诊断保留；rps/p99 未测 |
-| case 1 Memcached event-core 准备 | 2978 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（dcb62ce905） | rc 0；运行依赖包就绪，host client 可加载；尚无 cohort 性能结果 |
+| case 1 Memcached event-core 准备 | 2978 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（dcb62ce905） | rc 0；运行依赖包就绪，host client 可加载；本条为依赖准备，2984 cohort 另列 |
 | case 1 Memcached receive 组件 | 2979 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（dcb62ce905） | producer rc 0、2 entries（inet_accept/tcp_close）；port 11211、不生成 HTTP Date；未据此声称 guest 执行 |
 | case 1 Memcached guest adapter 准备 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（dcb62ce905） | pycompile/prepare-only rc 0；seed 等真实 11211 连接可用，保留 5 s socket timeout；不计吞吐窗口 |
 | case 1 Memcached KVM preflight | 2982 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（b9869f66a7） | rc 0；2 fast GET / 564 B，五替代形式+fragment 匹配、完整性 0；官方 1 s load 234,986 GET / 234,931.97 ops/s / p99 0.551 ms / misses 0；queued 234,986 / 66,266,052 B；trusted 2/verified 0、发布恢复 2/2、错误 0；shutdown 0、drain 0.101455 s、pids/sockets 0；leader-only wakeups 0；非五对 cohort |
+| case 1 Memcached 五对与原策略 nginx | 2984 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（ecc5e7fd3e、cae6269ccd） | 五对十个 30 s 臂一次完成、rc 0；Memcached 配对中位 **+55,589.16 GET/s（+115.056840%，2.150568×）/ p99 −0.368 ms（−12.782216%）**；nginx peer **+2,380.65 req/s（+11.555370%）/ −1.06 ms（−17.905405%）**；22,803,635 GET / misses 0，candidate 15,565,978 / 4,389,605,796 B；trusted 2/verified 0、发布恢复 2/2、错误 0；drain 0.052633–0.893935 s、pids/sockets 0；10+10 条 post-timing cleanup 诊断、8 个 final vCPU 观察缺失均保留；逐对值与 host 限界见 §二 |
 | case 1 Apache 应用准备 | 2927 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 0；Apache 2.4.58-1ubuntu8.20、APR 1.7.2-3.1ubuntu0.1、APR-util 1.6.3-1.1ubuntu7.1，1,539 kB 包；未编译组件/镜像 |
 | case 1 Apache 首次 preflight | 2929 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1、ConnectionReset104；原版预热 1 请求/5.01 s（0.20 req/s）、39 read errors / 1 timeout，时延样本缺失；trusted 2、发布恢复 2/2、错误 0；关闭后 sockets 0 |
 | case 1 Apache 原版诊断 | 2931 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1；0 请求/5.01 s、81 read errors / 0 timeout；31 UID 查找失败、31 child abort、31 缺 libgcc_s unwind；无组件；正常关闭 0 / sockets 0 |
