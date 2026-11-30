@@ -78,7 +78,7 @@ def retain_runtime_package(package, out, *, dry_run=False):
     print(json.dumps(report))
 
 
-def restore_runtime_parts(parts, out, *, dry_run=False):
+def restore_runtime_parts(parts, out, *, dry_run=False, package_subdir=None):
     """Restore an existing measured runtime package from its Git transport.
 
     Only the object's existing data/ELF bytes and path metadata are handled;
@@ -89,7 +89,7 @@ def restore_runtime_parts(parts, out, *, dry_run=False):
     import tarfile
     import shutil
     if dry_run:
-        print(json.dumps(dict(parts=list(map(str,parts)),out=str(out),
+        print(json.dumps(dict(parts=list(map(str,parts)),out=str(out),package_subdir=package_subdir,
             archive_bytes=sum(p.stat().st_size for p in parts if p.is_file()),image_compile=False,compile=False)))
         return
     out.mkdir(parents=True,exist_ok=False)
@@ -116,6 +116,7 @@ def restore_runtime_parts(parts, out, *, dry_run=False):
         with tarfile.open(fileobj=io.BytesIO(b''.join(p.read_bytes() for p in parts))) as archive:
             members=len(archive.getmembers())
             archive.extractall(out,filter='data')
+    if package_subdir is not None:out=out/package_subdir
     files=json.loads((out/'files.json').read_text())
     (out/'transport-files.json').write_text(json.dumps(files,indent=2)+'\n')
     common=Path(os.path.commonpath(list(files.values())))
@@ -126,9 +127,10 @@ def restore_runtime_parts(parts, out, *, dry_run=False):
         except ValueError:return value
     files={name:rebase(value) for name,value in files.items()}
     (out/'files.json').write_text(json.dumps(files,indent=2)+'\n')
-    entries=json.loads((out/'entries.json').read_text())
-    (out/'transport-entries.json').write_text(json.dumps(entries,indent=2)+'\n')
-    for entry in entries:
+    entry_path=out/'entries.json'
+    entries=json.loads(entry_path.read_text())if entry_path.exists()else None
+    if entries is not None:(out/'transport-entries.json').write_text(json.dumps(entries,indent=2)+'\n')
+    for entry in entries or []:
         for key in ('object','constant_pool','load_ir'):
             if entry.get(key):entry[key]=rebase(entry[key])
     if directory:
@@ -136,13 +138,13 @@ def restore_runtime_parts(parts, out, *, dry_run=False):
         # the actual retained merged load objects. Keep original metadata too.
         image=[line.split('\t') for line in (out/'image.tsv').read_text().splitlines()]
         objects={(row[1],row[2]):files[row[0]] for row in image}
-        for entry in entries:
+        for entry in entries or []:
             actual=objects.get((entry.get('program')or entry['target'],entry['target']))
             if actual:entry['object']=actual
-    (out/'entries.json').write_text(json.dumps(entries,indent=2)+'\n')
+    if entries is not None:entry_path.write_text(json.dumps(entries,indent=2)+'\n')
     missing=[dict(name=name,path=path)for name,path in files.items()if not Path(path).is_file()]
     report=dict(parts=list(map(str,parts)),out=str(out),archive_members=members,
-        entries=len(entries),files=len(files),missing=missing,
+        entries=len(entries)if entries is not None else None,files=len(files),missing=missing,
         image_compile=False,compilation=dict(CC=0,LD=0,AR=0),
         before=before._asdict(),after=shutil.disk_usage(out)._asdict())
     if directory:
@@ -899,6 +901,7 @@ def main():
     parser.add_argument('--retain-load-ir',action='store_true',help='compress final component IR between emission and per-IR target binding')
     parser.add_argument('--retain-runtime-package',type=Path,help='retain the actual measured component inputs before preparing the next version')
     parser.add_argument('--restore-runtime-parts',type=Path,nargs='+',help='restore exact runtime bytes from ordered Git tar parts or a retained transport.csv directory')
+    parser.add_argument('--runtime-package-subdir',help='existing package directory within a runtime archive')
     parser.add_argument('--pack-runtime', action='store_true',
         help='pack retained runtime objects with distinct symbolic KOperation records; no code generation')
     parser.add_argument('--recover-output-aliases',action='store_true',
@@ -974,7 +977,8 @@ def main():
                 diagnose_register_abi(args.tree,args.source_units,args.abi_function,args.out,args.abi_package)
         return
     if args.restore_runtime_parts:
-        restore_runtime_parts(args.restore_runtime_parts,args.out,dry_run=args.dry_run)
+        restore_runtime_parts(args.restore_runtime_parts,args.out,dry_run=args.dry_run,
+                              package_subdir=args.runtime_package_subdir)
         return
     if args.retain_runtime_package:
         retain_runtime_package(args.retain_runtime_package,args.out,dry_run=args.dry_run)
