@@ -1,1 +1,0 @@
-{"command": ["python3", "experiments/case5-verified-view/view.py", "--build-reproducers", "--out", "experiments/case5-verified-view/reproducers-will-20261124"], "cwd": "/workspaces/repository", "lane": "USECASE", "group": "light", "priority": 0, "memory_gib": 1.0, "task": "1425", "key": "job-1425", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-1425"}

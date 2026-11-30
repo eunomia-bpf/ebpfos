@@ -342,3 +342,7 @@ view exhausted 2 GiB during verification) and the publication itself. The
 service numbers therefore cannot be attributed to the view; the program
 outcomes can be compared as outcomes and are identical. A paired cohort at one
 guest size and one host load is still missing.
+
+## Queue record location
+
+The submission and completion records are retained under `/workspaces/store/trees/edit-loop-native/raw/orchestration-records-20261130/experiments/case5-verified-view/reproducers-will-20261124`, mirroring their original relative paths. This set contains 1 requests and 8 receipts; recorded return codes: 0 = 5, 1 = 3. Their original local reader paths remain aliases. These are queue outcomes, with the workload evidence and reported numbers retained separately; this move adds no execution.

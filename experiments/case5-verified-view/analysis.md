@@ -432,3 +432,7 @@ three vulnerability cases' source-only observations are separate remaining
 items, not completed runtime comparisons. See [mount/analysis.md](mount/analysis.md)
 for the source preparation, actual load tiers, per-program outcomes, service
 numbers and limits.
+
+## Queue record location
+
+The submission and completion records are retained under `/workspaces/store/trees/edit-loop-native/raw/orchestration-records-20261130/experiments/case5-verified-view`, mirroring their original relative paths. This set contains 5 requests and 0 receipts; recorded return codes: . Their original local reader paths remain aliases. These are queue outcomes, with the workload evidence and reported numbers retained separately; this move adds no execution.

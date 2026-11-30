@@ -37,3 +37,7 @@ Both host sampling endpoints are readable. Service values are absolute observati
 The requested inside/outside regression comparison is complete. Both original correctness failures persist in this offered verified subset. It does not repair missing POSIX serialization and does not establish isolation escape,prevention,complete verified reachability or a causal service-performance change. No new runtime check,gate,admission rule,test variant,parameter tuning or cohort repeat was added. Paper/design/six numbers remain unchanged.
 
 comparison.csv retains the two original assertions;services.csv retains the single-arm/host observations. outside-2306 and inside-2307 hold original raw archives,actual selected requests/receipts/resources and unmodified TAP. The inside archive contains168 files. jobs.json now records both terminal states;build-2305 retains the userland build. Raw Workspace data remains in place.
+
+## Queue record location
+
+The submission and completion records are retained under `/workspaces/store/trees/edit-loop-native/raw/orchestration-records-20261130/experiments/case5-verified-view/post718-20261128`, mirroring their original relative paths. This set contains 2 requests and 2 receipts; recorded return codes: 0 = 2. Their original local reader paths remain aliases. These are queue outcomes, with the workload evidence and reported numbers retained separately; this move adds no execution.
