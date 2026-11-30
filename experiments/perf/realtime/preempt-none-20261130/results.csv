@@ -38,3 +38,20 @@ host,network-dry-run,0,,,,,8 vCPUs;128 clients;8 threads;simple-update;max_conne
 3001,whole-cohort-256,0,postgres,all3,,,1012576transactions/0failed;amcheck0;2updates3.131498/13.060276ms;detach0;8000Rediskeysmatch;clienterrors0;35937networklatecompletions;6procchildrenobservererrors
 3001,warmup-256,0,postgres,,,,5secondwarmup0processed/0failed;does not establish effective prewarming
 host,global-scoped-network-dry-run,0,allservices,,,,one resident graph/image-global-database policies;8vCPU256clients;pycompile andshellsyntax0
+3069,global-scoped-preflight,0,http/selected,0,1443.6429834168396,8.466653,image;3second finite preflight;hostseconds=2.7229724004864693
+3069,global-scoped-preflight,0,http/peer,0,1345.2211264960274,8.857733,image;3second finite preflight;hostseconds=2.7229724004864693
+3069,global-scoped-preflight,0,redis/selected,0,1374.2335395435803,14.933416,image;3second finite preflight;hostseconds=2.7229724004864693
+3069,global-scoped-preflight,0,redis-get/selected,0,1374.9680310131384,14.26551,image;3second finite preflight;hostseconds=2.7229724004864693
+3069,global-scoped-preflight,0,http/selected,1,1368.0017342277579,8.301649,global;3second finite preflight;hostseconds=3.355989897623658
+3069,global-scoped-preflight,0,http/peer,1,1304.8311030676,8.75785,global;3second finite preflight;hostseconds=3.355989897623658
+3069,global-scoped-preflight,0,redis/selected,1,1474.6766679793452,10.614847,global;3second finite preflight;hostseconds=3.355989897623658
+3069,global-scoped-preflight,0,redis-get/selected,1,1491.6612244705198,9.960191,global;3second finite preflight;hostseconds=3.355989897623658
+3069,global-scoped-preflight,0,http/selected,2,1319.1968401176878,8.968256,scoped;3second finite preflight;hostseconds=2.6675321627408266
+3069,global-scoped-preflight,0,http/peer,2,1274.9611972833918,8.889063,scoped;3second finite preflight;hostseconds=2.6675321627408266
+3069,global-scoped-preflight,0,redis/selected,2,1494.6398981384543,10.046533,scoped;3second finite preflight;hostseconds=2.6675321627408266
+3069,global-scoped-preflight,0,redis-get/selected,2,1500.2630730750175,10.297059,scoped;3second finite preflight;hostseconds=2.6675321627408266
+3069,global-scoped-preflight,0,postgres/selected,0,10370.449203204545,61.866,image;3second finite preflight;hostseconds=3.004595017
+3069,global-scoped-preflight,0,postgres/selected,1,10658.947469915911,51.511,global;3second finite preflight;hostseconds=3.008646031
+3069,global-scoped-preflight,0,postgres/selected,2,10829.773062065582,50.518,scoped;3second finite preflight;hostseconds=3.007265232
+3069,global-scoped-preflight-status,0,allservices,all3,,,one graph/3policies/2updates/detach0;8000Rediskeys0mismatch;amcheck0;5swarmup0transactions;70999networklatecompletions
+host,global-scoped-cohort-dry-run,0,allservices,,,,3x30s/8vCPU256clients;no guest execution
