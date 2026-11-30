@@ -1,0 +1,3 @@
+image,run,side,requests,seconds,max_response_gap_ns,connection_errors,passed
+aot,20261130-ext4-aot-release-2294-object-fields,selected,2362709,330.0,638577238,0,True
+aot,20261130-ext4-aot-release-2294-object-fields,peer,2226019,330.0,445292510,0,True

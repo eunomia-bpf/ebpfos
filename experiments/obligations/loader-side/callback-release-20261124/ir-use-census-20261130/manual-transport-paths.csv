@@ -1,0 +1,3 @@
+callback,storing_function,module,evidence,first_use_line,store_line,path,scope
+mask_and_ack_8259A,init_8259A,532.bc.zst,init_8259A.ll.gz,54,84,PHI pointer then store to i8259A_chip field 7,"Manual retained-IR path, no lifetime proof"
+start_secondary,native_kick_ap,532.bc.zst,native_kick_ap.ll.gz,,223,constant ptrtoint directly stored to initial_code,"Manual retained-IR path, no lifetime proof"

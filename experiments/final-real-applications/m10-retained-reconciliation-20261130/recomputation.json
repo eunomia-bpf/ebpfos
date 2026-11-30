@@ -1,0 +1,55 @@
+{
+  "source": "committed operation JSONL and summary JSON, unchanged original runs",
+  "operation_rows": 1473518,
+  "rows": [
+    {
+      "image": "native",
+      "job": 1372,
+      "source": "experiments/usecases/component-composition/high-frequency-20261123/will-native-switch-1372",
+      "operation_rows": 816749,
+      "paired_selected": 816749,
+      "version_1": 407822,
+      "version_2": 408927,
+      "mixed_recomputed": 0,
+      "mixed_recorded": 0,
+      "successful_updates": 4000,
+      "failed_updates": 0,
+      "peer_entries": 0,
+      "unknown_scope_entries": 0,
+      "operations_spanning_update": 288,
+      "deferred_completed_crossing_update": 5807,
+      "operation_owned_deferred_crossing_update": 179,
+      "unfinished_selected_work": 96,
+      "capture_lost_counter_sum": 0,
+      "new_guest": 0,
+      "new_compilation": 0
+    },
+    {
+      "image": "aot",
+      "job": 1374,
+      "source": "experiments/usecases/component-composition/high-frequency-20261123/will-aot-switch-1374",
+      "operation_rows": 656769,
+      "paired_selected": 656769,
+      "version_1": 330943,
+      "version_2": 325826,
+      "mixed_recomputed": 0,
+      "mixed_recorded": 0,
+      "successful_updates": 4000,
+      "failed_updates": 0,
+      "peer_entries": 0,
+      "unknown_scope_entries": 0,
+      "operations_spanning_update": 281,
+      "deferred_completed_crossing_update": 5980,
+      "operation_owned_deferred_crossing_update": 204,
+      "unfinished_selected_work": 118,
+      "capture_lost_counter_sum": 0,
+      "new_guest": 0,
+      "new_compilation": 0
+    }
+  ],
+  "limits": [
+    "Independent recount of exported decoded operations; does not re-decode every raw trace event.",
+    "Deferred completion timestamps do not witness callback composition decisions.",
+    "Policy selection updates are not cold loads or physical retirements."
+  ]
+}

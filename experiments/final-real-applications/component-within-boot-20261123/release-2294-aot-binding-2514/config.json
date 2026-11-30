@@ -1,0 +1,35 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "tools.aot.bind_koperations",
+    "--entries",
+    "/workspaces/store/trees/edit-loop-native/raw/release-2294-restored-20261130/bound/entries.json",
+    "--entry-object-root",
+    "/workspaces/store/trees/edit-loop-native/raw/release-2294-restored-20261130/bound",
+    "--load-ir",
+    "experiments/obligations/loader-side/callback-release-20261124/release-bootstrap-results/release-2294/entry_alloc-load.ll.gz",
+    "--target-image",
+    "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+    "--output",
+    "/workspaces/store/trees/edit-loop-native/raw/release-2294-aot-binding-20261130",
+    "--codegen",
+    "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen",
+    "--bind-pools",
+    "--jobs",
+    "4"
+  ],
+  "job": 2514,
+  "trial": "1796073510455299121",
+  "source_component": 2294,
+  "source_ir": "entry_alloc-load.ll.gz",
+  "target_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "source_compilation": false,
+  "component_codegen": true,
+  "image_build": false,
+  "frozen_build_commands": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

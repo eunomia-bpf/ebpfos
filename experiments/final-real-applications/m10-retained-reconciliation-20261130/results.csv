@@ -1,0 +1,3 @@
+image,job,source,operation_rows,paired_selected,version_1,version_2,mixed_recomputed,mixed_recorded,successful_updates,failed_updates,peer_entries,unknown_scope_entries,operations_spanning_update,deferred_completed_crossing_update,operation_owned_deferred_crossing_update,unfinished_selected_work,capture_lost_counter_sum,new_guest,new_compilation
+native,1372,experiments/usecases/component-composition/high-frequency-20261123/will-native-switch-1372,816749,816749,407822,408927,0,0,4000,0,0,0,288,5807,179,96,0,0,0
+aot,1374,experiments/usecases/component-composition/high-frequency-20261123/will-aot-switch-1374,656769,656769,330943,325826,0,0,4000,0,0,0,281,5980,204,118,0,0,0

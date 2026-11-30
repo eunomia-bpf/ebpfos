@@ -54,27 +54,15 @@
   "previous_export_job": 2497,
   "probe_control_job": 2503,
   "validation": {
-    "binding_dry_run_pending": true
+    "binding_dry_run": 0,
+    "binding_returncode": 0,
+    "entries": 1,
+    "component_codegen": true,
+    "image_build": false,
+    "application_cli_dry_run": 0,
+    "generated_shell_syntax": 0
   },
   "toolchain_alias": ".build/toolchain -> /workspaces/.agent-state/toolchain",
-  "observed_native_offsets": {
-    "work_relative_to_inode": 728,
-    "inode_number_relative_to_work": -680,
-    "inode_superblock_relative_to_work": -704,
-    "superblock_device": 16
-  },
-  "runtime_restore_command": [
-    "python3",
-    "tools/eval/composition/prepare.py",
-    "--tree",
-    "/workspaces/store/trees/edit-loop-native",
-    "--restore-runtime-parts",
-    "experiments/obligations/loader-side/callback-release-20261124/release-bootstrap-results/release-2294/component-runtime.tar.gz",
-    "--runtime-package-subdir",
-    "package",
-    "--out",
-    "/workspaces/store/trees/edit-loop-native/raw/release-2294-restored-20261130"
-  ],
   "retention_limit": "Existing published graphs are retained for guest lifetime; physical reclamation and complete escape coverage remain unproved",
   "restore_job": 2511,
   "restore_trial": "1796071040203817561",
@@ -97,5 +85,15 @@
     "--bind-pools",
     "--jobs",
     "4"
-  ]
+  ],
+  "binding_job": 2514,
+  "binding_trial": "1796073510455299121",
+  "native_reference_offsets": {
+    "work_relative_to_inode": 728,
+    "inode_number_relative_to_work": -680,
+    "inode_superblock_relative_to_work": -704,
+    "superblock_device": 16
+  },
+  "job": 2515,
+  "trial": "1796073713314030926"
 }

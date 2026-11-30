@@ -1,0 +1,2 @@
+module,logical_ir,retained_ir,targets,functions,definitions,direct_callee_uses,noncallee_uses,error,retained_bytes,bitcode_bytes
+0,/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc,/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc.zst,ext4_alloc_inode,737,478,1420,524,,21507402,56882600

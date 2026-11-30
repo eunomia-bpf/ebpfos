@@ -1,0 +1,5 @@
+phase,modules,targets,available_modules,module_errors,noncallee_uses,expected_callback_stores,guest,CC,LD,AR
+availability,692,842,692,,,,0,0,0,0
+pilot,1,1,1,1,0,0,0,0,0,0
+pilot-2,1,1,1,0,524,1,0,0,0,0
+full-2519,692,842,692,0,77567,1,0,0,0,0

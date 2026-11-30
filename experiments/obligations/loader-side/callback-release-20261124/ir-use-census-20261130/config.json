@@ -1,0 +1,74 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.callback_release",
+    "--ir-entries",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-ir-uses-20261130/full",
+    "--workers",
+    "4"
+  ],
+  "report_only": true,
+  "guest": false,
+  "compilation": false,
+  "modules": 692,
+  "targets": 842,
+  "retained_compressed_bytes": 1902295267,
+  "workers": 4,
+  "memory_reference_gib": 12,
+  "address_space_limit_bytes": 12884901888,
+  "cli_dry_run": 0,
+  "pilot": {
+    "target": "ext4_alloc_inode",
+    "modules": 1,
+    "definitions": 478,
+    "functions": 737,
+    "direct_callee_uses": 1420,
+    "noncallee_uses": 524,
+    "errors": 0,
+    "expected_callback": "ext4_end_io_rsv_work",
+    "expected_store_function": "ext4_alloc_inode",
+    "expected_store_records": 1
+  },
+  "initial_pilot_error": "zstd executable absent; installed libzstd reader used in pilot-2; original failure retained",
+  "job": 2519,
+  "trial": "1796076171148145068",
+  "actual_result": {
+    "job": 2519,
+    "trial": "1796076171148145068",
+    "queue_returncode": 0,
+    "started": "2026-11-30T22:02:51.880064919Z",
+    "ended": "2026-11-30T22:03:50.466452002Z",
+    "modules": 692,
+    "modules_with_errors": 0,
+    "targets": 842,
+    "compressed_input_bytes": 1902295267,
+    "decoded_bitcode_bytes": 4818135016,
+    "noncallee_records_read": 77567,
+    "direct_store_occurrences": 874,
+    "direct_store_callback_storer_declaration_keys": 130,
+    "direct_store_callback_storer_pairs": 127,
+    "direct_store_symbol_names": 44,
+    "direct_store_declared_symbol_names": 8,
+    "old_elf_direct_store_sites": 53,
+    "old_elf_sites_with_exact_ir_store": 51,
+    "old_elf_sites_without_exact_ir_store": [
+      {
+        "callback": "mask_and_ack_8259A",
+        "storing_function": "init_8259A"
+      },
+      {
+        "callback": "start_secondary",
+        "storing_function": "native_kick_ap"
+      }
+    ],
+    "worker_cc_ld_ar_lines": 0,
+    "new_guest": false,
+    "new_compilation": false
+  }
+}

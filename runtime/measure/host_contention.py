@@ -20,7 +20,8 @@ def trace_lossless(statistics):
 
 
 def guest_loader_capture(output, moment, bpftool, transaction=None, *,
-                         jit_programs=(), release_trace_offset=None, callback_offsets=None):
+                         jit_programs=(), release_trace_offset=None, callback_offsets=None,
+                         work_functions=()):
     """Read the frozen guest interfaces; missing inventories remain partial."""
     import csv,shutil
     from concurrent.futures import ThreadPoolExecutor
@@ -123,6 +124,13 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         print('LOADER_RELEASE_TRACE\t'+json.dumps(observations),flush=True)
     exported_functions=[]
     if jit_programs:
+        try:
+            with gzip.open(root/'kallsyms.txt.gz','rt') as stream:
+                jit_symbols={int(fields[0],16):fields[2] for line in stream
+                             if len(fields:=line.split())>=3 and int(fields[0],16)}
+        except (OSError,ValueError) as error:
+            jit_symbols={}
+            records.append(command('jit-symbols-error.json',value=json.dumps(dict(error=str(error))).encode()))
         # bpftool may print the full BTF name while older program-info
         # interfaces expose only the fixed-size name prefix. Keep both forms.
         wanted={spelling for name in jit_programs for spelling in (name,name[:15],name[:16])}
@@ -146,7 +154,7 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
                         _,type_id=struct.unpack_from('<II',info,index*program['func_info_record_size'])
                         exports.append(dict(program_id=program['id'],btf_id=program['btf_id'],
                             type_id=type_id,function=types.get(type_id,{}).get('name'),
-                            address=address,length=length))
+                            address=address,length=length,kernel_symbol=jit_symbols.get(address)))
                 except (OSError,ValueError,KeyError,struct.error) as error:
                     errors.append(dict(operation='jit_export_names',error=str(error)))
             result=dict(moment=moment,program_id=row['id'],program_name=row.get('name'),
@@ -160,6 +168,11 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         trace=Path('/sys/kernel/tracing');observations=[]
         callbacks=sorted({row['address'] for row in exported_functions
                           if row['function']=='ext4_end_io_rsv_work'})
+        work_metadata=[row for row in exported_functions if row['function'] in work_functions]
+        stock_callbacks=sorted(set(callbacks)|{row['address'] for row in work_metadata})
+        for name in work_functions:
+            if not any(row['function']==name for row in work_metadata):
+                observations.append(dict(function=name,error='no same-boot JIT function address exported'))
         for row in exported_functions:
             if row['function']!='ext4_alloc_inode':continue
             event='inode_'+str(row['program_id'])+'_'+str(row['address'])
@@ -192,18 +205,19 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         for event in ('workqueue_queue_work','workqueue_execute_start','workqueue_execute_end'):
             try:
                 location=trace/'events/workqueue'/event
-                # Only known private rsv callbacks. If no address was exported,
-                # record the missing join instead of interpreting silence as zero.
-                if not callbacks:
-                    observations.append(dict(event=event,error='no private rsv callback address exported'));continue
-                (location/'filter').write_text(' || '.join('function == '+str(value) for value in callbacks)+'\n')
+                # Observe the known rsv callbacks and explicitly requested
+                # worker functions through stock events, without probing JIT text.
+                if not stock_callbacks:
+                    observations.append(dict(event=event,error='no requested callback address exported'));continue
+                (location/'filter').write_text(' || '.join('function == '+str(value) for value in stock_callbacks)+'\n')
                 (location/'enable').write_text('1\n')
-                observations.append(dict(event=event,addresses=callbacks,error=None))
+                observations.append(dict(event=event,addresses=stock_callbacks,error=None))
                 records.append(command('callback-trace/'+event+'.format',source=location/'format'))
             except OSError as error:observations.append(dict(event=event,error=str(error)))
         try:(trace/'options/sym-addr').write_text('1\n')
         except OSError as error:observations.append(dict(option='sym-addr',error=str(error)))
         result=dict(offsets=callback_offsets,observations=observations,callbacks=callbacks,
+                    stock_callbacks=stock_callbacks,work_functions=work_metadata,
                     scope='trace observations only; failed registration or absent constructor join stays open')
         records.append(command('callback-trace.json',value=json.dumps(result).encode()))
         print('LOADER_CALLBACK_TRACE\t'+json.dumps(result),flush=True)
@@ -1037,6 +1051,7 @@ if __name__ == '__main__':
     parser.add_argument('--bpftool',type=Path,default=Path('/usr/local/bin/bpftool'))
     parser.add_argument('--transaction',type=Path)
     parser.add_argument('--capture-jit-program',action='append',default=[])
+    parser.add_argument('--capture-work-function',action='append',default=[])
     parser.add_argument('--capture-release-trace-offset',type=int)
     parser.add_argument('--capture-callback-work-offset',type=int)
     parser.add_argument('--capture-callback-function-offset',type=int)
@@ -1059,6 +1074,7 @@ if __name__ == '__main__':
         if args.dry_run:print(json.dumps(dict(moment=args.moment,report_only=True,guest_reads=False)))
         else:print(json.dumps(guest_loader_capture(args.output,args.moment,args.bpftool,args.transaction,
             jit_programs=args.capture_jit_program,release_trace_offset=args.capture_release_trace_offset,
+            work_functions=args.capture_work_function,
             callback_offsets=dict(work=args.capture_callback_work_offset,function=args.capture_callback_function_offset,
                 **(args.capture_callback_object_offsets or {}))
                 if args.capture_callback_work_offset is not None else None)))

@@ -1,0 +1,4 @@
+job,trial,kind,path
+2519,1796076171148145068,request.json,/workspaces/store/queue/job-2519/trials/1796076171148145068/request.json
+2519,1796076171148145068,receipt.json,/workspaces/store/queue/job-2519/trials/1796076171148145068/receipt.json
+2519,1796076171148145068,worker.log,/workspaces/store/queue/job-2519/trials/1796076171148145068/worker.log

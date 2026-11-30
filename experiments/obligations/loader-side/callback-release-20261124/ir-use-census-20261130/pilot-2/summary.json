@@ -1,0 +1,17 @@
+{
+  "modules": 1,
+  "modules_with_errors": 0,
+  "totals": {
+    "functions": 737,
+    "definitions": 478,
+    "direct_callee_uses": 1420,
+    "noncallee_uses": 524
+  },
+  "scope": "LLVM first-use-list records, including raw constant/alias users; no complete escape/alias or lifetime proof",
+  "guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

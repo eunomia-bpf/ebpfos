@@ -1,0 +1,62 @@
+[
+  {
+    "module_file": "ir-0143-uses.jsonl.gz",
+    "callback": "mask_and_ack_8259A",
+    "declaration": false,
+    "user_value_kind": 24,
+    "operand_indices": [
+      0
+    ],
+    "opcode": 44,
+    "storing_function": "init_8259A",
+    "user_ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !27833"
+  },
+  {
+    "module_file": "ir-0143-uses.jsonl.gz",
+    "callback": "start_secondary",
+    "declaration": false,
+    "user_value_kind": 10,
+    "operand_indices": [
+      0
+    ],
+    "opcode": null,
+    "storing_function": "",
+    "user_ir": "i64 ptrtoint (ptr @start_secondary to i64)"
+  },
+  {
+    "module_file": "ir-0222-uses.jsonl.gz",
+    "callback": "mask_and_ack_8259A",
+    "declaration": false,
+    "user_value_kind": 24,
+    "operand_indices": [
+      0
+    ],
+    "opcode": 44,
+    "storing_function": "init_8259A",
+    "user_ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !82063"
+  },
+  {
+    "module_file": "ir-0251-uses.jsonl.gz",
+    "callback": "mask_and_ack_8259A",
+    "declaration": false,
+    "user_value_kind": 24,
+    "operand_indices": [
+      0
+    ],
+    "opcode": 44,
+    "storing_function": "init_8259A",
+    "user_ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !63456"
+  },
+  {
+    "module_file": "ir-0482-uses.jsonl.gz",
+    "callback": "mask_and_ack_8259A",
+    "declaration": false,
+    "user_value_kind": 24,
+    "operand_indices": [
+      0
+    ],
+    "opcode": 44,
+    "storing_function": "init_8259A",
+    "user_ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !33169"
+  }
+]
