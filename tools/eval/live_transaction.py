@@ -34,6 +34,7 @@ from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.rip_sampler import sample_rips  # noqa: E402
 from tools.common import read_packed_json, write_csv_stream
 from tools.aot.prepare import plan_inputs
+from tools import toolchain
 
 WORKLOAD = '''echo EBPFOS | /bin/busybox cat
 /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n
@@ -457,7 +458,7 @@ def main(argv=None):
     parser.add_argument('--sample-interval', type=float, default=0.05)
     parser.add_argument('--kselftest', action='store_true', help='run the system-call selftests too during the publish window')
     parser.add_argument('--kselftest-timeout', type=int, default=10)
-    parser.add_argument('--image-link', type=Path, default=Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link'))
+    parser.add_argument('--image-link', type=Path, default=toolchain.HOME/'llvm-bpf/bin/image-link')
     args = parser.parse_args(argv)
     tree, raw = args.tree.resolve(), args.raw.resolve()
     inputs = tree/'inputs'

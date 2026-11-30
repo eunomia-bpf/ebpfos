@@ -13,7 +13,7 @@
 # Queue it with tools.jobs submit --kvm; it boots one guest.
 set -eu
 # pytest lives in the agent-state user base, not the system one.
-export PYTHONUSERBASE=${PYTHONUSERBASE:-/workspaces/.agent-state/python}
+export PYTHONUSERBASE=${PYTHONUSERBASE:-/workspaces/store/tools/python}
 tree=$(realpath "$1")
 raw=$(realpath "$2")
 trusted=${3:-}

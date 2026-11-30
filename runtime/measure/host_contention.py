@@ -596,7 +596,7 @@ class HostSchedulingTrace:
 
     def __enter__(self):
         from tools.common import file_lock
-        self.lock = file_lock(Path('/workspaces/.agent-state/ebpfos-lanes/USECASE/host-trace.lock'))
+        self.lock = file_lock(Path(__file__).resolve().parents[2]/'.build/host-trace.lock')
         self.lock.__enter__()
         try:
             self.root.mkdir(exist_ok=True)

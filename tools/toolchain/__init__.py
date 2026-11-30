@@ -11,11 +11,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.common import file_lock
-# Each checkout builds its tools from its own sources: the shared repository
-# in the agent state, a build tree's pipeline checkout inside its tree
-# (CMake refuses one build folder for two source paths).
-HOME = (Path('/workspaces/.agent-state/toolchain') if ROOT == Path('/workspaces/repository')
-        else ROOT.parent/'toolchain')
+# Resolve a retained local build alias before passing its path to CMake.
+# A fresh checkout builds in its own ignored output directory.
+HOME = (ROOT/'.build/toolchain').resolve()
 PROJECT = ROOT / 'tools/componentizer/whole_kernel/llvm_bpf'
 CCACHE = shutil.which('ccache')
 
