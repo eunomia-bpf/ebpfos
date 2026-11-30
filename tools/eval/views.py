@@ -52,6 +52,15 @@ def upstream_index(args):
     with (args.out/'publication-1622.csv').open('w',newline='')as stream:
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
     names={r['function']for r in rows if r['tier']=='verified'}
+    def github(*arguments):
+        import time
+        for attempt in range(4):
+            result=subprocess.run(['gh','api',*arguments],capture_output=True)
+            transient=(re.search(rb'HTTP (429|500|502|503|504)\b',result.stderr)
+                or any(term in result.stderr.lower() for term in
+                    (b'timeout',b'timed out',b'connection reset',b'connection refused',b'tls handshake',b'eof')))
+            if not result.returncode or not transient or attempt==3:return result
+            time.sleep(2**attempt)
     def listing(path):
         result=[]
         for page in range(1,20):
@@ -61,7 +70,7 @@ def upstream_index(args):
             if target.exists():items=json.loads(target.read_text())
             else:
                 if shutil.which('gh'):
-                    body=subprocess.run(['gh','api',url],check=True,capture_output=True).stdout
+                    result=github(url);result.check_returncode();body=result.stdout
                 else:
                     with urlopen(url,timeout=60)as response:body=response.read()
                 target.write_bytes(body);items=json.loads(body)
@@ -86,7 +95,7 @@ def upstream_index(args):
                 else:
                     url=('repos/torvalds/linux/compare/'+record['parents'][0]['sha']+
                          '...'+parent['sha']+'?per_page=100&page='+str(page))
-                    body=subprocess.run(['gh','api',url],check=True,capture_output=True).stdout
+                    result=github(url);result.check_returncode();body=result.stdout
                     target.write_bytes(body);comparison=json.loads(body)
                 items=comparison['commits']
                 for item in items:
@@ -105,8 +114,8 @@ def upstream_index(args):
         if cached:target=cached[0]
         if not target.exists():
             if shutil.which('gh'):
-                result=subprocess.run(['gh','api','repos/torvalds/linux/commits/'+commit,
-                    '-H','Accept: application/vnd.github.patch'],capture_output=True)
+                result=github('repos/torvalds/linux/commits/'+commit,
+                    '-H','Accept: application/vnd.github.patch')
                 if (result.returncode and b'patch is taking too long' in result.stderr
                         and len(record.get('parents',[]))>1):
                     return merge_members(commit,record)
@@ -145,14 +154,21 @@ def upstream_index(args):
         return records
     previous=args.out/'upstream-index.json'
     retained={r['commit']:r for r in json.loads(previous.read_text())}if previous.exists()else{}
+    failures=[]
     try:
         with ThreadPoolExecutor(max_workers=min(16,os.cpu_count()or 1))as pool:
-            retained.update((r['commit'],r)for group in pool.map(patch,commits.items())for r in group)
+            pending={pool.submit(patch,item):item[0]for item in commits.items()}
+            for future in pending:
+                try:retained.update((r['commit'],r)for r in future.result())
+                except Exception as error:
+                    failures.append(error)
+                    print(pending[future],'patch_error',type(error).__name__,flush=True)
     finally:
         records=sorted(retained.values(),key=lambda r:(r['merged_date'],r['commit']),reverse=True)
         previous.write_text(json.dumps(records,indent=2)+'\n')
     for record in records:
         if record['functions']:print(record['commit'],','.join(record['functions']),len(record['userspace_test_paths']))
+    if failures:raise failures[0]
 
 
 def selection(rows):

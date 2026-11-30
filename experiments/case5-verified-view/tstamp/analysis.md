@@ -556,3 +556,22 @@ pairs and2different exit-code pairs. This continuation adds0guest runs,
 0component builds and0runtime outcomes;all prior measurements remain.
 The index and cache counts above describe partial progress,not a complete
 post-v7.1.8 fix inventory.
+
+Index3028 returns1 on the e761a88cedeb patch API request. Its cache
+contains6599patch files and125comparison pages;the persisted index remains
+6086records/161published hunk contexts. Repeating that request returns0
+with58650bytes.
+
+The existing upstream-index action now retries transient HTTP429/500/502/
+503/504 and transport failures,up to4requests with1/2/4second delays.
+Other HTTP failures retain their existing path,including the422merge-member
+fallback. Parallel patch requests are collected in submission order;each
+failed request is recorded while successful requests continue into the
+persisted index,and the action still returns nonzero if any request fails.
+The prior completed index records remain inputs to the next invocation.
+Five focused host diagnostics pass:503then success,502exhaustion,422without
+retry,transport timeout then success,and parallel collection with1failure
+and3retained records including a prior record. The production CLI dry run
+reports1368functions/315source files. These are host diagnostics;this change
+adds0guest runs and0new runtime verdicts. The measured table remains
+3changed-component pairs with2different exit-code pairs.
