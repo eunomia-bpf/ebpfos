@@ -13,3 +13,5 @@ Current experiment configurations and retained inputs stay at their recorded pat
 | [verifier/](verifier/) | Verification investigations; standalone check implementation lives in [../verifier/](../verifier/README.md). |
 
 Historical experiment families and retired aliases lead to [archive/experiments/](../archive/experiments/) and [archive/history/retired-experiments/](../archive/history/retired-experiments/). Their reports describe the original setup and conclusions. [Current result locations](../docs/results-index.md) link to the reports used by the current work.
+
+The current source-layout census lists [cross-directory script references](../archive/history/experiment-callers-2026-11-30.csv.gz) and [study materials](../archive/history/experiments-catalog-2026-11-30.csv.gz), with [counts](../archive/history/source-layout-2026-11-30.csv). These are the 2026-11-30 snapshot; literal references and missing local materials remain separate from execution results. Full command output and commit subjects are retained at `/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130/`.
