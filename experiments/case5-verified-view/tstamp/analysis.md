@@ -612,3 +612,24 @@ source-layout, source-configuration, source-prerequisite and
 published-context-only observations remain as recorded. This continuation
 adds 0 guest runs, 0 component builds and 0 runtime outcomes. The completed
 inventory step does not turn the 6 remaining rows into executed tests.
+
+### Functional source-file batch, coordinator 16:30
+
+The new instruction expands the functional batch to actual changed
+functions in the ten source/selftest coincidences, including functions
+outside the original 1,368-name publication. The table now has 19 rows;
+its prior 9 rows and all runtime numbers remain. Seven production-only
+translation-unit inputs retain the upstream hunks, with basename path
+headers for the existing flat-source producer. They select 9 roots across
+08471914d6bb, ec274bb4665c, 695e1408eb90, bed1986a1932 and 7f0f66c069ae.
+All 7 existing producer CLI dry runs return 0. A prepared package is still
+required before any inside arm can have an actual tier or publication result.
+
+The other five rows retain their actual kinds: 4532e525b286 removes core.c
+exports; 8d75c338f0bc changes selftest configuration files; b54aa0edf059
+changes softirq.c global declarations and a selftest header; c0e091f30f0d
+changes syscall.c helper-prototype data. They do not supply changed function
+bodies in those published source files. The stack-limit policy in
+9cfc28c9a8e6 is recorded separately under the current invariant against
+raising verifier budgets. No kernel, image or verifier setting changes.
+This preparation step adds 0 guest runs and establishes 0 new runtime pairs.
