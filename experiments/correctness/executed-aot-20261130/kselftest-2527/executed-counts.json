@@ -1,0 +1,29 @@
+{
+  "image": "aot",
+  "samples": 20424,
+  "interval_seconds": 0.1,
+  "sampling_wall_seconds": 522.4496564610017,
+  "population": "tree definition census",
+  "population_definitions": 31692,
+  "distinct_definitions_observed": 132,
+  "samples_in_definitions": 18673,
+  "samples_in_image_text_outside_census": 1045,
+  "samples_in_no_text_symbol": 706,
+  "window": "CASE_CORRECTNESS_START to CASE_CORRECTNESS_END",
+  "scope": "all guest vCPUs during the retained test suite",
+  "sampler": {
+    "observation_ns": 10985981023,
+    "rounds": 5107,
+    "error": "[Errno 32] Broken pipe",
+    "wall_seconds": 522.4496564610017,
+    "interval_seconds": 0.1,
+    "window": "CASE_CORRECTNESS_START to CASE_CORRECTNESS_END",
+    "markers": {
+      "start_seen": true,
+      "end_seen": true
+    },
+    "scope": "all guest vCPUs during the retained test suite",
+    "bias": "Time-based QMP info registers -a observations; idle vCPUs included. No coherent stopped-all-vCPU snapshot or complete execution census is asserted."
+  },
+  "bias": "Time-based QMP info registers -a observations; idle vCPUs included. No coherent stopped-all-vCPU snapshot or complete execution census is asserted."
+}

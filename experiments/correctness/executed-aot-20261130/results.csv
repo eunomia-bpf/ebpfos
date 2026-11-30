@@ -1,2 +1,3 @@
-suite,job,queue_returncode,cases,cases_with_aot_result,native_comparison_arms,matched_prior_aot_exit_codes,sampling_rounds,samples,sampling_wall_seconds,observed_census_names,samples_in_definitions,samples_other_image_text,samples_without_text_symbol,bpf_stats_enable_rc,bpf_counter_snapshots,counter_errors,positive_registered_names,complete_static_aot_execution_total,cc_ld_ar_lines
-ltp,2526,0,214,214,0,214,565,2260,57.59726103799767,160,1483,391,386,0,58,0,0,,0
+suite,job,queue_returncode,cases,cases_with_aot_result,native_comparison_arms,matched_prior_aot_exit_codes,sampling_rounds,samples,sampling_wall_seconds,observed_census_names,samples_in_definitions,samples_other_image_text,samples_without_text_symbol,bpf_stats_enable_rc,bpf_counter_snapshots,counter_errors,positive_registered_names,complete_static_aot_execution_total,cc_ld_ar_lines,completed_sample_rounds,sampler_error,sample_window_start_seen,sample_window_end_seen
+ltp,2526,0,214,214,0,214,565,2260,57.59726103799767,160,1483,391,386,0,58,0,0,,0,565,,True,True
+kselftest,2527,0,125,125,0,125,5107,20424,522.4496564610017,132,18673,1045,706,0,508,0,0,,0,5106,[Errno 32] Broken pipe,True,True
