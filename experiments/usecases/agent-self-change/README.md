@@ -207,7 +207,7 @@ Two facts limit where a difference can appear at all, both read from the tree:
 - The bodies can therefore differ only at a peek that reports a drop and yields
   no entry -- a losing CPU in the merged walk. `__find_next_entry`
   (trace.c:2402-2415) keeps only the winner's `lost_events`, but `dropped()` is
-  asked for every CPU, so a loser's answer is produced and then discarded. Run
+  asked for every CPU, so a loser's answer is produced and then ignored. Run
   24 targeted exactly that with three pinned writers and still measured equal
   totals.
 
