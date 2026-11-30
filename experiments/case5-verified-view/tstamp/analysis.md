@@ -535,3 +535,24 @@ The table now contains3measured changed-component program pairs with
 records remain. Raw output is under raw/usecase-applications/
 case5-idmap-20261130-aot-{out,view};the guest rc1 is separate from the
 runner receipts'rc0.
+
+Index3014 returns1 on the patch API request for8fd2b30d187f.
+Its persisted partial index has6086records,161with published-function
+hunk contexts. At inspection the cache contains6169patch files and118
+comparison pages. A direct repetition of that request returns0 with6744
+bytes. Job3028 resumes the same315-source inventory,cutoff
+2026-11-30T23:59:59Z,and persistent output directory;its exact request is
+/workspaces/store/queue/job-3028/trials/1796052947000882312/request.json,
+laneVIEW,heavy,memory reference4GiB. Its receipt is pending at this record.
+
+A parallel read-only scan of the retained patch cache identifies21830
+member commits and186published-function hunk-context candidates. The
+broad shell-pattern scan also matches20a6a9ec19e5,75f4197f1e11,
+ba985ce08471,c206cdfee6c0,andeb644ed5c6d9. Each has0mount/umount/unshare
+option lines,0shell-prompt lines and0numbered command lines in its patch
+message;these broad matches do not establish an additional supplied test
+program. The initial9-row test table remains3measured changed-component
+pairs and2different exit-code pairs. This continuation adds0guest runs,
+0component builds and0runtime outcomes;all prior measurements remain.
+The index and cache counts above describe partial progress,not a complete
+post-v7.1.8 fix inventory.
