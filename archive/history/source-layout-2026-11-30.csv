@@ -919,3 +919,11 @@ clock_shapes_final_config_only,49
 clock_shapes_final_config_analysis,0
 clock_shapes_final_analysis_gaps,0
 clock_shapes_final_existing_source_candidates,1
+spelled_guest_config_files,5
+spelled_guest_profiles,6
+spelled_guest_fields,9
+spelled_guest_source_files,6
+spelled_guest_source_bytes,38908
+spelled_guest_json_bytes,3967
+spelled_guest_gzip_bytes,2089
+spelled_guest_new_executions,0
