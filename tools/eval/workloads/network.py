@@ -28,6 +28,36 @@ from tools.kvm_guest import guest
 from runtime.measure.host_contention import observe_host, contention_metrics, loader_progress_script, host_snapshot
 
 
+SOCKET_STATE = r'''import ctypes,json,os,pathlib,socket
+lib=ctypes.CDLL(None,use_errno=True);lib.syscall.restype=ctypes.c_long
+rows=[];errors=[]
+for root in pathlib.Path('/proc').glob('[0-9]*'):
+    try:
+        comm=(root/'comm').read_text().strip()
+        if comm not in ('nginx','redis-server'):continue
+        pid=int(root.name);pidfd=lib.syscall(434,pid,0)
+        if pidfd<0:raise OSError(ctypes.get_errno(),'pidfd_open')
+        try:
+            for path in (root/'fd').iterdir():
+                try:
+                    if not os.readlink(path).startswith('socket:'):continue
+                    fd=lib.syscall(438,pidfd,int(path.name),0)
+                    if fd<0:raise OSError(ctypes.get_errno(),'pidfd_getfd')
+                    with socket.socket(fileno=fd)as sock:
+                        if sock.family not in (socket.AF_INET,socket.AF_INET6):continue
+                        row=dict(pid=pid,comm=comm,fd=int(path.name),local=sock.getsockname(),
+                            listener=bool(sock.getsockopt(socket.SOL_SOCKET,socket.SO_ACCEPTCONN)),
+                            congestion=sock.getsockopt(socket.IPPROTO_TCP,socket.TCP_CONGESTION,16).split(b'\0')[0].decode())
+                        try:row['peer']=sock.getpeername()
+                        except OSError:pass
+                        rows.append(row)
+                except OSError as error:errors.append(dict(pid=pid,fd=path.name,error=str(error)))
+        finally:os.close(pidfd)
+    except OSError as error:errors.append(dict(process=root.name,error=str(error)))
+print(json.dumps(dict(sockets=rows,errors=errors)))
+'''
+
+
 def benchmark_source(applications,name,url):
     """Retain official benchmark source in the one canonical application base."""
     import tarfile,urllib.request
@@ -438,11 +468,89 @@ def congestion_results(out, connections, window, seconds):
             rows.append(dict(phase=phase,operation=operation,start=start,end=end,seconds=duration,
                 requests=len(values),rps=len(values)/duration if duration and duration>0 else None,
                 p99_ms=values[max(0,math.ceil(.99*len(values))-1)]if values else None,
-                errors=sum(len(c['errors'])for c in connections if c['kind']in kinds),
+                completions_after_end=sum(start<=issued/1e9<end and done/1e9>=end for kind in kinds for issued,done in samples[kind])if start is not None and end is not None else None,
+                errors=sum(len(c['errors'])for c in connections if c['kind']in kinds and(not window.get('fresh_phase_connections')or c.get('phase')==phase)),
                 error_scope='whole connection lifetime; raw error timestamps retained'))
     with (out/'congestion-windows.csv').open('w')as stream:
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
     return rows
+
+
+def fresh_congestion_workers(out, ports, seconds, stop, events, started, measured, config):
+    """New measured sockets in each phase; retain each connection's full checks."""
+    results=[];overall=dict(fresh_phase_connections=True,probe_errors=[])
+    def phase(name):
+        folder=out/('phase-'+name);folder.mkdir()
+        window=dict(measured_window=True,continuous=False,segmented=False,congestion=True,
+                    rollback_at=overall.get('restoration_marker_at',float('inf')),
+                    **{k:config[k]for k in ('http_response_bytes','redis_value_bytes','redis_key_count')})
+        def begin():
+            now=time.monotonic();window.update(start=now,end=now+seconds,
+                measured_start=now,measured_end=now+seconds)
+            if name=='image' and started:started()
+        barrier=threading.Barrier(17,action=begin)
+        with ThreadPoolExecutor(max_workers=16)as pool:
+            futures=[pool.submit(worker,'http',side,ports[side],i,barrier,window,stop,folder)
+                     for side in ('selected','peer')for i in range(4)]
+            futures += [pool.submit(worker,kind,'selected',ports['redis'],i,barrier,window,stop,folder)
+                        for kind in ('redis','redis-get')for i in range(4)]
+            try:barrier.wait(timeout=30)
+            except threading.BrokenBarrierError:
+                overall.setdefault('startup_errors',[]).append(name)
+                window.setdefault('start',time.monotonic());window.setdefault('end',window['start'])
+                if name=='image'and started:started()
+            rows=[future.result()for future in futures]
+        overall.setdefault('start',window['start'])
+        for row in rows:
+            row['phase']=name;row['raw_latencies']=str(Path(folder.name)/row['raw_latencies'])
+        results.extend(rows)
+        return window
+    def event(name):
+        while not stop.is_set():
+            found=next((e for e in events if e['phase']==name),None)
+            if found:return found
+            time.sleep(.01)
+    before=phase('image');overall['initial_start']=before['start']
+    live=event('live')
+    if live is None:return results,overall,'guest stopped before publication'
+    overall['publication_marker_at']=live['host_monotonic']
+    candidate=phase('upstream-nginx')
+    overall.update(measured_start=candidate['start'],measured_end=candidate['end'],
+                   measurement_drained_at=time.monotonic())
+    probes=[];clients=[];notified=False
+    try:
+        for side in ('selected','peer'):
+            client=http.client.HTTPConnection('127.0.0.1',ports[side],timeout=30)
+            clients.append(client);client.request('GET','/',headers={'Connection':'keep-alive'})
+            response=client.getresponse();body=response.read()
+            if response.status!=200 or body!=b'x'*config['http_response_bytes']:
+                raise ValueError('untimed HTTP probe payload changed')
+        peer=Redis(ports['redis']);clients.append(peer)
+        if peer.command('PING')!=b'PONG':raise ValueError('untimed Redis probe failed')
+        if measured:measured()
+        notified=True
+        while not stop.is_set()and not any(e['phase']=='rollback'for e in events):
+            for side,client in zip(('selected','peer'),clients[:2]):
+                client.request('GET','/',headers={'Connection':'keep-alive'})
+                response=client.getresponse();body=response.read()
+                probes.append(dict(service='http',side=side,host_monotonic=time.monotonic(),
+                    local_endpoint=client.sock.getsockname(),status=response.status,bytes=len(body)))
+                if response.status!=200 or body!=b'x'*config['http_response_bytes']:
+                    raise ValueError('untimed HTTP probe payload changed')
+            if peer.command('PING')!=b'PONG':raise ValueError('untimed Redis probe failed')
+    except Exception as error:
+        overall['probe_errors'].append(dict(type=type(error).__name__,detail=str(error)))
+    finally:
+        if measured and not notified:measured()
+        for client in clients:
+            try:client.close()
+            except OSError:pass
+        (out/'untimed-phase-probes.json.gz').write_bytes(gzip.compress(json.dumps(probes).encode()))
+    rollback=event('rollback')
+    if rollback is None:return results,overall,'guest stopped before restoration'
+    overall['restoration_marker_at']=rollback['host_monotonic']
+    after=phase('restored-image');overall.update(rollback_at=after['start'],end=after['end'])
+    return results,overall,None
 
 
 def host_workload(out, ports, applications, seconds, processes, stop, phase_events=None, started_callback=None,
@@ -481,49 +589,53 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
                 for offset in range(0,redis_keys,100):
                     values=[part for i in range(offset,min(offset+100,redis_keys))for part in(f'cs2:read:{worker_index}:{i}','r'*redis_bytes)]
                     master.command('MSET',*values)
-        window = dict(measured_window=measured_window,continuous=measured_window,segmented=within_boot,events=phase_events,congestion=bool(congestion),**{k:congestion[k]for k in ('http_response_bytes','redis_value_bytes','redis_key_count')if k in congestion})
-        def start_window():
-            start = time.monotonic(); window.update(start=start, initial_start=start, end=start+seconds)
-            if started_callback:
-                started_callback()
-        barrier = threading.Barrier(17 if readers else 13, action=start_window)
-        with ThreadPoolExecutor(max_workers=16 if readers else 12) as pool:
-            futures = [pool.submit(worker,'http',side,ports[side],i,barrier,window,stop,out)
-                       for side in ('selected','peer') for i in range(4)]
-            futures += [pool.submit(worker,'redis','selected',ports['redis'],i,barrier,window,stop,out) for i in range(4)]
-            if readers:futures += [pool.submit(worker,'redis-get','selected',ports['redis'],i,barrier,window,stop,out)for i in range(4)]
-            startup_error = None
-            try: barrier.wait(timeout=30)
-            except threading.BrokenBarrierError as error:
-                startup_error = repr(error)
-                window.setdefault('start', time.monotonic())
-                window.setdefault('end', window['start'])
-            if within_boot and startup_error is None:
-                while not stop.is_set()and not any(e['phase']=='upgrade_done'for e in phase_events):time.sleep(.01)
-                window.update(continuous=False,end=time.monotonic())
-            elif measured_window and startup_error is None:
-                warm_started=window['start']
-                while not stop.is_set():
-                    live=next((e for e in phase_events or [] if e['phase']=='live'),None)
-                    if live or (not expect_live and time.monotonic()>=warm_started+5):break
-                    time.sleep(.01)
-                if not stop.is_set():
-                    begin=live['host_monotonic']if expect_live else time.monotonic()
-                    window.update(start=begin,measured_start=begin,measured_end=begin+seconds)
-                    while not stop.is_set() and time.monotonic()<begin+seconds:time.sleep(.01)
-                    if congestion:
-                        while not stop.is_set() and len(set(window.get('drained',{}))|set(window.get('finished_workers',{})))<16:time.sleep(.01)
-                        window['measurement_drained_at']=time.monotonic()
-                    if measurement_finished:measurement_finished()
-                    if expect_live:
-                        while not stop.is_set():
-                            rollback=next((e for e in phase_events or [] if e['phase']=='rollback'),None)
-                            if rollback:window['rollback_at']=rollback['host_monotonic'];break
-                            time.sleep(.01)
-                    finish=time.monotonic()+post_seconds
-                    while not stop.is_set() and time.monotonic()<finish:time.sleep(.01)
-                window.update(continuous=False,end=time.monotonic())
-            results = [f.result() for f in futures]
+        if congestion.get('fresh_phase_connections'):
+            results,window,startup_error=fresh_congestion_workers(out,ports,seconds,stop,phase_events,
+                started_callback,measurement_finished,congestion)
+        else:
+            window = dict(measured_window=measured_window,continuous=measured_window,segmented=within_boot,events=phase_events,congestion=bool(congestion),**{k:congestion[k]for k in ('http_response_bytes','redis_value_bytes','redis_key_count')if k in congestion})
+            def start_window():
+                start = time.monotonic(); window.update(start=start, initial_start=start, end=start+seconds)
+                if started_callback:
+                    started_callback()
+            barrier = threading.Barrier(17 if readers else 13, action=start_window)
+            with ThreadPoolExecutor(max_workers=16 if readers else 12) as pool:
+                futures = [pool.submit(worker,'http',side,ports[side],i,barrier,window,stop,out)
+                           for side in ('selected','peer') for i in range(4)]
+                futures += [pool.submit(worker,'redis','selected',ports['redis'],i,barrier,window,stop,out) for i in range(4)]
+                if readers:futures += [pool.submit(worker,'redis-get','selected',ports['redis'],i,barrier,window,stop,out)for i in range(4)]
+                startup_error = None
+                try: barrier.wait(timeout=30)
+                except threading.BrokenBarrierError as error:
+                    startup_error = repr(error)
+                    window.setdefault('start', time.monotonic())
+                    window.setdefault('end', window['start'])
+                if within_boot and startup_error is None:
+                    while not stop.is_set()and not any(e['phase']=='upgrade_done'for e in phase_events):time.sleep(.01)
+                    window.update(continuous=False,end=time.monotonic())
+                elif measured_window and startup_error is None:
+                    warm_started=window['start']
+                    while not stop.is_set():
+                        live=next((e for e in phase_events or [] if e['phase']=='live'),None)
+                        if live or (not expect_live and time.monotonic()>=warm_started+5):break
+                        time.sleep(.01)
+                    if not stop.is_set():
+                        begin=live['host_monotonic']if expect_live else time.monotonic()
+                        window.update(start=begin,measured_start=begin,measured_end=begin+seconds)
+                        while not stop.is_set() and time.monotonic()<begin+seconds:time.sleep(.01)
+                        if congestion:
+                            while not stop.is_set() and len(set(window.get('drained',{}))|set(window.get('finished_workers',{})))<16:time.sleep(.01)
+                            window['measurement_drained_at']=time.monotonic()
+                        if measurement_finished:measurement_finished()
+                        if expect_live:
+                            while not stop.is_set():
+                                rollback=next((e for e in phase_events or [] if e['phase']=='rollback'),None)
+                                if rollback:window['rollback_at']=rollback['host_monotonic'];break
+                                time.sleep(.01)
+                        finish=time.monotonic()+post_seconds
+                        while not stop.is_set() and time.monotonic()<finish:time.sleep(.01)
+                    window.update(continuous=False,end=time.monotonic())
+                results = [f.result() for f in futures]
         after = info(master, 'stats'); replication_after = info(slave, 'replication')
         expected = {k:v for r in results for k,v in r['expected'].items()}
         mismatches = []
@@ -536,15 +648,21 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
             mismatches += [k for k,a,b in zip(batch,left,right) if a != expected[k] or b != expected[k]]
         sync_delta = {k:int(after.get(k,0))-int(before.get(k,0))
                       for k in ('sync_full','sync_partial_ok','sync_partial_err')}
-        errors = [e for r in results for e in r['errors']]
+        errors = [e for r in results for e in r['errors']]+window.get('probe_errors',[])
         passed = (not errors and not mismatches and not any(sync_delta.values()) and
                   replication_after.get('master_link_status') == 'up' and
                   replication_before.get('master_replid') == replication_after.get('master_replid') and
                   all(r['requests'] for r in results))
         timeline = {}
         for r in results:
-            for second,latencies in r['buckets'].items():
-                timeline.setdefault((r['kind'],r['side'],second),[]).extend(latencies)
+            if window.get('fresh_phase_connections'):
+                samples=json.loads(gzip.decompress((out/r['raw_latencies']).read_bytes()))
+                for issued,done in samples:
+                    second=int(done/1e9-window['start'])
+                    timeline.setdefault((r['kind'],r['side'],second),[]).append(done-issued)
+            else:
+                for second,latencies in r['buckets'].items():
+                    timeline.setdefault((r['kind'],r['side'],second),[]).extend(latencies)
         with (out/'timeline.csv').open('w') as stream:
             writer = csv.writer(stream); writer.writerow(('application','device','second','phase','completed','p50_ms','p99_ms','max_ms'))
             series=[('http','selected'),('http','peer'),('redis','selected')]+([('redis-get','selected')]if readers else[])
@@ -553,11 +671,16 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
                 for second in range(max(math.ceil(seconds),last+1)):
                     values = sorted(timeline.get((kind,side,second),[]))
                     def phase_at(instant):
+                        if window.get('fresh_phase_connections'):
+                            spans=[('image',window.get('initial_start'),(window.get('initial_start')or 0)+seconds),
+                                   ('upstream-nginx',window.get('measured_start'),window.get('measured_end')),
+                                   ('restored-image',window.get('rollback_at'),window.get('end'))]
+                            return next((name for name,start,end in spans if start is not None and end is not None and start<=instant<end),'drain')
                         seen = [e for e in (phase_events or []) if e['host_monotonic'] <= instant]
                         return seen[-1]['phase'] if seen else 'before'
                     begin, end = (phase_at(window['start']+second+offset) for offset in (0,1))
                     phase = begin if begin == end else 'transition'
-                    writer.writerow((kind,side,second,phase if second<seconds else 'drain',len(values),statistics.median(values)/1e6 if values else '',
+                    writer.writerow((kind,side,second,phase if window.get('fresh_phase_connections')or second<seconds else 'drain',len(values),statistics.median(values)/1e6 if values else '',
                         values[max(0,math.ceil(.99*len(values))-1)]/1e6 if values else '',max(values)/1e6 if values else ''))
         segment_summary=within_boot_results(out,results,phase_events,switches,seconds/(switches+1))if within_boot else None
         for r in results:r.pop('buckets');r.pop('expected');r.pop('segment_samples',None)
@@ -566,6 +689,8 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
             late_completions=sum(len(v) for key,v in timeline.items() if key[2]>=seconds), keys_checked=len(keys), mismatched_keys=mismatches,
             replication_sync_delta=sync_delta, replica_before=replication_before, replica_after=replication_after,
             http_continuity_failures=sum(bool(r['errors']) for r in results if r['kind']=='http'))
+        if window.get('fresh_phase_connections'):
+            report['late_completions_scope']='legacy completions after initial start+seconds, including later phases; phase window rows retain their own late completion counts'
         if measured_window:report['measurement_window']=window
         if within_boot:report['within_boot']=segment_summary
         if congestion:report['congestion_windows']=congestion_results(out,results,window,seconds)
@@ -650,10 +775,12 @@ echo baseline-complete > /output/complete
 
 
 def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function='', diagnostic=False,
-                       measured_window=False, captures=None,loader_diagnostic=False,load_verified_tiers=False,object_scope=False):
-    """Existing entry/scoped links while the same HTTP/Redis connections run."""
+                       measured_window=False, captures=None,loader_diagnostic=False,load_verified_tiers=False,object_scope=False,retain_version=False):
+    """Existing entry/scoped links with optional whole-version lifetime handoff."""
     captures=captures or dict(before='',live='',rollback='')
     child=captures['live']+'/bin/busybox touch /output/live-$1-$2; while [ ! -f /output/release-$1 ]; do sleep .05; done'
+    retention=('/usr/bin/python3.12 /segment-control.py --library /libcomponent.so --bpftool /usr/local/bin/bpftool '
+        '--retained-version tcp-bbr-port --retention-result /output/retained-version-$round-$rule.json --retained-command ')if retain_version else ''
     observation='''loader_pid=$!
    pids="$pids $loader_pid"
    $bb tail -n +1 -F /output/link-$round-$rule.log > /dev/console &
@@ -683,7 +810,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
    fi
    {captures['before']}
    {'/usr/local/bin/strace -qq -ttt -T -e trace=bpf,close -o /output/switch-syscalls-$round-$rule.log' if measured_window else ''} /image-link --result /output/tx-$round-$rule.json --jit-metadata {'--load-verified-tiers' if load_verified_tiers else ''} $scope "$plan" -- \
-    $bb sh -c {shlex.quote(child)} sh "$round" "$rule" \
+    {retention}$bb sh -c {shlex.quote(child)} sh "$round" "$rule" \
     > /output/link-$round-$rule.log 2>&1 &
    {observation}
   done
@@ -699,6 +826,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
   snapshot live-$round
   echo "CS2_SWITCH live $round $live" > /dev/console
   {'while [ ! -f /output/measurement-done ]; do $bb sleep .01; done' if measured_window else ':'}
+  {captures.get('measured','')}
   if [ {int(diagnostic)} -eq 1 ]; then
    for rule in $($bb seq 1 {rules}); do $bb cat /output/link-$round-$rule.log > /dev/console; done
   fi
@@ -954,11 +1082,14 @@ done
                 jit_programs=getattr(a,'capture_jit_program',()),
                 release_trace_offset=getattr(a,'capture_release_trace_offset',None),callback_offsets=callback_offsets)
                 for moment in ('before','live','rollback')}
+        if getattr(a,'congestion_config',None)and config.get('fresh_phase_connections'):
+            captures=captures or dict(before='',live='',rollback='')
+            captures['measured']='/usr/bin/python3.12 /socket-state.py > /output/socket-state-live.json; echo $? > /output/socket-state-live.rc'
         if getattr(a,'within_boot_switches',0):
             setup=segment_libmicro_setup(a)if getattr(a,'libmicro_data_disk',None)or getattr(a,'udp_hash4',False)else segment_postgres_setup(a)if getattr(a,'postgres_data_disk',None)else segment_build_setup(a)if a.build_data_disk else''
             publication=segmented_publication_script(a,captures)
         else:
-            setup='';publication=publication_script(a.switch_rounds,a.rules,0 if getattr(a,'congestion_config',None) else a.switch_hold,a.switch_wait,(a.scope_pair or bool(getattr(a,'congestion_config',None))),bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False),bool(getattr(a,'congestion_config',None)) and config.get('object_scope',True))
+            setup='';publication=publication_script(a.switch_rounds,a.rules,0 if getattr(a,'congestion_config',None) else a.switch_hold,a.switch_wait,((a.scope_pair or bool(getattr(a,'congestion_config',None))) and not(getattr(a,'congestion_config',None)and config.get('publication_scope')=='global')),bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False),bool(getattr(a,'congestion_config',None)) and config.get('object_scope',True),getattr(a,'retain_stored_addresses',False))
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
             setup+'echo CS2_NETWORK_READY > /dev/console\n'+publication)
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
@@ -1339,9 +1470,12 @@ def main():
     with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(require_static_binary,[a.applications/n for n in names]))
     files={'usr/local/bin/'+n:a.applications/n for n in names}
     files.update(measurement_files(a.tree,out))
+    if congestion and congestion.get('fresh_phase_connections'):
+        socket_state=out/'socket-state.py';socket_state.write_text(SOCKET_STATE)
+        files['socket-state.py']=socket_state
     if a.udp_hash4:files['usr/local/bin/udp-hash4-bench']=a.applications/'udp-hash4-bench'
     if a.libmicro_data_disk:files['usr/local/bin/libmicro-pwrite']=a.applications/'libmicro-pwrite'
-    if a.within_boot_switches:
+    if a.within_boot_switches or a.retain_stored_addresses:
         from tools.toolchain import HOME
         from tools.eval.workloads.applications import runtime_dependencies
         files.update({'segment-control.py':ROOT/'tools/eval/composition/controller.py',
@@ -1454,10 +1588,13 @@ def main():
                             local_port=int.from_bytes(read(address+sock_offsets['sock_common.skc_num'],2),'little'),
                             peer_port=int.from_bytes(read(address+sock_offsets['sock_common.skc_dport'],2),'big'))
                         record['service']={8080:'nginx',6379:'redis'}.get(record['local_port'])if record['family']==2 else None
+                        if 'inet_connection_sock.icsk_ca_ops'in sock_offsets:
+                            ops=int.from_bytes(read(address+sock_offsets['inet_connection_sock.icsk_ca_ops'],8),'little')
+                            record.update(congestion_ops=ops,congestion_algorithm=read(ops+sock_offsets['tcp_congestion_ops.name'],16).split(b'\0')[0].decode('ascii','replace'))
                     except Exception as error:record['error']=repr(error)
                     observed.append(record)
                 row.update(socket_candidates=observed,socket_btf_offsets=sock_offsets,
-                           socket_observation_scope='one stopped callback; task view, not proof of all socket ownership')
+                           socket_observation_scope='one stopped callback/socket; not proof of all socket ownership')
             observer_jit.on_hit=congestion_hit
         if a.m10_pair:
             membership=struct_members(a.tree/'inputs/native.vmlinux',
@@ -1555,7 +1692,8 @@ def main():
                 try: state['report']=host_workload(out,ports,a.applications,a.seconds,processes,stop,phase_events,notify_started,
                     a.measured_window,bool(a.package),finish_window,a.switch_hold,bool(a.within_boot_switches),a.within_boot_switches,
                     dict(http_response_bytes=congestion['nginx_response_bytes'],
-                         redis_value_bytes=congestion['redis_value_bytes'],redis_key_count=64)if congestion else None)
+                         redis_value_bytes=congestion['redis_value_bytes'],redis_key_count=64,
+                         fresh_phase_connections=congestion.get('fresh_phase_connections',False))if congestion else None)
                 except Exception as error:
                     state['error']=repr(error); (out/'host-error.json').write_text(json.dumps(state)+'\n')
                 finally:
@@ -1569,7 +1707,7 @@ def main():
     try:
         startup=json.loads(a.update_stream.read_text()).get('startup_seconds',120)if a.update_stream else 120
         guest(out/'staging',out,a.tree/'inputs'/(a.image+'.bzImage'),files,script,'guest',
-              memory_mib=a.memory_mib,cpus=a.guest_vcpus,timeout_seconds=max(180,a.seconds+startup),on_serial=callback,
+              memory_mib=a.memory_mib,cpus=a.guest_vcpus,timeout_seconds=max(180,(3*a.seconds if a.congestion_config else a.seconds)+startup),on_serial=callback,
               extra_qemu_args=options,retire_staging=True,staging_root=Path(payload_directory.name)if payload_directory else out/'staging')
     finally:
         stop.set()

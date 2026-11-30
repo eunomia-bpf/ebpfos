@@ -534,3 +534,33 @@ Host dry andfinite real preflight precede one formal cohort; no other-kernel
 baseline andno repeat of a finished scheduler cohort. A throughput/tail gain,
 cost,mixed orflat result is reported withits numbers. Fresh plan review in
 progress. The new device I/O scheduler task follows this BBR experiment.
+
+The fresh-socket adapter now creates16measured clients independently per
+phase and retains each phase's warmup,payload,identity,SET/GET/WAIT andfinal
+key checks. Window timing starts after that phase's connection barrier;
+rollback marker and restored measurement start remain separate. Raw arrays
+are under phase-*; earlier continuous mode remains unchanged by default.
+Cold/transition/WAIT periods stay outside primary denominators, not out of
+error reporting. Fresh timeline bins use raw completion stamps and actual
+phase spans. The legacy aggregate late_completions remains explicitly
+labelled as initial-start+seconds (including later phases); primary window
+rows now give their own issue-window completions_after_end.
+
+Global publication reuses retained-command/whole-version FD handoff before
+live readiness. All loader-owned programs, including Source allocation,
+remain in the existing holder until VMshutdown while entry links restore
+normally. No new lifetime framework. Untimed keepalive probes follow timing;
+read-only pidfd_getfd/TCP_CONGESTION snapshots distinguish accepted sockets
+from listeners for nginx/Redis. bbr_main instruction observation also reads
+ops pointer/name at Native BTF offsets1136/96. Snapshot rc0 alone is not
+algorithm evidence: inspect errors and accepted rows with peers. No new
+kernel check,policy cache orworkload acceptance threshold.
+
+Native has resident tcp_init_congestion_control ffffffff8175a790,size79.
+Host dry-run parsed9755-byte shell with global scope,holder andobserver;
+Python syntax andobserver source compilation pass. Fresh implementation
+review confirmed window/WAIT/key-merge/global-scope/lifetime behavior and
+reasonable code size (no test/framework growth), andidentified the legacy
+timeline/late-count semantics corrected above. Actual component maps,
+callbacks andguest behavior remain to inspect after queued producer3092;
+these are setup facts, not BBR performance. No new kernel baseline is run.

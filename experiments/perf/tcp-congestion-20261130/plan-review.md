@@ -43,3 +43,9 @@ must be outside timed requests. Same bictcp layout supports bounded use,
 not semantic equivalence. Keep all rates/errors/outcomes even without a
 witness. BBR correctly waits for fresh initialization. No extra baseline,
 kernel change or repetition requested.
+
+## 19:25 BBR port route fresh review
+
+Reviewer bbr_port_plan_review confirmed inet_csk_clone_lock copies the accepted local port as htons(ireq->ir_num), network-order targetbytes1f90 correct; bothNIC nginx8080matches,Redis6379outside. Fresh TCP state avoids reinterpreting initialized CUBIC data; original init remainder unchanged. Explicit algorithm reinitialization remains a possible caller, not requested here. Requires all9callbacks, unusedtablefieldsNULL andbuilt-in ownerNULL (not BPF_MODULE_OWNER);actual `.rodata` mapread must be verified after emission. constvolatile declaration alone is not proof. Whole-version retention must include Source storage allocation owner aswellas allcallableprograms. Use existing retained-command holder to VMshutdown. Actual BBR andoutsideCubic socket observations remain separate frompublication. Scope isport policy,notcgroup/creator isolation;fixedorder/sharedhost/newconnections allreported. No matrix defect or extra repeat required.
+
+Implementation follow-up: reviewer verified16newclientsperphase,latecompletion issue-window assignment,per-SET WAIT andlast-successful-key merge,globalpub andwhole-version holderincludingcoldallocationprogram. Snapshotatmeasurement-done occursaftertiming;inspectJSONerrors+acceptedpeerrows,notlistenerCubicorrc0alone. Net125-line adapter growth mostlyphaseorchestration/observer/holderwiring plusoldblockindent;no lifecycle/testframework ornewkernelgate. Revieweridentifiedlegacytimeline/drainandaggregate late_completions semantics;freshbinsnowrebuiltfromrawdone stamps+actualspans,aggregateexplicitlylabelledandper-windowlatecountsadded.
