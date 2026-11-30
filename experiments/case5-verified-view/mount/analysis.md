@@ -322,3 +322,40 @@ Outside host load1 maximum4.14, vCPU runqueue wait34140.583503ms,
 window31.643160824s/29samples. Inside3066 is still pending at this
 observation; the outside numbers alone do not establish a changed-component
 comparison or an isolated service-performance effect.
+
+Inside3066 finishes runner rc0 and program rc0,6 pass/0 fail/0 skip/0 error.
+The actual clone_mnt load is verified, verified_error0/load_error0, BTF76511,
+target-binding0, published and restored. The view records1368 verified,
+0 trusted/0 native,1334 entries linked/restored, publication/restoration
+errors0/0,0 refused and0 pipeline bugs. This is the retained2957 component;
+no component or image is rebuilt for the new upstream program.
+
+| Upstream assertion | Outside3065 | Inside3066 |
+|---|---|---|
+|refuses_bind|pass|pass|
+|refuses_bind_after_clone|fail|pass|
+|refuses_rbind_after_clone|fail|pass|
+|refuses_open_tree_after_clone|fail|pass|
+|mountinfo_after_clone|fail|pass|
+|refuses_bind_after_two_clones|fail|pass|
+
+| Service | Outside rate | Inside rate | Outside p99 ms | Inside p99 ms |
+|---|---:|---:|---:|---:|
+| nginx requests/s |7030.88|10172.57|48.33|9.39|
+| peer requests/s |7369.33|12292.61|48.37|8.49|
+| PostgreSQL TPS |348.945644|800.280003|258.885|81.674|
+
+Inside host load1 maximum3.44, vCPU runqueue wait29.385010ms,
+window30.562207586s/28samples. Both guests have4vCPUs/4096MiB. Inside
+HTTP error counters and launch/container/root/overlay/files/server/database
+and three HTTP integrity return codes are0; dmesg has0 BUG/WARNING/Oops/panic
+headers. Outside load1/runqueue remain4.14/34140.583503ms. These differently
+loaded windows establish the recorded functional result, without an isolated
+causal service-throughput claim.
+
+The20-row table now has5 measured program pairs,4 with different exit codes.
+Three differing program pairs execute their changed body verified, including
+two distinct programs for the same clone_mnt fix; the BTF pair executes its
+changed identifier body trusted. The differing verified programs therefore
+cover2 unique changed functions (timestamp_truncate and clone_mnt), not3
+independent fixes. Every earlier run and preparation failure remains recorded.
