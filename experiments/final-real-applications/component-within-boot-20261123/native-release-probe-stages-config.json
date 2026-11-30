@@ -1,0 +1,49 @@
+{
+  "command": [
+    "python3",
+    "experiments/perf/driver-upgrade/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261130-native-release-probe-stages",
+    "--image",
+    "native",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+    "--capture-loader",
+    "--capture-release-trace-offset",
+    "72"
+  ],
+  "retention_commands": [
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-records",
+      "/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z",
+      "--record-suffix",
+      ".json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-census-json-retention-probe-control-20261124/0"
+    ],
+    [
+      "python3",
+      "experiments/usecases/component-composition/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--compress-records",
+      "/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121",
+      "--record-suffix",
+      ".json",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/raw/closed-census-json-retention-probe-control-20261124/1"
+    ]
+  ],
+  "scope": "Untimed Native nginx/Redis control: distinguish kprobe definition write from event enable; retain existing tracefs state and kernel messages",
+  "new_probe_fields": "raw x86-64 %di and function_candidate, interpretation awaits actual Native ABI",
+  "previous_diagnostic": 2498,
+  "previous_control_job": 2501
+}

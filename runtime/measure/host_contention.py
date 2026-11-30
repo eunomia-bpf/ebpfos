@@ -89,15 +89,20 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         definitions=[(event+'_control',symbol,'') for event,symbol,_ in probes]+probes
         for event,symbol,arguments in definitions:
             definition=f'p:usecase_release/{event} {symbol} {arguments}\n'
+            stage='register'
             try:
                 with (trace/'kprobe_events').open('a') as stream:stream.write(definition)
+                stage='enable'
                 (trace/'events/usecase_release'/event/'enable').write_text('1\n')
-                observations.append(dict(definition=definition,error=None))
+                observations.append(dict(definition=definition,stage='enabled',error=None))
             except OSError as error:
-                observation=dict(definition=definition,error=str(error))
+                observation=dict(definition=definition,stage=stage,error=str(error))
                 try:observation['trace_error_log']=(trace/'error_log').read_text()
                 except OSError as diagnostic:observation['trace_error_log_error']=str(diagnostic)
                 observations.append(observation)
+        batch([dict(name='release-'+name.replace('/','-'),source=trace/name)
+               for name in ('kprobe_events','error_log','available_events','tracing_on')])
+        records.append(command('release-dmesg.txt',['/bin/busybox','dmesg']))
         try:
             (trace/'tracing_on').write_text('1\n')
             with Path('/dev/console').open('wb',buffering=0) as console:
