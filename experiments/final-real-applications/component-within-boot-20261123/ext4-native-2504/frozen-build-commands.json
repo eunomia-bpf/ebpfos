@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "make_invoked": false,
+  "application_compile_workload": true
+}

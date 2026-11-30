@@ -1,0 +1,18 @@
+{
+  "job": 2504,
+  "trial": "1796046213871158119",
+  "reader_job": 2505,
+  "reader_trial": "1796049191398409262",
+  "kernel": "c6426300d8",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261130-ext4-native-callback-release-write",
+  "builds": 44,
+  "build_errors": 0,
+  "segments": 11,
+  "policy_updates": 10,
+  "keys_checked": 8000,
+  "mismatches": 0,
+  "probe_errors": 0,
+  "enabled_probes": 10,
+  "execution_tier": "trusted",
+  "performance_claim": false
+}

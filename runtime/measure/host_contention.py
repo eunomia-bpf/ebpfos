@@ -8,6 +8,12 @@ import subprocess
 import threading
 import time
 
+def append_trace_definition(path, definition):
+    """Append tracefs definitions without FileIO's unsupported SEEK_END."""
+    descriptor=os.open(path,os.O_WRONLY|os.O_APPEND)
+    try:return os.write(descriptor,definition.encode())
+    finally:os.close(descriptor)
+
 def trace_lossless(statistics):
     from runtime.measure.native_trace import trace_lossless as retained_trace_lossless
     return retained_trace_lossless(statistics)
@@ -94,11 +100,8 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
                 # FileIO append mode seeks to SEEK_END before writing;
                 # tracefs seq files do not support that seek. Append with
                 # the kernel fd flags directly, preserving earlier events.
-                descriptor=os.open(trace/'kprobe_events',os.O_WRONLY|os.O_APPEND)
-                try:
-                    stage='register'
-                    written=os.write(descriptor,definition.encode())
-                finally:os.close(descriptor)
+                stage='register'
+                written=append_trace_definition(trace/'kprobe_events',definition)
                 stage='enable'
                 (trace/'events/usecase_release'/event/'enable').write_text('1\n')
                 observations.append(dict(definition=definition,stage='enabled',written=written,error=None))
@@ -164,7 +167,7 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
             definition=(f'r:usecase_callback/{event} 0x{row["address"]:x} '
                         f'inode=$retval:x64 callback={displacement:+d}($retval):x64\n')
             try:
-                with (trace/'kprobe_events').open('a')as stream:stream.write(definition)
+                append_trace_definition(trace/'kprobe_events',definition)
                 (trace/'events/usecase_callback'/event/'enable').write_text('1\n')
                 observations.append(dict(definition=definition,error=None))
             except OSError as error:observations.append(dict(definition=definition,error=str(error)))
@@ -173,7 +176,7 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
             definition=(f'p:usecase_callback/{event} {symbol} work=$arg{argument}:x64 '
                         f'callback=+{member}($arg{argument}):x64\n')
             try:
-                with (trace/'kprobe_events').open('a')as stream:stream.write(definition)
+                append_trace_definition(trace/'kprobe_events',definition)
                 location=trace/'events/usecase_callback'/event
                 if callbacks:
                     (location/'filter').write_text(' || '.join('callback == '+str(value) for value in callbacks)+'\n')

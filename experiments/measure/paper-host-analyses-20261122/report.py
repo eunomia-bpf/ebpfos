@@ -875,6 +875,49 @@ def component_pair_results(out,tree,manifest):
         scope='All alternating pairs retained with host context; compilation/service cohorts have no switch-pause observer. Syscall wall and full switching-window response gaps, where present, are not isolated all-CPU pause measurements')
 
 
+def release_trace_results(out,root,image):
+    """Join observed release addresses to same-boot JIT function inventories."""
+    from runtime.measure.native_trace import events,trace_text
+    serial=root/'guest-serial.log.gz'
+    functions=[];registrations=[]
+    with trace_text(serial)as stream:
+        for number,line in enumerate(stream,1):
+            if 'LOADER_JIT_FUNCTIONS\t'in line:
+                record=json.loads(line.split('LOADER_JIT_FUNCTIONS\t',1)[1])
+                functions.extend(dict(moment=record['moment'],metadata_line=number,**row)
+                                 for row in record['functions'])
+            if 'LOADER_RELEASE_TRACE\t'in line:
+                registrations.extend(json.loads(line.split('LOADER_RELEASE_TRACE\t',1)[1]))
+    by_address=defaultdict(dict)
+    for row in functions:
+        by_address[row['address']][(row['program_id'],row['function'])]=row
+    counts=Counter();joins=[]
+    names={'entry_release','entry_free','code_put','prog_free','jit_free'}
+    # The common trace parser retains printed CPU/PID/time and source lines;
+    # cross-CPU adjacency is not promoted to an ownership or causal edge.
+    for row in events(serial,event_names=names,decode_fields=True):
+        counts[row['event']]+=1
+        candidate=row['_fields'].get('function_candidate')
+        if not candidate:continue
+        for metadata in by_address.get(int(candidate,16),{}).values():
+            joins.append(dict(serial_line=row['line'],monotonic_ns=row['monotonic_ns'],
+                cpu=row['cpu'],pid=row['pid'],comm=row['comm'],event=row['event'],
+                program_pointer=row['_fields'].get('argument'),function_address=candidate,
+                metadata_program_id=metadata['program_id'],function=metadata['function'],
+                metadata_line=metadata['metadata_line'],detail=row['detail']))
+    write_csv(out/(image+'-private-functions.csv'),functions)
+    write_csv(out/(image+'-release-events.csv'),[dict(event=k,observed=v)for k,v in sorted(counts.items())])
+    write_csv(out/(image+'-release-address-joins.csv'),joins,
+              fields=None if joins else ['serial_line','monotonic_ns','function_address','function'])
+    (out/(image+'-release-registration.json')).write_text(json.dumps(registrations,indent=2)+'\n')
+    summary=dict(function_records=len(functions),observed_release_events=dict(counts),
+        address_joins=len(joins),probe_errors=sum(bool(row.get('error'))for row in registrations),
+        enabled_probes=sum(row.get('stage')=='enabled'for row in registrations),
+        scope='Same-boot address observations; no trace-loss accounting, complete escape coverage or causal release-chain proof')
+    (out/(image+'-release-summary.json')).write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+
 def component_application_results(out,tree,manifest):
     arms=json.loads(manifest.read_text())['arms']
     def arm(record):
@@ -918,6 +961,7 @@ def component_application_results(out,tree,manifest):
             if source.suffix=='.gz':shutil.copyfile(source,destination)
             else:destination.with_name(destination.name+'.gz').write_bytes(gzip.compress(source.read_bytes()))
         segmented=result.get('within_boot')
+        if record.get('release_trace'):release_trace_results(out,root,record['image'])
         if segmented:
             for name in ('segments.csv','adjacent-pairs.csv','guest-adjacent-pairs.csv',
                          'within-boot-summary.json','guest-segment-observations.json'):
