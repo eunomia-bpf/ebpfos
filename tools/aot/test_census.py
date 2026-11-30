@@ -103,7 +103,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     # the compressed generations that are already retained beside them.
     from importlib import import_module
     from zipfile import ZipFile
-    producer=import_module('experiments.usecases.component-composition.prepare')
+    producer=import_module('tools.eval.composition.prepare')
     component=tmp_path/'records/component';component.mkdir(parents=True)
     live=component/'body.bc.gz';live.write_bytes(gzip.compress(second))
     older=component/'body.bc.1795928300042209903.zst';older.write_bytes(b'older retained bytes')

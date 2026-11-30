@@ -56,7 +56,7 @@ def components(tree):
         with (out/'coverage.csv').open() as stream:
             coverage = [dict(kind=row['kind'], **{key: int(value) for key, value in row.items() if key != 'kind'})
                         for row in csv.DictReader(stream)]
-        subprocess.run([sys.executable, str(ROOT/'experiments/usecases/component-composition/report.py'),
+        subprocess.run([sys.executable, str(ROOT/'tools/eval/composition/report.py'),
             '--facts', str(out), '--image', json.dumps(image), '--out', str(out/'diagnostics')], check=True)
         print(json.dumps(dict(selection=str(out/'selection/catalog.json.gz'),
                               binding_scope=scope, image=image, coverage=coverage)), flush=True)

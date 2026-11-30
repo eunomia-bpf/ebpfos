@@ -8,7 +8,7 @@ def old(path):return subprocess.check_output(['git','show',commit+':'+path],cwd=
 s=old('experiments/agent_workspace/namei_ext_agent_workspace.c').decode()
 s=s.replace('#include <bpf/bpf.h>','').replace('#include <bpf/libbpf.h>','')
 s=s.replace('#include "../agent_workspace_rq3/semantic_oracles.h"','#include "semantic_oracles.h"\n#include "trace-api.h"')
-scan=importlib.import_module('experiments.usecases.component-composition.alternate').scan
+scan=importlib.import_module('tools.eval.composition.alternate').scan
 adapter=(HERE/'trace-adapter.c').read_text();replacements=[]
 if a.baseline=='overlay':
  _,b,e=next(x for x in scan(adapter)if x[0]=='expect_policy_counter')

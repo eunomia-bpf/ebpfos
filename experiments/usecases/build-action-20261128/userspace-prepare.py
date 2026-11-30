@@ -3,7 +3,7 @@ import argparse,importlib,json,shutil,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT))
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-scan=importlib.import_module('experiments.usecases.component-composition.alternate').scan
+scan=importlib.import_module('tools.eval.composition.alternate').scan
 commit='623fcce634'
 def old(path):return subprocess.check_output(['git','show',commit+':'+path],cwd=ROOT).decode()
 def replace(source,adapter):

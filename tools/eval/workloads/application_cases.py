@@ -615,7 +615,7 @@ def observed_jit_boot(tree,image,out,boot,comm,on_hit=None):
         observer = JitObservation(Path(control)/'gdb', out)
         observer.on_hit=on_hit
         from tools.aot.tasks import struct_members
-        scoped = import_module('experiments.usecases.component-composition.scoped')
+        scoped = import_module('tools.eval.composition.scoped')
         offsets=struct_members(tree/'inputs/native.vmlinux',dict(task_struct=['comm','pid','tgid']))
         observer.task_context = dict(
             pid_offset=offsets['task_struct.pid'],tgid_offset=offsets['task_struct.tgid'],
@@ -938,7 +938,7 @@ def prepare_map_create(a):
     from tools.aot.bind_koperations import TargetBindings, prepare as bind
     from tools.aot.outputs import write_if_changed
     from importlib import import_module
-    spans = import_module('experiments.usecases.component-composition.alternate').scan
+    spans = import_module('tools.eval.composition.alternate').scan
     tree, out = a.tree.resolve(), a.map_create_out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     if (out/'preparation.json').exists():

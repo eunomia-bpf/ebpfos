@@ -194,7 +194,7 @@ class GuestLifecycle(unittest.TestCase):
         # Equal-per-CPU QMP samples cannot be scaled by unmatched scheduler
         # runtime spans into per-fork time. Keep unresolved samples in the
         # denominator and show only the observed caller-share difference.
-        from experiments.perf.attribution.compare import caller_rows
+        from tools.eval.workloads.compare import caller_rows
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             (folder/'callers.csv').write_text('symbol,caller,samples\nleaf,parent,10\n')
@@ -207,7 +207,7 @@ class GuestLifecycle(unittest.TestCase):
             self.assertFalse(any('estimate' in key for key in row))
         # Empty and all-idle captures are still reports, not a fabricated
         # busy sample or an empty-table crash that stops later readers.
-        from experiments.perf.attribution.compare import main as compare_profiles
+        from tools.eval.workloads.compare import main as compare_profiles
         import contextlib, io, json
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -233,7 +233,7 @@ class GuestLifecycle(unittest.TestCase):
             self.assertEqual(result['aot']['busy_samples'],10)
             self.assertIsNone(result['top'][0]['native_percent'])
             self.assertIsNone(result['top'][0]['difference'])
-            from experiments.perf.attribution.compare import profile_report
+            from tools.eval.workloads.compare import profile_report
             with contextlib.redirect_stdout(io.StringIO()):
                 profile_report(folders[0], root/'single', callers=True)
             single = json.loads((root/'single/summary.json').read_text())

@@ -58,7 +58,7 @@ def main():
     from tools.aot.bind_koperations import TargetBindings,prepare as bind
     from tools.aot.outputs import write_if_changed
     from runtime.link.image import prepare as package
-    spans=importlib.import_module('experiments.usecases.component-composition.alternate').scan
+    spans=importlib.import_module('tools.eval.composition.alternate').scan
     original=source.read_text()
     if args.source_patch:
         from runtime.link.source_projection import project_files

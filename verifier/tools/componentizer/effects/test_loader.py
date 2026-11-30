@@ -95,7 +95,7 @@ def controls(out, *, reader=None, checker=None):
             assert evidence[0]['status'] == 'discharged', 'held references postpone rather than prove physical retirement'
         rows.append(dict(case='escaped-'+name, result='pass', detail='missing premise remains open'))
     from importlib import import_module
-    holder = import_module('experiments.usecases.component-composition.high-frequency-20261123.controller')
+    holder = import_module('tools.eval.composition.controller')
     plan = holder.retained_version_plan([
         dict(id=1,name='constructor',pids=[dict(pid=10)],bytes_jited=100,bytes_memlock=4096),
         dict(id=1,name='constructor',pids=[dict(pid=10)],bytes_jited=100,bytes_memlock=4096),

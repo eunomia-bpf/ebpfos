@@ -304,12 +304,12 @@ components-discovery-control: native tools
 # Match retained Source units to this Native configuration through make.
 .PHONY: components-prepare
 components-prepare: units
-	$(PYTHON) experiments/usecases/component-composition/prepare.py --tree $(T)
+	$(PYTHON) tools/eval/composition/prepare.py --tree $(T)
 
 # Run prepared versions without repeating their Source compilation.
 .PHONY: components-run
 components-run: native tools components-object-control
-	$(PYTHON) experiments/usecases/component-composition/run.py --tree $(T) --run $$(date -u +%Y%m%dT%H%M%SZ) --witness
+	$(PYTHON) tools/eval/composition/run.py --tree $(T) --run $$(date -u +%Y%m%dT%H%M%SZ) --witness
 
 # Whole-chain specialization reads this configuration's completed Native input.
 # It does not depend on full Source, export or the compiled image.
@@ -755,4 +755,4 @@ usecase-headroom-native usecase-headroom-aot:
 # Read only the retained pre-rebuild catalog; this does not discover the new image.
 .PHONY: components-history-report
 components-history-report:
-	$(PYTHON) experiments/usecases/component-composition/report.py --catalog $(IN)/components/catalog.json.gz --out $(RAW)/component-history-221
+	$(PYTHON) tools/eval/composition/report.py --catalog $(IN)/components/catalog.json.gz --out $(RAW)/component-history-221

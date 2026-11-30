@@ -97,7 +97,7 @@ def fd_holder_plan(args):
     files.update({'usr/local/bin/image-link':HOME/'llvm-bpf/bin/image-link',
                   'libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so',
                   'usr/local/bin/bpftool':args.tree/'build/tools/bpf/bpftool/bpftool',
-                  'segment_control.py':ROOT/'experiments/usecases/component-composition/high-frequency-20261123/controller.py',
+                  'segment_control.py':ROOT/'tools/eval/composition/controller.py',
                   'fd_holder_control.py':Path(__file__).with_name('fd_holder_control.py')})
     files.update(runtime_dependencies({name:path for name,path in files.items()
         if name.endswith('.so')or name.endswith('/bpftool')or name.endswith('/image-link')},()))

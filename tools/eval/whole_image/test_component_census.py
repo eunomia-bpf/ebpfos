@@ -221,7 +221,7 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
     # Observation postprocessing must detect both a duplicated live object
     # and a lost application record. These are evidence checks, off the kernel
     # compilation/publication path, not an admission decision.
-    runner = import_module('experiments.usecases.component-composition.run')
+    runner = import_module('tools.eval.composition.run')
     subprocess.run(['bash', '-n'], input=runner.launch(1, True)+'\n'+runner.PHASE,
                    text=True, check=True)
     import gzip

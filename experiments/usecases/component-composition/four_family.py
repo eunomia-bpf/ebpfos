@@ -77,7 +77,7 @@ def reproduce_recorded(tree, out):
               ('drivers','loop_add','drivers/block/loop.c')]
     import importlib
     sys.path.insert(0,str(root))
-    scan=importlib.import_module('experiments.usecases.component-composition.alternate').scan
+    scan=importlib.import_module('tools.eval.composition.alternate').scan
     out.mkdir(parents=True,exist_ok=True)
     tasks=[]
     for family,name,source in families:

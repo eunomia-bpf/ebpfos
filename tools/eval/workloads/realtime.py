@@ -50,7 +50,7 @@ def loop_binding(config):
     retained_prefix=''
     if config.get('retain_loop_version'):
         from tools.eval.workloads.applications import runtime_dependencies
-        files['segment-control.py']=ROOT/'experiments/usecases/component-composition/high-frequency-20261123/controller.py'
+        files['segment-control.py']=ROOT/'tools/eval/composition/controller.py'
         files['libcomponent.so']=HOME/'llvm-bpf/bin/libcomponent.so'
         files['usr/local/bin/bpftool']=Path(config['tree'])/'build/tools/bpf/bpftool/bpftool'
         files.update(runtime_dependencies({name:files[name] for name in

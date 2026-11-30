@@ -61,7 +61,7 @@ def produce_group(rows, *, native_formals=None):
             roots=[]
             if 'historical' in rows[0]['projection'] and not projected:
                 text = (ROOT / 'kernel' / source).read_text()
-                scan = import_module('experiments.usecases.component-composition.alternate').scan
+                scan = import_module('tools.eval.composition.alternate').scan
                 spans = {name: (begin, end) for name, begin, end in scan(text)}
                 historical = Path(rows[0]['raw']) / version / source
                 if historical.is_file() or Path(str(historical) + '.gz').is_file():

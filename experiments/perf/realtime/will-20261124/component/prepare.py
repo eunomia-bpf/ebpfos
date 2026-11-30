@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 def splice(original, definition, functions):
     """Replace each named definition span with the one fixed body of that name."""
     spans = importlib.import_module(
-        'experiments.usecases.component-composition.alternate').scan
+        'tools.eval.composition.alternate').scan
     found = {name: (begin, end) for name, begin, end in spans(original)}
     helpers = [name for name in functions if name not in found]
     replaced = [name for name in functions if name in found]
@@ -79,7 +79,7 @@ def main():
     args = parser.parse_args()
 
     source = ROOT / 'kernel' / args.source
-    scan = importlib.import_module('experiments.usecases.component-composition.alternate').scan
+    scan = importlib.import_module('tools.eval.composition.alternate').scan
     functions = tuple(name for name, _, _ in scan(args.definition.read_text()))
     roots = tuple(args.roots or functions)
     units = json.loads(args.additional_units.read_text()) if args.additional_units else []

@@ -24,7 +24,7 @@ from verifier.tools.componentizer.effects.contract import compare as compare_con
 def inventory_source(request):
     """Read pinned source in memory through the producer's existing scanner."""
     from importlib import import_module
-    scan = import_module('experiments.usecases.component-composition.alternate').scan
+    scan = import_module('tools.eval.composition.alternate').scan
     repo, revision, path, kernel, queries = request
     result = dict(repo=repo, revision=revision, path=path, functions=[], features=[], error='')
     try:

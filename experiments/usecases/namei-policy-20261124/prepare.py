@@ -36,7 +36,7 @@ def main():
     from tools.aot.bind_koperations import TargetBindings,prepare as bind
     from tools.aot.outputs import write_if_changed
     from runtime.link.image import prepare as package
-    spans=importlib.import_module('experiments.usecases.component-composition.alternate').scan
+    spans=importlib.import_module('tools.eval.composition.alternate').scan
     original=source.read_text()
     _,begin,end=next(span for span in spans(original)if span[0]==target)
     replacement=definition.read_text().strip()

@@ -32,7 +32,7 @@ $(T)/inputs/workloads/bench-body: $(CURDIR)/experiments/perf/attribution/body.c
 	clang-18 -static -O2 "$<" -o "$@"
 .PHONY: perf-dynamic-profile-report
 perf-dynamic-profile-report:
-	$(PYTHON) experiments/perf/attribution/compare.py --profile $(PERF_PROFILE_RAW) \
+	$(PYTHON) tools/eval/workloads/compare.py --profile $(PERF_PROFILE_RAW) \
 	 --out $(T)/raw/attribution/$(PERF_RUN)/report --callers --host-exposure
 .PHONY: perf-case-switch-prepare perf-case-switch-run
 .PHONY: perf-case-switch-discover
@@ -299,7 +299,7 @@ perf-live-resume-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/eval/test_measure.py::Measurement::test_a_piece_that_lost_a_target_is_the_only_one_halved
 
 perf-dynamic-compare:
-	$(PYTHON) experiments/perf/attribution/compare.py --native $(T)/raw/attribution/$(PERF_RUN)/native --aot $(T)/raw/attribution/$(PERF_RUN)/aot --out $(T)/raw/attribution/$(PERF_RUN)/comparison --callers
+	$(PYTHON) tools/eval/workloads/compare.py --native $(T)/raw/attribution/$(PERF_RUN)/native --aot $(T)/raw/attribution/$(PERF_RUN)/aot --out $(T)/raw/attribution/$(PERF_RUN)/comparison --callers
 
 perf-profile-pilot:
 	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload $(or $(PERF_PROFILE_WORKLOAD),file-stat) --profile-seconds 2 --count 32 --samples 80 --interval 0.05 --delay 0 --timeout 120 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),) $(if $(PERF_RESUME),--resume,)

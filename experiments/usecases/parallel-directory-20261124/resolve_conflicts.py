@@ -17,8 +17,8 @@ def closure_port(plan_path, tree, output, *, dry_run=False):
 
     root = pathlib.Path(__file__).resolve().parents[3]
     sys.path.insert(0, str(root))
-    stream = importlib.import_module('experiments.usecases.component-composition.update_stream')
-    scan = importlib.import_module('experiments.usecases.component-composition.alternate').scan
+    stream = importlib.import_module('tools.eval.composition.update_stream')
+    scan = importlib.import_module('tools.eval.composition.alternate').scan
 
     def read(path):
         path = pathlib.Path(path)

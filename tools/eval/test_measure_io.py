@@ -344,8 +344,8 @@ class MeasurementIOAssertions:
             self.assertEqual(gzip.decompress((output/'live/fdinfo/700/9.gz').read_bytes()),b'prog_id:\t1\n')
             self.assertEqual(gzip.decompress((output/'live/processes/700/statm.gz').read_bytes()),b'holder fixture\n')
         controller = import_module('tools.eval.workloads.application_cases')
-        producer = import_module('experiments.usecases.component-composition.prepare')
-        alternate = import_module('experiments.usecases.component-composition.alternate')
+        producer = import_module('tools.eval.composition.prepare')
+        alternate = import_module('tools.eval.composition.alternate')
         from runtime.link.source_projection import project_files
         with tempfile.TemporaryDirectory()as directory:
             root=Path(directory);original=root/'original.c'
@@ -657,7 +657,7 @@ class MeasurementIOAssertions:
             with (root/'run/results.csv').open() as stream:
                 self.assertEqual(len(list(csv.DictReader(stream))),6)
         with tempfile.TemporaryDirectory() as directory:
-            stream=import_module('experiments.usecases.component-composition.update_stream')
+            stream=import_module('tools.eval.composition.update_stream')
             root=Path(directory);evidence=root/'evidence/commits';evidence.mkdir(parents=True)
             (evidence/'revision.json').write_text(json.dumps(dict(files=[dict(filename='fs/example.c')])))
             plan=root/'plan.csv';plan.write_text('order,commit\n1,revision\n')

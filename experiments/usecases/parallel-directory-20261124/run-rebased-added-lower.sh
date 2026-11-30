@@ -10,7 +10,7 @@
 # `projection.json`.
 set -u
 T=/workspaces/store/trees/edit-loop-native
-python3 experiments/usecases/component-composition/update_stream.py \
+python3 tools/eval/composition/update_stream.py \
   --tree "$T" \
   --plan experiments/usecases/parallel-directory-20261124/producer-plan.csv \
   --out "$T/raw/w1-parallel-directory-rebased-added-20261124" \

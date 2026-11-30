@@ -105,7 +105,7 @@ def prepare(tree, out):
     from runtime.link.source_proposal import original_facts, prepare as proposal
     from tools.aot.bind_koperations import TargetBindings, prepare as bind
     from tools.aot.tasks import struct_members
-    scan = import_module('experiments.usecases.component-composition.alternate').scan
+    scan = import_module('tools.eval.composition.alternate').scan
     out.mkdir(parents=True, exist_ok=True)
     path = 'fs/overlayfs/file.c'
     original = (tree/'kernel'/path).read_text()

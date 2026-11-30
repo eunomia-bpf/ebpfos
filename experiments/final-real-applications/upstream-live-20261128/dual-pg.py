@@ -55,7 +55,7 @@ p=argparse.ArgumentParser(description=__doc__)
 for key in ('tree','out','package','dependency','disk','applications'):p.add_argument('--'+key,type=Path,required=True)
 p.add_argument('--prepare-only',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 files=application_files(a.applications,('database',),'postgres',postgres_tools=('pg_amcheck',));files.update(python_runtime_files())
-files.update({'dual-pg.py':Path(__file__).resolve(),'segment-control.py':ROOT/'experiments/usecases/component-composition/high-frequency-20261123/controller.py','libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so','usr/local/bin/image-link':HOME/'llvm-bpf/bin/image-link','usr/local/bin/bpftool':a.tree/'build/tools/bpf/bpftool/bpftool'})
+files.update({'dual-pg.py':Path(__file__).resolve(),'segment-control.py':ROOT/'tools/eval/composition/controller.py','libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so','usr/local/bin/image-link':HOME/'llvm-bpf/bin/image-link','usr/local/bin/bpftool':a.tree/'build/tools/bpf/bpftool/bpftool'})
 files.update(runtime_dependencies({k:v for k,v in files.items()if k.endswith('.so')or k.endswith('/image-link')or k.endswith('/bpftool')},()))
 files.update({'switch/'+k:Path(v)for k,v in json.loads((a.package/'files.json').read_text()).items()})
 import shlex

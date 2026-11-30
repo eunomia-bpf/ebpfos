@@ -19,7 +19,7 @@ def retirement_run(run, out, sites):
     from runtime.link.link_units import read
     from runtime.measure.native_trace import EVENT_LINE
     from verifier.tools.componentizer.effects.loader import escaped_addresses
-    holder=import_module('experiments.usecases.component-composition.high-frequency-20261123.controller')
+    holder=import_module('tools.eval.composition.controller')
     run,out=Path(run),Path(out)
     guest=run/'guest'
     ledger=read(guest/'retained-version.json.gz')

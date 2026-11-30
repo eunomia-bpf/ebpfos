@@ -122,7 +122,7 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
     grouped={};indexes=set();ports={}
     if input_port:
         from importlib import import_module
-        adapter=import_module('experiments.usecases.component-composition.update_stream')
+        adapter=import_module('tools.eval.composition.update_stream')
         requested=json.loads(Path(input_port).read_text())['files']
         def port(number):
             folder=tree/STREAM/f'stage-{number:02}'
@@ -258,7 +258,7 @@ def refresh_stream_inputs(tree,out,stages,functions,*,jobs=2,dry_run=False,sourc
         if item.get('prepared_ir'):
             from runtime.link.source_proposal import prepare
             from importlib import import_module
-            producer=import_module('experiments.usecases.component-composition.prepare')
+            producer=import_module('tools.eval.composition.prepare')
             previous=producer.preserve_producer_records(proposal,names=('compiled','extracted'),
                 extra_paths=[*producer.current_producer_outputs(proposal),
                     *[p for p in (proposal/'compiled').rglob('*.bc')if p.is_file()and not p.is_symlink()]])
@@ -351,7 +351,7 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
     functions=set()
     if dry_run:
         if repair_output_aliases:
-            producer=import_module('experiments.usecases.component-composition.update_stream')
+            producer=import_module('tools.eval.composition.update_stream')
             return dict(records=[dict(stage=row['stage'],repair=producer.repair_binding_outputs(
                 tree,tree/STREAM/row['stage'],jobs=jobs,dry_run=True))for row in manifest['records']],
                 image_compilation=dict(CC=0,LD=0,AR=0),guest=False,dry_run=True)
@@ -361,7 +361,7 @@ def repair_stream(tree,out,*,jobs=2,dry_run=False,retry_failures=False,stages=()
                     refreshed_members={number:sorted(names)for number,names in changed_by_stage.items()})
     out.mkdir(parents=True,exist_ok=True)
     refreshed={}if retry_failures or package_only else refresh_stream_inputs(tree,out,numbers,functions,jobs=jobs)
-    producer=import_module('experiments.usecases.component-composition.update_stream')
+    producer=import_module('tools.eval.composition.update_stream')
     from tools.aot.outputs import closed_record_paths,compress_retained
     def retain_closed(root):
         paths=closed_record_paths([root],suffixes=('.bc','.o'),include_previous=True)
@@ -511,7 +511,7 @@ def load_linked_packages(tree,out,packages,*,dry_run=False,map_create_package=No
         runtime={'libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so',
                  'usr/local/bin/bpftool':tree/'build/tools/bpf/bpftool/bpftool'}
         files.update(runtime);files.update(runtime_dependencies(runtime,()))
-        files['segment-control.py']=ROOT/'experiments/usecases/component-composition/high-frequency-20261123/controller.py'
+        files['segment-control.py']=ROOT/'tools/eval/composition/controller.py'
         files['stream-plan.json']=Path(controller_plan)
         script=('/bin/busybox mkdir -p /sys/fs/cgroup\n/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'
             '/usr/bin/python3.12 -X faulthandler /segment-control.py --library /libcomponent.so '

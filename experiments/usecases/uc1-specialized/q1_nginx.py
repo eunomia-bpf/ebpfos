@@ -21,7 +21,7 @@ control that must keep the image's own body while the first runs the fix.
 
 Nothing here is a new mechanism: the publication is /image-link --cgroup from
 the composition runtime, the same command and the same plan format
-experiments/usecases/component-composition/scoped.py uses. What differs is the
+tools/eval/composition/scoped.py uses. What differs is the
 workload: a real server under a real load generator, and a stage layout that
 answers a deployment question (did any request fail, what did the switch cost).
 

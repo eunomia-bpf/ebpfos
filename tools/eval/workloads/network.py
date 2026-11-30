@@ -749,7 +749,7 @@ done
             'for side in selected peer; do nginx -p /tmp/nginx-$side/ -c /tmp/nginx-$side/nginx.conf -s quit; done')
     if getattr(a,'m10_pair',None):
         from importlib import import_module
-        m10=import_module('experiments.usecases.component-composition.scoped')
+        m10=import_module('tools.eval.composition.scoped')
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',m10.network_launch(a)+'echo CS2_NETWORK_READY > /dev/console')
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
         script=script.replace(' CS2_WORKLOAD_START)',
@@ -1013,7 +1013,7 @@ def main():
     if a.within_boot_switches:
         from tools.toolchain import HOME
         from tools.eval.workloads.applications import runtime_dependencies
-        files.update({'segment-control.py':ROOT/'experiments/usecases/component-composition/high-frequency-20261123/controller.py',
+        files.update({'segment-control.py':ROOT/'tools/eval/composition/controller.py',
                       'libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so',
                       'usr/local/bin/bpftool':a.tree/'build/tools/bpf/bpftool/bpftool'})
         files.update(runtime_dependencies({k:v for k,v in files.items()if k.endswith('.so')or k.endswith('/bpftool')},()))
@@ -1034,7 +1034,7 @@ def main():
         files.update(tracing);files.update(runtime_dependencies(tracing,()))
     if a.m10_pair:
         from importlib import import_module
-        import_module('experiments.usecases.component-composition.scoped').network_files(a,out,files)
+        import_module('tools.eval.composition.scoped').network_files(a,out,files)
     script=configured_launch(a)
     if a.package:
         from tools.toolchain import HOME
@@ -1097,7 +1097,7 @@ def main():
         from tools.kvm_guest.observation import JitObservation
         from tools.aot.tasks import struct_members
         from importlib import import_module
-        current_task_offset=import_module('experiments.usecases.component-composition.scoped').current_task_offset
+        current_task_offset=import_module('tools.eval.composition.scoped').current_task_offset
         observer_jit=JitObservation(str(Path(witness_directory.name)/'gdb.sock'),out)
         offsets=struct_members(a.tree/'inputs/native.vmlinux',dict(task_struct=['comm','pid','tgid']))
         observer_jit.task_context=dict(percpu_offset=current_task_offset(a.tree,a.image),
@@ -1273,7 +1273,7 @@ def main():
     if a.m10_pair:
         from importlib import import_module
         pair=json.loads(a.m10_pair.read_text())
-        m10=import_module('experiments.usecases.component-composition.scoped')
+        m10=import_module('tools.eval.composition.scoped')
         result['m10']=m10.analyze(out,a.m10_rounds,pair,pair['components'],False)
         status=out/'guest/m10-controller.rc.gz'
         result['m10_controller_returncode']=int(gzip.decompress(status.read_bytes()))if status.exists()else None
