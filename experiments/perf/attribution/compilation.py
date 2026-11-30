@@ -23,28 +23,30 @@ $bb cp -r /kernel-tools/. /guestroot/src/kernel-tools/
 '''
 
 
-def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
-    prefix=['/bin/busybox','chroot','/guestroot']
-    library=Path('/guestroot/build/libbpf.so')
+def guest_build(workload='libbpf',force=False,lease=None,lease_id=1,root='/guestroot',output='/output'):
+    root=Path(root);output=Path(output)
+    output.mkdir(parents=True,exist_ok=True)
+    prefix=['/bin/busybox','chroot',str(root)]
+    library=root/'build/libbpf.so'
     commands=[['/usr/bin/make','--output-sync=target','-j4',
              '-C','/src/kernel-tools/tools/lib/bpf','OUTPUT=/build/','/build/libbpf.so']]
     if workload=='linux':
-        Path('/guestroot/build/linux').mkdir(parents=True,exist_ok=True)
-        library=Path('/guestroot/build/linux/libapi.a')
+        (root/'build/linux').mkdir(parents=True,exist_ok=True)
+        library=root/'build/linux/libapi.a'
         commands=[['/usr/bin/make','--output-sync=target','-j4','-C',
             '/src/kernel-tools/tools/lib/api','OUTPUT=/build/linux/','/build/linux/libapi.a']]
     elif workload=='linux-kernel':
         # Case 2 full kernel build (coordinator 2026-11-27): the official linux-7.1.8 release on the
         # workload disk at /workspaces/store/linux-build-workload-20261127, tinyconfig then vmlinux
         # with make -j4; fixed build identity so both arms build the same bytes.
-        Path('/guestroot/build/linux-kernel').mkdir(parents=True,exist_ok=True)
-        library=Path('/guestroot/build/linux-kernel/vmlinux')
+        (root/'build/linux-kernel').mkdir(parents=True,exist_ok=True)
+        library=root/'build/linux-kernel/vmlinux'
         kbuild=['O=/build/linux-kernel','KBUILD_BUILD_HOST=guest','KBUILD_BUILD_USER=build',
                 'KBUILD_BUILD_TIMESTAMP=2026-11-27']
         commands=[['/usr/bin/make','-C','/src/linux-7.1.8']+kbuild+['tinyconfig'],
                   ['/usr/bin/make','-C','/src/linux-7.1.8','-j4']+kbuild+['vmlinux']]
     elif workload=='llvm':
-        library=Path('/guestroot/build/llvm/lib/libLLVMCore.a')
+        library=root/'build/llvm/lib/libLLVMCore.a'
         commands=[['/usr/bin/cmake','-S','/src/llvm/llvm','-B','/build/llvm','-G','Ninja',
             '-DCMAKE_BUILD_TYPE=Release','-DLLVM_INCLUDE_TESTS=OFF','-DLLVM_INCLUDE_EXAMPLES=OFF',
             '-DLLVM_INCLUDE_BENCHMARKS=OFF','-DLLVM_INCLUDE_DOCS=OFF'],
@@ -73,7 +75,7 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
             accepted=status==0,deadline_ns=deadline,lease_id=lease_id)
     commands=[prefix+command for command in commands]
     started=time.monotonic_ns()
-    with Path('/output/build.log').open('a') as log:
+    with (output/'build.log').open('a') as log:
         for command in commands:
             log.write(json.dumps(dict(command=command))+'\n');log.flush()
             result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT,
@@ -83,9 +85,9 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
     elapsed=time.monotonic_ns()-started
     check=None
     if result.returncode==0 and library is not None:
-        check=subprocess.run(prefix+['/usr/bin/readelf','-h','/'+str(library.relative_to('/guestroot'))],
+        check=subprocess.run(prefix+['/usr/bin/readelf','-h','/'+str(library.relative_to(root))],
                              capture_output=True,text=True)
-        Path('/output/build-elf.txt').write_text(check.stdout+check.stderr)
+        (output/'build-elf.txt').write_text(check.stdout+check.stderr)
     usage=resource.getrusage(resource.RUSAGE_CHILDREN)
     metrics=dict(command=commands[0] if len(commands)==1 else commands,workload=workload,
         lease_ms=lease,lease_result=lease_result,
@@ -94,7 +96,7 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
         maximum_child_rss_kib=usage.ru_maxrss,library_bytes=library.stat().st_size if library and library.exists() else None,
         elf_returncode=check.returncode if check else None,
         validation_returncode=check.returncode if check else result.returncode if workload=='npm' else None)
-    Path('/output/build-metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
+    (output/'build-metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
     status=result.returncode
     if workload=='npm' and result.returncode==1:
         # The suite's own result stays in validation_returncode. A completed run whose only
@@ -102,12 +104,12 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1):
         # returns 0 here, so the build-disk hold under `set -eu` goes on to its before-withdraw
         # integrity phase instead of ending at the workload's status (coordinator 2026-11-27).
         import re
-        text=re.sub(r'\x1b\[[0-9;]*[A-Za-z]|\u200b','',Path('/output/build.log').read_text(errors='replace'))
+        text=re.sub(r'\x1b\[[0-9;]*[A-Za-z]|\u200b','',(output/'build.log').read_text(errors='replace'))
         if re.search(r'Suites:.*\b(\d+) of \1 completed',text):
             status=0
     # build.done carries the same status: the hold requires both it and build-controller.rc to be 0
     # (job 2056 fixed only the controller status, so the hold still stopped).
-    Path('/output/build.done').write_text(str(status)+'\n')
+    (output/'build.done').write_text(str(status)+'\n')
     return status
 
 
@@ -210,9 +212,101 @@ echo done > /output/done
     return result
 
 
+def scope_split(tree,out,image,package,plan,prepare_only=False):
+    'One boot: concurrent original builds, then per-cgroup replacements.'
+    from experiments.perf.attribution.applications import SETUP
+    from experiments.perf.realtime.run import execute,read
+    application_cases=import_module('experiments.usecases.uc1-specialized.application_cases')
+    out.mkdir(parents=True,exist_ok=True)
+    files=stage_files()
+    files['usr/local/bin/image-link']=application_cases.current_loader(out)
+    files.update({'version/'+name:Path(source) for name,source in
+                  json.loads((package/'files.json').read_text()).items()})
+    script=SETUP+'bb=/bin/busybox\n$bb mkdir -p /sys/fs/cgroup\n$bb mount -t cgroup2 none /sys/fs/cgroup\n'
+    extra=[];children=[]
+    for index,(workload,disk) in enumerate(plan['workloads'].items()):
+        extra+=disk_args(Path(disk))
+        script+=f'$bb mkdir -p /data-{workload}\n$bb mount -t ext4 -o ro /dev/vd{chr(97+index)} /data-{workload}\n'
+    script+='echo CASE_REALTIME_START > /dev/console\n'
+    for phase in ('original','split'):
+        for workload in plan['workloads']:
+            name=f'{phase}-{workload}';root=f'/guestroot-{name}';output=f'/output/{name}'
+            group=f'/sys/fs/cgroup/build-{workload}'
+            setup=DISK_SETUP[DISK_SETUP.index('$bb mkdir'):]
+            setup=setup.replace('/guestroot',root).replace('/data',f'/data-{workload}')
+            setup=setup.replace('/tmp/compile-upper',f'/tmp/{name}-upper').replace('/tmp/compile-work',f'/tmp/{name}-work')
+            setup='\n'.join(line for line in setup.splitlines() if 'mount -t ext4' not in line)+'\n'
+            script+=setup+f'$bb mkdir -p {output} {group}\n'
+            child=out/(name+'.sh')
+            child.write_text(f'''set -e
+bb=/bin/busybox
+echo 0 > {group}/cgroup.procs
+$bb cat /proc/self/cgroup > {output}/cgroup.txt
+$bb stat -c %i {group} > {output}/cgroup-id
+$bb touch {output}/ready
+while [ ! -e /output/{phase}-go ]; do $bb sleep 0.01; done
+$bb cat /proc/uptime > {output}/start.uptime
+set +e
+/usr/bin/python3.12 /compile-workload.py --guest --workload {workload} --guest-root {root} --guest-output {output}
+status=$?
+echo "$status" > {output}/controller.rc
+$bb cat /proc/uptime > {output}/end.uptime
+exit "$status"
+''')
+            children.append(child);files[child.name]=child
+            command=f'$bb sh /{child.name}'
+            if phase=='split' and workload in plan['published_workloads']:
+                command=f'/usr/local/bin/image-link --result {output}/publication.json --jit-metadata --cgroup {group} /version/image.tsv -- '+command
+            script+=f'{command} > {output}/controller.stdout 2> {output}/controller.stderr &\npid_{workload.replace("-","_")}=$!\n'
+        for workload in plan['workloads']:
+            script+=f'while [ ! -e /output/{phase}-{workload}/ready ]; do $bb sleep 0.05; done\n'
+        script+=f'$bb touch /output/{phase}-go\n'
+        for workload in plan['workloads']:
+            script+=f'set +e\nwait "$pid_{workload.replace("-","_")}"\necho $? > /output/{phase}-{workload}/wrapper.rc\nset -e\n'
+    script+='echo CASE_REALTIME_END > /dev/console\ndmesg > /output/dmesg\necho done > /output/done\n'
+    for child in children:subprocess.run(['sh','-n',str(child)],check=True)
+    subprocess.run(['sh','-n'],input=script,text=True,check=True)
+    (out/'launch.sh').write_text(script)
+    config=dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=plan['guest_memory_mib'],extra_qemu_args=extra)
+    if prepare_only:
+        for source in files.values():source.stat()
+        print(json.dumps(dict(guest=False,image_build=False,host_compile=False,
+            phases=['original','split'],workloads=plan['workloads'],
+            published_workloads=plan['published_workloads'],shells_parsed=1+len(children),config=config)))
+        return
+    execute(tree,out,image,config,30,files,script,timeout_seconds=plan['timeout_seconds'])
+    rows=[];metrics={}
+    for phase in ('original','split'):
+        for workload in plan['workloads']:
+            name=f'{phase}-{workload}'
+            def retained(filename):
+                try:return read(out/'run',name+'/'+filename)
+                except FileNotFoundError:return ''
+            text=retained('build-metrics.json');item=json.loads(text) if text else {}
+            receipt=retained('publication.json');publication=json.loads(receipt) if receipt else {}
+            metrics[name]=dict(build=item,publication=publication,cgroup=retained('cgroup.txt'),
+                cgroup_id=retained('cgroup-id'),start_uptime=retained('start.uptime'),
+                end_uptime=retained('end.uptime'))
+            original=metrics.get('original-'+workload,{}).get('build',{}).get('wall_ns')
+            wall=item.get('wall_ns')
+            rows.append(dict(phase=phase,workload=workload,wall_seconds=wall/1e9 if wall is not None else None,
+                split_minus_original_seconds=(wall-original)/1e9 if phase=='split' and wall is not None and original is not None else None,
+                returncode=item.get('returncode'),validation_returncode=item.get('validation_returncode'),
+                elf_returncode=item.get('elf_returncode'),library_bytes=item.get('library_bytes'),
+                controller_rc=retained('controller.rc').strip(),wrapper_rc=retained('wrapper.rc').strip(),
+                publication_rc=publication.get('returncode'),linked=publication.get('linked_entries'),
+                restored=publication.get('restored_entries'),tiers=json.dumps(publication.get('loaded_programs',{}))))
+    with (out/'results.csv').open('w') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    (out/'metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
+    print(json.dumps(rows))
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--guest',action='store_true')
+    parser.add_argument('--guest-root',default='/guestroot')
+    parser.add_argument('--guest-output',default='/output')
+    parser.add_argument('--scope-plan',type=Path,help='co-running builds and per-cgroup component selection')
     parser.add_argument('--workload',choices=('libbpf','linux','linux-kernel','llvm','npm'),default='libbpf')
     parser.add_argument('--lease-ms',type=int,default=None,
         help='set PR_SET_APPLICATION_REQUEST on the build process for this many milliseconds')
@@ -239,7 +333,10 @@ def main():
     parser.add_argument('--witness-function',default='filemap_get_entry')
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
-    if args.guest:raise SystemExit(guest_build(args.workload,lease=args.lease_ms,lease_id=args.lease_id))
+    if args.guest:raise SystemExit(guest_build(args.workload,lease=args.lease_ms,lease_id=args.lease_id,root=args.guest_root,output=args.guest_output))
+    if args.scope_plan:
+        scope_split(args.tree,args.out,args.image,args.package,json.loads(args.scope_plan.read_text()),args.dry_run)
+        return
     if args.dry_run:
         print(json.dumps(dict(source='retained source data disk',workload=args.workload,disk=str(args.disk),
             arms=args.pairs*3 if args.stock_kernel else 1 if args.one else args.pairs*(1 if args.single_image else 2),

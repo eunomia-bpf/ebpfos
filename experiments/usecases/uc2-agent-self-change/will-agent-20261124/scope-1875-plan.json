@@ -1,0 +1,22 @@
+{
+  "question": "Publish proposal 1875 for Linux and LLVM builds while npm stays on the original in one boot.",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-20261126/package",
+  "workloads": {
+    "linux-kernel": "/workspaces/store/linux-build-workload-20261127/workload-data.ext4",
+    "llvm": "/workspaces/store/llvm-build-workload-20261127/workload-data.ext4",
+    "npm": "/workspaces/store/npm-test-workload-20261127/workload-data.ext4"
+  },
+  "published_workloads": [
+    "linux-kernel",
+    "llvm"
+  ],
+  "guest_memory_mib": 12288,
+  "timeout_seconds": 7200,
+  "phases": [
+    "original",
+    "split"
+  ],
+  "original_commands": "Reuse guest_build: linux-7.1.8 tinyconfig + make -j4 vmlinux; LLVM 23.1.6 Release LLVMCore --parallel 4; npm 9.2.0 --no-coverage --jobs=4.",
+  "comparison": "Three concurrent workloads in both phases, separate fresh writable overlays in the same boot. One original/split pair. Historical separate-workload results stay beside it; no result-selection predicate."
+}
