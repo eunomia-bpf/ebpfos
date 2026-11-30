@@ -975,3 +975,7 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA：kselftest2527与两suite union、HAProxy3116依赖准备/host version入表，366rows/266refs。DATA逐20424RIP/5106完整rounds/132计数行/125退出分布/508counter snapshots核对，并集270/交集22由原两表重算；保留一次末尾Broken pipe、5107attempted及完整总数null，不替换旧214/214与125/125 differential。correctness_execution扩至49rows，36CSV824rows53source commits/36PDF205panels；无新DATA guest/编译。
 
 2026-11-30 DATA最终图表核验：36PDF单页非空、文本0裁切；扩展后的correctness_execution视觉复核通过。旧363ledger行/四拒绝分类表保持；所有366行均带non-eBPF对照。完整static执行总数N/A与末次Broken pipe保留。
+
+2026-11-30 DATA：per-root membership host读数入表，两行/368rows270refs。DATA核对8snapshots/328函数行/46instruction edges/12name joins及8archive/raw crosschecks；AOT reference为Native2470，同名不等body/ABI，无store witness/对象寿命证明。新root_callback_membership27rows；37CSV851rows/54source commits/37PDF211panels。未执行guest/编译。
+
+2026-11-30 DATA：37PDF全部单页非空/文本0裁切；root_callback_membership视觉复核完成。四组live/rollback函数身份元组独立逐行相同，8snapshot/12name joins核对完成；输入opcode28/45/42分别24/21/1计数，CSV指向原opcode字段。旧366ledger行/四拒绝表保持，368行均带non-eBPF对照。
