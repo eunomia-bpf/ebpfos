@@ -1,3 +1,5 @@
 job,stage,returncode,mix,pair,arm,application,ops_per_s,p99_ms,note
 host,control-preparation,0,1:9,,control,memcached,,,mutable guestadapter shellsyntax/pycompile0
 host,candidate-preparation-before-product,1,1:9,,candidate,memcached,,,package/files.json absent whileproducer3019queued;candidate dryrun deferred until realproduct
+3019,component-producer,0,,,candidate,memcached,,,3actualentries inet_accept/tcp_recvmsg/tcp_close;packagepresent
+host,candidate-preparation,0,1:9,,candidate,memcached,,,actual3entrypackage;hostpreflightprepare-only0
