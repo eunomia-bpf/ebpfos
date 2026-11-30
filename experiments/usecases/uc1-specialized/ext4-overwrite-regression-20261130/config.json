@@ -1,0 +1,13 @@
+{
+  "upstream": "a11dedb18cd0c85c2b7a28d851b42d0ca6ee8e54",
+  "mainline": "d09811183db2891776dbf0c0f1094540e29938f6",
+  "root": "ext4_block_write_begin",
+  "source": "fs/ext4/inode.c",
+  "recipe": "fs/ext4/.inode.o.cmd",
+  "scope": "/sys/fs/cgroup/libmicro",
+  "workload": "libMicro pwrite_u1k",
+  "vcpus": 4,
+  "memory_mib": 2048,
+  "segment_seconds": 30,
+  "switches": 2
+}

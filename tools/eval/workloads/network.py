@@ -28,16 +28,11 @@ from tools.kvm_guest import guest
 from runtime.measure.host_contention import observe_host, contention_metrics, loader_progress_script, host_snapshot
 
 
-def prepare_neper(applications,dry_run=False):
-    """Build the official TCP stream benchmark in the one canonical app base."""
-    revision='c1419ebdd26ab934e2391da6a89c7323adb4b4fb'
-    url='https://codeload.github.com/google/neper/tar.gz/'+revision
-    source=applications/'_build/neper'
-    if dry_run:
-        print(json.dumps(dict(source=str(source),upstream=url,target='tcp_stream',kernel_build=False)));return
+def benchmark_source(applications,name,url):
+    """Retain official benchmark source in the one canonical application base."""
     import tarfile,urllib.request
-    source.mkdir(parents=True,exist_ok=True)
-    archive=source.parent/'neper-source.tar.gz'
+    source=applications/('_build/'+name);source.mkdir(parents=True,exist_ok=True)
+    archive=source.parent/(name+'-source.tar.gz')
     if not archive.exists():urllib.request.urlretrieve(url,archive)
     with tarfile.open(archive)as contents:
         for member in contents:
@@ -47,9 +42,31 @@ def prepare_neper(applications,dry_run=False):
             if not target.exists():
                 with contents.extractfile(member)as data,target.open('wb')as destination:shutil.copyfileobj(data,destination)
                 target.chmod(member.mode)
+    return source
+
+
+def prepare_neper(applications,dry_run=False):
+    """Build the official TCP stream benchmark in the one canonical app base."""
+    revision='c1419ebdd26ab934e2391da6a89c7323adb4b4fb'
+    url='https://codeload.github.com/google/neper/tar.gz/'+revision
+    if dry_run:
+        print(json.dumps(dict(source=str(applications/'_build/neper'),upstream=url,target='tcp_stream',kernel_build=False)));return
+    source=benchmark_source(applications,'neper',url)
     subprocess.run(['make','-C',str(source),'-j'+str(os.cpu_count()or 1),'LDFLAGS=-static','tcp_stream'],check=True)
     shutil.copy2(source/'tcp_stream',applications/'tcp_stream')
     print(json.dumps(dict(revision=revision,binary=str(applications/'tcp_stream'),kernel_build=False)))
+
+
+def prepare_libmicro(applications,dry_run=False):
+    revision='f5dbb6e036398048f079c989e214a6d72aaa9aba'
+    url='https://codeload.github.com/rzezeski/libMicro/tar.gz/'+revision
+    if dry_run:
+        print(json.dumps(dict(source=str(applications/'_build/libmicro'),upstream=url,target='pwrite',kernel_build=False)));return
+    source=benchmark_source(applications,'libmicro',url);build=source/'bin-linux';build.mkdir(exist_ok=True)
+    subprocess.run(['make','-C',str(build),'-f','../Makefile.Linux','-j'+str(os.cpu_count()or 1),
+                    'CFLAGS=-O2 -static','LM_VSN_HASH='+revision,'pwrite'],check=True)
+    shutil.copy2(build/'pwrite',applications/'libmicro-pwrite')
+    print(json.dumps(dict(revision=revision,binary=str(applications/'libmicro-pwrite'),kernel_build=False)))
 
 
 def segment_windows(events):
@@ -979,6 +996,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree',type=Path,required=True)
     parser.add_argument('--applications',type=Path,required=True)
+    parser.add_argument('--prepare-libmicro',action='store_true')
     parser.add_argument('--prepare-neper',action='store_true',help='prepare the official tcp_stream benchmark in the canonical app base')
     parser.add_argument('--run',required=True)
     parser.add_argument('--image',choices=('native','aot'),required=True)
@@ -1037,6 +1055,7 @@ def main():
     parser.add_argument('--m10-rounds',type=int,default=13)
     a=parser.parse_args()
     congestion=json.loads(a.congestion_config.read_text())if a.congestion_config else None
+    if a.prepare_libmicro:return prepare_libmicro(a.applications,a.dry_run)
     if a.prepare_neper:return prepare_neper(a.applications,a.dry_run)
     if a.update_stream:
         a.within_boot_switches=len(json.loads(a.update_stream.read_text())['records'])+1
