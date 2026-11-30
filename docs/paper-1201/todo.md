@@ -971,3 +971,7 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA：AOT2523通过/三worker序列/42build均0与2524失败-2525suffix reader修正、BBR3107 composition/3118 binding、LTP2526 lower bound/2527请求入表，363rows/262refs。DATA核对AOT三行身份顺序/42build与LTP2260RIPs/160计数行/214退出分布/58counter snapshots。private_worker图扩至Native32+AOT32；correctness_execution新增21rows，36CSV/796rows/52source commits/36PDF/202panels。无新DATA guest/编译/作业。
 
 2026-11-30 DATA图表核验：36PDF全部单页非空、文本0裁切；private_worker与correctness_execution视觉检查完成。完整static-AOT total空值N/A保留，214同退出码包含14非零。旧356ledger行/四拒绝表保留；新363行均带non-eBPF对照。
+
+2026-11-30 DATA：kselftest2527与两suite union、HAProxy3116依赖准备/host version入表，366rows/266refs。DATA逐20424RIP/5106完整rounds/132计数行/125退出分布/508counter snapshots核对，并集270/交集22由原两表重算；保留一次末尾Broken pipe、5107attempted及完整总数null，不替换旧214/214与125/125 differential。correctness_execution扩至49rows，36CSV824rows53source commits/36PDF205panels；无新DATA guest/编译。
+
+2026-11-30 DATA最终图表核验：36PDF单页非空、文本0裁切；扩展后的correctness_execution视觉复核通过。旧363ledger行/四拒绝分类表保持；所有366行均带non-eBPF对照。完整static执行总数N/A与末次Broken pipe保留。
