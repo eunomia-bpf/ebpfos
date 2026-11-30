@@ -1,5 +1,5 @@
 #!/bin/sh
-# Item 21: apply and roll back each update-stream candidate at run time (USECASE).
+# Item 21: apply and roll back each update-stream candidate at run time.
 #
 # The 14 `new_runtime_candidate` commits of `raw/update-stream-c642-20261124`
 # are packaged by `packages.py` from VERIFY's own bound entries. Each is

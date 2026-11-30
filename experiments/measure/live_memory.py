@@ -31,6 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.toolchain import HOME as TOOLCHAIN_HOME  # noqa: E402
 from tools.common import thread_map, write_csv  # noqa: E402
 
 MEMINFO = ('/bin/busybox grep -E "^(MemFree|MemAvailable|Slab|SUnreclaim|SReclaimable|'
@@ -220,7 +221,7 @@ def main():
     parser.add_argument('--tier', choices=('verified', 'trusted'),
                         help='keep only bodies the loader reports at this execution tier')
     parser.add_argument('--image-link', type=Path,
-                        default=Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link'))
+                        default=TOOLCHAIN_HOME/'llvm-bpf/bin/image-link')
     args = parser.parse_args()
     if args.dry_run:
         print(json.dumps(dict(boot_records=str(args.boot_records), out=str(args.raw))))

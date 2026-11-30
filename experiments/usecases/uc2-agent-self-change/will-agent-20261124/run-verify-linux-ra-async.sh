@@ -3,14 +3,14 @@
 #
 # One cohort of the readahead window-ramp version against the Linux tools
 # build, control and candidate in adjacent boots, five pairs. The keep rule is
-# USECASE's, quoted unchanged in next4-llvm-npm-plan.json: integrity all 0,
+# the application runner's, quoted unchanged in next4-llvm-npm-plan.json: integrity all 0,
 # the candidate publishes with linked == restored and publication_error 0, the
 # Operator correction 2026-11-27 (9b2312e512): keep when the paired
 # median difference is better than zero and integrity plus publication/
 # restoration checks pass. No agreement or minimum-effect gate.
 # to repeat.
 #
-# The packages are USECASE's, used unchanged. The loader stays in
+# The packages are the application runner's, used unchanged. The loader stays in
 # case4-database for the reason recorded in run-next4-ra-async.sh: with
 # --scope-from-start its own child releases clients-go and a loader inside
 # case4-build deadlocks with the build controller.

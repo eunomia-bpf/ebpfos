@@ -338,7 +338,7 @@ perf-unit-control: tools
 	test -n "$(PERF_UNIT)"
 	$(PYTHON) -m tools.aot.lower_unit --compiler $(T)/compiler --native $(T)/inputs/native.vmlinux --source $(T)/src/$(PERF_UNIT).bc --unit $(T)/units/$(PERF_UNIT)
 
-# USECASE-authorized observation of the real Q2 co-run; timing is diagnostic.
+# Authorized observation of the real Q2 co-run; timing is diagnostic.
 .PHONY: perf-case-profile
 perf-case-profile:
 	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --applications $(PERF_APPLICATIONS) --case q2 --image native --cpu host --run $(PERF_RUN)-q2-native --records 2000000 --operations 2000000 --duration 60 --profile-kernel measure
@@ -363,7 +363,7 @@ perf-feature-controls: tools
 
 .PHONY: perf-address-model-controls
 perf-address-model-controls: tools
-	PYTHONUSERBASE=/workspaces/.agent-state/python PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k test_source_pic_setting_survives_aot_packaging
+	PYTHONUSERBASE=/workspaces/store/tools/python PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k test_source_pic_setting_survives_aot_packaging
 
 .PHONY: perf-address-model-export
 perf-address-model-export: native tools $(T)/inputs/exporter/image_export

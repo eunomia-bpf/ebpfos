@@ -22,9 +22,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from tools.kvm_guest import guest  # noqa: E402
+from tools.toolchain import HOME as TOOLCHAIN_HOME  # noqa: E402
 from tools.aot.sections import read_entry_program  # noqa: E402
 
-IMAGE_LINK = Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link')
+IMAGE_LINK = TOOLCHAIN_HOME/'llvm-bpf/bin/image-link'
 
 
 def image_tsv(entry):

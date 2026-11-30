@@ -1,5 +1,5 @@
 #!/bin/sh
-# W2's no-recvmsg set, published into the database cgroup (USECASE, 2026-11-25).
+# W2's no-recvmsg set, published into the database cgroup (2026-11-25).
 #
 # This is the control for the stall: `run-w2-norecvmsg-five.sh` is byte-identical
 # except for one argument, `--switch-application build`, which places the loader

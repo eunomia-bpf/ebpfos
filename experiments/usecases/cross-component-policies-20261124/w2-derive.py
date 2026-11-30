@@ -1,4 +1,4 @@
-"""Derive a W2 package variant that drops named entries (USECASE, 2026-11-25).
+"""Derive a W2 package variant that drops named entries (2026-11-25).
 
 The W2 candidate breaks TCP receive in `tcp_recvmsg_locked`: five separate
 boots WARNed in that compiled body and none reached the end of the realtime

@@ -1,4 +1,4 @@
-"""Per-candidate live-apply table for item 21 (USECASE, 2026-11-25).
+"""Per-candidate live-apply table for item 21 (2026-11-25).
 
 Reads each stage's own run directory and reports, for one candidate:
 whether it applied live (and the cause when it did not), the rollback result,

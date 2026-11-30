@@ -1,5 +1,5 @@
 #!/bin/sh
-# Policy arm only, after runner defects 4 and 5 (USECASE, 2026-11-25).
+# Policy arm only, after runner defects 4 and 5 (2026-11-25).
 #
 # Operator: "跑完一遍不允许跑第二遍, 除非我同意或者有 bug." The original arm
 # already ran once and is unaffected by either defect (no package published, so

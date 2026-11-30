@@ -1,5 +1,5 @@
 #!/bin/sh
-# Fourth agent cohort, cohort A: the readahead window ramp (USECASE, 2026-11-26).
+# Fourth agent cohort, cohort A: the readahead window ramp (2026-11-26).
 #
 # One component, one guest boot per arm, five alternating pairs, same frozen
 # Native image and the same libbpf build workload case 2 already uses. The keep

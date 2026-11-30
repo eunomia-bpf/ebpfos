@@ -1,5 +1,5 @@
 #!/bin/sh
-# W2's timed arm, run without --build-lease-ms (USECASE, 2026-11-25).
+# W2's timed arm, run without --build-lease-ms (2026-11-25).
 #
 # The lease arm (job 1654) hung on the lease path: the adapter that must
 # populate task_struct's added fields needs CONFIG_LINK_MIGRATION, which the

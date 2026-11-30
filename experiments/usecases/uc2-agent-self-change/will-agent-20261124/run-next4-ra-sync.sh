@@ -1,5 +1,5 @@
 #!/bin/sh
-# Fourth agent cohort, cohort B: the cold-stream initial window (USECASE, 2026-11-26).
+# Fourth agent cohort, cohort B: the cold-stream initial window (2026-11-26).
 #
 # Same shape and same keep rule as cohort A (next4-cohort-plan.json, stated
 # before any run). Runs after cohort A is decided, because both versions bind

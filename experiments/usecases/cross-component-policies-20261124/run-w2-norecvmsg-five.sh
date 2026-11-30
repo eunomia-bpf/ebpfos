@@ -1,5 +1,5 @@
 #!/bin/sh
-# W2's set without the entry that broke TCP receive (USECASE, 2026-11-25).
+# W2's set without the entry that broke TCP receive (2026-11-25).
 #
 # The full W2 package WARNs in its compiled tcp_recvmsg_locked on every boot
 # (five separate guests) and never reaches CASE_REALTIME_END, so it cannot give

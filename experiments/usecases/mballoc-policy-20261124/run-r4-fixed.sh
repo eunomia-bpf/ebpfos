@@ -1,5 +1,5 @@
 #!/bin/sh
-# r4 rerun after the named runner defects (USECASE, 2026-11-25).
+# r4 rerun after the named runner defects (2026-11-25).
 #
 # Operator: "跑完一遍不允许跑第二遍, 除非我同意或者有 bug" - this is the one
 # permitted rerun, and it names the bugs it fixes:
