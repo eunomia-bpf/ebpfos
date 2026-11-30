@@ -15,7 +15,7 @@ No test, kernel, image, Native, component or tool binary is compiled.
 
 The two jobs each run the AOT arm once as a new instrumented execution
 observation. They retain every test outcome but do not replace the published
-uninstrumented Native/AOT comparisons or turn matching failures into passes.
+Native/AOT comparisons made without RIP sampling or turn matching failures into passes.
 They are independent untimed jobs, not a new performance comparison.
 
 Both actual dry-runs resolve the original 214 and 125 cases. The generated
