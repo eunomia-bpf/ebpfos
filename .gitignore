@@ -12,3 +12,6 @@ __pycache__/
 # split transport parts stay in the raw tree, not git history (coordinator 2026-11-28)
 *.part-[0-9]*
 *.part[0-9]*
+
+# Local operator record retained outside the published source tree.
+/docs/user-instruction.md
