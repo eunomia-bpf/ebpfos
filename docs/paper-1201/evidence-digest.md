@@ -15,7 +15,7 @@
 | case 3 共存 | packed AOT保留计时9对：PG **+27.68%**、完成间隔p99 **−23.52%**，执行p99 **+19.60%**。 | 2780/2905 | [packed](../../experiments/perf/realtime/scoped-sleeper-20261129/packed-summary.json) · `4147d24737` |
 | case 4 请求 | 固定两类URI五对：selected **+296.601756%**、p99 **−1.000ms**；原服务类 **+12,645.91req/s**。 | 2303 | [URI](../../experiments/usecases/uc1-specialized/request-http-20261123/cohort-2303/analysis.md) · `93d11219ec` |
 | case 5 应用 | nginx verified-view **5,932.42** vs gVisor **637.83req/s**（观测比9.30，各1臂，非配对）。 | 1622/2008 | [view/gVisor](../../experiments/case5-verified-view/gvisor-20261127/analysis.md) · `370426148f` |
-| verified view 功能 | timestamp **rc1→0→1**（外/修正/冻结）；clone_mnt允许copy→**EINVAL（test rc0→1）**。inside请求 **1,368verified/0trusted**、绑定1,334。 | 2368/2369/2423；2945/2957 | [timestamp](../../experiments/case5-verified-view/tstamp/analysis.md) · `45ea027319`；[mount](../../experiments/case5-verified-view/mount/analysis.md) · `65d7797dfe` |
+| view 功能 | timestamp **rc1→0→1**（外/修正/冻结）；clone_mnt允许copy→**EINVAL（test rc0→1）**。inside请求 **1,368verified/0trusted**、绑定1,334；BTF **rc1→0** 的改变体为trusted，inside **1,368verified/2trusted**。 | 2368/2369/2423；2945/2957；3058/3059 | [timestamp](../../experiments/case5-verified-view/tstamp/analysis.md) · `45ea027319`；[mount](../../experiments/case5-verified-view/mount/analysis.md) · `65d7797dfe`；[BTF](../../experiments/case5-verified-view/tstamp/analysis.md) · `66e795c644` |
 | scheduler feature | NI_RANDOM on→split：nginx p99 **80.72→45.04ms**；CockroachDB **1,736.2→1,654.5ops/s**、p99 **486.5→318.8ms**。 | 2944 | [NI_RANDOM](../../experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md) · `e5f0e0d7dd` |
 | 作用域tick/PG | 256 clients三窗TPS **10,902.03/11,766.68/10,390.96**；候选对前/后 **+7.931096%/+13.239593%**（单boot）。 | 3001 | [sched_tick](../../experiments/perf/realtime/preempt-none-20261130/analysis.md) · `448272ae92` |
 | regression pins | UDP **4.928643×/3.556751× reported-attempt pps**（非交付）；ext4 **+0.010µs/call/+3.952569%**（folio未知）。 | 3015/2998 | [UDP](../../experiments/usecases/uc1-specialized/udp-reconnect-regression-20261130/analysis.md) · `64842d2dbb`；[ext4](../../experiments/usecases/uc1-specialized/ext4-overwrite-regression-20261130/analysis.md) · `8636bb854a` |
@@ -685,7 +685,7 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 
 ### Case 5 给不受信容器的 verified 内核视图
 
-**应用结果概述**：verified 视图中的 nginx 为 **5,932.42 req/s**，gVisor 为 **637.83 req/s（相差 9.30 倍）**、Native 视图外为 **8,778.70 req/s**（1622/2008/1618，370426148f）；各臂单次运行，AOT 与 host 负载不同，该倍数是独立绝对观测之比。相同镜像的 1674 三臂里，视图内 nginx 5,084.03 req/s、PostgreSQL 453.55 TPS，相对 aot-out 分别 −10.9%/+3.8%，26/26 程序退出码相同（5dff35bfb0）。功能方面，timestamp 三臂只换修正体便由 rc 1 变 0（2368/2369/2423），clone_mnt 由可复制 rc 0 变 EINVAL/test rc 1（2945/2957）；两次修正视图均 1,368 verified/0 trusted、1,334 发布恢复、错误 0（8412396e79、45ea027319、65d7797dfe）。另有 gVisor/stock-VM/Native 多窗、13 个共享程序、19 项上游 source/test 记录（原9项保留）及 trusted clone_mnt 臂，数值见下文；3 个 CVE 当前为源码观察/未运行，未赋运行结论。 六个新 host 组件准备为四项各1entry、两项rc1/0entry，该准备阶段尚未新增 guest 比较（2989–2994，bbdc3d2cd7）。 此后idmapped_mounts两臂3005/3006均rc1/TAP0pass6fail，inside确为1,368verified/0trusted；当前3对程序比较/2对退出码不同（b2fd705959）。
+**应用结果概述**：verified 视图中的 nginx 为 **5,932.42 req/s**，gVisor 为 **637.83 req/s（相差 9.30 倍）**、Native 视图外为 **8,778.70 req/s**（1622/2008/1618，370426148f）；各臂单次运行，AOT 与 host 负载不同，该倍数是独立绝对观测之比。相同镜像的 1674 三臂里，视图内 nginx 5,084.03 req/s、PostgreSQL 453.55 TPS，相对 aot-out 分别 −10.9%/+3.8%，26/26 程序退出码相同（5dff35bfb0）。功能方面，timestamp 三臂只换修正体便由 rc 1 变 0（2368/2369/2423），clone_mnt 由可复制 rc 0 变 EINVAL/test rc 1（2945/2957）；两次修正视图均 1,368 verified/0 trusted、1,334 发布恢复、错误 0（8412396e79、45ea027319、65d7797dfe）。另有 gVisor/stock-VM/Native 多窗、13 个共享程序、19 项上游 source/test 记录（原9项保留）及 trusted clone_mnt 臂，数值见下文；3 个 CVE 当前为源码观察/未运行，未赋运行结论。 六个新 host 组件准备为四项各1entry、两项rc1/0entry，该准备阶段尚未新增 guest 比较（2989–2994，bbdc3d2cd7）。 此后idmapped_mounts两臂3005/3006均rc1/TAP0pass6fail，inside确为1,368verified/0trusted；该阶段3对程序比较/2对退出码不同（b2fd705959）。 此后BTF-name两臂3058/3059为rc1→0、2pass1fail→3pass0fail，改变行为的identifier执行trusted；inside为1,368verified/2trusted、1,335发布恢复、错误0。19行表现为4对程序比较/3对退出码不同，其中2对verified改变体差异、1对trusted改变体差异（66e795c644）。
 
 计划的决定性数字：
 - 每个漏洞在视图内的结果；
@@ -743,7 +743,7 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 |---|---|---:|
 | 08471914d6bb | alloc_mnt_ns; setup_net | 0 |
 | ec274bb4665c | __bpf_prog_free; bpf_timed_may_goto_save/restore | 0 |
-| 695e1408eb90 | ____dev_forward_skb | 0 |
+| 695e1408eb90 | ____dev_forward_skb（早期hunk-context命名；实际改变体__dev_forward_skb2） | 0 |
 | bed1986a1932 | bpf_prog_ksym_set_name | 0 |
 | 9cfc28c9a8e6 | bpf_jit_supports_large_stack; bpf_prog_stack_limit | 0 |
 | 7f0f66c069ae | bpf_jit_supports_callx | 0 |
@@ -760,7 +760,7 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 |---|---|---|---|
 | 08471914d6bb | alloc_mnt_ns;setup_net | 3039;3040 | preparation_queued |
 | ec274bb4665c | __bpf_prog_free;bpf_timed_may_goto_save;bpf_timed_may_goto_restore | 3041 | preparation_queued |
-| 695e1408eb90 | ____dev_forward_skb | 3042 | preparation_queued |
+| 695e1408eb90 | ____dev_forward_skb（早期hunk-context命名；实际改变体__dev_forward_skb2） | 3042 | preparation_queued |
 | bed1986a1932 | bpf_prog_ksym_set_name;btf_name_valid_identifier | 3043;3044 | preparation_queued |
 | 7f0f66c069ae | bpf_jit_supports_callx | 3045 | preparation_queued |
 | 9cfc28c9a8e6 | bpf_jit_supports_large_stack;bpf_prog_stack_limit | 无producer请求 | verifier_budget_change |
@@ -1120,6 +1120,12 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 
 **VIEW BTF build与outside单臂**（3057/3058，3c23e82e3f、d78c71d198）：userspace build/ELF rc **0/0、16,280B**；retained view新增两entry后 **1,370 requested rows**，原 **1,368** 不变，request不是verified count。bpf_prog_ksym_set_name text_target=false，identifier entry为text target；两application host dry-run rc0，提交前28GiB available，各请求4096MiB，inside3059仍pending。outside3058 runner rc **0**、btf_names rc **1**、**2pass/1fail**，无发布；nginx **8,472.82 req/s / p99 25.20ms**，peer **8,713.63 / 25.96ms**，PG **541.159503 TPS / p99 144.561ms**，HTTP errors0。host **load1 4.33、vCPU wait26,128.227794ms / 31.166067385s、28samples**。19行CSV与发布说明对应字段一致；该单臂不构成新measured pair，既有 **3pairs/2differences** 保留，symbol sanitization未测。
 
+**VIEW BTF-name inside与完整两臂**（3059，66e795c644）：runner/program rc **0/0**、**3pass/0fail**，对照3058的program **1**、**2pass/1fail**。identifier BTF id **74650**、binding/load errors **0/0**，发布恢复；verified admission **−13**（R3 scalar memory access）后实际 **trusted**。另一个bpf_prog_ksym_set_name也trusted，verified error **−13**（R6 rdonly_untrusted_mem_or_null）、BTF id **0**，无text发布，focused程序未测其sanitization。view合计 **1,368verified/2trusted/0native**、**1,335 linked/restored**，publication/restoration errors、refused、pipeline bugs均 **0**；这是trusted改变体的功能差异，单列于两个verified改变体差异之外，trusted compat提供隔离而非验证。19行表现有 **4 measured pairs/3 different exits**，前面的3/2是此前阶段。
+
+inside nginx **9,750.07 req/s / p99 9.52ms**，peer **12,439.43 / 8.33ms**，PG **711.251776 TPS / p99 96.581ms**，HTTPerrors **0**；host load1 max **3.76**、vCPU wait **17.949190ms / 30.562891787s、28samples**。launch/container root/overlay/server/files、database integrity及三个HTTP integrity phases全 **0**。两臂保留各自host条件；吞吐/尾延迟与功能变化并列，不从两个窗口推出独立性能因果。
+
+**VIEW namespace definition输入与其余source归因**（09643acd58、3fec7fe050）：alloc_mnt_ns/setup_net定义各 **34/33行**，两CLI host dry-run **0/0**；提交前available **28GiB**，3061/3062各 **4GiB** reference，终局均 **rc0、1bound entry/package**。旧3039/3040各 **rc1/0entry** 仍保留。未改namespace header/kernel/image/Native/compiler；冻结CONFIG_SECURITY_LANDLOCK未启用，上游ns_test.c依赖Landlock denial audit/trace，故新增guest **0**、tier/发布/运行未测。695e1408eb90真正改变体为 **__dev_forward_skb2**，旧hunk-context中的 **____dev_forward_skb** 是未改callee；下方早期表保留当时命名并标清阶段。7f0f66c069ae的weak addition在冻结源码已有false定义及callx opcode接受；ec274bb4665c的冻结bpf.h有 **0 timed_may_goto** occurrences、core.c缺新save/restore定义，仅换__bpf_prog_free不提供aux field/callback state。均为source prerequisites，不赋guest结果，未重跑已完成cohort。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1373,7 +1379,7 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 5 alloc_mnt_ns source-patch producer终局 | 3039 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（5161558375） | rc1、0entry；1个forward zero-fuzz hunk失败，projection/new源文件缺失，C frontend未到达；无新guest/tier/功能结果 |
 | case 5 setup_net source-patch producer终局 | 3040 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（5161558375） | rc1、0entry；1个forward zero-fuzz hunk失败，projection/new源文件缺失，C frontend未到达；无新guest/tier/功能结果 |
 | case 5 __bpf_prog_free+bpf_timed_may_goto_save/restore source-patch producer终局 | 3041 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（5161558375） | rc1、0entry；2个forward zero-fuzz hunk失败，projection/new源文件缺失，C frontend未到达；无新guest/tier/功能结果 |
-| case 5 ____dev_forward_skb source-patch producer终局 | 3042 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（5161558375） | rc1、0entry；1个forward zero-fuzz hunk失败，projection/new源文件缺失，C frontend未到达；无新guest/tier/功能结果 |
+| case 5 ____dev_forward_skb hunk-context请求的producer终局 | 3042 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（5161558375） | rc1、0entry；1个forward zero-fuzz hunk失败，projection/new源文件缺失，C frontend未到达；无新guest/tier/功能结果 |
 | case 5 bpf_prog_ksym_set_name source-patch producer终局 | 3043 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（5161558375） | rc1、0entry；1个forward zero-fuzz hunk失败，projection/new源文件缺失，C frontend未到达；无新guest/tier/功能结果 |
 | case 5 btf_name_valid_identifier source-patch producer终局 | 3044 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（5161558375） | rc1、0entry；1个forward zero-fuzz hunk失败，projection/new源文件缺失，C frontend未到达；无新guest/tier/功能结果 |
 | case 5 bpf_jit_supports_callx source-patch producer终局 | 3045 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（5161558375） | rc1、0entry；1个forward zero-fuzz hunk失败，projection/new源文件缺失，C frontend未到达；无新guest/tier/功能结果 |
@@ -1383,6 +1389,11 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 5 BTF userspace binary构建 | 3057 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（3c23e82e3f） | build/ELF rc0/0、16,280B；focused3assertions，symbol sanitization未测；host构建不证明guest admission |
 | case 5 BTF retained-view与两application请求 | host / 3058、3059请求 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（3c23e82e3f） | 两entry追加为1,370requested rows、原1,368不变；core text_target=false/identifier true；两host dry-runs0、28GiB available、各请求4096MiB，实际tier/发布待guest；原view请求数不是verified数 |
 | case 5 BTF outside单臂 | 3058 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（d78c71d198） | runner0/program1、2pass1fail、无发布；nginx8472.82rps/p9925.20ms、peer8713.63/25.96、PG541.159503TPS/p99144.561ms，HTTPerrors0；load1max4.33/vCPUwait26128.227794ms/31.166067385s/28samples；inside3059 pending，非完成新pair |
+| case 5 BTF inside与外部程序比较 | 3059（对3058） | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（66e795c644） | runner0/program0、3pass0fail，对outside program1/2pass1fail；identifier BTF74650实际trusted/verified_error−13、load/binding0、发布恢复；symbol-name trusted/−13/BTF0/无text发布且未测；view1368verified2trusted0native、1335发布恢复/errors0/refused0/pipeline0；nginx9750.07/p999.52、peer12439.43/8.33、PG711.251776/p9996.581，HTTPerrors0；load1max3.76/wait17.949190ms/30.562891787s/28samples，完整表4pairs/3differences含2verified+1trusted改变体 |
+| case 5 namespace definition host输入与请求 | host / 3061、3062请求 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（09643acd58、3fec7fe050） | alloc_mnt_ns/setup_net定义34/33行、两CLI dry-run0；available28GiB/每请求4GiB reference；冻结Landlock未启用，上游assertions依赖denial audit/trace，无新guest/tier/发布结论 |
+| case 5 alloc_mnt_ns definition package | 3061 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（3fec7fe050） | rc0/1bound entry/package；原3039 rc1/0entry保留；host编译绑定，runtime tier/发布/上游Landlock程序未测 |
+| case 5 setup_net definition package | 3062 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（3fec7fe050） | rc0/1bound entry/package；原3040 rc1/0entry保留；host编译绑定，runtime tier/发布/上游Landlock程序未测 |
+| case 5 余下functional batch源码归因 | host / source inspection | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（3fec7fe050） | 实际改变体__dev_forward_skb2，____dev_forward_skb为未改callee；冻结callx已有false定义/opcode，bpf.h timed_may_goto occurrences0/缺新save-restore；不是guest结果，原3041/3042/3045各rc1/0entry均保留，现有4pairs/3differences不变 |
 | case 5 六个源码版本的 host CLI 准备 | 2989/2990/2991/2992/2993/2994 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（32314d8456） | 六项 host dry-run 通过；6版本/7 requested entry bodies，2991两个根；24 GiB available、每请求4 GiB reference；该阶段 heavy queue receipts/prepare rc/entries 均待返回；随后回执另逐项列出；guest差异仍2/2 |
 | case 5 __detach_mounts host准备回执 | 2989 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（bbdc3d2cd7） | rc0、1entry；bound package present；无新增guest/tier/test结论 |
 | case 5 step_into_slowpath host准备回执 | 2990 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（bbdc3d2cd7） | rc0、1entry；bound package present；无新增guest/tier/test结论 |
