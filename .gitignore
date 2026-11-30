@@ -15,3 +15,11 @@ __pycache__/
 
 # Local operator record retained outside the published source tree.
 /docs/user-instruction.md
+
+# Local coordination and historical management records.
+/AGENTS.md
+/coordination.md
+/docs/coordination-archive.md
+/docs/coordinator-todo.md
+/docs/questions-for-author.md
+/docs/history/server-manager-decisions/
