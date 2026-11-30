@@ -58,7 +58,9 @@
     "binding_returncode": 0,
     "entries": 1,
     "component_codegen": true,
-    "image_build": false
+    "image_build": false,
+    "application_cli_dry_run": 0,
+    "generated_shell_syntax": 0
   },
   "toolchain_alias": ".build/toolchain -> /workspaces/.agent-state/toolchain",
   "retention_limit": "Existing published graphs are retained for guest lifetime; physical reclamation and complete escape coverage remain unproved",
@@ -91,5 +93,7 @@
     "inode_number_relative_to_work": -680,
     "inode_superblock_relative_to_work": -704,
     "superblock_device": 16
-  }
+  },
+  "job": 2515,
+  "trial": "1796073713314030926"
 }
