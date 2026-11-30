@@ -316,10 +316,10 @@ def run_dnsperf(seconds,name):
  if completed is None or qps is None:raise RuntimeError('missing DNSperf official statistics')
  latency={key:number(label)for key,label in [('mean_seconds','Average Latency (s)'),('minimum_seconds','Min Latency (s)'),('maximum_seconds','Max Latency (s)'),('stddev_seconds','Latency StdDev (s)')]}
  # Vendor versions combine minimum/maximum on one line; retain the raw text.
- combined=re.search(r'Latency \(s\):\s*min ([0-9.]+), max ([0-9.]+)',text,re.I)
+ combined=re.search(r'\(min ([0-9.]+), max ([0-9.]+)\)',text,re.I)
  if combined:latency.update(minimum_seconds=float(combined[1]),maximum_seconds=float(combined[2]))
  return dict(command=command,returncode=rc,requests=int(completed),service_rps=qps,service_p99_ms=None,
-             latency=latency,queries_sent=number('Queries sent'),queries_lost=number('Queries lost'),queries_interrupted=number('Queries interrupted'))
+             latency=latency,queries_sent=number('Queries sent'),queries_lost=number('Queries lost'),queries_interrupted=number('Queries interrupted'),response_codes=next((line.split(':',1)[1].strip()for line in text.splitlines()if 'Response codes:'in line),None))
 
 
 def dns_compare(wire,label,fragment=False,pipeline=False):
