@@ -504,3 +504,33 @@ submitted for this recheck. No socket hook, owner registry, task/port scope
 substitute, verifier change or image rebuild was introduced. The exact
 route needs a coordinator decision on an available owner source or the
 frozen-image boundary. Existing CUBIC and scheduler results remain published.
+
+## 19:25 route: socket local port
+
+The coordinator now explicitly authorizes matching the socket local TCP port
+instead of the absent creating-cgroup field. Publish tcp_init_congestion_control
+globally; compare inet_sport in network byte order with the component's
+map-backed target8080. A matching new socket gets a fresh component-owned
+upstream BBR table and its init; all others follow the original body. Redis
+6379 stays outside. This is a port policy, not cgroup ownership isolation.
+No cubictcp table alias or inherited callbacks. The original init remainder
+is unchanged; this workload requests no algorithm reinitialization.
+
+The component is prepared as the frozen BBR TU plus this initialization entry,
+18bodies with Native C ABI. const-volatile target port must remain an actual
+BPF data map read (verify emitted object; no constant-fold or Native auxiliary
+allocation claim). The ops table and9callable callbacks use the existing
+Source storage/initializer path. All program/data owners remain until VM
+shutdown, covering connection-close asynchronous work. No Native/image/kernel
+rebuild, verifier relaxation or new socket hook.
+
+Reuse3035 payloads/services/4vCPU4GiB andboth20msQEMUperiodicbuffers. Three
+30s windows use new HTTP/Redis connections per phase, image/BBRport/restored.
+All8HTTP,4SET,4GET payload/key/replication/WAIT checks andallerrors retained.
+Actual service algorithm/entry evidence is separate from publication and
+inventory tier; no complete socket-isolation proof. Fixed order,sharedhost,
+startup,per-phase connections andlatecompletions constrain interpretation.
+Host dry andfinite real preflight precede one formal cohort; no other-kernel
+baseline andno repeat of a finished scheduler cohort. A throughput/tail gain,
+cost,mixed orflat result is reported withits numbers. Fresh plan review in
+progress. The new device I/O scheduler task follows this BBR experiment.

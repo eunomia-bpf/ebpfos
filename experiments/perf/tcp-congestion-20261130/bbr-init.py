@@ -6,7 +6,7 @@ from runtime.link.components import Components
 
 TREE = Path('/workspaces/store/trees/edit-loop-native')
 ROOT = Path('/workspaces/repository')
-OUT = TREE/'raw/tcp-bbr-socket-init-20261130'
+OUT = TREE/'raw/tcp-bbr-port-init-20261130'
 FUNCTIONS = [
     'bbr_check_probe_rtt_done', 'bbr_cwnd_event_tx_start', 'bbr_get_info',
     'bbr_init', 'bbr_init_pacing_rate_from_rtt', 'bbr_lt_bw_interval_done',
@@ -27,16 +27,13 @@ def main():
     end = init.index('\n}', begin) + 2
     body = init[begin:end]
     marker = '\ttcp_sk(sk)->prior_ssthresh = 0;'
-    body = body.replace(marker, """\tchar scope[32];
-\tstruct cgroup *cg = sock_cgroup_ptr(&sk->sk_cgrp_data);
-
-\t/* The socket owns its cgroup reference, including in RX softirq context. */
-\tif (cg && cgroup_name(cg, scope, sizeof(scope)) == 14 &&
-\t    !strcmp(scope, "nginx-selected"))
+    body = body.replace(marker, """\t/* The accepted socket retains the listener's network-order local port. */
+\tif (inet_sk(sk)->inet_sport == bbr_service_port)
 \t\ticsk->icsk_ca_ops = &tcp_bbr_cong_ops;
 
 """ + marker)
-    candidate.write_text('#include <linux/cgroup.h>\n' + source.read_text() + '\n' + body + '\n')
+    candidate.write_text(source.read_text() + '\n' +
+        'static const volatile __be16 bbr_service_port = __constant_htons(8080);\n' + body + '\n')
     overlay = OUT/'overlay.json'
     overlay.write_text(json.dumps(dict(version=0, roots=[dict(type='file', name=str(source),
         **{'external-contents': str(candidate)})])) + '\n')
