@@ -7,7 +7,7 @@ This family observes a real userspace build while a changed kernel version is sc
 Run one real compilation using the existing shared runner and prebuilt data disk:
 
 ```sh
-python3 -m tools.eval.workloads.compilation --tree /workspaces/store/trees/edit-loop-native --workload libbpf --image native --single-image native --one --out results/libbpf-compilation-example
+python3 -m tools.eval.workloads.compilation --tree /workspaces/store/trees/edit-loop-native --workload libbpf --image native --disk /workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4 --one --out results/libbpf-compilation-example
 ```
 
 This command reproduces the compilation path; the report's full co-running scoped-service comparison also needs its retained logic package and controller inputs. [The cohort configuration](compilation-services-20261123/config.json) names all four arms, and the report retains their exact setup and overlap intervals.

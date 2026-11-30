@@ -4,7 +4,7 @@ Question: how do the retained rung-1 native and AOT images compare on the same B
 
 Setup: Native49 and AOT51 use the recorded kernel commit `2145f9d7f175faab45921609747a2d2a9bf5f246` plus contemporaneous shared drafts. These are the retained matching cohort selected by `experiments/measure/rungs/01-minimal/config.json`, not a clean source snapshot. The two retained `native.o` files compare byte for byte. No image was rebuilt for this experiment. Frozen images and read-only virtio disk are in `/workspaces/perf-inputs/2026-11-02-rung1/`; original inputs remain with their owners. `hardware.json` records the live observation.
 
-Hardware: existing KVM boot host, AMD EPYC 7R12, 16 visible CPUs, neither PCID nor INVPCID exposed. Guests use the existing module defaults: KVM, CPU host, four vCPUs and 2048 MiB. Native and AOT run serially, with order rotated each repetition. These are fresh guest boots, not cold hardware/cache trials. Other lanes remain running; observed host load was 45.79/41.13/35.19 across 16 visible CPUs.
+Hardware: existing KVM boot host, AMD EPYC 7R12, 16 visible CPUs, neither PCID nor INVPCID exposed. Guests use the existing module defaults: KVM, CPU host, four vCPUs and 2048 MiB. Native and AOT run serially, with order rotated each repetition. These are fresh guest boots, not cold hardware/cache trials. Other workloads remain running; observed host load was 45.79/41.13/35.19 across 16 visible CPUs.
 
 The unchanged `workload_script` and `compare_output` in `tools/eval/whole_image/image_workloads.py` generate cases and compare stdout/stderr byte for byte. The declared virtio console stream is also compared. BusyBox `time -f %e -o /output/NAME.seconds` records wall seconds outside compared output. It prints two decimals: zero is unresolved below its 10 ms display resolution. The original two workloads are retained, and each also has a 256-invocation batch with the same argv. Batch walls include shell iteration and process creation; they are not isolated function-call costs. No new runner was added.
 
@@ -51,8 +51,8 @@ For the breadth run, use the timed guest command above with `breadth-config.json
 Current-hardware view-switch commands (a separate retained L8b kernel; see `view-config.json`):
 
 ```sh
-/workspaces/.agent-state/full-test/venv/bin/python -m tools.eval.ptview_pcid --inputs /workspaces/perf-inputs/2026-11-02-rung1/view --raw results/perf-2026-11-02-rung1/view-pti-on-retry --pti on --cpu host --csv experiments/perf/2026-11-02-rung1/view-summary.csv
-/workspaces/.agent-state/full-test/venv/bin/python -m tools.eval.ptview_pcid --inputs /workspaces/perf-inputs/2026-11-02-rung1/view --raw results/perf-2026-11-02-rung1/view-pti-off --pti off --cpu host --csv experiments/perf/2026-11-02-rung1/view-summary.csv
+python3 -m tools.eval.ptview_pcid --inputs /workspaces/perf-inputs/2026-11-02-rung1/view --raw results/perf-2026-11-02-rung1/view-pti-on-retry --pti on --cpu host --csv experiments/perf/2026-11-02-rung1/view-summary.csv
+python3 -m tools.eval.ptview_pcid --inputs /workspaces/perf-inputs/2026-11-02-rung1/view --raw results/perf-2026-11-02-rung1/view-pti-off --pti off --cpu host --csv experiments/perf/2026-11-02-rung1/view-summary.csv
 ```
 
 Use fresh raw paths/CSV when replaying because the existing extractor appends. The successful runs' `pytest.log` records four passing tests each. Exact micro/read windows, checks and capability readbacks remain as compressed per-file exports. The system-Python failed attempt is retained separately. `results.csv` includes actual trial windows from these runs; its prototype image labels are deliberately distinct from native/AOT rung-1 labels.

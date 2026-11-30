@@ -21,7 +21,7 @@ compilation may inline them. Output is ordinary LLVM IR for the existing
 idiom passes, component linker, BPF backend and stock admission.
 
 The standalone `asm_file_batch.cpp` also accepts `--closure-report PATH`.
-It records M2's first structural barrier before and after lifting against a
+It records the closure census's first structural barrier before and after lifting against a
 fixed image denominator, including dependencies exposed by caller rebinding.
 A closed direct graph remains unverified. The [canonical rerun](../../archive/experiments/p-asm-files/closure-20261020/analysis.md)
 retains all transitions and the remaining ABI, opcode and context requirements.
@@ -46,7 +46,7 @@ instructions still need the recorded Linux exception recovery semantics.
 
 ## Open problems and evidence
 
-The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require their own whole-image evidence; execution claims retain their original KVM scope.
 
 Recorded raw evidence: `results/p-asm-module-store-20261007/`, `results/p-asm-page-20261007`, `results/p-asm-page-20261007/canonical-source-graph.tsv`, `results/p-asm-page-20261007/m2-outcomes-snapshot.json`.
 

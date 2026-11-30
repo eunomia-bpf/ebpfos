@@ -2,9 +2,9 @@
 
 Question: do the previously prepared network workloads match on the passing rung-2 AOT image, and what are their end-to-end native/AOT walls on the existing hardware?
 
-The current TEST record reports B passed at 2026-11-03 01:15 UTC for Native42/AOT45 after callback identity repair 247d244a39. The actual passing receipt is results/rung2-network/current-v6/function-check-function-address/B-status.json, returncode=0. The old function-check/B-status.json remains a historical failure and is not the current dependency authority. config.json is derived from the passing boot configuration; setup.json names the source record, actual kernel versions and copied inputs. This is the retained matched source capture base34d129c5dd1d9c740591bdea02a535227ba6aa82 plus shared drafts, not a clean source snapshot.
+The recorded function-check receipt reports B passed at 2026-11-03 01:15 UTC for Native42/AOT45 after callback identity repair 247d244a39. The actual passing receipt is results/rung2-network/current-v6/function-check-function-address/B-status.json, returncode=0. The old function-check/B-status.json remains a historical failure and is not the current dependency authority. config.json is derived from the passing boot configuration; setup.json names the source record, actual kernel versions and copied inputs. This is the retained matched source capture base34d129c5dd1d9c740591bdea02a535227ba6aa82 plus shared drafts, not a clean source snapshot.
 
-Hardware is the same AMD EPYC 7R12 host with 16 visible CPUs, no PCID/INVPCID and unchanged boot-id. The existing guest module uses KVM, host CPU, four vCPUs, 2048 MiB, stable TSC, read-only virtio disk and the same QEMU user-network device as B. Native/AOT images, disk and payload are copied under /workspaces/perf-inputs/2026-11-03-rung2. The RUNG2 and VERIFIER authorities are never modified. No six-number measurement command runs here.
+Hardware is the same AMD EPYC 7R12 host with 16 visible CPUs, no PCID/INVPCID and unchanged boot-id. The existing guest module uses KVM, host CPU, four vCPUs, 2048 MiB, stable TSC, read-only virtio disk and the same QEMU user-network device as B. Native/AOT images, disk and payload are copied under /workspaces/perf-inputs/2026-11-03-rung2. The original network and verification inputs remain unchanged. No six-number measurement command runs here.
 
 The original B BusyBox, block/console and network cases are reused. The network case verifies virtio-net, a QEMU-gateway ICMP exchange, loopback TCP HTTP and Unix-socket syslog. Its two existing one-second sleeps are retained as functional-control behavior; they preclude interpreting that wall as a network speed result. The exact former rung-1 HTTP case is also reused. It was unsupported there and is tested again only after this real B pass.
 
@@ -14,7 +14,13 @@ Daemon CPU is not fully included in BusyBox time's descendant CPU totals because
 
 The two successful preflight boots used the five-case preflight-config.json, with raw labels00-native/aot. The resolved 64-request small-body case was then added to address short-duration quantization. All six cases run in five fresh pairs under config.json, labels01 through05. Arm order alternates and case order rotates identically for each pair. Preflight data are retained separately and never pooled with the main five-pair medians. BusyBox time reports wall/user/system seconds at10-ms display resolution and the same context/fault counters as the rung-1 follow-up. Correctness uses the existing workload_script/compare_output and byte equality for stdout/stderr/console.
 
-Replay with the direct guest/files-map command in ../2026-11-02-rung1/applications/README.md, selecting this config, fresh work/raw directories and cases offset by repetition-1. Run the existing guest with require_tsc=True and the recorded extra_qemu_args; replace the null console backend with one per-arm capture file. Preserve rc on failure and let the guest export all cases. The native image is not replaced by an identity image, and no new runner is added. Raw exports and commands are under results/perf-2026-11-03-rung2. Keep small per-case receipts and remove only redundant serial/archive/controller copies after analysis and CSV publication.
+Reproduce the existing comparison with its retained matching images and files:
+
+```sh
+python3 -m tools.eval image-workloads --config experiments/perf/2026-11-03-rung2/config.json --out results/perf-rung2-example
+```
+
+The recorded12boots produce70workload rows with returncode0 and41matching stdout/stderr/console comparisons. Preflight rows remain separate. The original raw directory is `results/perf-2026-11-03-rung2`;the named run and setup.json identify this historical cohort rather than a queue job number.
 
 Concrete primary replay (fresh output paths; full-run labels01..05):
 

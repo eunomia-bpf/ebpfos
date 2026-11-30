@@ -7,7 +7,7 @@ The runtime-07 record completes with rc0 after earlier missing/rc1/rc137 attempt
 Run the existing real-KVM differential control:
 
 ```sh
-python3 -m pytest -n4 runtime/tests/test_native_sequence_kvm.py::test_native_sequence_jit
+python3 -m tools.aot.native_sequence_probe --inputs /workspaces/asm-inputs/transport --image /workspaces/asm-inputs/transport/alignstack.bzImage --output results/native-sequence-example --compiler /workspaces/asm-inputs/build/bpf-codegen
 ```
 
-The test needs its configured kernel build and prepared runtime inputs; its request options select those inputs. It compares native and JIT effects and retains its own output directory. Original raw records include `results/asmjit/runtime-07` and `results/asm/native-entry-context-fixture-kvm`. The CSV preserves kernel/control distinctions and failed attempts alongside the successful control.
+The command needs the matching prepared runtime inputs and kernel image recorded by the shared fixture. It compares native and JIT effects and retains its own output directory. Original raw records include `results/asmjit/runtime-07` and `results/asm/native-entry-context-fixture-kvm`. The CSV preserves kernel/control distinctions and failed attempts alongside the successful control.
