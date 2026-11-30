@@ -1,0 +1,3 @@
+job,stage,returncode,application,segment,throughput,p99_ms,note
+host,producer-dry-run,0,,,,,three Native entries/one proposed fair.c;no image build
+host,source-patch-projection,0,,,,,zero-fuzz forward patch applied;62lines/2085bytes;kernel source unchanged

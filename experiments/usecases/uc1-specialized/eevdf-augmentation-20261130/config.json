@@ -1,0 +1,28 @@
+{
+  "rq": [
+    "RQ2",
+    "RQ3",
+    "RQ7"
+  ],
+  "kernel": "c6426300d8",
+  "source": "kernel/sched/fair.c",
+  "recipe": "kernel/sched/.fair.o.cmd",
+  "commits": [
+    "9a8bc9bb4c3fb3218b4f151f98a722fbeb5b5c34",
+    "51b0e68cfa0ac69e3c3ea9d6753af7e15dfaab22"
+  ],
+  "roots": [
+    "__enqueue_entity",
+    "__dequeue_entity",
+    "min_vruntime_cb_rotate"
+  ],
+  "scope": "/sys/fs/cgroup/database",
+  "guest_vcpus": 8,
+  "memory_mib": 4096,
+  "host_cpus": "0-15",
+  "postgres_clients": 256,
+  "postgres_threads": 8,
+  "segment_seconds": 30,
+  "switches": 2,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/eevdf-augmentation-20261130"
+}
