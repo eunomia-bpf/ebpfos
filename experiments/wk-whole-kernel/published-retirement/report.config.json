@@ -1,0 +1,11 @@
+{
+  "raw": "results/wk-retirement-order-20261020-01/",
+  "reader": "report.py",
+  "reader_inputs": [
+    "repair.json.gz",
+    "space.json.gz"
+  ],
+  "published_report": "archive/history/wk-runs/wk-retirement-order-20261020.md",
+  "published_results": "archive/history/wk-runs/wk-retirement-order-20261020.csv",
+  "configuration_basis": "Original published raw-directory argument and the retained report reader input filenames; no command was rerun."
+}
