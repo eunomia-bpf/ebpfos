@@ -65,13 +65,13 @@ def main():
         text = (ROOT/p).read_text(errors='replace')
         targets = set(REFERENCE.findall(text))
         targets.update(m.replace('.', '/')+'.py' for m in MODULE.findall(text))
-        return [dict(caller=p, target=t, catalog_kept_referenced=int(
+        return [dict(caller=p, target=t, target_kind=('script' if Path(t).suffix in ('.py', '.sh', '.mk') else 'source_input'), catalog_kept_referenced=int(
                     any(t.startswith(d+'/') for d in referenced)))
                 for t in sorted(targets & known) if Path(p).parent != Path(t).parent]
     with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
         edges = sorted((r for batch in pool.map(calls, code) for r in batch),
                        key=lambda r: (r['target'], r['caller']))
-    write(out, 'experiment-callers.csv', ['caller', 'target', 'catalog_kept_referenced'], edges)
+    write(out, 'experiment-callers.csv', ['caller', 'target', 'target_kind', 'catalog_kept_referenced'], edges)
     by_directory = {}
     for p in paths:
         if not p.startswith('experiments/'):
@@ -83,7 +83,7 @@ def main():
             by_directory.setdefault(name, []).append(p)
     studies = {str(Path(p).parent) for p in paths if p.startswith('experiments/') and
                (Path(p).name == 'analysis.md' or Path(p).name in
-                ('run.py', 'prepare.py', 'runner.py', 'Makefile'))}
+                ('run.py', 'prepare.py', 'runner.py', 'Makefile')) and not (ROOT/p).is_symlink()}
     studies.update(r['study'] for r in catalog if r['study'] in by_directory)
     def materials(study):
         members = by_directory[study]
@@ -111,8 +111,9 @@ def main():
     write(out, 'summary.csv', ['item', 'count'], [
         dict(item='tracked_paths', count=len(paths)),
         dict(item='internal_reference_paths', count=len(matches)),
-        dict(item='cross_directory_calls', count=len(edges)),
-        dict(item='called_experiment_scripts', count=len({r['target'] for r in edges})),
+        dict(item='literal_code_references', count=len(edges)),
+        dict(item='referenced_experiment_code_paths', count=len({r['target'] for r in edges})),
+        dict(item='referenced_experiment_scripts', count=len({r['target'] for r in edges if r['target_kind'] == 'script'})),
         dict(item='studies', count=len(rows)),
         dict(item='studies_missing_parts', count=sum(bool(r['missing']) for r in rows))])
     print('REVISION', git('rev-parse', 'HEAD').decode().strip(), flush=True)

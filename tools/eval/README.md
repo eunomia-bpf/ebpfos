@@ -244,3 +244,9 @@ network upgrades, syscall attribution, and latency analysis. Their experiment
 configurations and workload sources remain under `experiments/`; historical
 script paths are symbolic links. Canonical module calls use, for example,
 `python3 -m tools.eval.workloads.applications --help`.
+
+The layout census separates executable scripts from C/C++ source inputs.
+References are literal path/module mentions, not evidence that a call ran.
+Material gaps concern locally named configuration files and data/raw pointers;
+a missing name does not establish that a historical configuration never existed.
+Symbolic links retained solely for old script entrypoints do not create new studies.
