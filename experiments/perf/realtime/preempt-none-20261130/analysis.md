@@ -51,3 +51,22 @@ The ordered backlog asks for the largest possible guest and256pgbench clients be
 One boot/three30s image/candidate/image windows once. PostgreSQL postmaster/children in/database;nginx andRedis retainroot/image. TPS/transactionp99,allneighbour throughput/p99,errors,amcheck,scope/selection/tier/update/detach andhostobservations allreported. Adjacent comparisons share the candidate anddo not estimate independent replicate uncertainty. The necessary matched image control measures whether this scoped semantic changes actual work at256clients;previous128client evidence cannot supply that matched observation. A gain,cost,mixed orflat result bounds this load andis retained. No scaling-to96cores orisolatedpolicy causality claim. Existing successful128client path supplies the real end-to-end setup;the one new fullcohort is also its actual256client preflight,with partial/failing windows preserved. Fresh plan review precedes submission.
 
 Fresh256client plan review confirmed generatedwarm/timed -N -Mprepared/-c256/-j8,max_connections288,consistent/database publisher+controller+postmaster,rootneighbors,and8vCPU frozen limit.4GiB sufficiency is reported by actualexecution. Review found no blocker;no extra baseline or matrix.
+
+
+## Cohort3001:256clients,all observed windows
+
+One realKVM boot,8actual vCPUs (frozen maximum),4GiB,256clients/8threads/simple-update/prepared,max_connections288. Same retained sched_tick package,PostgreSQL/database androot/image neighbours.
+
+|Service|Image before req/s|Candidate req/s|Image after req/s|p99 before ms|p99 candidate ms|p99 after ms|
+|---|---:|---:|---:|---:|---:|---:|
+|postgres/selected|10902.031723|11766.682314|10390.961341|72.100000|52.109000|79.076000|
+|http/selected|1379.239042|1481.539260|1395.640548|8.492045|7.865282|8.358472|
+|http/peer|1359.602257|1399.352168|1365.051806|8.577277|8.285541|8.475765|
+|redis/selected|1450.925133|1452.306046|1367.320110|12.452127|12.094269|13.002098|
+|redis-get/selected|1457.279204|1461.359990|1383.064806|12.375685|12.321304|13.082550|
+
+PostgreSQL candidate TPS is+7.931096% versus before and+13.239593% versus after. These adjacent comparisons share a window andare descriptive,not independent repetitions orproof ofpolicy causality.1012576transactions processed,0failed,pgbench0/amcheck0/controller0;994277transactions insidewindows and18299outside.8000Rediskeys match,HTTPcontinuity/clienterrors0,35937late networkcompletions retained. Source semantics remain tick lazy-to-immediate specialization only,not completePREEMPT_NONE or16core/scaling evidence.
+
+Rule/database cgroup13,1trusted/0verified root,publication/restoration1/1/errors0,2policyupdates3.131498/13.060276ms,detach0. PostgreSQL actualcgroup/database;neighboursactualroot. Six missing /proc/*/task/*/children diagnostic messages retained. Eight-vCPU single-window snapshots readable;observed runqueuewait.733400/.688625/.473066s. Hostload1max9.26/9.59/10.13. PGwindow assignment uses transactioncompletion guestrealtime;network usesrequestissue hosttime/UARTboundaries. Native-versus-BPF andshared-host variation remainconfounds;nohardwareentrywitness. Raw:/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/preempt-none-256-20261130. Freshindependentresultreview pending.
+
+Raw5secondwarmup processed0transactions/0failed (NaNpercentage);it does not establish effective prewarming at256clients. Formalcohort above completedactualwork andallwindows remain. Whole-run hostcontention lacks8finalvCPUsamples;3.278945swaitcovers109.481938slast-readable rather than115.474442sfullrun. These limits are retained without rerunning or tuning the cohort.

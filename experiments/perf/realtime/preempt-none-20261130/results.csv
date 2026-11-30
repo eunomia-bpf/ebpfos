@@ -20,3 +20,20 @@ host,network-dry-run,0,,,,,8 vCPUs;128 clients;8 threads;simple-update;max_conne
 2925,policy-update,0,,1,,,3.192214 ms
 2925,policy-update,0,,2,,,8.437666 ms
 2925,postgres-integrity,0,postgres,,,,612079 transactions;0 failures;amcheck0;3/3 windows;1 root;2 policy loads
+3001,application-window-256,0,http/selected,0,1379.2390415039945,8.492045,image;8vCPU/256clients;host_loadmax=9.26;vcpu_wait_ms=733.4002
+3001,application-window-256,0,http/peer,0,1359.6022574637618,8.577277,image;8vCPU/256clients;host_loadmax=9.26;vcpu_wait_ms=733.4002
+3001,application-window-256,0,redis/selected,0,1450.9251326388203,12.452127,image;8vCPU/256clients;host_loadmax=9.26;vcpu_wait_ms=733.4002
+3001,application-window-256,0,redis-get/selected,0,1457.279203894524,12.375685,image;8vCPU/256clients;host_loadmax=9.26;vcpu_wait_ms=733.4002
+3001,application-window-256,0,http/selected,1,1481.5392596250515,7.865282,upstream;8vCPU/256clients;host_loadmax=9.59;vcpu_wait_ms=688.62513
+3001,application-window-256,0,http/peer,1,1399.3521679872654,8.285541,upstream;8vCPU/256clients;host_loadmax=9.59;vcpu_wait_ms=688.62513
+3001,application-window-256,0,redis/selected,1,1452.3060461360014,12.094269,upstream;8vCPU/256clients;host_loadmax=9.59;vcpu_wait_ms=688.62513
+3001,application-window-256,0,redis-get/selected,1,1461.3599899708959,12.321304,upstream;8vCPU/256clients;host_loadmax=9.59;vcpu_wait_ms=688.62513
+3001,application-window-256,0,http/selected,2,1395.64054804322,8.358472,image;8vCPU/256clients;host_loadmax=10.13;vcpu_wait_ms=473.06559
+3001,application-window-256,0,http/peer,2,1365.0518058993916,8.475765,image;8vCPU/256clients;host_loadmax=10.13;vcpu_wait_ms=473.06559
+3001,application-window-256,0,redis/selected,2,1367.3201095698173,13.002098,image;8vCPU/256clients;host_loadmax=10.13;vcpu_wait_ms=473.06559
+3001,application-window-256,0,redis-get/selected,2,1383.064805635125,13.08255,image;8vCPU/256clients;host_loadmax=10.13;vcpu_wait_ms=473.06559
+3001,application-window-256,0,postgres/selected,0,10902.031723420765,72.1,image;8vCPU/256clients;host_loadmax=9.26;vcpu_wait_ms=733.4002
+3001,application-window-256,0,postgres/selected,1,11766.682313664436,52.109,upstream;8vCPU/256clients;host_loadmax=9.59;vcpu_wait_ms=688.62513
+3001,application-window-256,0,postgres/selected,2,10390.961340944988,79.076,image;8vCPU/256clients;host_loadmax=10.13;vcpu_wait_ms=473.06559
+3001,whole-cohort-256,0,postgres,all3,,,1012576transactions/0failed;amcheck0;2updates3.131498/13.060276ms;detach0;8000Rediskeysmatch;clienterrors0;35937networklatecompletions;6procchildrenobservererrors
+3001,warmup-256,0,postgres,,,,5secondwarmup0processed/0failed;does not establish effective prewarming
