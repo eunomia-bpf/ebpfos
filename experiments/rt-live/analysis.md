@@ -6,7 +6,7 @@ callers, including four scheduler functions. All fourteen execute both versions;
 zero final BusyBox workload differentials fail.** Twenty entries verify,
 nineteen publish and switch, five published entries are unexercised, and one
 verified entry refuses attachment with EBUSY. These are isolated replacements,
-one resident at a time, not a simultaneously replaced scheduler.
+one resident at a time, not a simultaneously replaced scheduler. The [recorded final-guest setup](data/reported-parent.config.json) identifies the final measured cohort.
 
 [Function records](data/functions.csv), [counts](data/counts.csv),
 [first stops](data/first-stops.csv), [ownership checks](data/protocols.csv),

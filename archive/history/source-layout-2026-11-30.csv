@@ -856,3 +856,8 @@ measurement_context_source_bytes,6021
 measurement_context_json_bytes,12851
 measurement_context_gzip_bytes,864
 measurement_context_new_executions,0
+rt_parent_existing_setup_links_added,1
+rt_parent_setup_files_created,0
+rt_parent_numeric_tokens_preserved,52
+rt_parent_source_config_bytes,1312
+rt_parent_new_executions,0
