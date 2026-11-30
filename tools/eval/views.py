@@ -75,8 +75,13 @@ def upstream_index(args):
         commit,record=item
         target=args.out/(commit+'.patch')
         if not target.exists():
-            with urlopen('https://github.com/torvalds/linux/commit/'+commit+'.patch',timeout=60)as response:
-                target.write_bytes(response.read())
+            if shutil.which('gh'):
+                body=subprocess.run(['gh','api','repos/torvalds/linux/commits/'+commit,
+                    '-H','Accept: application/vnd.github.patch'],check=True,capture_output=True).stdout
+            else:
+                with urlopen('https://github.com/torvalds/linux/commit/'+commit+'.patch',timeout=60)as response:
+                    body=response.read()
+            target.write_bytes(body)
         text=target.read_text(errors='replace')
         message,separator,diff=text.partition('\ndiff --git ')
         sections=('diff --git '+diff).split('\ndiff --git ') if separator else []
