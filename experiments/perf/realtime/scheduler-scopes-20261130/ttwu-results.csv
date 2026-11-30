@@ -1,7 +1,13 @@
-phase,application,throughput,latency_ms,latency_metric,returncode,errors,start_uptime,end_uptime,cgroup,publication_rc,linked,restored,tiers
-global-on,nginx,15261.37,145.99,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",17.07 24.74,37.28 24.96,0::/sched-nginx,,,,{}
-global-on,postgres,51712.56826,4.834,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",17.07 24.75,37.28 24.96,0::/sched-postgres,,,,{}
-global-off,nginx,17893.26,34.97,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",43.26 27.59,63.35 27.70,0::/sched-nginx,0,1,1,"{""trusted"": 1, ""verified"": 0}"
-global-off,postgres,87775.583799,2.848,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",43.26 27.59,63.35 27.71,0::/sched-postgres,0,1,1,"{""trusted"": 1, ""verified"": 0}"
-nginx-on-postgres-off,nginx,13835.18,38.26,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",68.52 28.08,88.60 28.26,0::/sched-nginx,0,1,1,"{""trusted"": 1, ""verified"": 0}"
-nginx-on-postgres-off,postgres,89609.92613,2.79,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",68.52 28.08,88.60 28.26,0::/sched-postgres,0,1,1,"{""trusted"": 1, ""verified"": 0}"
+phase,application,throughput,latency_ms,latency_metric,returncode,errors,start_uptime,end_uptime,cgroup,publication_rc,linked,restored,tiers,job,execution_mode
+global-on,nginx,15261.37,145.99,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",17.07 24.74,37.28 24.96,0::/sched-nginx,,,,{},3056,trusted
+global-on,postgres,51712.56826,4.834,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",17.07 24.75,37.28 24.96,0::/sched-postgres,,,,{},3056,trusted
+global-off,nginx,17893.26,34.97,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",43.26 27.59,63.35 27.70,0::/sched-nginx,0,1,1,"{""trusted"": 1, ""verified"": 0}",3056,trusted
+global-off,postgres,87775.583799,2.848,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",43.26 27.59,63.35 27.71,0::/sched-postgres,0,1,1,"{""trusted"": 1, ""verified"": 0}",3056,trusted
+nginx-on-postgres-off,nginx,13835.18,38.26,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",68.52 28.08,88.60 28.26,0::/sched-nginx,0,1,1,"{""trusted"": 1, ""verified"": 0}",3056,trusted
+nginx-on-postgres-off,postgres,89609.92613,2.79,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",68.52 28.08,88.60 28.26,0::/sched-postgres,0,1,1,"{""trusted"": 1, ""verified"": 0}",3056,trusted
+global-on,nginx,14924.67,106.35,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",17.21 22.71,37.37 22.85,0::/sched-nginx,,,,{},3085,normal
+global-on,postgres,60946.603862,4.102,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",17.21 22.71,37.37 22.86,0::/sched-postgres,,,,{},3085,normal
+global-off,nginx,15800.0,609.07,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",43.24 25.19,63.40 25.53,0::/sched-nginx,0,1,1,"{""trusted"": 0, ""verified"": 1}",3085,normal
+global-off,postgres,78708.952529,3.176,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",43.24 25.19,63.33 25.45,0::/sched-postgres,0,1,1,"{""trusted"": 0, ""verified"": 1}",3085,normal
+nginx-on-postgres-off,nginx,14260.85,36.67,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",68.65 26.05,88.75 26.19,0::/sched-nginx,0,1,1,"{""trusted"": 0, ""verified"": 1}",3085,normal
+nginx-on-postgres-off,postgres,84943.903391,2.943,average,0,"{""error_messages"": 0, ""failed_transactions"": 0.0}",68.65 26.05,88.74 26.17,0::/sched-postgres,0,1,1,"{""trusted"": 0, ""verified"": 1}",3085,normal

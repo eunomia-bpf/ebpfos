@@ -172,3 +172,48 @@ reference. Available host memory before submission27GiB. Actual receipt
 and publication/service observations are pending. Commit529f6c27da was
 pushed after shared foreign paper edits prevented git pull --rebase;
 the existing integrate_remote path preserved those edits.
+
+
+HTTP3086/trial1796066550327355564 and Memcached3087/
+trial1796066551328712917 both finish rc0 after the named bpffs repair.
+Each has inet_accept rejected-13 atinsn5 (R1
+untrusted_ptr_or_null access) and tcp_close verified0. The four original
+load_infrastructure records remain;normal-verifier-results.csv now has15
+records. Across the11 root identities the latest answers are3verified and
+8rejected,0unresolved infrastructure failures. These are verification
+answers,not execution-tier counts.
+
+The inet_accept first refusal reads sk1->sk_prot immediately after
+sock->sk,exactly the frozen af_inet.c code before our receive hook.
+The two wakeup_preempt_fair first refusals read unchanged rq->donor
+and task state before the changed feature predicate. sched_tick fails
+in unchanged rq_pin_lock's clock_update_flags access;NI_RANDOM fails
+in unchanged __put_prev_set_next_dl_server's prev->dl_server write.
+kmem_cache_free fails in unchanged page_64.h virtual-to-physical
+pointer arithmetic,and kfree fails on the unchanged free_to_partial_list
+call cycle. Their first diagnostics therefore do not justify changing
+those unchanged bodies or adding runtime null checks under this task.
+
+TTWU service3085 completes rc0 in100.988910s. The two actual publication
+receipts each have1verified/0trusted,linked/restored1/1,publication/
+restoration errors0/0,refused0,pipelinebugs0. The corresponding previous
+3056 receipts each had0verified/1trusted. The unchanged component body
+therefore moves from a trusted to a normal-verified execution in both
+global-off and PostgreSQL-scoped windows. The default phase publishes
+nothing. All6timed commands and3controllers return0;all HTTP and
+PostgreSQL error counters are0.
+
+|TTWU phase|nginx req/s|nginx p99ms|PostgreSQL TPS|PG average ms|
+|---|---:|---:|---:|---:|
+|global-on,image|14924.67|106.35|60946.603862|4.102|
+|global-off,verified|15800.00|609.07|78708.952529|3.176|
+|nginx-on-postgres-off,verified|14260.85|36.67|84943.903391|2.943|
+
+All6new service rows are appended to ttwu-results.csv with job and
+execution_mode fields;the6previous3056rows and their numeric values
+remain. PG latency is the existing runner's average,not p99. Host load1
+max10.28,70samples over80.094084231s;four-vCPU runqueue wait271.73558ms
+across79.161439592s. All4final vCPU samples are unreadable after teardown;
+that wait is the last-readable span. Fixed window order,shared host and
+shared application state limit causal performance attribution. Raw data:
+tree/raw/realtime/scheduler-ttwu-normal-20261130. No measurement is repeated.

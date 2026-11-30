@@ -10,3 +10,7 @@ job,component,function,program,status,load_error,instruction,first_diagnostic,ra
 3084,scheduler-ni-random-off-20261130,pick_next_task_fair,pick_next_task_fair,rejected,-13,2672,R2 invalid mem access 'trusted_ptr_or_null_',/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
 3084,scheduler-wakeup-off-20261130,wakeup_preempt_fair,wakeup_preempt_fair,rejected,-13,1,R1 invalid mem access 'rcu_untrusted_ptr_or_null_',/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
 3084,scheduler-ttwu-off-retained-20261130,ttwu_queue_wakelist,ttwu_queue_wakelist,verified,0,,no terminating verifier diagnostic,/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3086,http,inet_accept,inet_accept,rejected,-13,5,R1 invalid mem access 'untrusted_ptr_or_null_',/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130/http-normal-load
+3086,http,tcp_close,tcp_close,verified,0,,no terminating verifier diagnostic,/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130/http-normal-load
+3087,memcached,inet_accept,inet_accept,rejected,-13,5,R1 invalid mem access 'untrusted_ptr_or_null_',/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130/memcached-normal-load
+3087,memcached,tcp_close,tcp_close,verified,0,,no terminating verifier diagnostic,/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130/memcached-normal-load
