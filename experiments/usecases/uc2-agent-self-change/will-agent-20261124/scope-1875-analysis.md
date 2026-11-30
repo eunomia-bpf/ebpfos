@@ -23,3 +23,12 @@ Every measured value and status will be reported; no decision predicate.
 Host preparation on 8621168d9b: all seven generated shells parse; staged
 files and three retained workload disks are present. This preparation
 starts no guest and compiles nothing. Actual execution results pending.
+
+
+Queued execution: 2923/trial1796036598558005871, actual kvm/VERIFY
+request and live queue command checked. Start 2026-11-30 11:03:19 UTC;
+16 GiB memory reference and prlimit AS 24 GiB. At selection there is one
+actual QEMU process, recorded pinning and a growing host-contention trace;
+no terminal receipt or exported workload timing yet. The original/split
+pair is a new concurrent setup, not a repeat of the prior separate-workload
+cohorts. Request and selection records are adjacent to this report.
