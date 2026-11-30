@@ -131,3 +131,12 @@ class OwnedRowTests(unittest.TestCase):
     publish_step.main()
    self.assertEqual(selected.call_args.args[1],['observed.csv'])
    self.assertTrue(json.loads(gzip.decompress(receipt.read_bytes()))['pushed'])
+
+   # Retained raw records leave the published index without deleting bytes
+   # or consuming another writer's distinct staged and working layers.
+   before=observed.read_bytes()
+   commit_selected(root,[],{},'ORG: retained record control',removed_paths=['observed.csv'])
+   self.assertEqual(git(root,'ls-files','--','observed.csv'),b'')
+   self.assertEqual(observed.read_bytes(),before)
+   self.assertEqual(git(root,'show',':foreign'),b'staged')
+   self.assertEqual((root/'foreign').read_text(),'working')

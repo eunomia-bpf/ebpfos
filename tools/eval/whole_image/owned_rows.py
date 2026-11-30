@@ -17,13 +17,14 @@ def replace_row(data,prefix,row):
  if not found:lines.append(row.rstrip('\n')+'\n')
  return ''.join(lines).encode()
 
-def commit_selected(root,paths,row_edits,message,*,patch_edits=None,preserved_patch_edits=None):
+def commit_selected(root,paths,row_edits,message,*,patch_edits=None,preserved_patch_edits=None,removed_paths=()):
  """Use a cached private index; preserve foreign staged and working changes.
 
  paths are explicit ordinary pathspecs; row_edits maps shared paths to
  (owned prefix,new complete row), or a list of those pairs for one table.
  preserved_patch_edits supplies the separately reviewed index patch when
  owned changes are already staged beside an overlapping foreign change.
+ removed_paths untracks retained local records without changing their bytes.
  No branch/worktree or worktree rewrite.
  """
  patch_edits=patch_edits or{};preserved_patch_edits=preserved_patch_edits or{}
@@ -32,8 +33,6 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None,preserved_pa
  while True:
   try:fd=os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);break
   except FileExistsError:
-   from publication import index_ready
-   index_ready(root,gitdir=gitdir)
    time.sleep(0.05)
  os.close(fd);temporary=[]
  try:
@@ -45,6 +44,9 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None,preserved_pa
   if staged:_git(root,'restore','--staged','--source=HEAD','--',*staged,index=selected)
   paths=sorted(set(paths))
   if paths:_git(root,'add','--',*paths,index=selected)
+  removed_paths=set(removed_paths)
+  if removed_paths:
+   for index in (selected,preserved):_git(root,'update-index','--force-remove','--',*sorted(removed_paths),index=index)
   def blob(path,data,index):
    oid=_git(root,'hash-object','-w','--stdin',data=data).decode().strip()
    _git(root,'update-index','--add','--cacheinfo','100644,'+oid+','+path,index=index)
@@ -72,7 +74,7 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None,preserved_pa
   # tree via --cacheinfo: Git expands that tree without adding a slash to
   # its prefix. Include deleted leaves from the committed diff as well.
   ordinary=_git(root,'ls-files','-z','--',*paths,index=selected).split(b'\0')if paths else[]
-  ordinary={p.decode()for p in ordinary if p}|(changed-set(row_edits)-set(patch_edits))
+  ordinary={p.decode()for p in ordinary if p}|(changed-set(row_edits)-set(patch_edits)-removed_paths)
   for path in sorted(ordinary):
    # Ordinary paths belong wholly to this step; unrelated staged entries
    # remain in the preserved cached index,including their stat information.
