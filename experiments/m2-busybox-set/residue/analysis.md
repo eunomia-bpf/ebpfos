@@ -1,4 +1,4 @@
-# Native-form residue table analysis
+# Opcode and section residue table analysis
 
 This directory contains the saved TSV tables used by the [parent analysis](../IDIOMS.md). Each filename retains its original cut or revision identity. This index describes those records; it adds no compiler, verifier or guest execution.
 
