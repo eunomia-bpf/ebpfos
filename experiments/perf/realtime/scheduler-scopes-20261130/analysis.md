@@ -33,3 +33,40 @@ same canonical module; it does not create a second runner. Host preparation
 parses four generated shells and resolves 738 staged application/component
 files. PostgreSQL max_connections=300 supports the requested 250 clients;
 other server settings and workload commands remain the same across phases.
+
+
+## Actual one-boot cohort 2936
+
+| Setting | nginx requests/s | nginx p99 ms | PostgreSQL TPS | PostgreSQL average ms |
+|---|---:|---:|---:|---:|
+|global-off|15379.62|98.630|51286.705400|4.875|
+|global-on|16235.99|52.910|54286.696209|4.605|
+|nginx-on-postgres-off|9001.65|98.690|24978.404606|10.009|
+
+All six timed commands and all three phase controllers return 0. Both
+publishers load one trusted program, publish and restore one entry with
+zero errors/findings: entry_link globally, kernel_rule for nginx scope.
+The default phase has no publisher. Trusted execution does not establish
+verification. All nginx socket/HTTP error counters and all PostgreSQL
+failed-transaction/error-message counters are zero.
+
+global-off: timed starts [15.9, 15.9], ends [36.73, 36.69], overlap 20.79 seconds of guest uptime.
+
+global-on: timed starts [43.81, 43.81], ends [63.96, 63.95], overlap 20.14 seconds of guest uptime.
+
+nginx-on-postgres-off: timed starts [69.23, 69.23], ends [89.43, 89.39], overlap 20.16 seconds of guest uptime.
+
+Client memberships are sched-nginx and sched-postgres in every phase;
+service processes were started in their matching cgroups. The same
+component and service processes remain in this one guest. Phase order,
+shared state and host contention are included in observations. Global-on
+throughput rises for both workloads; the scoped phase records lower
+throughput for both. This local cohort does not reproduce the opposite
+directions reported upstream on Arm. Both global and scoped results
+remain reported, without a new run or a selection verdict.
+
+Host load1 max 6.9, summed vCPU runnable wait 49930.784506 ms. Kernel log 13940 B/251 lines has zero OOM, killed-process, WARNING,
+BUG or Oops records. Queue interval 100.844 s, return 0, sampled peak
+PSS 1161749504 B versus 12 GiB reference, no reference overrun. Full
+compressed raw output stays at raw/realtime/20261130-verify-next-buddy-scopes.
+The retained-row report reducer also supports later re-reading without a guest.

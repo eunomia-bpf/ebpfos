@@ -1,0 +1,14 @@
+{
+  "job": 2936,
+  "trial": "1796037826672971878",
+  "status": {
+    "Running": {
+      "enqueued_at": "2026-11-30T11:23:47.173711357Z",
+      "start": "2026-11-30T11:23:47.427760204Z"
+    }
+  },
+  "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-2936/trials/1796037826672971878/request.json --home /workspaces/store/queue",
+  "group": "kvm",
+  "source_commit": "fdac83a4ce",
+  "available_gib_before_submit": 27
+}

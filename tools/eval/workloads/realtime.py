@@ -1025,8 +1025,8 @@ def scheduler_scope_report(raw,config):
                 latency=re.search(r'^\s*99%\s+([\d.]+)(us|ms|s)\b',text,re.M)
                 latency=float(latency[1])*{'us':.001,'ms':1,'s':1000}[latency[2]] if latency else None
                 errors=re.search(r'Socket errors: connect (\d+), read (\d+), write (\d+), timeout (\d+)',text)
-                errors=dict(zip(('connect','read','write','timeout'),map(int,errors.groups()))) if errors else {}
-                errors['http']=number(r'Non-2xx or 3xx responses: (\d+)',text)
+                errors=dict(zip(('connect','read','write','timeout'),map(int,errors.groups()))) if errors else {key:0 if text else None for key in ('connect','read','write','timeout')}
+                errors['http']=number(r'Non-2xx or 3xx responses: (\d+)',text) or (0 if text else None)
             else:
                 rate=number(r'^tps = ([\d.]+)',text)
                 latency=number(r'latency average = ([\d.]+) ms',text)
