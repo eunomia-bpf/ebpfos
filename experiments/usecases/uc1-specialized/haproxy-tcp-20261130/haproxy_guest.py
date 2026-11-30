@@ -139,9 +139,10 @@ def main(base):
   base.shutdown(result,candidate)
   if candidate:
    result['drained_maps']=socket_count();result['proxy_final']=counters()
-   fd=map_open('uc_px_sock')
-   try:bpf(9,struct.pack('5I',fd,0,38,0,0))
-   finally:os.close(fd)
+   if prog is not None:
+    fd=map_open('uc_px_sock')
+    try:bpf(9,struct.pack('5I',fd,prog,38,0,0))
+    finally:os.close(fd)
   if prog is not None:os.close(prog)
   (OUT/'http-result.json').write_text(json.dumps(result,indent=2)+'\n')
  if result['returncode']:raise SystemExit(result['returncode'])
