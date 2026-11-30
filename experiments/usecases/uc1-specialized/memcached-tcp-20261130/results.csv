@@ -1,3 +1,5 @@
 job,stage,returncode,pair,arm,application,rps,p99_ms,note
 2969,userspace-staging,0,,,memcached,,,official memcached1.6.24-1ubuntu0.3 and memtier2.6.1 debs staged;no system install
 host,client-runtime-diagnostic,127,,,memtier,,,libevent core/extra/pthreads/openssl shared libraries missing before guest;package staging extended
+2972,event-runtime-staging,0,,,memcached,,,4libevent packages extracted;libevent-core transitive dependency then added
+host,client-runtime-diagnostic,127,,,memtier,,,remaining missinglibevent-core-2.1.so.7;no guest run

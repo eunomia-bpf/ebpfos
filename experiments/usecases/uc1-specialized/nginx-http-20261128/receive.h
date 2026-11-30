@@ -1,4 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
+#ifndef RC_SERVER_PORT
+#define RC_SERVER_PORT 8080
+#endif
+#ifndef RC_HTTP_DATE
+#define RC_HTTP_DATE 1
+#endif
 /* Called under the existing TCP receive serialization or accept's lock_sock.
  * Complete replies are queued before consuming their complete request. No
  * wait, user copy, task work, new hook or kernel helper is introduced. */
@@ -28,14 +34,16 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  struct rc_config *cfg;
  struct rc_stats *stats;
  unsigned char *data;
+#if RC_HTTP_DATE
  struct tm tm;
  unsigned int year;
+#endif
  u32 offset;
 
  int mss;
  if (c->blocked) return 0;
  /* Select the one server/request shape; all other bytes remain untouched. */
- if (sk->sk_num != 8080 || sk->sk_rcv_saddr != htonl(INADDR_LOOPBACK)) goto delegate;
+ if (sk->sk_num != RC_SERVER_PORT || sk->sk_rcv_saddr != htonl(INADDR_LOOPBACK)) goto delegate;
  if (sk->sk_state != TCP_ESTABLISHED || tp->urg_data ||
      (sk->sk_shutdown & (RCV_SHUTDOWN | SEND_SHUTDOWN)) || sk->sk_err)
   goto delegate;
@@ -62,6 +70,7 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  INIT_LIST_HEAD(&reply->tcp_tsorted_anchor);
  data = skb_put(reply, cfg->response_len);
  memcpy(data, cfg->response, cfg->response_len);
+#if RC_HTTP_DATE
  /* nginx's Date changes every second; reproduce all 29 wire bytes. */
  time64_to_tm(ktime_get_real_seconds(), 0, &tm);
  data += cfg->date_offset;
@@ -76,6 +85,7 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  data[20] = '0' + tm.tm_min / 10; data[21] = '0' + tm.tm_min % 10; data[22] = ':';
  data[23] = '0' + tm.tm_sec / 10; data[24] = '0' + tm.tm_sec % 10;
  data[25] = ' '; data[26] = 'G'; data[27] = 'M'; data[28] = 'T';
+#endif
  tcp_skb_entail(sk, reply);
  WRITE_ONCE(tp->write_seq, tp->write_seq + cfg->response_len);
  TCP_SKB_CB(reply)->end_seq += cfg->response_len;

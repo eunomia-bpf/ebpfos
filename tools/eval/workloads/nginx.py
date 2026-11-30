@@ -43,7 +43,7 @@ def prepare_apache(applications,plan_only=False):
 
 
 def prepare_memcached(applications,plan_only=False):
- return stage_packages(applications,'memcached',['memcached','libevent-2.1-7t64','libevent-extra-2.1-7t64','libevent-pthreads-2.1-7t64','libevent-openssl-2.1-7t64'],['usr/bin/memcached','usr/bin/memtier_benchmark'],
+ return stage_packages(applications,'memcached',['memcached','libevent-2.1-7t64','libevent-core-2.1-7t64','libevent-extra-2.1-7t64','libevent-pthreads-2.1-7t64','libevent-openssl-2.1-7t64'],['usr/bin/memcached','usr/bin/memtier_benchmark'],
   prefixes=('usr/lib/x86_64-linux-gnu/libevent',),
   downloads=('https://github.com/redis/memtier_benchmark/releases/download/2.6.1/memtier-benchmark_2.6.1.noble_amd64.deb',),plan_only=plan_only)
 
