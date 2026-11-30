@@ -166,3 +166,39 @@ job 2946's verified_error=-13, 1367 verified / 1 trusted remain the runtime
 results. Restoring consistent source-to-image calling contracts belongs in
 the shared producer; no per-function compiler flag or verifier relaxation
 was added here.
+
+
+## Existing producer continuation
+
+The shared single-source producer tools.eval.composition.source already
+provides --import-callee for an unchanged image callee. VIEW can reuse this
+public entry without editing the shared producer. The earlier shared-path
+handoff therefore does not prevent another component preparation through
+that existing interface.
+
+The next preparation retains the same clone_mnt.c definition and imports
+alloc_vfsmnt, setup_mnt and free_vfsmnt from the frozen image as declarations.
+These are exactly the three fastcc local bodies identified above; all three
+names are already in native-callable-symbols.txt, and the retained verified
+clone_mnt object calls them. The purpose is to compile the selected source
+body with those existing image call boundaries. It is not a verifier rule,
+budget, bytecode rewrite, new runtime hook or change to a callee body.
+The ordinary compiler, verifier and linker still decide the new product.
+No verifier acceptance or performance result is asserted by this plan.
+
+The committed producer invocation is:
+
+```sh
+python3 -m tools.eval.composition.source \
+  --tree /workspaces/store/trees/edit-loop-native \
+  --out /workspaces/store/trees/edit-loop-native/raw/case5-mount-20261130/prepare-clone-mnt-imports \
+  --function clone_mnt --source fs/namespace.c --recipe fs/.namespace.o.cmd \
+  --definitions experiments/case5-verified-view/mount \
+  --import-callee alloc_vfsmnt --import-callee setup_mnt --import-callee free_vfsmnt
+```
+
+This preparation uses the existing producer's native_entry_abi mode.
+Previous packages and all raw guest outputs remain at their recorded paths.
+A host dry run precedes any subsequent guest submission. The new component
+will require its own measured arm; job 2946's trusted publication remains
+its own result regardless of what that arm reports.
