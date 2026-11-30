@@ -1,0 +1,8 @@
+{
+  "worker_cc_ld_ar_lines": {
+    "2523": 0,
+    "2524": 0,
+    "2525": 0
+  },
+  "scope": "Frozen image, kernel, Native and component builds; the intentional libbpf application workload is recorded separately."
+}

@@ -88,7 +88,7 @@ def build(ltp, library):
     return binaries
 
 
-def launch(names, timeout):
+def launch(names, timeout, sampled=False):
     # creat07 and creat07_child TBROK with "LTP_IPC_PATH is not defined"; the
     # variable is how the library tells a child process where the parent's
     # shared segment is, so it is exported for the whole run.
@@ -97,9 +97,13 @@ def launch(names, timeout):
              '/bin/busybox mount -t tmpfs none /dev/shm',
              '/bin/busybox rm -f /tmp/ltp_ipc',
              'export LTP_IPC_PATH=/tmp/ltp_ipc', 'cd /tmp']
+    if sampled:
+        lines.append('echo CASE_CORRECTNESS_START > /dev/console')
     for name in names:
         lines.append('/bin/busybox timeout %d /ltp/%s > /output/%s.out 2>&1; echo $? > /output/%s.rc'
                      % (timeout, name, name, name))
+    if sampled:
+        lines.append('echo CASE_CORRECTNESS_END > /dev/console')
     lines.append('/bin/busybox dmesg > /output/dmesg')
     return '\n'.join(lines) + '\n'
 
@@ -138,6 +142,8 @@ def main():
                              'no checkout is available in the container, so the same binaries '
                              'that produced an earlier result are the ones re-run')
     parser.add_argument('--timeout', type=int, default=60)
+    parser.add_argument('--sample', action='store_true', help='separate time-sampled execution lower-bound observation')
+    parser.add_argument('--sample-interval', type=float, default=0.1)
     parser.add_argument('--arms', default='native,aot',
                         help='arms to boot; a run of one arm reports its return codes and '
                              'writes no differences, because agreement needs both')
@@ -146,7 +152,8 @@ def main():
     if args.dry_run:
         print(json.dumps(dict(cases=str(args.cases), arms=args.arms,
             binaries=[str(p) for p in sorted((args.cases/'ltp').iterdir()) if p.is_file()] if args.cases else [],
-            build=False if args.cases else 'source mode not executed', out=str(args.out))))
+            build=False if args.cases else 'source mode not executed', out=str(args.out),
+            sampled=args.sample, sample_interval=args.sample_interval)))
         return
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -188,7 +195,7 @@ def main():
     files.update({'ltp/' + name: path for name, path in zip(names, binaries)})
     from tools.eval.workloads.applications import observed_launch, measurement_files
     files.update(measurement_files(tree,out))
-    script = observed_launch(launch(names, args.timeout))
+    script = observed_launch(launch(names, args.timeout, args.sample))
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     arms = [a.strip() for a in args.arms.split(',') if a.strip()]
     unknown = set(arms) - {'native', 'aot'}
@@ -222,9 +229,13 @@ def main():
             # arm panicked on the 15:13 artifact, and no results.csv appeared).
             # Record the incomplete arm and let the other one be reported.
             try:
-                guest(work, out / arm, tree / 'inputs' / (arm + '.bzImage'), files, script, 'run',
+                launcher, sampling = guest, {}
+                if args.sample:
+                    from tools.kvm_guest.rip_sampler import sampled_guest
+                    launcher, sampling = sampled_guest, dict(tree=tree, arm=arm, interval=args.sample_interval)
+                launcher(work, out / arm, tree / 'inputs' / (arm + '.bzImage'), files, script, 'run',
                       memory_mib=2048, timeout_seconds=max(1800, len(names) * args.timeout),
-                      retire_staging=True)
+                      retire_staging=True, **sampling)
             except RuntimeError as error:
                 if 'guest incomplete' not in str(error):
                     raise

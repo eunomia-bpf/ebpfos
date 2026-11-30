@@ -876,19 +876,23 @@ def component_pair_results(out,tree,manifest):
 
 def release_trace_results(out,root,image):
     """Join observed release addresses to same-boot JIT function inventories."""
-    from runtime.measure.native_trace import events,trace_text,workqueue_intervals
+    from runtime.measure.native_trace import events,trace_text,workqueue_intervals,serial_json_record
     serial=root/'guest-serial.log.gz'
-    functions=[];registrations=[];callback_setup=None;barrier=None
+    functions=[];registrations=[];callback_setup=None;barrier=None;suffixes=[]
+    def metadata(line, marker, number):
+        value,suffix=serial_json_record(line,marker)
+        if suffix.strip():suffixes.append(dict(serial_line=number,marker=marker.rstrip(),suffix=suffix))
+        return value
     with trace_text(serial)as stream:
         for number,line in enumerate(stream,1):
             if 'LOADER_JIT_FUNCTIONS\t'in line:
-                record=json.loads(line.split('LOADER_JIT_FUNCTIONS\t',1)[1])
+                record=metadata(line,'LOADER_JIT_FUNCTIONS\t',number)
                 functions.extend(dict(moment=record['moment'],metadata_line=number,**row)
                                  for row in record['functions'])
             if 'LOADER_RELEASE_TRACE\t'in line:
-                registrations.extend(json.loads(line.split('LOADER_RELEASE_TRACE\t',1)[1]))
+                registrations.extend(metadata(line,'LOADER_RELEASE_TRACE\t',number))
             if 'LOADER_CALLBACK_TRACE\t'in line:
-                callback_setup=json.loads(line.split('LOADER_CALLBACK_TRACE\t',1)[1])
+                callback_setup=metadata(line,'LOADER_CALLBACK_TRACE\t',number)
             if 'CS2_CALLBACK_POST_LOADER 'in line:
                 seconds,fraction=line.split('CS2_CALLBACK_POST_LOADER ',1)[1].split()[0].split('.')
                 barrier=int(seconds)*10**9+int(fraction.ljust(9,'0'))+10**7
@@ -918,11 +922,14 @@ def release_trace_results(out,root,image):
                 metadata_program_id=metadata['program_id'],function=metadata['function'],
                 metadata_line=metadata['metadata_line'],detail=row['detail']))
     write_csv(out/(image+'-private-functions.csv'),functions)
+    write_csv(out/(image+'-serial-metadata-suffixes.csv'),suffixes,
+              fields=None if suffixes else ['serial_line','marker','suffix'])
     write_csv(out/(image+'-release-events.csv'),[dict(event=k,observed=v)for k,v in sorted(counts.items())])
     write_csv(out/(image+'-release-address-joins.csv'),joins,
               fields=None if joins else ['serial_line','monotonic_ns','function_address','function'])
     (out/(image+'-release-registration.json')).write_text(json.dumps(registrations,indent=2)+'\n')
     summary=dict(function_records=len(functions),observed_release_events=dict(counts),
+        appended_serial_fragments=len(suffixes),
         address_joins=len(joins),probe_errors=sum(bool(row.get('error'))for row in registrations),
         enabled_probes=sum(row.get('stage')=='enabled'for row in registrations),
         scope='Same-boot address observations; no trace-loss accounting, complete escape coverage or causal release-chain proof')

@@ -1,0 +1,3 @@
+serial_line,marker,suffix
+22987,LOADER_JIT_FUNCTIONS,"      python3.12-14445   [003] d.h3.   646.727465: queue_return: (queue_work_on+0x7b/0xb0 <ffffffff812d59fb> <- __queue_work <ffffffff812d5ac0>) work=0xffff888065f77740 callback=0xffffffffa0578000 inode_number=26 device=266338304
+"

@@ -1,0 +1,24 @@
+{
+  "job": 2523,
+  "trial": "1796078304625064834",
+  "build_attempts": 42,
+  "valid_builds": 42,
+  "failed_builds": [],
+  "kernel_headers": [],
+  "meminfo": {
+    "before": {
+      "MemTotal": "2024684 kB",
+      "MemAvailable": "1496772 kB",
+      "Slab": "10780 kB",
+      "SUnreclaim": "10780 kB",
+      "Unevictable": "418736 kB"
+    },
+    "after": {
+      "MemTotal": "2024684 kB",
+      "MemAvailable": "343896 kB",
+      "Slab": "789356 kB",
+      "SUnreclaim": "789356 kB",
+      "Unevictable": "695528 kB"
+    }
+  }
+}

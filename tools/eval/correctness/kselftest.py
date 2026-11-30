@@ -51,13 +51,17 @@ def label(path):
     return str(path.relative_to(SCRATCH/'kselftest')).replace('/', '__')
 
 
-def launch(names, timeout):
+def launch(names, timeout, sampled=False):
     lines = ['exec 2>/output/controller.stderr', '/bin/busybox ln -s busybox /bin/sh',
              '/bin/busybox mkdir -p /tmp /dev/shm', '/bin/busybox mount -t tmpfs none /tmp',
              '/bin/busybox mount -t tmpfs none /dev/shm', 'cd /tmp']
+    if sampled:
+        lines.append('echo CASE_CORRECTNESS_START > /dev/console')
     for name in names:
         lines.append('/bin/busybox timeout %d /kst/%s > /output/%s.out 2>&1; echo $? > /output/%s.rc'
                      % (timeout, name, name, name))
+    if sampled:
+        lines.append('echo CASE_CORRECTNESS_END > /dev/console')
     lines.append('/bin/busybox dmesg > /output/dmesg')
     return '\n'.join(lines)+'\n'
 
@@ -99,6 +103,8 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--timeout', type=int, default=40)
+    parser.add_argument('--sample', action='store_true', help='separate time-sampled execution lower-bound observation')
+    parser.add_argument('--sample-interval', type=float, default=0.1)
     parser.add_argument('--cases', type=Path, help='reuse retained kst/<name> binaries without building')
     parser.add_argument('--cases-archive', type=Path, help='reuse kst/ binaries in a retained gzip cpio guest archive')
     parser.add_argument('--dry-run', action='store_true')
@@ -112,6 +118,7 @@ def main():
             names = retained_archive(args.cases_archive)
         print(json.dumps(dict(cases=str(args.cases), cases_archive=str(args.cases_archive),
                               archived_case_paths=names, arms=args.arms, out=str(args.out),
+                              sampled=args.sample, sample_interval=args.sample_interval,
                               build=False if args.cases or args.cases_archive else 'source mode not executed')))
         return
     tree, out = args.tree.resolve(), args.out.resolve()
@@ -130,7 +137,7 @@ def main():
     files = {'kst/'+name: path for name, path in zip(names, binaries)}
     from tools.eval.workloads.applications import observed_launch, measurement_files
     files.update(measurement_files(tree,out))
-    script = observed_launch(launch(names, args.timeout))
+    script = observed_launch(launch(names, args.timeout, args.sample))
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     arms = [a.strip() for a in args.arms.split(',') if a.strip()]
     unknown = set(arms) - {'native', 'aot'}
@@ -155,8 +162,12 @@ def main():
             # An arm that panics before userspace raises 'guest incomplete'; without
             # this the whole run aborts and the arm that DID finish writes nothing.
             try:
-                guest(work, out/arm, tree/'inputs'/(arm+'.bzImage'), files, script, 'run', memory_mib=2048,
-                      timeout_seconds=max(1200, len(names)*args.timeout), retire_staging=True)
+                launcher, sampling = guest, {}
+                if args.sample:
+                    from tools.kvm_guest.rip_sampler import sampled_guest
+                    launcher, sampling = sampled_guest, dict(tree=tree, arm=arm, interval=args.sample_interval)
+                launcher(work, out/arm, tree/'inputs'/(arm+'.bzImage'), files, script, 'run', memory_mib=2048,
+                      timeout_seconds=max(1200, len(names)*args.timeout), retire_staging=True, **sampling)
             except RuntimeError as error:
                 if 'guest incomplete' not in str(error):
                     raise

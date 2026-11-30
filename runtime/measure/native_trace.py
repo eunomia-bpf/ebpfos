@@ -17,6 +17,14 @@ EVENT_LINE = re.compile(
     r'(?P<seconds>\d+)\.(?P<fraction>\d+):\s+'
     r'(?P<event>[^: ]+):\s*(?P<detail>.*)$')
 DETAIL_FIELDS = re.compile(r'(\w+)=([^\s]+)')
+SERIAL_JSON_MARKERS = ('LOADER_JIT_FUNCTIONS\t','LOADER_RELEASE_TRACE\t','LOADER_CALLBACK_TRACE\t')
+
+
+def serial_json_record(line, marker):
+    """Read one metadata value while preserving an appended console fragment."""
+    payload = line.split(marker, 1)[1].lstrip()
+    value, end = json.JSONDecoder().raw_decode(payload)
+    return value, payload[end:]
 
 
 def tracefs_mount():
@@ -245,6 +253,16 @@ def events(path, *, event_names=None, decode_fields=False):
         return
     with trace_text(path) as stream:
         for number, line in enumerate(stream, 1):
+            # Independent console writers can append a stock event directly
+            # after a complete metadata JSON value. Keep its physical source
+            # line number instead of dropping that event or inventing a line.
+            for marker in SERIAL_JSON_MARKERS:
+                if line.startswith(marker):
+                    try:
+                        _, line = serial_json_record(line, marker)
+                    except json.JSONDecodeError:
+                        pass
+                    break
             # Skip unrelated high-rate IRQ events before parsing task/timestamp
             # fields. Raw capture retains them for later causal inspection.
             if event_names is not None and line.partition(': ')[2].partition(':')[0] not in event_names and 'hit latency threshold (' not in line:

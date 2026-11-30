@@ -158,3 +158,29 @@ host confounding remain in their original report.
 ## Native callback diagnostic 2494
 
 [2494](ext4-native-2494/analysis.md) completed the same eleven segments and ten updates, 842 trusted loads, 800 entries and 36 maps published/restored, 41 valid ELF builds, 8,000 keys and PostgreSQL checks clean. Its live and rollback records identify the private conversion callback in constructor program158; the program was still resident at the rollback observation. The previous2472 crash remains unresolved. All five intended release probes failed because tracefs was not mounted, so this diagnostic has no freeing-journal evidence. The experiment tool now mounts the existing tracefs through the shared helper; diagnostic2498 runs with the same inputs and settings. Full2494 raw exports and registration failures are retained; its single successful boot is not a reclamation proof.
+
+## Private release body observations, jobs 2520 and 2523
+
+[Native 2520](ext4-native-2520/analysis.md) and
+[AOT 2523](ext4-aot-2523/analysis.md) each record three complete stock
+queue/start/end sequences for release2294's private release worker. Each
+identity joins the same boot's program 6 BTF/JIT address to captured kallsyms
+and the stock event symbol. Both runs retain all 800 published candidate
+programs after rollback, with 42 unpublished programs absent and no candidate
+userspace owner recorded. Each directly joins 100 post-loader callbacks to
+the ten kept inode/device pairs. The private retire worker is exported but
+has zero observed executions in both captures.
+
+Native fails overall when guest OOM kills cc1 on build attempt 40; the first
+39 builds validate. AOT completes with 42 valid builds. All eleven segments,
+ten updates, 800-entry/36-table publication/restoration, 8,000-key checks and
+PostgreSQL checks complete in both. Native's failure remains included and
+is not retried or replaced with AOT's success. The small
+[comparison table](release-private-workers-results.csv) records both outcomes
+and memory snapshots; it is not an isolated performance comparison.
+
+The finite observations supply the previously missing private release-body
+execution evidence. They do not identify every entry_set argument, complete
+escaped-address closure, prove callback composition inheritance, or measure
+physical reclamation. Historical 2472 remains its own last-free evidence gap.
+No additional guest or replacement cohort is needed for this observation set.

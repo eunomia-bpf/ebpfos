@@ -469,9 +469,9 @@ def count_executed(tree, out, image, rips, sampler):
                   samples_in_image_text_outside_census=observed['samples_in_other_text'],
                   samples_in_no_text_symbol=observed['samples_unnamed'],
                   window=sampler.get('window'), scope=sampler.get('scope'), sampler=sampler,
-                  bias=('time-based QMP sampling of every vCPU through `info registers -a`; '
+                  bias=sampler.get('bias', ('time-based QMP sampling of every vCPU through `info registers -a`; '
                         'each round stops all vCPUs, so an idle vCPU is sampled too. It is '
-                        'not exit-biased and not a frequency estimate.'))
+                        'not exit-biased and not a frequency estimate.')))
     (out/'executed-counts.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report), flush=True)
     return report

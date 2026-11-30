@@ -1,0 +1,13 @@
+{
+  "observation_ns": 968059094,
+  "rounds": 565,
+  "wall_seconds": 57.59726103799767,
+  "interval_seconds": 0.1,
+  "window": "CASE_CORRECTNESS_START to CASE_CORRECTNESS_END",
+  "markers": {
+    "start_seen": true,
+    "end_seen": true
+  },
+  "scope": "all guest vCPUs during the retained test suite",
+  "bias": "Time-based QMP info registers -a observations; idle vCPUs included. No coherent stopped-all-vCPU snapshot or complete execution census is asserted."
+}
