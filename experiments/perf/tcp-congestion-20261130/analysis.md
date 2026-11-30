@@ -564,3 +564,5 @@ reasonable code size (no test/framework growth), andidentified the legacy
 timeline/late-count semantics corrected above. Actual component maps,
 callbacks andguest behavior remain to inspect after queued producer3092;
 these are setup facts, not BBR performance. No new kernel baseline is run.
+
+Before any newguest, the executable command now explicitly sets --guest-vcpus4 --memory-mib4096. The config shape fields alone do not set CLI defaults (memory defaults2048); this host configuration mismatch was caught before execution. Updated host dry-run passes. No guest rerun or changed measurement contract. Final narrow review confirms corrected timeline labels/per-window late counts with no remaining implementation blocker.

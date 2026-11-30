@@ -63,6 +63,10 @@
     "--retain-stored-addresses",
     "--witness",
     "--witness-function",
-    "bbr_main"
+    "bbr_main",
+    "--guest-vcpus",
+    "4",
+    "--memory-mib",
+    "4096"
   ]
 }
