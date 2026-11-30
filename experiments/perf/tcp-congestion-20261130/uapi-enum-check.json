@@ -1,0 +1,9 @@
+{
+  "compiler": "clang++-18",
+  "header": "kernel/tools/include/uapi/linux/bpf.h",
+  "values": {
+    "operations_type": 35,
+    "arena_type": 33
+  },
+  "naive_ordinal_diagnosis": "incorrect: two aliases do not increment the enum value"
+}

@@ -347,3 +347,44 @@ pkts_acked; the latter must not mutate BBR private state. Fresh initialization,
 correct obsolete-slot semantics and actual socket binding remain explicit
 requirements before any BBR execution claim. No CUBIC state is reinterpreted
 as BBR, and no ad hoc socket hook/state shortcut has been added.
+
+## Permission-dispatch diagnosis and approved bootstrap
+
+Correct-map load3025 CUBIC: controller1/transaction-1,0 programs,0 linked/
+restored,6 pipeline-bug inventory entries. BBR3027: controller1/transaction-1,
+0 loaded/linked/restored,17 pipeline-bug inventory entries. These are map
+creation failures, not verifier refusals. CUBIC trace3029 confirms
+BPF_MAP_CREATE(type35,key4,value192,max_entries1,typeID105828,VAR77704)
+returnsEPERM despite CAP_BPF/SYS_ADMIN/SYS_RAWIO present and seccomp0.
+
+An initial host diagnosis incorrectly counted enum lines and called the
+number37. Two deprecated aliases do not increment values. Actual
+clang++-18 against the frozen UAPI returns OPERATIONS35/ARENA33, recorded
+in uapi-enum-check.json. Standard helper refresh3030 completed0 and CUBIC
+recomposition3031 completed0 with6 entries/6 rows, but correctly still35;
+no ABI defect was demonstrated and no source change followed that claim.
+Both diagnostic outputs remain recorded.
+
+The exact frozen source issue is map_create's privileged map-type switch:
+OPERATIONS is missing, falling into unsupported/EPERM before map_alloc.
+This already has an approved1963 single-component repair and existing
+with_map_create_version wrapper (see uc1-specialized/map-create-20261122).
+Reuse its Native package, changing no kernel image/verifier or permissions
+beyond the already-approved supported-type dispatch.
+
+3034 real4-vCPU4096-MiB load with that repair held through VM lifetime:
+controller0/transaction0,6trusted/0verified, operations populatedtrue,
+VAR77704/map5, linked/restored1/1, publication/restoration/pipeline errors0.
+This is dependency/publication evidence, not socket execution. The next
+CUBIC timing uses --bootstrap-package with the approved Native package,
+which remains constant through image/requested-upstream/restored windows.
+Same payloads,20ms buffering,30s windows, data checks/deadlines and untimed
+post-drain witness; prior3017 failed rows are retained. The exact named
+repair is full map packaging plus the omitted approved L1 bootstrap.
+
+BBR line is reported to coordinator after three distinct blockers:
+3018 no operations map -> population-22;3020 missing private member units;
+3027 full-map creationEPERM. No new BBR run is added after that sequence.
+The shared permission diagnosis does not solve BBR fresh-state/socket
+binding or obsolete CUBIC callback inheritance. Those remain necessary
+before a BBR performance experiment.

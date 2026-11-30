@@ -57,5 +57,7 @@
     "sock_common.skc_family": 16
   },
   "socket_btf_source": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux; recursively resolve anonymous struct/union members of sock_common",
-  "package_revision": "Full existing native-component packager emits actual operations map; fixes metadata-only attempt3017."
+  "package_revision": "Full native-component packaging supplies actual map. Enum35 is correct; earlier ordinal37 inference was wrong.",
+  "bootstrap_package": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-20261122/native",
+  "baseline_note": "All phases hold the approved map_create L1 permission-dispatch repair; image-CUBIC callbacks are otherwise unchanged."
 }
