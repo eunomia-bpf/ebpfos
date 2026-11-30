@@ -5,3 +5,4 @@ host,python-compile,0,,,,,sharedadapterandguestsyntax
 3075,application-preparation,0,,,,,2.845662s;Unbound1.19.2-1ubuntu3.12;DNSperf2.14.0-1build2
 3076,component-preparation,0,,,,,13.700012s;2roots;actualtierpending
 host,candidate-control-launch-dry-runs,0,,,,,2generatedlaunches/sh-n0
+3077,finite-preflight-1,1,candidate,,,,7.684671s;Unboundmissinglibprotobuf-c.so.1;beforepublication/metrics;payloadmappingbug

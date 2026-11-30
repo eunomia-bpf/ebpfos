@@ -55,6 +55,10 @@ def prepare_unbound(applications,plan_only=False):
 
 def unbound_files(applications):
  files={'usr/sbin/unbound':applications/'usr/sbin/unbound','usr/bin/dnsperf':applications/'usr/bin/dnsperf'}
+ # Like the Memcached payload, supply staged libraries before resolving their
+ # transitive host dependencies; ldd's host default cannot see this app base.
+ for prefix in ('libprotobuf-c','libldns','libhiredis','libnghttp2','libevent','libpython3.12','libssl','libcrypto','libsystemd'):
+  files.update({str(p.relative_to(applications)):p for p in (applications/'usr/lib/x86_64-linux-gnu').glob(prefix+'*.so*')if p.is_file()})
  files.update(runtime_dependencies(files,((applications,''),)))
  return files
 
