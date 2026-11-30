@@ -2,3 +2,20 @@ job,stage,returncode,application,segment,throughput,p99_ms,note
 host,producer-dry-run,0,,,,,two full caller roots/one changed slab_free definition;no image build
 3071,component-preparation,0,,,,,13.417096s;two caller graphs contain slab_free and slab_free_hook inline;actual load tier pending
 host,network-preflight-dry-run,0,,,,,3x3seconds/8vCPU/256clients;no guest yet
+3072,finite-preflight,0,http/selected,0,1226.9407785123826,14.34077,image;3seconds setup observation
+3072,finite-preflight,0,http/peer,0,999.659374650873,20.992274,image;3seconds setup observation
+3072,finite-preflight,0,redis/selected,0,1064.055772411634,26.698715,image;3seconds setup observation
+3072,finite-preflight,0,redis-get/selected,0,1106.4816344657825,26.491261,image;3seconds setup observation
+3072,finite-preflight,0,http/selected,1,1375.7420851329355,8.490255,global;3seconds setup observation
+3072,finite-preflight,0,http/peer,1,1347.4859793566657,8.898936,global;3seconds setup observation
+3072,finite-preflight,0,redis/selected,1,1270.0569102814325,12.794985,global;3seconds setup observation
+3072,finite-preflight,0,redis-get/selected,1,1276.6622337096512,13.077101,global;3seconds setup observation
+3072,finite-preflight,0,http/selected,2,1463.1617528147156,8.129847,scoped;3seconds setup observation
+3072,finite-preflight,0,http/peer,2,1320.0833432665538,9.14583,scoped;3seconds setup observation
+3072,finite-preflight,0,redis/selected,2,1356.1613042948618,13.634545,scoped;3seconds setup observation
+3072,finite-preflight,0,redis-get/selected,2,1354.619511088524,13.916741,scoped;3seconds setup observation
+3072,finite-preflight,0,postgres/selected,0,8711.714242896891,184.083,image;3seconds setup observation
+3072,finite-preflight,0,postgres/selected,1,10135.909661965778,96.242,global;3seconds setup observation
+3072,finite-preflight,0,postgres/selected,2,9078.159861085569,123.816,scoped;3seconds setup observation
+3072,finite-preflight-status,0,allservices,all3,,,2callerroots;1graph3policies;2updates57.807010/0.575224ms;detach0;PG/loader/amcheck0;8000Rediskeys0mismatch;clienterrors0
+host,cohort-dry-run,0,allservices,,,,3x30s/8vCPU256clients;no guest execution
