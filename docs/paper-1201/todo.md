@@ -963,3 +963,7 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA：IR availability/pilot与2519full+manual2paths、2520worker请求入表；DATA逐692gzip/77567records/3495340B读取对每module和7类，874stores/127pairs44names8declarations、自动51/53+2manual-gap pairs一致；module occurrences非unique definitions/六数coverage，无新guest/compile。2520 CLI/shell0，1687+5+5files0missing，两磁盘available，尚无执行回执。表348rows/241refs；retained_ir_uses.csv新增26rows/7panels，33CSV681rows，PDF随后完成。
 
 2026-11-30 DATA图表更新完成：33CSV/681rows/48source commits/33PDF/173panels；新增AOT保留、ROS2启动失败与IR首次使用图，原source-export10median同packed分面，原M10分母同marked104phase分开。现有106line plot.py完整渲染33文件成功；所有PDF单页非空、文本0裁切，5张新增/改图已渲染视觉复核。未改论文正文/内核/镜像，未启动DATA guest。Git并发main引用更新导致旧fetch和一次push拒绝；保留本地提交，main-only同步后重推。
+
+2026-11-30 DATA：2520整体失败/OOM与3次private worker执行、2521初版/2522修正reader、2523请求；BBR3092生产；EEVDF3090/3104/3106及review入表。DATA逐40build/3worker行、16net数组/8PG日志复算15指标，未运行guest/构建。新8rows，预计356rows/251refs；32行private worker与30行EEVDF正式窗口CSV随后生成。
+
+2026-11-30 DATA图表完成：35CSV/743rows/50source commits/35PDF/195panels。2520 private worker32rows含一次OOM/末次ELF缺失N/A；EEVDF正式30rows/10panels，同短预演15rows分开。全部35PDF单页非空/文本0裁切，两张新增图视觉复核通过。表356rows/251refs/356prior annotations，旧ledger行与四拒绝表保持。
