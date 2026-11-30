@@ -13,5 +13,13 @@
   "dry_run": 0,
   "source_job": 2523,
   "source_trial": "1796078304625064834",
-  "host_only": true
+  "host_only": true,
+  "job": 2525,
+  "trial": "1796079569884168775",
+  "initial_reader": {
+    "job": 2524,
+    "trial": "1796079451000535013",
+    "returncode": 1,
+    "error": "JSON metadata followed on the same physical line by a stock queue_return event; raw retained"
+  }
 }
