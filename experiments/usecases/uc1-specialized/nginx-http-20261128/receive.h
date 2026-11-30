@@ -2,6 +2,9 @@
 #ifndef RC_SERVER_PORT
 #define RC_SERVER_PORT 8080
 #endif
+#ifndef RC_DNS_TCP
+#define RC_DNS_TCP 0
+#endif
 #ifndef RC_HTTP_DATE
 #define RC_HTTP_DATE 1
 #endif
@@ -72,7 +75,13 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  if (offset > input->len || input->len - offset != cfg->request_len ||
      TCP_SKB_CB(input)->tcp_flags & TCPHDR_FIN) goto delegate;
  if (skb_copy_bits(input, offset, c->request, cfg->request_len)) goto delegate;
+#if RC_DNS_TCP
+ /* DNS-over-TCP length and question are exact; only its transaction ID varies. */
+ if (cfg->request_len < 4 || memcmp(c->request, cfg->request, 2) ||
+     memcmp(c->request + 4, cfg->request + 4, cfg->request_len - 4)) goto delegate;
+#else
  if (memcmp(c->request, cfg->request, cfg->request_len)) goto delegate;
+#endif
  /* Linear atomic skb uses the stock TCP headroom,checksum,queue and memory
   * accounting APIs. Nothing is consumed on allocation/memory refusal. */
  if (!sk_stream_memory_free(sk)) goto delegate;
@@ -87,6 +96,10 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  INIT_LIST_HEAD(&reply->tcp_tsorted_anchor);
  data = skb_put(reply, cfg->response_len);
  memcpy(data, cfg->response, cfg->response_len);
+#if RC_DNS_TCP
+ /* Each reply owns its skb; never change the shared template. */
+ data[2] = c->request[2]; data[3] = c->request[3];
+#endif
 #if RC_HTTP_DATE
  /* nginx's Date changes every second; reproduce all 29 wire bytes. */
  time64_to_tm(ktime_get_real_seconds(), 0, &tm);

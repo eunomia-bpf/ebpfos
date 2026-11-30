@@ -4,11 +4,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT));HERE=Path(__file__).resolve().parent
 from runtime.link.image import prepare
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--dry-run',action='store_true');p.add_argument('--protocol',choices=('http','memcached','memcached-mutable'),default='http');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--dry-run',action='store_true');p.add_argument('--protocol',choices=('http','memcached','memcached-mutable','dns-tcp'),default='http');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 preamble=HERE/'preamble.h'
 if a.protocol.startswith('memcached'):
  preamble=a.out/'preamble.h'
  preamble.write_text('#define RC_SERVER_PORT 11211\n#define RC_HTTP_DATE 0\n'+('#define RC_MEMCACHED_MUTABLE 1\n'if a.protocol=='memcached-mutable'else'')+(HERE/'preamble.h').read_text())
+if a.protocol=='dns-tcp':
+ preamble=a.out/'preamble.h'
+ preamble.write_text('#define RC_SERVER_PORT 5353\n#define RC_HTTP_DATE 0\n#define RC_DNS_TCP 1\n'+(HERE/'preamble.h').read_text())
 commands=[]
 for name,source in [('inet_accept','net/ipv4/af_inet.c'),('tcp_close','net/ipv4/tcp.c')]:
  recipe=str(Path(source).with_name('.'+Path(source).stem+'.o.cmd'))

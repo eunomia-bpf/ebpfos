@@ -4,8 +4,8 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from guest_http import response,read_response
 from redis_bpf import map_open,map_update,map_lookup,bpf
-SERVER='memcached'if'memcached'in sys.argv[3:]else'apache'if'apache'in sys.argv[3:]else'nginx'
-PORT=11211 if SERVER=='memcached'else 8080
+SERVER='unbound'if'unbound'in sys.argv[3:]else'memcached'if'memcached'in sys.argv[3:]else'apache'if'apache'in sys.argv[3:]else'nginx'
+PORT=5353 if SERVER=='unbound'else 11211 if SERVER=='memcached'else 8080
 MIX=next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith('memcached-mix=')),None)
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def read_memcached_response(stream,head=False):
@@ -60,7 +60,7 @@ def run_memtier(seconds,name):
  return dict(command=command,returncode=rc,**memtier_metrics(OUT/(name+'.json')))
 
 
-def memcached_measure(result):
+def service_measure(result,runner,name):
  def peer():
   command=['wrk','--latency','-t4','-c32','-d30s','http://127.0.0.1:8081/']
   with (OUT/'nginx-peer.txt').open('w')as out,(OUT/'nginx-peer.stderr').open('w')as err:
@@ -68,12 +68,16 @@ def memcached_measure(result):
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')
  started=time.monotonic()
  with ThreadPoolExecutor(max_workers=2)as pool:
-  primary=pool.submit(run_memtier,30,'memcached');neighbour=pool.submit(peer)
+  primary=pool.submit(runner,30,name);neighbour=pool.submit(peer)
   primary,neighbour=primary.result(),neighbour.result()
  result.update({key:value for key,value in primary.items()if key!='returncode'});result['commands']=[primary,neighbour]
  result['benchmark_seconds']=time.monotonic()-started
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_END\n')
  return primary['returncode']or neighbour['returncode']
+
+
+def memcached_measure(result):
+ return service_measure(result,run_memtier,'memcached')
 
 
 def seed_memcached():
@@ -177,7 +181,7 @@ def live_pids():
 
 def shutdown(result,candidate):
   command=['/usr/sbin/apache2','-f','/tmp/apache.conf','-k','graceful-stop']if SERVER=='apache'else['nginx','-p','/tmp/nginx/','-c','/tmp/nginx/nginx.conf','-s','quit']
-  if SERVER=='memcached':command=['/bin/busybox','kill','-TERM',Path('/tmp/memcached.pid').read_text().strip()]
+  if SERVER in ('memcached','unbound'):command=['/bin/busybox','kill','-TERM',Path('/tmp/'+SERVER+'.pid').read_text().strip()]
   shutdown=subprocess.run(command,capture_output=True,text=True)
   result['shutdown_returncode']=shutdown.returncode;drain=[];start=time.monotonic()
   while True:
@@ -279,7 +283,100 @@ def mutable_main():
  finally:shutdown(result,candidate)
 
 
+def dns_wire(identifier=0x4242,kind=1,name='benchmark.test.',flags=0x100):
+ question=b''.join(bytes([len(label)])+label.encode()for label in name.rstrip('.').split('.'))+b'\0'+struct.pack('!HH',kind,1)
+ packet=struct.pack('!6H',identifier,flags,1,0,0,0)+question
+ return struct.pack('!H',len(packet))+packet
+
+
+def read_dns_response(stream):
+ prefix=stream.read(2)
+ if len(prefix)!=2:raise RuntimeError('short DNS TCP prefix')
+ length=struct.unpack('!H',prefix)[0];packet=stream.read(length)
+ if len(packet)!=length:raise RuntimeError('short DNS TCP packet')
+ return prefix+packet
+
+
+def dns_response(wire,native=False):
+ with socket.create_connection(('127.0.0.1',5353),timeout=5)as connection,connection.makefile('rb')as stream:
+  if native:
+   # Different type permanently delegates this same socket before the oracle.
+   connection.sendall(dns_wire(kind=28));read_dns_response(stream)
+  connection.sendall(wire);return read_dns_response(stream)
+
+
+def run_dnsperf(seconds,name):
+ command=['dnsperf','-m','tcp','-s','127.0.0.1','-p','5353','-d','/tmp/dns-queries.txt','-l',str(seconds),'-T','4','-c','4','-q','4']
+ with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:rc=subprocess.run(command,stdout=out,stderr=err).returncode
+ text=(OUT/(name+'.txt')).read_text()
+ def number(label):
+  found=re.search(re.escape(label)+r'\s*:\s*([0-9]+(?:\.[0-9]+)?)',text,re.I)
+  return float(found[1])if found else None
+ completed=number('Queries completed');qps=number('Queries per second')
+ if completed is None or qps is None:raise RuntimeError('missing DNSperf official statistics')
+ latency={key:number(label)for key,label in [('mean_seconds','Average Latency (s)'),('minimum_seconds','Min Latency (s)'),('maximum_seconds','Max Latency (s)'),('stddev_seconds','Latency StdDev (s)')]}
+ # Vendor versions combine minimum/maximum on one line; retain the raw text.
+ combined=re.search(r'Latency \(s\):\s*min ([0-9.]+), max ([0-9.]+)',text,re.I)
+ if combined:latency.update(minimum_seconds=float(combined[1]),maximum_seconds=float(combined[2]))
+ return dict(command=command,returncode=rc,requests=int(completed),service_rps=qps,service_p99_ms=None,
+             latency=latency,queries_sent=number('Queries sent'),queries_lost=number('Queries lost'),queries_interrupted=number('Queries interrupted'))
+
+
+def dns_compare(wire,label,fragment=False,pipeline=False):
+ wires=[wire,dns_wire(identifier=0x1234)]if pipeline else[wire]
+ expected=[dns_response(item,native=True)for item in wires]
+ with socket.create_connection(('127.0.0.1',5353),timeout=5)as connection,connection.makefile('rb')as stream:
+  request=b''.join(wires)
+  if fragment:connection.sendall(request[:5]);time.sleep(.02);connection.sendall(request[5:])
+  else:connection.sendall(request)
+  actual=[read_dns_response(stream)for _ in wires]
+ report=[dict(equal=a==e,native_response_hex=e.hex(),actual_response_hex=a.hex())for a,e in zip(actual,expected)]
+ (OUT/(label+'.json')).write_text(json.dumps(report,indent=2)+'\n')
+ if actual!=expected:raise RuntimeError('DNS byte mismatch '+label)
+ return report
+
+
+def dns_main():
+ global WIRE
+ WIRE=dns_wire();candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight'
+ result=dict(candidate=candidate,service=SERVER,preflight=preflight,returncode=1,integrity_mismatches=0,request_classes=False)
+ try:
+  raw=dns_response(WIRE,native=True);(OUT/'dns-template.bin').write_bytes(raw)
+  if len(raw)>8192 or raw[2:4]!=WIRE[2:4]or len(raw)<14:raise RuntimeError('unexpected Native DNS template')
+  if candidate:configure_response(raw)
+  result['before_bytes']=dns_compare(WIRE,'dns-before')
+  if preflight:
+   with socket.create_connection(('127.0.0.1',5353),timeout=5)as connection,connection.makefile('rb')as stream:
+    connection.sendall(WIRE);read_dns_response(stream)
+    before=stats()if candidate else dict(hits=0,bytes=0);answers=[]
+    for identifier in [0,65535]:
+     wire=dns_wire(identifier=identifier);native=dns_response(wire,native=True)
+     connection.sendall(wire);actual=read_dns_response(stream)
+     answers.append(dict(identifier=identifier,equal=actual==native,native_hex=native.hex(),actual_hex=actual.hex()))
+     if actual!=native:raise RuntimeError('DNS transaction-ID byte mismatch')
+    after=stats()if candidate else before
+   result['two_get_stats_delta']={k:after[k]-before[k]for k in before};result['dynamic_ids']=answers
+   if candidate and result['two_get_stats_delta']['hits']!=2:raise RuntimeError('missing actual dynamic-ID fast replies')
+   forms=dict(aaaa=dns_wire(kind=28),missing=dns_wire(name='missing.benchmark.test.'),flags=dns_wire(flags=0))
+   result['fallbacks']={name:dns_compare(wire,'dns-'+name)for name,wire in forms.items()}
+   result['fragment']=dns_compare(WIRE,'dns-fragment',fragment=True)
+   result['pipeline']=dns_compare(WIRE,'dns-pipeline',pipeline=True)
+   result['client_preflight']=run_dnsperf(1,'dnsperf-preflight')
+   if result['client_preflight']['returncode']:raise RuntimeError('DNSperf preflight failed')
+  else:
+   before=stats()if candidate else dict(hits=0,bytes=0)
+   rc=service_measure(result,run_dnsperf,'dnsperf');after=stats()if candidate else before
+   result['benchmark_stats_delta']={k:after[k]-before[k]for k in before}
+   result['fast_path_share']=result['benchmark_stats_delta']['hits']/result['requests']if result['requests']else None
+   result['benchmark_returncode']=rc
+   if rc:raise RuntimeError('DNSperf failed')
+  result['after_bytes']=dns_compare(WIRE,'dns-after');result['returncode']=0
+ except Exception as error:result.update(error=repr(error),integrity_mismatches=1);raise
+ finally:shutdown(result,candidate)
+
+
 def main():
+ if SERVER=='unbound':return dns_main()
  if MIX:return mutable_main()
  candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight';classes=len(sys.argv)>3 and sys.argv[3]=='request-classes';result=dict(candidate=candidate,service=SERVER,preflight=preflight,returncode=1)
  try:
@@ -369,6 +466,6 @@ def main():
   else:shutdown(result,candidate)
 if __name__=='__main__':
  if sys.argv[1]=='seed':seed_memcached()
- elif sys.argv[1]=='warm':raise SystemExit(subprocess.run(memtier_command(5,OUT/'memcached-warm.json')).returncode)
+ elif sys.argv[1]=='warm':raise SystemExit(run_dnsperf(5,'dns-warm')['returncode']if SERVER=='unbound'else subprocess.run(memtier_command(5,OUT/'memcached-warm.json')).returncode)
  elif sys.argv[1]=='after-restore':after_restore()
  else:main()

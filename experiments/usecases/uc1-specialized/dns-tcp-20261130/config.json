@@ -1,0 +1,28 @@
+{
+  "rq": [
+    "RQ3",
+    "RQ7"
+  ],
+  "kernel": "c6426300d8",
+  "service": "unbound",
+  "port": 5353,
+  "zone": "benchmark.test.",
+  "record": "192.0.2.7",
+  "ttl": 3600,
+  "protocol": "tcp",
+  "dnsperf_threads": 4,
+  "dnsperf_clients": 4,
+  "dnsperf_outstanding": 4,
+  "seconds": 30,
+  "pairs": 5,
+  "guest_vcpus": 4,
+  "memory_mib": 2048,
+  "host_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "scope": "/sys/fs/cgroup/unbound",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/dns-tcp-20261130"
+}
