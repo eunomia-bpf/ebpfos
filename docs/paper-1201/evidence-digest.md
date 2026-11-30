@@ -21,7 +21,7 @@
 | regression pins | UDP **4.928643×/3.556751× reported-attempt pps**（非交付）；ext4 **+0.010µs/call/+3.952569%**（folio未知）。 | 3015/2998 | [UDP](../../experiments/usecases/uc1-specialized/udp-reconnect-regression-20261130/analysis.md) · `64842d2dbb`；[ext4](../../experiments/usecases/uc1-specialized/ext4-overwrite-regression-20261130/analysis.md) · `8636bb854a` |
 | mutable fallback | 三mix Total **−3.612468%/−16.307677%/−5.860952%**；30个final值均匹配Native；3入口组件保留，非持续mutable加速。 | 3022–3024 | [mutable](../../experiments/usecases/uc1-specialized/memcached-mutable-20261130/analysis.md) · `883480240b` |
 | TCP task view | CUBIC **6/6 entries+1/1 ops** 回滚；**1 nginx socket** callback命中；仍有 **4 WAIT/256of512键不符**，job1。 | 3035 | [CUBIC](../../experiments/perf/tcp-congestion-20261130/analysis.md) · `a08e297386` |
-| TTWU_QUEUE服务 | global-off对首窗：nginx **+17.245% RPS/−76.046% p99**，PG **+69.737% TPS**；scoped PG **89,609.926130 TPS**。首窗PG warmup **0tx**，固定顺序、两发布各1trusted/0verified，无body-hit。 | 3056 | [TTWU](../../experiments/perf/realtime/scheduler-scopes-20261130/ttwu-analysis.md) · `2423a9ad29` |
+| TTWU_QUEUE服务 | 3056 trusted：global-off对首窗：nginx **+17.245% RPS/−76.046% p99**，PG **+69.737% TPS**；scoped PG **89,609.926130 TPS**。首窗PG warmup **0tx**，固定顺序、两发布各1trusted/0verified，无body-hit。；3085 normal **1verified/0trusted**，PG scoped **84,943.903391TPS**，nginx global/scoped p99 **609.07/36.67ms**。 | 3056；3085 | [TTWU](../../experiments/perf/realtime/scheduler-scopes-20261130/ttwu-analysis.md) · `2423a9ad29` ；[normal](../../experiments/perf/realtime/scheduler-scopes-20261130/analysis.md) · `4481c10fe6` |
 | slab-free zeroing两root | PG global/scoped **11,203.873633/10,842.923945 TPS**；scoped/global **−3.221651%**，HTTP selected/peer **−5.514381%/−6.216995%**；**2trusted/0verified**，warm0tx、无per-object erasure见证。 | 3073 | [slab](../../experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md) · `41b6766afd` |
 | DNS/TCP | 五对completed-QPS中位 **8.012075×（6.020009–10.438653×）**；peer吞吐 **−3.596641%**、pair4 p99 **+51.05ms**；**1lost、2trusted/0verified**。预检10byte比较0mismatch/2fast replies100wireB另保留。 | 3078；3079 | [DNS](../../experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md) · `172c0b25c1`、`800d6e2ccf` |
 
@@ -613,7 +613,7 @@ DATA重读原 mutable-oracle.json 的 **278** 条wire记录：每条actual都是
 
 ### Case 3 实时控制环和通用负载并存
 
-**应用结果概述**：packed AOT 的作用域臂相对同镜像 workloads 臂，配对 PostgreSQL TPS 中位比 **1.276766（+27.68%）**、控制环完成间隔 p99 比 **0.764823（−23.52%）**，执行 p99 比 1.195978（+19.60%）；Native 对应 TPS 1.061280、完成间隔 p99 0.905062（2780/2905，4147d24737）。source-export 的 Native 执行 p99 比 0.912700、TPS 1.047597，AOT 完成间隔 p99 比 0.614015、TPS 0.941760（2492/2508，ae28257fe7）。这些配对值与全部绝对值并列：packed 39 份 metrics、1 臂缺失；旧 ROS2 十对 19/20 到位（2153），2650 的 36 份导出均有 OOM 且 workloads 臂缺计时。历史整机组件超期 20/15,394（0.130%）与 PREEMPT_RT 20/18,555（0.108%）、Native 143/18,849（0.759%）分别来自单次非配对运行（1704/2009/1725，4c0229a235）；执行 p99/TPS、故障和缺失值一并列在下文，case 3 按现有数字收尾。
+**应用结果概述**：packed AOT 的作用域臂相对同镜像 workloads 臂，配对 PostgreSQL TPS 中位比 **1.276766（+27.68%）**、控制环完成间隔 p99 比 **0.764823（−23.52%）**，执行 p99 比 1.195978（+19.60%）；Native 对应 TPS 1.061280、完成间隔 p99 0.905062（2780/2905，4147d24737）。source-export 的 Native 执行 p99 比 0.912700、TPS 1.047597，AOT 完成间隔 p99 比 0.614015、TPS 0.941760（2492/2508，ae28257fe7）。这些配对值与全部绝对值并列：packed 39 份 metrics、1 臂缺失；旧 ROS2 十对 19/20 到位（2153），2650 的 36 份导出均有 OOM 且 workloads 臂缺计时。历史整机组件超期 20/15,394（0.130%）与 PREEMPT_RT 20/18,555（0.108%）、Native 143/18,849（0.759%）分别来自单次非配对运行（1704/2009/1725，4c0229a235）；执行 p99/TPS、故障和缺失值一并列在下文，case 3 按现有数字收尾。 TTWU normal-mode3085另有两actual发布各1verified/0trusted，PG三窗60,946.603862/78,708.952529/84,943.903391TPS、nginx p99106.35/609.07/36.67ms；原3056trusted数值保留，current-waker作用域、warm0tx/固定顺序/shared state限界分别列出（4481c10fe6）。
 
 计划的决定性数字：控制环的最坏和尾部延迟相对周期；通用负载的吞吐。
 
@@ -1420,6 +1420,56 @@ PG warmup **0tx**；timed **26,930tx/0failures**，按原completion windows为 *
 
 DATA从原 **16network arrays** 重算12行N/rate/median/p99/max及population均匹配。Network **239,607=229,957 issue-inside+9,650outside**，另 **48** 条窗内请求跨自己的window end；原host **late_completions=10,927** 是initial network start+90s completion cutoff，单列、不当作outside。Stock3081 actual clock readback/PG检查缺失不补造；3080的kvm-clock结果仍只属于3080。Raw在`raw/driver-upgrade/stock-scope-stock-shipped-20261130`；不做未完成跨kernel成本分解，不续跑或补对照。
 
+**Headline components normal-verifier输入与15条历史回执**（0209f4b827、da21d1764e、933e8891df、4481c10fe6）：保留的 **8package maps/11root identities**，join existing object maps，不重编译，所有诊断entry请求verified；只做normal load，无trusted retry、无publication/JIT-body export/service measurement。它们不是§十final-image census的同一population，也不改变旧trusted服务数值。同名inet_accept/tcp_close在HTTP与Memcached中是各自object identity，两版本wakeup_preempt_fair也分开。
+
+初诊 **3084/trial1796066133387321365 worker1 /6.928129s**，11条记录为 **1verified/6rejected/4load_infrastructure**。TTWU_QUEUE-off原body正常接受：**2instructions/0stack/221µs verification**。四个HTTP/Memcached条目 **−22且verifier diagnostic空**，不是verifier refusal；stderr指出bpffs未挂载，uc1_http_sock/uc1_http_zero auto-pin失败。实际ELFs为HTTP **93,760/36,840B**、Memcached **59,144/36,840B**，不是压缩transport。共享exporter补一行guest bpffs setup后，仅重试四条，HTTP3086与Memcached3087分guest避免同名pin maps串用；原四infrastructure记录保留。
+
+3086/trial1796066550327355564、3087/trial1796066551328712917均 **worker0**，每个inet_accept **−13/insn5** rejected、tcp_close **0** verified。全部 **15rows=3verified+8rejected+4historical infrastructure**；对11root identities取latest为 **3verified/8rejected/0unresolved infrastructure**。三accepted identities为TTWU和两套tcp_close，不冒充三个不同函数或整个HTTP/Memcached组件已verified。实际每条如下：
+
+| job | component（原CSV identity） | function/program | status | load errno | instruction | first diagnostic（原值） |
+|---|---|---|---|---:|---|---|
+| 3084 | preempt-none-20261130 | sched_tick | rejected | -13 | 39 | R7 invalid mem access 'ptr_or_null_' |
+| 3084 | nginx-http-component-20261128 | inet_accept | load_infrastructure | -22 | — | 空（load_infrastructure） |
+| 3084 | nginx-http-component-20261128 | tcp_close | load_infrastructure | -22 | — | 空（load_infrastructure） |
+| 3084 | memcached-tcp-20261130/component | inet_accept | load_infrastructure | -22 | — | 空（load_infrastructure） |
+| 3084 | memcached-tcp-20261130/component | tcp_close | load_infrastructure | -22 | — | 空（load_infrastructure） |
+| 3084 | slab-free-zeroing-20261130 | kmem_cache_free | rejected | -22 | 14 | math between mem_or_null pointer and register with unbounded min value is not allowed |
+| 3084 | slab-free-zeroing-20261130 | kfree | rejected | -22 | — | recursive call from __wk_btf_667265655f746f5f7061727469616c5f6c697374() to kfree() |
+| 3084 | scheduler-next-buddy-20261130 | wakeup_preempt_fair | rejected | -13 | 4 | R6 invalid mem access 'rcu_untrusted_ptr_or_null_' |
+| 3084 | scheduler-ni-random-off-20261130 | pick_next_task_fair | rejected | -13 | 2672 | R2 invalid mem access 'trusted_ptr_or_null_' |
+| 3084 | scheduler-wakeup-off-20261130 | wakeup_preempt_fair | rejected | -13 | 1 | R1 invalid mem access 'rcu_untrusted_ptr_or_null_' |
+| 3084 | scheduler-ttwu-off-retained-20261130 | ttwu_queue_wakelist | verified | 0 | — | no terminating verifier diagnostic |
+| 3086 | http | inet_accept | rejected | -13 | 5 | R1 invalid mem access 'untrusted_ptr_or_null_' |
+| 3086 | http | tcp_close | verified | 0 | — | no terminating verifier diagnostic |
+| 3087 | memcached | inet_accept | rejected | -13 | 5 | R1 invalid mem access 'untrusted_ptr_or_null_' |
+| 3087 | memcached | tcp_close | verified | 0 | — | no terminating verifier diagnostic |
+
+首拒绝位置分别是unchanged af_inet.c sock->sk之后的sk_prot read、rq->donor/task状态read、rq_pin_lock clock flags、prev->dl_server write、page_64.h地址运算及free_to_partial_list递归call cycle；这些不是changed feature predicate造成的首拒绝，不据此改unchanged Linux、加runtime null guards或改verifier/compiler/image。原exporter **tree/inputs/exporter/image_export /3,895,360B /mtime2026-11-29 15:15UTC** 老于当前loader source；stderr实际 **workers1**，尽管请求load-jobs0且guest4CPU，不称已parallel加载。源独立review核对11初诊记录与raw verdict/load **0differences**，auto/trusted请求被unconditional normal flag误及的pre-commit问题已修正为仅all-explicit-verified manifest选择，最终review **0remaining blockers**。
+
+**TTWU normal-mode service host准备**（529f6c27da、933e8891df）：复用原object，经census_tiers得到 **1verified request/0trusted requests**，combined prefix映射回source object并保留原combined数据；package request不是actual tier。既有runner只对全explicit-verified manifest选择normal verified loading，auto/trusted走原command；source为3行变动/1行移除，无新configuration/test代码。Package/service host dry-runs通过，**4shells/738staged files/4vCPU8192MiB**，Python compilation通过，原ttwu-config三phases不变。3085请求 **VIEW/kvm/10GiB reference**、提交前available **27GiB**；实际publication和服务结果见下一段，不把host准备当执行。
+
+**TTWU normal-verified实际服务3085**（4481c10fe6）：worker **rc0 /100.988910s**，原body、原ttwu-config和三phase不变，normal-request package通过实际normal loading；global-off及PG-scoped两receipt各 **1verified/0trusted、1/1linked/restored、publication/restoration errors0/0、refused0/pipelinebugs0**。image/default phase无发布。旧3056两receipt各0verified/1trusted仍保留，旧6行CSV与原字段逐项相同；只新增job/execution_mode，不把两次不同host/状态的cohort当作verified-vs-trusted性能配对。
+
+| phase | application | rate/s | latency ms | latency metric | actual publication tier |
+|---|---|---:|---:|---|---|
+| global-on | nginx | 14924.67 | 106.35 | p99 | 无发布（image） |
+| global-on | postgres | 60946.603862 | 4.102 | average | 无发布（image） |
+| global-off | nginx | 15800.0 | 609.07 | p99 | 1verified/0trusted |
+| global-off | postgres | 78708.952529 | 3.176 | average | 1verified/0trusted |
+| nginx-on-postgres-off | nginx | 14260.85 | 36.67 | p99 | 1verified/0trusted |
+| nginx-on-postgres-off | postgres | 84943.903391 | 2.943 | average | 1verified/0trusted |
+
+**同3085固定顺序窗的观察差**（不是独立因果或复本；NGINX为p99、PG为mean）：
+
+| application | global-off/image rate % | scoped/image rate % | scoped/global-off rate % | global-off−image latency ms | scoped−global-off latency ms |
+|---|---:|---:|---:|---:|---:|
+| nginx | +5.864987 | -4.447804 | -9.741456 | +502.720000 | -572.400000 |
+| postgres | +29.144116 | +39.374301 | +7.921527 | -0.926000 | -0.233000 |
+
+全部6timed、6warmup、3controller statuses **0**；HTTP/socket/PG errors均 **0**，但PG warmup tx是 **0/335,714/298,688**，不能以rc0说首窗有效预热。DATA原文计数timed tx **1,083,927/1,556,273/1,680,560**（共 **4,320,760**），failed各0；timed initialconnection **2,295.301/304.356/291.489ms**，TPS是pgbench原without-initial-connection口径。PG latency是average，不发明p99。
+
+Host **load1 max10.28/70samples/80.094084231s**；4vCPU wait **271.73558ms** 覆盖 **79.161439592s** last-readable span，**4final samples** teardown后均不可读。固定window order、shared host/shared application state限制归因；scope仍是current PostgreSQL waker，不外推wakee/softirq隔离或instruction hit。源记录两次实际verified tiers；DATA另读6个wrk/pgbench原输出、15status与2publication JSON均匹配，publication execution_tier=verified且load/verified errors0；保留前3056全部绝对值/初态/限制，不以这里数字替换旧trusted结果。raw `raw/realtime/scheduler-ttwu-normal-20261130`。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1660,6 +1710,8 @@ DATA从原 **16network arrays** 重算12行N/rate/median/p99/max及population均
 | case 3 image/global/scoped有限KVM预检 | 3069 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（e3f6482bde、64c1aa006e） | rc0、1resident function/3policies/1component load/2updates7.249424和3.215391ms/detach0；3s窗PG10370.449203/10658.947470/10829.773062TPS、p9961.866/51.511/50.518ms，完整15应用窗及真实hostseconds见上表；PG256clients8threads、cgroup13，amcheck/pgbench/loader0，warm0tx、8000Rediskeys0mismatch/networkerrors0/legacy late70999（非窗外数）；96452raw=48914issue-inside+47538outside，48crossend；非30s正式cohort |
 | case 3 global/scoped正式cohort host dry-run | host | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（e3f6482bde） | rc0；3×30s/8vCPU/256clients exact host plan保留，未据此声称guest执行或正式性能结果 |
 | case 3 image/global/PG-only tick正式三窗 | 3070 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（64c1aa006e） | worker0/8vCPU4GiB/256clients8threads；PG9820.379778/11140.025268/10747.073601TPS、p99126.632/73.895/79.171，全部15应用窗/计数/时长见上表；1trusted0verified/pubrestore1/1/errors0、1load3policies2updates25.468783/1.534128ms/detach0；995495PGtx0fail/951732inside43763outside，550953network/497167issue-inside53786outside/48crossend、legacy99020非窗外数；warm0tx/8finalvCPU缺样，固定顺序不赋因果 |
+| case 3 TTWU normal-request service host准备 | host / 3085请求 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`（529f6c27da、933e8891df） | 原singleobject/census_tiers=1verified request0trusted request；conditional normal-mode只选all-explicit-verified manifest。4shells738staged files/4vCPU8192MiB，host dry-runs/Python compilation通过；VIEWkvm10GiB reference/27GiB available，actual tiers待随后receipt |
+| case 3 TTWU normal-verified三phase服务 | 3085 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`ttwu-results.csv`（4481c10fe6） | worker0/100.988910s；两actualpub各1verified0trusted/entries1/1/errors0/refused0/pipeline0，旧3056各1trusted0verified保留。nginx14924.67/15800/14260.85rps、p99106.35/609.07/36.67ms；PG60946.603862/78708.952529/84943.903391TPS、average4.102/3.176/2.943ms（非p99），6rawrows/15statuses匹配；PGwarm0/335714/298688tx，host10.28/70samples/wait271.73558ms last-readable/4final缺样，fixedorder/current-waker scope |
 | case 3 ROS2 十对（同源 unroll4 对照） | 2153 | `ros2-scoped-20261123/analysis.md`（10c8e95a68） | 19/20 次回到目标位置；AOT/Native 最大日志超限比中位 **1.661782**、状态送达间隔比 1.15625、PostgreSQL 成本比 **1.109023**；每臂 receipt −1、848 条 pipeline findings、681 trusted / 0 verified |
 | case 3 PREEMPT_RT 对照 | 2009 | `will-20261127/preempt-rt.md`（4c0229a235） | 官方 7.1.8 RT：超期 **20/18,555（0.108%）**、执行 p99 **189.99 µs**、完成间隔 p99 1.245 ms / 最大 130.785 ms、PG 962.42 TPS；load1 3.41 |
 | case 3 Native 对照 | 1725 | `will-20261127/preempt-rt.md`（4c0229a235） | 143/18,849（0.759%）、执行 p99 873.79 µs、完成间隔 p99 3.781 ms / 最大 896.456 ms、PG 265.19 TPS；load1 7.60 |
@@ -1763,6 +1815,11 @@ DATA从原 **16network arrays** 重算12行N/rate/median/p99/max及population均
 | 历史context-transfer readmission | wk-context-readmission-20261018T230626Z | `experiments/wk-whole-kernel/context-readmission/wk-context-readmission-20261018T230626Z/analysis.md`、`counts.csv`、`reported-setup.config.json`（b936aa6eb8、cd6451efb2） | selected46、host-context22/storage24、compiled22/own-body12/complete objects11/own-positive helper refused1；successful KVM1/QEMU attempts2/pre-guest source failure1；new links/witnesses/closure0，entry-context阻止发布执行；4vCPU4096MiB/LLVM18.1.3/BPFv4/plugins95c4，历史设置/retired raw与当前冻结镜像分开 |
 | 历史isolated-entry final entry verdicts | rt-live preflight04（原标签） | `experiments/rt-live/data/analysis.md`、`counts.csv`、`reported-parent.config.json`（fdfdbcfadf、b547e0953c） | 4vCPU1024MiB；all selected232/entry_verified20/published19/unexercised5/activation_refused1，scheduler142/4/4/0/0，busybox100/18/18/4/0；scopes重叠不求和，原configured no-op/unexercised保留，非新load或当前image普查 |
 | 历史isolated-entry both-version执行与whole-call observations | rt-live paired05（原标签） | `experiments/rt-live/data/analysis.md`、`counts.csv`、`costs.csv`、`cost-distribution.csv`（fdfdbcfadf、b547e0953c） | all running/bothversions14/14、differential_failed0；scheduler4/4/0、busybox14/14/0，scopes重叠；14whole-call median deltas中位229.5ns/min−51/max1479，完整14函数样本数/median/p99见上表；逐个resident/separate-run traces含观测开销，不赋joint-kernel/source-equivalence或独立因果性能结论 |
+| headline normal-verifier保留input map准备 | host / input plan | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`normal-verifier-requests.json`（0209f4b827） | 8package maps/11root identities，请求verified、join原objects不重编译；只normal load，无trusted retry/publication/JIT export/service；与§十census及原trusted服务分开 |
+| headline11roots初次normal diagnostic | 3084 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`normal-verifier-results.csv`（da21d1764e） | worker1/6.928129s；1verified6rejected4load_infrastructure，15条历史表保留各errno/first diagnostic；TTWU2insns0stack/221µs；4条HTTP-Mem−22日志空非refusal；retainedexporter3895360B/mtime11-29T15:15、实际workers1非已parallel加载 |
+| HTTP/Mem normal diagnostic bpffs setup诊断 | host / named setup correction | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`（933e8891df） | uc1_http_sock/zero auto-pin因非bpffs返回−22；4ELFs93760/36840/59144/36840B正常。共享exporter加1行mount bpffs，未改program/verifier/image；仅4条retry/HTTP-Mem分guest，旧3084记录保留 |
+| HTTP两roots normal retry | 3086 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`normal-verifier-results.csv`（4481c10fe6） | worker0；inet_accept rejected−13/insn5/R1 untrusted_ptr_or_null，tcp_close verified0；非两root都通过或新HTTP性能结果，先前两load_infrastructure保留 |
+| Memcached两roots normal retry | 3087 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`normal-verifier-results.csv`（4481c10fe6） | worker0；inet_accept rejected−13/insn5/R1 untrusted_ptr_or_null，tcp_close verified0；全15记录3verified8rejected4历史infra，11identities latest3verified8rejected0unresolved；没有新Memcached服务结果 |
 | 103 对真实修复的分组重核 | 无 guest | `defect-pairs-20261128/analysis.md`（11398c714f） | 103 对里两端都拒 **26**、两端都过 **11**、0 个"拒→过"，其余 66 对至少一侧未定（基础设施/基础设施 28、无记录 22、不完整 5、拒/基础设施 9、基础设施/拒 1、不完整/拒 1） |
 | 103 对七次重放（132 版本槽） | 2455/2469/2470/2471/2488/2659–2660/2749/2796/2799 | `component-frontend-evidence-20261129/verdict-summary.json`、`pair-verdicts.csv`（0eeb7bb40c） | 132 个版本槽：87 拒 / 13 verified / 26 输入缺失 / 5 加载基础设施 / 1 不完整；pair 级 69 双拒 / 17 双验 / 1 拒→验 / 16 未定，fully_decided 85、verdict_pairs 87、changed_hunk_pairs 1 |
 | 上游内存安全修复 40 对 | MS031 等 | `memory-safety-fixes-20261127/analysis.md`（292a673a6e） | 80 个半边：普通拒绝 66 / 普通通过 9 / 符号解析失败 2 / 生产失败 3；成对双拒 32、双过 4、**旧拒新过 1**、双基础设施失败 1、生产不完整 2 |
