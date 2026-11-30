@@ -1,0 +1,21 @@
+{
+  "rq": "RQ2/RQ3/RQ7",
+  "commit": "c4e4056b21355356f6a95bcdf03a850edd9f49e7",
+  "commit_date": "2026-11-05",
+  "upstream_url": "https://github.com/torvalds/linux/commit/c4e4056b21355356f6a95bcdf03a850edd9f49e7",
+  "named_workload": "Neper tcp_stream -6 -T1 -F500",
+  "frozen_kernel": "c6426300d8",
+  "image": "native",
+  "source": "net/core/sock.c",
+  "recipe": "net/core/.sock.o.cmd",
+  "root": "__release_sock",
+  "scope": "/sys/fs/cgroup/regression",
+  "guest_cpus": 4,
+  "memory_mib": 2048,
+  "protocol": "IPv4",
+  "flows": 500,
+  "threads": 1,
+  "segment_seconds": 30,
+  "switches": 2,
+  "neper_revision": "c1419ebdd26ab934e2391da6a89c7323adb4b4fb"
+}

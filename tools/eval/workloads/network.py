@@ -28,6 +28,30 @@ from tools.kvm_guest import guest
 from runtime.measure.host_contention import observe_host, contention_metrics, loader_progress_script, host_snapshot
 
 
+def prepare_neper(applications,dry_run=False):
+    """Build the official TCP stream benchmark in the one canonical app base."""
+    revision='c1419ebdd26ab934e2391da6a89c7323adb4b4fb'
+    url='https://codeload.github.com/google/neper/tar.gz/'+revision
+    source=applications/'_build/neper'
+    if dry_run:
+        print(json.dumps(dict(source=str(source),upstream=url,target='tcp_stream',kernel_build=False)));return
+    import tarfile,urllib.request
+    source.mkdir(parents=True,exist_ok=True)
+    archive=source.parent/'neper-source.tar.gz'
+    if not archive.exists():urllib.request.urlretrieve(url,archive)
+    with tarfile.open(archive)as contents:
+        for member in contents:
+            _,separator,name=member.name.partition('/')
+            if not separator or not name or not member.isfile():continue
+            target=source/name;target.parent.mkdir(parents=True,exist_ok=True)
+            if not target.exists():
+                with contents.extractfile(member)as data,target.open('wb')as destination:shutil.copyfileobj(data,destination)
+                target.chmod(member.mode)
+    subprocess.run(['make','-C',str(source),'-j'+str(os.cpu_count()or 1),'LDFLAGS=-static','tcp_stream'],check=True)
+    shutil.copy2(source/'tcp_stream',applications/'tcp_stream')
+    print(json.dumps(dict(revision=revision,binary=str(applications/'tcp_stream'),kernel_build=False)))
+
+
 def segment_windows(events):
     windows={}
     for event in events:
@@ -914,6 +938,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree',type=Path,required=True)
     parser.add_argument('--applications',type=Path,required=True)
+    parser.add_argument('--prepare-neper',action='store_true',help='prepare the official tcp_stream benchmark in the canonical app base')
     parser.add_argument('--run',required=True)
     parser.add_argument('--image',choices=('native','aot'),required=True)
     parser.add_argument('--seconds',type=int,default=30)
@@ -969,6 +994,7 @@ def main():
     parser.add_argument('--m10-data-disk',type=Path,help='existing ext4 input, QEMU snapshot writes')
     parser.add_argument('--m10-rounds',type=int,default=13)
     a=parser.parse_args()
+    if a.prepare_neper:return prepare_neper(a.applications,a.dry_run)
     if a.update_stream:
         a.within_boot_switches=len(json.loads(a.update_stream.read_text())['records'])+1
     if a.within_boot_switches:
