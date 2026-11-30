@@ -153,10 +153,11 @@ def controls(out, *, reader=None, checker=None):
     plan=out/'failed-stream-plan.json';plan.write_text(json.dumps(dict(records=[dict(
         commit='retained-source',stage='stage-01',package='retained-package',entries=1)],segment_seconds=1)))
     report=out/'failed-stream-report'
-    execution=subprocess.run([sys.executable,ROOT/'experiments/final-real-applications/upstream-live-20261128/live-report.py',
+    execution=subprocess.run([sys.executable,ROOT/'tools/eval/workloads/live_report.py',
         '--source',failed,'--out',report,'--primary','postgres','--stream-plan',plan],capture_output=True,text=True)
     assert execution.returncode==0,execution.stderr
     observed=json.loads((report/'summary.json').read_text())
+    assert 'decision' not in observed
     assert observed['recovered_host_windows'] and observed['complete'] is False
     assert observed['any_entry_applied'] is None and observed['pg_transaction_rows'] is None
     assert 'fault location original_function+0x10/0x20'in observed['incomplete_run']['serial_fault_diagnostics']
@@ -184,10 +185,11 @@ def controls(out, *, reader=None, checker=None):
         entry_loads=[dict(object='actual.o',program='failed-entry',program_id=0,load_error=-22,
             rejection='cannot find address for kernel function missing_callable\nfull detail')],
         functions=[dict(copies=[dict(load_ref=0)])])).encode()))
-    execution=subprocess.run([sys.executable,ROOT/'experiments/final-real-applications/upstream-live-20261128/live-report.py',
+    execution=subprocess.run([sys.executable,ROOT/'tools/eval/workloads/live_report.py',
         '--source',failed,'--out',report,'--primary','postgres','--stream-plan',plan],capture_output=True,text=True)
     assert execution.returncode==0,execution.stderr
     observed=json.loads((report/'summary.json').read_text())
+    assert 'decision' not in observed
     assert observed['any_entry_applied']==1 and observed['complete']is False
     assert observed['per_step'][0]['bound_entries']==1 and observed['pg_transaction_rows']is None
     assert observed['client_errors']==[dict(detail='connection closed')]
