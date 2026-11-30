@@ -14,5 +14,13 @@
   "source_effect": "sock_cgroup_data is an empty struct; cgroup_sk_alloc/clone/free are empty inline functions; sock_cgroup_ptr is not declared",
   "job": 3049,
   "returncode": 1,
-  "guest_runs": 0
+  "guest_runs": 0,
+  "memcg_alternative": {
+    "configuration": "CONFIG_MEMCG=y; CONFIG_MEMCG_V1 unset",
+    "clone": "net/core/sock.c:2543-2545 clears child sk_memcg to NULL",
+    "inherit": "inet_csk_clone_lock uses sk_clone_lock without mem_cgroup_sk_inherit; inheritance calls occur only in MPTCP subflow",
+    "assignment": "net/ipv4/af_inet.c:761-765 __inet_accept calls mem_cgroup_sk_alloc after TCP initialization",
+    "initialization": "net/ipv4/tcp_input.c:6723-6726 tcp_init_transfer initializes congestion before application accept",
+    "result": "Not a usable creating-socket cgroup at this initialization entry; no memory-controller setup or guest attempted"
+  }
 }
