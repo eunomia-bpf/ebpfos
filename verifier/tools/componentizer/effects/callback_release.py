@@ -20,6 +20,149 @@ from tools.aot.elf import ELF, btf_extensions
 from verifier.tools.componentizer.effects.bytecode import decode
 
 
+def survey_ir(item):
+    """Read LLVM's actual use lists; report non-callee uses, without alias inference."""
+    import ctypes as C
+    ordinal, logical, targets, output, library = item
+    path = Path(logical)
+    retained = path if path.exists() else Path(str(path) + '.zst')
+    result = dict(module=ordinal, logical_ir=logical, retained_ir=str(retained),
+                  targets=';'.join(targets), functions=0, definitions=0,
+                  direct_callee_uses=0, noncallee_uses=0, error='')
+    context = module = buffer = None
+    try:
+        llvm = C.CDLL(library)
+        def api(name, returns, *arguments):
+            function = getattr(llvm, name)
+            function.restype, function.argtypes = returns, arguments
+            return function
+        P, U, N = C.c_void_p, C.c_uint, C.c_size_t
+        context_new = api('LLVMContextCreate', P)
+        context_free = api('LLVMContextDispose', None, P)
+        buffer_new = api('LLVMCreateMemoryBufferWithMemoryRangeCopy', P, P, N, C.c_char_p)
+        buffer_free = api('LLVMDisposeMemoryBuffer', None, P)
+        parse = api('LLVMParseBitcodeInContext2', C.c_int, P, P, C.POINTER(P))
+        module_free = api('LLVMDisposeModule', None, P)
+        first = api('LLVMGetFirstFunction', P, P)
+        next_function = api('LLVMGetNextFunction', P, P)
+        value_name = api('LLVMGetValueName2', P, P, C.POINTER(N))
+        declaration = api('LLVMIsDeclaration', C.c_int, P)
+        first_use = api('LLVMGetFirstUse', P, P)
+        next_use = api('LLVMGetNextUse', P, P)
+        user_of = api('LLVMGetUser', P, P)
+        operands = api('LLVMGetNumOperands', C.c_int, P)
+        operand_use = api('LLVMGetOperandUse', P, P, U)
+        value_kind = api('LLVMGetValueKind', U, P)
+        instruction = api('LLVMIsAInstruction', P, P)
+        opcode = api('LLVMGetInstructionOpcode', U, P)
+        parent_block = api('LLVMGetInstructionParent', P, P)
+        parent_function = api('LLVMGetBasicBlockParent', P, P)
+        call = api('LLVMIsACallInst', P, P)
+        invoke = api('LLVMIsAInvokeInst', P, P)
+        callbr = api('LLVMIsACallBrInst', P, P)
+        called_value = api('LLVMGetCalledValue', P, P)
+        print_value = api('LLVMPrintValueToString', P, P)
+        message_free = api('LLVMDisposeMessage', None, P)
+        def name(value):
+            length = N()
+            address = value_name(value, C.byref(length))
+            return C.string_at(address, length.value).decode(errors='replace')
+        data = retained.read_bytes()
+        if retained.suffix == '.zst':
+            # Use the installed library, as the retained-output reader does;
+            # keep the original compressed file in place.
+            zstd = C.CDLL('libzstd.so.1')
+            zstd.ZSTD_getFrameContentSize.argtypes = [P, N]
+            zstd.ZSTD_getFrameContentSize.restype = C.c_ulonglong
+            zstd.ZSTD_decompress.argtypes = [P, N, P, N]
+            zstd.ZSTD_decompress.restype = N
+            zstd.ZSTD_isError.argtypes = [N]
+            zstd.ZSTD_isError.restype = U
+            decoded = C.create_string_buffer(zstd.ZSTD_getFrameContentSize(data, len(data)))
+            written = zstd.ZSTD_decompress(decoded, len(decoded), data, len(data))
+            if zstd.ZSTD_isError(written):
+                raise ValueError('libzstd could not decode retained bitcode')
+            data = decoded.raw[:written]
+        result['retained_bytes'] = retained.stat().st_size
+        result['bitcode_bytes'] = len(data)
+        context = context_new()
+        buffer = buffer_new(data, len(data), str(retained).encode())
+        parsed = P()
+        if parse(context, buffer, C.byref(parsed)):
+            raise ValueError('LLVM could not parse retained bitcode')
+        module = parsed.value
+        function = first(module)
+        with gzip.open(Path(output)/f'ir-{ordinal:04d}-uses.jsonl.gz', 'wt') as stream:
+            while function:
+                symbol = name(function)
+                if not symbol.startswith('llvm.'):
+                    result['functions'] += 1
+                    result['definitions'] += not declaration(function)
+                    use = first_use(function)
+                    while use:
+                        user = user_of(use)
+                        indices = [i for i in range(operands(user)) if operand_use(user, i) == use]
+                        is_call = bool(call(user) or invoke(user) or callbr(user))
+                        if is_call and called_value(user) == function and indices == [operands(user)-1]:
+                            result['direct_callee_uses'] += 1
+                        else:
+                            is_instruction = bool(instruction(user))
+                            printed = print_value(user)
+                            try:
+                                text = C.string_at(printed).decode(errors='replace')
+                            finally:
+                                message_free(printed)
+                            row = dict(callback=symbol, declaration=bool(declaration(function)),
+                                user_value_kind=value_kind(user), operand_indices=indices,
+                                opcode=opcode(user) if is_instruction else None,
+                                storing_function=name(parent_function(parent_block(user))) if is_instruction else '',
+                                user_ir=text)
+                            stream.write(json.dumps(row)+'\n')
+                            result['noncallee_uses'] += 1
+                        use = next_use(use)
+                function = next_function(function)
+    except Exception as error:
+        result['error'] = str(error)
+    finally:
+        if module: module_free(module)
+        if buffer: buffer_free(buffer)
+        if context: context_free(context)
+    return result
+
+
+def ir_inventory(args):
+    entries = json.loads(args.ir_entries.read_text())
+    modules = {}
+    for entry in entries:
+        if args.ir_target and entry['target'] not in args.ir_target:
+            continue
+        modules.setdefault(entry['load_ir'], []).append(entry['target'])
+    if args.dry_run:
+        retained = [Path(p) if Path(p).exists() else Path(p+'.zst') for p in modules]
+        print(json.dumps(dict(modules=len(modules), targets=sum(map(len, modules.values())),
+            available=sum(p.is_file() for p in retained), library=str(args.llvm_library),
+            out=str(args.out), compilation=False, guest=False, report_only=True)))
+        return 0
+    args.out.mkdir(parents=True, exist_ok=True)
+    work = [(i, path, targets, str(args.out), str(args.llvm_library))
+            for i, (path, targets) in enumerate(sorted(modules.items()))]
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        rows = list(pool.map(survey_ir, work))
+    with (args.out/'ir-modules.csv').open('w', newline='') as stream:
+        fields = list(dict.fromkeys(key for row in rows for key in row))
+        writer = csv.DictWriter(stream, fields, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    summary = dict(modules=len(rows), modules_with_errors=sum(bool(r['error']) for r in rows),
+        totals={key: sum(r.get(key, 0) for r in rows) for key in
+                ('functions', 'definitions', 'direct_callee_uses', 'noncallee_uses')},
+        scope='LLVM first-use-list records, including raw constant/alias users; no complete escape/alias or lifetime proof',
+        guest=False, compilation=dict(CC=0, LD=0, AR=0))
+    (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary))
+    return 0
+
+
 def survey(data):
     image = ELF(data, machine=247)
     functions = list(image.functions())
@@ -144,6 +287,9 @@ def main(argv=None):
     inputs.add_argument('--parts', type=Path, nargs='+')
     inputs.add_argument('--package', type=Path, help='existing runtime package directory; no producer')
     inputs.add_argument('--retirement-run',type=Path,help='completed held-version guest run; read receipts/trace only')
+    inputs.add_argument('--ir-entries',type=Path,help='retained entries.json; read original LLVM use lists only')
+    parser.add_argument('--ir-target',action='append',help='read the retained module for this target only')
+    parser.add_argument('--llvm-library',type=Path,default=Path('/usr/lib/llvm-18/lib/libLLVM.so'))
     parser.add_argument('--stored-sites',type=Path,help='reviewed CSV for a completed retirement run')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=min(8, os.cpu_count() or 1))
@@ -151,6 +297,8 @@ def main(argv=None):
                         help='Reviewed callback fields and Linux handoff contracts; data only')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args(argv)
+    if args.ir_entries:
+        return ir_inventory(args)
     if args.dry_run:
         print(json.dumps(dict(parts=list(map(str, args.parts or [])), package=str(args.package),
             retirement_run=str(args.retirement_run),stored_sites=str(args.stored_sites),out=str(args.out),
