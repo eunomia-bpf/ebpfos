@@ -82,5 +82,7 @@
   ],
   "retention_limit": "Existing published graphs are retained for guest lifetime; physical reclamation and complete escape coverage remain unproved",
   "restore_job": 2511,
-  "restore_trial": "1796071040203817561"
+  "restore_trial": "1796071040203817561",
+  "job": 2512,
+  "trial": "1796071738239417719"
 }
