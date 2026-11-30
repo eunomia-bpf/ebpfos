@@ -1,2 +1,4 @@
 job,stage,returncode,application,segment,throughput,p99_ms,note
 host,producer-dry-run,0,,,,,two full caller roots/one changed slab_free definition;no image build
+3071,component-preparation,0,,,,,13.417096s;two caller graphs contain slab_free and slab_free_hook inline;actual load tier pending
+host,network-preflight-dry-run,0,,,,,3x3seconds/8vCPU/256clients;no guest yet
