@@ -121,7 +121,17 @@
         "0.1"
       ],
       "memory_reference_gib": 12,
-      "address_space_limit_bytes": 12884901888
+      "address_space_limit_bytes": 12884901888,
+      "actual_result": {
+        "queue_returncode": 0,
+        "report": "kselftest-2527/analysis.md",
+        "observed_census_names": 132,
+        "samples": 20424,
+        "sampling_rounds_attempted": 5107,
+        "sampling_rounds_complete": 5106,
+        "markers_complete": true,
+        "sampler_error": "[Errno 32] Broken pipe"
+      }
     }
   ],
   "source": "Existing correctness runners and shared QMP/RIP sampler; no image, kernel, tool or test compilation",

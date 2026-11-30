@@ -1,0 +1,46 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/executed-kselftest-aot-20261130",
+  "job": 2527,
+  "trial": "1796080349151257367",
+  "sampler_feature_commit": "30efba010d",
+  "started": "2026-11-30T23:12:29.749877596Z",
+  "ended": "2026-11-30T23:21:19.486943739Z",
+  "vcpu_samples": {
+    "0": 5106,
+    "1": 5106,
+    "2": 5106,
+    "3": 5106
+  },
+  "completed_round_sizes": {
+    "4": 5106
+  },
+  "exit_codes": {
+    "0": 70,
+    "1": 36,
+    "4": 6,
+    "134": 1,
+    "143": 9,
+    "139": 3
+  },
+  "markers": {
+    "start_seen": true,
+    "end_seen": true
+  },
+  "sampler_error": "[Errno 32] Broken pipe",
+  "text_range_audit": {
+    "executable_section_samples": 19718,
+    "outside_executable_section_samples": 706,
+    "outside_low_address_min": "0x401970",
+    "outside_low_address_max": "0x7fbacddfea04",
+    "scope": "Host reread of observed RIPs and frozen ELF section ranges; no sample or definition count changed"
+  },
+  "error_boundary": "One terminal attempted round has no returned four-vCPU observation. The retained marker booleans do not establish its time relative to the guest end marker.",
+  "optional_outputs_absent": [
+    "differences.csv"
+  ],
+  "raw_queue_records": {
+    "request.json": "/workspaces/store/queue/job-2527/trials/1796080349151257367/request.json",
+    "receipt.json": "/workspaces/store/queue/job-2527/trials/1796080349151257367/receipt.json",
+    "worker.log": "/workspaces/store/queue/job-2527/trials/1796080349151257367/worker.log"
+  }
+}

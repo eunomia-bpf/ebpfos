@@ -1,0 +1,14 @@
+{
+  "observation_ns": 10985981023,
+  "rounds": 5107,
+  "error": "[Errno 32] Broken pipe",
+  "wall_seconds": 522.4496564610017,
+  "interval_seconds": 0.1,
+  "window": "CASE_CORRECTNESS_START to CASE_CORRECTNESS_END",
+  "markers": {
+    "start_seen": true,
+    "end_seen": true
+  },
+  "scope": "all guest vCPUs during the retained test suite",
+  "bias": "Time-based QMP info registers -a observations; idle vCPUs included. No coherent stopped-all-vCPU snapshot or complete execution census is asserted."
+}

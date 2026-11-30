@@ -36,4 +36,15 @@ Older application datasets retain their original provenance and numbers.
 LTP job 2526 has completed: [its retained result](ltp-2526/analysis.md) observes
 160 census names in 2,260 RIPs / 565 rounds, with both markers and no sampler
 error. All 214 AOT exit codes match their original per-case exits. The separate
-kselftest job 2527 remains pending; no count is inferred for it.
+[kselftest job 2527](kselftest-2527/analysis.md) also completes its 125 test
+outcomes. It retains 20,424 RIPs / 5,106 complete rounds and observes 132
+census names, alongside one terminal Broken pipe sampling error. All 125
+AOT exit codes match their original per-test exits; no new Native arm is run.
+
+The two suite datasets contain 22,684 returned RIPs and 270 observed census
+names in union, with 22 names shared between suites.
+[observed-name-union.csv](observed-name-union.csv) retains each name and
+its per-suite sample counts; [union-summary.json](union-summary.json) retains
+the kselftest error and null complete-execution total. The union covers only
+these two finite runs and is not pooled with older application datasets.
+Both suite observations are now reported; no replacement guest is queued.
