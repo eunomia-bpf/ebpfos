@@ -1319,6 +1319,34 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 
 先host dry-run及stock-shipped **3×3s** finite preflight，再按同一已有CLI串行5formal commands，独立臂失败也保留；此发布点preflight及formal均pending，无新实际吞吐/tier结论。Native/AOT分别的throughput gap fraction closed按 **(stock_shipped−stock_adjusted)/(stock_shipped−target)**，negative/>100%保留、零分母undefined；additive decomposition统一分母stock_shipped−AOT，config/adjusted-stock−Native/Native−AOT相加为总gap，另列绝对差。bundled flags仍未统一NO_HZ_FULL/SCHED_MC/build差异，residual不是纯eBPF成本，也不能拆作单flag效应。实际cmdline/clock/8onlineCPUs、PG completion与network issue windows、host/初态/固定顺序/缺instruction witness均待记录，原有未匹配stock/单scope结果仍保留。
 
+**VERIFY stock default-clock finite预检3080**（75eae40888）：job **rc0 /79.897761858s**，actual stock前后clock均 **kvm-clock**，image-only路径 **0components loaded/published**。三个请求3s窗口完成，pgbench/amcheck/controller/guest launch均 **0**，host passedtrue、HTTP continuity/client errors **0**、**7,277 Redis keys全部匹配**、replication resync delta **0**。这是stock真实服务路径setup，不替代后续matched formal比较，不赋stock/Native/AOT成本比。以下保留原CSV全精度；PG按completion/guest realtime，network按issue/host窗口：
+
+| segment | application/side | 窗内计数 | rate/s | p99 ms | median ms | max ms | 分窗seconds |
+|---|---|---:|---:|---|---|---|---:|
+| 0 | http/peer | 1284 | 424.3920317155046 | 75.3516 | 3.833993 | 1914.847549 | 3.025504495948553 |
+| 0 | http/selected | 1408 | 465.3769319746343 | 91.387145 | 3.1316745 | 1909.715702 | 3.025504495948553 |
+| 0 | postgres/selected | 0 | 0.0 | undefined (0tx) | undefined (0tx) | undefined (0tx) | 3.033176629 |
+| 0 | redis/selected | 677 | 223.76433447928085 | 304.047979 | 4.897893 | 414.755962 | 3.025504495948553 |
+| 0 | redis-get/selected | 682 | 225.41695142521348 | 302.832187 | 5.160268 | 415.158479 | 3.025504495948553 |
+| 1 | http/peer | 335 | 95.43598789932092 | 559.980774 | 9.080672 | 625.373216 | 3.510206237435341 |
+| 1 | http/selected | 760 | 216.51149493577282 | 194.679436 | 2.6625655 | 766.890682 | 3.510206237435341 |
+| 1 | postgres/selected | 705 | 220.75513750593277 | 3780.462 | 20.892 | 3824.451 | 3.19358366 |
+| 1 | redis/selected | 79 | 22.50580013148165 | 1397.01765 | 78.826576 | 1397.01765 | 3.510206237435341 |
+| 1 | redis-get/selected | 81 | 23.075567223417895 | 1396.135113 | 78.906108 | 1396.135113 | 3.510206237435341 |
+| 2 | http/peer | 1480 | 491.10131320004626 | 51.08595 | 3.8267425 | 1561.344116 | 3.0136347841471434 |
+| 2 | http/selected | 2203 | 731.0109412025013 | 33.418845 | 2.463917 | 1558.797888 | 3.0136347841471434 |
+| 2 | postgres/selected | 25376 | 8417.90716298944 | 176.849 | 21.046 | 5571.718 | 3.014525999 |
+| 2 | redis/selected | 621 | 206.06345641704644 | 104.341342 | 10.104412 | 1669.44484 | 3.0136347841471434 |
+| 2 | redis-get/selected | 627 | 208.05440768677636 | 91.402236 | 10.453118 | 1669.506261 | 3.0136347841471434 |
+
+| segment | host load1 begin/end | max | vCPU wait ms | readable vCPUs | host samples |
+|---|---|---:|---:|---:|---:|
+| 0 | 11.45/11.50 | 11.5 | 3613.459009 | 8 | 3 |
+| 1 | 11.50/11.54 | 11.54 | 4104.738359 | 8 | 3 |
+| 2 | 11.54/11.54 | 11.54 | 2330.28994 | 8 | 3 |
+
+PG warmup **0tx**；timed **26,930tx/0failures**，按原completion windows为 **0/705/25,376**，共 **26,081inside+849outside**，initial connection **2,903.954ms**。第一窗0tx，因此p99/median/max为undefined，不是0；一次report格式化尝试先拒绝空p99，随后明确写undefined，未重跑guest。原日志parse errors/missing populations **0/0**。DATA从16network arrays/8PG logs独立重算上述 **15/15** rate/median/p99/max与population，均与原CSV一致；network **18,871=10,237 issue-inside+8,634outside**，**48** 条已分配请求跨自己window end。原host **late_completions=9,897** 另保留，其initial network start+9s completion cutoff不是上述outside population；不混用或相加。原raw在`raw/driver-upgrade/stock-scope-preflight-20261130`，default-clock读回与0component路径已核对，完整formal矩阵未改，后续结果待发布。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1333,6 +1361,7 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 | 4,096 MiB 三臂（视图外/内对照） | 1674 | `experiments/case5-verified-view/analysis.md`（5dff35bfb0） | native-out 7,274.26 req/s、PG 486.05 TPS；aot-out 5,704.78、436.79；aot-census-view 5,084.03 / 453.55；三臂 nginx p99 16.01/19.21/19.39 ms、PG p99 122.01/145.78/144.16 ms；视图内 trusted 0 / verified 1,368，单次启动观测 |
 | ext4 分层替换整镜像 | 1720 | c83292f1b4 | 99 verified / 743 trusted 按请求加载，800/800 入口换上并恢复 |
 | matched stock/config与5对scoped tick计划review | host / plan review | `experiments/perf/realtime/preempt-none-20261130/stock-analysis.md`、`stock-plan-review.md`（e2ac5ae483） | retained stock7.1.8-070108-generic17478144B；8vCPU4GiB/256clients8threads/maxconnections288；计划4个no-graph baseline boots各3×30s、另Native10×30s/seconds300/9switches/5forward pairs；stock3×3s预检pending，无新guest/perf/tier，paired graph-resident controls与graph-free baselines分开 |
+| stock shipped/default-clock真实服务有限预检 | 3080 | `experiments/perf/realtime/preempt-none-20261130/stock-analysis.md`、`stock-preflight-results.csv`、`stock-preflight-result.json.gz`、`stock-receipt-3080.json`（75eae40888） | rc0/79.897761858s、clock前后kvm-clock、0components；3×3s完整15服务窗见上表；PG0/705/25376tx、TPS0/220.755138/8417.907163、p99undefined/3780.462/176.849ms，26930total/0failed=26081inside+849outside；warm0tx/7277Rediskeys匹配/HTTPerrors0，hostwait3613.459009/4104.738359/2330.28994ms；setup非matched formal成本比较 |
 
 ### 9.2 组件组成
 
