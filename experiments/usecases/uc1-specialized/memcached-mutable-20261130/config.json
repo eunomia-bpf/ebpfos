@@ -23,5 +23,7 @@
     "tcp_close",
     "tcp_recvmsg"
   ],
-  "neighbour": "root nginx8081"
+  "neighbour": "root nginx8081",
+  "random_data": true,
+  "random_seed": "official default constant"
 }

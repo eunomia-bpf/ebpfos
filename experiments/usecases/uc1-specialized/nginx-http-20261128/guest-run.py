@@ -6,6 +6,7 @@ from guest_http import response,read_response
 from redis_bpf import map_open,map_update,map_lookup,bpf
 SERVER='memcached'if'memcached'in sys.argv[3:]else'apache'if'apache'in sys.argv[3:]else'nginx'
 PORT=11211 if SERVER=='memcached'else 8080
+MIX=next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith('memcached-mix=')),None)
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def read_memcached_response(stream,head=False):
  parts=[]
@@ -34,17 +35,22 @@ def response_body(raw):
 
 
 def memtier_command(seconds,output):
- return ['memtier_benchmark','--server=127.0.0.1','--port=11211','--protocol=memcache_text',
-         '--ratio=0:1','--key-prefix=key:','--key-minimum=1','--key-maximum=1',
+ command=['memtier_benchmark','--server=127.0.0.1','--port=11211','--protocol=memcache_text',
+         '--ratio='+(MIX or'0:1'),'--key-prefix=key:','--key-minimum=1','--key-maximum=1',
          '--threads=4','--clients=8','--pipeline=1','--test-time='+str(seconds),
          '--json-out-file='+str(output)]
+ if MIX:command+=['--data-size=256','--random-data']
+ return command
 
 
 def memtier_metrics(path):
- report=json.loads(path.read_text())['ALL STATS'];values=report['Gets'];tails=values['Percentile Latencies']
- return dict(requests=values['Count'],service_rps=values['Ops/sec'],
-             service_p99_ms=next(value for key,value in tails.items()if float(key[1:])==99),
-             hits_per_second=values.get('Hits/sec'),misses_per_second=values.get('Misses/sec'))
+ report=json.loads(path.read_text())['ALL STATS'];values=report['Totals'if MIX else'Gets']
+ def tail(row):
+  return next((value for key,value in row.get('Percentile Latencies',{}).items()if float(key[1:])==99),None)
+ result=dict(requests=values['Count'],service_rps=values['Ops/sec'],service_p99_ms=tail(values),
+             hits_per_second=report['Gets'].get('Hits/sec'),misses_per_second=report['Gets'].get('Misses/sec'))
+ if MIX:result['operations']={name:dict(count=report[name]['Count'],ops_per_second=report[name]['Ops/sec'],p99_ms=tail(report[name]))for name in ('Sets','Gets')}
+ return result
 
 
 def run_memtier(seconds,name):
@@ -114,6 +120,22 @@ def socket_count():
    previous=bytes(nxt);count+=1
   return count
  finally:os.close(fd)
+def configure_response(raw,offset=0):
+ fd=map_open('uc1_http_config')
+ try:map_update(fd,bytes(4),struct.pack('<4I512s8192s21s36s3x',len(WIRE),len(raw),offset,0,WIRE,raw,b'SunMonTueWedThuFriSat',b'JanFebMarAprMayJunJulAugSepOctNovDec'))
+ finally:os.close(fd)
+
+
+def cache_invalidated():
+ fd=map_open('uc1_http_config')
+ try:return struct.unpack_from('<4I',map_lookup(fd,bytes(4),struct.calcsize('<4I512s8192s21s36s3x')))[3]
+ finally:os.close(fd)
+
+
+def set_wire(value,noreply=False):
+ return b'set key:1 0 0 '+str(len(value)).encode()+(b' noreply'if noreply else b'')+b'\r\n'+value+b'\r\n'
+
+
 def oracle(wire):
  return memcached_response(wire,native=True)if SERVER=='memcached'else response(wire[:-2]+b'X-Native-Oracle: 1\r\n\r\n')
 def compare(wire,label,fragment=False):
@@ -178,7 +200,87 @@ def after_restore():
   result.update(returncode=1,after_withdraw_returncode=1,error=repr(e));raise
  finally:shutdown(result,False)
 
+def mutable_oracle(candidate,raw):
+ from contextlib import ExitStack
+ report=dict(comparisons=[],mismatches=0)
+ def check(data,expected,label):
+  equal=response_body(data)==expected
+  report['comparisons'].append(dict(label=label,equal=equal,expected_value_hex=expected.hex(),actual_response_hex=data.hex()))
+  if not equal:
+   report['mismatches']+=1;raise RuntimeError('mutable GET mismatch '+label)
+ def exchange(pair,wire):
+  pair[0].sendall(wire);return read_memcached_response(pair[1])
+ try:
+  with ExitStack()as stack:
+   def connect():
+    connection=stack.enter_context(socket.create_connection(('127.0.0.1',11211),timeout=5))
+    return connection,stack.enter_context(connection.makefile('rb'))
+   legacy=connect();report['legacy_version_hex']=exchange(legacy,b'version\r\n').hex()
+   if candidate:configure_response(raw)
+   reader=connect();initial=response_body(raw);check(exchange(reader,WIRE),initial,'initial')
+   before=stats()if candidate else dict(hits=0,bytes=0)
+   for index in range(2):check(exchange(reader,WIRE),initial,'fast-'+str(index))
+   after=stats()if candidate else before
+   report['two_get_stats_delta']={k:after[k]-before[k]for k in before}
+   report['invalid_before_write']=cache_invalidated()if candidate else None
+   if candidate and(report['two_get_stats_delta']['hits']!=2 or report['invalid_before_write']):raise RuntimeError('missing cached GETs before SET')
+   for index in range(8):
+    value=bytes([ord('B')+index])*256;wire=set_wire(value);writer=legacy if index%2==0 else connect()
+    if index==1:
+     writer[0].sendall(wire[:7]);time.sleep(.02);writer[0].sendall(wire[7:]);answer=read_memcached_response(writer[1])
+    else:answer=exchange(writer,wire)
+    report.setdefault('set_responses',[]).append(dict(round=index,wire_hex=wire.hex(),answer_hex=answer.hex()))
+    if answer!=b'STORED\r\n':raise RuntimeError('mutable SET failed')
+    invalid=cache_invalidated()if candidate else None
+    report.setdefault('invalid_after_writes',[]).append(invalid)
+    if candidate and invalid!=1:raise RuntimeError('SET did not invalidate template')
+    check(exchange(reader,WIRE),value,'old-reader-'+str(index));check(exchange(writer,WIRE),value,'writer-'+str(index))
+    with ThreadPoolExecutor(max_workers=8)as pool:answers=list(pool.map(lambda _:memcached_response(WIRE),range(32)))
+    for item,answer in enumerate(answers):check(answer,value,'fresh-'+str(index)+'-'+str(item))
+   next_value=b'J'*256;legacy[0].sendall(WIRE+set_wire(next_value)+WIRE)
+   check(read_memcached_response(legacy[1]),value,'pipeline-before')
+   if read_memcached_response(legacy[1])!=b'STORED\r\n':raise RuntimeError('pipelined SET failed')
+   check(read_memcached_response(legacy[1]),next_value,'pipeline-after')
+   legacy[0].sendall(set_wire(b'K'*256,True)+WIRE)
+   check(read_memcached_response(legacy[1]),b'K'*256,'noreply-following-GET')
+   report['returncode']=0
+  return report
+ finally:(OUT/'mutable-oracle.json').write_text(json.dumps(report,indent=2)+'\n')
+
+
+def mutable_main():
+ candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight'
+ result=dict(candidate=candidate,service=SERVER,preflight=preflight,memcached_mix=MIX,returncode=1,integrity_mismatches=0,request_classes=False)
+ try:
+  initial=Path('/tmp/nginx/html/index.html').read_bytes();raw=oracle(WIRE)
+  (OUT/'nginx-template.bin').write_bytes(raw)
+  if response_body(raw)!=initial:raise RuntimeError('initial Memcached value differs from fixture')
+  result['before_bytes']=[dict(equal=True,native_response_hex=raw.hex())]
+  if preflight:
+   result['mutable_oracle']=mutable_oracle(candidate,raw)
+   result['client_preflight']=run_memtier(1,'memcached-preflight')
+   if result['client_preflight']['returncode']:raise RuntimeError('mixed client preflight failed')
+  else:
+   if candidate:configure_response(raw)
+   before=stats()if candidate else dict(hits=0,bytes=0)
+   rc=memcached_measure(result);after=stats()if candidate else before
+   result['benchmark_stats_delta']={k:after[k]-before[k]for k in before}
+   result['fast_path_share']=result['benchmark_stats_delta']['hits']/result['requests']if result['requests']else None
+   result['benchmark_returncode']=rc
+   if rc:raise RuntimeError('mixed memtier failed')
+  result['cache_invalidated']=cache_invalidated()if candidate else None
+  if candidate and result['cache_invalidated']!=1:raise RuntimeError('mixed writes did not retire template')
+  native=oracle(WIRE);actual=memcached_response(WIRE)
+  result['after_bytes']=[dict(equal=actual==native,native_response_hex=native.hex(),actual_response_hex=actual.hex())]
+  result['integrity_mismatches']=int(actual!=native)
+  if actual!=native:raise RuntimeError('mutable final value differs from native oracle')
+  result['returncode']=0
+ except Exception as error:result['error']=repr(error);raise
+ finally:shutdown(result,candidate)
+
+
 def main():
+ if MIX:return mutable_main()
  candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight';classes=len(sys.argv)>3 and sys.argv[3]=='request-classes';result=dict(candidate=candidate,service=SERVER,preflight=preflight,returncode=1)
  try:
   file=Path('/tmp/nginx/html/index.html');initial=file.read_bytes();result['file_sha256_before']=hashlib.sha256(initial).hexdigest()
@@ -187,10 +289,7 @@ def main():
   if body!=initial or len(initial)!=(256 if SERVER=='memcached'else 4096):raise RuntimeError('native template/file mismatch')
   offset=0 if SERVER=='memcached'else raw.index(b'Date: ')+6
   if len(raw)>8192 or len(WIRE)>512 or (SERVER!='memcached'and raw[offset+29:offset+31]!=b'\r\n'):raise RuntimeError('unexpected native template domain')
-  if candidate:
-   fd=map_open('uc1_http_config')
-   try:map_update(fd,bytes(4),struct.pack('<4I512s8192s21s36s3x',len(WIRE),len(raw),offset,0,WIRE,raw,b'SunMonTueWedThuFriSat',b'JanFebMarAprMayJunJulAugSepOctNovDec'))
-   finally:os.close(fd)
+  if candidate:configure_response(raw,offset)
   result['request_classes']=classes
   other_wire=WIRE.replace(b'GET / ',b'GET /other.dat ',1)
   if classes:result['other_before_bytes']=compare(other_wire,'other-before')

@@ -1,5 +1,5 @@
 """Receive-callback finite preflight and nginx HTTP five-pair cohort through the existing guest."""
-import argparse,csv,gzip,io,json,re,statistics,subprocess,sys
+import argparse,csv,gzip,io,json,re,shlex,statistics,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
 from tools.eval.workloads.applications import SETUP,NGINX,application_files,python_runtime_files,runtime_dependencies
@@ -118,6 +118,7 @@ def prepare(a,arm,out):
   files.update(runtime_dependencies({'usr/local/bin/image-link':loader},()))
  mode='preflight' if a.preflight else 'cohort'
  run='/usr/bin/python3.12 /guest-run.py '+arm+' '+mode+(' request-classes'if a.request_classes else'')+(' '+a.server if a.server!='nginx'else'')
+ if a.memcached_mix:run+=' '+shlex.quote('memcached-mix='+a.memcached_mix)
  if arm=='candidate':run='/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/nginx /switch/image.tsv -- '+run
  config=NGINX.split('wrk --latency',1)[0].replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n',"$bb sh -c 'echo 0 > /sys/fs/cgroup/nginx/cgroup.procs; exec nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf'\n")
  if a.server in ('apache','memcached'):
@@ -162,7 +163,7 @@ exit "$status"
       'nginx -p /tmp/peer-nginx/ -c /tmp/peer-nginx/nginx.conf -s quit')
  subprocess.run(['sh','-n'],input=script,text=True,check=True)
  (out/'launch.sh').write_text(script)
- (out/'prepared.json').write_text(json.dumps(dict(arm=arm,service=a.server,preflight=a.preflight,request_classes=a.request_classes,tree=str(a.tree),package=str(a.package) if arm=='candidate' else None,guest_memory_mib=2048,cpus=4,host_cpus=[0,1,2,3],files={k:str(v) for k,v in files.items()}),indent=2)+'\n')
+ (out/'prepared.json').write_text(json.dumps(dict(arm=arm,service=a.server,preflight=a.preflight,request_classes=a.request_classes,memcached_mix=a.memcached_mix,tree=str(a.tree),package=str(a.package) if arm=='candidate' else None,guest_memory_mib=2048,cpus=4,host_cpus=[0,1,2,3],files={k:str(v) for k,v in files.items()}),indent=2)+'\n')
  return files,script
 
 def read(out,name):
@@ -171,7 +172,7 @@ def read(out,name):
 def run_arm(a,arm,out):
  files,script=prepare(a,arm,out)
  if a.prepare_only:return dict(arm=arm,status='prepared')
- row=dict(arm=arm,service=a.server,out=str(out),preflight=a.preflight,package=str(a.package)if arm=='candidate'else None)
+ row=dict(arm=arm,service=a.server,memcached_mix=a.memcached_mix,expected_entries=3 if a.memcached_mix else 2,out=str(out),preflight=a.preflight,package=str(a.package)if arm=='candidate'else None)
  try:
   execute(a.tree,out,'native',dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),30,files,script,timeout_seconds=600)
   data=read(out,'http-result.json');row['result']=json.loads(data) if data else None
@@ -214,8 +215,9 @@ def valid(row):
  if row.get('arm')=='candidate':
   p=row.get('publication') or {}
   if p.get('returncode')!=0 or p.get('publication_error')!=0 or p.get('restoration_error')!=0:return False
-  if p.get('linked_entries')!=2 or p.get('restored_entries')!=2:return False
-  if sum(p.get('loaded_programs',{}).values())!=2:return False
+  expected=row.get('expected_entries',2)
+  if p.get('linked_entries')!=expected or p.get('restored_entries')!=expected:return False
+  if sum(p.get('loaded_programs',{}).values())!=expected:return False
  if r.get('shutdown_returncode')!=0 or row.get('remaining_socket_entries')!=0 or r.get('shutdown_drain',{}).get('running_pids')!=[]:return False
  return bool(r.get('preflight')) or row.get('http_rps') is not None
 
@@ -223,6 +225,7 @@ def main():
  import argparse,statistics
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--server',choices=('nginx','apache','memcached'),default='nginx');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--prepare-memcached',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--memcached-mix',help='official memtier SET:GET ratio with monotonic template invalidation')
  p.add_argument('--request-classes',action='store_true',help='compare selected and other HTTP classes with the same total4threads/32connections');p.add_argument('--resume',action='store_true',help='resume uncompleted arms only after an explicitly recorded named bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
  if a.prepare_memcached:return prepare_memcached(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_apache:return prepare_apache(Path('/workspaces/store/apps/static'),a.prepare_only)
@@ -253,7 +256,7 @@ def main():
  if a.request_classes:
   r['median_other_throughput_delta']=statistics.median(x['other_throughput_delta']for x in pairs)if complete else None
   r['median_other_p99_delta_ms']=statistics.median(x['other_p99_delta_ms']for x in pairs)if complete else None
- r['service']=a.server
+ r['service']=a.server;r['memcached_mix']=a.memcached_mix
  (a.out/'cohort-result.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))
  if not complete:raise SystemExit(1)
 if __name__=='__main__':main()
