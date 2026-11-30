@@ -583,3 +583,16 @@ or original unchecked field facts. The whole18-member closure andnative
 storage package use shared image_source.compile_components;no Cubic table
 binding. Actual target binding/load/dispatch andport map stillrequire guest
 evidence. No new verifier or source-matching admission rule is introduced.
+
+Composition3107 completed0 in1.932704175s: one tcp_init_congestion_control
+text target with all18members,0Native-fallback entries and0producer failures.
+The2502664-byte unbound ELF keeps target port bytes1f90 in .rodata with an
+executable relocation in tcp_init_congestion_control (offset16); this is a
+global-data map input, not a folded port constant or Native auxiliary export.
+The Source export is one192-byte tcp_bbr_cong_ops named bbr,9deferred callback
+pointer initializers;owner,cong_avoid andpkts_acked are zero. Raw observation
+records include the callback names/offsets. Binding3118 completed0 in
+1.654940179s,retains one18-member target,operations_bindings[],and a constant
+pool. Bound ELF observations are retained separately. Neither artifact proves
+guest map creation,callback execution orverification tier. Package3122 is
+queued after3118;no duplicate submission and0BBRguest runs so far.
