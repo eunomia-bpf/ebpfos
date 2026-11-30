@@ -943,6 +943,47 @@ def release_trace_results(out,root,image):
     return summary
 
 
+def component_retention_results(out,root,image):
+    """Read the retained repair link and candidate program inventory snapshots."""
+    from tools.eval.composition.controller import receipt_loads
+    transaction=switch_record(root/'guest','tx-1-1.json')
+    bootstrap=switch_record(root/'guest','bootstrap-publication.json')
+    repairs={row['program_id']for row in receipt_loads(bootstrap)if row.get('program_id')}
+    loads={row['program_id']:row for row in receipt_loads(transaction)if row.get('program_id')}
+    snapshots=[];retained=[]
+    for path in sorted((root/'guest/capture').glob('*/*/*/*/*/programs.json.gz')):
+        moment=path.parent.name
+        programs=read_packed_json(path);by_id={row['id']:row for row in programs}
+        links=switch_record(path.parent,'links.begin.json')
+        repair_links=[row for row in links if repairs.intersection(
+            {row.get('prog_id'),*(m.get('prog_id')for m in row.get('members',[]))})]
+        snapshots.append(dict(moment=moment,path=str(path),
+            repair_programs=[row for row in programs if row['id']in repairs],repair_links=repair_links,
+            candidate_programs_present=len(loads.keys()&by_id.keys()),
+            candidate_programs_with_userspace_pids=sum(bool(row.get('pids'))for row in programs if row['id']in loads)))
+        if moment=='rollback':
+            for identity,load in loads.items():
+                observed=by_id.get(identity,{})
+                retained.append(dict(program_id=identity,program=load.get('program'),
+                    published=bool((load.get('publication')or{}).get('published')),
+                    observed_present=bool(observed),userspace_pids=json.dumps(observed.get('pids',[])),
+                    bytes_jited=observed.get('bytes_jited'),bytes_memlock=observed.get('bytes_memlock')))
+    write_csv(out/(image+'-candidate-retention.csv'),retained,
+        fields=None if retained else ['program_id','program','published','observed_present'])
+    (out/(image+'-repair-snapshots.json')).write_text(json.dumps(snapshots,indent=2)+'\n')
+    (out/(image+'-bootstrap-publication.json.gz')).write_bytes(gzip.compress(json.dumps(bootstrap).encode()))
+    summary=dict(bootstrap_program_ids=sorted(repairs),candidate_programs=len(loads),
+        published_present=sum(row['published']and row['observed_present']for row in retained),
+        published_absent=sum(row['published']and not row['observed_present']for row in retained),
+        unpublished_present=sum(not row['published']and row['observed_present']for row in retained),
+        unpublished_absent=sum(not row['published']and not row['observed_present']for row in retained),
+        published_reported_jit_bytes=sum(row['bytes_jited']or 0 for row in retained if row['published']),
+        published_reported_memlock_bytes=sum(row['bytes_memlock']or 0 for row in retained if row['published']),
+        scope='Program inventories and repair link snapshots; conservative guest-lifetime retention, not physical reclamation or private-worker execution proof')
+    (out/(image+'-retention-summary.json')).write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+
 def component_application_results(out,tree,manifest):
     arms=json.loads(manifest.read_text())['arms']
     def arm(record):
@@ -987,6 +1028,7 @@ def component_application_results(out,tree,manifest):
             else:destination.with_name(destination.name+'.gz').write_bytes(gzip.compress(source.read_bytes()))
         segmented=result.get('within_boot')
         if record.get('release_trace'):release_trace_results(out,root,record['image'])
+        if record.get('retained_bootstrap'):component_retention_results(out,root,record['image'])
         if segmented:
             for name in ('segments.csv','adjacent-pairs.csv','guest-adjacent-pairs.csv',
                          'within-boot-summary.json','guest-segment-observations.json'):
