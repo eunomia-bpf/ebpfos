@@ -575,3 +575,40 @@ and3retained records including a prior record. The production CLI dry run
 reports1368functions/315source files. These are host diagnostics;this change
 adds0guest runs and0new runtime verdicts. The measured table remains
 3changed-component pairs with2different exit-code pairs.
+
+### Completed source inventory, job 3032
+
+Job 3032 returns 0 after the request/collection repair. All 315 published
+source files have their dated listing cache: 1,456 unique listed commits,
+including 159 merges. All 1,297 directly listed single-parent commits occur
+in the resulting index (0 missing). Merge-member expansion produces 22,947
+unique member records. The retained cache has 7,286 patch files and 145
+comparison pages. These are inventory counts, not runtime verdicts.
+
+Of the indexed members, 1,705 modify a published source file, and 186 have
+a published function in a hunk heading. A hunk heading still does not prove
+that the named function's body changed. The inline-C detector identifies
+the same 3 existing candidates. Ten commits modify both a published source
+file and selftest files (20 distinct selftest paths); their production
+changes are attributed below rather than counted as published-body tests.
+
+| Commit | Production change attribution | Published-body test pairs established |
+|---|---|---:|
+| 08471914d6bb | alloc_mnt_ns; setup_net | 0 |
+| ec274bb4665c | __bpf_prog_free; bpf_timed_may_goto_save/restore | 0 |
+| 695e1408eb90 | ____dev_forward_skb | 0 |
+| bed1986a1932 | bpf_prog_ksym_set_name | 0 |
+| 9cfc28c9a8e6 | bpf_jit_supports_large_stack; bpf_prog_stack_limit | 0 |
+| 7f0f66c069ae | bpf_jit_supports_callx | 0 |
+| 4532e525b286 | EXPORT_SYMBOL_GPL declarations | 0 |
+| 8d75c338f0bc | NUMA/schedstats configuration handlers | 0 |
+| b54aa0edf059 | per-CPU global declarations | 0 |
+| c0e091f30f0d | bpf_sys_bpf_proto; bpf_kallsyms_lookup_name_proto | 0 |
+
+No additional supplied program pair is established by this inventory.
+The existing 9-row table retains 3 measured changed-component pairs,
+2 different exit-code pairs, and 6 rows without a measured pair. Their
+source-layout, source-configuration, source-prerequisite and
+published-context-only observations remain as recorded. This continuation
+adds 0 guest runs, 0 component builds and 0 runtime outcomes. The completed
+inventory step does not turn the 6 remaining rows into executed tests.
