@@ -7,3 +7,25 @@ host,client-runtime-diagnostic,127,,,memtier,,,remaining missinglibevent-core-2.
 2979,component-producer,0,,,memcached,,,2entries inet_accept/tcp_close;port11211 and noHTTPDate
 host,preflight-prepare-only,0,,,memcached,,,startup readiness repair and actual adapter;no guest yet
 2982,candidate-preflight,0,,,memcached,234931.97,0.551,234986GET misses0;2fastGET564B;2trusted pubrestore2/2 errors0;integrity0;drain0.101455s pids0 sockets0;leaderwakeups0
+2984,cohort,0,0,control,memcached,48294.28,2.927,requests=1448850;queued=0;bytes=0;misses_per_s=0.0;integrity=0;pub=0;restore=0;trusted=0;verified=0;drain_s=0.8777299529999993;pids=0;sockets=0;host_load1max=3.3;host_vcpu_wait_ms=15.05695
+2984,cohort,0,0,control,nginx-original-neighbour,20407.12,6.59,root cgroup;concurrent wrk4threads32connections30s
+2984,cohort,0,0,candidate,memcached,103950.31,2.511,requests=3118576;queued=3118576;bytes=879438432;misses_per_s=0.0;integrity=0;pub=2;restore=2;trusted=2;verified=0;drain_s=0.5868288709999945;pids=0;sockets=0;host_load1max=4.91;host_vcpu_wait_ms=23.47488
+2984,cohort,0,0,candidate,nginx-original-neighbour,22605.75,5.91,root cgroup;concurrent wrk4threads32connections30s
+2984,cohort,0,1,candidate,memcached,103903.68,2.511,requests=3117126;queued=3117126;bytes=879029532;misses_per_s=0.0;integrity=0;pub=2;restore=2;trusted=2;verified=0;drain_s=0.8264750319999976;pids=0;sockets=0;host_load1max=4.76;host_vcpu_wait_ms=21.05047
+2984,cohort,0,1,candidate,nginx-original-neighbour,22603.58,4.8,root cgroup;concurrent wrk4threads32connections30s
+2984,cohort,0,1,control,memcached,48314.52,2.879,requests=1449482;queued=0;bytes=0;misses_per_s=0.0;integrity=0;pub=0;restore=0;trusted=0;verified=0;drain_s=0.20300645100000025;pids=0;sockets=0;host_load1max=4.71;host_vcpu_wait_ms=15.265
+2984,cohort,0,1,control,nginx-original-neighbour,20593.87,6.19,root cgroup;concurrent wrk4threads32connections30s
+2984,cohort,0,2,control,memcached,47941.14,2.927,requests=1438266;queued=0;bytes=0;misses_per_s=0.0;integrity=0;pub=0;restore=0;trusted=0;verified=0;drain_s=0.5541912469999986;pids=0;sockets=0;host_load1max=5.0;host_vcpu_wait_ms=18.29729
+2984,cohort,0,2,control,nginx-original-neighbour,20116.76,5.9,root cgroup;concurrent wrk4threads32connections30s
+2984,cohort,0,2,candidate,memcached,106210.02,2.623,requests=3186335;queued=3186335;bytes=898546470;misses_per_s=0.0;integrity=0;pub=2;restore=2;trusted=2;verified=0;drain_s=0.8330776630000045;pids=0;sockets=0;host_load1max=5.06;host_vcpu_wait_ms=21.17243
+2984,cohort,0,2,candidate,nginx-original-neighbour,23166.28,5.04,root cgroup;concurrent wrk4threads32connections30s
+2984,cohort,0,3,candidate,memcached,100561.12,2.639,requests=3016899;queued=3016899;bytes=850765518;misses_per_s=0.0;integrity=0;pub=2;restore=2;trusted=2;verified=0;drain_s=0.8939345249999988;pids=0;sockets=0;host_load1max=4.89;host_vcpu_wait_ms=14.75672
+2984,cohort,0,3,candidate,nginx-original-neighbour,23208.69,4.85,root cgroup;concurrent wrk4threads32connections30s
+2984,cohort,0,3,control,memcached,46776.17,2.975,requests=1403298;queued=0;bytes=0;misses_per_s=0.0;integrity=0;pub=0;restore=0;trusted=0;verified=0;drain_s=0.05263319200000183;pids=0;sockets=0;host_load1max=4.96;host_vcpu_wait_ms=17.61927
+2984,cohort,0,3,control,nginx-original-neighbour,20534.57,5.92,root cgroup;concurrent wrk4threads32connections30s
+2984,cohort,0,4,control,memcached,49924.92,2.815,requests=1497761;queued=0;bytes=0;misses_per_s=0.0;integrity=0;pub=0;restore=0;trusted=0;verified=0;drain_s=0.30351350499999796;pids=0;sockets=0;host_load1max=6.26;host_vcpu_wait_ms=18.89214
+2984,cohort,0,4,control,nginx-original-neighbour,20602.11,5.92,root cgroup;concurrent wrk4threads32connections30s
+2984,cohort,0,4,candidate,memcached,104234.26,2.431,requests=3127042;queued=3127042;bytes=881825844;misses_per_s=0.0;integrity=0;pub=2;restore=2;trusted=2;verified=0;drain_s=0.7089832999999999;pids=0;sockets=0;host_load1max=6.11;host_vcpu_wait_ms=28.43456
+2984,cohort,0,4,candidate,nginx-original-neighbour,22982.76,4.86,root cgroup;concurrent wrk4threads32connections30s
+2984,paired-median,0,all5,candidate-control,memcached,55589.159999999996,-0.3679999999999999,throughput_pct=115.05684005553611
+2984,paired-median,0,all5,candidate-control,nginx-original-neighbour,2380.649999999998,-1.0599999999999996,throughput_pct=11.555369814062733

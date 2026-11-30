@@ -6,7 +6,7 @@ Reuse the existing inet_accept/tcp_close component producer and receive implemen
 
 Use official memcached1.6.24Ubuntu binary and official memtier_benchmark2.6.1Ubuntu asset,staged in the existing canonical app base. Planned memtier load:ASCII,read-only ratio0:1,key:1 only,pipeline1,4threads/8clients each,30seconds,5second warmup. Concurrent nginx8081 uses unchanged wrk4threads32connections30seconds outside/memcached. Compare five alternating control/candidate pairs once after finite protocol/counter preflight;report every per-service ops/s,p99,error/counter/pub/restore/integrity/drain and host observation. Real Memcached without the component is the required matched baseline. Raw paths are in the existing tree;plan review precedes guest execution.
 
-Userspace staging is setup only. Primary client metrics and percentile format follow the official [memtier documentation](https://github.com/redis/memtier_benchmark/tree/2.6.1). Kernel/compiler/source image remain frozen. Implementation and plan review pending.
+Userspace staging is setup only. Primary client metrics and percentile format follow the official [memtier documentation](https://github.com/redis/memtier_benchmark/tree/2.6.1). Kernel/compiler/source image remain frozen. Plan and implementation reviews completed;independent final-result review pending.
 
 Plan review confirmed official memtier key generation and wire format:11byte get key:1 CRLF,read-only ratio0:1 does not autoSET. The object is created before publication with flags0/TTL0 and never mutated during timing. Claim excludes LRU/hit-statistics/expiry equivalence. Native oracle first sends version on that connection to delegate it,then fully reads VALUE lengths and END. Percentile keys follow actual vendorJSON;latencies are milliseconds. No extra baseline or threshold.
 
@@ -17,3 +17,22 @@ Runtime staging2972 returned0 for the four named libevent packages;host loader t
 Runtime staging2978 returned0 and the client loads;component producer2979 returned0 with2entries. Guest adapter reuses the existing finite preflight and alternating-pair runner:ASCII seed/native oracle/fallbacks,official memtier JSON,concurrent unchanged nginx. Implementation review found daemonization-before-listen race;seed now waits for the actual11211connection before SET (5second existing socket timeout). Other protocol/metric/scope checks confirmed. Host pycompile and separate preflight prepare-only both0 before guest submission.
 
 KVM preflight2982 returned0:2actual fastGET/564bytes;five alternate forms plusfragment andbefore/after match original;integrity0. Official1second memtier completed234986GET at234931.97ops/s,p99.551ms,misses0;kernelqueued234986/66266052bytes. These are setup numbers,not the cohort.2trusted/0verified,publication/restoration2/2/errors0;shutdown0,drain.101455s,pids0/sockets0. nginx peer reports root cgroup.0wakeups covers recorded leaderIDs only.
+
+
+2984 completed five alternating pairs/ten30second arms once,returncode0. Official metrics:
+
+|Pair|Image GET/s|Image p99 ms|Image neighbour req/s|Image neighbour p99 ms|Scoped GET/s|Scoped p99 ms|Scoped neighbour req/s|Scoped neighbour p99 ms|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|0|48294.28|2.927|20407.12|6.59|103950.31|2.511|22605.75|5.91|
+|1|48314.52|2.879|20593.87|6.19|103903.68|2.511|22603.58|4.8|
+|2|47941.14|2.927|20116.76|5.9|106210.02|2.623|23166.28|5.04|
+|3|46776.17|2.975|20534.57|5.92|100561.12|2.639|23208.69|4.85|
+|4|49924.92|2.815|20602.11|5.92|104234.26|2.431|22982.76|4.86|
+
+Median paired Memcached delta:+55589.16GET/s,+115.056840% (2.150568x),p99-.368ms (-12.782216%). Original-policy nginx neighbour:+2380.65req/s,+11.555370%,p99-1.06ms (-17.905405%). The neighbour remains root/image;reduced server work can release shared guest resources,so retaining its policy does not imply unchanged performance.
+
+All22803635client GETs completed;15565978in candidate arms. Each candidate queued counter exactly equals official completed Count,with282response bytes each:counter agreement here,not a general exact-attribution proof. All arms:0misses,command returncodes0,20before/after byte comparisons equal,integrity0,shutdown0,drain pids0/sockets0. Each candidate loads2trusted/0verified and publishes/restores2/2 witherrors0. Arena compat isolation is not verification;trusted execution is not a safety proof. Per-arm queue/byte/drain/host values remain in results.csv and raw.
+
+Scope:one immutable256byte,flags0,TTL0 ASCII GET key,32connections/pipeline1. No mutable-cache invalidation,expiry,LRU/hit-statistics equivalence,all-command or general safety claim. Fallbacks/fragmentation are finite preflight observations.0wakeups covers leaderIDs,not all workers. Native-versus-BPF and shared-host effects limit isolated causal attribution;all five pairs remain. Raw:results/memcached-tcp-20261130 -> tree/raw/memcached-tcp-20261130,including prior setup/preflight.
+
+All-arm host load1 maximum range3.30–6.26;four-vCPU runqueue wait14.75672–28.43456ms per measured arm. Shutdown drain.052633–.893935s. Candidate queued response bytes total4389605796. No outlier exclusion or host-quiescence selection.
