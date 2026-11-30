@@ -47,3 +47,17 @@ pick_next_task_fair entry for the same source patch so the inlined decision
 is replaced as part of one component. No noinline attribute, new entry,
 hook or kernel change is introduced. The producer and runtime still decide
 whether that compiled component can be emitted and loaded.
+
+
+2943 emits one component for the resident pick_next_task_fair caller,
+return 0 in 18.224 s, sampled peak PSS 480728064 B.
+This includes the patched inlined newidle decision; it does not create an
+out-of-line native sched_balance_newidle. The same existing runtime tier
+selection will report loading and publication independently.
+
+The common scheduler runner now accepts either PostgreSQL or CockroachDB,
+with configured default/global/scoped phase selection. CockroachDB keeps
+256 MiB cache, 256 MiB SQL memory and a 1 GiB temporary guest store in all
+phases. Its own workload __result totals supply cumulative ops/s and p99
+using the upstream formatter's fields. No per-operation trace is added.
+Both server/client cgroup memberships and overlapping windows are retained.

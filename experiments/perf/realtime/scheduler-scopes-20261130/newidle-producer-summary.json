@@ -1,0 +1,12 @@
+{
+  "job": 2943,
+  "trial": "1796038438934186747",
+  "returncode": 0,
+  "queue_interval_seconds": 18.224371,
+  "target": "pick_next_task_fair",
+  "entries": 1,
+  "object_bytes": 170928,
+  "peak_pss_bytes": 480728064,
+  "memory_reference_exceeded": false,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ni-random-off-20261130/package"
+}

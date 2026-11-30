@@ -934,10 +934,16 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_afte
 
 
 def scheduler_scopes(tree,applications,raw,package,config,prepare_only=False):
-    'Concurrent nginx/PostgreSQL under default, global and scoped bodies.'
+    'Concurrent nginx/database under default, global and scoped bodies.'
     from tools.toolchain import HOME
     raw.mkdir(parents=True,exist_ok=True)
-    files=application_files(applications,('nginx','database'),'postgres')
+    database=config.get('database_application','postgres')
+    apps=('nginx',database)
+    files=application_files(applications,('nginx','database') if database=='postgres' else ('nginx',),'postgres')
+    if database=='cockroach':
+        from tools.eval.workloads.applications import runtime_dependencies
+        files['usr/local/bin/cockroach']=applications/'cockroach'
+        files.update(runtime_dependencies({'usr/local/bin/cockroach':applications/'cockroach'},()))
     files['usr/local/bin/image-link']=HOME/'llvm-bpf/bin/image-link'
     files.update({'version/'+name:Path(source) for name,source in
                   json.loads((package/'files.json').read_text()).items()})
@@ -946,21 +952,29 @@ def scheduler_scopes(tree,applications,raw,package,config,prepare_only=False):
     postgres=application_launch(('database',),'postgres',5,20,1).removeprefix(SETUP)
     postgres=postgres[:postgres.index('pgbench --random-seed')]
     postgres=postgres.replace('shared_buffers=128MB','shared_buffers=128MB -c max_connections=300')
+    setups={'nginx':nginx,'postgres':postgres}
+    if database=='cockroach':
+        setups['cockroach']='cockroach start-single-node --insecure --listen-addr=127.0.0.1:26257 --http-addr=127.0.0.1:8081 --store=path=/tmp/cockroach-data,size=1GiB --cache=256MiB --max-sql-memory=256MiB --pid-file=/tmp/cockroach.pid --background > /output/cockroach-start.txt 2> /output/cockroach-start.stderr\n'\
+            +'cockroach workload init kv \'postgresql://root@127.0.0.1:26257/kv?sslmode=disable\' > /output/cockroach-init.txt 2> /output/cockroach-init.stderr\n'
     script=SETUP+'''bb=/bin/busybox
 $bb mkdir -p /sys/fs/cgroup
 $bb mount -t cgroup2 none /sys/fs/cgroup
 $bb mkdir -p /sys/fs/cgroup/sched-nginx /sys/fs/cgroup/sched-postgres
 '''
-    for app,setup in (('nginx',nginx),('postgres',postgres)):
+    script=script.replace('sched-postgres','sched-'+database)
+    for app in apps:
+        setup=setups[app]
         script+=f'( echo 0 > /sys/fs/cgroup/sched-{app}/cgroup.procs\n'+setup+'\n)\n'
-    for app in ('nginx','postgres'):
+    for app in apps:
         script+=f'$bb stat -c %i /sys/fs/cgroup/sched-{app} > /output/{app}-cgroup-id\n'
     phases=[]
     for mode in config['phases']:
         output=f'/output/{mode}'
-        commands={
-            'nginx':f'wrk --latency -t{config["nginx_threads"]} -c{config["nginx_connections"]} -d@SECONDS@s http://127.0.0.1:8080/',
-            'postgres':f'pgbench --random-seed=42 -n -M prepared -S -c{config["postgres_clients"]} -j{config["postgres_threads"]} -T@SECONDS@ -r -h /tmp/pg/socket -U postgres postgres'}
+        commands={'nginx':f'wrk --latency -t{config["nginx_threads"]} -c{config["nginx_connections"]} -d@SECONDS@s http://127.0.0.1:8080/'}
+        if database=='cockroach':
+            commands['cockroach']=f"cockroach workload run kv --concurrency={config['cockroach_concurrency']} --read-percent={config['cockroach_read_percent']} --duration=@SECONDS@s 'postgresql://root@127.0.0.1:26257/kv?sslmode=disable'"
+        else:
+            commands['postgres']=f'pgbench --random-seed=42 -n -M prepared -S -c{config["postgres_clients"]} -j{config["postgres_threads"]} -T@SECONDS@ -r -h /tmp/pg/socket -U postgres postgres'
         phase='bb=/bin/busybox\nset +e\n'
         for label,seconds in (('warm',config['warmup_seconds']),('timed',config['duration_seconds'])):
             for app,command in commands.items():
@@ -974,13 +988,13 @@ $bb cat /proc/uptime > {output}/{app}-{label}-end
 ) &
 pid_{app}=$!
 '''
-            phase+='wait "$pid_nginx"\nwait "$pid_postgres"\n'
-        phase+=f'$bb cat /sys/fs/cgroup/sched-nginx/cgroup.procs > {output}/nginx-members\n$bb cat /sys/fs/cgroup/sched-postgres/cgroup.procs > {output}/postgres-members\n'
+            phase+=f'wait "$pid_nginx"\nwait "$pid_{database}"\n'
+        phase+=f'$bb cat /sys/fs/cgroup/sched-nginx/cgroup.procs > {output}/nginx-members\n$bb cat /sys/fs/cgroup/sched-{database}/cgroup.procs > {output}/{database}-members\n'
         child=raw/(mode+'.sh');child.write_text(phase);files[child.name]=child;phases.append(child)
         script+=f'$bb mkdir -p {output}\n'
         command=f'$bb sh /{child.name}'
-        if mode!='global-off':
-            scope='--cgroup /sys/fs/cgroup/sched-nginx ' if mode=='nginx-on-postgres-off' else ''
+        if mode!=config.get('default_phase','global-off'):
+            scope='--cgroup /sys/fs/cgroup/sched-'+config.get('scoped_application','nginx')+' ' if mode==config.get('scoped_phase','nginx-on-postgres-off') else ''
             command=f'/usr/local/bin/image-link --result {output}/publication.json --jit-metadata '+scope+'/version/image.tsv -- '+command
         script+=f'set +e\n{command} > {output}/controller.stdout 2> {output}/controller.stderr\necho $? > {output}/controller.rc\nset -e\n'
     script+='''su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop' postgres > /output/database-stop.txt 2>&1
@@ -989,7 +1003,13 @@ cp /tmp/pg/server.log /output/database-server.log
 dmesg > /output/dmesg
 echo done > /output/done
 '''
-    script=script.replace('$bb mkdir -p /output/global-off','echo CASE_REALTIME_START > /dev/console\n$bb mkdir -p /output/global-off',1)
+    if database=='cockroach':
+        stop=script.index("su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop'")
+        end=script.index('nginx -p /tmp/nginx/',stop)
+        script=script[:stop]+'$bb kill -TERM "$($bb cat /tmp/cockroach.pid)"\n'+script[end:]
+        script=script.replace('cp /tmp/pg/server.log /output/database-server.log\n','')
+    first='$bb mkdir -p /output/'+config['phases'][0]
+    script=script.replace(first,'echo CASE_REALTIME_START > /dev/console\n'+first,1)
     script=script.replace('dmesg > /output/dmesg','echo CASE_REALTIME_END > /dev/console\ndmesg > /output/dmesg',1)
     for child in phases:subprocess.run(['sh','-n',str(child)],check=True)
     subprocess.run(['sh','-n'],input=script,text=True,check=True)
@@ -1018,7 +1038,7 @@ def scheduler_scope_report(raw,config):
         publication=retained('publication.json')
         receipt=json.loads(publication) if publication else {}
         metrics[mode]=dict(publication=receipt,controller_rc=retained('controller.rc').strip())
-        for app in ('nginx','postgres'):
+        for app in ('nginx',config.get('database_application','postgres')):
             text=retained(app+'-timed.txt');stderr=retained(app+'-timed.stderr')
             if app=='nginx':
                 rate=number(r'Requests/sec:\s+([\d.]+)',text)
@@ -1027,13 +1047,20 @@ def scheduler_scope_report(raw,config):
                 errors=re.search(r'Socket errors: connect (\d+), read (\d+), write (\d+), timeout (\d+)',text)
                 errors=dict(zip(('connect','read','write','timeout'),map(int,errors.groups()))) if errors else {key:0 if text else None for key in ('connect','read','write','timeout')}
                 errors['http']=number(r'Non-2xx or 3xx responses: (\d+)',text) or (0 if text else None)
+            elif app=='cockroach':
+                final=text.rsplit('__result\n',1)[-1].splitlines() if '__result\n' in text else []
+                columns=final[0].split() if final else []
+                rate=float(columns[3]) if len(columns)>=9 else None
+                latency=float(columns[7]) if len(columns)>=9 else None
+                errors=dict(workload_errors=int(columns[1]) if len(columns)>=9 else None,
+                            operations=int(columns[2]) if len(columns)>=9 else None)
             else:
                 rate=number(r'^tps = ([\d.]+)',text)
                 latency=number(r'latency average = ([\d.]+) ms',text)
                 errors=dict(failed_transactions=number(r'number of failed transactions:\s*(\d+)',text),
                             error_messages=len(re.findall(r'ERROR|FATAL',stderr)))
             item=dict(phase=mode,application=app,throughput=rate,
-                latency_ms=latency,latency_metric='p99' if app=='nginx' else 'average',
+                latency_ms=latency,latency_metric='average' if app=='postgres' else 'p99',
                 returncode=retained(app+'-timed.rc').strip(),errors=json.dumps(errors,sort_keys=True),
                 start_uptime=retained(app+'-timed-start').strip(),end_uptime=retained(app+'-timed-end').strip(),
                 cgroup=retained(app+'-timed-cgroup').strip(),publication_rc=receipt.get('returncode'),
@@ -1082,11 +1109,11 @@ def main():
                         help='optional static figure for the retained cyclictest report; requires matplotlib')
     parser.add_argument('--report-input', type=Path,
                         help='retained arm directory for event or host-scheduler reduction')
-    parser.add_argument('phase', choices=('scheduler-scopes', 'scheduler-scopes-report', 'pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-pairs', 'ros2-pairs-report', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
+    parser.add_argument('phase', choices=('scheduler-newidle', 'scheduler-newidle-report', 'scheduler-scopes', 'scheduler-scopes-report', 'pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-pairs', 'ros2-pairs-report', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
-    if args.phase in ('scheduler-scopes','scheduler-scopes-report'):
-        config=json.loads((raw/'config.json' if args.phase.endswith('-report') else HERE/'scheduler-scopes-20261130/config.json').read_text())
+    if args.phase in ('scheduler-newidle','scheduler-newidle-report','scheduler-scopes','scheduler-scopes-report'):
+        config=json.loads((raw/'config.json' if args.phase.endswith('-report') else HERE/'scheduler-scopes-20261130'/('newidle-config.json' if args.phase.startswith('scheduler-newidle') else 'config.json')).read_text())
         if args.phase.endswith('-report'):scheduler_scope_report(raw,config)
         else:scheduler_scopes(args.tree,args.applications,raw,args.loop_package,config,args.dry_run)
         return
