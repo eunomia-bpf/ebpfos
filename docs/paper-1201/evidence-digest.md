@@ -1487,6 +1487,83 @@ EEVDF fresh plan review无使比较失效的defect，允许现有producer/finite
 
 Apache fast-hit多 **29**，share **1.0000173070369816**是counter/window边界，不当成逐请求双射。Mem readable span **28.779491928s**，两guest CPU counters均unknown。Queue/controller/benchmark/complete均0、各两benchmark commands0、integrity0/shutdown0/sockets0/PIDs0；drain分别 **1.034154957 / 0.078809680s**。DATA核对3wrk+1memtier原始指标、两实际pub、4before/after bytepairs及statuses一致。独立source review0blockers；保留旧trusted cohorts/Native controls，shared host和单candidate限制随数字报告。
 
+**Callback2509 object identity**（a740570132）：frozen c6426300d8 Native、immutable2470 package、4vCPU2GiB/host0–3，11×30s segments/10updates；continuous HTTP/Redis-AOF/PostgreSQL c16j4/libbpf build。Untimed诊断在loader/controller退出后100writes、保留10FD（不是BPF program refs）。Functional pass，实际 **842trusted/0normal-verified**、entries **800/800**、ops **36/36**、errors0；Redis **8000/0mismatch/0clienterror**，builds **44/0build-ELF-validationerrors**；原Frozen CC/LD/AR **0/0/0**字段原样保留。Trusted compat提供隔离，不提供verification。
+
+完整queue-call boundary joins和stock queue/start/end triples各 **1819**，post-loader完成 **100**；同CPU/PID的entry/return边界各仅一个queue event，work/callback/inode/device两端一致，不用nearest timestamp。全部100直接识别device254:0上10kept inodes15、17、20–27、每个10triples；Linux kernel dev_t按major/minor解码。**58**另外处于同object唯一write interval；**42**不作唯一source-write归因；containing interval内queue PID与witness PID匹配 **0**。DATA独立CSV重数100inode-match/58object-write-match/0PID-write-match与10×10inode一致；100object identity不等于100per-write provenance。Unmatched/pending/running/unreturned **0**；release probe errors **0**、callback probe errors **2**，unsupported constructor-return/process_one_work-entry probes仍EINVAL，queue/queue_return及3stock event probes启用。
+
+同boot BPF_PROG_INFO/BTF将private ext4_end_io_rsv_work与program158关联；post-loader conservative marker **840.430000s**，last callback end **841.054573s**，同address bpf_jit_free **entry911.030919s**，晚 **69.976346s**。本run无observed callback-after-cleanup/panic；function entry不是physical-page reclamation witness，也不是complete escape coverage或historical2472修复证明。旧2507的1830triples/100post-loader/1write-PID correlation/99other-PID来源unknown保持独立，不能拿2509files回填。2294 corrected release与2295 retention regression已存在；本run用2470，不能据此声称验证2294。Reader2510rc0、requested attachments missing0、每CSV<1MB；完整archives/segments/app observations/raw-queue-records.csv都保留，无新gate/runtime admission。
+
+2509 HTTP continuity两端330s：selected **2911667requests/maxgap7818.223557ms**，peer **2798897/maxgap1029.460340ms**，两端connection errors0/passedTrue；gap随结果保留。下表是原native-segments.csv的66条application/segment观测，含窗口外晚完成；一次boot的连续状态，不当66次独立重复。
+
+| segment / variant / app / side | requests / rate | p99 / median / max ms | completions after end | duration s / host maxload / wait ms / readable vCPUs |
+|---|---|---|---|---|
+| 0/image/http/selected | 73924/2449.0059232566136 | 8.793416/0.924069/259.794343 | 4 | 30.185308781000458/8.85/24054.87564/4 |
+| 0/image/http/peer | 71760/2377.315419253485 | 9.009838/0.940825/256.933396 | 4 | 30.185308781000458/8.85/24054.87564/4 |
+| 0/image/redis/selected | 31248/1035.2055772133904 | 22.897057/1.865888/253.328893 | 4 | 30.185308781000458/8.85/24054.87564/4 |
+| 0/image/redis-get/selected | 31578/1046.1380477868804 | 22.709902/1.829477/254.261497 | 4 | 30.185308781000458/8.85/24054.87564/4 |
+| 1/upstream/http/selected | 77178/2556.8148710083265 | 8.710553/0.8219505/360.147123 | 4 | 30.185212419999516/8.22/23700.271896/4 |
+| 1/upstream/http/peer | 64421/2134.190712446907 | 9.72724/1.059293/359.289488 | 4 | 30.185212419999516/8.22/23700.271896/4 |
+| 1/upstream/redis/selected | 32410/1073.7045527142432 | 28.353302/1.510092/340.410629 | 4 | 30.185212419999516/8.22/23700.271896/4 |
+| 1/upstream/redis-get/selected | 32440/1074.6984168481965 | 28.156743/1.5086805/341.026311 | 4 | 30.185212419999516/8.22/23700.271896/4 |
+| 2/image/http/selected | 77126/2581.630818358337 | 8.755375/0.7940715/273.01902 | 4 | 29.874914512000032/8.49/23958.149139/4 |
+| 2/image/http/peer | 72386/2422.969276478575 | 8.826152/0.889418/272.185813 | 4 | 29.874914512000032/8.49/23958.149139/4 |
+| 2/image/redis/selected | 27169/909.4251964833863 | 31.161411/1.979081/284.853654 | 4 | 29.874914512000032/8.49/23958.149139/4 |
+| 2/image/redis-get/selected | 27333/914.9147519408297 | 30.575553/1.945527/285.915317 | 4 | 29.874914512000032/8.49/23958.149139/4 |
+| 3/upstream/http/selected | 75909/2557.5799537655053 | 8.725813/0.807158/110.162016 | 4 | 29.68001054600063/8.49/23712.142039/4 |
+| 3/upstream/http/peer | 63977/2155.558533270834 | 9.923816/1.04305/109.457628 | 4 | 29.68001054600063/8.49/23712.142039/4 |
+| 3/upstream/redis/selected | 27582/929.3123382571258 | 30.874074/2.003008/105.053772 | 4 | 29.68001054600063/8.49/23712.142039/4 |
+| 3/upstream/redis-get/selected | 27807/936.8931980971611 | 30.437336/1.992099/105.36889 | 4 | 29.68001054600063/8.49/23712.142039/4 |
+| 4/image/http/selected | 80550/2667.979023168673 | 8.567083/0.754581/320.119814 | 4 | 30.191391799000485/8.23/23949.356343/4 |
+| 4/image/http/peer | 64816/2146.837099512113 | 9.661476/1.08092/318.36238 | 4 | 30.191391799000485/8.23/23949.356343/4 |
+| 4/image/redis/selected | 28718/951.1982816555923 | 25.211165/2.054491/321.365002 | 4 | 30.191391799000485/8.23/23949.356343/4 |
+| 4/image/redis-get/selected | 28800/953.9142876133803 | 25.414741/2.043906/322.97759 | 4 | 30.191391799000485/8.23/23949.356343/4 |
+| 5/upstream/http/selected | 76815/2547.62650798745 | 8.795514/0.827581/409.519477 | 4 | 30.15159394800048/8.15/24004.70235/4 |
+| 5/upstream/http/peer | 70004/2321.73463601059 | 9.301851/0.9279215/409.059482 | 4 | 30.15159394800048/8.15/24004.70235/4 |
+| 5/upstream/redis/selected | 27904/925.4568779389678 | 32.22813/1.828443/299.2151 | 4 | 30.15159394800048/8.15/24004.70235/4 |
+| 5/upstream/redis-get/selected | 28176/934.4779598913544 | 32.492247/1.808198/300.087713 | 4 | 30.15159394800048/8.15/24004.70235/4 |
+| 6/image/http/selected | 79061/2646.844130550268 | 8.433317/0.794974/487.286776 | 4 | 29.869911524999225/8.38/24365.702948/4 |
+| 6/image/http/peer | 70976/2376.1704128449655 | 8.926768/0.922782/489.187948 | 4 | 29.869911524999225/8.38/24365.702948/4 |
+| 6/image/redis/selected | 32609/1091.7005888252575 | 25.086361/1.562933/488.808272 | 4 | 29.869911524999225/8.38/24365.702948/4 |
+| 6/image/redis-get/selected | 32568/1090.327970096016 | 25.152127/1.562649/488.455515 | 4 | 29.869911524999225/8.38/24365.702948/4 |
+| 7/upstream/http/selected | 75866/2515.771524424969 | 8.502709/0.8523945/347.729033 | 4 | 30.156156575999375/8.16/24272.474704/4 |
+| 7/upstream/http/peer | 69878/2317.205106157804 | 9.14839/0.9330925/321.298612 | 4 | 30.156156575999375/8.16/24272.474704/4 |
+| 7/upstream/redis/selected | 28385/941.2671647484083 | 27.899971/1.938829/395.084237 | 4 | 30.156156575999375/8.16/24272.474704/4 |
+| 7/upstream/redis-get/selected | 28432/942.8257187996035 | 28.326519/1.9347465/348.061519 | 4 | 30.156156575999375/8.16/24272.474704/4 |
+| 8/image/http/selected | 76241/2560.134024229351 | 8.347639/0.857392/562.46302 | 4 | 29.780081542000516/8.07/24060.580613/4 |
+| 8/image/http/peer | 67832/2277.7640787965183 | 9.378397/1.0036505/559.749109 | 4 | 29.780081542000516/8.07/24060.580613/4 |
+| 8/image/redis/selected | 34168/1147.3440712984939 | 23.687025/1.493122/570.731293 | 4 | 29.780081542000516/8.07/24060.580613/4 |
+| 8/image/redis-get/selected | 34205/1148.586512490195 | 23.867312/1.492671/571.125924 | 4 | 29.780081542000516/8.07/24060.580613/4 |
+| 9/upstream/http/selected | 77345/2561.4324571869493 | 8.449888/0.838431/441.827899 | 4 | 30.195994347999658/8.65/24236.336933/4 |
+| 9/upstream/http/peer | 67862/2247.3841800972364 | 9.635501/0.968729/438.941066 | 4 | 30.195994347999658/8.65/24236.336933/4 |
+| 9/upstream/redis/selected | 28562/945.8870494818494 | 31.433157/1.7007415/503.588685 | 4 | 30.195994347999658/8.65/24236.336933/4 |
+| 9/upstream/redis-get/selected | 28688/950.0597883738989 | 31.839412/1.7000615/503.49575 | 4 | 30.195994347999658/8.65/24236.336933/4 |
+| 10/image/http/selected | 83954/2772.8906652318456 | 7.978414/0.760405/332.836304 | 4 | 30.276707643999544/9.03/24412.724354/4 |
+| 10/image/http/peer | 66408/2193.3692652728446 | 9.142464/1.06004/332.317169 | 4 | 30.276707643999544/9.03/24412.724354/4 |
+| 10/image/redis/selected | 30189/997.1031313896203 | 24.040862/1.884493/334.549164 | 4 | 30.276707643999544/9.03/24412.724354/4 |
+| 10/image/redis-get/selected | 30296/1000.6372012514472 | 23.967086/1.8700925/332.001178 | 4 | 30.276707643999544/9.03/24412.724354/4 |
+| 0/image/postgres/selected | 16191/536.3867607738737 | 184.589/16.281/567.037 |  | 30.185308781000458/8.85/24054.87564/4 |
+| 1/upstream/postgres/selected | 14709/487.29158487731576 | 230.59/16.477/1063.821 |  | 30.185212419999516/8.22/23700.271896/4 |
+| 2/image/postgres/selected | 14485/484.8549439089349 | 219.489/17.368/583.71 |  | 29.874914512000032/8.49/23958.149139/4 |
+| 3/upstream/postgres/selected | 14885/501.5159943063345 | 213.968/17.64/695.2 |  | 29.68001054600063/8.49/23712.142039/4 |
+| 4/image/postgres/selected | 15076/499.34763194650424 | 192.934/17.8325/525.327 |  | 30.191391799000485/8.23/23949.356343/4 |
+| 5/upstream/postgres/selected | 13117/435.0350440053555 | 265.291/18.765/870.908 |  | 30.15159394800048/8.15/24004.70235/4 |
+| 6/image/postgres/selected | 14897/498.72929779293634 | 215.611/16.306/685.855 |  | 29.869911524999225/8.38/24365.702948/4 |
+| 7/upstream/postgres/selected | 13713/454.73301497956396 | 226.386/18.762/585.218 |  | 30.156156575999375/8.16/24272.474704/4 |
+| 8/image/postgres/selected | 16735/561.9527930572551 | 207.733/13.539/751.8 |  | 29.780081542000516/8.07/24060.580613/4 |
+| 9/upstream/postgres/selected | 14633/484.6007000583959 | 237.861/16.606/682.294 |  | 30.195994347999658/8.65/24236.336933/4 |
+| 10/image/postgres/selected | 14618/482.8133947680768 | 221.003/17.3535/821.97 |  | 30.276707643999544/9.03/24412.724354/4 |
+| 0/image/build/selected | 4/0.1325147948301831 | 7893.669976/7426.445466499999/7893.669976 |  | 30.185308781000458/8.85/24054.87564/4 |
+| 1/upstream/build/selected | 5/0.16564402232555434 | 7865.920335/7393.159844/7865.920335 |  | 30.185212419999516/8.22/23700.271896/4 |
+| 2/image/build/selected | 4/0.13389159652300583 | 7515.353038/7444.60668/7515.353038 |  | 29.874914512000032/8.49/23958.149139/4 |
+| 3/upstream/build/selected | 3/0.1010781312004705 | 8181.271941/8106.85877/8181.271941 |  | 29.68001054600063/8.49/23712.142039/4 |
+| 4/image/build/selected | 4/0.1324880955018584 | 7852.909424/7681.767492999999/7852.909424 |  | 30.191391799000485/8.23/23949.356343/4 |
+| 5/upstream/build/selected | 4/0.1326629698880401 | 8099.466177/7925.172118/8099.466177 |  | 30.15159394800048/8.15/24004.70235/4 |
+| 6/image/build/selected | 4/0.13391402236502284 | 8036.372783/7373.054913/8036.372783 |  | 29.869911524999225/8.38/24365.702948/4 |
+| 7/upstream/build/selected | 4/0.1326428979740579 | 7826.608402/7790.118453/7826.608402 |  | 30.156156575999375/8.16/24272.474704/4 |
+| 8/image/build/selected | 4/0.1343179666703926 | 7623.679111/7432.6441030000005/7623.679111 |  | 29.780081542000516/8.07/24060.580613/4 |
+| 9/upstream/build/selected | 4/0.13246790133489944 | 8584.764409/7886.6728915/8584.764409 |  | 30.195994347999658/8.65/24236.336933/4 |
+| 10/image/build/selected | 4/0.13211476118978704 | 9344.764399/7883.2802605/9344.764399 |  | 30.276707643999544/9.03/24412.724354/4 |
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1813,6 +1890,8 @@ Apache fast-hit多 **29**，share **1.0000173070369816**是counter/window边界�
 | case 1 mixed normal-close host准备与请求 | host / 3088、3089 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`（93b8f07caa、73763908cd） | 两manifest各1verified/1trusted request；runner4insert/1delete，host checks0、671/675files齐全；VIEW各2GiB/available26GiB。3085独立review6metrics/2pub/6old3056rows一致、warm0/NaN保留；mixed review0blockers，无新control/五对序列 |
 | case 1 Apache mixed normal-close service | 3088 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（74d67cdda4） | worker0/30s；55699.48req/s/p9914.91ms，peer11527.73/31.54；实际1verified1trusted、pubrestore2/2/errors0；1675619requests/1675648hits（+29）/7208637696B；drain1.034154957s/PIDs0/sockets0，host7.3/wait57432.698796ms/final missing0；单candidate不算新ratio |
 | case 1 Memcached mixed normal-close service | 3089 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（74d67cdda4） | worker0/30s；64157.31GET/s/p999.343ms，peer12263.48/31.60；实际1verified1trusted、pubrestore2/2/errors0；1924725requests=hits/542772450B；drain0.078809680s/PIDs0/sockets0，host7.3/wait53478.906724ms/final missing4；单candidate不算新ratio |
+| Native2470 callback object identity | 2509 | `experiments/final-real-applications/component-within-boot-20261123/ext4-native-2509/analysis.md`、`results.csv`（a740570132） | 11segments/10updates、842trusted0verified、entries800/800 ops36/36 errors0；8000keys/0mismatch、44builds/0errors；1819boundary joins=triples，100post-loader inodejoined/58object-write/0PID-write；42write来源unknown，probeerrors0/2；lastend841.054573s/free-entry911.030919s（69.976346s），非physical reclamation |
+| callback2509 host reader | 2510 | `experiments/final-real-applications/component-within-boot-20261123/ext4-native-2509/native-post-loader-callbacks.csv`、`raw-queue-records.csv`（a740570132） | reader0/missing requested attachments0、每CSV<1MB；DATA重数100inode-match/10inodes×10、58/42object-write matches、0PID-write；旧2507的1830/100/1/99归因unknown保留，不混入此boot |
 
 ### 9.5 其它真实负载
 
