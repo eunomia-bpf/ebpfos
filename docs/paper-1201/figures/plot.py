@@ -41,6 +41,12 @@ def render(path):
                          'axes.spines.right': False})
     fig, axes = plt.subplots(grid_rows, columns, figsize=(width, height), squeeze=False)
     for ax, (panel, values) in zip(axes.flat, panels.items()):
+        if all(not row['value'] for row in values):
+            ax.set_axis_off()
+            ax.set_title(panel, loc='left', fontsize=10, weight='bold')
+            ax.text(.05, .55, '\n'.join(row['label'] + ': N/A' for row in values),
+                    transform=ax.transAxes, color='#6b7280', fontsize=10)
+            continue
         units = {row['unit'] for row in values}
         if len(units) != 1:
             raise ValueError(f'{path.name}: mixed units in {panel}: {units}')
