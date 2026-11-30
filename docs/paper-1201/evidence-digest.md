@@ -97,7 +97,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 问题：
 - 01-minimal 和 02-network 的值来自内核 7538567c23（2026-11-18）。它比 c642 早 **101 个提交**（`kernel` 里 `rev-list --count 7538567c23..c6426300d8` = 101，已核），numbers.tex 文件头注释却称这批为 "Final values"。摘要里"66.2% 到 70.0%"的上端就是这个旧内核的数。04 与 03 的表头写 sweep cut d7eaa641dc（比 c642 早 1 个提交），行注释写 c642——同一文件里两处不一致，这是论文侧的，本 lane 不改。
 - numbers.tex 的 `\RfourTrusted{10,712}` 是 compiled−verified（31,692−20,980），而记录的分层表是 trusted 8,165 / unknown 2,547；两者相加正好 10,712，所以不是矛盾，是两个不同的"trusted"口径。
-- 这些份额是下界。分层的记录数是 trusted 8,165 / unknown 2,547 / verified 20,980（`measure/rungs/04-isolation/2026-11-20/analysis.md` 第 76 行）。**2,547 这个 unknown 层记录没有给出 SIGKILL 与超预算的拆分**——该记录里能查到的停因表是 **1,967 retired_init_text / 21 aot_outside_core_text / 6 runtime_hang**，另有"缺记录的诊断 10,711"。早先这行写的"2,039 个 SIGKILL、354 个超过 60 s 预算"在任何记录里都找不到来源，已改成记录里实际有的数。
+- 这些份额是下界。普通普查为 verified **20,980**、已分类拒绝 **8,165**、unknown **2,547**（`experiments/measure/rungs/04-isolation/2026-11-20/analysis.md` 第 76 行）；四配置的类别数和份额见 §十。保留 reader 1954（`experiments/verifier/census1802-trusted-remainder-20261122/analysis.md`，05812a534f）已将 2,547 分成 **354 个显式 60 s budget、2,039 个 worker-ended signal 9、133 个无完整终止诊断的返回错误、21 个截断日志**（354 + 2,193 incomplete，后者为 2,039 + 133 + 21）。signal 9 的成因未由该记录确立，133 个返回错误和 21 个截断记录也保持 incomplete；原 measure 分层记录的 **1,967 retired_init_text / 21 aot_outside_core_text / 6 runtime_hang** 与 **10,711 缺记录诊断**属于另一个 placement/diagnostic 表，分别报告。
 
 ### 5. 最终镜像上的 LTP/kselftest —— 完成（范围有限）
 
@@ -886,3 +886,112 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | 最终普查 | 1942/1972 | `final-isolation-20261122`（751766b3f0） | 206 个版本位中 22 verified、63 拒绝、66 基础设施错误、11 不完整、44 无保留对象；有保留输入的 162 |
 | 静态份额（视图选择） | 无 guest | `view-selection-20261128`（a3c5358a9b） | 路径上 2,218 个定义中 **1,368 verified（61.7%）** |
 | 执行计数（按负载） | 无 guest（QMP 停 vCPU 采样） | `retirement-20261125.md` §4（b6d4eaf4eb） | nginx 10 轮 13,048 样本 / 495 定义、Redis 14,640 / 254、PostgreSQL 14,640 / 200、ROS 2 单臂 744 / 24；并集 614（加 ROS 2 pollwake 615）；与 2303 的 996 起址并集 **1,286 个不同入口**，其中 1,165 个属于镜像 31,692 个定义；占 31,691 个从启动运行定义的 3.68% |
+
+## 十、最终配置的 verifier 拒绝类别（DATA，2026-11-30，reviewer item 4）
+
+四表对应 `draft/numbers.tex` 已引用的最终配置普查，按各自镜像/内核分别报告。01/02 的配置为 7538567c23，03/04 为 c6426300d8。每个已分类拒绝定义计一次；类别沿用原 histogram，完整逐定义 `cause` 交给现有 `tools.eval.whole_image.verifier_diagnostics.classify`（2f4a62650d），四表计数与原发布 CSV 全部相同。表中 R 是普通 verifier 的已分类拒绝数，N 是该普查全部定义数；百分比保留三位小数，四舍五入后的逐类比例和可能偏离 100%。unknown 保留在 N 内，单独报告。
+
+本轮读取的是 Git 保留的逐定义普查诊断与编号分片；配置记载的原 raw census 目录当前不在这些路径上，未声称重新读取这些缺失目录或重新运行 verifier。verification 阶段 CSV 的 `tier=trusted` 在此表示已记录普通 verifier 拒绝；运行镜像的 trusted placement 数采用 aot-boot 的独立记录。本文不改变六个测量定义，也不修改论文正文。
+### 10.1 01-minimal
+
+普查配置内核 `7538567c23`；job **1931**，发布提交 `09526e091c`。原 census 路径 `/workspaces/store/trees/edit-loop-native/raw/verified-census-01-minimal-restored-20261121`。本轮从 [experiments/measure/rungs/01-minimal/2026-11-19/stages/verification.csv](../../experiments/measure/rungs/01-minimal/2026-11-19/stages/verification.csv) 及其编号分片读取全部定义，并与 [experiments/measure/rungs/01-minimal/2026-11-19/refusal-histogram.csv](../../experiments/measure/rungs/01-minimal/2026-11-19/refusal-histogram.csv) 核对。
+
+全部定义 **N=22,217**；verified **15,540（69.946%）**；已分类拒绝 **R=4,776（21.497%）**；unknown **1,901（8.557%）**。unknown 的记录文字分别为 signal 9 worker-ended **1,297**、60 s budget **169**、其余未成判定 **435**；这些记录保持 unknown，signal 9 的原因未由该字段确立。
+
+| 原分类 / 中文说明 | 定义数 | 占 R | 占 N | 最常见原诊断 |
+|---|---:|---:|---:|---|
+| `pointer_provenance` / 指针来源/类型 | 1,814 | 37.982% | 8.165% | `math between percpu_ptr_ pointer and register with unbounded min value is not allowed` |
+| `memory_bounds` / 内存范围 | 859 | 17.986% | 3.866% | `invalid access to memory, mem_size=1 off=1 size=1` |
+| `offset_bounds` / 指针偏移范围 | 795 | 16.646% | 3.578% | `value -17179869184 makes rdonly_mem pointer be out of bounds` |
+| `other` / 其他已分类诊断 | 740 | 15.494% | 3.331% | `program of this type cannot use helper bpf_unspec#0` |
+| `program_context` / 程序上下文 | 213 | 4.460% | 0.959% | `program must be sleepable to call sleepable kfunc _copy_from_user` |
+| `call_structure` / 调用结构 | 105 | 2.198% | 0.473% | `recursive call from __btf_int_word_field() to __btf_int_word_field()` |
+| `ownership` / 引用/所有权 | 79 | 1.654% | 0.356% | `R1 must be referenced or trusted` |
+| `btf_prototype` / BTF 函数原型 | 55 | 1.152% | 0.248% | `arg#0 has unsupported set of tags` |
+| `stack` / 栈访问/寄存器保存 | 52 | 1.089% | 0.234% | `cannot spill pointers to stack into stack frame of the caller` |
+| `pointer_member_access` / 指针成员访问 | 31 | 0.649% | 0.140% | `cannot access ptr member next with moff 0 in struct list_head with off 0 size 4` |
+| `memory_alignment` / 内存对齐 | 15 | 0.314% | 0.068% | `misaligned access off (0x0; 0xffffffffffffffff)+0 size 8` |
+| `loop_bound` / 循环界限 | 10 | 0.209% | 0.045% | `infinite loop detected at insn 55` |
+| `scalar_argument` / 标量参数 | 4 | 0.084% | 0.018% | `R2 is not a scalar` |
+| `return_abi` / 返回 ABI | 2 | 0.042% | 0.009% | `Global function format_decode() return value not void or scalar. Only those are supported.` |
+| `memory_write_authority` / 写权限 | 1 | 0.021% | 0.005% | `R1 cannot write into rdonly_untrusted_mem` |
+| `register_initialization` / 寄存器初始化 | 1 | 0.021% | 0.005% | `R2 !read_ok` |
+| 已分类拒绝合计 | 4,776 | 100.000% | 21.497% | 16 类，按定义计数 |
+
+### 10.2 02-network
+
+普查配置内核 `7538567c23`；job **原记录未列 job，按 census 路径定位**，发布提交 `c5ce1c973e`。原 census 路径 `/workspaces/store/trees/edit-loop-native/raw/verified-census-20261119T213344Z`。本轮从 [experiments/measure/rungs/02-network/2026-11-19/stages/verification.csv](../../experiments/measure/rungs/02-network/2026-11-19/stages/verification.csv) 及其编号分片读取全部定义，并与 [experiments/measure/rungs/02-network/2026-11-19/refusal-histogram.csv](../../experiments/measure/rungs/02-network/2026-11-19/refusal-histogram.csv) 核对。
+
+全部定义 **N=26,867**；verified **18,794（69.952%）**；已分类拒绝 **R=6,097（22.693%）**；unknown **1,976（7.355%）**。unknown 的记录文字分别为 signal 9 worker-ended **1,534**、60 s budget **223**、其余未成判定 **219**；这些记录保持 unknown，signal 9 的原因未由该字段确立。
+
+| 原分类 / 中文说明 | 定义数 | 占 R | 占 N | 最常见原诊断 |
+|---|---:|---:|---:|---|
+| `pointer_provenance` / 指针来源/类型 | 2,440 | 40.020% | 9.082% | `math between percpu_ptr_ pointer and register with unbounded min value is not allowed` |
+| `memory_bounds` / 内存范围 | 1,085 | 17.796% | 4.038% | `invalid access to memory, mem_size=1 off=1 size=1` |
+| `offset_bounds` / 指针偏移范围 | 966 | 15.844% | 3.595% | `value -17179869184 makes rdonly_mem pointer be out of bounds` |
+| `other` / 其他已分类诊断 | 834 | 13.679% | 3.104% | `program of this type cannot use helper bpf_unspec#0` |
+| `program_context` / 程序上下文 | 286 | 4.691% | 1.065% | `program must be sleepable to call sleepable kfunc _copy_from_user` |
+| `call_structure` / 调用结构 | 194 | 3.182% | 0.722% | `recursive call from __nla_validate_parse() to __nla_validate_parse()` |
+| `ownership` / 引用/所有权 | 80 | 1.312% | 0.298% | `R1 must be referenced or trusted` |
+| `stack` / 栈访问/寄存器保存 | 78 | 1.279% | 0.290% | `cannot spill pointers to stack into stack frame of the caller` |
+| `btf_prototype` / BTF 函数原型 | 57 | 0.935% | 0.212% | `arg#0 has unsupported set of tags` |
+| `pointer_member_access` / 指针成员访问 | 35 | 0.574% | 0.130% | `cannot access ptr member next with moff 0 in struct list_head with off 0 size 4` |
+| `memory_alignment` / 内存对齐 | 21 | 0.344% | 0.078% | `misaligned access off (0x0; 0xffffffffffffffff)+0 size 8` |
+| `loop_bound` / 循环界限 | 13 | 0.213% | 0.048% | `infinite loop detected at insn 55` |
+| `scalar_argument` / 标量参数 | 4 | 0.066% | 0.015% | `R2 is not a scalar` |
+| `return_abi` / 返回 ABI | 2 | 0.033% | 0.007% | `Global function format_decode() return value not void or scalar. Only those are supported.` |
+| `memory_write_authority` / 写权限 | 1 | 0.016% | 0.004% | `R1 cannot write into rdonly_untrusted_mem` |
+| `register_initialization` / 寄存器初始化 | 1 | 0.016% | 0.004% | `R2 !read_ok` |
+| 已分类拒绝合计 | 6,097 | 100.000% | 22.693% | 16 类，按定义计数 |
+
+### 10.3 03-filesystems
+
+普查配置内核 `c6426300d8`；job **1899**，发布提交 `034352e007`。原 census 路径 `/workspaces/store/trees/edit-loop-native/raw/verified-census-03-filesystems-20261121T2141Z`。本轮从 [experiments/measure/rungs/03-filesystems/2026-11-21/stages/verification.csv](../../experiments/measure/rungs/03-filesystems/2026-11-21/stages/verification.csv) 及其编号分片读取全部定义，并与 [experiments/measure/rungs/03-filesystems/2026-11-21/refusal-histogram.csv](../../experiments/measure/rungs/03-filesystems/2026-11-21/refusal-histogram.csv) 核对。
+
+全部定义 **N=30,738**；verified **20,539（66.820%）**；已分类拒绝 **R=7,722（25.122%）**；unknown **2,477（8.058%）**。unknown 的记录文字分别为 signal 9 worker-ended **1,992**、60 s budget **337**、其余未成判定 **148**；这些记录保持 unknown，signal 9 的原因未由该字段确立。
+
+| 原分类 / 中文说明 | 定义数 | 占 R | 占 N | 最常见原诊断 |
+|---|---:|---:|---:|---|
+| `pointer_provenance` / 指针来源/类型 | 3,278 | 42.450% | 10.664% | `math between percpu_ptr_or_null_ pointer and register with unbounded min value is not allowed` |
+| `offset_bounds` / 指针偏移范围 | 1,375 | 17.806% | 4.473% | `value -17179869184 makes rdonly_mem pointer be out of bounds` |
+| `memory_bounds` / 内存范围 | 1,331 | 17.236% | 4.330% | `invalid access to memory, mem_size=1 off=1 size=1` |
+| `other` / 其他已分类诊断 | 910 | 11.785% | 2.961% | `program of this type cannot use helper bpf_unspec#0` |
+| `program_context` / 程序上下文 | 324 | 4.196% | 1.054% | `program must be sleepable to call sleepable kfunc _copy_from_user` |
+| `call_structure` / 调用结构 | 202 | 2.616% | 0.657% | `recursive call from __nla_validate_parse() to __nla_validate_parse()` |
+| `stack` / 栈访问/寄存器保存 | 92 | 1.191% | 0.299% | `invalid size of register spill` |
+| `ownership` / 引用/所有权 | 74 | 0.958% | 0.241% | `R1 must be referenced or trusted` |
+| `btf_prototype` / BTF 函数原型 | 66 | 0.855% | 0.215% | `arg#0 has unsupported set of tags` |
+| `memory_alignment` / 内存对齐 | 25 | 0.324% | 0.081% | `misaligned access off (0x0; 0xffffffffffffffff)+0 size 4` |
+| `pointer_member_access` / 指针成员访问 | 21 | 0.272% | 0.068% | `cannot access ptr member next with moff 0 in struct list_head with off 0 size 4` |
+| `loop_bound` / 循环界限 | 14 | 0.181% | 0.046% | `infinite loop detected at insn 55` |
+| `register_initialization` / 寄存器初始化 | 4 | 0.052% | 0.013% | `R4 !read_ok` |
+| `scalar_argument` / 标量参数 | 3 | 0.039% | 0.010% | `R2 is not a scalar` |
+| `return_abi` / 返回 ABI | 2 | 0.026% | 0.007% | `Global function format_decode() return value not void or scalar. Only those are supported.` |
+| `memory_write_authority` / 写权限 | 1 | 0.013% | 0.003% | `R1 cannot write into rdonly_untrusted_mem` |
+| 已分类拒绝合计 | 7,722 | 100.000% | 25.122% | 16 类，按定义计数 |
+
+### 10.4 04-isolation
+
+普查配置内核 `c6426300d8`；job **1802**，发布提交 `3defefb2c8`。原 census 路径 `/workspaces/store/trees/edit-loop-native/raw/verified-census-04-isolation-20261120T215758Z`。本轮从 [experiments/measure/rungs/04-isolation/2026-11-20/stages/verification.csv](../../experiments/measure/rungs/04-isolation/2026-11-20/stages/verification.csv) 及其编号分片读取全部定义，并与 [experiments/measure/rungs/04-isolation/2026-11-20/refusal-histogram.csv](../../experiments/measure/rungs/04-isolation/2026-11-20/refusal-histogram.csv) 核对。
+
+全部定义 **N=31,692**；verified **20,980（66.200%）**；已分类拒绝 **R=8,165（25.764%）**；unknown **2,547（8.037%）**。unknown 的记录文字分别为 signal 9 worker-ended **2,039**、60 s budget **354**、其余未成判定 **154**；这些记录保持 unknown，signal 9 的原因未由该字段确立。
+
+| 原分类 / 中文说明 | 定义数 | 占 R | 占 N | 最常见原诊断 |
+|---|---:|---:|---:|---|
+| `pointer_provenance` / 指针来源/类型 | 3,684 | 45.119% | 11.624% | `R1 invalid mem access 'rcu_ptr_or_null_'` |
+| `offset_bounds` / 指针偏移范围 | 1,367 | 16.742% | 4.313% | `value -17179869184 makes rdonly_mem pointer be out of bounds` |
+| `memory_bounds` / 内存范围 | 1,358 | 16.632% | 4.285% | `invalid access to memory, mem_size=1 off=1 size=1` |
+| `other` / 其他已分类诊断 | 907 | 11.108% | 2.862% | `program of this type cannot use helper bpf_unspec#0` |
+| `program_context` / 程序上下文 | 342 | 4.189% | 1.079% | `program must be sleepable to call sleepable kfunc _copy_from_user` |
+| `call_structure` / 调用结构 | 208 | 2.547% | 0.656% | `recursive call from __nla_validate_parse() to __nla_validate_parse()` |
+| `stack` / 栈访问/寄存器保存 | 87 | 1.066% | 0.275% | `invalid size of register spill` |
+| `ownership` / 引用/所有权 | 75 | 0.919% | 0.237% | `R1 must be referenced or trusted` |
+| `btf_prototype` / BTF 函数原型 | 63 | 0.772% | 0.199% | `arg#0 has unsupported set of tags` |
+| `memory_alignment` / 内存对齐 | 23 | 0.282% | 0.073% | `misaligned access off (0x0; 0xffffffffffffffff)+0 size 4` |
+| `pointer_member_access` / 指针成员访问 | 23 | 0.282% | 0.073% | `cannot access ptr member name with moff 0 in struct aa_policy with off 0 size 4` |
+| `loop_bound` / 循环界限 | 17 | 0.208% | 0.054% | `infinite loop detected at insn 55` |
+| `register_initialization` / 寄存器初始化 | 5 | 0.061% | 0.016% | `R2 !read_ok` |
+| `scalar_argument` / 标量参数 | 3 | 0.037% | 0.009% | `R2 is not a scalar` |
+| `return_abi` / 返回 ABI | 2 | 0.024% | 0.006% | `Global function format_decode() return value not void or scalar. Only those are supported.` |
+| `memory_write_authority` / 写权限 | 1 | 0.012% | 0.003% | `R1 cannot write into rdonly_untrusted_mem` |
+| 已分类拒绝合计 | 8,165 | 100.000% | 25.764% | 16 类，按定义计数 |
