@@ -436,3 +436,35 @@ numbers and limits.
 ## Queue record location
 
 The submission and completion records are retained under `/workspaces/store/trees/edit-loop-native/raw/orchestration-records-20261130/experiments/case5-verified-view`, mirroring their original relative paths. This set contains 5 requests and 0 receipts; recorded return codes: . Their original local reader paths remain aliases. These are queue outcomes, with the workload evidence and reported numbers retained separately; this move adds no execution.
+
+## Functional programs, 2026-11-30
+
+The [upstream test table](upstream-tests.csv) records20 rows,5 measured
+program pairs and4 pairs with different exit codes. The summary names the
+measured outside/inside pair for each program; prior controls remain in the
+detailed records. The rows retain service rates,p99,host-load observations
+and preparation outcomes.
+
+| Changed function | Component version | Program | Outside/inside jobs | Outside/inside rc | Changed-body load tier | Outside -> inside TAP pass/fail |
+|---|---|---|---|---|---|---|
+|timestamp_truncate|55a0c9100064|tstamp_test|2368/2369|1/0|verified|not TAP|
+|clone_mnt|1ab8904ae61b|unbindable_copy|2945/2957|0/1|verified|not TAP|
+|ovl_permission|21b9aa3b8025|idmapped_mounts|3005/3006|1/1|verified|0/6 -> 0/6|
+|btf_name_valid_identifier|bed1986a1932|btf_names|3058/3059|1/0|trusted|2/1 -> 3/0|
+|clone_mnt|1ab8904ae61b|mntns_unbindable_test|3065/3066|1/0|verified|1/5 -> 6/0|
+
+The complete227-line upstream program added by0bab6b6d7760 has6 assertions:
+outside3065 passes1/fails5, inside3066 passes6/fails0. It reuses the same
+1ab8904ae61b clone_mnt component as the earlier unbindable_copy program.
+The earlier program reports rc0 when the cloned mount loses its flag and
+rc1 when it preserves it; the upstream suite reports rc0 when all assertions
+pass. Both exit-code conventions and both runs remain recorded.
+
+Three differing program pairs load their changed body verified, covering2
+unique changed functions: timestamp_truncate and clone_mnt. The BTF program's
+differing identifier body loads trusted; its symbol-name companion is not
+exercised by those assertions. The idmapped program records0 pass/6 fail on
+both sides with the frozen overlay configuration. Detailed per-assertion,
+publication, service and host observations are in the [mount analysis](mount/analysis.md)
+and [component analysis](tstamp/analysis.md). These service windows carry
+different host contention and do not establish an isolated throughput effect.
