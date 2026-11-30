@@ -2,3 +2,18 @@ job,stage,returncode,segment,application,value,unit,note
 3008,official-benchmark-build,0,,udp-hash4,1,static-binary,author original C only;pinnedeb25ff37449b900473f2c1562e5271ccf4ae9f9f
 3009,component-producer,0,,udp_lib_hash4,1,entry,upstream5fd0783b99d4;package present;frozenNativeABI
 host,preflight-dry-run,0,,udp-hash4,3,planned-windows,actual adapter review confirmed;scope andpublicationboth/udp-hash4
+3012,finite-preflight,0,0,udp-hash4,205673.5,reported-send-attempt-pps,contained=2
+3012,finite-preflight,0,1,udp-hash4,668581.0,reported-send-attempt-pps,contained=6
+3012,finite-preflight,0,2,udp-hash4,201920.0,reported-send-attempt-pps,contained=2
+3012,preflight-neighbour,0,0,http/selected,1060.8309323224603,requests/s,p99_ms=11.410576
+3012,preflight-neighbour,0,0,http/peer,1046.2590788564926,requests/s,p99_ms=12.003047
+3012,preflight-neighbour,0,0,redis/selected,1178.1343527235017,requests/s,p99_ms=11.366634
+3012,preflight-neighbour,0,0,redis-get/selected,1182.505908763292,requests/s,p99_ms=11.60415
+3012,preflight-neighbour,0,1,http/selected,858.2350700487442,requests/s,p99_ms=14.495519
+3012,preflight-neighbour,0,1,http/peer,966.6729784674301,requests/s,p99_ms=12.969107
+3012,preflight-neighbour,0,1,redis/selected,821.7801606658243,requests/s,p99_ms=19.42129
+3012,preflight-neighbour,0,1,redis-get/selected,836.9182162570368,requests/s,p99_ms=19.559103
+3012,preflight-neighbour,0,2,http/selected,897.6275438488562,requests/s,p99_ms=12.860245
+3012,preflight-neighbour,0,2,http/peer,865.7762439058323,requests/s,p99_ms=12.711642
+3012,preflight-neighbour,0,2,redis/selected,977.9796868869394,requests/s,p99_ms=16.235104
+3012,preflight-neighbour,0,2,redis-get/selected,978.7035800674627,requests/s,p99_ms=15.423997
