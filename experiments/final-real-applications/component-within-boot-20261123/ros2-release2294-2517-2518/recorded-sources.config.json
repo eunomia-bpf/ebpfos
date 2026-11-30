@@ -1,0 +1,11 @@
+{
+  "kind": "recorded_analysis_sources",
+  "source_record": "retained-cohort-reconciliation.json",
+  "scope": "Recorded source directories of the retained-data analysis, taken directly from the cited source fields. Directory contents are not copied, and this mapping does not reconstruct the exact analysis command, historical input identities or an original guest invocation. Existing retained data and recomputation outcomes remain at their original paths. The separately recorded original queue paths do not establish local availability or a new execution.",
+  "input_sources": [
+    {
+      "source_pointer": "/source",
+      "recorded_directory": "experiments/perf/realtime/will-20261124/component/recording-results/source-export-scoped-run-2492"
+    }
+  ]
+}

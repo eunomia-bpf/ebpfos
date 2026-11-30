@@ -959,3 +959,10 @@ tty_request_nonempty_input_cells,2340
 tty_request_column_bindings,4
 tty_request_config_bytes,2154
 tty_request_new_executions,0
+reconciliation_source_config_files,2
+reconciliation_source_files,2
+reconciliation_source_bytes,1505
+reconciliation_input_directories,3
+reconciliation_local_directories_present,3
+reconciliation_source_config_bytes,1870
+reconciliation_new_executions,0

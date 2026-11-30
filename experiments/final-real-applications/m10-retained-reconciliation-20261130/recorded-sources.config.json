@@ -1,0 +1,25 @@
+{
+  "kind": "recorded_analysis_sources",
+  "source_record": "results.csv",
+  "scope": "Recorded source directories of the retained-data analysis, taken directly from the cited source fields. Directory contents are not copied, and this mapping does not reconstruct the exact analysis command, historical input identities or an original guest invocation. Existing retained data and recomputation outcomes remain at their original paths. The separately recorded original queue paths do not establish local availability or a new execution.",
+  "input_sources": [
+    {
+      "source_row": 1,
+      "source_column": "source",
+      "source_context": {
+        "image": "native",
+        "job": "1372"
+      },
+      "recorded_directory": "experiments/usecases/component-composition/high-frequency-20261123/will-native-switch-1372"
+    },
+    {
+      "source_row": 2,
+      "source_column": "source",
+      "source_context": {
+        "image": "aot",
+        "job": "1374"
+      },
+      "recorded_directory": "experiments/usecases/component-composition/high-frequency-20261123/will-aot-switch-1374"
+    }
+  ]
+}
