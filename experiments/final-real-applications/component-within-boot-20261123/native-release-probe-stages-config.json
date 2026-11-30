@@ -45,5 +45,12 @@
   "scope": "Untimed Native nginx/Redis control: distinguish kprobe definition write from event enable; retain existing tracefs state and kernel messages",
   "new_probe_fields": "raw x86-64 %di and function_candidate, interpretation awaits actual Native ABI",
   "previous_diagnostic": 2498,
-  "previous_control_job": 2501
+  "previous_control_job": 2501,
+  "job": 2502,
+  "trial": "1796045974244712017",
+  "validation": {
+    "cli_dry_run": 0,
+    "generated_shell_syntax": 0,
+    "frozen_build_requested": false
+  }
 }
