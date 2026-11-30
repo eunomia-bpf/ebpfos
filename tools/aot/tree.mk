@@ -451,7 +451,7 @@ verified-batch-control: $(IN)/exporter/image_export
 
 .PHONY: verified-aot-lifetime
 verified-aot-lifetime: native tools $(IN)/exporter/image_export
-	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) verifier/tools/componentizer/effects/controls.py \
 	  --tree $(T) --aot-lifetime --output $(RAW)/verified-aot-lifetime-$$(date -u +%Y%m%dT%H%M%SZ)
 
 verified-loop-controls:
@@ -485,7 +485,7 @@ verified-global-storage: $(IN)/native.btf
 
 .PHONY: verified-storage-controls
 verified-package-crash:
-	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) verifier/tools/componentizer/effects/controls.py \
 	  --tree $(T) --package-crash --output $(RAW)/verified-package-crash-$$(date -u +%Y%m%dT%H%M%SZ)
 
 verified-package-controls:
@@ -539,7 +539,7 @@ verified-btf-reader:
 	$(MAKE) -C $(T)/kernel/tools/bpf/bpftool OUTPUT=$(T)/build/tools/bpf/bpftool/ -j$(JOBS)
 
 verified-source-controls: native tools $(IN)/exporter/image_export verified-btf-reader
-	PATH=$(T)/build/tools/bpf/bpftool:$$PATH PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PATH=$(T)/build/tools/bpf/bpftool:$$PATH PYTHONPATH=$(CURDIR) $(PYTHON) verifier/tools/componentizer/effects/controls.py \
 	  --tree $(T) --source-invariants \
 	  --output $(RAW)/verified-source-controls-$$(date -u +%Y%m%dT%H%M%SZ)
 
@@ -552,7 +552,7 @@ verified-prototype-census:
 	$(MAKE) -f tools/aot/tree.mk T=$(T) CENSUS_PRIVATE_PROTOTYPES=1 verified-census
 
 verified-prototype-controls: native $(IN)/exporter/image_export
-	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) verifier/tools/componentizer/effects/controls.py \
 	  --tree $(T) --private-prototypes \
 	  --output $(RAW)/verified-prototype-controls-$$(date -u +%Y%m%dT%H%M%SZ)
 
@@ -567,7 +567,7 @@ verified-field-input-controls:
 	$(PYTHON) -m tools.toolchain types.so --output $(C)/types.so
 
 verified-field-subset:
-	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) verifier/tools/componentizer/effects/controls.py \
 	  --tree $(T) --field-group $(FIELD_REPORT) --baseline $(CENSUS) \
 	  --output $(RAW)/verified-field-subset-$$(date -u +%Y%m%dT%H%M%SZ)
 
@@ -575,7 +575,7 @@ verified-field-subset:
 # come from the current census text, not from an older field table.
 .PHONY: verified-refusal-class
 verified-refusal-class:
-	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) verifier/tools/componentizer/effects/controls.py \
 	  --tree $(T) --refusal-class $(CENSUS) --refusal-pattern "$(REFUSAL_PATTERN)" \
 	  $(if $(REFUSAL_LIMIT),--refusal-limit $(REFUSAL_LIMIT),) \
 	  --baseline $(or $(BASELINE_CENSUS),$(CENSUS)) \
@@ -584,7 +584,7 @@ verified-refusal-class:
 # census of its own: the manifest supplies both the selection and the baseline.
 .PHONY: verified-manifest-class
 verified-manifest-class:
-	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) verifier/tools/componentizer/effects/controls.py \
 	  --tree $(T) --manifest-class "$(REFUSAL_PATTERN)" \
 	  $(if $(REFUSAL_LIMIT),--manifest-limit $(REFUSAL_LIMIT),) \
 	  $(if $(GUEST_TIMEOUT),--guest-timeout $(GUEST_TIMEOUT),) \
@@ -595,7 +595,7 @@ verified-manifest-class:
 # verified definition both ways and cmp compares the two JIT images.
 .PHONY: verified-jit-tier-bytes
 verified-jit-tier-bytes:
-	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) verifier/tools/componentizer/effects/controls.py \
 	  --tree $(T) --jit-tier-bytes $(or $(JIT_BYTES_LIMIT),20) \
 	  --output $(RAW)/verified-jit-tier-bytes-$$(date -u +%Y%m%dT%H%M%SZ)
 

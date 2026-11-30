@@ -84,7 +84,7 @@ def test_guest(guest_arguments):
     run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', build / 'fixed.bc', '-o', build / 'control.o'], out / ('control-bpf-object' + '.log'), record=out / 'control-commands.json', label='control-bpf-object').stdout
     run(['clang++-18', '-O2', '-static', toolchain.path('guest-tests-constant-scalar-switches-control.o'), CANONICAL / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd', '-o', build / 'control'], out / ('control-loader' + '.log'), record=out / 'control-commands.json', label='control-loader').stdout
     spec = importlib.util.spec_from_file_location('transport', ROOT/
-        'experiments/proto/archive/native-abi/koperation-instructions/run.py')
+        'tools/componentizer/whole_kernel/koperation_controls.py')
     transport = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(transport)
     for directory in ('native', 'canonical', 'compiled'):

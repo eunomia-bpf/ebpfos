@@ -2118,7 +2118,7 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
         # including already accepted baseline members. They do not have a
         # separate single-guest exporter whose timeout loses the entire set.
         import runpy
-        control = runpy.run_path('experiments/verifier/2026-11-08-raise-verified/controls.py')
+        control = runpy.run_path('verifier/tools/componentizer/effects/controls.py')
         report = tmp_path/'instruction-records'; report.mkdir()
         with (report/'records.csv').open('w') as stream:
             writer = csv.DictWriter(stream, ['function', 'machine_mnemonics'])
@@ -2248,7 +2248,7 @@ def test_verify_only_census_reruns_only_the_batches_that_lost_their_guest(tmp_pa
 
     # One mechanism can span several operation groups; the JSON total sums
     # them while the CSV and Markdown retain each original group.
-    family = runpy.run_path('experiments/verifier/2026-11-08-raise-verified/family_mechanisms.py')
+    family = runpy.run_path('verifier/tools/componentizer/effects/family_mechanisms.py')
     refusal = 'math between percpu_ptr_ pointer and register with unbounded min value'
     records = []
     for name, opcode, operator, scalar in (

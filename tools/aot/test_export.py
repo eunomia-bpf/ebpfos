@@ -977,5 +977,5 @@ def test_global_argument_context(request):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     assert image is not None and output is not None
-    subprocess.run([sys.executable, str(root/'experiments/verifier/2026-11-08-raise-verified/controls.py'),
+    subprocess.run([sys.executable, str(root/'verifier/tools/componentizer/effects/controls.py'),
                     '--tree', str(image.resolve().parent.parent), '--output', str(output.resolve())], check=True)

@@ -26,7 +26,7 @@ def test_guest(guest_arguments):
     build, out = args.build.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     spec = importlib.util.spec_from_file_location('transport', ROOT/
-        'experiments/proto/archive/native-abi/koperation-instructions/run.py')
+        'tools/componentizer/whole_kernel/koperation_controls.py')
     transport = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(transport)
     for name in ('native', 'canonical', 'compiled'):
