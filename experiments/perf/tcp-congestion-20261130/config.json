@@ -1,5 +1,5 @@
 {
-  "question": "Publish complete upstream CUBIC to nginx sockets while Redis sockets keep the image implementation under actual netem.",
+  "question": "Measure live nginx and Redis while complete upstream v6.12 CUBIC is selected in nginx task/cgroup view under QEMU periodic packet buffering; observe actual callback/socket execution without assuming all-socket isolation.",
   "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
   "upstream": "v6.12",
   "upstream_source": "https://raw.githubusercontent.com/torvalds/linux/v6.12/net/ipv4/tcp_cubic.c",

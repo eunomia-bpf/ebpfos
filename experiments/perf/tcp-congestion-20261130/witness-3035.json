@@ -1,0 +1,81 @@
+[
+  {
+    "phase": 1,
+    "participant": "1",
+    "program_id": 61,
+    "address": 18446744072101057368,
+    "length": 1121,
+    "identity": "btf_function",
+    "controller_pid": 63,
+    "initial_stop": "T05thread:01;",
+    "begin_host_ns": 10530059216713316,
+    "arm_reply": "OK",
+    "stop_packet": "T05thread:04;",
+    "task_comm": "nginx",
+    "host_ns": 10530059382895380,
+    "gdb_thread": "04",
+    "thread_reply": "OK",
+    "registers_reply": "05000000000000000012520f8188ffff40841282ffffffff0500000000000000cb20d8b1000000000012520f8188ffff0000000000000000203ba60f8188ffff0000000000000000d03ba60f8188ffff30fc42178188ffff841c000000000000d03ba60f8188ffff4704d8b1000000000616000000000000cb20d8b100000000585320a0ffffffff0202000010000000180000000000000000000000000000000000000098e04e000000000000b092b98188ffff0000000000000000330005800000000058885a00000000000020a10f01000000b0063500000000000100000000000000010d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007f03000000000000000000000000000000000000000000000000000000000000d39e0d6b00000000e1950b0000000000e1950b00000000000000000000000000986c553100000000986c553100000000bc10b72f00000000839e0d6b00000000d44b170000000000839e0d6b00000000f0b2f3d1ff7f0000180000000000000093bd420000000000acbc42000000000099c84200000000002bc64200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000801f0000",
+    "rip_reply": "585320a0ffffffff",
+    "rip": 18446744072101057368,
+    "instruction_reply": "0f1f4400000f1f00554889e54881ec40",
+    "inside_jit": true,
+    "at_armed_address": true,
+    "hardware_hit": true,
+    "task_context": {
+      "percpu_offset": 18446744071600246816,
+      "comm_offset": 1568,
+      "pid_offset": 1104,
+      "tgid_offset": 1108
+    },
+    "gs_base_candidates": {
+      "gs_base": {
+        "reply": "00b092b98188ffff",
+        "value": 18446612689478397952,
+        "register_reply": "00b092b98188ffff"
+      },
+      "k_gs_base": {
+        "reply": "0000000000000000",
+        "value": 0,
+        "register_reply": "0000000000000000"
+      }
+    },
+    "gs_base_register": "gs_base",
+    "gs_base_width": 8,
+    "gs_base_reply": "00b092b98188ffff",
+    "memory_mode_reply": "OK",
+    "current_task_slot": 18446612687369093152,
+    "gs_base_valid": true,
+    "current_task_reply": "c02d19018188ffff",
+    "observed_task": 18446612686383427008,
+    "comm_reply": "6e67696e780000000000000000000000",
+    "task_pid": 115,
+    "task_tgid": 115,
+    "socket_candidates": [
+      {
+        "source": "rdi",
+        "address": 18446612686622036480,
+        "family": 2,
+        "local_port": 8080,
+        "peer_port": 58614,
+        "service": "nginx"
+      },
+      {
+        "source": "rdi-pointee",
+        "address": 1080942018877736714,
+        "error": "ValueError('non-hexadecimal number found in fromhex() arg at position 3')"
+      }
+    ],
+    "socket_btf_offsets": {
+      "sock_common.skc_dport": 12,
+      "sock_common.skc_num": 14,
+      "sock_common.skc_family": 16
+    },
+    "socket_observation_scope": "one stopped callback; task view, not proof of all socket ownership",
+    "remove_reply": "OK",
+    "stop_host_ns": 10530059394022729,
+    "guest_completed": true,
+    "detach_stop": "T02thread:04;",
+    "detach_reply": "OK"
+  }
+]

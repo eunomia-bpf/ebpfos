@@ -1,8 +1,18 @@
-# Whole CUBIC implementation per service socket
+# CUBIC implementation in nginx task view
 
-Question: can the complete upstream CUBIC implementation serve nginx's
-sockets while Redis keeps the image version under live traffic and actual
-netem? Compare throughput and p99 for both services against image phases.
+Current result (3035): six trusted CUBIC callbacks and one operations table
+were published/restored, and one candidate cong_avoid hit was attributed to
+a continuing nginx socket. All three service timing windows completed.
+End-to-end correctness fails with4 WAIT errors and256/512 failed key checks;
+all12 metric rows and prior failures are retained below. These numbers do
+not establish a performance gain or verifier proof.
+
+## Initial preparation and subsequent corrections
+
+Initial question: compare a complete upstream CUBIC implementation under live
+nginx/Redis traffic. The coordinator later selected QEMU periodic buffering
+and the executable comparison uses nginx task/cgroup view; socket-owner
+isolation and Redis immunity are not assumed.
 
 The candidate is upstream v6.12 net/ipv4/tcp_cubic.c, compiled as one
 component with all six algorithm callbacks and their private helper bodies.
@@ -388,3 +398,66 @@ BBR line is reported to coordinator after three distinct blockers:
 The shared permission diagnosis does not solve BBR fresh-state/socket
 binding or obsolete CUBIC callback inheritance. Those remain necessary
 before a BBR performance experiment.
+
+## Repaired CUBIC cohort3035 (all observations)
+
+Job3035 exits1 after162.406202155s because the unchanged replication/data
+contract fails; all3 measured windows and12 operation rows complete and
+remain in results-3035.csv. One4-vCPU4096-MiB KVM boot uses the same20ms
+periodic buffer, payloads, commands and30s issue-time windows as3017, after
+the named package/bootstrap fixes. The approved map_create repair is held
+through all phases:1trusted program,1 global entry linked, restored0 because
+the link stays alive until VM shutdown. Image-CUBIC itself is the baseline.
+
+| Phase | nginx RPS | nginx p99 ms | Redis combined ops/s | Redis p99 ms |
+|---|---:|---:|---:|---:|
+| image-CUBIC | 19.7 | 608.677301 | 116.533333333 | 111.078278 |
+| v6.12 in nginx task view | 19.366666667 | 709.923847 | 116.2 | 113.174161 |
+| restored image-CUBIC | 19.758939697 | 458.124660 | 118.586958483 | 74.040185 |
+
+The CSV also retains separate Redis SET/GET counts, rates/p99 and actual
+restored duration30.011731859s; all primary rates use issue-time assignment,
+retaining late completions. No direction/ratio rule removes any row.
+
+Actual candidate receipt:6trusted/0verified programs;6 text entries plus
+1 operations map linked/restored6/6 and1/1; transaction0 and publication,
+restoration/refusal/pipeline errors0. Bootstrap is separate. Inventory
+function_counts.verified is not the executed tier; trusted/compat isolation
+is not verification. Hardware observation after primary drain hits the
+candidate cubictcp_cong_avoid with task_comm=nginx and an AF_INET socket,
+local port8080/peer58614. This demonstrates that callback on an nginx socket;
+it does not prove all6 callbacks, all sockets, or immunity of Redis/softirq
+processing under this task-view policy. The alternate RDI-pointee probe
+fails to decode and remains a diagnostic error, not a second socket hit.
+
+HTTP continuity/payload errors0. Redis reports4 WAIT acknowledgement
+failures and256 mismatched writer keys among512 checked keys. These are
+whole-connection-lifetime results and are not attributed to individual
+windows. Replication full/partial sync deltas0, link remains up, but this
+does not establish that final writes reached the replica. Do not describe
+this run as passing the end-to-end data contract. Source/body activation,
+all measured service responses and the functional failures are separate.
+
+Fixed phase order, startup/cache effects, delayed batching and shared host
+remain in the comparison. Host load1 max1.72,128 samples over145.521600485s.
+One candidate socket hit is engagement evidence, not semantic equivalence or
+an isolated causal performance gain. Both nginx and Redis rates/p99 and the
+restored arm remain beside the failed3017 arm. No unchanged replay is run.
+Fresh independent raw-data/transaction/witness review follows in the record.
+
+Independent3035 review recomputes all12 rows exactly and associates the
+observed socket with selected HTTP worker2 (nginx PID115,program61).
+Last primary completion10530058.957990885 precedes drain10530058.959174728
+and witness start10530059.216713317/hit10530059.382895380. Each phase keeps
+8 HTTP and8 Redis late completions. Mismatched-key reporting combines
+master-or-replica mismatch:256 writer keys fail the end-to-end check while
+256 read keys pass, without retained per-end values. Do not attribute all
+mismatches solely to the replica. WAIT failures occur after the restored
+window, but remain lifetime errors rather than per-phase labels.
+
+Relative to first image window, candidate nginx RPS-1.692047377%, p99
++16.633862612%; Redis combined RPS-0.286041190%, p99+1.886852261%. Restored
+p99 is lower than both earlier arms. Fixed order and the failing workload
+contract prevent isolated causal/superiority claims. The useful bounded
+result is actual component replacement/execution/rollback, all service
+observations, and explicit end-to-end failure. No unchanged replay follows.
