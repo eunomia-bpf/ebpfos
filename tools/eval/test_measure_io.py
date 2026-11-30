@@ -443,7 +443,7 @@ class MeasurementIOAssertions:
             self.assertNotIn('abi-types',source_argv)
             self.assertFalse(any(arg.startswith('defined-functions=') for arg in source_argv))
             self.assertEqual(source_argv.count('ebpfos-source-declarations'),1)
-            retainer=import_module('experiments.usecases.uc2-agent-self-change.real-bugs.recover')
+            retainer=import_module('tools.eval.defect_pairs')
             fix_tree=root/'fix-tree'; source=fix_tree/'inputs/real-fixes'
             package=source/'abc/current-admission/old-0/prepared/export'
             package.mkdir(parents=True)

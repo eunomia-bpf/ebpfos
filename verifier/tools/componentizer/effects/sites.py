@@ -97,7 +97,7 @@ def replay_requests(config, tree, image):
     if config.get('retained_plan'):
         path = Path(config['retained_plan'].replace('{tree}', str(tree)))
         selection = read(path)
-        helper = Path(__file__).resolve().parents[4] / 'experiments/usecases/uc2-agent-self-change/real-bugs/recover.py'
+        helper = Path(__file__).resolve().parents[4] / 'tools/eval/defect_pairs.py'
         # Reuse only the existing data-selection function. Its main recovery,
         # projection and producer entry points are never invoked.
         requests = runpy.run_path(str(helper))['retained_load_requests'](selection)

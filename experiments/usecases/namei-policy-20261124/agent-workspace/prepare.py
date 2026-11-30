@@ -8,7 +8,7 @@ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tree',type=Path
 commands=[]
 for name,source in [('lookup_fast','fs/namei.c'),('iterate_dir','fs/readdir.c')]:
  recipe=str(Path(source).with_name('.'+Path(source).stem+'.o.cmd'))
- cmd=[sys.executable,str(ROOT/'experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py'),'--tree',str(a.tree),'--out',str(a.out/name),'--function',name,'--source',source,'--recipe',recipe,'--definitions',str(HERE),'--preamble',str(HERE/'preamble.h')]
+ cmd=[sys.executable,str(ROOT/'tools/eval/composition/source.py'),'--tree',str(a.tree),'--out',str(a.out/name),'--function',name,'--source',source,'--recipe',recipe,'--definitions',str(HERE),'--preamble',str(HERE/'preamble.h')]
  if name=='iterate_dir':cmd+=['--support-function','aw_actor']
  if name=='lookup_fast':cmd+=['--support-function','try_to_unlazy','--support-function','try_to_unlazy_next']
  commands.append((name,cmd))

@@ -8,7 +8,7 @@ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tree',type=Path
 commands=[]
 for name,source in [('inet_accept','net/ipv4/af_inet.c'),('tcp_close','net/ipv4/tcp.c'),('tcp_recvmsg','net/ipv4/tcp.c')]:
  recipe=str(Path(source).with_name('.'+Path(source).stem+'.o.cmd'))
- cmd=[sys.executable,str(ROOT/'experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py'),'--tree',str(a.tree),'--out',str(a.out/name),'--function',name,'--source',source,'--recipe',recipe,'--definitions',str(HERE),'--preamble',str(HERE/'preamble.h')]
+ cmd=[sys.executable,str(ROOT/'tools/eval/composition/source.py'),'--tree',str(a.tree),'--out',str(a.out/name),'--function',name,'--source',source,'--recipe',recipe,'--definitions',str(HERE),'--preamble',str(HERE/'preamble.h')]
  if name in ('inet_accept','tcp_recvmsg'):cmd+=['--support-function','rc_ready']
  if name=='tcp_recvmsg':cmd+=['--import-callee','tcp_recvmsg_locked']
  commands.append((name,cmd))
