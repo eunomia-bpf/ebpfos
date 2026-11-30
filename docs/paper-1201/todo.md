@@ -945,3 +945,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA：19:25新消息已读清空；逐个332用例/阶段行新增非eBPF先行系统及本行进展列，11个系统采用原始paper/作者SDK/官方docs复核，数值主比较仍Native对Native+component；gVisor/RT历史实测范围保留。所有host/failure阶段按阶段回执报告，未引入新的prior-system跑分或全kernel安全宣称。18项数字速览补3088/3089及2509；332rows/220refs、四拒绝表和五case段落保留。
 
 2026-11-30 DATA（20:30 figures任务）：新增figures下29CSV/551rows，每行job/record/commit/source_field和单位/统计/样本数/范围/条件。固定六数从4个MEASURE终局行复制，涵盖AOT/Native成本、切换/并发、五cases、整组件/更新流、fast paths、scheduler、regression pins、view和actual verified-tier loads；配对范围非CI，单臂/顺序窗/失败和缺失分开，空值非0。数据逐格对源并查提交，不运行新guest；绘图脚本和PDF随后完成，正文未改。
+
+2026-11-30 DATA figures源重核：normal诊断CSV的HTTP/Mem重试使用短名，按原组件别名+function/program归并后最新11identities=3verified/8rejected/0infra，历史15attempts=3/8/4保持；图表CSV补明alias映射。UDP/ext4 benchmark行用contained invocation median，HTTP/Redis行用issue-window count/seconds，不混称median。n为本行明确汇总的输入/配对数，未知底层请求样本数不据此补造。
