@@ -1,0 +1,21 @@
+{
+  "configuration_origin": "reported_workload_protocol",
+  "source_record": "analysis.md",
+  "source_paragraph": 9,
+  "scope": "Workload settings reported by the source paragraph. Worker counts describe the workload; guest topology and unrecorded CPU identifiers are not inferred. Launch arguments and initial state remain as documented by the original report. This transcribes an existing observation without a new execution.",
+  "workload_settings": {
+    "cpu_workers_reported": 4,
+    "affinity_workers_reported": 1,
+    "computation_phases_reported": 64,
+    "affinity_targets_reported": [
+      "CPU 0",
+      "all four CPUs"
+    ]
+  },
+  "literal_field_evidence": {
+    "cpu_workers_reported": "four CPU workers",
+    "affinity_workers_reported": "One worker alternates",
+    "computation_phases_reported": "64 computation\nphases",
+    "affinity_targets_reported": "between CPU 0 and all four CPUs"
+  }
+}
