@@ -1,0 +1,11 @@
+{
+  "job": 2515,
+  "trial": "1796073713314030926",
+  "reader_job": 2516,
+  "reader_trial": "1796074825512184452",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261130-ext4-aot-release-2294-object-fields",
+  "kernel": "c6426300d8",
+  "image": "aot",
+  "component": "release2294 retained IR rebound2514",
+  "performance_claim": false
+}

@@ -1,0 +1,2 @@
+image,run,transaction,returncode,linked_entries,restored_entries,linked_operations,restored_operations,publication_error,restoration_error,pipeline_bugs,loaded_trusted,loaded_verified
+aot,20261130-ext4-aot-release-2294-object-fields,tx-1-1.json.gz,0,800,800,36,36,0,0,0,842,0
