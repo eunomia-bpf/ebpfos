@@ -425,8 +425,8 @@ def gvisor_bundle(path):
 
 def application_arm(args):
     import importlib,subprocess
-    from experiments.perf.attribution.applications import runtime_dependencies
-    case=importlib.import_module('experiments.usecases.uc1-specialized.application_cases')
+    from tools.eval.workloads.applications import runtime_dependencies
+    case=importlib.import_module('tools.eval.workloads.application_cases')
     image='native' if args.arm in ('native-out','native-gvisor') else 'aot'
     gvisor=args.arm=='native-gvisor'
     run=args.run or 'case5-view-'+args.arm

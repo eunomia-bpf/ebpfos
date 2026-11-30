@@ -460,12 +460,12 @@ perf-compiler-subset-lower: tools
 	$(PYTHON) -m tools.aot.lower_unit --compiler $(T)/compiler --native $(T)/inputs/native.vmlinux --batch $(PERF_UNIT_BATCH) --jobs $(JOBS) > $(T)/raw/attribution/$(PERF_RUN)/lowering.json
 	$(PYTHON) -m tools.aot.lower_unit --native $(T)/inputs/native.vmlinux --collect $(T)/units --sources $(T)/src
 perf-compiler-subset-boot:
-	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/subset-boot --cohort $(PERF_UNIT_BATCH) --jobs $(JOBS)
+	$(PYTHON) tools/aot/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/subset-boot --cohort $(PERF_UNIT_BATCH) --jobs $(JOBS)
 
 .PHONY: perf-compiler-subset-resume
 perf-compiler-subset-resume:
-	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/subset-boot --exported-subset $(PERF_SUBSET_EXPORT) --jobs $(JOBS)
+	$(PYTHON) tools/aot/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/subset-boot --exported-subset $(PERF_SUBSET_EXPORT) --jobs $(JOBS)
 
 .PHONY: perf-compiler-full-smoke
 perf-compiler-full-smoke:
-	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/full-smoke --smoke-only --jobs $(JOBS)
+	$(PYTHON) tools/aot/boot_bisect.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/full-smoke --smoke-only --jobs $(JOBS)
