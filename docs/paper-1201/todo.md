@@ -961,3 +961,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA：ROS2资格2517Native/2518AOT均启动前失败/worker1；Native1026trusted0verified857-85753-53/errors0但child139，AOTBUG/Oops linked518/finalreceipt未知；无新增latency，6commandstatuses null保留。原source-export40臂36exports4QMP/8Native9AOTpairs，DATA10median/count对原20pair rows重算一致，wrapper1/zero-position/缺失均保留；原M10 816749/656769ops各4000updates/0mixed0peer、unfinished96/118重核，非新运行。表345rows/235refs；准备更新case3/并发图并单列资格失败。
 
 2026-11-30 DATA：IR availability/pilot与2519full+manual2paths、2520worker请求入表；DATA逐692gzip/77567records/3495340B读取对每module和7类，874stores/127pairs44names8declarations、自动51/53+2manual-gap pairs一致；module occurrences非unique definitions/六数coverage，无新guest/compile。2520 CLI/shell0，1687+5+5files0missing，两磁盘available，尚无执行回执。表348rows/241refs；retained_ir_uses.csv新增26rows/7panels，33CSV681rows，PDF随后完成。
+
+2026-11-30 DATA图表更新完成：33CSV/681rows/48source commits/33PDF/173panels；新增AOT保留、ROS2启动失败与IR首次使用图，原source-export10median同packed分面，原M10分母同marked104phase分开。现有106line plot.py完整渲染33文件成功；所有PDF单页非空、文本0裁切，5张新增/改图已渲染视觉复核。未改论文正文/内核/镜像，未启动DATA guest。Git并发main引用更新导致旧fetch和一次push拒绝；保留本地提交，main-only同步后重推。
