@@ -70,3 +70,68 @@ parses four shells and maps 20 actual application/component/runtime files.
 27 GiB was available before submission. This is the first newidle guest
 cohort; no previously measured setting is repeated. All six numbers and
 actual publication/restoration results remain pending until guest export.
+
+
+## Actual one-boot cohort 2944
+
+| NI_RANDOM setting | nginx requests/s | nginx p99 ms | CockroachDB operations/s | CockroachDB p99 ms | CockroachDB operations/errors |
+|---|---:|---:|---:|---:|---:|
+|global-on|18897.15|80.72|1736.2|486.5|34749/0|
+|global-off|20972.18|51.02|1561.7|352.3|31240/0|
+|nginx-on-cockroach-off|20201.48|45.04|1654.5|318.8|33093/0|
+
+All six timed commands, six warmups and three phase controllers return 0.
+All nginx socket/HTTP counters and CockroachDB workload error counters are
+zero. The cumulative built-in kv __result rows report 34749, 31240 and
+33093 operations (99082 total); rounded cumulative rates and p99 values
+above are read directly from those rows. They are operations/s, not SQL
+transaction counts. nginx completes 379865, 421209 and 405839 requests,
+respectively. Full outputs remain compressed in the original raw store.
+
+Global-off publishes pick_next_task_fair using entry_link (program 7),
+and the split publishes the same body using kernel_rule for the CockroachDB
+cgroup (program 15). Each actually loads one trusted/zero verified program,
+publishes and restores one entry, and records zero load, publication,
+restoration and pipeline errors. The default global-on phase has no
+publisher. A trusted load is execution evidence, not a verification proof.
+
+Cgroup IDs are 13 nginx and 28 CockroachDB. Both server and client scripts
+enter the matching cgroups. nginx service members 88/90/91/92/94 persist
+across phases; CockroachDB server 110 persists, with the final membership
+snapshot additionally recording 324/386. Timed client memberships are
+sched-nginx and sched-cockroach in every phase.
+
+global-on: timed starts [79.84, 79.84], ends [100.0, 103.08]; concurrent window 20.16 seconds of guest uptime.
+
+global-off: timed starts [112.33, 112.33], ends [132.44, 134.19]; concurrent window 20.11 seconds of guest uptime.
+
+nginx-on-cockroach-off: timed starts [145.16, 145.16], ends [165.29, 167.22]; concurrent window 20.13 seconds of guest uptime.
+
+In this one cohort, global-off raises nginx throughput and lowers
+CockroachDB throughput relative to global-on. Both applications have lower
+observed p99 under the split than under either global setting. All rows
+remain reported; no result chooses publication and no setting is repeated.
+
+Split versus default global-on, nginx: throughput +6.902%, p99 -44.202%. Split versus global-off: throughput -3.675%, p99 -11.721%.
+
+Split versus default global-on, cockroach: throughput -4.706%, p99 -34.471%. Split versus global-off: throughput +5.942%, p99 -9.509%.
+
+These are three sequential observations in one four-vCPU guest, including
+phase order, evolving database and shared runqueue state, plus normal host
+contention. They do not reproduce the 96-vCPU/two-NUMA Red Hat setup or
+isolate a host-independent causal effect. Cgroup selection follows the task
+triggering the inlined decision; publication and membership do not prove
+which body every idle CPU used.
+
+Queue return 0; interval 183.079 s, ending 2026-11-30 11:38:45 UTC.
+Sampled peak PSS 2369032192 B against a 12 GiB reference, no reference
+overrun. Host load1 max 19.77, 81 samples, summed vCPU runnable wait
+89420.135437 ms over 93.51618857 s. Kernel log 13941 B/251 lines has zero
+OOM, killed-process, WARNING, BUG and Oops records. Compressed guest
+exports occupy 31836 B in raw/realtime/20261130-verify-ni-random-scopes.
+
+Current assigned work is complete: retained timing-gate removal and
+recomputation, the same-boot 1875 scope pair, NEXT_BUDDY's six observations,
+and NI_RANDOM's six observations are all reported. Earlier failed/zero-entry
+preparation records remain alongside the final producer and measurement.
+No kernel/image/Native rebuild, paper edit or unchanged rerun was needed.

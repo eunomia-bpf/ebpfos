@@ -1,0 +1,7 @@
+phase,application,throughput,latency_ms,latency_metric,returncode,errors,start_uptime,end_uptime,cgroup,publication_rc,linked,restored,tiers
+global-on,nginx,18897.15,80.72,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",79.84 137.79,100.00 137.99,0::/sched-nginx,,,,{}
+global-on,cockroach,1736.2,486.5,p99,0,"{""operations"": 34749, ""workload_errors"": 0}",79.84 137.79,103.08 138.16,0::/sched-cockroach,,,,{}
+global-off,nginx,20972.18,51.02,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",112.33 140.87,132.44 141.07,0::/sched-nginx,0,1,1,"{""trusted"": 1, ""verified"": 0}"
+global-off,cockroach,1561.7,352.3,p99,0,"{""operations"": 31240, ""workload_errors"": 0}",112.33 140.87,134.19 141.19,0::/sched-cockroach,0,1,1,"{""trusted"": 1, ""verified"": 0}"
+nginx-on-cockroach-off,nginx,20201.48,45.04,p99,0,"{""connect"": 0, ""http"": 0, ""read"": 0, ""timeout"": 0, ""write"": 0}",145.16 142.82,165.29 142.98,0::/sched-nginx,0,1,1,"{""trusted"": 1, ""verified"": 0}"
+nginx-on-cockroach-off,cockroach,1654.5,318.8,p99,0,"{""operations"": 33093, ""workload_errors"": 0}",145.16 142.82,167.22 143.09,0::/sched-cockroach,0,1,1,"{""trusted"": 1, ""verified"": 0}"
