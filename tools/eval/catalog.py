@@ -235,11 +235,11 @@ def main():
         members = by_directory[study]
         direct = [p for p in members if str(Path(p).parent) == study]
         configs = [p for p in direct if 'config' in Path(p).name.lower() and
-                   (Path(p).suffix in ('.json', '.yaml', '.yml', '.toml', '.config') or p.endswith('.json.gz'))]
+                   (Path(p).suffix in ('.json', '.yaml', '.yml', '.toml', '.config', '.csv', '.tsv') or p.endswith(('.json.gz', '.csv.gz', '.tsv.gz')))]
         analyses = [p for p in direct if Path(p).name == 'analysis.md']
-        data = [p for p in members if Path(p).suffix == '.csv' or
-                (Path(p).suffix == '.json' and any(n in Path(p).name for n in
-                 ('results', 'summary', 'receipt')))]
+        data = [p for p in members if p.endswith(('.csv', '.csv.gz', '.tsv', '.tsv.gz', '.jsonl', '.jsonl.gz')) or
+                (p.endswith(('.json', '.json.gz')) and any(n in Path(p).name for n in
+                 ('result', 'summary', 'receipt')))]
         pointers = []
         candidates = []
         for p in analyses:
