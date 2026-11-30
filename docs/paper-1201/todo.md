@@ -967,3 +967,7 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA：2520整体失败/OOM与3次private worker执行、2521初版/2522修正reader、2523请求；BBR3092生产；EEVDF3090/3104/3106及review入表。DATA逐40build/3worker行、16net数组/8PG日志复算15指标，未运行guest/构建。新8rows，预计356rows/251refs；32行private worker与30行EEVDF正式窗口CSV随后生成。
 
 2026-11-30 DATA图表完成：35CSV/743rows/50source commits/35PDF/195panels。2520 private worker32rows含一次OOM/末次ELF缺失N/A；EEVDF正式30rows/10panels，同短预演15rows分开。全部35PDF单页非空/文本0裁切，两张新增图视觉复核通过。表356rows/251refs/356prior annotations，旧ledger行与四拒绝表保持。
+
+2026-11-30 DATA：AOT2523通过/三worker序列/42build均0与2524失败-2525suffix reader修正、BBR3107 composition/3118 binding、LTP2526 lower bound/2527请求入表，363rows/262refs。DATA核对AOT三行身份顺序/42build与LTP2260RIPs/160计数行/214退出分布/58counter snapshots。private_worker图扩至Native32+AOT32；correctness_execution新增21rows，36CSV/796rows/52source commits/36PDF/202panels。无新DATA guest/编译/作业。
+
+2026-11-30 DATA图表核验：36PDF全部单页非空、文本0裁切；private_worker与correctness_execution视觉检查完成。完整static-AOT total空值N/A保留，214同退出码包含14非零。旧356ledger行/四拒绝表保留；新363行均带non-eBPF对照。
