@@ -50,5 +50,7 @@
     "cli_dry_run": 0,
     "generated_shell_syntax": 0,
     "frozen_build_requested": false
-  }
+  },
+  "job": 2503,
+  "trial": "1796046119598408074"
 }
