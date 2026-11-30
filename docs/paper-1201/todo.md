@@ -821,3 +821,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA（Apache，2937 / 5e9fdf0f4d）：五对十臂全部保留；Apache 吞吐中位配对 +85,848.41 req/s（+622.1143%）、p99 −6.76 ms；原策略 nginx +11,770.66 req/s（+97.7139%）、p99 −4.62 ms。五候选 trusted 2 / verified 0、发布恢复 2/2、错误 0。141 个排队/完成差、leader wakeup 观测范围与 host wait 15.244–36,550.160 ms 同时报；2927、2929、2931、2935 的准备/失败数字与二十项服务观测已入摘要/总表。
 
 2026-11-30 DATA（mount，6241e2659a、8f95973907）：2916–2918 冻结 clone_mnt 的 unbindable rc 均 0、loop setup rc 均 3；2945 视图外 mount 成功，2946 换体后 errno 22、测试 rc 1 表示修正行为。新 clone_mnt verified_error −13、实际 trusted；view 1,367 verified / 1 trusted、1,334 发布恢复、错误 0，verifier 规则/预算未改。五组服务与 host queue 数字逐行保留；准备 marker 的 mount namespace 差异解释 loop 结果未测。源码保护观察运行漏洞程序 0、positive control 0。六组总表现为 158 行。
+
+2026-11-30 DATA（clone_mnt 边界，29ad1c2a16）：host 检查的原发布/新编对象为 952/2,040 B（119/255 slots），changed/original root IR 205/201 → 399/391 行；未改源码 host preparation 同样内联分配路径，未交 guest verifier。此观察与 2946 的 verifier −13、trusted 结果并列；总表 159 行，不将源码单行差异等同于唯一的产物变化。
