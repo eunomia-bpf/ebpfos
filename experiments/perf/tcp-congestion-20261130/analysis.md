@@ -159,3 +159,69 @@ accumulates chunks, recognizes complete marker lines and handles each
 requested setting once; ping exit statuses are retained even on failure.
 The revised shell dry run passes before the second preflight. This repairs
 the measurement path; it does not change the three requested intervals.
+
+## RTT results and component-table preparation
+
+Job2997 exited1 after185.561461887s: first control marker1, QOM settings0,
+RTT cells0, application measurements0. Raw failure is retained. The named
+chunk/line callback repair is commitd3bec3453a. Job3000 completed0 in
+10.483148745s, one4-vCPU4096-MiB KVM boot, QEMU8.2.2
+(Debian1:8.2.2+ds-0ubuntu1.18). QOM readbacks match5000/10000/20000us.
+
+| Buffer interval us | Sent/received | Mean RTT ms | Min ms | Max/p99 ms | Exit |
+|---:|---:|---:|---:|---:|---:|
+| 5000 | 20/20 | 3.82305 | 0.651 | 10.052 | 0 |
+| 10000 | 20/20 | 7.1886 | 0.582 | 10.542 | 0 |
+| 20000 | 20/20 | 13.94275 | 8.345 | 19.635 | 0 |
+
+Samples and reports live under raw/driver-upgrade/tcp-buffer-calibration-r2-20261130;
+rtt-calibration.csv records every cell. These are gateway ICMP RTTs, not
+loaded-service TCP RTTs, throughput or a claim of constant20ms delay.
+
+Discovery job3002 uses retained original CUBIC TU and the frozen Native
+through existing Components.discover; it finds operations:cubictcp with
+6 members,6 automatic field bindings,0 text entry bindings. Full discovery
+contains20304 components/101415550bytes; only this selected compiler record
+is copied here. Metadata preparation job3004 feeds the already-emitted
+objects and compiler component through existing compiled_entry_records and
+image.prepare. The resulting package-operations has6 table entries and
+6 operations rows (442bytes), without re-emitting algorithm code. It
+replaces the earlier text-only package in config. This is complete table
+packaging evidence, not socket execution or verification.
+
+Frozen configuration is PTVIEW=y/AUTOBIND=y, PLT unset. The initial review's
+PLT example is superseded by direct frozen Native disassembly: TCP assign
+stores the original table; TCP init loads sk+0x470, callback ops+0x90, calls
+indirectly; inspected inet_create/sk_alloc/tcp_init_sock show no generic
+operations-owner resolver. Object-only policy excludes zero-object task
+resolution. The missing evidence is how ordinary existing service sockets
+acquire the candidate operations map. No application timing is attributed
+to CUBIC until this path is established. No manual socket hook, kernel
+option, image rebuild or synthetic performance result was added.
+
+Assigned BBR preparation proceeds through the same existing Source producer.
+The frozen tree contains upstream net/ipv4/tcp_bbr.c with9 callbacks,
+but no BBR object recipe or configured image implementation. Job3007 reuses
+the existing CUBIC TU compile flags with the source overridden to BBR and
+requests all9 callbacks. It changes no Kconfig/image and claims no Native
+BBR entry or private-state compatibility. Its actual output/error is
+reported separately; live BBR also needs new-state initialization and the
+same unresolved socket owner path. Existing CUBIC state cannot simply be
+reinterpreted as BBR state. The independently assigned scheduler feature
+can run without this TCP lifecycle dependency.
+
+BBR job3007 completed0 in8.396773995s: all9 requested callbacks compiled,
+9 standalone entries,266208 unbound object bytes. All entries have
+text_target=false because BBR is absent from the image. This establishes
+source emission, not a resident target, table binding, load or socket run.
+The nine names/source/recipe are in bbr-config.json. Original unchecked
+field facts were not inherited for this unconfigured algorithm.
+
+The BBR table-interface port renames only tcp_bbr_cong_ops and its two
+registration references to cubictcp, the existing image table identity;
+no algorithm/helper body changes. This permits the existing compiler to
+discover the proposed operations slots against that known interface.
+The next preparation applies bbr-table-port.patch through source_projection,
+uses the existing Source producer without original-field authority, then
+normal target binding/image preparation. It neither adds a socket hook nor
+claims the still-missing lifecycle/state transition is implemented.

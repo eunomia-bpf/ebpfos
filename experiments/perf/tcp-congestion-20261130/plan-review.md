@@ -24,3 +24,13 @@ machinery and actual socket-attributed callback observations before
 interpreting service rates. A targeted follow-up inspects that existing
 packaging path; RTT calibration remains independent. No extra baselines,
 repetitions or image changes were requested.
+
+Targeted follow-up correction and outcome: actual frozen config has
+PTVIEW/AUTOBIND enabled and PLT disabled. The earlier PLT example is not
+execution evidence for this image. Compiler discovery finds operations:cubictcp
+with6 members and6 field bindings at .data+1213504. The existing
+compiled_entry_records -> image.prepare API populates the complete table;
+source_copies alone cannot derive missing bindings. Frozen Native socket
+creation/assignment/init disassembly still does not show an operations-owner
+resolver. Full table packaging and owner acquisition remain separate facts.
+No additional manual hook, image change or performance replay was requested.

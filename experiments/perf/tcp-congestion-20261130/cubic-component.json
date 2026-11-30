@@ -1,0 +1,173 @@
+{
+  "assembly_sites": 5,
+  "bindings": [
+    {
+      "bit_offset": 0,
+      "function": "cubictcp_cong_avoid",
+      "marker": "cubictcp",
+      "native_offset": 1213504,
+      "native_section": ".data",
+      "slot": "cong_avoid",
+      "table": "cubictcp"
+    },
+    {
+      "bit_offset": 128,
+      "function": "cubictcp_recalc_ssthresh",
+      "marker": "cubictcp",
+      "native_offset": 1213504,
+      "native_section": ".data",
+      "slot": "ssthresh",
+      "table": "cubictcp"
+    },
+    {
+      "bit_offset": 192,
+      "function": "cubictcp_state",
+      "marker": "cubictcp",
+      "native_offset": 1213504,
+      "native_section": ".data",
+      "slot": "set_state",
+      "table": "cubictcp"
+    },
+    {
+      "bit_offset": 320,
+      "function": "cubictcp_cwnd_event_tx_start",
+      "marker": "cubictcp",
+      "native_offset": 1213504,
+      "native_section": ".data",
+      "slot": "cwnd_event_tx_start",
+      "table": "cubictcp"
+    },
+    {
+      "bit_offset": 448,
+      "function": "cubictcp_acked",
+      "marker": "cubictcp",
+      "native_offset": 1213504,
+      "native_section": ".data",
+      "slot": "pkts_acked",
+      "table": "cubictcp"
+    },
+    {
+      "bit_offset": 1152,
+      "function": "cubictcp_init",
+      "marker": "cubictcp",
+      "native_offset": 1213504,
+      "native_section": ".data",
+      "slot": "init",
+      "table": "cubictcp"
+    }
+  ],
+  "boot_only": false,
+  "callable_bindings": [
+    {
+      "function": "cubictcp_acked",
+      "target": "cubictcp_acked"
+    },
+    {
+      "function": "cubictcp_cong_avoid",
+      "target": "cubictcp_cong_avoid"
+    },
+    {
+      "function": "cubictcp_cwnd_event_tx_start",
+      "target": "cubictcp_cwnd_event_tx_start"
+    },
+    {
+      "function": "cubictcp_init",
+      "target": "cubictcp_init"
+    },
+    {
+      "function": "cubictcp_recalc_ssthresh",
+      "target": "cubictcp_recalc_ssthresh"
+    },
+    {
+      "function": "cubictcp_state",
+      "target": "cubictcp_state"
+    }
+  ],
+  "entry_bindings": [],
+  "entry_points": [
+    "cubictcp_acked",
+    "cubictcp_cong_avoid",
+    "cubictcp_cwnd_event_tx_start",
+    "cubictcp_init",
+    "cubictcp_recalc_ssthresh",
+    "cubictcp_state"
+  ],
+  "id": "operations:cubictcp",
+  "imports": [
+    "__usecs_to_jiffies",
+    "tcp_cong_avoid_ai",
+    "tcp_slow_start"
+  ],
+  "incomplete_inline_members": [],
+  "inline_ranges_complete": true,
+  "kind": "operations",
+  "members": [
+    "cubictcp_acked",
+    "cubictcp_cong_avoid",
+    "cubictcp_cwnd_event_tx_start",
+    "cubictcp_init",
+    "cubictcp_recalc_ssthresh",
+    "cubictcp_state"
+  ],
+  "native_only_holders": [],
+  "open_indirect_calls": 0,
+  "operations_table_copy_barriers": [
+    {
+      "barriers": [
+        "mutable_table",
+        "table_address_escape"
+      ],
+      "bindings_complete": true,
+      "symbol": "cubictcp"
+    }
+  ],
+  "operations_tables": [
+    {
+      "marker": "cubictcp",
+      "native_offset": 1213504,
+      "native_section": ".data",
+      "path": "",
+      "symbol": "cubictcp",
+      "type": "tcp_congestion_ops"
+    }
+  ],
+  "owned_types": [],
+  "owned_types_complete": false,
+  "private_members": [
+    "cubictcp_acked",
+    "cubictcp_cong_avoid",
+    "cubictcp_cwnd_event_tx_start",
+    "cubictcp_init",
+    "cubictcp_recalc_ssthresh",
+    "cubictcp_state"
+  ],
+  "replaceable": true,
+  "source_functions": [
+    "cubictcp_acked",
+    "cubictcp_cong_avoid",
+    "cubictcp_cwnd_event_tx_start",
+    "cubictcp_init",
+    "cubictcp_recalc_ssthresh",
+    "cubictcp_state",
+    "source:/ebpfos/source/arch/x86/include/asm/bitops.h:397:fls64",
+    "source:/ebpfos/source/include/linux/jiffies.h:576:_usecs_to_jiffies",
+    "source:/ebpfos/source/include/linux/jiffies.h:612:usecs_to_jiffies",
+    "source:/ebpfos/source/include/linux/math64.h:67:div64_u64",
+    "source:/ebpfos/source/include/net/inet_connection_sock.h:153:inet_csk_ca",
+    "source:/ebpfos/source/include/net/net_namespace.h:416:read_pnet",
+    "source:/ebpfos/source/include/net/sock.h:711:sock_net",
+    "source:/ebpfos/source/include/net/tcp.h:1509:tcp_snd_cwnd",
+    "source:/ebpfos/source/include/net/tcp.h:1520:tcp_in_slow_start",
+    "source:/ebpfos/source/include/net/tcp.h:1585:tcp_is_cwnd_limited",
+    "source:/ebpfos/source/include/net/tcp.h:315:before",
+    "source:/ebpfos/source/kernel/time/time.c:583:__usecs_to_jiffies",
+    "source:/ebpfos/source/net/ipv4/tcp_cubic.c:107:bictcp_reset",
+    "source:/ebpfos/source/net/ipv4/tcp_cubic.c:113:bictcp_clock_us",
+    "source:/ebpfos/source/net/ipv4/tcp_cubic.c:118:bictcp_hystart_reset",
+    "source:/ebpfos/source/net/ipv4/tcp_cubic.c:164:cubic_root",
+    "source:/ebpfos/source/net/ipv4/tcp_cubic.c:211:bictcp_update",
+    "source:/ebpfos/source/net/ipv4/tcp_cubic.c:372:hystart_ack_delay",
+    "source:/ebpfos/source/net/ipv4/tcp_cubic.c:383:hystart_update"
+  ],
+  "unbound_entries": []
+}

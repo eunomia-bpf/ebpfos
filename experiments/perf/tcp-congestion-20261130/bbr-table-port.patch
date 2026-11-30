@@ -1,0 +1,26 @@
+--- a/tcp_bbr.c
++++ b/tcp_bbr.c
+@@ -1141,7 +1141,7 @@
+ 	}
+ }
+ 
+-static struct tcp_congestion_ops tcp_bbr_cong_ops __read_mostly = {
++static struct tcp_congestion_ops cubictcp __read_mostly = {
+ 	.flags		= TCP_CONG_NON_RESTRICTED,
+ 	.name		= "bbr",
+ 	.owner		= THIS_MODULE,
+@@ -1181,12 +1181,12 @@
+ 	ret = register_btf_kfunc_id_set(BPF_PROG_TYPE_STRUCT_OPS, &tcp_bbr_kfunc_set);
+ 	if (ret < 0)
+ 		return ret;
+-	return tcp_register_congestion_control(&tcp_bbr_cong_ops);
++	return tcp_register_congestion_control(&cubictcp);
+ }
+ 
+ static void __exit bbr_unregister(void)
+ {
+-	tcp_unregister_congestion_control(&tcp_bbr_cong_ops);
++	tcp_unregister_congestion_control(&cubictcp);
+ }
+ 
+ module_init(bbr_register);

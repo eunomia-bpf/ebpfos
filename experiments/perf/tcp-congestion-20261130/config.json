@@ -17,7 +17,7 @@
   "whole_implementation": "All six CUBIC-specific callbacks, with upstream private helper bodies compiled from the same translation unit; the generic tcp_reno_undo_cwnd dependency remains unchanged.",
   "abi_port": "Frozen callback API delivers TX_START via one-argument cwnd_event_tx_start. Adapt the upstream event callback to that existing signature and rename its ops/BTF references; no new hook or runtime guard. Remaining functions use v6.12 source.",
   "private_state": "struct bictcp text identical between upstream and frozen image; existing socket private-storage layout remains unchanged.",
-  "package": "/workspaces/store/trees/edit-loop-native/raw/tcp-cubic-v6.12-20261130/package",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/tcp-cubic-v6.12-20261130/package-operations",
   "scope": "nginx socket object contexts via existing --objects and nginx cgroup; Redis remains default. Verify actual socket selection/publication observations.",
   "applications": [
     "nginx",
@@ -48,5 +48,6 @@
       "peer"
     ],
     "model": "QEMU periodic batch flush on guest packet path; not constant delay, rate limit or configured loss"
-  }
+  },
+  "socket_binding_status": "Compiler-derived complete operations table is prepared; frozen Native socket lifecycle has no observed owner binding. No application cohort yet."
 }

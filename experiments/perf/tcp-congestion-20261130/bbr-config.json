@@ -1,0 +1,24 @@
+{
+  "question": "Whole upstream BBR operations implementation as a version of the image CUBIC table; no live state reinterpretation.",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "source": "net/ipv4/tcp_bbr.c",
+  "source_origin": "Frozen upstream source file; BBR is absent from the configured image.",
+  "source_patch": "experiments/perf/tcp-congestion-20261130/bbr-table-port.patch",
+  "recipe": "net/ipv4/.tcp_cubic.o.cmd",
+  "functions": [
+    "bbr_init",
+    "bbr_main",
+    "bbr_sndbuf_expand",
+    "bbr_undo_cwnd",
+    "bbr_cwnd_event_tx_start",
+    "bbr_ssthresh",
+    "bbr_min_tso_segs",
+    "bbr_get_info",
+    "bbr_set_state"
+  ],
+  "interface_port": "Rename only the upstream operations-table variable and its registration references to the existing cubictcp table identity; callback bodies and all helper bodies unchanged.",
+  "original_field_facts": false,
+  "image_build": false,
+  "socket_binding": "Requires demonstrated frozen owner binding and initialization of fresh BBR private state; current CUBIC bytes cannot be reused as BBR state.",
+  "packet_delay_us": 20000
+}
