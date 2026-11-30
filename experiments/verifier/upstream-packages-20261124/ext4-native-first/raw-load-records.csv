@@ -1,0 +1,2 @@
+path,raw_store,bytes,uncompressed_bytes,records
+experiments/verifier/upstream-packages-20261124/ext4-native-first/diagnostics.json.gz,/workspaces/store/trees/edit-loop-native/raw/load-observations-20261130/experiments/verifier/upstream-packages-20261124/ext4-native-first/diagnostics.json.gz,19749026,231736287,842
