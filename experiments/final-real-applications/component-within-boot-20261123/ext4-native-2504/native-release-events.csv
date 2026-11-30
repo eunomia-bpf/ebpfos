@@ -1,0 +1,6 @@
+event,observed
+code_put,36
+entry_free,38
+entry_release,38
+jit_free,15943
+prog_free,894

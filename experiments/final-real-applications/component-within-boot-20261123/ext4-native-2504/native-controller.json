@@ -1,0 +1,192 @@
+{
+  "functions": 614,
+  "operations": 36,
+  "transitions": [
+    {
+      "index": 1,
+      "selection": 1,
+      "begin_ns": 542759768827,
+      "end_ns": 542759805062,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 2,
+      "selection": 0,
+      "begin_ns": 572762952435,
+      "end_ns": 572762995526,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 3,
+      "selection": 1,
+      "begin_ns": 602764191113,
+      "end_ns": 602764222208,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 4,
+      "selection": 0,
+      "begin_ns": 632766924126,
+      "end_ns": 632766961375,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 5,
+      "selection": 1,
+      "begin_ns": 662769954501,
+      "end_ns": 662769993307,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 6,
+      "selection": 0,
+      "begin_ns": 692773611124,
+      "end_ns": 692773645698,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 7,
+      "selection": 1,
+      "begin_ns": 722774837724,
+      "end_ns": 722774874334,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 8,
+      "selection": 0,
+      "begin_ns": 752778899376,
+      "end_ns": 752779010375,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 9,
+      "selection": 1,
+      "begin_ns": 782782799982,
+      "end_ns": 782782831521,
+      "returncode": 0,
+      "errno": 0
+    },
+    {
+      "index": 10,
+      "selection": 0,
+      "begin_ns": 812784612189,
+      "end_ns": 812784648680,
+      "returncode": 0,
+      "errno": 0
+    }
+  ],
+  "selections": [
+    {
+      "segment": 0,
+      "variant": "image",
+      "returncode": 0,
+      "epoch": 2,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1798
+    },
+    {
+      "segment": 1,
+      "variant": "upstream",
+      "returncode": 0,
+      "epoch": 3,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1799
+    },
+    {
+      "segment": 2,
+      "variant": "image",
+      "returncode": 0,
+      "epoch": 4,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1798
+    },
+    {
+      "segment": 3,
+      "variant": "upstream",
+      "returncode": 0,
+      "epoch": 5,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1799
+    },
+    {
+      "segment": 4,
+      "variant": "image",
+      "returncode": 0,
+      "epoch": 6,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1798
+    },
+    {
+      "segment": 5,
+      "variant": "upstream",
+      "returncode": 0,
+      "epoch": 7,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1799
+    },
+    {
+      "segment": 6,
+      "variant": "image",
+      "returncode": 0,
+      "epoch": 8,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1798
+    },
+    {
+      "segment": 7,
+      "variant": "upstream",
+      "returncode": 0,
+      "epoch": 9,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1799
+    },
+    {
+      "segment": 8,
+      "variant": "image",
+      "returncode": 0,
+      "epoch": 10,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1798
+    },
+    {
+      "segment": 9,
+      "variant": "upstream",
+      "returncode": 0,
+      "epoch": 11,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1799
+    },
+    {
+      "segment": 10,
+      "variant": "image",
+      "returncode": 0,
+      "epoch": 12,
+      "versions": 1,
+      "detached": 0,
+      "policy_program_id": 1798
+    }
+  ],
+  "component_loads": 1,
+  "policy_loads": 2,
+  "segments": 11,
+  "detach_returncode": 0,
+  "detach_errno": 0
+}

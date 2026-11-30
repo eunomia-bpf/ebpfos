@@ -1,0 +1,14 @@
+{
+  "function_records": 164,
+  "observed_release_events": {
+    "prog_free": 894,
+    "jit_free": 15943,
+    "entry_release": 38,
+    "entry_free": 38,
+    "code_put": 36
+  },
+  "address_joins": 84,
+  "probe_errors": 0,
+  "enabled_probes": 10,
+  "scope": "Same-boot address observations; no trace-loss accounting, complete escape coverage or causal release-chain proof"
+}

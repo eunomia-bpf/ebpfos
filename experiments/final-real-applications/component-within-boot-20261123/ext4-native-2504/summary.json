@@ -1,0 +1,5 @@
+{
+  "arms": 1,
+  "missing_extra_files": [],
+  "scope": "Retained real-application windows; actual trusted tier, unpublished entries and host contention retained. Segmented arms export every segment and adjacent pair without treating overlapping pairs as independent replicates."
+}
