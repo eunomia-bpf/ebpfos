@@ -897,3 +897,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA（ceb7fc17a6）：上游mntns_unbindable build3064 rc0/ELF0/40864B；两application host dry-runs syntax/package resolution通过，inside复用view-clone-mnt-imports、outside无发布，未作新component/kernel/image构建。Guest outputs待返回，20行表仍4measured/3different。新增build与host预检2阶段，总表284行/177提交引用。
 
 2026-11-30 DATA（5f71c55344）：上游mount outside3065/inside3066各VIEW4096MiB、available28GiB，复用组件与服务，实际tier/发布/功能/服务指标pending。1205selftest commits中6message-reference links，4changed bodies均不在retained published bodies/2配置关系，另2packetdrill文件为删除；新增measured pairs0。请求与source观察各列1阶段，总表286行/178提交引用，仍4pairs/3different。
+
+2026-11-30 DATA（dacb011658）：上游mount outside3065 runner0/program1/1pass5fail/0skips-errors，4vCPU4096MiBKVM、无发布。nginx7030.88/p9948.33、peer7369.33/48.37、PG348.945644/p99258.885；完整性rc/HTTPerrors均0，hostload4.14/wait34140.583503ms/31.643160824s/29samples。CSV指标核对，inside3066 pending，仍4completed pairs/3different。补1实测臂，总表287行/179提交引用。
