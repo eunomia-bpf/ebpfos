@@ -684,7 +684,7 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 
 ### Case 5 给不受信容器的 verified 内核视图
 
-**应用结果概述**：verified 视图中的 nginx 为 **5,932.42 req/s**，gVisor 为 **637.83 req/s（相差 9.30 倍）**、Native 视图外为 **8,778.70 req/s**（1622/2008/1618，370426148f）；各臂单次运行，AOT 与 host 负载不同，该倍数是独立绝对观测之比。相同镜像的 1674 三臂里，视图内 nginx 5,084.03 req/s、PostgreSQL 453.55 TPS，相对 aot-out 分别 −10.9%/+3.8%，26/26 程序退出码相同（5dff35bfb0）。功能方面，timestamp 三臂只换修正体便由 rc 1 变 0（2368/2369/2423），clone_mnt 由可复制 rc 0 变 EINVAL/test rc 1（2945/2957）；两次修正视图均 1,368 verified/0 trusted、1,334 发布恢复、错误 0（8412396e79、45ea027319、65d7797dfe）。另有 gVisor/stock-VM/Native 多窗、13 个共享程序、9 项上游 source/test 记录及 trusted clone_mnt 臂，数值见下文；3 个 CVE 当前为源码观察/未运行，未赋运行结论。 六个新 host 组件准备为四项各1entry、两项rc1/0entry，该准备阶段尚未新增 guest 比较（2989–2994，bbdc3d2cd7）。 此后idmapped_mounts两臂3005/3006均rc1/TAP0pass6fail，inside确为1,368verified/0trusted；当前3对程序比较/2对退出码不同（b2fd705959）。
+**应用结果概述**：verified 视图中的 nginx 为 **5,932.42 req/s**，gVisor 为 **637.83 req/s（相差 9.30 倍）**、Native 视图外为 **8,778.70 req/s**（1622/2008/1618，370426148f）；各臂单次运行，AOT 与 host 负载不同，该倍数是独立绝对观测之比。相同镜像的 1674 三臂里，视图内 nginx 5,084.03 req/s、PostgreSQL 453.55 TPS，相对 aot-out 分别 −10.9%/+3.8%，26/26 程序退出码相同（5dff35bfb0）。功能方面，timestamp 三臂只换修正体便由 rc 1 变 0（2368/2369/2423），clone_mnt 由可复制 rc 0 变 EINVAL/test rc 1（2945/2957）；两次修正视图均 1,368 verified/0 trusted、1,334 发布恢复、错误 0（8412396e79、45ea027319、65d7797dfe）。另有 gVisor/stock-VM/Native 多窗、13 个共享程序、19 项上游 source/test 记录（原9项保留）及 trusted clone_mnt 臂，数值见下文；3 个 CVE 当前为源码观察/未运行，未赋运行结论。 六个新 host 组件准备为四项各1entry、两项rc1/0entry，该准备阶段尚未新增 guest 比较（2989–2994，bbdc3d2cd7）。 此后idmapped_mounts两臂3005/3006均rc1/TAP0pass6fail，inside确为1,368verified/0trusted；当前3对程序比较/2对退出码不同（b2fd705959）。
 
 计划的决定性数字：
 - 每个漏洞在视图内的结果；
@@ -752,6 +752,23 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 | c0e091f30f0d | bpf_sys_bpf_proto; bpf_kallsyms_lookup_name_proto | 0 |
 
 本inventory未建立额外supplied program pair。既有九行表仍 **3 measured changed-component pairs/2 different exit-code pairs/6 rows without measured pair**；这些行的source-layout/configuration/prerequisite/context-only观察分别保留，不能把其准备或源码状态叫作已执行的比较。本次新增 **0 guest runs/0 component builds/0 runtime outcomes**。
+
+**Functional source-file batch（66eb8c789c、b318ac66de，16:30）**：范围扩到十个source/selftest交集中的实际changed functions，含原1,368-name publication外的函数。测试表由原 **9行扩至19行**，旧runtime数据保持；**7** 个production-only translation-unit inputs选择 **9 roots/5 commits**，沿用保留upstream hunks及basename path headers。已有producer CLI host dry-run **7/7 rc0**，producer requests **3039–3045** 排队。该发布点prepare rc/entries及inside tier/publication仍待真实产物，不能把dry-run当作构建、加载或函数执行。
+
+| Upstream commit | 实际函数或source类别 | Producer jobs | 已发布状态 |
+|---|---|---|---|
+| 08471914d6bb | alloc_mnt_ns;setup_net | 3039;3040 | preparation_queued |
+| ec274bb4665c | __bpf_prog_free;bpf_timed_may_goto_save;bpf_timed_may_goto_restore | 3041 | preparation_queued |
+| 695e1408eb90 | ____dev_forward_skb | 3042 | preparation_queued |
+| bed1986a1932 | bpf_prog_ksym_set_name;btf_name_valid_identifier | 3043;3044 | preparation_queued |
+| 7f0f66c069ae | bpf_jit_supports_callx | 3045 | preparation_queued |
+| 9cfc28c9a8e6 | bpf_jit_supports_large_stack;bpf_prog_stack_limit | 无producer请求 | verifier_budget_change |
+| 4532e525b286 | exports | 无producer请求 | source_exports |
+| 8d75c338f0bc | set_numabalancing_state;sysctl_numa_balancing;setup_schedstats;sysctl_schedstats | 无producer请求 | test_configuration_only |
+| b54aa0edf059 | global/prototype declarations | 无producer请求 | source_declarations |
+| c0e091f30f0d | global/prototype declarations | 无producer请求 | source_declarations |
+
+另外五行保持实际类型：4532e525b286是core.c exports移除，8d75c338f0bc的selftest改动是配置，b54aa0edf059是per-CPU declarations/header，c0e091f30f0d是helper-prototype data；exports/global/prototype行未提供相应published source中的changed body；配置行未提供可执行selftest。9cfc28c9a8e6的stack-limit policy按当前“不提高verifier预算”的invariant单列，未改kernel/image/verifier设置。当前 **19行仍仅3 measured pairs/2 exit-code differences**；本次准备新增 **0 guest runs/0 runtime pairs**，原9行的准备失败、source prerequisites和三对全部数字仍保留。
 
 4a8625f3e5 发布时，测试表共 **9 项** source/test/configuration 记录，当时只有下面 **2 对**是完成的 changed-component 比较，**2 对均有功能差异**；它们的两次 inside publication 均为 **1,368 verified / 0 trusted**。该阶段没有新增 guest；2957 与 2369 的服务窗口仍是各自独立观测。后续3005/3006结果见下，当前为3对比较/2对退出码不同。
 
@@ -1330,6 +1347,7 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 5 同一patch API独立重试 | host | `experiments/case5-verified-view/tstamp/analysis.md`（1abee121d8） | e761a88cedeb请求后续rc0/58,650B，与下列host retry诊断分别记，无新增guest结果 |
 | case 5 upstream request retry host诊断 | host | `experiments/case5-verified-view/tstamp/analysis.md`（1abee121d8） | 5focused场景通过；transient429/500/502/503/504/transport最多4requests、delay1/2/4s，422不retry；parallel场景1failure/3retainedrecords含prior1；CLI dryrun1,368functions/315sourcefiles；新增guest/runtime verdict0，measured pairs3/exit-code差异2 |
 | case 5 315-source inventory完成与selftest归因 | 3032 | `experiments/case5-verified-view/tstamp/analysis.md`（489ad4565f） | rc0；315dated listings，1,456listed commits=1,297singleparent+159merges，direct missing0；22,947expanded records、7,286patches/145pages，1,705source-modifying/186hunk-context/3existing inlineC；10selftest交集commits/20paths/0新增published-body test pairs，现有3pairs/2差异/6未测pair，新guest/build/runtime均0 |
+| case 5 functional source-file batch host准备 | host / 3039–3045排队 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（66eb8c789c、b318ac66de） | 表9→19行；7production TU inputs/9requested roots/5commits，7CLI dry-runs rc0；5其他行保留预算策略/exports/config/declarations分类；producer receipts/entries/tier待返回，新增guest/runtime pairs0；现有measured pairs3/exit差异2 |
 | case 5 六个源码版本的 host CLI 准备 | 2989/2990/2991/2992/2993/2994 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（32314d8456） | 六项 host dry-run 通过；6版本/7 requested entry bodies，2991两个根；24 GiB available、每请求4 GiB reference；该阶段 heavy queue receipts/prepare rc/entries 均待返回；随后回执另逐项列出；guest差异仍2/2 |
 | case 5 __detach_mounts host准备回执 | 2989 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（bbdc3d2cd7） | rc0、1entry；bound package present；无新增guest/tier/test结论 |
 | case 5 step_into_slowpath host准备回执 | 2990 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（bbdc3d2cd7） | rc0、1entry；bound package present；无新增guest/tier/test结论 |
