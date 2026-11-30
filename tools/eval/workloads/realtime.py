@@ -968,6 +968,8 @@ $bb mkdir -p /sys/fs/cgroup/sched-nginx /sys/fs/cgroup/sched-postgres
     for app in apps:
         script+=f'$bb stat -c %i /sys/fs/cgroup/sched-{app} > /output/{app}-cgroup-id\n'
     phases=[]
+    normal_option='--load-verified-tiers ' if all(
+        row.split('\t')[3]=='verified' for row in (package/'image.tsv').read_text().splitlines()) else ''
     for mode in config['phases']:
         output=f'/output/{mode}'
         commands={'nginx':f'wrk --latency -t{config["nginx_threads"]} -c{config["nginx_connections"]} -d@SECONDS@s http://127.0.0.1:8080/'}
@@ -995,7 +997,7 @@ pid_{app}=$!
         command=f'$bb sh /{child.name}'
         if mode!=config.get('default_phase','global-off'):
             scope='--cgroup /sys/fs/cgroup/sched-'+config.get('scoped_application','nginx')+' ' if mode==config.get('scoped_phase','nginx-on-postgres-off') else ''
-            command=f'/usr/local/bin/image-link --result {output}/publication.json --jit-metadata '+scope+'/version/image.tsv -- '+command
+            command=f'/usr/local/bin/image-link --result {output}/publication.json --jit-metadata '+normal_option+scope+'/version/image.tsv -- '+command
         script+=f'set +e\n{command} > {output}/controller.stdout 2> {output}/controller.stderr\necho $? > {output}/controller.rc\nset -e\n'
     script+='''su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop' postgres > /output/database-stop.txt 2>&1
 nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit

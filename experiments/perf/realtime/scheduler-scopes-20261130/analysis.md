@@ -133,3 +133,23 @@ continuation uses the original retained package, requests its known verified
 entry via tools.aot.prepare census_tiers, and invokes the loader's existing
 --load-verified-tiers mode in the existing scheduler service runner. No
 replacement body or workload setting needs a change for this component.
+
+
+TTWU service preparation reuses the original single object through
+census_tiers, yielding1 verified request/0 trusted requests. The combined
+verdict object prefix is translated to its source object name, retaining
+combined_object and combined_verdicts as data. The existing scheduler runner
+adds the supported --load-verified-tiers option only when every manifest
+entry explicitly requests verified. Auto/trusted packages retain their
+existing command. This changes3 production lines and removes1; no new
+configuration or test code. The current installed image-link help confirms
+the mode exists. Package and service host dry runs pass:4shells parsed,
+738staged files,4vCPUs/8192MiB;Python compilation passes. The original
+ttwu-config settings and all three phases remain unchanged.
+
+The independent result review matches all11 normal records against raw
+loads and verdict JSON with0 differences. It identified that an
+unconditional loader flag would also affect auto requests;that pre-commit
+issue is corrected by the explicit-verified selection above. The final
+review closes that finding with0 remaining blockers. Actual service
+execution tiers and metrics remain pending until the new cohort completes.
