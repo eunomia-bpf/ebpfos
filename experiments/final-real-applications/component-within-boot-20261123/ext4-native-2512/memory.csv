@@ -1,0 +1,3 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+native,20261130-ext4-native-release-2294-object-fields,meminfo-after-apps,2039812,381060,788476
+native,20261130-ext4-native-release-2294-object-fields,meminfo-before-apps,2039812,1534136,10216

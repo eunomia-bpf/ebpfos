@@ -1,0 +1,10 @@
+{
+  "job": 2512,
+  "trial": "1796071738239417719",
+  "reader_job": 2513,
+  "reader_trial": "1796073178823033396",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261130-ext4-native-release-2294-object-fields",
+  "kernel": "c6426300d8",
+  "component": "existing release2294",
+  "performance_claim": false
+}
