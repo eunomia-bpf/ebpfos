@@ -17,8 +17,8 @@ python3 -m tools.jobs submit --heavy --lane NAME -- COMMAND ARGUMENTS...
 Use `--light` for a focused job under 2 GiB. Heavy jobs use the shared group resource rules.
 The command runs in the current working directory, the one shared checkout (one worktree per Workspace). Each job and its descendants inherit
 an address-space limit of 20 GiB per process through `prlimit --as`.
-The submission prints the task ID and receipt path. Write that ID to the lane's
-existing `wait-job` file and end the turn; its loop uses `pueue wait` to resume it.
+The submission prints the task ID and receipt path. Read that exact receipt
+when the command completes; task IDs can be reused across retained queue histories.
 Images are built only by `tools/aot/tree.mk`, through the queued
 `tools/aot/pipeline_run.sh`. `make kernel-image` (also
 `make busybox-kernel`) submits that path for `RUNG` in the shared

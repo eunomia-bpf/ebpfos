@@ -1,9 +1,9 @@
 # Evaluation tools
 
 `python3 -m tools.eval function-table` writes [the generated function table](../../docs/function-status.md)
-from TEST's `function_check` receipts and the existing `measure` outputs.
+from pytest `function_check` receipts and the existing `measure` outputs.
 It runs no check, compiler or guest and imposes no acceptance threshold.
-TEST's existing pytest runner records each marked test automatically under
+The pytest runner records each marked test automatically under
 `results/function-checks/` and refreshes the page on completion; `measure`
 also refreshes it after writing its result. `--watch` observes receipts from
 already-running older producers. The documented test node IDs in
@@ -266,3 +266,5 @@ output raw store and leaves local reader aliases. Each study gets a
 `raw-queue-records.csv` index; original measured values remain in their existing
 tables. The private-index publisher preserves other staged and working edits.
 Queue return codes describe the submitted commands, not kernel or workload acceptance.
+
+The 2026-11-30 source-layout checkpoint retains the [numeric summary](../../archive/history/source-layout-2026-11-30.csv), [internal-reference paths](../../archive/history/source-internal-references-checkpoint-2026-11-30.csv.gz), [cross-directory callers](../../archive/history/experiment-callers-checkpoint-2026-11-30.csv.gz), and [study material gaps](../../archive/history/experiments-catalog-checkpoint-2026-11-30.csv.gz). Raw queue and host observation records are indexed beside their study analyses; the original bytes remain at the recorded store paths. These inventories describe source organization and missing materials, not experimental acceptance.
