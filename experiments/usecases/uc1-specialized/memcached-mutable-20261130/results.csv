@@ -3,3 +3,5 @@ host,control-preparation,0,1:9,,control,memcached,,,mutable guestadapter shellsy
 host,candidate-preparation-before-product,1,1:9,,candidate,memcached,,,package/files.json absent whileproducer3019queued;candidate dryrun deferred until realproduct
 3019,component-producer,0,,,candidate,memcached,,,3actualentries inet_accept/tcp_recvmsg/tcp_close;packagepresent
 host,candidate-preparation,0,1:9,,candidate,memcached,,,actual3entrypackage;hostpreflightprepare-only0
+3021,candidate-finite-preflight,0,1:9,,candidate,memcached,86880.58,1.079,278comparisons/0mismatch;2fastGET564B;pad0beforeSET/1afterACK;3trusted0verified;pubrestore3/3/errors0;clientrequests=86942;misses_per_s=0.0;drain_s=0.10455861600000027;pids0/sockets0
+host,cohort-preparation,0,all3,,both,memcached,,,6real-packagehostplans0;separatefromcohortrawpaths
