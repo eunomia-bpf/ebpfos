@@ -1,6 +1,6 @@
 # File-assembly compilation
 
-This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+This is a retained report snapshot. Retained whole-image admission is recorded in [the closure census](../m2-busybox-set/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
 
 ## Recorded result
 
@@ -51,3 +51,16 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 Recorded raw evidence: `results/p-asm-module-store-20261007/`, `results/p-asm-page-20261007`, `results/p-asm-page-20261007/canonical-source-graph.tsv`, `results/p-asm-page-20261007/m2-outcomes-snapshot.json`.
 
 [Full technical record and rounds](../../archive/history/2026-10-10-p-asm-files-rounds.md#readme).
+
+
+## Reproduce a retained-object control
+
+The historical boundary-generation record [counts](../wk-busybox-open/counts.csv) names1,480registration candidates from1,012executed roots plus45admitted support functions. These are input/boundary observations,not new compiled-body admissions. Their original run is wk-20261013T184705Z; a queue job identifier is not supplied by that table.
+
+Run the existing host control for original archive selection and assembly metadata:
+
+```sh
+python3 -m pytest -n4 experiments/p-asm-files/test_prepare_batch.py
+```
+
+This reproduces a host metadata/control run,not the historical KVM census. Its fixture uses the recorded source/object representations. Full historical raw data remains at `results/p-asm-module-store-20261007/` and `results/p-asm-page-20261007/`; retrieve those inputs to rerun the archived lifting cohort. The technical description above retains the instruction, relocation and exception-recovery scope.
