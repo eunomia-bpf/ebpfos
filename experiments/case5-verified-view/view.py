@@ -470,8 +470,12 @@ def application_arm(args):
         # runsc starts its sandbox through these sidecars; job 2005 stopped on the missing gvisor_sentry.
         for helper in sorted((GVISOR.parent/'gvisor-bin').iterdir()):files['usr/bin/gvisor-bin/'+helper.name]=helper
     tests=''
-    for name in sorted(key for key in files if key.startswith('kst/')):
-        binary=Path(name).name
+    # A helper a program calls is staged under kst/ too; only these names are
+    # tests to run. Without the list the loop runs the formatter bare.
+    runnable=(['unbindable_copy','loop_cycle.sh'] if args.selftest_group=='mount'
+        else sorted(Path(key).name for key in files if key.startswith('kst/')))
+    for binary in sorted(runnable):
+        name='kst/'+binary
         command=('/bin/busybox sh -o pipefail -c "/'+name+' /service-data/nginx/lower-before | /bin/busybox cat"'
             if binary=='splice_read' else '/'+name+' /service-data' if binary=='tstamp_test' else '/'+name)
         if binary=='loop_cycle.sh':command='/bin/busybox sh /kst/loop_cycle.sh'
