@@ -874,3 +874,11 @@ compiler_clock_link_config_only,65
 compiler_clock_link_config_analysis,0
 compiler_clock_link_analysis_gaps,0
 compiler_clock_link_existing_source_candidates,1
+saved_command_config_files,5
+saved_command_source_files,5
+saved_command_source_bytes,239975
+saved_command_argument_vectors,339
+saved_command_argument_tokens,2521
+saved_command_json_bytes,283297
+saved_command_gzip_bytes,11713
+saved_command_new_executions,0
