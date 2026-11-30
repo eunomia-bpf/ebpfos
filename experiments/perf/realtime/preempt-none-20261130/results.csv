@@ -53,5 +53,21 @@ host,global-scoped-network-dry-run,0,allservices,,,,one resident graph/image-glo
 3069,global-scoped-preflight,0,postgres/selected,0,10370.449203204545,61.866,image;3second finite preflight;hostseconds=3.004595017
 3069,global-scoped-preflight,0,postgres/selected,1,10658.947469915911,51.511,global;3second finite preflight;hostseconds=3.008646031
 3069,global-scoped-preflight,0,postgres/selected,2,10829.773062065582,50.518,scoped;3second finite preflight;hostseconds=3.007265232
-3069,global-scoped-preflight-status,0,allservices,all3,,,one graph/3policies/2updates/detach0;8000Rediskeys0mismatch;amcheck0;5swarmup0transactions;70999networklatecompletions
+3069,global-scoped-preflight-status,0,allservices,all3,,,one graph/3policies/2updates/detach0;8000Rediskeys0mismatch;amcheck0;5swarmup0transactions;hostlate_completions70999;96452raw48914inside47538outside;48crosswindowend
 host,global-scoped-cohort-dry-run,0,allservices,,,,3x30s/8vCPU256clients;no guest execution
+3070,global-scoped-cohort,0,http/selected,0,1360.3435094198544,8.825355,image;8vCPU256clients;hostseconds=29.76086534000933;vcpu_wait_ms=465.02633
+3070,global-scoped-cohort,0,http/peer,0,1212.296738949214,10.68354,image;8vCPU256clients;hostseconds=29.76086534000933;vcpu_wait_ms=465.02633
+3070,global-scoped-cohort,0,redis/selected,0,1317.0651979431896,15.342234,image;8vCPU256clients;hostseconds=29.76086534000933;vcpu_wait_ms=465.02633
+3070,global-scoped-cohort,0,redis-get/selected,0,1321.567755193091,15.229041,image;8vCPU256clients;hostseconds=29.76086534000933;vcpu_wait_ms=465.02633
+3070,global-scoped-cohort,0,http/selected,1,1485.2800138361692,8.141298,global;8vCPU256clients;hostseconds=29.879887688905;vcpu_wait_ms=314.44265
+3070,global-scoped-cohort,0,http/peer,1,1342.5418601856225,9.752387,global;8vCPU256clients;hostseconds=29.879887688905;vcpu_wait_ms=314.44265
+3070,global-scoped-cohort,0,redis/selected,1,1448.1312798262966,14.222855,global;8vCPU256clients;hostseconds=29.879887688905;vcpu_wait_ms=314.44265
+3070,global-scoped-cohort,0,redis-get/selected,1,1446.3909787735818,14.292597,global;8vCPU256clients;hostseconds=29.879887688905;vcpu_wait_ms=314.44265
+3070,global-scoped-cohort,0,http/selected,2,1440.8990046502008,8.378043,scoped;8vCPU256clients;hostseconds=30.029169192537665;vcpu_wait_ms=358.24251
+3070,global-scoped-cohort,0,http/peer,2,1322.3143053144324,9.182702,scoped;8vCPU256clients;hostseconds=30.029169192537665;vcpu_wait_ms=358.24251
+3070,global-scoped-cohort,0,redis/selected,2,1464.6425852810357,13.221739,scoped;8vCPU256clients;hostseconds=30.029169192537665;vcpu_wait_ms=358.24251
+3070,global-scoped-cohort,0,redis-get/selected,2,1469.6710294258548,13.040706,scoped;8vCPU256clients;hostseconds=30.029169192537665;vcpu_wait_ms=358.24251
+3070,global-scoped-cohort,0,postgres/selected,0,9820.37977829969,126.632,image;8vCPU256clients;hostseconds=30.011568458;vcpu_wait_ms=465.02633
+3070,global-scoped-cohort,0,postgres/selected,1,11140.025267588957,73.895,global;8vCPU256clients;hostseconds=30.017167104;vcpu_wait_ms=314.44265
+3070,global-scoped-cohort,0,postgres/selected,2,10747.073600648768,79.171,scoped;8vCPU256clients;hostseconds=30.018869507;vcpu_wait_ms=358.24251
+3070,global-scoped-cohort-status,0,allservices,all3,,,995495transactions/0failed;951732inside43763outside;amcheck0;2updates25.468783/1.534128ms;detach0;8000Rediskeys0mismatch;clienterrors0;hostlate_completions99020;550953raw497167inside53786outside;48crosswindowend;8finalvcpuobservationsmissing
