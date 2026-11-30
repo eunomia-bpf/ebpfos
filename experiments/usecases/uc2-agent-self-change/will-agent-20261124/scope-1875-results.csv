@@ -1,0 +1,7 @@
+phase,workload,wall_seconds,split_minus_original_seconds,returncode,validation_returncode,elf_returncode,library_bytes,controller_rc,wrapper_rc,publication_rc,linked,restored,tiers
+original,linux-kernel,315.40233804,,0,0,0,3056784,0,0,,,,{}
+original,llvm,435.89112538,,0,0,0,9835288,0,0,,,,{}
+original,npm,211.059169926,,1,1,,,0,0,,,,{}
+split,linux-kernel,173.177772591,-142.224565449,0,0,0,3056784,0,0,0,1,1,"{""verified"": 0, ""trusted"": 1}"
+split,llvm,290.693887903,-145.197237477,0,0,0,9835288,0,0,0,1,1,"{""verified"": 0, ""trusted"": 1}"
+split,npm,103.026301615,-108.032868311,1,1,,,0,0,,,,{}

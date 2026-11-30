@@ -60,3 +60,44 @@ Frozen source has NI_RANDOM=true in sched_balance_newidle (fair.c:13257),
 so this is a separate feature-off specialization; the reported multi-NUMA
 failure is not asserted for our four-vCPU KVM setup. No local NI_RANDOM
 performance measurement exists yet.
+
+
+## Actual one-boot result: 2923
+
+| Workload | Original s | Split s | Split minus original s | Difference % |
+|---|---:|---:|---:|---:|
+|linux-kernel|315.402338|173.177773|-142.224565|-45.093|
+|llvm|435.891125|290.693888|-145.197237|-33.310|
+|npm|211.059170|103.026302|-108.032868|-51.186|
+
+Both Linux and LLVM builds return 0, ELF validation 0, and retain
+3056784/9835288-byte artifacts in both phases. The actual execution tier
+is trusted (one program in each publisher), with one entry published and
+restored per build, zero publication/restoration errors and return 0.
+The receipt's descriptive function tier says verified, while its load
+execution_tier and loaded_programs explicitly say trusted; the latter is
+the execution evidence, not a safety proof.
+
+original: starts [2.58, 2.58, 2.58] s, ends [319.24, 439.56, 216.57] s of guest uptime; all-three
+overlap 213.99 s. Final npm counters: Suites:   1 failed, 105 passed, 1 skip, 107 of 107 completed; Asserts:  1 failed, 4207 passed, 2 skip, of 4210.
+
+split: starts [439.82, 439.82, 439.81] s, ends [613.12, 730.68, 543.36] s of guest uptime; all-three
+overlap 103.54 s. Final npm counters: Suites:   1 failed, 105 passed, 1 skip, 107 of 107 completed; Asserts:  1 failed, 4207 passed, 2 skip, of 4210.
+
+Cgroup inode IDs remain 13 Linux, 28 LLVM and 43 npm in both phases,
+with matching recorded process membership. npm has no published component
+and retains its test status 1 in both phases (pack.js fails); the completed
+suite returns controller/wrapper status 0 as in the existing workload.
+The unchanged npm peer also becomes 51.186% faster, so warm caches, order
+and shared contention can contribute substantially to the differences.
+This one pair demonstrates coexisting scoped versions and records all
+wall times; it does not isolate the component's causal speedup.
+
+Job ends 2026-11-30 11:15:41 UTC, return 0, about 742.188 s queue
+interval. Sampled peak PSS 3072479232 B against a 16 GiB reference, no
+reference overrun. Host load1 max 16.26, summed vCPU runnable wait
+234050.816898 ms over a 728.303714315 s measured host window. Kernel log
+16026 B/287 lines has zero OOM, killed-process, WARNING, BUG or Oops
+records. Raw guest logs remain compressed in the original store.
+No repeat is requested or submitted. All six rows, complete metrics, host
+contention and terminal receipt are adjacent to this report.

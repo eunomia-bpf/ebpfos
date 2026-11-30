@@ -1,0 +1,446 @@
+{
+  "original-linux-kernel": {
+    "build": {
+      "command": [
+        [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot-original-linux-kernel",
+          "/usr/bin/make",
+          "-C",
+          "/src/linux-7.1.8",
+          "O=/build/linux-kernel",
+          "KBUILD_BUILD_HOST=guest",
+          "KBUILD_BUILD_USER=build",
+          "KBUILD_BUILD_TIMESTAMP=2026-11-27",
+          "tinyconfig"
+        ],
+        [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot-original-linux-kernel",
+          "/usr/bin/make",
+          "-C",
+          "/src/linux-7.1.8",
+          "-j4",
+          "O=/build/linux-kernel",
+          "KBUILD_BUILD_HOST=guest",
+          "KBUILD_BUILD_USER=build",
+          "KBUILD_BUILD_TIMESTAMP=2026-11-27",
+          "vmlinux"
+        ]
+      ],
+      "workload": "linux-kernel",
+      "lease_ms": null,
+      "lease_result": null,
+      "returncode": 0,
+      "wall_ns": 315402338040,
+      "child_user_seconds": 322.376272,
+      "child_system_seconds": 96.677879,
+      "maximum_child_rss_kib": 168780,
+      "library_bytes": 3056784,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    "publication": {},
+    "cgroup": "0::/build-linux-kernel\n",
+    "cgroup_id": "13\n",
+    "start_uptime": "2.58 6.43\n",
+    "end_uptime": "319.24 18.62\n"
+  },
+  "original-llvm": {
+    "build": {
+      "command": [
+        [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot-original-llvm",
+          "/usr/bin/cmake",
+          "-S",
+          "/src/llvm/llvm",
+          "-B",
+          "/build/llvm",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DLLVM_INCLUDE_TESTS=OFF",
+          "-DLLVM_INCLUDE_EXAMPLES=OFF",
+          "-DLLVM_INCLUDE_BENCHMARKS=OFF",
+          "-DLLVM_INCLUDE_DOCS=OFF"
+        ],
+        [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot-original-llvm",
+          "/usr/bin/cmake",
+          "--build",
+          "/build/llvm",
+          "--target",
+          "LLVMCore",
+          "--parallel",
+          "4"
+        ]
+      ],
+      "workload": "llvm",
+      "lease_ms": null,
+      "lease_result": null,
+      "returncode": 0,
+      "wall_ns": 435891125380,
+      "child_user_seconds": 789.581856,
+      "child_system_seconds": 114.485039,
+      "maximum_child_rss_kib": 646960,
+      "library_bytes": 9835288,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    "publication": {},
+    "cgroup": "0::/build-llvm\n",
+    "cgroup_id": "28\n",
+    "start_uptime": "2.58 6.44\n",
+    "end_uptime": "439.56 24.64\n"
+  },
+  "original-npm": {
+    "build": {
+      "command": [
+        "/bin/busybox",
+        "chroot",
+        "/guestroot-original-npm",
+        "/usr/bin/node",
+        "/src/npm/bin/npm-cli.js",
+        "--prefix",
+        "/src/npm",
+        "--ignore-scripts",
+        "test",
+        "--",
+        "--no-coverage",
+        "--jobs=4"
+      ],
+      "workload": "npm",
+      "lease_ms": null,
+      "lease_result": null,
+      "returncode": 1,
+      "wall_ns": 211059169926,
+      "child_user_seconds": 277.399021,
+      "child_system_seconds": 83.91197,
+      "maximum_child_rss_kib": 166384,
+      "library_bytes": null,
+      "elf_returncode": null,
+      "validation_returncode": 1
+    },
+    "publication": {},
+    "cgroup": "0::/build-npm\n",
+    "cgroup_id": "43\n",
+    "start_uptime": "2.58 6.44\n",
+    "end_uptime": "216.57 18.60\n"
+  },
+  "split-linux-kernel": {
+    "build": {
+      "command": [
+        [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot-split-linux-kernel",
+          "/usr/bin/make",
+          "-C",
+          "/src/linux-7.1.8",
+          "O=/build/linux-kernel",
+          "KBUILD_BUILD_HOST=guest",
+          "KBUILD_BUILD_USER=build",
+          "KBUILD_BUILD_TIMESTAMP=2026-11-27",
+          "tinyconfig"
+        ],
+        [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot-split-linux-kernel",
+          "/usr/bin/make",
+          "-C",
+          "/src/linux-7.1.8",
+          "-j4",
+          "O=/build/linux-kernel",
+          "KBUILD_BUILD_HOST=guest",
+          "KBUILD_BUILD_USER=build",
+          "KBUILD_BUILD_TIMESTAMP=2026-11-27",
+          "vmlinux"
+        ]
+      ],
+      "workload": "linux-kernel",
+      "lease_ms": null,
+      "lease_result": null,
+      "returncode": 0,
+      "wall_ns": 173177772591,
+      "child_user_seconds": 213.88974,
+      "child_system_seconds": 33.965283,
+      "maximum_child_rss_kib": 169020,
+      "library_bytes": 3056784,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    "publication": {
+      "linked_operations": 0,
+      "restored_operations": 0,
+      "returncode": 0,
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "publication_attempted": true,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "operations_tables": [],
+      "functions": [
+        {
+          "function": "map_id_range_up",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "map_id_range_up",
+                "object": "object-0.o",
+                "load_error": 0,
+                "program": "map_id_range_up",
+                "program_id": 9,
+                "target_btf_id": 90319,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 906 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "load_rejection": null,
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "map_id_range_up": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/kernel/user_namespace.c",
+                      "line": 383,
+                      "linkage_name": "",
+                      "name": "map_id_range_up",
+                      "unit": "/ebpfos/source/kernel/user_namespace.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/kernel/user_namespace.c",
+                        "line": 349,
+                        "linkage_name": "",
+                        "name": "map_id_range_up_base",
+                        "unit": "/ebpfos/source/kernel/user_namespace.c"
+                      }
+                    ],
+                    "instructions_without_location": 13,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "function_counts": {
+        "verified": 1,
+        "trusted": 0,
+        "native": 0
+      },
+      "refused": 0,
+      "pipeline_bugs": 0
+    },
+    "cgroup": "0::/build-linux-kernel\n",
+    "cgroup_id": "13\n",
+    "start_uptime": "439.82 25.17\n",
+    "end_uptime": "613.12 28.43\n"
+  },
+  "split-llvm": {
+    "build": {
+      "command": [
+        [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot-split-llvm",
+          "/usr/bin/cmake",
+          "-S",
+          "/src/llvm/llvm",
+          "-B",
+          "/build/llvm",
+          "-G",
+          "Ninja",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DLLVM_INCLUDE_TESTS=OFF",
+          "-DLLVM_INCLUDE_EXAMPLES=OFF",
+          "-DLLVM_INCLUDE_BENCHMARKS=OFF",
+          "-DLLVM_INCLUDE_DOCS=OFF"
+        ],
+        [
+          "/bin/busybox",
+          "chroot",
+          "/guestroot-split-llvm",
+          "/usr/bin/cmake",
+          "--build",
+          "/build/llvm",
+          "--target",
+          "LLVMCore",
+          "--parallel",
+          "4"
+        ]
+      ],
+      "workload": "llvm",
+      "lease_ms": null,
+      "lease_result": null,
+      "returncode": 0,
+      "wall_ns": 290693887903,
+      "child_user_seconds": 664.806981,
+      "child_system_seconds": 54.568536,
+      "maximum_child_rss_kib": 646740,
+      "library_bytes": 9835288,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    "publication": {
+      "linked_operations": 0,
+      "restored_operations": 0,
+      "returncode": 0,
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "publication_attempted": true,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "operations_tables": [],
+      "functions": [
+        {
+          "function": "map_id_range_up",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "map_id_range_up",
+                "object": "object-0.o",
+                "load_error": 0,
+                "program": "map_id_range_up",
+                "program_id": 10,
+                "target_btf_id": 90319,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 886 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "load_rejection": null,
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "map_id_range_up": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/kernel/user_namespace.c",
+                      "line": 383,
+                      "linkage_name": "",
+                      "name": "map_id_range_up",
+                      "unit": "/ebpfos/source/kernel/user_namespace.c"
+                    },
+                    "inlined": [
+                      {
+                        "file": "/ebpfos/source/kernel/user_namespace.c",
+                        "line": 349,
+                        "linkage_name": "",
+                        "name": "map_id_range_up_base",
+                        "unit": "/ebpfos/source/kernel/user_namespace.c"
+                      }
+                    ],
+                    "instructions_without_location": 13,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "function_counts": {
+        "verified": 1,
+        "trusted": 0,
+        "native": 0
+      },
+      "refused": 0,
+      "pipeline_bugs": 0
+    },
+    "cgroup": "0::/build-llvm\n",
+    "cgroup_id": "28\n",
+    "start_uptime": "439.82 25.17\n",
+    "end_uptime": "730.68 33.00\n"
+  },
+  "split-npm": {
+    "build": {
+      "command": [
+        "/bin/busybox",
+        "chroot",
+        "/guestroot-split-npm",
+        "/usr/bin/node",
+        "/src/npm/bin/npm-cli.js",
+        "--prefix",
+        "/src/npm",
+        "--ignore-scripts",
+        "test",
+        "--",
+        "--no-coverage",
+        "--jobs=4"
+      ],
+      "workload": "npm",
+      "lease_ms": null,
+      "lease_result": null,
+      "returncode": 1,
+      "wall_ns": 103026301615,
+      "child_user_seconds": 157.934044,
+      "child_system_seconds": 18.938154,
+      "maximum_child_rss_kib": 168596,
+      "library_bytes": null,
+      "elf_returncode": null,
+      "validation_returncode": 1
+    },
+    "publication": {},
+    "cgroup": "0::/build-npm\n",
+    "cgroup_id": "43\n",
+    "start_uptime": "439.81 25.14\n",
+    "end_uptime": "543.36 28.39\n"
+  }
+}
