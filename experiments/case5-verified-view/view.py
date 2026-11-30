@@ -474,6 +474,7 @@ def application_arm(args):
     # tests to run. Without the list the loop runs the formatter bare.
     runnable=(['unbindable_copy','loop_cycle.sh'] if args.selftest_group=='mount'
         else sorted(Path(key).name for key in files if key.startswith('kst/')))
+    runnable=args.selftest_case or runnable
     for binary in sorted(runnable):
         name='kst/'+binary
         command=('/bin/busybox sh -o pipefail -c "/'+name+' /service-data/nginx/lower-before | /bin/busybox cat"'
@@ -547,6 +548,7 @@ def main():
     parser.add_argument('--prepare-view',action='store_true',help='prepare retained census-selected objects with explicit verified requests')
     parser.add_argument('--build-reproducers',action='store_true',help='compile upstream userland overlayfs selftests only')
     parser.add_argument('--selftest-group',choices=('overlayfs','memory-splice','mm','post718','tstamp','mount'),default='overlayfs')
+    parser.add_argument('--selftest-case',action='append',help='run only these programs from the selected selftest group')
     parser.add_argument('--service-data-disk',type=Path)
     parser.add_argument('--view-package',type=Path)
     parser.add_argument('--guest-file-operations',action='store_true')
