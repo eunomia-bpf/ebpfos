@@ -733,6 +733,7 @@ $bb touch /output/segment-workloads-ready
 '''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
 '''+('''$bb sh -c 'echo 0 > /sys/fs/cgroup/libmicro/cgroup.procs; exec /usr/bin/python3.12 /segment-control.py --libmicro-loop' > /output/libmicro-loop.stdout 2>/output/libmicro-loop.stderr &
 libmicro_pid=$!
+while [ ! -e /output/segment-workloads-ready ] && kill -0 "$libmicro_pid" 2>/dev/null; do $bb sleep .01; done
 '''if getattr(a,'libmicro_data_disk',None)else'')+command+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
 '''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''

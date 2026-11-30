@@ -635,8 +635,8 @@ def libmicro_folio_probe(args):
     try:
         (root/'tracing_on').write_text('0');(root/'trace').write_text('')
         with(root/'kprobe_events').open('a')as out:
-            out.write('p:uc_libmicro_folio ext4_block_write_begin flags=+0($arg2):x64 flags1=+'+str(args.folio_page_bytes)+'($arg2):x64\n')
-        (event/'trigger').write_text('traceoff:1');(event/'enable').write_text('1');(root/'tracing_on').write_text('1')
+            out.write('p:uc_libmicro_folio ext4_block_write_begin flags=+0(%si):x64 flags1=+'+str(args.folio_page_bytes)+'(%si):x64\n')
+        (event/'enable').write_text('1');(root/'tracing_on').write_text('1')
         command=['/usr/local/bin/libmicro-pwrite','-C','1','-D','1','-N','folio_probe','-s','1k','-f','/data/libmicro-vfile']
         with Path('/output/libmicro-folio-probe.stdout').open('w')as out,Path('/output/libmicro-folio-probe.stderr').open('w')as err:
             rc=subprocess.run(command,stdout=out,stderr=err).returncode
@@ -649,33 +649,17 @@ def libmicro_folio_probe(args):
     finally:
         (root/'tracing_on').write_text('0')
         if(event/'enable').exists():(event/'enable').write_text('0')
-        if(event/'trigger').exists():(event/'trigger').write_text('!traceoff')
         with(root/'kprobe_events').open('a')as out:out.write('-:uc_libmicro_folio\n')
 
 
 def libmicro_loop(args):
     """Repeat the official pwrite_u1k case across existing publication windows."""
-    import mmap,struct
-    target=Path('/data/libmicro-vfile')
     observation={}
-    try:
-        with target.open('rb')as file,mmap.mmap(file.fileno(),0,access=mmap.ACCESS_COPY)as mapping:
-            # Read fault only: do not modify the file or its folio allocation.
-            address=C.addressof(C.c_char.from_buffer(mapping));unused=mapping[0]
-            with open('/proc/self/pagemap','rb',buffering=0)as pagemap:
-                pagemap.seek((address//4096)*8);entry=struct.unpack('Q',pagemap.read(8))[0]
-            pfn=entry&((1<<55)-1)
-            with open('/proc/kpageflags','rb',buffering=0)as flags:
-                flags.seek(pfn*8);first=struct.unpack('Q',flags.read(8))[0];pages=1
-                if first&(1<<15):
-                    while pages<1024 and struct.unpack('Q',flags.read(8))[0]&(1<<16):pages+=1
-            observation=dict(present=bool(entry&(1<<63)),first_kpageflags=first,compound_pages=pages,
-                order=pages.bit_length()-1 if entry&(1<<63)and pfn and pages&(pages-1)==0 else None,
-                scope=Path('/proc/self/cgroup').read_text())
+    try:observation.update(libmicro_folio_probe(args))
     except Exception as error:
-        observation['pagemap_error']=repr(error)
-        try:observation.update(libmicro_folio_probe(args))
-        except Exception as probe_error:observation.update(order=None,error=repr(probe_error))
+        observation.update(order=None,error=repr(error))
+        diagnostic=Path('/sys/kernel/tracing/error_log')
+        if diagnostic.exists():observation['tracefs_error_log']=diagnostic.read_text()
     Path('/output/libmicro-folio.json').write_text(json.dumps(observation)+'\n')
     Path('/output/segment-workloads-ready').touch()
     iteration=0
