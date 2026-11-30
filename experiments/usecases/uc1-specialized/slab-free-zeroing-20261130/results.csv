@@ -1,0 +1,2 @@
+job,stage,returncode,application,segment,throughput,p99_ms,note
+host,producer-dry-run,0,,,,,two full caller roots/one changed slab_free definition;no image build
