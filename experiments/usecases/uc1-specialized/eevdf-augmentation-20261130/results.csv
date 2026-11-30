@@ -1,3 +1,21 @@
 job,stage,returncode,application,segment,throughput,p99_ms,note
 host,producer-dry-run,0,,,,,three Native entries/one proposed fair.c;no image build
 host,source-patch-projection,0,,,,,zero-fuzz forward patch applied;62lines/2085bytes;kernel source unchanged
+3090,producer,0,,,,,three roots;no image build;package generated
+host,preflight-dry-run,0,,,,,0 guest;3x3s planned
+host,cohort-dry-run,0,,,,,0 guest;3x30s planned
+3104,finite-kvm,0,http-selected,0-image,1024.4974365138778,10.915066,diagnostic;actual_seconds=2.698884254321456;requests=2765;vcpu_wait_ms=238.852219
+3104,finite-kvm,0,http-peer,0-image,951.1337864488695,13.201614,diagnostic;actual_seconds=2.698884254321456;requests=2567;vcpu_wait_ms=238.852219
+3104,finite-kvm,0,redis-selected,0-image,1074.14758352757,12.872135,diagnostic;actual_seconds=2.698884254321456;requests=2899;vcpu_wait_ms=238.852219
+3104,finite-kvm,0,redis-get-selected,0-image,1065.2550198833267,14.176629,diagnostic;actual_seconds=2.698884254321456;requests=2875;vcpu_wait_ms=238.852219
+3104,finite-kvm,0,http-selected,1-upstream,1145.0320971769613,10.809943,diagnostic;actual_seconds=3.2741440255194902;requests=3749;vcpu_wait_ms=281.83352
+3104,finite-kvm,0,http-peer,1-upstream,1107.465026504044,10.548857,diagnostic;actual_seconds=3.2741440255194902;requests=3626;vcpu_wait_ms=281.83352
+3104,finite-kvm,0,redis-selected,1-upstream,1265.0634693270135,13.347447,diagnostic;actual_seconds=3.2741440255194902;requests=4142;vcpu_wait_ms=281.83352
+3104,finite-kvm,0,redis-get-selected,1-upstream,1278.5020962343983,12.66897,diagnostic;actual_seconds=3.2741440255194902;requests=4186;vcpu_wait_ms=281.83352
+3104,finite-kvm,0,http-selected,2-image,1189.6363048540202,11.530471,diagnostic;actual_seconds=2.713434338569641;requests=3228;vcpu_wait_ms=573.05246
+3104,finite-kvm,0,http-peer,2-image,1115.928974937414,12.008543,diagnostic;actual_seconds=2.713434338569641;requests=3028;vcpu_wait_ms=573.05246
+3104,finite-kvm,0,redis-selected,2-image,907.3372312734193,32.847899,diagnostic;actual_seconds=2.713434338569641;requests=2462;vcpu_wait_ms=573.05246
+3104,finite-kvm,0,redis-get-selected,2-image,908.4428412221683,32.454769,diagnostic;actual_seconds=2.713434338569641;requests=2465;vcpu_wait_ms=573.05246
+3104,finite-kvm,0,postgres-selected,0-image,9675.323760321675,338.135,diagnostic;actual_seconds=3.005170754;requests=29076;vcpu_wait_ms=238.852219
+3104,finite-kvm,0,postgres-selected,1-upstream,13022.38823085047,46.628,diagnostic;actual_seconds=3.002751823;requests=39103;vcpu_wait_ms=281.83352
+3104,finite-kvm,0,postgres-selected,2-image,9720.08675912038,117.561,diagnostic;actual_seconds=3.00501433;requests=29209;vcpu_wait_ms=573.05246
