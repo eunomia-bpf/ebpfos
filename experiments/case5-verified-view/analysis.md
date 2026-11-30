@@ -404,3 +404,31 @@ with the same image and services. A control arm republishes the image's own
 frozen body through the same component and view and answers `cleared`, so the
 changed text, not the publication, is the differing input. Full rationale,
 all three arms' observations and limits: [tstamp/analysis.md](tstamp/analysis.md).
+
+
+## Mount flag preservation (VIEW, 2026-11-30)
+
+The upstream clone_mnt change 1ab8904ae61b preserves T_UNBINDABLE when
+cloning a mount namespace. The frozen AOT image outside publication
+(job 2945) allows the test's bind (rc=0, errno=0); the changed component
+inside the view (2957) returns EINVAL (mount rc=-1, errno=22). The test's
+exit 1 identifies the fixed behavior. The guest receipt records clone_mnt
+as tier=verified and execution_tier=verified, verified_error=0, published
+and restored. The view has 1368 verified / 0 trusted entries, 1334 entries
+linked/restored and publication/restoration errors 0.
+
+The existing single-source producer imports the unchanged alloc_vfsmnt,
+setup_mnt and free_vfsmnt callees from the frozen image. No image, kernel,
+verifier rule or budget was changed. Job 2957's service observations are
+nginx 8969.37 req/s / p99 36.73 ms, peer 11570.98 / 31.07 ms and
+PostgreSQL 729.038963 TPS / 91.764 ms; host load1 max 3.33 and four-vCPU
+runqueue wait 16.15636 ms. These individual windows do not establish a
+performance effect of the function change.
+
+All six measured mount arms remain in [mount/results.csv](mount/results.csv),
+including job 2946's 1367 verified / 1 trusted publication and the three
+loop-program setup results (rc=3). The loop readiness-marker issue and the
+three vulnerability cases' source-only observations are separate remaining
+items, not completed runtime comparisons. See [mount/analysis.md](mount/analysis.md)
+for the source preparation, actual load tiers, per-program outcomes, service
+numbers and limits.
