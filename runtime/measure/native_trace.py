@@ -7,6 +7,7 @@ import json
 import multiprocessing
 import re
 import shlex
+from collections import Counter, defaultdict, deque
 from contextlib import ExitStack, contextmanager
 
 EVENT_LINE = re.compile(
@@ -259,6 +260,31 @@ def events(path, *, event_names=None, decode_fields=False):
             if decode_fields:
                 row['_fields'] = dict(DETAIL_FIELDS.findall(row['detail']))
             yield row
+
+
+def workqueue_intervals(rows, *, queue_after_ns=None, writes=(), witness_pid=None):
+    """Pair retained stock queue/start/end events by their printed work ID."""
+    pending=defaultdict(deque);running=defaultdict(deque);completed=[];unmatched=Counter()
+    for row in sorted(rows,key=lambda item:(item['monotonic_ns'],item['line'])):
+        work=row['detail'].split('work struct',1)[1].lstrip('= ').split()[0].rstrip(':')
+        event=row['event']
+        if event=='workqueue_queue_work':pending[work].append(row)
+        elif event=='workqueue_execute_start':
+            if pending[work]:running[work].append((pending[work].popleft(),row))
+            else:unmatched['start_without_queue']+=1
+        elif event=='workqueue_execute_end':
+            if not running[work]:unmatched['end_without_start']+=1;continue
+            queue,start=running[work].popleft()
+            if queue_after_ns is None or queue['monotonic_ns']<queue_after_ns:continue
+            linked=[w for w in writes if queue['pid']==witness_pid and
+                    w['begin_ns']<=queue['monotonic_ns']<=w['end_ns']]
+            completed.append(dict(work=work,queue_pid=queue['pid'],queue_ns=queue['monotonic_ns'],
+                start_ns=start['monotonic_ns'],end_ns=row['monotonic_ns'],
+                queue_line=queue['line'],start_line=start['line'],end_line=row['line'],
+                witness_write_matches=len(linked),inode=linked[0]['inode']if len(linked)==1 else None))
+    return completed,dict(unmatched_trace_events=dict(unmatched),
+        unpaired_trace_queues=sum(map(len,pending.values())),
+        unfinished_trace_executions=sum(map(len,running.values())))
 
 
 def wakeup_context(path, comm, *, priority=None):

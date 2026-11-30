@@ -94,27 +94,9 @@ def retirement_run(run, out, sites):
                 events.append(dict(row,monotonic_ns=int(row['seconds'])*10**9+
                     int(row['fraction'].ljust(9,'0')[:9]),pid=int(row['pid']),line=number))
             else:unparsed_trace_lines+=1
-    events.sort(key=lambda row:(row['monotonic_ns'],row['line']))
-    pending=defaultdict(deque);running=defaultdict(deque);completed=[];unmatched=Counter()
-    for row in events:
-        detail=row['detail']
-        # Stock tracepoint formats are retained beside callback-trace.json.
-        work=detail.split('work struct',1)[1].lstrip('= ').split()[0].rstrip(':')
-        event=row['event']
-        if event=='workqueue_queue_work':pending[work].append(row)
-        elif event=='workqueue_execute_start':
-            if pending[work]:running[work].append((pending[work].popleft(),row))
-            else:unmatched['start_without_queue']+=1
-        elif event=='workqueue_execute_end':
-            if not running[work]:unmatched['end_without_start']+=1;continue
-            queue,start=running[work].popleft()
-            if barrier is None or queue['monotonic_ns']<barrier:continue
-            linked=[w for w in writes if queue['pid']==ready['pid']and
-                    w['begin_ns']<=queue['monotonic_ns']<=w['end_ns']]
-            completed.append(dict(work=work,queue_pid=queue['pid'],queue_ns=queue['monotonic_ns'],
-                start_ns=start['monotonic_ns'],end_ns=row['monotonic_ns'],
-                queue_line=queue['line'],start_line=start['line'],end_line=row['line'],
-                witness_write_matches=len(linked),inode=linked[0]['inode']if len(linked)==1 else None))
+    from runtime.measure.native_trace import workqueue_intervals
+    completed,workqueue_state=workqueue_intervals(events,queue_after_ns=barrier,
+        writes=writes,witness_pid=ready['pid'])
     summary=dict(research_questions=['RQ2','RQ4','RQ5'],run=str(run),version=ledger['version'],
         publication={key:transaction.get(key)for key in('returncode','loaded_programs','linked_entries',
             'restored_entries','linked_operations','restored_operations','publication_error','restoration_error')},
@@ -133,9 +115,9 @@ def retirement_run(run, out, sites):
         workqueue_filters_enabled=registration,post_loader_barrier_upper_ns=barrier,
         paired_post_loader_callbacks=len(completed),
         witness_write_correlated_callbacks=sum(r['witness_write_matches']==1 for r in completed),
-        source_writes=len(writes),witness_done_writes=done['writes'],unmatched_trace_events=dict(unmatched),
+        source_writes=len(writes),witness_done_writes=done['writes'],unmatched_trace_events=workqueue_state['unmatched_trace_events'],
         unparsed_workqueue_lines=unparsed_trace_lines,
-        unpaired_trace_queues=sum(map(len,pending.values())),unfinished_trace_executions=sum(map(len,running.values())),
+        unpaired_trace_queues=workqueue_state['unpaired_trace_queues'],unfinished_trace_executions=workqueue_state['unfinished_trace_executions'],
         trace_cpu_statistics=trace_stats,
         trace_loss_counters={key:sum(int(row.get(key,'0'))for row in trace_stats.values())
                              for key in('overrun','commit overrun','dropped events')},

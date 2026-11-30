@@ -877,9 +877,9 @@ def component_pair_results(out,tree,manifest):
 
 def release_trace_results(out,root,image):
     """Join observed release addresses to same-boot JIT function inventories."""
-    from runtime.measure.native_trace import events,trace_text
+    from runtime.measure.native_trace import events,trace_text,workqueue_intervals
     serial=root/'guest-serial.log.gz'
-    functions=[];registrations=[]
+    functions=[];registrations=[];callback_setup=None;barrier=None
     with trace_text(serial)as stream:
         for number,line in enumerate(stream,1):
             if 'LOADER_JIT_FUNCTIONS\t'in line:
@@ -888,15 +888,22 @@ def release_trace_results(out,root,image):
                                  for row in record['functions'])
             if 'LOADER_RELEASE_TRACE\t'in line:
                 registrations.extend(json.loads(line.split('LOADER_RELEASE_TRACE\t',1)[1]))
+            if 'LOADER_CALLBACK_TRACE\t'in line:
+                callback_setup=json.loads(line.split('LOADER_CALLBACK_TRACE\t',1)[1])
+            if 'CS2_CALLBACK_POST_LOADER 'in line:
+                seconds,fraction=line.split('CS2_CALLBACK_POST_LOADER ',1)[1].split()[0].split('.')
+                barrier=int(seconds)*10**9+int(fraction.ljust(9,'0'))+10**7
     by_address=defaultdict(dict)
     for row in functions:
         by_address[row['address']][(row['program_id'],row['function'])]=row
-    counts=Counter();joins=[]
-    names={'entry_release','entry_free','code_put','prog_free','jit_free'}
+    counts=Counter();joins=[];work_rows=[]
+    names={'entry_release','entry_free','code_put','prog_free','jit_free',
+           'workqueue_queue_work','workqueue_execute_start','workqueue_execute_end'}
     # The common trace parser retains printed CPU/PID/time and source lines;
     # cross-CPU adjacency is not promoted to an ownership or causal edge.
     for row in events(serial,event_names=names,decode_fields=True):
         counts[row['event']]+=1
+        if row['event'].startswith('workqueue_'):work_rows.append(row)
         candidate=row['_fields'].get('function_candidate')
         if not candidate:continue
         for metadata in by_address.get(int(candidate,16),{}).values():
@@ -914,6 +921,22 @@ def release_trace_results(out,root,image):
         address_joins=len(joins),probe_errors=sum(bool(row.get('error'))for row in registrations),
         enabled_probes=sum(row.get('stage')=='enabled'for row in registrations),
         scope='Same-boot address observations; no trace-loss accounting, complete escape coverage or causal release-chain proof')
+    if callback_setup is not None:
+        witness=root/'guest/callback-witness'
+        ready=switch_record(witness,'ready.json');done=switch_record(witness,'done.json')
+        with gzip.open(witness/'writes.jsonl.gz','rt')as stream:
+            writes=[json.loads(line)for line in stream]
+        completed,state=workqueue_intervals(work_rows,queue_after_ns=barrier,
+            writes=writes,witness_pid=ready['pid'])
+        write_csv(out/(image+'-post-loader-callbacks.csv'),completed,
+                  fields=None if completed else ['work','queue_ns','start_ns','end_ns'])
+        (out/(image+'-callback-setup.json')).write_text(json.dumps(callback_setup,indent=2)+'\n')
+        summary['callback_witness']=dict(post_loader_barrier_upper_ns=barrier,
+            writes=len(writes),ready=ready,done=done,completed_triples=len(completed),
+            write_correlated_triples=sum(row['witness_write_matches']==1 for row in completed),
+            registration_errors=sum(bool(row.get('error'))for row in callback_setup['observations']),
+            **state)
+        shutil.copyfile(witness/'writes.jsonl.gz',out/(image+'-callback-writes.jsonl.gz'))
     (out/(image+'-release-summary.json')).write_text(json.dumps(summary,indent=2)+'\n')
     return summary
 

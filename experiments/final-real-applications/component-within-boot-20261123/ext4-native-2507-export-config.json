@@ -1,0 +1,39 @@
+{
+  "arms": [
+    {
+      "image": "native",
+      "run": "20261130-ext4-native-callback-kept-inodes-inputs",
+      "extra_files": [
+        "result.json.gz",
+        "guest-output.tar.gz",
+        "guest-serial.log.gz",
+        "guest-command.json.gz",
+        "guest-memory.json.gz",
+        "guest-export.json.gz",
+        "inputs.json",
+        "pinning.json",
+        "host-contention.jsonl",
+        "timeline.csv",
+        "worker-http-selected-0.json.gz",
+        "worker-http-selected-1.json.gz",
+        "worker-http-selected-2.json.gz",
+        "worker-http-selected-3.json.gz",
+        "worker-http-peer-0.json.gz",
+        "worker-http-peer-1.json.gz",
+        "worker-http-peer-2.json.gz",
+        "worker-http-peer-3.json.gz",
+        "worker-redis-selected-0.json.gz",
+        "worker-redis-selected-1.json.gz",
+        "worker-redis-selected-2.json.gz",
+        "worker-redis-selected-3.json.gz",
+        "worker-redis-get-selected-0.json.gz",
+        "worker-redis-get-selected-1.json.gz",
+        "worker-redis-get-selected-2.json.gz",
+        "worker-redis-get-selected-3.json.gz"
+      ],
+      "release_trace": true
+    }
+  ],
+  "job": 2507,
+  "scope": "Untimed kept-inode writes after loader exit; stock workqueue intervals and same-boot cleanup addresses, no physical-reclamation conclusion"
+}
