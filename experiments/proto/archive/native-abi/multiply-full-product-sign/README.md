@@ -73,7 +73,7 @@ or compiler range fact.
 
 **What it teaches.** Faithful lifting needs the full product, operand
 signedness, implicit register footprint and defined flag mask. A low-value
-comparison misses both discarded high bits and different overflow rules.
+comparison misses both truncated high bits and different overflow rules.
 The documented [MUL](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf#page=146)
 and [IMUL](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2a-manual.pdf#page=546)
 contracts describe these distinctions. Memory/aliased operands, immediate
