@@ -69,8 +69,7 @@ def upstream_index(args):
             if len(items)<100:break
         return result
     with ThreadPoolExecutor(max_workers=min(16,os.cpu_count()or 1))as pool:
-        commits={r['sha']:r for items in pool.map(listing,paths)for r in items
-                 if len(r.get('parents',[]))==1}
+        commits={r['sha']:r for items in pool.map(listing,paths)for r in items}
     def patch(item):
         commit,record=item
         target=args.out/(commit+'.patch')
@@ -83,31 +82,37 @@ def upstream_index(args):
                     body=response.read()
             target.write_bytes(body)
         text=target.read_text(errors='replace')
-        message,separator,diff=text.partition('\ndiff --git ')
-        sections=('diff --git '+diff).split('\ndiff --git ') if separator else []
-        changed_paths=[];functions=set();test_paths=[]
-        for section in sections:
-            header=section.splitlines()[0].removeprefix('diff --git ')
-            path=header.split(' b/',1)[-1]
-            changed_paths.append(path)
-            if path.startswith('tools/testing/selftests/'):test_paths.append(path)
-            for line in section.splitlines():
-                if line.startswith('@@'):
-                    functions.update(name for name in re.findall(
-                        r'\b([A-Za-z_]\w*)\s*\(',line.split('@@')[-1])
-                        if name in names and definitions[name]['source'].replace('/ebpfos/source/','')==path)
-        functions=sorted(functions)
-        return dict(commit=commit,functions=functions,
-            changed_paths=changed_paths,userspace_test_paths=test_paths,
-            fixes=re.findall(r'^Fixes: ([0-9a-f]+)',message,re.M),
-            userspace_code=bool(re.search(r'^\s*#include\s+[<\"]',message,re.M)
-                and re.search(r'\bmain\s*\(',message)),
-            merged_date=record['commit']['committer']['date'],patch=str(target),
-            source_url='https://github.com/torvalds/linux/commit/'+commit)
+        records=[]
+        for member in re.split(r'(?m)(?=^From [0-9a-f]{40} Mon Sep 17 00:00:00 2001$)',text):
+            identity=re.match(r'^From ([0-9a-f]{40}) ',member)
+            if not identity:continue
+            member_commit=identity.group(1)
+            message,separator,diff=member.partition('\ndiff --git ')
+            sections=('diff --git '+diff).split('\ndiff --git ') if separator else []
+            changed_paths=[];functions=set();test_paths=[]
+            for section in sections:
+                header=section.splitlines()[0].removeprefix('diff --git ')
+                path=header.split(' b/',1)[-1]
+                changed_paths.append(path)
+                if path.startswith('tools/testing/selftests/'):test_paths.append(path)
+                for line in section.splitlines():
+                    if line.startswith('@@'):
+                        functions.update(name for name in re.findall(
+                            r'\b([A-Za-z_]\w*)\s*\(',line.split('@@')[-1])
+                            if name in names and definitions[name]['source'].replace('/ebpfos/source/','')==path)
+            functions=sorted(functions)
+            records.append(dict(commit=member_commit,functions=functions,
+                changed_paths=changed_paths,userspace_test_paths=test_paths,
+                fixes=re.findall(r'^Fixes: ([0-9a-f]+)',message,re.M),
+                userspace_code=bool(re.search(r'^\s*#include\s+[<\"]',message,re.M)
+                    and re.search(r'\bmain\s*\(',message)),
+                merged_date=record['commit']['committer']['date'],patch=str(target),
+                source_url='https://github.com/torvalds/linux/commit/'+member_commit,series_commit=commit))
+        return records
     previous=args.out/'upstream-index.json'
     retained={r['commit']:r for r in json.loads(previous.read_text())}if previous.exists()else{}
     with ThreadPoolExecutor(max_workers=min(16,os.cpu_count()or 1))as pool:
-        retained.update((r['commit'],r)for r in pool.map(patch,commits.items()))
+        retained.update((r['commit'],r)for group in pool.map(patch,commits.items())for r in group)
     records=sorted(retained.values(),key=lambda r:(r['merged_date'],r['commit']),reverse=True)
     (args.out/'upstream-index.json').write_text(json.dumps(records,indent=2)+'\n')
     for record in records:
