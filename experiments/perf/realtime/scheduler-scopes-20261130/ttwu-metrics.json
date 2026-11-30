@@ -1,0 +1,270 @@
+{
+  "global-on": {
+    "publication": {},
+    "controller_rc": "0",
+    "nginx": {
+      "phase": "global-on",
+      "application": "nginx",
+      "throughput": 15261.37,
+      "latency_ms": 145.99,
+      "latency_metric": "p99",
+      "returncode": "0",
+      "errors": "{\"connect\": 0, \"http\": 0, \"read\": 0, \"timeout\": 0, \"write\": 0}",
+      "start_uptime": "17.07 24.74",
+      "end_uptime": "37.28 24.96",
+      "cgroup": "0::/sched-nginx",
+      "publication_rc": null,
+      "linked": null,
+      "restored": null,
+      "tiers": "{}"
+    },
+    "postgres": {
+      "phase": "global-on",
+      "application": "postgres",
+      "throughput": 51712.56826,
+      "latency_ms": 4.834,
+      "latency_metric": "average",
+      "returncode": "0",
+      "errors": "{\"error_messages\": 0, \"failed_transactions\": 0.0}",
+      "start_uptime": "17.07 24.75",
+      "end_uptime": "37.28 24.96",
+      "cgroup": "0::/sched-postgres",
+      "publication_rc": null,
+      "linked": null,
+      "restored": null,
+      "tiers": "{}"
+    }
+  },
+  "global-off": {
+    "publication": {
+      "linked_operations": 0,
+      "restored_operations": 0,
+      "returncode": 0,
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "publication_attempted": true,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "operations_tables": [],
+      "functions": [
+        {
+          "function": "ttwu_queue_wakelist",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "ttwu_queue_wakelist",
+                "object": "object-0.o",
+                "load_error": 0,
+                "program": "ttwu_queue_wakelist",
+                "program_id": 5,
+                "target_btf_id": 110019,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "entry_link",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 331 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "load_rejection": null,
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "ttwu_queue_wakelist": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/kernel/sched/core.c",
+                      "line": 3958,
+                      "linkage_name": "",
+                      "name": "ttwu_queue_wakelist",
+                      "unit": "/ebpfos/source/kernel/sched/core.c"
+                    },
+                    "inlined": [],
+                    "instructions_without_location": 0,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "function_counts": {
+        "verified": 1,
+        "trusted": 0,
+        "native": 0
+      },
+      "refused": 0,
+      "pipeline_bugs": 0
+    },
+    "controller_rc": "0",
+    "nginx": {
+      "phase": "global-off",
+      "application": "nginx",
+      "throughput": 17893.26,
+      "latency_ms": 34.97,
+      "latency_metric": "p99",
+      "returncode": "0",
+      "errors": "{\"connect\": 0, \"http\": 0, \"read\": 0, \"timeout\": 0, \"write\": 0}",
+      "start_uptime": "43.26 27.59",
+      "end_uptime": "63.35 27.70",
+      "cgroup": "0::/sched-nginx",
+      "publication_rc": 0,
+      "linked": 1,
+      "restored": 1,
+      "tiers": "{\"trusted\": 1, \"verified\": 0}"
+    },
+    "postgres": {
+      "phase": "global-off",
+      "application": "postgres",
+      "throughput": 87775.583799,
+      "latency_ms": 2.848,
+      "latency_metric": "average",
+      "returncode": "0",
+      "errors": "{\"error_messages\": 0, \"failed_transactions\": 0.0}",
+      "start_uptime": "43.26 27.59",
+      "end_uptime": "63.35 27.71",
+      "cgroup": "0::/sched-postgres",
+      "publication_rc": 0,
+      "linked": 1,
+      "restored": 1,
+      "tiers": "{\"trusted\": 1, \"verified\": 0}"
+    }
+  },
+  "nginx-on-postgres-off": {
+    "publication": {
+      "linked_operations": 0,
+      "restored_operations": 0,
+      "returncode": 0,
+      "linked_entries": 1,
+      "restored_entries": 1,
+      "loaded_programs": {
+        "verified": 0,
+        "trusted": 1
+      },
+      "publication_attempted": true,
+      "publication_error": 0,
+      "restoration_error": 0,
+      "operations_tables": [],
+      "functions": [
+        {
+          "function": "ttwu_queue_wakelist",
+          "tier": "verified",
+          "copies": [
+            {
+              "load": {
+                "target": "ttwu_queue_wakelist",
+                "object": "object-0.o",
+                "load_error": 0,
+                "program": "ttwu_queue_wakelist",
+                "program_id": 10,
+                "target_btf_id": 110019,
+                "target_binding": {
+                  "error": 0
+                },
+                "publication": {
+                  "mechanism": "kernel_rule",
+                  "published": true,
+                  "restored": true
+                },
+                "tier": "verified",
+                "execution_tier": "trusted",
+                "context": {
+                  "program_type": 26,
+                  "attach_type": 59,
+                  "flags": 3072,
+                  "attach_btf_id": 0
+                },
+                "verified_error": 0,
+                "rejection": null,
+                "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 139 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+                "load_rejection": null,
+                "native_error": 0,
+                "native_rejection": null
+              },
+              "scope_record": {
+                "source_origins": {
+                  "ttwu_queue_wakelist": {
+                    "compiler_generated": false,
+                    "definition": {
+                      "file": "/ebpfos/source/kernel/sched/core.c",
+                      "line": 3958,
+                      "linkage_name": "",
+                      "name": "ttwu_queue_wakelist",
+                      "unit": "/ebpfos/source/kernel/sched/core.c"
+                    },
+                    "inlined": [],
+                    "instructions_without_location": 0,
+                    "locations_without_source_scope": 0,
+                    "outlined_source_gaps": null,
+                    "source_owners": []
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "function_counts": {
+        "verified": 1,
+        "trusted": 0,
+        "native": 0
+      },
+      "refused": 0,
+      "pipeline_bugs": 0
+    },
+    "controller_rc": "0",
+    "nginx": {
+      "phase": "nginx-on-postgres-off",
+      "application": "nginx",
+      "throughput": 13835.18,
+      "latency_ms": 38.26,
+      "latency_metric": "p99",
+      "returncode": "0",
+      "errors": "{\"connect\": 0, \"http\": 0, \"read\": 0, \"timeout\": 0, \"write\": 0}",
+      "start_uptime": "68.52 28.08",
+      "end_uptime": "88.60 28.26",
+      "cgroup": "0::/sched-nginx",
+      "publication_rc": 0,
+      "linked": 1,
+      "restored": 1,
+      "tiers": "{\"trusted\": 1, \"verified\": 0}"
+    },
+    "postgres": {
+      "phase": "nginx-on-postgres-off",
+      "application": "postgres",
+      "throughput": 89609.92613,
+      "latency_ms": 2.79,
+      "latency_metric": "average",
+      "returncode": "0",
+      "errors": "{\"error_messages\": 0, \"failed_transactions\": 0.0}",
+      "start_uptime": "68.52 28.08",
+      "end_uptime": "88.60 28.26",
+      "cgroup": "0::/sched-postgres",
+      "publication_rc": 0,
+      "linked": 1,
+      "restored": 1,
+      "tiers": "{\"trusted\": 1, \"verified\": 0}"
+    }
+  }
+}

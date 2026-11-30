@@ -1,0 +1,206 @@
+{
+  "job": 3056,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/scheduler-ttwu-20261130",
+  "statuses": {
+    "global-on": {
+      "nginx-warm.rc": "0",
+      "postgres-warm.rc": "0",
+      "nginx-timed.rc": "0",
+      "postgres-timed.rc": "0",
+      "controller.rc": "0"
+    },
+    "global-off": {
+      "nginx-warm.rc": "0",
+      "postgres-warm.rc": "0",
+      "nginx-timed.rc": "0",
+      "postgres-timed.rc": "0",
+      "controller.rc": "0"
+    },
+    "nginx-on-postgres-off": {
+      "nginx-warm.rc": "0",
+      "postgres-warm.rc": "0",
+      "nginx-timed.rc": "0",
+      "postgres-timed.rc": "0",
+      "controller.rc": "0"
+    }
+  },
+  "effects": {
+    "global-off": {
+      "nginx": {
+        "throughput_vs_global_on_pct": 17.245437336228655,
+        "latency_ms_vs_global_on_pct": -76.04630454140695
+      },
+      "postgres": {
+        "throughput_vs_global_on_pct": 69.73742893155621,
+        "latency_ms_vs_global_on_pct": -41.083988415390984
+      }
+    },
+    "nginx-on-postgres-off": {
+      "nginx": {
+        "throughput_vs_global_on_pct": -9.345098113734219,
+        "latency_ms_vs_global_on_pct": -73.79272552914584
+      },
+      "postgres": {
+        "throughput_vs_global_on_pct": 73.28461754105888,
+        "latency_ms_vs_global_on_pct": -42.28382292097641
+      }
+    },
+    "scoped_vs_global_off": {
+      "nginx": {
+        "throughput_pct": -22.679377598045292,
+        "latency_ms_pct": 9.408064054904198
+      },
+      "postgres": {
+        "throughput_pct": 2.0898093200958145,
+        "latency_ms_pct": -2.0365168539325795
+      }
+    }
+  },
+  "uname": "Linux (none) 7.1.8+ #1 SMP PREEMPT 1970-01-01 00:00:00 +0000 x86_64 GNU/Linux",
+  "clock_before": "tsc",
+  "clock_after": "tsc",
+  "cgroup_ids": {
+    "nginx": "13",
+    "postgres": "28"
+  },
+  "members": {
+    "global-on": {
+      "nginx": [
+        "87",
+        "89",
+        "90",
+        "91",
+        "93"
+      ],
+      "postgres": [
+        "113",
+        "114",
+        "115",
+        "117",
+        "118",
+        "119",
+        "419",
+        "460",
+        "473",
+        "481",
+        "496",
+        "502",
+        "504",
+        "506",
+        "526",
+        "536",
+        "539",
+        "564",
+        "606"
+      ]
+    },
+    "global-off": {
+      "nginx": [
+        "87",
+        "89",
+        "90",
+        "91",
+        "93"
+      ],
+      "postgres": [
+        "113",
+        "114",
+        "115",
+        "117",
+        "118",
+        "119"
+      ]
+    },
+    "nginx-on-postgres-off": {
+      "nginx": [
+        "87",
+        "89",
+        "90",
+        "91",
+        "93"
+      ],
+      "postgres": [
+        "113",
+        "114",
+        "115",
+        "117",
+        "118",
+        "119",
+        "1202",
+        "1737"
+      ]
+    }
+  },
+  "program_count_rows": 64,
+  "postgres_warm_and_timed_fields": [
+    {
+      "phase": "global-on",
+      "stage": "warm",
+      "fields": [
+        "duration: 5 s",
+        "number of transactions actually processed: 0",
+        "number of failed transactions: 0 (NaN%)"
+      ]
+    },
+    {
+      "phase": "global-on",
+      "stage": "timed",
+      "fields": [
+        "duration: 20 s",
+        "number of transactions actually processed: 950883",
+        "number of failed transactions: 0 (0.000%)",
+        "latency average = 4.834 ms",
+        "initial connection time = 1710.435 ms",
+        "tps = 51712.568260 (without initial connection time)"
+      ]
+    },
+    {
+      "phase": "global-off",
+      "stage": "warm",
+      "fields": [
+        "duration: 5 s",
+        "number of transactions actually processed: 308856",
+        "number of failed transactions: 0 (0.000%)",
+        "latency average = 3.686 ms",
+        "initial connection time = 513.275 ms",
+        "tps = 67820.102028 (without initial connection time)"
+      ]
+    },
+    {
+      "phase": "global-off",
+      "stage": "timed",
+      "fields": [
+        "duration: 20 s",
+        "number of transactions actually processed: 1734458",
+        "number of failed transactions: 0 (0.000%)",
+        "latency average = 2.848 ms",
+        "initial connection time = 325.685 ms",
+        "tps = 87775.583799 (without initial connection time)"
+      ]
+    },
+    {
+      "phase": "nginx-on-postgres-off",
+      "stage": "warm",
+      "fields": [
+        "duration: 5 s",
+        "number of transactions actually processed: 303589",
+        "number of failed transactions: 0 (0.000%)",
+        "latency average = 3.911 ms",
+        "initial connection time = 329.517 ms",
+        "tps = 63920.552044 (without initial connection time)"
+      ]
+    },
+    {
+      "phase": "nginx-on-postgres-off",
+      "stage": "timed",
+      "fields": [
+        "duration: 20 s",
+        "number of transactions actually processed: 1767692",
+        "number of failed transactions: 0 (0.000%)",
+        "latency average = 2.790 ms",
+        "initial connection time = 345.351 ms",
+        "tps = 89609.926130 (without initial connection time)"
+      ]
+    }
+  ]
+}
