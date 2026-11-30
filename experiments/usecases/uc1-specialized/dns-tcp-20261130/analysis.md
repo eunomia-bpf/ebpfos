@@ -27,3 +27,54 @@ FiniteKVM3077 returns1 in7.684671s before application start/publication/metrics:
 FiniteKVM3078/preflight2 succeeds in19.158412s. Actual2trusted/0verified,2/2entries publish/restore with0errors, controller0. Unbound is/unbound and peer nginx root. Ten retained full-response comparisons match Native: before/after, two actual fast replies for ID0/65535(2hits/100wirebytes), AAAA/missing-name/different-flags, fragment and both pipelined replies. These are finite sampled byte comparisons, not per-query body validation of the benchmark. Official1second DNSperf:7410sent/completed,7403.788222queries/s,0lost,NOERROR7410; mean85us/min5us/max1498us/stddev53us.5second Native warmup:37157sent/completed,7430.389467queries/s,0lost,NOERROR37157,mean126us/min12us/max2791us/stddev59us. Those setup observations are not a paired performance claim. Absent query-interrupted output stays unknown rather than invented0; p99 remains unknown. Shutdown0,drain0.108930322s,0runningPIDs/0socketentries. Previous3077missing-library failure remains unchanged.
 
 Both formal control/candidate launch dry runs return0 with the corrected payload and unchanged protocol/component/client settings. Proceed once with the planned five alternating pairs,30seconds per arm and root nginx peer. No tuning or repeat by result direction. Frozen kernel/image/Native/toolchain remain unchanged.
+
+
+## Formal3079: all five pairs
+
+The single planned cohort completes all10arms without a replay. The unchanged Native Unbound baseline and component arm use the same local record, client, guest and root nginx neighbour. DNS p99 is not available; the following latency numbers are the official DNSperf means/minima/maxima/stddev, converted from seconds to milliseconds.
+
+| Pair | Arm | DNS queries/s | DNS completed | Lost | DNS mean ms | Min ms | Max ms | Stddev ms | Peer HTTP req/s | Peer p99 ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|0|control|1005.738908|30173|0|0.221000|0.011000|35.162000|0.696000|34885.05|11.06|
+|0|candidate|9790.013990|293706|1|0.063000|0.004000|41.445000|0.367000|33630.36|9.13|
+|1|candidate|8821.636967|264650|0|0.080000|0.004000|60.695000|0.639000|25823.46|36.01|
+|1|control|1286.177878|38586|0|0.308000|0.011000|38.352000|0.756000|35380.58|11.76|
+|2|control|861.257830|25840|0|0.276000|0.011000|56.719000|0.964000|28230.80|10.65|
+|2|candidate|8990.371899|269713|0|0.060000|0.004000|36.498000|0.262000|34045.66|10.44|
+|3|candidate|8232.616851|246981|0|0.086000|0.004000|32.153000|0.298000|33513.08|35.46|
+|3|control|1367.542233|41027|0|0.320000|0.011000|76.636000|0.817000|34467.53|219.03|
+|4|control|1114.682983|33441|0|0.229000|0.011000|24.571000|0.558000|36028.18|8.97|
+|4|candidate|8930.923727|267971|0|0.102000|0.004000|131.437000|1.043000|22923.41|60.02|
+
+| Pair | Candidate/control DNS ratio | DNS difference queries/s | DNS mean delta ms | Peer throughput difference % | Peer p99 delta ms |
+|---|---:|---:|---:|---:|---:|
+|0|9.734151|+8784.275082|-0.158000|-3.596641|-1.930000|
+|1|6.858800|+7535.459089|-0.228000|-27.012333|+24.250000|
+|2|10.438653|+8129.114069|-0.216000|+20.597574|-0.210000|
+|3|6.020009|+6865.074618|-0.234000|-2.769128|-183.570000|
+|4|8.012075|+7816.240744|-0.127000|-36.373666|+51.050000|
+
+Median paired DNS ratio8.012075x (+701.207506%), paired increase7816.240744queries/s; all5 positive, range6.020009–10.438653x. Median paired mean-latency delta-0.216000ms. Root peer median paired throughput change-3.596641%,p99 delta-0.210000ms; the table preserves all gains/costs, including large adverse peer tails and pair3control219.03ms. This is coexistence with measured resource effects, not a no-interference guarantee.
+
+Across10arms,1512089queries are sent and1512088complete, all completed responses NOERROR. Pair0candidate sends293707/completes293706 and loses1; every other arm loses0. Do not state zero losses for this cohort. Its stdout records Timeout msgid9068 and6successful connections. Candidate0 official run30.000570s contrasts with its35.145125s marker/benchmark window including5s timeout drain; keep the vendor metric rather than divide by drain time. Candidate completed1343021queries with exactly1343021fast hits/67151050wire bytes (50bytes per framed answer), control fast hits0. Observed fast-hit fraction uses completed queries, not all sent queries. No timed full-byte comparison of all1.5Mresponses was performed; DNSperf IDs/RCODE and finite before/after Native samples are distinct evidence.
+
+Every candidate loads2trusted/0verified and publishes/restores2/2entries; errors0. Controller/launch/client/shutdown status0, no residual PIDs/socket entries; drain0.051012–0.262883s. Trusted compat isolation is not verification. Before/after full-byte samples match the same-connection forced-Native oracle. Finite ID-edge/fallback/fragment/pipeline samples stay in3078;3077failure remains adjacent. The local record/config is immutable during each arm; no recursive DNS/DNSSEC, reload coherence, general cache ownership, UDP or dnsdist superiority claim. All9596201peer HTTPrequests have0socket/HTTPerrors.
+
+| Pair | Arm | Host wait s | Host load1 max | Marker window s |
+|---|---|---:|---:|---:|
+|0|control|9.219661|16.40|30.129718|
+|0|candidate|8.946729|20.81|35.145125|
+|1|candidate|26.811237|24.22|30.165931|
+|1|control|8.974917|22.09|30.128282|
+|2|control|16.710374|17.95|30.066327|
+|2|candidate|5.885146|13.16|30.110124|
+|3|candidate|4.698962|14.70|30.649635|
+|3|control|5.812880|15.53|30.140581|
+|4|control|9.802821|16.37|30.127171|
+|4|candidate|24.743663|12.94|30.080247|
+
+All arms share the host pool with other work; no quiet-host selection or outlier removal. VERIFY stock preflight3080 and later matrix3081 overlap parts of the cohort, including final candidate. Host contention,separate boots/cache state and alternating order limit causal precision; report full6.020009–10.438653x paired range. Guest CPU counters are unknown for every arm, and19finalvCPU observations are absent; cumulative wait is last-readable, not an exact full-window total. Native Unbound is the same current-practice service/config, not dnsdist's packet cache or XDP implementation. Engagement and all5paired gains support this fixed local DNS/TCP use case, not a broad DNS ranking. Fresh result review is underway. Raw tree/raw/dns-tcp-20261130/cohort and ignored results/dns-tcp-20261130 retain every vendor text,stderr,sample,command,version,cgroup,kernel log,receipt and host record.
+
+Fresh independent RESULT REVIEW recomputes all10DNSperf/wrk texts and every5pair ratio/delta, with no discrepancy. QEMU/actual versions/cgroups/tiers/restore/drain and sampled bytes match the plan. -c4 is concurrent clients; actual connection attempts(control each4;candidate6/8/4/8/4) all succeed.337program observations include145each root/scope-query; root runstats0,145positive queries andobserver errors0. These are distinct from actual reply counters matched to independent client completions.19missing finalvCPU samples are pair1control4,pair3candidateCPUs1–3,pair3control4,pair4both4;guest CPU counters unknown. Kernel BUG/Oops/WARNING/OOM/panic0;70libbpf-skipping and10legacy-stack notices remain. Pair0candidate's one timeout remains in the result and no rows are removed.
+
+Review judgments: valid for this finite comparison; fixed-local-record hypothesis supported with neighbour tradeoffs; supporting research value/additional RQ evidence/workload boundary. No rerun. Not an unbounded/general DNS ranking, quiet-host causal constant, full reply-body proof or security-effectiveness result. The coordinator's19:05 cancellation of new stock/profile/repeated-preemption tasks does not remove any of this Native-versus-Native-plus-component evidence.

@@ -9,3 +9,23 @@ host,candidate-control-launch-dry-runs,0,,,,,2generatedlaunches/sh-n0
 3078,finite-preflight-2,0,candidate,,7403.788222,0.085,7410completed0lostNOERROR7410;2fastGET100bytes;10fullresponsecomparisons0mismatch;2trusted0verified/pubrestore2/2;drain.108930322s/noPIDs/sockets
 3078,native-warmup,0,setup,,7430.389467,0.126,5seconds37157queries0lost;setupnotcohort
 host,formal-control-candidate-dry-runs,0,,,,,bothlaunches/sh-n0;unchangedfrozeninputs
+3079,formal-DNS,0,control,0,1005.738908,0.221,completed=30173;lost=0.0;NOERROR 30173 (100.00%);fast=0;host_wait_ms=9219.661477;peer_p99_ms=11.06
+3079,formal-HTTP-peer,0,control,0,34885.05,,p99_ms=11.06;root image path
+3079,formal-DNS,0,candidate,0,9790.01399,0.063,completed=293706;lost=1.0;NOERROR 293706 (100.00%);fast=293706;host_wait_ms=8946.728949;peer_p99_ms=9.13
+3079,formal-HTTP-peer,0,candidate,0,33630.36,,p99_ms=9.13;root image path
+3079,formal-DNS,0,candidate,1,8821.636967,0.08,completed=264650;lost=0.0;NOERROR 264650 (100.00%);fast=264650;host_wait_ms=26811.237088;peer_p99_ms=36.01
+3079,formal-HTTP-peer,0,candidate,1,25823.46,,p99_ms=36.01;root image path
+3079,formal-DNS,0,control,1,1286.177878,0.308,completed=38586;lost=0.0;NOERROR 38586 (100.00%);fast=0;host_wait_ms=8974.917268;peer_p99_ms=11.76
+3079,formal-HTTP-peer,0,control,1,35380.58,,p99_ms=11.76;root image path
+3079,formal-DNS,0,control,2,861.25783,0.27599999999999997,completed=25840;lost=0.0;NOERROR 25840 (100.00%);fast=0;host_wait_ms=16710.373687;peer_p99_ms=10.65
+3079,formal-HTTP-peer,0,control,2,28230.8,,p99_ms=10.65;root image path
+3079,formal-DNS,0,candidate,2,8990.371899,0.060000000000000005,completed=269713;lost=0.0;NOERROR 269713 (100.00%);fast=269713;host_wait_ms=5885.145898;peer_p99_ms=10.44
+3079,formal-HTTP-peer,0,candidate,2,34045.66,,p99_ms=10.44;root image path
+3079,formal-DNS,0,candidate,3,8232.616851,0.08600000000000001,completed=246981;lost=0.0;NOERROR 246981 (100.00%);fast=246981;host_wait_ms=4698.96165;peer_p99_ms=35.46
+3079,formal-HTTP-peer,0,candidate,3,33513.08,,p99_ms=35.46;root image path
+3079,formal-DNS,0,control,3,1367.542233,0.32,completed=41027;lost=0.0;NOERROR 41027 (100.00%);fast=0;host_wait_ms=5812.879819;peer_p99_ms=219.03
+3079,formal-HTTP-peer,0,control,3,34467.53,,p99_ms=219.03;root image path
+3079,formal-DNS,0,control,4,1114.682983,0.229,completed=33441;lost=0.0;NOERROR 33441 (100.00%);fast=0;host_wait_ms=9802.820649;peer_p99_ms=8.97
+3079,formal-HTTP-peer,0,control,4,36028.18,,p99_ms=8.97;root image path
+3079,formal-DNS,0,candidate,4,8930.923727,0.102,completed=267971;lost=0.0;NOERROR 267971 (100.00%);fast=267971;host_wait_ms=24743.662959;peer_p99_ms=60.02
+3079,formal-HTTP-peer,0,candidate,4,22923.41,,p99_ms=60.02;root image path
