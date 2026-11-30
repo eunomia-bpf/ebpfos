@@ -1,0 +1,26 @@
+{
+  "parts": [
+    "experiments/obligations/loader-side/callback-release-20261124/release-bootstrap-results/release-2294/component-runtime.tar.gz"
+  ],
+  "out": "/workspaces/store/trees/edit-loop-native/raw/release-2294-restored-20261130/package",
+  "archive_members": 34,
+  "entries": null,
+  "files": 5,
+  "missing": [],
+  "image_compile": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "before": {
+    "total": 539980652544,
+    "used": 501374922752,
+    "free": 38588952576
+  },
+  "after": {
+    "total": 539980652544,
+    "used": 501375340544,
+    "free": 38588534784
+  }
+}

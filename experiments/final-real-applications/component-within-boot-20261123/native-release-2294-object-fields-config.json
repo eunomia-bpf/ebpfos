@@ -54,7 +54,12 @@
   "previous_export_job": 2497,
   "probe_control_job": 2503,
   "validation": {
-    "runtime_restore_dry_run_pending": true
+    "runtime_restore_dry_run": 0,
+    "runtime_restore_actual": 0,
+    "runtime_files": 5,
+    "missing_runtime_files": 0,
+    "application_cli_dry_run": 0,
+    "generated_shell_syntax": 0
   },
   "toolchain_alias": ".build/toolchain -> /workspaces/.agent-state/toolchain",
   "observed_native_offsets": {
@@ -75,5 +80,7 @@
     "--out",
     "/workspaces/store/trees/edit-loop-native/raw/release-2294-restored-20261130"
   ],
-  "retention_limit": "Existing published graphs are retained for guest lifetime; physical reclamation and complete escape coverage remain unproved"
+  "retention_limit": "Existing published graphs are retained for guest lifetime; physical reclamation and complete escape coverage remain unproved",
+  "restore_job": 2511,
+  "restore_trial": "1796071040203817561"
 }
