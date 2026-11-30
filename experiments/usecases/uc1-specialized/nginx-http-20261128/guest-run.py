@@ -4,6 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from guest_http import response,read_response
 from redis_bpf import map_open,map_update,map_lookup,bpf
+SERVER='apache'if'apache'in sys.argv[3:]else'nginx'
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def progress(text):
  with open('/dev/console','w') as f:f.write('NGINX_HTTP '+text+'\n')
@@ -69,7 +70,8 @@ def live_pids():
  return running
 
 def shutdown(result,candidate):
-  shutdown=subprocess.run(['nginx','-p','/tmp/nginx/','-c','/tmp/nginx/nginx.conf','-s','quit'],capture_output=True,text=True)
+  command=['/usr/sbin/apache2','-f','/tmp/apache.conf','-k','graceful-stop']if SERVER=='apache'else['nginx','-p','/tmp/nginx/','-c','/tmp/nginx/nginx.conf','-s','quit']
+  shutdown=subprocess.run(command,capture_output=True,text=True)
   result['shutdown_returncode']=shutdown.returncode;drain=[];start=time.monotonic()
   while True:
    running=live_pids()
@@ -92,7 +94,7 @@ def after_restore():
  finally:shutdown(result,False)
 
 def main():
- candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight';classes=len(sys.argv)>3 and sys.argv[3]=='request-classes';result=dict(candidate=candidate,preflight=preflight,returncode=1)
+ candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight';classes=len(sys.argv)>3 and sys.argv[3]=='request-classes';result=dict(candidate=candidate,service=SERVER,preflight=preflight,returncode=1)
  try:
   file=Path('/tmp/nginx/html/index.html');initial=file.read_bytes();result['file_sha256_before']=hashlib.sha256(initial).hexdigest()
   raw=oracle(WIRE);(OUT/'nginx-template.bin').write_bytes(raw)
@@ -140,7 +142,14 @@ def main():
     command=['wrk','--latency','-t4','-c32','-d30s','http://127.0.0.1:8080/'];result['command']=command
     with open('/dev/console','w') as f:f.write('CASE_REALTIME_START\n')
     start=time.monotonic()
-    with (OUT/'nginx.txt').open('w') as out,(OUT/'nginx.stderr').open('w') as err:rc=subprocess.run(command,stdout=out,stderr=err).returncode
+    def measure(item):
+     name,port=item;cmd=['wrk','--latency','-t4','-c32','-d30s',f'http://127.0.0.1:{port}/']
+     with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:
+      return dict(service=SERVER if port==8080 else'nginx-neighbour',command=cmd,returncode=subprocess.run(cmd,stdout=out,stderr=err).returncode)
+    if SERVER=='apache':
+     with ThreadPoolExecutor(max_workers=2)as pool:measured=list(pool.map(measure,[('nginx',8080),('nginx-peer',8081)]))
+     result['commands']=measured;rc=next((r['returncode']for r in measured if r['returncode']),0)
+    else:rc=measure(('nginx',8080))['returncode']
     result['benchmark_seconds']=time.monotonic()-start
     with open('/dev/console','w') as f:f.write('CASE_REALTIME_END\n')
    after=stats() if candidate else before;result['benchmark_stats_delta']={k:after[k]-before[k]for k in before}

@@ -1,0 +1,24 @@
+{
+  "rq": "RQ7",
+  "kernel": "c6426300d8",
+  "image": "native",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "service": "apache",
+  "service_port": 8080,
+  "neighbour": "nginx",
+  "neighbour_port": 8081,
+  "scope": "/sys/fs/cgroup/apache",
+  "component": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package",
+  "guest_memory_mib": 2048,
+  "guest_vcpus": 4,
+  "host_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "workload": "wrk4.2.0 --latency -t4 -c32 -d30s per service",
+  "content": "immutable4096zero bytes,40byteHTTPGET",
+  "pairs": 5,
+  "warm_seconds": 5
+}

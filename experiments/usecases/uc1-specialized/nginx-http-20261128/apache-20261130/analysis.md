@@ -1,0 +1,13 @@
+# Apache static HTTP with a scoped receive component
+
+RQ7/RQ3: can the retained kernel receive fast path benefit a third real service while its neighbour runs the original? This expands the existing nginx/Redis application evidence, without changing an existing cohort or tuning its component. The largest plausible result is application-independent usefulness of a per-service immutable response component, not general mutable HTTP acceleration.
+
+Reuse the exact retained two-root package from nginx's experiment, on the same frozen Native image. No kernel, toolchain, component or image build. Apache2.4.58Ubuntu binary and APR runtime are staged from official Ubuntu debs into the one app base. Event MPM serves4096zero bytes at127.0.0.1:8080. Its real response is captured through the forced-userland path and fed to the existing immutable map;HTTP Date remains dynamic. Apache master/workers joinapachecgroup before accepting. nginx at8081 remains outside that scope. Both clients use unchanged wrk4.2.0 4threads/32connections/30seconds concurrently. Defaults and candidacy apply identically to both arms.
+
+One finite preflight uses the retained byte comparisons, fallback forms and two actual fast GET counters. Then run the existing five alternating control/candidate pairs once. Report all arms, primary Apache rps/p99 and neighbour nginx rps/p99, actual fast-reply counters, publication/restore and shutdown/integrity, including failures. No keep/discard rule or magnitude threshold. Mixed or lower performance limits this service/workload and remains reported. Shared-host variation and approximate queued/completed counters remain limitations.
+
+Baseline is the actual Apache with no component;the matched run is necessary to know its performance. The adjacent unchanged nginx demonstrates the other scope, not another proposed baseline. The published nginx/Redis results do not settle Apache's serving path and lifecycle. No competing eBPF implementation is a candidate. Protocol/userland setup are dependencies of this one comparison, not scientific results.
+
+Commands: existing nginx-http-20261128/run.py --tree /workspaces/store/trees/edit-loop-native --package /workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package --out <tree>/raw/apache-http-20261130/<preflight|cohort> --server apache, with --preflight or --cohort respectively. Userspace staging uses the same runner --prepare-apache. Host --prepare-only precedes each guest command. Raw guest logs remain compressed;no paper edits.
+
+Sources: Ubuntu archive packages and [Apache event MPM](https://httpd.apache.org/docs/2.4/mod/event.html);the established wrk workload is retained. Plan review and actual setup pending.
