@@ -91,6 +91,10 @@ host readelf 记录没有从镜像导入 private CUBIC algorithm body，保留 s
 
 计划的 **20 ms / 25 Mbit/s / 0.1% loss** netem 尚未落在实际 guest TCP packet path。冻结 CONFIG_NET_SCHED 未启用，Workspace unshare/tc 报权限不足；现有 QEMU usernet 终止 TCP，host-forwarded loopback shaping 未建立 guest ACK 的该延迟。实际包路径 shaping 由协调侧提供，当前记录不构成已执行 netem 实验；nginx/Redis image/upstream/restored 三窗仍是准备计划。
 
+**11-30 发布的 release-probe 诊断（8bc1524a7e、ffb64db59d、03d5b0c953）**：`experiments/final-real-applications/component-within-boot-20261123/` 中 2498 完成 11 segments / 10 updates、8,000 Redis keys / 0 mismatch / 0 connection error、41 builds / 0 invalid ELF；探针错误 5、release events 0，该次未复现 Native2472 panic。无替换组件的三个 30 s 控制中，2501 的 location/register-fetch 各 5/5 错误；2502 的 10/10 EINVAL 都记在 register 阶段，但该阶段包含 Python append open；2503 改为直接 append fd 后，两类各 5/5 enabled、错误 0。三控制各 4,000 keys / 0 mismatch / 0 client error，四运行 frozen CC/LD/AR 均 0。DATA 核对保留的 registration JSON：错误条数依次 5/10/10/0，最后一次 10 条 stage=enabled。此处确立观察器的文件写入修正，Native2472 的回调释放问题仍未解决，2503 没有加载 upstream 包。
+
+同目录 `retention-2499-2500` 的两个保留作业结果也分别报告（03d5b0c953）：2499 为 123 files、329,594,151→16,624,411 B，卷 available 53,919,031,296→54,252,691,456 B；2500 为 115 files、263,276,096→12,247,906 B，available 54,086,946,816→54,482,767,872 B；两记录 volume total 均 539,980,652,544 B。这些是该目录的压缩/卷观察，不与 update-stream 中同号 2499 的另一记录合并，不新增应用性能结论。
+
 ### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺漏洞/作用域臂）
 
 见第二节。
@@ -441,6 +445,8 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 `presence.csv` 只抽取长度至少 **24** 字符、每文件/每侧最长至多 **4** 行，排除 brace-only/include/comment continuation；**63 条里 22 条漏取了新增行**。43 absent / 17 partial / 2 deletion-only / 1 base-absent（展开为 43/17/1/1/1）是这份样本的标签。匹配与缺失计数保留为逐样本观察，整个 315 源文件集合的修复完整性和新增功能差异仍需各自证据。
 
 **11-30 扩展索引的阶段记录与测试表（4a8625f3e5）**：`experiments/case5-verified-view/tstamp/analysis.md`、`experiments/case5-verified-view/upstream-tests.csv`。2970 因 patch 下载 timeout 返回 **1**，保留 **315 listings / 500 patches**；2975 改用已认证 API 后返回 **0**，得到 **1,297 single-parent commits / 139 个 published-name hunk contexts**，另有 **159 merges**，共 **1,456 listing entries**。2980 因大 merge patch 的 HTTP **422** 返回 **1**，保留 **1,416 patch files**；解析缓存得到 **13,239 distinct member commits / 183 contexts**，**40** 个 listing merges 尚无生成 patch。2981 分页 parent comparison 仍在进行，已观测一个 merge 的 diff **38,480,387 B** 与 comparison **9,815 members**，此记录未给 terminal rc。这些不同阶段的 cache/context 数量保持各自分母，未建立完整 post-v7.1.8 修复集合，也未证明某个上下文名的函数体被改动。
+
+**扩展索引与六个准备的后续记录（32314d8456）**：2981 最终 rc **1**，ff7c73fca793 patch request 非零；当时保留 **2,854 patches / 30 comparison pages**。同一 API 请求随后 rc **0**、**3,265 B**，2987 复用该 cache 接续；中间扫描为 **18,614 member commits / 185 published hunk-context candidates**、**3 inline C / 4 shell** program matches，均是中间 inventory。六个 source proposals 的既有 producer CLI host dry-run 通过，分别排为 **2989/2990/2991/2992/2993/2994**，六版本共请求 **7 entry bodies**；2991 有两个根。提交前可用 **24 GiB**、每请求 memory reference **4 GiB**。此发布点六项 receipt、prepare rc/entry count 均待返回，guest exit-code 单元格未改；仍是 **2** 个已测 changed-component pairs、**2** 个差异，没有把排队当成验证或运行结果。
 
 测试表共 **9 项** source/test/configuration 记录，只有下面 **2 对**是完成的 changed-component 比较，**2 对均有功能差异**；它们的两次 inside publication 均为 **1,368 verified / 0 trusted**。没有新增 guest；2957 与 2369 的服务窗口仍是各自独立观测。
 
@@ -794,6 +800,11 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | ext4 同一次启动切换 | 2471 | 956f7976ff | HTTP 吞吐 0.956、PostgreSQL 0.968（p99 1.036）、Redis 1.02 |
 | 两个 cgroup 同时跑不同组合（Native） | 2385 | `experiments/final-real-applications/ext4-runtime-20261123/analysis.md`（6fd0a49166） | 单窗口 selected/peer 3021.9 / 3029.6 RPS（功能窗口，不计时比较） |
 | 两个 cgroup 同时跑不同组合（AOT） | 2400 | d54572b111 | selected cgroup 13 跑上游 ext4、peer 28 跑镜像 ext4；nginx PID 101 在 `ext4_file_read_iter`（program 236）硬件命中；4,000 键 0 错 |
+| Native callback release diagnostic | 2498（component-within-boot） | `experiments/final-real-applications/component-within-boot-20261123/ext4-native-2498/analysis.md`、`results.csv`（8bc1524a7e） | 功能 pass；4 vCPU/2 GiB、11 segments/10 updates、8,000 keys/0 mismatch/0 connection error、41 builds/0 invalid ELF；probe errors 5/release events 0；CC/LD/AR 0/0/0；该次未复现 panic，Native2472 释放问题仍在 |
+| 无组件 release-probe 参数控制 | 2501（component-within-boot） | `probe-control-2501/analysis.md`、`results.csv`（8bc1524a7e） | 30 s nginx/Redis、4,000 keys/0 mismatch/0 client error、HTTP continuity failure 0；location-only 与 register-fetch 各 5/5 EINVAL，共10，release events 0；CC/LD/AR 0/0/0；尚不能区分 register/enable 阶段 |
+| release-probe register 阶段控制 | 2502（component-within-boot） | `probe-control-2502/analysis.md`、`results.csv`（ffb64db59d） | 4 vCPU/2 GiB、30 s、4,000 keys/0 mismatch/0 client error；10/10 register-stage errors、enabled/release events 0/0；CC/LD/AR 0/0/0；register 阶段包括 append open，尚非内核拒绝证据 |
+| release-probe append-fd 控制 | 2503（component-within-boot） | `probe-control-2503/analysis.md`、`results.csv`、`release-trace-registration.json`（03d5b0c953） | 4 vCPU/2 GiB、30 s、4,000 keys/0 mismatch/0 client error；location-only 与 register-fetch 各 5/5 enabled，共10、probe errors 0、CC/LD/AR 0/0/0；没有 replacement package，不建立 callback reclamation 结论 |
+| component-within-boot 原始数据压缩记录 | 2499/2500（retention 子目录） | `retention-2499-2500/{2499,2500}/result.json.gz`（03d5b0c953） | 分别123/115 files，329,594,151→16,624,411 B / 263,276,096→12,247,906 B；卷 available 与 total 见 §一；基础设施观察，无新增 guest 性能 |
 
 ### 9.3 上游组件与更新流
 
@@ -955,7 +966,9 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 5 扩展源码 listing/patch 获取 | 2970 | `experiments/case5-verified-view/tstamp/analysis.md`（4a8625f3e5） | rc 1、patch 下载 timeout；315 listings / 500 patches 保留；无新 guest |
 | case 5 single-parent patch 索引 | 2975 | `experiments/case5-verified-view/tstamp/analysis.md`（4a8625f3e5） | rc 0；1,297 single-parent commits / 139 published-name hunk contexts，159 merges，1,456 distinct listing entries；这是索引阶段数量 |
 | case 5 merge patch 索引 | 2980 | `experiments/case5-verified-view/tstamp/analysis.md`（4a8625f3e5） | rc 1、HTTP 422；保留 1,416 patch files，缓存解析 13,239 distinct member commits / 183 contexts；40 listing merges 无生成 patch；不建立完整修复集或本地功能差异 |
-| case 5 merge parent comparison 进展 | 2981 | `experiments/case5-verified-view/tstamp/analysis.md`（4a8625f3e5） | 记录时仍在进行、terminal rc 未记；一个 merge diff 38,480,387 B，comparison 9,815 members；combined diff 尚不将变化分配到独立 fix；无新 guest |
+| case 5 merge parent comparison 进展 | 2981 | `experiments/case5-verified-view/tstamp/analysis.md`（4a8625f3e5、32314d8456） | 早期记录仍在进行、terminal rc 未记；一个 merge diff 38,480,387 B，comparison 9,815 members；combined diff 尚不将变化分配到独立 fix；后续最终 rc 1、patch request 非零，保留 2,854 patches/30 comparison pages；中间扫描18,614 members/185 contexts/3 C/4 shell matches，无新 guest |
+| case 5 同 API 请求与索引接续 | host / 2987 | `experiments/case5-verified-view/tstamp/analysis.md`（32314d8456） | 原失败请求后续 rc 0/3,265 B，2987复用缓存接续；terminal receipt 未列，未把中间 inventory 当完整修复集 |
+| case 5 六个源码版本的 host CLI 准备 | 2989/2990/2991/2992/2993/2994 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（32314d8456） | 六项 host dry-run 通过；6版本/7 requested entry bodies，2991两个根；24 GiB available、每请求4 GiB reference；heavy queue receipts/prepare rc/entries 均待返回；guest差异仍2/2 |
 | case 5 发布源码索引与 presence 探针范围 | 无 guest（host dry-run） | `experiments/case5-verified-view/tstamp/analysis.md`（541f3dec16、04e1e17e65、4a8625f3e5） | 历史 26 路径索引 401 commits、63 条匹配 published names；1,368 个 verified names 来自 315 源文件，host dry-run functions 1,368/source_files 315、guest/build false，单路径 override 1；presence 取至少 24 字符、每文件/侧至多 4 行，22/63 漏取新增行；43 absent/17 partial/2 deletion-only/1 base-absent 为样本标签，新增 guest 0，扩展索引的 runtime 差异未测 ；upstream-tests.csv 9 条记录，2 对 changed-component 完成且均不同，inside 均 1,368 verified / 0 trusted |
 | case 5 timestamp 视图外 | 2368 | `experiments/case5-verified-view/tstamp/analysis.md`、`arms.csv`（8412396e79、45ea027319） | max_nsec/min_nsec 0/0，RESULT=cleared、rc 1；nginx 10,573.31 req/s、PG 743.380384 TPS；独立启动的绝对观测 |
 | case 5 timestamp 修好体视图内 | 2369 | `experiments/case5-verified-view/tstamp/analysis.md`、`body-compare.csv`（8412396e79、45ea027319） | max_nsec/min_nsec 123456789/123456789，RESULT=kept、rc 0；1,368 verified / 0 trusted、1,334 发布恢复、错误 0；组件 264 B（与冻结体 106 B 不同）；nginx 9,661.85 req/s、PG 776.244244 TPS |
