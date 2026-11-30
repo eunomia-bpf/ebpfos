@@ -698,3 +698,27 @@ error counters are zero. Host load1 maximum is 4.33, vCPU runqueue wait
 26128.227794 ms, over 31.166067385 seconds and 28 samples. This arm
 publishes nothing. The inside result remains pending; these are outside
 observations, not a completed changed-component comparison.
+
+Inside job 3059 returns runner rc0 and btf_names rc0: plain and ?foo
+load, nonprintable FWD returns EINVAL, giving 3 pass/0 fail versus
+outside 3058's 2 pass/1 fail and program rc1. The identifier definition
+is published/restored at BTF id 74650, target-binding error0, load error0.
+Its verified admission returns -13 (R3 invalid scalar memory access), so
+actual execution is trusted. bpf_prog_ksym_set_name also loads trusted,
+verified error -13 (R6 rdonly_untrusted_mem_or_null), with BTF id0 and no
+text publication; the focused program does not test its sanitization.
+The view has 1368 verified/2 trusted/0 native, 1335 entries linked/restored,
+0 publication/restoration errors, 0 refused and 0 pipeline bugs. This
+functional difference uses a trusted changed body; it is recorded separately
+from the two differing pairs whose changed bodies execute verified.
+
+Inside nginx is 9750.07 requests/s, p99 9.52 ms; peer is 12439.43
+requests/s, p99 8.33 ms; PostgreSQL is 711.251776 TPS, p99 96.581 ms.
+HTTP error counters are zero. Host load1 maximum is 3.76, vCPU runqueue
+wait 17.949190 ms, over 30.562891787 seconds and 28 samples. Launch,
+container root/overlay/server/files, database integrity and all three HTTP
+integrity phases return0. The two windows retain their measured host loads;
+the service numbers are observations without an isolated performance-cause
+claim. The 19-row table now has 4 measured changed-component program pairs,
+3 with differing exits: 2 verified changed-body differences and this trusted
+changed-body difference. All earlier preparation failures and runs remain.
