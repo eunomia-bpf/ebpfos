@@ -1,0 +1,85 @@
+{
+  "input": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc.zst",
+  "retained_bytes": 21507402,
+  "decoded_bytes": 56882600,
+  "input_sha256": "75ca5bc974f7dafc1043cca449a3fa9be6e1199a4838fc7971f3f3d2aa16b29a",
+  "functions": [
+    {
+      "function": "ext4_alloc_inode",
+      "status": "definition",
+      "lines": 105,
+      "bytes": 13723,
+      "sha256": "7262e19a4152859156bef527a3a625d8932ee5c931218cc8c6d61db9b645d81c"
+    },
+    {
+      "function": "ext4_end_io_rsv_work",
+      "status": "definition",
+      "lines": 883,
+      "bytes": 72987,
+      "sha256": "bb31b2b83634244cb0d4398c51cf523610b03a81e014a9867d293bbc5e58fe5c"
+    },
+    {
+      "function": "out_of_line_wait_on_bit_lock",
+      "status": "definition",
+      "lines": 48,
+      "bytes": 4969,
+      "sha256": "9488105fececa463be01f55fa26ed212238b0040ee6c3e52b9695806c90da0b6"
+    },
+    {
+      "function": "__wait_on_bit_lock",
+      "status": "definition",
+      "lines": 88,
+      "bytes": 7898,
+      "sha256": "a165526b1caee298223a915ece6d05506ab8937cec8e8b26449c745badfb5bca"
+    },
+    {
+      "function": "wake_bit_function",
+      "status": "definition",
+      "lines": 100,
+      "bytes": 9721,
+      "sha256": "87e2a78622d597cf6ca2eaf75919dd36dc357182cb1c65b7bb3fdf31d1c1260f"
+    },
+    {
+      "function": "bit_wait_io",
+      "status": "definition",
+      "lines": 86,
+      "bytes": 7216,
+      "sha256": "94d141bf616fb62c317edb468baef3f42f69625becd9a5ba6a1eb51f465e2ca4"
+    },
+    {
+      "function": "finish_wait",
+      "status": "definition",
+      "lines": 87,
+      "bytes": 9346,
+      "sha256": "4b92f84afd10b7ad5cc0962e262365d5489caa391988d8a2b8cbd8bc0cfabf3e"
+    },
+    {
+      "function": "prepare_to_wait_exclusive",
+      "status": "definition",
+      "lines": 94,
+      "bytes": 10457,
+      "sha256": "5122c490a81fd14a7e4819e7077f0b5d76c527132868ece94bf52dbf9b28fed4"
+    },
+    {
+      "function": "jbd2_journal_update_sb_errno",
+      "status": "definition",
+      "lines": 62,
+      "bytes": 6302,
+      "sha256": "d0210b9e2376ec1313a30768c34807980d6252119f2ad1045f710822c069636e"
+    },
+    {
+      "function": "autoremove_wake_function",
+      "status": "definition",
+      "lines": 51,
+      "bytes": 5351,
+      "sha256": "5298fcf29447c61f97867a57c348b64525473c9bc51c83997121e64921c92ab2"
+    }
+  ],
+  "guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Original function excerpts; no modified source or compilable module emitted"
+}

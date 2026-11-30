@@ -1,0 +1,5 @@
+action_result,bit_acquisition,control_flow,finish_wait_ir_line,return_value,scope
+nonzero,success,block18 then block27 then loopexit,49,0,manual normal-return source path
+nonzero,failure,block18 then block29 then loopexit,49,action_result,manual normal-return source path
+zero,success,block27 then block28 then loopexit,79,0,manual normal-return source path
+zero,failure,block29 then retry loop,,no return this iteration,manual source retry path

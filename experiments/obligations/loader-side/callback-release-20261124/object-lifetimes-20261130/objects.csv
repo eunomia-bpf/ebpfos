@@ -1,0 +1,4 @@
+callback,storage,source_function,evidence_line,normal_cleanup_source,runtime_object_journal_proof
+ext4_end_io_rsv_work,inode work member,ext4_alloc_inode,93,persistent beyond allocation return,open
+wake_bit_function,64-byte stack wait entry,out_of_line_wait_on_bit_lock,40,waitqueue removal via finish_wait or successful wakeup,open
+bit_wait_io,synchronous action argument,jbd2_journal_update_sb_errno,47,action call returns within wait loop,open

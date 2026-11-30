@@ -1,0 +1,212 @@
+{
+  "source": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2520/native-guest-output.tar.gz",
+  "member": "./capture/raw/native/20261130-ext4-native-release-private-workers/1-1/before/jit/6-btf.json",
+  "layouts": [
+    {
+      "name": "work_struct",
+      "size": 32,
+      "members": [
+        {
+          "name": "data",
+          "bits_offset": 0
+        },
+        {
+          "name": "entry",
+          "bits_offset": 64
+        },
+        {
+          "name": "func",
+          "bits_offset": 192
+        }
+      ]
+    },
+    {
+      "name": "work_struct",
+      "size": 32,
+      "members": [
+        {
+          "name": "data",
+          "bits_offset": 0
+        },
+        {
+          "name": "entry",
+          "bits_offset": 64
+        },
+        {
+          "name": "func",
+          "bits_offset": 192
+        }
+      ]
+    },
+    {
+      "name": "delayed_work",
+      "size": 88,
+      "members": [
+        {
+          "name": "work",
+          "bits_offset": 0
+        },
+        {
+          "name": "timer",
+          "bits_offset": 256
+        },
+        {
+          "name": "wq",
+          "bits_offset": 576
+        },
+        {
+          "name": "cpu",
+          "bits_offset": 640
+        }
+      ]
+    },
+    {
+      "name": "entry_set",
+      "size": 392,
+      "members": [
+        {
+          "name": "retained",
+          "bits_offset": 0
+        },
+        {
+          "name": "generations",
+          "bits_offset": 128
+        },
+        {
+          "name": "generation_node",
+          "bits_offset": 256
+        },
+        {
+          "name": "sharing",
+          "bits_offset": 384
+        },
+        {
+          "name": "release_work",
+          "bits_offset": 512
+        },
+        {
+          "name": "retire_work",
+          "bits_offset": 1216
+        },
+        {
+          "name": "closing",
+          "bits_offset": 1920
+        },
+        {
+          "name": "epoch_mode",
+          "bits_offset": 1928
+        },
+        {
+          "name": "migration",
+          "bits_offset": 1984
+        },
+        {
+          "name": "reverse",
+          "bits_offset": 2048
+        },
+        {
+          "name": "migration_address",
+          "bits_offset": 2112
+        },
+        {
+          "name": "reverse_address",
+          "bits_offset": 2176
+        },
+        {
+          "name": "generation_id",
+          "bits_offset": 2240
+        },
+        {
+          "name": "next_generation",
+          "bits_offset": 2272
+        },
+        {
+          "name": "retired",
+          "bits_offset": 2304
+        },
+        {
+          "name": "source_module",
+          "bits_offset": 2368
+        },
+        {
+          "name": "source_btf",
+          "bits_offset": 2432
+        },
+        {
+          "name": "programs",
+          "bits_offset": 2496
+        },
+        {
+          "name": "code_programs",
+          "bits_offset": 2560
+        },
+        {
+          "name": "code_count",
+          "bits_offset": 2624
+        },
+        {
+          "name": "tables",
+          "bits_offset": 2688
+        },
+        {
+          "name": "slots",
+          "bits_offset": 2752
+        },
+        {
+          "name": "slot_count",
+          "bits_offset": 2816
+        },
+        {
+          "name": "call_sites",
+          "bits_offset": 2848
+        },
+        {
+          "name": "locations",
+          "bits_offset": 2880
+        },
+        {
+          "name": "addresses",
+          "bits_offset": 2944
+        },
+        {
+          "name": "count",
+          "bits_offset": 3008
+        },
+        {
+          "name": "active",
+          "bits_offset": 3040
+        },
+        {
+          "name": "table_count",
+          "bits_offset": 3072
+        },
+        {
+          "name": "published",
+          "bits_offset": 3104
+        }
+      ]
+    },
+    {
+      "name": "delayed_work",
+      "size": 88,
+      "members": [
+        {
+          "name": "work",
+          "bits_offset": 0
+        },
+        {
+          "name": "timer",
+          "bits_offset": 256
+        },
+        {
+          "name": "wq",
+          "bits_offset": 576
+        },
+        {
+          "name": "cpu",
+          "bits_offset": 640
+        }
+      ]
+    }
+  ]
+}
