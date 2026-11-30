@@ -13,7 +13,7 @@ comparison logic alone (KOPS, 2026-11-14):
 Each test calls main() with guest() mocked, so the archive handling, the CSV
 schemas and the exit status are all exercised as shipped.
 
-Run: PYTHONUSERBASE=/workspaces/.agent-state/python python3 -m pytest tests/ltp-arm-pairing -q
+Run: PYTHONUSERBASE=/workspaces/store/tools/python python3 -m pytest tests/ltp-arm-pairing -q
 """
 import importlib.util
 import io

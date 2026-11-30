@@ -1,6 +1,6 @@
 """Prepare the task-labelled filemap pair through the existing source producer.
 
-The sources/plan actions are host preparation. Only USECASE invokes produce
+The sources/plan actions are host preparation. The workload runner invokes produce
 on phobos; it compiles component versions, never an image or toolchain.
 """
 import argparse

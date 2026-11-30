@@ -217,7 +217,7 @@ def main():
                         help='install the prebuilt kernel in the single Native slot and run the existing table commands')
     parser.add_argument('--table-commands',type=Path,default=ROOT/'experiments/eval/stock-linux-20261124/commands.json')
     parser.add_argument('--restore-request',type=Path,
-                        default=Path('/workspaces/.agent-state/coordinator/restore-native-slot.request'))
+                        default=ROOT/'.build/native-restore.request')
     parser.add_argument('--stage-modules', action='store_true',
                         help='extract the prebuilt overlay module and its dependency closure; retain no boot binary')
     parser.add_argument('--stage-kernel',action='store_true',

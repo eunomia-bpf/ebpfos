@@ -41,7 +41,9 @@ sys.path.insert(0, str(ROOT))
 from tools.eval.scopes import debug_body
 # The published loader is the toolchain's own build, the same binary the live
 # transaction loads with; the tree keeps an older copy.
-LOADER = Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link')
+from tools.toolchain import HOME as TOOLCHAIN_HOME
+
+LOADER = TOOLCHAIN_HOME/'llvm-bpf/bin/image-link'
 
 # Allocate, dirty, free, allocate again, and record what the allocator gave
 # back before this worker wrote it. Under init_on_alloc the fresh page is

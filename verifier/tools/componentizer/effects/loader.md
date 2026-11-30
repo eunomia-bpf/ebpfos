@@ -200,7 +200,7 @@ complete-inventory assertion.
 `fd_open:true`, `acquired_before_retirement:true`. These are observed holder
 and `/proc/PID/fdinfo/FD` facts, not a planned PID or program-name match.
 The referenced state provider has the same program_id and is resident.
-The experiment's holder JSON supplies acquisition observations; USECASE must
+The experiment's holder JSON supplies acquisition observations; the workload runner must
 refresh its process/FD liveness after rollback rather than treating an old
 ready file as proof the holder is still alive.
 
@@ -246,7 +246,7 @@ It retains case results and CLI output.
 `test_small_packages` is also one standalone pytest item. These are host
 diagnostics, not Linux execution evidence.
 
-## USECASE handoff
+## Workload integration
 
 Run the same command manually on phobos-vt for the whole ext4 and virtio-net
 upstream candidate packages under

@@ -51,7 +51,9 @@ SOURCE = ROOT/'tools/eval/specialization/source.py'
 sys.path.insert(0, str(ROOT))
 from tools.eval.workloads import applications as apps  # noqa: E402
 
-LOADER = Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link')
+from tools.toolchain import HOME as TOOLCHAIN_HOME
+
+LOADER = TOOLCHAIN_HOME/'llvm-bpf/bin/image-link'
 CONFIG = HERE/'throughput.config'
 SCOPE = 'case1-throughput'
 APPLICATIONS = Path('/workspaces/store/apps/static')

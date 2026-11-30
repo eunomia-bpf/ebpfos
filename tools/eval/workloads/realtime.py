@@ -876,7 +876,7 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_afte
                     dict(config,loop_mode=mode),interference=True,prepare_only=True))
         print(json.dumps(dict(plans=plans,remaining_plans=plans[resumed_index+1:],
             resume_after=resume_after,previews=previews,guest=False,image_build=False,
-            execution='one serial queue job, with other USECASE guests scheduled after it')))
+            execution='one serial queue job, with other workload guests scheduled after it')))
         return
     raw.mkdir(parents=True,exist_ok=True)
     (raw/'config.json').write_text(json.dumps(config,indent=2)+'\n')

@@ -341,7 +341,7 @@ def main():
     # is still filling sees "C compiler cannot create executables" (2026-11-14).
     musl_includes(args.output/'_build'/'uapi')
     # A base is extended, never rewritten: building one program must not drop
-    # the report of the ones already in it (PERF and USECASE read this file).
+    # the report of the ones already in it (performance and workload reporters read this file).
     previous = args.output/'applications.json'
     reports = json.loads(previous.read_text()).get('applications', {}) if previous.is_file() else {}
     with ThreadPool(len(names)) as pool:

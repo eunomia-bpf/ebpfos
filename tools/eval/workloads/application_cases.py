@@ -1467,7 +1467,7 @@ echo "$request_status" > /output/request-choices.rc
         # case4-hold.sh. Running the hold is therefore required whenever that
         # move happened, not only for a build disk: without it the clients are
         # never released, no clients-started snapshot exists, and the overlap
-        # check rejects the window (mballoc 1608/1613/1657). (USECASE,
+        # check rejects the window (mballoc 1608/1613/1657). (
         # 2026-11-25, coordinator-named runner defect 1 and 2.)
         #
         # The midrun snapshot cannot be taken before the release either: with
@@ -1477,14 +1477,14 @@ echo "$request_status" > /output/request-choices.rc
         # hold works. Job 1670's policy arm measured exactly this - midrun at
         # uptime 72.87 s, clients-started at 73.11 s, i.e. midrun 0.24 s
         # BEFORE the release. So it moves into the hold, right after
-        # clients-started (see the `hold =` line below). (USECASE, 2026-11-25,
+        # clients-started (see the `hold =` line below). (2026-11-25,
         # runner defect 4.)
         # When a package is published, image-link already runs
         # `sh /case4-hold.sh` as its published child (the `publication=`
         # above), so the hold must NOT be appended a second time: doing that
         # ran the whole live window twice (probe-r4-defect4: the hold line
         # appears both inside the image-link command and on its own).
-        # (USECASE, 2026-11-25, runner defect 5.)
+        # (2026-11-25, runner defect 5.)
         # The startup wrapper below already owns scoped publication. Its
         # build child runs the hold directly, never a second loader writing
         # the same publication files. Global switching keeps its inner load.
@@ -1848,7 +1848,7 @@ def summarize_switch_workload(a):
     # function, zero operations) publishes by loading its body and binding
     # nothing, and its receipt honestly reports linked_entries 0. Requiring
     # entries > 0 rejected five valid arms of job 1647 (verified 1, trusted 0,
-    # linked 0/restored 0). (USECASE, 2026-11-25.)
+    # linked 0/restored 0). (2026-11-25.)
     published_units = ((receipt or {}).get('linked_entries', 0) +
                        (receipt or {}).get('linked_operations', 0) +
                        sum(((receipt or {}).get('loaded_programs') or {}).values()))

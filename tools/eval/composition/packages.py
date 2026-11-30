@@ -1,4 +1,4 @@
-"""Package the 14 update-stream candidates for live publication (USECASE, 2026-11-25).
+"""Package the 14 update-stream candidates for live publication (2026-11-25).
 
 Item 21: apply and roll back, at run time, each of the update stream's
 `new_runtime_candidate` commits on the Native image with the three services

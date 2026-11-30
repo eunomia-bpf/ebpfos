@@ -226,7 +226,7 @@ def healthy(folder, lines, require_publication=False):
     # reports no publication or restoration error. The loader carries on past an
     # object that fails to load and records that object's own error, so a
     # nonzero returncode with complete per-target answers is a finished batch,
-    # not one whose evidence is lost (USECASE 33111e3a39); the definitions it
+    # not one whose evidence is lost (33111e3a39); the definitions it
     # names keep their own verdicts. A caller that needs the targets actually
     # replaced passes require_publication: then each planned target must have
     # published and restored, not merely been answered.
@@ -633,7 +633,7 @@ def main(argv=None):
             #
             # Only a piece that lost evidence is retried: one whose loader
             # reached publication is the evidence for every target it names,
-            # even when an object inside it was refused (USECASE 33111e3a39).
+            # even when an object inside it was refused (33111e3a39).
             if len(lines) == 1 or args.no_isolate:
                 failed.append('%s %s: %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
                 return
@@ -711,7 +711,7 @@ def join_arms(raw, cut):
 
     A piece that wrote no receipt (an OOM-killed loader, 1189) leaves the
     definitions it held unanswered; the leaves that did write one keep their
-    own answers (USECASE 33111e3a39). The run files the workload comparison
+    own answers (33111e3a39). The run files the workload comparison
     needs come from any guest that ran the workload.
     """
     notes = json.loads((raw/'arm-notes.json').read_text()) if (raw/'arm-notes.json').is_file() else {}
