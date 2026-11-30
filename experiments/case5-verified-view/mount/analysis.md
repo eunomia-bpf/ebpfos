@@ -302,3 +302,23 @@ links concern the already-recorded Landlock configuration prerequisite and
 scheduler/selftest configuration. b4aac29a21d9 deletes both referenced
 packetdrill files rather than adding an executable test. These links add
 zero measured pairs and do not turn lexical matches into execution evidence.
+
+Outside3065 finishes runner rc0, upstream program rc1, with1 pass/5 fail,
+0 skips/errors. The initial refuses_bind assertion passes. The assertions
+refuses_bind_after_clone, refuses_rbind_after_clone,
+refuses_open_tree_after_clone, mountinfo_after_clone and
+refuses_bind_after_two_clones fail. The raw transcript reports CHILD_ALLOWED
+for each post-copy observation. This is a4-vCPU/4096MiB KVM guest with no
+publication. All launch/container/root/overlay/files/server, database
+integrity and three HTTP-integrity return codes are0; HTTP error counters0.
+
+| Outside3065 service | Rate | p99 ms |
+|---|---:|---:|
+| nginx |7030.88 requests/s|48.33|
+| peer |7369.33 requests/s|48.37|
+| PostgreSQL |348.945644 TPS|258.885|
+
+Outside host load1 maximum4.14, vCPU runqueue wait34140.583503ms,
+window31.643160824s/29samples. Inside3066 is still pending at this
+observation; the outside numbers alone do not establish a changed-component
+comparison or an isolated service-performance effect.
