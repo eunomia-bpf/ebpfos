@@ -242,6 +242,30 @@ def build_reproducers(args):
         record=dict(describe('memfd_pos',source,destination/'memfd_pos',result.returncode),command=command)
         (args.out/'build.json').write_text(json.dumps(dict(kernel_build=False,guest=False,records=[record]),indent=2)+'\n')
         print(json.dumps(record));return int(record['build_returncode']or record['elf_returncode'])
+    if args.selftest_group=='mount':
+        destination=args.tree/'inputs/correctness/case5/mount'
+        cc=['cc','-O2','-Wall',str(HERE/'mount/unbindable_copy.c'),'-o',str(destination/'unbindable_copy')]
+        if args.dry_run:
+            print(json.dumps(dict(command=cc,script=str(HERE/'mount/loop_cycle.sh'),
+                mkfs=str(args.mkfs), mkfs_ext4=str(args.mkfs_ext4), kernel_build=False,guest=False)));return 0
+        destination.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
+        with (args.out/'unbindable_copy.build.txt').open('w')as log:
+            result=subprocess.run(cc,stdout=log,stderr=subprocess.STDOUT)
+        (destination/'loop_cycle.sh').write_bytes((HERE/'mount/loop_cycle.sh').read_bytes())
+        (destination/'loop_cycle.sh').chmod(0o755)
+        records=[dict(describe('unbindable_copy',HERE/'mount/unbindable_copy.c',
+            destination/'unbindable_copy',result.returncode),command=cc)]
+        # The guest's busybox has no ext4 formatter; -F forces mkfs on a file.
+        for name,source in (('mke2fs',args.mkfs),('mkfs.ext4',args.mkfs_ext4)):
+            if source is None or not Path(source).is_file():
+                records.append(dict(case=name,source=str(source),missing=True));continue
+            import shutil
+            target=destination/name
+            shutil.copyfile(source,target);target.chmod(0o755)
+            records.append(dict(case=name,source=str(source),binary=str(target),
+                build_returncode=0,bytes=target.stat().st_size))
+        (args.out/'build.json').write_text(json.dumps(dict(kernel_build=False,guest=False,records=records),indent=2)+'\n')
+        print(json.dumps(records));return 0 if all(r.get('build_returncode') in (0,None) and not r.get('missing') for r in records) else 1
     if args.selftest_group=='mm':
         destination=args.tree/'inputs/correctness/case5/mm'
         uapi=ROOT/'kernel/tools/include/uapi'
@@ -433,6 +457,13 @@ def application_arm(args):
     if args.selftest_group=='post718':
         files={'case5-view.py':Path(__file__).resolve(),
             'kst/memfd_pos':args.tree/'inputs/correctness/case5/post718/memfd_pos'}
+    if args.selftest_group=='mount':
+        built=args.tree/'inputs/correctness/case5/mount'
+        files={'case5-view.py':Path(__file__).resolve(),
+            'kst/unbindable_copy':built/'unbindable_copy',
+            'kst/loop_cycle.sh':built/'loop_cycle.sh',
+            'kst/mkfs.ext4':built/'mkfs.ext4'}
+        files={k:v for k,v in files.items() if v.is_file() or k=='case5-view.py'}
     files.update(runtime_dependencies({k:v for k,v in files.items()if k.startswith('kst/')},()))
     if gvisor:
         files['usr/bin/runsc']=GVISOR
@@ -443,6 +474,7 @@ def application_arm(args):
         binary=Path(name).name
         command=('/bin/busybox sh -o pipefail -c "/'+name+' /service-data/nginx/lower-before | /bin/busybox cat"'
             if binary=='splice_read' else '/'+name+' /service-data' if binary=='tstamp_test' else '/'+name)
+        if binary=='loop_cycle.sh':command='/bin/busybox sh /kst/loop_cycle.sh'
         if gvisor:command=RUNSC+command
         tests+=('echo CASE5_TEST '+binary+' > /dev/console\n'
             '/bin/busybox timeout 40 '+command+' > /output/'+binary+'.out 2>&1\n'
@@ -450,6 +482,8 @@ def application_arm(args):
             'echo CASE5_TEST_DONE '+binary+' "$test_rc" > /dev/console\n')
     hook='''set +e
 bb=/bin/busybox
+# Staged formatter (the guest's busybox has no ext4 one); /bin precedes /sbin.
+export PATH=/bin:/usr/bin:/usr/local/bin:/sbin:/usr/sbin
 $bb mount --make-rprivate /
 echo case5-lower-original > /service-data/nginx/lower-before
 $bb mkdir -p /service-data/container-upper /service-data/container-work /service-data/container-merged
@@ -508,12 +542,14 @@ def main():
     parser.add_argument('--prepare-runtime',action='store_true')
     parser.add_argument('--prepare-view',action='store_true',help='prepare retained census-selected objects with explicit verified requests')
     parser.add_argument('--build-reproducers',action='store_true',help='compile upstream userland overlayfs selftests only')
-    parser.add_argument('--selftest-group',choices=('overlayfs','memory-splice','mm','post718','tstamp'),default='overlayfs')
+    parser.add_argument('--selftest-group',choices=('overlayfs','memory-splice','mm','post718','tstamp','mount'),default='overlayfs')
     parser.add_argument('--service-data-disk',type=Path)
     parser.add_argument('--view-package',type=Path)
     parser.add_argument('--guest-file-operations',action='store_true')
     parser.add_argument('--gvisor-bundle',type=Path,help='guest side: edit the runsc spec in this bundle')
     parser.add_argument('--arm',choices=('native-out','native-gvisor','aot-out','aot-census-view'))
+    parser.add_argument('--mkfs',type=Path,default=Path('/sbin/mke2fs'))
+    parser.add_argument('--mkfs-ext4',type=Path,default=Path('/sbin/mkfs.ext4'))
     parser.add_argument('--guest-memory-mib',type=int,default=2048,
         help='guest memory for this arm; the 2 GiB plan value is the default')
 
