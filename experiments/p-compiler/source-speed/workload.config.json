@@ -1,0 +1,45 @@
+{
+  "configuration_origin": "reported_compiler_workload",
+  "source_record": "analysis.md",
+  "source_paragraph": 3,
+  "source_results": "results.csv",
+  "scope": "Original finite compiler-workload settings and every recorded variant label. The linked IR contents, compiler executable and environment are not reconstructed. This transcribes the saved protocol without a new compilation or guest run.",
+  "workload_settings": {
+    "sample_real_definitions_reported": 256,
+    "selection_order_reported": "first",
+    "source_rung_reported": 1,
+    "input_object_reported": "linked-ir.bc",
+    "bpf_isa_reported": "v4",
+    "workers_reported": 2
+  },
+  "literal_field_evidence": {
+    "sample_real_definitions_reported": "first 256 real definitions",
+    "selection_order_reported": "first 256 real definitions",
+    "source_rung_reported": "rung 1's retained linked-ir.bc",
+    "input_object_reported": "rung 1's retained linked-ir.bc",
+    "bpf_isa_reported": "BPF v4",
+    "workers_reported": "two workers"
+  },
+  "variant_records": [
+    {
+      "source_row": 1,
+      "variant": "separate"
+    },
+    {
+      "source_row": 2,
+      "variant": "one-opt-invalid"
+    },
+    {
+      "source_row": 3,
+      "variant": "two-opt"
+    },
+    {
+      "source_row": 4,
+      "variant": "two-opt-lazy-native-dies"
+    },
+    {
+      "source_row": 5,
+      "variant": "two-opt-prologue-rejected"
+    }
+  ]
+}
