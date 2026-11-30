@@ -704,10 +704,10 @@ rung-build: image
 
 # The smallest prefix of A's programs whose image fails B: one link and one
 # boot per step on the current exports, then the whole image again
-# (experiments/edit-loop/boot_bisect.py).
+# (tools/aot/boot_bisect.py).
 .PHONY: bisect
 bisect:
-	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(RAW)/bisect-$$(date -u +%Y%m%dT%H%M%SZ)
+	$(PYTHON) tools/aot/boot_bisect.py --tree $(T) --out $(RAW)/bisect-$$(date -u +%Y%m%dT%H%M%SZ)
 
 # Profile the same retained-input link used by ld.py, discarding only the
 # diagnostic image bytes. Native/AOT build outputs remain untouched.
@@ -723,10 +723,10 @@ profile-link:
 # Focused comparisons use installed tools; baseline precedes their replacement.
 .PHONY: percpu-baseline percpu-candidate
 percpu-baseline:
-	$(PYTHON) -m experiments.edit-loop.percpu_compare $(T) baseline
+	$(PYTHON) -m tools.aot.percpu_compare $(T) baseline
 percpu-candidate: tools
 	@status=0; \
-	  $(PYTHON) -m experiments.edit-loop.percpu_compare $(T) candidate || status=1; \
+	  $(PYTHON) -m tools.aot.percpu_compare $(T) candidate || status=1; \
 	  PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k boot_body_and_native_call_survive_packaging || status=1; \
 	  PYTHONPATH=$(CURDIR) $(PYTHON) $$(llvm-config-18 --prefix)/build/utils/lit/lit.py -v tests/compiler/source-address-contracts.test || status=1; \
 	  exit $$status

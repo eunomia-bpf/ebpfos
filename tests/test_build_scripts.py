@@ -81,7 +81,7 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
             isolated.setenv('PATH', str(commands)+os.pathsep+os.defpath)
             subprocess.run(['sh', ROOT/'tools/aot/pipeline_run.sh', tree,
                 tmp_path/'pipeline-records', *context, 'record-only'], check=True, capture_output=True)
-            subprocess.run(['sh', ROOT/'experiments/edit-loop/tree_steps.sh', tree,
+            subprocess.run(['sh', ROOT/'tools/aot/tree_steps.sh', tree,
                 tmp_path/'step-records', *context, 'record-only'], check=True, capture_output=True)
         outer, inner = [json.loads(line) for line in recordings.read_text().splitlines()][-2:]
         assignment = 'FUNCTION_EVENTS='+str(selected).replace('$', '$$') if selected else None
@@ -357,7 +357,7 @@ def _encoder_arguments(root, monkeypatch):
             assert make.call_args.kwargs['env']['PAHOLE_BINARY'] == chosen
             assert chosen in [str(path) for path in dependencies.call_args.args[1]]
             assert 'bzImage' in make.call_args.args[0]
-        bisect = importlib.import_module('experiments.edit-loop.boot_bisect')
+        bisect = importlib.import_module('tools.aot.boot_bisect')
         with patch.object(bisect.subprocess, 'run', return_value=SimpleNamespace(returncode=7)) as run:
             assert bisect.link(root/'tree-path', [], root/'bisect-records') == 7
         command = run.call_args.args[0]
@@ -392,7 +392,7 @@ def _btf_tool_arguments(root, monkeypatch):
     from unittest.mock import patch
     import pytest
     from tools.aot import elf
-    diagnostic = importlib.import_module('experiments.edit-loop.percpu_compare')
+    diagnostic = importlib.import_module('tools.aot.percpu_compare')
     class Parsed(Exception):
         pass
     for inherited in (None, '', '/record-only/parent-bin'):

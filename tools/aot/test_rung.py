@@ -229,14 +229,14 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     assert snapshot() == before
     # The old copy-edit invocation must never mutate the canonical checkout.
     edit = (kernel/'edit.c').read_bytes()
-    rejected = subprocess.run(['sh', str(rung.ROOT/'experiments/edit-loop/edit_loop.sh'),
+    rejected = subprocess.run(['sh', str(rung.ROOT/'tools/aot/edit_loop.sh'),
                                str(tree), 'edit.c', 's/dirty/changed/', str(tmp_path/'raw')],
                               capture_output=True, text=True)
     assert rejected.returncode == 2 and (kernel/'edit.c').read_bytes() == edit
     assert not (tmp_path/'raw').exists()
     # Queue restarts reuse OUT. Both failed attempts and their times remain
     # raw evidence instead of the second make truncating the first log.
-    timer = rung.ROOT/'experiments/edit-loop/tree_steps.sh'
+    timer = rung.ROOT/'tools/aot/tree_steps.sh'
     raw = tmp_path/'restarted-step'
     command = ['sh', str(timer), str(tree), str(raw), 'missing-retained-target']
     assert subprocess.run(command, capture_output=True).returncode == 2
