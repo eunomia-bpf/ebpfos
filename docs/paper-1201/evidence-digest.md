@@ -22,6 +22,7 @@
 | mutable fallback | 三mix Total **−3.612468%/−16.307677%/−5.860952%**；30个final值均匹配Native；3入口组件保留，非持续mutable加速。 | 3022–3024 | [mutable](../../experiments/usecases/uc1-specialized/memcached-mutable-20261130/analysis.md) · `883480240b` |
 | TCP task view | CUBIC **6/6 entries+1/1 ops** 回滚；**1 nginx socket** callback命中；仍有 **4 WAIT/256of512键不符**，job1。 | 3035 | [CUBIC](../../experiments/perf/tcp-congestion-20261130/analysis.md) · `a08e297386` |
 | TTWU_QUEUE服务 | global-off对首窗：nginx **+17.245% RPS/−76.046% p99**，PG **+69.737% TPS**；scoped PG **89,609.926130 TPS**。首窗PG warmup **0tx**，固定顺序、两发布各1trusted/0verified，无body-hit。 | 3056 | [TTWU](../../experiments/perf/realtime/scheduler-scopes-20261130/ttwu-analysis.md) · `2423a9ad29` |
+| slab-free zeroing两root | PG global/scoped **11,203.873633/10,842.923945 TPS**；scoped/global **−3.221651%**，HTTP selected/peer **−5.514381%/−6.216995%**；**2trusted/0verified**，warm0tx、无per-object erasure见证。 | 3073 | [slab](../../experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md) · `41b6766afd` |
 
 **读法**：只作数字选择页；完整逐臂、准备、失败及缺失均保留在§九和链接记录。比值方向按行定义；共享host/顺序窗不等于独立因果。Fast paths限固定key/payload；case3为保留计时且有findings/缺失；view/gVisor跨image/host单臂。Trusted compat是隔离，不是verification；verified view不代表所有callee或全kernel均verified。
 
@@ -364,7 +365,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 ### Case 1 按进程的内核配置
 
-**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。 UDP reconnect官方reported send-attempt pps三窗123,555/608,958.5/171,212，修正对前后image描述比4.928643×/3.556751×，邻居相对前窗改善/后窗成本并列（3015，64842d2dbb）。 Mutable Memcached预检278比较0不符、实际3trusted/发布恢复3/3，首次SET后invalid1且后续返回新值；1s客户端86,880.58ops/s/p991.079ms只作setup（3021，31f4613bf3）。 Mutable完整30臂中1:99/1:9/1:1的Total配对中位变化为−3.612468%/−16.307677%/−5.860952%；请求回到userspace而三入口组件保留，故报告fallback成本与有限写后读观察（3022–3024，883480240b、c193478258）。
+**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。 UDP reconnect官方reported send-attempt pps三窗123,555/608,958.5/171,212，修正对前后image描述比4.928643×/3.556751×，邻居相对前窗改善/后窗成本并列（3015，64842d2dbb）。 Mutable Memcached预检278比较0不符、实际3trusted/发布恢复3/3，首次SET后invalid1且后续返回新值；1s客户端86,880.58ops/s/p991.079ms只作setup（3021，31f4613bf3）。 Mutable完整30臂中1:99/1:9/1:1的Total配对中位变化为−3.612468%/−16.307677%/−5.860952%；请求回到userspace而三入口组件保留，故报告fallback成本与有限写后读观察（3022–3024，883480240b、c193478258）。 Slab bounded zeroing3073的PG global/scoped为11,203.873633/10,842.923945TPS，scoped/global−3.221651%，五类吞吐均低于global；实际2trusted/0verified，无per-object erasure见证、warmup0tx及固定顺序保留（41b6766afd）。
 
 计划的决定性数字：
 - 其他进程相对各自最佳整机配置的吞吐和延迟；
@@ -1196,6 +1197,65 @@ inside nginx **10,172.57 req/s / p99 9.39ms**，peer **12,292.61 / 8.49ms**，PG
 
 源RESULT REVIEW完成；DATA再从原始 **32个network arrays+16个PG日志** 独立重算正式和预检共 **30/30 metric rows** 的rate/p99与population，均与CSV匹配，并核对3070 worker0及actual receipt1trusted/0verified/1/1/errors0。raw在`raw/driver-upgrade/preempt-global-scoped-256-20261130/{preflight,cohort}`；network按issue-time、PG按completion realtime分窗。旧3069短窗、3001 image/scoped/image及全部状态仍保留，没有重复cohort。
 
+**USECASE per-service slab-free zeroing准备与范围**（0502e72630、88d2bba54d）：同一冻结slab_free定义仅改init predicate，复用原slab_free_hook的eligible-cache/KFENCE/KASAN/object-size/redzone处理，再由原producer编译完整kfree/kmem_cache_free两caller roots。scope仅当前执行task属于database cgroup时经过这两入口的调用，不跟踪历史allocation owner/其它task的deferred frees；bulk/nolock/RCU-callback/large-kmalloc page free不在本次路径。它不是完整global init_on_free boot option，不赋whole-memory erasure或security-effectiveness结论。无allocator/kernel/image/verifier变更。
+
+Producer host dry-run **0**、fresh plan review无blocking issue；producer **3071 rc0 /13.417096s、2roots**，两个actual scope_record均含slab_free/slab_free_hook inline origins，binding CSV使用numeric IDs，helper-name文本为0不能单凭此断言无Native imports；inline origins与changed TU/root ELF是changed predicate/hook的证据，私有provider保留；package auto不是加载tier。一次本地只读metadata检查把dict当list导致AttributeError，修正检查后得到上述origin事实，没有rebuild/guest。**3×3s/8vCPU/256client host预检dry-run0**，以及独立 **3×30s cohort host dry-run0**，均是host准备，原记录分别保留。
+
+**Slab有限预检实际tier与3s窗**（3072，2cca511f98、d662109bfc）：job **0 /77.959744s**，**1graph/2functions/3policies/2updates（57.807010/0.575224ms）/detach0**。actual copies均trusted，receipt **2trusted/0verified、2/2发布恢复、publication/restoration errors0**，root receipt refused/pipeline_bugs **0/0**；loader descriptive function summaries则写verified，kfree summary **pipeline_bugs1/source_native_calls1**，作为原diagnostics并列，不把它当verified执行。PG/loader/amcheck **0**、**8,000 Redis keys/0mismatch**、client errors **0**。legacy host **late_completions=83,555** 是initial network start+9s cutoff，非三窗outside population；DATA按原始记录算得network **103,100=43,786 issue-inside+59,314outside、48crossend**，PG **133,483=84,145 completion-inside+49,338outside**。下面15个短窗只是setup，未取代正式cohort：
+
+| phase | application | 窗内计数 | rate（CSV throughput） | p99 ms | 分窗时长s（net host/PG guest realtime） |
+|---|---|---:|---:|---:|---:|
+| image | http/peer | 2639 | 999.659374650873 | 20.992274 | 2.639899216592312 |
+| image | http/selected | 3239 | 1226.9407785123826 | 14.34077 | 2.639899216592312 |
+| image | postgres/selected | 26322 | 8711.714242896891 | 184.083 | 3.021448967 |
+| image | redis-get/selected | 2921 | 1106.4816344657825 | 26.491261 | 2.639899216592312 |
+| image | redis/selected | 2809 | 1064.055772411634 | 26.698715 | 2.639899216592312 |
+| global | http/peer | 3672 | 1347.4859793566657 | 8.898936 | 2.7250747364014387 |
+| global | http/selected | 3749 | 1375.7420851329355 | 8.490255 | 2.7250747364014387 |
+| global | postgres/selected | 30518 | 10135.909661965778 | 96.242 | 3.010879242 |
+| global | redis-get/selected | 3479 | 1276.6622337096512 | 13.077101 | 2.7250747364014387 |
+| global | redis/selected | 3461 | 1270.0569102814325 | 12.794985 | 2.7250747364014387 |
+| scoped | http/peer | 4281 | 1320.0833432665538 | 9.14583 | 3.242977060377598 |
+| scoped | http/selected | 4745 | 1463.1617528147156 | 8.129847 | 3.242977060377598 |
+| scoped | postgres/selected | 27305 | 9078.159861085569 | 123.816 | 3.00776814 |
+| scoped | redis-get/selected | 4393 | 1354.619511088524 | 13.916741 | 3.242977060377598 |
+| scoped | redis/selected | 4398 | 1356.1613042948618 | 13.634545 | 3.242977060377598 |
+
+
+**Slab正式三窗3073**（41b6766afd）：one boot/8vCPU/4GiB/256PG clients/8threads，simple-update/prepared；image/global/PG-only依次请求30s。kernel.log记录heap alloc:off/free:off，cmdline无init_on_free override；该组件在上述两entry copies启用原先关闭的bounded eligible-object zeroing分支。并非全allocator修改，也没有per-object byte-erasure witness。15个正式窗口如下：
+
+| phase | application | 窗内计数 | rate（CSV throughput） | p99 ms | 分窗时长s（net host/PG guest realtime） |
+|---|---|---:|---:|---:|---:|
+| image | http/peer | 37648 | 1259.292951588798 | 12.517008 | 29.896141285076737 |
+| image | http/selected | 40769 | 1363.6876950521594 | 10.370968 | 29.896141285076737 |
+| image | postgres/selected | 287745 | 9584.812199843509 | 214.726 | 30.020932492 |
+| image | redis-get/selected | 38113 | 1274.8467983399876 | 25.331222 | 29.896141285076737 |
+| image | redis/selected | 38012 | 1271.4684359273635 | 25.139937 | 29.896141285076737 |
+| global | http/peer | 42837 | 1422.9242273131927 | 8.243239 | 30.104905923828483 |
+| global | http/selected | 44088 | 1464.4789162122472 | 7.933472 | 30.104905923828483 |
+| global | postgres/selected | 336181 | 11203.873633197465 | 56.698 | 30.005782911 |
+| global | redis-get/selected | 43724 | 1452.3878636468949 | 12.939177 | 30.104905923828483 |
+| global | redis/selected | 43872 | 1457.3040058987415 | 12.765993 | 30.104905923828483 |
+| scoped | http/peer | 40174 | 1334.4611044528206 | 8.71702 | 30.105036307126284 |
+| scoped | http/selected | 41657 | 1383.7219651563485 | 8.391143 | 30.105036307126284 |
+| scoped | postgres/selected | 325291 | 10842.923944856548 | 58.683 | 30.000302654 |
+| scoped | redis-get/selected | 41126 | 1366.0837203596031 | 14.37196 | 30.105036307126284 |
+| scoped | redis/selected | 41047 | 1363.4595747118765 | 14.181655 | 30.105036307126284 |
+
+| application | global/image throughput % | PG-only/image % | PG-only/global % | PG-only−global p99 ms |
+|---|---:|---:|---:|---:|
+| postgres/selected | +16.891947 | +13.126097 | -3.221651 | +1.985000 |
+| http/selected | +7.391078 | +1.469125 | -5.514381 | +0.457671 |
+| http/peer | +12.993901 | +5.969076 | -6.216995 | +0.473781 |
+| redis/selected | +14.615823 | +7.235031 | -6.439592 | +1.415662 |
+| redis-get/selected | +13.926463 | +7.156697 | -5.942224 | +1.432783 |
+
+**Slab3073回执、population与限界**：actual **2trusted/0verified、2/2 roots发布恢复、publication/restoration errors0**，根receipt returncode/refused/pipeline_bugs **0/0/0**；graph加载一次、三policies、两updates **39.415233/0.139523ms** 均0、final detach **0**。loader descriptive verified和kfree pipeline_bugs1/source_native_calls1仍按原diagnostics保留，不是实际verified执行。Database cgroup inode **13** 选择当前task，scoped窗邻居root；trusted compat提供隔离，不是verification。
+
+PG **1,000,566 tx/0failed =949,217 completion-inside+51,349outside**，pgbench/loader/amcheck/controller **0**，shutdown文本server stopped；5s warmup **0tx**，无有效预热证明。Network clients/HTTP continuity errors **0**，**8,000 Redis keys/0mismatch**，replication full/partial resync increments **0**。DATA原始分窗得到network **552,620=493,067 issue-inside+59,553outside、48crossend**；legacy **late_completions=99,632** 仍是initial network start+90s completion cutoff，不是上述outside。PG parse errors **0**、missing populations **0**。
+
+Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于global、p99均高于global。这里未观测global neighbour penalty，且不能将方向归为zeroing独立成本/加速；fixed order、startup/cache、Native/BPF、shared host与selection混杂，既不重跑也不按方向挑数。每窗host wait **646.714160/295.616120/410.406580ms**、load1 maxima **8.44/10.70/12.60**；whole-marker wait **2,447.493659ms /126.990252s** 是last-readable，teardown后 **8** final vCPU samples均不可读。network窗 **29.896141/30.104906/30.105036s**，PG窗 **30.020932/30.005783/30.000303s** 分开报告。源fresh RESULT REVIEW在41b发布点进行中，55f70f6b45随后完成同一原始数据的独立复核；**97counter observations** 中两root各出现 **79** 次、runstats全0，**217scope-query records/147positive/observer errors0**；这些仅是query活动，不是root instruction或per-object clearing见证。kernel BUG/Oops/WARNING/OOM/panic **0**。DATA已从原 **32 network arrays/16 PG日志** 独立重算3072/3073共 **30/30** rates/p99与上述populations，并核对两actual receipts的2trusted/0verified/2/2/errors0。raw路径`raw/driver-upgrade/slab-free-zeroing-20261130/{preflight,cohort}`；无per-object erasure witness，不赋security-effectiveness或全allocator结论。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1363,6 +1423,12 @@ inside nginx **10,172.57 req/s / p99 9.39ms**，peer **12,292.61 / 8.49ms**，PG
 | case 1 Redis 双实例原因 | 2188 | `experiments/usecases/uc1-specialized/redis-tcp-20261127/live-takeover/analysis.md`（2d2d5b7b85） | 6379 的 32 个负载端口全部匹配，最终全部因 cache_miss 交回，1,776,168 次内核回复；4 种 miss 键都不在 99,997 键缓存里 |
 | case 1 Redis 系统调用快捷路径 | 2107 | `redis-syscall-shortcut-20261127/analysis.md`（f1b6ec48a5） | 五对 GET 差 −563.15 / −1814.89 / +1822.13 / +301.31 / +4.74 req/s（中位 **+4.74**）、p99 中位 0；SET 差中位 **−505.34 req/s** |
 | case 1 路径查找系统调用作用域二分 | 1727 | b3d3da35ad | `lookup_fast` HIDE 版按 cgroup 发布：database 作用域 ENOENT、build 作用域看到文件 |
+| case 1 slab-zeroing producer host准备与review | host | `experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md`、`results.csv`（0502e72630） | producer dry-run0，review无blocking issue；完整kfree/kmem_cache_free两caller/一处slab_free predicate，沿用原hook，未改image/verifier/allocator实现；只覆盖当前task/caller paths，非全allocator erasure |
+| case 1 slab-zeroing两caller producer | 3071 | `experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md`、`results.csv`（88d2bba54d） | rc0/13.417096s/2roots，actual scope_records均含slab_free+slab_free_hook inline origins；binding CSV为numeric IDs，helper-name文本0不证明无Native imports，changed TU/root ELF证据另核对；auto非load tier；只读metadata曾AttributeError后修正，无rebuild/guest |
+| case 1 slab-zeroing有限KVM host预检准备 | host | `experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md`、`results.csv`（88d2bba54d） | dry-run0；3×3s/8vCPU/256clients；host计划不代表guest执行 |
+| case 1 slab-zeroing有限KVM预检 | 3072 | `experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md`、`results.csv`（2cca511f98、d662109bfc） | rc0/77.959744s，2actualtrusted0verified/entries2/2/errors0；1graph2functions3policies/updates57.807010-0.575224ms/detach0；15短窗见上表，PG8711.714243/10135.909662/9078.159861TPS/p99184.083/96.242/123.816；PG-loader-amcheck0/8000keys0mismatch/clienterrors0；legacy83555非窗外数，descriptive verified及kfree pipeline1/source_native1另保留 |
+| case 1 slab-zeroing正式cohort host dry-run | host | `experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md`、`results.csv`（2cca511f98） | rc0；3×30s/8vCPU/256clients，独立exact host plan，无guest性能结论 |
+| case 1 slab-zeroing正式global/PG-only三窗 | 3073 | `experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md`、`results.csv`（41b6766afd、55f70f6b45） | 8vCPU4GiB/256clients8threads、15完整应用窗及5组方向见上表；PG9584.812200/11203.873633/10842.923945TPS/p99214.726/56.698/58.683，scoped/global−3.221651%；actual2trusted0verified/2/2/errors0，1graph3policies/updates39.415233-.139523ms/detach0；1000566PGtx0fail=949217inside+51349outside，552620network=493067issue-inside+59553outside/48crossend/legacy99632非窗外数；warm0tx/8missingfinalvCPU，无per-object erasure或security-effectiveness结论 |
 | case 2 atime-filter-order-r3 | 1516 | `experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-cohort-rejudgement.csv` 的 job 1516 行、`case2-cohort-arms.csv`（78289b0587） | 配对差列 0 项：缺失 s；中位 缺失；host load1 control [20.0, 20.0] / candidate [20.42, 20.42]；Both arms incomplete;no successful pair. |
 | case 2 clockevents-compact-fallback-r3 | 1533 | `experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-cohort-rejudgement.csv` 的 job 1533 行、`case2-cohort-arms.csv`（78289b0587） | 配对差列 0 项：缺失 s；中位 缺失；host load1 control [23.96, 23.96] / candidate [31.03, 31.03]；Both arms incomplete;no successful pair. |
 | case 2 atime-filter-order-r3 | 1578 | `experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-cohort-rejudgement.csv` 的 job 1578 行、`case2-cohort-arms.csv`（78289b0587） | 配对差列 0 项：缺失 s；中位 缺失；host load1 control [28.38, 28.38] / candidate [16.49, 16.49]；Both arms incomplete;no successful pair. |
