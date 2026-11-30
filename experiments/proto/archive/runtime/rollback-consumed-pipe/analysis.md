@@ -145,7 +145,7 @@ buffer. Restoring the producer's request fields does not restore that other
 process's memory or its earlier observation. Draining the queue changes
 only what has not yet been read. This extends
 [cancellation after completed output](../../performance/work-cancel-pipe-history/README.md)
-and [rollback progress](../rearming-work-rollback/README.md) with actual
+and [rollback progress](../rearming-work-rollback/analysis.md) with actual
 pipe reads by another process and a measured unread-output compensation.
 
 The pre-write control is a different failure point, not a generic method

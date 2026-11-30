@@ -27,7 +27,7 @@
   ],
   "reuse": [
     {"source": "experiments/u-imports/shared-effects-20261024/config.json", "status": "prior retirements rechecked; no additional private implementation retired"},
-    {"source": "tools/componentizer/idioms/field_write_table.cpp", "status": "retired_implementation; compatibility symlink to shared field_writes.cpp"},
+    {"source": "tools/componentizer/idioms/effect_field_writes.cpp", "status": "retired_implementation; compatibility symlink to shared field_writes.cpp"},
     {"source": "tools/componentizer/link_compat/source_effects.cpp", "status": "retired_implementation by RT; compatibility symlink to shared source_effects.cpp"},
     {"source": "experiments/p-asm-files/record-writer-views-20261021", "status": "historical measurement retained; source byte/record writes use shared field inventory; compiler ABI rules stay in P"},
     {"source": "experiments/p-asm-files/address-copy-writers-20261021", "status": "historical measurement retained; shared exact-MC memory and pointer-origin helpers reused"},

@@ -6,7 +6,7 @@ A partial flags representation loses overflow history across arithmetic and uses
 
 On 2026-10-10 [4874de044](https://github.com/eunomia-bpf/ebpfos/commit/4874de044d9fef8702a358776ddbf731a7609f0d) published the GCC 13.3.0 native control on Linux `b809cfaaf37b` #63, QEMU 8.2.2 and AMD EPYC 7R12 KVM.
 
-The [native flags round-trip control](../../experiments/proto/archive/native-abi/lahf-sahf-overflow-roundtrip/README.md)
+The [native flags round-trip control](../../experiments/proto/archive/native-abi/lahf-sahf-overflow-roundtrip/analysis.md)
 compares LAHF/SAHF with a full PUSHFQ/POPFQ round trip around XOR AL,AL,
 then executes SETO. Four-vCPU KVM completes 512 comparisons over all 64
 CF/PF/AF/ZF/SF/OF combinations and four accumulator patterns, including
@@ -51,7 +51,7 @@ Using one saved byte is small but cannot encode the observed live OF or distingu
 
 ## Decision and rule location
 
-[Design P4/P7](../../docs/design.md) owns source machine-state and execution-context fidelity. The [prototype analysis](../../experiments/proto/archive/native-abi/lahf-sahf-overflow-roundtrip/README.md) retains partial contents, AH writes, live SETO and untested privileged/other-processor cases. This observation implements no product flags-save substitution or verifier extension.
+[Design P4/P7](../../docs/design.md) owns source machine-state and execution-context fidelity. The [prototype analysis](../../experiments/proto/archive/native-abi/lahf-sahf-overflow-roundtrip/analysis.md) retains partial contents, AH writes, live SETO and untested privileged/other-processor cases. This observation implements no product flags-save substitution or verifier extension.
 
 ## Notice it early
 

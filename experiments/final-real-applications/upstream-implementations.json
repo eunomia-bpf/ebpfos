@@ -6,7 +6,7 @@
       "component": "ext4",
       "source_diff_command": [
         "python3",
-        "experiments/usecases/component-composition/probe_release.py",
+        "tools/eval/composition/probe_release.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image-release",
@@ -106,7 +106,7 @@
       ],
       "dry_run_argv": [
         "python3",
-        "experiments/usecases/component-composition/probe_release.py",
+        "tools/eval/composition/probe_release.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image-release",
@@ -263,7 +263,7 @@
       "component": "virtio-net",
       "source_diff_command": [
         "python3",
-        "experiments/usecases/component-composition/probe_release.py",
+        "tools/eval/composition/probe_release.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image-release",
@@ -280,7 +280,7 @@
       ],
       "dry_run_argv": [
         "python3",
-        "experiments/usecases/component-composition/probe_release.py",
+        "tools/eval/composition/probe_release.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image-release",

@@ -1123,7 +1123,7 @@ effect.
 
 So the build controller now passes a `preexec_fn` to each build command that
 sets the child's own deadline one minute earlier than its parent's
-(`fork_leaser` in `experiments/perf/attribution/compilation.py`). Descending a
+(`fork_leaser` in `tools/eval/workloads/compilation.py`). Descending a
 make tree means the same request with less of it left, which is the natural
 statement of the lease; and with it, requests in flight at the same instant
 carry different deadlines.

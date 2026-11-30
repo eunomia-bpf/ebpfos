@@ -5,4 +5,4 @@ report is [history](../../history/toolchain-before-end-state/i-indirect-metadata
 It supplies no end-state pointer authority or closure admission.
 
 Current read-only source/BTF diagnostics and their upstream metadata limits
-are described in [README.md](../../history/retired-experiments/i-indirect/README.md).
+are described in [README.md](README.md).

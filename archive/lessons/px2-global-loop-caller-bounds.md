@@ -6,7 +6,7 @@ need not have equal admission results across static and global linkage.
 
 ## What happened
 
-The [global loop-bounds prototype](../../experiments/proto/archive/loops/global-loop-bounds/README.md)
+The [global loop-bounds prototype](../../experiments/proto/archive/loops/global-loop-bounds/analysis.md)
 passed either a masked count (0–63) or constant 63 to an eight-slot unsigned
 recurrence loop. In canonical stock KVM on 2026-10-10, both global versions
 reached 1,000,001 processed instructions and 10,003 total/peak states.

@@ -1,6 +1,6 @@
 # Generated ops packages: M3 batch rerun (2026-10-01)
 
-- Command: `python3 experiments/modules/batch/run.py --run results/package-generator-20261001/batch-generated-complete --build .build/kernel-x86_64 --table results/package-generator-20261001/batch-generated-complete-coverage.tsv --generated-packages`.
+- Command: `python3 archive/history/retired-experiments/modules/batch/run.py --run results/package-generator-20261001/batch-generated-complete --build .build/kernel-x86_64 --table results/package-generator-20261001/batch-generated-complete-coverage.tsv --generated-packages`.
 - Real 4-vCPU KVM guests booted the coherent shared image `7.1.8-00160-g77f43346be62`; modules had matching version magic. Compiler: Ubuntu Clang 18.1.3. The stock kernel verifier admitted each generated workload provider.
 - **Retained: 5/5** earlier takeovers: `null_fops`, `zero_fops`, `full_fops`, `dummy`, `veth`. **New: 0/14** additional candidate rows. Across all 19 rows, 9 translation units compiled; generated package builds passed for those five and failed for the other four. The five packages loaded and took over a live object with fault rollback and return to native.
 - Generated packages: grouped character tables, 477 BPF instructions, mask `0xce`; dummy, 81 instructions, mask `0x7e` and all six post-init ops entered; veth, 86 instructions, mask `0x92` (xmit, MAC, iflink), with namespace traffic crossing native, missing-provider fallback, component and native return. Its `get_stats64` method was excluded after the net effect pass aborted on an unlowered kernel call.

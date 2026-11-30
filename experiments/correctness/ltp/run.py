@@ -1,1 +1,0 @@
-../../../tools/eval/correctness/ltp.py

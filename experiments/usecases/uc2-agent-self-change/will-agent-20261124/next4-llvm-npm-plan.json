@@ -5,21 +5,21 @@
   "requested_workloads": [
     {
       "workload": "llvm",
-      "workload_runner": "experiments/perf/attribution/compilation.py --workload llvm (LLVMCore target of llvm 18.1.8)",
+      "workload_runner": "tools/eval/workloads/compilation.py --workload llvm (LLVMCore target of llvm 18.1.8)",
       "control_reference": "experiments/final-real-applications/agent-workloads-20261123/llvm-native (job 2291, 110.133536 s, host load1 8.83)",
       "input_on_will": false,
       "evidence": "The only installed-toolchain data disk on will is /workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4; `debugfs -R 'ls -l src'` lists kernel-tools only. The LLVM source tree /src/llvm and the npm checkout /src/npm were on phobos-vt, which is offline."
     },
     {
       "workload": "npm",
-      "workload_runner": "experiments/perf/attribution/compilation.py --workload npm (npm CLI 9.2.0 upstream tests)",
+      "workload_runner": "tools/eval/workloads/compilation.py --workload npm (npm CLI 9.2.0 upstream tests)",
       "control_reference": "experiments/final-real-applications/agent-workloads-20261123/npm-native (job 2297, 24.671748 s)",
       "input_on_will": false,
       "evidence": "Same disk and the same listing: no /src/npm."
     },
     {
       "workload": "linux",
-      "workload_runner": "experiments/perf/attribution/compilation.py --workload linux (tracked tools/lib/api)",
+      "workload_runner": "tools/eval/workloads/compilation.py --workload linux (tracked tools/lib/api)",
       "control_reference": "experiments/final-real-applications/agent-workloads-20261123/linux-native (job 2293, 0.391420 s)",
       "input_on_will": true,
       "evidence": "The disk carries src/kernel-tools/tools/lib/{api,bpf,subcmd}; the runner also stages the tracked tools/lib/*.c the build needs."

@@ -13,7 +13,7 @@ does a boot with the change appear within three minutes?
 
 Setup. The persistent tree's own kernel copy is edited in place — one line,
 `pr_info("EBPFOS edit-to-boot probe\n");` before `sched_init_smp()` in
-`init/main.c` — and `experiments/edit-loop/edit_loop.sh` times the tree's
+`init/main.c` — and `tools/aot/edit_loop.sh` times the tree's
 stages in order: `native`, `units`, `export`, `boot`, then the same four after
 reverting the edit. Raw: `TREE/raw/edit-to-boot-20261112/times.txt`, one log
 per stage.

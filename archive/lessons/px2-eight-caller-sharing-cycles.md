@@ -6,7 +6,7 @@ faster execution, especially when paired cycle samples remain noisy.
 
 ## What happened
 
-The 2026-10-10 [acb59780](https://github.com/eunomia-bpf/ebpfos/commit/acb59780)'s [prototype and analysis](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/README.md),
+The 2026-10-10 [acb59780](https://github.com/eunomia-bpf/ebpfos/commit/acb59780)'s [prototype and analysis](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/analysis.md),
 [summary](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/results.csv),
 [paired differences](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/paired.csv),
 [all samples](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/samples.csv),
@@ -88,7 +88,7 @@ and may improve instruction locality. Choosing between them requires compiler
 placement and representative timing effort. All loads use stock proof rules
 and limits; cheaper proof work is not permission to weaken them. No isolated
 call price or general placement threshold was measured. [Actual native/JIT
-shapes and scope](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/README.md).
+shapes and scope](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/analysis.md).
 
 ## Decision and rule location
 
@@ -104,7 +104,7 @@ medians/quartiles. Retain negative adjusted samples and distinguish noisy
 subtraction from negative work; inspect whether baselines cancel in the
 actual paired comparison. A post-run count of other guests does not measure
 contention in timed windows. Vary complete input order separately before
-attributing a difference to sharing. [Samples and post-run host scope](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/README.md).
+attributing a difference to sharing. [Samples and post-run host scope](../../experiments/proto/archive/loops/loop-eight-step-sharing-cycles/analysis.md).
 
 ## Related lessons
 

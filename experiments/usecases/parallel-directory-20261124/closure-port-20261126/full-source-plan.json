@@ -5,7 +5,7 @@
   "reason": "one full confirmation after focused3TU source closure repair;shared super_types declaration affects the other units",
   "command": [
     "python3",
-    "experiments/usecases/component-composition/update_stream.py",
+    "tools/eval/composition/update_stream.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--plan",

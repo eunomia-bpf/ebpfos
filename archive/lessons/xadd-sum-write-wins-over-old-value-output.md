@@ -6,7 +6,7 @@ A multi-output instruction expansion can compute the right sum and flags yet com
 
 On 2026-10-10 [6145592d8](https://github.com/eunomia-bpf/ebpfos/commit/6145592d8aeb2456ab28a471ae4d1aabc2208344) published the native alias comparison using GCC 13.3.0, QEMU 8.2.2 and Linux `b809cfaaf37b` #63.
 
-The [native register XADD control](../../experiments/proto/archive/native-abi/xadd-register-write-order/README.md)
+The [native register XADD control](../../experiments/proto/archive/native-abi/xadd-register-write-order/analysis.md)
 compares XADD with an executed three-instruction expansion: save the old
 destination in a temporary, ADD source to destination, then copy the saved
 value to source. Four-vCPU KVM completes 400 comparisons, including 200 hard
@@ -51,7 +51,7 @@ The measured save/ADD/MOV expansion is compact but overwrites the sum on same-fi
 
 ## Decision and rule location
 
-[Design Compilation and P4](../../docs/design.md) owns faithful instruction effects. [The prototype](../../experiments/proto/archive/native-abi/xadd-register-write-order/README.md) supplies this native write-priority evidence; it changes no product lowerer, verifier rule or budget. The passing control verifies predicted disagreement as well as agreement, rather than declaring the expansion equivalent.
+[Design Compilation and P4](../../docs/design.md) owns faithful instruction effects. [The prototype](../../experiments/proto/archive/native-abi/xadd-register-write-order/analysis.md) supplies this native write-priority evidence; it changes no product lowerer, verifier rule or budget. The passing control verifies predicted disagreement as well as agreement, rather than declaring the expansion equivalent.
 
 ## Notice it early
 

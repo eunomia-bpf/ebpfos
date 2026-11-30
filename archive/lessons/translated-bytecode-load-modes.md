@@ -1,12 +1,12 @@
 # Exported bytecode normalizes fault-protected load modes
 
-Exported BPF instructions are an observation interface, not necessarily the JIT's internal instruction representation. Inferring native fault behavior from an ordinary exported load opcode can miss normalization performed by the dump path. [Observed prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md).
+Exported BPF instructions are an observation interface, not necessarily the JIT's internal instruction representation. Inferring native fault behavior from an ordinary exported load opcode can miss normalization performed by the dump path. [Observed prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/analysis.md).
 
 ## What happened
 
 On 2026-10-10 commit `61cfccd1` records the verifier traces and exported bytecode from dirty Linux `7.1.8-00269-gb809cfaaf37b` #63, using Clang 18.1.3/BPF v3 components in four-vCPU KVM.
 
-The [interrupt pointer prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md)
+The [interrupt pointer prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/analysis.md)
 captured admitted instructions through `bpf_prog_get_info_by_fd`. Its saved
 bytecode contained no `BPF_PROBE_MEM` or `BPF_PROBE_MEM32` load modes, even
 for the component whose verifier trace allowed a scalar read through an
@@ -36,7 +36,7 @@ obligation; no runtime speed follows from the opcode dump. [Design](../../docs/d
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md)
+The [prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/analysis.md)
 withholds fault-handling conclusions from this dump. [AGENTS.md](../../AGENTS.md#execution-evidence)
 owns honest observations; the [design](../../docs/design.md) owns actual instruction
 semantics. No product or verifier rule changed.
@@ -57,7 +57,7 @@ public dump in the same image. Its real guard-page faults still returned
 zero. Do not extend the unsigned-mode conversion to every internal load mode.
 
 The 2026-10-10 [1da808fc](https://github.com/eunomia-bpf/ebpfos/commit/1da808fc)
-[syscall-register control](../../experiments/proto/archive/native-abi/syscall-task-registers/README.md)
+[syscall-register control](../../experiments/proto/archive/native-abi/syscall-task-registers/analysis.md)
 provides a further live-image comparison. Its first KVM run executes 192
 matching syscall entries. The second, load-only run exports two readers:
 the ordinary helper-returned `ptr_pt_regs` reader is 799 JIT bytes and has

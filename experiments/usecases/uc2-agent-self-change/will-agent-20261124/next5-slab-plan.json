@@ -34,7 +34,7 @@
   },
   "producer_command": [
     "python3",
-    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "tools/eval/composition/source.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--out",

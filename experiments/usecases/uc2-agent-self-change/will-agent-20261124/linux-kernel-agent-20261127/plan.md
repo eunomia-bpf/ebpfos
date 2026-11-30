@@ -36,7 +36,7 @@ Select candidate functions using the observed ranking and their actual source
 paths/semantics; do not presume service-dominated samples belong to the build.
 
 Profile command from repository root:
-python3 experiments/usecases/uc1-specialized/application_cases.py
+python3 tools/eval/workloads/application_cases.py
  --tree /workspaces/store/trees/edit-loop-native --image native
  --run 20261127-verify-linux-kernel-agent-profile
  --switch-application build --scope-from-start --load-verified-tiers
@@ -164,7 +164,7 @@ no repeated cohort, trusted fallback, image build, new check or paper edit.
 
 Command from repository root (queue --heavy --lane VERIFY,8GiB reference,
 12GiB AS) after fresh plan review:
-python3 experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py
+python3 tools/eval/composition/source.py
  --tree /workspaces/store/trees/edit-loop-native
  --function next_uptodate_folio --source mm/filemap.c
  --recipe mm/.filemap.o.cmd
@@ -232,7 +232,7 @@ full refusal without trusted fallback. Neither is a performance result.
 
 Command after fresh independent PLAN REVIEW, queued heavy/VERIFY8GiB
 reference/12GiB AS:
-python3 experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py
+python3 tools/eval/composition/source.py
  --tree /workspaces/store/trees/edit-loop-native
  --function memcg_state_val_in_pages --entry-function mod_memcg_lruvec_state
  --source mm/memcontrol.c --recipe mm/.memcontrol.o.cmd
@@ -316,7 +316,7 @@ not an extra pair. All five original pairs run once unless a named bug.
 
 After fresh PLAN REVIEW, use existing application_cases CLI dry/shell
 preparation and queue the command below (VERIFY/kvm8GiB reference/12GiBAS):
-python3 experiments/usecases/uc1-specialized/application_cases.py
+python3 tools/eval/workloads/application_cases.py
  --tree /workspaces/store/trees/edit-loop-native --image native
  --run 20261127-verify-linux-agent-clockevents-reuse-five-pairs
  --switch-package /workspaces/store/trees/edit-loop-native/raw/agent-clockevents_program_event-20261124/package

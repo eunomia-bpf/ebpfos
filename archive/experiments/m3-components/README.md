@@ -1,4 +1,4 @@
-Archived from experiments/m3-components; canonical location: archive/experiments/m3-components.
+Archived from archive/experiments/m3-components; canonical location: archive/experiments/m3-components.
 The original entry and historical links remain compatibility aliases.
 
 # Source/BTF component census
@@ -9,7 +9,7 @@ linked IR and matching image selected by
 orchestrates those tools and renders reports; it generates no product code.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-<date>
 ```
 

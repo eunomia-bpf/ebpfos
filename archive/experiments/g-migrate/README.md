@@ -1,4 +1,4 @@
-Archived from experiments/g-migrate; canonical location: archive/experiments/g-migrate.
+Archived from archive/experiments/g-migrate; canonical location: archive/experiments/g-migrate.
 The original entry and historical links remain compatibility aliases.
 
 # Retired native takeover experiment

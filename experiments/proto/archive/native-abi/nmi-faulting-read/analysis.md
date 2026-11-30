@@ -56,7 +56,7 @@ zero without a fault result in the typed load, or zero with `-EFAULT` in the
 helper. Thus stock fault recovery works in this NMI fixture but does not
 preserve the tested source instruction's failure contract. Source lowering
 must retain that contract, object lifetime and the complete NMI entry protocol.
-The earlier [untrusted-read](../untrusted-btf-faults/README.md) and
+The earlier [untrusted-read](../untrusted-btf-faults/analysis.md) and
 [partial-copy](../../../../../archive/experiments/proto/archive/native-abi/nofault-copy-prefix/README.md) measurements established the
 failure-result distinction outside NMI; this measurement closes only their
 NMI execution gap.

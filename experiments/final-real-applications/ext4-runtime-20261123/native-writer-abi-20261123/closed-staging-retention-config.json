@@ -6,7 +6,7 @@
       "name": "20261114-q5-sqlite-v2-applications",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -38,7 +38,7 @@
       "name": "20261114-q5-pause-v1-applications",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -70,7 +70,7 @@
       "name": "20261115-restored-feature-preservation-applications",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -102,7 +102,7 @@
       "name": "20261116-symbol-load-optimization-applications",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -134,7 +134,7 @@
       "name": "20261122-final-real-database",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -166,7 +166,7 @@
       "name": "20261122-final-real-redis",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -198,7 +198,7 @@
       "name": "20261122-final-real-nginx",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",

@@ -9,7 +9,7 @@ Commands retain their original repository working-directory context.
 **Question.** Does changing only the scratch-array address change a native
 loop's cycle cost, with branch form and code placement fixed?
 
-**Setup.** A follow-up to [native loop placement](../../experiments/proto/archive/loops/native-loop-placement/README.md).
+**Setup.** A follow-up to [native loop placement](../../experiments/proto/archive/loops/native-loop-placement/analysis.md).
 Two fixed assembly functions fill and fold sixteen eight-byte words through
 `sum = sum * 33 ^ word`. The caller supplies the array-end pointer. The fold
 backedge is either one backward `jne`, or an exit `je` plus backward `jmp`.
@@ -67,7 +67,7 @@ prove a universal boundary cost, or justify changing source data layout.
 Host scheduling/frequency and temporal effects remain uncontrolled.
 
 This is static native storage, not the stock JIT's per-CPU private storage.
-The earlier [resident-JIT control](../../experiments/proto/archive/performance/jit-load-placement/README.md) recorded
+The earlier [resident-JIT control](../../experiments/proto/archive/performance/jit-load-placement/analysis.md) recorded
 8-byte-aligned private-frame address operands; it did not observe the resolved
 per-CPU pointers. No causal explanation of its timing reversal follows here.
 There is no stock-verifier admission claim or product compiler change.

@@ -29,10 +29,10 @@ What works:
 - Component path: `{eventfd,block,char}_adapter_example.c` plus
   `DIFTTEST_COMPONENT_OBJ`; knobs (`DIFTTEST_TRACE_FILE`,
   `DIFTTEST_GUEST_FILES`, `DIFTTEST_COMPONENT_*`) let lane M3 drive its
-  verifier-loaded provider (`experiments/modules/{char,net}/run-difftest-kvm.sh`).
+  verifier-loaded provider (`archive/history/retired-experiments/modules/{char,net}/run-difftest-kvm.sh`).
 - `run-package-differentials.sh`: the repeatable step behind the manifest —
   regenerates the fixture packages with the current generator
-  (`experiments/modules/batch/run.py --generated-packages --package-only`),
+  (`archive/history/retired-experiments/modules/batch/run.py --generated-packages --package-only`),
   asserts each regenerated `method_mask` still equals the `packages.tsv` mask
   (generator drift fails the row), then runs each row's driver at every seed
   in its `seeds` cell in real KVM. Adding a passing generated package is a
@@ -127,7 +127,7 @@ serial tty buffer still held the tail of the guest log, truncating
 `GUEST_LINUX_RC` and turning a real pass into a false `DIFTTEST_KVM_FAIL`
 (measured 4/8 at seed 1234/800 before the drain, 0/8 after).
 `M3_PACKAGE_DIR` on the char driver now takes a `build.py` package directly,
-so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh experiments/modules/char/run-difftest-kvm.sh`.
+so this is reproducible: `M3_PACKAGE_DIR=<pkg> sh archive/history/retired-experiments/modules/char/run-difftest-kvm.sh`.
 Limits: block host path without `/dev/ram0` falls back to a plain file
 (diagnostic only); char comparison covers the three mem.c nodes only; the
 guest kernel+module must be built in one `make` invocation so their vermagic
@@ -138,7 +138,7 @@ them, yields `invalid module format`). veth host runs need
 Coverage guard: `packages.tsv` lists the passing generated packages
 (`source`, `candidate`, `kind`, `route`, `package_mask`, `difftest_kind`,
 `driver`, `evidence`, `seeds`, `fixture`); `check-coverage.sh`
-scans the committed batch table `experiments/modules/batch/coverage.tsv` (the
+scans the committed batch table `archive/history/retired-experiments/modules/batch/coverage.tsv` (the
 canonical claim) plus every batch coverage table under `results/` for
 full-pass rows, accepting the compile column under either name the runner has
 used (`package_compile`, or the earlier `compile`), excluding the

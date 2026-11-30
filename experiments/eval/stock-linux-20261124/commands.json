@@ -7,7 +7,7 @@
   },
   "prepare": [
     "python3",
-    "experiments/eval/stock-linux-20261124/prepare.py",
+    "tools/eval/baselines/stock.py",
     "--config",
     "experiments/eval/stock-linux-20261124/config.json",
     "--out",
@@ -24,7 +24,7 @@
   ],
   "guest_after_single_base_replacement": [
     "python3",
-    "experiments/eval/stock-linux-20261124/prepare.py",
+    "tools/eval/baselines/stock.py",
     "--config",
     "experiments/eval/stock-linux-20261124/config.json",
     "--out",
@@ -50,7 +50,7 @@
       "name": "nginx",
       "command": [
         "python3",
-        "experiments/perf/attribution/applications.py",
+        "tools/eval/workloads/applications.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -84,7 +84,7 @@
       "name": "postgres",
       "command": [
         "python3",
-        "experiments/perf/attribution/applications.py",
+        "tools/eval/workloads/applications.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -118,7 +118,7 @@
       "name": "redis",
       "command": [
         "python3",
-        "experiments/perf/attribution/applications.py",
+        "tools/eval/workloads/applications.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -152,7 +152,7 @@
       "name": "compilation",
       "command": [
         "python3",
-        "experiments/perf/attribution/compilation.py",
+        "tools/eval/workloads/compilation.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--disk",

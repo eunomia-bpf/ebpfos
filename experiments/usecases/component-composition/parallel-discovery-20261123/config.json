@@ -7,7 +7,7 @@
   "control": {
     "command": [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--source-prefix",
@@ -32,7 +32,7 @@
   "scope": "Only the host discovery reader is updated for the explicit2026-11-23 parallel-discovery request; image, Native and other compiler tools stay kept.",
   "comparison_command": [
     "python3",
-    "experiments/usecases/component-composition/report.py",
+    "tools/eval/composition/report.py",
     "--catalog",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json",
     "--compare-catalog",
@@ -45,7 +45,7 @@
   "final_control": {
     "command": [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--source-prefix",
@@ -72,7 +72,7 @@
   "replacement": {
     "command": [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--config",
@@ -120,7 +120,7 @@
   },
   "final_comparison_command": [
     "python3",
-    "experiments/usecases/component-composition/report.py",
+    "tools/eval/composition/report.py",
     "--catalog",
     "/workspaces/store/trees/edit-loop-native/raw/final-real-components/virtio-net/discovery/catalog.json",
     "--compare-catalog",

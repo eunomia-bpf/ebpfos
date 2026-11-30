@@ -1,4 +1,4 @@
-Archived from experiments/kfifo-source-closure; canonical location: archive/experiments/kfifo-source-closure.
+Archived from archive/experiments/kfifo-source-closure; canonical location: archive/experiments/kfifo-source-closure.
 The original entry and historical links remain compatibility aliases.
 
 # Unchanged Linux kfifo compiler diagnostic
@@ -10,7 +10,7 @@ available backend. IR, plugins and objects stay under `.build/`; results hold
 logs, hashes and artifact links. Only shared output writers are locked.
 
 ```sh
-sh experiments/kfifo-source-closure/run.sh \
+sh archive/experiments/kfifo-source-closure/run.sh \
   /workspaces/canonical/20261006-2d3e88d9f \
   results/kfifo-source-compiler-<run>
 ```

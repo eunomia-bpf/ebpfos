@@ -9,7 +9,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-00.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -29,7 +29,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-01.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -49,7 +49,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-02.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -69,7 +69,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-03.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -89,7 +89,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-04.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -109,7 +109,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-05.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -129,7 +129,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-06.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -149,7 +149,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-07.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -169,7 +169,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-08.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -189,7 +189,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-09.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -209,7 +209,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-10.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -229,7 +229,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-11.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -249,7 +249,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-12.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -269,7 +269,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-13.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -289,7 +289,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-14.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -309,7 +309,7 @@
       "selector": "experiments/usecases/update-stream-20261124/real-fix-updates-20261126/caller-output-partitions/roots-15.json",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",

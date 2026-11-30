@@ -8,7 +8,7 @@ warning and nonfatal libbpf token diagnostic remain raw. After publication,
 scratch is archived, read back and removed only if every file is preserved.
 
 This answers the [global handoff](../continuation-global-handoff/README.md)'s
-recorded next question. It differs from [repeated static calls](../../../../../../experiments/proto/archive/loops/repeated-loop-calls/README.md):
+recorded next question. It differs from [repeated static calls](../../../../../../experiments/proto/archive/loops/repeated-loop-calls/analysis.md):
 that experiment unrolled calls to an authored masked-count arithmetic function.
 Here one actual bounded loop repeatedly moves saved Linux state between two
 allocations. Historical selection remains `strpbrk`, WK rank 20 with 12,263

@@ -195,7 +195,7 @@ compiler-produced entries have focused KVM evidence in the runtime README.
 For diagnostics only, `EBPFOS_ROUTE_TYPED_ORACLE=1` emits a native oracle alias
 for the untouched original body, including static functions. This is not a
 rewritten implementation or a product entry. The four-vCPU PELT native-entry
-differential is recorded in `experiments/i-indirect/typed-entry/README.md`.
+differential is recorded in `archive/experiments/i-indirect/typed-entry/README.md`.
 
 `EBPFOS_ROUTE_RUNTIME_BTF` optionally selects the bootstrap runtime image for
 the opaque lease layout and service prototypes. `EBPFOS_ROUTE_BTF` continues

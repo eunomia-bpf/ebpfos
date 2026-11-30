@@ -48,7 +48,7 @@
       "mtime_ns": 1795195619735548755
     },
     {
-      "path": "/workspaces/repository/experiments/perf/attribution/run.py",
+      "path": "/workspaces/repository/tools/eval/workloads/attribution.py",
       "bytes": 18525,
       "mtime_ns": 1795105530140221731
     },
@@ -58,7 +58,7 @@
       "mtime_ns": 1794731090384455093
     },
     {
-      "path": "/workspaces/repository/experiments/perf/realtime/run.py",
+      "path": "/workspaces/repository/tools/eval/workloads/realtime.py",
       "bytes": 59088,
       "mtime_ns": 1795836960957363586
     },
@@ -3323,7 +3323,7 @@
       "mtime_ns": 1795837111411406607
     },
     {
-      "path": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/receive-path/guest-get.py",
+      "path": "/workspaces/repository/tools/eval/workloads/tcp_receive_guest.py",
       "bytes": 10326,
       "mtime_ns": 1795810987574906312
     },

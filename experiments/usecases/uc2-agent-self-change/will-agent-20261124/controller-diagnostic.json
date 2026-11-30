@@ -2,7 +2,7 @@
   "question": "Locate stall relative to build cgroup entry and Python controller completion after incomplete1516; not a timing comparison.",
   "command": [
     "python3",
-    "experiments/usecases/uc1-specialized/application_cases.py",
+    "tools/eval/workloads/application_cases.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--image",

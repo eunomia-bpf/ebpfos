@@ -1,4 +1,4 @@
-Archived from experiments/shared-state-methods; canonical location: archive/experiments/shared-state-methods.
+Archived from archive/experiments/shared-state-methods; canonical location: archive/experiments/shared-state-methods.
 The original entry and historical links remain compatibility aliases.
 
 # Two component methods sharing one state map
@@ -8,7 +8,7 @@ component methods can use one persistent state map at the same time. It does
 not modify the compiler or kernel. Run:
 
 ```sh
-sh experiments/shared-state-methods/run-kvm.sh .build/kernel-x86_64 results/<new-run>
+sh archive/experiments/shared-state-methods/run-kvm.sh .build/kernel-x86_64 results/<new-run>
 ```
 
 `provider.bpf.c` defines two syscall methods over the same ARRAY map. The

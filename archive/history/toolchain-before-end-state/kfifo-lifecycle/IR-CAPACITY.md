@@ -12,67 +12,67 @@ DWARF. The extractor emits a byte upper bound as JSON; the
 runner passes that value to the existing experimental array-length check.
 
 ```sh
-sh experiments/kfifo-ir-capacity/run.sh \
+sh archive/experiments/kfifo-ir-capacity/run.sh \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-binding-x86-v6-wide-short-20261002 \
   results/kfifo-ir-capacity-<run>
-sh experiments/kfifo-ir-capacity/run-dynamic-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-dynamic-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-dynamic-kvm-<run>
-sh experiments/kfifo-ir-capacity/run-dynamic-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-dynamic-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-dynamic-generated-<run> generated
-sh experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-dynamic-lifecycle-<run>
-sh experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-dynamic-layout-v2-<run> v2
-sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-ir-capacity-dynamic-full-wrap-20261002 \
   results/kfifo-ir-capacity-dynamic-migrate-<run> correct
-sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-ir-capacity-dynamic-full-wrap-20261002 \
   results/kfifo-ir-capacity-dynamic-migrate-swap-<run> swap
-sh experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-ir-capacity-dynamic-full-wrap-20261002 \
   results/kfifo-ir-capacity-layout-migrate-<run> layout \
   results/kfifo-ir-capacity-dynamic-layout-v2-20261002
-sh experiments/kfifo-ir-capacity/run-variable-esize.sh \
+sh archive/experiments/kfifo-ir-capacity/run-variable-esize.sh \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-variable-esize-<run>
-sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-variable-esize-kvm-<run>
-sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-variable-esize-init-<run> init
-sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-variable-esize-init-in-<run> init_in
-sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \
   results/kfifo-ir-capacity-variable-esize-init-out-<run> init_out
-sh experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
+sh archive/experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh \
   .build/kernel-x86_64 \
   results/kfifo-lifecycle-persistent16migraterename-20261003 \
   results/kfifo-binding-x86-v5-wide3-20261002 \

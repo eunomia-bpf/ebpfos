@@ -65,7 +65,7 @@ Only the coordinator edits docs/design/.
 docs/design/engineering.md:112: | `boot` (check B) | native and AOT images, workloads | paired workload comparison | `tools/aot/rung.py`, function checks |
 Replace the Today entry with `tools/aot/tree.mk`, function checks.
 docs/design/engineering.md:115: `python3 -m tools.eval measure --rung 01-minimal` already drives most of this as one command. It is the base: its steps become these stages, and other routes move onto it or are removed.
-Replace with: `tools/aot/tree.mk`, reached through the queued `experiments/edit-loop/pipeline_run.sh`, is the only image build entry; `tools.eval measure --config TREE/inputs/measurement.json` consumes its generated outputs.
+Replace with: `tools/aot/tree.mk`, reached through the queued `tools/aot/pipeline_run.sh`, is the only image build entry; `tools.eval measure --config TREE/inputs/measurement.json` consumes its generated outputs.
 docs/design/engineering.md:184: 1. **Queue and snapshots around the existing command.** `measure --rung` runs through Pueue from a source snapshot, with durable jobs and one set of resource rules. Accepted when rung 1 runs this way, survives a killed worker, and a lane is woken at the end with no polling. From here on, no lane starts a heavy job outside the queue.
 The removed entry is `measure --rung`; update only that reference to the queued pipeline_run.sh / make tree.
 Configuration references to rung.py remain valid.

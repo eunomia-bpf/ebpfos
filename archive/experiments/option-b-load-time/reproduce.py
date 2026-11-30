@@ -10,7 +10,7 @@ kernel symbol (rips.csv). The kernel is the tree's Native image unless
 --kernel-image names another one.
 
 usage (queue: python3 -m tools.jobs submit --kvm --lane COORD -- ...):
-  python3 experiments/option-b-load-time/reproduce.py --tree T --output DIR \
+  python3 archive/experiments/option-b-load-time/reproduce.py --tree T --output DIR \
       [--kernel-image bzImage --vmlinux vmlinux] [--interval 10] [--samples 60]
       [--rip-samples N --rip-delay S] OBJECT...
 """

@@ -1,1 +1,0 @@
-../../../tools/eval/baselines/stock.py

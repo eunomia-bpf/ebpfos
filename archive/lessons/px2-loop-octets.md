@@ -5,7 +5,7 @@ Grouping more pure recurrence steps can reduce processed verifier instructions w
 ## What happened
 
 On 2026-10-10 [dbd0da09](https://github.com/eunomia-bpf/ebpfos/commit/dbd0da09) published the
-[Prototype and analysis](../../experiments/proto/archive/loops/loop-octets/README.md),
+[Prototype and analysis](../../experiments/proto/archive/loops/loop-octets/analysis.md),
 [eight-row CSV](../../experiments/proto/archive/loops/loop-octets/results.csv), raw
 `results/proto-loop-octets-20261010/`. LLVM 18.1.3/O2/BPF v3,
 unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM.

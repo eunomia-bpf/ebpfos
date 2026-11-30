@@ -1,7 +1,7 @@
 {
   "command": [
     "python3",
-    "experiments/usecases/uc1-specialized/application_cases.py",
+    "tools/eval/workloads/application_cases.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--run",
@@ -34,7 +34,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-00-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -60,7 +60,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-00-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -88,7 +88,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-01-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -116,7 +116,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-01-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -142,7 +142,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-02-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -168,7 +168,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-02-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -196,7 +196,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-03-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -224,7 +224,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-03-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -250,7 +250,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-04-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -276,7 +276,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-04-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -304,7 +304,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-05-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -332,7 +332,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-05-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -358,7 +358,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-06-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -384,7 +384,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-06-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -412,7 +412,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-07-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -440,7 +440,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-07-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -466,7 +466,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-08-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -492,7 +492,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-08-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -520,7 +520,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-09-upstream",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",
@@ -548,7 +548,7 @@
         "run": "20261123-ext4-compilation-pairs-native/pair-09-image",
         "command": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+          "/workspaces/repository/tools/eval/workloads/application_cases.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--image",

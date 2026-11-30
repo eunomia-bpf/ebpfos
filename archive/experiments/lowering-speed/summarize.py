@@ -1,6 +1,6 @@
 """Join run_sample.py timings of several compiler variants into one CSV.
 
-usage: python3 experiments/lowering-speed/summarize.py OUT.csv NAMES SET:DIR[:DIR...]...
+usage: python3 archive/experiments/lowering-speed/summarize.py OUT.csv NAMES SET:DIR[:DIR...]...
 NAMES is a comma-separated name per variant (the first is the baseline),
 each SET names a sample (representative, random120, random1000) followed by
 one run_sample.py output folder per variant. The CSV has one row per unit

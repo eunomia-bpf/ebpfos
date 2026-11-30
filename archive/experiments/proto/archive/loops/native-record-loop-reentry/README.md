@@ -3,7 +3,7 @@
 **Question:** How much do direct calls and saved continuation state cost when
 splitting the record-pointer loop whose [BPF bound 44 exhausted work](../bpf-loop-record-static-eleventh-group/README.md)?
 This isolates native re-entry rather than the syscall/tracepoint trigger used
-by the [earlier recurrence prototype](../../../../../../experiments/proto/archive/loops/loop-shapes/README.md).
+by the [earlier recurrence prototype](../../../../../../experiments/proto/archive/loops/loop-shapes/analysis.md).
 
 **Setup:** C implementations of one uninterrupted loop and steps of 1, 4, 16
 or 40 visits, called directly by a native runtime loop. A 24-byte stack object

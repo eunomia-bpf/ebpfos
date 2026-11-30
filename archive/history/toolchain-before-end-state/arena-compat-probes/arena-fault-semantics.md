@@ -7,7 +7,7 @@ product code and never maps the component arena into userspace.
 Run:
 
 ```sh
-sh experiments/arena-fault-semantics/run-kvm.sh .build/kernel-x86_64 results/arena-fault-<run>
+sh archive/experiments/arena-fault-semantics/run-kvm.sh .build/kernel-x86_64 results/arena-fault-<run>
 ```
 
 The script copies the boot image and extracts its vmlinux/BTF before finding
@@ -40,8 +40,8 @@ The same probe now compares two arguments to `bpf_arena_free_pages` on the
 same copied KVM image. Run the third argument as `offset` or `casted`:
 
 ```sh
-sh experiments/arena-fault-semantics/run-kvm.sh .build/kernel-x86_64 results/arena-free-offset-<run> offset
-sh experiments/arena-fault-semantics/run-kvm.sh .build/kernel-x86_64 results/arena-free-casted-<run> casted
+sh archive/experiments/arena-fault-semantics/run-kvm.sh .build/kernel-x86_64 results/arena-free-offset-<run> offset
+sh archive/experiments/arena-fault-semantics/run-kvm.sh .build/kernel-x86_64 results/arena-free-casted-<run> casted
 ```
 
 In `results/arena-fault-free-offset-final2-20261001/`, passing the original

@@ -8,7 +8,7 @@ if generated instructions consume its protected following instruction.
 
 On 2026-10-10, [6203ece5](https://github.com/eunomia-bpf/ebpfos/commit/6203ece5fe61e56b58768968f4cecb182d2e1cc7) published both native runs, their instruction disassemblies and the corrected worker binding.
 
-The [native STI control](../../experiments/proto/archive/native-abi/sti-interrupt-delay/README.md)
+The [native STI control](../../experiments/proto/archive/native-abi/sti-interrupt-delay/analysis.md)
 ran twice in a four-vCPU KVM guest, with a real local timer request pending
 before each assembly window. Each run completed 256 cases / 256 hard timers,
 64 per mode. `STI; CLI` admitted none during that pulse; all 64 callbacks ran

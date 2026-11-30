@@ -7,7 +7,7 @@ baseline do not isolate the benefit of sharing.
 
 ## What happened
 
-The 2026-10-10 [7ffdb3a0](https://github.com/eunomia-bpf/ebpfos/commit/7ffdb3a0)'s [prototype and analysis](../../experiments/proto/archive/loops/loop-group-width-reuse/README.md),
+The 2026-10-10 [7ffdb3a0](https://github.com/eunomia-bpf/ebpfos/commit/7ffdb3a0)'s [prototype and analysis](../../experiments/proto/archive/loops/loop-group-width-reuse/analysis.md),
 [program results](../../experiments/proto/archive/loops/loop-group-width-reuse/results.csv),
 [comparisons](../../experiments/proto/archive/loops/loop-group-width-reuse/comparisons.csv),
 [checked outputs](../../experiments/proto/archive/loops/loop-group-width-reuse/checks.csv) and
@@ -82,7 +82,7 @@ Faithful Linux lowering also needs dynamic store, fault and ordering effects,
 not only the aggregate oracle used here. A compiler can select inline or
 shared groups after matching those effects, at additional placement-analysis
 effort. All tested choices use unchanged stock admission. Runtime call/loop costs remain unpriced
-in this experiment. [Prototype scope](../../experiments/proto/archive/loops/loop-group-width-reuse/README.md).
+in this experiment. [Prototype scope](../../experiments/proto/archive/loops/loop-group-width-reuse/analysis.md).
 
 ## Decision and rule location
 

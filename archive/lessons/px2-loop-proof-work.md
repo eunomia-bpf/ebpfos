@@ -4,7 +4,7 @@ Static BPF instruction count is a poor estimate of verifier proof cost. Input-co
 
 ## What happened
 
-On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) tested eight fixtures with LLVM 18.1.3/BPF v3 against canonical stock `2d3e88d9f` in KVM. Unconstrained-count, recurrence and sentinel walks (12, 10 and 15 instructions) rejected at 1,000,001 processed instructions. Fixed/clamped counts, right-shifts and bounded retries loaded. Shape fixtures were load-only; accepted cases had named global success, and rejected log tails omitted the named start messages. [The report](../../experiments/proto/archive/loops/loop-shapes/README.md) and `results/proto-loop-shapes-20261010/` retain the logs and state statistics.
+On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) tested eight fixtures with LLVM 18.1.3/BPF v3 against canonical stock `2d3e88d9f` in KVM. Unconstrained-count, recurrence and sentinel walks (12, 10 and 15 instructions) rejected at 1,000,001 processed instructions. Fixed/clamped counts, right-shifts and bounded retries loaded. Shape fixtures were load-only; accepted cases had named global success, and rejected log tails omitted the named start messages. [The report](../../experiments/proto/archive/loops/loop-shapes/analysis.md) and `results/proto-loop-shapes-20261010/` retain the logs and state statistics.
 
 A separate executed recurrence used resumable steps; its context and timing limits belong to [the execution-context lesson](../../docs/lessons/execution-context.md). This lane reran neither control and gives no source-function admission credit.
 

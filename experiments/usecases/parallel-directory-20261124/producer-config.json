@@ -5,7 +5,7 @@
   "producer": "existing component-composition/update_stream.py projection and Source/component producer; no parallel tool",
   "projection": [
     "python3",
-    "experiments/usecases/component-composition/update_stream.py",
+    "tools/eval/composition/update_stream.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--plan",
@@ -28,7 +28,7 @@
   },
   "lower_command": [
     "python3",
-    "experiments/usecases/component-composition/update_stream.py",
+    "tools/eval/composition/update_stream.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--plan",

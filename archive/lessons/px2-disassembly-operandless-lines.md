@@ -6,7 +6,7 @@ Correct JIT bytes can still produce incorrect derived instruction counts when a 
 
 On 2026-10-10, [1910951f](https://github.com/eunomia-bpf/ebpfos/commit/1910951f) published the loop control, original report and separate post-run inspection.
 
-The [PX2 loop-bound prototype](../../experiments/proto/archive/loops/bpf-loop-bound-exit/README.md)
+The [PX2 loop-bound prototype](../../experiments/proto/archive/loops/bpf-loop-bound-exit/analysis.md)
 queried real stock JIT function bytes through public program information,
 then disassembled them with GNU objdump. The KVM run and code bytes were
 valid, but initial reporting counted only three pushes in runtime entries
@@ -49,7 +49,7 @@ reporting; [design Measurement](../../docs/design.md) owns measured scope.
 
 ## Options and trade-offs
 
-Repeating the guest would spend effort without repairing the parser and would create a new measurement cohort. Recounting retained bytes with a line-local parser repairs the actual reporting bug cheaply and preserves the executed source, original failure and code sizes. A structured instruction decoder could avoid text-format assumptions but requires more reporting code; it would still need to handle every mnemonic and instruction boundary correctly. None of these options changes Linux semantics or stock admission. The changed register-save counts are evidence about this code, not execution speed. [Original and corrected inspection](../../experiments/proto/archive/loops/bpf-loop-bound-exit/README.md).
+Repeating the guest would spend effort without repairing the parser and would create a new measurement cohort. Recounting retained bytes with a line-local parser repairs the actual reporting bug cheaply and preserves the executed source, original failure and code sizes. A structured instruction decoder could avoid text-format assumptions but requires more reporting code; it would still need to handle every mnemonic and instruction boundary correctly. None of these options changes Linux semantics or stock admission. The changed register-save counts are evidence about this code, not execution speed. [Original and corrected inspection](../../experiments/proto/archive/loops/bpf-loop-bound-exit/analysis.md).
 
 ## Notice it early
 

@@ -1,1 +1,0 @@
-../../tools/aot/percpu_compare.py

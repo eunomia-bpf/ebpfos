@@ -38,7 +38,7 @@
   "settings_unchanged": {
     "guest_memory_mib": 4096,
     "vCPUs": 4,
-    "realtime_runner": "experiments/perf/realtime/run.py",
+    "realtime_runner": "tools/eval/workloads/realtime.py",
     "images": "frozen Native and AOT, no build",
     "extra_argv": ["--boot-only", "--guest-kernel-args", "earlyprintk=serial,ttyS0,115200 ignore_loglevel"]
   },

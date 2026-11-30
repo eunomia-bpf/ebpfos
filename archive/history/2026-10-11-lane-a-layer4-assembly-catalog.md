@@ -1,8 +1,8 @@
 # Lane A layer-4 assembly inventory: full catalogue
 
-Moved off `experiments/a-asm/STATUS.md` on 2026-10-11 to keep that page to
+Moved off `archive/history/retired-experiments/a-asm/STATUS.md` on 2026-10-11 to keep that page to
 one page. This is the class-rule catalogue and the notes/limits list; the
-page keeps the current numbers and links. `experiments/a-asm` is a
+page keeps the current numbers and links. `archive/history/retired-experiments/a-asm` is a
 symlink to `archive/history/retired-experiments/a-asm`.
 
 ## Layer-4 primitive classes: class rules and per-scan totals

@@ -41,7 +41,7 @@ per-version object/subsystem lifetime evidence, not elapsed time or a flush.
 ## Committed change and commands
 
 The existing segment controller in
-experiments/usecases/component-composition/high-frequency-20261123/controller.py
+tools/eval/composition/controller.py
 implements --retain-stored-addresses. The existing network runner forwards
 that flag and --retained-version only in within-boot mode. Defaults preserve
 the historical runs. It uses the already mapped libcomponent.so/libbpf;
@@ -57,7 +57,7 @@ component-within-boot experiment, with a new run name, plus these two options:
 The exact core command is:
 
 ```
-python3 experiments/perf/driver-upgrade/network.py --tree /workspaces/store/trees/edit-loop-native --applications /workspaces/store/apps/static --run 20261124-ext4-native-held-callbacks-01 --image native --package /workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470 --map-create-package /workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native --within-boot-switches 10 --segment-seconds 30 --workload-disk /workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw --build-data-disk /workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4 --capture-loader --capture-jit-program ext4_alloc_inode --capture-jit-program ext4_destroy_inode --capture-release-trace-offset 72 --retain-stored-addresses --retained-version ext4/upstream-native-2470
+python3 tools/eval/workloads/network.py --tree /workspaces/store/trees/edit-loop-native --applications /workspaces/store/apps/static --run 20261124-ext4-native-held-callbacks-01 --image native --package /workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470 --map-create-package /workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native --within-boot-switches 10 --segment-seconds 30 --workload-disk /workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw --build-data-disk /workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4 --capture-loader --capture-jit-program ext4_alloc_inode --capture-jit-program ext4_destroy_inode --capture-release-trace-offset 72 --retain-stored-addresses --retained-version ext4/upstream-native-2470
 ```
 
 First use that command's existing --dry-run; confirm its generated controller

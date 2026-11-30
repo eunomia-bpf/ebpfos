@@ -8,7 +8,7 @@ and fewer source calls did not establish the same gain in native code.
 
 Evidence owner: the 2026-10-10 [d93ffed8](https://github.com/eunomia-bpf/ebpfos/commit/d93ffed8) control below. This lesson reads the published result, with no new guest execution.
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/README.md),
+The 2026-10-10 [prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/analysis.md),
 [summary](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/results.csv),
 [paired differences](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/paired.csv),
 [all samples](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/samples.csv),

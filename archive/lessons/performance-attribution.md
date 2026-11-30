@@ -254,7 +254,7 @@ different interval, and neither measures source execution or an isolated pass.
 
 [5eb00ad5](https://github.com/eunomia-bpf/ebpfos/commit/5eb00ad5), 2026-07-27, records that `tsc=reliable` did not select TSC over kvm-clock; the failed clocksource preflight supplied no measurements. The [execution study](../history/before-end-state/execution-model.md) explicitly studies call shape rather than latency. October [runtime history](../history/runtime-before-end-state/README.md) retains overlapping timing ranges without claiming speedups. [Native cohort rounds](../history/runtime-before-end-state/NATIVE-COHORT.md) report scheduling/window differences rather than causal execution gains. Current [PX2 tail-call lesson](px2-native-tailcall-comparison.md) records different native/BPF call optimization.
 
-The 2026-10-10 [cold-error outlining control](../../experiments/proto/archive/native-abi/cold-error-outlining/README.md)
+The 2026-10-10 [cold-error outlining control](../../experiments/proto/archive/native-abi/cold-error-outlining/analysis.md)
 retained a paired all-error penalty of 4.396 cycles per input in its initial
 512-input KVM guest and 27.845 cycles in a 4,096-input guest. Both matched
 all outputs; hot/rare timing spreads included zero. Batch size, actual JIT
@@ -282,7 +282,7 @@ penalty is −20.297 cycles/record (middle half −24.664 to −12.699), with th
 same loaded text. All 4,848 aggregate batches match. The distinct
 [warmup-history lesson](px2-shuffled-caller-warmup.md) keeps the earlier-variant,
 unobserved clocksource and uncontrolled host limits; no predictor/cache cause,
-universal call price or Linux-function speed follows. [Analysis and paired CSVs](../../experiments/proto/archive/loops/loop-shuffled-callers/README.md).
+universal call price or Linux-function speed follows. [Analysis and paired CSVs](../../experiments/proto/archive/loops/loop-shuffled-callers/analysis.md).
 
 The 2026-10-10 [acb59780](https://github.com/eunomia-bpf/ebpfos/commit/acb59780)
 [eight-caller sharing control](px2-eight-caller-sharing-cycles.md) reduces JIT

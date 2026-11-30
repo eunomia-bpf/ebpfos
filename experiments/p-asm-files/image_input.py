@@ -1,1 +1,0 @@
-../../tools/aot/image_input.py

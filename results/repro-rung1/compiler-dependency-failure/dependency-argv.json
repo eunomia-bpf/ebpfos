@@ -17,7 +17,7 @@
   "/workspaces/repository/kernel/tools/lib",
   "-I",
   "/workspaces/repository/kernel/tools/include",
-  "/workspaces/repository/tools/componentizer/idioms/field_write_table.cpp",
+  "/workspaces/repository/tools/componentizer/idioms/effect_field_writes.cpp",
   "/workspaces/repro-inputs/build/tools/bpf/resolve_btfids/libbpf/libbpf.a",
   "-lelf",
   "-lz",

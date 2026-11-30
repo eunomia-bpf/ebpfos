@@ -1,4 +1,4 @@
-Archived from experiments/kfifo-lifecycle; canonical location: archive/experiments/kfifo-lifecycle.
+Archived from archive/experiments/kfifo-lifecycle; canonical location: archive/experiments/kfifo-lifecycle.
 The original entry and historical links remain compatibility aliases.
 
 # Retired kfifo lifecycle route

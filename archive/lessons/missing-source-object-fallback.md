@@ -77,7 +77,7 @@ input policy. Runtime performance is unmeasured.
 
 ## Decision and rule location
 
-[prepare-batch.py](../../experiments/p-asm-files/prepare-batch.py) requires its
+[prepare-batch.py](../../tools/aot/prepare_batch.py) requires its
 archive unless an explicit object build or linked-only diagnostic is chosen.
 [Host controls](../../experiments/p-asm-files/test_prepare_batch.py) retain
 the prior catalog on the two observed preparation errors. [Design Compilation

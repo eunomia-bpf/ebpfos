@@ -32,7 +32,7 @@ pickaxe query were both re-run after the change: `text_at('v7.1.8', 'Makefile')`
 returns `VERSION = 7`, an absent path fails in milliseconds instead of
 downloading, and `log -S'do_mmap(' v7.1.8 -- mm/util.c` still returns 96b8e09b0.
 A third caller needed no guard because its query disappeared:
-`experiments/usecases/update-stream-20261124/packages.py` read each commit's
+`tools/eval/composition/packages.py` read each commit's
 date with `show -s --format=%ct`, and now takes `commit_unix` from the
 retained `continuous-20261128/real-fixes.json` (c119d0d27f). A fourth needed the guard because it reads release tags:
 `experiments/usecases/component-composition/alternate.py:release_text` serves

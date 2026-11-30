@@ -69,7 +69,7 @@ foreach(source IN ITEMS
   tools/componentizer/component_link/link_units.cpp
   tools/componentizer/component_link/native_component.cpp
   tools/componentizer/idioms/effect_field_writes.cpp
-  tools/componentizer/idioms/field_write_table.cpp
+  tools/componentizer/idioms/effect_field_writes.cpp
   tools/componentizer/idioms/test_container_vocabulary.cpp
   tools/componentizer/idioms/test_image_integer_contracts.cpp
   tools/componentizer/idioms/test_incoming_address_copies.cpp
@@ -532,7 +532,7 @@ tool(driver OPT 2 EXCEPTIONS INCLUDES "${KERNEL_SOURCE}/tools/include"
 tool(source-reader OPT 2 EXCEPTIONS INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/whole_kernel/source_ownership.cpp)
 tool(field-tool OPT 2 EXCEPTIONS INCLUDES "${KERNEL_SOURCE}/tools/include"
-  SOURCES tools/componentizer/idioms/field_write_table.cpp)
+  SOURCES tools/componentizer/idioms/effect_field_writes.cpp)
 tool(scope-callx OPT 2 EXCEPTIONS INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/scope/callx.cpp)
 tool(scope-arguments OPT 2 EXCEPTIONS INCLUDES "${KERNEL_SOURCE}/tools/include"

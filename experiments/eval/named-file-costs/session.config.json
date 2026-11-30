@@ -1,1 +1,29 @@
-session.json
+{
+  "image": "/workspaces/repository/results/rt-file-growth-20261018-01/execution-image/bzImage",
+  "files": {
+    "function-link": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/function-link",
+    "function-measure": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/function-measure",
+    "manager.o": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/manager.o",
+    "observer.o": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/observer.o",
+    "workload": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/workload",
+    "catalog.json": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/catalog.json",
+    "sample-plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/sample-plan.json",
+    "plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/plan.json",
+    "read_null.o": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/read_null.o",
+    "read_null.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/read_null.tsv",
+    "write_full.o": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/write_full.o",
+    "write_full.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/write_full.tsv",
+    "write_null.o": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/write_null.o",
+    "write_null.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-named-file-costs-20261018T140548Z/write_null.tsv"
+  },
+  "controller": "function-link",
+  "manager": "manager.o",
+  "catalog": "catalog.json",
+  "measurement": "plan.json",
+  "count_environment": {
+    "RT_LINK_COUNT_PLAN": "/sample-plan.json",
+    "RT_LINK_COUNT_OBJECT": "/observer.o"
+  },
+  "memory_mib": 2048,
+  "timeout_seconds": 300
+}

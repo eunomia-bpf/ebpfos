@@ -1,6 +1,6 @@
 # Archived private-copy investigation
 
-Moved from experiments/private-copies on2026-11-19 after the current-doc,
+Moved from archive/experiments/private-copies on2026-11-19 after the current-doc,
 runs.csv, analysis and tool-entry review. The original reports, data and
 scripts remain here; the original path is a compatibility link.
 

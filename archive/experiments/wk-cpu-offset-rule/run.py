@@ -126,7 +126,7 @@ def main():
                 rows[i]['loaded_global_bodies_not_admitted']=sorted(n for n in definitions-checked if n is not None);closure_graph[rows[i]['function']]['indirect']='1'
         closed=complete_functions(list(rows.values()),closure_graph)
         for i in selected:rows[i]['closure_complete']=rows[i]['function']in closed;rows[i]['normalized_cause']=None if rows[i]['admitted']else cause(rows[i])
-        spec=importlib.util.spec_from_file_location('wk_scoped_audit',ROOT/'experiments/wk-busybox-open/scoped.py');scoped=importlib.util.module_from_spec(spec);spec.loader.exec_module(scoped);scoped.audit(runner,W,O,rows,ready,measured)
+        spec=importlib.util.spec_from_file_location('wk_scoped_audit',ROOT/'tools/eval/busybox_scope.py');scoped=importlib.util.module_from_spec(spec);spec.loader.exec_module(scoped);scoped.audit(runner,W,O,rows,ready,measured)
         result=dict(roots=len(selected),compiled=sum(rows[i]['compiled']for i in selected),own_body_admitted=sum(rows[i]['admitted']for i in selected),closure_complete=sum(rows[i]['closure_complete']for i in selected),ready=len(ready),new_links=0,root_rows=[rows[i]for i in sorted(selected)])
         pack(O/'result.json.gz',result);print(json.dumps({k:v for k,v in result.items()if k!='root_rows'}),flush=True)
     finally:

@@ -46,7 +46,7 @@
         "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_RUN=20261119-final-isolation-workloads",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-workloads-1",
         "perf-workload-tools"
@@ -79,7 +79,7 @@
         "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_RUN=20261119-final-isolation-case3",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-case3-2",
         "perf-realtime-pairs"
@@ -112,7 +112,7 @@
         "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_RUN=20261119-final-isolation-case3-ros2",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-case3-ros2-3",
         "perf-realtime-ros2-pairs"
@@ -145,7 +145,7 @@
         "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_RUN=20261119-final-isolation-case3-attribution",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-case3-attribution-4",
         "perf-realtime-attribute"
@@ -178,7 +178,7 @@
         "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_RUN=20261119-final-isolation-observer",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-observer-5",
         "perf-case-switch-observer"
@@ -224,7 +224,7 @@
         "PERF_SWITCH_CATALOG=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/discovery/selection/catalog.json.gz",
         "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/component",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-case4-native-preparation-6",
         "perf-case-switch-discover",
@@ -272,7 +272,7 @@
         "PERF_SWITCH_CATALOG=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/discovery/selection/catalog.json.gz",
         "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/component",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-case4-aot-preparation-7",
         "perf-case-switch-discover",
@@ -322,7 +322,7 @@
         "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/operations",
         "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-case4-native-same-filesystem-8",
         "perf-case-switch-run"
@@ -370,7 +370,7 @@
         "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/operations",
         "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-case4-aot-same-filesystem-9",
         "perf-case-switch-run"
@@ -416,7 +416,7 @@
         "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-native-preparation/operations",
         "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-case4-native-mixed-filesystems-10",
         "perf-case-switch-run"
@@ -462,7 +462,7 @@
         "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-final-isolation-case4-aot-preparation/operations",
         "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-case4-aot-mixed-filesystems-11",
         "perf-case-switch-run"
@@ -502,7 +502,7 @@
         "PERF_PIN_VCPUS=1",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-exclusive-12",
         "perf-image-symbols",
@@ -544,7 +544,7 @@
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-fork-13",
         "perf-dynamic-profile"
@@ -584,7 +584,7 @@
         "PERF_PROFILE_WORKLOAD=fork",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-fork-14",
         "perf-dynamic-profile"
@@ -617,7 +617,7 @@
         "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_RUN=20261119-final-isolation-fork",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-fork-15",
         "perf-dynamic-compare"
@@ -657,7 +657,7 @@
         "PERF_PROFILE_WORKLOAD=file-stat",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-file-stat-16",
         "perf-dynamic-profile"
@@ -697,7 +697,7 @@
         "PERF_PROFILE_WORKLOAD=file-stat",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-file-stat-17",
         "perf-dynamic-profile"
@@ -730,7 +730,7 @@
         "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
         "PERF_RUN=20261119-final-isolation-file-stat",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-file-stat-18",
         "perf-dynamic-compare"
@@ -774,7 +774,7 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-map-0-19",
         "perf-dynamic-profile"
@@ -818,7 +818,7 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-map-0-20",
         "perf-dynamic-profile"
@@ -862,7 +862,7 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-map-256-21",
         "perf-dynamic-profile"
@@ -906,7 +906,7 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-map-256-22",
         "perf-dynamic-profile"
@@ -950,7 +950,7 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-map-4096-23",
         "perf-dynamic-profile"
@@ -994,7 +994,7 @@
         "PERF_PROFILE_SECONDS=300",
         "PERF_PREPARED_TOOLS=1",
         "sh",
-        "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+        "/workspaces/repository/tools/aot/pipeline_run.sh",
         "/workspaces/store/trees/edit-loop-native",
         "/workspaces/store/trees/edit-loop-native/raw/steps-20261119-final-isolation-map-4096-24",
         "perf-dynamic-profile"
@@ -1149,7 +1149,7 @@
           "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
           "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-native-same-filesystem",
           "perf-case-switch-run"
@@ -1204,7 +1204,7 @@
           "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
           "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-aot-same-filesystem",
           "perf-case-switch-run"
@@ -1257,7 +1257,7 @@
           "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
           "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-native-mixed-filesystems",
           "perf-case-switch-run"
@@ -1310,7 +1310,7 @@
           "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261117-case4-operations-only/operations",
           "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-aot-mixed-filesystems",
           "perf-case-switch-run"
@@ -1357,7 +1357,7 @@
           "PERF_SWITCH_PACKAGE=/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261119-minimal-ramfs-file-choice-operations/operations",
           "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-file-mixed",
           "perf-case-file-switch-run"
@@ -1406,7 +1406,7 @@
           "PERF_SWITCH_OBSERVER=/workspaces/store/trees/edit-loop-native/runtime-observer/handle_binding_fixture.ko",
           "PERF_SWITCH_PEER_SAMEFS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-relinked-isolation-case4-file-same",
           "perf-case-file-switch-run"
@@ -1698,7 +1698,7 @@
           "PERF_PROFILE_WORKLOAD=fork",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1865",
           "perf-dynamic-profile"
@@ -1725,7 +1725,7 @@
           "PERF_PROFILE_WORKLOAD=fork",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1866",
           "perf-dynamic-profile"
@@ -1748,7 +1748,7 @@
           "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
           "PERF_RUN=20261121-relinked-isolation-fork",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1867",
           "perf-dynamic-compare"
@@ -1774,7 +1774,7 @@
           "PERF_PROFILE_WORKLOAD=file-stat",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1868",
           "perf-dynamic-profile"
@@ -1800,7 +1800,7 @@
           "PERF_PROFILE_WORKLOAD=file-stat",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1869",
           "perf-dynamic-profile"
@@ -1823,7 +1823,7 @@
           "MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk",
           "PERF_RUN=20261121-relinked-isolation-file-stat",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1870",
           "perf-dynamic-compare"
@@ -1851,7 +1851,7 @@
           "PERF_PROFILE_SECONDS=300",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1871",
           "perf-dynamic-profile"
@@ -1879,7 +1879,7 @@
           "PERF_PROFILE_SECONDS=300",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1872",
           "perf-dynamic-profile"
@@ -1907,7 +1907,7 @@
           "PERF_PROFILE_SECONDS=300",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1873",
           "perf-dynamic-profile"
@@ -1935,7 +1935,7 @@
           "PERF_PROFILE_SECONDS=300",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1874",
           "perf-dynamic-profile"
@@ -1963,7 +1963,7 @@
           "PERF_PROFILE_SECONDS=300",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1875",
           "perf-dynamic-profile"
@@ -1991,7 +1991,7 @@
           "PERF_PROFILE_SECONDS=300",
           "PERF_PREPARED_TOOLS=1",
           "sh",
-          "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+          "/workspaces/repository/tools/aot/pipeline_run.sh",
           "/workspaces/store/trees/edit-loop-native",
           "/workspaces/store/trees/edit-loop-native/raw/steps-corrected-profile-1876",
           "perf-dynamic-profile"

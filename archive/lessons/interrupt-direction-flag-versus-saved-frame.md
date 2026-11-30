@@ -6,7 +6,7 @@ string-operation direction in the measured set-DF entries.
 
 ## What happened
 
-On 2026-10-10, the [native DF entry control](../../experiments/proto/archive/native-abi/interrupt-direction-flag/README.md)
+On 2026-10-10, the [native DF entry control](../../experiments/proto/archive/native-abi/interrupt-direction-flag/analysis.md)
 completed three four-vCPU KVM runs of 128 actual hard timer interrupts each.
 In each run, sixty-four
 clear-mode callers had DF clear before interruption, in the saved frame,

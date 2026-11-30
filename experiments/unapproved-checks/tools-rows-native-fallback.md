@@ -131,7 +131,7 @@ fallback" has no meaning for them: nothing here decides a tier. Each guards a st
 **Which of them are on a live path, checked rather than assumed:** of the seven files, only `run.py` and
 `component_census.py` are imported from outside `tools/eval/whole_image` -- `run.py` by five experiment drivers
 (`experiments/eval/snapshot-compiler.py`, `experiments/p-asm-files/verify-batch.py`,
-`experiments/wk-busybox-open/scoped.py`, `experiments/wk-module-cut/followup.py`,
+`tools/eval/busybox_scope.py`, `experiments/wk-module-cut/followup.py`,
 `experiments/wk-whole-kernel/scheduler-bulk-bindings/resume_host.py`) and `component_census.py` only by
 `image_tiers.py` and `run.py` inside the package. `checkpoint_delta.py`, `context_admit.py`, `hub_checks.py`,
 `hub_sources.py` and `scope_affected.py` have **no** importer outside tests and `archive/`. So five of the seven

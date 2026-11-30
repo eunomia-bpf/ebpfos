@@ -97,7 +97,7 @@ independent scoped statics while omitting an ambiguous alias and an optimized
 eight-byte object whose ELF allocation is one byte:
 
 ```sh
-python3 experiments/i-indirect/test_static_var_btf.py \
+python3 archive/experiments/i-indirect/test_static_var_btf.py \
   --pahole .build/pahole-globals/build/pahole \
   --probe .build/i-native-btf/global-var-btf
 ```
@@ -120,10 +120,10 @@ per-CPU backing; `jiffies` uses the real eight-byte `jiffies_64` ELF allocation.
 
 ```sh
 scripts/build-native-var-debug.sh
-python3 experiments/i-indirect/test_native_var_debug.py \
+python3 archive/experiments/i-indirect/test_native_var_debug.py \
   --plugin .build/native-var-debug/native_var_debug.so \
   --pahole scripts/pahole-globals.sh --probe .build/i-native-btf/global-var-btf
-python3 experiments/i-indirect/diagnose-native-var-link.py \
+python3 archive/experiments/i-indirect/diagnose-native-var-link.py \
   --build /path/to/completed/Kbuild --work .build/i-native-btf/link-image \
   --out results/native-var-link
 ```

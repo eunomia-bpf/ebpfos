@@ -8,7 +8,7 @@ An earlier wrong turn is visible on 2026-08-27 in [48a017ed](https://github.com/
 
 On 2026-10-02 [f28a2289](https://github.com/eunomia-bpf/ebpfos/commit/f28a2289) scanned all 139 available fixed-set closures. The same UD2 form served WARN and BUG, with `BUGFLAG_WARNING` supplied by callsite flags. The [historical report](https://github.com/eunomia-bpf/ebpfos/blob/f28a2289/archive/experiments/p-planner/bug-flags/summary.md) records 150 recoverable trap calls, 13 terminal traps and nine warning-record constructions; sets overlap. It found that the existing native infinite-wait terminal effect was equivalent to neither source case. That diagnostic changed no bytecode/verifier behavior and ran no new KVM test; raw outputs were `results/p-kop-20261002/bug-flags/`.
 
-[The archived closure frontier](../history/retired-archive/experiments/p-planner/closure-frontier-round12/summary.md), moved on 2026-10-10, reiterates that warning sites resume and cannot share a noreturn proof. This lane did not rerun the old census.
+[The archived closure frontier](../history/retired-archive/history/retired-experiments/p-planner/closure-frontier-round12/summary.md), moved on 2026-10-10, reiterates that warning sites resume and cannot share a noreturn proof. This lane did not rerun the old census.
 
 ## Root cause
 

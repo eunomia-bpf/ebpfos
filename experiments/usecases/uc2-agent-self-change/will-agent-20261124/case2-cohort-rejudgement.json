@@ -1703,7 +1703,7 @@
     "elapsed_seconds": 25777.788270558,
     "elapsed_seconds_exact": "25777.788270558",
     "retrospective_rule_correction_recorded_utc": "2026-11-27T01:29:25.482492+00:00",
-    "source": "measurement-1623/queue-receipt.json",
+    "source": "/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/usecases/uc2-agent-self-change/will-agent-20261124/measurement-1623/queue-receipt.json",
     "limits": "Retrospectively earliest qualifying completed cohort,not a claim that it was kept live then. Later1624 positive median stays visible;no confirmation prerequisite. Kept versions are not resident after timed per-arm restore."
   },
   "service_cohorts": [

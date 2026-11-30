@@ -124,7 +124,7 @@ def retain_queue_records(out, paths, matches):
     dirty = set(git('diff', '--name-only').decode().splitlines()) | set(git('diff', '--cached', '--name-only').decode().splitlines())
     names = set(matches) | {p for p in paths if any(k in Path(p).name for k in ('queue', 'request', 'receipt'))}
     store = out/'queue-records'
-    groups, moved, skipped, exclude = {}, [], [], []
+    groups, moved, skipped = {}, [], []
     manifest = ROOT/'archive/history/queue-record-locations-2026-11-30.csv.gz'
     previous = list(csv.DictReader(gzip.open(manifest, 'rt'))) if manifest.exists() else []
     if str(manifest.relative_to(ROOT)) in dirty:
@@ -157,14 +157,10 @@ def retain_queue_records(out, paths, matches):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         source.rename(target)
-        source.symlink_to(target)
-        assert source.read_bytes() == raw
+        assert target.read_bytes() == raw
         row = dict(path=name, raw_store=str(target), kind=kind, bytes=len(raw), job=value.get('job', ''), returncode=value.get('returncode', ''))
         moved.append(row)
         groups.setdefault(str(pointer), []).append(row)
-        exclude.append('/'+''.join('\\'+c if c in '\\*?[] ' else c for c in name))
-    with (ROOT/'.git/info/exclude').open('a') as stream:
-        stream.write('\n# Retained raw orchestration record aliases.\n'+'\n'.join(exclude)+'\n')
     for name, rows in groups.items():
         target = ROOT/name
         old = list(csv.DictReader(target.open())) if target.exists() else []
@@ -187,7 +183,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--retain-queue-records', action='store_true',
-                        help='retain queue-only metadata outside the published tree with local aliases')
+                        help='retain queue-only metadata outside the published tree')
     parser.add_argument('--history-configs', action='store_true',
                         help='also locate deleted configuration snapshots in main history')
     options = parser.parse_args()

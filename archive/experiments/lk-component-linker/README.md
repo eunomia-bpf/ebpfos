@@ -1,4 +1,4 @@
-Archived from experiments/lk-component-linker; canonical location: archive/experiments/lk-component-linker.
+Archived from archive/experiments/lk-component-linker; canonical location: archive/experiments/lk-component-linker.
 The original entry and historical links remain compatibility aliases.
 
 # Component linking diagnostics

@@ -67,7 +67,7 @@ identify which per-CPU state a GS-relative access will reach.
 
 On 2026-10-10 [3ba58b59](https://github.com/eunomia-bpf/ebpfos/commit/3ba58b59) published this boundary control.
 
-The [NMI/GS prototype](../../experiments/proto/archive/native-abi/nmi-swapgs-entry/README.md) runs
+The [NMI/GS prototype](../../experiments/proto/archive/native-abi/nmi-swapgs-entry/analysis.md) runs
 one native x86 KVM guest with two mapped self-pointer slots, A/kernel and
 B/other. A real vector-2 handler is entered through `KVM_NMI` at four explicit
 boundaries around each SWAPGS pair. The host records the stopped registers;
@@ -154,7 +154,7 @@ entry state and ordinary compiled locals overwrite user bytes.
 
 On 2026-10-10 [3ce6d537](https://github.com/eunomia-bpf/ebpfos/commit/3ce6d537) published this bounded native entry control. This lesson reviews its evidence; it does not rerun it.
 
-The [partial-entry NMI prototype](../../experiments/proto/archive/native-abi/nmi-syscall-handoff/README.md)
+The [partial-entry NMI prototype](../../experiments/proto/archive/native-abi/nmi-syscall-handoff/analysis.md)
 executes 64 native CPL-3 SYSCALL/SYSRET round trips plus a terminating reporting
 SYSCALL. Actual KVM NMIs enter at four CPL-0 boundaries per tested entry:
 before SWAPGS, after SWAPGS, after CR3 selection, and after RSP selection.
@@ -246,7 +246,7 @@ On 2026-10-10 [091fff3d](https://github.com/eunomia-bpf/ebpfos/commit/091fff3d) 
 
 NMI blocking did not protect the complete lifetime of a native NMI handler
 that took and returned from another exception. The
-[exception-return prototype](../../experiments/proto/archive/native-abi/nmi-exception-return/README.md)
+[exception-return prototype](../../experiments/proto/archive/native-abi/nmi-exception-return/analysis.md)
 delivers 128 actual KVM NMIs and 64 real UD2 exceptions in 64 small carriers.
 Every carrier reaches C++ NMI depth two while the first body's locals and
 saved entry frame are still live.

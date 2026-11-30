@@ -1,4 +1,4 @@
-Archived from experiments/f-per-function; canonical location: archive/experiments/f-per-function.
+Archived from archive/experiments/f-per-function; canonical location: archive/experiments/f-per-function.
 The original entry and historical links remain compatibility aliases.
 
 # Historical per-function admission experiment

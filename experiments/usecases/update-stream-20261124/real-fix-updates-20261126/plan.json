@@ -5,7 +5,7 @@
   "todo": "21 real-fix after versions; upstream14 cohort already run and not repeated",
   "command": [
     "python3",
-    "experiments/usecases/update-stream-20261124/packages.py",
+    "tools/eval/composition/packages.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--real-fix-inputs",

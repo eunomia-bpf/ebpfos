@@ -8,7 +8,7 @@ Neither result measures execution latency.
 ## What happened
 
 On 2026-10-10 [df0a7bcb](https://github.com/eunomia-bpf/ebpfos/commit/df0a7bcb)'s
-[prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-outlining/README.md)
+[prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-outlining/analysis.md)
 and [eight-row CSV](../../experiments/proto/archive/loops/loop-volatile-outlining/results.csv)
 recorded unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM, using
 LLVM 18.1.3/O2/BPF v3. Raw:
@@ -93,7 +93,7 @@ Neither code counts nor verifier counters establish a runtime speedup.
 ## What happened
 
 The 2026-10-10 [947fd297](https://github.com/eunomia-bpf/ebpfos/commit/947fd297)
-[prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-group-outlining/README.md)
+[prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-group-outlining/analysis.md)
 and [eight-row CSV](../../experiments/proto/archive/loops/loop-volatile-group-outlining/results.csv)
 record unchanged stock Linux 7.1.8 #10 in one-vCPU/4-GiB KVM with
 LLVM 18.1.3/O2/BPF v3. Raw:
@@ -175,4 +175,4 @@ handling and input coverage constant when studying the main loop.
 [performance attribution](performance-attribution.md),
 [store events versus final values](store-event-versus-final-value.md).
 
-The all-inline comparison is across the preceding published run; the current experiment executed only shared-step/shared-group pairs. The [analysis](../../experiments/proto/archive/loops/loop-volatile-group-outlining/README.md) retains that distinction, actual loaded layouts and all per-case comparison counts. Global level-one logs name only the last checked function; their whole-load success does not supply a per-function independent-admission inventory.
+The all-inline comparison is across the preceding published run; the current experiment executed only shared-step/shared-group pairs. The [analysis](../../experiments/proto/archive/loops/loop-volatile-group-outlining/analysis.md) retains that distinction, actual loaded layouts and all per-case comparison counts. Global level-one logs name only the last checked function; their whole-load success does not supply a per-function independent-admission inventory.

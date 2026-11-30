@@ -1,1 +1,0 @@
-../../../verifier/tools/componentizer/effects/family_mechanisms.py

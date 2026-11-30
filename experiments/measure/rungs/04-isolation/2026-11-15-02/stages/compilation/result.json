@@ -9,7 +9,7 @@
   "timestamp": "2026-11-15T14:49:47.697571+00:00",
   "repository": {
     "commit": "d46bae5a5eb43bbb9868fe24e17558669a1393e7",
-    "drafts": "experiments/usecases/component-composition/versions.py"
+    "drafts": "tools/eval/composition/versions.py"
   },
   "images": [],
   "stage_use": "fresh",

@@ -1,1 +1,0 @@
-../../tools/eval/scopes/throughput.py

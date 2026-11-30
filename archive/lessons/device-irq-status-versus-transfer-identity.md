@@ -6,7 +6,7 @@ also need not count every completion.
 
 ## What happened
 
-On 2026-10-10, the [native EDU interrupt control](../../experiments/proto/archive/native-abi/device-irq-completion-identity/README.md)
+On 2026-10-10, the [native EDU interrupt control](../../experiments/proto/archive/native-abi/device-irq-completion-identity/analysis.md)
 ran 48 cases / 144 joined DMA transfers / 64 actual hard-IRQ entries in a
 four-vCPU KVM guest. An original 256-byte destination transfer completed
 with INTx delivery masked. Another interrupting transfer targeted a separate

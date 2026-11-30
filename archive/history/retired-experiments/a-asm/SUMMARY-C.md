@@ -190,4 +190,4 @@ Assembly `.S` surface is inventoried separately in `s-files.tsv` / `s-directives
 
 Sum of per-class sites = 1440 = classified instruction sites printed by `scan-inline-asm.py` = 1440. Distinct forms = 936.
 
-Command: `python3 experiments/a-asm/scan-inline-asm.py`
+Command: `python3 archive/history/retired-experiments/a-asm/scan-inline-asm.py`

@@ -13,7 +13,7 @@
   "evidence": "experiments/perf/realtime/will-20261124/bootstrap-controls/full-payload-result.json"
  },
  "change": {
-  "file": "experiments/perf/realtime/run.py",
+  "file": "tools/eval/workloads/realtime.py",
   "option": "--guest-console-seconds",
   "effect": "sets config['timeout_seconds'] for one guest; with the flag absent the default 90s is unchanged",
   "measured_settings_touched": false
@@ -23,7 +23,7 @@
    "image": "native",
    "argv": [
     "python3",
-    "experiments/perf/realtime/run.py",
+    "tools/eval/workloads/realtime.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--applications",
@@ -51,7 +51,7 @@
    "image": "aot",
    "argv": [
     "python3",
-    "experiments/perf/realtime/run.py",
+    "tools/eval/workloads/realtime.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--applications",
@@ -135,7 +135,7 @@
     "kind": "re-produce the loop package",
     "group": "heavy",
     "after": 1629,
-    "command": "python3 experiments/usecases/component-composition/prepare.py --tree ... --config experiments/final-real-applications/component-variant.json --source-prefix /kernel/sched/ --source-prefix /kernel/time/ --out .../final-real-components/loop --retain-intermediates --estimated-additional-gib 6 --wait-for .../units-0_9987-restored.marker",
+    "command": "python3 tools/eval/composition/prepare.py --tree ... --config experiments/final-real-applications/component-variant.json --source-prefix /kernel/sched/ --source-prefix /kernel/time/ --out .../final-real-components/loop --retain-intermediates --estimated-additional-gib 6 --wait-for .../units-0_9987-restored.marker",
     "same_command_as": 1530,
     "dry_run_returncode": 0
    },

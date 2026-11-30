@@ -48,7 +48,7 @@
       "mtime_ns": 1795193720598145011
     },
     {
-      "path": "/workspaces/repository/experiments/perf/attribution/run.py",
+      "path": "/workspaces/repository/tools/eval/workloads/attribution.py",
       "bytes": 18525,
       "mtime_ns": 1795105138495167033
     },
@@ -58,7 +58,7 @@
       "mtime_ns": 1794731059715913833
     },
     {
-      "path": "/workspaces/repository/experiments/perf/realtime/run.py",
+      "path": "/workspaces/repository/tools/eval/workloads/realtime.py",
       "bytes": 47923,
       "mtime_ns": 1795434890305551787
     },
@@ -3748,7 +3748,7 @@
       "mtime_ns": 1795448433900332333
     },
     {
-      "path": "/workspaces/repository/experiments/case5-verified-view/view.py",
+      "path": "/workspaces/repository/tools/eval/views.py",
       "bytes": 11944,
       "mtime_ns": 1795447738763248438
     },

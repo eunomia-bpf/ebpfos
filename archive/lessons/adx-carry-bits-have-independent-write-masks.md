@@ -10,7 +10,7 @@ On 2026-10-10,
 [262e5820](https://github.com/eunomia-bpf/ebpfos/commit/262e5820fb6af711b5ebcf6d387f82f0f1b09298)
 published the independent-carry native control.
 
-The [prototype analysis](../../experiments/proto/archive/native-abi/adx-independent-carry-flags/README.md)
+The [prototype analysis](../../experiments/proto/archive/native-abi/adx-independent-carry-flags/analysis.md)
 and [adjacent CSV](../../experiments/proto/archive/native-abi/adx-independent-carry-flags/measurements.csv)
 record one real four-vCPU KVM guest on 2026-10-10: QEMU 8.2.2,
 AuthenticAMD AMD EPYC 7R12, Linux `b809cfaaf37b-dirty #63`, GCC 13.3.0.

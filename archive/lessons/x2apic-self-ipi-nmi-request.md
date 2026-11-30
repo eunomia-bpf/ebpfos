@@ -6,7 +6,7 @@ An interrupt API's vector name does not establish its delivery mode. A completed
 
 The 2026-10-10 [e6b47f92](https://github.com/eunomia-bpf/ebpfos/commit/e6b47f92) commit preserves the failed setups and corrected control.
 
-The first [NMI private-stack control](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md)
+The first [NMI private-stack control](../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md)
 called `__apic_send_IPI_self(NMI_VECTOR)` with task IRQs disabled. Its Linux
 KVM guest selected physical x2APIC routing. All 256 native attempts timed
 out; zero NMI callbacks ran, despite all native task calls completing with
@@ -47,7 +47,7 @@ The self interface is concise but supplies no measured NMI delivery in this conf
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md) owns the corrected CPU-addressed request and three-run evidence. [AGENTS.md](../../AGENTS.md) owns honest execution/failure reporting; no product check or new policy is introduced. The unrecognized watchdog option and pre-KVM modpost failure remain recorded rather than silently removed from the experiment's history.
+The [prototype](../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md) owns the corrected CPU-addressed request and three-run evidence. [AGENTS.md](../../AGENTS.md) owns honest execution/failure reporting; no product check or new policy is introduced. The unrecognized watchdog option and pre-KVM modpost failure remain recorded rather than silently removed from the experiment's history.
 
 ## Notice it early
 

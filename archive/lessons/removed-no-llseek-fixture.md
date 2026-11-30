@@ -45,7 +45,7 @@ outside the experiment's question.
 
 ## Later XADD fixture
 
-The [four-CPU XADD prototype](../../experiments/proto/archive/native-abi/xadd-memory-ticket-races/README.md)
+The [four-CPU XADD prototype](../../experiments/proto/archive/native-abi/xadd-memory-ticket-races/analysis.md)
 hit the same missing symbol with frozen `b809cfaaf37b` headers. Its first
 host build, `results/px3-xadd-memory-ticket-races-20261010-01/`, stopped at
 that initializer and never reached KVM. Removing the unused callback let

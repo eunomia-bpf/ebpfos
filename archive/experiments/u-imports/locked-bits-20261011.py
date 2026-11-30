@@ -21,7 +21,7 @@ def main():
  sources=['kernel/kernel/ebpfos/locked_bits.c','kernel/kernel/ebpfos/koperation_locked_bits.generated.h',
  'kernel/kernel/ebpfos/koperation_local_bits.h','kernel/kernel/ebpfos/koperation_local_bits.generated.h',
  'tools/componentizer/idioms/percpu_local_bits.h','tools/componentizer/idioms/percpu_local_bits_data.h',
- 'tools/componentizer/idioms/locked_bits_footprint.h','tools/componentizer/idioms/field_write_table.cpp',
+ 'tools/componentizer/idioms/locked_bits_footprint.h','tools/componentizer/idioms/effect_field_writes.cpp',
  'tools/componentizer/idioms/koperation_bindings.cpp','tools/componentizer/idioms/test_locked_bits.py',
  'tests/typed-kernel-memory/locked_bits.cpp','tests/typed-kernel-memory/percpu_store_source.c',
  'tests/typed-kernel-memory/percpu_store_execute.cpp','tests/typed-kernel-memory/percpu_store_driver.cpp']

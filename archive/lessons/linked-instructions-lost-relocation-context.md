@@ -52,7 +52,7 @@ performance result follows from this preparation repair.
 
 ## Decision and rule location
 
-[prepare-batch.py](../../experiments/p-asm-files/prepare-batch.py) restores only
+[prepare-batch.py](../../tools/aot/prepare_batch.py) restores only
 retained `source-objects/*.o`; C++
 [rebind-objects.cpp](../../experiments/p-asm-files/rebind-objects.cpp) compares
 their instruction extents to the original image. WK watches preparation source

@@ -663,6 +663,6 @@
     "lib/x86_64-linux-gnu/liblzma.so.5": "/lib/x86_64-linux-gnu/liblzma.so.5",
     "guest-run.py": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/guest-run.py",
     "guest_http.py": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/guest-http.py",
-    "redis_bpf.py": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/receive-path/guest-get.py"
+    "redis_bpf.py": "/workspaces/repository/tools/eval/workloads/tcp_receive_guest.py"
   }
 }

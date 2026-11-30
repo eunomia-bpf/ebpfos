@@ -11,7 +11,7 @@ BTF entry retry raises admission to **66 (+3)**; BPF compilation stays
 | Control plus typed-entry retry | 221 | 66 |
 | Change | 0 | +3 |
 
-The selector `experiments/f-per-function/select-typed-retries.py` reads the
+The selector `archive/experiments/f-per-function/select-typed-retries.py` reads the
 control coverage and selects every emitted object whose first failure is
 `verifier_invalid_access` or `verifier_pointer_type`: 52 and 38 functions,
 respectively. It writes exact function names for the existing F pass's

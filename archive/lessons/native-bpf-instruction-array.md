@@ -14,7 +14,7 @@ On 2026-10-10 [71f5e770](https://github.com/eunomia-bpf/ebpfos/commit/71f5e770)
 retained that failure in `results/px3-bootstrap-btf-kfunc-20261010-01/build.log.gz`.
 The corrected Clang/LLD 18.1.3 native test kernel later executed in four-vCPU
 KVM as `Linux 7.1.8-px3-boot-btf #1`, with the source `c8da94d59` overlay.
-Its [report](../../experiments/proto/archive/native-abi/bootstrap-btf-kfunc/README.md) retains
+Its [report](../../experiments/proto/archive/native-abi/bootstrap-btf-kfunc/analysis.md) retains
 28 load observations/nine executions separately from the failed build.
 
 ## Root cause

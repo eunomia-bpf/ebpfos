@@ -1,1 +1,0 @@
-../../../../../tools/eval/workloads/tcp_receive_guest.py

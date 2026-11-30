@@ -8,7 +8,7 @@ reserved with `bpf_arena_reserve_pages`, while the first remains allocatable.
 Run:
 
 ```sh
-sh experiments/arena-reserved-page/run-kvm.sh .build/kernel-x86_64 results/arena-reserve-<run>
+sh archive/experiments/arena-reserved-page/run-kvm.sh .build/kernel-x86_64 results/arena-reserve-<run>
 ```
 
 The raw run is `results/arena-reserved-page-20261001/` (untracked), with the

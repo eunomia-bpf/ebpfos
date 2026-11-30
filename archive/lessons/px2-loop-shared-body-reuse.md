@@ -8,7 +8,7 @@ smaller text does not by itself establish fewer states or faster execution.
 
 Evidence owner: the 2026-10-10 [d99e601f](https://github.com/eunomia-bpf/ebpfos/commit/d99e601f) control below. This lesson reviews the recorded result rather than executing it.
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/archive/loops/loop-shared-body-reuse/README.md),
+The 2026-10-10 [prototype and analysis](../../experiments/proto/archive/loops/loop-shared-body-reuse/analysis.md),
 [eight-program results](../../experiments/proto/archive/loops/loop-shared-body-reuse/results.csv),
 [paired savings](../../experiments/proto/archive/loops/loop-shared-body-reuse/savings.csv),
 [64 checked batches](../../experiments/proto/archive/loops/loop-shared-body-reuse/checks.csv)
@@ -48,7 +48,7 @@ The measured coefficients belong to this compiler/target and body.
 
 The shared form also adds calls and machine frames when groups execute,
 even though all emitted BPF stack sizes are zero. Prior single-caller
-[timing controls](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/README.md)
+[timing controls](../../experiments/proto/archive/loops/loop-volatile-inline-remainders/analysis.md)
 showed placement-dependent costs; they cannot price this untimed guest.
 Resource-carrying boundaries, source faults and concurrent effects need
 separate faithful treatment. Aggregate matching outputs do not establish

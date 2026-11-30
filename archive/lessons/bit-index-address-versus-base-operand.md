@@ -6,7 +6,7 @@ word, while the register-operand form wraps within the register.
 
 ## What happened
 
-On 2026-10-10 [3aaab03e](https://github.com/eunomia-bpf/ebpfos/commit/3aaab03e50f6d4b6540544d1ee94c39da532f3cd), the [native bit-index control](../../experiments/proto/archive/native-abi/bit-index-page-boundary/README.md)
+On 2026-10-10 [3aaab03e](https://github.com/eunomia-bpf/ebpfos/commit/3aaab03e50f6d4b6540544d1ee94c39da532f3cd), the [native bit-index control](../../experiments/proto/archive/native-abi/bit-index-page-boundary/analysis.md)
 ran 576 cases in a four-vCPU KVM guest: register BTQ, memory BTQ and unlocked
 memory BTSQ, with six register indices in task and actual hard-timer
 contexts. The base word occupied the last eight bytes of a mapped page,

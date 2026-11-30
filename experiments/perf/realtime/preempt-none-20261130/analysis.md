@@ -10,7 +10,7 @@ CONFIG_PREEMPT_LAZY=y, !CONFIG_PREEMPT_DYNAMIC, CONFIG_NR_CPUS=8. Workspace has 
 
 Hypothesis: suppressing tick lazy-to-immediate conversion increases PostgreSQL TPS under contention while neighbours retain their policy. A loss or mixed response bounds this policy/workload. Missing execution or failed workloads leave incomplete evidence, with their numbers still reported. No claim to reproduce the 96-vCPU arm64 AWS magnitude.
 
-Prepare via experiments/perf/realtime/will-20261124/component/prepare.py --tree /workspaces/store/trees/edit-loop-native --out /workspaces/store/trees/edit-loop-native/raw/preempt-none-20261130 --definition experiments/perf/realtime/preempt-none-20261130/sched-tick.c --source kernel/sched/core.c --recipe kernel/sched/.core.o.cmd --roots sched_tick. Host --dry-run precedes heavy job; network shell dry run precedes KVM. Inputs are in config.json; numbers in results.csv, compressed raw under tree.
+Prepare via tools/eval/composition/realtime_prepare.py --tree /workspaces/store/trees/edit-loop-native --out /workspaces/store/trees/edit-loop-native/raw/preempt-none-20261130 --definition experiments/perf/realtime/preempt-none-20261130/sched-tick.c --source kernel/sched/core.c --recipe kernel/sched/.core.o.cmd --roots sched_tick. Host --dry-run precedes heavy job; network shell dry run precedes KVM. Inputs are in config.json; numbers in results.csv, compressed raw under tree.
 
 Plan review: a fresh read-only reviewer identified max_connections, missing -N and outer-loader scope. These are incorporated before guest execution; no expanded baseline or new gate.
 

@@ -11,7 +11,7 @@ A timer’s live state includes its outstanding deadline, not just callback type
 <a id="px1-timer-deadline-state--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [a8b6af07](https://github.com/eunomia-bpf/ebpfos/commit/a8b6af07) ran a four-vCPU native KVM hrtimer control with a 200 ms monotonic one-shot. Canceling pending work, manually moving payload fields and restarting the full relative timeout shifted expiry 51.21–52.17 ms in eight cases. Saving/rearming the absolute future expiry preserved it in eight cases. The forty-case report includes separate overdue/skip controls; all eventual callbacks and payload/default checks passed. Evidence: [the report](../../experiments/proto/archive/runtime/timer-deadline-migration/README.md), `results/px1-timer-deadline-20261010a/console.log.gz`. Both native bodies stayed mapped; no concurrent producer or active old callback existed.
+On 2026-10-10 [a8b6af07](https://github.com/eunomia-bpf/ebpfos/commit/a8b6af07) ran a four-vCPU native KVM hrtimer control with a 200 ms monotonic one-shot. Canceling pending work, manually moving payload fields and restarting the full relative timeout shifted expiry 51.21–52.17 ms in eight cases. Saving/rearming the absolute future expiry preserved it in eight cases. The forty-case report includes separate overdue/skip controls; all eventual callbacks and payload/default checks passed. Evidence: [the report](../../experiments/proto/archive/runtime/timer-deadline-migration/analysis.md), `results/px1-timer-deadline-20261010a/console.log.gz`. Both native bodies stayed mapped; no concurrent producer or active old callback existed.
 
 <a id="px1-timer-deadline-state--root-cause"></a>
 ## Root cause
@@ -48,7 +48,7 @@ A timer's interval and next deadline do not describe all outstanding progress. D
 <a id="px1-timer-disarm-unread-count--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [84564c7d](https://github.com/eunomia-bpf/ebpfos/commit/84564c7d), the native KVM [periodic-timer-rollback prototype](../../experiments/proto/archive/runtime/periodic-timer-rollback/README.md)
+On 2026-10-10 [84564c7d](https://github.com/eunomia-bpf/ebpfos/commit/84564c7d), the native KVM [periodic-timer-rollback prototype](../../experiments/proto/archive/runtime/periodic-timer-rollback/analysis.md)
 accumulated three unread expiries, queried the timer's schedule, disarmed it,
 and injected failure after one, two or three candidate-field writes. Restoring
 the old absolute phase and interval on the same descriptor reported two
@@ -493,7 +493,7 @@ An expiry that passed during replacement does not imply its pending notification
 <a id="px1-overdue-timer-notification--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [a8b6af07](https://github.com/eunomia-bpf/ebpfos/commit/a8b6af07) forced a one-shot timer migration across its saved expiry. Rearming that past absolute deadline delivered one new callback 24.75–48.68 μs later in eight native KVM cases. Eight deliberate skip controls left no active timer and no callback through 20.85–21.02 ms observation; explicit repair arms delivered each event once. Evidence: [the report](../../experiments/proto/archive/runtime/timer-deadline-migration/README.md), `results/px1-timer-deadline-20261010a/console.log.gz`. Manual payload/default transfer passed; old code stayed mapped, old callbacks were inactive and writes were not an eBPF migration test.
+On 2026-10-10 [a8b6af07](https://github.com/eunomia-bpf/ebpfos/commit/a8b6af07) forced a one-shot timer migration across its saved expiry. Rearming that past absolute deadline delivered one new callback 24.75–48.68 μs later in eight native KVM cases. Eight deliberate skip controls left no active timer and no callback through 20.85–21.02 ms observation; explicit repair arms delivered each event once. Evidence: [the report](../../experiments/proto/archive/runtime/timer-deadline-migration/analysis.md), `results/px1-timer-deadline-20261010a/console.log.gz`. Manual payload/default transfer passed; old code stayed mapped, old callbacks were inactive and writes were not an eBPF migration test.
 
 <a id="px1-overdue-timer-notification--root-cause"></a>
 ## Root cause

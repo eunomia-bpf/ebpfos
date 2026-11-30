@@ -3,7 +3,7 @@
 Host data preparation, no guest/compiler/producer:
 
 ```
-python3 experiments/case5-verified-view/view.py --out experiments/case5-verified-view/view-20261123/prepared
+python3 tools/eval/views.py --out experiments/case5-verified-view/view-20261123/prepared
 ```
 
 Use --dry-run first. The existing census1802 service-path table supplies

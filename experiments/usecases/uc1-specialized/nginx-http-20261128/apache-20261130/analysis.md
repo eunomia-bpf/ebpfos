@@ -10,7 +10,7 @@ Same frozen Native kernel c6426300d8, 4-vCPU/2048-MiB KVM guests pinned to host 
 
 Apache event MPM comes from Ubuntu apache2-bin 2.4.58-1ubuntu8.20, APR 1.7.2-3.1ubuntu0.1 and APR-util 1.6.3-1.1ubuntu7.1. Job 2927 staged 1539 kB of official packages into the one application base without installing a service. Plan review identified mod_dir/DirectoryIndex and DefaultRuntimeDir; these were supplied before the first guest. Host shell/dependency dry runs passed before guest jobs. The runtime repair later supplied UID/GID 65534 account records and libgcc_s.so.1.
 
-Command: python3 experiments/usecases/uc1-specialized/nginx-http-20261128/run.py --tree /workspaces/store/trees/edit-loop-native --package /workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package --out /workspaces/store/trees/edit-loop-native/raw/apache-http-20261130/cohort --server apache --cohort
+Command: python3 tools/eval/workloads/nginx.py --tree /workspaces/store/trees/edit-loop-native --package /workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package --out /workspaces/store/trees/edit-loop-native/raw/apache-http-20261130/cohort --server apache --cohort
 
 ## All pairs
 

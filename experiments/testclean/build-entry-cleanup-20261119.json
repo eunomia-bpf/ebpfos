@@ -27,7 +27,7 @@
       "changed": true
     },
     {
-      "path": "experiments/edit-loop/pipeline_run.sh",
+      "path": "tools/aot/pipeline_run.sh",
       "before": 48,
       "after": 56,
       "changed": true
@@ -69,7 +69,7 @@
       "changed": false
     },
     {
-      "path": "experiments/edit-loop/tree_steps.sh",
+      "path": "tools/aot/tree_steps.sh",
       "before": 46,
       "after": 3,
       "changed": true

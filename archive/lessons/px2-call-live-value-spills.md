@@ -4,7 +4,7 @@ Counting source inputs does not predict register pressure across a call. Loop-ca
 
 ## What happened
 
-On 2026-10-10 [ed0c0215](https://github.com/eunomia-bpf/ebpfos/commit/ed0c0215) ran ten small called/inline arithmetic controls on canonical stock `2d3e88d9f` in one-vCPU KVM, Clang/LLVM 18.1.3, BPF v3 O2. At 0/2/4/8/16 live inputs, called bodies used 0/0/16/48/120 BPF stack bytes. Four inputs already spilled two values; sixteen inputs used fifteen slots, including the running sum. All 1,010 timed sums matched the native arithmetic oracle. Raw: `results/proto-call-live-values-shared-20261010/`; [the report](../../experiments/proto/archive/performance/call-live-values/README.md) retains exact JIT bytes, stack metadata and paired hardware cycles. The opaque caller knew no callee effects before optimization; this was not a kernel-source component measurement.
+On 2026-10-10 [ed0c0215](https://github.com/eunomia-bpf/ebpfos/commit/ed0c0215) ran ten small called/inline arithmetic controls on canonical stock `2d3e88d9f` in one-vCPU KVM, Clang/LLVM 18.1.3, BPF v3 O2. At 0/2/4/8/16 live inputs, called bodies used 0/0/16/48/120 BPF stack bytes. Four inputs already spilled two values; sixteen inputs used fifteen slots, including the running sum. All 1,010 timed sums matched the native arithmetic oracle. Raw: `results/proto-call-live-values-shared-20261010/`; [the report](../../experiments/proto/archive/performance/call-live-values/analysis.md) retains exact JIT bytes, stack metadata and paired hardware cycles. The opaque caller knew no callee effects before optimization; this was not a kernel-source component measurement.
 
 ## Root cause
 

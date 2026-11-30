@@ -1,6 +1,6 @@
 # Loop-shape prototype — retained report
 
-Archived on 2026-10-10. The [current report](../../experiments/proto/archive/loops/loop-shapes/README.md) remains one page. Original technical content below is preserved verbatim; commands retain repository working-directory context.
+Archived on 2026-10-10. The [current report](../../experiments/proto/archive/loops/loop-shapes/analysis.md) remains one page. Original technical content below is preserved verbatim; commands retain repository working-directory context.
 
 ## Original README
 

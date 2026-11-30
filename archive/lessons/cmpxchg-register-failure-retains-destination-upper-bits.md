@@ -6,7 +6,7 @@ Instruction pseudocode can describe a same-value assignment without establishing
 
 On 2026-10-10 [7f873580f](https://github.com/eunomia-bpf/ebpfos/commit/7f873580f91791496c68aa651cab3cfc47959a83) published the control and its failed initial hypothesis.
 
-The [register compare/exchange control](../../experiments/proto/archive/native-abi/cmpxchg-register-aliases/README.md)
+The [register compare/exchange control](../../experiments/proto/archive/native-abi/cmpxchg-register-aliases/analysis.md)
 on an AMD EPYC 7R12 KVM guest measured four operand-alias forms at
 8/16/32/64 bits. Each of two complete module initializations executed 512
 operations, including 256 hard timer interrupts. The original module
@@ -28,7 +28,7 @@ The [Intel reference's pseudocode](https://www.intel.com/content/dam/www/public/
 assigns the old destination back on failure. The original oracle treated that
 same-value assignment as a physical width-sized register write. The measured
 AMD register form does not support that inference. The
-[read-only memory control](../../experiments/proto/archive/native-abi/cmpxchg-readonly-mismatch/README.md)
+[read-only memory control](../../experiments/proto/archive/native-abi/cmpxchg-readonly-mismatch/analysis.md)
 had already observed a failed comparison requiring write permission.
 Register and memory effects therefore need separate treatment; neither
 measurement establishes the other's write behavior.
@@ -59,7 +59,7 @@ Unconditionally applying the ordinary 32-bit zero-extension rule is simple but c
 
 ## Decision and rule location
 
-[Design P4 and assembly compilation](../../docs/design.md) own faithful operation effects; the [prototype](../../experiments/proto/archive/native-abi/cmpxchg-register-aliases/README.md) retains this conditional-register observation and rejected oracle. This control adds no product lowering or universal processor rule. Its original EINVAL verdict remains evidence, rather than being replaced by a claimed passing run.
+[Design P4 and assembly compilation](../../docs/design.md) own faithful operation effects; the [prototype](../../experiments/proto/archive/native-abi/cmpxchg-register-aliases/analysis.md) retains this conditional-register observation and rejected oracle. This control adds no product lowering or universal processor rule. Its original EINVAL verdict remains evidence, rather than being replaced by a claimed passing run.
 
 ## Notice it early
 

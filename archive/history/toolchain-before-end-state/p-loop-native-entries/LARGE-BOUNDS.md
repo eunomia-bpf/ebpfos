@@ -64,7 +64,7 @@ was stopped before boot; it remains under `kvm/`.
 clang++ -O2 -fPIC -shared tools/componentizer/plan/loop_steps.cpp -o .build/p-loop-large/loops.so $(llvm-config --cxxflags --ldflags --libs core passes analysis) -Wl,-z,defs
 python3 tools/componentizer/plan/test_loop_large_iterators.py
 python3 tools/componentizer/plan/test_loop_iterators.py
-python3 archive/experiments/p-planner/source-caller/run-kvm.py .build/p-loop-kernel results/p-loop-large-recheck/ large-iterators
+python3 archive/history/retired-experiments/p-planner/source-caller/run-kvm.py .build/p-loop-kernel results/p-loop-large-recheck/ large-iterators
 ```
 
 ## Cohort

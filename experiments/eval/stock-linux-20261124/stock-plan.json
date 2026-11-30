@@ -777,7 +777,7 @@
     "usr/local/pgsql/share/timezone/America/Argentina/San_Juan": "/workspaces/store/apps/static/pg-share/timezone/America/Argentina/San_Juan",
     "usr/local/pgsql/share/timezone/America/Argentina/Mendoza": "/workspaces/store/apps/static/pg-share/timezone/America/Argentina/Mendoza",
     "usr/local/pgsql/share/timezone/America/Argentina/ComodRivadavia": "/workspaces/store/apps/static/pg-share/timezone/America/Argentina/ComodRivadavia",
-    "compile-workload.py": "/workspaces/repository/experiments/perf/attribution/compilation.py",
+    "compile-workload.py": "/workspaces/repository/tools/eval/workloads/compilation.py",
     "bpf_doc.py": "/workspaces/repository/kernel/scripts/bpf_doc.py",
     "kernel-tools/tools/lib/find_bit.c": "/workspaces/repository/kernel/tools/lib/find_bit.c",
     "kernel-tools/tools/lib/hweight.c": "/workspaces/repository/kernel/tools/lib/hweight.c",

@@ -8,7 +8,7 @@ PC-relative call operand produces false call targets.
 ## What happened
 
 The 2026-10-10 [df0a7bcb publication](https://github.com/eunomia-bpf/ebpfos/commit/df0a7bcb)
-[volatile-step outlining prototype](../../experiments/proto/archive/loops/loop-volatile-outlining/README.md)
+[volatile-step outlining prototype](../../experiments/proto/archive/loops/loop-volatile-outlining/analysis.md)
 loaded all eight programs in unchanged stock Linux 7.1.8 #10 KVM and saved
 65,536 matching native comparisons. Its initial audit then failed while
 trying to match a decoded call target to BTF function offsets. The complete

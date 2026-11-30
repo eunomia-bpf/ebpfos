@@ -228,7 +228,7 @@ hand-written trace instead of a generated one; `DIFTTEST_GUEST_ADAPTER`,
 `DIFTTEST_COMPONENT_{SRC,CFLAGS,LDFLAGS,STD}`, `DIFTTEST_GUEST_FILES`
 (`host:guest` pairs), `DIFTTEST_INIT_PRE` and `DIFTTEST_TIMEOUT` let a lane
 supply its own component and guest files (lane M3's
-`experiments/modules/char/run-difftest-kvm.sh` does exactly this). For
+`archive/history/retired-experiments/modules/char/run-difftest-kvm.sh` does exactly this). For
 `block` it loads `brd.ko` (`DIFTTEST_BRD_KO`, default
 `.build/kernel-x86_64/drivers/block/brd.ko`) and drives `/dev/ram0`; the host
 fallback when `/dev/ram0` is absent is a plain file and is a diagnostic, not
@@ -237,7 +237,7 @@ a KVM result. `DIFTTEST_KERNEL` overrides the bzImage (default
 `run-package-differentials.sh` runs the differential for every passing
 generated package in one repeatable step, reading `packages.tsv` (the single
 source of truth): it regenerates the fixture packages with the current generic
-ops generator (`experiments/modules/batch/run.py --generated-packages
+ops generator (`archive/history/retired-experiments/modules/batch/run.py --generated-packages
 --package-only`), asserts each regenerated `method_mask` still equals the
 row's committed mask (generator drift fails), then runs the row's driver at
 each seed in its `seeds` cell in real KVM. Adding a passing generated package
@@ -287,7 +287,7 @@ extern in the guest BTF, not a differential mismatch.
 
 The generic ops generator is mid-port to C++: `bf36c005` removed the Python
 `tools/componentizer/package/build.py` and `arch/ebpf/compile-source.py` that
-`experiments/modules/batch/run.py` still invokes, so today
+`archive/history/retired-experiments/modules/batch/run.py` still invokes, so today
 `run-package-differentials.sh` reports `package <fixture>: unsupported`
 (regeneration is host-only and fails before any KVM run).  The Python
 generators are gone by design and MUST NOT be restored; package differentials

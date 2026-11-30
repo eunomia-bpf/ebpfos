@@ -48,7 +48,7 @@
     }
   ],
   "execution_shape_per_candidate": [
-    "prepare: python3 experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py --tree <tree> --out raw/agent-next4-<id>-20261126 --function <target> --source mm/readahead.c --recipe mm/.readahead.o.cmd (heavy job, no image build)",
+    "prepare: python3 tools/eval/composition/source.py --tree <tree> --out raw/agent-next4-<id>-20261126 --function <target> --source mm/readahead.c --recipe mm/.readahead.o.cmd (heavy job, no image build)",
     "item 19 site report: verifier.tools.componentizer.effects.sites replay on a config naming original and candidate (kvm job)",
     "one cohort: application_cases.py --switch-pairs 5 --switch-application database --scope-from-start --load-verified-tiers --build-workload libbpf --build-data-disk <workload-data.ext4> switch-run",
     "record task time, per-arm service p99, integrity, host load; keep/withdraw by the rule above"

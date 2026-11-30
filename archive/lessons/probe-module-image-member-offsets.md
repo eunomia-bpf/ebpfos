@@ -6,7 +6,7 @@ and agreement on early members do not establish agreement on later members.
 
 ## What happened
 
-On 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)'s [PX3 subprogram/NMI prototype](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md)
+On 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)'s [PX3 subprogram/NMI prototype](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/analysis.md)
 retained two failed KVM runs:
 `results/px3-private-stack-subprogram-nmi-20261010-01/` and
 `results/px3-private-stack-subprogram-nmi-20261010-02/`. Both completed 256
@@ -24,7 +24,7 @@ verifier rejection or evidence that subprograms lacked private storage.
 
 The booted existing image was Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63,
 four-vCPU KVM, with the probe built using GCC 13.3.0/GNU ld 2.42.
-The [run analysis and 64-row extract](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md)
+The [run analysis and 64-row extract](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/analysis.md)
 retain tool identities and both failed runs, rather than replacing them
 with the final success.
 

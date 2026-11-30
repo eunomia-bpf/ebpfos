@@ -45,7 +45,7 @@ Tree `edit-loop-native`, 04-isolation configuration; Native image and compiled
 (aot) image, 4 vCPUs, 2 GiB, `pti=off`. The shared low-level `file-read` workload (64-byte
 `pread` loops on a tmpfs file) runs 300 times in the guest; the host reads every vCPU's
 instruction pointer through QMP every 0.1 s (`tools/kvm_guest/rip_sampler.py`,
-`experiments/perf/attribution/run.py`, jobs 360 and 361, raw in
+`tools/eval/workloads/attribution.py`, jobs 360 and 361, raw in
 `TREE/raw/attribution/pread2-{native,aot}`). Samples are counted by symbol of the guest's own
 kallsyms; idle samples are set apart. This configuration has LSM, audit, memcg, seccomp,
 fsnotify and mitigations compiled out, so none of their code is on the path.

@@ -1,1 +1,0 @@
-../../../verifier/tools/componentizer/effects/kops.mk

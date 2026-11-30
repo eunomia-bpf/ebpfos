@@ -150,22 +150,22 @@ experiments/wk-verified-evolution,experiments/archive/wk/wk-verified-evolution,a
 experiments/wk-wave09-loop-intake-20261026,experiments/archive/wk/wk-wave09-loop-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
 experiments/wk-wave10-authority-intake-20261026,experiments/archive/wk/wk-wave10-authority-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
 experiments/wk-whole-option-ranking-20261027,experiments/archive/wk/wk-whole-option-ranking-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
-experiments/a-asm,experiments/a-asm,retained,current area
+archive/history/retired-experiments/a-asm,archive/history/retired-experiments/a-asm,retained,current area
 experiments/allbpf-20261028,experiments/allbpf-20261028,retained,no completed report and CSV
 experiments/aot,experiments/aot,retained,current area
-experiments/arena-atomic-rmw,experiments/arena-atomic-rmw,retained,current area
-experiments/arena-cross-program,experiments/arena-cross-program,retained,current area
-experiments/arena-fault-semantics,experiments/arena-fault-semantics,retained,current area
-experiments/arena-reserved-page,experiments/arena-reserved-page,retained,current area
+archive/experiments/arena-atomic-rmw,archive/experiments/arena-atomic-rmw,retained,current area
+archive/experiments/arena-cross-program,archive/experiments/arena-cross-program,retained,current area
+archive/experiments/arena-fault-semantics,archive/experiments/arena-fault-semantics,retained,current area
+archive/experiments/arena-reserved-page,archive/experiments/arena-reserved-page,retained,current area
 experiments/asmjit,experiments/asmjit,retained,current area
 experiments/audit,experiments/audit,retained,current area
 experiments/bisect,experiments/bisect,retained,current area
 experiments/cleanup,experiments/cleanup,retained,current area
 experiments/conform,experiments/conform,retained,current area
-experiments/e1-carrier,experiments/e1-carrier,retained,current area
-experiments/e2-ownership,experiments/e2-ownership,retained,current area
+archive/experiments/e1-carrier,archive/experiments/e1-carrier,retained,current area
+archive/history/retired-experiments/e2-ownership,archive/history/retired-experiments/e2-ownership,retained,current area
 experiments/eval,experiments/eval,retained,current area
-experiments/f-per-function,experiments/f-per-function,retained,current area
+archive/experiments/f-per-function,archive/experiments/f-per-function,retained,current area
 experiments/formal-f1,experiments/formal-f1,retained,no completed report and CSV
 experiments/formal-f2,experiments/formal-f2,retained,no completed report and CSV
 experiments/formal-f3,experiments/formal-f3,retained,no completed report and CSV
@@ -173,20 +173,20 @@ experiments/formal-f4,experiments/formal-f4,retained,no completed report and CSV
 experiments/formal-f7,experiments/formal-f7,retained,reader/protected reference: runtime/tests/test_state_contract_kvm.py
 experiments/formal-f8,experiments/formal-f8,retained,reader/protected reference: runtime/tests/test_context_contract_kvm.py
 experiments/formal-f8-vla-extents,experiments/formal-f8-vla-extents,retained,uncommitted changes
-experiments/g-migrate,experiments/g-migrate,retained,current area
-experiments/i-indirect,experiments/i-indirect,retained,current area
-experiments/kfifo-bsr-lowering,experiments/kfifo-bsr-lowering,retained,current area
-experiments/kfifo-descriptor-binding,experiments/kfifo-descriptor-binding,retained,current area
-experiments/kfifo-ir-capacity,experiments/kfifo-ir-capacity,retained,current area
-experiments/kfifo-lifecycle,experiments/kfifo-lifecycle,retained,current area
-experiments/kfifo-memcpy-lowering,experiments/kfifo-memcpy-lowering,retained,current area
-experiments/kfifo-source-closure,experiments/kfifo-source-closure,retained,current area
-experiments/lk-component-linker,experiments/lk-component-linker,retained,current area
+archive/experiments/g-migrate,archive/experiments/g-migrate,retained,current area
+archive/experiments/i-indirect,archive/experiments/i-indirect,retained,current area
+archive/experiments/kfifo-bsr-lowering,archive/experiments/kfifo-bsr-lowering,retained,current area
+archive/experiments/kfifo-descriptor-binding,archive/experiments/kfifo-descriptor-binding,retained,current area
+archive/experiments/kfifo-ir-capacity,archive/experiments/kfifo-ir-capacity,retained,current area
+archive/experiments/kfifo-lifecycle,archive/experiments/kfifo-lifecycle,retained,current area
+archive/experiments/kfifo-memcpy-lowering,archive/experiments/kfifo-memcpy-lowering,retained,current area
+archive/experiments/kfifo-source-closure,archive/experiments/kfifo-source-closure,retained,current area
+archive/experiments/lk-component-linker,archive/experiments/lk-component-linker,retained,current area
 experiments/m2-busybox-set,experiments/m2-busybox-set,retained,current area
-experiments/m3-busybox-set,experiments/m3-busybox-set,retained,current area
-experiments/m3-components,experiments/m3-components,retained,current area
+archive/experiments/m3-busybox-set,archive/experiments/m3-busybox-set,retained,current area
+archive/experiments/m3-components,archive/experiments/m3-components,retained,current area
 experiments/measure,experiments/measure,retained,current area
-experiments/modules,experiments/modules,retained,current area
+archive/history/retired-experiments/modules,archive/history/retired-experiments/modules,retained,current area
 experiments/contributor-differential,experiments/contributor-differential,retained,current area
 experiments/onecode,experiments/onecode,retained,current area
 experiments/org-20261025,experiments/org-20261025,retained,no completed report and CSV
@@ -208,10 +208,10 @@ experiments/results-archive,experiments/results-archive,retained,current area
 experiments/rt-component-runtime,experiments/rt-component-runtime,retained,current area
 experiments/rt-linking,experiments/rt-linking,retained,current area
 experiments/rt-live,experiments/rt-live,retained,current area
-experiments/s-composed-perf,experiments/s-composed-perf,retained,current area
+archive/history/retired-experiments/s-composed-perf,archive/history/retired-experiments/s-composed-perf,retained,current area
 experiments/sc-static-calls,experiments/sc-static-calls,retained,current area
 experiments/sch-file-link,experiments/sch-file-link,retained,current area
-experiments/shared-state-methods,experiments/shared-state-methods,retained,current area
+archive/experiments/shared-state-methods,archive/experiments/shared-state-methods,retained,current area
 experiments/testclean,experiments/testclean,retained,current area
 experiments/u-imports,experiments/u-imports,retained,current area
 experiments/u-linking,experiments/u-linking,retained,current area
@@ -227,7 +227,7 @@ experiments/verifier-program-families,experiments/verifier-program-families,reta
 experiments/verifier-sleepable-context-slots,experiments/verifier-sleepable-context-slots,retained,current area
 experiments/verifier-sleepable-load-contexts,experiments/verifier-sleepable-load-contexts,retained,current area
 experiments/vpointer,experiments/vpointer,retained,current area
-experiments/w-blocking,experiments/w-blocking,retained,current area
+archive/history/retired-experiments/w-blocking,archive/history/retired-experiments/w-blocking,retained,current area
 experiments/wk-busybox-open,experiments/wk-busybox-open,retained,no completed report and CSV
 experiments/wk-busybox-worklist,experiments/wk-busybox-worklist,retained,no completed report and CSV
 experiments/wk-census-scope-records-20261027,experiments/archive/wk/wk-census-scope-records-20261027,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
@@ -298,5 +298,5 @@ experiments/wk-scope-recovery-intake-20261026,experiments/archive/wk/wk-scope-re
 experiments/wk-scope-verifier-intake-20261026,experiments/archive/wk/wk-scope-verifier-intake-20261026,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
 experiments/wk-source-frontier-20261028,experiments/archive/wk/wk-source-frontier-20261028,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
 experiments/wk-whole-kernel,experiments/wk-whole-kernel,retained,uncommitted changes
-experiments/y-core-design,experiments/y-core-design,retained,current area
-experiments/z-componentizer,experiments/z-componentizer,retained,current area
+archive/experiments/y-core-design,archive/experiments/y-core-design,retained,current area
+archive/history/retired-experiments/z-componentizer,archive/history/retired-experiments/z-componentizer,retained,current area

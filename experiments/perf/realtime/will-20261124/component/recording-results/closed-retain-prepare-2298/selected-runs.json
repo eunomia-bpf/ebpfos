@@ -5,7 +5,7 @@
     "selected": {
       "command": [
         "python3",
-        "experiments/perf/realtime/run.py",
+        "tools/eval/workloads/realtime.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",

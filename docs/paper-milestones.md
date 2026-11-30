@@ -930,7 +930,7 @@ The coordinator asked for the counts before and after in
 the numbers are recorded here to be copied there.
 
 **Image entry points.** A lane could reach an image build through
-`tools/aot/tree.mk` targets, `experiments/edit-loop/pipeline_run.sh` (which runs
+`tools/aot/tree.mk` targets, `tools/aot/pipeline_run.sh` (which runs
 `tree_steps.sh`, which runs those targets), and separately
 `experiments/measure/rungs/wait-and-build.py` (which ran `make -f
 tools/aot/tree.mk` itself). `tree.mk` gained one `image` target that runs
@@ -954,7 +954,7 @@ archive: **8 before, 3 after**.
   `.git/index`; moved to `archive/experiments/edit-loop/early_boot.sh`.
 - The 3 remaining are the builder itself (`tools/kvm_guest/command.py`), the
   module that embeds it (`tools/kvm_guest/__init__.py`), and
-  `experiments/usecases/uc1-specialized/codegen/e2-whole-chain/measure.py`,
+  `tools/eval/specialization/measure.py`,
   where `qemu-system-x86_64` appears only in a `shutil.which` tool check.
 
 **Tests, counted 2026-11-19 08:12** for the coordinator's request (which asked

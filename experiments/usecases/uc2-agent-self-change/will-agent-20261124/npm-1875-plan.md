@@ -1,6 +1,6 @@
 # Case 2: kept proposal 1875 on the npm test workload (RQ7), plan written before the first pair
 
-Coordinator, 2026-11-27. The kept proposal of cohort 1875 (idmap-single-id-count1, `map_id_range_up`) timed on the fourth real workload the reviewer list names: the existing `npm` workload of `experiments/perf/attribution/compilation.py` (the npm CLI 9.2.0 test suite under node 18.19.1, `--no-coverage --jobs=4`) from the workload disk `/workspaces/store/npm-test-workload-20261127/workload-data.ext4` (README.md there).
+Coordinator, 2026-11-27. The kept proposal of cohort 1875 (idmap-single-id-count1, `map_id_range_up`) timed on the fourth real workload the reviewer list names: the existing `npm` workload of `tools/eval/workloads/compilation.py` (the npm CLI 9.2.0 test suite under node 18.19.1, `--no-coverage --jobs=4`) from the workload disk `/workspaces/store/npm-test-workload-20261127/workload-data.ext4` (README.md there).
 
 Command: the 1875 command unchanged except `--build-workload npm`, `--build-data-disk` the new disk, `--guest-memory-mib 4096` for both arms, and the run name. Five pairs.
 

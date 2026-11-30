@@ -74,7 +74,7 @@
     "tracked_as": "docs/paper-1201/todo.md line276 (USECASE 11-23 12:10Z, item5): 2289's bulk loop still faults in __rmqueue_pcplist before application startup and is not treated as an ABI fix or a clean RT latency."
   },
   "cause_of_the_original_failure": "1575/1576 stopped at the 90s console allowance (run.py:520) and so never reached this fault. 1604/1605 boot-only showed the images do reach userspace at 91--96s. Both statements stand; the qualification has a second, independent blocker behind the first.",
-  "changed": "experiments/perf/realtime/run.py --guest-console-seconds (default 90 unchanged); the two runs use 600 with every measured setting unchanged.",
+  "changed": "tools/eval/workloads/realtime.py --guest-console-seconds (default 90 unchanged); the two runs use 600 with every measured setting unchanged.",
   "unchanged": {
     "guest_memory_mib": 4096,
     "threads": 4,

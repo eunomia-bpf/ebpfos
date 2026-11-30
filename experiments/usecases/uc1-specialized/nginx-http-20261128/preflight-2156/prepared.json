@@ -663,7 +663,7 @@
     "lib/x86_64-linux-gnu/libssl.so.3": "/lib/x86_64-linux-gnu/libssl.so.3",
     "guest-run.py": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/guest-run.py",
     "guest_http.py": "/workspaces/repository/experiments/usecases/uc1-specialized/nginx-http-20261128/guest-http.py",
-    "redis_bpf.py": "/workspaces/repository/experiments/usecases/uc1-specialized/redis-tcp-20261127/receive-path/guest-get.py",
+    "redis_bpf.py": "/workspaces/repository/tools/eval/workloads/tcp_receive_guest.py",
     "switch/object-0.o": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package/object-0.o",
     "switch/frames-0.tsv": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package/frames-0.tsv",
     "switch/object-1.o": "/workspaces/store/trees/edit-loop-native/raw/nginx-http-component-20261128/package/object-1.o",

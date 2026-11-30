@@ -177,7 +177,7 @@ apparatus and the first measurements, on the current image
 ### The apparatus
 
 An injected body is spliced, compiled and admitted through the same path a
-release's body takes — `experiments/usecases/component-composition/versions.py
+release's body takes — `tools/eval/composition/versions.py
 --agent-source`, which replaces one definition in the image source, compiles the
 whole translation unit against the image's own headers, and runs the unit
 through the shared lowering and the verifier. `variants/` holds the bodies:

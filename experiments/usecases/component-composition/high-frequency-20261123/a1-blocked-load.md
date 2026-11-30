@@ -15,7 +15,7 @@ The host driver raises before summarising (line number as of today's tree; the
 job log recorded 1523 for the same `raise` before that file moved):
 
 ```
-File "experiments/usecases/uc1-specialized/application_cases.py", line 1584,
+File "tools/eval/workloads/application_cases.py", line 1584,
   in summarize_switch_workload
 ValueError: publication controller failed with status 1; raw retained
 ```

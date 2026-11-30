@@ -811,7 +811,7 @@ Lane SC owns the typed lowering: [DISCOVERY.md](../../archive/experiments/sc-sta
 IR and BTF), [MEASUREMENT.md](../../archive/experiments/sc-static-calls/MEASUREMENT.md)
 (53 functions still unresolved after adding target dependencies),
 [CLOSURE-TEST.md](../../archive/experiments/sc-static-calls/CLOSURE-TEST.md) (both
-selections admitted, 1,024 cases match). Lane I (`experiments/i-indirect/`)
+selections admitted, 1,024 cases match). Lane I (`archive/experiments/i-indirect/`)
 covers the non-static indirect edges.
 
 ### Smallest contract

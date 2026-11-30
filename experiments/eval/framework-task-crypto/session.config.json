@@ -1,1 +1,32 @@
-session.json
+{
+  "image": "/workspaces/repository/results/rt-task-sleeping-20261017-01/execution-image/bzImage",
+  "files": {
+    "v0.o": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/v0.o",
+    "v1.o": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/v1.o",
+    "fields-v0.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/fields-v0.tsv",
+    "fields-v1.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/fields-v1.tsv",
+    "catalog-v0.json": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/catalog-v0.json",
+    "catalog-v1.json": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/catalog-v1.json",
+    "plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/plan.json",
+    "known-cost.ns": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/known-cost.ns",
+    "crypto-client": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/crypto-client",
+    "ld-linux-x86-64.so.2": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/ld-linux-x86-64.so.2",
+    "libc.so.6": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/libc.so.6",
+    "libsodium.so.23": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/libsodium.so.23",
+    "function-link": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/function-link",
+    "function-measure": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/function-measure",
+    "manager.o": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/manager.o",
+    "observer.o": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/observer.o",
+    "sample-plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-framework-task-crypto-20261018T113312Z/sample-plan.json"
+  },
+  "controller": "function-link",
+  "manager": "manager.o",
+  "catalog": "catalog-v0.json",
+  "measurement": "plan.json",
+  "count_environment": {
+    "RT_LINK_COUNT_PLAN": "/sample-plan.json",
+    "RT_LINK_COUNT_OBJECT": "/observer.o"
+  },
+  "memory_mib": 2048,
+  "timeout_seconds": 900
+}

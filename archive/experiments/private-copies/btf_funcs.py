@@ -1,6 +1,6 @@
 """Names of BTF FUNC records in a raw .BTF section.
 
-usage: python3 experiments/private-copies/btf_funcs.py BTF [NAME...]
+usage: python3 archive/experiments/private-copies/btf_funcs.py BTF [NAME...]
 Prints the FUNC count, then for each NAME whether a FUNC record has it.
 """
 import struct

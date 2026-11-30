@@ -4,7 +4,7 @@ A generic compiler rule can clear one source barrier yet expose a loader setup f
 
 ## What happened
 
-The 2026-10-03 [jiffies effect record](../history/retired-archive/experiments/p-planner/jiffies-effect/STATUS.md), archived on 2026-10-10 by [3c7ae718](https://github.com/eunomia-bpf/ebpfos/commit/3c7ae718), measured a matching-image paired BusyBox set: both arms remained 136/1,015 compiled and 21/1,015 admitted. Two functions advanced past missing jiffies BTF. `calc_global_load` then failed because the guest skipped auto-creation of its component .bss map; `calc_global_load_tick` separately reached the stock verifier with a null synthetic rq argument. Raw paired coverage and guest logs are `results/p-jiffies-20261003/`.
+The 2026-10-03 [jiffies effect record](../history/retired-archive/history/retired-experiments/p-planner/jiffies-effect/STATUS.md), archived on 2026-10-10 by [3c7ae718](https://github.com/eunomia-bpf/ebpfos/commit/3c7ae718), measured a matching-image paired BusyBox set: both arms remained 136/1,015 compiled and 21/1,015 admitted. Two functions advanced past missing jiffies BTF. `calc_global_load` then failed because the guest skipped auto-creation of its component .bss map; `calc_global_load_tick` separately reached the stock verifier with a null synthetic rq argument. Raw paired coverage and guest logs are `results/p-jiffies-20261003/`.
 
 These retired helper-route experiments establish neither current source-function execution nor closure completeness. This lane did not repeat them.
 

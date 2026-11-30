@@ -163,7 +163,7 @@ dropped so a kernel gitlink move no longer forces a re-differential, and
 generator, checks each mask still equals the manifest, and re-differentials
 them), and for every lifted asm opcode (the aggregate runs every per-opcode
 execution differential, not just the core lifter test),
-`experiments/a-asm` inventory. Paused: X (paper draft `d439246`; experiments
+`archive/history/retired-experiments/a-asm` inventory. Paused: X (paper draft `d439246`; experiments
 first). Stopped: Z, M1, W, F, E1, H, C, E3, T.
 
 ## Key results so far
@@ -190,6 +190,6 @@ first). Stopped: Z, M1, W, F, E1, H, C, E3, T.
 - Composed execution: R's ftrace-based per-function substitution ran
   BusyBox with 4 compiled functions in place of native ones, output
   identical (`5a5deabe`, `54d5b535`).
-- Assembly inventory (`experiments/a-asm`): 148 `.S` files / 1809 forms and
+- Assembly inventory (`archive/history/retired-experiments/a-asm`): 148 `.S` files / 1809 forms and
   162 inline-asm files / 936 forms on `arch/x86`, plus the x86 assembly the
   build compiles outside `arch/x86`.

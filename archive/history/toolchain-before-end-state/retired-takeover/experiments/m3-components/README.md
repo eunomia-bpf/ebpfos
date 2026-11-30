@@ -30,7 +30,7 @@ Reproduce with LLVM 18 and libbpf. Keep full analysis facts and JSON in the
 reusable build directory; raw result logs stay in `results/`.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-2d3e-20261006
 ```
 
@@ -142,7 +142,7 @@ as its first argument. Conflicting typed stores still prevent this inference.
 
 ## BTF versioned live-state trials
 
-Run `sh experiments/m3-components/run-version-kvm.sh`. It reuses G's existing
+Run `sh archive/experiments/m3-components/run-version-kvm.sh`. It reuses G's existing
 eventfd route-gate fixture, generating `eventfd_ctx_v2` by adding one field
 to the fixture image's BTF. `version_pass.cpp` emits the field migration as
 LLVM IR and version hashes from the old and new arena BTF layouts; `llc`
@@ -158,7 +158,7 @@ and writes small raw logs to `results/m3-component-version-gate-20261004/`; buil
 outputs stay in `.build/m3-g-migrate/`. The generated result is in
 `VERSIONED-UPGRADE.md`.
 
-Run `sh experiments/m3-components/run-pipe-version-kvm.sh` to migrate the
+Run `sh archive/experiments/m3-components/run-pipe-version-kvm.sh` to migrate the
 owned `pipe_buffer` array from a quiesced pipe. The runner checks that the old
 arena BTF layout hash equals the discovered component's owned type version
 in the pinned canonical manifest, generates the added-field migration, and stages the array with the

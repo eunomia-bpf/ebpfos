@@ -42,7 +42,7 @@ untracked paths remain outside the snapshot. The existing real-Git control
 covers these additions alongside preserved staged and unstaged tracked edits.
 Host queued control1543/trial1795563559832032094 returned0 (one existing
 real-Git test, 0.469s); the actual shared checkout then integrated successfully
-through the same helper. Evidence: [control receipt](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/shared-checkout-1543/receipt.json).
+through the same helper. Evidence: [control receipt](/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/usecases/uc2-agent-self-change/will-agent-20261124/shared-checkout-1543/receipt.json).
 A later identical incoming addition differed only in its executable bit.
 The existing integration function preserves the incoming index mode and
 local working mode separately. Rebuilding its temporary index lost cached

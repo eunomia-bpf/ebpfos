@@ -10,7 +10,7 @@
   ],
   "hook": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261125-will-case5-vm-stock-04/container.sh",
   "files": {
-    "case5-view.py": "/workspaces/repository/experiments/case5-verified-view/view.py",
+    "case5-view.py": "/workspaces/repository/tools/eval/views.py",
     "stock-overlay.ko": "/workspaces/repository/experiments/eval/stock-linux-20261124/modules-1390/overlay.ko"
   }
 }

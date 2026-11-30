@@ -6,7 +6,7 @@
       "image": "native",
       "command": [
         "python3",
-        "experiments/case1-per-process-config/throughput.py",
+        "tools/eval/scopes/throughput.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--raw",
@@ -36,7 +36,7 @@
       "image": "aot",
       "command": [
         "python3",
-        "experiments/case1-per-process-config/throughput.py",
+        "tools/eval/scopes/throughput.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--raw",

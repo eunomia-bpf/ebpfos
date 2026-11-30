@@ -6,7 +6,7 @@ cost need separate comparisons before the compiler selects placement.
 
 ## What happened
 
-The 2026-10-10 [cb49626c](https://github.com/eunomia-bpf/ebpfos/commit/cb49626c)'s [prototype and analysis](../../experiments/proto/archive/loops/loop-eight-step-sharing/README.md),
+The 2026-10-10 [cb49626c](https://github.com/eunomia-bpf/ebpfos/commit/cb49626c)'s [prototype and analysis](../../experiments/proto/archive/loops/loop-eight-step-sharing/analysis.md),
 [program results](../../experiments/proto/archive/loops/loop-eight-step-sharing/results.csv),
 [savings](../../experiments/proto/archive/loops/loop-eight-step-sharing/savings.csv),
 [checked outputs](../../experiments/proto/archive/loops/loop-eight-step-sharing/checks.csv) and
@@ -30,7 +30,7 @@ loaded metadata retains all distinct callers. Savings are `154*N - 195`
 JIT bytes and `23*N - 28` translated slots for these four measured cases.
 Eight-caller text falls 27.4%, excluding allocation padding and metadata.
 
-The [previous width/reuse control](../../experiments/proto/archive/loops/loop-group-width-reuse/README.md)
+The [previous width/reuse control](../../experiments/proto/archive/loops/loop-group-width-reuse/analysis.md)
 recorded 900 bytes for one-caller sixteen-step inline code versus 595 for
 eight-step sharing. The apparent saving against that wider baseline changed
 width and sharing together. The same-width comparison instead adds 41
@@ -78,7 +78,7 @@ costs analysis and requires preserving Linux's dynamic stores, faults and
 ordering, not just these checked final values. Stock proof work is measured
 separately from text and runtime, with no verifier budget change. No cycles
 were measured here, so a text break-even does not choose the fastest form.
-[Program/function data and limits](../../experiments/proto/archive/loops/loop-eight-step-sharing/README.md).
+[Program/function data and limits](../../experiments/proto/archive/loops/loop-eight-step-sharing/analysis.md).
 
 ## Decision and rule location
 

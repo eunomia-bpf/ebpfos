@@ -19,7 +19,7 @@ so this experiment makes no claim about zero input behavior. The script
 requires exactly one match and retains the full IR diff.
 
 ```sh
-sh experiments/kfifo-bsr-lowering/run.sh .build/m3-nullblk-x86_64 results/kfifo-bsr-<run>
+sh archive/experiments/kfifo-bsr-lowering/run.sh .build/m3-nullblk-x86_64 results/kfifo-bsr-<run>
 ```
 
 This checks target code generation only. It does not load a BPF program,
@@ -47,7 +47,7 @@ result nonnegative, so this experiment cannot claim defined zero-input
 equivalence.
 
 ```sh
-sh experiments/kfifo-bsr-lowering/run-native-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-bsr-native-<run>
+sh archive/experiments/kfifo-bsr-lowering/run-native-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-bsr-native-<run>
 ```
 
 The four-vCPU KVM result in `results/kfifo-bsr-native-diff-20261002/`
@@ -66,7 +66,7 @@ its mask or the size-one error result. It tests positive sizes up to 64;
 zero remains outside the experiment's defined input domain.
 
 ```sh
-sh experiments/kfifo-bsr-lowering/run-bpf-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-bsr-bpf-<run>
+sh archive/experiments/kfifo-bsr-lowering/run-bpf-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-bsr-bpf-<run>
 ```
 
 `results/kfifo-bsr-bpf-20261002/` records

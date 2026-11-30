@@ -7,7 +7,7 @@
       "--as=8589934592",
       "--",
       "python3",
-      "experiments/usecases/update-stream-20261124/packages.py",
+      "tools/eval/composition/packages.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--out",

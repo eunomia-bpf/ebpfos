@@ -12,7 +12,7 @@ The later [b13cfa9f context control](https://github.com/eunomia-bpf/ebpfos/commi
 removes the kernel-address confound with resident user destinations. Its
 distinct trap now has [one file](interrupt-context-versus-disabled-irqs-user-copy.md):
 IRQ-disabled task stores agree, while real hard-interrupt stores retain
-different bytes/errors despite the same admitted component. [Analysis/CSV](../../experiments/proto/archive/native-abi/user-store-interrupt-context/README.md)
+different bytes/errors despite the same admitted component. [Analysis/CSV](../../experiments/proto/archive/native-abi/user-store-interrupt-context/analysis.md)
 retain all 576 calls and the two pre-guest failures; no NMI or arbitrary
 address-space lifetime contract follows.
 

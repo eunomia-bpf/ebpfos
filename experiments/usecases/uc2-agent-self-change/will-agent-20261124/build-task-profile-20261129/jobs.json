@@ -104,7 +104,7 @@
         "--as=12884901888",
         "--",
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",

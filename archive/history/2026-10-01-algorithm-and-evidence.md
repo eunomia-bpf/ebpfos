@@ -53,7 +53,7 @@ whole-OS closure or zero donor dependence.
    publish, and compare complete operation traces against native Linux.
    The migration generator has staged live eventfd/pipe state and tested
    abort, but neither compiled provider has completed a stateful cutover
-   ([G](../history/retired-experiments/g-migrate/STATUS.md)). Arena compat provides
+   ([G](../experiments/g-migrate/STATUS.md)). Arena compat provides
    **isolation, not verification** of in-arena types or semantics.
 
 ## Granularity: one closure, method packages, or individual functions
@@ -61,8 +61,8 @@ whole-OS closure or zero donor dependence.
 | Choice | Evidence and failure mode | Judgment |
 |---|---|---|
 | One whole reachable Linux closure in one BPF program | The abandoned successor built a 1,375-subprogram, 137,569-instruction diagnostic image. It hit pointer type erasure, nine call frames against the upstream eight-frame bound, loop/path complexity and verifier state explosion; the old path raised the complexity limit and added verifier/bytecode workarounds. About 1,200 commits and 0/5 BusyBox `echo` oracles resulted ([retrospective](successor-retrospective.md), [history](2026-06-to-09-phases.md)). These numbers describe the old pipeline, not a controlled granularity comparison. | Reject as the product load/publication unit. Retain only its blocker taxonomy. |
-| One package per object class/module, one verifier program per method entry | Unchanged-source `dummy` methods ran in KVM: six post-init methods, 22 component entries and 20 TX packets with fault fallback and native return ([M2](../history/retired-experiments/modules/net/clean-kvm-summary.md), `a5f6480`). Unchanged `mem.c` methods served `/dev/null`, `/dev/zero`, `/dev/full` on live FDs ([M3](../history/retired-experiments/modules/char/STATUS.md), `bc78be7`). The wider source-derived batch had 6/19 candidate takeovers, including `null_blk`; generated-only packaging retained 5/19 and added zero ([batch](../history/retired-experiments/modules/batch/STATUS.md), `477b97d`; [generator](../../tools/componentizer/package/STATUS.md), `f54133c`). The five and six counts use different packaging and cannot be read as a regression in verification. Wrappers, path selection and some effect lowerings have still required lane code; not all methods or state are owned. | Preferred replacement and publication unit. Require all package entries and state obligations to pass before claiming class ownership. |
-| One verifier program per arbitrary C function | F built paired closure/function objects for 64 materialized functions (eventfd 14, pipe 42, brd 8) using Clang 18.1.3 and a four-vCPU Linux 7.1.8+ KVM guest. Both modes verified 4/64. In the final paired route run each had 7 verifier rejections and 53 pre-verifier open failures; the seven were pointer/argument types. Twenty-seven closures grew, at most 1,621 versus 433 BPF instructions, but none reached the verifier ([F README](retired-experiments/f-per-function/README.md), `21dc55c`). Synthetic zero arguments and no execution limit the result. | Use for global compiler coverage and failure clustering. Do not equate a function pass with a runnable component. The data do not establish closure size as the present bottleneck. |
+| One package per object class/module, one verifier program per method entry | Unchanged-source `dummy` methods ran in KVM: six post-init methods, 22 component entries and 20 TX packets with fault fallback and native return ([M2](../history/retired-archive/history/retired-experiments/modules/net/clean-kvm-summary.md), `a5f6480`). Unchanged `mem.c` methods served `/dev/null`, `/dev/zero`, `/dev/full` on live FDs ([M3](../history/retired-archive/history/retired-experiments/modules/char/STATUS.md), `bc78be7`). The wider source-derived batch had 6/19 candidate takeovers, including `null_blk`; generated-only packaging retained 5/19 and added zero ([batch](../history/retired-archive/history/retired-experiments/modules/batch/STATUS.md), `477b97d`; [generator](../../tools/componentizer/package/STATUS.md), `f54133c`). The five and six counts use different packaging and cannot be read as a regression in verification. Wrappers, path selection and some effect lowerings have still required lane code; not all methods or state are owned. | Preferred replacement and publication unit. Require all package entries and state obligations to pass before claiming class ownership. |
+| One verifier program per arbitrary C function | F built paired closure/function objects for 64 materialized functions (eventfd 14, pipe 42, brd 8) using Clang 18.1.3 and a four-vCPU Linux 7.1.8+ KVM guest. Both modes verified 4/64. In the final paired route run each had 7 verifier rejections and 53 pre-verifier open failures; the seven were pointer/argument types. Twenty-seven closures grew, at most 1,621 versus 433 BPF instructions, but none reached the verifier ([F README](../experiments/f-per-function/README.md), `21dc55c`). Synthetic zero arguments and no execution limit the result. | Use for global compiler coverage and failure clustering. Do not equate a function pass with a runnable component. The data do not establish closure size as the present bottleneck. |
 
 The old whole closure and the F experiment have different source scopes and
 entry ABIs. Their rates are not directly comparable. A method package is a
@@ -108,7 +108,7 @@ verifier loaded E1's reduced pipe read/write/poll/release bodies: 122, 264,
 584 and 4,159 processed instructions; read used at most 112 B summed stack
 and four call frames. This harness copied selected bodies, stubbed 12 of 18
 boundary operation kinds and did not execute a full Linux pipe
-([E1](retired-experiments/e1-carrier/README.md), stock raw
+([E1](../experiments/e1-carrier/README.md), stock raw
 `results/e1-phase2-final2-20261001/`). The later L1 run loaded a
 persistent arena provider (5,706 processed instructions) and matched a
 100-operation pipe trace in one four-vCPU guest; it constructed an empty
@@ -120,7 +120,7 @@ cannot carry foreign objects, and do not supply locks/waits/user copy.
 Arena compat safety is **isolation, not verification**. Typed kernel pointers
 retain verifier-enforced kinds and lifetimes, but F's final 7/64 verifier
 rejections per mode were pointer/argument types, and Z's eventfd source
-still stopped before verifier on `.spinlock.text` ([Z](../history/retired-experiments/z-componentizer/STATUS.md)). The design therefore uses arena roots for owned compat state, typed handles/effects for foreign state, and typed pointers for clean components. It does not relabel native scalars as trusted pointers.
+still stopped before verifier on `.spinlock.text` ([Z](../history/retired-archive/history/retired-experiments/z-componentizer/STATUS.md)). The design therefore uses arena roots for owned compat state, typed handles/effects for foreign state, and typed pointers for clean components. It does not relabel native scalars as trusted pointers.
 
 **Generated L1 routes versus upstream `struct_ops`.** Existing generic
 routes bind a stable live-object handle and an atomic per-handle epoch. The
@@ -180,7 +180,7 @@ route until that like-for-like oracle succeeds.
   a static must-held lockset; 0/217 focused pipe/eventfd crossing rows had
   complete synchronization *and lifetime* contracts. In a real KVM trace,
   44,847/44,847 events included 6,977 instrumented accesses
-  ([E2](retired-experiments/e2-ownership/STATUS.md), record `46d1853`, pinned kernel
+  ([E2](retired-archive/history/retired-experiments/e2-ownership/STATUS.md), record `46d1853`, pinned kernel
   `b19450ad7`). E2/G must prove waiter, callback, reference and poll-order
   drain/rebind before a live stateful takeover; G's arena round-trip and
   abort are only partial evidence (`b680bc3`).

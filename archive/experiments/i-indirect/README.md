@@ -1,4 +1,4 @@
-Archived from experiments/i-indirect; canonical location: archive/experiments/i-indirect.
+Archived from archive/experiments/i-indirect; canonical location: archive/experiments/i-indirect.
 The original entry and historical links remain compatibility aliases.
 
 # Indirect-call and BTF diagnostics

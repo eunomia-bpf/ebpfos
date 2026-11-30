@@ -38,7 +38,7 @@ def main():
            'tools/componentizer/idioms/field_authority.c',
            'tools/componentizer/idioms/field_authority_load.c',
            'tools/componentizer/idioms/percpu_effects.h',
-           'tools/componentizer/idioms/field_write_table.cpp',
+           'tools/componentizer/idioms/effect_field_writes.cpp',
            'tools/componentizer/idioms/koperation_bindings.cpp',
            'tools/componentizer/plan/asm_lifter.h',
            'tools/componentizer/idioms/test_percpu_stores.py']

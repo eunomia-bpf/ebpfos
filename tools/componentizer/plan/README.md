@@ -81,7 +81,7 @@ python3 tools/componentizer/plan/plan.py \
   --ir results/p-planner-20261001/ir \
   --inventory results/p-planner-20261001/inventory \
   --modules-order results/p-planner-20261001/build/modules.order \
-  --dynamic experiments/e2-ownership/scale-dynamic-sites.tsv \
+  --dynamic archive/history/retired-experiments/e2-ownership/scale-dynamic-sites.tsv \
   --solver results/p-planner-20261001/mincut \
   --out archive/experiments/p-planner \
   --raw-out results/p-planner-20261001/plan
@@ -384,7 +384,7 @@ The same IR pass expands a dynamic `llvm.memcpy` into guarded byte accesses
 only when LLVM ScalarEvolution proves that the length is at most 16 bytes.
 Each access is guarded by the original unsigned length, preserving zero and
 short copies. Copies without this bound remain visible to the BPF backend as
-stops. `archive/experiments/p-planner/bounded-memcpy/summary.md` records the measured
+stops. `archive/history/retired-experiments/p-planner/bounded-memcpy/summary.md` records the measured
 `mpi_read_buffer` case and its compiler limits.
 
 This is a **codegen experiment**, not a loadable component package. Emitted
@@ -540,7 +540,7 @@ program type, and one contains no program. `x86_report_round.py` joins the
 guest case log to each component's coverage row.
 
 Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
-the generic arena map IR compiled from `experiments/modules/net/arena-runtime.h`
+the generic arena map IR compiled from `archive/history/retired-experiments/modules/net/arena-runtime.h`
 with `clang-18 -target bpf -fshort-wchar -O2 -g -S -emit-llvm`. The
 `-fshort-wchar` flag matches x86 Kbuild module flags. The planner's
 `p-x86-aggregate-imports` pass also converts by-value aggregate arguments

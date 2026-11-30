@@ -2313,7 +2313,7 @@ retired_private_code,experiments/u-imports/annotated-field-writers-20261024/prob
 retired_private_code,experiments/u-imports/annotated-field-writers-20261024/report.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
 retired_private_code,experiments/u-imports/annotated-field-writers-20261024/test_query.py,1,,,,shared image.py/field_writes.cpp/test_image.py replace this implementation
 shared_or_historical_source,experiments/u-imports/shared-effects-20261024/config.json,1,,,,prior retirements rechecked; no additional private implementation retired
-shared_or_historical_source,tools/componentizer/idioms/field_write_table.cpp,1,,,,retired_implementation; compatibility symlink to shared field_writes.cpp
+shared_or_historical_source,tools/componentizer/idioms/effect_field_writes.cpp,1,,,,retired_implementation; compatibility symlink to shared field_writes.cpp
 shared_or_historical_source,tools/componentizer/link_compat/source_effects.cpp,1,,,,retired_implementation by RT; compatibility symlink to shared source_effects.cpp
 shared_or_historical_source,experiments/p-asm-files/record-writer-views-20261021,1,,,,historical measurement retained; source byte/record writes use shared field inventory; compiler ABI rules stay in P
 shared_or_historical_source,experiments/p-asm-files/address-copy-writers-20261021,1,,,,historical measurement retained; shared exact-MC memory and pointer-origin helpers reused

@@ -206,7 +206,7 @@ planning does not bind them. Cyclic groups retain `stubs_first`, and replacement
 rebinds the exporter handle without reloading importers. These are compiler
 plans, not runtime binding, stub installation or epoch-publication evidence.
 
-`experiments/lk-component-linker/run-planned-components-kvm.py` passes this
+`archive/experiments/lk-component-linker/run-planned-components-kvm.py` passes this
 ordered list to the stock admission runner; Python computes no graph, contract
 or membership policy. It does not publish or execute the admitted components.
 `test-collection.py --linker LINKER --btf-versions BTF-TOOL --out RESULTS`
@@ -790,7 +790,7 @@ of each reachable member in each entry's program, regardless of the number of
 call sites. `--layout layout.tsv` reports those entry closures for direct calls;
 unresolved indirect calls still need I's dispatch lowering. ELF body counts do
 not establish loaded duplication. The KVM probe records actual kernel function
-info and JIT sizes. `experiments/lk-component-linker/report.py` compares measured
+info and JIT sizes. `archive/experiments/lk-component-linker/report.py` compares measured
 per-entry copies with a shared extension export and chooses the faster option
 for that measured member; other members remain unmeasured.
 
@@ -879,7 +879,7 @@ differentials do not establish KVM execution or a BusyBox running gain.
 
 Actual slot-emitter control: `python3 tools/componentizer/component_link/test-slots.py
 --linker LINKER --splitter U-SPLITTER --plugins I-PLUGINS --build BUILD --out RESULTS`.
-KVM: `sh experiments/lk-component-linker/run-slots-kvm.sh S-DIRECT-SLOT-IMAGE RESULTS`.
+KVM: `sh archive/experiments/lk-component-linker/run-slots-kvm.sh S-DIRECT-SLOT-IMAGE RESULTS`.
 The runner never builds or changes that kernel image. Exporter epochs reload the
 same compiler artifact: admission/program identities are single-use. Native slot
 callers retain their handle. Cross-component contract-call emission is still open.

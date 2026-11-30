@@ -41,8 +41,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -85,8 +85,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -130,8 +130,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -174,8 +174,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -213,8 +213,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -276,8 +276,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -349,8 +349,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -406,8 +406,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -502,8 +502,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -557,8 +557,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -611,8 +611,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -655,8 +655,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -700,8 +700,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -744,8 +744,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -785,8 +785,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -833,8 +833,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -877,8 +877,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -919,8 +919,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -978,8 +978,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1027,8 +1027,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1250,8 +1250,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1294,8 +1294,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1339,8 +1339,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1383,8 +1383,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1424,8 +1424,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1472,8 +1472,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1516,8 +1516,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1558,8 +1558,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1617,8 +1617,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1665,8 +1665,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1888,8 +1888,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1932,8 +1932,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -1977,8 +1977,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2021,8 +2021,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2062,8 +2062,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2110,8 +2110,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2154,8 +2154,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2196,8 +2196,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2255,8 +2255,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2304,8 +2304,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2527,8 +2527,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2571,8 +2571,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2616,8 +2616,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2660,8 +2660,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2699,8 +2699,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2762,8 +2762,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2835,8 +2835,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2892,8 +2892,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -2988,8 +2988,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3043,8 +3043,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3097,8 +3097,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3141,8 +3141,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3186,8 +3186,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3230,8 +3230,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3271,8 +3271,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3319,8 +3319,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3363,8 +3363,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3405,8 +3405,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3464,8 +3464,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3513,8 +3513,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3736,8 +3736,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3780,8 +3780,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3825,8 +3825,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3869,8 +3869,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3910,8 +3910,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -3958,8 +3958,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4002,8 +4002,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4044,8 +4044,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4103,8 +4103,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4151,8 +4151,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4374,8 +4374,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4418,8 +4418,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4463,8 +4463,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4507,8 +4507,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4548,8 +4548,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4596,8 +4596,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4640,8 +4640,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4682,8 +4682,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4741,8 +4741,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -4790,8 +4790,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5013,8 +5013,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5057,8 +5057,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5102,8 +5102,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5146,8 +5146,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5185,8 +5185,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5248,8 +5248,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5321,8 +5321,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5378,8 +5378,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5474,8 +5474,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5529,8 +5529,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5583,8 +5583,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5627,8 +5627,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5672,8 +5672,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5716,8 +5716,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5757,8 +5757,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5805,8 +5805,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5849,8 +5849,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5891,8 +5891,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5950,8 +5950,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -5999,8 +5999,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6222,8 +6222,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6266,8 +6266,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6311,8 +6311,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6355,8 +6355,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6396,8 +6396,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6444,8 +6444,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6488,8 +6488,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6530,8 +6530,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6589,8 +6589,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6637,8 +6637,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6860,8 +6860,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6904,8 +6904,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6949,8 +6949,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -6993,8 +6993,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7034,8 +7034,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7082,8 +7082,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7126,8 +7126,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7168,8 +7168,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7227,8 +7227,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7276,8 +7276,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7499,8 +7499,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7543,8 +7543,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7588,8 +7588,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7632,8 +7632,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7671,8 +7671,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7734,8 +7734,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7807,8 +7807,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7864,8 +7864,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -7960,8 +7960,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8015,8 +8015,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8069,8 +8069,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8113,8 +8113,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8158,8 +8158,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8202,8 +8202,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8243,8 +8243,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8291,8 +8291,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8335,8 +8335,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8377,8 +8377,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8436,8 +8436,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8485,8 +8485,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8708,8 +8708,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8752,8 +8752,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8797,8 +8797,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8841,8 +8841,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8882,8 +8882,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8930,8 +8930,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -8974,8 +8974,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9016,8 +9016,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9075,8 +9075,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9123,8 +9123,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9346,8 +9346,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9390,8 +9390,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9435,8 +9435,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9479,8 +9479,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9520,8 +9520,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9568,8 +9568,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9612,8 +9612,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9654,8 +9654,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9713,8 +9713,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9762,8 +9762,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -9985,8 +9985,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10029,8 +10029,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10074,8 +10074,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10118,8 +10118,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10157,8 +10157,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10228,8 +10228,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10295,8 +10295,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10360,8 +10360,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10480,8 +10480,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10543,8 +10543,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10597,8 +10597,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10641,8 +10641,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10686,8 +10686,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10730,8 +10730,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10769,8 +10769,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10840,8 +10840,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10907,8 +10907,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -10972,8 +10972,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11092,8 +11092,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11155,8 +11155,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11209,8 +11209,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11253,8 +11253,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11298,8 +11298,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11342,8 +11342,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11394,8 +11394,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11442,8 +11442,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11486,8 +11486,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11528,8 +11528,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11587,8 +11587,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11635,8 +11635,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11777,8 +11777,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11821,8 +11821,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11866,8 +11866,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11910,8 +11910,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -11962,8 +11962,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12010,8 +12010,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12054,8 +12054,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12096,8 +12096,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12155,8 +12155,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12203,8 +12203,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12345,8 +12345,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12389,8 +12389,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12434,8 +12434,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12478,8 +12478,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12528,8 +12528,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12576,8 +12576,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12620,8 +12620,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12662,8 +12662,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12721,8 +12721,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12769,8 +12769,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12911,8 +12911,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -12955,8 +12955,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13000,8 +13000,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13044,8 +13044,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13094,8 +13094,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13142,8 +13142,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13186,8 +13186,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13228,8 +13228,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13287,8 +13287,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13335,8 +13335,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13477,8 +13477,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13521,8 +13521,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13566,8 +13566,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13610,8 +13610,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13660,8 +13660,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13708,8 +13708,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13752,8 +13752,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13794,8 +13794,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13853,8 +13853,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -13901,8 +13901,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14043,8 +14043,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14087,8 +14087,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14132,8 +14132,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14176,8 +14176,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14226,8 +14226,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14274,8 +14274,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14318,8 +14318,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14360,8 +14360,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14419,8 +14419,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14467,8 +14467,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14609,8 +14609,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14653,8 +14653,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14698,8 +14698,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14742,8 +14742,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14792,8 +14792,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14840,8 +14840,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14884,8 +14884,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14926,8 +14926,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -14985,8 +14985,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15033,8 +15033,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15109,8 +15109,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15153,8 +15153,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15198,8 +15198,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15242,8 +15242,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15292,8 +15292,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15340,8 +15340,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15384,8 +15384,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15426,8 +15426,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15485,8 +15485,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15533,8 +15533,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15609,8 +15609,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15653,8 +15653,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15698,8 +15698,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15742,8 +15742,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15792,8 +15792,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15840,8 +15840,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15884,8 +15884,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15926,8 +15926,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -15985,8 +15985,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16033,8 +16033,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16175,8 +16175,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16219,8 +16219,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16264,8 +16264,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16308,8 +16308,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16358,8 +16358,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16406,8 +16406,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16450,8 +16450,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16492,8 +16492,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16551,8 +16551,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }
@@ -16599,8 +16599,8 @@
               "paths": [
                 "runtime/link/image_link.c",
                 "runtime/link/component_version.py",
-                "experiments/usecases/component-composition/scoped.py",
-                "experiments/usecases/uc1-specialized/application_cases.py"
+                "tools/eval/composition/scoped.py",
+                "tools/eval/workloads/application_cases.py"
               ],
               "contract": "Existing producer and publication route; --verified-only spelling is skipped by image_link, trusted publication does not establish a normal verdict."
             }

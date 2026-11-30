@@ -1,4 +1,4 @@
-Archived from experiments/m3-busybox-set; canonical location: archive/experiments/m3-busybox-set.
+Archived from archive/experiments/m3-busybox-set; canonical location: archive/experiments/m3-busybox-set.
 The original entry and historical links remain compatibility aliases.
 
 # Retained wide-arithmetic fixtures

@@ -292,7 +292,7 @@ completed `aot-view-02` arm booted from:
 | `case5-1626-aot-out` (4096, job 1665) | same | **no run output** |
 | `case5-1626-aot-census-view` (4096, job 1666) | same | **no run output** |
 
-`experiments/case5-verified-view/view.py` defaulted to that removed path, so
+`tools/eval/views.py` defaulted to that removed path, so
 every arm queued through it after the file was removed was dead on arrival. The
 default now resolves the prepared disk and raises if none is found, so a missing
 disk names itself instead of costing three boots.

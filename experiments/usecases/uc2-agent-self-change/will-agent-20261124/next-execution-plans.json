@@ -18,7 +18,7 @@
     "limits": "Item19 remains open; no complete equivalence proof or performance outcome. Use the existing service workloads, memory, CPUs and input data disk.",
     "command": [
       "python3",
-      "experiments/usecases/uc1-specialized/application_cases.py",
+      "tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--image",
@@ -63,7 +63,7 @@
     "limits": "Item19 remains open; no complete equivalence proof or performance outcome. Use the existing service workloads, memory, CPUs and input data disk.",
     "command": [
       "python3",
-      "experiments/usecases/uc1-specialized/application_cases.py",
+      "tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--image",

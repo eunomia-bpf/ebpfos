@@ -4,7 +4,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 
 <a id="readme"></a>
 
-## Original report: `experiments/proto/archive/native-abi/core-verifier-size/README.md`
+## Original report: `experiments/proto/archive/native-abi/core-verifier-size/analysis.md`
 
 <a id="readme-large-core-functions-and-block-boundaries"></a>
 # Large core functions and block boundaries

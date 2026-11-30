@@ -216,7 +216,7 @@ reader's peak and not the new reader's performance. Raw inputs and outputs:
 The committed queued target `components-history-report` runs:
 
 ```
-python3 experiments/usecases/component-composition/report.py --catalog /workspaces/store/trees/edit-loop-native/inputs/components/catalog.json.gz --out /workspaces/store/trees/edit-loop-native/raw/component-history-221
+python3 tools/eval/composition/report.py --catalog /workspaces/store/trees/edit-loop-native/inputs/components/catalog.json.gz --out /workspaces/store/trees/edit-loop-native/raw/component-history-221
 ```
 
 Rebuild job 224 completed config, Native, tools, Source units, export, AOT and
@@ -6795,7 +6795,7 @@ with `T=/workspaces/store/trees/edit-loop-native` and
 per component per side, witnesses armed at each published body.
 
 ```
-python3 experiments/usecases/component-composition/scoped.py \
+python3 tools/eval/composition/scoped.py \
   --tree $T --pair $P --run agent-loopadd5-boot-20261113 --rounds 2 --witness
 ```
 
@@ -7614,13 +7614,13 @@ and 1509, 2026-11-18), the two flags a freeze-image reading needs:
 
 ```
 # the 16-phase half, with the publication instants and the timer's stamps
-python3 experiments/usecases/component-composition/scoped.py \
+python3 tools/eval/composition/scoped.py \
   --tree $T --pair $T/raw/components/pair-four-refresh-20261116/pair.json \
   --run four-scoped-20261118b --rounds 2 --witness
 
 # each injected variant, the changed side admitting verified versions only
 for p in memerr scalar frame-overrun uninit-slot logic; do
-  python3 experiments/usecases/component-composition/scoped.py \
+  python3 tools/eval/composition/scoped.py \
     --tree $T --pair $T/raw/components/pair-case2-$p-filemap.json \
     --run case2-v-$p-20261118 --rounds 1 --witness --verified-only
 done

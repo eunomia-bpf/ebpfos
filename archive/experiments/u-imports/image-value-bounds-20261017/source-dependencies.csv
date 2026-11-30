@@ -1,5 +1,5 @@
 arm,path,sha256,bytes
-before,tools/componentizer/idioms/field_write_table.cpp,cde969bae06d06d507250dc2b5c191a6d8a54a12fdc499f7507268a779ec84e7,103304
+before,tools/componentizer/idioms/effect_field_writes.cpp,cde969bae06d06d507250dc2b5c191a6d8a54a12fdc499f7507268a779ec84e7,103304
 before,tools/componentizer/idioms/../btf_image.h,1c6669c7299805a26985f0380dcba6a6d190dc220af1a1296e95f26cf3dea68a,6730
 before,kernel/tools/lib/bpf/btf.h,15962b245b5bbcd7d4074715c1a7bf23c09e22c219584827b5f99e74f5120184,23774
 before,kernel/tools/include/linux/types.h,600657befe297d20508b4f45da12c55d0b0fa1d051574803846de7ea21692bba,1997
@@ -119,7 +119,7 @@ before,tools/componentizer/idioms/../native_set/read_globals.h,76899a8130b6bb9d3
 before,tools/componentizer/idioms/../native_set/../idioms/global_read_address_cells.h,993988316aaf5ce08cbcb669ebbaa33b9f6bd1cef045381b3be4157d0993d599,7305
 before,tools/componentizer/idioms/../native_set/../idioms/readonly_source_types.h,fc9409d10f86c66285d5fec4f340ed6728be5e2d2525a6919546b0968cf964c1,1778
 before,tools/componentizer/idioms/../native_set/../idioms/bounded_writer_offsets.h,e888cfc8c8f6a5e4ce10404427c75a06750a807f93ab1ff8bc77f9d06616fd49,8579
-after,tools/componentizer/idioms/field_write_table.cpp,0d15a48dfc38c0076c56e3aa803a4e88020ba0b993c7375b652023ccef2ae10e,104321
+after,tools/componentizer/idioms/effect_field_writes.cpp,0d15a48dfc38c0076c56e3aa803a4e88020ba0b993c7375b652023ccef2ae10e,104321
 after,tools/componentizer/idioms/../btf_image.h,1c6669c7299805a26985f0380dcba6a6d190dc220af1a1296e95f26cf3dea68a,6730
 after,kernel/tools/lib/bpf/btf.h,15962b245b5bbcd7d4074715c1a7bf23c09e22c219584827b5f99e74f5120184,23774
 after,kernel/tools/include/linux/types.h,600657befe297d20508b4f45da12c55d0b0fa1d051574803846de7ea21692bba,1997

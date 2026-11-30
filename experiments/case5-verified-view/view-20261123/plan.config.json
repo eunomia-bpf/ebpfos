@@ -1,1 +1,25 @@
-plan.json
+{
+  "question":"Publish the census-verified service-path definition set to the container scope and compare inside/outside with trusted services beside it against Native",
+  "kernel":"c6426300d83284b1a41d6fc039ca20944912e017",
+  "image":"existing04-isolation; one image/base in phobos, Native/AOT arms sequentially",
+  "census":1802,
+  "path_table":"experiments/case5-verified-view/census1802-all-paths-definitions.csv",
+  "matched_definitions":2218,
+  "requested_verified_definitions":1368,
+  "membership_result":"prepared/requests.json and publication-definitions.csv; actual map/entry/publication counts remain runtime observations",
+  "arms":[
+    {"name":"native-out","image":"native","container_rule":false,"trusted_peer_rule":false},
+    {"name":"aot-out","image":"aot","container_rule":false,"trusted_peer_rule":false},
+    {"name":"aot-census-view","image":"aot","container_rule":"existing cgroup rule for the requested1368 definitions only","trusted_peer_rule":false}
+  ],
+  "workloads":["same nginx/container overlayfs read/write/fsync/mmap and lookup/permission/copy-up operations","trusted nginx/PostgreSQL beside the container using existing binaries and setup","prebuilt retained selftest/reproducer cases with identical inputs in all arms"],
+  "settings":"reuse existing application/correctness runner budgets, clients, disks and CPU/memory settings, record them unchanged; no tuning",
+  "source_inputs":"existing prepared image files.json and existing ELF/BTF only; no producer or code rewriting",
+  "reproducers":"reproducers.json; report kernel function presence independently of retained executable availability",
+  "record":["census-to-loader map and excluded names","actual loaded flags/tier and independent member/provider verdicts","scope placement and publication/restoration receipt","container throughput/latency/errors and file bytes","trusted peer throughput/latency versus Native","per-reproducer rc/TAP/skip/stdout and exact payload input","kernel logs, guest memory and host contention","all unresolved/unreplaced and native fallback paths"],
+  "limits":["partial definition selection is not a complete verified execution boundary","--verified-only on the frozen image-link is compatibility spelling and does not enforce a tier gate","trusted runtime loading is distinct from a historical normal-verifier acceptance","native and view both failing a patched historical reproducer is not evidence of exploit blocking by the view","no new vulnerable kernel, image, source tree or reproducers are built"],
+  "gvisor_vm":"use existing prebuilt runtime/data only when already retained; otherwise name the missing artifact, no build/new image",
+  "report_only":true,
+  "pipeline_integration":false,
+  "build":false
+}

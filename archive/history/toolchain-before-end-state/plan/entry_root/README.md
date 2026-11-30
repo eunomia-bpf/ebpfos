@@ -32,7 +32,7 @@ same root requirement as an LLVM atomic instruction; P's lowering and the
 stock verifier still check the actual operation and its memory access.
 The whole-kernel load census uses this mode by default with 16 values of
 4096 bytes. Pass `--checked-output-root 0` to measure the unbound entry.
-`archive/experiments/p-planner/entry-root/build-current.sh` records one exact build;
+`archive/history/retired-experiments/p-planner/entry-root/build-current.sh` records one exact build;
 `run-current-kvm.sh` replays it on the saved current kernel image.
 `build-timer-current.sh` uses the same pass for a saved `hrtimer_active`
 closure. With `P_ROOT_INTERNALIZE_TARGET=1`, the pass internalizes the target

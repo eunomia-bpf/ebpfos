@@ -218,7 +218,7 @@ BusyBox execution were not rerun.
 
 The figures below are the largest `affected_executed` value for a matching
 form in `archive/experiments/p-planner/busybox-unmapped-ranked.tsv`. Rows overlap, so
-they cannot be added. `experiments/a-asm/form-coverage.tsv` supplies the
+they cannot be added. `archive/history/retired-experiments/a-asm/form-coverage.tsv` supplies the
 independent source mnemonic inventory.
 
 | Machine effect | Largest matching BusyBox form | Source inventory |
@@ -1816,7 +1816,7 @@ are not the per-function cut admission census. Raw commands, reports and tests:
 `results/q-kop-frontier-records-20261005/`.
 
 The audit also found legacy deleted-generator references in
-`experiments/m2-busybox-set/rerun.py` and `experiments/i-indirect/rerun.py`.
+`experiments/m2-busybox-set/rerun.py` and `archive/experiments/i-indirect/rerun.py`.
 The former has another lane's in-progress edits; neither wrapper was invoked
 in this step. They must consume the current C++ pipeline or saved reports
 when migrated. The eleven replacement headers already come from the C++ data

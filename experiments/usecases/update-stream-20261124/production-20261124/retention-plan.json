@@ -9,7 +9,7 @@
       "stage": 1,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -36,7 +36,7 @@
       "stage": 4,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -63,7 +63,7 @@
       "stage": 8,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -90,7 +90,7 @@
       "stage": 9,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -117,7 +117,7 @@
       "stage": 10,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -144,7 +144,7 @@
       "stage": 11,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -171,7 +171,7 @@
       "stage": 12,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -199,7 +199,7 @@
       "stage": 13,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -227,7 +227,7 @@
       "stage": 14,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -255,7 +255,7 @@
       "stage": 16,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -283,7 +283,7 @@
       "stage": 17,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -311,7 +311,7 @@
       "stage": 18,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -339,7 +339,7 @@
       "stage": 19,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -367,7 +367,7 @@
       "stage": 20,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",

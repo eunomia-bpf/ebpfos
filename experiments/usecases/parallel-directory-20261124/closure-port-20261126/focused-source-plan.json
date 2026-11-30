@@ -8,7 +8,7 @@
   "fragment_rows": 5,
   "command": [
     "python3",
-    "experiments/usecases/component-composition/update_stream.py",
+    "tools/eval/composition/update_stream.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--plan",

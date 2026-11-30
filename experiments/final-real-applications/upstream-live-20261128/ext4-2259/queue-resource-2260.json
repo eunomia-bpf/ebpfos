@@ -7,7 +7,7 @@
       "--as=4294967296",
       "--",
       "python3",
-      "experiments/final-real-applications/upstream-live-20261128/live-report.py",
+      "tools/eval/workloads/live_report.py",
       "--primary",
       "postgres",
       "--source",

@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | C++ image-wide pointer authority and conservative nullability candidates; NULL/initialization/opaque writes included; poison is no pointee proof | Unmeasured; no verifier promotion or WK batch | Existing strict control: checked insertion and canonical reads each 64/64; this step is host analysis only |
 
-The [compiler tool](../../../tools/componentizer/idioms/field_write_table.cpp)
+The [compiler tool](../../../tools/componentizer/idioms/effect_field_writes.cpp)
 adds optional pointer-authority and nullability outputs without changing the
 existing scalar output or source IR. All source functions are visited once;
 unknown aliases/partial/bulk/assembly writers conservatively taint candidates.

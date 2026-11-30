@@ -13,7 +13,7 @@ an old actor still holds that address.
 <a id="px1-futex-address-reuse--what-happened"></a>
 ## What happened
 
-In [bd4006ce](https://github.com/eunomia-bpf/ebpfos/commit/bd4006ce), the native KVM [address reuse prototype](../../experiments/proto/archive/process-versions/futex-address-reuse/README.md)
+In [bd4006ce](https://github.com/eunomia-bpf/ebpfos/commit/bd4006ce), the native KVM [address reuse prototype](../../experiments/proto/archive/process-versions/futex-address-reuse/analysis.md)
 on 2026-10-10 ran 36 cases. Raw:
 `results/px1-futex-address-reuse-20261010a/console.log.gz`; field-level checks
 and timing ranges are in that directory's `analysis.json`.
@@ -96,7 +96,7 @@ A sleeping caller can retain the original predicate pointer after its kernel wai
 <a id="px1-futex-key-saved-pointer--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd), the native KVM [futex-word-migration prototype](../../experiments/proto/archive/process-versions/futex-word-migration/README.md) compared forty candidate/reference cases. The copy-only queue failure is recorded separately in [futex word copying](futex-address-and-wait-state.md#futex-word-copy-registration). Raw: `results/px1-futex-word-migration-20261010a/console.log.gz`.
+On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd), the native KVM [futex-word-migration prototype](../../experiments/proto/archive/process-versions/futex-word-migration/analysis.md) compared forty candidate/reference cases. The copy-only queue failure is recorded separately in [futex word copying](futex-address-and-wait-state.md#futex-word-copy-registration). Raw: `results/px1-futex-word-migration-20261010a/console.log.gz`.
 
 <a id="px1-futex-key-saved-pointer--root-cause"></a>
 ## Root cause
@@ -170,7 +170,7 @@ registrations belong to different objects.
 <a id="px1-futex-requeue-not-inverse--what-happened"></a>
 ## What happened
 
-The native KVM [partial-requeue prototype](../../experiments/proto/archive/process-versions/futex-partial-requeue-rollback/README.md)
+The native KVM [partial-requeue prototype](../../experiments/proto/archive/process-versions/futex-partial-requeue-rollback/analysis.md)
 on 2026-10-10 ran 32 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63.
 [9da3fecf](https://github.com/eunomia-bpf/ebpfos/commit/9da3fecf)
 records native C++17/GCC 13.3.0, four-vCPU KVM and QEMU 8.2.2.
@@ -274,7 +274,7 @@ Moving a sleeping wait registration does not update the arguments saved for a la
 <a id="px1-futex-restart-address-deadline--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [bf6c82f2](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2), the native KVM [futex-signal-restart prototype](../../experiments/proto/archive/process-versions/futex-signal-restart/README.md)
+On 2026-10-10 [bf6c82f2](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2), the native KVM [futex-signal-restart prototype](../../experiments/proto/archive/process-versions/futex-signal-restart/analysis.md)
 moved a sleeping shared-futex waiter from an original word to a replacement,
 then interrupted it about 80 ms into a 200 ms timed wait. Eight cases of
 stop/continue resumed through `restart_syscall` at the original key, despite
@@ -337,7 +337,7 @@ deadline alone does not preserve the call's observable outcome.
 <a id="px1-futex-restart-mapping-state--what-happened"></a>
 ## What happened
 
-The native KVM [unmap/restart prototype](../../experiments/proto/archive/process-versions/futex-unmap-restart/README.md)
+The native KVM [unmap/restart prototype](../../experiments/proto/archive/process-versions/futex-unmap-restart/analysis.md)
 on 2026-10-10 ran 30 candidate/reference cases.
 [8ac0566a](https://github.com/eunomia-bpf/ebpfos/commit/8ac0566a)
 records native C++17/GCC 13.3.0 and four-vCPU KVM with Linux
@@ -441,7 +441,7 @@ then consume a new object's wake after that address is reused.
 <a id="px1-futex-unmap-registration--what-happened"></a>
 ## What happened
 
-In [48b5b01e](https://github.com/eunomia-bpf/ebpfos/commit/48b5b01e), the native KVM [unmapped-waiter prototype](../../experiments/proto/archive/process-versions/futex-unmapped-waiter/README.md)
+In [48b5b01e](https://github.com/eunomia-bpf/ebpfos/commit/48b5b01e), the native KVM [unmapped-waiter prototype](../../experiments/proto/archive/process-versions/futex-unmapped-waiter/analysis.md)
 on 2026-10-10 ran 32 cases with 96 old/new/reference threads. Raw evidence:
 `results/px1-futex-unmapped-waiter-20261010a/console.log.gz`; all case fields and
 timings are checked in that directory's `analysis.json`.
@@ -524,7 +524,7 @@ while dropping the captured futex bitset changed selective wake behavior.
 <a id="px1-futex-wake-bitset-state--what-happened"></a>
 ## What happened
 
-The native KVM [selective-wake prototype](../../experiments/proto/archive/process-versions/futex-requeue-bitset/README.md)
+The native KVM [selective-wake prototype](../../experiments/proto/archive/process-versions/futex-requeue-bitset/analysis.md)
 on 2026-10-10 ran 32 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63.
 [ea2e11bf](https://github.com/eunomia-bpf/ebpfos/commit/ea2e11bf)
 records native C++17/GCC 13.3.0, four-vCPU KVM and QEMU 8.2.2.
@@ -625,7 +625,7 @@ A generic restart flag does not determine every Linux syscall's handled-signal b
 <a id="futex-handled-signal-restart--what-happened"></a>
 ## What happened
 
-In the 2026-10-10 [bf6c82f2 control](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2), handled `SIGUSR1` with `SA_RESTART` returned `EINTR` in all 24 handled shared-futex cases. The eight without explicit retry finished at 80.30–80.46 ms and left no waiter. Explicit new-address/original-deadline retries continued to timeout near 200 ms, preserving those two fields but changing the handled-only API outcome. Evidence: [report](../../experiments/proto/archive/process-versions/futex-signal-restart/README.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`, and its x86 signal-source analysis. All 64 reference/candidate children were reaped; this native process test admitted no eBPF function.
+In the 2026-10-10 [bf6c82f2 control](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2), handled `SIGUSR1` with `SA_RESTART` returned `EINTR` in all 24 handled shared-futex cases. The eight without explicit retry finished at 80.30–80.46 ms and left no waiter. Explicit new-address/original-deadline retries continued to timeout near 200 ms, preserving those two fields but changing the handled-only API outcome. Evidence: [report](../../experiments/proto/archive/process-versions/futex-signal-restart/analysis.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`, and its x86 signal-source analysis. All 64 reference/candidate children were reaped; this native process test admitted no eBPF function.
 
 <a id="futex-handled-signal-restart--root-cause"></a>
 ## Root cause
@@ -662,7 +662,7 @@ Replaying a timed wait with its original relative duration starts a new deadline
 <a id="futex-relative-timeout-replay--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [bf6c82f2](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2) interrupted native shared-futex waits about 80 ms into an original 200 ms timeout. Eight explicit old-address/full-duration retries finished at 280.40–280.71 ms, 80.20–80.49 ms later than their independent reference duration. Eight replacement-address retries using the original monotonic deadline finished at 200.13–200.40 ms. Kernel stop/continue also retained the original duration while restoring the old address. Evidence: [signal-restart report](../../experiments/proto/archive/process-versions/futex-signal-restart/README.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`. Storage remained live; no code was replaced or eBPF admitted.
+On 2026-10-10 [bf6c82f2](https://github.com/eunomia-bpf/ebpfos/commit/bf6c82f2) interrupted native shared-futex waits about 80 ms into an original 200 ms timeout. Eight explicit old-address/full-duration retries finished at 280.40–280.71 ms, 80.20–80.49 ms later than their independent reference duration. Eight replacement-address retries using the original monotonic deadline finished at 200.13–200.40 ms. Kernel stop/continue also retained the original duration while restoring the old address. Evidence: [signal-restart report](../../experiments/proto/archive/process-versions/futex-signal-restart/analysis.md), `results/px1-futex-signal-restart-20261010a/console.log.gz`. Storage remained live; no code was replaced or eBPF admitted.
 
 <a id="futex-relative-timeout-replay--root-cause"></a>
 ## Root cause
@@ -699,7 +699,7 @@ Equal futex word values at different addresses do not identify the same private 
 <a id="futex-word-copy-registration--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd) observed a native KVM task sleeping in `FUTEX_WAIT_PRIVATE` on a word containing 7. Copying to a distinct address, then publishing 8 and waking there, woke zero tasks in all eight copy-only controls. The original wait remained asleep after a deliberate 10 ms hold; a wake at the old address repaired it. Storage remained live. Evidence: [futex report](../../experiments/proto/archive/process-versions/futex-word-migration/README.md), [retained rounds](../history/2026-10-10-proto-futex-word-migration-rounds.md), `results/px1-futex-word-migration-20261010a/console.log.gz`. This was a native process diagnostic, with no code replacement, generated migration or eBPF admission.
+On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd) observed a native KVM task sleeping in `FUTEX_WAIT_PRIVATE` on a word containing 7. Copying to a distinct address, then publishing 8 and waking there, woke zero tasks in all eight copy-only controls. The original wait remained asleep after a deliberate 10 ms hold; a wake at the old address repaired it. Storage remained live. Evidence: [futex report](../../experiments/proto/archive/process-versions/futex-word-migration/analysis.md), [retained rounds](../history/2026-10-10-proto-futex-word-migration-rounds.md), `results/px1-futex-word-migration-20261010a/console.log.gz`. This was a native process diagnostic, with no code replacement, generated migration or eBPF admission.
 
 <a id="futex-word-copy-registration--root-cause"></a>
 ## Root cause

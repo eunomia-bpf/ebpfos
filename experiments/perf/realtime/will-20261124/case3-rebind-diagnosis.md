@@ -96,7 +96,7 @@ today's source.
 
 ## The fixed version, as one component version
 
-`component/prepare.py` splices the three changed definitions into a flat copy
+`../../../../tools/eval/composition/realtime_prepare.py` splices the three changed definitions into a flat copy
 of `kernel/ebpfos/ptview.c` and compiles it through the existing producer (the
 same splice-and-overlay path as `experiments/usecases/mballoc-policy-20261124`).
 `component/publish.py` makes the package that image-link publishes: the loop

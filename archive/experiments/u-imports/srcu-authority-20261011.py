@@ -10,7 +10,7 @@ def pack(n,d):
 def run(n,a):
  p=subprocess.run(list(map(str,a)),capture_output=True);pack(n+'.log',json.dumps(dict(argv=list(map(str,a)),rc=p.returncode)).encode()+b'\n'+p.stdout+p.stderr);p.check_returncode();return p.stdout
 flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','core','irreader','analysis','--system-libs'],text=True))
-run('field-tool-build',['clang++-18',R/'tools/componentizer/idioms/field_write_table.cpp','-I'+str(R/'kernel/tools/lib'),'-I'+str(R/'kernel/tools/include'),*flags,'-std=c++17','-O2','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',B/'field-tool'])
+run('field-tool-build',['clang++-18',R/'tools/componentizer/idioms/effect_field_writes.cpp','-I'+str(R/'kernel/tools/lib'),'-I'+str(R/'kernel/tools/include'),*flags,'-std=c++17','-O2','-l:libbpf.so.1','-lelf','-lz','-lzstd','-o',B/'field-tool'])
 run('host-fields',['python3',R/'tools/componentizer/idioms/test_field_write_table.py','--tool',B/'field-tool','--out',B/'host-fields'])
 run('host-pointers',['python3',R/'tools/componentizer/idioms/test_pointer_field_facts.py','--tool',B/'field-tool','--out',B/'host-pointers'])
 sys.path.insert(0,str(R/'tools/eval/whole_image'))
@@ -59,4 +59,4 @@ with Path(str(P)+'-host.csv').open('w',newline='') as f:
 pack('verdicts.json',json.dumps(rows).encode())
 for p in B.rglob('*'):
  if p.is_file() and ('host-fields' in p.parts or 'host-pointers' in p.parts):pack('host/'+str(p.relative_to(B)),p.read_bytes())
-for p in [R/'tools/componentizer/idioms/field_write_table.cpp',R/'tools/componentizer/idioms/test_field_write_table.py',B/'field-tool',Path(__file__)]:pack('sources/'+p.name,p.read_bytes())
+for p in [R/'tools/componentizer/idioms/effect_field_writes.cpp',R/'tools/componentizer/idioms/test_field_write_table.py',B/'field-tool',Path(__file__)]:pack('sources/'+p.name,p.read_bytes())

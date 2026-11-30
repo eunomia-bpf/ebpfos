@@ -50,7 +50,7 @@ parked in `case4-database` in one arm and absent in the other. They are recorded
 as a **same-version control**, and the two versions as **not measured**, not as
 withdrawn: the pre-stated keep rule never got a candidate arm to judge.
 
-VERIFY owns the fix in `experiments/usecases/uc1-specialized/application_cases.py`
+VERIFY owns the fix in `tools/eval/workloads/application_cases.py`
 (the `title` argument selects `case4-database` when `--switch-application` is
 `database`). After that commit lands on `origin/main`, A and B are rerun once
 each with `--switch-application build`, under this named defect. The builds,

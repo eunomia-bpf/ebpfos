@@ -11,13 +11,13 @@ loaded graph. [Setup refusals](../../archive/experiments/eval/git-mmap-agent-202
 retain both this post-KVM host error and earlier backend CLI output-option
 refusals;those host failures are not verifier rejections oradditional boots.
 
-An orchestration import can select another lane's module without a syntax error. The resulting host-report failure must remain separate from already completed guest loads. Explicit helper loading protects the observed report-layout mismatch without changing compiler or verifier behavior. [Control](../../experiments/proto/archive/loops/loop-counter-direction/README.md).
+An orchestration import can select another lane's module without a syntax error. The resulting host-report failure must remain separate from already completed guest loads. Explicit helper loading protects the observed report-layout mismatch without changing compiler or verifier behavior. [Control](../../experiments/proto/archive/loops/loop-counter-direction/analysis.md).
 
 ## What happened
 
 On 2026-10-10 commit `eed4da38` records the import failure and correction.
 
-The [counter-direction prototype](../../experiments/proto/archive/loops/loop-counter-direction/README.md)
+The [counter-direction prototype](../../experiments/proto/archive/loops/loop-counter-direction/analysis.md)
 finished all eight stock KVM loads and 32,768 matching native comparisons,
 then host postprocessing raised `FileNotFoundError` for `summary.json.gz`.
 The guest archive and prototype's `results.json.gz` were already complete

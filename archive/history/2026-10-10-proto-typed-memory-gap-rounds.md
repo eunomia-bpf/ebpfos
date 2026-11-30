@@ -1,6 +1,6 @@
 # Typed-memory prototype — retained report
 
-Archived on 2026-10-10. The current [report](../../experiments/proto/archive/typed-memory/typed-memory-gap/README.md) remains one page. The original technical content below is preserved verbatim; command paths retain their repository working-directory meaning.
+Archived on 2026-10-10. The current [report](../../experiments/proto/archive/typed-memory/typed-memory-gap/analysis.md) remains one page. The original technical content below is preserved verbatim; command paths retain their repository working-directory meaning.
 
 ## Original README
 

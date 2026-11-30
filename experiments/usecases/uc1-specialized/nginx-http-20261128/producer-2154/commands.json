@@ -3,7 +3,7 @@
     "inet_accept",
     [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+      "/workspaces/repository/tools/eval/composition/source.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--out",
@@ -26,7 +26,7 @@
     "tcp_close",
     [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+      "/workspaces/repository/tools/eval/composition/source.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--out",

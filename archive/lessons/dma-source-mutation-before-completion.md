@@ -5,7 +5,7 @@ if the CPU overwrites it before the device has finished reading.
 
 ## What happened
 
-On 2026-10-10, the [native source-lifetime control](../../experiments/proto/archive/native-abi/device-dma-source-lifetime/README.md)
+On 2026-10-10, the [native source-lifetime control](../../experiments/proto/archive/native-abi/device-dma-source-lifetime/analysis.md)
 passed 64 cases / 128 joined transfers in a four-vCPU KVM guest. Each case
 sent 256 coherent RAM bytes into QEMU EDU, waited for completion, and copied
 the device buffer back to a separate poisoned destination.

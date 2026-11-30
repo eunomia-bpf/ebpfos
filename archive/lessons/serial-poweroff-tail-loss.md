@@ -7,7 +7,7 @@ the serial console. Successful guest work does not supply missing evidence.
 
 On 2026-10-10, [7c14160c](https://github.com/eunomia-bpf/ebpfos/commit/7c14160c0100a201730b9297ae963014be0a3562)
 retained the failed export beside the corrected fresh KVM run.
-The first [REP store run](../../experiments/proto/archive/native-abi/rep-stos-fault-progress/README.md)
+The first [REP store run](../../experiments/proto/archive/native-abi/rep-stos-fault-progress/analysis.md)
 reported `PX3_EXIT=0`, began its base64 log export, and powered off before
 `LOGS_END` reached the host. The exact `[    2.469396] reboot: Power down`
 notice appeared inside the output, followed by a truncated archive tail.

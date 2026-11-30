@@ -2,7 +2,7 @@
 
 Recorded 2026-11-20, after the 09:39 accident it caused.
 
-`experiments/edit-loop/pipeline_run.sh` execs `step_profile record -- … make … image`
+`tools/aot/pipeline_run.sh` execs `step_profile record -- … make … image`
 directly (line 60). It accepts extra words after the output path only as make targets via
 `IMAGE_TARGETS`, so `pipeline_run.sh TREE OUT config boot --dry-run-flag` runs `config`
 and `boot` **for real**; make ignores the unknown extra word and prints nothing alarming.

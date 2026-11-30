@@ -15,7 +15,7 @@ extract six method closures, then asks the LLVM BPF backend for objects.
 Run:
 
 ```sh
-sh experiments/kfifo-source-closure/run.sh .build/m3-nullblk-x86_64 results/kfifo-source-closure-<run>
+sh archive/experiments/kfifo-source-closure/run.sh .build/m3-nullblk-x86_64 results/kfifo-source-closure-<run>
 ```
 
 The output keeps the exact source, Kbuild command, front end and pass hashes;
@@ -57,7 +57,7 @@ after this cleanup. The source method's BPF instructions are unchanged.
 Run:
 
 ```sh
-sh experiments/kfifo-source-closure/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-source-linear-<run>
+sh archive/experiments/kfifo-source-closure/run-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-source-linear-<run>
 ```
 
 The four-vCPU KVM run in `results/kfifo-source-linear-final-20261001/` loaded

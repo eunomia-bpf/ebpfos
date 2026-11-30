@@ -1,10 +1,10 @@
 # A numeric-switch probability hint disappeared before native code generation
 
-A source probability hint is not a retained profile or a changed instruction sequence. Here the hint disappeared during optimization, yet two timing sites with identical unlinked text still produced some negative paired contrasts. Attributing those differences to a shortcut would price an optimization that did not appear. [Analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/README.md).
+A source probability hint is not a retained profile or a changed instruction sequence. Here the hint disappeared during optimization, yet two timing sites with identical unlinked text still produced some negative paired contrasts. Attributing those differences to a shortcut would price an optimization that did not appear. [Analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/analysis.md).
 
 ## What happened
 
-The 2026-10-10 [publication 15d4d364](https://github.com/eunomia-bpf/ebpfos/commit/15d4d3643a5851fcc23d2484314ebb80ca0f8cc6), [prototype analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/README.md),
+The 2026-10-10 [publication 15d4d364](https://github.com/eunomia-bpf/ebpfos/commit/15d4d3643a5851fcc23d2484314ebb80ca0f8cc6), [prototype analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/analysis.md),
 [timing summary](../../experiments/proto/archive/dispatch/native-dispatch-probability/results.csv),
 [paired source variants](../../experiments/proto/archive/dispatch/native-dispatch-probability/dispatch.csv),
 [mismatch contrasts](../../experiments/proto/archive/dispatch/native-dispatch-probability/mismatch.csv),
@@ -12,7 +12,7 @@ The 2026-10-10 [publication 15d4d364](https://github.com/eunomia-bpf/ebpfos/comm
 [warmup](../../experiments/proto/archive/dispatch/native-dispatch-probability/warmup.csv),
 [sharing](../../experiments/proto/archive/dispatch/native-dispatch-probability/sharing.csv),
 [all samples](../../experiments/proto/archive/dispatch/native-dispatch-probability/samples.csv),
-[inputs](../../experiments/proto/archive/dispatch/native-dispatch-probability/inputs.csv),
+[inputs](../../experiments/proto/archive/dispatch/native-dispatch-probability/config.csv),
 [orders](../../experiments/proto/archive/dispatch/native-dispatch-probability/permutations.csv),
 [functions](../../experiments/proto/archive/dispatch/native-dispatch-probability/functions.csv),
 [optimized IR](../../experiments/proto/archive/dispatch/native-dispatch-probability/ir.csv),
@@ -94,7 +94,7 @@ Adding a numeric hint is cheap but requires checking whether profile metadata an
 
 ## Decision and rule location
 
-Report discarded metadata and unchanged unlinked code rather than a hint benefit, keeping every paired site/window contrast. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/README.md) owns this control's scope; [Design P2–P4/P6/P9](../../docs/design.md) owns semantics and performance;
+Report discarded metadata and unchanged unlinked code rather than a hint benefit, keeping every paired site/window contrast. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/analysis.md) owns this control's scope; [Design P2–P4/P6/P9](../../docs/design.md) owns semantics and performance;
 [AGENTS.md](../../AGENTS.md) owns evidence scope. No product/kernel change or
 new product gate.
 

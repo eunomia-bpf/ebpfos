@@ -6,7 +6,7 @@ and independently verified global programs have equal code sizes.
 
 ## What happened
 
-The [repeated-loop prototype](../../experiments/proto/archive/loops/repeated-loop-calls/README.md)
+The [repeated-loop prototype](../../experiments/proto/archive/loops/repeated-loop-calls/analysis.md)
 compiled static/global pairs with 1, 2, 8, 32 and 128 call sites to the same
 nine-slot unsigned recurrence loop. Its count mask is part of the toy source
 operation. All ten callee bodies were byte-identical, with one emitted copy

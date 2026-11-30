@@ -1,6 +1,6 @@
 # A remote invalidation request and its queue lock do not establish completion
 
-The [remote TLB prototype](../../experiments/proto/archive/native-abi/remote-tlb-completion/README.md)
+The [remote TLB prototype](../../experiments/proto/archive/native-abi/remote-tlb-completion/analysis.md)
 separates a page-table store, asynchronous remote dispatch and acknowledgment
 of the actual `INVLPG`. An access that already follows the new PTE can also
 precede the remote operation; freshness does not identify completion.

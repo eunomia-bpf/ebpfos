@@ -1,4 +1,4 @@
-Archived from experiments/arena-fault-semantics; canonical location: archive/experiments/arena-fault-semantics.
+Archived from archive/experiments/arena-fault-semantics; canonical location: archive/experiments/arena-fault-semantics.
 The original entry and historical links remain compatibility aliases.
 
 # Retired arena compatibility experiment

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Function facts of bitcode modules, one TSV row per function, for the
-// private-copy census (experiments/private-copies/causes.py).
+// private-copy census (archive/experiments/private-copies/causes.py).
 //   module_facts units LIST    one line per unit dir; prints, per unit, each
 //                              non-intrinsic function of lowered.bc, the
 //                              definitions of the packaged load.bc and the

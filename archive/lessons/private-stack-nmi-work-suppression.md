@@ -6,7 +6,7 @@ Preserved private-stack words do not establish that required nested work ran. A 
 
 The 2026-10-10 [e6b47f92](https://github.com/eunomia-bpf/ebpfos/commit/e6b47f92) commit records the following control.
 
-The [NMI private-stack prototype](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md)
+The [NMI private-stack prototype](../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md)
 delivers 768 actual APIC NMIs across native, same-program and distinct-program
 controls. Every NMI interrupts a task function with sixteen volatile stack
 words live across the native NMI-request call. Task IRQs are disabled; the
@@ -42,7 +42,7 @@ GCC 13.3.0, Clang 18.1.3, QEMU 8.2.2. No image copy or whole-image run.
 
 ## Root cause
 
-The measured raw-tracepoint path checks per-program recursion before executing the compiled body. Actual hardware delivery and the native handler therefore succeed while the same compiled program contributes no inner work. Its zero value errors are consistent with suppressed execution, not a demonstration of safe simultaneous use of one private frame. The [probe, controller and exact JIT analysis](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md) distinguish handler fires, body calls and misses. The source array is 128 bytes, while compiler spills produce the measured 344-byte frame; source-local size alone does not describe the storage at risk.
+The measured raw-tracepoint path checks per-program recursion before executing the compiled body. Actual hardware delivery and the native handler therefore succeed while the same compiled program contributes no inner work. Its zero value errors are consistent with suppressed execution, not a demonstration of safe simultaneous use of one private frame. The [probe, controller and exact JIT analysis](../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md) distinguish handler fires, body calls and misses. The source array is 128 bytes, while compiler spills produce the measured 344-byte frame; source-local size alone does not describe the storage at risk.
 
 ## Options and trade-offs
 
@@ -50,7 +50,7 @@ Keeping the guard preserves stock storage safety but drops all nested compiled w
 
 ## Decision and rule location
 
-The [prototype README](../../experiments/proto/archive/native-abi/private-stack-nmi/README.md) and CSV retain the observed suppression and separate-instance control. [Design execution/context](../../docs/design.md) owns faithful compiled entry; [AGENTS.md](../../AGENTS.md) owns unchanged stock safety and honest evidence. No runtime implementation or product policy is selected. The [implementation's PX3 questions](../history/2026-10-25-implementation-before-organization.md#px3-prototypes) retain deeper nesting and subprogram storage as open work.
+The [prototype README](../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md) and CSV retain the observed suppression and separate-instance control. [Design execution/context](../../docs/design.md) owns faithful compiled entry; [AGENTS.md](../../AGENTS.md) owns unchanged stock safety and honest evidence. No runtime implementation or product policy is selected. The [implementation's PX3 questions](../history/2026-10-25-implementation-before-organization.md#px3-prototypes) retain deeper nesting and subprogram storage as open work.
 
 ## Notice it early
 

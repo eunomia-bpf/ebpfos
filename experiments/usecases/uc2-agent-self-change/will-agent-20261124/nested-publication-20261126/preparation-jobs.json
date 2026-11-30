@@ -9,7 +9,7 @@
       "request": "/workspaces/store/queue/job-1760/trials/1795675848833272047/request.json",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -37,7 +37,7 @@
       "request": "/workspaces/store/queue/job-1761/trials/1795675850285199262/request.json",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",

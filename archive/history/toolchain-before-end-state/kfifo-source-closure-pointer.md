@@ -14,7 +14,7 @@ data in that page. It applies the same non-code export-metadata cleanup and
 checks that the source method's `.text` bytes are unchanged.
 
 ```sh
-sh experiments/kfifo-source-closure/run-pointer-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-source-pointer-<run>
+sh archive/experiments/kfifo-source-closure/run-pointer-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-source-pointer-<run>
 ```
 
 In `results/kfifo-source-pointer-final-20261001/`, Clang 18.1.3 failed to

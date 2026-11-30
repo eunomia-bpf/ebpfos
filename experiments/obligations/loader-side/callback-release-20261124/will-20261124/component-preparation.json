@@ -15,7 +15,7 @@
       "ready_after":"/workspaces/store/trees/edit-loop-native/raw/04-isolation-build-src-restored.marker",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--map-create-out",
@@ -31,7 +31,7 @@
       "ready_after":"/workspaces/store/trees/edit-loop-native/raw/04-isolation-build-src-restored.marker",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--map-create-register-abi",
@@ -50,7 +50,7 @@
       "ready_after":"/workspaces/store/trees/edit-loop-native/raw/04-isolation-build-src-restored.marker",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--map-create-entry",
@@ -69,7 +69,7 @@
       "name": "loop-candidate",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--config",
@@ -88,7 +88,7 @@
       "name": "loop-runtime-metadata",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--out",
@@ -105,7 +105,7 @@
       "name": "item8-A",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/high_frequency.py",
+        "tools/eval/composition/high_frequency.py",
         "produce",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
@@ -122,7 +122,7 @@
       "name": "item8-B",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/high_frequency.py",
+        "tools/eval/composition/high_frequency.py",
         "produce",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",

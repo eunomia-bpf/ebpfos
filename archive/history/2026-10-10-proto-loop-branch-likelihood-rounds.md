@@ -28,7 +28,7 @@ callee and 372 JIT bytes. Within each mask/linkage combination, caller
 bytes before relocation and callee bytes are identical across hints.
 Static/global callee pairs match; loaded callee bytes match emitted.
 All keep the conditional zero exit plus unconditional backedge seen in
-the [direction prototype](../../experiments/proto/archive/loops/loop-counter-direction/README.md).
+the [direction prototype](../../experiments/proto/archive/loops/loop-counter-direction/analysis.md).
 
 Hints remain in optimized IR. Both branch tests compare remaining count
 with zero: true exits, false enters/continues. Likely-continuation weights

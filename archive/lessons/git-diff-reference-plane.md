@@ -4,7 +4,7 @@ A report check intended to compare regenerated output with committed evidence in
 
 ## What happened
 
-On 2026-10-03 [c9cbc761](https://github.com/eunomia-bpf/ebpfos/commit/c9cbc761) records both failures: a staged change to a frozen assembly deliverable hid drift from the committed version, and a staged copy of a regenerated file produced false drift. The repair changed the sixteen deliverable comparisons from `git diff --quiet -- <path>` to `git diff --quiet HEAD -- <path>`, after regeneration. The retained [assembly status](../history/retired-experiments/a-asm/STATUS.md) states the intended committed baseline. The separate [producer-order problem](checking-reports-before-generation.md) explains why the comparison must also follow regeneration. No KVM or verifier outcome is claimed for this host repair.
+On 2026-10-03 [c9cbc761](https://github.com/eunomia-bpf/ebpfos/commit/c9cbc761) records both failures: a staged change to a frozen assembly deliverable hid drift from the committed version, and a staged copy of a regenerated file produced false drift. The repair changed the sixteen deliverable comparisons from `git diff --quiet -- <path>` to `git diff --quiet HEAD -- <path>`, after regeneration. The retained [assembly status](../history/retired-archive/history/retired-experiments/a-asm/STATUS.md) states the intended committed baseline. The separate [producer-order problem](checking-reports-before-generation.md) explains why the comparison must also follow regeneration. No KVM or verifier outcome is claimed for this host repair.
 
 ## Root cause
 

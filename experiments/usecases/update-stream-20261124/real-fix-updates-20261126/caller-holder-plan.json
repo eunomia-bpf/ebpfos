@@ -5,7 +5,7 @@
   "reason": "Root-selection1807 has changed_members empty; private targets require actual needed caller paths. Existing Components.discover changed-member mode supplies these without C++ changes.",
   "command": [
     "python3",
-    "experiments/usecases/component-composition/prepare.py",
+    "tools/eval/composition/prepare.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--out",

@@ -18,7 +18,7 @@
   "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/20261122-final-real-database",
   "command": [
     "python3",
-    "experiments/perf/attribution/applications.py",
+    "tools/eval/workloads/applications.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--run",

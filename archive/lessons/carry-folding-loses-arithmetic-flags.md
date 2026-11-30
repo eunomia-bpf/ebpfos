@@ -10,7 +10,7 @@ evidence for faithful assembly compilation.
 [Commit 3f47bd8b](https://github.com/eunomia-bpf/ebpfos/commit/3f47bd8bc96adc33bb0b2defbedaf6695103a2fa)
 published the paired native control on 2026-10-10.
 
-The [prototype analysis](../../experiments/proto/archive/native-abi/carry-folded-operand/README.md)
+The [prototype analysis](../../experiments/proto/archive/native-abi/carry-folded-operand/analysis.md)
 and [adjacent CSV](../../experiments/proto/archive/native-abi/carry-folded-operand/measurements.csv)
 record one real four-vCPU KVM guest on 2026-10-10: QEMU 8.2.2,
 AuthenticAMD AMD EPYC 7R12, Linux `b809cfaaf37b-dirty #63`, GCC 13.3.0.

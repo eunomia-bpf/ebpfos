@@ -5,7 +5,7 @@ command still finishes and reports its ordinary completion cause.
 
 ## What happened
 
-On 2026-10-10, the [native bus-master control](../../experiments/proto/archive/native-abi/device-busmaster-completion/README.md)
+On 2026-10-10, the [native bus-master control](../../experiments/proto/archive/native-abi/device-busmaster-completion/analysis.md)
 ran 80 cases / 240 joined DMA commands in a four-vCPU KVM guest. A coherent
 allocation held a seeded source and a poisoned 256-byte destination. All
 16 requests submitted with PCI bus mastering disabled and all 16 disabled

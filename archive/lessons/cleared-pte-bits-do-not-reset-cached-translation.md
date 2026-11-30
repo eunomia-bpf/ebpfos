@@ -12,7 +12,7 @@ published the failed build and completed native control. The separate
 and [guest assessment](../history/data/px3-pte-access-dirty-rearm-20261010-02.md)
 keep their outcomes distinct.
 
-The [PTE A/D prototype](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/README.md)
+The [PTE A/D prototype](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/analysis.md)
 runs 384 native cases / 192 actual hard-timer callbacks in a real KVM AMD
 guest. Every case warms a private translation with a same-value store,
 then clears hardware accessed and dirty bits while keeping the PFN and
@@ -49,7 +49,7 @@ the paired local-invalidation control changes whether the measured access
 rearms them. Unchanged page values do not imply no store. This is a bounded
 single-CPU observation with the PTE sampled before cleanup; extrapolation to
 remote CPUs, cache-hint completion or reclamation would be inferred rather
-than measured. [Setup and complete audit](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/README.md).
+than measured. [Setup and complete audit](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/analysis.md).
 
 ## Options and trade-offs
 
@@ -71,7 +71,7 @@ The existing source-faithful MC/KOperation and ordering requirements remain in
 [the design](../../docs/design.md). The prototype supplies a local negative control
 for A/D observations, not a product lowering or admission gain. Its native
 instruction expectations and cleanup live in the
-[probe and analysis](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/README.md).
+[probe and analysis](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/analysis.md).
 
 ## Notice it early
 

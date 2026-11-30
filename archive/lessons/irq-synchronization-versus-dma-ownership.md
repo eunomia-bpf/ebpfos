@@ -5,7 +5,7 @@ has stopped writing its destination.
 
 ## What happened
 
-On 2026-10-10, the [native EDU IRQ/DMA control](../../experiments/proto/archive/native-abi/device-irq-dma-quiescence/README.md)
+On 2026-10-10, the [native EDU IRQ/DMA control](../../experiments/proto/archive/native-abi/device-irq-dma-quiescence/analysis.md)
 ran 48 cases / 96 joined transfers / 48 actual hard IRQs in a four-vCPU KVM
 guest. Each case submitted a 256-byte DMA into a live poisoned destination.
 In all 16 PCI-mask-plus-synchronize cases and all 16 disable-IRQ-plus-synchronize

@@ -23,7 +23,7 @@ unchanged 1,000,000 limit.
 
 What it teaches: the per-CPU storage and stock guard permit this bounded
 cross-CPU overlap without duplicating the program. This extends the earlier
-[same-CPU NMI measurement](../private-stack-subprogram-nmi/README.md), where
+[same-CPU NMI measurement](../private-stack-subprogram-nmi/analysis.md), where
 the guard suppresses an already-active instance's inner work. It supplies no
 same-CPU nesting, suspended-task stack transfer, typed per-CPU object producer
 or complete compiled NMI entry solution. The native synchronization function

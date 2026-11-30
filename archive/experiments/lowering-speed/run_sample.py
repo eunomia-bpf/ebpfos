@@ -1,6 +1,6 @@
 """Run the types and kernel-globals stage commands on the sample units.
 
-usage: python3 experiments/lowering-speed/run_sample.py --compiler DIR --out DIR
+usage: python3 archive/experiments/lowering-speed/run_sample.py --compiler DIR --out DIR
            [--stages types,kernel-globals] [--jobs N] [--time-passes] [--profile]
            [--env NAME=VALUE]...
 The command and environment are the stage recipe's, as tools/aot/lower_stage.py

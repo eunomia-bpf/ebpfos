@@ -5,7 +5,7 @@ RAM store. Reading and preserving other set bits can acknowledge them instead.
 
 ## What happened
 
-On 2026-10-10, the [native acknowledgment control](../../experiments/proto/archive/native-abi/device-irq-ack-bitfields/README.md)
+On 2026-10-10, the [native acknowledgment control](../../experiments/proto/archive/native-abi/device-irq-ack-bitfields/analysis.md)
 ran 160 cases in four-vCPU KVM. EDU's interrupt-raise register set two real
 pending bits, 0x100 and 0x1, with PCI INTx delivery masked. Directly writing
 0x100 to its acknowledgment register cleared only the target in all 32

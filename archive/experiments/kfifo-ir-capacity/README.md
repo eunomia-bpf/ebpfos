@@ -1,4 +1,4 @@
-Archived from experiments/kfifo-ir-capacity; canonical location: archive/experiments/kfifo-ir-capacity.
+Archived from archive/experiments/kfifo-ir-capacity; canonical location: archive/experiments/kfifo-ir-capacity.
 The original entry and historical links remain compatibility aliases.
 
 # Historical kfifo extent experiments
@@ -23,11 +23,11 @@ inspect the independent manual fixture with current LLVM18:
 
 ```sh
 mkdir -p .build/u-endstate-compiler/extent-removal
-clang++ -O2 experiments/kfifo-ir-capacity/extract.cpp \
+clang++ -O2 archive/experiments/kfifo-ir-capacity/extract.cpp \
   $(llvm-config --cxxflags --ldflags --libs core irreader analysis support --system-libs) \
   -std=c++17 -o .build/u-endstate-compiler/extent-removal/extract
 clang -target bpf -O2 -emit-llvm -c \
-  experiments/kfifo-ir-capacity/dynamic_probe.bpf.c \
+  archive/experiments/kfifo-ir-capacity/dynamic_probe.bpf.c \
   -o .build/u-endstate-compiler/extent-removal/dynamic.bc
 .build/u-endstate-compiler/extent-removal/extract \
   .build/u-endstate-compiler/extent-removal/dynamic.bc \

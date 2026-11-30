@@ -1,6 +1,6 @@
 """Why each private copy in the census was copied (tools/aot/source_imports.h).
 
-usage: python3 experiments/private-copies/causes.py --tree TREE --tool module_facts
+usage: python3 archive/experiments/private-copies/causes.py --tree TREE --tool module_facts
            --work DIR [--jobs N] [--units LIST]
 A copy is a function defined in a unit's packaged module (inputs/prepared/U/
 load.bc) and absent from that unit's own lowered.bc. Its cause is read from

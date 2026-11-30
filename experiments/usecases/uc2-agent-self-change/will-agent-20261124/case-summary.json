@@ -405,7 +405,7 @@
     },
     "idmap_count1_cohort_1875": {
       "status": "only5pairlibbpfcohort submitted;no result yet",
-      "request": "next10-idmap-count1/cohort-1875/request.json",
+      "request": "/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130-queue-records/queue-records/experiments/usecases/uc2-agent-self-change/will-agent-20261124/next10-idmap-count1/cohort-1875/request.json",
       "raw": "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261126-idmap-count1-libbpf-five-pairs",
       "keep_rule": "all5 faster AND median(candidate-control)<=-0.005*median(control),all task/ELF/clientworker/5namedbytes/finalpg/pubrestore good;otherwise withdraw/incomplete",
       "repeat": false,

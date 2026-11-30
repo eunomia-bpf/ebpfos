@@ -104,7 +104,7 @@ committed as
 (the directory the other six variants live in), so the body is rebuildable:
 
 ```
-python3 experiments/usecases/component-composition/versions.py \
+python3 tools/eval/composition/versions.py \
   --tree /workspaces/store/trees/edit-loop-native \
   --holder function:filemap_get_entry --release baseline \
   --out <dir> \

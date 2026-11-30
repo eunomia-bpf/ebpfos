@@ -4,9 +4,9 @@ Unchanged bytes after a compare/exchange mismatch do not make the operation a re
 
 ## What happened
 
-On 2026-10-10, [ee865e2c](https://github.com/eunomia-bpf/ebpfos/commit/ee865e2c1fbd2b87c675b2d8a0a26c53cb0b1c67) published this native KVM control and its 517-row CSV. Eleven compressed files remain under the cited raw run. The fixed guest reports Linux 7.1.8 #63, GCC 13.3 and ld 2.42 under QEMU 8.2.2; no BPF compiler, admission or JIT ran. [Environment and measured scope](../../experiments/proto/archive/native-abi/cmpxchg-readonly-mismatch/README.md).
+On 2026-10-10, [ee865e2c](https://github.com/eunomia-bpf/ebpfos/commit/ee865e2c1fbd2b87c675b2d8a0a26c53cb0b1c67) published this native KVM control and its 517-row CSV. Eleven compressed files remain under the cited raw run. The fixed guest reports Linux 7.1.8 #63, GCC 13.3 and ld 2.42 under QEMU 8.2.2; no BPF compiler, admission or JIT ran. [Environment and measured scope](../../experiments/proto/archive/native-abi/cmpxchg-readonly-mismatch/analysis.md).
 
-The [native compare/exchange control](../../experiments/proto/archive/native-abi/cmpxchg-readonly-mismatch/README.md)
+The [native compare/exchange control](../../experiments/proto/archive/native-abi/cmpxchg-readonly-mismatch/analysis.md)
 uses writable and read-only kernel mappings of one physical page, with
 CR0.WP enabled. All operands are 16-byte aligned and wholly inside a mapped
 64-byte window. Expected values match or deliberately differ from memory;

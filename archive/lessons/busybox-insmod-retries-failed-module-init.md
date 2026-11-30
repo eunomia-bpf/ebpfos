@@ -5,7 +5,7 @@ initialization function when that function returns an error.
 
 ## What happened
 
-The first [BAR decoding control](../../experiments/proto/archive/native-abi/device-bar-decoding-dma/README.md)
+The first [BAR decoding control](../../experiments/proto/archive/native-abi/device-bar-decoding-dma/analysis.md)
 on 2026-10-10 issued one BusyBox `insmod /probe.ko` in its guest init script.
 Its native initializer completed 48 cases / 96 joins, then returned EINVAL
 for 32 assertions based on the wrong all-ones register-read expectation.

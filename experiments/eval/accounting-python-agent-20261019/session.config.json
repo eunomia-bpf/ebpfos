@@ -1,1 +1,40 @@
-session.json
+{
+  "image": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/image-imports71/arch/x86/boot/bzImage",
+  "files": {
+    "v0.o": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/original/entry/1/component/component.o",
+    "v0.tsv": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/original/entry/1/component/fields.tsv",
+    "catalog-v0.json": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/catalog-v0.json",
+    "v1.o": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/bulk/source-private-tail/entry/1/component/component.o",
+    "v1.tsv": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/bulk/source-private-tail/entry/1/component/fields.tsv",
+    "catalog-v1.json": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/catalog-v1.json",
+    "function-link": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/current-counter-controller/controller",
+    "manager.o": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/function_entries.bpf.o",
+    "task-manager.o": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/controller/task_views.bpf.o",
+    "observer.o": "/workspaces/repository/.build/rt-distinct-components-image-20261018-01/groups-demo/observer.o",
+    "function-measure": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/groups-init",
+    "function-measure-real": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/measurement/function-measure",
+    "getgroups-cost": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/getgroups-cost",
+    "python3": "/usr/bin/python3.12",
+    "python-stdlib.zip": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/python-stdlib.zip",
+    "credential_client.py": "/workspaces/repository/experiments/eval/accounting-python-agent-20261019/credential_client.py",
+    "libm.so.6": "/lib/x86_64-linux-gnu/libm.so.6",
+    "libz.so.1": "/lib/x86_64-linux-gnu/libz.so.1",
+    "libexpat.so.1": "/lib/x86_64-linux-gnu/libexpat.so.1",
+    "libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+    "ld.so": "/lib64/ld-linux-x86-64.so.2",
+    "sample-plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/sample-plan.json",
+    "known-cost.ns": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/known-cost.ns",
+    "plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-accounting-python-20261019T162343Z/plan.json"
+  },
+  "controller": "function-link",
+  "manager": "manager.o",
+  "task_manager": "task-manager.o",
+  "catalog": "catalog-v0.json",
+  "measurement": "plan.json",
+  "count_environment": {
+    "RT_LINK_COUNT_PLAN": "/sample-plan.json",
+    "RT_LINK_COUNT_OBJECT": "/observer.o"
+  },
+  "memory_mib": 4096,
+  "timeout_seconds": 900
+}

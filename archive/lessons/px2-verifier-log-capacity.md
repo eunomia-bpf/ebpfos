@@ -144,7 +144,7 @@ On 2026-09-21 [cdd75815](https://github.com/eunomia-bpf/ebpfos/commit/cdd7581535
 
 The September 21 [BTF-support addition](https://github.com/eunomia-bpf/ebpfos/commit/1b38c3823ec3c48e81ffb16e0c54cb13b10da4e5) supplies another diagnostic distinction. BPF_BTF_LOAD uses the same mapped buffer as a later logged BPF_PROG_LOAD retry. The new path explicitly clears that buffer before the retry, explaining that a successful type dump can otherwise hide an early function-info refusal. Its source reports BTF-load failure separately and keeps the initial program load silent. This is an inspected new-path precaution, with no retained stale-buffer execution or claim that a previously published guest was misclassified. The [blanket BTF-input restriction](function-btf-versus-blanket-load-restrictions.md) is a separate interface defect; clearing a log does not repair it.
 
-The later [private-stack entry prototype](../../experiments/proto/archive/native-abi/private-stack-entry/README.md)
+The later [private-stack entry prototype](../../experiments/proto/archive/native-abi/private-stack-entry/analysis.md)
 reproduced this at much smaller proof work: a 99-instruction entry finished
 1,181 processed instructions but returned `ENOSPC` with a 1-MiB level-2
 buffer. Run `results/px3-private-stack-entry-20261010-02/` retains the saturated
@@ -153,7 +153,7 @@ failure. An 8-MiB diagnostic buffer admitted unchanged bytecode and retained
 capacity changed; no instruction/state budget was raised. The earlier failure
 is not classified as a deterministic program rejection.
 
-The [global-loop-bounds prototype](../../experiments/proto/archive/loops/global-loop-bounds/README.md)
+The [global-loop-bounds prototype](../../experiments/proto/archive/loops/global-loop-bounds/analysis.md)
 showed that level 1 can also saturate a 32-MiB buffer while tracing a rejection.
 Two eight-slot global loops reached 1,000,001 processed instructions but
 returned ENOSPC. Re-loading only these objects with stock `BPF_LOG_STATS`
@@ -164,7 +164,7 @@ this budget failure; it does not recover missing earlier named-function
 checks or change WK's attribution requirements. Programs and budgets stayed
 unchanged.
 
-The [paired byte-counter prototype](../../experiments/proto/archive/native-abi/paired-byte-counter/README.md)
+The [paired byte-counter prototype](../../experiments/proto/archive/native-abi/paired-byte-counter/analysis.md)
 reproduced this distinction with a different stock budget: four u8 loops
 retained exactly 8,388,607 bytes in 8-MiB level-one buffers and returned
 ENOSPC while reporting an 8,193-jump sequence. Statistics-only re-loads of

@@ -1,4 +1,4 @@
-Archived from experiments/arena-reserved-page; canonical location: archive/experiments/arena-reserved-page.
+Archived from archive/experiments/arena-reserved-page; canonical location: archive/experiments/arena-reserved-page.
 The original entry and historical links remain compatibility aliases.
 
 # Retired arena compatibility experiment

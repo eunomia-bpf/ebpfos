@@ -8,7 +8,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-00-image",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -35,7 +35,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-00-upstream",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -64,7 +64,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-01-upstream",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -93,7 +93,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-01-image",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -120,7 +120,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-02-image",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -147,7 +147,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-02-upstream",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -176,7 +176,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-03-upstream",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -205,7 +205,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-03-image",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -232,7 +232,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-04-image",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -259,7 +259,7 @@
       "run": "20261126-will-next4-ra-async-build-r2/pair-04-upstream",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",

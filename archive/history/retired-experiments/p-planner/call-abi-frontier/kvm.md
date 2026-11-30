@@ -24,9 +24,9 @@ Reproduce with LLVM 18 `opt`/`llc`, the plugin in
 
 ```sh
 opt -load-pass-plugin=<plugin.so> -passes=p-call-abi-pack,verify -S \
-  archive/experiments/p-planner/call-abi-frontier/probe.ll -o <packed.ll>
+  archive/history/retired-experiments/p-planner/call-abi-frontier/probe.ll -o <packed.ll>
 llc -mtriple=bpf -mcpu=v3 -filetype=obj <packed.ll> -o <probe.o>
-sh archive/experiments/p-planner/call-abi-frontier/run-kvm.sh \
+sh archive/history/retired-experiments/p-planner/call-abi-frontier/run-kvm.sh \
   <results-directory> <kernel-bzImage> <probe.o>
 ```
 

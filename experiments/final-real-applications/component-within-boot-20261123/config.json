@@ -16,7 +16,7 @@
       "image": "aot",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -46,7 +46,7 @@
       "image": "native",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -76,7 +76,7 @@
       "image": "aot",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -106,7 +106,7 @@
       "returncode": 137,
       "retry_command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -137,7 +137,7 @@
       "retry_segment_count": 11,
       "retry3_command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -172,7 +172,7 @@
       "image": "native",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -198,7 +198,7 @@
       "after_successful_completed_gap": 2411,
       "fixed_command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",

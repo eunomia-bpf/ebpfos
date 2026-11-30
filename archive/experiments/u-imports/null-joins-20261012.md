@@ -9,7 +9,7 @@ poison alternatives and NULL-based arithmetic remain unproved. Literal NULL
 alone never supplies a non-null fact. [Key data](null-joins-20261012.csv).
 
 The [argument proof](../../../tools/componentizer/idioms/image_nonnull_arguments.h)
-and [field table](../../../tools/componentizer/idioms/field_write_table.cpp)
+and [field table](../../../tools/componentizer/idioms/effect_field_writes.cpp)
 use this rule. The field controls exposed a second refusal: their separate
 pointer-origin classification still treated a NULL arm as an unknown value.
 Its repaired classification retains the source pointer alternative, then

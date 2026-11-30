@@ -1,1 +1,32 @@
-session.json
+{
+  "image": "/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage",
+  "files": {
+    "v0.o": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/v0.o",
+    "v1.o": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/v1.o",
+    "fields-v0.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/fields-v0.tsv",
+    "fields-v1.tsv": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/fields-v1.tsv",
+    "catalog-v0.json": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/catalog-v0.json",
+    "catalog-v1.json": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/catalog-v1.json",
+    "sample-plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/sample-plan.json",
+    "plan.json": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/plan.json",
+    "known-cost.ns": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/known-cost.ns",
+    "crypto-client": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/crypto-client",
+    "observer.o": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/observer.o",
+    "function-link": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/runtime/controller",
+    "manager.o": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/runtime/function_entries.bpf.o",
+    "function-measure": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/measure/function-measure",
+    "libsodium.so.23": "/workspaces/repository/.build/wk-whole-kernel/wk-agent-evolution-memory-20261018T212833Z/sodium/usr/lib/x86_64-linux-gnu/libsodium.so.23",
+    "libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+    "ld-linux-x86-64.so.2": "/lib64/ld-linux-x86-64.so.2"
+  },
+  "controller": "function-link",
+  "manager": "manager.o",
+  "catalog": "catalog-v0.json",
+  "measurement": "plan.json",
+  "count_environment": {
+    "RT_LINK_COUNT_PLAN": "/sample-plan.json",
+    "RT_LINK_COUNT_OBJECT": "/observer.o"
+  },
+  "memory_mib": 2048,
+  "timeout_seconds": 1200
+}

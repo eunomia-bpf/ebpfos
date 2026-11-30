@@ -2,14 +2,14 @@
 
 A guest can finish every operation successfully while its finite printk
 ring overwrites earlier per-case evidence. A valid exported archive and
-zero exit cannot recover records lost before export. [Observed loss](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/README.md).
+zero exit cannot recover records lost before export. [Observed loss](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/analysis.md).
 
 ## What happened
 
 On 2026-10-10, [bd33daa6](https://github.com/eunomia-bpf/ebpfos/commit/bd33daa629faec296a5b80504258803b4d5434b3)
 published both the incomplete and complete runs below.
 
-The [native CMPXCHG16B control](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/README.md)
+The [native CMPXCHG16B control](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/analysis.md)
 completed 512 operations and reported zero fixture failures in
 `results/px3-cmpxchg16b-alignment-faults-20261010-01/`. The guest exited zero
 and its original log archive passed its full gzip checksum. Nevertheless,
@@ -56,7 +56,7 @@ were already overwritten. The observed 512 reported versus 448 retained
 disagreement is evidence loss, not failed operations or transport damage.
 The first complete gzip checksum covers only the surviving log. The second
 run's separate serial insertion is a different failure and remains retained.
-[Both run analyses and extraction](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/README.md).
+[Both run analyses and extraction](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/analysis.md).
 
 ## Options and trade-offs
 
@@ -67,7 +67,7 @@ the existing boot-time printk ring costs guest memory and preserves the
 actual records without changing Linux operation semantics or verifier limits;
 the unchanged-module repeat demonstrates that choice here. Incremental
 collection could reduce retention pressure but needs reliable draining and
-transport and was not tested. [Actual parameter, sizes and results](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/README.md).
+transport and was not tested. [Actual parameter, sizes and results](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/analysis.md).
 
 The larger-ring repeat does not repair the first run's missing 64 cases.
 The CSV retains both their absence and all surviving observations. Reporting
@@ -77,7 +77,7 @@ product compiler rule follows.
 
 ## Decision and rule location
 
-The prototype's [runner and extract-only procedure](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/README.md)
+The prototype's [runner and extract-only procedure](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/analysis.md)
 use `log_buf_len=1M` and compare retained cases with reported totals. This
 addresses the observed evidence loss rather than adding a product gate.
 [AGENTS.md Execution evidence](../../AGENTS.md) owns honest outcomes,

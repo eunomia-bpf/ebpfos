@@ -507,10 +507,10 @@ Inventory before removal, 2026-10-07:
 - `tools/difftest/char_adapter.h`, `char_adapter_example.c: native file-operations routing instructions` — Propose taking over a native device node; keep the inert host adapter interface without this route recipe.
 - `tools/difftest/net_adapter.h`, `linux_net_adapter.c: component route and shared-native-stack instructions` — Advertise native netdev takeover; keep the separate native oracle engine and test interface.
 - `tools/difftest/README.md`, `tools/difftest/STATUS.md` — Advertise retired generators, routes, masks and substitutions as current execution evidence; move those reports to history and document only retained diagnostics.
-- `experiments/modules/char/difftest-adapter.c` — Opens native device nodes and attaches a compiled provider through the removed fops route, then dispatches ordinary syscalls to the native object.
-- `experiments/modules/char/run-difftest-kvm.sh` — Builds generated native-route packages and invokes the retired KVM runner with the char takeover adapter.
-- `experiments/modules/net/difftest-adapter.c` — Opens native dummy/veth devices, installs compiled providers through the removed netdev route and reports native-route counters.
-- `experiments/modules/net/run-difftest-kvm.sh`, `run-difftest-veth-kvm.sh` — Build and launch those native netdev takeovers through retired package/route helpers.
+- `archive/history/retired-experiments/modules/char/difftest-adapter.c` — Opens native device nodes and attaches a compiled provider through the removed fops route, then dispatches ordinary syscalls to the native object.
+- `archive/history/retired-experiments/modules/char/run-difftest-kvm.sh` — Builds generated native-route packages and invokes the retired KVM runner with the char takeover adapter.
+- `archive/history/retired-experiments/modules/net/difftest-adapter.c` — Opens native dummy/veth devices, installs compiled providers through the removed netdev route and reports native-route counters.
+- `archive/history/retired-experiments/modules/net/run-difftest-kvm.sh`, `run-difftest-veth-kvm.sh` — Build and launch those native netdev takeovers through retired package/route helpers.
 
 The seeded trace generator, byte-stream comparator, Linux syscall oracle,
 deliberately incorrect host adapters and optional host test interfaces remain.
@@ -609,28 +609,28 @@ The same dependency audit identifies these retired caller/recipe paths:
 - `experiments/m2-busybox-set/composed-runner.c` — Installs native function routes and records fallback/native-import counters during BusyBox.
 - `experiments/m2-busybox-set/run-composed-kvm.sh` — Builds and launches that native substitution runner.
 - `experiments/m2-busybox-set/composed-oracle.md` — Advertises native-route execution and retired reproduction commands; experiments the result.
-- `experiments/lk-component-linker/route.py` — Generates native-entry routing packages and staged writeback from the removed function-route pipeline.
-- `experiments/lk-component-linker/import-bridges.py` — Generates kfunc bridges to native fallback/stable native-entry stubs.
-- `experiments/lk-component-linker/build-component.py` — Uses the deleted native-cohort code-production recipe around the retained C++ linker.
-- `experiments/lk-component-linker/bundle-runner.c` — Installs function substitution routes and measures native calls/fallbacks.
-- `experiments/lk-component-linker/collection-runner.c` — Publishes collections behind the same native function routes.
-- `experiments/lk-component-linker/run-bundle-kvm.sh` — Launches those native substitution/bundle runners.
-- `experiments/lk-component-linker/slot-runner.c` — Calls compiled providers through a native direct-slot device and counts native caller invocations.
-- `experiments/lk-component-linker/run-slots-kvm.sh` — Builds and launches the deleted native slot-entry pipeline.
-- `experiments/lk-component-linker/native-context-run.c` — Reuses removed native caller entry/argument runners to execute compiled providers.
-- `experiments/lk-component-linker/run-native-context-kvm.sh` — Builds and launches that native caller context.
-- `experiments/lk-component-linker/run-source-caller-kvm.sh` — Runs substituted compiled functions from an unchanged native kernel caller.
-- `experiments/lk-component-linker/run-pointer-entry-kvm.sh` — Runs compiled pointer entries through a native caller object oracle.
-- `experiments/lk-component-linker/typed-export-refusal-run.c` — Uses the removed typed native-entry publication runner.
-- `experiments/lk-component-linker/typed-export-refusal.bpf.c` — Fixture tags target that deleted native-entry ABI and its publication controls.
-- `experiments/lk-component-linker/README.md` — Current instructions propose removed native routes, caller entries and generated bridges; experiments and document retained diagnostics.
-- `experiments/lk-component-linker/STATUS.md` — Native coexistence rounds and counters belong in history, not current end-state status.
-- `experiments/lk-component-linker/COORDINATION.md` — Old native bridge/route implementation instructions belong in history.
+- `archive/experiments/lk-component-linker/route.py` — Generates native-entry routing packages and staged writeback from the removed function-route pipeline.
+- `archive/experiments/lk-component-linker/import-bridges.py` — Generates kfunc bridges to native fallback/stable native-entry stubs.
+- `archive/experiments/lk-component-linker/build-component.py` — Uses the deleted native-cohort code-production recipe around the retained C++ linker.
+- `archive/experiments/lk-component-linker/bundle-runner.c` — Installs function substitution routes and measures native calls/fallbacks.
+- `archive/experiments/lk-component-linker/collection-runner.c` — Publishes collections behind the same native function routes.
+- `archive/experiments/lk-component-linker/run-bundle-kvm.sh` — Launches those native substitution/bundle runners.
+- `archive/experiments/lk-component-linker/slot-runner.c` — Calls compiled providers through a native direct-slot device and counts native caller invocations.
+- `archive/experiments/lk-component-linker/run-slots-kvm.sh` — Builds and launches the deleted native slot-entry pipeline.
+- `archive/experiments/lk-component-linker/native-context-run.c` — Reuses removed native caller entry/argument runners to execute compiled providers.
+- `archive/experiments/lk-component-linker/run-native-context-kvm.sh` — Builds and launches that native caller context.
+- `archive/experiments/lk-component-linker/run-source-caller-kvm.sh` — Runs substituted compiled functions from an unchanged native kernel caller.
+- `archive/experiments/lk-component-linker/run-pointer-entry-kvm.sh` — Runs compiled pointer entries through a native caller object oracle.
+- `archive/experiments/lk-component-linker/typed-export-refusal-run.c` — Uses the removed typed native-entry publication runner.
+- `archive/experiments/lk-component-linker/typed-export-refusal.bpf.c` — Fixture tags target that deleted native-entry ABI and its publication controls.
+- `archive/experiments/lk-component-linker/README.md` — Current instructions propose removed native routes, caller entries and generated bridges; experiments and document retained diagnostics.
+- `archive/experiments/lk-component-linker/STATUS.md` — Native coexistence rounds and counters belong in history, not current end-state status.
+- `archive/experiments/lk-component-linker/COORDINATION.md` — Old native bridge/route implementation instructions belong in history.
 - `archive/experiments/u-imports/raw_field_load.c` — Loads handwritten field grants through the removed native BTF-write/FENTRY interface.
 - `archive/experiments/u-imports/run-raw-field-kvm.sh` — Builds and launches that retired field-permission probe.
 - `archive/experiments/u-imports/ARGUMENT-WRITES-6531.md` — Advertises native argument-write admission and helpers; experiments rather than retain the old route recipe.
-- `experiments/lk-component-linker/run-cycle-kvm.sh` — Driver imports the removed native-bridge generator and retired publication-package planner; retain its eBPF-to-eBPF fixture/model sources, not this obsolete recipe.
-- `experiments/lk-component-linker/test-imports.py` — Compatibility launcher for the removed native-era package test; retained compiled-link tests live in `tools/componentizer/component_link/`.
+- `archive/experiments/lk-component-linker/run-cycle-kvm.sh` — Driver imports the removed native-bridge generator and retired publication-package planner; retain its eBPF-to-eBPF fixture/model sources, not this obsolete recipe.
+- `archive/experiments/lk-component-linker/test-imports.py` — Compatibility launcher for the removed native-era package test; retained compiled-link tests live in `tools/componentizer/component_link/`.
 
 Delivery: 25 orphaned code/driver/test paths are deleted, including the C++
 field-grant generator. Nine old inputs or reports move to history; LK's
@@ -665,13 +665,13 @@ Inventory before removal, 2026-10-07:
 - `tests/component-native-drain/run-kvm.sh` — Launches pipe-object takeover/drain tests through the removed native file-operation route.
 - `tests/component-native-drain/runner.c` — Attaches native pipe objects to routes and tests native invocation counters and takeover gates.
 - `tests/component-entry-root/run-kvm.sh` — Combines native import/arena adapters, post-codegen repairs and the retired per-function loader.
-- `experiments/f-per-function/build.sh` — Builds the retired native-entry/arena/poll-route unit producer.
-- `experiments/f-per-function/unit_pass.cpp` — Emits native fentry argument adapters, arena tags and native poll effects; current complete-closure extraction uses the retained C++ splitter.
-- `experiments/f-per-function/load.c` — Loads manual native BTF field permissions, native fentry retries and arena compatibility maps.
-- `experiments/f-per-function/run.py` — Invokes deleted Python code producers and native import/poll routes rather than the current complete-closure pipeline.
-- `experiments/f-per-function/run-kvm.sh` — Launches that native-entry/field-permission/arena loader.
-- `experiments/f-per-function/typed_probe.c` — Fixtures target the retired native-entry/arena-tag producer.
-- `experiments/f-per-function/select-typed-retries.py` — Selects retries into that removed native fentry caller ABI.
+- `archive/experiments/f-per-function/build.sh` — Builds the retired native-entry/arena/poll-route unit producer.
+- `archive/experiments/f-per-function/unit_pass.cpp` — Emits native fentry argument adapters, arena tags and native poll effects; current complete-closure extraction uses the retained C++ splitter.
+- `archive/experiments/f-per-function/load.c` — Loads manual native BTF field permissions, native fentry retries and arena compatibility maps.
+- `archive/experiments/f-per-function/run.py` — Invokes deleted Python code producers and native import/poll routes rather than the current complete-closure pipeline.
+- `archive/experiments/f-per-function/run-kvm.sh` — Launches that native-entry/field-permission/arena loader.
+- `archive/experiments/f-per-function/typed_probe.c` — Fixtures target the retired native-entry/arena-tag producer.
+- `archive/experiments/f-per-function/select-typed-retries.py` — Selects retries into that removed native fentry caller ABI.
 - `archive/experiments/u-imports/check-lower.sh` — Invokes the deleted native import wrapper/rename and Python code-production recipe.
 - `archive/experiments/u-imports/run.sh` — Builds generated native registrations and arena compatibility adapters through removed producers.
 - `archive/experiments/u-imports/load_cut_set.py` — Post-processes BPF map exports and loads native-cut imports/manual permissions through the removed loader.
@@ -702,9 +702,9 @@ Inventory before removal, 2026-10-07:
 - `archive/experiments/p-planner/loop-steps/published-raw-fixture.cpp` — Adapts the removed native route publication ABI to its native slot test context.
 - `archive/experiments/p-planner/loop-steps/direct-entry-native.c` — Oracle stub consumes the retired native caller entry ABI and argument transport.
 - `archive/experiments/p-planner/loop-steps/native-entry.c` — Emits removed native token argument accessors; replace its host-only test use with a typed fixture context.
-- `archive/experiments/p-planner/source-caller/run-kvm.py` — Builds native source caller substitution, fallback binding and dispatch fixtures.
-- `archive/experiments/p-planner/source-caller/fixture.c` — Implements the native ioctl/caller slot/fallback test device.
-- `archive/experiments/p-planner/source-caller/run.c` — Publishes and calls that native caller substitution fixture.
+- `archive/history/retired-experiments/p-planner/source-caller/run-kvm.py` — Builds native source caller substitution, fallback binding and dispatch fixtures.
+- `archive/history/retired-experiments/p-planner/source-caller/fixture.c` — Implements the native ioctl/caller slot/fallback test device.
+- `archive/history/retired-experiments/p-planner/source-caller/run.c` — Publishes and calls that native caller substitution fixture.
 
 The old U/F, entry-root, loop-step slot and source-caller reports move to
 `archive/history/toolchain-before-end-state/`; their native admission/takeover
@@ -735,7 +735,7 @@ The latest source metric stays U 7 compiled / 7 admitted / 7 running and M2
 and switching counts remain zero; all-eBPF boot/BusyBox is untested.
 
 The dependency audit also finds remaining native performance launchers under
-`experiments/s-composed-perf/`, including `check-root-locator.sh`,
+`archive/history/retired-experiments/s-composed-perf/`, including `check-root-locator.sh`,
 `check-native-drain.sh` and `run-slot-kvm.sh`. Those launchers and the README
 already contain another lane's uncommitted edits. They are left untouched
 under the shared-checkout rule, and cannot run on the current kernel: the
@@ -747,37 +747,37 @@ follow-up does not claim that every experimental recipe is eliminated.
 
 Inventory before removal, 2026-10-07:
 
-- `experiments/s-composed-perf/bridge-fixture.c` — Native ioctl device calls compiled providers through native caller routes and counts fallbacks.
-- `experiments/s-composed-perf/bridge-fixture.h` — Defines the retired native bridge binding, invocation and fallback-counter ioctl ABI.
-- `experiments/s-composed-perf/bridge-run.c` — Publishes providers to that native bridge and invokes its mixed native/compiled caller.
-- `experiments/s-composed-perf/aggregate-result-owner.c` — Native ioctl device invokes compiled result providers from native callers and compares native fallbacks in the same runtime.
-- `experiments/s-composed-perf/aggregate-result-run.c` — Binds compiled aggregate-result providers to that native caller device.
-- `experiments/s-composed-perf/aggregate-result-negative.bpf.c` — Tests native entry result channels and native caller aggregate-return restrictions.
-- `experiments/s-composed-perf/slot-bench.c` — Implements native slot callers, native fallback wrappers, generated native kfunc registration and borrowed native object transport.
-- `experiments/s-composed-perf/slot-bench.h` — Defines that native slot device and native caller argument/result transport ABI.
-- `experiments/s-composed-perf/slot-program.bpf.c` — Targets native fentry caller slots and their argument, pointer-result and fault channels.
-- `experiments/s-composed-perf/slot-run.c` — Publishes to and invokes native caller slots, testing fallback counters and borrowed native objects.
-- `experiments/s-composed-perf/slot-body.h` — Workload helper used only by the retired native slot fixture.
-- `experiments/s-composed-perf/slot-linked.h` — Transport state used only by that native slot fixture.
-- `experiments/s-composed-perf/bench.h` — Defines native benchmark, caller lease and staged scope ioctl transport; its consumers are retired.
-- `experiments/s-composed-perf/scope-incomplete.bpf.c` — Exercises native route copy-in and incomplete staged writeback to force native fallback.
-- `experiments/s-composed-perf/check-scope-flags.sh` — Launches the native staged-writeback fixture and requires native fallback counters.
-- `experiments/s-composed-perf/scope-drain.c` — Invokes native function routes while testing staged result commit after native caller leases.
-- `experiments/s-composed-perf/scope-probe.h` — Instruments the native route staged-writeback interval in a native test device.
-- `experiments/s-composed-perf/root-drain.c` — Invokes native function routes and tests closed-route native fallback counters.
-- `experiments/s-composed-perf/publish-run.c` — Installs native function substitutions and tracks compiled/native fallback invocation counts.
-- `experiments/s-composed-perf/lease-probe.h` — Native slot-device instrumentation holds leases around native caller transport.
-- `experiments/s-composed-perf/stage-profile.h` — Declares instrumentation and switches for native caller routing, scope copying and per-call accounting.
-- `experiments/s-composed-perf/instrument-stages.py` — Regular-expression code producer modifies frozen native route sources and native caller instrumentation.
-- `experiments/s-composed-perf/generate-bench.py` — Python code producer emits native function address timers and native route fixtures.
-- `experiments/s-composed-perf/test-direct-abi.py` — Uses the removed Python native trampoline producer to test native caller fallback and argument bridges.
-- `experiments/s-composed-perf/build-source-timer.sh` — Combines retained compiled timer code with arena adapters and post-codegen BPF assembly rewriting.
+- `archive/history/retired-experiments/s-composed-perf/bridge-fixture.c` — Native ioctl device calls compiled providers through native caller routes and counts fallbacks.
+- `archive/history/retired-experiments/s-composed-perf/bridge-fixture.h` — Defines the retired native bridge binding, invocation and fallback-counter ioctl ABI.
+- `archive/history/retired-experiments/s-composed-perf/bridge-run.c` — Publishes providers to that native bridge and invokes its mixed native/compiled caller.
+- `archive/history/retired-experiments/s-composed-perf/aggregate-result-owner.c` — Native ioctl device invokes compiled result providers from native callers and compares native fallbacks in the same runtime.
+- `archive/history/retired-experiments/s-composed-perf/aggregate-result-run.c` — Binds compiled aggregate-result providers to that native caller device.
+- `archive/history/retired-experiments/s-composed-perf/aggregate-result-negative.bpf.c` — Tests native entry result channels and native caller aggregate-return restrictions.
+- `archive/history/retired-experiments/s-composed-perf/slot-bench.c` — Implements native slot callers, native fallback wrappers, generated native kfunc registration and borrowed native object transport.
+- `archive/history/retired-experiments/s-composed-perf/slot-bench.h` — Defines that native slot device and native caller argument/result transport ABI.
+- `archive/history/retired-experiments/s-composed-perf/slot-program.bpf.c` — Targets native fentry caller slots and their argument, pointer-result and fault channels.
+- `archive/history/retired-experiments/s-composed-perf/slot-run.c` — Publishes to and invokes native caller slots, testing fallback counters and borrowed native objects.
+- `archive/history/retired-experiments/s-composed-perf/slot-body.h` — Workload helper used only by the retired native slot fixture.
+- `archive/history/retired-experiments/s-composed-perf/slot-linked.h` — Transport state used only by that native slot fixture.
+- `archive/history/retired-experiments/s-composed-perf/bench.h` — Defines native benchmark, caller lease and staged scope ioctl transport; its consumers are retired.
+- `archive/history/retired-experiments/s-composed-perf/scope-incomplete.bpf.c` — Exercises native route copy-in and incomplete staged writeback to force native fallback.
+- `archive/history/retired-experiments/s-composed-perf/check-scope-flags.sh` — Launches the native staged-writeback fixture and requires native fallback counters.
+- `archive/history/retired-experiments/s-composed-perf/scope-drain.c` — Invokes native function routes while testing staged result commit after native caller leases.
+- `archive/history/retired-experiments/s-composed-perf/scope-probe.h` — Instruments the native route staged-writeback interval in a native test device.
+- `archive/history/retired-experiments/s-composed-perf/root-drain.c` — Invokes native function routes and tests closed-route native fallback counters.
+- `archive/history/retired-experiments/s-composed-perf/publish-run.c` — Installs native function substitutions and tracks compiled/native fallback invocation counts.
+- `archive/history/retired-experiments/s-composed-perf/lease-probe.h` — Native slot-device instrumentation holds leases around native caller transport.
+- `archive/history/retired-experiments/s-composed-perf/stage-profile.h` — Declares instrumentation and switches for native caller routing, scope copying and per-call accounting.
+- `archive/history/retired-experiments/s-composed-perf/instrument-stages.py` — Regular-expression code producer modifies frozen native route sources and native caller instrumentation.
+- `archive/history/retired-experiments/s-composed-perf/generate-bench.py` — Python code producer emits native function address timers and native route fixtures.
+- `archive/history/retired-experiments/s-composed-perf/test-direct-abi.py` — Uses the removed Python native trampoline producer to test native caller fallback and argument bridges.
+- `archive/history/retired-experiments/s-composed-perf/build-source-timer.sh` — Combines retained compiled timer code with arena adapters and post-codegen BPF assembly rewriting.
 
 Regions removed from otherwise retained diagnostics:
 
-- `experiments/s-composed-perf/measure.c` — Remove the native benchmark-device ioctl mode and its lease/profile transport, and the arena map-address adapter; retain plain compiled-program test-run timing, source timers and a separately invoked BusyBox oracle.
-- `experiments/s-composed-perf/aggregate-result-fixture.h` — Remove native binding/result-counter ioctl transport; retain plain C aggregate layouts and declarations as ABI diagnostic inputs.
-- `experiments/s-composed-perf/aggregate-result-native.c` — Remove the obsolete native-publication restriction comment; retain plain, uninstrumented source definitions as separate native ABI oracle inputs.
+- `archive/history/retired-experiments/s-composed-perf/measure.c` — Remove the native benchmark-device ioctl mode and its lease/profile transport, and the arena map-address adapter; retain plain compiled-program test-run timing, source timers and a separately invoked BusyBox oracle.
+- `archive/history/retired-experiments/s-composed-perf/aggregate-result-fixture.h` — Remove native binding/result-counter ioctl transport; retain plain C aggregate layouts and declarations as ABI diagnostic inputs.
+- `archive/history/retired-experiments/s-composed-perf/aggregate-result-native.c` — Remove the obsolete native-publication restriction comment; retain plain, uninstrumented source definitions as separate native ABI oracle inputs.
 
 The clean compiled-to-compiled scalar caller/callee and `check-link.sh`,
 C++ `time-source.cpp`, BTF/Clang ABI layout diagnostics, the generic
@@ -788,18 +788,18 @@ staged writeback or fallback is needed by these retained diagnostics.
 
 Already modified by another lane, and not overwritten by this removal:
 
-- `experiments/s-composed-perf/README.md` — Still describes the obsolete native performance routes.
-- `experiments/s-composed-perf/build-bench-kernel.sh` — Builds a native route benchmark image.
-- `experiments/s-composed-perf/run-composed.sh` — Runs native function substitution and native fallback comparisons.
-- `experiments/s-composed-perf/run-guest.sh` — Launches that native substitution benchmark.
-- `experiments/s-composed-perf/run-bridge-kvm.sh` — Launches the retired native argument/result bridge.
-- `experiments/s-composed-perf/run-aggregate-result-kvm.sh` — Launches the retired native aggregate-result bridge.
-- `experiments/s-composed-perf/run-slot-kvm.sh` — Launches native caller slot benchmarks.
-- `experiments/s-composed-perf/run-slot-image-kvm.sh` — Builds and launches the native caller slot image.
-- `experiments/s-composed-perf/run-slot-timing.sh` — Times native slot calls and fallback paths.
-- `experiments/s-composed-perf/check-native-drain.sh` — Launches native object takeover/drain tests.
-- `experiments/s-composed-perf/check-root-locator.sh` — Launches native route root-locator/drain tests.
-- `experiments/s-composed-perf/check-gate-kvm.sh` — Its generic gate model stays, but the surrounding image recipe still depends on retired native benchmark generation.
+- `archive/history/retired-experiments/s-composed-perf/README.md` — Still describes the obsolete native performance routes.
+- `archive/history/retired-experiments/s-composed-perf/build-bench-kernel.sh` — Builds a native route benchmark image.
+- `archive/history/retired-experiments/s-composed-perf/run-composed.sh` — Runs native function substitution and native fallback comparisons.
+- `archive/history/retired-experiments/s-composed-perf/run-guest.sh` — Launches that native substitution benchmark.
+- `archive/history/retired-experiments/s-composed-perf/run-bridge-kvm.sh` — Launches the retired native argument/result bridge.
+- `archive/history/retired-experiments/s-composed-perf/run-aggregate-result-kvm.sh` — Launches the retired native aggregate-result bridge.
+- `archive/history/retired-experiments/s-composed-perf/run-slot-kvm.sh` — Launches native caller slot benchmarks.
+- `archive/history/retired-experiments/s-composed-perf/run-slot-image-kvm.sh` — Builds and launches the native caller slot image.
+- `archive/history/retired-experiments/s-composed-perf/run-slot-timing.sh` — Times native slot calls and fallback paths.
+- `archive/history/retired-experiments/s-composed-perf/check-native-drain.sh` — Launches native object takeover/drain tests.
+- `archive/history/retired-experiments/s-composed-perf/check-root-locator.sh` — Launches native route root-locator/drain tests.
+- `archive/history/retired-experiments/s-composed-perf/check-gate-kvm.sh` — Its generic gate model stays, but the surrounding image recipe still depends on retired native benchmark generation.
 
 Their uncommitted edits are a shared-checkout constraint under `AGENTS.md`;
 they are not runnable product paths on the current kernel, and this inventory
@@ -839,161 +839,161 @@ Inventory before removal, 2026-10-07. These are clean, tracked callers,
 producers and test adapters for APIs already removed from the current kernel.
 Reports are retained in history; no frozen producer is executed.
 
-- `experiments/e1-carrier/arena_entry.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/arena_services.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/difftest_adapter.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_component.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_poll.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_probe_arena_from.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_probe_from.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_probe_irq_arena.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_probe_lock_arena.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_probe_lock_map.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_probe_locked_section.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_probe_signal.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_probe_to.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_read.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_release.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/entry_write.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/execute.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/execute.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/extract.py` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/l1_effects.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/load.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/pipe_shim.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/run-difftest.sh` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/e1-carrier/run.sh` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
-- `experiments/g-migrate/arena-probe.bpf.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/g-migrate/arena-workload.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/g-migrate/brd-oracle.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/g-migrate/char-rollback.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/g-migrate/live.h` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/g-migrate/oracle.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/g-migrate/quiesce-workload.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/g-migrate/run-char-smoke.sh` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/g-migrate/run-kvm.sh` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/g-migrate/workload.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
-- `experiments/i-indirect/slot/fixture.c` — Native caller slot binding, invocation transport or its retired test fixture.
-- `experiments/i-indirect/slot/fixture.h` — Native caller slot binding, invocation transport or its retired test fixture.
-- `experiments/i-indirect/slot/run-kvm.sh` — Native caller slot binding, invocation transport or its retired test fixture.
-- `experiments/i-indirect/slot/run.c` — Native caller slot binding, invocation transport or its retired test fixture.
-- `experiments/i-indirect/typed-entry/fault.bpf.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/fixture.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/fixture.h` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/pointer-fault.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/pointer-run.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/run-kvm.sh` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/run-pointer-kvm.sh` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/run-wide-kvm.sh` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/run.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/wide-fault.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/i-indirect/typed-entry/wide-run.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
-- `experiments/modules/batch/admit.py` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
-- `experiments/modules/batch/load-admission.c` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
-- `experiments/modules/batch/prepare-admission.py` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
-- `experiments/modules/batch/run-admission-kvm.sh` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
-- `experiments/modules/batch/run.py` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
-- `experiments/modules/block/arena-load.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/block/arena-string-probe.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/block/audit-foreign.sh` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/block/compile-brd.py` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/block/effect-probe.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/block/fixed-arena-root.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/block/generate-bops-route.py` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/block/route-native-test.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/block/run-brd-native.sh` — Remove the optional native-route caller branch; retain the independent native brd workload oracle.
-- `experiments/modules/block/run-effect-load.sh` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
-- `experiments/modules/char/absent-lifecycle.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
-- `experiments/modules/char/build-source-provider.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
-- `experiments/modules/char/oracle.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
-- `experiments/modules/char/package.py` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
-- `experiments/modules/char/provider-wrapper.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
-- `experiments/modules/char/run-absent-lifecycle-kvm.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
-- `experiments/modules/char/run-native-kvm.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
-- `experiments/modules/fs/oracle.c` — Native file-operation takeover and its native/compiled caller comparison fixture.
-- `experiments/modules/fs/run-native-kvm.sh` — Native file-operation takeover and its native/compiled caller comparison fixture.
-- `experiments/modules/net/abi_fixture.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/arena-runtime.h` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/build-abi-pass.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/build-source-provider.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/build-veth-source-provider.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/compile.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/dummy-provider.bpf.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/dummy-source-wrapper.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/generate-netdev-route.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/oracle.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/package.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/route-control.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/run-native-kvm.sh` — Remove native route-control/provider overlay and substituted-init hooks; retain the independent dummy/veth workload oracle.
-- `experiments/modules/net/run-route-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/run-takeover-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/run-veth-takeover-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/net/veth-provider.bpf.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
-- `experiments/modules/null_blk/bops-postentry-oracle.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
-- `experiments/modules/null_blk/build-source-provider.sh` — Native request-queue takeover and native block effects or their build/package/test adapter.
-- `experiments/modules/null_blk/generate-mqops-route.py` — Native request-queue takeover and native block effects or their build/package/test adapter.
-- `experiments/modules/null_blk/oracle.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
-- `experiments/modules/null_blk/package.py` — Native request-queue takeover and native block effects or their build/package/test adapter.
-- `experiments/modules/null_blk/postentry-fault.bpf.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
-- `experiments/modules/null_blk/provider-wrapper.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
-- `experiments/modules/null_blk/run-bops-postentry-kvm.sh` — Native request-queue takeover and native block effects or their build/package/test adapter.
-- `experiments/modules/null_blk/run-native-kvm.sh` — Native request-queue takeover and native block effects or their build/package/test adapter.
-- `experiments/modules/restricted/bandwidth-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/config-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/fault.bpf.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/hpet-fault.bpf.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/hpet-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/load.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/nbd-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-bandwidth-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-hpet-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-load-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-nbd-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vblk-config-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vblk-drain-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vconsole-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vnet-config-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vnet-rx-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vnet-tx-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vnet-tx-zero-weight-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vq-control-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vq-drain-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vq-event-drain-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vq-rng-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vq-stats-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/run-vq-wake-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-balloon-stats-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-balloon-wake-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-blk-config-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-blk-request-drain-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-console-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-control-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-net-config-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-net-rx-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-net-rx-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-net-tx-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-rng-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-scsi-control-drain-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/virtio-scsi-event-drain-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/vq-drain-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/vq-event-drain-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/modules/restricted/vq-request-drain-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
-- `experiments/w-blocking/eventfd-oracle.c` — Exercises removed native eventfd blocking routes or native wait services.
-- `experiments/w-blocking/run-eventfd-kvm.sh` — Exercises removed native eventfd blocking routes or native wait services.
-- `experiments/w-blocking/run-kunit-kvm.sh` — Exercises removed native eventfd blocking routes or native wait services.
-- `experiments/z-componentizer/arena-root-probe.bpf.c` — Native eventfd takeover or arena compatibility build/load fixture.
-- `experiments/z-componentizer/load.c` — Native eventfd takeover or arena compatibility build/load fixture.
-- `experiments/z-componentizer/route-eventfd.c` — Native eventfd takeover or arena compatibility build/load fixture.
-- `experiments/z-componentizer/run-kvm.sh` — Native eventfd takeover or arena compatibility build/load fixture.
-- `experiments/z-componentizer/run-route-kvm.sh` — Native eventfd takeover or arena compatibility build/load fixture.
-- `experiments/m3-components/pipe-version-workload.c` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
-- `experiments/m3-components/version-workload.c` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
-- `experiments/m3-components/version-publication.c` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
-- `experiments/m3-components/version-publication.h` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
-- `experiments/m3-components/run-pipe-version-kvm.sh` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
-- `experiments/m3-components/run-version-kvm.sh` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `archive/experiments/e1-carrier/arena_entry.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/arena_services.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/difftest_adapter.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_component.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_poll.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_probe_arena_from.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_probe_from.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_probe_irq_arena.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_probe_lock_arena.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_probe_lock_map.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_probe_locked_section.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_probe_signal.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_probe_to.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_read.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_release.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/entry_write.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/execute.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/execute.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/extract.py` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/l1_effects.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/load.c` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/pipe_shim.h` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/run-difftest.sh` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/e1-carrier/run.sh` — Native pipe caller takeover, arena compatibility or its retired native effect-service build/test adapter.
+- `archive/experiments/g-migrate/arena-probe.bpf.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/g-migrate/arena-workload.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/g-migrate/brd-oracle.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/g-migrate/char-rollback.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/g-migrate/live.h` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/g-migrate/oracle.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/g-migrate/quiesce-workload.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/g-migrate/run-char-smoke.sh` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/g-migrate/run-kvm.sh` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/g-migrate/workload.c` — Exports or takes over native Linux objects through the removed G/native route and arena transport.
+- `archive/experiments/i-indirect/slot/fixture.c` — Native caller slot binding, invocation transport or its retired test fixture.
+- `archive/experiments/i-indirect/slot/fixture.h` — Native caller slot binding, invocation transport or its retired test fixture.
+- `archive/experiments/i-indirect/slot/run-kvm.sh` — Native caller slot binding, invocation transport or its retired test fixture.
+- `archive/experiments/i-indirect/slot/run.c` — Native caller slot binding, invocation transport or its retired test fixture.
+- `archive/experiments/i-indirect/typed-entry/fault.bpf.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/fixture.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/fixture.h` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/pointer-fault.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/pointer-run.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/run-kvm.sh` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/run-pointer-kvm.sh` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/run-wide-kvm.sh` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/run.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/wide-fault.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/experiments/i-indirect/typed-entry/wide-run.c` — Native caller argument/result bridge or its retired typed native-entry fixture.
+- `archive/history/retired-experiments/modules/batch/admit.py` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `archive/history/retired-experiments/modules/batch/load-admission.c` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `archive/history/retired-experiments/modules/batch/prepare-admission.py` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `archive/history/retired-experiments/modules/batch/run-admission-kvm.sh` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `archive/history/retired-experiments/modules/batch/run.py` — Retired native service/package producers, generated native BTF binding headers or their admission loader.
+- `archive/history/retired-experiments/modules/block/arena-load.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `archive/history/retired-experiments/modules/block/arena-string-probe.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `archive/history/retired-experiments/modules/block/audit-foreign.sh` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `archive/history/retired-experiments/modules/block/compile-brd.py` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `archive/history/retired-experiments/modules/block/effect-probe.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `archive/history/retired-experiments/modules/block/fixed-arena-root.bpf.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `archive/history/retired-experiments/modules/block/generate-bops-route.py` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `archive/history/retired-experiments/modules/block/route-native-test.c` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `archive/history/retired-experiments/modules/block/run-brd-native.sh` — Remove the optional native-route caller branch; retain the independent native brd workload oracle.
+- `archive/history/retired-experiments/modules/block/run-effect-load.sh` — Generated native block routes, native effect wrappers or arena compatibility build/test adapter.
+- `archive/history/retired-experiments/modules/char/absent-lifecycle.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/char/build-source-provider.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/char/oracle.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/char/package.py` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/char/provider-wrapper.c` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/char/run-absent-lifecycle-kvm.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/char/run-native-kvm.sh` — Native open-file takeover and native iterator effect wrappers or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/fs/oracle.c` — Native file-operation takeover and its native/compiled caller comparison fixture.
+- `archive/history/retired-experiments/modules/fs/run-native-kvm.sh` — Native file-operation takeover and its native/compiled caller comparison fixture.
+- `archive/history/retired-experiments/modules/net/abi_fixture.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/arena-runtime.h` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/build-abi-pass.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/build-source-provider.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/build-veth-source-provider.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/compile.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/dummy-provider.bpf.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/dummy-source-wrapper.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/generate-netdev-route.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/oracle.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/package.py` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/route-control.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/run-native-kvm.sh` — Remove native route-control/provider overlay and substituted-init hooks; retain the independent dummy/veth workload oracle.
+- `archive/history/retired-experiments/modules/net/run-route-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/run-takeover-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/run-veth-takeover-kvm.sh` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/net/veth-provider.bpf.c` — Native netdev takeover, native effect wrappers or arena compatibility producer/build/test adapter.
+- `archive/history/retired-experiments/modules/null_blk/bops-postentry-oracle.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/null_blk/build-source-provider.sh` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/null_blk/generate-mqops-route.py` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/null_blk/oracle.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/null_blk/package.py` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/null_blk/postentry-fault.bpf.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/null_blk/provider-wrapper.c` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/null_blk/run-bops-postentry-kvm.sh` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/null_blk/run-native-kvm.sh` — Native request-queue takeover and native block effects or their build/package/test adapter.
+- `archive/history/retired-experiments/modules/restricted/bandwidth-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/config-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/fault.bpf.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/hpet-fault.bpf.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/hpet-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/load.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/nbd-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-bandwidth-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-hpet-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-load-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-nbd-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vblk-config-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vblk-drain-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vconsole-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vnet-config-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vnet-rx-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vnet-tx-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vnet-tx-zero-weight-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vq-control-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vq-drain-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vq-event-drain-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vq-rng-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vq-stats-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/run-vq-wake-kvm.sh` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-balloon-stats-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-balloon-wake-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-blk-config-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-blk-request-drain-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-console-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-control-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-net-config-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-net-rx-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-net-rx-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-net-tx-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-rng-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-scsi-control-drain-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/virtio-scsi-event-drain-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/vq-drain-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/vq-event-drain-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/modules/restricted/vq-request-drain-provider-oracle.c` — Native device callback takeover and native restricted effect services or their test fixture.
+- `archive/history/retired-experiments/w-blocking/eventfd-oracle.c` — Exercises removed native eventfd blocking routes or native wait services.
+- `archive/history/retired-experiments/w-blocking/run-eventfd-kvm.sh` — Exercises removed native eventfd blocking routes or native wait services.
+- `archive/history/retired-experiments/w-blocking/run-kunit-kvm.sh` — Exercises removed native eventfd blocking routes or native wait services.
+- `archive/history/retired-experiments/z-componentizer/arena-root-probe.bpf.c` — Native eventfd takeover or arena compatibility build/load fixture.
+- `archive/history/retired-experiments/z-componentizer/load.c` — Native eventfd takeover or arena compatibility build/load fixture.
+- `archive/history/retired-experiments/z-componentizer/route-eventfd.c` — Native eventfd takeover or arena compatibility build/load fixture.
+- `archive/history/retired-experiments/z-componentizer/run-kvm.sh` — Native eventfd takeover or arena compatibility build/load fixture.
+- `archive/history/retired-experiments/z-componentizer/run-route-kvm.sh` — Native eventfd takeover or arena compatibility build/load fixture.
+- `archive/experiments/m3-components/pipe-version-workload.c` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `archive/experiments/m3-components/version-workload.c` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `archive/experiments/m3-components/version-publication.c` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `archive/experiments/m3-components/version-publication.h` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `archive/experiments/m3-components/run-pipe-version-kvm.sh` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
+- `archive/experiments/m3-components/run-version-kvm.sh` — Takes over native pipe/eventfd objects and publishes accessors over exported arena copies; source/BTF ownership census stays.
 - `tests/component-irq-admission/irq-test-module.c` — Native timer-to-provider IRQ route or its retired publication/admission fixture; the IRQ route ABI is removed.
 - `tests/component-irq-admission/run-kvm.sh` — Native timer-to-provider IRQ route or its retired publication/admission fixture; the IRQ route ABI is removed.
 - `tests/component-irq-admission/runner.c` — Native timer-to-provider IRQ route or its retired publication/admission fixture; the IRQ route ABI is removed.
@@ -1026,9 +1026,9 @@ the preceding inventory remain untouched.
 Additional dependency inventory before removal:
 
 - `tools/ownership/test_field_version_consumer.py` — Calls the removed native registration/grant producer; current type-version checks remain in C++ ownership and compiled-component link tests.
-- `experiments/m3-components/README.md` — Archive the mixed old source-analysis/native takeover recipe; retain a current source/BTF census README without native publication instructions.
-- `experiments/m3-components/CPP-PORT.md` — Archive the old port report that instructs generated native registrations and the removed grant-consumer test.
-- `experiments/m3-components/STATUS.md` — Remove claims/instructions for the deleted U native permission consumer; retain census counts and label old takeover evidence as history.
+- `archive/experiments/m3-components/README.md` — Archive the mixed old source-analysis/native takeover recipe; retain a current source/BTF census README without native publication instructions.
+- `archive/experiments/m3-components/CPP-PORT.md` — Archive the old port report that instructs generated native registrations and the removed grant-consumer test.
+- `archive/experiments/m3-components/STATUS.md` — Remove claims/instructions for the deleted U native permission consumer; retain census counts and label old takeover evidence as history.
 
 Delivery: 160 obsolete code/producer/test paths are deleted and 98 old reports
 are archived. Fourteen current READMEs identify retained inputs and source
@@ -1072,23 +1072,23 @@ linking, epochs, migration, runtime reference algorithms and KOperations stay.
 Inventory before deletion. These clean paths survived earlier implementation
 removals; none is an available end-state compilation or closure-test route.
 
-- `experiments/lk-component-linker/census.py` — Runs removed native import binding, arena ABI and post-codegen BTF rewriting; imports a deleted Python compiler driver.
-- `experiments/lk-component-linker/member_abi.py` — Parses LLVM IR and textual BTF with regular expressions to validate the retired native/member bridge ABI.
-- `experiments/lk-component-linker/run-kvm.sh` — Builds import stubs and the retired freplace binding loader rather than complete compiled component linking.
-- `experiments/lk-component-linker/probe.c` — Loads and substitutes generated import stubs with freplace exports using the deleted binding loader.
-- `experiments/lk-component-linker/export.bpf.c` — Export fixture for the retired freplace/stub binding experiment.
-- `experiments/lk-component-linker/target.bpf.c` — Caller fixture used only by the retired freplace/stub binding experiment.
-- `archive/experiments/p-planner/entry-root/build-current.sh` — Builds the deleted map-root/native entry adapter over saved old IR.
-- `archive/experiments/p-planner/entry-root/build-timer-current.sh` — Replays frozen native import binding and arena compatibility plugins before the deleted entry adapter.
-- `archive/experiments/p-planner/entry-root/run-current-kvm.sh` — Loads the obsolete map-root/native entry experiment.
-- `archive/experiments/p-planner/entry-root/run-timer-current.sh` — Loads the obsolete timer-root/native import and arena experiment.
-- `experiments/i-indirect/rerun.py` — Executes the deleted Python compiler driver from git history, including native calls, arena ABI and native binding snapshots.
-- `experiments/i-indirect/test_rerun_records.py` — Tests the obsolete frozen driver handoff rather than the retained C++ compiler.
-- `experiments/i-indirect/normalize-btf-parameters.py` — Rewrites ELF BTF names and linkage after code generation using deleted Python ELF parsers.
-- `experiments/i-indirect/normalize-cut-maps.py` — Rewrites map relocation instruction immediates and symbols in existing BPF objects after code generation.
-- `experiments/i-indirect/fixture.c` — Mixes compiled callback targets with native TSC/static-call targets through the removed dispatch mechanism.
-- `experiments/i-indirect/fixture-runner.c` — Resolves live native target addresses and checks counted native calls through the removed dispatch mechanism.
-- `experiments/i-indirect/run-fixture-kvm.sh` — Builds and loads the counted-native/static-call dispatch fixture.
+- `archive/experiments/lk-component-linker/census.py` — Runs removed native import binding, arena ABI and post-codegen BTF rewriting; imports a deleted Python compiler driver.
+- `archive/experiments/lk-component-linker/member_abi.py` — Parses LLVM IR and textual BTF with regular expressions to validate the retired native/member bridge ABI.
+- `archive/experiments/lk-component-linker/run-kvm.sh` — Builds import stubs and the retired freplace binding loader rather than complete compiled component linking.
+- `archive/experiments/lk-component-linker/probe.c` — Loads and substitutes generated import stubs with freplace exports using the deleted binding loader.
+- `archive/experiments/lk-component-linker/export.bpf.c` — Export fixture for the retired freplace/stub binding experiment.
+- `archive/experiments/lk-component-linker/target.bpf.c` — Caller fixture used only by the retired freplace/stub binding experiment.
+- `archive/history/retired-experiments/p-planner/entry-root/build-current.sh` — Builds the deleted map-root/native entry adapter over saved old IR.
+- `archive/history/retired-experiments/p-planner/entry-root/build-timer-current.sh` — Replays frozen native import binding and arena compatibility plugins before the deleted entry adapter.
+- `archive/history/retired-experiments/p-planner/entry-root/run-current-kvm.sh` — Loads the obsolete map-root/native entry experiment.
+- `archive/history/retired-experiments/p-planner/entry-root/run-timer-current.sh` — Loads the obsolete timer-root/native import and arena experiment.
+- `archive/experiments/i-indirect/rerun.py` — Executes the deleted Python compiler driver from git history, including native calls, arena ABI and native binding snapshots.
+- `archive/experiments/i-indirect/test_rerun_records.py` — Tests the obsolete frozen driver handoff rather than the retained C++ compiler.
+- `archive/experiments/i-indirect/normalize-btf-parameters.py` — Rewrites ELF BTF names and linkage after code generation using deleted Python ELF parsers.
+- `archive/experiments/i-indirect/normalize-cut-maps.py` — Rewrites map relocation instruction immediates and symbols in existing BPF objects after code generation.
+- `archive/experiments/i-indirect/fixture.c` — Mixes compiled callback targets with native TSC/static-call targets through the removed dispatch mechanism.
+- `archive/experiments/i-indirect/fixture-runner.c` — Resolves live native target addresses and checks counted native calls through the removed dispatch mechanism.
+- `archive/experiments/i-indirect/run-fixture-kvm.sh` — Builds and loads the counted-native/static-call dispatch fixture.
 
 The old indirect-lane STATUS/compiler-interface reports and five entry-root
 reports move to history. Retain the C++ component linker and subprogram/scope
@@ -1099,12 +1099,12 @@ or deleted Python compiler driver may supply an implementation.
 
 Additional orphan dependency inventory before deletion:
 
-- `experiments/lk-component-linker/slot-fixture.c` — Includes the removed native slot benchmark header and retains the retired native IRQ frame ABI; current compiled-call fixtures stay.
+- `archive/experiments/lk-component-linker/slot-fixture.c` — Includes the removed native slot benchmark header and retains the retired native IRQ frame ABI; current compiled-call fixtures stay.
 - `experiments/v-verifier/run_static_stack.py` — Wraps the deleted native cut/compiler driver (including an optional external saved driver); the C++ static-stack idiom pass and its current host tests stay.
-- `experiments/lk-component-linker/cohort.py` — Orchestrates the removed native cut/package census planner and native-candidate selection, not the current compiled-export planner.
-- `experiments/lk-component-linker/test-cohort.py` — Requires that retired planner's native candidates and stub-first publication policy; current compiled-export/type-version controls stay.
-- `experiments/lk-component-linker/package-plan.py` — Compatibility consumer of the removed native package planner; current C++ compiled-component contracts stay.
-- `experiments/lk-component-linker/run-planned-components-kvm.py` — Consumes the removed native package collection/load-order planner; the generic compiled-object load harness stays.
+- `archive/experiments/lk-component-linker/cohort.py` — Orchestrates the removed native cut/package census planner and native-candidate selection, not the current compiled-export planner.
+- `archive/experiments/lk-component-linker/test-cohort.py` — Requires that retired planner's native candidates and stub-first publication policy; current compiled-export/type-version controls stay.
+- `archive/experiments/lk-component-linker/package-plan.py` — Compatibility consumer of the removed native package planner; current C++ compiled-component contracts stay.
+- `archive/experiments/lk-component-linker/run-planned-components-kvm.py` — Consumes the removed native package collection/load-order planner; the generic compiled-object load harness stays.
 
 Delivery: 23 obsolete executable/producer/fixture paths removed, seven reports
 archived, current READMEs retain the source/BTF diagnostics and compiled linking.
@@ -1158,7 +1158,7 @@ U remains 7 compiled/admitted/running and M2 remains 16/21,462 closure-complete
 Inventory before deletion:
 
 - `archive/experiments/u-imports/p-inventory.py` — Invokes the deleted native wrapper/registration and sleep-classification generators, emits native binding candidates and uses regular expressions to rewrite textual IR before compilation.
-- `experiments/m3-busybox-set/test-wide-mul.sh` — Builds the removed arena compatibility ABI producer to run its retired multiplication pass; there is no retained implementation behind this recipe.
+- `archive/experiments/m3-busybox-set/test-wide-mul.sh` — Builds the removed arena compatibility ABI producer to run its retired multiplication pass; there is no retained implementation behind this recipe.
 
 Archive M3's nine pre-end-state reports (`STATUS.md`, `wide-mul-round.md`,
 `WIDE-MUL-SHIFT.md`, `DYNAMIC-MEMORY.md`, `MAP-SECTION.md`,
@@ -1195,10 +1195,10 @@ previously listed foreign dirty recipes remain the removal constraint.
 
 Inventory before deletion:
 
-- `experiments/kfifo-source-closure/pointer_probe.bpf.c` — Constructs Linux objects at fixed arena addresses, emits an address-space cast as raw BPF bytes, and passes an arena pointer to an unchanged method as an ordinary Linux pointer; this is the retired arena compatibility route.
-- `experiments/kfifo-source-closure/pointer_runner.c` — Supplies the arena base and allocation binding to load and run that compatibility fixture.
-- `experiments/kfifo-source-closure/run-pointer-kvm.sh` — Builds and launches the arena pointer adapter; no retained end-state closure test uses it.
-- `experiments/kfifo-source-closure/README.md`, "Pointer-bearing source method" — Archive the old adapter recipe and rejection report, rather than keep current instructions to build it.
+- `archive/experiments/kfifo-source-closure/pointer_probe.bpf.c` — Constructs Linux objects at fixed arena addresses, emits an address-space cast as raw BPF bytes, and passes an arena pointer to an unchanged method as an ordinary Linux pointer; this is the retired arena compatibility route.
+- `archive/experiments/kfifo-source-closure/pointer_runner.c` — Supplies the arena base and allocation binding to load and run that compatibility fixture.
+- `archive/experiments/kfifo-source-closure/run-pointer-kvm.sh` — Builds and launches the arena pointer adapter; no retained end-state closure test uses it.
+- `archive/experiments/kfifo-source-closure/README.md`, "Pointer-bearing source method" — Archive the old adapter recipe and rejection report, rather than keep current instructions to build it.
 
 Retain the source-only kfifo compiler probe, its ARRAY-map scalar diagnostics,
 LLVM MC lifter, idiom passes, component linking, runtime reference algorithms,
@@ -1233,11 +1233,11 @@ scalar fixtures does not claim those old launchers are working.
 
 Inventory before replacement/removal:
 
-- `experiments/kfifo-source-closure/run.sh` — Calls the deleted Python x86 frontend and removed aggregate native-import pass; replace it with extraction from pinned LTO IR and the current C++ section/MC passes.
-- `experiments/kfifo-source-closure/run-kvm.sh` — Consumes the old frontend's result layout; update it to consume the new build directory, keeping its private scalar fixture and separate oracle.
-- `experiments/kfifo-bsr-lowering/lower_bsr.py` — Produces code by matching/replacing textual LLVM IR; remove it in favor of the existing generic LLVM MC instruction lifter.
-- `experiments/kfifo-bsr-lowering/run.sh` — Executes the textual-IR generator; replace the hand substitution with the current C++ compiler probe.
-- `experiments/kfifo-bsr-lowering/run-native-kvm.sh` — Its original arm must read the retained original source IR, rather than a transformed compiler artifact.
+- `archive/experiments/kfifo-source-closure/run.sh` — Calls the deleted Python x86 frontend and removed aggregate native-import pass; replace it with extraction from pinned LTO IR and the current C++ section/MC passes.
+- `archive/experiments/kfifo-source-closure/run-kvm.sh` — Consumes the old frontend's result layout; update it to consume the new build directory, keeping its private scalar fixture and separate oracle.
+- `archive/experiments/kfifo-bsr-lowering/lower_bsr.py` — Produces code by matching/replacing textual LLVM IR; remove it in favor of the existing generic LLVM MC instruction lifter.
+- `archive/experiments/kfifo-bsr-lowering/run.sh` — Executes the textual-IR generator; replace the hand substitution with the current C++ compiler probe.
+- `archive/experiments/kfifo-bsr-lowering/run-native-kvm.sh` — Its original arm must read the retained original source IR, rather than a transformed compiler artifact.
 - The two kfifo READMEs — Archive retired frontend/textual-rewrite instructions and label current compiler diagnostics separately from old execution reports.
 
 Keep the original source bodies, independent scalar/native fixture inputs,
@@ -1317,24 +1317,24 @@ Complete-subsystem/switching admissions remain zero; all-eBPF boot is untested.
 Inventory before removal. These paths are clean in the shared checkout;
 the twelve foreign dirty performance recipes above remain untouched.
 
-- `experiments/arena-atomic-rmw/provider.bpf.c` — Compatibility component allocates native arena pages and casts their pointers to execute synthetic methods.
-- `experiments/arena-atomic-rmw/load_probe.bpf.c` — Atomic-load input for that removed arena component route, not an original Linux source closure.
-- `experiments/arena-atomic-rmw/runner.c` — Uses the retired ELF/kfunc relocation loader and component-arena flags to run the native allocation compatibility fixture.
-- `experiments/arena-atomic-rmw/run-kvm.sh` — Builds and launches that compatibility fixture with removed loader/SHA transport sources.
-- `experiments/arena-cross-program/provider.bpf.c` — Shares a native-allocated arena between synthetic component methods through address-space casts.
-- `experiments/arena-cross-program/runner.c` — Uses retired component-arena loading, native allocation and map-lease handoff as a compatibility route.
-- `experiments/arena-cross-program/run-kvm.sh` — Builds and runs that retired arena loading/handoff route.
-- `experiments/arena-fault-semantics/provider.bpf.c` — Executes synthetic component methods using native arena allocation/free and compatibility pointer representations.
-- `experiments/arena-fault-semantics/runner.c` — Resolves native arena kfunc IDs for the retired component loader.
-- `experiments/arena-fault-semantics/run-kvm.sh` — Launches the retired compatibility allocation/free fixture.
-- `experiments/arena-reserved-page/provider.bpf.c` — Uses native arena allocation/reservation as the storage and guard model of a compatibility component.
-- `experiments/arena-reserved-page/runner.c` — Binds native arena kfuncs through the retired component loader.
-- `experiments/arena-reserved-page/run-kvm.sh` — Builds and launches that compatibility component fixture.
+- `archive/experiments/arena-atomic-rmw/provider.bpf.c` — Compatibility component allocates native arena pages and casts their pointers to execute synthetic methods.
+- `archive/experiments/arena-atomic-rmw/load_probe.bpf.c` — Atomic-load input for that removed arena component route, not an original Linux source closure.
+- `archive/experiments/arena-atomic-rmw/runner.c` — Uses the retired ELF/kfunc relocation loader and component-arena flags to run the native allocation compatibility fixture.
+- `archive/experiments/arena-atomic-rmw/run-kvm.sh` — Builds and launches that compatibility fixture with removed loader/SHA transport sources.
+- `archive/experiments/arena-cross-program/provider.bpf.c` — Shares a native-allocated arena between synthetic component methods through address-space casts.
+- `archive/experiments/arena-cross-program/runner.c` — Uses retired component-arena loading, native allocation and map-lease handoff as a compatibility route.
+- `archive/experiments/arena-cross-program/run-kvm.sh` — Builds and runs that retired arena loading/handoff route.
+- `archive/experiments/arena-fault-semantics/provider.bpf.c` — Executes synthetic component methods using native arena allocation/free and compatibility pointer representations.
+- `archive/experiments/arena-fault-semantics/runner.c` — Resolves native arena kfunc IDs for the retired component loader.
+- `archive/experiments/arena-fault-semantics/run-kvm.sh` — Launches the retired compatibility allocation/free fixture.
+- `archive/experiments/arena-reserved-page/provider.bpf.c` — Uses native arena allocation/reservation as the storage and guard model of a compatibility component.
+- `archive/experiments/arena-reserved-page/runner.c` — Binds native arena kfuncs through the retired component loader.
+- `archive/experiments/arena-reserved-page/run-kvm.sh` — Builds and launches that compatibility component fixture.
 - The four arena experiment `README.md` files — Archive unchanged as retired compatibility reports; replace current locations with historical pointers and remove runnable reproduction instructions.
-- `experiments/i-indirect/test_array_var_btf.py::test_typed_import_keeps_source_array_element` and its `globals-plugin` option — Invokes the deleted native-global import pass and native runtime BTF/address binding; remove this test region, retaining genuine array BTF/extent diagnostics.
-- `experiments/i-indirect/test_narrow_var_btf.py::test_matching_runtime_storage_import_keeps_llvm_reconstruction` and its `globals-plugin` option — Converts source globals to native `.ksyms` imports using runtime addresses; remove this region, retaining original source debug/layout and separate native semantics checks.
-- `experiments/i-indirect/test_flexible_var_btf.py::test_import_uses_exact_flexible_allocation_and_preserves_type` and its `globals-plugin` option — Emits native flexible-array imports and tests native storage fallback matching; remove this region, retaining the independent real allocation/type diagnostic.
-- `experiments/i-indirect/native-var-array-fixture.c::read_word` section attribute — Names a retired `fentry/fixture` substitution entry; remove the section attribute, retaining the ordinary host source body and genuine C type declaration.
+- `archive/experiments/i-indirect/test_array_var_btf.py::test_typed_import_keeps_source_array_element` and its `globals-plugin` option — Invokes the deleted native-global import pass and native runtime BTF/address binding; remove this test region, retaining genuine array BTF/extent diagnostics.
+- `archive/experiments/i-indirect/test_narrow_var_btf.py::test_matching_runtime_storage_import_keeps_llvm_reconstruction` and its `globals-plugin` option — Converts source globals to native `.ksyms` imports using runtime addresses; remove this region, retaining original source debug/layout and separate native semantics checks.
+- `archive/experiments/i-indirect/test_flexible_var_btf.py::test_import_uses_exact_flexible_allocation_and_preserves_type` and its `globals-plugin` option — Emits native flexible-array imports and tests native storage fallback matching; remove this region, retaining the independent real allocation/type diagnostic.
+- `archive/experiments/i-indirect/native-var-array-fixture.c::read_word` section attribute — Names a retired `fentry/fixture` substitution entry; remove the section attribute, retaining the ordinary host source body and genuine C type declaration.
 
 Keep LLVM MC lifting, section/idiom passes, compiled component linking,
 source/BTF debug and extent analysis, and compiled-to-compiled runtime
@@ -1352,8 +1352,8 @@ Supplemental inventory before removal/repair:
 
 - `scripts/build-native-var-debug.sh` — Builds the already deleted native-global storage debug producer; remove the dead launcher.
 - `scripts/lld-native-vars.sh` — Injects that deleted producer into native full-LTO links; remove this wrapper.
-- `experiments/i-indirect/test_array_var_btf.py`, `test_narrow_var_btf.py`, `test_native_var_debug.py` — Remaining assertions require the deleted producer, not the current source/BTF compiler; delete these orphaned suites rather than claiming that their ignored plugin establishes a type.
-- `experiments/i-indirect/diagnose-native-var-link.py` — Replays a native link through the deleted storage reconstruction producer; remove this launcher.
+- `archive/experiments/i-indirect/test_array_var_btf.py`, `test_narrow_var_btf.py`, `test_native_var_debug.py` — Remaining assertions require the deleted producer, not the current source/BTF compiler; delete these orphaned suites rather than claiming that their ignored plugin establishes a type.
+- `archive/experiments/i-indirect/diagnose-native-var-link.py` — Replays a native link through the deleted storage reconstruction producer; remove this launcher.
 - `experiments/m2-busybox-set/refresh-pin.py: linker/plugin options` — Default native-image construction still injects the removed producer; use ordinary upstream LLD and remove the frozen-plugin option/environment.
 - `scripts/build-pahole-globals.sh` — References the deleted native variable patch and its application marker; retain only upstream dwarves/pahole build orchestration.
 - `scripts/pahole-globals.sh` — Requires that deleted patch even for normal Kbuild; retain only upstream `global_var` feature selection and an explicit encoder override.
@@ -1367,7 +1367,7 @@ Delivery: nineteen compatibility fixture/launcher and deleted-producer test
 paths are removed. Three native-global import test regions are gone, including
 the flexible-array region in its retained suite. The four arena reports are
 archived unchanged under `toolchain-before-end-state/arena-compat-probes/`;
-the old `experiments/i-indirect/GLOBAL-VAR-BTF.md` native debug/import report
+the old `archive/experiments/i-indirect/GLOBAL-VAR-BTF.md` native debug/import report
 is likewise archived under `toolchain-before-end-state/i-indirect-metadata/`,
 with historical pointers replacing current reproduction instructions.
 The array host fixture retains its ordinary source body without the obsolete
@@ -1413,7 +1413,7 @@ at `results/u-borrow-writes-closures-20261007.tar.gz`.
 
 Inventory before deletion:
 
-- `experiments/lk-component-linker/component-admit.c`: `native_transitions()` and its invocation after fixture execution — Reads the retired `i_native_calls` map and reports native-call transitions; it is a remaining consumer of the removed D_L/coexistence metric, not an end-state closure property.
+- `archive/experiments/lk-component-linker/component-admit.c`: `native_transitions()` and its invocation after fixture execution — Reads the retired `i_native_calls` map and reports native-call transitions; it is a remaining consumer of the removed D_L/coexistence metric, not an end-state closure property.
 
 Keep the rest of this C/libbpf harness: ordinary stock admission, inspection
 of actual admitted function BTF, and standalone compiled fixture invocation.
@@ -1455,7 +1455,7 @@ shared-checkout git rule; their removal is not claimed.
 Inventory before deletion:
 
 - `tools/componentizer/component_link/test-unified-subprograms.py` — Replays cached native-cut units by importing `build_one` from the removed `runtime/unified_cohort.py` and keeping its producer recipe; this is an orphaned adapter for the retired native-coexistence build, not a current compiled-closure regression.
-- `experiments/lk-component-linker/indirect-member-run.c`: `i_native_calls` name check and `native_target_transitions=0` result field — Rejects a map by the old counter's name and prints a constant coexistence metric. A name check cannot prove the absence of external source implementations; delete both while retaining actual stock admission, BTF member inspection and compiled fixture execution.
+- `archive/experiments/lk-component-linker/indirect-member-run.c`: `i_native_calls` name check and `native_target_transitions=0` result field — Rejects a map by the old counter's name and prints a constant coexistence metric. A name check cannot prove the absence of external source implementations; delete both while retaining actual stock admission, BTF member inspection and compiled fixture execution.
 
 Keep the current C++ compiled-call linker and subprogram placement pass,
 including direct-call, caller-context, scope, private-helper and BTF/layout
@@ -1615,13 +1615,13 @@ foreign dirty performance recipes remain the external cleanup constraint.
 
 Inventory before removal:
 
-- `experiments/kfifo-lifecycle/generate-layout-migration.py` — Parses textual `pahole` output with regular expressions and emits C migration tables; code production belongs in the retained C++ BTF migration pass.
-- `experiments/kfifo-lifecycle/run-kvm.sh` — Replays deleted textual IR producers, restores a frozen loader and removes BPF ELF sections after codegen; delete the retired pipeline launcher.
-- `experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh` — Runs the Python migration producer and restores the frozen loader to replay old generated artifacts; delete this launcher.
-- `experiments/kfifo-ir-capacity/dynamic_migrate_runner.c` — Depends unconditionally on the Python-produced `migration_plan.h`; delete the obsolete generator-only consumer.
-- `experiments/kfifo-lifecycle/persistent_reload_runner.c`: `AUTO_LAYOUT_MIGRATION` and `RENAME_REPLACEMENT` regions — Consume the removed Python-produced copy/initialization tables; remove these branches while retaining the independent manual object-migration reference fixture.
-- `experiments/kfifo-lifecycle/README.md` — Advertises the retired producer/ELF-rewrite launcher; experiments unchanged and leave a historical pointer with the scope of retained fixtures.
-- `experiments/kfifo-ir-capacity/README.md` — Advertises the retired generated migration route and its old measurements; experiments unchanged and leave a historical pointer without replay instructions.
+- `archive/experiments/kfifo-lifecycle/generate-layout-migration.py` — Parses textual `pahole` output with regular expressions and emits C migration tables; code production belongs in the retained C++ BTF migration pass.
+- `archive/experiments/kfifo-lifecycle/run-kvm.sh` — Replays deleted textual IR producers, restores a frozen loader and removes BPF ELF sections after codegen; delete the retired pipeline launcher.
+- `archive/experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh` — Runs the Python migration producer and restores the frozen loader to replay old generated artifacts; delete this launcher.
+- `archive/experiments/kfifo-ir-capacity/dynamic_migrate_runner.c` — Depends unconditionally on the Python-produced `migration_plan.h`; delete the obsolete generator-only consumer.
+- `archive/experiments/kfifo-lifecycle/persistent_reload_runner.c`: `AUTO_LAYOUT_MIGRATION` and `RENAME_REPLACEMENT` regions — Consume the removed Python-produced copy/initialization tables; remove these branches while retaining the independent manual object-migration reference fixture.
+- `archive/experiments/kfifo-lifecycle/README.md` — Advertises the retired producer/ELF-rewrite launcher; experiments unchanged and leave a historical pointer with the scope of retained fixtures.
+- `archive/experiments/kfifo-ir-capacity/README.md` — Advertises the retired generated migration route and its old measurements; experiments unchanged and leave a historical pointer without replay instructions.
 
 Keep the current C++ `tools/componentizer/migrate/version_pass.cpp`, its
 libbpf BTF model and host regressions, and the runtime migration/epoch/rollback
@@ -1671,24 +1671,24 @@ external cleanup constraint and are not deleted or claimed removed.
 
 Inventory before removal:
 
-- `experiments/kfifo-descriptor-binding/generate.py` — Parses textual DWARF with regular expressions and emits per-call descriptor bind/commit C code and asserted pointer mappings; delete this Python code producer.
-- `experiments/kfifo-descriptor-binding/run-kvm.sh` — Calls that producer, restores a frozen loader and rewrites BPF ELF sections after codegen; delete the retired pipeline launcher.
-- `experiments/kfifo-ir-capacity/run.sh` — Feeds C++ extent diagnostics into the retired Python descriptor producer; delete this generator-dependent recipe, retaining the read-only C++ analysis.
-- `experiments/kfifo-ir-capacity/run-variable-esize.sh` — Emits generated bind/commit code through the same Python producer; delete this recipe.
-- `experiments/kfifo-ir-capacity/run-dynamic-kvm.sh` — Runs the producer, restores a frozen loader and rewrites BPF ELF sections; delete this launcher.
-- `experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh` — Replays the producer and frozen source/loader artifacts with post-codegen BPF ELF rewriting; delete this launcher.
-- `experiments/kfifo-ir-capacity/dynamic_probe.bpf.c`: `GENERATED_BINDING` regions — Include and call the Python-generated bind/commit helpers; remove those regions, keeping the independent manual extent fixture.
-- `experiments/kfifo-ir-capacity/dynamic_lifecycle_probe.bpf.c`: `GENERATED_BINDING` regions — Same generated bind/commit consumer; remove it, preserving the manual reference fixture.
-- `experiments/kfifo-lifecycle/persistent_probe.bpf.c`: `GENERATED_BINDING` regions — Same generated bind/commit consumer; remove it, preserving manual reference fixture variants.
-- `experiments/kfifo-descriptor-binding/README.md` — Advertises the retired producer and launcher; experiments unchanged and leave a historical pointer.
+- `archive/experiments/kfifo-descriptor-binding/generate.py` — Parses textual DWARF with regular expressions and emits per-call descriptor bind/commit C code and asserted pointer mappings; delete this Python code producer.
+- `archive/experiments/kfifo-descriptor-binding/run-kvm.sh` — Calls that producer, restores a frozen loader and rewrites BPF ELF sections after codegen; delete the retired pipeline launcher.
+- `archive/experiments/kfifo-ir-capacity/run.sh` — Feeds C++ extent diagnostics into the retired Python descriptor producer; delete this generator-dependent recipe, retaining the read-only C++ analysis.
+- `archive/experiments/kfifo-ir-capacity/run-variable-esize.sh` — Emits generated bind/commit code through the same Python producer; delete this recipe.
+- `archive/experiments/kfifo-ir-capacity/run-dynamic-kvm.sh` — Runs the producer, restores a frozen loader and rewrites BPF ELF sections; delete this launcher.
+- `archive/experiments/kfifo-ir-capacity/run-dynamic-lifecycle-kvm.sh` — Replays the producer and frozen source/loader artifacts with post-codegen BPF ELF rewriting; delete this launcher.
+- `archive/experiments/kfifo-ir-capacity/dynamic_probe.bpf.c`: `GENERATED_BINDING` regions — Include and call the Python-generated bind/commit helpers; remove those regions, keeping the independent manual extent fixture.
+- `archive/experiments/kfifo-ir-capacity/dynamic_lifecycle_probe.bpf.c`: `GENERATED_BINDING` regions — Same generated bind/commit consumer; remove it, preserving the manual reference fixture.
+- `archive/experiments/kfifo-lifecycle/persistent_probe.bpf.c`: `GENERATED_BINDING` regions — Same generated bind/commit consumer; remove it, preserving manual reference fixture variants.
+- `archive/experiments/kfifo-descriptor-binding/README.md` — Advertises the retired producer and launcher; experiments unchanged and leave a historical pointer.
 
 Already modified by another lane and preserved under the shared-checkout rule:
 
-- `experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh` — Still calls the retired descriptor producer, restores a frozen loader and rewrites BPF ELF sections; its foreign uncommitted edits prevent removal now.
-- `experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c`: `GENERATED_BINDING` regions — Still consume the retired generated header; foreign uncommitted edits prevent changing these regions now.
+- `archive/experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh` — Still calls the retired descriptor producer, restores a frozen loader and rewrites BPF ELF sections; its foreign uncommitted edits prevent removal now.
+- `archive/experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c`: `GENERATED_BINDING` regions — Still consume the retired generated header; foreign uncommitted edits prevent changing these regions now.
 
 The associated foreign-edited `variable_esize_runner.c` is also untouched.
-Keep the read-only C++ `experiments/kfifo-ir-capacity/extract.cpp`, exact source
+Keep the read-only C++ `archive/experiments/kfifo-ir-capacity/extract.cpp`, exact source
 fixture instructions in the manual modes, the current C++ LLVM/libbpf
 migration pass, lifter, idiom passes, component linking and eBPF-to-eBPF
 runtime algorithms, epochs/migration/rollback and KOperations. An extent report
@@ -1704,7 +1704,7 @@ report is archived byte-for-byte in
 its current path is a historical pointer. The retained C++ extent diagnostic
 has an explicit `ConstantRange` include, fixing the observed LLVM18 build
 failure. Current host commands are in the
-[extent README](retired-experiments/kfifo-ir-capacity/README.md). No kernel change.
+[extent README](../experiments/kfifo-ir-capacity/README.md). No kernel change.
 
 Verification: all twelve retained manual fixture variants produce identical
 LLVM bitcode before/after removal. The read-only extent analyzer builds on
@@ -1737,16 +1737,16 @@ remain untouched under the shared-checkout rule; their removal is not claimed.
 
 Inventory before removal:
 
-- `experiments/kfifo-source-closure/run-kvm.sh` — Removes BPF export sections and strips the compiled object before linking, and builds a mixed native/BPF comparison executable; delete this legacy guest recipe.
-- `experiments/kfifo-memcpy-lowering/run-stack-kvm.sh` — Removes BPF export sections and strips the object after codegen; delete this legacy guest recipe.
-- `experiments/kfifo-memcpy-lowering/run-inline-kvm.sh` — Removes BPF export sections after codegen and depends on an absent legacy loader helper; delete this recipe.
-- `experiments/kfifo-memcpy-lowering/run-roundtrip-kvm.sh` — Rewrites BPF export sections and restores a frozen loader; delete this recipe.
-- `experiments/kfifo-memcpy-lowering/run-persistent-kvm.sh` — Same BPF ELF rewrite and frozen-loader replay for persistent fixtures; delete this recipe.
-- `experiments/kfifo-memcpy-lowering/run-memmove-overlap-kvm.sh` — Same BPF ELF rewrite and frozen-loader replay for overlap fixtures; delete this recipe.
-- `experiments/kfifo-bsr-lowering/run-bpf-kvm.sh` — Restores a frozen native-import-capable loader for an old compiler replay; remove it, keeping the current C++ compiler diagnostic and independent oracle fixtures.
+- `archive/experiments/kfifo-source-closure/run-kvm.sh` — Removes BPF export sections and strips the compiled object before linking, and builds a mixed native/BPF comparison executable; delete this legacy guest recipe.
+- `archive/experiments/kfifo-memcpy-lowering/run-stack-kvm.sh` — Removes BPF export sections and strips the object after codegen; delete this legacy guest recipe.
+- `archive/experiments/kfifo-memcpy-lowering/run-inline-kvm.sh` — Removes BPF export sections after codegen and depends on an absent legacy loader helper; delete this recipe.
+- `archive/experiments/kfifo-memcpy-lowering/run-roundtrip-kvm.sh` — Rewrites BPF export sections and restores a frozen loader; delete this recipe.
+- `archive/experiments/kfifo-memcpy-lowering/run-persistent-kvm.sh` — Same BPF ELF rewrite and frozen-loader replay for persistent fixtures; delete this recipe.
+- `archive/experiments/kfifo-memcpy-lowering/run-memmove-overlap-kvm.sh` — Same BPF ELF rewrite and frozen-loader replay for overlap fixtures; delete this recipe.
+- `archive/experiments/kfifo-bsr-lowering/run-bpf-kvm.sh` — Restores a frozen native-import-capable loader for an old compiler replay; remove it, keeping the current C++ compiler diagnostic and independent oracle fixtures.
 - The associated `README.md` files in `kfifo-source-closure`, `kfifo-memcpy-lowering` and `kfifo-bsr-lowering` — Archive their current records unchanged; current descriptions distinguish retained compiler/host diagnostics from removed guest recipes.
 
-Keep `experiments/kfifo-source-closure/run.sh`, the current section/MC lifter,
+Keep `archive/experiments/kfifo-source-closure/run.sh`, the current section/MC lifter,
 the C++ `expand_memcpy.cpp` pass and standalone host memory-copy differential
 fixture. Its host recipe will use installed LLVM18 instead of unavailable
 LLVM19. Native-only source-versus-lowered compiler oracle diagnostics remain
@@ -1792,7 +1792,7 @@ remain untouched under the shared-checkout rule; their removal is not claimed.
 Inventory before removal:
 
 - `archive/experiments/p-planner/bit-scan/run-kvm.sh` — Restores the frozen `59f89c7` loader and removed identity helpers for a retired synthetic-entry guest; delete the executable replay.
-- `archive/experiments/p-planner/bounded-memcpy/run-kvm.sh` — Uses Python regular expressions to add an LLVM function attribute and copies removed loader helpers; delete the executable replay, retaining the C++ instruction/copy passes and source fixtures.
+- `archive/history/retired-experiments/p-planner/bounded-memcpy/run-kvm.sh` — Uses Python regular expressions to add an LLVM function attribute and copies removed loader helpers; delete the executable replay, retaining the C++ instruction/copy passes and source fixtures.
 - `experiments/m2-busybox-set/measure-pin.py` — Builds the former native-symbol cut and publishes BTF IDs for native entry/context/result helpers before reloading native-import cohorts; delete this retired orchestration.
 - `experiments/m2-busybox-set/reload-pinned.sh` — Replays those objects with `E1_COMPONENT` and probes removed native typed-entry helpers; delete the retired guest recipe.
 - `experiments/m2-busybox-set/stock-load.c` — Sole loader for that recipe, with a native typed-lease admission branch and an include of the removed staged field-access runtime; delete it.
@@ -1836,7 +1836,7 @@ claimed.
 
 Inventory before removal:
 
-- `experiments/lk-component-linker/pointer-storage-fault.c` — Calls the removed native `bpf_ebpfos_component_fault` helper from a synthetic native-slot pointer-return body; delete this orphan executable fixture.
+- `archive/experiments/lk-component-linker/pointer-storage-fault.c` — Calls the removed native `bpf_ebpfos_component_fault` helper from a synthetic native-slot pointer-return body; delete this orphan executable fixture.
 
 No tracked executable recipe or test references this fixture. Keep the current
 C++ component linker, ordinary unresolved compiled declarations, compiled
@@ -1963,27 +1963,27 @@ after hash recording and experiments byte verification.
 ## Final stopped-lane cleanup — 2026-10-07
 
 The coordinator explicitly authorizes discarding the stopped S and old kfifo
-lanes' uncommitted edits under `experiments/s-composed-perf/` and
-`experiments/kfifo-ir-capacity/`. The previously recorded shared-checkout
+lanes' uncommitted edits under `archive/history/retired-experiments/s-composed-perf/` and
+`archive/experiments/kfifo-ir-capacity/`. The previously recorded shared-checkout
 constraint is resolved for these paths only. No other lane's edits are
 changed. This inventory is published before deletion.
 
-- `experiments/s-composed-perf/build-bench-kernel.sh` — Generates a native route benchmark kernel and restores retired native entry support; delete.
-- `experiments/s-composed-perf/run-composed.sh` — Substitutes source functions inside native Linux and measures native fallback; delete.
-- `experiments/s-composed-perf/run-guest.sh` — Launches the retired native-substitution benchmark; delete.
-- `experiments/s-composed-perf/run-bridge-kvm.sh` — Builds and runs native argument/result marshalling and slot bindings; delete.
-- `experiments/s-composed-perf/run-aggregate-result-kvm.sh` — Builds and runs the native aggregate-result bridge; delete.
-- `experiments/s-composed-perf/run-slot-kvm.sh` — Restores historical native caller entries and runs their slot benchmarks; delete.
-- `experiments/s-composed-perf/run-slot-image-kvm.sh` — Builds the retired native slot-entry image; delete.
-- `experiments/s-composed-perf/run-slot-timing.sh` — Times native caller slots, argument helpers and fallback paths; delete.
-- `experiments/s-composed-perf/check-native-drain.sh` — Launches native object takeover/drain tests; delete.
-- `experiments/s-composed-perf/check-root-locator.sh` — Launches native route root-locator/drain tests; delete.
-- `experiments/s-composed-perf/check-gate-kvm.sh` — Depends on the retired native benchmark-image producer; delete the recipe, retain the independent gate model.
-- `experiments/s-composed-perf/runner-env.sh` — Untracked environment bootstrap used only by those stopped native-route recipes; delete.
-- `experiments/s-composed-perf/README.md` — Presents native substitution, slot and fallback recipes as current; replace with the retained compiled-call diagnostics and historical references.
-- `experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh` — Calls the deleted Python descriptor producer, restores a frozen loader and rewrites the BPF object after codegen; delete.
-- `experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c`, `GENERATED_BINDING` regions — Consume the retired generated descriptor binding/commit header; remove these branches, retain the independently written fixture.
-- `experiments/kfifo-ir-capacity/variable_esize_runner.c` — Discard the stopped lane's uncommitted specialization edits; retain the ordinary explicit-loader test driver, with no native route or generated binding.
+- `archive/history/retired-experiments/s-composed-perf/build-bench-kernel.sh` — Generates a native route benchmark kernel and restores retired native entry support; delete.
+- `archive/history/retired-experiments/s-composed-perf/run-composed.sh` — Substitutes source functions inside native Linux and measures native fallback; delete.
+- `archive/history/retired-experiments/s-composed-perf/run-guest.sh` — Launches the retired native-substitution benchmark; delete.
+- `archive/history/retired-experiments/s-composed-perf/run-bridge-kvm.sh` — Builds and runs native argument/result marshalling and slot bindings; delete.
+- `archive/history/retired-experiments/s-composed-perf/run-aggregate-result-kvm.sh` — Builds and runs the native aggregate-result bridge; delete.
+- `archive/history/retired-experiments/s-composed-perf/run-slot-kvm.sh` — Restores historical native caller entries and runs their slot benchmarks; delete.
+- `archive/history/retired-experiments/s-composed-perf/run-slot-image-kvm.sh` — Builds the retired native slot-entry image; delete.
+- `archive/history/retired-experiments/s-composed-perf/run-slot-timing.sh` — Times native caller slots, argument helpers and fallback paths; delete.
+- `archive/history/retired-experiments/s-composed-perf/check-native-drain.sh` — Launches native object takeover/drain tests; delete.
+- `archive/history/retired-experiments/s-composed-perf/check-root-locator.sh` — Launches native route root-locator/drain tests; delete.
+- `archive/history/retired-experiments/s-composed-perf/check-gate-kvm.sh` — Depends on the retired native benchmark-image producer; delete the recipe, retain the independent gate model.
+- `archive/history/retired-experiments/s-composed-perf/runner-env.sh` — Untracked environment bootstrap used only by those stopped native-route recipes; delete.
+- `archive/history/retired-experiments/s-composed-perf/README.md` — Presents native substitution, slot and fallback recipes as current; replace with the retained compiled-call diagnostics and historical references.
+- `archive/experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh` — Calls the deleted Python descriptor producer, restores a frozen loader and rewrites the BPF object after codegen; delete.
+- `archive/experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c`, `GENERATED_BINDING` regions — Consume the retired generated descriptor binding/commit header; remove these branches, retain the independently written fixture.
+- `archive/experiments/kfifo-ir-capacity/variable_esize_runner.c` — Discard the stopped lane's uncommitted specialization edits; retain the ordinary explicit-loader test driver, with no native route or generated binding.
 
 Keep C++ LLVM MC lifting, section and idiom passes, BTF/source analyses,
 compiled component linking, runtime reference algorithms for compiled calls,

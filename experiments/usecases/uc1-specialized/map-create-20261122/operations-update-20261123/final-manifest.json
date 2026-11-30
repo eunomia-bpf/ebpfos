@@ -5,7 +5,7 @@
       "run": "20261123-case4-final-markers-native-same-filesystem",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -38,7 +38,7 @@
       "run": "20261123-case4-final-markers-native-mixed-filesystems",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -70,7 +70,7 @@
       "run": "20261123-case4-final-markers-aot-same-filesystem",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -103,7 +103,7 @@
       "run": "20261123-case4-final-markers-aot-mixed-filesystems",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -134,7 +134,7 @@
       "image": "native",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -159,7 +159,7 @@
       "image": "aot",
       "command": [
         "python3",
-        "experiments/usecases/uc1-specialized/application_cases.py",
+        "tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",

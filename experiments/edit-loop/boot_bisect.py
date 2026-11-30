@@ -1,1 +1,0 @@
-../../tools/aot/boot_bisect.py

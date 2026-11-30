@@ -184,9 +184,9 @@ between-boot variation above. That is a within-boot statement only.
 ## 4. Executed definitions per workload on this image, 2026-11-26
 
 The counting arm for reviewer item 6/7 on the same final AOT image, run without
-any rebuild: `experiments/perf/attribution/applications.py --sample
+any rebuild: `tools/eval/workloads/applications.py --sample
 --interval 0.1 --duration 30 --warmup 5` for nginx, Redis and PostgreSQL (10
-cycles each) and `experiments/perf/realtime/run.py --pilot-sample
+cycles each) and `tools/eval/workloads/realtime.py --pilot-sample
 ros2-load-pilot` for the ROS 2 dataflow (one arm). Each round goes through QMP
 `info registers -a` after stopping every vCPU, so an idle vCPU is counted too.
 Raw: `raw/attribution/20261125-will-executed-<app>-01/cycle*/aot/{rips.txt,executed-counts.json}`

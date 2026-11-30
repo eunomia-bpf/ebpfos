@@ -27,7 +27,7 @@ static-key control flow and BUG trap semantics remain independent frontiers.
 Reproduce with `tools/componentizer/plan/global_preflight.py` using
 `results/m2-whole-kernel-20261001/` as `--census`,
 `archive/experiments/p-planner/x86-asm-table-round7.tsv` as `--legacy-table`, and
-`archive/experiments/p-planner/koperations-round-8/lowering-table.tsv` as
+`archive/history/retired-experiments/p-planner/koperations-round-8/lowering-table.tsv` as
 `--strict-table`, and `d8cb0b8` as `--classifier-revision` to preserve
 the semantic labels recorded here. The driver reads the canonical units
 listed in `modules.tsv`; this avoids counting concurrent probe directories

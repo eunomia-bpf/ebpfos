@@ -8,7 +8,7 @@ GS-relative memory owner or a kernel-owned stack for an ordinary call.
 
 On 2026-10-10 [c5aaffcb](https://github.com/eunomia-bpf/ebpfos/commit/c5aaffcb) published this native entry control.
 
-The [machine-handoff prototype](../../experiments/proto/archive/native-abi/syscall-machine-handoff/README.md)
+The [machine-handoff prototype](../../experiments/proto/archive/native-abi/syscall-machine-handoff/analysis.md)
 executes 64 actual CPL-3 SYSCALL/SYSRET round trips and an additional terminating
 SYSCALL in a minimal native KVM guest. Each tested entry calls the same native
 C++ component before handoff, after SWAPGS, and after kernel CR3/RSP selection.

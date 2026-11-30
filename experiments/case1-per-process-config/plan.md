@@ -11,7 +11,7 @@ configuration.**
 
 New: the case's claim and its runner. Reused, with no second implementation:
 
-- codegen: `experiments/usecases/uc1-specialized/codegen/e2-whole-chain/source.py`
+- codegen: `tools/eval/specialization/source.py`
   (`generate`, `package`, `admit`, `preflight`). Its generator is
   `tools/componentizer/component_link/version_object.cpp`, which already
   substitutes a stated scalar argument (`--constant-argument=FUNCTION:INDEX:VALUE`)
@@ -211,7 +211,7 @@ config from the rest. That compile is the arm's remaining work.
 
 ## Application integration
 
-The ROS 2 dataflow already used by `experiments/perf/realtime/run.py`
+The ROS 2 dataflow already used by `tools/eval/workloads/realtime.py`
 (`ros2_control_node`, the controller manager, `/joint_states`) is the
 application surface, with its payload from
 `experiments/perf/attribution/applications.py:ros2_runtime_files`. One node

@@ -4,7 +4,7 @@
     "trial": "1795425113144060453",
     "command": [
       "python3",
-      "experiments/usecases/uc1-specialized/application_cases.py",
+      "tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--run",
@@ -25,7 +25,7 @@
     "trial": "1795425114012111573",
     "command": [
       "python3",
-      "experiments/usecases/uc1-specialized/application_cases.py",
+      "tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--run",
@@ -46,7 +46,7 @@
     "trial": "1795425114938582953",
     "command": [
       "python3",
-      "experiments/usecases/uc1-specialized/application_cases.py",
+      "tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--run",
@@ -67,7 +67,7 @@
     "trial": "1795425115828242100",
     "command": [
       "python3",
-      "experiments/usecases/uc1-specialized/application_cases.py",
+      "tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--run",
@@ -88,7 +88,7 @@
     "trial": "1795425116701655547",
     "command": [
       "python3",
-      "experiments/usecases/uc1-specialized/application_cases.py",
+      "tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--run",

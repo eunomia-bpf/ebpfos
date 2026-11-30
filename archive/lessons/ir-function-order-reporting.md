@@ -1,10 +1,10 @@
 # The first IR definition was not consistently the measured function
 
-A report that inspects the first LLVM function can compare different functions after linkage changes reorder definitions. The guest result may be valid while the report's description of its code is wrong. Inspection must follow the actual function being measured. [Prototype](../../experiments/proto/archive/loops/loop-counter-width/README.md).
+A report that inspects the first LLVM function can compare different functions after linkage changes reorder definitions. The guest result may be valid while the report's description of its code is wrong. Inspection must follow the actual function being measured. [Prototype](../../experiments/proto/archive/loops/loop-counter-width/analysis.md).
 
 ## What happened
 
-On 2026-10-10 the loop-counter-width runner selected the first IR definition: the entry came first in static objects, while the recurrence came first in global objects. Its phi-width metadata therefore inspected different bodies. Commit `b83df6939e55d369513aee29b9976b6ad6e5fc7d` records `audit.py` selecting `recurrence` by name from saved IR. The corrected report retains the original summary and runner compressed under `results/proto-loop-counter-width-20261010/`. Guest programs, loads and native comparisons were unchanged. [Evidence](../../experiments/proto/archive/loops/loop-counter-width/README.md).
+On 2026-10-10 the loop-counter-width runner selected the first IR definition: the entry came first in static objects, while the recurrence came first in global objects. Its phi-width metadata therefore inspected different bodies. Commit `b83df6939e55d369513aee29b9976b6ad6e5fc7d` records `audit.py` selecting `recurrence` by name from saved IR. The corrected report retains the original summary and runner compressed under `results/proto-loop-counter-width-20261010/`. Guest programs, loads and native comparisons were unchanged. [Evidence](../../experiments/proto/archive/loops/loop-counter-width/analysis.md).
 
 ## Root cause
 
@@ -20,7 +20,7 @@ The diagnostic [audit](../../experiments/proto/archive/loops/loop-counter-width/
 
 ## Notice it early
 
-Print the selected function name alongside any IR property, and compare it across static/global controls before interpreting a width delta. If guest bytes did not change, distinguish a metadata correction from a new measurement. These checks catch the observed definition-order mismatch. [Control](../../experiments/proto/archive/loops/loop-counter-width/README.md).
+Print the selected function name alongside any IR property, and compare it across static/global controls before interpreting a width delta. If guest bytes did not change, distinguish a metadata correction from a new measurement. These checks catch the observed definition-order mismatch. [Control](../../experiments/proto/archive/loops/loop-counter-width/analysis.md).
 
 ## Related lessons
 

@@ -4,7 +4,7 @@
       "stage": 1,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",
@@ -30,7 +30,7 @@
       "stage": 4,
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-records",

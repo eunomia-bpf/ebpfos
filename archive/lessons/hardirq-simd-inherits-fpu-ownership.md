@@ -6,7 +6,7 @@ architectural floating-point register state.
 
 ## What happened
 
-On 2026-10-10, the [native interrupt/FPU control](../../experiments/proto/archive/native-abi/interrupt-fpu-ownership/README.md)
+On 2026-10-10, the [native interrupt/FPU control](../../experiments/proto/archive/native-abi/interrupt-fpu-ownership/analysis.md)
 completed two four-vCPU KVM runs, each with 192 cases and actual hard timer
 interrupts. Both ordinary-kernel controls permitted 64 interrupt-side FPU
 begin/end pairs and produced the expected callback words. Over an active

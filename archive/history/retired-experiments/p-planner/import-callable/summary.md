@@ -23,7 +23,7 @@ Raw serial log with each verifier diagnostic, image hashes, ID comparison,
 and initramfs are under `results/p-import-callable-20261002/`. Reproduce:
 
 ```sh
-sh archive/experiments/p-planner/import-callable/run-kvm.sh \
+sh archive/history/retired-experiments/p-planner/import-callable/run-kvm.sh \
   results/p-import-callable-20261002 \
   results/p-kop-20261001/round16-pause/bzImage
 ```

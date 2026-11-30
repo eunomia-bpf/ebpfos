@@ -4,9 +4,9 @@ An interrupt's saved access flag describes what to restore to the caller, while 
 
 ## What happened
 
-On 2026-10-10, [88f886f9](https://github.com/eunomia-bpf/ebpfos/commit/88f886f937c5ee595afa1cbf7df67d4b00c78fd6) published this native four-vCPU KVM control. The tested Linux #63 image was built with GCC 13.3/ld 2.42; QEMU was 8.2.2. Eleven compressed raw files and a 133-row/19,376-byte CSV retain the run; no compiler/verifier/JIT or compiled component ran. [Identity and data](../../experiments/proto/archive/native-abi/interrupt-smap-access-flag/README.md).
+On 2026-10-10, [88f886f9](https://github.com/eunomia-bpf/ebpfos/commit/88f886f937c5ee595afa1cbf7df67d4b00c78fd6) published this native four-vCPU KVM control. The tested Linux #63 image was built with GCC 13.3/ld 2.42; QEMU was 8.2.2. Eleven compressed raw files and a 133-row/19,376-byte CSV retain the run; no compiler/verifier/JIT or compiled component ran. [Identity and data](../../experiments/proto/archive/native-abi/interrupt-smap-access-flag/analysis.md).
 
-The [native access-flag control](../../experiments/proto/archive/native-abi/interrupt-smap-access-flag/README.md)
+The [native access-flag control](../../experiments/proto/archive/native-abi/interrupt-smap-access-flag/analysis.md)
 sets or leaves clear the x86 AC bit in a bounded assembly window while a
 pinned hard timer is armed. CR4.SMAP is enabled. No worker C call occurs
 with AC set; assembly always closes its window before resuming C.
@@ -64,7 +64,7 @@ instruction cost or end-state performance follows from those guest timings.
 
 ## Decision and rule location
 
-[Design hardware entry and KOperations](../../docs/design.md) owns preservation of live entry state and saved return state; [AGENTS.md](../../AGENTS.md) owns bounded native versus compiled evidence. The [prototype analysis](../../experiments/proto/archive/native-abi/interrupt-smap-access-flag/README.md) retains the observation without adding a verifier rule or adopting a compiler lowering.
+[Design hardware entry and KOperations](../../docs/design.md) owns preservation of live entry state and saved return state; [AGENTS.md](../../AGENTS.md) owns bounded native versus compiled evidence. The [prototype analysis](../../experiments/proto/archive/native-abi/interrupt-smap-access-flag/analysis.md) retains the observation without adding a verifier rule or adopting a compiler lowering.
 
 ## Notice it early
 

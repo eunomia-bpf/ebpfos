@@ -2,7 +2,7 @@
 
 The second item 26 command to finish, and the one that bears on functional
 consistency rather than throughput. Job 1629 ran ten stock → Native → AoT
-cycles of the libbpf workload from `experiments/perf/attribution/compilation.py`
+cycles of the libbpf workload from `tools/eval/workloads/compilation.py`
 against the stock module `overlay.ko`; all thirty arms returned 0 and their
 in-guest ELF steps returned 0.
 

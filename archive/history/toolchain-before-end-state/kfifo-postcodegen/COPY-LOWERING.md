@@ -13,7 +13,7 @@ copies are left to the backend. The pass does not cap the length or rewrite
 BPF bytecode.
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run.sh .build/m3-nullblk-x86_64 results/kfifo-memcpy-<run>
+sh archive/experiments/kfifo-memcpy-lowering/run.sh .build/m3-nullblk-x86_64 results/kfifo-memcpy-<run>
 ```
 
 The script records the original backend failure, transformed IR and backend
@@ -40,7 +40,7 @@ empty and full FIFOs, zero and oversized requests, and unsigned counter
 wraparound.
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run-native-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-native-<run>
+sh archive/experiments/kfifo-memcpy-lowering/run-native-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-native-<run>
 ```
 
 The four-vCPU KVM result in `results/kfifo-memcpy-native-diff-20261001/`
@@ -58,7 +58,7 @@ that the source method's `.text` bytes survive export-metadata cleanup and
 keeps the complete KVM verifier log.
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run-stack-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-stack-<run>
+sh archive/experiments/kfifo-memcpy-lowering/run-stack-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-stack-<run>
 ```
 
 In `results/kfifo-memcpy-stack-20261001/`, the four-vCPU KVM guest reached
@@ -83,7 +83,7 @@ reintroduces a dynamic `llvm.memcpy` call. No bytecode or verifier change is
 made.
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run-inline-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-inline-<run>
+sh archive/experiments/kfifo-memcpy-lowering/run-inline-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-inline-<run>
 ```
 
 On the **same kernel image** and source-derived method IR, the
@@ -107,7 +107,7 @@ FIFO** with `__kfifo_out`, and checks every returned byte plus the FIFO
 counters. The user-space runner checks the result for eight request lengths.
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run-roundtrip-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-roundtrip-<run>
+sh archive/experiments/kfifo-memcpy-lowering/run-roundtrip-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-roundtrip-<run>
 ```
 
 `results/kfifo-memcpy-roundtrip-20261001/` records
@@ -131,7 +131,7 @@ write/read scenarios, including unsigned counter wraparound, and reads the
 map after each operation to compare counters and individual output bytes.
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run-persistent-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-persistent-<run>
+sh archive/experiments/kfifo-memcpy-lowering/run-persistent-kvm.sh .build/m3-nullblk-x86_64 .build/kernel-x86_64 results/kfifo-memcpy-persistent-<run>
 ```
 
 In `results/kfifo-memcpy-persistent-20261001/`, the four-vCPU KVM stock
@@ -181,7 +181,7 @@ backward otherwise. It keeps the intrinsic's full length and volatile flag;
 constant-length or different-address-space calls remain untouched.
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run-memmove-semantics.sh results/kfifo-memmove-semantics-<run>
+sh archive/experiments/kfifo-memcpy-lowering/run-memmove-semantics.sh results/kfifo-memmove-semantics-<run>
 ```
 
 `results/kfifo-memmove-semantics-20261002/` records 4,352 deterministic
@@ -190,7 +190,7 @@ Both the original intrinsic and lowered IR matched an independent copy via
 a temporary array, including overlapping and zero-length cases. This is a
 bounded semantic check of the IR transformation, not a proof of all lengths
 or verifier acceptance. The lifecycle KVM comparisons using this pass are
-documented in `experiments/kfifo-lifecycle/README.md`.
+documented in `archive/experiments/kfifo-lifecycle/README.md`.
 
 ## Overlapping map-value copies in KVM
 
@@ -203,7 +203,7 @@ after each BPF run it reads the full map value and compares it with user
 space's `memmove` on an identical byte array.
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run-memmove-overlap-kvm.sh .build/kernel-x86_64 results/kfifo-memmove-overlap-<run>
+sh archive/experiments/kfifo-memcpy-lowering/run-memmove-overlap-kvm.sh .build/kernel-x86_64 results/kfifo-memmove-overlap-<run>
 ```
 
 `results/kfifo-memmove-overlap-local-20261002/` records
@@ -227,5 +227,5 @@ analysis selects a simpler copy primitive without a handwritten
 subsystem rule.
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run-memmove-overlap-kvm.sh .build/kernel-x86_64 results/kfifo-memmove-stack-to-map-<run> stack
+sh archive/experiments/kfifo-memcpy-lowering/run-memmove-overlap-kvm.sh .build/kernel-x86_64 results/kfifo-memmove-stack-to-map-<run> stack
 ```

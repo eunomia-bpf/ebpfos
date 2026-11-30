@@ -1,12 +1,12 @@
 # A runtime bound reversed a dispatch hint's verifier-work saving
 
-Equal emitted code widths do not predict verifier exploration. A bounded input can change scalar/path relations enough to reverse a dispatch hint's proof-work advantage, without changing verifier budgets. [Recorded source shapes](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/README.md).
+Equal emitted code widths do not predict verifier exploration. A bounded input can change scalar/path relations enough to reverse a dispatch hint's proof-work advantage, without changing verifier budgets. [Recorded source shapes](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/analysis.md).
 
 ## What happened
 
-On 2026-10-10 [bbe58314](https://github.com/eunomia-bpf/ebpfos/commit/bbe58314dc9162de2810e02a861968226a8b7d5c) publishes the following one-vCPU/4-GiB KVM control. Source/runtime inputs and separately compiled predecessor are identified in its [analysis and adjacent extracts](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/README.md).
+On 2026-10-10 [bbe58314](https://github.com/eunomia-bpf/ebpfos/commit/bbe58314dc9162de2810e02a861968226a8b7d5c) publishes the following one-vCPU/4-GiB KVM control. Source/runtime inputs and separately compiled predecessor are identified in its [analysis and adjacent extracts](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/analysis.md).
 
-The [PX2 batch-length prototype](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/README.md)
+The [PX2 batch-length prototype](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/analysis.md)
 used the same six loaded BPF programs at 64, 128 and 256 records per entry.
 An added scalar gave the loop bound `(records_minus_one & 255) + 1`;
 ordinary LLVM 18 lowered it to a countdown. Clang 18.1.3/BPF v3 and the
@@ -52,7 +52,7 @@ no new proof after loading the bounded program.
 
 ## Options and trade-offs
 
-Keeping a constant bound preserves that source shape, but replacing a requested length with unconditional full work changes valid behavior. A bounded runtime loop preserves requested work and proves the entire 1–256 domain once; it can cost different proof exploration even at equal widths. A constant outer bound with a source-faithful early exit is another compiler shape requiring its own proof/measurement, untested in this control. Hints may change ordering but cannot remove reachable targets or justify larger budgets. The exact pruning cause is unisolated; runtime performance and proof counts must be evaluated separately. [Design P3/P4/P6/P9](../../docs/design.md), [two shape verdicts and limits](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/README.md).
+Keeping a constant bound preserves that source shape, but replacing a requested length with unconditional full work changes valid behavior. A bounded runtime loop preserves requested work and proves the entire 1–256 domain once; it can cost different proof exploration even at equal widths. A constant outer bound with a source-faithful early exit is another compiler shape requiring its own proof/measurement, untested in this control. Hints may change ordering but cannot remove reachable targets or justify larger budgets. The exact pruning cause is unisolated; runtime performance and proof counts must be evaluated separately. [Design P3/P4/P6/P9](../../docs/design.md), [two shape verdicts and limits](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/analysis.md).
 
 The same run's [different-length baseline lesson](per-record-baseline-length-comparisons.md) separately records why lower absolute per-record costs did not establish changed relative hint benefit. No Linux-function speed, whole-image admission gain or invariant-cost proof follows.
 
@@ -67,7 +67,7 @@ in [AGENTS.md](../../AGENTS.md) and [design P3/P4/P6/P9](../../docs/design.md).
 
 ## Notice it early
 
-Compare complete stock processed/state/peak counters for each actual bounded source shape, not just instruction/JIT sizes. Keep requested runtime values inside the admitted domain and preserve all targets. These are the recorded distinctions; a causal pruning explanation or a compiler policy still requires further evidence. [Full verifier/code extracts](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/README.md).
+Compare complete stock processed/state/peak counters for each actual bounded source shape, not just instruction/JIT sizes. Keep requested runtime values inside the admitted domain and preserve all targets. These are the recorded distinctions; a causal pruning explanation or a compiler policy still requires further evidence. [Full verifier/code extracts](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/analysis.md).
 
 ## Related lessons
 

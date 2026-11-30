@@ -1,1 +1,0 @@
-effect_field_writes.cpp

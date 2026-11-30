@@ -8,7 +8,7 @@ On 2026-10-10 [145c193a](https://github.com/eunomia-bpf/ebpfos/commit/145c193a) 
 
 The program-array map was empty, but verification still accounted for the possible call. No fixture was attached or executed. This lane did not repeat the loads.
 
-The later [live-value prototype](../../experiments/proto/archive/performance/call-live-values/README.md)
+The later [live-value prototype](../../experiments/proto/archive/performance/call-live-values/analysis.md)
 executed spill-heavy callers and exported their exact stock JIT text. Its
 16/48-byte BPF frames used task-stack storage; the 120-byte frame selected
 private storage through a per-CPU `%r9` pointer. The JIT added

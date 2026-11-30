@@ -14,7 +14,7 @@ allocations. `rules.tsv` supplies array cardinality and marks
 pointer data. These are declarative ownership facts, not per-object marshalling
 code.
 
-Run `sh experiments/g-migrate/run-kvm.sh`. The script snapshots the pinned
+Run `sh archive/experiments/g-migrate/run-kvm.sh`. The script snapshots the pinned
 kernel image/BTF and Z's BPF arch `eventfd.o` and `pipe.o`; override their
 paths with `G_IMAGE`, `G_EVENTFD_ARCH_OBJ`, and `G_PIPE_ARCH_OBJ`. It generates
 schemas, builds an out-of-tree oracle module, and boots a real four-vCPU KVM
@@ -32,7 +32,7 @@ detached format. The passing relocated round trip is
 offset 8200 and brd root offset 12296. Import resolves all three back to
 equal abstract state. The raw run uses an isolated kernel output directory
 to avoid concurrent build races (`G_BUILD=/workspaces/repository/.build/g-migrate-kernel`).
-`G_QUIESCE=1 sh experiments/g-migrate/run-kvm.sh` additionally exercises
+`G_QUIESCE=1 sh archive/experiments/g-migrate/run-kvm.sh` additionally exercises
 the per-handle route gate in a four-vCPU KVM guest. The passing run is
 `results/g-migrate-20261001T115427Z/`: an eventfd reader sleeps at zero;
 a pipe writer sleeps behind 65,536 buffered bytes. The route converts each
@@ -51,7 +51,7 @@ gate and park on the same wait object. This path built in
 exercises the native route, so compiled-provider wait execution is pending.
 
 `G_ARENA=1 G_QUIESCE=1 G_BUILD=.build/g-migrate-kernel sh
-experiments/g-migrate/run-kvm.sh` exercises staging into the live BPF arena.
+archive/experiments/g-migrate/run-kvm.sh` exercises staging into the live BPF arena.
 The diagnostic module exports both live graphs while their route gates are
 closed. `live_arena.c` creates Z-compatible `arena` and `z_component_roots`
 maps, writes each relocated blob through the arena mmap, installs the absolute
@@ -90,7 +90,7 @@ eventfd (`results/g-migrate-20261001T120910Z/`) and pipe
 abort. The provider-success path is wired but has not executed because Z's
 eventfd and pipe providers are not yet loadable.
 
-`sh experiments/g-migrate/run-char-smoke.sh` reuses M3's source-derived
+`sh archive/experiments/g-migrate/run-char-smoke.sh` reuses M3's source-derived
 `drivers/char/mem.c` provider as the stateless publication oracle. In
 `results/g-migrate-m3-cutover-20261001T120431Z/m3/guest.log`, all three
 character devices pass M3's admission, publish, gated switch and return to

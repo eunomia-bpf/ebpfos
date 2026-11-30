@@ -9,7 +9,7 @@ Commands retain their original repository working-directory context.
 **Question.** Can an early boot component call a BTF-typed kernel function
 as soon as the kernel's BTF is parsed, or does it need another initialization
 step? This follows the helper-free
-[boot loader control](../../experiments/proto/archive/native-abi/bootstrap-loader-stages/README.md).
+[boot loader control](../../experiments/proto/archive/native-abi/bootstrap-loader-stages/analysis.md).
 
 **Setup.** One real KVM boot with four vCPUs and 512 MiB. Four tiny Clang
 18.1.3 BPF v3 components return 74565: a constant, a balanced

@@ -1385,7 +1385,7 @@
     "lib/x86_64-linux-gnu/libexpat.so.1": "/lib/x86_64-linux-gnu/libexpat.so.1",
     "lib/x86_64-linux-gnu/libreadline.so.8": "/lib/x86_64-linux-gnu/libreadline.so.8",
     "dual-pg.py": "/workspaces/repository/experiments/final-real-applications/upstream-live-20261128/dual-pg.py",
-    "segment-control.py": "/workspaces/repository/experiments/usecases/component-composition/high-frequency-20261123/controller.py",
+    "segment-control.py": "/workspaces/repository/tools/eval/composition/controller.py",
     "libcomponent.so": "/workspaces/.agent-state/toolchain/llvm-bpf/bin/libcomponent.so",
     "usr/local/bin/image-link": "/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link",
     "usr/local/bin/bpftool": "/workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/bpftool",

@@ -6098,7 +6098,7 @@ experiments/proto/archive/dispatch/boot-selected-dispatch/review-percpu.py,retir
 experiments/proto/archive/dispatch/boot-selected-dispatch/run.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/boot-selected-dispatch/samples.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/boot-selected-dispatch/summary.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/baselines.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/bench.cpp,retired experiment code,Closed target dispatchers are replaced by callx.,delete
@@ -6112,7 +6112,7 @@ experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/frontend.csv,expe
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/gap.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/globals.bpf.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
-experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/inspect.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/mismatch.csv,experiment record,Historical evidence.,keep: evidence
@@ -6126,7 +6126,7 @@ experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/samples.csv,exper
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/shape.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/shared.h,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-cycles/sharing.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/bench.cpp,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/bodies.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -6137,7 +6137,7 @@ experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/extract.py,retired 
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/globals.bpf.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
-experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/inspect.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/results.csv,experiment record,Historical evidence.,keep: evidence
@@ -6145,7 +6145,7 @@ experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/run.py,retired expe
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/shape.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/shared.h,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-boolean-dispatch-hint/stack.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/bpf-dispatch-batch-size/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/bpf-dispatch-batch-size/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/baselines.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/batch.csv,experiment record,Historical evidence.,keep: evidence
@@ -6160,7 +6160,7 @@ experiments/proto/archive/dispatch/bpf-dispatch-batch-size/frontend.csv,experime
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/globals.bpf.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/hint-batch.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/bpf-dispatch-batch-size/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/bpf-dispatch-batch-size/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/inspect.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/mismatch-batch.csv,experiment record,Historical evidence.,keep: evidence
@@ -6173,7 +6173,7 @@ experiments/proto/archive/dispatch/bpf-dispatch-batch-size/run.py,retired experi
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/samples.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/shape.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-batch-size/shared.h,retired experiment code,Closed target dispatchers are replaced by callx.,delete
-experiments/proto/archive/dispatch/bpf-dispatch-warmup/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/bpf-dispatch-warmup/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-warmup/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-warmup/baselines.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-warmup/bench.cpp,retired experiment code,Closed target dispatchers are replaced by callx.,delete
@@ -6188,7 +6188,7 @@ experiments/proto/archive/dispatch/bpf-dispatch-warmup/functions.csv,experiment 
 experiments/proto/archive/dispatch/bpf-dispatch-warmup/globals.bpf.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-dispatch-warmup/hint-history.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-warmup/history.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/bpf-dispatch-warmup/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/bpf-dispatch-warmup/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-warmup/inspect.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/bpf-dispatch-warmup/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/bpf-dispatch-warmup/mismatch-history.csv,experiment record,Historical evidence.,keep: evidence
@@ -6246,7 +6246,7 @@ experiments/proto/archive/dispatch/btf-indexed-file-dispatch/shape.csv,experimen
 experiments/proto/archive/dispatch/closed-dispatch/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/closed-dispatch/run.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/closed-dispatch/work.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
-experiments/proto/archive/dispatch/native-dispatch-boolean-hint/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-boolean-hint/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/bench.cpp,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/bodies.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -6257,7 +6257,7 @@ experiments/proto/archive/dispatch/native-dispatch-boolean-hint/extract.py,retir
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/identity.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/native-dispatch-boolean-hint/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-boolean-hint/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/mismatch.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/paths.csv,experiment record,Historical evidence.,keep: evidence
@@ -6268,7 +6268,7 @@ experiments/proto/archive/dispatch/native-dispatch-boolean-hint/samples.csv,expe
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/shared.h,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/sharing.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-boolean-hint/warmup.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/native-dispatch-hot-position/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-hot-position/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-hot-position/attempts.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-hot-position/bench.cpp,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-hot-position/bodies.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
@@ -6278,7 +6278,7 @@ experiments/proto/archive/dispatch/native-dispatch-hot-position/execution.csv,ex
 experiments/proto/archive/dispatch/native-dispatch-hot-position/extract.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-hot-position/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-hot-position/identity.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/native-dispatch-hot-position/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-hot-position/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-hot-position/permutations.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-hot-position/position.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-hot-position/results.csv,experiment record,Historical evidence.,keep: evidence
@@ -6287,7 +6287,7 @@ experiments/proto/archive/dispatch/native-dispatch-hot-position/samples.csv,expe
 experiments/proto/archive/dispatch/native-dispatch-hot-position/shared.h,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-hot-position/sharing.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-hot-position/warmup.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/native-dispatch-probability/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-probability/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-probability/bench.cpp,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-probability/bodies.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-probability/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -6299,7 +6299,7 @@ experiments/proto/archive/dispatch/native-dispatch-probability/extract.py,retire
 experiments/proto/archive/dispatch/native-dispatch-probability/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-probability/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-probability/identity.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/native-dispatch-probability/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-probability/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-probability/inspect.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-probability/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-probability/mismatch.csv,experiment record,Historical evidence.,keep: evidence
@@ -6310,7 +6310,7 @@ experiments/proto/archive/dispatch/native-dispatch-probability/samples.csv,exper
 experiments/proto/archive/dispatch/native-dispatch-probability/shared.h,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-probability/sharing.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-probability/warmup.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/native-dispatch-skew/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-skew/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-skew/bench.cpp,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-skew/bodies.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-skew/dispatch.csv,experiment record,Historical evidence.,keep: evidence
@@ -6319,7 +6319,7 @@ experiments/proto/archive/dispatch/native-dispatch-skew/execution.csv,experiment
 experiments/proto/archive/dispatch/native-dispatch-skew/extract.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-skew/frequency.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-skew/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/native-dispatch-skew/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-skew/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-skew/permutations.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-skew/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-skew/run.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
@@ -6328,7 +6328,7 @@ experiments/proto/archive/dispatch/native-dispatch-skew/shared.h,retired experim
 experiments/proto/archive/dispatch/native-dispatch-skew/sharing.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-skew/skew.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-skew/warmup.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/native-dispatch-warmup/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-warmup/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-warmup/bench.cpp,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-warmup/bodies.c,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-warmup/contrasts.csv,experiment record,Historical evidence.,keep: evidence
@@ -6337,7 +6337,7 @@ experiments/proto/archive/dispatch/native-dispatch-warmup/entries.c,retired expe
 experiments/proto/archive/dispatch/native-dispatch-warmup/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-warmup/extract.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
 experiments/proto/archive/dispatch/native-dispatch-warmup/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/dispatch/native-dispatch-warmup/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/dispatch/native-dispatch-warmup/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-warmup/permutations.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-warmup/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/dispatch/native-dispatch-warmup/run.py,retired experiment code,Closed target dispatchers are replaced by callx.,delete
@@ -6494,7 +6494,7 @@ experiments/proto/archive/runtime/entry-drain-scaling/fixture.h,retired experime
 experiments/proto/archive/runtime/entry-drain-scaling/measurements.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/entry-drain-scaling/run.py,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/entry-drain-scaling/timings.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/runtime/entry-helper-text-sharing/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/entry-helper-text-sharing/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/entry-helper-text-sharing/aggregates.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/entry-helper-text-sharing/bench.cpp,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/entry-helper-text-sharing/checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -6571,10 +6571,10 @@ experiments/proto/archive/runtime/entry-state-order/stages.csv,experiment record
 experiments/proto/archive/runtime/entry-state-order/step.h,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/entry-state-order/summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/exclusive-wait-flags/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/exclusive-wait-flags/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/exclusive-wait-flags/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/exclusive-wait-flags/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/exclusive-wait-order/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/exclusive-wait-order/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/exclusive-wait-order/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/exclusive-wait-order/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/exit-rcu-descendants/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/exit-rcu-descendants/README.md,experiment record,Historical evidence.,keep: evidence
@@ -7576,9 +7576,9 @@ experiments/proto/archive/runtime/percpu-layout-population/run.py,retired experi
 experiments/proto/archive/runtime/percpu-layout-population/stages.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/percpu-layout-population/step.h,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/percpu-layout-population/summary.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/runtime/periodic-timer-count/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/periodic-timer-count/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/periodic-timer-count/probe.cpp,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/periodic-timer-rollback/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/periodic-timer-rollback/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/periodic-timer-rollback/probe.cpp,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/posix-timer-pending/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/posix-timer-pending/analysis.md,experiment record,Historical evidence.,keep: evidence
@@ -7605,7 +7605,7 @@ experiments/proto/archive/runtime/posix-timer-running-callback/extract.py,retire
 experiments/proto/archive/runtime/posix-timer-running-callback/measurements.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/posix-timer-running-callback/probe.cpp,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/queued-work-layout/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/queued-work-layout/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/queued-work-layout/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/queued-work-layout/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/quiescent-entry-gate/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/quiescent-entry-gate/probe.cpp,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
@@ -7614,10 +7614,10 @@ experiments/proto/archive/runtime/rcu-function-switch/README.md,experiment recor
 experiments/proto/archive/runtime/rcu-function-switch/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/rcu-function-switch/run.py,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/rearming-work-migration/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/rearming-work-migration/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/rearming-work-migration/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/rearming-work-migration/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/rearming-work-rollback/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/rearming-work-rollback/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/rearming-work-rollback/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/rearming-work-rollback/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/release-work-descendant/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/release-work-descendant/README.md,experiment record,Historical evidence.,keep: evidence
@@ -7669,7 +7669,7 @@ experiments/proto/archive/runtime/timer-callback-rebind/Makefile,retired experim
 experiments/proto/archive/runtime/timer-callback-rebind/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/timer-callback-rebind/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/timer-deadline-migration/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/timer-deadline-migration/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/timer-deadline-migration/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/timer-deadline-migration/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/timer-queued-work-drain/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/timer-queued-work-drain/README.md,experiment record,Historical evidence.,keep: evidence
@@ -7726,7 +7726,7 @@ experiments/proto/archive/runtime/user-join-exit-release/extract.py,retired expe
 experiments/proto/archive/runtime/user-join-exit-release/measurements.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/user-join-exit-release/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/wait-entry-rebind/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/wait-entry-rebind/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/wait-entry-rebind/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/wait-entry-rebind/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/wait-transfer-pending-wake/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/wait-transfer-pending-wake/README.md,experiment record,Historical evidence.,keep: evidence
@@ -7748,10 +7748,10 @@ experiments/proto/archive/runtime/work-prefix-cancel/extract.py,retired experime
 experiments/proto/archive/runtime/work-prefix-cancel/measurements.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/work-prefix-cancel/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/work-reopen-race/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/work-reopen-race/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/work-reopen-race/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/work-reopen-race/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/work-request-coalescing/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/runtime/work-request-coalescing/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/runtime/work-request-coalescing/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/work-request-coalescing/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/workqueue-identity/Makefile,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/workqueue-identity/README.md,experiment record,Historical evidence.,keep: evidence
@@ -7765,25 +7765,25 @@ experiments/proto/archive/runtime/workqueue-join-scope/analysis.md,experiment re
 experiments/proto/archive/runtime/workqueue-join-scope/extract.py,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
 experiments/proto/archive/runtime/workqueue-join-scope/measurements.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/runtime/workqueue-join-scope/probe.c,retired experiment code,Old map-global helper replacement and migration routes are retired.,delete
-experiments/proto/archive/process-versions/epoll-oneshot-state/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/epoll-oneshot-state/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/epoll-oneshot-state/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/epoll-timer-alias/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/epoll-timer-alias/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/epoll-timer-alias/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/epoll-timer-replacement/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/epoll-timer-replacement/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/epoll-timer-replacement/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/futex-address-reuse/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/futex-address-reuse/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/futex-address-reuse/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/futex-partial-requeue-rollback/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/futex-partial-requeue-rollback/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/futex-partial-requeue-rollback/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/futex-requeue-bitset/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/futex-requeue-bitset/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/futex-requeue-bitset/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/futex-signal-restart/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/futex-signal-restart/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/futex-signal-restart/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/futex-unmap-restart/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/futex-unmap-restart/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/futex-unmap-restart/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/futex-unmapped-waiter/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/futex-unmapped-waiter/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/futex-unmapped-waiter/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/futex-word-migration/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/futex-word-migration/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/futex-word-migration/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
 experiments/proto/archive/process-versions/mapping-copy-alignment/Makefile,retired experiment code,Old process migration and ioctl view routes are retired.,delete
 experiments/proto/archive/process-versions/mapping-copy-alignment/README.md,experiment record,Historical evidence.,keep: evidence
@@ -8035,17 +8035,17 @@ experiments/proto/archive/process-versions/pipe-signal-restart/client.cpp,retire
 experiments/proto/archive/process-versions/pipe-signal-restart/extract.py,retired experiment code,Old process migration and ioctl view routes are retired.,delete
 experiments/proto/archive/process-versions/pipe-signal-restart/measurements.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/pipe-signal-restart/probe.c,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/robust-futex-broken-chain/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/robust-futex-broken-chain/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/robust-futex-broken-chain/cleanup-robust-futex-broken-chain.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/robust-futex-broken-chain/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/robust-futex-list-order/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/robust-futex-list-order/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/robust-futex-list-order/cleanup-robust-futex-list-order.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/robust-futex-list-order/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/robust-futex-mixed-layouts/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/robust-futex-mixed-layouts/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/robust-futex-mixed-layouts/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/robust-futex-pending/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/robust-futex-pending/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/robust-futex-pending/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
-experiments/proto/archive/process-versions/robust-futex-relocation/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/process-versions/robust-futex-relocation/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/process-versions/robust-futex-relocation/probe.cpp,retired experiment code,Old process migration and ioctl view routes are retired.,delete
 experiments/proto/archive/process-versions/scm-rights-cycle-collection/Makefile,retired experiment code,Old process migration and ioctl view routes are retired.,delete
 experiments/proto/archive/process-versions/scm-rights-cycle-collection/README.md,experiment record,Historical evidence.,keep: evidence
@@ -10501,7 +10501,7 @@ experiments/proto/archive/loops/bpf-ksym-verified-steps/native-edges.csv,experim
 experiments/proto/archive/loops/bpf-ksym-verified-steps/native.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-ksym-verified-steps/priority.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-ksym-verified-steps/saved-state.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -10509,7 +10509,7 @@ experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/elf.csv,experiment
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/jit-entries.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/native-checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -10518,7 +10518,7 @@ experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/oracle.csv,experim
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/permutations.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/proof-delta.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/stack.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-bound-exit/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-bound-exit/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bound-exit/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bound-exit/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bound-exit/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -10526,7 +10526,7 @@ experiments/proto/archive/loops/bpf-loop-bound-exit/elf.csv,experiment record,Hi
 experiments/proto/archive/loops/bpf-loop-bound-exit/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bound-exit/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bound-exit/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-bound-exit/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-bound-exit/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bound-exit/inspection-correction.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bound-exit/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-bound-exit/jit-entries.csv,experiment record,Historical evidence.,keep: evidence
@@ -10555,7 +10555,7 @@ experiments/proto/archive/loops/bpf-loop-branch-count-range/permutations.csv,exp
 experiments/proto/archive/loops/bpf-loop-branch-count-range/proof-delta.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-branch-count-range/stack.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-branch-count-range/walks.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-captured-bound/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-captured-bound/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -10563,7 +10563,7 @@ experiments/proto/archive/loops/bpf-loop-captured-bound/elf.csv,experiment recor
 experiments/proto/archive/loops/bpf-loop-captured-bound/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-captured-bound/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-captured-bound/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/jit-entries.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/native-checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -10572,7 +10572,7 @@ experiments/proto/archive/loops/bpf-loop-captured-bound/oracle.csv,experiment re
 experiments/proto/archive/loops/bpf-loop-captured-bound/permutations.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/proof-delta.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-captured-bound/stack.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-changing-direction/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-changing-direction/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-changing-direction/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-changing-direction/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-changing-direction/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -10580,7 +10580,7 @@ experiments/proto/archive/loops/bpf-loop-changing-direction/elf.csv,experiment r
 experiments/proto/archive/loops/bpf-loop-changing-direction/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-changing-direction/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-changing-direction/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-changing-direction/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-changing-direction/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-changing-direction/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-changing-direction/jit-entries.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-changing-direction/native-checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -10668,7 +10668,7 @@ experiments/proto/archive/loops/bpf-loop-derived-command-index/permutations.csv,
 experiments/proto/archive/loops/bpf-loop-derived-command-index/proof-delta.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-derived-command-index/stack.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-derived-command-index/walks.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-empty-exit/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-empty-exit/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -10676,7 +10676,7 @@ experiments/proto/archive/loops/bpf-loop-empty-exit/elf.csv,experiment record,Hi
 experiments/proto/archive/loops/bpf-loop-empty-exit/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-empty-exit/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-empty-exit/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/jit-entries.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/native-checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -10685,7 +10685,7 @@ experiments/proto/archive/loops/bpf-loop-empty-exit/oracle.csv,experiment record
 experiments/proto/archive/loops/bpf-loop-empty-exit/permutations.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/proof-delta.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-empty-exit/stack.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-exit-equality/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-exit-equality/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-exit-equality/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-exit-equality/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-exit-equality/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -10693,7 +10693,7 @@ experiments/proto/archive/loops/bpf-loop-exit-equality/elf.csv,experiment record
 experiments/proto/archive/loops/bpf-loop-exit-equality/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-exit-equality/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-exit-equality/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-exit-equality/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-exit-equality/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-exit-equality/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-exit-equality/jit-entries.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-exit-equality/native-checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -11274,7 +11274,7 @@ experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/permutatio
 experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/proof-delta.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/stack.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/walks.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-runtime-stride/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-runtime-stride/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-runtime-stride/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-runtime-stride/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-runtime-stride/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -11282,7 +11282,7 @@ experiments/proto/archive/loops/bpf-loop-runtime-stride/elf.csv,experiment recor
 experiments/proto/archive/loops/bpf-loop-runtime-stride/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-runtime-stride/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-runtime-stride/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-runtime-stride/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-runtime-stride/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-runtime-stride/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-runtime-stride/jit-entries.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-runtime-stride/native-checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -11329,7 +11329,7 @@ experiments/proto/archive/loops/bpf-loop-wide-guard-form/permutations.csv,experi
 experiments/proto/archive/loops/bpf-loop-wide-guard-form/proof-delta.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-wide-guard-form/stack.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-wide-guard-form/walks.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-zero-precheck/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-zero-precheck/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -11337,7 +11337,7 @@ experiments/proto/archive/loops/bpf-loop-zero-precheck/elf.csv,experiment record
 experiments/proto/archive/loops/bpf-loop-zero-precheck/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-zero-precheck/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-zero-precheck/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/jit-entries.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/native-checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -11347,7 +11347,7 @@ experiments/proto/archive/loops/bpf-loop-zero-precheck/permutations.csv,experime
 experiments/proto/archive/loops/bpf-loop-zero-precheck/precheck-delta.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/proof-delta.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-precheck/stack.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-zero-stride/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-zero-stride/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-stride/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-stride/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-stride/code.csv,experiment record,Historical evidence.,keep: evidence
@@ -11355,7 +11355,7 @@ experiments/proto/archive/loops/bpf-loop-zero-stride/elf.csv,experiment record,H
 experiments/proto/archive/loops/bpf-loop-zero-stride/execution.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-stride/frontend.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-stride/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/bpf-loop-zero-stride/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/bpf-loop-zero-stride/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-stride/ir.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-stride/jit-entries.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-loop-zero-stride/native-checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -11792,8 +11792,8 @@ experiments/proto/archive/loops/bpf-record-loop-continuation/negatives.csv,exper
 experiments/proto/archive/loops/bpf-record-loop-continuation/signatures.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-record-loop-continuation/stack.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bpf-record-loop-continuation/stderr-spans.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/branch-loop-bounds/README.md,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/branch-loop-call-sites/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/branch-loop-bounds/analysis.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/branch-loop-call-sites/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bug-prefix-verified-steps/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bug-prefix-verified-steps/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/bug-prefix-verified-steps/attempts.csv,experiment record,Historical evidence.,keep: evidence
@@ -12471,7 +12471,7 @@ experiments/proto/archive/loops/glob-match-verified-steps/native.csv,experiment 
 experiments/proto/archive/loops/glob-match-verified-steps/priority.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/glob-match-verified-steps/saved-values.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/glob-match-verified-steps/source-values.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/global-loop-bounds/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/global-loop-bounds/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/hash-contains-verified-steps/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/hash-contains-verified-steps/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/hash-contains-verified-steps/attempts.csv,experiment record,Historical evidence.,keep: evidence
@@ -12648,59 +12648,59 @@ experiments/proto/archive/loops/llist-add-verified-steps/native.csv,experiment r
 experiments/proto/archive/loops/llist-add-verified-steps/priority.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/llist-add-verified-steps/saved-state.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/llist-add-verified-steps/source-values.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-branch-likelihood/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-branch-likelihood/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-branch-likelihood/cleanup-loop-branch-likelihood.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-caller-order/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-caller-order/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-caller-order/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-caller-order/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-caller-order/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-caller-order/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-caller-order/order.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-caller-order/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-caller-order/samples.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-caller-order/sharing.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-counter-direction/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-counter-direction/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-counter-direction/cleanup-loop-counter-direction.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-counter-width/README.md,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-eight-step-sharing-cycles/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-counter-width/analysis.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-eight-step-sharing-cycles/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing-cycles/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing-cycles/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing-cycles/host-context.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing-cycles/paired.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing-cycles/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing-cycles/samples.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-eight-step-sharing/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-eight-step-sharing/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-eight-step-sharing/savings.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-group-width-reuse/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-group-width-reuse/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-group-width-reuse/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-group-width-reuse/comparisons.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-group-width-reuse/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-group-width-reuse/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-octets/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-octets/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-octets/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-pairing/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-pairing/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-pairing/cleanup-loop-pairing.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-pairing/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-quartets/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-quartets/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-quartets/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-shapes/README.md,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-shared-body-reuse/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-shapes/analysis.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-shared-body-reuse/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shared-body-reuse/checks.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shared-body-reuse/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shared-body-reuse/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shared-body-reuse/savings.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-shared-group-width/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-shared-group-width/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shared-group-width/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shared-group-width/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shared-group-width/paired.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shared-group-width/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shared-group-width/samples.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-shuffled-callers/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-shuffled-callers/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shuffled-callers/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shuffled-callers/functions.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-shuffled-callers/inputs.csv,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-shuffled-callers/config.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shuffled-callers/order.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shuffled-callers/permutations-groups.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shuffled-callers/permutations-small.csv,experiment record,Historical evidence.,keep: evidence
@@ -12710,36 +12710,36 @@ experiments/proto/archive/loops/loop-shuffled-callers/samples-groups.csv,experim
 experiments/proto/archive/loops/loop-shuffled-callers/samples-small.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shuffled-callers/samples-zero.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-shuffled-callers/sharing.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-sixteen/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-sixteen/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-sixteen/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-thirtytwo-wide/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-thirtytwo-wide/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-thirtytwo-wide/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-thirtytwo/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-thirtytwo/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-thirtytwo/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-volatile-cycles/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-volatile-cycles/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-cycles/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-cycles/paired.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-cycles/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-cycles/samples.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-volatile-group-outlining/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-volatile-group-outlining/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-group-outlining/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-volatile-grouping/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-volatile-grouping/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-grouping/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-volatile-inline-remainders/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-volatile-inline-remainders/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-inline-remainders/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-inline-remainders/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-inline-remainders/paired.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-inline-remainders/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-inline-remainders/samples.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-volatile-outlining/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-volatile-outlining/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-outlining/results.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-volatile-remainder-cycles/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-volatile-remainder-cycles/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-remainder-cycles/admission.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-remainder-cycles/functions.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-remainder-cycles/paired.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-remainder-cycles/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-volatile-remainder-cycles/samples.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/loop-wide-grouping/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/loop-wide-grouping/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/loop-wide-grouping/results.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/may-goto-live-loops/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/may-goto-live-loops/analysis.md,experiment record,Historical evidence.,keep: evidence
@@ -12850,7 +12850,7 @@ experiments/proto/archive/loops/mprotect-pte-verified-steps/measurements.csv,exp
 experiments/proto/archive/loops/mprotect-pte-verified-steps/native.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/mprotect-pte-verified-steps/policy-examples.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/mprotect-pte-verified-steps/priority.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/native-loop-placement/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/native-loop-placement/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/native-record-loop-reentry/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/native-record-loop-reentry/attempts.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/native-record-loop-reentry/checks.csv,experiment record,Historical evidence.,keep: evidence
@@ -13148,7 +13148,7 @@ experiments/proto/archive/loops/region-intersects-verified-steps/measurements.cs
 experiments/proto/archive/loops/region-intersects-verified-steps/native-edges.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/region-intersects-verified-steps/native.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/region-intersects-verified-steps/priority.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/loops/repeated-loop-calls/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/loops/repeated-loop-calls/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/ring-buffer-desc-verified-steps/README.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/ring-buffer-desc-verified-steps/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/loops/ring-buffer-desc-verified-steps/attempts.csv,experiment record,Historical evidence.,keep: evidence
@@ -17072,7 +17072,7 @@ experiments/eval/accounting-bulk-agent-20261019/retire.py,retired evaluation cod
 experiments/eval/accounting-bulk-agent-20261019/retirement-readback.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-bulk-agent-20261019/retirement.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-bulk-agent-20261019/run.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
-experiments/eval/accounting-bulk-agent-20261019/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/accounting-bulk-agent-20261019/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-bulk-agent-20261019/study-cost.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-bulk-agent-20261019/version-bindings.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-python-agent-20261019/analysis.md,experiment record,Historical evidence.,keep: evidence
@@ -17126,7 +17126,7 @@ experiments/eval/accounting-python-agent-20261019/retirement.csv,experiment reco
 experiments/eval/accounting-python-agent-20261019/run.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
 experiments/eval/accounting-python-agent-20261019/scratch-retirement-readback.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-python-agent-20261019/scratch-retirement.csv,experiment record,Historical evidence.,keep: evidence
-experiments/eval/accounting-python-agent-20261019/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/accounting-python-agent-20261019/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-python-agent-20261019/setup-refusals.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-python-agent-20261019/study-costs.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-python-agent-20261019/table-supersession.csv,experiment record,Historical evidence.,keep: evidence
@@ -17237,7 +17237,7 @@ experiments/eval/accounting-service-agent-20261019/retire.py,retired evaluation 
 experiments/eval/accounting-service-agent-20261019/retirement-readback.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-service-agent-20261019/retirement.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-service-agent-20261019/run.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
-experiments/eval/accounting-service-agent-20261019/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/accounting-service-agent-20261019/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-service-agent-20261019/study-cost.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/accounting-service-agent-20261019/version-bindings.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-applications-20261019/analysis.md,experiment record,Historical evidence.,keep: evidence
@@ -18245,7 +18245,7 @@ experiments/eval/agent-evolution-memory-20261018/callers/live/readback.csv,exper
 experiments/eval/agent-evolution-memory-20261018/callers/live/sample-attachments.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/callers/loads.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/callers/per-subprogram.csv,experiment record,Historical evidence.,keep: evidence
-experiments/eval/agent-evolution-memory-20261018/callers/plan.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/agent-evolution-memory-20261018/callers/comparison.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/callers/preparation.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/callers/retirement-readback.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/callers/routing-frontier.csv,experiment record,Historical evidence.,keep: evidence
@@ -18306,7 +18306,7 @@ experiments/eval/agent-evolution-memory-20261018/resource-control/call-counts.cs
 experiments/eval/agent-evolution-memory-20261018/resource-control/commands.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/resource-control/entry-bytes.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/resource-control/loads.csv,experiment record,Historical evidence.,keep: evidence
-experiments/eval/agent-evolution-memory-20261018/resource-control/plan.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/agent-evolution-memory-20261018/resource-control/comparison.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/resource-control/progress.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/resource-control/resources.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/resource_control.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
@@ -18352,10 +18352,10 @@ experiments/eval/agent-evolution-memory-20261018/round2/preparation.csv,experime
 experiments/eval/agent-evolution-memory-20261018/round2/progress.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/round2/proposal.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/round2/round-costs.csv,experiment record,Historical evidence.,keep: evidence
-experiments/eval/agent-evolution-memory-20261018/round2/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/agent-evolution-memory-20261018/round2/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/round2/summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/run.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
-experiments/eval/agent-evolution-memory-20261018/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/agent-evolution-memory-20261018/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/study-summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/agent-evolution-memory-20261018/unbounded_policy.c,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
@@ -18509,7 +18509,7 @@ experiments/eval/framework-evolution/retire.py,retired evaluation code,"Uses ret
 experiments/eval/framework-evolution/retirement-plan.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-evolution/retirement.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-evolution/run.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
-experiments/eval/framework-evolution/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/framework-evolution/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-evolution/summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-evolution/verification.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-measurement/analysis.md,experiment record,Historical evidence.,keep: evidence
@@ -18546,7 +18546,7 @@ experiments/eval/framework-measurement/retain.py,retired evaluation code,"Uses r
 experiments/eval/framework-measurement/retire.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
 experiments/eval/framework-measurement/retirement-plan.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-measurement/retirement.csv,experiment record,Historical evidence.,keep: evidence
-experiments/eval/framework-measurement/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/framework-measurement/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-measurement/stage.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-measurement/summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-crypto/analysis.md,experiment record,Historical evidence.,keep: evidence
@@ -18573,7 +18573,7 @@ experiments/eval/framework-task-crypto/retain.py,retired evaluation code,"Uses r
 experiments/eval/framework-task-crypto/retire.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
 experiments/eval/framework-task-crypto/retirement-plan.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-crypto/retirement.csv,experiment record,Historical evidence.,keep: evidence
-experiments/eval/framework-task-crypto/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/framework-task-crypto/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-crypto/summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-crypto/task-entry-scope.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-crypto/task-journal.csv,experiment record,Historical evidence.,keep: evidence
@@ -18617,7 +18617,7 @@ experiments/eval/framework-task-evolution/retire.py,retired evaluation code,"Use
 experiments/eval/framework-task-evolution/retirement-plan.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-evolution/retirement.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-evolution/root-code.csv,experiment record,Historical evidence.,keep: evidence
-experiments/eval/framework-task-evolution/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/framework-task-evolution/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-evolution/summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-evolution/task-journal.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/framework-task-evolution/verification.csv,experiment record,Historical evidence.,keep: evidence
@@ -19006,7 +19006,7 @@ experiments/eval/named-file-costs/retirement-plan.csv,experiment record,Historic
 experiments/eval/named-file-costs/retirement-readback.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/named-file-costs/retirement.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/named-file-costs/run.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
-experiments/eval/named-file-costs/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/named-file-costs/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/named-file-costs/source-selection.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/named-file-costs/summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/named-file-costs/tool-identities.csv,experiment record,Historical evidence.,keep: evidence
@@ -20372,7 +20372,7 @@ experiments/eval/task-select-timing/research-questions.csv,experiment record,His
 experiments/eval/task-select-timing/retire.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
 experiments/eval/task-select-timing/retire_views.py,retired evaluation code,"Uses retired process linker, guarded specialization or per-site native routes.",delete
 experiments/eval/task-select-timing/retirement.csv,experiment record,Historical evidence.,keep: evidence
-experiments/eval/task-select-timing/session.json,experiment record,Historical evidence.,keep: evidence
+experiments/eval/task-select-timing/session.config.json,experiment record,Historical evidence.,keep: evidence
 experiments/eval/task-select-timing/summary.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/task-select-timing/window-contrasts.csv,experiment record,Historical evidence.,keep: evidence
 experiments/eval/task-select-timing/window-summary.csv,experiment record,Historical evidence.,keep: evidence
@@ -20589,7 +20589,7 @@ experiments/wk-busybox-open/test_verify_prepared.py,old scoped publication or au
 experiments/wk-busybox-open/test_physical_authority.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
 experiments/wk-busybox-open/test_scoped_audit.py,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
 experiments/wk-busybox-open/edge-census.cpp,old scoped publication or audit route,"Frozen BusyBox support, static bindings and replay gates are retired.",delete
-experiments/wk-busybox-open/scoped.py,current census and native metadata support,"Remove receipt replay, frozen support, callback stubs and old type-input gates.",keep: current consumer; delete retired gates
+tools/eval/busybox_scope.py,current census and native metadata support,"Remove receipt replay, frozen support, callback stubs and old type-input gates.",keep: current consumer; delete retired gates
 tools/eval/whole_image/whole_open.py,current census and native metadata support,"Remove receipt replay, frozen support, callback stubs and old type-input gates.",keep: current consumer; delete retired gates
 experiments/wk-busybox-open/definition_json.cpp,current census and native metadata support,"Remove receipt replay, frozen support, callback stubs and old type-input gates.",keep: current consumer; delete retired gates
 tools/eval/whole_image/test_open_resume.py,completed-batch resume control,Primary verdicts resume without replay markers; source mismatches and incomplete gaps still fail.,keep: current behavior control
@@ -21056,7 +21056,7 @@ experiments/proto/archive/native-abi/keyboard-word-index-guard/selective-cut.h,r
 experiments/proto/archive/native-abi/keyboard-word-index-guard/shape.cpp,retired experiment code,"Retired per-function loop cuts, binding helpers or private code placement.",delete
 experiments/proto/archive/native-abi/keyboard-word-index-guard/stack.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/native-abi/keyboard-word-index-guard/transport.py,retired experiment code,"Retired per-function loop cuts, binding helpers or private code placement.",delete
-experiments/proto/archive/native-abi/native-scratch-placement/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/native-abi/native-scratch-placement/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/native-abi/native-scratch-placement/bench.cpp,retired experiment code,"Retired per-function loop cuts, binding helpers or private code placement.",delete
 experiments/proto/archive/native-abi/native-scratch-placement/loops.S,retired experiment code,"Retired per-function loop cuts, binding helpers or private code placement.",delete
 experiments/proto/archive/native-abi/native-scratch-placement/run.py,retired experiment code,"Retired per-function loop cuts, binding helpers or private code placement.",delete
@@ -21237,17 +21237,17 @@ experiments/proto/archive/performance/bound-entry-cost/run.py,retired experiment
 experiments/proto/archive/performance/bound-entry-cost/shape.cpp,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
 experiments/proto/archive/performance/bound-entry-cost/source-matches.csv,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/performance/bound-entry-cost/switches.csv,experiment record,Historical evidence.,keep: evidence
-experiments/proto/archive/performance/native-call-history/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/performance/native-call-history/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/performance/native-call-history/bench.cpp,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
 experiments/proto/archive/performance/native-call-history/loops.S,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
 experiments/proto/archive/performance/native-call-history/run.py,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
 experiments/proto/archive/performance/native-call-history/targets.h,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
-experiments/proto/archive/performance/native-direct-history/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/performance/native-direct-history/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/performance/native-direct-history/bench.cpp,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
 experiments/proto/archive/performance/native-direct-history/loops.S,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
 experiments/proto/archive/performance/native-direct-history/run.py,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
 experiments/proto/archive/performance/native-direct-history/targets.h,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
-experiments/proto/archive/performance/native-history-recovery/README.md,experiment record,Historical evidence.,keep: evidence
+experiments/proto/archive/performance/native-history-recovery/analysis.md,experiment record,Historical evidence.,keep: evidence
 experiments/proto/archive/performance/native-history-recovery/bench.cpp,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
 experiments/proto/archive/performance/native-history-recovery/loops.S,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
 experiments/proto/archive/performance/native-history-recovery/run.py,retired experiment code,"Old packet, map-global, dispatcher and checked scheduler timing route.",delete
@@ -22819,8 +22819,8 @@ experiments/u-imports/source_providers.py,retired experiment helper,Old per-func
 experiments/u-imports/test_source_providers.py,retired experiment helper,Old per-function source-provider substitution workflow.,delete
 experiments/u-imports/provider_frontier.py,retired experiment helper,Old per-function source-provider substitution workflow.,delete
 experiments/u-imports/denied_frontier.py,retired experiment helper,Old per-function source-provider substitution workflow.,delete
-experiments/p-asm-files/prepare-batch.py,current support or retained evidence,Current whole-image compiler consumes the source-object catalog.,keep: Current whole-image compiler consumes the source-object catalog.
-experiments/p-asm-files/image_input.py,current support or retained evidence,Current whole-image compiler reads original assembled image bytes.,keep: Current whole-image compiler reads original assembled image bytes.
+tools/aot/prepare_batch.py,current support or retained evidence,Current whole-image compiler consumes the source-object catalog.,keep: Current whole-image compiler consumes the source-object catalog.
+tools/aot/image_input.py,current support or retained evidence,Current whole-image compiler reads original assembled image bytes.,keep: Current whole-image compiler reads original assembled image bytes.
 experiments/p-asm-files/rebind-objects.cpp,current support or retained evidence,Current assembly input preparation recovers real source relocations.,keep: Current assembly input preparation recovers real source relocations.
 experiments/proto/archive/native-abi,current support or retained evidence,"Retained code checks real instruction, fault, ABI and native-boundary behavior.","keep: Retained code checks real instruction, fault, ABI and native-boundary behavior."
 experiments/proto/atomic-or-retry-collapse,current support or retained evidence,Real CAS-to-OR semantics remain relevant to the current compiler.,keep: Real CAS-to-OR semantics remain relevant to the current compiler.

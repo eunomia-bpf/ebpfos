@@ -14,7 +14,7 @@ sh tools/ownership/build-btf-tools.sh .build/m3-cpp-port
   --elf /workspaces/canonical/20261004-f696333e3/vmlinux \
   --out .build/m3-cpp-port/versions.json
 .build/m3-cpp-port/field-ownership \
-  --manifest experiments/m3-components/manifest.json.gz \
+  --manifest archive/experiments/m3-components/manifest.json.gz \
   --btf /workspaces/canonical/20261004-f696333e3/vmlinux.btf \
   --elf /workspaces/canonical/20261004-f696333e3/vmlinux \
   --out results/m3-cpp-port-20261005/field-ownership.tsv \
@@ -65,7 +65,7 @@ the manifest component ID before releasing the parsed manifest.
 sh tools/componentizer/migrate/build-version-pass.sh .build/m3-cpp-port/version-pass
 python3 tools/componentizer/migrate/test_version_pass.py .build/m3-cpp-port/version-pass
 M3_PIPE_VERSION_RUN="$PWD/results/m3-cpp-migration-20261005/kvm" \
-  sh experiments/m3-components/run-pipe-version-kvm.sh
+  sh archive/experiments/m3-components/run-pipe-version-kvm.sh
 ```
 
 The four-vCPU KVM trial adds `component_epoch` to `pipe_buffer` (40 → 48
@@ -274,7 +274,7 @@ two different images cannot silently merge. All analysis and type versions
 remain in C++; no removed product Python generator is restored or called.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-6506-20261005
 ```
 
@@ -326,7 +326,7 @@ component/type/ownership and migration production remains in C++/LLVM/libbpf.
 No removed Python generator is restored, copied or invoked.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-d93d-20261005
 ```
 
@@ -371,7 +371,7 @@ set also discovers the additional context-call fault writer/member. U/LK
 consumers must regenerate declarations against this current layout.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-5ed9-20261005
 ```
 
@@ -403,7 +403,7 @@ The generated manifest/ownership input for U/LK refreshes all ten fields and
 the image-local BTF IDs. No hand-written component or field lists are added.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-6566-20261005
 ```
 
@@ -435,7 +435,7 @@ remains unresolved; no owner is selected for an ambiguous field. U/LK must
 regenerate declarations using the current image's type bindings.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-a306-20261005
 ```
 
@@ -487,7 +487,7 @@ are unchanged. Whole-link local symbol suffixes changed in the new image;
 those member references are regenerated rather than copied across images.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-4bce-20261005
 ```
 
@@ -518,7 +518,7 @@ field bindings still require this image's BTF IDs. Compiler source is
 unchanged, and no retired Python generator was restored or invoked.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-12ca-20261005
 ```
 
@@ -556,7 +556,7 @@ step publishes those generated product contracts for U/LK; compiler source
 is unchanged. No component, field or function list is hand-written.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-2608-20261005
 ```
 
@@ -593,7 +593,7 @@ U/LK must use these new versions and image-local BTF IDs. Compiler source is
 unchanged; all membership, field and version records are generated.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-9833-20261005
 ```
 
@@ -630,7 +630,7 @@ bindings, refreshing all 1,608 component records. This step publishes those
 generated product contracts for U/LK. Compiler source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-c775-20261005
 ```
 
@@ -663,7 +663,7 @@ add cross-component import edges. This publishes the changed generated
 product manifest for U/LK; compiler source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-6dff-20261005
 ```
 
@@ -695,7 +695,7 @@ image-local BTF bindings, changing 1,594 component records. This publishes
 those generated product contracts for U/LK; compiler source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-5f84-20261005
 ```
 
@@ -726,7 +726,7 @@ bindings, changing all 1,608 component records. This publishes generated
 product contracts for U/LK; compiler source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-39fd-20261005
 ```
 
@@ -758,7 +758,7 @@ BTF bindings, changing 1,530 component records. This publishes generated
 product contracts for U/LK; compiler source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-dc7d-20261005
 ```
 
@@ -793,7 +793,7 @@ This publishes the updated product manifest for U/LK; compiler source is
 unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-dd9f-20261005
 ```
 
@@ -825,7 +825,7 @@ refresh image-local BTF bindings, changing 1,589 component records. This
 publishes generated product contracts for U/LK; compiler source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-0865-20261005
 ```
 
@@ -858,7 +858,7 @@ image-local BTF bindings, changing all 1,608 component records. This
 publishes generated product contracts for U/LK; compiler source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-i-arrays-20261005
 ```
 
@@ -894,7 +894,7 @@ This publishes the updated product manifest for U/LK; compiler source is
 unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-636e-20261005
 ```
 
@@ -935,7 +935,7 @@ BTF fields and versions. This publishes product contracts for U/LK;
 compiler source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-09ec-20261005
 ```
 
@@ -971,7 +971,7 @@ image-local BTF bindings, changing all 1,608 component records. This
 publishes generated product contracts for U/LK; compiler source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-9acf-20261005
 ```
 
@@ -1015,7 +1015,7 @@ the exact evidence. This publishes product contracts for U/LK; compiler
 source is unchanged.
 
 ```sh
-python3 experiments/m3-components/rerun.py \
+python3 archive/experiments/m3-components/rerun.py \
   --run results/m3-census-2d3e-20261006
 ```
 

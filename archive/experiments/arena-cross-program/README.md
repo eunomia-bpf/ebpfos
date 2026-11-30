@@ -1,4 +1,4 @@
-Archived from experiments/arena-cross-program; canonical location: archive/experiments/arena-cross-program.
+Archived from archive/experiments/arena-cross-program; canonical location: archive/experiments/arena-cross-program.
 The original entry and historical links remain compatibility aliases.
 
 # Retired arena compatibility experiment

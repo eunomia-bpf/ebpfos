@@ -37,7 +37,7 @@ patch,tools/componentizer/idioms/constant_table_loads.cpp,complete changed patch
 patch,tools/componentizer/idioms/fixtures/constant_data_tables.c,complete changed patch,d06a1fb3,not a rerun or full unchanged source audit
 patch,tools/componentizer/idioms/test_constant_table_loads.py,complete changed patch,d06a1fb3,not a rerun or full unchanged source audit
 patch,tools/componentizer/idioms/test_selected_constant_tables.py,complete changed patch,d06a1fb3,not a rerun or full unchanged source audit
-patch,tools/componentizer/idioms/field_write_table.cpp,complete changed patch,3bca42d8,not a rerun or full unchanged source audit
+patch,tools/componentizer/idioms/effect_field_writes.cpp,complete changed patch,3bca42d8,not a rerun or full unchanged source audit
 patch,tools/componentizer/idioms/test_pointer_field_facts.py,complete changed patch,3bca42d8,not a rerun or full unchanged source audit
 patch,experiments/wk-whole-kernel/run.py,complete changed patch,969efa4b,not a rerun or full unchanged source audit
 delta,docs/lessons/frozen-compiler-header-layout.md,scoped changed lines,50922b86b1023a56e7b4025052d0dbfd9f30cc9c,not complete prior history reread

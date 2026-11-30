@@ -1,4 +1,4 @@
-Archived from experiments/e1-carrier; canonical location: archive/experiments/e1-carrier.
+Archived from archive/experiments/e1-carrier; canonical location: archive/experiments/e1-carrier.
 The original entry and historical links remain compatibility aliases.
 
 # Retired native takeover experiment

@@ -1,6 +1,6 @@
 # Generated package batch with P x86 IR and U bindings (2026-10-01)
 
-Command: `python3 experiments/modules/batch/run.py --run results/m2-x86-20261001/batch-full --build .build/kernel-x86_64 --table results/m2-x86-20261001/batch-full-coverage.tsv --generated-packages --x86-ir --x86-build-extra .build/m2-x86`.
+Command: `python3 archive/history/retired-experiments/modules/batch/run.py --run results/m2-x86-20261001/batch-full --build .build/kernel-x86_64 --table results/m2-x86-20261001/batch-full-coverage.tsv --generated-packages --x86-ir --x86-build-extra .build/m2-x86`.
 
 All 19 rows compile to x86 LLVM IR under Clang 18.1.3 using saved Kbuild commands. The extra isolated Clang build enables `null_blk`; P's original isolated build lacks that saved command. P lowers each generated callback closure and U's bound-import pass runs on it. U currently binds only `fget`/`fput`; no batch closure calls either name, so it resolves no callback import here.
 

@@ -22,7 +22,7 @@ entries_executed,False
 changed_file,experiments/wk-whole-kernel/STATUS.md
 changed_file,tools/componentizer/btf_image.h
 changed_file,tools/componentizer/btf_storage_types.h
-changed_file,tools/componentizer/idioms/field_write_table.cpp
+changed_file,tools/componentizer/idioms/effect_field_writes.cpp
 changed_file,tools/componentizer/idioms/scalar_write_region.h
 changed_file,tools/componentizer/idioms/test_field_write_table.py
 changed_file,tools/componentizer/idioms/test_scalar_storage_authority.py

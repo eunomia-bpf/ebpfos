@@ -4,7 +4,7 @@ CPU-local storage need not belong to one active call. Interrupt re-entry can ali
 
 ## What happened
 
-On 2026-10-10 [7cf8d5b0](https://github.com/eunomia-bpf/ebpfos/commit/7cf8d5b0), the [stack-barrier prototype](../../experiments/proto/archive/native-abi/stack-barrier-entry/README.md)
+On 2026-10-10 [7cf8d5b0](https://github.com/eunomia-bpf/ebpfos/commit/7cf8d5b0), the [stack-barrier prototype](../../experiments/proto/archive/native-abi/stack-barrier-entry/analysis.md)
 ran a stock-admitted 256-operation function from a native task and from a
 100-us hard hrtimer on the same vCPU, using different seeds. The socket-filter
 JIT allocated an eight-byte word at `rbp-8`, rather than a private per-CPU
@@ -30,7 +30,7 @@ Inference: a slot belonging to each active call preserved the observed state
 across this entry nesting. A per-CPU word is not necessarily per-call storage.
 A dedicated shared dummy word can still implement a barrier when its value is
 unobservable, with the contention measured by the
-[prior prototype](../../experiments/proto/archive/performance/barrier-scratch-contention/README.md).
+[prior prototype](../../experiments/proto/archive/performance/barrier-scratch-contention/analysis.md).
 Using live source state as scratch adds value-preservation obligations.
 Separate call-local scratch costs stack capacity and initialization; storage
 on adaptive private stacks or under NMI entry needs its own evidence.

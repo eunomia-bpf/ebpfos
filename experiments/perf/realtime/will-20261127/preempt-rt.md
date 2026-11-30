@@ -6,7 +6,7 @@ Coordinator, 2026-11-27. The PREEMPT_RT comparison row of case 3: the unchanged 
 
 - Kernel: `linux-binary-7.1.8+deb13-rt-amd64` 7.1.8-1~bpo13+1 from Debian trixie-backports (SHA256 matching the Packages index); config and System.map from `linux-base` of the same build through snapshot.debian.org (hash matched). Staged at `/workspaces/store/stock-rt-7.1.8-20261127/` with `README.md`, `SHA256SUMS` and `config-highlights.txt`. Nothing compiled. The guest reports `7.1.8+deb13-rt-amd64 #1 SMP PREEMPT_RT Debian 7.1.8-1~bpo13+1`.
 - Configuration differences from our Native: PREEMPT_RT=y, HZ 250 (Native 1000), NO_HZ_FULL=y, PARAVIRT and KVM_GUEST on (Native has HYPERVISOR_GUEST off). The guest runs from its initramfs and exports through `/proc/self/pagemap`, so no module is loaded.
-- Runner: `experiments/perf/realtime/run.py --boot-image` (a979f5037b), the 1725 command without `--map-create-package` (our retained map_create holder applies to our image only). Job 2009, run `20261127-coord-case3-preempt-rt`, one run.
+- Runner: `tools/eval/workloads/realtime.py --boot-image` (a979f5037b), the 1725 command without `--map-create-package` (our retained map_create holder applies to our image only). Job 2009, run `20261127-coord-case3-preempt-rt`, one run.
 
 ## Result beside the two Native arms
 

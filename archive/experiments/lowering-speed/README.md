@@ -1,6 +1,6 @@
 # Archived lowering-speed experiment
 
-Moved from experiments/lowering-speed on2026-11-19 after the current-doc,
+Moved from archive/experiments/lowering-speed on2026-11-19 after the current-doc,
 analysis, runs.csv and tool-entry review found no active consumer.
 The original scripts, profiles and CSV results remain here unchanged.
 The old experiment path is a compatibility link to this directory.

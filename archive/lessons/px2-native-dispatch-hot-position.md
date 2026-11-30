@@ -1,10 +1,10 @@
 # Different branch directions did not establish a relative dispatch penalty
 
-Linked code showed different branch directions for two equally dominant native targets, but the measured change in relative dispatch cost remained inconclusive. Reading a penalty from disassembly would turn an observed path into an unsupported timing claim; reading the inconclusive contrast as equality would make the opposite error. [Analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/README.md).
+Linked code showed different branch directions for two equally dominant native targets, but the measured change in relative dispatch cost remained inconclusive. Reading a penalty from disassembly would turn an observed path into an unsupported timing claim; reading the inconclusive contrast as equality would make the opposite error. [Analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/analysis.md).
 
 ## What happened
 
-The 2026-10-10 [publication fb0a629d](https://github.com/eunomia-bpf/ebpfos/commit/fb0a629d3c0c3b42d1509d0285461f4ad7925518), [analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/README.md),
+The 2026-10-10 [publication fb0a629d](https://github.com/eunomia-bpf/ebpfos/commit/fb0a629d3c0c3b42d1509d0285461f4ad7925518), [analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/analysis.md),
 [summary](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/results.csv),
 [target-position contrasts](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/position.csv),
 [dispatch pairs](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/dispatch.csv),
@@ -12,7 +12,7 @@ The 2026-10-10 [publication fb0a629d](https://github.com/eunomia-bpf/ebpfos/comm
 [warmup](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/warmup.csv),
 [sharing](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/sharing.csv),
 [all samples](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/samples.csv),
-[inputs](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/inputs.csv),
+[inputs](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/config.csv),
 [orders](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/permutations.csv),
 [functions](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/functions.csv),
 [execution](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/execution.csv)
@@ -88,7 +88,7 @@ Inspecting branch paths is cheap and identifies a concrete control; it cannot pr
 
 ## Decision and rule location
 
-Retain every contrast and report that this control did not establish a consistent relative change. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/README.md) records the decision; [Design P2–P4/P6/P9](../../docs/design.md) owns semantics and
+Retain every contrast and report that this control did not establish a consistent relative change. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/analysis.md) records the decision; [Design P2–P4/P6/P9](../../docs/design.md) owns semantics and
 performance; [AGENTS.md](../../AGENTS.md) owns evidence scope. No product or
 kernel change and no new product check.
 

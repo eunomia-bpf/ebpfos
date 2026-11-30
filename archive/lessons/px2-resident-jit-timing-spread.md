@@ -37,7 +37,7 @@ costs; one favorable entry/workload cannot replace the complete matrix. Raw:
 
 ## What happened
 
-[7bc1f721](https://github.com/eunomia-bpf/ebpfos/commit/7bc1f721), the [JIT load-placement prototype](../../experiments/proto/archive/performance/jit-load-placement/README.md),
+[7bc1f721](https://github.com/eunomia-bpf/ebpfos/commit/7bc1f721), the [JIT load-placement prototype](../../experiments/proto/archive/performance/jit-load-placement/analysis.md),
 kept eight copies of each cold-path variant resident in one unchanged stock
 KVM guest on 2026-10-10. It rotated copy order and alternated inline/outlined
 order for 101 paired rounds per copy in each of three input cohorts. All

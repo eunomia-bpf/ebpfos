@@ -8,7 +8,7 @@ whether reprogramming or a bit write stops anything.
 
 On 2026-10-10, [5954436b](https://github.com/eunomia-bpf/ebpfos/commit/5954436b)
 published PX3's
-[native in-flight EDU control](../../experiments/proto/archive/native-abi/device-inflight-reprogram/README.md)
+[native in-flight EDU control](../../experiments/proto/archive/native-abi/device-inflight-reprogram/analysis.md)
 ran 48 cases / 112 joined transfers in one four-vCPU KVM guest. Each case
 first filled the device's buffer and joined that transfer, then requested
 256 bytes into an allocated original destination. A proposed successor

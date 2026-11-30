@@ -1,6 +1,6 @@
 # Archived option-B load-time diagnostics
 
-Moved from experiments/option-b-load-time on2026-11-19 after review found no
+Moved from archive/experiments/option-b-load-time on2026-11-19 after review found no
 current doc, analysis, runs.csv or tool-entry consumer. The old path remains
 a compatibility link. Original sample CSVs and both diagnostics are retained.
 

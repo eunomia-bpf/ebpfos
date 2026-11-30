@@ -1,6 +1,6 @@
 # F: per-function verifier experiment
 
-Run `python3 experiments/f-per-function/run.py --out results/f-<run>`.
+Run `python3 archive/experiments/f-per-function/run.py --out results/f-<run>`.
 The arch port compiles unchanged `fs/eventfd.c`, `fs/pipe.c`, and
 `drivers/block/brd.c`. The LLVM pass emits paired BPF objects for each
 function materialized by the `-O2` front end. `closure` retains reachable

@@ -646,7 +646,7 @@
     "lib/x86_64-linux-gnu/libz.so.1": "/lib/x86_64-linux-gnu/libz.so.1",
     "lib/x86_64-linux-gnu/libexpat.so.1": "/lib/x86_64-linux-gnu/libexpat.so.1",
     "lib/x86_64-linux-gnu/libcrypt.so.1": "/lib/x86_64-linux-gnu/libcrypt.so.1",
-    "segment-control.py": "/workspaces/repository/experiments/usecases/component-composition/high-frequency-20261123/controller.py",
+    "segment-control.py": "/workspaces/repository/tools/eval/composition/controller.py",
     "libcomponent.so": "/workspaces/.agent-state/toolchain/llvm-bpf/bin/libcomponent.so",
     "lib/x86_64-linux-gnu/libelf.so.1": "/lib/x86_64-linux-gnu/libelf.so.1",
     "lib/x86_64-linux-gnu/libzstd.so.1": "/lib/x86_64-linux-gnu/libzstd.so.1",

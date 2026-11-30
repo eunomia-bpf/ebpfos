@@ -1,6 +1,6 @@
 """Private copies and BPF code bytes of sample units, before and after.
 
-usage: python3 experiments/private-copies/sample_compare.py --tree TREE
+usage: python3 archive/experiments/private-copies/sample_compare.py --tree TREE
            --before PREPARED --after PREPARED --selection JSON --out TSV
 For each selected function's unit: copies = functions defined in the
 packaged load.bc and absent from the unit's own lowered.bc (the root

@@ -1,6 +1,6 @@
 """Aggregate sampler.c profiles: self and inclusive samples per function.
 
-usage: python3 experiments/lowering-speed/profile.py [--top N] [--lines] PROFILE...
+usage: python3 archive/experiments/lowering-speed/profile.py [--top N] [--lines] PROFILE...
 Frames are symbolized with llvm-symbolizer-18, inlined frames included when
 the plugin carries debug information. Inclusive counts a function once per
 sample however often it recurses.

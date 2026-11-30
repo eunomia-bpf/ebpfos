@@ -1,4 +1,4 @@
-Archived from experiments/kfifo-bsr-lowering; canonical location: archive/experiments/kfifo-bsr-lowering.
+Archived from archive/experiments/kfifo-bsr-lowering; canonical location: archive/experiments/kfifo-bsr-lowering.
 The original entry and historical links remain compatibility aliases.
 
 # Generic x86 bit scan compiler diagnostic
@@ -9,7 +9,7 @@ pinned LTO directory, keeps original and lifted source IR and records each
 available backend outcome without assuming historical failures still occur.
 
 ```sh
-sh experiments/kfifo-bsr-lowering/run.sh \
+sh archive/experiments/kfifo-bsr-lowering/run.sh \
   /workspaces/canonical/20261006-2d3e88d9f \
   results/kfifo-bsr-compiler-<run>
 ```

@@ -5,7 +5,7 @@ increments and decrements to an arena word with the available BPF compilers,
 and separately whether they can compile an atomic-only load. It changes no
 kernel or product code.
 
-Run with `sh experiments/arena-atomic-rmw/run-kvm.sh .build/kernel-x86_64
+Run with `sh archive/experiments/arena-atomic-rmw/run-kvm.sh .build/kernel-x86_64
 results/arena-atomic-rmw-<name> clang-18` (or `clang-19`). The script records
 compiler diagnostics, the exact kernel and binary hashes, and the complete
 four-vCPU KVM console. A guest exit through `isa-debug-exit` returns QEMU

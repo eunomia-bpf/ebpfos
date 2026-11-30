@@ -9,7 +9,7 @@ that reloading preserves the source's chosen object.
 [629a25e8](https://github.com/eunomia-bpf/ebpfos/commit/629a25e82a0de6cb9e9935602dde0856c1912a96) publishes the control below on 2026-10-10.
 
 On 2026-10-10 PX3 ran the
-[native parent-replacement prototype](../../experiments/proto/archive/native-abi/rcu-parent-reload/README.md)
+[native parent-replacement prototype](../../experiments/proto/archive/native-abi/rcu-parent-reload/analysis.md)
 in one four-vCPU KVM guest. CPU 0 saved generation 1; CPU 1 published
 generation 2 and queued the old parent's RCU callback before acknowledging
 the reader. In all 128 replacement trials, the saved pointer retained its
@@ -37,13 +37,13 @@ that unmodified Linux source intended to retain. No verifier was invoked in
 the replacement experiment; it supplies a semantic counterexample, not a
 new qualifier rule or admission result.
 
-The actual outer scope keeps the old allocation live while publication changes which allocation the field selects. Conflating those two facts would turn a verifier-friendly fresh load into a different source observation. No failed reclamation or use-after-free is needed for this counterexample. [Replacement/stable matrix](../../experiments/proto/archive/native-abi/rcu-parent-reload/README.md).
+The actual outer scope keeps the old allocation live while publication changes which allocation the field selects. Conflating those two facts would turn a verifier-friendly fresh load into a different source observation. No failed reclamation or use-after-free is needed for this counterexample. [Replacement/stable matrix](../../experiments/proto/archive/native-abi/rcu-parent-reload/analysis.md).
 
 ## Options and trade-offs
 
 Keeping the original value and an appropriate protection scope preserves the
 observed object choice. Taking another field load requires source permission
-to observe a new parent. Preserving the appropriate original scope can cost scope/qualifier analysis and must respect Linux's context and sleeping rules. Introducing locking could stabilize a field but changes synchronization and runtime cost; removing a verifier qualifier check would weaken analysis. Holding old objects indefinitely avoids immediate retirement at memory/progress cost without establishing source equivalence. No such product choice was implemented or timed here. [Design P3/P4/P5/P7](../../docs/design.md), [bounded control](../../experiments/proto/archive/native-abi/rcu-parent-reload/README.md).
+to observe a new parent. Preserving the appropriate original scope can cost scope/qualifier analysis and must respect Linux's context and sleeping rules. Introducing locking could stabilize a field but changes synchronization and runtime cost; removing a verifier qualifier check would weaken analysis. Holding old objects indefinitely avoids immediate retirement at memory/progress cost without establishing source equivalence. No such product choice was implemented or timed here. [Design P3/P4/P5/P7](../../docs/design.md), [bounded control](../../experiments/proto/archive/native-abi/rcu-parent-reload/analysis.md).
 
 ## Decision and rule location
 

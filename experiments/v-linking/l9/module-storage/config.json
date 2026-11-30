@@ -25,7 +25,7 @@
     "raw": "/workspaces/store/trees/edit-loop-native/usecases/btf-publication/kvm/20261107T221939784161Z",
     "prepare": [
       "/usr/bin/python3",
-      "experiments/v-linking/l9/module-storage/prepare.py",
+      "tools/eval/module_storage.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--out",

@@ -22,7 +22,7 @@ isolation image and nothing else, so all of them queue behind the build. Substit
 ```
 python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 40 --cwd /workspaces/repository \
   env RUNG=04-isolation REV=$REPO JOBS=24 \
-  sh /workspaces/repository/experiments/edit-loop/pipeline_run.sh $T $T/raw/steps-20261120-isolation-cut-2 \
+  sh /workspaces/repository/tools/aot/pipeline_run.sh $T $T/raw/steps-20261120-isolation-cut-2 \
      config boot
 ```
 Job **1794** at `REV=5b5f4c86c8` / kernel `c6426300d8`: `config` rc 0 / 11 s, **`boot` rc 2 / 452 s**, because the
@@ -107,7 +107,7 @@ python3 -m tools.jobs submit --kvm --lane USECASE --after <build job id> \
   env RUNG=04-isolation REV=$TOOLS JOBS=24 \
   MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk \
   PERF_RUN=20261119-final-isolation-exclusive PERF_PIN_VCPUS=1 \
-  sh /workspaces/repository/experiments/edit-loop/pipeline_run.sh $T \
+  sh /workspaces/repository/tools/aot/pipeline_run.sh $T \
      $T/raw/steps-<stamp> perf-image-symbols perf-pairs perf-paired-contention
 # the runner is pipeline_run.sh (there is no perf_run.sh). MAKEFILES=perf.mk is NOT read by that
 # script: it is GNU make's own environment variable listing extra makefiles, so the recipe of
@@ -127,7 +127,7 @@ carried. Two steps, both against the booted image's own ELF/BTF (no kernel or im
 
 ```sh
 # the four-component pair, 2 rounds, with the witness
-python3 experiments/usecases/component-composition/scoped.py \
+python3 tools/eval/composition/scoped.py \
   --tree $T --pair $T/raw/components/pair-four-refresh-20261116/pair.json \
   --run four-scoped-<stamp> --rounds 2 --witness
 
@@ -145,7 +145,7 @@ to refill is the section committed as `11f6d408e7` in `experiments/usecases/comp
 
 ```sh
 for p in memerr scalar frame-overrun uninit-slot logic; do
-  python3 experiments/usecases/component-composition/scoped.py \
+  python3 tools/eval/composition/scoped.py \
     --tree $T --pair $T/raw/components/pair-case2-$p-filemap.json \
     --run case2-v-$p-<stamp> --rounds 1 --witness --verified-only
 done

@@ -5,7 +5,7 @@
     "run": "fixture-all-success/pair-00-image",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",
@@ -21,7 +21,7 @@
     "run": "fixture-all-success/pair-00-upstream",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",
@@ -39,7 +39,7 @@
     "run": "fixture-all-success/pair-01-upstream",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",
@@ -57,7 +57,7 @@
     "run": "fixture-all-success/pair-01-image",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",
@@ -73,7 +73,7 @@
     "run": "fixture-all-success/pair-02-image",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",
@@ -89,7 +89,7 @@
     "run": "fixture-all-success/pair-02-upstream",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",
@@ -107,7 +107,7 @@
     "run": "fixture-all-success/pair-03-upstream",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",
@@ -125,7 +125,7 @@
     "run": "fixture-all-success/pair-03-image",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",
@@ -141,7 +141,7 @@
     "run": "fixture-all-success/pair-04-image",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",
@@ -157,7 +157,7 @@
     "run": "fixture-all-success/pair-04-upstream",
     "command": [
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native/raw/cohort-summary-status-20261126-r2",
       "--image",

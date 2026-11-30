@@ -7,7 +7,7 @@ replacing their unchanged flags with result-derived flags changes machine state.
 ## What happened
 
 On 2026-10-10, [e5511de6](https://github.com/eunomia-bpf/ebpfos/commit/e5511de6d35547b5889747198b18d875dd0a01a8)
-published the native [parallel-bit prototype](../../experiments/proto/archive/native-abi/parallel-bit-roundtrips/README.md), which
+published the native [parallel-bit prototype](../../experiments/proto/archive/native-abi/parallel-bit-roundtrips/analysis.md), which
 measures PEXT, PDEP and both round-trip orders on 384 inputs at 32/64 bits,
 each with four controls, including 192 hard timers in real four-vCPU KVM.
 Its README analyzes `results/px3-parallel-bit-roundtrips-20261010-01/`;

@@ -22,7 +22,7 @@ python3 tools/ownership/run.py --build .build/kunit-component-call-x86 \
   --source mm/filemap.c --source fs/open.c --source fs/file_table.c \
   --source fs/read_write.c
 python3 tools/ownership/test.py results/e2-20261001/scan
-python3 tools/ownership/report.py results/e2-20261001 experiments/e2-ownership
+python3 tools/ownership/report.py results/e2-20261001 archive/history/retired-experiments/e2-ownership
 ```
 
 The libclang header package was unpacked into the ignored result directory;

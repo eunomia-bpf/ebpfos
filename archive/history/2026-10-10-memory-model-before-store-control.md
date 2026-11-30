@@ -29,16 +29,16 @@ and switches. Field bounds prove neither liveness nor stored-value safety.
 | Original per-CPU objects | Struct reads admit; scalar slots are read-only; whole-DATASEC producer BTF rejects. A GS delta is not a bounded base. Instance arrays are retired. |
 
 Evidence: [U combined control](kernel-writes.md), [per-CPU control](per-cpu-pointers.md),
-[PX2](../../experiments/proto/archive/typed-memory/typed-memory-gap/README.md), and
+[PX2](../../experiments/proto/archive/typed-memory/typed-memory-gap/analysis.md), and
 [key data](memory-model-evidence.csv). These are four-vCPU KVM observations,
 not landed admissions. PX2's ELF BTF `EINVAL` fallback used static subprograms;
 its trusted/untrusted labels did **not** test global contracts. U's corrected
 controls did independently validate globals, as described below. Valid-object
 `device_is_bound` outputs matched 64/64 separate native/BPF runs. Invalid-pointer
-execution was not tested by U. Published [PX3 fault controls](../../experiments/proto/archive/native-abi/untrusted-btf-faults/README.md)
+execution was not tested by U. Published [PX3 fault controls](../../experiments/proto/archive/native-abi/untrusted-btf-faults/analysis.md)
 on Linux #63 (a different image) do measure it: typed reads return zero on
 unmapped/crossing loads, while native exception recovery retains its sentinel
-and fault flag. In [fault-dependent stores](../../experiments/proto/archive/native-abi/fault-conditional-store/README.md),
+and fault flag. In [fault-dependent stores](../../experiments/proto/archive/native-abi/fault-conditional-store/analysis.md),
 3,840 compiled calls show value-based fault guesses miss 384 stores and issue
 768 extra stores; explicit helper status preserves that bounded store protocol,
 not the native fault result. Native observations precede compiled observations

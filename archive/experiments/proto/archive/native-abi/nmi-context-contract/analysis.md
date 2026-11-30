@@ -58,7 +58,7 @@ The approved typed-pointer-store extension is not exercised here.
 Inference for the end state: memory typing and non-sleepable eligibility are
 necessary but do not establish NMI safety for a closure. Its entry and callees
 must preserve the source's interrupted lock, fault, RCU, CPU and reentrancy
-constraints. [Earlier same-program overlap](../../../../../../experiments/proto/archive/native-abi/private-stack-nmi/README.md)
+constraints. [Earlier same-program overlap](../../../../../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md)
 measured skipped work; this control deliberately has no outer BPF activation,
 so it neither disproves nor fixes that limitation. NMI nesting, partial GS/root
 entry, general lock progress and full compiled entry/return remain unproved.

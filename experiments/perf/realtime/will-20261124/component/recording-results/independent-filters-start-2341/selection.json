@@ -13,7 +13,7 @@
       "--as=12884901888",
       "--",
       "python3",
-      "experiments/perf/realtime/will-20261124/component/diagnostic.py",
+      "tools/eval/composition/realtime_diagnostic.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--applications",

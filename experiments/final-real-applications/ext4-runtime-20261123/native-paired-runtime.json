@@ -1,7 +1,7 @@
 {
   "command": [
     "python3",
-    "experiments/perf/driver-upgrade/network.py",
+    "tools/eval/workloads/network.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--applications",
@@ -34,7 +34,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-00-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -69,7 +69,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-00-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -106,7 +106,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-01-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -143,7 +143,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-01-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -178,7 +178,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-02-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -213,7 +213,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-02-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -250,7 +250,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-03-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -287,7 +287,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-03-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -322,7 +322,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-04-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -357,7 +357,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-04-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -394,7 +394,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-05-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -431,7 +431,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-05-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -466,7 +466,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-06-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -501,7 +501,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-06-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -538,7 +538,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-07-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -575,7 +575,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-07-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -610,7 +610,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-08-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -645,7 +645,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-08-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -682,7 +682,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-09-upstream",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",
@@ -719,7 +719,7 @@
         "run": "20261123-ext4-ten-pairs-native/pair-09-image",
         "argv": [
           "/usr/bin/python3",
-          "/workspaces/repository/experiments/perf/driver-upgrade/network.py",
+          "/workspaces/repository/tools/eval/workloads/network.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--applications",

@@ -25,10 +25,10 @@ COMPONENT_POOL emit jobs=16 units=6195 available_mib=18234 worker_mib=192
 terminate called after throwing an instance of 'std::bad_alloc'
   what():  std::bad_alloc
 Traceback (most recent call last):
-  File "/workspaces/repository/experiments/usecases/component-composition/prepare.py", line 1247, in <module>
+  File "/workspaces/repository/tools/eval/composition/prepare.py", line 1247, in <module>
     raise SystemExit(main())
                      ^^^^^^
-  File "/workspaces/repository/experiments/usecases/component-composition/prepare.py", line 1220, in main
+  File "/workspaces/repository/tools/eval/composition/prepare.py", line 1220, in main
     catalog = Components.discover(listed[0], args.tree/'inputs/native.vmlinux',
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/workspaces/repository/runtime/link/components.py", line 136, in discover

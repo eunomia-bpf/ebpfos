@@ -8,7 +8,7 @@ prune passes independently from the older P/U revision. It checks that the
 emitted object retains a typed entry; a frozen prune pass was observed
 dismissing that entry during this run.
 
-The generic selector in `experiments/f-per-function/select-typed-retries.py`
+The generic selector in `archive/experiments/f-per-function/select-typed-retries.py`
 chose all 77 compiled functions whose current first failure was
 `verifier_invalid_access` or `verifier_pointer_type`. The selected names are
 the `--function-file` for dual mode; no function-specific rewrite was made.

@@ -1,4 +1,4 @@
-# Lane A — layer-4 assembly inventory (`experiments/a-asm`)
+# Lane A — layer-4 assembly inventory (`archive/history/retired-experiments/a-asm`)
 
 Outcome: a reproducible inventory of the x86 assembly surface that layer 4
 (machine primitives from `docs/design.md`) has to cover, split by source form
@@ -72,9 +72,9 @@ four scans, the cross-surface check and `check.sh` all reconcile per class.
 Method, every per-class rule-table decision, the cross-surface legitimate
 cases and the timer/foreign-directory accounting are in the linked history
 file. reproduce with
-`python3 experiments/a-asm/scan-asm-files.py [--whole-tree]`,
-`python3 experiments/a-asm/scan-inline-asm.py [--whole-tree]`, and
-`experiments/a-asm/check.sh`.
+`python3 archive/history/retired-experiments/a-asm/scan-asm-files.py [--whole-tree]`,
+`python3 archive/history/retired-experiments/a-asm/scan-inline-asm.py [--whole-tree]`, and
+`archive/history/retired-experiments/a-asm/check.sh`.
 
 - [Full method, class rules and limits](../../2026-10-11-lane-a-layer4-assembly-catalog.md)
 - `SUMMARY-S.md`, `SUMMARY-C.md`, `SUMMARY-nonarch.md`, `SUMMARY-nonarch-C.md`

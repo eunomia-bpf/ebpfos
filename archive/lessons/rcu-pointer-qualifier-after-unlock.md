@@ -1,12 +1,12 @@
 # Ending a local RCU scope revokes a saved pointer's qualifier
 
-Entry protection, local scope ownership and a saved pointer's verifier qualifier are distinct. A pointer can remain readable after a local unlock yet fail an operation requiring a stronger argument contract. Replacing the saved value with a new load can change Linux semantics. [Prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md).
+Entry protection, local scope ownership and a saved pointer's verifier qualifier are distinct. A pointer can remain readable after a local unlock yet fail an operation requiring a stronger argument contract. Replacing the saved value with a new load can change Linux semantics. [Prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/analysis.md).
 
 ## What happened
 
 On 2026-10-10 commit `61cfccd1` records the real-field controls with Clang 18.1.3/BPF v3 and a GCC 13.3.0 native module on dirty Linux #63.
 
-The [interrupt pointer prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md)
+The [interrupt pointer prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/analysis.md)
 loaded the current task's real `real_parent` through the running kernel's BTF.
 The verifier described that field result as `rcu_ptr_task_struct`. When the
 component ended its last explicit RCU scope, the saved pointer became
@@ -35,7 +35,7 @@ explicit scope ended, although the entry still protected execution. Its
 scalar-read contract differed from the task-storage helper's accepted
 argument classes. This is the observed trace/rejection distinction in
 `61cfccd1`; it does not diagnose a dangling pointer in the live-parent control.
-[Verifier evidence](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md).
+[Verifier evidence](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/analysis.md).
 
 ## Options and trade-offs
 
@@ -49,7 +49,7 @@ and context preserved; the control establishes no timing benefit. [Design](../..
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/README.md)
+The [prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/analysis.md)
 retains both admitted and rejected uses; no reload rule was added to the
 product. The [design](../../docs/design.md) owns typed memory and context fidelity,
 while [AGENTS.md](../../AGENTS.md#safety-invariant) preserves stock semantics.

@@ -8,7 +8,7 @@ cannot replace a source device-completion wait in the measured control.
 
 On 2026-10-10, [d00f0aeb](https://github.com/eunomia-bpf/ebpfos/commit/d00f0aeb)
 published PX3's
-[native EDU DMA prototype](../../experiments/proto/archive/native-abi/device-doorbell-completion/README.md)
+[native EDU DMA prototype](../../experiments/proto/archive/native-abi/device-doorbell-completion/analysis.md)
 ran 64 cases / 128 DMA transfers in one four-vCPU KVM guest. Each case
 first joined a transfer of its generation pattern into the device buffer,
 then requested a transfer back to a separately poisoned destination in a
@@ -36,7 +36,7 @@ The measured CPU-side actions completed while EDU's RUN bit still described
 an active operation and the destination retained old data. The versioned
 timer copies the data before clearing RUN; a register read observes that
 state, rather than waiting for it to change. [Device source](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/hw/misc/edu.c),
-[native observations](../../experiments/proto/archive/native-abi/device-doorbell-completion/README.md).
+[native observations](../../experiments/proto/archive/native-abi/device-doorbell-completion/analysis.md).
 This is a device-specific completion distinction, not a failed BPF memory proof.
 
 ## Options and trade-offs

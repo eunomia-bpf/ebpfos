@@ -9,7 +9,7 @@
       "--as=8589934592",
       "--",
       "python3",
-      "experiments/perf/driver-upgrade/network.py",
+      "tools/eval/workloads/network.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--applications",

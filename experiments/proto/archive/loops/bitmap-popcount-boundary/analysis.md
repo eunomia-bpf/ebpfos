@@ -151,7 +151,7 @@ compressed failed build, old objects and original generator remain in raw.
 ## What this gives the compiler
 
 The experiment extends the earlier
-[repeated static-call measurement](../repeated-loop-calls/README.md) to one
+[repeated static-call measurement](../repeated-loop-calls/analysis.md) to one
 real Linux arithmetic loop. A pure scalar operation whose independent contract
 needs no caller extent can share a useful verification boundary. The same
 emitted body with static linkage need not share verification work. A bound on

@@ -5,7 +5,7 @@
   "kernel": "7538567c23e20a0480e3e0b4777359f5983dd5f4",
   "raw": "/workspaces/store/trees/edit-loop-native/raw/case5-resume-20261119",
   "plan": "experiments/case5-verified-view/plan.md",
-  "reuse": "experiments/case1-per-process-config/runner.py and runtime/link/image_link.c",
+  "reuse": "tools/eval/scopes/runner.py and runtime/link/image_link.c",
   "arms": [
     "native",
     "verified-view",

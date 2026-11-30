@@ -10,7 +10,7 @@ per arm, the verified and rejected programs and the programs whose log has
 "relies on verifier option B".
 
 usage (queue: python3 -m tools.jobs submit --kvm --lane COORD -- ...):
-  python3 experiments/option-b-load-time/split.py --tree T --out DIR [--jobs 24]
+  python3 archive/experiments/option-b-load-time/split.py --tree T --out DIR [--jobs 24]
 """
 import argparse
 import csv

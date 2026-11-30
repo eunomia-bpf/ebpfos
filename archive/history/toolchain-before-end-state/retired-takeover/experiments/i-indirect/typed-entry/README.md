@@ -118,7 +118,7 @@ EBPFOS_ROUTE_RUNTIME_BTF=$PWD/.build/i-indirect/typed-runtime.vmlinux \
 EBPFOS_ROUTE_TYPED_ORACLE=1 \
 opt -load-pass-plugin=.build/i-indirect/typed-live/route_binding.so \
   -passes=ebpfos-route-native-binding,verify ENTRY.bc -o NATIVE.bc > CONTRACT.json
-experiments/i-indirect/typed-entry/run-kvm.sh SOURCE BUILD PROVIDER.o CONTRACT.json RESULTS
+archive/experiments/i-indirect/typed-entry/run-kvm.sh SOURCE BUILD PROVIDER.o CONTRACT.json RESULTS
 ```
 
 `ENTRY.bc` is emitted by `ebpfos-route-entry` from the canonical PELT unit and
@@ -152,7 +152,7 @@ uses S's existing typed native-call oracle; it generates no kernel stub.
 These fixture calls are excluded from the BusyBox cohort and running metric.
 
 ```sh
-sh experiments/i-indirect/typed-entry/run-pointer-kvm.sh \
+sh archive/experiments/i-indirect/typed-entry/run-pointer-kvm.sh \
     .build/tools/s-direct-slot/bzImage .build/tools/s-direct-slot/slot-bench.o \
     results/i-pointer-entry-20261005/native-kvm
 ```
@@ -234,7 +234,7 @@ return. The synthetic fault body is test code. Both fixtures are excluded
 from the BusyBox metric. Reproduce with:
 
 ```sh
-sh experiments/i-indirect/typed-entry/run-wide-kvm.sh IMAGE SLOT_BENCH.bc VMLINUX RESULTS
+sh archive/experiments/i-indirect/typed-entry/run-wide-kvm.sh IMAGE SLOT_BENCH.bc VMLINUX RESULTS
 ```
 
 Raw evidence is `results/i-wide-entry-20261005/`: `measured-summary.json`,

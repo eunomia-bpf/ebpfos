@@ -1,6 +1,6 @@
 # Self-rearming work — retained report
 
-Archived on 2026-10-10. The [current report](../../experiments/proto/archive/runtime/rearming-work-migration/README.md) remains one page. The original technical content below is preserved verbatim; commands keep their repository working-directory context.
+Archived on 2026-10-10. The [current report](../../experiments/proto/archive/runtime/rearming-work-migration/analysis.md) remains one page. The original technical content below is preserved verbatim; commands keep their repository working-directory context.
 
 ## Original README
 

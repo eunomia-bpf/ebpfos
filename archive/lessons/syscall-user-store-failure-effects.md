@@ -7,7 +7,7 @@ memory writes or grant direct BPF store authority.
 
 ## What happened
 
-On 2026-10-10 [eecc3cbd](https://github.com/eunomia-bpf/ebpfos/commit/eecc3cbd)'s [PX3 syscall-store prototype](../../experiments/proto/archive/native-abi/syscall-user-stores/README.md)
+On 2026-10-10 [eecc3cbd](https://github.com/eunomia-bpf/ebpfos/commit/eecc3cbd)'s [PX3 syscall-store prototype](../../experiments/proto/archive/native-abi/syscall-user-stores/analysis.md)
 ran separate native and BPF KVM guests, with actual `gettid` syscall entries.
 `results/px3-syscall-user-stores-20261010-01/` retains 63 completed cases:
 21 native `copy_to_user_nofault` entry calls, 21 compiled
@@ -38,7 +38,7 @@ The four-vCPU guest is existing Linux `7.1.8-00269-gb809cfaaf37b-dirty`
 KVM. Native/BPF entry observations use actual syscalls; the faulting-copy
 comparison uses the native task ioctl instead. These contexts cannot be
 silently treated as one interchangeable copy API. [Complete analysis and
-identities](../../experiments/proto/archive/native-abi/syscall-user-stores/README.md).
+identities](../../experiments/proto/archive/native-abi/syscall-user-stores/analysis.md).
 
 ## Root cause
 

@@ -11,7 +11,7 @@
       "subject": "fs: add icount_read_once() and stop open-coding ->i_count loads",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -55,7 +55,7 @@
         "receipt": "/workspaces/store/queue/job-1431/trials/1795549878349618500/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -85,7 +85,7 @@
       "subject": "ext4: Use %pe to print PTR_ERR()",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -130,7 +130,7 @@
         "receipt": "/workspaces/store/queue/job-1432/trials/1795549879140723250/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -160,7 +160,7 @@
       "subject": "ext4: fast commit: snapshot inode state before writing log",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -215,7 +215,7 @@
         "receipt": "/workspaces/store/queue/job-1433/trials/1795549879912155862/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -245,7 +245,7 @@
       "subject": "ext4: lockdep: handle i_data_sem subclassing for special inodes",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -300,7 +300,7 @@
         "receipt": "/workspaces/store/queue/job-1434/trials/1795549880679641756/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -330,7 +330,7 @@
       "subject": "ext4: fast commit: avoid waiting for FC_COMMITTING",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -385,7 +385,7 @@
         "receipt": "/workspaces/store/queue/job-1435/trials/1795549881487477242/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -415,7 +415,7 @@
       "subject": "ext4: fast commit: avoid self-deadlock in inode snapshotting",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -472,7 +472,7 @@
         "receipt": "/workspaces/store/queue/job-1436/trials/1795549882285460304/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -502,7 +502,7 @@
       "subject": "ext4: fast commit: avoid i_data_sem by dropping ext4_map_blocks() in snapshots",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -561,7 +561,7 @@
         "receipt": "/workspaces/store/queue/job-1437/trials/1795549883061099233/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -591,7 +591,7 @@
       "subject": "ext4: fast commit: add lock_updates tracepoint",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -651,7 +651,7 @@
         "receipt": "/workspaces/store/queue/job-1438/trials/1795549883849244621/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -681,7 +681,7 @@
       "subject": "ext4: fast commit: export snapshot stats in fc_info",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -742,7 +742,7 @@
         "receipt": "/workspaces/store/queue/job-1439/trials/1795549884705667636/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -772,7 +772,7 @@
       "subject": "ext4: improve str2hashbuf by processing 4-byte chunks and removing function pointers",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -834,7 +834,7 @@
         "receipt": "/workspaces/store/queue/job-1440/trials/1795549885466379343/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -864,7 +864,7 @@
       "subject": "ext4; Convert __ext4_read_bh() to bh_submit()",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -927,7 +927,7 @@
         "receipt": "/workspaces/store/queue/job-1441/trials/1795549886223831556/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -957,7 +957,7 @@
       "subject": "ext4: Convert ext4_fc_submit_bh() to bh_submit()",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -1020,7 +1020,7 @@
         "receipt": "/workspaces/store/queue/job-1442/trials/1795549887010249985/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -1050,7 +1050,7 @@
       "subject": "ext4: Convert write_mmp_block_thawed() to bh_submit()",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -1113,7 +1113,7 @@
         "receipt": "/workspaces/store/queue/job-1443/trials/1795549887808974551/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",
@@ -1143,7 +1143,7 @@
       "subject": "ext4: Convert ext4_commit_super() to bh_submit()",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/update_stream.py",
+        "tools/eval/composition/update_stream.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--plan",
@@ -1206,7 +1206,7 @@
         "receipt": "/workspaces/store/queue/job-1444/trials/1795549888602617486/receipt.json",
         "command": [
           "python3",
-          "experiments/usecases/component-composition/update_stream.py",
+          "tools/eval/composition/update_stream.py",
           "--tree",
           "/workspaces/store/trees/edit-loop-native",
           "--plan",

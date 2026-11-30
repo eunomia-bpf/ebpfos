@@ -7,7 +7,7 @@ whole groups, while remainder calls kept much of their overhead.
 ## What happened
 
 The 2026-10-10
-[prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-cycles/README.md)
+[prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-cycles/analysis.md)
 and its [24-row summary](../../experiments/proto/archive/loops/loop-volatile-cycles/results.csv),
 [paired differences](../../experiments/proto/archive/loops/loop-volatile-cycles/paired.csv),
 [2,424 samples](../../experiments/proto/archive/loops/loop-volatile-cycles/samples.csv) and
@@ -106,7 +106,7 @@ source call counts alone do not predict the resulting machine performance.
 
 ## What happened
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/README.md),
+The 2026-10-10 [prototype and analysis](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/analysis.md),
 [summary](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/results.csv),
 [paired differences](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/paired.csv),
 [all samples](../../experiments/proto/archive/loops/loop-volatile-remainder-cycles/samples.csv),

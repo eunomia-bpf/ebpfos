@@ -1,1 +1,0 @@
-../../tools/aot/prepare_batch.py

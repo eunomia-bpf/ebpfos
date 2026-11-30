@@ -40,7 +40,7 @@
   ],
   "build": [
     "python3",
-    "experiments/usecases/component-composition/applications.py",
+    "tools/eval/composition/applications.py",
     "--sources",
     "/workspaces/store/apps/sources",
     "--output",
@@ -53,7 +53,7 @@
   "scope": "Will workload executables are built once outside the frozen image; preserve exact versions/toolchain/results and do not pool with old phobos timings. ROS2 remains a separate retained-package dependency.",
   "realtime_build": [
     "python3",
-    "experiments/usecases/component-composition/applications.py",
+    "tools/eval/composition/applications.py",
     "--sources",
     "/workspaces/store/apps/sources",
     "--output",

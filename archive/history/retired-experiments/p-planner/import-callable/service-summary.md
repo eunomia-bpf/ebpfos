@@ -22,7 +22,7 @@ Raw guest serial log, input hashes, initramfs, and per-name ID and verifier
 results are under `results/p-service-callable-20261002/`. Reproduce:
 
 ```sh
-sh archive/experiments/p-planner/import-callable/run-kvm.sh \
+sh archive/history/retired-experiments/p-planner/import-callable/run-kvm.sh \
   results/p-service-callable-20261002 \
   results/p-kop-20261001/round16-pause/bzImage \
   results/p-service-btf-20261002/service-btf.tsv

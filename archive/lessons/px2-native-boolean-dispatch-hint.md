@@ -1,12 +1,12 @@
 # Boolean probability metadata survived and shortened one native target path
 
-A retained likelihood hint can shorten a native dispatch path without predicting its cost around longer work. The matched control changed branch layout and text, but identical unlinked code at different sites also changed timing. Source probability, emitted code and measured execution therefore need separate evidence before choosing a kernel dispatch policy. [Native analysis](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/README.md).
+A retained likelihood hint can shorten a native dispatch path without predicting its cost around longer work. The matched control changed branch layout and text, but identical unlinked code at different sites also changed timing. Source probability, emitted code and measured execution therefore need separate evidence before choosing a kernel dispatch policy. [Native analysis](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/analysis.md).
 
 ## What happened
 
 [9a6e443a](https://github.com/eunomia-bpf/ebpfos/commit/9a6e443a88976d5681755248355a474cdfbc83d5) published this control on 2026-10-10.
 
-The 2026-10-10 [analysis](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/README.md),
+The 2026-10-10 [analysis](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/analysis.md),
 [summary](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/results.csv),
 [three-form pairs](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/dispatch.csv),
 [target-change contrasts](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/mismatch.csv),
@@ -14,7 +14,7 @@ The 2026-10-10 [analysis](../../experiments/proto/archive/dispatch/native-dispat
 [warmup](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/warmup.csv),
 [sharing](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/sharing.csv),
 [all samples](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/samples.csv),
-[inputs](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/inputs.csv),
+[inputs](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/config.csv),
 [orders](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/permutations.csv),
 [functions](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/functions.csv),
 [optimized IR](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/ir.csv),
@@ -96,7 +96,7 @@ fault or concurrent observation.
 
 ## Options and trade-offs
 
-The original switch preserves every target with little implementation effort. An explicit unhinted guard costs source complexity but folds back to the same unlinked code here. A probability-bearing Boolean guard retains all paths and changes layout, at the cost of profiling and workload-dependent performance risk; matching its hot-target expectation still does not ensure a gain around long bodies. Profile-guided compilation could use observed distributions with additional build effort, but also needs invalidatable assumptions and faithful source effects. Deleting rare targets or weakening verifier checks would not preserve Linux semantics. These are compiler choices, not authorization to alter selector values or reorder kernel effects. [Actual metadata/code and timing controls](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/README.md), [Design Compilation and Performance](../../docs/design.md).
+The original switch preserves every target with little implementation effort. An explicit unhinted guard costs source complexity but folds back to the same unlinked code here. A probability-bearing Boolean guard retains all paths and changes layout, at the cost of profiling and workload-dependent performance risk; matching its hot-target expectation still does not ensure a gain around long bodies. Profile-guided compilation could use observed distributions with additional build effort, but also needs invalidatable assumptions and faithful source effects. Deleting rare targets or weakening verifier checks would not preserve Linux semantics. These are compiler choices, not authorization to alter selector values or reorder kernel effects. [Actual metadata/code and timing controls](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/analysis.md), [Design Compilation and Performance](../../docs/design.md).
 
 ## Decision and rule location
 
@@ -110,7 +110,7 @@ new product gate.
 
 ## Notice it early
 
-Check the hint after optimization, inspect linked paths and include a relocated identical-code control. Match complete timed records and histories, retain negative baseline-adjusted samples and outliers, and report short and long bodies with both matching and mismatched target distributions. The [fifteen extracts](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/README.md) keep static inferred path counts distinct from event counters and quartiles distinct from confidence intervals.
+Check the hint after optimization, inspect linked paths and include a relocated identical-code control. Match complete timed records and histories, retain negative baseline-adjusted samples and outliers, and report short and long bodies with both matching and mismatched target distributions. The [fifteen extracts](../../experiments/proto/archive/dispatch/native-dispatch-boolean-hint/analysis.md) keep static inferred path counts distinct from event counters and quartiles distinct from confidence intervals.
 
 ## Related lessons
 

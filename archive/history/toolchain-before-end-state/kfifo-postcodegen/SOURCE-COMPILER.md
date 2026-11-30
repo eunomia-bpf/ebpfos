@@ -6,7 +6,7 @@ section-convention and LLVM MC instruction passes. It records extraction,
 lowering and BPF codegen outcomes for LLVM 18 and 19 independently.
 
 ```sh
-sh experiments/kfifo-source-closure/run.sh \
+sh archive/experiments/kfifo-source-closure/run.sh \
   /workspaces/canonical/20261006-2d3e88d9f \
   results/kfifo-source-compiler-<run>
 ```

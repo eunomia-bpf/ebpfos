@@ -2,7 +2,7 @@
   "arm": "policy",
   "template": "/workspaces/store/trees/edit-loop-native/raw/mballoc-policy-20261124/pg-flags.ext4",
   "disk": "/workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-20261127/pair-00-original.ext4",
-  "runner": "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+  "runner": "/workspaces/repository/tools/eval/workloads/application_cases.py",
   "argv": [
     "--tree",
     "/workspaces/store/trees/edit-loop-native",

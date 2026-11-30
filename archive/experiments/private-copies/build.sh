@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build compiler tools from this checkout with the project's CMake/Ninja
-# toolchain into experiments/private-copies/build/NAME, outside any tree.
+# toolchain into archive/experiments/private-copies/build/NAME, outside any tree.
 # usage: [JOBS=n] build.sh NAME TARGET...
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)

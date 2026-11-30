@@ -1,4 +1,4 @@
-Archived from experiments/arena-atomic-rmw; canonical location: archive/experiments/arena-atomic-rmw.
+Archived from archive/experiments/arena-atomic-rmw; canonical location: archive/experiments/arena-atomic-rmw.
 The original entry and historical links remain compatibility aliases.
 
 # Retired arena compatibility experiment

@@ -54,7 +54,7 @@ allocator always supplies them), and the checked locals replace every later
 arithmetic are unchanged.
 
 `prepare.py` is the uc2 adapter
-(experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py)
+(tools/eval/composition/source.py)
 with this directory's root depth, this target's defaults and a
 `--definition` option. It splices one definition into a flat copy of
 mballoc.c and runs the existing producer (runtime.link.source_proposal,
@@ -132,7 +132,7 @@ These are source-reading consequences, not measurements.
 ## Guest arm: prepared, not run
 
 Not run in this window. Three facts from the existing runner
-(experiments/usecases/uc1-specialized/application_cases.py) block a direct
+(tools/eval/workloads/application_cases.py) block a direct
 reuse:
 
 1. Its PostgreSQL data directory is /tmp/pg/data on the initramfs root, so
@@ -173,7 +173,7 @@ Prepared request, in order:
 ## PostgreSQL arm on the project-marked disk (wrapper, 2026-11-25)
 
 The shared runner stays unchanged. `pg_ext4_arm.py` imports
-experiments/usecases/uc1-specialized/application_cases.py as it is and wraps
+tools/eval/workloads/application_cases.py as it is and wraps
 `experiments.perf.realtime.run.execute` for the one boot it starts:
 
 - it copies prepare-disk.sh's image to a fresh sparse file per boot and

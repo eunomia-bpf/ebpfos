@@ -7,7 +7,7 @@ rather than by pairing across boots.
 
 ## Setup
 
-`experiments/perf/driver-upgrade/network.py` with the committed config in
+`tools/eval/workloads/network.py` with the committed config in
 [`config.json`](config.json) (`ext4-within-boot`), kernel
 `inputs/native.bzImage`, 2,048 MiB / 4 vCPU, CPU0–3 pinned, `clocksource=tsc
 tsc=reliable`, one 30 s segment per variant. The held-version package is

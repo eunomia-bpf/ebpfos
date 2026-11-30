@@ -20,8 +20,8 @@ producer or guest run.
 Host/source and producer commands (add --dry-run before the producer job):
 
 ```
-python3 experiments/usecases/component-composition/high_frequency.py sources --out experiments/usecases/component-composition/high-frequency-20261123/versions
-python3 experiments/usecases/component-composition/high_frequency.py produce --tree /workspaces/store/trees/edit-loop-native --sources experiments/usecases/component-composition/high-frequency-20261123/versions --out /workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123
+python3 tools/eval/composition/high_frequency.py sources --out experiments/usecases/component-composition/high-frequency-20261123/versions
+python3 tools/eval/composition/high_frequency.py produce --tree /workspaces/store/trees/edit-loop-native --sources experiments/usecases/component-composition/high-frequency-20261123/versions --out /workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-20261123
 ```
 
 produce reuses versions.py:build and runtime.link.source_proposal. Only

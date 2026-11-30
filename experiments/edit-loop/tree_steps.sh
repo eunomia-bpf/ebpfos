@@ -1,1 +1,0 @@
-../../tools/aot/tree_steps.sh

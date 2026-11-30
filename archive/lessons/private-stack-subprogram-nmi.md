@@ -6,7 +6,7 @@ passing a caller-stack pointer does not erase which frame owns that pointer.
 
 ## What happened
 
-On 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)'s [PX3 prototype](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md)
+On 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)'s [PX3 prototype](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/analysis.md)
 executed separate native and compiled KVM controls in
 `results/px3-private-stack-subprogram-nmi-20261010-03/`. Caller and callee each
 held sixteen volatile words across a real NMI request in the callee. The
@@ -31,7 +31,7 @@ native request kept IRQ/preemption disabled and RCU protection in place;
 the measured boundary remained intact. The earlier two runs stopped at an
 [observer layout mismatch](probe-module-image-member-offsets.md), after
 stock loading and before compiled entry; they are retained failed controls.
-[Run identities and complete analysis](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md).
+[Run identities and complete analysis](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/analysis.md).
 
 The October 11 [cross-CPU follow-up](../../experiments/proto/archive/native-abi/cross-cpu-nmi-frames/analysis.md)
 loads one compiled instance at both task and NMI entries. A task holds live
@@ -93,7 +93,7 @@ caller-pointer type, then count hardware delivery, inner execution and
 recursion misses separately. Intact outer values are insufficient when
 required inner work never ran. Use actual function addresses when interpreting
 relative calls, since concatenated exported bytes omit allocation gaps.
-[Retained observations](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md).
+[Retained observations](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/analysis.md).
 
 NMI occurred inside the native request kfunc, not at an arbitrary JIT
 instruction. The original control did not measure cross-CPU overlap; the

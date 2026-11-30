@@ -64,7 +64,7 @@
   "status": "complete10/10; withdraw:4/5 faster, fails original keep rule",
   "producer_command": [
     "python3",
-    "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py",
+    "tools/eval/composition/source.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--out",
@@ -132,7 +132,7 @@
       "request": "/workspaces/store/queue/job-1764/trials/1795676430183144731/request.json",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",
@@ -160,7 +160,7 @@
       "request": "/workspaces/store/queue/job-1765/trials/1795676431480993602/request.json",
       "command": [
         "/usr/bin/python3",
-        "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+        "/workspaces/repository/tools/eval/workloads/application_cases.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--image",

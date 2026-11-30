@@ -6,7 +6,7 @@ The separate native and compiled KVM guests in
 errors. The compiled guest loads exactly one program and attaches it to the
 task and NMI tracepoints. Its stock guard reports zero recursion misses.
 This closes the cross-CPU question explicitly left open by the
-[earlier caller/callee NMI prototype](../private-stack-subprogram-nmi/README.md).
+[earlier caller/callee NMI prototype](../private-stack-subprogram-nmi/analysis.md).
 
 Each of four CPUs takes the task role for 64 groups. The carrier holds task
 IRQs and preemption disabled under RCU protection. A caller and callee each

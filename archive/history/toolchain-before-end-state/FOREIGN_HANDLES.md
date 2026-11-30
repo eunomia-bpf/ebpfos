@@ -35,6 +35,6 @@ compat components still require stock verifier admission, and their arena
 provides isolation rather than verification.
 
 The unchanged `veth_xmit` plain path also compiles through this pass and M2's
-typed network effects (`experiments/modules/net/build-veth-source-provider.sh`;
+typed network effects (`archive/history/retired-experiments/modules/net/build-veth-source-provider.sh`;
 M1 regression raw: `results/m1-20261001/veth-regression/`). Brd's initial
 contract audit reports 30 unresolved kinds; no brd provider is admitted yet.

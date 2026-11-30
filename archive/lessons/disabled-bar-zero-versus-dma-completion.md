@@ -5,7 +5,7 @@ window. The returned bits need not describe the device's active operation.
 
 ## What happened
 
-On 2026-10-10, the [native BAR/DMA control](../../experiments/proto/archive/native-abi/device-bar-decoding-dma/README.md)
+On 2026-10-10, the [native BAR/DMA control](../../experiments/proto/archive/native-abi/device-bar-decoding-dma/analysis.md)
 passed 48 cases / 96 joined transfers in its corrected four-vCPU KVM run.
 All 16 cases that cleared PCI memory decoding while an EDU command was
 active first read command 7, then read identity, command and interrupt status

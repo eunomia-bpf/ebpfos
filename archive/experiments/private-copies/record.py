@@ -1,6 +1,6 @@
 """Write the isolation-tree before/after record of the private-copy change.
 
-usage: python3 experiments/private-copies/record.py --scratch DIR --tree TREE
+usage: python3 archive/experiments/private-copies/record.py --scratch DIR --tree TREE
 Reads the scratch results (code_bytes.py JSON, compare_bodies summaries,
 performance extracts, causes.py summaries, the export receipt) and writes
 small tables next to this script: tree.csv, after-cause-counts.csv,

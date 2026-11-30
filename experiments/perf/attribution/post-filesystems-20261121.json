@@ -202,7 +202,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case1-legacy-pairs",
     "perf-image-symbols",
@@ -285,7 +285,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-fork-native",
     "perf-dynamic-profile"
@@ -357,7 +357,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-fork-aot",
     "perf-dynamic-profile"
@@ -427,7 +427,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-fork-compare",
     "perf-dynamic-compare"
@@ -493,7 +493,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-file-stat-native",
     "perf-dynamic-profile"
@@ -565,7 +565,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-file-stat-aot",
     "perf-dynamic-profile"
@@ -635,7 +635,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-file-stat-compare",
     "perf-dynamic-compare"
@@ -703,7 +703,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-0-native",
     "perf-dynamic-profile"
@@ -779,7 +779,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-0-aot",
     "perf-dynamic-profile"
@@ -855,7 +855,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-256-native",
     "perf-dynamic-profile"
@@ -931,7 +931,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-256-aot",
     "perf-dynamic-profile"
@@ -1007,7 +1007,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-4096-native",
     "perf-dynamic-profile"
@@ -1083,7 +1083,7 @@
     "TIMEOUT=0",
     "KERNEL_REVISION=c6426300d83284b1a41d6fc039ca20944912e017",
     "sh",
-    "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
+    "/workspaces/repository/tools/aot/pipeline_run.sh",
     "/workspaces/store/trees/edit-loop-native",
     "/workspaces/store/trees/edit-loop-native/raw/steps-20261121-restored-case5-legacy-map-4096-aot",
     "perf-dynamic-profile"
@@ -1516,7 +1516,7 @@
   }
  ],
  "case1_configuration_runner": {
-  "path": "experiments/case1-per-process-config/runner.py",
+  "path": "tools/eval/scopes/runner.py",
   "arms": [
    "machine-off",
    "machine-on",
@@ -1528,7 +1528,7 @@
   "scope": "This runner binds the case configuration; existing run_arm boots inputs/native.bzImage and builds a userspace workload. It is not the 1819/1837 generic pair command.",
   "prepared_argv": [
    "python3",
-   "experiments/case1-per-process-config/runner.py",
+   "tools/eval/scopes/runner.py",
    "--tree",
    "/workspaces/store/trees/edit-loop-native",
    "--raw",

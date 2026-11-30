@@ -12,7 +12,7 @@ published the initial failure and corrected native PTE control. The
 retain GCC 13.3.0, frozen `b809cfaaf37b` headers, the exact format diagnostic
 and cascading make failures, with no KVM invocation in the first attempt.
 
-The first [PTE A/D prototype](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/README.md)
+The first [PTE A/D prototype](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/analysis.md)
 build stopped before KVM: `%llu` expected `unsigned long long`, but
 `pte_val(original)` had type `pteval_t`, an `unsigned long` in the frozen
 x86-64 `arch/x86/include/asm/pgtable_64_types.h`. Equal integer width does

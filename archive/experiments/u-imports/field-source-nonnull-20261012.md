@@ -18,7 +18,7 @@ do not imply non-null. A different load cannot reuse a previous load's guard.
 LLVM optimization attributes and assumptions are not proof inputs. Integer,
 poison and unknown pointer origins retain the existing refusals.
 
-[The field tool](../../../tools/componentizer/idioms/field_write_table.cpp) reuses
+[The field tool](../../../tools/componentizer/idioms/effect_field_writes.cpp) reuses
 these facts for stores and normal-return address candidates. Physical assembly
 calls and machine writers remain accounted. Its explicit `--complete-image`
 option closes argument caller graphs only for the complete source image;

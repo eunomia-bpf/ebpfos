@@ -162,4 +162,4 @@ Layer-4 inline-asm surface in the kernel-image source under `kernel/` excluding 
 
 Sum of per-class sites = 4756 = classified instruction sites printed by `scan-inline-asm.py` = 4756. Distinct forms = 2035.
 
-Command: `python3 experiments/a-asm/scan-inline-asm.py --whole-tree`
+Command: `python3 archive/history/retired-experiments/a-asm/scan-inline-asm.py --whole-tree`

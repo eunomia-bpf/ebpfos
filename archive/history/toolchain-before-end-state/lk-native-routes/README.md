@@ -23,7 +23,7 @@ python3 tools/componentizer/component_link/test-preempt-binding.py \
   --work .build/lk-component-linker/preempt-binding \
   --out results/lk-preempt-binding-control
 LK_TEST_RETURNS=results/lk-preempt-binding-control/test-returns.tsv \
-  sh experiments/lk-component-linker/run-components-kvm.sh \
+  sh archive/experiments/lk-component-linker/run-components-kvm.sh \
   EXISTING-CONFIG_NET-Y-IMAGE results/lk-preempt-binding-kvm \
   results/lk-preempt-binding-control/early.o \
   results/lk-preempt-binding-control/inventory.tsv
@@ -38,7 +38,7 @@ To run an already C++-linked P source-caller object against its retained native
 oracle, without rebuilding the image:
 
 ```sh
-sh experiments/lk-component-linker/run-source-caller-kvm.sh \
+sh archive/experiments/lk-component-linker/run-source-caller-kvm.sh \
   MATCHING-P-CALLER-IMAGE LINKED.o LK-SOURCE-CALLER-RUNNER ROLE results/lk-caller
 ```
 
@@ -68,7 +68,7 @@ The compiler rule retains private helper symbols and named BTF parameters;
 Python does not repair ELF objects. Fixture execution can be reproduced with:
 
 ```sh
-sh experiments/lk-component-linker/run-private-subprograms-kvm.sh \
+sh archive/experiments/lk-component-linker/run-private-subprograms-kvm.sh \
   EXISTING-CONFIG_NET-Y-IMAGE MC-DIVISION-FIXTURE.o results/lk-private-execution
 ```
 
@@ -81,7 +81,7 @@ For compiled objects, let C++ check the collection and determine admission
 order instead of supplying ordered object pairs manually:
 
 ```sh
-python3 experiments/lk-component-linker/run-planned-components-kvm.py \
+python3 archive/experiments/lk-component-linker/run-planned-components-kvm.py \
   --manifest manifest.json --components components.tsv \
   --image-btf matching-vmlinux --image matching-image.bzImage \
   --linker .build/lk-component-linker/link --out results/lk-planned-load
@@ -121,7 +121,7 @@ subset is retained in `.build/lk-component-linker/current/components.tsv` and
 execution or full-cohort result.
 
 ```sh
-python3 experiments/lk-component-linker/build-component.py \
+python3 archive/experiments/lk-component-linker/build-component.py \
   --config results/i-loader-20261005/compiler-config.json \
   --native-abi .build/r-f696-route/unified/native-abi.bc \
   --manifest .build/m3-cpp-port/manifest.json \
@@ -131,7 +131,7 @@ python3 experiments/lk-component-linker/build-component.py \
   --component struct:cpu_vfs_cap_data \
   --work .build/lk-component-linker/cohort/struct:cpu_vfs_cap_data \
   --out results/lk-linked-build
-sh experiments/lk-component-linker/run-components-kvm.sh \
+sh archive/experiments/lk-component-linker/run-components-kvm.sh \
   /workspaces/canonical/20261004-f696333e3/image.bzImage \
   results/lk-linked-load \
   .build/lk-component-linker/cohort/struct:cpu_vfs_cap_data/linked.o \
@@ -158,7 +158,7 @@ the pointer source member.
 The linked pointer fixture can execute against I/S's existing native oracle:
 
 ```sh
-sh experiments/lk-component-linker/run-pointer-entry-kvm.sh \
+sh archive/experiments/lk-component-linker/run-pointer-entry-kvm.sh \
   I-S-pointer-oracle.bzImage linked-pointer.o pointer-run results/lk-pointer-run
 ```
 
@@ -187,7 +187,7 @@ not a new matching-image cohort round. General cross-component L1 import
 emission remains open. C++ cut-group discovery is documented in the tool
 README; it generates no ownership or authority claim.
 
-`python3 experiments/lk-component-linker/test-imports.py` now orchestrates the
+`python3 archive/experiments/lk-component-linker/test-imports.py` now orchestrates the
 C++ binary controls instead of importing retired Python producers. It accepts
 `--linker` and `--btf-versions` for separately built tools.
 
@@ -212,7 +212,7 @@ To reproduce the finite cyclic-dependency diagnostic, use an existing
 L1-enabled **CONFIG_NET=y** image and its matching BTF-bearing vmlinux:
 
 ```sh
-sh experiments/lk-component-linker/run-cycle-kvm.sh \
+sh archive/experiments/lk-component-linker/run-cycle-kvm.sh \
   .build/kernel-x86_64/arch/x86/boot/bzImage \
   results/lk-cycle-repro .build/kernel-x86_64/vmlinux
 ```
@@ -245,16 +245,16 @@ printf '%s\n' inode_just_drop tracefs_d_revalidate \
   > .build/lk-component-linker/superblock-members.txt
 printf '%s\n' tracefs_d_revalidate > .build/lk-component-linker/superblock-static.txt
 sh tools/componentizer/component_link/build.sh .build/lk-component-linker/link
-python3 experiments/lk-component-linker/route.py \
+python3 archive/experiments/lk-component-linker/route.py \
   --component struct:super_block \
   --members .build/lk-component-linker/superblock-members.txt \
   --static-members .build/lk-component-linker/superblock-static.txt \
   --out results/lk-package-build
 LK_LEGACY_OBJECTS=.build/r-f696-route/shared-final25-objects \
-  sh experiments/lk-component-linker/run-bundle-kvm.sh \
+  sh archive/experiments/lk-component-linker/run-bundle-kvm.sh \
   .build/r-f696-route/build/arch/x86/boot/bzImage \
   results/lk-package-build results/lk-package-run epochs
-python3 experiments/lk-component-linker/bundle-report.py \
+python3 archive/experiments/lk-component-linker/bundle-report.py \
   results/lk-package-run/console.log \
   --coverage .build/lk-component-linker/cut/coverage.tsv \
   --out results/lk-package-run/summary.json
@@ -287,7 +287,7 @@ standalone compiler mode described below.
 The corrected VMA copy example is:
 
 ```sh
-python3 experiments/lk-component-linker/route.py \
+python3 archive/experiments/lk-component-linker/route.py \
   --members .build/lk-component-linker/vma-members.txt \
   --static-members .build/lk-component-linker/vma-members.txt \
   --derive-exports --out results/lk-vma-two-entries
@@ -302,7 +302,7 @@ For an observed global-member rejection, the current retry adapter reads only
 stock-verifier feedback and the C++ `layout.tsv` report:
 
 ```sh
-python3 experiments/lk-component-linker/retry-policy.py \
+python3 archive/experiments/lk-component-linker/retry-policy.py \
   --console results/lk-global-kvm/console.log \
   --layout results/lk-linked-build/layout.tsv \
   --input .build/lk-component-linker/current/lowered.bc \
@@ -337,7 +337,7 @@ For a cross-component import, generate a typed bridge into an **owned** native
 route snapshot (replace the generated TU after unlinking any hardlinked copy):
 
 ```sh
-python3 experiments/lk-component-linker/import-bridges.py \
+python3 archive/experiments/lk-component-linker/import-bridges.py \
   --vmlinux /workspaces/canonical/20261004-f696333e3/vmlinux \
   --bpftool .build/tools/s-bpftool/bpftool \
   --source .build/r-f696-route/source/kernel/ebpfos/function_stubs_generated.c \
@@ -364,13 +364,13 @@ same-image three-copy versus one-copy evidence. Source-call timing follows below
 Earlier freplace/admission fixtures:
 
 ```sh
-LK_ADMISSION_ONLY=1 sh experiments/lk-component-linker/run-kvm.sh \
+LK_ADMISSION_ONLY=1 sh archive/experiments/lk-component-linker/run-kvm.sh \
   /workspaces/canonical/20261004-f696333e3/image.bzImage \
   results/lk-recheck-pinned
-sh experiments/lk-component-linker/run-kvm.sh \
+sh archive/experiments/lk-component-linker/run-kvm.sh \
   .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage results/lk-recheck-timing
 .build/lk-component-linker/link \
-  --manifest experiments/m3-components/manifest.json.gz \
+  --manifest archive/experiments/m3-components/manifest.json.gz \
   --coverage results/u-closure-20261004/canonical-cut/coverage.tsv \
   --plan-out results/lk-recheck-plan.json
 ```
@@ -387,7 +387,7 @@ actual kernel function-info/JIT copies and keeps a verifier log per entry.
 Generate the measured placement decision with:
 
 ```sh
-python3 experiments/lk-component-linker/report.py \
+python3 archive/experiments/lk-component-linker/report.py \
   results/lk-recheck-timing/console.log --out results/lk-recheck-timing/summary.json
 ```
 
@@ -397,7 +397,7 @@ For the explicit two-member cohort admission subset:
 printf '%s\n' native_send_call_func_single_ipi native_smp_send_reschedule \
   > .build/lk-component-linker/task-members.txt
 canon=/workspaces/canonical/20261004-f696333e3
-python3 experiments/lk-component-linker/census.py \
+python3 archive/experiments/lk-component-linker/census.py \
   --ir "$canon/linked-ir.bc" --cut results/u-closure-20261004/canonical-cut \
   --members .build/lk-component-linker/task-members.txt \
   --native-addresses "$canon/native-addresses.tsv" \
@@ -405,7 +405,7 @@ python3 experiments/lk-component-linker/census.py \
   --bound-pairs "$canon/bound-pairs.tsv" --out results/lk-cohort-build
 LK_ADMISSION_ONLY=1 \
 LK_EXTRA_OBJECT=.build/lk-component-linker/census/component.o \
-  sh experiments/lk-component-linker/run-kvm.sh "$canon/image.bzImage" \
+  sh archive/experiments/lk-component-linker/run-kvm.sh "$canon/image.bzImage" \
     results/lk-cohort-load
 ```
 
@@ -422,7 +422,7 @@ For source-call timing, build the generic instrumenter:
 
 ```sh
 clang++ $(llvm-config --cxxflags) -std=c++17 \
-  experiments/lk-component-linker/time-calls.cpp \
+  archive/experiments/lk-component-linker/time-calls.cpp \
   $(llvm-config --ldflags --system-libs --libs core irreader support) \
   -o .build/lk-component-linker/time-calls
 ```
@@ -435,11 +435,11 @@ existing calls made by R's exact command with real arguments, on guest CPU 1.
 Keep `summary.json` from `bundle-report.py`, then run:
 
 ```sh
-python3 experiments/lk-component-linker/timing-report.py \
+python3 archive/experiments/lk-component-linker/timing-report.py \
   results/lk-copy/console.log --out results/lk-copy/timing-summary.json
-python3 experiments/lk-component-linker/timing-report.py \
+python3 archive/experiments/lk-component-linker/timing-report.py \
   results/lk-dynamic/console.log --out results/lk-dynamic/timing-summary.json
-python3 experiments/lk-component-linker/placement.py \
+python3 archive/experiments/lk-component-linker/placement.py \
   --copy results/lk-copy --dynamic results/lk-dynamic \
   --member is_mergeable_anon_vma --out results/lk-placement.json
 ```
@@ -474,8 +474,8 @@ result inputs can be recovered selectively rather than unpacking full trees.
 without a compiler/admission census:
 
 ```sh
-python3 experiments/lk-component-linker/cohort.py \
-  --manifest experiments/m3-components/manifest.json.gz \
+python3 archive/experiments/lk-component-linker/cohort.py \
+  --manifest archive/experiments/m3-components/manifest.json.gz \
   --cohort /workspaces/canonical/20261005-39fdd90f8/canonical-executed.tsv \
   --image-btf /workspaces/canonical/20261005-39fdd90f8/vmlinux \
   --out results/lk-cohort-plan
@@ -505,7 +505,7 @@ lowering, following R's entry pipeline. For the R image, pass its measured CPU
 features and the section/P plugins used for its section-enabled entries:
 
 ```sh
-python3 experiments/lk-component-linker/cohort.py \
+python3 archive/experiments/lk-component-linker/cohort.py \
   --inventory results/lk-cohort-20261004/native-inventory.tsv \
   --signatures .build/r-f696-route/normal-entry/signatures-144.json \
   --shared-args .build/r-f696-route/normal-entry/shared-144.json \
@@ -537,7 +537,7 @@ clang++ tools/componentizer/component_link/scope_inventory.cpp \
   --members .build/lk-component-linker/full-members.txt \
   --native-preempt-candidates --effects results/lk-scopes/effects.tsv \
   --pairs results/lk-scopes/pairs.tsv
-python3 experiments/lk-component-linker/test-scopes.py
+python3 archive/experiments/lk-component-linker/test-scopes.py
 ```
 
 Create the result directory first. The native inventory is compiler placement

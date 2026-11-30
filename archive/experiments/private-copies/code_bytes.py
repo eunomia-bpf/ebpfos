@@ -1,6 +1,6 @@
 """Bodies, private copies, tiers and x86 code bytes of an export manifest.
 
-usage: python3 experiments/private-copies/code_bytes.py MANIFEST [--label NAME] [--csv OUT]
+usage: python3 archive/experiments/private-copies/code_bytes.py MANIFEST [--label NAME] [--csv OUT]
 A body is one manifest row; a private copy is a row named
 <function>__batch_<b>_entry_<n>. Code bytes are the executable section bytes
 of each row's JIT object (inputs/export/batch-*/objects/*.o).

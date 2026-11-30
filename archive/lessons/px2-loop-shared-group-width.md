@@ -4,7 +4,7 @@ Reducing a shared loop body's width changes both helper text and each caller's i
 
 ## What happened
 
-The 2026-10-10 [7c73e44e](https://github.com/eunomia-bpf/ebpfos/commit/7c73e44e) [prototype and analysis](../../experiments/proto/archive/loops/loop-shared-group-width/README.md),
+The 2026-10-10 [7c73e44e](https://github.com/eunomia-bpf/ebpfos/commit/7c73e44e) [prototype and analysis](../../experiments/proto/archive/loops/loop-shared-group-width/analysis.md),
 [summary](../../experiments/proto/archive/loops/loop-shared-group-width/results.csv),
 [paired differences](../../experiments/proto/archive/loops/loop-shared-group-width/paired.csv),
 [all samples](../../experiments/proto/archive/loops/loop-shared-group-width/samples.csv),
@@ -71,18 +71,18 @@ Measured distributions and both target compilers are needed before choosing
 width; a source-call formula is insufficient. This is a compiler-placement
 question under [Design P2–P4/P6](../../docs/design.md), with no product policy chosen.
 
-Eight-step sharing combines a smaller body and smaller maximum inline tail, but doubles group-call opportunities and expands the loop from at most seven to fifteen iterations. Sixteen-step sharing has fewer calls at higher text cost; complete inlining avoids helper calls with repeated source updates. All retain the tested volatile-store source order, while aggregate output matching does not prove every dynamic event or fault. Compiler placement analysis takes more effort than choosing the smallest measured body; its cost must include caller tails, actual generated branches/frames and target-specific timing. The stock budget is unchanged and all three toy entries admit, so the 18-instruction proof-work difference between shared widths is not a Linux/WK gain. The [primary analysis](../../experiments/proto/archive/loops/loop-shared-group-width/README.md) leaves universal width and whole-kernel performance undecided.
+Eight-step sharing combines a smaller body and smaller maximum inline tail, but doubles group-call opportunities and expands the loop from at most seven to fifteen iterations. Sixteen-step sharing has fewer calls at higher text cost; complete inlining avoids helper calls with repeated source updates. All retain the tested volatile-store source order, while aggregate output matching does not prove every dynamic event or fault. Compiler placement analysis takes more effort than choosing the smallest measured body; its cost must include caller tails, actual generated branches/frames and target-specific timing. The stock budget is unchanged and all three toy entries admit, so the 18-instruction proof-work difference between shared widths is not a Linux/WK gain. The [primary analysis](../../experiments/proto/archive/loops/loop-shared-group-width/analysis.md) leaves universal width and whole-kernel performance undecided.
 
 ## Decision and rule location
 
-The [prototype and extracts](../../experiments/proto/archive/loops/loop-shared-group-width/README.md) own the bounded placement comparison. [Design Compilation and Performance](../../docs/design.md) own faithful automatic lowering and measured native comparisons.
+The [prototype and extracts](../../experiments/proto/archive/loops/loop-shared-group-width/analysis.md) own the bounded placement comparison. [Design Compilation and Performance](../../docs/design.md) own faithful automatic lowering and measured native comparisons.
 [AGENTS.md](../../AGENTS.md) owns unchanged stock admission and real evidence.
 No whole-kernel speed or WK gain follows. Aggregate checks do not prove every
 input, dynamic store event, fault or concurrent observation.
 
 ## Notice it early
 
-Count helper and remainder text together, inspect actual static stores and machine frames, and compare paired distributions for zero, small, group-only and mixed counts. Zero counts skip both helpers yet retain a measured timing difference: do not attribute every cycle to source call frequency. Report native and BPF targets separately, preserving all outliers and unknown scheduling/frequency effects. The [paired/sample CSVs](../../experiments/proto/archive/loops/loop-shared-group-width/README.md) retain the inconclusive mixed BPF range and native cost; no filtered median or unobserved clocksource fills those gaps.
+Count helper and remainder text together, inspect actual static stores and machine frames, and compare paired distributions for zero, small, group-only and mixed counts. Zero counts skip both helpers yet retain a measured timing difference: do not attribute every cycle to source call frequency. Report native and BPF targets separately, preserving all outliers and unknown scheduling/frequency effects. The [paired/sample CSVs](../../experiments/proto/archive/loops/loop-shared-group-width/analysis.md) retain the inconclusive mixed BPF range and native cost; no filtered median or unobserved clocksource fills those gaps.
 
 ## Related lessons
 

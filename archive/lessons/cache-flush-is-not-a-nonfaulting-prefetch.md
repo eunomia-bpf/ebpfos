@@ -8,7 +8,7 @@ discard effects that native Linux can observe through recovery paths.
 
 On 2026-10-10 [ceec01bc1](https://github.com/eunomia-bpf/ebpfos/commit/ceec01bc1)
 published the native control and its [measurement CSV](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/measurements.csv).
-The [cache-operation prototype](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/README.md)
+The [cache-operation prototype](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/analysis.md)
 executes 320 native calls, including 160 actual hard-timer callbacks, in
 a real KVM AMD guest. PREFETCHT0 and PREFETCHNTA complete all 128 calls
 without faults, including 64 unmapped/noncanonical-address calls. CLFLUSH
@@ -58,11 +58,11 @@ The stock verifier must receive the actual operand contract; a successful
 prefetch is no pointer authority. No BPF form was loaded, and native windows
 include observation/recovery work without a completion fence. These data
 therefore select no fastest lowering and establish no writeback, persistence
-or ordering completion. [Producer scope and timings](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/README.md).
+or ordering completion. [Producer scope and timings](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/analysis.md).
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/README.md)
+The [prototype](../../experiments/proto/archive/native-abi/cache-hint-fault-contract/analysis.md)
 keeps separate hint, flush, load and store controls, with task and actual hard
 interrupt observations. No product repair or verifier permission is claimed.
 [Design Compilation, Verification and Safety](../../docs/design.md) owns faithful

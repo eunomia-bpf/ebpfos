@@ -3,7 +3,7 @@
 After Native and matching-image feature capture passed, the ordinary rung1
 command failed in `run.build_all` while asking Clang for field-tool dependencies.
 The exact production `-MM` replay reports the source pathname missing. It is a
-tracked symlink, `tools/componentizer/idioms/field_write_table.cpp`, whose old
+tracked symlink, `tools/componentizer/idioms/effect_field_writes.cpp`, whose old
 target `../effects/field_writes.cpp` no longer exists.
 
 Commit `e86f963212` moved the implementation to the existing canonical

@@ -107,7 +107,7 @@
       "status": "prior retirements rechecked; no additional private implementation retired"
     },
     {
-      "source": "tools/componentizer/idioms/field_write_table.cpp",
+      "source": "tools/componentizer/idioms/effect_field_writes.cpp",
       "status": "retired_implementation; compatibility symlink to shared field_writes.cpp"
     },
     {

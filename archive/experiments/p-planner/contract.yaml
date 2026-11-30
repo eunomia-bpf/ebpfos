@@ -1,6 +1,6 @@
 version: p-plan-1
 weight: 1 static exact IR site + observed E2 executions
-dynamic_evidence: experiments/e2-ownership/scale-dynamic-sites.tsv
+dynamic_evidence: archive/history/retired-experiments/e2-ownership/scale-dynamic-sites.tsv
 dynamic_scope: earlier E2 KVM workloads; unmatched current sites get static weight only
 dynamic_key_match:
   measured_keys: 103

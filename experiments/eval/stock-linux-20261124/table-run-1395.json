@@ -6,7 +6,7 @@
   "receipt": "/workspaces/store/queue/job-1395/trials/1795535536030144690/receipt.json",
   "command": [
     "python3",
-    "experiments/eval/stock-linux-20261124/prepare.py",
+    "tools/eval/baselines/stock.py",
     "--config",
     "experiments/eval/stock-linux-20261124/config.json",
     "--out",
@@ -52,7 +52,7 @@
       "name": "nginx",
       "command": [
         "python3",
-        "experiments/perf/attribution/applications.py",
+        "tools/eval/workloads/applications.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",

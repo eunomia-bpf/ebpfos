@@ -6,7 +6,7 @@ separate from both guest outcomes and BPF verification.
 
 ## What happened
 
-The [direction-flag interrupt prototype](../../experiments/proto/archive/native-abi/interrupt-direction-flag/README.md)
+The [direction-flag interrupt prototype](../../experiments/proto/archive/native-abi/interrupt-direction-flag/analysis.md)
 ran three four-vCPU KVM boots on 2026-10-10. Each passed 128 actual timer
 interrupts, including 64 set-DF callers whose C callbacks copied forward
 and whose interrupted flag was restored afterward.

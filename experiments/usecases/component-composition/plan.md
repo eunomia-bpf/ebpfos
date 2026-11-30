@@ -63,7 +63,7 @@ Every tree job uses the existing queue and pipeline, after the isolation image
 producer, with `RUNG=04-isolation` and an explicit repository revision:
 
 ```
-python3 -m tools.jobs submit --kvm --lane COMPOSE --after 172 -- env RUNG=04-isolation REV=<commit> sh /workspaces/repository/experiments/edit-loop/pipeline_run.sh /workspaces/store/trees/edit-loop-native /workspaces/store/trees/edit-loop-native/raw/steps-components config components
+python3 -m tools.jobs submit --kvm --lane COMPOSE --after 172 -- env RUNG=04-isolation REV=<commit> sh /workspaces/repository/tools/aot/pipeline_run.sh /workspaces/store/trees/edit-loop-native /workspaces/store/trees/edit-loop-native/raw/steps-components config components
 ```
 
 The isolation fragment includes the requested loop block device: inspection on

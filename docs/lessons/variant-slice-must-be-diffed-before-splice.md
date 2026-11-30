@@ -2,7 +2,7 @@
 
 2026-11-14, CORE, Q1's upstream fix.
 
-`experiments/usecases/component-composition/versions.py --agent-source` replaces one
+`tools/eval/composition/versions.py --agent-source` replaces one
 definition's text and compiles the whole file through the image's own path. The variant file
 therefore has to be the definition exactly: one missing brace moves the file's brace balance,
 and the compiler reports the damage far away from the cause.

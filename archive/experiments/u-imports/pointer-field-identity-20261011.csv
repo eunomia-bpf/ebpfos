@@ -55,7 +55,7 @@ unchanged_authority,12514,"scalar, load authority and site reports byte-identica
 unchanged_authority,12525,"scalar, load authority and site reports byte-identical"
 unchanged_authority,5209,"scalar, load authority and site reports byte-identical"
 identity,/workspaces/repository/.build/u-field-identity/field-tool,3e48df05ae91d8dcf6281e0636833a653c3ecf89b374c9cf2307b42aba4aaedf
-identity,/workspaces/repository/tools/componentizer/idioms/field_write_table.cpp,10b257201574cff14705302a22e0a62443b2d414799566a3ff249e2727af8387
+identity,/workspaces/repository/tools/componentizer/idioms/effect_field_writes.cpp,10b257201574cff14705302a22e0a62443b2d414799566a3ff249e2727af8387
 identity,/workspaces/repository/tools/componentizer/idioms/test_pointer_field_identity.py,286ce6a955322af8ac669e79070b7868dc2cb8dddc539963bf655cded4ae5877
 identity,/workspaces/repository/.build/u-field-identity/core.py,8ff2af3ad917631f58302e002493a232d762db20cbe597c7fecaeba3b89c98a2
 identity,/workspaces/repository/.build/u-field-identity/publish.py,2ae7b2d1bb61eb617db93d1ef3e194010798676a1656c2a6765b11bb74c14193

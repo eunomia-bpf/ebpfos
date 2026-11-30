@@ -15,7 +15,7 @@
     "--as=8589934592",
     "--",
     "python3",
-    "experiments/perf/realtime/will-20261124/component/diagnostic.py",
+    "tools/eval/composition/realtime_diagnostic.py",
     "--analyze-mutations",
     "/workspaces/store/trees/edit-loop-native/raw/realtime/20261128-verify-ptview-pcp-native-mutations"
   ],

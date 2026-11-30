@@ -21,7 +21,7 @@
       "returns a CPU from p->cpus_ptr",
       "WF_CURRENT_CPU early return, EAS path, want_affine, the domain walk, the sd fallback, the non-sync fast path and the WF_TTWU return are the original text"
     ],
-    "producer": "experiments/usecases/uc2-agent-self-change/will-agent-20261124/prepare.py --function select_task_rq_fair --source kernel/sched/fair.c --recipe kernel/sched/.fair.o.cmd (the existing producer; one component, no source tree copy)",
+    "producer": "tools/eval/composition/source.py --function select_task_rq_fair --source kernel/sched/fair.c --recipe kernel/sched/.fair.o.cmd (the existing producer; one component, no source tree copy)",
     "path_change": "The new return occurs before the EAS test; matching wakes bypass EAS, the domain walk, wake_affine and select_idle_sibling. All remaining source text is unchanged; ordering/guard preservation at this new site is a separate site-check obligation."
   },
   "keep_rule_stated_in_advance": {
@@ -67,7 +67,7 @@
   ],
   "workload": {
     "name": "libbpf",
-    "runner": "experiments/perf/attribution/compilation.py --guest --workload libbpf (make -j4 of tools/lib/bpf, OUTPUT=/build/)",
+    "runner": "tools/eval/workloads/compilation.py --guest --workload libbpf (make -j4 of tools/lib/bpf, OUTPUT=/build/)",
     "why": "the arm whose retained samples reach select_task_rq_fair; the linux (tools/lib/api) build does not",
     "control_reference": "experiments/final-real-applications/agent-workloads-20261123 and the W2 cohort's upstream arms use the same command"
   },

@@ -1,4 +1,4 @@
-Archived from experiments/kfifo-memcpy-lowering; canonical location: archive/experiments/kfifo-memcpy-lowering.
+Archived from archive/experiments/kfifo-memcpy-lowering; canonical location: archive/experiments/kfifo-memcpy-lowering.
 The original entry and historical links remain compatibility aliases.
 
 # Generic copy-lowering diagnostics
@@ -12,7 +12,7 @@ obligations. The generic product memory passes and MC lifter stay.
 The standalone host differential fixture runs on installed LLVM18:
 
 ```sh
-sh experiments/kfifo-memcpy-lowering/run-memmove-semantics.sh \
+sh archive/experiments/kfifo-memcpy-lowering/run-memmove-semantics.sh \
   results/kfifo-copy-host-<run>
 ```
 

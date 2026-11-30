@@ -1,1 +1,0 @@
-../../tools/eval/view_paths.py

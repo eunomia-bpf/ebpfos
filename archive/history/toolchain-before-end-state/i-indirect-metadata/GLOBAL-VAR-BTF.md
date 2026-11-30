@@ -29,7 +29,7 @@ scripts/build-pahole-globals.sh
 scripts/pahole-globals.sh --btf_encode_detached=checked.btf \
   --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs \
   --lang_exclude=rust -j2 /path/to/native/vmlinux
-sh experiments/i-indirect/run-global-var-btf-kvm.sh /path/to/bzImage checked.btf results/btf-check
+sh archive/experiments/i-indirect/run-global-var-btf-kvm.sh /path/to/bzImage checked.btf results/btf-check
 ```
 
 A binary-BTF diagnostic finds the previously missing first extern name for

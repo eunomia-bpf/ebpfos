@@ -2,7 +2,7 @@
 
 **Question:** Which visit-count masks 7/15/31/63/127/255 allow the stock
 verifier to admit the branch-based circular walk, and how does proof work
-scale? The [preceding prototype](../../../../../../experiments/proto/archive/loops/bpf-loop-changing-direction/README.md)
+scale? The [preceding prototype](../../../../../../experiments/proto/archive/loops/bpf-loop-changing-direction/analysis.md)
 rejected its 0–255 branch form at the processed-instruction budget.
 
 **Setup:** Six ordinary C entries differ in `MAX_VISITS`:

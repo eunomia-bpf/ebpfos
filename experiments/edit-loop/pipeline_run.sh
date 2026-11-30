@@ -1,1 +1,0 @@
-../../tools/aot/pipeline_run.sh

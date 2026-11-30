@@ -170,13 +170,13 @@ python3 tools/componentizer/indirect/test_cut_callbacks.py \
 
 Function and map BTF linkage is emitted in LLVM. The retired Python BTF
 post-processor is absent; frozen ELF objects are never repaired.
-`experiments/i-indirect/rerun.py` instead reuses a completed canonical control's
+`archive/experiments/i-indirect/rerun.py` instead reuses a completed canonical control's
 frozen compiler plugins, splitter and preflight exclusions. This avoids keeping
 another complete LTO/build tree and permits a paired compiler-only comparison.
 Its native addresses, KOperation IDs and bound-import pairs must match the image.
 Both runners accept `--component-exports` for the same provider binding table.
 
-`experiments/i-indirect/fixture.c` checks a nested compiled caller, two compiled
+`archive/experiments/i-indirect/fixture.c` checks a nested compiled caller, two compiled
 callbacks, one actual native KOperation, native-call counting and missed-target
 faults. `run-fixture-kvm.sh IMAGE OBJECT OUTPUT` loads and executes it in four-vCPU
 KVM. Its two compiled callback identity constants (`0x1000`, `0x2000`) are
@@ -208,7 +208,7 @@ kernel source is edited and no kernel key is changed. This diagnostic is
 separate from the canonical matching-image LTO census.
 
 Host diagnostics do not establish verifier admission or live execution.
-Canonical KVM results belong in `experiments/i-indirect/STATUS.md`. Arena
+Canonical KVM results belong in `archive/experiments/i-indirect/STATUS.md`. Arena
 compat provides isolation, not verification. Typed entries carry the first
 fault through L1 independently of the native result; dispatch unwinds before
 caller continuation effects. The agreed native entry and fault interface is

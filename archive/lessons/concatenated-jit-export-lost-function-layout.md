@@ -13,7 +13,7 @@ The [task record](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c
 ## Root cause
 
 The current 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)
-[private-subprogram control](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/README.md)
+[private-subprogram control](../../experiments/proto/archive/native-abi/private-stack-subprogram-nmi/analysis.md)
 observes the same reporting distinction without reviving native placement:
 1,041/1,945 exported caller/callee bytes are concatenated, while actual JIT
 addresses include allocation gaps. A relative call decoded at the export's

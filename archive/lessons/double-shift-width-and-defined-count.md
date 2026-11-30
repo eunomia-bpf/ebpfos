@@ -9,7 +9,7 @@ masked counts 17–31 have undefined destination and arithmetic flags.
 [Commit e4bbb316](https://github.com/eunomia-bpf/ebpfos/commit/e4bbb316225595122cc17c54c275a853dc55199b)
 published the native boundary experiment on 2026-10-10.
 
-The [prototype analysis](../../experiments/proto/archive/native-abi/double-shift-count-domain/README.md)
+The [prototype analysis](../../experiments/proto/archive/native-abi/double-shift-count-domain/analysis.md)
 and [adjacent CSV](../../experiments/proto/archive/native-abi/double-shift-count-domain/measurements.csv)
 cover a failed host build and one real four-vCPU KVM boot on 2026-10-10:
 QEMU 8.2.2, AMD EPYC 7R12, Linux `b809cfaaf37b-dirty #63`, GCC 13.3.0.

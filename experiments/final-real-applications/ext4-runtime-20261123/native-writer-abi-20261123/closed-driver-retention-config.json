@@ -6,7 +6,7 @@
       "name": "20261123-ext4-global-switch-gap-native",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -38,7 +38,7 @@
       "name": "20261123-virtio-bound-btf-native",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -70,7 +70,7 @@
       "name": "20261123-virtio-mapfix-diagnostic",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -102,7 +102,7 @@
       "name": "20261123-virtio-publication-pcs",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -134,7 +134,7 @@
       "name": "20261123-virtio-real-native-candidate",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",
@@ -166,7 +166,7 @@
       "name": "20261123-virtio-real-aot-candidate",
       "command": [
         "python3",
-        "experiments/usecases/component-composition/prepare.py",
+        "tools/eval/composition/prepare.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--compress-closed-tree",

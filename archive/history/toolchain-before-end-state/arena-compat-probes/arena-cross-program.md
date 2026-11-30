@@ -11,7 +11,7 @@ method number over one arena.
 Run without rebuilding the shared kernel:
 
 ```sh
-sh experiments/arena-cross-program/run-kvm.sh .build/kernel-x86_64 results/<new-run>
+sh archive/experiments/arena-cross-program/run-kvm.sh .build/kernel-x86_64 results/<new-run>
 ```
 
 The final four-vCPU KVM run is

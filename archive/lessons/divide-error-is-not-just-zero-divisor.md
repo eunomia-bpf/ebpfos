@@ -6,7 +6,7 @@ nonzero-divisor exceptions and the independent remainder/register results.
 
 ## What happened
 
-On 2026-10-10 [a4b6ec06](https://github.com/eunomia-bpf/ebpfos/commit/a4b6ec06e6738f763eb7182852ec5c2edbf2298d), the [native divide control](../../experiments/proto/archive/native-abi/divide-error-results/README.md)
+On 2026-10-10 [a4b6ec06](https://github.com/eunomia-bpf/ebpfos/commit/a4b6ec06e6738f763eb7182852ec5c2edbf2298d), the [native divide control](../../experiments/proto/archive/native-abi/divide-error-results/analysis.md)
 ran 768 unsigned/signed 64-bit instruction cases in a four-vCPU KVM guest,
 including 384 actual hard-timer calls. All expected outputs, exception counts
 and context checks passed; the guest exited zero.

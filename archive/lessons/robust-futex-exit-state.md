@@ -13,7 +13,7 @@ A bounded Linux cleanup walk makes ordered membership part of observable state. 
 
 On 2026-10-10 [379ec0c4](https://github.com/eunomia-bpf/ebpfos/commit/379ec0c4) recorded the following original-Linux control, using GCC 13.3.0 C++17 and QEMU 8.2.2. The [full history report](../history/2026-10-10-proto-robust-futex-list-order-rounds.md) and prototype's linked data records preserve the results; this lane did not rerun it.
 
-The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-list-order/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-list-order/analysis.md)
 completed 36 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63;
 [compressed raw output and checked analysis](../../results/px1-robust-futex-list-order-20261010a/)
 retain every case. A child registered 2,048 or 2,049 held robust nodes, then
@@ -105,7 +105,7 @@ cleanup at the original address.
 <a id="px1-robust-futex-exit-registration--what-happened"></a>
 ## What happened
 
-The native KVM [robust-futex relocation prototype](../../experiments/proto/archive/process-versions/robust-futex-relocation/README.md)
+The native KVM [robust-futex relocation prototype](../../experiments/proto/archive/process-versions/robust-futex-relocation/analysis.md)
 on 2026-10-10 ran 32 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63.
 Raw evidence: `results/px1-robust-futex-relocation-20261010a/console.log.gz`;
 the adjacent `analysis.json` checks every full record and measured time.
@@ -163,7 +163,7 @@ Retaining storage costs deferred reclamation; rebinding every reference costs
 coordination with the owner and suspended callers. Copying fields alone is
 cheaper but failed to preserve these Linux effects. No stock-verifier memory
 contract follows from this native control, and the measured setup times do
-not establish replacement performance. These limits follow the [prototype](../../experiments/proto/archive/process-versions/robust-futex-relocation/README.md).
+not establish replacement performance. These limits follow the [prototype](../../experiments/proto/archive/process-versions/robust-futex-relocation/analysis.md).
 
 <a id="px1-robust-futex-exit-registration--decision-and-rule-location"></a>
 ## Decision and rule location
@@ -203,14 +203,14 @@ pointers](futex-address-and-wait-state.md#px1-futex-key-saved-pointer), [futex c
 <a id="px1-robust-futex-mixed-offsets--a-list-wide-robust-offset-could-not-describe-two-lock-layouts"></a>
 # A list-wide robust offset could not describe two lock layouts
 
-A layout migration can keep every robust-list pointer valid while making owner-exit cleanup select the wrong word. Linux's registered head supplies one link-to-word offset for the whole list, so mixed old/new node layouts cannot be described independently by that ABI. [Control](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/README.md).
+A layout migration can keep every robust-list pointer valid while making owner-exit cleanup select the wrong word. Linux's registered head supplies one link-to-word offset for the whole list, so mixed old/new node layouts cannot be described independently by that ABI. [Control](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/analysis.md).
 
 <a id="px1-robust-futex-mixed-offsets--what-happened"></a>
 ## What happened
 
 On 2026-10-10 commit `67965a1f` records the mixed-layout diagnostic; [the history](../history/2026-10-10-proto-robust-futex-mixed-layouts-rounds.md) preserves its full report.
 
-The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/analysis.md)
 completed 30 cases, six per policy, with
 [compressed raw output and checked analysis](../../results/px1-robust-futex-mixed-layouts-20261010a/).
 Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63 ran four vCPUs; GCC 13.3.0
@@ -262,7 +262,7 @@ owner quiescence and more migration effort. Per-object tags are insufficient
 for the existing Linux traversal. Neither native option establishes a stock
 pointer contract or compiled switching performance; the design's shared-type
 epochs must preserve the real registration ABI. [Design](../../docs/design.md),
-[measured control](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/README.md).
+[measured control](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/analysis.md).
 
 <a id="px1-robust-futex-mixed-offsets--decision-and-rule-location"></a>
 ## Decision and rule location
@@ -304,7 +304,7 @@ a second address while the linked registration has moved.
 <a id="px1-robust-futex-pending-state--what-happened"></a>
 ## What happened
 
-The native KVM [pending-operation prototype](../../experiments/proto/archive/process-versions/robust-futex-pending/README.md)
+The native KVM [pending-operation prototype](../../experiments/proto/archive/process-versions/robust-futex-pending/analysis.md)
 on 2026-10-10 completed 36 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63
 after correcting a probe assertion. Completed raw evidence:
 `results/px1-robust-futex-pending-20261010b/console.log.gz`; adjacent
@@ -359,7 +359,7 @@ root costs coordination with the owner; clearing an unlinked pending pointer
 is cheap but loses Linux's cleanup behavior. Neither choice establishes a
 stock-verifier pointer contract. Measured native times do not establish
 compiled replacement performance. These are the design's faithful-state
-obligations, with the bounded outcomes in the [prototype](../../experiments/proto/archive/process-versions/robust-futex-pending/README.md).
+obligations, with the bounded outcomes in the [prototype](../../experiments/proto/archive/process-versions/robust-futex-pending/analysis.md).
 
 <a id="px1-robust-futex-pending-state--decision-and-rule-location"></a>
 ## Decision and rule location
@@ -397,14 +397,14 @@ phase state](protocol-oracle-phase-state.md), [saved futex pointers](futex-addre
 <a id="px1-robust-futex-traversal-fault--a-bad-earlier-robust-node-suppressed-later-cleanup"></a>
 # A bad earlier robust node suppressed later cleanup
 
-Retaining a later held lock and its pending pointer does not ensure exit cleanup reaches it. An earlier inaccessible registration can stop the entire Linux traversal; a parent mapping does not supply access in the exiting owner's address space. Retirement must preserve the preceding cleanup path, not just the target object. [Control](../../experiments/proto/archive/process-versions/robust-futex-broken-chain/README.md).
+Retaining a later held lock and its pending pointer does not ensure exit cleanup reaches it. An earlier inaccessible registration can stop the entire Linux traversal; a parent mapping does not supply access in the exiting owner's address space. Retirement must preserve the preceding cleanup path, not just the target object. [Control](../../experiments/proto/archive/process-versions/robust-futex-broken-chain/analysis.md).
 
 <a id="px1-robust-futex-traversal-fault--what-happened"></a>
 ## What happened
 
 On 2026-10-10 commit `94b18572` records the page-protection and bypass controls, compiled with GCC 13.3.0/C++17 and run with QEMU 8.2.2 in four-vCPU KVM.
 
-The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-broken-chain/README.md)
+The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-broken-chain/analysis.md)
 completed 36 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63;
 [compressed raw output and checked analysis](../../results/px1-robust-futex-broken-chain-20261010a/)
 retain all records. A child registered an explicit two-node robust list in
@@ -461,7 +461,7 @@ chain costs migration and ownership coordination. Bypassing a held lock is
 cheap but loses its Linux cleanup obligation. None of these native controls
 supplies a stock-verifier pointer contract or compiled retirement speed.
 The design's retirement and effect rules require both accessible storage and
-preserved source effects. [Design](../../docs/design.md), [prototype](../../experiments/proto/archive/process-versions/robust-futex-broken-chain/README.md).
+preserved source effects. [Design](../../docs/design.md), [prototype](../../experiments/proto/archive/process-versions/robust-futex-broken-chain/analysis.md).
 
 <a id="px1-robust-futex-traversal-fault--decision-and-rule-location"></a>
 ## Decision and rule location

@@ -38,7 +38,7 @@ Reproduce from the repository root with:
 python3 tools/componentizer/plan/cut_site_influence.py \
   --ir results/p-planner-20261001/ir \
   --inventory results/p-planner-20261001/inventory \
-  --dynamic experiments/e2-ownership/scale-dynamic-sites.tsv \
+  --dynamic archive/history/retired-experiments/e2-ownership/scale-dynamic-sites.tsv \
   --solver results/p-planner-20261001/mincut \
   --reference-contract archive/experiments/p-planner/contract.yaml \
   --object pipe --out results/p-cut-influence-20261002/pipe.tsv

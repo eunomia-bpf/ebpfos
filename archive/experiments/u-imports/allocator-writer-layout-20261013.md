@@ -19,7 +19,7 @@ rejects the outer restart loop. These two cores remain U's only priority.
 Both constructors obtain their chunk through a call returning opaque bytes.
 The previous writer analysis could identify formal arguments and global
 objects, but not this pointer, so it omitted every constructor field store.
-[The C++ rule](../../../tools/componentizer/idioms/field_write_table.cpp) recovers
+[The C++ rule](../../../tools/componentizer/idioms/effect_field_writes.cpp) recovers
 the declared record layout when every normal return selects exactly one
 direct source call result or NULL. It checks the original return declaration
 against the native prototype, including complete record members, nominal

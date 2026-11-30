@@ -1,1 +1,0 @@
-../../../tools/eval/census_compare.py

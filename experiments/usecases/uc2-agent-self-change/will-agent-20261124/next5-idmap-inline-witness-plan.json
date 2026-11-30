@@ -8,7 +8,7 @@
   "site_verdict": "OPEN32/0reportedfailures",
   "command": [
     "/usr/bin/python3",
-    "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+    "/workspaces/repository/tools/eval/workloads/application_cases.py",
     "--tree",
     "/workspaces/store/trees/edit-loop-native",
     "--image",
@@ -64,7 +64,7 @@
       "--as=12884901888",
       "--",
       "/usr/bin/python3",
-      "/workspaces/repository/experiments/usecases/uc1-specialized/application_cases.py",
+      "/workspaces/repository/tools/eval/workloads/application_cases.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--image",

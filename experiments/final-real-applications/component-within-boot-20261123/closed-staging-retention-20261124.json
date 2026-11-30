@@ -2,7 +2,7 @@
   "commands": [
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -12,7 +12,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -22,7 +22,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -32,7 +32,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -42,7 +42,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -52,7 +52,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -62,7 +62,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -72,7 +72,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -82,7 +82,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -92,7 +92,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -102,7 +102,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -112,7 +112,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -122,7 +122,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -132,7 +132,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -142,7 +142,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",
@@ -152,7 +152,7 @@
     ],
     [
       "python3",
-      "experiments/usecases/component-composition/prepare.py",
+      "tools/eval/composition/prepare.py",
       "--tree",
       "/workspaces/store/trees/edit-loop-native",
       "--compress-closed-tree",

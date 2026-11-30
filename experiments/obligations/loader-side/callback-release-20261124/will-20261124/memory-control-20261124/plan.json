@@ -55,7 +55,7 @@
       "image": "native",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -100,7 +100,7 @@
       "image": "aot",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -145,7 +145,7 @@
       "image": "native",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -186,7 +186,7 @@
       "image": "aot",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -227,7 +227,7 @@
       "image": "native",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -268,7 +268,7 @@
       "image": "aot",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -309,7 +309,7 @@
       "image": "native",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -350,7 +350,7 @@
       "image": "aot",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -391,7 +391,7 @@
       "image": "native",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",
@@ -432,7 +432,7 @@
       "image": "aot",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",

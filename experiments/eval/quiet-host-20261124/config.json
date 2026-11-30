@@ -9,7 +9,7 @@
       "original_job": 1950,
       "command": [
         "python3",
-        "experiments/perf/attribution/applications.py",
+        "tools/eval/workloads/applications.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -50,7 +50,7 @@
       "original_job": 1951,
       "command": [
         "python3",
-        "experiments/perf/attribution/applications.py",
+        "tools/eval/workloads/applications.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -91,7 +91,7 @@
       "original_job": 1952,
       "command": [
         "python3",
-        "experiments/perf/attribution/applications.py",
+        "tools/eval/workloads/applications.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--run",
@@ -132,7 +132,7 @@
       "original_job": 2094,
       "command": [
         "python3",
-        "experiments/perf/attribution/compilation.py",
+        "tools/eval/workloads/compilation.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--disk",
@@ -164,7 +164,7 @@
       "original_method": "same Native held-version workload and observer",
       "command": [
         "python3",
-        "experiments/perf/driver-upgrade/network.py",
+        "tools/eval/workloads/network.py",
         "--tree",
         "/workspaces/store/trees/edit-loop-native",
         "--applications",

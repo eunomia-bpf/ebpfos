@@ -19,7 +19,7 @@ def main():
  'tests/typed-kernel-memory/percpu_store_storage.c','tests/typed-kernel-memory/percpu_arithmetic.cpp',
  'tests/typed-kernel-memory/percpu_store_source.c','tests/typed-kernel-memory/percpu_store_execute.cpp',
  'tools/componentizer/idioms/percpu_effects.h','tools/componentizer/idioms/percpu_local_effects.h',
- 'tools/componentizer/idioms/percpu_store_footprint.h','tools/componentizer/idioms/field_write_table.cpp',
+ 'tools/componentizer/idioms/percpu_store_footprint.h','tools/componentizer/idioms/effect_field_writes.cpp',
  'tools/componentizer/idioms/koperation_bindings.cpp',
  'tools/componentizer/idioms/test_percpu_arithmetic.py',str(Path(__file__).relative_to(ROOT))]
  for p in sources:pack(out/'sources'/(p.replace('/','_')+'.gz'),(ROOT/p).read_bytes())

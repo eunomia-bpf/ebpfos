@@ -8,7 +8,7 @@ LLVM 18/19 backend outcome without assuming historical failures still occur.
 The legacy `ctlz.ll` filename names the C++ pass output only.
 
 ```sh
-sh experiments/kfifo-bsr-lowering/run.sh \
+sh archive/experiments/kfifo-bsr-lowering/run.sh \
   /workspaces/canonical/20261006-2d3e88d9f \
   results/kfifo-bsr-compiler-<run>
 ```

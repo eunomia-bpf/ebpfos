@@ -1064,7 +1064,7 @@ establish a direct candidate effect on the build.1768 subsequently records
 actual JIT entry hits with zero registered counters;see
 next5-avg-vruntime/witness-1768.
 
-Fix (`experiments/usecases/uc1-specialized/application_cases.py`): with a
+Fix (`tools/eval/workloads/application_cases.py`): with a
 package and a build disk the build's group is nested inside the published
 group (`case4-<application>/case4-build`), which `cgroup_is_descendant`
 matches. The loader still runs in the scoped group while the build runs in the

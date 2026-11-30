@@ -27,10 +27,10 @@ current admission or end-state execution evidence.
 Run the retained host link diagnostic with current LLVM:
 
 ```sh
-sh experiments/s-composed-perf/check-link.sh \
+sh archive/history/retired-experiments/s-composed-perf/check-link.sh \
   .build/u-endstate-compiler/link-host-test
-python3 experiments/s-composed-perf/test-boundaries.py
-python3 -m unittest discover -s experiments/s-composed-perf -p 'test_*.py'
+python3 archive/history/retired-experiments/s-composed-perf/test-boundaries.py
+python3 -m unittest discover -s archive/history/retired-experiments/s-composed-perf -p 'test_*.py'
 ```
 
 Host diagnostics do not establish stock admission or execution. Current

@@ -85,7 +85,7 @@ Prototype diagnostics follow lane records.
 
 ## Stopped experiments
 
-[Archived directories and fixtures](retired-experiments/README.md) retain source, data and diagnostics. Old `experiments/` locations are compatibility links for existing tools; incoming document links use the history locations.
+[Archived directories and fixtures](retired-experiments/README.md) retain source, data and diagnostics. Tools and document links use the retained locations directly; forwarding locations are removed.
 
 ## Cleanup evidence
 

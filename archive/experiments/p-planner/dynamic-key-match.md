@@ -30,6 +30,6 @@ Reproduce with:
 python3 tools/componentizer/plan/dynamic_key_audit.py \
   --ir results/p-planner-20261001/ir \
   --inventory results/p-planner-20261001/inventory \
-  --dynamic experiments/e2-ownership/scale-dynamic-sites.tsv \
+  --dynamic archive/history/retired-experiments/e2-ownership/scale-dynamic-sites.tsv \
   --out results/p-dynamic-key-audit-20261002/keys.tsv
 ```

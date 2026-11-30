@@ -1,10 +1,10 @@
 # Uniform target counts did not price a skewed native dispatch workload
 
-A closed set of eight targets does not have one dispatch cost: changing their frequencies changed the size and direction of the native table-versus-tree comparison despite common compiled code and matched timed seed order. Uniform counts would have missed this workload dependence. [Analysis](../../experiments/proto/archive/dispatch/native-dispatch-skew/README.md).
+A closed set of eight targets does not have one dispatch cost: changing their frequencies changed the size and direction of the native table-versus-tree comparison despite common compiled code and matched timed seed order. Uniform counts would have missed this workload dependence. [Analysis](../../experiments/proto/archive/dispatch/native-dispatch-skew/analysis.md).
 
 ## What happened
 
-The 2026-10-10 [publication e9a41016](https://github.com/eunomia-bpf/ebpfos/commit/e9a410162ed97713c5433db259d645eb7509775d), [prototype analysis](../../experiments/proto/archive/dispatch/native-dispatch-skew/README.md),
+The 2026-10-10 [publication e9a41016](https://github.com/eunomia-bpf/ebpfos/commit/e9a410162ed97713c5433db259d645eb7509775d), [prototype analysis](../../experiments/proto/archive/dispatch/native-dispatch-skew/analysis.md),
 [summary](../../experiments/proto/archive/dispatch/native-dispatch-skew/results.csv),
 [dispatch pairs](../../experiments/proto/archive/dispatch/native-dispatch-skew/dispatch.csv),
 [frequency changes in dispatch cost](../../experiments/proto/archive/dispatch/native-dispatch-skew/skew.csv),
@@ -12,7 +12,7 @@ The 2026-10-10 [publication e9a41016](https://github.com/eunomia-bpf/ebpfos/comm
 [warmup pairs](../../experiments/proto/archive/dispatch/native-dispatch-skew/warmup.csv),
 [sharing pairs](../../experiments/proto/archive/dispatch/native-dispatch-skew/sharing.csv),
 [all samples](../../experiments/proto/archive/dispatch/native-dispatch-skew/samples.csv),
-[inputs](../../experiments/proto/archive/dispatch/native-dispatch-skew/inputs.csv),
+[inputs](../../experiments/proto/archive/dispatch/native-dispatch-skew/config.csv),
 [orders](../../experiments/proto/archive/dispatch/native-dispatch-skew/permutations.csv),
 [functions](../../experiments/proto/archive/dispatch/native-dispatch-skew/functions.csv) and
 [execution](../../experiments/proto/archive/dispatch/native-dispatch-skew/execution.csv) record
@@ -88,13 +88,13 @@ Uniform workloads are cheap and cover every target but give all paths equal weig
 
 ## Decision and rule location
 
-Report the frequency-dependent comparisons and defer a general dispatch policy. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-skew/README.md) owns this control's scope; [Design P2–P4/P6/P9](../../docs/design.md) owns compiler semantics
+Report the frequency-dependent comparisons and defer a general dispatch policy. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-skew/analysis.md) owns this control's scope; [Design P2–P4/P6/P9](../../docs/design.md) owns compiler semantics
 and performance; [AGENTS.md](../../AGENTS.md) owns evidence scope. No product
 or kernel change and no new product check.
 
 ## Notice it early
 
-Record per-target counts, keep absolute costs beside relative contrasts, and inspect whether a supposed hot path gets a shorter branch route. Here [inputs](../../experiments/proto/archive/dispatch/native-dispatch-skew/inputs.csv), [frequency pairs](../../experiments/proto/archive/dispatch/native-dispatch-skew/frequency.csv) and [dispatch contrasts](../../experiments/proto/archive/dispatch/native-dispatch-skew/skew.csv) show that a smaller advantage need not mean either implementation became faster.
+Record per-target counts, keep absolute costs beside relative contrasts, and inspect whether a supposed hot path gets a shorter branch route. Here [inputs](../../experiments/proto/archive/dispatch/native-dispatch-skew/config.csv), [frequency pairs](../../experiments/proto/archive/dispatch/native-dispatch-skew/frequency.csv) and [dispatch contrasts](../../experiments/proto/archive/dispatch/native-dispatch-skew/skew.csv) show that a smaller advantage need not mean either implementation became faster.
 
 ## Related lessons
 

@@ -111,7 +111,7 @@ Reproduce with compiler plugins under `.build/p-source-caller/compiler/`:
 ```sh
 python3 tools/componentizer/plan/test_source_caller.py
 ROUTE_PLUGIN_DIR=.build/p-source-caller/compiler python3 tools/componentizer/function_route/test_route_binding.py
-python3 archive/experiments/p-planner/source-caller/run-kvm.py .build/p-loop-kernel results/p-source-caller-recheck/
+python3 archive/history/retired-experiments/p-planner/source-caller/run-kvm.py .build/p-loop-kernel results/p-source-caller-recheck/
 ```
 
 ## Remaining x86 residue
