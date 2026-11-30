@@ -1,0 +1,25 @@
+[
+  {
+    "definition": "p:usecase_release/entry_release entry_release_work work=$arg1:x64\n",
+    "error": "[Errno 22] Invalid argument"
+  },
+  {
+    "definition": "p:usecase_release/entry_free entry_free set=$arg1:x64\n",
+    "error": "[Errno 22] Invalid argument"
+  },
+  {
+    "definition": "p:usecase_release/code_put bpf_entry_code_put set=$arg1:x64\n",
+    "error": "[Errno 22] Invalid argument"
+  },
+  {
+    "definition": "p:usecase_release/prog_free bpf_prog_free prog=$arg1:x64 function=+72($arg1):x64\n",
+    "error": "[Errno 22] Invalid argument"
+  },
+  {
+    "definition": "p:usecase_release/jit_free bpf_jit_free prog=$arg1:x64 function=+72($arg1):x64\n",
+    "error": "[Errno 22] Invalid argument"
+  },
+  {
+    "trace_reader_pid": 18680
+  }
+]

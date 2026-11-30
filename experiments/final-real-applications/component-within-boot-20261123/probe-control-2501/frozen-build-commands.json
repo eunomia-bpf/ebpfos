@@ -1,0 +1,9 @@
+{
+  "counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "make_invoked": false,
+  "scope": "Frozen image compilation steps; application compilation in 2498 is the intentional workload"
+}

@@ -1,0 +1,9 @@
+{
+  "job": 2501,
+  "trial": "1795489395071945001",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261124-native-release-probe-control",
+  "kernel": "c6426300d8",
+  "image": "native",
+  "diagnostic": true,
+  "performance_claim": false
+}

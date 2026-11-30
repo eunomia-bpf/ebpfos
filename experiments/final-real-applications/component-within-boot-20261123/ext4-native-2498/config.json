@@ -1,0 +1,9 @@
+{
+  "job": 2498,
+  "trial": "1795484039273459670",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261124-ext4-native-callback-release-mounted",
+  "kernel": "c6426300d8",
+  "image": "native",
+  "diagnostic": true,
+  "performance_claim": false
+}

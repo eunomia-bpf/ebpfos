@@ -1,0 +1,27 @@
+{
+  "job": 2498,
+  "passed": true,
+  "controller": {
+    "functions": 614,
+    "operations": 36,
+    "component_loads": 1,
+    "policy_loads": 2,
+    "segments": 11,
+    "detach_returncode": 0,
+    "detach_errno": 0
+  },
+  "workload_status": {
+    "segment-loader.rc": "0",
+    "segment-build-loop.rc": "0",
+    "segment-pgbench.rc": "0",
+    "segment-pg-check.rc": "0"
+  },
+  "keys_checked": 8000,
+  "mismatched_keys": 0,
+  "connection_errors": 0,
+  "builds": 41,
+  "elf_errors": 0,
+  "probes_with_errors": 5,
+  "release_events": 0,
+  "complete_guest_archive_retained": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261124-ext4-native-callback-release-mounted/guest-output.tar.gz"
+}

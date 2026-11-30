@@ -1,0 +1,31 @@
+{
+  "targets": [
+    {
+      "symbol": "entry_release_work",
+      "address": 18446744071582893744,
+      "explicit_blacklist_start_match": false
+    },
+    {
+      "symbol": "entry_free",
+      "address": 18446744071582893408,
+      "explicit_blacklist_start_match": false
+    },
+    {
+      "symbol": "bpf_entry_code_put",
+      "address": 18446744071582897072,
+      "explicit_blacklist_start_match": false
+    },
+    {
+      "symbol": "bpf_prog_free",
+      "address": 18446744071582300496,
+      "explicit_blacklist_start_match": false
+    },
+    {
+      "symbol": "bpf_jit_free",
+      "address": 18446744071581317328,
+      "explicit_blacklist_start_match": false
+    }
+  ],
+  "explicit_blacklist_entries": 103,
+  "scope": "ELF static blacklist only; runtime exclusions and instruction decoding are not inferred"
+}
