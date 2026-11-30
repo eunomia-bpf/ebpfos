@@ -20,3 +20,19 @@ host,network-preflight-dry-run,0,,,,,3x3seconds/8vCPU/256clients;no guest yet
 3072,finite-preflight-status,0,allservices,all3,,,2callerroots;1graph3policies;2updates57.807010/0.575224ms;detach0;PG/loader/amcheck0;8000Rediskeys0mismatch;clienterrors0
 host,cohort-dry-run,0,allservices,,,,3x30s/8vCPU256clients;no guest execution
 3072,actual-load-tier,0,allservices,all3,,,2trusted0verified/2published2restored;loaderdescriptivekfreepipeline_bugs1;hostlate_completions83555
+3073,formal-window,0,http/selected,0,1363.6876950521594,10.370968,image;seconds=29.896141285076737;vcpuwaitms=646.71416
+3073,formal-window,0,http/peer,0,1259.292951588798,12.517008,image;seconds=29.896141285076737;vcpuwaitms=646.71416
+3073,formal-window,0,redis/selected,0,1271.4684359273635,25.139937,image;seconds=29.896141285076737;vcpuwaitms=646.71416
+3073,formal-window,0,redis-get/selected,0,1274.8467983399876,25.331222,image;seconds=29.896141285076737;vcpuwaitms=646.71416
+3073,formal-window,0,http/selected,1,1464.4789162122472,7.933472,global;seconds=30.104905923828483;vcpuwaitms=295.61612
+3073,formal-window,0,http/peer,1,1422.9242273131927,8.243239,global;seconds=30.104905923828483;vcpuwaitms=295.61612
+3073,formal-window,0,redis/selected,1,1457.3040058987415,12.765993,global;seconds=30.104905923828483;vcpuwaitms=295.61612
+3073,formal-window,0,redis-get/selected,1,1452.3878636468949,12.939177,global;seconds=30.104905923828483;vcpuwaitms=295.61612
+3073,formal-window,0,http/selected,2,1383.7219651563485,8.391143,scoped;seconds=30.105036307126284;vcpuwaitms=410.40658
+3073,formal-window,0,http/peer,2,1334.4611044528206,8.71702,scoped;seconds=30.105036307126284;vcpuwaitms=410.40658
+3073,formal-window,0,redis/selected,2,1363.4595747118765,14.181655,scoped;seconds=30.105036307126284;vcpuwaitms=410.40658
+3073,formal-window,0,redis-get/selected,2,1366.0837203596031,14.37196,scoped;seconds=30.105036307126284;vcpuwaitms=410.40658
+3073,formal-window,0,postgres/selected,0,9584.812199843509,214.726,image;seconds=30.020932492;vcpuwaitms=646.71416
+3073,formal-window,0,postgres/selected,1,11203.873633197465,56.698,global;seconds=30.005782911;vcpuwaitms=295.61612
+3073,formal-window,0,postgres/selected,2,10842.923944856548,58.683,scoped;seconds=30.000302654;vcpuwaitms=410.40658
+3073,formal-status,0,allservices,all3,,,1000566PGtx0failed;949217inside51349outside;2trusted0verified;2pub2restore;updates39.415233/.139523ms;detach0;8000keys0mismatch;hostlate_completions99632;8finalvcpuunreadable

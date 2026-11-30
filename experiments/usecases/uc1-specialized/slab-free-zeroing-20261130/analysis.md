@@ -17,3 +17,32 @@ Producer3071 returns0 in13.417096s with exactly the two requested roots. Each ac
 Finite KVM preflight3072 returns0 in77.959744s. All three selections are observed, one graph/two functions and three policies load, two updates succeed (57.807010/0.575224ms), final detach0. PostgreSQL/loader/amcheck return0 and8000 Redis keys match with no client errors. Every3-second window remains in results.csv: PG TPS8711.714243/10135.909662/9078.159861, p99184.083/96.242/123.816ms. These short setup observations do not replace the formal cohort. Actual per-copy load tier, rather than the loader's descriptive function summary, determines the tier report. The separate30-second-per-window host dry run returns0 and is retained as cohort-host-plan.json; proceed once with that exact cohort.
 
 Preflight actual receipt:2 trusted/0 verified,2/2 entries published/restored with no errors. Loader descriptive function summaries instead print verified and its kfree summary has pipeline_bugs1/source_native_calls1; retain those raw diagnostics without promoting them to verified execution. The original host late_completions field is83555 (initial network-start+9s completion cutoff), not the three-window outside population.
+
+
+## Actual formal cohort3073
+
+One boot,8vCPUs/4GiB,256 PostgreSQL clients/eight threads, simple-update/prepared, three requested30-second windows in image/global/PG-only order. Guest kernel.log explicitly reports heap alloc:off, heap free:off and the command line has no init_on_free override. Thus the component enables a previously disabled eligible-object zeroing branch for these two entry copies; it does not change the whole allocator or all free paths. Every service/window is retained below and in results.csv.
+
+| Service | Image req/s (PG TPS) | Global | PG-only | Image p99 ms | Global | PG-only |
+|---|---:|---:|---:|---:|---:|---:|
+|postgres/selected|9584.812200|11203.873633|10842.923945|214.726|56.698|58.683|
+|http/selected|1363.687695|1464.478916|1383.721965|10.370968|7.933472|8.391143|
+|http/peer|1259.292952|1422.924227|1334.461104|12.517008|8.243239|8.71702|
+|redis/selected|1271.468436|1457.304006|1363.459575|25.139937|12.765993|14.181655|
+|redis-get/selected|1274.846798|1452.387864|1366.083720|25.331222|12.939177|14.37196|
+
+| Service | Global/image throughput % | PG-only/image throughput % | PG-only/global throughput % | PG-only/global p99 delta ms |
+|---|---:|---:|---:|---:|
+|postgres/selected|+16.891947|+13.126097|-3.221651|+1.985000|
+|http/selected|+7.391078|+1.469125|-5.514381|+0.457671|
+|http/peer|+12.993901|+5.969076|-6.216995|+0.473781|
+|redis/selected|+14.615823|+7.235031|-6.439592|+1.415662|
+|redis-get/selected|+13.926463|+7.156697|-5.942224|+1.432783|
+
+PostgreSQL completes1000566transactions/0failed, with949217inside the three completion-time windows and51349outside.
+
+Global and scoped windows are faster than the image window for all five rows in this cohort; a global neighbour penalty is not observed. Scoped is slower than global in all five throughput rows and its p99 is higher. These observations do not isolate a cost or speedup caused by zeroing: fixed order, startup/cache state, Native-versus-BPF code and shared-host changes compete with selection. The5-second PG warmup completes0transactions, so it establishes no effective prewarming. No repeat or selection by direction.
+
+Actual load receipt:2 trusted/0 verified,2/2 roots published/restored, publication/restoration errors0. The graph loads once with three policies, updates return0 (39.415233/.139523ms), and final detach0. Database cgroup inode13 selects current executing tasks; neighbours remain root in the scoped window. The source and graph enable the original bounded zeroing path, but no per-object byte-erasure witness or security-effectiveness proof is claimed. Trusted compat components provide isolation, not verification. Retain the loader's descriptive verified/pipeline_bugs counters separately from the actual trusted loads.
+
+pgbench, loader, amcheck and controller return0; shutdown text says server stopped. Network clients/HTTP continuity errors0,8000 Redis keys match, replication full/partial resync increments0. Original host late_completions99632 is the initial-network-start+90s completion cutoff, not a three-window outside population. Parser errors0/no missing PG populations. Per-window host wait646.714160/295.616120/410.406580ms, load1 maxima8.44/10.70/12.60. Whole-marker host wait2447.493659ms over126.990252s; all8 final vCPU samples are unreadable after teardown, so that wait is last-readable only. Actual network window lengths29.896141/30.104906/30.105036s and PG30.020932/30.005783/30.000303s remain separate. Raw data: tree/raw/driver-upgrade/slab-free-zeroing-20261130/cohort, finitepreflight adjacent. Fresh independent result review is in progress.
