@@ -1,0 +1,36 @@
+{
+  "question": "Use original NI_RANDOM for nginx and NO_NI_RANDOM for CockroachDB in one boot, beside both global settings.",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "target": "sched_balance_newidle",
+  "source": "kernel/sched/fair.c",
+  "recipe": "kernel/sched/.fair.o.cmd",
+  "source_patch": "experiments/perf/realtime/scheduler-scopes-20261130/ni-random-off.patch",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ni-random-off-20261130/package",
+  "database_application": "cockroach",
+  "phases": [
+    "global-on",
+    "global-off",
+    "nginx-on-cockroach-off"
+  ],
+  "default_phase": "global-on",
+  "scoped_phase": "nginx-on-cockroach-off",
+  "scoped_application": "cockroach",
+  "nginx_connections": 200,
+  "nginx_threads": 4,
+  "cockroach_concurrency": 128,
+  "cockroach_read_percent": 60,
+  "warmup_seconds": 5,
+  "duration_seconds": 20,
+  "guest_memory_mib": 8192,
+  "timeout_seconds": 600,
+  "cpus": 4,
+  "repeat": false,
+  "cockroach_version": "26.3.6",
+  "cockroach_download": "https://binaries.cockroachdb.com/cockroach-v26.3.6.linux-amd64.tgz",
+  "primary_sources": [
+    "https://developers.redhat.com/articles/2026/08/04/mitigate-newidle-linux-kernel-scheduler-regression",
+    "https://docs.cockroachlabs.com/docs/releases/v26.3",
+    "https://docs.cockroachlabs.com/docs/stable/cockroach-workload"
+  ],
+  "scope": "Source current remains on_cpu while picking; per-cgroup selection follows the triggering task, and shared runqueue state remains shared. One four-vCPU guest is not a reproduction of a 96-vCPU/two-NUMA report. Every observation is reported."
+}
