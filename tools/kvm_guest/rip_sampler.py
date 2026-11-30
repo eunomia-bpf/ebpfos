@@ -104,7 +104,9 @@ def sample_rips(path, count, delay, found, stop, interval=0.5, *,
         return
     try:
         qmp = QMP(path)
-    except OSError:
+    except OSError as error:
+        if diagnostics is not None:
+            diagnostics['error'] = str(error)
         return
     try:
         for _ in range(count):
@@ -162,6 +164,66 @@ def sample_rips(path, count, delay, found, stop, interval=0.5, *,
             qmp.close()
         except OSError:
             pass
+
+
+def sampled_guest(work, out, image, files, launch, label, *, tree, arm,
+                  interval=0.1, **options):
+    """Observe a correctness-suite window with the existing RIP sampler."""
+    import gzip
+    import json
+    import tempfile
+    import threading
+    from pathlib import Path
+    from tools.kvm_guest import guest
+    from tools.eval.workloads.applications import count_executed
+
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    started, stop = threading.Event(), threading.Event()
+    rips, records, diagnostics = [], [], {}
+    serial = bytearray()
+    window = dict(start_seen=False, end_seen=False)
+    previous_callback = options.pop('on_serial', None)
+    with tempfile.TemporaryDirectory(prefix='correctness-rips-', dir='/var/tmp') as scratch:
+        qmp = Path(scratch)/'qmp.sock'
+        def observe(process, data):
+            if previous_callback:
+                previous_callback(process, data)
+            serial.extend(data)
+            if b'CASE_CORRECTNESS_START' in serial:
+                window['start_seen'] = True
+                started.set()
+            if b'CASE_CORRECTNESS_END' in serial:
+                window['end_seen'] = True
+                stop.set()
+            del serial[:-256]
+        def collect():
+            while not stop.is_set() and not started.wait(.1):
+                pass
+            if not stop.is_set():
+                begin = time.monotonic()
+                sample_rips(qmp, int(options.get('timeout_seconds', 600)/interval)+1,
+                            0, rips, stop, interval, records=records, diagnostics=diagnostics)
+                diagnostics['wall_seconds'] = time.monotonic()-begin
+        observer = threading.Thread(target=collect)
+        observer.start()
+        try:
+            return guest(work, out, image, files, launch, label,
+                extra_qemu_args=(*options.pop('extra_qemu_args', ()),
+                    '-qmp', f'unix:{qmp},server=on,wait=off'),
+                on_serial=observe, **options)
+        finally:
+            stop.set()
+            observer.join()
+            diagnostics.update(interval_seconds=interval, window='CASE_CORRECTNESS_START to CASE_CORRECTNESS_END',
+                markers=window, scope='all guest vCPUs during the retained test suite',
+                bias='Time-based QMP info registers -a observations; idle vCPUs included. '
+                     'No coherent stopped-all-vCPU snapshot or complete execution census is asserted.')
+            with gzip.open(out/'rip-observations.jsonl.gz', 'wt') as stream:
+                for row in records:
+                    stream.write(json.dumps(row)+'\n')
+            (out/'sampler.json').write_text(json.dumps(diagnostics, indent=2)+'\n')
+            count_executed(tree, out, arm, rips, diagnostics)
 
 
 def symbols_of(vmlinux=None, kallsyms=None):
