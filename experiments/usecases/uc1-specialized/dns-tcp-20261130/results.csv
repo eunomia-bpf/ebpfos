@@ -6,3 +6,6 @@ host,python-compile,0,,,,,sharedadapterandguestsyntax
 3076,component-preparation,0,,,,,13.700012s;2roots;actualtierpending
 host,candidate-control-launch-dry-runs,0,,,,,2generatedlaunches/sh-n0
 3077,finite-preflight-1,1,candidate,,,,7.684671s;Unboundmissinglibprotobuf-c.so.1;beforepublication/metrics;payloadmappingbug
+3078,finite-preflight-2,0,candidate,,7403.788222,0.085,7410completed0lostNOERROR7410;2fastGET100bytes;10fullresponsecomparisons0mismatch;2trusted0verified/pubrestore2/2;drain.108930322s/noPIDs/sockets
+3078,native-warmup,0,setup,,7430.389467,0.126,5seconds37157queries0lost;setupnotcohort
+host,formal-control-candidate-dry-runs,0,,,,,bothlaunches/sh-n0;unchangedfrozeninputs
