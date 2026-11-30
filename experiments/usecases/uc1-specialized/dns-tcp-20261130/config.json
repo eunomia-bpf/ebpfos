@@ -10,7 +10,6 @@
   "record": "192.0.2.7",
   "ttl": 3600,
   "protocol": "tcp",
-  "dnsperf_threads": 4,
   "dnsperf_clients": 4,
   "dnsperf_outstanding": 4,
   "seconds": 30,
@@ -24,5 +23,7 @@
     3
   ],
   "scope": "/sys/fs/cgroup/unbound",
-  "raw": "/workspaces/store/trees/edit-loop-native/raw/dns-tcp-20261130"
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/dns-tcp-20261130",
+  "dnsperf_thread_groups": 4,
+  "dnsperf_sender_receiver_threads": 8
 }
