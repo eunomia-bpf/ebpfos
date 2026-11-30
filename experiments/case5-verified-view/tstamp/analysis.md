@@ -498,3 +498,40 @@ and raw output. These host results carry no runtime tier or test verdict.
 Index2987 returns1 on patch requestaca39607c173;4619patches and71comparison
 pages remain. Its final index is still the earlier1297-record version.
 The14:30 backlog puts guest test pairs before further index work.
+
+
+### idmapped_mounts, jobs3005 and3006
+
+Build3003 returns0:the unmodified upstream1ec284f38b9f program extracted
+from retained seriesaaed66fadba2 compiles with the frozen selftest headers
+and utils.c. Build and ELF return codes are0/0;the binary is58944bytes.
+Both host arm preparations pass before guest submission. Each arm uses
+4vCPUs and4096MiB through the existing runner;only ovl_permission is
+replaced in the inside arm's1368-row publication request.
+
+| Arm/job | Program rc | TAP pass/fail | nginx req/s / p99 ms | Peer req/s / p99 ms | PostgreSQL tps / p99 ms | Load1 max | vCPU runqueue ms |
+|---|---:|---|---|---|---|---:|---:|
+| Outside3005 |1|0/6|7811.73 /28.55|8107.64 /29.60|379.441766 /178.982|5.39|32527.828389|
+| Inside3006 |1|0/6|7363.65 /126.32|9097.24 /88.19|483.819885 /233.858|16.04|21024.244337|
+
+Both queue receipts return0. All six subtests fail while applying the
+idmap:five report ovl_idmap returning-1,and the userns case reports
+mount_setattr:Invalid argument. They do not reach the ownership assertions
+that follow. This is the measured result for the frozen overlay support,
+including the absence of FS_ALLOW_IDMAP;the permission body alone does
+not supply that support.
+
+Inside3006 actually loads ovl_permission as verified,execution_tier
+verified,verified_error0,target-binding error0,published/restored true.
+The view has1368verified/0trusted/0native,1334linked/restored entries,
+publication/restoration errors0,refused0,pipeline_bugs0. Launch,container
+overlay/root/server/files and publication rc are0 in both arms;all HTTP
+error counters are0. Host windows are31.071777996s/28samples outside and
+30.614568459s/26samples inside. The different host load and scheduling
+windows remain part of the record;no causal service-speedup claim follows.
+
+The table now contains3measured changed-component program pairs with
+2different program exit codes. The prior timestamp,clone and preparation
+records remain. Raw output is under raw/usecase-applications/
+case5-idmap-20261130-aot-{out,view};the guest rc1 is separate from the
+runner receipts'rc0.
