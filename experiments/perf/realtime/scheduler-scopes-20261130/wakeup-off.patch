@@ -1,0 +1,11 @@
+--- a/fair.c
++++ b/fair.c
+@@ -9094,7 +9094,7 @@
+ 	if (test_tsk_need_resched(rq->curr))
+ 		return;
+ 
+-	if (!sched_feat(WAKEUP_PREEMPTION))
++	if (1)
+ 		return;
+ 
+ 	find_matching_se(&se, &pse);

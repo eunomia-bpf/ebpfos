@@ -1,0 +1,35 @@
+{
+  "question": "WAKEUP_PREEMPTION on/off and nginx-on PostgreSQL-off with both live services in one boot.",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "target": "wakeup_preempt_fair",
+  "source": "kernel/sched/fair.c",
+  "recipe": "kernel/sched/.fair.o.cmd",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/scheduler-wakeup-off-20261130/package",
+  "change": "Force the existing WAKEUP_PREEMPTION guard off; all other deciding-function source unchanged.",
+  "phases": [
+    "global-on",
+    "global-off",
+    "nginx-on-postgres-off"
+  ],
+  "nginx_connections": 200,
+  "nginx_threads": 4,
+  "postgres_clients": 250,
+  "postgres_threads": 4,
+  "postgres_scale": 1,
+  "postgres_query": "read-only",
+  "warmup_seconds": 5,
+  "duration_seconds": 20,
+  "guest_memory_mib": 8192,
+  "timeout_seconds": 600,
+  "cpus": 4,
+  "repeat": false,
+  "global_setting": "Frozen default WAKEUP_PREEMPTION is on. Global-off uses the source component globally; scoped phase uses it only in PostgreSQL cgroup.",
+  "primary_sources": [
+    "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/kernel/sched/features.h?h=v6.12"
+  ],
+  "scope": "Both server and client belong to each workload cgroup. Record membership and publication. Report every workload under every phase; upstream gains are not local predictions.",
+  "source_patch": "experiments/perf/realtime/scheduler-scopes-20261130/wakeup-off.patch",
+  "default_phase": "global-on",
+  "scoped_phase": "nginx-on-postgres-off",
+  "scoped_application": "postgres"
+}

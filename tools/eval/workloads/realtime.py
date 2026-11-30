@@ -1109,11 +1109,12 @@ def main():
                         help='optional static figure for the retained cyclictest report; requires matplotlib')
     parser.add_argument('--report-input', type=Path,
                         help='retained arm directory for event or host-scheduler reduction')
+    parser.add_argument('--scheduler-config',type=Path,help='existing scheduler-scopes configuration')
     parser.add_argument('phase', choices=('scheduler-newidle', 'scheduler-newidle-report', 'scheduler-scopes', 'scheduler-scopes-report', 'pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-pairs', 'ros2-pairs-report', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
     if args.phase in ('scheduler-newidle','scheduler-newidle-report','scheduler-scopes','scheduler-scopes-report'):
-        config=json.loads((raw/'config.json' if args.phase.endswith('-report') else HERE/'scheduler-scopes-20261130'/('newidle-config.json' if args.phase.startswith('scheduler-newidle') else 'config.json')).read_text())
+        config=json.loads((raw/'config.json' if args.phase.endswith('-report') else args.scheduler_config or HERE/'scheduler-scopes-20261130'/('newidle-config.json' if args.phase.startswith('scheduler-newidle') else 'config.json')).read_text())
         if args.phase.endswith('-report'):scheduler_scope_report(raw,config)
         else:scheduler_scopes(args.tree,args.applications,raw,args.loop_package,config,args.dry_run)
         return
