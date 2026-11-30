@@ -933,6 +933,117 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_afte
         raise RuntimeError('Scoped cohort finished with retained infrastructure failures')
 
 
+def scheduler_scopes(tree,applications,raw,package,config,prepare_only=False):
+    'Concurrent nginx/PostgreSQL under default, global and scoped bodies.'
+    from tools.toolchain import HOME
+    raw.mkdir(parents=True,exist_ok=True)
+    files=application_files(applications,('nginx','database'),'postgres')
+    files['usr/local/bin/image-link']=HOME/'llvm-bpf/bin/image-link'
+    files.update({'version/'+name:Path(source) for name,source in
+                  json.loads((package/'files.json').read_text()).items()})
+    nginx=application_launch(('nginx',),'postgres',5,20,1).removeprefix(SETUP)
+    nginx=nginx[:nginx.index('wrk --latency')]
+    postgres=application_launch(('database',),'postgres',5,20,1).removeprefix(SETUP)
+    postgres=postgres[:postgres.index('pgbench --random-seed')]
+    postgres=postgres.replace('shared_buffers=128MB','shared_buffers=128MB -c max_connections=300')
+    script=SETUP+'''bb=/bin/busybox
+$bb mkdir -p /sys/fs/cgroup
+$bb mount -t cgroup2 none /sys/fs/cgroup
+$bb mkdir -p /sys/fs/cgroup/sched-nginx /sys/fs/cgroup/sched-postgres
+'''
+    for app,setup in (('nginx',nginx),('postgres',postgres)):
+        script+=f'( echo 0 > /sys/fs/cgroup/sched-{app}/cgroup.procs\n'+setup+'\n)\n'
+    for app in ('nginx','postgres'):
+        script+=f'$bb stat -c %i /sys/fs/cgroup/sched-{app} > /output/{app}-cgroup-id\n'
+    phases=[]
+    for mode in config['phases']:
+        output=f'/output/{mode}'
+        commands={
+            'nginx':f'wrk --latency -t{config["nginx_threads"]} -c{config["nginx_connections"]} -d@SECONDS@s http://127.0.0.1:8080/',
+            'postgres':f'pgbench --random-seed=42 -n -M prepared -S -c{config["postgres_clients"]} -j{config["postgres_threads"]} -T@SECONDS@ -r -h /tmp/pg/socket -U postgres postgres'}
+        phase='bb=/bin/busybox\nset +e\n'
+        for label,seconds in (('warm',config['warmup_seconds']),('timed',config['duration_seconds'])):
+            for app,command in commands.items():
+                phase+=f'''(
+echo 0 > /sys/fs/cgroup/sched-{app}/cgroup.procs
+$bb cat /proc/self/cgroup > {output}/{app}-{label}-cgroup
+$bb cat /proc/uptime > {output}/{app}-{label}-start
+{command.replace('@SECONDS@',str(seconds))} > {output}/{app}-{label}.txt 2> {output}/{app}-{label}.stderr
+echo $? > {output}/{app}-{label}.rc
+$bb cat /proc/uptime > {output}/{app}-{label}-end
+) &
+pid_{app}=$!
+'''
+            phase+='wait "$pid_nginx"\nwait "$pid_postgres"\n'
+        phase+=f'$bb cat /sys/fs/cgroup/sched-nginx/cgroup.procs > {output}/nginx-members\n$bb cat /sys/fs/cgroup/sched-postgres/cgroup.procs > {output}/postgres-members\n'
+        child=raw/(mode+'.sh');child.write_text(phase);files[child.name]=child;phases.append(child)
+        script+=f'$bb mkdir -p {output}\n'
+        command=f'$bb sh /{child.name}'
+        if mode!='global-off':
+            scope='--cgroup /sys/fs/cgroup/sched-nginx ' if mode=='nginx-on-postgres-off' else ''
+            command=f'/usr/local/bin/image-link --result {output}/publication.json --jit-metadata '+scope+'/version/image.tsv -- '+command
+        script+=f'set +e\n{command} > {output}/controller.stdout 2> {output}/controller.stderr\necho $? > {output}/controller.rc\nset -e\n'
+    script+='''su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -m fast -w stop' postgres > /output/database-stop.txt 2>&1
+nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit
+cp /tmp/pg/server.log /output/database-server.log
+dmesg > /output/dmesg
+echo done > /output/done
+'''
+    script=script.replace('$bb mkdir -p /output/global-off','echo CASE_REALTIME_START > /dev/console\n$bb mkdir -p /output/global-off',1)
+    script=script.replace('dmesg > /output/dmesg','echo CASE_REALTIME_END > /dev/console\ndmesg > /output/dmesg',1)
+    for child in phases:subprocess.run(['sh','-n',str(child)],check=True)
+    subprocess.run(['sh','-n'],input=script,text=True,check=True)
+    (raw/'launch.sh').write_text(script)
+    if prepare_only:
+        for source in files.values():source.stat()
+        print(json.dumps(dict(guest=False,image_build=False,host_compile=False,
+            phases=config['phases'],shells_parsed=1+len(phases),staged_files=len(files),
+            guest_memory_mib=config['guest_memory_mib'],cpus=4,package=str(package))))
+        return
+    (raw/'config.json').write_text(json.dumps(config,indent=2)+'\n')
+    execute(tree,raw,'native',dict(config,host_cpus=[0,1,2,3],threads=4),
+        config['duration_seconds']*3,files,script,timeout_seconds=config['timeout_seconds'])
+    scheduler_scope_report(raw,config)
+
+
+def scheduler_scope_report(raw,config):
+    metrics={};rows=[]
+    for mode in config['phases']:
+        def retained(name):
+            try:return read(raw/'run',mode+'/'+name)
+            except FileNotFoundError:return ''
+        def number(pattern,text):
+            matches=re.findall(pattern,text,re.M)
+            return float(matches[-1]) if matches else None
+        publication=retained('publication.json')
+        receipt=json.loads(publication) if publication else {}
+        metrics[mode]=dict(publication=receipt,controller_rc=retained('controller.rc').strip())
+        for app in ('nginx','postgres'):
+            text=retained(app+'-timed.txt');stderr=retained(app+'-timed.stderr')
+            if app=='nginx':
+                rate=number(r'Requests/sec:\s+([\d.]+)',text)
+                latency=re.search(r'^\s*99%\s+([\d.]+)(us|ms|s)\b',text,re.M)
+                latency=float(latency[1])*{'us':.001,'ms':1,'s':1000}[latency[2]] if latency else None
+                errors=re.search(r'Socket errors: connect (\d+), read (\d+), write (\d+), timeout (\d+)',text)
+                errors=dict(zip(('connect','read','write','timeout'),map(int,errors.groups()))) if errors else {}
+                errors['http']=number(r'Non-2xx or 3xx responses: (\d+)',text)
+            else:
+                rate=number(r'^tps = ([\d.]+)',text)
+                latency=number(r'latency average = ([\d.]+) ms',text)
+                errors=dict(failed_transactions=number(r'number of failed transactions:\s*(\d+)',text),
+                            error_messages=len(re.findall(r'ERROR|FATAL',stderr)))
+            item=dict(phase=mode,application=app,throughput=rate,
+                latency_ms=latency,latency_metric='p99' if app=='nginx' else 'average',
+                returncode=retained(app+'-timed.rc').strip(),errors=json.dumps(errors,sort_keys=True),
+                start_uptime=retained(app+'-timed-start').strip(),end_uptime=retained(app+'-timed-end').strip(),
+                cgroup=retained(app+'-timed-cgroup').strip(),publication_rc=receipt.get('returncode'),
+                linked=receipt.get('linked_entries'),restored=receipt.get('restored_entries'),
+                tiers=json.dumps(receipt.get('loaded_programs',{}),sort_keys=True))
+            rows.append(item);metrics[mode][app]=item
+    with (raw/'results.csv').open('w') as stream:write_csv_stream(stream,rows,list(rows[0]))
+    (raw/'metrics.json').write_text(json.dumps(metrics,indent=2)+'\n')
+    print(json.dumps(rows))
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
@@ -971,9 +1082,14 @@ def main():
                         help='optional static figure for the retained cyclictest report; requires matplotlib')
     parser.add_argument('--report-input', type=Path,
                         help='retained arm directory for event or host-scheduler reduction')
-    parser.add_argument('phase', choices=('pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-pairs', 'ros2-pairs-report', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
+    parser.add_argument('phase', choices=('scheduler-scopes', 'scheduler-scopes-report', 'pilot', 'contention-pilot', 'contention-report', 'host-scheduler-report', 'tools-pilot', 'integrity-pilot', 'ros2-pilot', 'ros2-load-pilot', 'ros2-pairs', 'ros2-pairs-report', 'ros2-report', 'pairs', 'attribute', 'trace', 'trace-report', 'report'))
     args = parser.parse_args()
     raw = args.tree/'raw/realtime'/args.run
+    if args.phase in ('scheduler-scopes','scheduler-scopes-report'):
+        config=json.loads((raw/'config.json' if args.phase.endswith('-report') else HERE/'scheduler-scopes-20261130/config.json').read_text())
+        if args.phase.endswith('-report'):scheduler_scope_report(raw,config)
+        else:scheduler_scopes(args.tree,args.applications,raw,args.loop_package,config,args.dry_run)
+        return
     config_path = raw/'config.json' if args.phase in ('trace-report', 'ros2-report', 'ros2-pairs-report', 'contention-report', 'host-scheduler-report', 'report') else HERE/'config.json'
     config = json.loads(config_path.read_text())
     if args.loop_package:

@@ -19,7 +19,17 @@ This varies function bodies, without requiring a new image or debugfs.
 The replacement deletes just the feature predicate; the remaining deciding
 function, eligibility logic, helpers and data structures are unchanged.
 
-Host preparation, producer and all six application observations pending.
+Producer 2932/trial1796037557483400712 completes with return 0 in
+16.554 s queue interval, peak PSS 501314560 B, one entry and one
+134760-byte object. No image or guest is built by this component producer.
+All six application observations remain pending.
 Publication tier is reported from actual loaded_programs/execution_tier;
 a trusted load establishes execution isolation, not verification. No result
 selection predicate, quiet-host requirement or unchanged rerun is added.
+
+The coordinator relocated the shared runner to tools/eval/workloads/realtime.py
+with the prior experiment path retained as a symlink. This step extends that
+same canonical module; it does not create a second runner. Host preparation
+parses four generated shells and resolves 738 staged application/component
+files. PostgreSQL max_connections=300 supports the requested 250 clients;
+other server settings and workload commands remain the same across phases.

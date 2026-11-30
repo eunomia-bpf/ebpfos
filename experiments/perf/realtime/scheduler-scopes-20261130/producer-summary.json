@@ -1,0 +1,14 @@
+{
+  "job": 2932,
+  "trial": "1796037557483400712",
+  "returncode": 0,
+  "queue_interval_seconds": 16.554377,
+  "image_build": false,
+  "guest": false,
+  "target": "wakeup_preempt_fair",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/scheduler-next-buddy-20261130/package",
+  "entries": 1,
+  "object_bytes": 134760,
+  "peak_pss_bytes": 501314560,
+  "memory_reference_exceeded": false
+}

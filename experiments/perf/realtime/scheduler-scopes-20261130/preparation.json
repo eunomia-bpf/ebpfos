@@ -1,0 +1,1 @@
+{"guest": false, "image_build": false, "host_compile": false, "phases": ["global-off", "global-on", "nginx-on-postgres-off"], "shells_parsed": 4, "staged_files": 738, "guest_memory_mib": 8192, "cpus": 4, "package": "/workspaces/store/trees/edit-loop-native/raw/scheduler-next-buddy-20261130/package"}
