@@ -882,3 +882,10 @@ saved_command_argument_tokens,2521
 saved_command_json_bytes,283297
 saved_command_gzip_bytes,11713
 saved_command_new_executions,0
+analysis_input_config_files,6
+analysis_input_source_files,8
+analysis_input_source_bytes,64732
+analysis_input_recorded_fields,28
+analysis_input_json_bytes,4786
+analysis_input_gzip_bytes,2410
+analysis_input_new_executions,0
