@@ -18,7 +18,7 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 class FollowupPublication(unittest.TestCase):
     def module_fixture(self,root,raw,name='original'):
         import module_inputs
-        source=root/'experiments/wk-module-cut/module_inputs.py'
+        source=root/'tools/eval/module_inputs.py'
         source.parent.mkdir(parents=True,exist_ok=True)
         source.write_bytes(Path(module_inputs.__file__).read_bytes())
         location=patch.object(module_inputs,'__file__',str(source))
@@ -36,7 +36,7 @@ class FollowupPublication(unittest.TestCase):
         env=dict(os.environ);env.pop('PYTHONPATH',None)
         result=subprocess.run(['python3','-P','-c',code],cwd=root,env=env,capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stderr)
-        self.assertEqual(Path(result.stdout.strip()),root/'experiments/wk-module-cut/module_inputs.py')
+        self.assertEqual(Path(result.stdout.strip()),root/'tools/eval/module_inputs.py')
 
     def test_regression_inputs_are_required_before_successor_retirement(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -190,7 +190,7 @@ def file_operations():
 
 def retained_cases(args):
     import importlib
-    kst=importlib.import_module('experiments.correctness.kselftest.run')
+    kst=importlib.import_module('tools.eval.correctness.kselftest')
     archive=args.tree/'raw/kselftest-20261111b/work-native/run-guest/fast-initramfs.gz'
     available=kst.retained_archive(archive) if archive.is_file() else []
     wanted=('filesystems__overlayfs__dev_in_maps','filesystems__overlayfs__set_layers_via_fds','x86__test_mremap_vdso_64')

@@ -19,7 +19,7 @@ same interface answered differently depending on who calls it.
 The no-publication pass runs the same pairs before any variant is published,
 so a difference the boot would show anyway is not attributed to a variant.
 
-The case binaries are the ones experiments/correctness/ltp/run.py built
+The case binaries are the ones tools/eval/correctness/ltp.py built
 (`--cases DIR` holding `ltp/<name>`), so nothing is rebuilt here.
 
 usage: scoped_cases.py --tree T --pair DIR/pair.json --run NAME --cases DIR

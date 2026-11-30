@@ -481,7 +481,7 @@ class MeasurementIOAssertions:
             chosen=retainer.retained_load_requests(dict(inputs=str(archive_root/'real-fixes'),halves=[dict(half,files=[str(archived_map)])]))
             self.assertEqual(len(chosen),1)
             import gzip
-            kselftest = import_module('experiments.correctness.kselftest.run')
+            kselftest = import_module('tools.eval.correctness.kselftest')
             (root/'kst').mkdir()
             (root/'kst/retained').write_bytes(b'retained binary input')
             packed = subprocess.run(['cpio', '-o', '-H', 'newc', '--quiet'], cwd=root,
@@ -606,7 +606,7 @@ class MeasurementIOAssertions:
             self.assertNotIn('/output/system',applications.observed_launch('echo workload'))
         with tempfile.TemporaryDirectory() as directory:
             import tarfile
-            stock=import_module('experiments.eval.stock-linux-20261124.prepare')
+            stock=import_module('tools.eval.baselines.stock')
             root=Path(directory);tree=root/'tree';(tree/'inputs').mkdir(parents=True)
             slot=tree/'inputs/native.bzImage';slot.write_bytes(b'previous slot')
             commands=root/'commands.json';commands.write_text(json.dumps(dict(table_commands=[

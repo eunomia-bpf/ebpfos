@@ -63,7 +63,7 @@ def finish(wait=False):
   status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text();oldline=next(x for x in text.splitlines()if x.startswith('Target **kernel/sched**:'))
   new=coverage.scheduler_status_line(coverage.scheduler_gap(joined)['counts']);assert new
   text=text.replace(oldline,new);text=text.replace('The827-function strict bulk-binding cut is running;closure/cost/benefit claims remain separate.','The strict bulk-binding cut is complete;its native-boundary closure,cost and benefit scopes remain separate.');status.write_text(text)
-  selected=[p for p in HERE.rglob('*')if p.is_file()and '__pycache__'not in p.parts]+generated+[ROOT/'experiments/wk-module-cut/module_inputs.py',ROOT/'experiments/wk-module-cut/run.py',ROOT/'archive/lessons/failure-cause-clustering.md']
+  selected=[p for p in HERE.rglob('*')if p.is_file()and '__pycache__'not in p.parts]+generated+[ROOT/'tools/eval/module_inputs.py',ROOT/'tools/eval/module_cut.py',ROOT/'archive/lessons/failure-cause-clustering.md']
   result_commit,paths=commit(f"WK: publish strict scheduler {result['compiled']} compiled/{result['admitted']} own/{result['closure_complete']} closed; keep link and image scopes",selected,phase)
   if result_commit is None:
    s.update(phase='strict result queued for shared WK publication; raw retained');STATE.write_text(json.dumps(s));return

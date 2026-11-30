@@ -115,7 +115,7 @@ def launch(state,revision,evidence):
     compile_jobs=inputs.get('compile_jobs',state.get('compile_jobs',4))
     load_jobs=inputs.get('load_jobs',state.get('load_jobs',4))
     parent=ROOT/'.build/wk-whole-kernel'/(name+'-run.py')
-    parent.write_bytes((ROOT/'experiments/wk-module-cut/run.py').read_bytes())
+    parent.write_bytes((ROOT/'tools/eval/module_cut.py').read_bytes())
     controller=ROOT/'.build/wk-whole-kernel'/(name+'-scoped.py')
     controller.write_bytes(subprocess.check_output(['git','show',revision+':tools/eval/busybox_scope.py'],cwd=ROOT))
     with (Path(state['output'])/'counts.csv').open() as stream:
