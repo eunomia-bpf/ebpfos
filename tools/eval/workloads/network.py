@@ -112,6 +112,16 @@ def merge_stream_progress(current,record):
     return current
 
 
+def adjacent_metrics(rows):
+    """Standard ratios retain arbitrary observed window labels."""
+    left,right=rows
+    result=dict(left_variant=left['variant'],right_variant=right['variant'])
+    for source,target in [('throughput','throughput_right_over_left'),('p99_ms','p99_right_over_left'),('median_ms','median_right_over_left')]:
+        a,b=left.get(source),right.get(source)
+        result[target]=float(b)/float(a)if a not in(None,'',0,'0')and b not in(None,'')else None
+    return result
+
+
 def within_boot_results(out,clients,events,switches,requested_seconds=30):
     """Keep every planned segment and all adjacent pairs, including missing data."""
     windows={r['segment']:r for r in segment_windows(events)};rows=[];pairs=[]
@@ -147,7 +157,7 @@ def within_boot_results(out,clients,events,switches,requested_seconds=30):
         for kind,side in series:
             adjacent=[r for r in rows if r['segment']in (index,index+1)and r['application']==kind and r['side']==side]
             arms={r['variant']:r for r in adjacent};image,upstream=arms.get('image'),arms.get('upstream')
-            pairs.append(dict(pair=index,left_segment=index,right_segment=index+1,
+            pairs.append(dict(**adjacent_metrics(adjacent),pair=index,left_segment=index,right_segment=index+1,
                 order='-'.join(r['variant']for r in adjacent),application=kind,side=side,
                 throughput_upstream_over_image=upstream['throughput']/image['throughput']if image and upstream and image['throughput']and upstream['throughput']is not None else None,
                 p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image and upstream and image['p99_ms']and upstream['p99_ms']is not None else None))
@@ -256,7 +266,7 @@ def within_boot_guest_results(out,events,*,include_build=True):
         for application in applications:
             adjacent=[r for r in rows if int(r['segment'])in(index,index+1)and r['application']==application]
             arms={r['variant']:r for r in adjacent};image,upstream=arms.get('image'),arms.get('upstream')
-            pairs.append(dict(pair=index,left_segment=index,right_segment=index+1,order='-'.join(r['variant']for r in adjacent),
+            pairs.append(dict(**adjacent_metrics(adjacent),pair=index,left_segment=index,right_segment=index+1,order='-'.join(r['variant']for r in adjacent),
                 application=application,side='selected',throughput_upstream_over_image=upstream['throughput']/image['throughput']if image and upstream and image['throughput']else None,
                 p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image and upstream and image['p99_ms']and upstream['p99_ms']is not None else None,
                 median_upstream_over_image=upstream['median_ms']/image['median_ms']if image and upstream and image['median_ms']and upstream['median_ms']is not None else None))
@@ -743,6 +753,7 @@ echo $? > /output/libmicro-loop.rc
     control=('/usr/bin/python3.12 /segment-control.py --entry-segments --library /libcomponent.so --marker /dev/console '
         '--segment-seconds '+str(a.segment_seconds)+' --switches '+str(a.within_boot_switches)+
         (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk or getattr(a,'postgres_data_disk',None) or getattr(a,'libmicro_data_disk',None) or getattr(a,'udp_hash4',False) else''))
+    if getattr(a,'global_then_cgroup',False):control+=' --global-then-cgroup'
     if getattr(a,'selection_cgroup',None):
         control+=' --selection-cgroup '+shlex.quote(a.selection_cgroup)+' --bootstrap-receipt /output/tx-1-1.json --bootstrap-plan /switch/image.tsv'
     if getattr(a,'retain_stored_addresses',False):
@@ -756,7 +767,7 @@ echo $? > /output/libmicro-loop.rc
     child=('$bb sh -c '+shlex.quote(captures['live']+'\nexec '+control)+' sh 1 1')if captures else control
     command=child if getattr(a,'image_only_segments',False)else('/image-link --result /output/tx-1-1.json --jit-metadata '+
         ('--load-verified-tiers 'if getattr(a,'load_verified_tiers',False)else'')+
-        ('--cgroup '+shlex.quote(a.selection_cgroup)+' 'if getattr(a,'selection_cgroup',None)else'')+
+        ('--cgroup '+shlex.quote(a.selection_cgroup)+' 'if getattr(a,'selection_cgroup',None)and not getattr(a,'global_then_cgroup',False)else'')+
         '/switch/image.tsv -- '+child)
     if getattr(a,'update_stream',None):
         command='/bin/busybox setsid '+control.replace('--entry-segments','--update-stream /update-stream.json')
@@ -1220,6 +1231,7 @@ def main():
     parser.add_argument('--seconds',type=int,default=30)
     parser.add_argument('--cpus',default='0-3')
     parser.add_argument('--guest-vcpus',type=int,default=4,help='vCPUs within the frozen kernel NR_CPUS limit')
+    parser.add_argument('--global-then-cgroup',action='store_true',help='same loaded graph: image/global/cgroup in one boot')
     parser.add_argument('--selection-cgroup',help='scope the segmented component and PostgreSQL postmaster to this guest cgroup')
     parser.add_argument('--postgres-clients',type=int,default=16)
     parser.add_argument('--postgres-threads',type=int,default=4)
@@ -1276,6 +1288,7 @@ def main():
     parser.add_argument('--m10-data-disk',type=Path,help='existing ext4 input, QEMU snapshot writes')
     parser.add_argument('--m10-rounds',type=int,default=13)
     a=parser.parse_args()
+    if a.global_then_cgroup:a.within_boot_switches=2
     if a.delay_calibration:return delay_calibration(a)
     if a.report_only:
         out=a.tree/'raw/driver-upgrade'/a.run

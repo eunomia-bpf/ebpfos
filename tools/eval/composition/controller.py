@@ -234,7 +234,9 @@ def segment_windows(args,result,marker,*,lib=None,link=-1,policies=(),functions=
     transitions=[];selections=[];current=0
     callback_child=None
     for index in range(args.switches+1):
-        selected=index%2 if lib is not None else 0;variant='upstream'if selected else'image'
+        sequence=getattr(args,'global_then_cgroup',False)
+        selected=index if sequence and lib is not None else index%2 if lib is not None else 0
+        variant=('image','global','scoped')[index]if sequence else'upstream'if selected else'image'
         memory(('before-update'if lib is not None else'before-control-boundary')if index else'initial',index,variant)
         if index:
             if lib is not None:
@@ -267,7 +269,7 @@ def segment_windows(args,result,marker,*,lib=None,link=-1,policies=(),functions=
         emit('end',index,variant)
         memory('segment-end',index,variant)
     result.update(functions=len(functions),operations=len(maps),transitions=transitions,selections=selections,
-                component_loads=int(lib is not None),policy_loads=2 if lib is not None else 0,
+                component_loads=int(lib is not None),policy_loads=len(policies) if lib is not None else 0,
                 image_only_control=lib is None,segments=args.switches+1)
     return result
 
@@ -527,8 +529,9 @@ def entry_segments(args):
     lib.rt_kernel_rule_update.argtypes=[C.c_int,C.c_int,C.c_int]
     lib.rt_component_link_detach.argtypes=[C.c_int]
     lib.rt_component_rule_info.argtypes=[C.c_int,C.POINTER(C.c_uint64),C.POINTER(C.c_uint32),C.POINTER(C.c_uint32),C.POINTER(C.c_uint32)]
+    sequence=getattr(args,'global_then_cgroup',False)
     inventory=json.loads(subprocess.check_output([str(args.bpftool),'-j','link','show']))
-    original=next(row for row in inventory if row.get('type')==('kernel_rule'if args.selection_cgroup else'entry') and
+    original=next(row for row in inventory if (row.get('type')in('entry','kernel_rule')if sequence else row.get('type')==('kernel_rule'if args.selection_cgroup else'entry'))and
         any(p['pid']==os.getppid() for p in row.get('pids',[])))
     if args.selection_cgroup:
         types=native_btf(lib)
@@ -569,11 +572,13 @@ def entry_segments(args):
             lib.rt_cgroup_rule_program.argtypes=[C.c_int,C.c_uint32,C.c_void_p,C.c_uint32]
             result['selection_scope']=dict(cgroup=str(args.selection_cgroup),cgroup_id=os.fstat(scope).st_ino)
         else:result['selection_scope']=dict(cgroup=None,cgroup_id=None)
-        for selection in (0,1):
-            fd=checked(lib.rt_cgroup_rule_program(scope,selection,None,0)if scope else lib.rt_kernel_rule_query_program(None,0,selection,None,0),'selection policy')
+        choices=(('global',0),('global',1),('cgroup',1))if sequence else tuple(('cgroup'if scope else'global',selection)for selection in(0,1))
+        for kind,selection in choices:
+            fd=checked(lib.rt_cgroup_rule_program(scope,selection,None,0)if kind=='cgroup'else lib.rt_kernel_rule_query_program(None,0,selection,None,0),'selection policy')
             opened.append(fd);policies.append(fd)
+        if sequence:result['selection_scope']=dict(cgroup=None,cgroup_id=None,scoped_predicate_cgroup=str(args.selection_cgroup),scoped_predicate_cgroup_id=os.fstat(scope).st_ino,policy_sequence=['image','global','scoped'])
         switch_marker(args,marker,'prepared_graph_begin',0,'image')
-        link=checked(lib.rt_kernel_rule_link(policies[0],C.byref(version),1,scope),'prepared graph')
+        link=checked(lib.rt_kernel_rule_link(policies[0],C.byref(version),1,0 if sequence else scope),'prepared graph')
         switch_marker(args,marker,'prepared_graph_end',0,'image')
         result['resident_during_baseline']=dict(ownership='outer publisher plus retained graph/program and operations FDs',function_program_ids=[row['prog_id']for row in original['members']],operations_map_ids=original['operations_ids'],reclamation_claim=False)
         return segment_windows(args,result,marker,lib=lib,link=link,policies=policies,
@@ -767,6 +772,7 @@ def main():
     for name in ('library','a-plan','a-log','b-plan','b-log','cgroup'):
         parser.add_argument('--'+name,type=Path)
     parser.add_argument('--entry-segments',action='store_true')
+    parser.add_argument('--global-then-cgroup',action='store_true',help='three existing policies: image, global candidate, cgroup candidate')
     parser.add_argument('--update-stream',type=Path,help='ordered retained packages staged in empty scopes')
     parser.add_argument('--native-btf-exit-probe',action='store_true',help='diagnose Native BTF/Python exit without loading a component or running applications')
     parser.add_argument('--image-only-segments',action='store_true',
@@ -814,6 +820,7 @@ def main():
     parser.add_argument('--fixed-seconds',type=float,default=80)
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
+    if args.global_then_cgroup:args.switches=2
     if args.cycles<0 or args.hold_ms<0 or args.fixed_seconds<0:parser.error('nonnegative cycles/hold/control duration required')
     if args.dry_run:
         chosen=holder_selection(args)

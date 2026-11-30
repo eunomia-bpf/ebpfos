@@ -72,3 +72,14 @@ Rule/database cgroup13,1trusted/0verified root,publication/restoration1/1/errors
 Raw5secondwarmup processed0transactions/0failed (NaNpercentage);it does not establish effective prewarming at256clients. Formalcohort above completedactualwork andallwindows remain. Whole-run hostcontention lacks8finalvCPUsamples;3.278945swaitcovers109.481938slast-readable rather than115.474442sfullrun. These limits are retained without rerunning or tuning the cohort.
 
 Fresh result review independently decoded8PGlogs/all16networkarrays(536714observations),exactly reproducingall15windows,totalcounts andratios. Database stop0/noBUG/Oops/panic/OOM.97program observations,79withsched_tick,allrun_cnt/run_time_ns0 do notproveexecution ornonexecution. Existing nohardwarewitness/warmup0/hostmisses/limitedticksemantics caveats stand;no rerun needed.
+
+
+## Coordinator17:35UTC: image/global/PostgreSQL-only comparison
+
+RQ3/RQ7: does selecting the same tick semantic for PostgreSQL preserve a different latency/throughput tradeoff in its neighbours than applying it globally? Earlier128/256client image/scoped/image cohorts did not measure global publication and cannot answer this comparison.
+
+Reuse the exact retained sched_tick package and256client settings:8vCPU (frozen CONFIG_NR_CPUS maximum),4GiB,256pgbench clients/8threads/-N/-Mprepared/max_connections288,host0–15. No compiler/image/kernel rebuild. One boot has three30s windows in the requested order:image default,global candidate,PostgreSQL-only candidate. All services keep running across both updates;final detach restores image. PostgreSQL remains/database,nginx/Redis root. Report every service throughput/p99,counts/errors/amcheck,scope/policy/update/detach andhost observations. A finite3s-window setup run precedes the single fullcohort.
+
+Existing global rule holds one resident graph. Its three existing query programs select Native0 globally,candidate1 globally,then candidate1 only for/database (0 elsewhere). One atomic policy update per boundary changes the same link;no new kernel/loader/query interface. Initial graph staging and restore occur before measured windows;the graph remains resident during image0. This is the existing pre-7.0 tick lazy-to-immediate branch specialization,not a complete PREEMPT_NONE build. No16core/96core scaling orper-entry execution proof is inferred.
+
+Global and scoped publication are the necessary matched alternatives. Positive,mixed,flat orcontradictory numbers all remain;there is no result-selection rule or extra baseline. Hypothesis:PostgreSQL keeps a throughput gain while limiting the global variant's neighbour costs. A cost orflat result bounds that prediction. This supporting experiment directly tests the scope argument. Single order/onecohort/sharedhost/native-vs-BPF andpossibleineffective5s256client warmup limit attribution;all actual warmup andwindow data will be reported. No quiet-host selection or tuning. Fresh plan review pending before guest.

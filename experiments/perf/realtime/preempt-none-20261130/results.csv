@@ -37,3 +37,4 @@ host,network-dry-run,0,,,,,8 vCPUs;128 clients;8 threads;simple-update;max_conne
 3001,application-window-256,0,postgres/selected,2,10390.961340944988,79.076,image;8vCPU/256clients;host_loadmax=10.13;vcpu_wait_ms=473.06559
 3001,whole-cohort-256,0,postgres,all3,,,1012576transactions/0failed;amcheck0;2updates3.131498/13.060276ms;detach0;8000Rediskeysmatch;clienterrors0;35937networklatecompletions;6procchildrenobservererrors
 3001,warmup-256,0,postgres,,,,5secondwarmup0processed/0failed;does not establish effective prewarming
+host,global-scoped-network-dry-run,0,allservices,,,,one resident graph/image-global-database policies;8vCPU256clients;pycompile andshellsyntax0

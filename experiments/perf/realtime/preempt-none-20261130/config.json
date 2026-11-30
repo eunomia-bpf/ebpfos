@@ -31,5 +31,23 @@
     "switches": 2,
     "package": "/workspaces/store/trees/edit-loop-native/raw/preempt-none-20261130/package",
     "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/preempt-none-256-20261130"
+  },
+  "global_scoped_256": {
+    "assignment": "coordinator2026-11-30 17:35UTC item1",
+    "variants": [
+      "image",
+      "global",
+      "scoped"
+    ],
+    "scope": "/sys/fs/cgroup/database",
+    "guest_vcpus": 8,
+    "host_cpus": "0-15",
+    "clients": 256,
+    "threads": 8,
+    "max_connections": 288,
+    "memory_mib": 4096,
+    "segment_seconds": 30,
+    "package": "/workspaces/store/trees/edit-loop-native/raw/preempt-none-20261130/package",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/preempt-global-scoped-256-20261130"
   }
 }
