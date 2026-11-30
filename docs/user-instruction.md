@@ -2295,3 +2295,11 @@ original job numbers and counts rather than changing the source records.
 - 2026-11-29 ~23:55 UTC，operator：「看看历史上总共都做了啥? 包括之前的 POC 和所有内容, 以及现在的所有实验数据」
 
 - 2026-11-30 ~00:20 UTC，operator（协调员说明原地清除快照需要约 270 GB 临时空间之后）：「必须想办法删掉, 然后恢复 workspace 在 will 本地的状态, 反正你想办法」。协调员据此：will 到 um760 的 pod 网络实测约 9 MB/s，搬到别的节点要 20 小时以上，因此在 will 本地处理。Workspace 暂停（Deployment 缩到 0），卷单独挂在 will 上，按 64 MiB 分块读出、丢弃、写回卷头（每块先写入 will 本地日志并落盘）。两个快照已标记删除，丢弃会同时清掉它们在这一段的数据，快照里的数据就这样移进卷头，然后删除快照记录，最后在 will 上恢复 Workspace。记录：spark-manage docs/configuration-decisions/2026-11-30-ebpfos-dev-snapshot-flatten.md。
+
+- 2026-11-30 ~05:00 UTC，operator：「完整说说现在的所有故事和实验, 假设我没有任何背景」
+
+- 2026-11-30 ~05:20 UTC，operator（针对协调员的全貌汇报）：「Native：同一份源码的原生编译版，带着我们的内核改动，用作对照和信任层。不需要提及这个吧? 这个不是设计里面的一部分? 项目历程 也不重要, 我要按照论文的形态说? 另外我们的 case study  有些例子不止这么点吧? 一个提案在完整 Linux 内核编译上快了 1.57 s（0.84%），在 LLVM 上快了 40.9 s（4.9%），予以保留；在 npm 上慢了 19.2 s，撤回 不应该撤回? 这个不是正好说明我们需要 per policy? 作用域组件把对照的超期比例减了一半以上，但还输给 PREEMPT_RT。 我们要正面描述, 接近 PREEMPT_RT? 我们所有做过的 usecase 都要说. 上游 ext4 在 PostgreSQL 下变慢 不允许撤回任何结果, 以后记住, 我来挑选结果. 作用域臂的计时行也要变成可用状态 谁允许你 disable 的?」协调员据此：所有结果照数字报告、由 operator 挑选，记录与 lane 规则里不再给结果打 KEEP/WITHDRAW；`experiments/perf/realtime/run.py` 的 `timing_usable` 门槛（USECASE 在 11-23 20:01 自加，8f4bb0ee4b）去掉，作用域臂用已有计时行重算；同一改动在不同负载上方向不同的结果按"按作用域发布"的理由写。
+
+- 2026-11-30 ~05:40 UTC，operator：「1. case 3：作用域组件要稳定压到 PREEMPT_RT 的水平；2650 那组要在干扰负载完整的条件下再确认，重跑要你点头。没必要吧? 你准备整理好代码开源; 例子没做的还可以继续做, , 最好性能, 功能啥的有显著进展; 作用域组件要稳定压到 PREEMPT_RT 的水平 这个不太重要了, 差不多就行」协调员据此：case 3 按现有数字收尾；准备开源（整理代码与文档，公开仓库等 operator 的话）；没做的例子继续做，目标是性能或功能上的显著进展。
+
+- 2026-11-30 ~06:02 UTC，operator：「代码和实验去整理好; 然后还没做的实验让 cdex 补充; 垃圾先删掉」协调员据此：先删垃圾（临时文件、中断留下的半成品、重复副本和可再生的中间产物，删前核对没有记录引用；测量原始数据保留），再整理代码与实验，没做的实验交给 assistant lane。
