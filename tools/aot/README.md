@@ -209,8 +209,9 @@ original source sections and derives private helper lifetimes from their
 actual callers. `bisect_imports.py` diagnoses missing imports after a real
 link failure; its optional subset is a diagnostic rather than an image tier
 policy. Output-only bisections skip timing clock requirements and do not
-collect coverage figures. MEASURE owns the coverage command.
-The resource, evidence and publication rules are in [AGENTS.md](../../AGENTS.md).
+collect coverage figures. Coverage is produced by the
+[measurement command](../../docs/measurement.md).
+The [repository guide](../../README.md) describes image builds, queued work and KVM execution.
 
 After a backend repair, `census.py --reuse-prepared PREVIOUS
 --reemit-codegen` emits fresh objects from the retained `load.bc` files.

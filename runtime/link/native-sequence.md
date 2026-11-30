@@ -2,8 +2,8 @@
 
 C6 carries x86 inline assembly through the LLVM BPF backend. These programs
 require privileged trusted loading: the normal verifier must reject a native
-sequence because it does not reason about its bytes. Repository and tier rules
-are in [AGENTS.md](../../AGENTS.md) and [the staged plan](../../docs/design/staged-plan.md).
+sequence because it does not reason about its bytes. The tier architecture
+is described in [the staged plan](../../docs/design/staged-plan.md).
 
 One sequence occupies one eight-byte BPF instruction: `code=0x85`
 (`BPF_JMP|BPF_CALL`), `dst_reg=0`, `src_reg=5`

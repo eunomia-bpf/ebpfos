@@ -1,7 +1,6 @@
 # Compiled call linking
 
-Rules and architecture: [AGENTS.md](../../../AGENTS.md),
-[design.md](../../../docs/design.md). Build with `sh build.sh /path/to/link`.
+Architecture: [design.md](../../../docs/design.md). Build with `sh build.sh /path/to/link`.
 
 ```
 link --root caller.bc --provider callee.bc --provider helpers.bc \

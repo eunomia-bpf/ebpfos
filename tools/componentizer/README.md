@@ -19,5 +19,5 @@ python3 tools/compiler.py whole-kernel split --executable /var/tmp/function-spli
 
 Python callers can import library functions directly, or use
 `componentizer.driver.command(area, operation, *arguments)` to construct a
-subprocess invocation. Tests remain directly runnable. Rules live in
-[AGENTS.md](../../AGENTS.md).
+subprocess invocation. Tests remain directly runnable. Build and run commands
+are documented in the [repository guide](../../README.md).

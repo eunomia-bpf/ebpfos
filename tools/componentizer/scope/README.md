@@ -84,7 +84,7 @@ snapshot compiler with the existing direct-mode recipe, then use the shared
 whole-image linker and KVM loader. The experiment's current state and the
 single-census handoff are in
 [the analysis](../../../archive/experiments/compiler/p-verifier-scope-20261026/analysis.md).
-Repository execution and coordination rules are in [AGENTS.md](../../../AGENTS.md).
+Build and execution instructions are in the [repository guide](../../../README.md).
 The live module keeps the saved-data `read_rows` and `summarize` functions;
 the archived scan/variant builder is outside the current command registry.
 The companion old extraction builder is retained at

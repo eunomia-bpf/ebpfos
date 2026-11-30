@@ -1,6 +1,6 @@
 # Assembly and call diagnostics
 
-Rules: [AGENTS.md](../../../AGENTS.md), [design](../../../docs/design.md).
+Architecture: [design](../../../docs/design.md).
 The native import, dispatch and arena pipeline was removed. Its former
 interface and measurements are [history](../../../archive/history/toolchain-before-end-state/indirect/README.md).
 
