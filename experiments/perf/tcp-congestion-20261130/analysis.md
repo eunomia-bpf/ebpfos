@@ -316,3 +316,34 @@ transaction summary. network_report now writes that summary before exit1;
 This retained-data invocation reports passed=false and upgrade_executed=false,
 keeping correctness and table errors visible. Timing CSV/latency files are
 unchanged; no correctness condition was weakened or deadline increased.
+
+## Full-map correction and queued load checks (2026-11-30)
+
+Job3020 ended1 in2.936769008s with distinct outcomes: CUBIC6 entries,
+6 operations rows,0 native/producer failures; BBR0 entries with1 compose
+failure (missing member unit bbr_check_probe_rtt_done). Prior9-callback
+units omitted8 private component members needed by the full linker.
+CUBIC now has1 object/122264bytes and a real .maps/__ops_cubictcp map.
+
+Job3026 sends all17 BBR members through the same Source producer, then
+existing full component/linker/packager/binding APIs. It ended0 in
+11.117079924s:9 callback entries,17 members,9 operations rows,0 native
+or producer failures. One bound object331576bytes has1 actual operations
+map. No algorithm body, Native image, verifier or budget changed; no original
+unchecked field authority was introduced. All earlier metadata-only/failing
+results remain in this record. composition-results.json preserves both
+3020 arms and3026.
+
+Targeted4-vCPU4096-MiB load/publish/restore checks are queued:3025 CUBIC,
+3027 BBR. Both publish into empty cgroups without executing the algorithm
+on sockets. Dry scripts pass shell syntax and6 file paths each (2205/2201
+bytes). Runtime loaded tier, populated root/map and link/restore counts
+remain unknown until the actual receipts arrive. No new timed cohort yet.
+
+BBR semantic activation also needs more than map preparation. Frozen
+operations.c:228-231 inherits each original callback when its supplied FD
+is0. Thus the9-field BBR overlay alone retains original CUBIC cong_avoid/
+pkts_acked; the latter must not mutate BBR private state. Fresh initialization,
+correct obsolete-slot semantics and actual socket binding remain explicit
+requirements before any BBR execution claim. No CUBIC state is reinterpreted
+as BBR, and no ad hoc socket hook/state shortcut has been added.

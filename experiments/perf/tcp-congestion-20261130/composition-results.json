@@ -1,0 +1,49 @@
+{
+  "cubic": {
+    "algorithm": "cubic",
+    "entries": 6,
+    "native": 0,
+    "producer_failures": [],
+    "operations_rows": 6
+  },
+  "bbr": {
+    "algorithm": "bbr",
+    "entries": 0,
+    "native": 0,
+    "producer_failures": [
+      {
+        "component": "operations:cubictcp",
+        "members": [
+          "bbr_check_probe_rtt_done",
+          "bbr_cwnd_event_tx_start",
+          "bbr_get_info",
+          "bbr_init",
+          "bbr_init_pacing_rate_from_rtt",
+          "bbr_lt_bw_interval_done",
+          "bbr_lt_bw_sampling",
+          "bbr_main",
+          "bbr_min_tso_segs",
+          "bbr_packets_in_net_at_edt",
+          "bbr_quantization_budget",
+          "bbr_reset_probe_bw_mode",
+          "bbr_set_pacing_rate",
+          "bbr_set_state",
+          "bbr_sndbuf_expand",
+          "bbr_ssthresh",
+          "bbr_undo_cwnd"
+        ],
+        "stage": "producer_error",
+        "reason": "compose: pipeline bug; see /workspaces/store/trees/edit-loop-native/raw/tcp-bbr-cubic-table-20261130/corrected-composition/component-0/compose.pipeline-bug.json",
+        "logs": "/workspaces/store/trees/edit-loop-native/raw/tcp-bbr-cubic-table-20261130/corrected-composition/component-0"
+      }
+    ],
+    "operations_rows": 0
+  },
+  "bbr_all_members": {
+    "entries": 9,
+    "native": 0,
+    "producer_failures": [],
+    "members": 17,
+    "operations_rows": 9
+  }
+}

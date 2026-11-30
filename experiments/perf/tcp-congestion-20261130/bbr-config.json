@@ -21,8 +21,9 @@
   "image_build": false,
   "socket_binding": "Requires demonstrated frozen owner binding and initialization of fresh BBR private state; current CUBIC bytes cannot be reused as BBR state.",
   "packet_delay_us": 20000,
-  "package": "/workspaces/store/trees/edit-loop-native/raw/tcp-bbr-cubic-table-20261130/package",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/tcp-bbr-cubic-table-20261130/corrected-full-composition/package",
   "emitted_callbacks": 9,
   "compiled_component_members": 17,
-  "operations_rows": 9
+  "operations_rows": 9,
+  "activation_pending": "Fresh BBR state and stable socket binding required. Frozen operations update inherits original callbacks when FD0; explicit handling of obsolete CUBIC cong_avoid/pkts_acked is needed before whole-BBR semantics."
 }

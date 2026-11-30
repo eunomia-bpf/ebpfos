@@ -17,7 +17,7 @@
   "whole_implementation": "All six CUBIC-specific callbacks, with upstream private helper bodies compiled from the same translation unit; the generic tcp_reno_undo_cwnd dependency remains unchanged.",
   "abi_port": "Frozen callback API delivers TX_START via one-argument cwnd_event_tx_start. Adapt the upstream event callback to that existing signature and rename its ops/BTF references; no new hook or runtime guard. Remaining functions use v6.12 source.",
   "private_state": "struct bictcp text identical between upstream and frozen image; existing socket private-storage layout remains unchanged.",
-  "package": "/workspaces/store/trees/edit-loop-native/raw/tcp-cubic-v6.12-20261130/package-operations",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/tcp-cubic-v6.12-20261130/corrected-composition/package",
   "scope": "Six-field CUBIC replacement in nginx task/cgroup view. Socket ownership and immunity of Redis ACK processing are not assumed; report stopped callback socket/comm observations.",
   "applications": [
     "nginx",
@@ -56,5 +56,6 @@
     "sock_common.skc_num": 14,
     "sock_common.skc_family": 16
   },
-  "socket_btf_source": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux; recursively resolve anonymous struct/union members of sock_common"
+  "socket_btf_source": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux; recursively resolve anonymous struct/union members of sock_common",
+  "package_revision": "Full existing native-component packager emits actual operations map; fixes metadata-only attempt3017."
 }
