@@ -264,6 +264,10 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 **Memcached 后续依赖与 host 准备（2972 / host，bad62b714f）**：2972 暂存四项 libevent 包 rc **0**；host loader 随后仍报缺 `libevent-core-2.1.so.7`、client rc **127**，其传递依赖已加入同一 staging。组件 host dry-run rc **0**；同一 receive 实现按该服务特化 port **11211** / 不生成 HTTP Date，HTTP 默认仍为 **8080** / Date 开启。此时仍无 guest 与吞吐/p99 观测；两次 client rc 127 是独立保留的准备诊断。
 
+**Memcached 的运行依赖、组件与 KVM preflight（2978/2979/2982，dcb62ce905、b9869f66a7）**：2978 运行依赖 staging rc **0**，host client 已可加载；2979 producer rc **0**、产出 inet_accept/tcp_close **2 entries**。host pycompile 与独立 prepare-only 均 rc **0**，seed 在真实 11211 连接可用后才写入，修正的是 daemonize/listen 的准备竞态。
+
+2982 KVM preflight rc **0**：**2 个实际 fast GET / 564 B**，五种替代形式、fragment 和发布前后响应与原版匹配，完整性不符 **0**。官方 memtier **1 s** setup load 完成 **234,986 GET、234,931.97 ops/s、p99 0.551 ms、misses 0**；kernel queued **234,986 回复 / 66,266,052 B**。实际 **2 trusted / 0 verified、发布恢复 2/2、错误 0**；shutdown **0**、drain **0.101455 s**、结束进程/socket **0/0**，nginx peer 在 root cgroup。wakeup **0** 只覆盖记录的 leader IDs。这是一秒准备观测，五对 cohort 的吞吐/p99 尚未发布，不提供候选相对原版的性能比或 verifier 证明。
+
 ### Case 2 agent 以普通用户改自己的内核 —— 部分
 
 计划的决定性数字：
@@ -790,6 +794,10 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 Memcached client 运行依赖诊断 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（2bbd07fd9c） | client --version rc 127；缺 libevent core/extra/pthreads/openssl 四项运行依赖；同一 staging 已补依赖；rps/p99 未测 |
 | case 1 Memcached libevent runtime 准备 | 2972 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（bad62b714f） | rc 0；暂存 4 个 libevent 包，随后发现的 libevent-core 传递依赖已加入 staging；host component dry-run rc 0；无 guest 吞吐/p99 |
 | case 1 Memcached client 传递依赖诊断 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（bad62b714f） | client rc 127，残留缺 libevent-core-2.1.so.7；原诊断保留；rps/p99 未测 |
+| case 1 Memcached event-core 准备 | 2978 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（dcb62ce905） | rc 0；运行依赖包就绪，host client 可加载；尚无 cohort 性能结果 |
+| case 1 Memcached receive 组件 | 2979 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（dcb62ce905） | producer rc 0、2 entries（inet_accept/tcp_close）；port 11211、不生成 HTTP Date；未据此声称 guest 执行 |
+| case 1 Memcached guest adapter 准备 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（dcb62ce905） | pycompile/prepare-only rc 0；seed 等真实 11211 连接可用，保留 5 s socket timeout；不计吞吐窗口 |
+| case 1 Memcached KVM preflight | 2982 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（b9869f66a7） | rc 0；2 fast GET / 564 B，五替代形式+fragment 匹配、完整性 0；官方 1 s load 234,986 GET / 234,931.97 ops/s / p99 0.551 ms / misses 0；queued 234,986 / 66,266,052 B；trusted 2/verified 0、发布恢复 2/2、错误 0；shutdown 0、drain 0.101455 s、pids/sockets 0；leader-only wakeups 0；非五对 cohort |
 | case 1 Apache 应用准备 | 2927 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 0；Apache 2.4.58-1ubuntu8.20、APR 1.7.2-3.1ubuntu0.1、APR-util 1.6.3-1.1ubuntu7.1，1,539 kB 包；未编译组件/镜像 |
 | case 1 Apache 首次 preflight | 2929 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1、ConnectionReset104；原版预热 1 请求/5.01 s（0.20 req/s）、39 read errors / 1 timeout，时延样本缺失；trusted 2、发布恢复 2/2、错误 0；关闭后 sockets 0 |
 | case 1 Apache 原版诊断 | 2931 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1；0 请求/5.01 s、81 read errors / 0 timeout；31 UID 查找失败、31 child abort、31 缺 libgcc_s unwind；无组件；正常关闭 0 / sockets 0 |

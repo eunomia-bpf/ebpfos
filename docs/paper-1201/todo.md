@@ -835,3 +835,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA（Memcached 准备，2969 / 2bbd07fd9c）：包暂存 rc 0，memcached 1.6.24-1ubuntu0.3、memtier 2.6.1；host client --version 因缺 libevent 四项运行依赖 rc 127，原记录保留、staging 已补依赖。两项准备/诊断加入总表，现 166 行；guest 吞吐/p99 仍未测。socket-backlog/Neper（52f7859fb2）和完整 CUBIC（3811bf5f32）为准备计划，无 guest 结果；CUBIC 另记录 frozen CONFIG_NET_SCHED 未启用、host unshare/tc 权限不足的路径依赖，未替换试验网络条件。
 
 2026-11-30 DATA（bad62b714f、2aea4db1c2）：2972 暂存 4 个 libevent 包 rc 0，host client 仍因 libevent-core-2.1.so.7 缺失 rc 127；component host dry-run 0，无 guest 吞吐/p99。backlog producer 2976 rc 0 / 1 entry，Neper 准备 2977 rc 0 / static getaddrinfo warning；冻结源码/configuration 的 _cond_resched return 0 与 __might_resched 空，使预期 yield 不参与，未启动 guest 比较。四项均入汇总，原诊断保留，总表 170 行。实现 lane 接续 ext4 overwrite 源码准备，尚无本地运行结果。
+
+2026-11-30 DATA（dcb62ce905、b9869f66a7）：2978 dependencies rc 0、2979 producer rc 0 / 2 entries、host prepare-only 0；2982 KVM preflight rc 0，2 fast GET / 564 B，官方 1 s setup 234,986 GET、234,931.97 ops/s、p99 0.551 ms、misses 0，queued 234,986 / 66,266,052 B。trusted 2/verified 0、发布恢复 2/2、错误 0、正常 drain 0.101455 s，leader-only wakeups 0；五对 cohort 结果未发布。四项加入用例总表，现 174 行。
