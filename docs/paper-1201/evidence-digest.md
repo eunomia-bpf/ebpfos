@@ -23,6 +23,7 @@
 | TCP task view | CUBIC **6/6 entries+1/1 ops** 回滚；**1 nginx socket** callback命中；仍有 **4 WAIT/256of512键不符**，job1。 | 3035 | [CUBIC](../../experiments/perf/tcp-congestion-20261130/analysis.md) · `a08e297386` |
 | TTWU_QUEUE服务 | global-off对首窗：nginx **+17.245% RPS/−76.046% p99**，PG **+69.737% TPS**；scoped PG **89,609.926130 TPS**。首窗PG warmup **0tx**，固定顺序、两发布各1trusted/0verified，无body-hit。 | 3056 | [TTWU](../../experiments/perf/realtime/scheduler-scopes-20261130/ttwu-analysis.md) · `2423a9ad29` |
 | slab-free zeroing两root | PG global/scoped **11,203.873633/10,842.923945 TPS**；scoped/global **−3.221651%**，HTTP selected/peer **−5.514381%/−6.216995%**；**2trusted/0verified**，warm0tx、无per-object erasure见证。 | 3073 | [slab](../../experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md) · `41b6766afd` |
+| DNS功能预检 | **10完整response比较/0mismatch、2fast replies/100wireB**；actual **2trusted/0verified**。正式5pairs待出，setup QPS不作paired gain。 | 3078 | [DNS](../../experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md) · `172c0b25c1` |
 
 **读法**：只作数字选择页；完整逐臂、准备、失败及缺失均保留在§九和链接记录。比值方向按行定义；共享host/顺序窗不等于独立因果。Fast paths限固定key/payload；case3为保留计时且有findings/缺失；view/gVisor跨image/host单臂。Trusted compat是隔离，不是verification；verified view不代表所有callee或全kernel均verified。
 
@@ -1303,6 +1304,17 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 
 首次finite KVM **3077 rc1 /7.684671s**，unbound-version因缺 **libprotobuf-c.so.1** 在application start/publication/metrics前结束。该library实际已staged，原unbound_files只交binaries给shared resolver，host-default ldd找不到staged-only库。USECASE按既有Memcached payload方式补交staged library families再解transitive dependencies，修的是runner payload mapping，不改component/workload/oracle/benchmark；原3077保留、后续用fresh preflight2，无component rebuild或formal cohort replay。此发布点仍无应用/byte-fallback oracle通过、actual tier/publication或科学吞吐结论，不能把host版本成功和producer0当作guest执行。
 
+**DNS finite KVM3078 / preflight2**（172c0b25c1）：worker **rc0 /19.158412s**，actual **2trusted/0verified、2/2 entries发布恢复、相关errors0、controller0**；Unbound在/unbound、peer nginx root。保留的 **10** 次完整Native/actual response byte比较均相同：before/after、两种transaction IDs、三类fallback、fragment及两pipeline replies；两次实际fast replies的counter delta为 **2hits/100wire bytes**，IDs **0/65535**。这只是有限抽样byte比较，不是benchmark每query body验证；trusted compat提供隔离而非verification。DATA已逐对解码原hex并比较10组bytes、核对actual publication及shutdown。
+
+官方client原输出分别保留Query Statistics与Connection Statistics，单位以下均为ms，不能把TCP connection latency当query latency；这两段只是setup，不做配对收益比：
+
+| setup phase | runtime s | sent/completed | completed queries/s | lost / NOERROR | query mean/min/max/stddev ms | connection attempts/success | connection mean/min/max/stddev ms |
+|---|---:|---:|---:|---|---|---|---|
+| official1s preflight | 1.000839 | 7410/7410 | 7403.788222 | 0 / 7410 | 0.085/0.005/1.498/0.053 | 4/4 | 200.336/2.267/365.059/191.022 |
+| Native5s warmup | 5.000680 | 37157/37157 | 7430.389467 | 0 / 37157 | 0.126/0.012/2.791/0.059 | 4/4 | 146.386/5.541/286.408/120.485 |
+
+两段官方average packet size均request **32B**、response **48B**；kernel上述wire-byte counter独立保留，不混用分母。原output缺 **query-interrupted**、无per-query **p99**，两者unknown而不是0或由max估算。shutdown **0**，drain **0.108930322s**，running PIDs/socket entries **0/0**。3077缺库失败保留，未重建component/正式cohort。正确payload后的两个formal control/candidate launch host dry-runs均 **0**；后续5 alternating pairs/30s每arm仍待正式结果，不以这两个setup绝对值称性能加速。DATA核对raw/dns-tcp-20261130/preflight2/result.json与原dnsperf-preflight.txt/dns-warm.txt及3078 worker receipt。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1485,6 +1497,8 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 | case 1 DNS receive组件实际producer | 3076 | `experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md`、`results.csv`（7e7eb63a56） | rc0/13.700012s、exact2roots inet_accept/tcp_close；auto非actual load tier，未改image/Native；无guest byte oracle或吞吐结论 |
 | case 1 DNS candidate/control launch host准备 | host | `experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md`、`results.csv`（7e7eb63a56） | 两generated launches rc0/sh-n0；脚本Unbound在/unbound、nginx root、official5s warmup；仍是host输入准备 |
 | case 1 DNS finite KVM第一次payload回执 | 3077 | `experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md`、`results.csv`（78c7d4662e） | rc1/7.684671s，缺libprotobuf-c.so.1、application start/发布/计时前结束；已staged库未纳入resolver payload映射，原失败保留；named runner defect修复后fresh preflight2，非verifier拒绝或已测性能 |
+| case 1 DNS finite KVM第二次preflight | 3078 | `experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md`、`results.csv`（172c0b25c1） | rc0/19.158412s、10full-byte compares0mismatch/2fasthits100wireB/ID0-65535；actual2trusted0verified/2/2/errors0/controller0；1s DNSperf7410completed/7403.788222QPS/0lost，5sNative37157/7430.389467/0lost，全部query-vs-connection latency见上表；p99/interrupted未知，shutdown0/drain.108930322s/PIDs0sockets0；setup非paired gain |
+| case 1 DNS corrected-payload正式launch host准备 | host | `experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md`（172c0b25c1） | formal control/candidate两host dry-runs0；同protocol/component/client settings、5pairs/30s每arm待正式cohort；3077失败保留，无component rebuild/formal replay |
 | case 2 atime-filter-order-r3 | 1516 | `experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-cohort-rejudgement.csv` 的 job 1516 行、`case2-cohort-arms.csv`（78289b0587） | 配对差列 0 项：缺失 s；中位 缺失；host load1 control [20.0, 20.0] / candidate [20.42, 20.42]；Both arms incomplete;no successful pair. |
 | case 2 clockevents-compact-fallback-r3 | 1533 | `experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-cohort-rejudgement.csv` 的 job 1533 行、`case2-cohort-arms.csv`（78289b0587） | 配对差列 0 项：缺失 s；中位 缺失；host load1 control [23.96, 23.96] / candidate [31.03, 31.03]；Both arms incomplete;no successful pair. |
 | case 2 atime-filter-order-r3 | 1578 | `experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-cohort-rejudgement.csv` 的 job 1578 行、`case2-cohort-arms.csv`（78289b0587） | 配对差列 0 项：缺失 s；中位 缺失；host load1 control [28.38, 28.38] / candidate [16.49, 16.49]；Both arms incomplete;no successful pair. |
