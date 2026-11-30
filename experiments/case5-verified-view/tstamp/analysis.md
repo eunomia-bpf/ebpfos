@@ -59,16 +59,19 @@ than always agreeing; `body-verify.csv` carries both rows.
 `view-selection-20261128/publication-1622.csv` (1,368 verified names, 1,334
 bound entries in the retained run) is the actual list. Of the 401 indexed
 post-v7.1.8 fixes, 63 touch a name that list publishes. `presence.csv` records,
-per fix, two counts: how many of the patch's own distinctive added lines are
-present in `kernel/`, and how many of the lines it removes are gone. The added
-side decides, because those lines exist only if the fix was applied; the
-removed side alone does not, since many of these patches were based on newer
-text than the frozen tree. Over the 63: 45 present none of their added lines
-and 18 present some. Of the 45, 43 are `absent` and two add no line at all, so
-only the removed side can speak for them -- 214897acc8c2 with its removal
-applied (`deletion-applied`) and 077ab8985ee2 with it still present
-(`deletion-absent`). Of the 18, 17 are `partial` and one, a522dd871024, is
-`base-absent` on the rule below.
+per fix, two counts over the patch's distinctive lines -- those of at least 24
+characters that are not a brace-only line, an include, or a comment's
+continuation -- sampled up to the four longest per file and side: how many of
+the sampled added lines are present in `kernel/`, and how many of the sampled
+removed lines are gone. The sample is a verdict probe, not a census: in 22 of
+the 63 fixes it drops added lines. The added side decides, because those lines
+exist only if the fix was applied; the removed side alone does not, since many
+of these patches were based on newer text than the frozen tree. Over the 63:
+45 present none of their added lines and 18 present some. Of the 45, 43 are
+`absent` and two add no line at all, so only the removed side can speak for
+them -- 214897acc8c2 with its removal applied (`deletion-applied`) and
+077ab8985ee2 with it still present (`deletion-absent`). Of the 18, 17 are
+`partial` and one, a522dd871024, is `base-absent` on the rule below.
 
 Matching lines are still not proof. a522dd871024 adds all 2 of its lines, which
 alone would read "in the image", but its message says `Fixes: 669bb5af15d4` and
