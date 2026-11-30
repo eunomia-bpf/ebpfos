@@ -61,5 +61,7 @@
     "trial": "1796049275459617254",
     "guest_started": false
   },
-  "toolchain_alias": ".build/toolchain -> /workspaces/.agent-state/toolchain"
+  "toolchain_alias": ".build/toolchain -> /workspaces/.agent-state/toolchain",
+  "job": 2507,
+  "trial": "1796049349213263345"
 }
