@@ -73,6 +73,8 @@ PostgreSQL rate 单位 TPS，其余为 req/s。候选/前后 image 的 PG TPS �
 
 host load1 12.70–14.22，8 个 vCPU 每个 30 s 窗口合计 runnable wait 59.01–61.04 s；候选为 trusted eBPF、image 为 Native，执行层与共享 CPU 影响并存。两个相邻比较共用 candidate 窗口，不是独立重复；PG 按完成的 guest realtime 归窗，网络按请求发起的 host time 与 UART 边界归窗。2925 job rc 0、167.251 s；2920 producer rc 0、20.64 s、1 entry，package 5 文件 / 55,047 B。独立结果复算与原日志相符；原始失败和诊断仍在，未因混合数字重复运行。
 
+**11-30 socket-backlog 与 Neper 的准备结果（2976/2977，2aea4db1c2）**：`experiments/usecases/uc1-specialized/backlog-regression-20261130/analysis.md`、`results.csv`。2976 producer rc **0**、产出 **1 个 __release_sock entry**；2977 官方 Neper tcp_stream 准备 rc **0**，保留 static getaddrinfo warning。冻结配置为 CONFIG_PREEMPTION=y、PREEMPT_DYNAMIC/DEBUG_ATOMIC_SLEEP 未启用，源码/configuration 复核显示 _cond_resched 为 return 0、__might_resched 为空，预期的上游 yield 行为在这里不参与。**未启动 guest 比较，throughput/p99 未测**；这两项准备记录不提供原上游 stall 的本地复现或修复收益。实现 lane 下一项采用 post-v7.1.8 stable ext4 overwrite 修复 a11dedb18cd0，尚无运行结果。
+
 ### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺漏洞/作用域臂）
 
 见第二节。
@@ -259,6 +261,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 前置记录同样保留：2929 rc 1、template oracle ConnectionReset104，原版预热 1 请求/5.01 s（0.20 req/s）、39 read errors / 1 timeout，无时延样本；2931 无组件诊断 rc 1、0 请求/5.01 s、81 read errors，31 UID 查找失败 / 31 child abort / 31 缺 unwind 库；修复运行依赖后 2935 rc 0，2 个实际 fast GET / 8,604 B，7 类 fallback 与 fragmented input 匹配，完整性 0 错、trusted 2 / 发布恢复 2/2、正常关闭 0 / 进程 socket 0。2935 的 leader-ID wakeup 0 只覆盖 7 个 leader，未完整覆盖 event-MPM worker TID；其预热 68,029 请求/5.10 s、13,340.72 req/s、p99 13.92 ms 是准备观测，不能代替 cohort 计时或说明零 worker wakeup。
 
 **11-30 Memcached 的准备记录（2969 / host，2bbd07fd9c）**：`experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`。2969 官方包暂存 rc **0**，包版本 memcached **1.6.24-1ubuntu0.3** 与 memtier **2.6.1**；随后 host 的 client --version rc **127**，缺 libevent core/extra/pthreads/openssl 四项运行依赖，原诊断保留，同一 package staging 已补这些依赖。该阶段 guest、吞吐和 p99 观测均未产生；结果 CSV 的这两行是准备/诊断。计划的 immutable key:1 / 256 B GET 与原策略 nginx 对照尚未成为运行结果（91298fb080）。
+
+**Memcached 后续依赖与 host 准备（2972 / host，bad62b714f）**：2972 暂存四项 libevent 包 rc **0**；host loader 随后仍报缺 `libevent-core-2.1.so.7`、client rc **127**，其传递依赖已加入同一 staging。组件 host dry-run rc **0**；同一 receive 实现按该服务特化 port **11211** / 不生成 HTTP Date，HTTP 默认仍为 **8080** / Date 开启。此时仍无 guest 与吞吐/p99 观测；两次 client rc 127 是独立保留的准备诊断。
 
 ### Case 2 agent 以普通用户改自己的内核 —— 部分
 
@@ -734,6 +738,8 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | NI_RANDOM 整机与作用域 | 2944 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`、`newidle-results.csv`（e5f0e0d7dd） | on/off/split：nginx 18,897.15/20,972.18/20,201.48 req/s，p99 80.72/51.02/45.04 ms；CockroachDB 1,736.2/1,561.7/1,654.5 ops/s，p99 486.5/352.3/318.8 ms；99,082 operations、应用错误 0、六命令 rc 0；两 publisher 各 trusted 1、verified 0、发布恢复 1/1；load1 max 19.77 |
 | PostgreSQL tick policy 单组件准备 | 2920 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（ec32486d85、a772145b45） | producer rc 0、20.64 s、1 个 sched_tick entry；package 5 文件 / 55,047 B；producer/network dry-run rc 0 |
 | PostgreSQL 作用域 tick preemption | 2925 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（3cb3b5248e、047562b547） | 8 guest CPU，image/candidate/image 三个 30 s 窗口；PG 6,168.250397/6,533.066471/6,415.870977 TPS，p99 82.118/66.205/61.995 ms；候选对前/后 PG TPS 比 1.059144/1.018266；Redis SET p99 比 1.454336/1.372295、GET 1.484612/1.363688；trusted 1 根、2 policy loads/2 updates、detach 成功，更新 3.192214/8.437666 ms；612,079 事务/0 失败（窗内 573,784、窗外 38,295），amcheck 0、8,000 keys 一致；host load1 12.70–14.22、8 vCPU queue 59.01–61.04 s/窗；全部服务数与边界见 §一 |
+| socket-backlog 单组件准备 | 2976 | `experiments/usecases/uc1-specialized/backlog-regression-20261130/analysis.md`、`results.csv`（2aea4db1c2） | producer rc 0、1 个 __release_sock entry；源码/configuration 中 _cond_resched return 0、__might_resched 空，预期 yield 不参与；未启动 guest，throughput/p99 未测 |
+| socket-backlog 官方 Neper 准备 | 2977 | `experiments/usecases/uc1-specialized/backlog-regression-20261130/analysis.md`、`results.csv`（2aea4db1c2） | official tcp_stream static build rc 0；getaddrinfo static-link warning 保留；未启动 guest，throughput/p99 未测 |
 | 上游 NEXT_BUDDY 整机与作用域 | 2932 producer / 2936 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`results.csv`（1f32d1e873） | off / on / nginx-only：nginx 15,379.62 / 16,235.99 / 9,001.65 req/s、p99 98.630 / 52.910 / 98.690 ms；PG 51,286.705400 / 54,286.696209 / 24,978.404606 TPS、平均 4.875 / 4.605 / 10.009 ms；六命令 rc 0、错误 0；两 publisher 各 trusted 1、发布恢复 1/1；load1 max 6.9 |
 | virtio-net 换成 v7.2-rc1（十对交替） | 2324/2325（11-23） | `virtio-ten-pairs-20261123/analysis.md`（acd954a799） | 101 个程序（96 入口 + 6 操作表）、40 臂干净、HTTP/Redis 字节 0 错；上游/镜像中位 Native 吞吐 0.983（p99 1.030）、AOT 0.995（0.993） |
 | virtio-net 同一次启动 11 段 10 次切换 | 2423（AOT）、2424（Native） | `component-within-boot-20261123/analysis.md`（9644c7d158） | 选中 HTTP 吞吐 Native 0.992269、AOT 1.035117；p99 1.026654、0.997394 |
@@ -782,6 +788,8 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 Wine64 八臂 | 2150/2154/2151/2155/2156/2157/2158/2159；reader 2172 | `experiments/case1-per-process-config/wine-20261123/analysis.md`、`config.json`（9f5017bf63） | 16 workers 的 16,384 值全一致；每镜像 machine-off/on、process-tree/cgroup 的 selected/peer 映射为 0/0、1/1、1/0、1/0；四个作用域发布 trusted 1、verified 0、发布恢复 1/1；registry 不依赖 page 0 映射 |
 | case 1 Memcached 官方包准备 | 2969 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（2bbd07fd9c） | rc 0；暂存 memcached 1.6.24-1ubuntu0.3 与 memtier 2.6.1 官方 deb；未安装系统服务、未构建镜像；guest 吞吐/p99 未测 |
 | case 1 Memcached client 运行依赖诊断 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（2bbd07fd9c） | client --version rc 127；缺 libevent core/extra/pthreads/openssl 四项运行依赖；同一 staging 已补依赖；rps/p99 未测 |
+| case 1 Memcached libevent runtime 准备 | 2972 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（bad62b714f） | rc 0；暂存 4 个 libevent 包，随后发现的 libevent-core 传递依赖已加入 staging；host component dry-run rc 0；无 guest 吞吐/p99 |
+| case 1 Memcached client 传递依赖诊断 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（bad62b714f） | client rc 127，残留缺 libevent-core-2.1.so.7；原诊断保留；rps/p99 未测 |
 | case 1 Apache 应用准备 | 2927 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 0；Apache 2.4.58-1ubuntu8.20、APR 1.7.2-3.1ubuntu0.1、APR-util 1.6.3-1.1ubuntu7.1，1,539 kB 包；未编译组件/镜像 |
 | case 1 Apache 首次 preflight | 2929 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1、ConnectionReset104；原版预热 1 请求/5.01 s（0.20 req/s）、39 read errors / 1 timeout，时延样本缺失；trusted 2、发布恢复 2/2、错误 0；关闭后 sockets 0 |
 | case 1 Apache 原版诊断 | 2931 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1；0 请求/5.01 s、81 read errors / 0 timeout；31 UID 查找失败、31 child abort、31 缺 libgcc_s unwind；无组件；正常关闭 0 / sockets 0 |

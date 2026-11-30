@@ -833,3 +833,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA（541f3dec16、04e1e17e65、40cf9aeac6）：旧 401 commits/63 命中来自 26 路径索引，publication 的 1,368 名称来自 315 源文件；host dry-run 覆盖输入 315、单路径 1，新增 guest 0，运行差异未测。presence 是每文件/侧最多 4 个至少 24 字符的抽样行，22/63 漏取新增行，43/17/1/1/1 标签只作样本观察；摘要已注明范围。2923 原版先跑、split 后跑，两阶段 overlay/output 独立且不复用产物，但无 cache flush，guest page cache 可复用、host cache 未测。六个时间值未变；总表现 164 行。Memcached 仍为准备记录，results.csv 尚无观测行。
 
 2026-11-30 DATA（Memcached 准备，2969 / 2bbd07fd9c）：包暂存 rc 0，memcached 1.6.24-1ubuntu0.3、memtier 2.6.1；host client --version 因缺 libevent 四项运行依赖 rc 127，原记录保留、staging 已补依赖。两项准备/诊断加入总表，现 166 行；guest 吞吐/p99 仍未测。socket-backlog/Neper（52f7859fb2）和完整 CUBIC（3811bf5f32）为准备计划，无 guest 结果；CUBIC 另记录 frozen CONFIG_NET_SCHED 未启用、host unshare/tc 权限不足的路径依赖，未替换试验网络条件。
+
+2026-11-30 DATA（bad62b714f、2aea4db1c2）：2972 暂存 4 个 libevent 包 rc 0，host client 仍因 libevent-core-2.1.so.7 缺失 rc 127；component host dry-run 0，无 guest 吞吐/p99。backlog producer 2976 rc 0 / 1 entry，Neper 准备 2977 rc 0 / static getaddrinfo warning；冻结源码/configuration 的 _cond_resched return 0 与 __might_resched 空，使预期 yield 不参与，未启动 guest 比较。四项均入汇总，原诊断保留，总表 170 行。实现 lane 接续 ext4 overwrite 源码准备，尚无本地运行结果。
