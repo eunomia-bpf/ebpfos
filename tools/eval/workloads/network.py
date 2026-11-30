@@ -1080,6 +1080,7 @@ done
                 '/output/tx-'+('$1-$2' if moment=='live' else '$round-$rule')+'.json',
                 '$1-$2' if moment=='live' else '$round-$rule',
                 jit_programs=getattr(a,'capture_jit_program',()),
+                work_functions=getattr(a,'capture_work_function',()),
                 release_trace_offset=getattr(a,'capture_release_trace_offset',None),callback_offsets=callback_offsets)
                 for moment in ('before','live','rollback')}
         if getattr(a,'congestion_config',None)and config.get('fresh_phase_connections'):
@@ -1379,6 +1380,7 @@ def main():
     parser.add_argument('--capture-loader',action='store_true',help='read exposed binding/rule/provider/reference interfaces before/live/after rollback')
     parser.add_argument('--load-verified-tiers',action='store_true',help='explicit item24 arm: stock-verifier loads for manifest verified entries; receipt records actual execution tiers')
     parser.add_argument('--capture-jit-program',action='append',default=[],help='diagnostic JIT/function inventories mirrored to serial for these program names')
+    parser.add_argument('--capture-work-function',action='append',default=[],help='observe these exported JIT functions with stock workqueue events')
     parser.add_argument('--capture-release-trace-offset',type=int,help='diagnostic release kprobes using the retained BTF byte offset of bpf_prog.bpf_func')
     parser.add_argument('--rules', type=int, default=1)
     parser.add_argument('--switch-rounds', type=int, default=3)

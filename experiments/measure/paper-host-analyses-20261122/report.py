@@ -895,14 +895,20 @@ def release_trace_results(out,root,image):
     by_address=defaultdict(dict)
     for row in functions:
         by_address[row['address']][(row['program_id'],row['function'])]=row
-    counts=Counter();joins=[];work_rows=[]
+    counts=Counter();joins=[];work_rows=[];private_work=defaultdict(list)
+    requested_work={row['kernel_symbol']:row for row in (callback_setup or {}).get('work_functions',[])
+                    if row.get('kernel_symbol')}
     names={'entry_release','entry_free','code_put','prog_free','jit_free',
            'workqueue_queue_work','workqueue_execute_start','workqueue_execute_end','queue','queue_return'}
     # The common trace parser retains printed CPU/PID/time and source lines;
     # cross-CPU adjacency is not promoted to an ownership or causal edge.
     for row in events(serial,event_names=names,decode_fields=True):
         counts[row['event']]+=1
-        if row['event'].startswith('workqueue_')or row['event']in('queue','queue_return'):work_rows.append(row)
+        if row['event'].startswith('workqueue_'):
+            symbol=row['_fields'].get('function')
+            if symbol in requested_work:private_work[symbol].append(row)
+            else:work_rows.append(row)
+        elif row['event']in('queue','queue_return'):work_rows.append(row)
         candidate=row['_fields'].get('function_candidate')
         if not candidate:continue
         for metadata in by_address.get(int(candidate,16),{}).values():
@@ -920,6 +926,19 @@ def release_trace_results(out,root,image):
         address_joins=len(joins),probe_errors=sum(bool(row.get('error'))for row in registrations),
         enabled_probes=sum(row.get('stage')=='enabled'for row in registrations),
         scope='Same-boot address observations; no trace-loss accounting, complete escape coverage or causal release-chain proof')
+    if (callback_setup or {}).get('work_functions'):
+        private_rows=[];private_counts=[]
+        for symbol,metadata in requested_work.items():
+            completed,state=workqueue_intervals(private_work[symbol],queue_after_ns=0)
+            private_rows.extend(dict(function=metadata['function'],program_id=metadata['program_id'],
+                function_address=metadata['address'],kernel_symbol=symbol,**row)for row in completed)
+            private_counts.append(dict(function=metadata['function'],program_id=metadata['program_id'],
+                function_address=metadata['address'],kernel_symbol=symbol,completed_triples=len(completed),**state))
+        write_csv(out/(image+'-private-worker-callbacks.csv'),private_rows,
+                  fields=None if private_rows else ['function','program_id','function_address','kernel_symbol'])
+        summary['private_workers']=dict(functions=private_counts,
+            missing_kernel_symbols=[r for r in callback_setup['work_functions']if not r.get('kernel_symbol')],
+            scope='Same-boot JIT address to kallsyms identity and stock queue/start/end; no instruction-level or physical reclamation proof')
     if callback_setup is not None:
         witness=root/'guest/callback-witness'
         ready=switch_record(witness,'ready.json');done=switch_record(witness,'done.json')
