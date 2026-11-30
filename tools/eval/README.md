@@ -268,6 +268,8 @@ tables. The private-index publisher preserves other staged and working edits.
 Queue return codes describe the submitted commands, not kernel or workload acceptance.
 
 
+The reference inventory includes named clients/models and private control-document paths. It lists candidate paths, including scientific workload identities and historical references, for content review. Compiler names alone do not imply internal coordination; earlier inventories retain their original search scope.
+
 Historical experiment entry points locate the repository through the tracked `tools/jobs/__init__.py` marker. Local operational records are optional for root discovery.
 
 Study material discovery includes compressed CSV, TSV, JSONL and result/receipt JSON records. A standard configuration may be an original workload input matrix (`config.csv` or `config.tsv`); relative report and configuration links preserve a single copy of historical content. Submitted command snapshots describe the saved request, while its original receipt and result files describe the outcome.

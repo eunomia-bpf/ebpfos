@@ -14,7 +14,12 @@ ROOT = Path(__file__).resolve().parents[2]
 INTERNAL = (r'\b([Cc][Oo][Dd][Ee][Xx]|[Cc]laude|[Oo]pen[Cc]ode|[Aa]nthropic|'
             r'[Cc]hat[Gg][Pp][Tt]|[Ss]onnet|[Oo]pus|[Qq]wen|[Dd]eep[Ss]eek|'
             r'[Gg][Pp][Tt]-[0-9][^ /]*|DEFECT|USECASE|AOTLINK|AOTJIT)\b|'
-            r'ebpfos-lanes|\.agent-state|agent-loop|lane-keeper')
+            r'ebpfos-lanes|\.agent-state|agent-loop|lane-keeper|'
+            r'\b([Gg]emini|[Kk]imi|[Gg]rok|[Gg][Ll][Mm]|MiniMax|[Mm]inimax|'
+            r'[Oo]pen[Aa][Ii]|OPENAI|[Mm]oonshot)\b|'
+            r'AGENTS\.md|CLAUDE\.md|\.codex/|\.claude/|\.opencode/|\.agents/|'
+            r'docs/(user-instruction|coordination-archive|coordinator-todo|questions-for-author)\.md|'
+            r'\bcoordination\.md\b')
 CODE = {'.py', '.sh', '.mk', '.c', '.h', '.cpp', '.cmake'}
 REFERENCE = re.compile(r'experiments/[A-Za-z0-9_./-]+\.(?:py|sh|mk|c|h|cpp)\b')
 MODULE = re.compile(r'experiments(?:\.[A-Za-z0-9_-]+)+')
