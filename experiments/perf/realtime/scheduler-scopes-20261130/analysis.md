@@ -217,3 +217,20 @@ across79.161439592s. All4final vCPU samples are unreadable after teardown;
 that wait is the last-readable span. Fixed window order,shared host and
 shared application state limit causal performance attribution. Raw data:
 tree/raw/realtime/scheduler-ttwu-normal-20261130. No measurement is repeated.
+
+
+The HTTP and Memcached packages each now request1verified/1trusted
+from their own normal verdicts,with the original object paths preserved.
+The shared fast-reply service runner uses its existing normal-load option
+only for explicit verified/trusted manifests containing a verified entry;
+auto manifests retain their existing command. The change is4production
+insertions/1deletion,no config or test additions. Both original candidate
+service preparations pass shell parsing andPython compilation;Apache
+stages671files andMemcached675,all present.
+
+Run one candidate30s service measurement each,with the same original
+workload and neighbour,using the partial verified/trusted graph. Existing
+Native controls and five-pair cohorts remain;no extra controls or repeated
+pair series. These measurements observe the new execution-tier mixture,
+not an all-verified fast-reply graph or an isolated performance effect.
+The actual receipts must still establish1verified/1trusted and publication.

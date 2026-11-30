@@ -160,7 +160,10 @@ def prepare(a,arm,out):
  mode='preflight' if a.preflight else 'cohort'
  run='/usr/bin/python3.12 /guest-run.py '+arm+' '+mode+(' request-classes'if a.request_classes else'')+(' '+a.server if a.server!='nginx'else'')
  if a.memcached_mix:run+=' '+shlex.quote('memcached-mix='+a.memcached_mix)
- if arm=='candidate':run='/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/nginx /switch/image.tsv -- '+run
+ if arm=='candidate':
+  tiers={row.split('\t')[3] for row in (a.package/'image.tsv').read_text().splitlines()}
+  normal_option='--load-verified-tiers ' if 'verified' in tiers and tiers<={'verified','trusted'} else ''
+  run='/usr/local/bin/image-link --result /output/publication.json --jit-metadata '+normal_option+'--cgroup /sys/fs/cgroup/nginx /switch/image.tsv -- '+run
  config=NGINX.split('wrk --latency',1)[0].replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n',"$bb sh -c 'echo 0 > /sys/fs/cgroup/nginx/cgroup.procs; exec nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf'\n")
  if a.server in ('apache','memcached','unbound'):
   neighbour=NGINX.split('wrk --latency',1)[0].replace('/tmp/nginx/','/tmp/peer-nginx/').replace('127.0.0.1:8080','127.0.0.1:8081')
