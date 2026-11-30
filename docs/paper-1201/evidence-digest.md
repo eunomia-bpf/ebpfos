@@ -133,9 +133,26 @@ host readelf 记录没有从镜像导入 private CUBIC algorithm body，保留 s
 
 同boot JIT/BTF metadata将私有 ext4_end_io_rsv_work 接到program **158**；最后一次观测完成在 **844.610063s**，该地址的bpf_jit_free入口为 **909.408379s**，晚 **64.798316s**。该次无panic、未观测cleanup入口后的callback执行；函数入口事件不证明物理页已回收，trace silence不证明完整无事件。四个per-CPU rollback snapshots在约 **854.24s** 的overrun/commit-overrun/dropped-event均0，覆盖已完成post-loader见证窗，**不覆盖后来的909.408379s清理或capture结束**。trace打印的work IDs经过hash，成功queue probe尚无inode字段；现有PID/时间相关性弱于直接inode/work-pointer关联，没有constructor归属或完整退役证明，Native2472仍未解决。DATA复核100条post-loader CSV、1条write匹配、marker/时钟与四CPU统计；诊断开销下不作应用性能结论，trusted arena compat仍只提供隔离。
 
-**BBR 完整 operations 表准备（3010，2b2f1474d0）**：rc **0**、**20.338909301s**，经已有 projection/Source/target-binding/discovery 生成 **9 callback programs**、**17-member compiler component**、**9 table bindings/9 operations rows（414 B）**，bound objects共 **266,552 B**。ELF未定义名只有共享的 `__SCT__WARN_trap`、`get_random_u8`、`jiffies_64`、`minmax_running_max`；私有BBR算法体来自本Source组件，未从image导入。original unchecked field facts保持关闭。该记录确立完整表准备，尚无verifier verdict、BBR socket执行、fresh-state/lifecycle或性能比较；计划的empty-cgroup load preflight尚未给出结果，不把源码准备当作执行。
+**BBR operations 编译与表标注准备（3010，2b2f1474d0）**：rc **0**、**20.338909301s**，经已有 projection/Source/target-binding/discovery 生成 **9 callback programs**、**17-member compiler component**、**9 table bindings/9 operations rows（414 B）**，bound objects共 **266,552 B**。ELF未定义名只有共享的 `__SCT__WARN_trap`、`get_random_u8`、`jiffies_64`、`minmax_running_max`；私有BBR算法体来自本Source组件，未从image导入。original unchecked field facts保持关闭。该记录确立完整表准备，尚无verifier verdict、BBR socket执行、fresh-state/lifecycle或性能比较；计划的empty-cgroup load preflight尚未给出结果，不把源码准备当作执行。
 
 **CUBIC 的 task-view 接续计划（926eb77864，尚无新增运行数字）**：原object-only条件是lane选择，接续采用既有nginx task/cgroup view和完整六字段表，计划三个30s窗、20,000µs周期buffer，计时请求完成或带错误结束后再用既有硬件observer看callback/socket。该范围只承诺报告被观测的callback/端口及泄漏，未采样者unknown，不证明全部六callback或所有socket归属。它不解决BBR私有状态初始化；此前编译/打包与RTT数值仍各自保留，image/kernel无新改动。
+
+**CUBIC/BBR 的实际加载与应用窗口（3017/3018，74b0afb82f）**：CUBIC3017 worker rc **1**、**170.217014345s**，三个请求窗口、四类operation共 **12** 行全部保留。第二列 requested upstream 表示意图；它没有建立成功替换。
+
+| Operation | Image rps | Requested upstream rps | Restored rps | Image p99 ms | Requested upstream p99 ms | Restored p99 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| nginx | 19.466666667 | 19.800000000 | 19.728074661 | 719.396532 | 435.701306 | 413.902747 |
+| redis | 113.800000000 | 118.400000000 | 118.868314723 | 108.346433 | 73.291100 | 71.770668 |
+| redis-set | 56.666666667 | 59.200000000 | 59.450819587 | 115.278205 | 73.083586 | 72.708148 |
+| redis-get | 57.133333333 | 59.200000000 | 59.417495136 | 93.820303 | 73.340171 | 71.562454 |
+
+对应请求数依次：nginx **584/594/592**，Redis combined **3,414/3,552/3,567**、SET **1,700/1,776/1,784**、GET **1,714/1,776/1,783**；窗口时长 **30/30/30.00799673423171s**。HTTP continuity errors **0**；Redis WAIT acknowledgement failures **4**，**512** checked keys中writer-key mismatches **256**，replication sync deltas **0**，host late_completions **16**。errors列是whole-connection lifetime，不能每窗或combined/SET重复求和，更不能归因到某个替换窗。
+
+CUBIC实际 **0verified/6trusted**，operations **target/root0、map0、population_error−22、map_info_error−9、linked/restored0**，transaction rc **−22**，publication/restoration_error字段各 **0**；requested升级并未执行（raw passed=false、upgrade_executed=false）。function_counts.verified=**6** 是标注，不是实际trusted层。硬件观察 **1** 份、candidate hit **false**；primary drain **10526422.783140052** 早于witness arming **10526422.974984005**。该记录保留计时，不把这些服务差值称为CUBIC替换收益。
+
+BBR3018为load-only，worker rc **0**、**4.455794021s**，controller **1**、transaction **−22**；实际 **0verified/9trusted**，target/root/map **0**、population **−22**、map_info **−9**、linked/restored **0**，publication/restoration_error字段 **0/0**。metadata function_counts.verified=**17** 亦不是实际执行tier；没有BBR socket或性能观察。
+
+独立复核已重算 **12/12** 行，并核出metadata-only packages的实际operations maps为 **CUBIC0/6 objects、BBR0/9**：旧 **6/9** 条TSV annotations不会生成 `.maps/__ops_*`，image_link未备table root/fd，root0 lookup返回EINVAL。前述3004/3010的entry/row/byte数全部保留，补充其“标注存在/真实maps为0”的区别。修复3020仍属后续具名packaging修正，当前记录没有其新结果。runner的report-only仅从保留数据生成summary后返回1，没有新guest或计时；correctness/table failures保持可见。DATA对照原host JSON的全部12个窗口、错误/键计数、两份transaction及worker receipts，数值一致。
 
 ### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺漏洞/作用域臂）
 
@@ -399,7 +416,11 @@ folio observer 仍为 tracefs **EINVAL/define**、order **unknown**；没有 per
 
 独立结果复核已重算113份输出与16份邻居数组（312,794 observations）；DATA另重读全部113份vendor pps、按时钟重算109次归属及4次partial、三个中位/min/max，12个邻居窗口/host字段与CSV、发布恢复回执吻合。93次program观察中82次含id5，runstats均0，仍无硬件入口执行见证，也无UDP交付内容oracle。该结果支持具名负载的scoped repair描述，Native/BPF/shared-host/单cohort的因果限制保留；arena compat隔离不提供验证或安全证明。
 
-**Memcached 可变key的准备计划（f9d14995b2，结果CSV仅表头）**：先前immutable GET五对2.150568倍数字保持不变。新计划由真实Memcached负责SET，固定副本在受控idle点初始化一次，任何首次write/fallback使invalid word从0到1，此后持续native、不自动refill/rearm。有限预检要先见两个fast GET，再经已delegated连接的SET、fragment/pipeline/noreply及写后读比较验证最新256B值；目前这些仍为计划，没有执行结果或coherence证明。后续矩阵计划SET:GET **1:99、1:9、1:1** 各五对、官方memtier4threads×8clients/pipeline1、30s、4vCPU/2GiB，root nginx并发；report所有gain/cost。无新producer/guest/ops/p99观测，不将不可变结果推广到持续可变缓存；arena compat仍为隔离而非验证。
+**Memcached 可变key的准备计划（f9d14995b2发布点，结果CSV仅表头）**：先前immutable GET五对2.150568倍数字保持不变。新计划由真实Memcached负责SET，固定副本在受控idle点初始化一次，任何首次write/fallback使invalid word从0到1，此后持续native、不自动refill/rearm。有限预检要先见两个fast GET，再经已delegated连接的SET、fragment/pipeline/noreply及写后读比较验证最新256B值；目前这些仍为计划，没有执行结果或coherence证明。后续矩阵计划SET:GET **1:99、1:9、1:1** 各五对、官方memtier4threads×8clients/pipeline1、30s、4vCPU/2GiB，root nginx并发；report所有gain/cost。无新producer/guest/ops/p99观测，不将不可变结果推广到持续可变缓存；arena compat仍为隔离而非验证。
+
+**Mutable Memcached host 准备与adapter复核（6963c4690d、aa11c4e269）**：mix **1:9** 的control prepare-only rc **0**（shell syntax/pycompile0）；candidate在producer **3019** 产物尚未出现时 prepare-only rc **1**，缺 package/files.json。这是pending product依赖，guest尚未提交，没有ops/p99或真实SET/GET结果。候选完整host dry-run及加载/正确性需实际产物后给出。
+
+独立adapter follow-up已完成，保留实际观测边界：oracle计划读 **pad0 before SET / pad1 after STORED**，before-userspace-parse次序来自源码，不由ACK前后采样单独证明。fresh GET batch是 **32请求/8workers**，不是32个同时读；官方 --random-data令timed SET改变256B内容，fast_path_share诊断分母是Totals（GET+SET），不是completed GET count。review没有新增baseline/matrix，也没有把代码复核当作KVM正确性；原三mix各五对的负载计划与immutable2.150568倍记录分别保留。
 
 ### Case 2 agent 以普通用户改自己的内核
 
@@ -943,7 +964,9 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | CUBIC operations 自动发现 | 3002 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3002.json`（9ca60fc34e） | rc0，cubictcp6members/6field bindings/0text bindings；全discovery20,304components/101,415,550B；没有socket执行结论 |
 | CUBIC operations 表打包 | 3004 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3004.json`（9ca60fc34e） | rc0，6table entries/6operations rows/442B；复用已emit对象，未重发算法代码；socket owner路径待建立 |
 | BBR source callback emission | 3007 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3007.json`（9ca60fc34e） | rc0/8.396773995s，9/9callbacks、9standalone entries/266,208unbound object B，全部text_target=false；非resident target/load/运行结果 |
-| BBR complete operations 表准备 | 3010 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3010.json`（2b2f1474d0） | rc0/20.338909301s，9callback programs/17-member component/9table bindings/9operations rows414B，bound objects266,552B；无私有BBR body从image导入，unchecked field facts关闭；没有verifier/socket/state-transition/性能结论 |
+| BBR operations 编译与表标注准备 | 3010 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3010.json`（2b2f1474d0） | rc0/20.338909301s，9callback programs/17-member component/9table bindings/9operations rows414B，bound objects266,552B；无私有BBR body从image导入，unchecked field facts关闭；没有verifier/socket/state-transition/性能结论 |
+| CUBIC requested task-view 三窗与population结果 | 3017 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`results-3017.csv`、`result-3017.json.gz`（74b0afb82f） | worker1/170.217014345s，12窗口行；nginx19.466666667/19.8/19.728074661rps，Redis113.8/118.4/118.868314723ops/s；实际0verified6trusted，population−22/map_info−9、root/map0、linked/restored0，未替换；4WAIT错误/256of512keys不符/16late，全部窗口与p99见§一 |
+| BBR operations load-only transaction | 3018 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3018.json`、`transaction-3018.json.gz`（74b0afb82f） | worker0/4.455794021s但controller1/transaction−22；实际0verified9trusted，population−22/map_info−9、root/map0、linked/restored0；没有BBR socket或性能结论 |
 | 上游 NEXT_BUDDY 整机与作用域 | 2932 producer / 2936 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`results.csv`（1f32d1e873、40a0d39bb4） | off / on / nginx-only：nginx 15,379.62 / 16,235.99 / 9,001.65 req/s、p99 98.630 / 52.910 / 98.690 ms；PG 51,286.705400 / 54,286.696209 / 24,978.404606 TPS、平均 4.875 / 4.605 / 10.009 ms；六命令 rc 0、错误 0；两 publisher 各 trusted 1、发布恢复 1/1；load1 max 6.9；同一 guest 按 off/on/split 顺序，服务/数据库持续存活，各 5 s 预热/20 s 计时，实际重叠 20.79/20.14/20.16 s；nginx server/client 同 scope，PG server/client 保留 default，无新运行 |
 | virtio-net 换成 v7.2-rc1（十对交替） | 2324/2325（11-23） | `virtio-ten-pairs-20261123/analysis.md`（acd954a799） | 101 个程序（96 入口 + 6 操作表）、40 臂干净、HTTP/Redis 字节 0 错；上游/镜像中位 Native 吞吐 0.983（p99 1.030）、AOT 0.995（0.993） |
 | virtio-net 同一次启动 11 段 10 次切换 | 2423（AOT）、2424（Native） | `component-within-boot-20261123/analysis.md`（9644c7d158） | 选中 HTTP 吞吐 Native 0.992269、AOT 1.035117；p99 1.026654、0.997394 |
@@ -999,6 +1022,8 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 Memcached guest adapter 准备 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（dcb62ce905） | pycompile/prepare-only rc 0；seed 等真实 11211 连接可用，保留 5 s socket timeout；不计吞吐窗口 |
 | case 1 Memcached KVM preflight | 2982 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（b9869f66a7） | rc 0；2 fast GET / 564 B，五替代形式+fragment 匹配、完整性 0；官方 1 s load 234,986 GET / 234,931.97 ops/s / p99 0.551 ms / misses 0；queued 234,986 / 66,266,052 B；trusted 2/verified 0、发布恢复 2/2、错误 0；shutdown 0、drain 0.101455 s、pids/sockets 0；leader-only wakeups 0；非五对 cohort |
 | case 1 Memcached 五对与原策略 nginx | 2984 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（ecc5e7fd3e、cae6269ccd、8e137a7b88） | 五对十个 30 s 臂一次完成、rc 0；Memcached 配对中位 **+55,589.16 GET/s（+115.056840%，2.150568×）/ p99 −0.368 ms（−12.782216%）**；nginx peer **+2,380.65 req/s（+11.555370%）/ −1.06 ms（−17.905405%）**；22,803,635 GET / misses 0，candidate 15,565,978 / 4,389,605,796 B；trusted 2/verified 0、发布恢复 2/2、错误 0；drain 0.052633–0.893935 s、pids/sockets 0；10+10 条 post-timing cleanup 诊断、8 个 final vCPU 观察缺失均保留；逐对值与 host 限界见 §二 |
+| case 1 mutable Memcached control host准备 | host | `experiments/usecases/uc1-specialized/memcached-mutable-20261130/results.csv`、`analysis.md`（6963c4690d） | mix1:9，control prepare-only rc0、shell syntax/pycompile0；无guest/ops/p99观测 |
+| case 1 mutable Memcached candidate产物依赖 | host / producer3019待产物 | `memcached-mutable-20261130/results.csv`、`analysis.md`（6963c4690d） | mix1:9，candidate prepare-only rc1、package/files.json不存在；pending product依赖，非guest或verifier结果 |
 | case 1 ext4 component dry-run | host，无 guest | `ext4-overwrite-regression-20261130/results.csv`（8e137a7b88） | rc 0，1 requested root；完整 stable 函数对冻结 headers 的准备检查 |
 | case 1 ext4/libMicro guest-launch dry-run | host，无 guest | `ext4-overwrite-regression-20261130/results.csv`（8e137a7b88） | rc 0，3 planned windows；4 vCPU / 2 GiB、snapshot ext4、官方 CLI 与完整调用窗口分配；计划窗口不是执行结果 |
 | case 1 official libMicro pwrite 构建 | 2985，无 guest | `ext4-overwrite-regression-20261130/results.csv`（0562f0a5d2） | rc 0，1 static binary；固定 revision f5dbb6e036398048f079c989e214a6d72aaa9aba，Linux make target；无 us/call 结果 |
