@@ -260,3 +260,9 @@ Compressed configuration snapshots count as local study configurations.
 Add `--history-configs` to also list deleted configuration files from the
 current main history. Git candidates identify the deletion parent and exact
 original path; their contents are inspected without running the configuration.
+
+`--retain-queue-records` moves clean submission/completion metadata to the
+output raw store and leaves local reader aliases. Each study gets a
+`raw-queue-records.csv` index; original measured values remain in their existing
+tables. The private-index publisher preserves other staged and working edits.
+Queue return codes describe the submitted commands, not kernel or workload acceptance.

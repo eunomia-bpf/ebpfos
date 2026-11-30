@@ -111,9 +111,78 @@ def configuration_candidates(study, text):
     return rows
 
 
+
+def retain_queue_records(out, paths, matches):
+    from tools.eval.whole_image.owned_rows import commit_selected
+    fields = ['path', 'raw_store', 'kind', 'bytes', 'job', 'returncode']
+    known = set(paths)
+    dirty = set(git('diff', '--name-only').decode().splitlines()) | set(git('diff', '--cached', '--name-only').decode().splitlines())
+    names = set(matches) | {p for p in paths if any(k in Path(p).name for k in ('queue', 'request', 'receipt'))}
+    store = out/'queue-records'
+    groups, moved, skipped, exclude = {}, [], [], []
+    manifest = ROOT/'archive/history/queue-record-locations-2026-11-30.csv.gz'
+    previous = list(csv.DictReader(gzip.open(manifest, 'rt'))) if manifest.exists() else []
+    if str(manifest.relative_to(ROOT)) in dirty:
+        raise RuntimeError('queue record index has an existing edit')
+    for name in sorted(names):
+        source = ROOT/name
+        if not name.startswith('experiments/') or not name.endswith('.json') or source.is_symlink():
+            continue
+        if name in dirty:
+            skipped.append(name)
+            continue
+        raw = source.read_bytes()
+        try:
+            value = json.loads(raw)
+        except ValueError:
+            continue
+        if not isinstance(value, dict):
+            continue
+        kind = 'request' if {'command', 'cwd', 'group', 'lane'} <= value.keys() else 'receipt' if {'ended', 'job', 'lane', 'returncode'} <= value.keys() else None
+        if not kind:
+            continue
+        study = next((str(p) for p in Path(name).parents if str(p/'analysis.md') in known), str(Path(name).parent))
+        pointer = Path(study)/'raw-queue-records.csv'
+        target = store/name
+        if str(pointer) in dirty or target.exists() or git('show', 'HEAD:'+name) != raw:
+            skipped.append(name)
+            continue
+        if (ROOT/pointer).exists() and list(csv.DictReader((ROOT/pointer).open()).fieldnames) != fields:
+            skipped.append(name)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source.rename(target)
+        source.symlink_to(target)
+        assert source.read_bytes() == raw
+        row = dict(path=name, raw_store=str(target), kind=kind, bytes=len(raw), job=value.get('job', ''), returncode=value.get('returncode', ''))
+        moved.append(row)
+        groups.setdefault(str(pointer), []).append(row)
+        exclude.append('/'+''.join('\\'+c if c in '\\*?[] ' else c for c in name))
+    with (ROOT/'.git/info/exclude').open('a') as stream:
+        stream.write('\n# Retained raw orchestration record aliases.\n'+'\n'.join(exclude)+'\n')
+    for name, rows in groups.items():
+        target = ROOT/name
+        old = list(csv.DictReader(target.open())) if target.exists() else []
+        with target.open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(old+rows)
+    if moved:
+        with gzip.open(manifest, 'wt', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(previous+moved)
+        commit = commit_selected(ROOT, [str(manifest.relative_to(ROOT)), *groups], {}, 'ORG: retain orchestration records with study raw-store indexes', removed_paths=[r['path'] for r in moved])
+        print('COMMIT', commit, flush=True)
+    write(out, 'retained-queue-records.csv', fields, moved)
+    print('RETAINED_BYTES', sum(r['bytes'] for r in moved), 'STUDY_INDEXES', len(groups), 'SKIPPED_EXISTING_EDITS_OR_TARGETS', len(skipped), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--retain-queue-records', action='store_true',
+                        help='retain queue-only metadata outside the published tree with local aliases')
     parser.add_argument('--history-configs', action='store_true',
                         help='also locate deleted configuration snapshots in main history')
     options = parser.parse_args()
@@ -126,6 +195,9 @@ def main():
     if result.returncode not in (0, 1):
         raise RuntimeError('git grep exit '+str(result.returncode))
     matches = result.stdout.decode().split('\0')[:-1]
+    if options.retain_queue_records:
+        retain_queue_records(out, paths, matches)
+        return
     write(out, 'internal-references.csv', ['path', 'scope'],
           [dict(path=p, scope=scope(p)) for p in sorted(matches)])
     subjects = git('log', '--format=%h %s').decode()
