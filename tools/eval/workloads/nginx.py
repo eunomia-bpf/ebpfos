@@ -94,7 +94,8 @@ $bb sh -c 'echo 0 > /sys/fs/cgroup/unbound/cgroup.procs; exec unbound -c /tmp/un
 
 
 def haproxy_files(applications):
- files={'usr/sbin/haproxy':applications/'usr/sbin/haproxy'}
+ files={'usr/sbin/haproxy':applications/'usr/sbin/haproxy',
+        'lib/x86_64-linux-gnu/libgcc_s.so.1':Path('/lib/x86_64-linux-gnu/libgcc_s.so.1')}
  for family in ('liblua5.4.so*','libpcre2-8.so*','libssl.so*','libcrypto.so*','libsystemd.so*','libcrypt.so*'):
   for source in (applications/'usr/lib/x86_64-linux-gnu').glob(family):files[str(source.relative_to(applications))]=source
  return files|runtime_dependencies(files,((applications,''),))
