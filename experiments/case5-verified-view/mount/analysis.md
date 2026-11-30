@@ -22,13 +22,16 @@ changed mount body. Full paths and all numeric rows are in results.csv.
 | 2917 | aot-census-view-fixed | 0 | 3 | 9719.53 / 25.64 | 11648.36 / 20.65 | 771.923344 / 92.203 | 7.45 / 17.36655 |
 | 2918 | aot-census-view-frozen | 0 | 3 | 9793.79 / 9.45 | 11805.25 / 9.36 | 784.934304 / 81.253 | 4.09 / 15.60021 |
 
-unbindable_copy reports bindable, mount rc=0 and errno=0 in all three
+| 2945 | clone-mnt-aot-out | 0 | not run | 6507.42 / 271.93 | 7475.22 / 284.91 | 404.260535 / 222.982 | 6.18 / 43364.261504 |
+| 2946 | clone-mnt-aot-view | 1 | not run | 9148.68 / 10.32 | 12216.27 / 8.49 | 833.602842 / 78.278 | 6.23 / 17.44955 |
+
+For jobs 2916-2918, unbindable_copy reports bindable, mount rc=0 and errno=0 in all three
 arms. loop_cycle reports setup-failed no-device and rc=3 in all three;
 the intended device-release observation was not reached. Both inside arms
 report 1368 verified, 0 trusted, 1334 published/restored entries, and
 publication/restoration errors 0. The outside arm has no publication.
 
-## Next version
+## Component version
 
 clone_mnt.c copies the frozen function and adds the one upstream statement
 from 1ab8904ae61b, assigning T_UNBINDABLE from the old mount. clone_mnt is
@@ -39,10 +42,47 @@ No changed clone_mnt component has been executed in these three runs.
 
 ## Limits and next step
 
-The three service windows are individual concurrent runs, not paired causal
+The five service windows are individual concurrent runs, not paired causal
 performance estimates. The loop program did not reach its functional path.
 The uncommitted console probe from the preceding loop was removed before
-execution; the runnable test list remains unchanged. Next, compile and
-publish the upstream clone_mnt body using the existing component path.
+execution. Jobs 2945-2946 select only unbindable_copy through the existing
+runner; the loop program is not run in those two arms.
 Vulnerability programs are not executed here; source/configuration checks
 can record existing protections separately.
+
+
+## clone_mnt component results
+
+Component compilation job 2942 returned 0. The existing producer compiled
+one function; publish.py replaced its row in the frozen-body timestamp
+package, retaining 1368 rows. Host preparations completed at 11:32:38 and
+11:32:40 UTC before jobs 2945 and 2946, which each ran once.
+
+Outside the view (2945), unbindable_copy returned 0 and printed bindable,
+mount rc=0, errno=0. Inside the changed view (2946), it returned 1 and printed
+refused, mount rc=-1, errno=22 (EINVAL). This test uses exit 1 to identify the
+fixed behavior; it is not a setup failure. The copied mount retains
+T_UNBINDABLE with the published component.
+
+The changed clone_mnt was not verified: verified_error=-13, with the
+verifier reporting R1 type=scalar where a percpu pointer was expected.
+It loaded with tier=trusted and execution_tier=trusted, load_error=0,
+and was published and restored. The receipt reports 1367 verified,
+1 trusted, 0 native, 1334 linked/restored entries, and publication/restoration
+errors 0. The retained clone_mnt row in jobs 2917-2918 was verified; the
+new component's functional result does not establish verified execution.
+No verifier rule or budget was changed. Arena-based compat components
+provide isolation, not verification; this trusted result supplies no
+verifier-strict safety claim.
+
+Both new arms report launch, container overlay/root/server/file checks,
+publication and database-integrity rc=0; HTTP connect/read/write/timeout
+and response errors are all 0. The service and host numbers for every run
+are retained in the table and results.csv. In particular, 2945's four-vCPU
+runqueue total is 43364.261504 ms over 32.091648585 s, versus 17.44955 ms
+over 30.568506082 s in 2946. These separate windows do not isolate a
+performance effect of the function change.
+
+Next: record the second mount program's no-device setup and the source /
+configuration protections for the remaining cases. No guest rerun is
+implied by these numbers.
