@@ -23,7 +23,7 @@ A byte-loop regression would leave the tail bytes right and only show up as
 different guard bytes at the boundary, which both suites check.
 
 Not claimed here: the guest-side effect. The widening's guest proof is
-`experiments/correctness/widen` (native vs compiled, all zero over anonymous
+`tools/eval/correctness` (native vs compiled, all zero over anonymous
 pages 1..4096, `/dev/zero` lengths 0..9000 at offsets 0..8, and a tmpfs hole)
 and the fork ratio in `experiments/perf/attribution` (1.386x → 1.135x after
 the clear-page loop disappeared from the compiled body).

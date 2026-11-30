@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
 from tools.eval.workloads.applications import SETUP,application_files,python_runtime_files,runtime_dependencies
 from tools.eval.workloads.realtime import execute
 from tools.toolchain import HOME
-HERE=ROOT/'experiments/usecases/uc1-specialized/redis-tcp-20261127/receive-path'
+HERE=ROOT/'tools/eval/workloads/tcp_receive_inputs'
 
 def prepare(a,arm,out):
  out.mkdir(parents=True,exist_ok=True)

@@ -8,7 +8,7 @@ It is the guest-level check of the eight-byte store widening of REP STOS and mem
 test_memset_loops.py).
 
 usage (queue: python3 -m tools.jobs submit --kvm --lane CORE -- ...):
-  python3 experiments/correctness/widen/run.py --tree T --out DIR
+  python3 tools/eval/correctness/widen.py --tree T --out DIR
 """
 import argparse
 import gzip
