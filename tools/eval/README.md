@@ -250,3 +250,9 @@ References are literal path/module mentions, not evidence that a call ran.
 Material gaps concern locally named configuration files and data/raw pointers;
 a missing name does not establish that a historical configuration never existed.
 Symbolic links retained solely for old script entrypoints do not create new studies.
+
+`configuration-candidates.csv` lists existing configuration snapshots at the
+exact raw-store paths and configuration links cited by each analysis. It does
+not infer a historical trial from a job number. JSON readability and the
+presence of environment or credential fields are recorded without their values.
+Compressed configuration snapshots count as local study configurations.

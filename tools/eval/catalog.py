@@ -4,6 +4,7 @@ import argparse
 import csv
 from concurrent.futures import ThreadPoolExecutor
 import gzip
+import json
 import os
 from pathlib import Path
 import re
@@ -37,6 +38,47 @@ def write(out, name, fields, rows):
         writer.writeheader()
         writer.writerows(rows)
     print(name, len(rows), flush=True)
+
+
+
+def configuration_candidates(study, text):
+    references = re.findall(r'(?:/workspaces/(?:store|repository/results)/|results/)[^\s`<>()\[\],;]+', text)
+    references += re.findall(r'`([^`\s]*config[^`\s]*\.json(?:\.gz)?)`', text)
+    references += re.findall(r'\]\(([^)\s]*config[^)\s]*\.json(?:\.gz)?)\)', text)
+    sources = set()
+    for reference in references:
+        reference = reference.rstrip(".,;'")
+        if any(c in reference for c in '*{}'):
+            continue
+        path = Path(reference)
+        if not path.is_absolute():
+            path = ROOT/path if reference.startswith(('results/', 'experiments/')) else ROOT/study/path
+        if path.is_dir():
+            sources.update(p.resolve() for p in (path/'config.json', path/'config.json.gz') if p.is_file())
+        elif 'config' in path.name.lower() and path.name.endswith(('.json', '.json.gz')) and path.is_file():
+            sources.add(path.resolve())
+    rows = []
+    for path in sorted(sources):
+        review = set()
+        try:
+            raw = gzip.decompress(path.read_bytes()) if path.name.endswith('.gz') else path.read_bytes()
+            value = json.loads(raw)
+            pending = [value]
+            while pending:
+                item = pending.pop()
+                if isinstance(item, dict):
+                    for key, child in item.items():
+                        if key.lower().replace('-', '_') in {'env', 'environment', 'api_key', 'apikey', 'authorization', 'password', 'access_token', 'refresh_token', 'secret', 'credentials'}:
+                            review.add(key)
+                        pending.append(child)
+                elif isinstance(item, list):
+                    pending.extend(item)
+            status = 'JSON_OK'
+        except (OSError, ValueError) as error:
+            status = type(error).__name__
+        rows.append(dict(study=study, source=str(path), source_bytes=path.stat().st_size,
+                         status=status, review_fields=';'.join(sorted(review))))
+    return rows
 
 
 def main():
@@ -89,23 +131,30 @@ def main():
         members = by_directory[study]
         direct = [p for p in members if str(Path(p).parent) == study]
         configs = [p for p in direct if 'config' in Path(p).name.lower() and
-                   Path(p).suffix in ('.json', '.yaml', '.yml', '.toml', '.config')]
+                   (Path(p).suffix in ('.json', '.yaml', '.yml', '.toml', '.config') or p.endswith('.json.gz'))]
         analyses = [p for p in direct if Path(p).name == 'analysis.md']
         data = [p for p in members if Path(p).suffix == '.csv' or
                 (Path(p).suffix == '.json' and any(n in Path(p).name for n in
                  ('results', 'summary', 'receipt')))]
         pointers = []
+        candidates = []
         for p in analyses:
             text = (ROOT/p).read_text(errors='replace')
+            if not configs:
+                candidates.extend(configuration_candidates(study, text))
             if re.search(r'results/|/workspaces/store/|/srv/archive/|\braw/', text):
                 pointers.append(p)
         missing = [part for part, present in [('config', configs),
                    ('data_or_pointer', data or pointers), ('analysis', analyses)] if not present]
         return dict(study=study, config=';'.join(configs), data_files=len(data),
                     raw_pointer=';'.join(pointers), analysis=';'.join(analyses),
-                    missing=';'.join(missing))
+                    missing=';'.join(missing)), candidates
     with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
-        rows = list(pool.map(materials, sorted(studies)))
+        materials_and_candidates = list(pool.map(materials, sorted(studies)))
+    rows = [row for row, _ in materials_and_candidates]
+    candidates = [row for _, group in materials_and_candidates for row in group]
+    write(out, 'configuration-candidates.csv',
+          ['study', 'source', 'source_bytes', 'status', 'review_fields'], candidates)
     write(out, 'experiment-materials.csv',
           ['study', 'config', 'data_files', 'raw_pointer', 'analysis', 'missing'], rows)
     write(out, 'summary.csv', ['item', 'count'], [
