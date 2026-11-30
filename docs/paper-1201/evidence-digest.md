@@ -23,7 +23,7 @@
 | TCP task view | CUBIC **6/6 entries+1/1 ops** 回滚；**1 nginx socket** callback命中；仍有 **4 WAIT/256of512键不符**，job1。 | 3035 | [CUBIC](../../experiments/perf/tcp-congestion-20261130/analysis.md) · `a08e297386` |
 | TTWU_QUEUE服务 | global-off对首窗：nginx **+17.245% RPS/−76.046% p99**，PG **+69.737% TPS**；scoped PG **89,609.926130 TPS**。首窗PG warmup **0tx**，固定顺序、两发布各1trusted/0verified，无body-hit。 | 3056 | [TTWU](../../experiments/perf/realtime/scheduler-scopes-20261130/ttwu-analysis.md) · `2423a9ad29` |
 | slab-free zeroing两root | PG global/scoped **11,203.873633/10,842.923945 TPS**；scoped/global **−3.221651%**，HTTP selected/peer **−5.514381%/−6.216995%**；**2trusted/0verified**，warm0tx、无per-object erasure见证。 | 3073 | [slab](../../experiments/usecases/uc1-specialized/slab-free-zeroing-20261130/analysis.md) · `41b6766afd` |
-| DNS功能预检 | **10完整response比较/0mismatch、2fast replies/100wireB**；actual **2trusted/0verified**。正式5pairs待出，setup QPS不作paired gain。 | 3078 | [DNS](../../experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md) · `172c0b25c1` |
+| DNS/TCP | 五对completed-QPS中位 **8.012075×（6.020009–10.438653×）**；peer吞吐 **−3.596641%**、pair4 p99 **+51.05ms**；**1lost、2trusted/0verified**。预检10byte比较0mismatch/2fast replies100wireB另保留。 | 3078；3079 | [DNS](../../experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md) · `172c0b25c1`、`800d6e2ccf` |
 
 **读法**：只作数字选择页；完整逐臂、准备、失败及缺失均保留在§九和链接记录。比值方向按行定义；共享host/顺序窗不等于独立因果。Fast paths限固定key/payload；case3为保留计时且有findings/缺失；view/gVisor跨image/host单臂。Trusted compat是隔离，不是verification；verified view不代表所有callee或全kernel均verified。
 
@@ -366,7 +366,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 ### Case 1 按进程的内核配置
 
-**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。 UDP reconnect官方reported send-attempt pps三窗123,555/608,958.5/171,212，修正对前后image描述比4.928643×/3.556751×，邻居相对前窗改善/后窗成本并列（3015，64842d2dbb）。 Mutable Memcached预检278比较0不符、实际3trusted/发布恢复3/3，首次SET后invalid1且后续返回新值；1s客户端86,880.58ops/s/p991.079ms只作setup（3021，31f4613bf3）。 Mutable完整30臂中1:99/1:9/1:1的Total配对中位变化为−3.612468%/−16.307677%/−5.860952%；请求回到userspace而三入口组件保留，故报告fallback成本与有限写后读观察（3022–3024，883480240b、c193478258）。 Slab bounded zeroing3073的PG global/scoped为11,203.873633/10,842.923945TPS，scoped/global−3.221651%，五类吞吐均低于global；实际2trusted/0verified，无per-object erasure见证、warmup0tx及固定顺序保留（41b6766afd）。
+**应用结果概述**：固定local DNS/TCP五对candidate/control官方completed queries/s中位 **8.012075倍（+701.207506%，范围6.020009–10.438653）**，mean latency paired delta **−0.216ms**；root HTTP peer吞吐中位 **−3.596641%**，两对p99分别+24.25/+51.05ms，总1个DNS query丢失，actual2trusted/0verified（3079，800d6e2ccf）。这些是同一Native Unbound配置与其scoped组件比较，不扩为通用DNS排名；Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。 UDP reconnect官方reported send-attempt pps三窗123,555/608,958.5/171,212，修正对前后image描述比4.928643×/3.556751×，邻居相对前窗改善/后窗成本并列（3015，64842d2dbb）。 Mutable Memcached预检278比较0不符、实际3trusted/发布恢复3/3，首次SET后invalid1且后续返回新值；1s客户端86,880.58ops/s/p991.079ms只作setup（3021，31f4613bf3）。 Mutable完整30臂中1:99/1:9/1:1的Total配对中位变化为−3.612468%/−16.307677%/−5.860952%；请求回到userspace而三入口组件保留，故报告fallback成本与有限写后读观察（3022–3024，883480240b、c193478258）。 Slab bounded zeroing3073的PG global/scoped为11,203.873633/10,842.923945TPS，scoped/global−3.221651%，五类吞吐均低于global；实际2trusted/0verified，无per-object erasure见证、warmup0tx及固定顺序保留（41b6766afd）。
 
 计划的决定性数字：
 - 其他进程相对各自最佳整机配置的吞吐和延迟；
@@ -1347,6 +1347,52 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 
 PG warmup **0tx**；timed **26,930tx/0failures**，按原completion windows为 **0/705/25,376**，共 **26,081inside+849outside**，initial connection **2,903.954ms**。第一窗0tx，因此p99/median/max为undefined，不是0；一次report格式化尝试先拒绝空p99，随后明确写undefined，未重跑guest。原日志parse errors/missing populations **0/0**。DATA从16network arrays/8PG logs独立重算上述 **15/15** rate/median/p99/max与population，均与原CSV一致；network **18,871=10,237 issue-inside+8,634outside**，**48** 条已分配请求跨自己window end。原host **late_completions=9,897** 另保留，其initial network start+9s completion cutoff不是上述outside population；不混用或相加。原raw在`raw/driver-upgrade/stock-scope-preflight-20261130`，default-clock读回与0component路径已核对，完整formal矩阵未改，后续结果待发布。
 
+**DNS正式cohort3079：五对全部十臂**（800d6e2ccf）：同一Native Unbound/local record/config与同一Native加scoped receive组件，4vCPU/2GiB、4concurrent clients/4outstanding、4thread groups（8sender/receiver OS threads）、root nginx邻居，计划单cohort完成 **5pairs/10arms**，无replay。DNS per-query p99仍无数据；下面是官方completed queries/s与query mean/min/max/stddev，不能混入Connection Statistics或由max推p99。
+
+五个paired ratios **9.734151/6.858800/10.438653/6.020009/8.012075**，median **8.012075×（+701.207506%）**，range **6.020009–10.438653×**；paired absolute increase median **7,816.240744queries/s**、mean latency delta median **−0.216000ms**。五个DNS方向均正。Root peer throughput paired median **−3.596641%**、p99 delta median **−0.210000ms**，全部正/负差与adverse tails逐对保留；这是带resource effects的共存观察，不是no-interference保证或quiet-host常数。
+
+| pair | arm | DNS sent/completed | lost | completed queries/s | Query mean/min/max/stddev ms | peer HTTP req/s | peer p99 ms |
+|---|---|---|---:|---:|---|---:|---:|
+| 0 | control | 30173/30173 | 0 | 1005.738908 | 0.221000/0.011000/35.162000/0.696000 | 34885.05 | 11.06 |
+| 0 | candidate | 293707/293706 | 1 | 9790.013990 | 0.063000/0.004000/41.445000/0.367000 | 33630.36 | 9.13 |
+| 1 | candidate | 264650/264650 | 0 | 8821.636967 | 0.080000/0.004000/60.695000/0.639000 | 25823.46 | 36.01 |
+| 1 | control | 38586/38586 | 0 | 1286.177878 | 0.308000/0.011000/38.352000/0.756000 | 35380.58 | 11.76 |
+| 2 | control | 25840/25840 | 0 | 861.257830 | 0.276000/0.011000/56.719000/0.964000 | 28230.80 | 10.65 |
+| 2 | candidate | 269713/269713 | 0 | 8990.371899 | 0.060000/0.004000/36.498000/0.262000 | 34045.66 | 10.44 |
+| 3 | candidate | 246981/246981 | 0 | 8232.616851 | 0.086000/0.004000/32.153000/0.298000 | 33513.08 | 35.46 |
+| 3 | control | 41027/41027 | 0 | 1367.542233 | 0.320000/0.011000/76.636000/0.817000 | 34467.53 | 219.03 |
+| 4 | control | 33441/33441 | 0 | 1114.682983 | 0.229000/0.011000/24.571000/0.558000 | 36028.18 | 8.97 |
+| 4 | candidate | 267971/267971 | 0 | 8930.923727 | 0.102000/0.004000/131.437000/1.043000 | 22923.41 | 60.02 |
+
+| pair | DNS candidate/control ratio | DNS delta queries/s | Query mean delta ms | peer throughput delta % | peer p99 delta ms |
+|---|---:|---:|---:|---:|---:|
+| 0 | 9.734151 | +8784.275082 | -0.158000 | -3.596641 | -1.930000 |
+| 1 | 6.858800 | +7535.459089 | -0.228000 | -27.012333 | +24.250000 |
+| 2 | 10.438653 | +8129.114069 | -0.216000 | +20.597574 | -0.210000 |
+| 3 | 6.020009 | +6865.074618 | -0.234000 | -2.769128 | -183.570000 |
+| 4 | 8.012075 | +7816.240744 | -0.127000 | -36.373666 | +51.050000 |
+
+| pair | arm | host wait s（last-readable） | host load1 max | marker/benchmark window s | official DNSperf runtime s | final vCPU missing | connections attempts/success | shutdown drain s |
+|---|---|---:|---:|---:|---:|---:|---|---:|
+| 0 | control | 9.219661 | 16.40 | 30.241519 | 30.000828 | 0 | 4/4 | 0.105185222 |
+| 0 | candidate | 8.946729 | 20.81 | 35.131073 | 30.000570 | 0 | 6/6 | 0.058968084 |
+| 1 | candidate | 26.811237 | 24.22 | 30.206543 | 30.000101 | 0 | 8/8 | 0.093810436 |
+| 1 | control | 8.974917 | 22.09 | 30.152961 | 30.000516 | 4 | 4/4 | 0.051012482 |
+| 2 | control | 16.710374 | 17.95 | 30.262170 | 30.002630 | 0 | 4/4 | 0.262883229 |
+| 2 | candidate | 5.885146 | 13.16 | 30.108942 | 30.000205 | 0 | 4/4 | 0.167809835 |
+| 3 | candidate | 4.698962 | 14.70 | 30.861723 | 30.000303 | 3 | 8/8 | 0.118262314 |
+| 3 | control | 5.812880 | 15.53 | 30.159956 | 30.000536 | 4 | 4/4 | 0.109573127 |
+| 4 | control | 9.802821 | 16.37 | 30.218125 | 30.000458 | 4 | 4/4 | 0.051541452 |
+| 4 | candidate | 24.743663 | 12.94 | 30.142548 | 30.004847 | 4 | 4/4 | 0.058335852 |
+
+**DNS3079完整性、实际执行与host限界**：worker rc **0**。全10arms **1,512,089 sent/1,512,088 completed**，所有completed RCODE为NOERROR；**pair0 candidate sent293,707/completed293,706/lost1**，其余lost0，不能称cohort零丢失。其stdout保留Timeout msgid9068；official runtime **30.000570s** 与含5s timeout drain的marker/benchmark **35.145125s** 分开，主指标保留官方QPS，不将completed除以drain window。四个clients是并发数，不是整个运行connection attempts总数；controls各4attempts，candidates按pair为 **6/8/4/8/4**，全部成功。
+
+五个candidate实际各 **2trusted/0verified、2/2entries发布恢复、errors0**，controller/launch/client/shutdown状态均0，剩余PIDs/socket entries均0，drain **0.051012–0.262883s**；trusted compat提供隔离，不是verification。Candidate累计 **1,343,021 completed=1,343,021 fast hits、67,151,050wire bytes**，每framed response **50B**，control fast hits0。Hit fraction分母为completed，不是1,343,022 sent；该计数关系与client独立输出匹配，不等于timed全部1.5M完整body比较。各臂before/after **20** 个full-byte样本均匹配same-connection forced-Native oracle；ID edges/fallback/fragment/pipeline仍是3078的有限样本，3077失败保留。Local record/config在arm内immutable，不扩为recursive DNS/DNSSEC/reload coherence、通用cache所有权、UDP或dnsdist优势。
+
+全部 **9,596,201 peer HTTP requests** 的socket/HTTP errors为0，但吞吐/尾部有上表成本：pair1 peer p99 **+24.25ms**、pair4 **+51.05ms**，pair3 control本身 **219.03ms**，不删除大值。所有arms共享host pool，与VERIFY3080及后续3081有时间重叠（含最后candidate），不把重叠直接当成某个性能差的原因。Separate boots/cache、交替顺序与host变化限制精确因果常数；保留五对全range，不按quiet-host或方向筛选。Guest CPU counters全部unknown；**19** 个final vCPU samples缺失，具体pair1control4、pair3candidate CPUs1–3、pair3control4、pair4双臂各4；wait只覆盖last-readable，不冒充精确whole-window值。
+
+源fresh独立RESULT REVIEW完成。记录 **337 program observations**，两个root各 **145** 次、runstats0，**145positive scope queries/observer errors0**，与实际reply counter分开，不以query活动代替instruction witness。Kernel BUG/Oops/WARNING/OOM/panic **0**，保留 **70libbpf-skipping/10legacy-stack notices**。DATA另独立解析 **10DNSperf+10wrk** 原文，复算 **5** ratios/deltas/medians、核对20raw bytepairs、五actual receipts与每armshutdown/drain，以及query/peer总计数，均匹配。raw在`raw/dns-tcp-20261130/cohort`；协调员19:05取消新的stock/profile/repeated-preemption任务，不撤掉这份Native-vs-Native-plus-component记录。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1533,6 +1579,7 @@ PG warmup **0tx**；timed **26,930tx/0failures**，按原completion windows为 *
 | case 1 DNS finite KVM第一次payload回执 | 3077 | `experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md`、`results.csv`（78c7d4662e） | rc1/7.684671s，缺libprotobuf-c.so.1、application start/发布/计时前结束；已staged库未纳入resolver payload映射，原失败保留；named runner defect修复后fresh preflight2，非verifier拒绝或已测性能 |
 | case 1 DNS finite KVM第二次preflight | 3078 | `experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md`、`results.csv`（172c0b25c1） | rc0/19.158412s、10full-byte compares0mismatch/2fasthits100wireB/ID0-65535；actual2trusted0verified/2/2/errors0/controller0；1s DNSperf7410completed/7403.788222QPS/0lost，5sNative37157/7430.389467/0lost，全部query-vs-connection latency见上表；p99/interrupted未知，shutdown0/drain.108930322s/PIDs0sockets0；setup非paired gain |
 | case 1 DNS corrected-payload正式launch host准备 | host | `experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md`（172c0b25c1） | formal control/candidate两host dry-runs0；同protocol/component/client settings、5pairs/30s每arm待正式cohort；3077失败保留，无component rebuild/formal replay |
+| case 1 DNS/TCP固定local record正式五对 | 3079 | `experiments/usecases/uc1-specialized/dns-tcp-20261130/analysis.md`、`results.csv`（800d6e2ccf） | 10arms/5pairs；DNScompleted-QPS ratio中位8.012075×/+701.207506%、range6.020009–10.438653×，paired delta7816.240744QPS/mean−.216ms；peer吞吐中位−3.596641%/p99−.210ms，完整10臂与各对成本见上表；1512089sent/1512088completed/1lost，candidate1343021fasthits/67151050wireB=completed；各candidate2trusted0verified/2/2/errors0，9596201peer0HTTPerrors，guestCPUunknown/19finalvCPU缺样，固定record/TCP/Native同配置范围 |
 | case 2 atime-filter-order-r3 | 1516 | `experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-cohort-rejudgement.csv` 的 job 1516 行、`case2-cohort-arms.csv`（78289b0587） | 配对差列 0 项：缺失 s；中位 缺失；host load1 control [20.0, 20.0] / candidate [20.42, 20.42]；Both arms incomplete;no successful pair. |
 | case 2 clockevents-compact-fallback-r3 | 1533 | `experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-cohort-rejudgement.csv` 的 job 1533 行、`case2-cohort-arms.csv`（78289b0587） | 配对差列 0 项：缺失 s；中位 缺失；host load1 control [23.96, 23.96] / candidate [31.03, 31.03]；Both arms incomplete;no successful pair. |
 | case 2 atime-filter-order-r3 | 1578 | `experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-cohort-rejudgement.csv` 的 job 1578 行、`case2-cohort-arms.csv`（78289b0587） | 配对差列 0 项：缺失 s；中位 缺失；host load1 control [28.38, 28.38] / candidate [16.49, 16.49]；Both arms incomplete;no successful pair. |
