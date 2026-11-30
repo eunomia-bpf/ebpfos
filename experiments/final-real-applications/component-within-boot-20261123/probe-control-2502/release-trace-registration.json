@@ -1,0 +1,65 @@
+[
+  {
+    "definition": "p:usecase_release/entry_release_control entry_release_work \n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "definition": "p:usecase_release/entry_free_control entry_free \n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "definition": "p:usecase_release/code_put_control bpf_entry_code_put \n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "definition": "p:usecase_release/prog_free_control bpf_prog_free \n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "definition": "p:usecase_release/jit_free_control bpf_jit_free \n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "definition": "p:usecase_release/entry_release entry_release_work argument=%di:x64\n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "definition": "p:usecase_release/entry_free entry_free argument=%di:x64\n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "definition": "p:usecase_release/code_put bpf_entry_code_put argument=%di:x64\n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "definition": "p:usecase_release/prog_free bpf_prog_free argument=%di:x64 function_candidate=+72(%di):x64\n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "definition": "p:usecase_release/jit_free bpf_jit_free argument=%di:x64 function_candidate=+72(%di):x64\n",
+    "stage": "register",
+    "error": "[Errno 22] Invalid argument",
+    "trace_error_log": ""
+  },
+  {
+    "trace_reader_pid": 154
+  }
+]

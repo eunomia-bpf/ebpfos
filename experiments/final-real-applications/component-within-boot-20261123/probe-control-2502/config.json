@@ -1,0 +1,11 @@
+{
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261130-native-release-probe-stages",
+  "job": 2502,
+  "trial": "1796045974244712017",
+  "frozen_build_commands": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "make_invoked": false
+}

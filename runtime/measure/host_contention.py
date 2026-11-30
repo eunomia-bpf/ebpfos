@@ -89,12 +89,19 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         definitions=[(event+'_control',symbol,'') for event,symbol,_ in probes]+probes
         for event,symbol,arguments in definitions:
             definition=f'p:usecase_release/{event} {symbol} {arguments}\n'
-            stage='register'
+            stage='open'
             try:
-                with (trace/'kprobe_events').open('a') as stream:stream.write(definition)
+                # FileIO append mode seeks to SEEK_END before writing;
+                # tracefs seq files do not support that seek. Append with
+                # the kernel fd flags directly, preserving earlier events.
+                descriptor=os.open(trace/'kprobe_events',os.O_WRONLY|os.O_APPEND)
+                try:
+                    stage='register'
+                    written=os.write(descriptor,definition.encode())
+                finally:os.close(descriptor)
                 stage='enable'
                 (trace/'events/usecase_release'/event/'enable').write_text('1\n')
-                observations.append(dict(definition=definition,stage='enabled',error=None))
+                observations.append(dict(definition=definition,stage='enabled',written=written,error=None))
             except OSError as error:
                 observation=dict(definition=definition,stage=stage,error=str(error))
                 try:observation['trace_error_log']=(trace/'error_log').read_text()
