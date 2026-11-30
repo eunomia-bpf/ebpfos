@@ -310,7 +310,7 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 ### Case 1 按进程的内核配置
 
-**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。 UDP reconnect官方reported send-attempt pps三窗123,555/608,958.5/171,212，修正对前后image描述比4.928643×/3.556751×，邻居相对前窗改善/后窗成本并列（3015，64842d2dbb）。 Mutable Memcached预检278比较0不符、实际3trusted/发布恢复3/3，首次SET后invalid1且后续返回新值；1s客户端86,880.58ops/s/p991.079ms只作setup（3021，31f4613bf3）。
+**应用结果概述**：Apache 固定对象 GET 五对吞吐差中位 **+622.1143%（7.221143 倍）**、p99 −6.76 ms，原策略 nginx peer 同时 +97.7139%（2937，5e9fdf0f4d）；同类按服务发布在 Memcached 为 **+115.056840%（2.150568 倍）**、p99 −0.368 ms，peer +11.555370%（2984，ecc5e7fd3e）。其余应用观察包括 Redis GET +144.9%（2144）、nginx 静态 GET +473.2%（2159）、在线切换三段 nginx 27,437.886/216,307.230/31,922.590 req/s、Redis 28,535.866/19,956.482/28,854.650 GET/s，以及已建立的 32 个连接接管（2187/2188）；配置功能为选中进程 page-0 映射 7/7、peer 0/7，绑定 PostgreSQL 中位 Native/AOT 1414.718661/1669.156579 TPS（2023/2030），调试 nginx 比值 0.959/1.018、Wine64 16,384 值一致。各项 job、记录与提交在下文和 §九逐项列出；大幅吞吐观察来自固定协议/对象的 trusted 组件，peer 收益及 host 变化仍在，arena 隔离不提供 verifier 证明。 新增 ext4/libMicro 的三窗为 0.253/0.263/0.253 µs/call，修正窗成本 +3.952569%，原策略邻居窗口全部保留（2998，20b0afadbb、8636bb854a）。 256-client PostgreSQL 作用域 tick 的候选窗为 11,766.682314 TPS、p99 52.109 ms，对前/后 TPS +7.931096%/+13.239593%，全部邻居数见 §一（3001，448272ae92）。 UDP reconnect官方reported send-attempt pps三窗123,555/608,958.5/171,212，修正对前后image描述比4.928643×/3.556751×，邻居相对前窗改善/后窗成本并列（3015，64842d2dbb）。 Mutable Memcached预检278比较0不符、实际3trusted/发布恢复3/3，首次SET后invalid1且后续返回新值；1s客户端86,880.58ops/s/p991.079ms只作setup（3021，31f4613bf3）。 Mutable完整30臂中1:99/1:9/1:1的Total配对中位变化为−3.612468%/−16.307677%/−5.860952%；请求回到userspace而三入口组件保留，故报告fallback成本与有限写后读观察（3022–3024，883480240b、c193478258）。
 
 计划的决定性数字：
 - 其他进程相对各自最佳整机配置的吞吐和延迟；
@@ -422,7 +422,7 @@ folio observer 仍为 tracefs **EINVAL/define**、order **unknown**；没有 per
 
 独立结果复核已重算113份输出与16份邻居数组（312,794 observations）；DATA另重读全部113份vendor pps、按时钟重算109次归属及4次partial、三个中位/min/max，12个邻居窗口/host字段与CSV、发布恢复回执吻合。93次program观察中82次含id5，runstats均0，仍无硬件入口执行见证，也无UDP交付内容oracle。该结果支持具名负载的scoped repair描述，Native/BPF/shared-host/单cohort的因果限制保留；arena compat隔离不提供验证或安全证明。
 
-**Memcached 可变key的准备计划（f9d14995b2发布点，结果CSV仅表头）**：先前immutable GET五对2.150568倍数字保持不变。新计划由真实Memcached负责SET，固定副本在受控idle点初始化一次，任何首次write/fallback使invalid word从0到1，此后持续native、不自动refill/rearm。有限预检要先见两个fast GET，再经已delegated连接的SET、fragment/pipeline/noreply及写后读比较验证最新256B值；目前这些仍为计划，没有执行结果或coherence证明。后续矩阵计划SET:GET **1:99、1:9、1:1** 各五对、官方memtier4threads×8clients/pipeline1、30s、4vCPU/2GiB，root nginx并发；report所有gain/cost。无新producer/guest/ops/p99观测，不将不可变结果推广到持续可变缓存；arena compat仍为隔离而非验证。
+**Memcached 可变key的准备计划（f9d14995b2发布点，结果CSV仅表头）**：先前immutable GET五对2.150568倍数字保持不变。新计划由真实Memcached负责SET，固定副本在受控idle点初始化一次，任何首次write/fallback使invalid word从0到1，此后服务请求由原Memcached userspace处理，三个component根仍保持发布，不自动refill/rearm。有限预检要先见两个fast GET，再经已delegated连接的SET、fragment/pipeline/noreply及写后读比较验证最新256B值；目前这些仍为计划，没有执行结果或coherence证明。后续矩阵计划SET:GET **1:99、1:9、1:1** 各五对、官方memtier4threads×8clients/pipeline1、30s、4vCPU/2GiB，root nginx并发；report所有gain/cost。无新producer/guest/ops/p99观测，不将不可变结果推广到持续可变缓存；arena compat仍为隔离而非验证。
 
 **Mutable Memcached host 准备与adapter复核（6963c4690d、aa11c4e269）**：mix **1:9** 的control prepare-only rc **0**（shell syntax/pycompile0）；candidate在producer **3019** 产物尚未出现时 prepare-only rc **1**，缺 package/files.json。这是pending product依赖，guest尚未提交，没有ops/p99或真实SET/GET结果。候选完整host dry-run及加载/正确性需实际产物后给出。
 
@@ -440,7 +440,85 @@ DATA重读原 mutable-oracle.json 的 **278** 条wire记录：每条actual都是
 | Gets | 78,234 | 78,178.73 | 1.071 | 0.0 | 0 |
 | Sets | 8,708 | 8,701.85 | 1.087 | 0.0 | 0 |
 
-实际 **3trusted/0verified、发布恢复3/3/errors0、final invalid1**，launch/controller/shutdown均 **0**，结束pids/sockets **0/0**、drain **0.104558616 s**。最后drain记录为空进程/socket0；publication与vendor JSON均由原archive核对。Arena compat隔离不提供verifier证明，mutable路径在首次失效后持续native，没有以这次正确性预检宣称持续mutable-cache加速。三种mix的control/candidate共 **6** 个真实包host cohort plans全部 **0**，各比率完整矩阵已排队；31f4613bf3发布点没有matrix计时行，不填入假设吞吐。
+实际 **3trusted/0verified、发布恢复3/3/errors0、final invalid1**，launch/controller/shutdown均 **0**，结束pids/sockets **0/0**、drain **0.104558616 s**。最后drain记录为空进程/socket0；publication与vendor JSON均由原archive核对。Arena compat隔离不提供verifier证明，mutable路径在首次失效后将请求交给原Memcached userspace，三个替换根（含tcp_recvmsg wrapper）仍保持发布，没有以这次正确性预检宣称持续mutable-cache加速。三种mix的control/candidate共 **6** 个真实包host cohort plans全部 **0**，各比率完整矩阵已排队；31f4613bf3发布点没有matrix计时行，不填入假设吞吐。
+
+**Mutable Memcached 三种mix的完整矩阵（3022/3023/3024，883480240b、c193478258）**：每种mix五对、共 **30** 个4-vCPU/2GiB真实KVM臂，每臂30s，均只运行一次、全部保留。**15** 个候选最后invalid=1，timed kernel GET hits/bytes均 **0/0**。失效后原Memcached userspace服务请求，但 **3个已发布根仍安装，包括tcp_recvmsg replacement/wrapper**；不是component detachment或整个kernel恢复Native。这里测得的是单调失效后的fallback成本，不能沿用immutable2.150568倍作为持续mutable加速。
+
+下面的百分比是五个逐对百分比的中位数，delta是candidate−control；原CSV保留每个臂、每对差和vendor精度。
+
+| SET:GET | Application | Δ ops/s | Median paired % | Δ p99 ms |
+|---|---|---:|---:|---:|
+| 1:99 | Totals | -922.46 | -3.612468 | -0.128 |
+| 1:99 | Gets | -913.14 | -3.612176 | -0.128 |
+| 1:99 | Sets | -9.33 | -3.645243 | -1.088 |
+| 1:99 | nginx-original | -471.80 | -3.763681 | -2.720 |
+| 1:9 | Totals | -4116.60 | -16.307677 | +1.792 |
+| 1:9 | Gets | -3704.82 | -16.308408 | +1.920 |
+| 1:9 | Sets | -411.78 | -16.301100 | +1.280 |
+| 1:9 | nginx-original | -1181.41 | -9.769710 | +1.040 |
+| 1:1 | Totals | -2895.71 | -5.860952 | +0.080 |
+| 1:1 | Gets | -1447.84 | -5.860958 | +0.080 |
+| 1:1 | Sets | -1447.88 | -5.860984 | +0.080 |
+| 1:1 | nginx-original | -723.95 | -3.564319 | +0.070 |
+
+| Requested SET:GET | Completed Total | GET | SET |
+|---|---:|---:|---:|
+| 1:99 | 7,539,872 | 7,464,312 | 75,560 |
+| 1:9 | 7,419,679 | 6,677,562 | 742,117 |
+| 1:1 | 14,043,394 | 7,021,613 | 7,021,781 |
+
+合计 **29,002,945 ops = 21,163,487 GET + 7,839,458 SET**，nginx邻居完成 **13,403,148 requests**。30臂最终Native值均相同于读取值且不同于初始template，misses/ConnectionErrors/client errors/最终integrity mismatches均0；没有启用vendor data_verify，**并未逐一检查timed values**。3021的278个finite comparisons是 **3个首次write前/275个mutation后**，与这里的30个最终值检查分别报告；不推广为无限并发coherence、LRU/statistics等价或安全证明。Trusted arena compat提供隔离而非验证。
+
+**逐臂 SET:GET 1:99**（Total/GET/SET为ops/s，nginx为req/s，p99均ms）：
+
+| Pair | Arm | Total ops/s | Total p99 | GET ops/s | GET p99 | SET ops/s | SET p99 | nginx req/s | nginx p99 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | control | 21171.22 | 16.639 | 20958.98 | 16.639 | 212.24 | 15.807 | 11031.26 | 30.290 |
+| 0 | candidate | 21313.43 | 15.679 | 21099.82 | 15.679 | 213.61 | 14.719 | 11497.44 | 24.120 |
+| 1 | candidate | 24560.54 | 13.503 | 24314.33 | 13.503 | 246.22 | 13.759 | 12700.00 | 22.720 |
+| 1 | control | 29099.63 | 11.903 | 28808.13 | 11.903 | 291.50 | 11.903 | 13426.66 | 21.220 |
+| 2 | control | 28834.47 | 12.607 | 28545.55 | 12.543 | 288.92 | 13.823 | 14529.13 | 25.490 |
+| 2 | candidate | 26256.42 | 12.479 | 25993.26 | 12.479 | 263.15 | 12.415 | 13682.63 | 22.770 |
+| 3 | candidate | 24612.99 | 13.247 | 24366.36 | 13.247 | 246.62 | 12.671 | 12318.78 | 22.770 |
+| 3 | control | 25535.45 | 14.143 | 25279.50 | 14.143 | 255.95 | 14.079 | 12386.26 | 31.550 |
+| 4 | control | 24881.43 | 14.271 | 24632.18 | 14.271 | 249.25 | 14.527 | 12535.60 | 22.810 |
+| 4 | candidate | 25038.45 | 14.143 | 24787.50 | 14.143 | 250.94 | 15.551 | 12063.80 | 26.410 |
+
+**逐臂 SET:GET 1:9**（Total/GET/SET为ops/s，nginx为req/s，p99均ms）：
+
+| Pair | Arm | Total ops/s | Total p99 | GET ops/s | GET p99 | SET ops/s | SET p99 | nginx req/s | nginx p99 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | control | 23275.92 | 15.743 | 20947.88 | 15.743 | 2328.04 | 15.807 | 11983.05 | 38.650 |
+| 0 | candidate | 24404.59 | 14.463 | 21963.58 | 14.463 | 2441.02 | 14.463 | 12329.01 | 22.140 |
+| 1 | candidate | 24618.44 | 14.591 | 22156.01 | 14.527 | 2462.43 | 15.103 | 12556.93 | 25.550 |
+| 1 | control | 29415.41 | 12.031 | 26473.40 | 12.031 | 2942.01 | 12.095 | 14065.88 | 19.620 |
+| 2 | control | 25896.18 | 13.567 | 23306.01 | 13.567 | 2590.17 | 13.823 | 12453.84 | 25.080 |
+| 2 | candidate | 21255.83 | 15.615 | 19129.85 | 15.551 | 2125.97 | 15.807 | 11017.44 | 26.120 |
+| 3 | candidate | 20244.95 | 15.999 | 18220.01 | 15.999 | 2024.95 | 15.999 | 10911.17 | 27.010 |
+| 3 | control | 24361.55 | 14.207 | 21924.83 | 14.079 | 2436.73 | 14.719 | 12092.58 | 21.740 |
+| 4 | control | 26809.71 | 12.671 | 24128.18 | 12.607 | 2681.53 | 12.927 | 13050.31 | 22.260 |
+| 4 | candidate | 27002.05 | 12.479 | 24301.45 | 12.479 | 2700.59 | 12.863 | 13511.40 | 22.490 |
+
+**逐臂 SET:GET 1:1**（Total/GET/SET为ops/s，nginx为req/s，p99均ms）：
+
+| Pair | Arm | Total ops/s | Total p99 | GET ops/s | GET p99 | SET ops/s | SET p99 | nginx req/s | nginx p99 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | control | 42629.02 | 4.927 | 21314.27 | 4.895 | 21314.74 | 4.927 | 17797.14 | 14.230 |
+| 0 | candidate | 46042.44 | 2.975 | 23020.95 | 2.959 | 23021.49 | 2.991 | 19554.14 | 5.700 |
+| 1 | candidate | 45613.40 | 2.991 | 22806.37 | 2.991 | 22807.04 | 3.007 | 19362.61 | 5.930 |
+| 1 | control | 49237.72 | 2.911 | 24618.51 | 2.911 | 24619.21 | 2.927 | 20145.63 | 5.660 |
+| 2 | control | 48478.59 | 2.847 | 24239.01 | 2.831 | 24239.58 | 2.847 | 20311.03 | 5.640 |
+| 2 | candidate | 45789.74 | 2.927 | 22894.65 | 2.927 | 22895.09 | 2.943 | 19587.08 | 5.710 |
+| 3 | candidate | 44825.04 | 3.119 | 22412.24 | 3.119 | 22412.80 | 3.119 | 19084.44 | 6.270 |
+| 3 | control | 49570.17 | 2.943 | 24784.80 | 2.943 | 24785.37 | 2.943 | 19816.46 | 6.190 |
+| 4 | control | 49406.82 | 2.975 | 24703.13 | 2.975 | 24703.70 | 2.991 | 20340.36 | 6.160 |
+| 4 | candidate | 46511.11 | 3.023 | 23255.29 | 3.007 | 23255.82 | 3.023 | 19711.22 | 6.200 |
+
+矩阵的15个候选均实际 **3trusted/0verified、发布恢复3/3/errors0**，30臂shutdown rc0、pids/socket0/0、drain **0.051367–1.037615s**；这只是被观测的正常shutdown/rollback，不是普遍lifetime safety。3022/3023在host0–3上重叠，3024在3022结束后启动、首个control仍叠到3023尾部，**不同mix绝对rate不能隔离ratio效应**。1:99/1:9的host load1 max联合范围 **6.02–8.68**，1:1为 **5.16–7.95**；四vCPU observed runqueue wait范围分别 **35.252–59.483s、38.192–56.950s、0.014628–12.089s**。
+
+全部 **20** 个缺失final-vCPU observations保留：1:99的pair1/control、pair3/candidate以及1:1的pair0/3/4 control，各缺4个；这些wait只覆盖最后可读区间。30个read-only warmup都实际完成GET，镜像/vmlinux/服务与客户端输入一致；host变化、Native/BPF差异、保留的receive wrapper及single cohorts均限制因果归因。
+
+独立结果review已完成；DATA另重读30份原archive，核对 **120项** vendor/wrk rate+p99与Count、**60个**逐对变化、**12个**中位数、30个最终值、15份publication/invalid/counters与最后drain。原始记录保留 **345** 条libbpf skipping、**45** 条legacy-stack notices，kernel BUG/Oops/panic/WARNING/OOM观察0。tcp_close/tcp_recvmsg/inet_accept分别被观测 **392/391/389** 次，runstats全0；**389** 个scope_query有 **388** 个positive samples，这是policy query，不是replacement-entry执行见证。finite写后读与所测fallback成本是该组范围，未建立持续mutable加速或普遍coherence。
 
 ### Case 2 agent 以普通用户改自己的内核
 
@@ -1055,7 +1133,10 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 mutable Memcached 三入口producer | 3019 | `experiments/usecases/uc1-specialized/memcached-mutable-20261130/results.csv`、`analysis.md`（ec5f9c9edb） | rc0、实际3entries inet_accept/tcp_recvmsg/tcp_close、package present |
 | case 1 mutable Memcached 实际包host准备 | host | `memcached-mutable-20261130/results.csv`、`analysis.md`（ec5f9c9edb） | candidate mix1:9 prepare-only0，使用实际3entry package；更早before-product rc1另列 |
 | case 1 mutable Memcached 写后读KVM预检 | 3021 | `memcached-mutable-20261130/results.csv`、`analysis.md`（31f4613bf3） | rc0，2fastGET/564B、pad0beforeSET/1afterACK，8valuechanges/278comparisons/0mismatch；3trusted0verified、pubrestore3/3/errors0，finalinvalid1；1s1:9共86,942ops/86,880.58ops/s/p991.079ms/misses0，pids/socket0/0、drain0.104558616s；分项GET/SET见§二，非matrix性能比 |
-| case 1 mutable Memcached 六个host cohort plans | host | `memcached-mutable-20261130/results.csv`、`analysis.md`（31f4613bf3） | 三mix的control/candidate共6plans rc0，真实package、诊断目录与cohort raw路径分开；无matrix计时行 |
+| case 1 mutable Memcached 六个host cohort plans | host | `memcached-mutable-20261130/results.csv`、`analysis.md`（31f4613bf3） | 三mix的control/candidate共6plans rc0，真实package、诊断目录与cohort raw路径分开；31f发布点无matrix计时行 |
+| case 1 mutable Memcached 1:99 五对 | 3022 | `experiments/usecases/uc1-specialized/memcached-mutable-20261130/analysis.md`、`results.csv`（883480240b、c193478258） | 10个4vCPU/2GiB臂，Total配对中位−922.46ops/s（−3.612468%）、p99−0.128ms，nginx−3.763681%/p99−2.720ms；完成7,539,872ops；5候选3trusted0verified/pubrestore3/3/errors0/invalid1/timedhits-bytes0；原Memcached处理请求但3根含tcp_recvmsg仍安装，全部GET/SET/逐臂/host限界见§二 |
+| case 1 mutable Memcached 1:9 五对 | 3023 | `experiments/usecases/uc1-specialized/memcached-mutable-20261130/analysis.md`、`results.csv`（883480240b、c193478258） | 10个4vCPU/2GiB臂，Total配对中位−4,116.60ops/s（−16.307677%）、p99+1.792ms，nginx−9.769710%/p99+1.040ms；完成7,419,679ops；5候选3trusted0verified/pubrestore3/3/errors0/invalid1/timedhits-bytes0；原Memcached处理请求但3根含tcp_recvmsg仍安装，全部GET/SET/逐臂/host限界见§二 |
+| case 1 mutable Memcached 1:1 五对 | 3024 | `experiments/usecases/uc1-specialized/memcached-mutable-20261130/analysis.md`、`results.csv`（883480240b、c193478258） | 10个4vCPU/2GiB臂，Total配对中位−2,895.71ops/s（−5.860952%）、p99+0.080ms，nginx−3.564319%/p99+0.070ms；完成14,043,394ops；5候选3trusted0verified/pubrestore3/3/errors0/invalid1/timedhits-bytes0；原Memcached处理请求但3根含tcp_recvmsg仍安装，全部GET/SET/逐臂/host限界见§二 |
 | case 1 ext4 component dry-run | host，无 guest | `ext4-overwrite-regression-20261130/results.csv`（8e137a7b88） | rc 0，1 requested root；完整 stable 函数对冻结 headers 的准备检查 |
 | case 1 ext4/libMicro guest-launch dry-run | host，无 guest | `ext4-overwrite-regression-20261130/results.csv`（8e137a7b88） | rc 0，3 planned windows；4 vCPU / 2 GiB、snapshot ext4、官方 CLI 与完整调用窗口分配；计划窗口不是执行结果 |
 | case 1 official libMicro pwrite 构建 | 2985，无 guest | `ext4-overwrite-regression-20261130/results.csv`（0562f0a5d2） | rc 0，1 static binary；固定 revision f5dbb6e036398048f079c989e214a6d72aaa9aba，Linux make target；无 us/call 结果 |
