@@ -1,0 +1,4 @@
+job,arm,unbindable_copy_rc,loop_cycle_rc,nginx.requests,nginx.p99,peer.requests,peer.p99,postgres.transactions,postgres.p99,host_load1_max,host_runqueue_ms,verified,trusted,raw
+2916,native-out,0,3,15613.23,7.65,16047.45,7.93,865.530706,76.469,3.12,17.0394,,,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/case5-mount-20261130-native-out
+2917,aot-census-view-fixed,0,3,9719.53,25.64,11648.36,20.65,771.923344,92.203,7.45,17.36655,1368,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/case5-mount-20261130-aot-census-view-fixed
+2918,aot-census-view-frozen,0,3,9793.79,9.45,11805.25,9.36,784.934304,81.253,4.09,15.60021,1368,0,/workspaces/store/trees/edit-loop-native/raw/usecase-applications/case5-mount-20261130-aot-census-view-frozen
