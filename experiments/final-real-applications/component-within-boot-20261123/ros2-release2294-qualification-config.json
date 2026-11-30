@@ -33,7 +33,9 @@
       "validation": {
         "cli_dry_run": 0,
         "input_shell_preparation": 0
-      }
+      },
+      "job": 2517,
+      "trial": "1796075127931352152"
     },
     {
       "previous_job": 2407,
@@ -68,7 +70,9 @@
       "validation": {
         "cli_dry_run": 0,
         "input_shell_preparation": 0
-      }
+      },
+      "job": 2518,
+      "trial": "1796075128735918545"
     }
   ],
   "guest_memory_mib": 4096,
