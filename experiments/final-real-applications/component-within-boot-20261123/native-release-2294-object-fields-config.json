@@ -54,9 +54,7 @@
   "previous_export_job": 2497,
   "probe_control_job": 2503,
   "validation": {
-    "cli_dry_run": 0,
-    "generated_shell_syntax": 0,
-    "guest_observer_argument_dry_run": 0
+    "runtime_restore_dry_run_pending": true
   },
   "toolchain_alias": ".build/toolchain -> /workspaces/.agent-state/toolchain",
   "observed_native_offsets": {
@@ -68,6 +66,8 @@
   "runtime_restore_command": [
     "python3",
     "tools/eval/composition/prepare.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
     "--restore-runtime-parts",
     "experiments/obligations/loader-side/callback-release-20261124/release-bootstrap-results/release-2294/component-runtime.tar.gz",
     "--runtime-package-subdir",
