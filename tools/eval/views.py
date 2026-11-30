@@ -288,11 +288,15 @@ def build_reproducers(args):
         return dict(case=name,source=str(source),binary=str(binary),
             build_returncode=returncode,elf_returncode=validation.returncode,
             bytes=binary.stat().st_size if binary.is_file() else None)
-    if args.selftest_group in ('tstamp','btf'):
-        name='tstamp_test' if args.selftest_group=='tstamp' else 'btf_names'
+    if args.selftest_group in ('tstamp','btf') or (args.selftest_group=='mount'
+            and args.selftest_case==['mntns_unbindable_test']):
+        name={'tstamp':'tstamp_test','btf':'btf_names'}.get(args.selftest_group,'mntns_unbindable_test')
         destination=args.tree/'inputs/correctness/case5'/args.selftest_group
-        source=HERE/('tstamp/tstamp_test.c' if name=='tstamp_test' else 'post718-20261128/btf_names.c')
+        source=HERE/{'tstamp':'tstamp/tstamp_test.c','btf':'post718-20261128/btf_names.c',
+            'mount':'mount/mntns_unbindable_test.c'}[args.selftest_group]
         command=['cc','-O2','-Wall',str(source),'-o',str(destination/name)]
+        if args.selftest_group=='mount':
+            command[1:1]=['-I',str(ROOT/'kernel/tools/testing/selftests/filesystems/overlayfs')]
         if args.dry_run:
             print(json.dumps(dict(command=command,kernel_build=False,guest=False)));return 0
         destination.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
@@ -552,6 +556,7 @@ def application_arm(args):
         built=args.tree/'inputs/correctness/case5/mount'
         files={'case5-view.py':Path(__file__).resolve(),
             'kst/unbindable_copy':built/'unbindable_copy',
+            'kst/mntns_unbindable_test':built/'mntns_unbindable_test',
             'kst/loop_cycle.sh':built/'loop_cycle.sh',
             'kst/mkfs.ext4':built/'mkfs.ext4'}
         files={k:v for k,v in files.items() if v.is_file() or k=='case5-view.py'}

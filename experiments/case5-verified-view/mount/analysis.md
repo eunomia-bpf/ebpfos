@@ -258,3 +258,23 @@ separate service windows do not isolate its performance effect. No image,
 kernel, verifier semantics, budgets or runtime checks were changed. The
 remaining loop setup issue and source-only vulnerability observations
 above remain separate from this completed verified functional comparison.
+
+### Upstream mntns_unbindable selftest, 2026-11-30
+
+The completed315-source index contains1205 commits with selftest changes.
+A source-name scan of their288 retained patch files finds111 matching test
+sections in101 commits; these are lexical candidates, including libc names
+and comments, not evidence of kernel execution. Inspection identifies
+0bab6b6d7760, which adds the complete227-line mntns_unbindable_test.c with
+six assertions for the mount-namespace semantics changed by1ab8904ae61b.
+It checks initial bind refusal, bind/rbind/open_tree refusal after namespace
+copying, mountinfo visibility and refusal after two copies. These are normal
+root mount operations in private test namespaces.
+
+The source is retained unchanged from its upstream added-file hunk, using
+the frozen kselftest harness. The existing case5 builder/stager accepts this
+program through its existing mount group and selftest-case selector. The
+changed clone_mnt component and1368-row verified view from2957 are reused;
+there is no component, kernel or image rebuild. This is a new supplied
+upstream program, not a replay of the earlier three-command program.
+Build and both guest-arm results remain pending at this preparation step.
