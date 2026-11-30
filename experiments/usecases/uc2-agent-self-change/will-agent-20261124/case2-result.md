@@ -241,3 +241,36 @@ The suite status 1 is retained independently of controller/wrapper status 0.
 [full setup, overlap and resource record](scope-1875-analysis.md) carry the
 remaining values. This section fulfills the 13:30 comparison request using
 that actual boot; it starts no new guest and removes no earlier result.
+
+
+## 2026-11-30 NEXT_BUDDY: default, global and nginx scope
+
+| Setting | nginx requests/s | nginx p99 ms | PostgreSQL TPS | PostgreSQL average ms |
+|---|---:|---:|---:|---:|
+|global-off|15379.62|98.63|51286.705400|4.875|
+|global-on|16235.99|52.91|54286.696209|4.605|
+|nginx-on-postgres-off|9001.65|98.69|24978.404606|10.009|
+
+The exact requested feature-on body (8e502f9c40) already ran in job 2936,
+with all three settings in one four-vCPU/8192-MiB guest. nginx server and
+client belong to sched-nginx, PostgreSQL server/client to sched-postgres.
+The split publishes the body only for nginx's cgroup; PostgreSQL retains
+the default. Global-on publishes that same body globally. Both publishers
+load one actual trusted program and publish/restore one entry with zero
+errors; six timed commands and three phase controllers return 0. Every
+nginx/pgbench error counter is 0. The upstream Arm gains/regressions remain
+motivation, not results for this host.
+
+nginx uses 200 connections/four threads; pgbench uses scale 1, read-only,
+250 clients/four threads. Each setting has five seconds of warmup and
+20 seconds timed; observed overlaps are 20.79/20.14/20.16 seconds. Phase
+order is default, global-on, then split; services and database persist in
+that one guest. Normal host contention and sequential state remain in the
+observations. This completed cohort reports higher throughput for both
+applications globally and lower throughput in the split; every value stays.
+
+[All six rows](../../../perf/realtime/scheduler-scopes-20261130/results.csv)
+and [setup/publication/resource record](../../../perf/realtime/scheduler-scopes-20261130/analysis.md)
+are the completed execution for the 13:30 request. This summary adds no
+repeat of the same cohort and makes no causal claim independent of order
+or host contention.
