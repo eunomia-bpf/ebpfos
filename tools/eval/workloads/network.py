@@ -69,6 +69,19 @@ def prepare_libmicro(applications,dry_run=False):
     print(json.dumps(dict(revision=revision,binary=str(applications/'libmicro-pwrite'),kernel_build=False)))
 
 
+def prepare_udp_hash4(applications,dry_run=False):
+    revision='eb25ff37449b900473f2c1562e5271ccf4ae9f9f'
+    url='https://raw.githubusercontent.com/shardulsdk-mpiric/linux/'+revision+'/tools/testing/selftests/net/udp_hash4_bench.c'
+    source=applications/'_build/udp-hash4/udp_hash4_bench.c';binary=applications/'udp-hash4-bench'
+    if dry_run:
+        print(json.dumps(dict(upstream=url,source=str(source),binary=str(binary),kernel_build=False)));return
+    import urllib.request
+    source.parent.mkdir(parents=True,exist_ok=True)
+    if not source.exists():urllib.request.urlretrieve(url,source)
+    subprocess.run(['gcc','-O2','-static','-o',str(binary),str(source)],check=True)
+    print(json.dumps(dict(revision=revision,binary=str(binary),kernel_build=False)))
+
+
 def segment_windows(events):
     windows={}
     for event in events:
@@ -1114,6 +1127,7 @@ def main():
     parser.add_argument('--tree',type=Path,required=True)
     parser.add_argument('--applications',type=Path,required=True)
     parser.add_argument('--prepare-libmicro',action='store_true')
+    parser.add_argument('--prepare-udp-hash4',action='store_true')
     parser.add_argument('--prepare-neper',action='store_true',help='prepare the official tcp_stream benchmark in the canonical app base')
     parser.add_argument('--run',required=True)
     parser.add_argument('--image',choices=('native','aot'),required=True)
@@ -1176,6 +1190,7 @@ def main():
     a=parser.parse_args()
     if a.delay_calibration:return delay_calibration(a)
     congestion=json.loads(a.congestion_config.read_text())if a.congestion_config else None
+    if a.prepare_udp_hash4:return prepare_udp_hash4(a.applications,a.dry_run)
     if a.prepare_libmicro:return prepare_libmicro(a.applications,a.dry_run)
     if a.prepare_neper:return prepare_neper(a.applications,a.dry_run)
     if a.update_stream:

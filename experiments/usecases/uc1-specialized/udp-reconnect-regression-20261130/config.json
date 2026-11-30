@@ -1,0 +1,17 @@
+{
+  "upstream": "5fd0783b99d4af98f65cd58b56ec203d1d426104",
+  "root": "udp_lib_hash4",
+  "source": "net/ipv4/udp.c",
+  "recipe": "net/ipv4/.udp.o.cmd",
+  "scope": "/sys/fs/cgroup/udp-hash4",
+  "guest_vcpus": 4,
+  "memory_mib": 2048,
+  "segment_seconds": 30,
+  "switches": 2,
+  "benchmark_revision": "eb25ff37449b900473f2c1562e5271ccf4ae9f9f",
+  "arguments": [
+    "buggy",
+    "500",
+    "200000"
+  ]
+}
