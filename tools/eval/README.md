@@ -256,3 +256,7 @@ exact raw-store paths and configuration links cited by each analysis. It does
 not infer a historical trial from a job number. JSON readability and the
 presence of environment or credential fields are recorded without their values.
 Compressed configuration snapshots count as local study configurations.
+
+Add `--history-configs` to also list deleted configuration files from the
+current main history. Git candidates identify the deletion parent and exact
+original path; their contents are inspected without running the configuration.

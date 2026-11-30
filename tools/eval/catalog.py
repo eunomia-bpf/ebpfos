@@ -41,6 +41,48 @@ def write(out, name, fields, rows):
 
 
 
+def configuration_metadata(raw):
+    try:
+        pending = [json.loads(raw)]
+    except ValueError as error:
+        return type(error).__name__, ''
+    review = set()
+    while pending:
+        item = pending.pop()
+        if isinstance(item, dict):
+            for key, child in item.items():
+                if key.lower().replace('-', '_') in {'env', 'environment', 'api_key', 'apikey', 'authorization', 'password', 'access_token', 'refresh_token', 'secret', 'credentials'}:
+                    review.add(key)
+                pending.append(child)
+        elif isinstance(item, list):
+            pending.extend(item)
+    return 'JSON_OK', ';'.join(sorted(review))
+
+
+def historical_configurations(studies):
+    if not studies:
+        return []
+    specs = [':(glob)'+study+'/config*.json*' for study in sorted(studies)]
+    history = git('-c', 'core.quotepath=false', 'log', '--format=@@%H', '--name-only', '--diff-filter=D', '--', *specs).decode().splitlines()
+    rows, seen, revision = [], set(), None
+    for line in history:
+        if line.startswith('@@'):
+            revision = line[2:]+'^'
+        elif line and revision and str(Path(line).parent) in studies and line not in seen and not (ROOT/line).exists():
+            seen.add(line)
+            result = subprocess.run(['git', 'show', revision+':'+line], cwd=ROOT, capture_output=True)
+            status, review_fields = 'GIT_INPUT_MISSING', ''
+            if result.returncode == 0:
+                try:
+                    raw = gzip.decompress(result.stdout) if line.endswith('.gz') else result.stdout
+                    status, review_fields = configuration_metadata(raw)
+                except OSError as error:
+                    status = type(error).__name__
+            rows.append(dict(study=str(Path(line).parent), source='git:'+revision+':'+line,
+                             source_bytes=len(result.stdout), status=status, review_fields=review_fields))
+    return rows
+
+
 def configuration_candidates(study, text):
     references = re.findall(r'(?:/workspaces/(?:store|repository/results)/|results/)[^\s`<>()\[\],;]+', text)
     references += re.findall(r'`([^`\s]*config[^`\s]*\.json(?:\.gz)?)`', text)
@@ -59,31 +101,21 @@ def configuration_candidates(study, text):
             sources.add(path.resolve())
     rows = []
     for path in sorted(sources):
-        review = set()
         try:
             raw = gzip.decompress(path.read_bytes()) if path.name.endswith('.gz') else path.read_bytes()
-            value = json.loads(raw)
-            pending = [value]
-            while pending:
-                item = pending.pop()
-                if isinstance(item, dict):
-                    for key, child in item.items():
-                        if key.lower().replace('-', '_') in {'env', 'environment', 'api_key', 'apikey', 'authorization', 'password', 'access_token', 'refresh_token', 'secret', 'credentials'}:
-                            review.add(key)
-                        pending.append(child)
-                elif isinstance(item, list):
-                    pending.extend(item)
-            status = 'JSON_OK'
-        except (OSError, ValueError) as error:
-            status = type(error).__name__
+            status, review_fields = configuration_metadata(raw)
+        except OSError as error:
+            status, review_fields = type(error).__name__, ''
         rows.append(dict(study=study, source=str(path), source_bytes=path.stat().st_size,
-                         status=status, review_fields=';'.join(sorted(review))))
+                         status=status, review_fields=review_fields))
     return rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--history-configs', action='store_true',
+                        help='also locate deleted configuration snapshots in main history')
     options = parser.parse_args()
     out = options.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -153,6 +185,8 @@ def main():
         materials_and_candidates = list(pool.map(materials, sorted(studies)))
     rows = [row for row, _ in materials_and_candidates]
     candidates = [row for _, group in materials_and_candidates for row in group]
+    if options.history_configs:
+        candidates.extend(historical_configurations({r['study'] for r in rows if 'config' in r['missing'].split(';')}))
     write(out, 'configuration-candidates.csv',
           ['study', 'source', 'source_bytes', 'status', 'review_fields'], candidates)
     write(out, 'experiment-materials.csv',
