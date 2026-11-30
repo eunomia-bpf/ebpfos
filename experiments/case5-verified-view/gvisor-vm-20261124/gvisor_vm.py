@@ -127,8 +127,8 @@ def main():
     a=p.parse_args()
     if a.prepare_gvisor_disk:return prepare_disk(a)
     import importlib
-    from experiments.perf.attribution.applications import SETUP
-    case=importlib.import_module('experiments.usecases.uc1-specialized.application_cases')
+    from tools.eval.workloads.applications import SETUP
+    case=importlib.import_module('tools.eval.workloads.application_cases')
     out=a.tree/'raw/usecase-applications'/a.run;out.mkdir(parents=True,exist_ok=True)
     hook=PREFIX+(GVISOR if a.arm=='gvisor' else '"$@"\n')+SUFFIX
     path=out/'container.sh';path.write_text(hook);subprocess.run(['sh','-n',str(path)],check=True)
@@ -155,7 +155,7 @@ def main():
     (out/'case5-isolation-arm.json').write_text(json.dumps(record,indent=2)+'\n')
     print(json.dumps(record))
     if a.dry_run:return
-    from experiments.perf.realtime.run import execute as execute_guest
+    from tools.eval.workloads.realtime import execute as execute_guest
     execute_guest(a.tree,out,'native',config,30,files,script,timeout_seconds=600)
     case.summarize_switch_workload(args)
 

@@ -3,7 +3,7 @@
 PERF_RUN ?= $(shell date -u +%Y%m%dT%H%M%SZ)
 .PHONY: perf-real-applications
 perf-real-applications:
-	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN) \
+	$(PYTHON) tools/eval/workloads/applications.py --tree $(T) --run $(PERF_RUN) \
 	 --applications /workspaces/store/apps/static --apps $(PERF_REAL_APP) --database postgres \
 	 --pairs 10 --warmup 5 --duration 30 --redis-requests 1000000 --cpus 0-3 --pin-vcpus
 .PHONY: perf-case1-config perf-case1-throughput
@@ -38,30 +38,30 @@ perf-dynamic-profile-report:
 .PHONY: perf-case-switch-discover
 perf-case-switch-discover:
 	$(PYTHON) -m tools.toolchain link-units --output $(T)/compiler/link-units
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),native) --switch-source $(or $(PERF_SWITCH_SOURCE),/mm/shmem.c) \
 	 --witness-function $(or $(PERF_SWITCH_FUNCTION),shmem_file_splice_read) switch-discover
 .PHONY: perf-case-switch-component
 .PHONY: perf-case-file-switch-prepare perf-case-file-switch-run
 .PHONY: perf-case-file-switch-observer
 perf-case-file-switch-observer:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) file-switch-observer
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --run $(PERF_RUN) file-switch-observer
 .PHONY: perf-case-switch-observer
 perf-case-switch-observer:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) switch-observer
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --run $(PERF_RUN) switch-observer
 perf-case-file-switch-prepare perf-case-file-switch-run:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),aot) --switch-package $(PERF_SWITCH_PACKAGE) \
 	 --switch-observer $(PERF_SWITCH_OBSERVER) $(if $(PERF_SWITCH_PEER_SAMEFS),--switch-probe-peer-same-filesystem,) $(patsubst perf-case-%,%,$@)
 .PHONY: perf-case-switch-operations
 perf-case-switch-operations:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --switch-package $(PERF_SWITCH_PACKAGE) switch-operations
 perf-case-switch-component:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),native) --switch-catalog $(PERF_SWITCH_CATALOG) switch-component
 perf-case-switch-prepare perf-case-switch-run:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --run $(PERF_RUN) \
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --run $(PERF_RUN) \
 	 --image $(or $(PERF_SWITCH_IMAGE),aot) $(if $(PERF_SWITCH_PACKAGE),--switch-package $(PERF_SWITCH_PACKAGE),) \
 	 $(if $(PERF_SWITCH_OBSERVER),--switch-observer $(PERF_SWITCH_OBSERVER),) \
 	 $(if $(PERF_SWITCH_OBJECTS),--switch-objects,) $(if $(PERF_SWITCH_PROBE_FILE),--switch-probe-file $(PERF_SWITCH_PROBE_FILE),) $(if $(PERF_SWITCH_PEER_FILE),--switch-probe-peer-file $(PERF_SWITCH_PEER_FILE),) $(if $(PERF_SWITCH_PEER_SAMEFS),--switch-probe-peer-same-filesystem,) $(if $(PERF_SWITCH_PROCESS_TREE),--switch-process-tree,) --switch-application $(or $(PERF_SWITCH_APPLICATION),nginx) $(patsubst perf-case-%,%,$@)
@@ -69,13 +69,13 @@ perf-case-switch-prepare perf-case-switch-run:
 # Reuse the original-body witness producer. Prepare against the newly built
 # image before the no-publication and publication controls; no source splice.
 perf-case-switch-original-prepare:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) \
 	 --run $(PERF_RUN)-package --image $(or $(PERF_SWITCH_IMAGE),aot) --jit-witness \
 	 --witness-function $(or $(PERF_SWITCH_FUNCTION),shmem_file_splice_read) prepare
 perf-case-switch-original-control: perf-case-switch-original-prepare
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) \
 	 --run $(PERF_RUN)-control --image $(or $(PERF_SWITCH_IMAGE),aot) switch-run
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) \
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) \
 	 --run $(PERF_RUN)-published --image $(or $(PERF_SWITCH_IMAGE),aot) \
 	 --switch-package $(T)/inputs/usecases/application-execution-witness/package \
 	 --switch-application nginx switch-run
@@ -195,8 +195,8 @@ perf-pread-sampled-instructions:
 	$(PYTHON) tools/aot/compare_bodies.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux $(T)/inputs/feature-bits.tsv --samples $(T)/raw/attribution/$(PERF_SAMPLE_RUN) --out $(T)/raw/attribution/$(PERF_RUN)/sampled-instructions
 .PHONY: perf-pread-attribution
 perf-pread-attribution:
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/native --image native --workload pread --cpus 0-3 --pin-vcpus
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload pread --cpus 0-3 --pin-vcpus
+	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/native --image native --workload pread --cpus 0-3 --pin-vcpus
+	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload pread --cpus 0-3 --pin-vcpus
 .PHONY: perf-register-scheduling
 perf-register-scheduling:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure --scheduler-variants
@@ -229,7 +229,7 @@ PERF_TRACE_REPORT_PHASE ?= trace-report
 perf-realtime-trace-report:
 	@status=0; readers=; \
 	 for arm in $(PERF_TRACE_REPORT_ARMS); do \
-	  taskset -c 4-23 $(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) \
+	  taskset -c 4-23 $(PYTHON) tools/eval/workloads/realtime.py --tree $(T) --run $(PERF_RUN) \
 	   --report-input $(T)/raw/realtime/$(PERF_RUN)/$$arm \
 	   --report-output $(T)/raw/realtime/$(PERF_RUN)/$$arm/$(PERF_TRACE_REPORT_NAME) $(PERF_TRACE_REPORT_PHASE) \
 	   > $(T)/raw/realtime/$(PERF_RUN)/$$arm/$(PERF_TRACE_REPORT_NAME).stdout & readers="$$readers $$!"; \
@@ -261,7 +261,7 @@ perf-realtime-tools:
 	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only cyclictest,stress-ng
 .PHONY: perf-realtime-pilot perf-realtime-contention-pilot perf-realtime-tools-pilot perf-realtime-integrity-pilot perf-realtime-ros2-pilot perf-realtime-ros2-load-pilot perf-realtime-ros2-pairs perf-realtime-ros2-pairs-report perf-realtime-pairs perf-realtime-attribute perf-realtime-trace
 perf-realtime-pilot perf-realtime-contention-pilot perf-realtime-tools-pilot perf-realtime-integrity-pilot perf-realtime-ros2-pilot perf-realtime-ros2-load-pilot perf-realtime-ros2-pairs perf-realtime-ros2-pairs-report perf-realtime-pairs perf-realtime-attribute perf-realtime-trace:
-	$(PYTHON) experiments/perf/realtime/run.py --tree $(T) --run $(PERF_RUN) $(if $(PERF_REALTIME_PILOT_IMAGE),--pilot-image $(PERF_REALTIME_PILOT_IMAGE),) $(if $(PERF_REALTIME_PILOT_SAMPLE),--pilot-sample,) $(if $(PERF_HOST_SCHEDULER_TRACE),--host-scheduler-trace,) $(if $(PERF_PILOT_EVENT_TRACE),--pilot-event-trace,) $(patsubst perf-realtime-%,%,$@)
+	$(PYTHON) tools/eval/workloads/realtime.py --tree $(T) --run $(PERF_RUN) $(if $(PERF_REALTIME_PILOT_IMAGE),--pilot-image $(PERF_REALTIME_PILOT_IMAGE),) $(if $(PERF_REALTIME_PILOT_SAMPLE),--pilot-sample,) $(if $(PERF_HOST_SCHEDULER_TRACE),--host-scheduler-trace,) $(if $(PERF_PILOT_EVENT_TRACE),--pilot-event-trace,) $(patsubst perf-realtime-%,%,$@)
 .PHONY: perf-address-candidates perf-pairs perf-bodies
 perf-address-candidates:
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --objects $(T)/units --out $(T)/raw/attribution/$(PERF_RUN)/address-candidates
@@ -269,7 +269,7 @@ perf-bodies:
 	$(PYTHON) tools/aot/compare_bodies.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux $(T)/inputs/feature-bits.tsv --manifest $(T)/inputs/export/bound-manifest.json --out $(T)/raw/attribution/$(PERF_RUN)/bodies
 perf-pairs:
 	$(PYTHON) experiments/perf/attribution/pairs.py --tree $(T) --run $(PERF_RUN)-fork --pairs 10 --cpus 0-3 $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
-	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 10 --cpus 0-3 $(if $(PERF_PREPARED_TOOLS),--prepared-tools,) $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
+	$(PYTHON) tools/eval/workloads/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 10 --cpus 0-3 $(if $(PERF_PREPARED_TOOLS),--prepared-tools,) $(if $(PERF_PIN_VCPUS),--pin-vcpus,)
 
 .PHONY: perf-paired-contention
 perf-paired-contention:
@@ -279,7 +279,7 @@ perf-paired-contention:
 # observations only, without a kernel/unit build or an admission decision.
 .PHONY: perf-image-symbols
 perf-image-symbols:
-	$(PYTHON) -c "from pathlib import Path; from experiments.perf.attribution.run import record_inputs; record_inputs(Path('$(T)'), Path('$(T)/raw/attribution/$(PERF_RUN)/image-symbols'), 'host-only metadata')"
+	$(PYTHON) -c "from pathlib import Path; from tools.eval.workloads.attribution import record_inputs; record_inputs(Path('$(T)'), Path('$(T)/raw/attribution/$(PERF_RUN)/image-symbols'), 'host-only metadata')"
 	@status=0; readers=; \
 	 for image in native aot; do \
 	  llvm-readelf-18 --symbols --wide $(T)/inputs/$$image.vmlinux > $(T)/raw/attribution/$(PERF_RUN)/image-symbols/$$image.symtab.txt & readers="$$readers $$!"; \
@@ -289,7 +289,7 @@ perf-image-symbols:
 # Diagnostic profiles only; these targets have no compiler/unit/image prerequisite.
 .PHONY: perf-dynamic-profile perf-profile-controls perf-profile-pilot perf-dynamic-compare
 perf-dynamic-profile:
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/$(PERF_PROFILE_IMAGE) --image $(PERF_PROFILE_IMAGE) --workload $(PERF_PROFILE_WORKLOAD) --profile-seconds $(or $(PERF_PROFILE_SECONDS),2400) --samples 30000 --interval 0.1 --delay 0 --timeout 10800 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PREPARED_TOOLS),--prepared-tools,) $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),)
+	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/$(PERF_PROFILE_IMAGE) --image $(PERF_PROFILE_IMAGE) --workload $(PERF_PROFILE_WORKLOAD) --profile-seconds $(or $(PERF_PROFILE_SECONDS),2400) --samples 30000 --interval 0.1 --delay 0 --timeout 10800 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PREPARED_TOOLS),--prepared-tools,) $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),)
 
 perf-profile-controls:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q runtime/tests/test_kvm_guest.py::GuestLifecycle::test_cleanup_signals_guest_group
@@ -302,11 +302,11 @@ perf-dynamic-compare:
 	$(PYTHON) experiments/perf/attribution/compare.py --native $(T)/raw/attribution/$(PERF_RUN)/native --aot $(T)/raw/attribution/$(PERF_RUN)/aot --out $(T)/raw/attribution/$(PERF_RUN)/comparison --callers
 
 perf-profile-pilot:
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload $(or $(PERF_PROFILE_WORKLOAD),file-stat) --profile-seconds 2 --count 32 --samples 80 --interval 0.05 --delay 0 --timeout 120 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),) $(if $(PERF_RESUME),--resume,)
+	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload $(or $(PERF_PROFILE_WORKLOAD),file-stat) --profile-seconds 2 --count 32 --samples 80 --interval 0.05 --delay 0 --timeout 120 --pin-vcpus --cpus 0-3 --callers $(if $(PERF_PROFILE_PAGES),--fork-mapped-pages $(PERF_PROFILE_PAGES),) $(if $(PERF_RESUME),--resume,)
 
 .PHONY: perf-syscall-contention-control
 perf-syscall-contention-control:
-	$(PYTHON) experiments/perf/attribution/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 1 --cpus 0-3 --pin-vcpus
+	$(PYTHON) tools/eval/workloads/syscalls.py --tree $(T) --run $(PERF_RUN)-syscalls --cycles 1 --cpus 0-3 --pin-vcpus
 
 .PHONY: perf-register-pressure
 perf-register-pressure: tools
@@ -321,13 +321,13 @@ PERF_DATABASE ?= postgres
 PERF_APPLICATIONS ?=
 .PHONY: perf-applications
 perf-applications:
-	$(PYTHON) experiments/perf/attribution/applications.py --tree $(T) --run $(PERF_RUN)-applications --pairs 10 --cpus 0-3 --database $(PERF_DATABASE) $(if $(PERF_APPLICATIONS),--applications $(PERF_APPLICATIONS),) $(if $(PERF_PIN_VCPUS),--pin-vcpus,) $(if $(PERF_RESUME),--resume,)
+	$(PYTHON) tools/eval/workloads/applications.py --tree $(T) --run $(PERF_RUN)-applications --pairs 10 --cpus 0-3 --database $(PERF_DATABASE) $(if $(PERF_APPLICATIONS),--applications $(PERF_APPLICATIONS),) $(if $(PERF_PIN_VCPUS),--pin-vcpus,) $(if $(PERF_RESUME),--resume,)
 
 # QMP samples start at the real timed wrk phase; these are attribution, not Q5 timing.
 .PHONY: perf-nginx-attribution
 perf-nginx-attribution:
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/native --image native --workload nginx --applications $(PERF_APPLICATIONS) --count 120 --samples 600 --interval 0.1 --delay 0 --cpus 0-3 $(if $(PERF_RESUME),--resume,)
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload nginx --applications $(PERF_APPLICATIONS) --count 120 --samples 600 --interval 0.1 --delay 0 --cpus 0-3 $(if $(PERF_RESUME),--resume,)
+	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/native --image native --workload nginx --applications $(PERF_APPLICATIONS) --count 120 --samples 600 --interval 0.1 --delay 0 --cpus 0-3 $(if $(PERF_RESUME),--resume,)
+	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload nginx --applications $(PERF_APPLICATIONS) --count 120 --samples 600 --interval 0.1 --delay 0 --cpus 0-3 $(if $(PERF_RESUME),--resume,)
 
 .PHONY: perf-pause-controls
 perf-pause-controls: tools
@@ -341,12 +341,12 @@ perf-unit-control: tools
 # USECASE-authorized observation of the real Q2 co-run; timing is diagnostic.
 .PHONY: perf-case-profile
 perf-case-profile:
-	$(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --applications $(PERF_APPLICATIONS) --case q2 --image native --cpu host --run $(PERF_RUN)-q2-native --records 2000000 --operations 2000000 --duration 60 --profile-kernel measure
+	$(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --applications $(PERF_APPLICATIONS) --case q2 --image native --cpu host --run $(PERF_RUN)-q2-native --records 2000000 --operations 2000000 --duration 60 --profile-kernel measure
 
 # Untimed observation on installed inputs; rebuilding the base would invalidate
 # the application window this diagnostic is intended to observe.
 PERF_WITNESS_FUNCTION ?= filemap_fault
-PERF_CASE_WITNESS = $(PYTHON) experiments/usecases/uc1-specialized/application_cases.py --tree $(T) --case q3 --image native --cpu host --run $(PERF_RUN)-original-body --records 4096 --operations 4096 --duration 2 --jit-witness --witness-function $(PERF_WITNESS_FUNCTION)
+PERF_CASE_WITNESS = $(PYTHON) tools/eval/workloads/application_cases.py --tree $(T) --case q3 --image native --cpu host --run $(PERF_RUN)-original-body --records 4096 --operations 4096 --duration 2 --jit-witness --witness-function $(PERF_WITNESS_FUNCTION)
 .PHONY: perf-case-witness
 perf-case-witness:
 	$(PERF_CASE_WITNESS) prepare
@@ -354,7 +354,7 @@ perf-case-witness:
 
 .PHONY: perf-driver-net-baseline
 perf-driver-net-baseline:
-	$(PYTHON) experiments/perf/driver-upgrade/network.py --tree $(T) --applications $(PERF_APPLICATIONS) --run $(PERF_RUN) --image $(or $(CS2_IMAGE),aot) --seconds $(or $(CS2_SECONDS),30) $(if $(CS2_CPU),--cpu $(CS2_CPU),)
+	$(PYTHON) tools/eval/workloads/network.py --tree $(T) --applications $(PERF_APPLICATIONS) --run $(PERF_RUN) --image $(or $(CS2_IMAGE),aot) --seconds $(or $(CS2_SECONDS),30) $(if $(CS2_CPU),--cpu $(CS2_CPU),)
 
 .PHONY: perf-feature-controls
 perf-feature-controls: tools
@@ -378,7 +378,7 @@ perf-address-load-controls:
 PERF_BOOT_IMAGE ?= $(T)/raw/aot-candidate/aot.bzImage
 .PHONY: perf-boot-diagnostic
 perf-boot-diagnostic:
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/boot --image aot --kernel-image $(PERF_BOOT_IMAGE) --boot-diagnostic --timeout 60
+	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/boot --image aot --kernel-image $(PERF_BOOT_IMAGE) --boot-diagnostic --timeout 60
 
 .PHONY: perf-postgres-base
 perf-postgres-base:
@@ -423,7 +423,7 @@ perf-stack-traffic:
 
 .PHONY: perf-call-boundaries
 perf-call-boundaries:
-	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from pathlib import Path; from experiments.perf.attribution.run import record_inputs; record_inputs(Path('$(T)'), Path('$(T)/raw/attribution/$(PERF_RUN)/call-boundaries'), 'host-only inspection')"
+	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from pathlib import Path; from tools.eval.workloads.attribution import record_inputs; record_inputs(Path('$(T)'), Path('$(T)/raw/attribution/$(PERF_RUN)/call-boundaries'), 'host-only inspection')"
 	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux --pressure-cohort $(PERF_UNIT_BATCH) --retain-call-ir --out $(T)/raw/attribution/$(PERF_RUN)/call-boundaries
 
 .PHONY: perf-unit-batch-control perf-object-before perf-object-after

@@ -2,8 +2,8 @@
 import argparse,gzip,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT))
-from experiments.perf.attribution.applications import SETUP,runtime_dependencies
-from experiments.perf.realtime.run import execute
+from tools.eval.workloads.applications import SETUP,runtime_dependencies
+from tools.eval.workloads.realtime import execute
 from tools.toolchain import HOME
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--userspace',type=Path,required=True);p.add_argument('--mode',choices=['matrix','rq2'],default='matrix');p.add_argument('--prepare-only',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 files={'usr/local/bin/workspace-trace':a.userspace/'trace','agentfs_lifecycle_trace.txt':a.userspace/'agentfs_lifecycle_trace.txt'};files.update(runtime_dependencies(files,()))

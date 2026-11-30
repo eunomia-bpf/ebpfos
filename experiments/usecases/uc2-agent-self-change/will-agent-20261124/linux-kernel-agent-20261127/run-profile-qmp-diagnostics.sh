@@ -1,7 +1,7 @@
 #!/bin/sh
 set -u
 T=/workspaces/store/trees/edit-loop-native
-exec python3 experiments/usecases/uc1-specialized/application_cases.py \
+exec python3 tools/eval/workloads/application_cases.py \
  --tree "$T" --image native --run 20261127-verify-linux-kernel-agent-profile-qmp-diagnostics \
  --switch-application build --scope-from-start --load-verified-tiers \
  --build-cgroup-path /sys/fs/cgroup/case4-build/case4-build \

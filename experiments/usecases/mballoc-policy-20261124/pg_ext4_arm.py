@@ -16,12 +16,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/'experiments/usecases/uc1-specialized'))
-RUNNER = ROOT/'experiments/usecases/uc1-specialized/application_cases.py'
+RUNNER = ROOT/'tools/eval/workloads/application_cases.py'
 MOUNT = '/bin/busybox mount -t ext4 /dev/vda /service-data\n'
 
 
 def patch(disk, arm, record, scale=None, seconds=None, scan=False, prepare=False):
-    import experiments.perf.realtime.run as guest_run
+    import tools.eval.workloads.realtime as guest_run
     original = guest_run.execute
 
     def execute(tree, out, image, settings, *args, **kwargs):
@@ -63,7 +63,7 @@ def patch(disk, arm, record, scale=None, seconds=None, scan=False, prepare=False
             files[mount_file] = copy
             record['mount_file'] = mount_file
         if scan:
-            from experiments.perf.attribution.applications import postgres_runtime_files
+            from tools.eval.workloads.applications import postgres_runtime_files
             apps = ROOT.parent/'store/apps/static'
             psql = apps/'_build/postgresql-16.4/src/bin/psql/psql'
             files['usr/local/bin/psql'] = psql

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 T=/workspaces/store/trees/edit-loop-native
-exec python3 experiments/usecases/uc1-specialized/application_cases.py \
+exec python3 tools/eval/workloads/application_cases.py \
  --tree "$T" --image native --run 20261129-usecase-anon-map-populate-five-pairs \
  --switch-package "$T/raw/agent-anon-map-populate-20261129/package" \
  --switch-application build --scope-from-start \

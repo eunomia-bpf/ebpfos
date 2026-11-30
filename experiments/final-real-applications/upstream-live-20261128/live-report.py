@@ -32,7 +32,7 @@ if a.stream_plan and (not f.exists()or not host) and events:
     # host's final Redis readback. The workers already retained their exact
     # samples. Reuse the original window computation, leaving guest-only
     # populations and final integrity unavailable.
-    network=import_module('experiments.perf.driver-upgrade.network')
+    network=import_module('tools.eval.workloads.network')
     clients=[];worker_errors=[];http_failures=0
     for path in sorted(a.source.glob('worker-*.json.gz')):
         worker=read_json(path.with_suffix(''),{})

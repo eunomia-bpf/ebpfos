@@ -192,7 +192,7 @@ def next_completion(tree, plan_path, since_table, destination):
 
 def real_fixes(tree, plan_path, destination):
     """Report retained transactions, keeping loaded bodies and bindings separate."""
-    from experiments.perf.attribution.applications import parse
+    from tools.eval.workloads.applications import parse
     from tools.common import write_csv
     plan = json.loads(plan_path.read_text())
     ended_jobs = {}

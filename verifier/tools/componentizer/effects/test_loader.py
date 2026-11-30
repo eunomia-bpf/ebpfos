@@ -167,7 +167,7 @@ def controls(out, *, reader=None, checker=None):
     assert all(r['requests']==''for r in windows if r['application']=='postgres')
     # Completed per-step UART observations survive independently of the
     # final guest export. Joining a later selection preserves its staged body.
-    network=import_module('experiments.perf.driver-upgrade.network')
+    network=import_module('tools.eval.workloads.network')
     progress={}
     step=dict(index=1,commit='retained-source',stage='stage-01',staged=True,applied=False,
         functions=[dict(target='entry',program='entry',program_id=42,target_btf_id=7,
@@ -232,7 +232,7 @@ def controls(out, *, reader=None, checker=None):
     finally:
         if child.poll() is None:child.terminate();child.wait()
     from types import SimpleNamespace
-    network=import_module('experiments.perf.driver-upgrade.network')
+    network=import_module('tools.eval.workloads.network')
     segment_args=SimpleNamespace(segment_seconds=30,
         within_boot_switches=10,build_data_disk=None,retain_stored_addresses=True,
         retained_version='candidate',callback_witness=True)
@@ -252,7 +252,7 @@ def controls(out, *, reader=None, checker=None):
     assert '$bb kill -KILL "-$loader_pid"' in streamed
     shell.with_name('stream-segments.sh').write_text(streamed)
     subprocess.run(['sh','-n',str(shell.with_name('stream-segments.sh'))],check=True)
-    from experiments.perf.attribution.applications import observed_launch
+    from tools.eval.workloads.applications import observed_launch
     gzip_launch=observed_launch(streamed,compress_counts=True)
     assert '--output /output/program-counts.jsonl.gz' in gzip_launch
     subprocess.run(['sh','-n'],input=gzip_launch,text=True,check=True)

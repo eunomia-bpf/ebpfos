@@ -476,7 +476,7 @@ def export_units(files, args):
             mode += ' --load-cpu-seconds '+str(getattr(args, 'load_cpu_seconds', 60))
         prefix = ''
         if getattr(args,'syscall_loader',False):
-            from experiments.perf.attribution.applications import python_runtime_files
+            from tools.eval.workloads.applications import python_runtime_files
             supplied.update(python_runtime_files())
             supplied['census-load.py'] = Path(__file__).resolve().parents[2]/'runtime/measure/census_load.py'
             prefix = ('PYTHONHOME=/usr PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.12 /census-load.py '

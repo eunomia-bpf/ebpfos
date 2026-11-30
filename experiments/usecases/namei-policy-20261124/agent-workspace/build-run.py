@@ -2,9 +2,9 @@
 import argparse,gzip,json,re,shutil,statistics,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT));HERE=Path(__file__).resolve().parent
-from experiments.perf.attribution.applications import SETUP,python_runtime_files,runtime_dependencies
-from experiments.perf.attribution.compilation import DISK_SETUP,stage_files,disk_args
-from experiments.perf.realtime.run import execute
+from tools.eval.workloads.applications import SETUP,python_runtime_files,runtime_dependencies
+from tools.eval.workloads.compilation import DISK_SETUP,stage_files,disk_args
+from tools.eval.workloads.realtime import execute
 from runtime.measure.host_contention import contention_metrics
 from tools.toolchain import HOME
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--disk',type=Path,required=True);p.add_argument('--prepare-only',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)

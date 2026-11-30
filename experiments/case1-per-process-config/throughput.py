@@ -49,7 +49,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 SOURCE = ROOT/'experiments/usecases/uc1-specialized/codegen/e2-whole-chain/source.py'
 sys.path.insert(0, str(ROOT))
-from experiments.perf.attribution import applications as apps  # noqa: E402
+from tools.eval.workloads import applications as apps  # noqa: E402
 
 LOADER = Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link')
 CONFIG = HERE/'throughput.config'

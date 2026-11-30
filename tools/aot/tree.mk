@@ -750,7 +750,7 @@ usecase-headroom: aot
 	$(MAKE) -f tools/aot/tree.mk T=$(T) RUNG=$(RUNG) JOBS=$(JOBS) USECASE_RUN=$(USECASE_RUN) -j2 usecase-headroom-native usecase-headroom-aot
 
 usecase-headroom-native usecase-headroom-aot:
-	$(PYTHON) experiments/perf/attribution/run.py --tree $(T) --out $(RAW)/usecase-headroom/$(USECASE_RUN)/$(patsubst usecase-headroom-%,%,$@) --image $(patsubst usecase-headroom-%,%,$@) --workload pread --count 10000 --samples 36000 --timeout 3600
+	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(RAW)/usecase-headroom/$(USECASE_RUN)/$(patsubst usecase-headroom-%,%,$@) --image $(patsubst usecase-headroom-%,%,$@) --workload pread --count 10000 --samples 36000 --timeout 3600
 
 # Read only the retained pre-rebuild catalog; this does not discover the new image.
 .PHONY: components-history-report

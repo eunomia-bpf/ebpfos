@@ -131,10 +131,10 @@ def bind_image(tree,out,label,image):
 
 def application_arm(args):
     import importlib
-    from experiments.perf.attribution.applications import runtime_dependencies
+    from tools.eval.workloads.applications import runtime_dependencies
     from runtime.measure.native_trace import capture_start,capture_end
     from tools.toolchain import HOME
-    case=importlib.import_module('experiments.usecases.uc1-specialized.application_cases')
+    case=importlib.import_module('tools.eval.workloads.application_cases')
     run=args.run or 'm10-high-frequency-'+args.image+'-'+args.arm
     out=args.tree/'raw/usecase-applications'/run;out.mkdir(parents=True,exist_ok=True)
     files={};pair=json.loads((args.out/'pair.json').read_text())

@@ -22,7 +22,7 @@ if [ "${1:-}" = --real-fixes ]; then
   P="$T/raw/update-stream-real-fixes-20261126"
   status=0
   for commit in "$@"; do
-    python3 experiments/usecases/uc1-specialized/application_cases.py \
+    python3 tools/eval/workloads/application_cases.py \
       --tree "$T" --image native --run "20261126-will-real-fix-$commit" \
       --switch-package "$P/$commit/package" --switch-application database \
       --load-verified-tiers --build-workload libbpf --build-data-disk "$DATA" \
@@ -41,7 +41,7 @@ for stage in "$@"; do
     stage-01) continue ;;
   esac
   echo "=== $stage"
-  python3 experiments/usecases/uc1-specialized/application_cases.py \
+  python3 tools/eval/workloads/application_cases.py \
     --tree "$T" --image native --run "20261125-will-update-$stage" \
     --switch-package "$P/$stage/package" \
     --switch-application database --scope-from-start --load-verified-tiers \

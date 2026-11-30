@@ -18,9 +18,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from experiments.perf.attribution.run import record_inputs  # noqa: E402
+from tools.eval.workloads.attribution import record_inputs  # noqa: E402
 from tools.common import write_csv_stream
-RUN = ROOT/'experiments/perf/attribution/run.py'
+RUN = ROOT/'tools/eval/workloads/attribution.py'
 
 
 def one(tree, out, image, cpus, count, pin=False):

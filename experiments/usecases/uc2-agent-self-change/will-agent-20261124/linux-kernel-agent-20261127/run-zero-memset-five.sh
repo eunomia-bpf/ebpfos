@@ -2,7 +2,7 @@
 # One five-pair cohort for the new C memset version, RQ7/RQ5.
 set -u
 T=/workspaces/store/trees/edit-loop-native
-exec python3 experiments/usecases/uc1-specialized/application_cases.py \
+exec python3 tools/eval/workloads/application_cases.py \
  --tree "$T" --image native --run 20261127-verify-linux-agent-zero-memset-five-pairs \
  --switch-package "$T/raw/agent-linux-page-zero-bulk-memset-20261127/package" \
  --switch-application build --scope-from-start --load-verified-tiers \

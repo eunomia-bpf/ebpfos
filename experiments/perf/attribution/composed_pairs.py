@@ -38,7 +38,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from experiments.perf.attribution.run import record_inputs  # noqa: E402
+from tools.eval.workloads.attribution import record_inputs  # noqa: E402
 from tools.common import write_csv_stream
 RUN = ROOT/'experiments/perf/attribution/composed.py'
 

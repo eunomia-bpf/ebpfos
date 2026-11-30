@@ -186,7 +186,7 @@ def main():
         gzipped.write_bytes(gzip.compress(config.read_bytes()))
         files['proc/config.gz'] = gzipped
     files.update({'ltp/' + name: path for name, path in zip(names, binaries)})
-    from experiments.perf.attribution.applications import observed_launch, measurement_files
+    from tools.eval.workloads.applications import observed_launch, measurement_files
     files.update(measurement_files(tree,out))
     script = observed_launch(launch(names, args.timeout))
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)

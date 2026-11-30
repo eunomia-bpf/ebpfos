@@ -506,7 +506,7 @@ def load_linked_packages(tree,out,packages,*,dry_run=False,map_create_package=No
     timeout=600
     if controller_plan:
         from tools.toolchain import HOME
-        from experiments.perf.attribution.applications import python_runtime_files,runtime_dependencies
+        from tools.eval.workloads.applications import python_runtime_files,runtime_dependencies
         files.update(python_runtime_files())
         runtime={'libcomponent.so':HOME/'llvm-bpf/bin/libcomponent.so',
                  'usr/local/bin/bpftool':tree/'build/tools/bpf/bpftool/bpftool'}
@@ -523,7 +523,7 @@ def load_linked_packages(tree,out,packages,*,dry_run=False,map_create_package=No
     if map_create_package:
         from types import SimpleNamespace
         from importlib import import_module
-        script=import_module('experiments.usecases.uc1-specialized.application_cases').with_map_create_version(
+        script=import_module('tools.eval.workloads.application_cases').with_map_create_version(
             SimpleNamespace(map_create_package=Path(map_create_package)),out,files,script)
     result=guest(Path(tempfile.gettempdir())/'linked-load-focus',out,tree/'inputs/native.bzImage',files,script,
         'load',memory_mib=2048,cpus=4,timeout_seconds=timeout,retire_staging=True)
@@ -834,7 +834,7 @@ def main():
         print(json.dumps({key: value for key, value in result.items() if key != 'records'}))
         return
     if args.holder_files is not None:
-        from experiments.perf.realtime.run import loop_binding
+        from tools.eval.workloads.realtime import loop_binding
         records = json.loads((args.out/'real-fix-packages.json').read_text())['records']
         package = next(row['package'] for row in records if row.get('package'))
         binding = loop_binding(dict(loop_package=package, tree=str(args.tree),

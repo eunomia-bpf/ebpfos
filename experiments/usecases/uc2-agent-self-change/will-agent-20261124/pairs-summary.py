@@ -39,8 +39,8 @@ def collect(run,destination,job,raw_root):
     """Retain newly returned arms; never run or retry a workload."""
     root=Path(__file__).resolve().parents[4]
     sys.path.insert(0,str(root))
-    read=importlib.import_module('experiments.usecases.uc1-specialized.application_cases').read
-    parse=importlib.import_module('experiments.perf.attribution.applications').parse
+    read=importlib.import_module('tools.eval.workloads.application_cases').read
+    parse=importlib.import_module('tools.eval.workloads.applications').parse
     raw=Path(raw_root)/run
     rows=list(csv.DictReader((raw/'windows.csv').open()))
     stamp=datetime.now(timezone.utc)

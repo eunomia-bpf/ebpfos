@@ -2,8 +2,8 @@
 import argparse,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT))
-from experiments.perf.attribution.applications import SETUP,NGINX,application_files,python_runtime_files
-from experiments.perf.realtime.run import execute
+from tools.eval.workloads.applications import SETUP,NGINX,application_files,python_runtime_files
+from tools.eval.workloads.realtime import execute
 HERE=Path(__file__).resolve().parent
 p=argparse.ArgumentParser();p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 files=application_files(Path('/workspaces/store/apps/static'),('nginx',),'postgres');files.update(python_runtime_files());files['guest-http.py']=HERE/'guest-http.py'

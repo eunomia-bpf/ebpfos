@@ -2,8 +2,8 @@
 import argparse,importlib.util,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT));HERE=Path(__file__).resolve().parent
-from experiments.perf.attribution.applications import runtime_dependencies
-from experiments.perf.realtime.run import execute
+from tools.eval.workloads.applications import runtime_dependencies
+from tools.eval.workloads.realtime import execute
 from tools.toolchain import HOME
 p=argparse.ArgumentParser();p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--mode',choices=['midrun','dual'],required=True);p.add_argument('--prepare-only',action='store_true');p.add_argument('--package',type=Path);p.add_argument('--takeover',action='store_true');a=p.parse_args();a.preflight=False;a.package=a.package or a.tree/'raw/redis-tcp-receive-r28-r3-20261127/package'
 source=ROOT/'experiments/usecases/uc1-specialized/redis-tcp-20261127/receive-path/run.py';spec=importlib.util.spec_from_file_location('redis_cohort',source);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)

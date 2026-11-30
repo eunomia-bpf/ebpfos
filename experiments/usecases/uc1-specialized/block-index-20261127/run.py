@@ -48,7 +48,7 @@ def workload_paths(tree):
 
 
 def prepare(tree, out):
-    from experiments.perf.attribution.applications import require_static_binary
+    from tools.eval.workloads.applications import require_static_binary
     product, binary, data = workload_paths(tree)
     with (out/'make.log').open('w') as log:
         subprocess.run(['make', '-j'+str(os.cpu_count() or 1), '-C', str(HERE),
@@ -111,9 +111,9 @@ echo complete > /output/complete
 
 
 def entry_record(tree, out, objects=False):
-    from experiments.perf.attribution.run import record_inputs
+    from tools.eval.workloads.attribution import record_inputs
     from tools.kvm_guest import guest
-    applications = import_module('experiments.usecases.uc1-specialized.application_cases')
+    applications = import_module('tools.eval.workloads.application_cases')
     _, binary, data = workload_paths(tree)
     entries = symbols(tree)
     offsets = layout(tree, objects)

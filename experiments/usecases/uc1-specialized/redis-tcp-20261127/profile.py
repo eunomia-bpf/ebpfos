@@ -4,7 +4,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[3];sys.path.insert(0,str(ROOT))
 spec=importlib.util.spec_from_file_location('fixedget',HERE/'run.py');old=importlib.util.module_from_spec(spec);spec.loader.exec_module(old)
 from runtime.measure.native_trace import capture_start,capture_end
-from experiments.perf.attribution.applications import runtime_dependencies
+from tools.eval.workloads.applications import runtime_dependencies
 from tools.toolchain import HOME
 
 def main():

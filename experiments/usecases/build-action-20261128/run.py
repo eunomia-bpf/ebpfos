@@ -2,8 +2,8 @@
 import argparse,gzip,json,shutil,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT))
-from experiments.perf.attribution.applications import SETUP,runtime_dependencies
-from experiments.perf.realtime.run import execute
+from tools.eval.workloads.applications import SETUP,runtime_dependencies
+from tools.eval.workloads.realtime import execute
 from tools.toolchain import HOME
 p=argparse.ArgumentParser(description=__doc__)
 for name in ('tree','out','package','userspace','bazel'):p.add_argument('--'+name,type=Path,required=True)

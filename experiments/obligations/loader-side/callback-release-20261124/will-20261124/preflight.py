@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT))
-from experiments.perf.attribution.applications import python_runtime_files, loader_capture_command
+from tools.eval.workloads.applications import python_runtime_files, loader_capture_command
 from runtime.measure.native_trace import tracefs_mount
 from tools.aot.tasks import struct_members
 
@@ -85,7 +85,7 @@ def unit_requests(args):
 
 def fd_holder_plan(args):
     from runtime.link.image import prepare
-    from experiments.perf.attribution.applications import runtime_dependencies
+    from tools.eval.workloads.applications import runtime_dependencies
     from tools.toolchain import HOME
     entries=json.loads((args.tree/'inputs/prepared/entries.json').read_text())
     entry=next(row for row in entries if row.get('target')=='map_create')

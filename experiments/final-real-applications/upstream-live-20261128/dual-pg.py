@@ -46,11 +46,11 @@ if len(sys.argv)>1 and sys.argv[1]=='guest':raise SystemExit(guest_main())
 ROOT=Path(__file__).resolve().parents[3];sys.path.insert(0,str(ROOT));HERE=Path(__file__).resolve().parent
 from importlib import import_module
 from types import SimpleNamespace
-from experiments.perf.attribution.applications import SETUP,application_files,python_runtime_files,runtime_dependencies
-from experiments.perf.attribution.compilation import disk_args
-from experiments.perf.realtime.run import execute
+from tools.eval.workloads.applications import SETUP,application_files,python_runtime_files,runtime_dependencies
+from tools.eval.workloads.compilation import disk_args
+from tools.eval.workloads.realtime import execute
 from tools.toolchain import HOME
-network=import_module('experiments.perf.driver-upgrade.network')
+network=import_module('tools.eval.workloads.network')
 p=argparse.ArgumentParser(description=__doc__)
 for key in ('tree','out','package','dependency','disk','applications'):p.add_argument('--'+key,type=Path,required=True)
 p.add_argument('--prepare-only',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -89,7 +89,7 @@ $bb dmesg > /output/dmesg
 echo "$status" > /output/complete
 exit "$status"
 """
-case=import_module('experiments.usecases.uc1-specialized.application_cases')
+case=import_module('tools.eval.workloads.application_cases')
 script=case.with_map_create_version(SimpleNamespace(map_create_package=a.dependency),a.out,files,script)
 (a.out/'launch.sh').write_text(script);subprocess.run(['sh','-n'],input=script,text=True,check=True)
 (a.out/'prepared.json').write_text(json.dumps(dict(package=str(a.package),dependency=str(a.dependency),disk=str(a.disk),snapshot=True,guest_memory_mib=2048,host_cpus=[0,1,2,3],servers=2,segments=3,seconds_per_segment=30,files={k:str(v)for k,v in files.items()}),indent=2)+'\n')

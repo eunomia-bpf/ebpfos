@@ -343,7 +343,7 @@ class MeasurementIOAssertions:
             self.assertEqual(copied['rc'],'0')
             self.assertEqual(gzip.decompress((output/'live/fdinfo/700/9.gz').read_bytes()),b'prog_id:\t1\n')
             self.assertEqual(gzip.decompress((output/'live/processes/700/statm.gz').read_bytes()),b'holder fixture\n')
-        controller = import_module('experiments.usecases.uc1-specialized.application_cases')
+        controller = import_module('tools.eval.workloads.application_cases')
         producer = import_module('experiments.usecases.component-composition.prepare')
         alternate = import_module('experiments.usecases.component-composition.alternate')
         from runtime.link.source_projection import project_files
@@ -499,7 +499,7 @@ class MeasurementIOAssertions:
                 kernel_image=root/'retained-kernel', verify_only=True, verifier_log_level=15,
                 load_cpu_seconds=60, load_jobs=4, memory_mib=6144, timeout_seconds=600,syscall_loader=True)
             with patch.object(export, 'guest', side_effect=RuntimeError('preview only')) as transport, \
-                    patch('experiments.perf.attribution.applications.python_runtime_files',return_value={}):
+                    patch('tools.eval.workloads.applications.python_runtime_files',return_value={}):
                 with self.assertRaisesRegex(RuntimeError, 'preview only'):
                     export.export_units({'image.tsv':plan,'object.o':root/'object.o'}, args)
             self.assertIn('--level 15 --cpu-seconds 60 -- /image_export --verify-only --load-cpu-seconds 60', transport.call_args.args[4])
@@ -581,7 +581,7 @@ class MeasurementIOAssertions:
 
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
-            applications=import_module('experiments.perf.attribution.applications')
+            applications=import_module('tools.eval.workloads.applications')
             samples=[dict(pair=i,image='native',system='stock Linux',mode='nginx.requests',
                           unit='requests/s',value=value,rate=True)for i,value in enumerate([10,14])]
             summary=applications.checkpoint(root,samples)
@@ -638,7 +638,7 @@ class MeasurementIOAssertions:
                     stock.run_stock_table(args,dict(image='official',release='test'))
             self.assertTrue(args.restore_request.is_file())
         with tempfile.TemporaryDirectory() as directory:
-            compiler=import_module('experiments.perf.attribution.compilation')
+            compiler=import_module('tools.eval.workloads.compilation')
             root=Path(directory);stock_path=root/'stock.vmlinuz';module=root/'overlay.ko'
             calls=[]
             def compile_arm(*args):
@@ -692,7 +692,7 @@ class MeasurementIOAssertions:
             self.assertIn('<<<<<<< image',(root/'conflict/stage-01/inputs/0000-example.c').read_text())
             self.assertEqual(original.read_text(),'baseline fix\nsecond\nthird\n')
         with tempfile.TemporaryDirectory() as directory:
-            network=import_module('experiments.perf.driver-upgrade.network')
+            network=import_module('tools.eval.workloads.network')
             from unittest.mock import Mock
             socket=Mock();socket.getsockname.return_value=('127.0.0.1',1234)
             client=Mock(sock=socket)

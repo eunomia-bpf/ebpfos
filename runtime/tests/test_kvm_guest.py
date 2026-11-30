@@ -259,7 +259,7 @@ class GuestLifecycle(unittest.TestCase):
             self.assertEqual(result['compiled_only_symbols'], 20)
             self.assertEqual(result['compiled_only_percent'], .02)
             self.assertEqual(result['native_only_percent'], .02)
-        from experiments.perf.realtime.run import launch
+        from tools.eval.workloads.realtime import launch
         config = json.loads((Path(__file__).resolve().parents[2]/'experiments/perf/realtime/config.json').read_text())
         tools = launch(config, 2, tools_only=True)
         self.assertNotIn('ip link set lo up', tools)
@@ -268,7 +268,7 @@ class GuestLifecycle(unittest.TestCase):
         subprocess.run(['sh', '-n'], input=tools, text=True, check=True)
         # Preserve the rate observer's real status independently of the
         # command-completion summary, even when it produces no rates.
-        from experiments.perf.realtime import run as realtime
+        from tools.eval.workloads import realtime
         import gzip
         with tempfile.TemporaryDirectory() as tmp:
             for code in (23, 0):
@@ -300,7 +300,7 @@ class GuestLifecycle(unittest.TestCase):
         self.assertIn('STAT', snapshot['visible_processes']['stdout'].splitlines()[0])
         # Prepared consumers reach the guest with the shared executable and
         # cannot silently invoke a compiler or make while measuring.
-        from experiments.perf.attribution import syscalls, run as profile_runner
+        from tools.eval.workloads import syscalls, attribution as profile_runner
         ordinary_run = subprocess.run
         def no_build(command, *args, **kwargs):
             self.assertNotIn(str(command[0]), ('make', 'clang-18'))

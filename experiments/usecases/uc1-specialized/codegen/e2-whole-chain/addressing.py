@@ -292,7 +292,7 @@ def model_controls(tree, out, *, load_controls=False, llvm_options=()):
     files = {'image.tsv':plan}
     for _,_,obj,frame,_ in prepared:
         files.update({obj.name:obj, frame.name:frame})
-    from experiments.perf.attribution.run import record_inputs
+    from tools.eval.workloads.attribution import record_inputs
     record_inputs(tree, out, ','.join(map(str, sorted(os.sched_getaffinity(0)))),
                   extra=[Path(__file__), plan, *files.values()])
     options = SimpleNamespace(run=out/'raw', reload_plan=None,

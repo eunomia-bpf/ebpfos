@@ -16,7 +16,7 @@
 # case4-build deadlocks with the build controller.
 set -u
 T=/workspaces/store/trees/edit-loop-native
-python3 experiments/usecases/uc1-specialized/application_cases.py \
+python3 tools/eval/workloads/application_cases.py \
   --tree "$T" --image native --run 20261126-verify-linux-ra-async \
   --switch-package "$T/raw/agent-next4-page_cache_async_ra-20261126/package" \
   --switch-application database --scope-from-start --load-verified-tiers \

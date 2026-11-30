@@ -13,7 +13,7 @@
 # that cycle, these four finish.
 set -u
 T=/workspaces/store/trees/edit-loop-native
-python3 experiments/usecases/uc1-specialized/application_cases.py \
+python3 tools/eval/workloads/application_cases.py \
   --tree "$T" --image native --run 20261125-will-w2-norecvmsg-dbslot \
   --switch-package "$T/raw/w2-no-recvmsg-20261125/package" \
   --switch-application database --scope-from-start --load-verified-tiers \

@@ -2,8 +2,8 @@
 import argparse,csv,gzip,io,json,re,statistics,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT))
-from experiments.perf.attribution.applications import SETUP,NGINX,application_files,python_runtime_files,runtime_dependencies
-from experiments.perf.realtime.run import execute
+from tools.eval.workloads.applications import SETUP,NGINX,application_files,python_runtime_files,runtime_dependencies
+from tools.eval.workloads.realtime import execute
 from tools.toolchain import HOME
 HERE=Path(__file__).resolve().parent
 

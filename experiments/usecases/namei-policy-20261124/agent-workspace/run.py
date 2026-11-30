@@ -2,8 +2,8 @@
 import argparse,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4];sys.path.insert(0,str(ROOT));HERE=Path(__file__).resolve().parent
-from experiments.perf.attribution.applications import SETUP,python_runtime_files,runtime_dependencies
-from experiments.perf.realtime.run import execute
+from tools.eval.workloads.applications import SETUP,python_runtime_files,runtime_dependencies
+from tools.eval.workloads.realtime import execute
 from tools.toolchain import HOME
 p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tree',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--prepare-only',action='store_true');p.add_argument('--mode',choices=['threads','process'],default='threads');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
 files=python_runtime_files();files['guest-aw.py']=HERE/'guest.py';loader=HOME/'llvm-bpf/bin/image-link';files['usr/local/bin/image-link']=loader;files.update(runtime_dependencies({'usr/local/bin/image-link':loader},()))

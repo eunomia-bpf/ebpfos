@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 def workload_plan(args, config):
     """Reuse the retained co-run workload and its ordinary guest observer."""
-    case = import_module('experiments.usecases.uc1-specialized.application_cases')
+    case = import_module('tools.eval.workloads.application_cases')
     parsed = case.argument_parser().parse_args([
         '--tree', str(args.tree), '--applications', str(args.applications),
         '--run', args.run, '--image', 'native', '--build-workload', 'libbpf',
@@ -46,8 +46,8 @@ def workload_plan(args, config):
                        'this stock identity, stock.config, uname, cmdline and boot path identify this arm.')
     (out/'stock-plan.json').write_text(json.dumps(plan, indent=2)+'\n')
     if args.run_guest:
-        from experiments.perf.attribution.compilation import disk_args
-        from experiments.perf.realtime.run import execute
+        from tools.eval.workloads.compilation import disk_args
+        from tools.eval.workloads.realtime import execute
         execute(args.tree, out/'execution', 'native',
                 dict(host_cpus=[0,1,2,3], threads=4, guest_memory_mib=2048,
                      extra_qemu_args=disk_args(args.build_data_disk)),

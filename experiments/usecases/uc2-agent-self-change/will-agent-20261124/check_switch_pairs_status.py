@@ -22,7 +22,7 @@ def main():
         print(json.dumps(dict(guest=False, build=False, cases=3, arms_per_case=10)))
         return
     spec = importlib.util.spec_from_file_location('application_cases',
-        ROOT/'experiments/usecases/uc1-specialized/application_cases.py')
+        ROOT/'tools/eval/workloads/application_cases.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     results = []

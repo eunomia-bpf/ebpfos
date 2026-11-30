@@ -237,3 +237,10 @@ materials (configuration, data or a raw-store pointer, and analysis). It uses
 the historical experiment catalog together with current study entrypoints.
 The CSVs record missing parts; no experiment is executed or result selected.
 Commit subjects are written separately as a compressed text file for maintainers.
+
+Shared workload implementations live in `tools/eval/workloads/`: application
+services and cgroup publication, application timing, compilation workloads,
+network upgrades, syscall attribution, and latency analysis. Their experiment
+configurations and workload sources remain under `experiments/`; historical
+script paths are symbolic links. Canonical module calls use, for example,
+`python3 -m tools.eval.workloads.applications --help`.

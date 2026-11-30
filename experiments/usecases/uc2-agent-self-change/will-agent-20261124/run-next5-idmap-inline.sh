@@ -4,7 +4,7 @@
 # Same five alternating pairs, scope, load and keep rule; host load recorded.
 set -u
 T=/workspaces/store/trees/edit-loop-native
-exec python3 experiments/usecases/uc1-specialized/application_cases.py \
+exec python3 tools/eval/workloads/application_cases.py \
   --tree "$T" --image native --run 20261126-will-next5-idmap-inline-r3 \
   --switch-package "$T/raw/agent-next5-idmap-inline-20261126/package" \
   --switch-application build --scope-from-start --load-verified-tiers \

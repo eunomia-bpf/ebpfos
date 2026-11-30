@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT))
-from experiments.perf.realtime.run import collect_ros2
+from tools.eval.workloads.realtime import collect_ros2
 
 
 def guest_head_watch(seeds=(), refill=False):

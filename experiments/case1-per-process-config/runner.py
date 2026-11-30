@@ -446,7 +446,7 @@ def application(tree, raw, arms, label=None):
     is ever unlinked: an earlier run is raw data and stays where it is.
     """
     label = label or time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
-    from experiments.perf.realtime import run as realtime
+    from tools.eval.workloads import realtime
     applications = Path('/workspaces/store/apps/static')
     config = json.loads((HERE/'config.json').read_text())
     staged = staged_files(tree, config)
@@ -597,9 +597,9 @@ def debug_root(tree,raw,root):
 
 
 def wine_arm(tree, raw, arm, image, disk):
-    from experiments.perf.attribution.applications import SETUP as setup
-    from experiments.perf.attribution.compilation import DISK_SETUP, disk_args, stage_files
-    from experiments.perf.realtime.run import execute,read
+    from tools.eval.workloads.applications import SETUP as setup
+    from tools.eval.workloads.compilation import DISK_SETUP, disk_args, stage_files
+    from tools.eval.workloads.realtime import execute,read
     raw.mkdir(parents=True,exist_ok=True)
     files=stage_files()
     files['wine-workload.py']=HERE/'wine.py'
