@@ -1,6 +1,6 @@
 # Native padding is independent of function tracing
 
-The AOTLINK identity image exposed a counting recurrence: objtool creates
+The AOT-linked identity image exposed a counting recurrence: objtool creates
 `STT_FUNC` symbols named `__pfx_*` for reserved entry padding after the
 replacement step. They are not additional callable Linux bodies. The image
 tier comparison now excludes those generated labels while retaining the
