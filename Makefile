@@ -23,8 +23,8 @@ PYTEST_ARGS ?=
 
 # TESTLOCK: the operator requires one full test run at a time.
 test:
-	@mkdir -p /workspaces/.agent-state/locks
-	@flock --close /workspaces/.agent-state/locks/make-test.lock $(PYTHON) -m pytest -n $(JOBS) $(PYTEST_ARGS)
+	@mkdir -p .build/locks
+	@flock --close .build/locks/make-test.lock $(PYTHON) -m pytest -n $(JOBS) $(PYTEST_ARGS)
 
 .PHONY: all build check-submodule kernel-image bpftool libbpf busybox-kernel
 
