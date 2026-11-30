@@ -8,3 +8,20 @@ host,guest-launch-dry-run,0,,libMicro,3,planned-windows,4vCPU2GiB snapshot ext4;
 2988,finite-preflight,0,2,libMicro,0.273,usecs/call,1043contained invocations;update0 detach0;negative per-invocation medians retained
 2995,finite-preflight,0,all3,libMicro,,,folioorderunknown tracefsEINVAL;raw retained;no timed cohort yet
 2996,finite-preflight,1,all3,libMicro,,,observerEINVAL anddriverNameError target;fixed4efe8368c1;raw retained
+2998,application-window,0,0,libMicro,0.253,usecs/call,variant=image;contained=9075;min=-5.055;max=0.793
+2998,application-window,0,1,libMicro,0.263,usecs/call,variant=upstream;contained=9942;min=-2.388;max=0.573
+2998,application-window,0,2,libMicro,0.253,usecs/call,variant=image;contained=9680;min=-5.683;max=0.563
+2998,application-window,0,0,http/selected,774.3133364492439,requests/s,p99_ms=15.752054;variant=image;hostloadmax=9.27;vcpu_wait_ms=22159.198173
+2998,application-window,0,0,http/peer,782.7374162655548,requests/s,p99_ms=15.644802;variant=image;hostloadmax=9.27;vcpu_wait_ms=22159.198173
+2998,application-window,0,0,redis/selected,787.8854650421893,requests/s,p99_ms=18.808747;variant=image;hostloadmax=9.27;vcpu_wait_ms=22159.198173
+2998,application-window,0,0,redis-get/selected,780.5645385351571,requests/s,p99_ms=18.561082;variant=image;hostloadmax=9.27;vcpu_wait_ms=22159.198173
+2998,application-window,0,1,http/selected,785.1219342673276,requests/s,p99_ms=15.350876;variant=upstream;hostloadmax=8.72;vcpu_wait_ms=21192.529897
+2998,application-window,0,1,http/peer,792.7007180349192,requests/s,p99_ms=15.356816;variant=upstream;hostloadmax=8.72;vcpu_wait_ms=21192.529897
+2998,application-window,0,1,redis/selected,840.6440373752782,requests/s,p99_ms=16.05622;variant=upstream;hostloadmax=8.72;vcpu_wait_ms=21192.529897
+2998,application-window,0,1,redis-get/selected,829.5596487812676,requests/s,p99_ms=16.53053;variant=upstream;hostloadmax=8.72;vcpu_wait_ms=21192.529897
+2998,application-window,0,2,http/selected,790.3633980261485,requests/s,p99_ms=15.945498;variant=image;hostloadmax=9.77;vcpu_wait_ms=21708.660108
+2998,application-window,0,2,http/peer,783.1365236808402,requests/s,p99_ms=16.416007;variant=image;hostloadmax=9.77;vcpu_wait_ms=21708.660108
+2998,application-window,0,2,redis/selected,820.0138451064322,requests/s,p99_ms=17.95186;variant=image;hostloadmax=9.77;vcpu_wait_ms=21708.660108
+2998,application-window,0,2,redis-get/selected,821.2971218593374,requests/s,p99_ms=17.668794;variant=image;hostloadmax=9.77;vcpu_wait_ms=21708.660108
+2998,whole-cohort,0,all3,libMicro,28971,invocations,225negative timer-adjusted medians;268outside+6crossing separately retained;errors0;folioorderunknown tracefsEINVAL@define
+2998,publication,0,all3,ext4,1,trusted-entry,0verified;publishrestore1/1;2updates0;detach0;durations0.575652/0.091762ms

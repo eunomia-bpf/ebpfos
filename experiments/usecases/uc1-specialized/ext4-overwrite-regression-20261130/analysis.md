@@ -17,3 +17,30 @@ Finite preflight2988 returned0,three3second windows andpublish/restore1/1,1trust
 Preflight2995 returned0 with3windows/publication1/1 andnormalworkload,folio stillunknown:tracefs returnedEINVAL. Host Native disassembly confirms both write_begin callers actually call ext4_block_write_begin. The observer now uses frozen x86-64's second argument register%si,removes unsupported optionaltrigger,andretains tracefs error_log onfailure;startup serializes its untimed native observation before the loader. No benchmark flags or component change. Original2988/2995 outputs remain.
 
 Preflight2996 returned1:observer stillEINVAL andthe benchmark driver raisedNameError after observer simplification removed target;this local adapter error is repaired by4efe8368c1. No timed cohort had run. First two end-to-end preflights completed the official benchmark and3windows. Proceed with the one planned30s cohort,retaining observer stage/error diagnostics beside every metric. Unknown folio order bounds the regression-engagement claim rather than hiding or selecting results;do not claim upstream large-folio slowdown reproduction without evidence.
+
+
+## One cohort2998:every observed window
+
+Stable a11dedb18cd0c85c2b7a28d851b42d0ca6ee8e54,one complete ext4_block_write_begin in/libmicro;image/kernel/Native unchanged.4-vCPU/2GiB realKVM,three30s image/fixed/image windows,all retained.
+
+|Metric|Image before|Scoped fixed|Image after|
+|---|---:|---:|---:|
+|libMicro median of invocation medians,usecs/call|0.253|0.263|0.253|
+|Fully contained official invocations|9075|9942|9680|
+|Minimum invocation median,usecs/call|-5.055|-2.388|-5.683|
+|Maximum invocation median,usecs/call|0.793|0.573|0.563|
+
+Fixed median is+.010usecs/call,+3.952569% versus each image window;lower is better. This observed cost is retained. No throughput is inferred by inverting this timing.28971official invocations,allreturncode0;225negative timer-adjusted vendor medians remain.268invocations lie outside measured windows;6cross a boundary andremain separately timed/overlapped rather than assigned wholly. Every command/stdout/stderr andinvocation row remains raw. Official protocol uses200samples anddefault batch;short per-invocation duration plusquantized/overhead-adjusted timings limits interpretation.
+
+Original-policy network neighbours:
+
+|Service|Before req/s|Fixed-window req/s|After req/s|Before p99 ms|Fixed p99 ms|After p99 ms|
+|---|---:|---:|---:|---:|---:|---:|
+|http/selected|774.313336|785.121934|790.363398|15.752054|15.350876|15.945498|
+|http/peer|782.737416|792.700718|783.136524|15.644802|15.356816|16.416007|
+|redis/selected|787.885465|840.644037|820.013845|18.808747|16.056220|17.951860|
+|redis-get/selected|780.564539|829.559649|821.297122|18.561082|16.530530|17.668794|
+
+Actual publication/restoration1/1,1trusted/0verified,2policyupdates0(.575652/.091762ms),finaldetach0. Scope record/libmicro;final androllback nginx/Redis cgroups root. Officialbenchmark loop andloader both0. Six missing /proc/*/task/*/children observer messages remain. Shared-host maximum load1 bywindow9.27/8.72/9.77;four-vCPU observed runqueuewait22.159198/21.192530/21.708660s. The host is not selected for quietness;all windows remain.
+
+Folio order remains unknown:tracefs returnsEINVAL atnative probe definition. The component was loaded andthe scoped rule selected,but no per-entry hardware execution witness orlarge-folio participation was established. Consequently this is a source-pinned scoped repair comparison onthe named officialworkload,not evidence that the upstream large-folio regression was reproduced or eliminated. It does not support the upstream full-series79.8%gain,isolatedcausality orwholefilesystem equivalence. Trusted arena compat isolation is not verification or a safety proof. Independent result review pending.
