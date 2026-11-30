@@ -1317,7 +1317,7 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 
 **VERIFY matched stock/configuration与五对scope计划**（e2ac5ae483）：fresh plan review核对保留Ubuntu **7.1.8-070108-generic /17,478,144B** binary及image-only路径；复用stock/Native/AOT/sched_tick包，无编译或image替换。计划 **8vCPU/4GiB/host0–15、256PG clients/8threads/max_connections288**，PG在/database、HTTP/Redis root，保留实际5s warmup交易数（含0）。四个matched baseline boots为stock shipped、stock bundled-flags、Native、AOT，各 **3×30s image-only/no graph**；stock clock不强制并读回，Native/AOT保留TSC约束。另一个Native boot做 **10×30s/seconds300、9switches、5forward nonoverlap pairs**（0,1至8,9），image/scoped交替；这些image controls保留resident graph/policy0开销，不与前四个graph-free boots合并。反向adjacent comparisons不增算重复次数，scope仍只是tick分支，不是完整PREEMPT_NONE。
 
-先host dry-run及stock-shipped **3×3s** finite preflight，再按同一已有CLI串行5formal commands，独立臂失败也保留；此发布点preflight及formal均pending，无新实际吞吐/tier结论。Native/AOT分别的throughput gap fraction closed按 **(stock_shipped−stock_adjusted)/(stock_shipped−target)**，negative/>100%保留、零分母undefined；additive decomposition统一分母stock_shipped−AOT，config/adjusted-stock−Native/Native−AOT相加为总gap，另列绝对差。bundled flags仍未统一NO_HZ_FULL/SCHED_MC/build差异，residual不是纯eBPF成本，也不能拆作单flag效应。实际cmdline/clock/8onlineCPUs、PG completion与network issue windows、host/初态/固定顺序/缺instruction witness均待记录，原有未匹配stock/单scope结果仍保留。
+先host dry-run及stock-shipped **3×3s** finite preflight，再按同一已有CLI串行5formal commands，独立臂失败也保留；e2发布点preflight及formal均pending；3080有限预检后来已列，协调员19:05/19:12已取消正式stock/config及重复scope pairs（1bac68219a），不据保留数字重启矩阵。Native/AOT分别的throughput gap fraction closed按 **(stock_shipped−stock_adjusted)/(stock_shipped−target)**，negative/>100%保留、零分母undefined；additive decomposition统一分母stock_shipped−AOT，config/adjusted-stock−Native/Native−AOT相加为总gap，另列绝对差。bundled flags仍未统一NO_HZ_FULL/SCHED_MC/build差异，residual不是纯eBPF成本，也不能拆作单flag效应。实际cmdline/clock/8onlineCPUs、PG completion与network issue windows、host/初态/固定顺序/缺instruction witness均待记录，原有未匹配stock/单scope结果仍保留。
 
 **VERIFY stock default-clock finite预检3080**（75eae40888）：job **rc0 /79.897761858s**，actual stock前后clock均 **kvm-clock**，image-only路径 **0components loaded/published**。三个请求3s窗口完成，pgbench/amcheck/controller/guest launch均 **0**，host passedtrue、HTTP continuity/client errors **0**、**7,277 Redis keys全部匹配**、replication resync delta **0**。这是stock真实服务路径setup，不替代后续matched formal比较，不赋stock/Native/AOT成本比。以下保留原CSV全精度；PG按completion/guest realtime，network按issue/host窗口：
 
@@ -1345,7 +1345,7 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 | 1 | 11.50/11.54 | 11.54 | 4104.738359 | 8 | 3 |
 | 2 | 11.54/11.54 | 11.54 | 2330.28994 | 8 | 3 |
 
-PG warmup **0tx**；timed **26,930tx/0failures**，按原completion windows为 **0/705/25,376**，共 **26,081inside+849outside**，initial connection **2,903.954ms**。第一窗0tx，因此p99/median/max为undefined，不是0；一次report格式化尝试先拒绝空p99，随后明确写undefined，未重跑guest。原日志parse errors/missing populations **0/0**。DATA从16network arrays/8PG logs独立重算上述 **15/15** rate/median/p99/max与population，均与原CSV一致；network **18,871=10,237 issue-inside+8,634outside**，**48** 条已分配请求跨自己window end。原host **late_completions=9,897** 另保留，其initial network start+9s completion cutoff不是上述outside population；不混用或相加。原raw在`raw/driver-upgrade/stock-scope-preflight-20261130`，default-clock读回与0component路径已核对，完整formal矩阵未改，后续结果待发布。
+PG warmup **0tx**；timed **26,930tx/0failures**，按原completion windows为 **0/705/25,376**，共 **26,081inside+849outside**，initial connection **2,903.954ms**。第一窗0tx，因此p99/median/max为undefined，不是0；一次report格式化尝试先拒绝空p99，随后明确写undefined，未重跑guest。原日志parse errors/missing populations **0/0**。DATA从16network arrays/8PG logs独立重算上述 **15/15** rate/median/p99/max与population，均与原CSV一致；network **18,871=10,237 issue-inside+8,634outside**，**48** 条已分配请求跨自己window end。原host **late_completions=9,897** 另保留，其initial network start+9s completion cutoff不是上述outside population；不混用或相加。原raw在`raw/driver-upgrade/stock-scope-preflight-20261130`，default-clock读回与0component路径已核对，这是75e发布点的后续计划；正式矩阵随后已按协调员19:05/19:12指令取消，仅保留3081已写出的partial数据（1bac68219a）。
 
 **DNS正式cohort3079：五对全部十臂**（800d6e2ccf）：同一Native Unbound/local record/config与同一Native加scoped receive组件，4vCPU/2GiB、4concurrent clients/4outstanding、4thread groups（8sender/receiver OS threads）、root nginx邻居，计划单cohort完成 **5pairs/10arms**，无replay。DNS per-query p99仍无数据；下面是官方completed queries/s与query mean/min/max/stddev，不能混入Connection Statistics或由max推p99。
 
@@ -1393,6 +1393,33 @@ PG warmup **0tx**；timed **26,930tx/0failures**，按原completion windows为 *
 
 源fresh独立RESULT REVIEW完成。记录 **337 program observations**，两个root各 **145** 次、runstats0，**145positive scope queries/observer errors0**，与实际reply counter分开，不以query活动代替instruction witness。Kernel BUG/Oops/WARNING/OOM/panic **0**，保留 **70libbpf-skipping/10legacy-stack notices**。DATA另独立解析 **10DNSperf+10wrk** 原文，复算 **5** ratios/deltas/medians、核对20raw bytepairs、五actual receipts与每armshutdown/drain，以及query/peer总计数，均匹配。raw在`raw/dns-tcp-20261130/cohort`；协调员19:05取消新的stock/profile/repeated-preemption任务，不撤掉这份Native-vs-Native-plus-component记录。
 
+**Stock comparison已取消：3081全部保留数字**（1bac68219a）：协调员 **19:05/19:12** 取消新的prebuilt/unmodified-kernel比较、profile及repeated-preemption任务；没有后续stock-adjusted/Native/AOT/五对scope arm开始。3080与3081保留，不用于重启已取消矩阵；既有Native-vs-Native-plus-component用例不撤掉。新增stock-comparison launcher/active stock-config及本次stock boot/argument/clock adapters已移除，requested command bytes归档为stock-requested-commands.json.gz；既有Native/AOT路径保留，两modules Python syntax通过，无新guest/compiler/image操作。
+
+**3081 queue Killed、receipt rc1 /151.077300026s**。首个stock boot有三个segment-end markers，但 **0个matrix arms完成full report**，仅host workers保留 **12network rows**；PG final logs/guest export缺失，所有这些窗口的PG rate/p99及guest-side checks均unknown，不填0。Host report **passedtrue、errors0/HTTP continuity0、8,000Redis keys全部匹配、resync delta0**，不能替代缺失的guest report。取消后按PID/start_ticks检查 **6** 个journaled process identities，**0** matching non-zombie processes；这是所记录目标集合，不是全机器进程结论。
+
+| segment | service/side | requests | rate/s | p99 ms | median ms | max ms | host window s | after-own-window completions |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | http/selected | 21916 | 733.5275999241234 | 29.24832 | 2.514944 | 3206.856378 | 29.877539716660976 | 4 |
+| 0 | http/peer | 24132 | 807.6970268921767 | 29.22056 | 2.31469 | 3301.430181 | 29.877539716660976 | 4 |
+| 0 | redis/selected | 7825 | 261.9024214914339 | 81.284087 | 5.347745 | 3190.292925 | 29.877539716660976 | 4 |
+| 0 | redis-get/selected | 7824 | 261.86895153341584 | 78.45571 | 5.3854455 | 3041.067566 | 29.877539716660976 | 4 |
+| 1 | http/selected | 31006 | 1031.1090216609202 | 21.309707 | 2.363256 | 1239.748357 | 30.070535073056817 | 4 |
+| 1 | http/peer | 31491 | 1047.2377669200812 | 21.097253 | 2.351656 | 1243.50263 | 30.070535073056817 | 4 |
+| 1 | redis/selected | 11484 | 381.9020836210413 | 67.620051 | 4.2908485 | 227.613701 | 30.070535073056817 | 4 |
+| 1 | redis-get/selected | 11547 | 383.99715774748904 | 67.866815 | 4.220842 | 228.58149 | 30.070535073056817 | 4 |
+| 2 | http/selected | 30565 | 1012.8501143040983 | 22.972601 | 2.466069 | 571.31578 | 30.177219282835722 | 4 |
+| 2 | http/peer | 30509 | 1010.9944098578026 | 22.237346 | 2.51255 | 572.934272 | 30.177219282835722 | 4 |
+| 2 | redis/selected | 10771 | 356.924867697348 | 78.341754 | 3.921787 | 195.394914 | 30.177219282835722 | 4 |
+| 2 | redis-get/selected | 10887 | 360.76882690753206 | 75.293756 | 3.840125 | 195.101418 | 30.177219282835722 | 4 |
+
+| segment | host load1 begin/end | max | vCPU wait ms | readable vCPUs | host samples |
+|---|---|---:|---:|---:|---:|
+| 0 | 11.27/10.71 | 11.33 | 2238.86435 | 8 | 26 |
+| 1 | 10.71/11.04 | 11.41 | 1531.82194 | 8 | 26 |
+| 2 | 11.04/10.78 | 11.2 | 1710.02791 | 8 | 25 |
+
+DATA从原 **16network arrays** 重算12行N/rate/median/p99/max及population均匹配。Network **239,607=229,957 issue-inside+9,650outside**，另 **48** 条窗内请求跨自己的window end；原host **late_completions=10,927** 是initial network start+90s completion cutoff，单列、不当作outside。Stock3081 actual clock readback/PG检查缺失不补造；3080的kvm-clock结果仍只属于3080。Raw在`raw/driver-upgrade/stock-scope-stock-shipped-20261130`；不做未完成跨kernel成本分解，不续跑或补对照。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1406,8 +1433,9 @@ PG warmup **0tx**；timed **26,930tx/0failures**，按原completion windows为 *
 | 安静主机三臂 120 臂（stock/Native/AOT） | 原记录未列完整 job 清单（120 臂） | `quiet-host-20261124`（3fc22b9429） | 105 臂的原汇总 / 另 15 臂的逐臂等待记录均保留；相对 stock：nginx Native 0.7803、AOT 0.6275；PostgreSQL 0.5325、0.5049；Redis GET 0.8875、0.8369；编译 0.8731、0.9216 |
 | 4,096 MiB 三臂（视图外/内对照） | 1674 | `experiments/case5-verified-view/analysis.md`（5dff35bfb0） | native-out 7,274.26 req/s、PG 486.05 TPS；aot-out 5,704.78、436.79；aot-census-view 5,084.03 / 453.55；三臂 nginx p99 16.01/19.21/19.39 ms、PG p99 122.01/145.78/144.16 ms；视图内 trusted 0 / verified 1,368，单次启动观测 |
 | ext4 分层替换整镜像 | 1720 | c83292f1b4 | 99 verified / 743 trusted 按请求加载，800/800 入口换上并恢复 |
-| matched stock/config与5对scoped tick计划review | host / plan review | `experiments/perf/realtime/preempt-none-20261130/stock-analysis.md`、`stock-plan-review.md`（e2ac5ae483） | retained stock7.1.8-070108-generic17478144B；8vCPU4GiB/256clients8threads/maxconnections288；计划4个no-graph baseline boots各3×30s、另Native10×30s/seconds300/9switches/5forward pairs；stock3×3s预检pending，无新guest/perf/tier，paired graph-resident controls与graph-free baselines分开 |
+| matched stock/config与5对scoped tick计划review（后取消） | host / plan review | `experiments/perf/realtime/preempt-none-20261130/stock-analysis.md`、`stock-plan-review.md`（e2ac5ae483） | retained stock7.1.8-070108-generic17478144B；8vCPU4GiB/256clients8threads/maxconnections288；计划4个no-graph baseline boots各3×30s、另Native10×30s/seconds300/9switches/5forward pairs；e2发布点stock3×3s预检pending；后formal矩阵已取消（1bac68219a），paired graph-resident controls与graph-free baselines原输入仍分开 |
 | stock shipped/default-clock真实服务有限预检 | 3080 | `experiments/perf/realtime/preempt-none-20261130/stock-analysis.md`、`stock-preflight-results.csv`、`stock-preflight-result.json.gz`、`stock-receipt-3080.json`（75eae40888） | rc0/79.897761858s、clock前后kvm-clock、0components；3×3s完整15服务窗见上表；PG0/705/25376tx、TPS0/220.755138/8417.907163、p99undefined/3780.462/176.849ms，26930total/0failed=26081inside+849outside；warm0tx/7277Rediskeys匹配/HTTPerrors0，hostwait3613.459009/4104.738359/2330.28994ms；setup非matched formal成本比较 |
+| 已取消stock matrix的首boot保留network结果 | 3081（queue Killed） | `experiments/perf/realtime/preempt-none-20261130/stock-analysis.md`、`stock-partial-results-3081.csv`、`stock-receipt-3081.json`（1bac68219a） | receipt1/151.077300026s；0completed arm reports、3segment-end/12network rows全列；PG rate/p99/guest checks缺失，非0。Hostpassedtrue/errors0/HTTPcontinuity0/8000keysmatch/resync0；239607network=229957issue-inside+9650outside/48crossend/legacy10927另列；6PID-startticks identities/0matchingnonzombie；矩阵和重复scope已取消，不重启 |
 
 ### 9.2 组件组成
 
