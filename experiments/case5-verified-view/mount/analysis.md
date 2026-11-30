@@ -202,3 +202,20 @@ Previous packages and all raw guest outputs remain at their recorded paths.
 A host dry run precedes any subsequent guest submission. The new component
 will require its own measured arm; job 2946's trusted publication remains
 its own result regardless of what that arm reports.
+
+
+Preparation job 2955 returned 0 with 1 component entry. Its
+component/clone_mnt section is 896 bytes (112 eight-byte slots). Disassembly
+has one direct call relocation each for alloc_vfsmnt, setup_mnt and
+free_vfsmnt, and zero for pcpu_alloc_noprof. The existing publish.py replaced
+only clone_mnt in the retained frozen-body timestamp package; the new
+view-clone-mnt-imports package still has 1368 rows. These are host artifact
+observations, not verifier or guest results.
+
+The host dry run for case5-clone-mnt-imports-20261130-aot-view passed before
+its guest submission. The planned arm uses 4096 MiB, four vCPUs, only
+unbindable_copy and the existing trusted service windows. It changes the
+component's source import boundaries from job 2946's preparation; its C
+replacement definition is unchanged. No new outside arm is planned: job
+2945 already records the frozen AOT image outside publication. Their
+separate service windows remain individual observations.
