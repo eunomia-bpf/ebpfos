@@ -1,0 +1,21 @@
+{
+  "rq": "RQ2",
+  "kernel": "c6426300d8",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "image": "native",
+  "root": "sched_tick",
+  "upstream_source": "https://raw.githubusercontent.com/torvalds/linux/v6.19/kernel/sched/core.c",
+  "source": "kernel/sched/core.c",
+  "recipe": "kernel/sched/.core.o.cmd",
+  "scope": "/sys/fs/cgroup/database",
+  "guest_vcpus": 8,
+  "host_cpus": "0-15",
+  "postgres_clients": 128,
+  "postgres_threads": 8,
+  "postgres_protocol": "simple-update",
+  "max_connections": 160,
+  "segment_seconds": 30,
+  "switches": 2,
+  "memory_mib": 4096,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/preempt-none-20261130"
+}
