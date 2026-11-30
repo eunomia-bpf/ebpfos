@@ -7,7 +7,7 @@
     "--applications",
     "/workspaces/store/apps/static",
     "--run",
-    "20261130-ext4-native-callback-kept-inodes",
+    "20261130-ext4-native-callback-kept-inodes-inputs",
     "--image",
     "native",
     "--package",
@@ -51,11 +51,15 @@
   "export_estimate_bytes": 209715200,
   "previous_export_job": 2497,
   "probe_control_job": 2503,
-  "job": 2506,
-  "trial": "1796049275459617254",
   "validation": {
     "cli_dry_run": 0,
     "generated_shell_syntax": 0,
     "extra_program_fd_holder": false
-  }
+  },
+  "previous_attempt": {
+    "job": 2506,
+    "trial": "1796049275459617254",
+    "guest_started": false
+  },
+  "toolchain_alias": ".build/toolchain -> /workspaces/.agent-state/toolchain"
 }
