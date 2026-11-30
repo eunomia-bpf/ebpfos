@@ -941,3 +941,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA：a740570132/2509+reader2510纳入；1819joins/triples、100inodejoined/58object-write/0PID-write、42无唯一write来源、10inodes各10；842trusted0verified/800-800/36-36/8000keys0mismatch/44builds0error。DATA独立CSV重数一致，退出后marker840.430000/lastend841.054573/freeentry911.030919非物理回收，probeerrors0/2和旧2507归因unknown保留。66service/segment rows及2continuityrows全保留；329→331rows/217→218refs。
 
 2026-11-30 DATA：5f91cab0d7/7fb85fc5f7 BBR fresh-socket/holder/observer host准备和4vCPU4096MiB CLI校正入表；每phase16clients/9755B shell/host checks通过、原2048默认执行前发现；3092实际map/callback/guest尚无结果，rc0不推断BBR算法。332rows/220refs。
+
+2026-11-30 DATA：19:25新消息已读清空；逐个332用例/阶段行新增非eBPF先行系统及本行进展列，11个系统采用原始paper/作者SDK/官方docs复核，数值主比较仍Native对Native+component；gVisor/RT历史实测范围保留。所有host/failure阶段按阶段回执报告，未引入新的prior-system跑分或全kernel安全宣称。18项数字速览补3088/3089及2509；332rows/220refs、四拒绝表和五case段落保留。
