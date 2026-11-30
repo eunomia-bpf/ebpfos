@@ -4,7 +4,7 @@
 
 供operator挑选的应用与功能数字；完整逐臂、失败和准备记录均在§九。
 
-[可绘图数据与PDF](figures/)：29个CSV、551行、41个来源提交；每行保留job/record/commit/source_field及指标/统计/范围/条件。对应29张PDF由单一[matplotlib脚本](figures/plot.py)生成：`python3 docs/paper-1201/figures/plot.py`（依赖matplotlib）。图中范围是观察范围而非CI，缺失臂显示N/A；各配置六数沿用MEASURE定义。
+[可绘图数据与PDF](figures/)：30个CSV、583行、42个来源提交；每行保留job/record/commit/source_field及指标/统计/范围/条件。对应30张PDF由单一[matplotlib脚本](figures/plot.py)生成：`python3 docs/paper-1201/figures/plot.py`（依赖matplotlib）。图中范围是观察范围而非CI，缺失臂显示N/A；各配置六数沿用MEASURE定义。
 
 | 范围 | 已测数字与比较条件 | Job | 记录 · commit |
 |---|---|---|---|
