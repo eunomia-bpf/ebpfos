@@ -237,7 +237,7 @@ def main():
         return
     if args.dry_run:
         print(json.dumps(dict(action=args.action,functions=FUNCTIONS,revision=args.revision,
-            existing_producer='experiments/usecases/component-composition/versions.py:build',
+            existing_producer='tools/eval/composition/versions.py:build',
             source_directory=str(args.sources),output=str(args.out),image_build=False,
             label=args.label,estimated_additional_gib=args.estimated_additional_gib,
             producer_would_run=args.action=='produce',producer_ran=False,compile_ran=False)))

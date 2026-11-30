@@ -139,7 +139,7 @@ PERF_INPUT_SCRIPT ?= experiments/perf/attribution/native-object-inputs.json
 perf-m10-input-versions:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
 	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen
-	EBPFOS_TYPE_BTF=$(T)/inputs/native.vmlinux $(PYTHON) experiments/usecases/component-composition/version.py --tree $(T) $(foreach path,$(PERF_SOURCE_ENTRIES),--entries $(path)) $(foreach path,$(PERF_ORIGINAL_ENTRIES),--original-entries $(path)) --transform $(PERF_INPUT_TRANSFORM) --script $(PERF_INPUT_SCRIPT) --out $(T)/raw/attribution/$(PERF_RUN)/input-versions
+	EBPFOS_TYPE_BTF=$(T)/inputs/native.vmlinux $(PYTHON) tools/eval/composition/version.py --tree $(T) $(foreach path,$(PERF_SOURCE_ENTRIES),--entries $(path)) $(foreach path,$(PERF_ORIGINAL_ENTRIES),--original-entries $(path)) --transform $(PERF_INPUT_TRANSFORM) --script $(PERF_INPUT_SCRIPT) --out $(T)/raw/attribution/$(PERF_RUN)/input-versions
 .PHONY: perf-m10-native-inputs
 perf-m10-native-inputs:
 	$(PYTHON) -m tools.toolchain btf-types.so --output $(T)/compiler/types.so
@@ -151,7 +151,7 @@ perf-m10-static-trampoline: $(T)/inputs/exporter/image_export
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q --guest --runtime-tree=$(T) --kernel-image=$(T)/inputs/native.bzImage --guest-results=$(T)/raw/attribution/$(PERF_RUN) runtime/tests/test_native_call_kvm.py::test_variadic_static_trampoline_load
 .PHONY: perf-m10-component-versions
 perf-m10-component-versions:
-	$(PYTHON) experiments/usecases/component-composition/versions.py --tree $(T) --holder $(PERF_HOLDER) --release $(PERF_RELEASE) --scope components-view --kernel $(T)/kernel $(if $(PERF_AGENT_SOURCE),--agent-source $(PERF_AGENT_SOURCE),) --out $(T)/raw/components/$(PERF_RUN)
+	$(PYTHON) tools/eval/composition/versions.py --tree $(T) --holder $(PERF_HOLDER) --release $(PERF_RELEASE) --scope components-view --kernel $(T)/kernel $(if $(PERF_AGENT_SOURCE),--agent-source $(PERF_AGENT_SOURCE),) --out $(T)/raw/components/$(PERF_RUN)
 .PHONY: perf-m10-source-scope
 perf-m10-source-scope:
 	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen
@@ -258,7 +258,7 @@ perf-compiler-units: tools
 	$(MAKE) -f tools/aot/units.mk T=$(T) JOBS=$(JOBS) -j$(JOBS) all
 .PHONY: perf-realtime-tools
 perf-realtime-tools:
-	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only cyclictest,stress-ng
+	$(PYTHON) tools/eval/composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only cyclictest,stress-ng
 .PHONY: perf-realtime-pilot perf-realtime-contention-pilot perf-realtime-tools-pilot perf-realtime-integrity-pilot perf-realtime-ros2-pilot perf-realtime-ros2-load-pilot perf-realtime-ros2-pairs perf-realtime-ros2-pairs-report perf-realtime-pairs perf-realtime-attribute perf-realtime-trace
 perf-realtime-pilot perf-realtime-contention-pilot perf-realtime-tools-pilot perf-realtime-integrity-pilot perf-realtime-ros2-pilot perf-realtime-ros2-load-pilot perf-realtime-ros2-pairs perf-realtime-ros2-pairs-report perf-realtime-pairs perf-realtime-attribute perf-realtime-trace:
 	$(PYTHON) tools/eval/workloads/realtime.py --tree $(T) --run $(PERF_RUN) $(if $(PERF_REALTIME_PILOT_IMAGE),--pilot-image $(PERF_REALTIME_PILOT_IMAGE),) $(if $(PERF_REALTIME_PILOT_SAMPLE),--pilot-sample,) $(if $(PERF_HOST_SCHEDULER_TRACE),--host-scheduler-trace,) $(if $(PERF_PILOT_EVENT_TRACE),--pilot-event-trace,) $(patsubst perf-realtime-%,%,$@)
@@ -382,7 +382,7 @@ perf-boot-diagnostic:
 
 .PHONY: perf-postgres-base
 perf-postgres-base:
-	$(PYTHON) experiments/usecases/component-composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only postgres
+	$(PYTHON) tools/eval/composition/applications.py --sources /workspaces/store/apps --output /workspaces/store/apps/static --jobs $(JOBS) --only postgres
 
 # Resolve/download through APT's own signed repository handling. No host install,
 # kernel build or second guest base; package extraction is a later shared-base step.
