@@ -22,5 +22,32 @@
     "assignment": "net/ipv4/af_inet.c:761-765 __inet_accept calls mem_cgroup_sk_alloc after TCP initialization",
     "initialization": "net/ipv4/tcp_input.c:6723-6726 tcp_init_transfer initializes congestion before application accept",
     "result": "Not a usable creating-socket cgroup at this initialization entry; no memory-controller setup or guest attempted"
+  },
+  "coordinator_1730_recheck": {
+    "request": "Compare socket cgroup id with map-provided nginx cgroup id, global initialization publication",
+    "native_btf": [
+      {
+        "type_id": 104295,
+        "name": "sock",
+        "size": 728,
+        "members": [
+          {
+            "name": "sk_cgrp_data",
+            "type_id": 104307,
+            "offset_bits": 5056
+          }
+        ]
+      },
+      {
+        "type_id": 104307,
+        "name": "sock_cgroup_data",
+        "size": 0,
+        "members": []
+      }
+    ],
+    "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+    "native_sha256": "3fd48b2c1016dd50c3721366496aa6e6ffe1b4f0455a9ddb5d67139add20ee5f",
+    "config_sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "result": "Socket-side cgroup id absent: type size0, no cgroup member. A target-id map supplies only the comparison right-hand side. No BBR load or timing was submitted."
   }
 }

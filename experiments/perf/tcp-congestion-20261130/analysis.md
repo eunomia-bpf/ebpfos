@@ -473,3 +473,34 @@ Producer3048 returned1 before compilation because the extraction expected an EXP
 Producer3049 returned1 at the first C frontend in1.929 s: sock_cgroup_ptr is not declared. This is the first compilation attempt, after the two launch/extraction failures above. The frozen configuration omits CONFIG_SOCK_CGROUP_DATA (CGROUP_BPF/NET_PRIO/NET_CLASSID all unset). Native BTF confirms sock_cgroup_data has size0 and0members. Its alloc/clone/free inline bodies are empty, so no creating-socket cgroup was stored. A task-cgroup test at TCP init would select RX softirq context rather than the creating socket, and a port predicate would change the requested scope. Neither substitution was made. Implementing this exact route requires a coordinator decision on a creation-time owner source under the frozen-image/no-manual-hook rules; no guest run was submitted. socket-cgroup-config.json records the actual Native layout. The existing standalone17-member BBR object remains available, and the new preparation script records the requested18-member candidate.
 
 A read-only follow-up examined existing CONFIG_MEMCG=y as a possible retained owner. Fresh independent review found the ordinary TCP ordering does not support it: sk_clone_lock explicitly clears child sk_memcg (sock.c2543-2545), inet_csk_clone_lock does not inherit it, and __inet_accept assigns memcg only at application accept (af_inet.c761-765), after tcp_init_transfer/tcp_init_congestion_control (tcp_input.c6723-6726). mem_cgroup_sk_inherit is used by MPTCP, not ordinary TCP here. This alternative was not compiled, published or timed; no memory controller or kernel setting changed. The actual creating-socket owner source at the required init entry still needs a coordinator route.
+
+## 17:30 socket-id map route: current Native recheck
+
+The new coordinator route requests a global tcp_init_congestion_control
+version comparing the socket cgroup ID with a map-provided nginx cgroup ID.
+Rechecked the actual Native ELF and current configuration before another
+producer or guest run. Kernel remains c6426300d83284b1a41d6fc039ca20944912e017.
+Native BTF struct sock is type104295,size728; its named sk_cgrp_data member
+is at bit5056/byte632 and references type104307. That sock_cgroup_data type
+has size0 and0members. It contains neither a pointer nor an ID. The current
+Native/config SHA256 values and complete selected BTF rows are retained in
+socket-cgroup-config.json under coordinator_1730_recheck.
+
+CONFIG_SOCK_CGROUP_DATA is absent, with CGROUP_BPF/NET_PRIO/NET_CLASSID off.
+The upstream source supports a cgroup pointer only inside that conditional;
+the compiled alternative is an empty struct (cgroup-defs.h971-976), and
+cgroup_sk_alloc/clone/free are empty (cgroup.h850-854). The call at
+sock.c2548 therefore stores/inherits no owner. Reading byte632 as though
+it were a pointer would read a different field; enabling a macro only in
+the candidate would not extend existing Native socket objects. No such
+layout substitution was attempted. The earlier ordinary-TCP memcg ordering
+audit also remains: clone clears it, accept populates it after this init.
+
+A target-ID map supplies the comparison right-hand side, but cannot
+recover the absent socket-side owner. Thus this is the same missing data
+prerequisite under the current frozen image, despite the new map-driven
+policy selection.0 new producer jobs,0 BBR loads and0 timed guest runs were
+submitted for this recheck. No socket hook, owner registry, task/port scope
+substitute, verifier change or image rebuild was introduced. The exact
+route needs a coordinator decision on an available owner source or the
+frozen-image boundary. Existing CUBIC and scheduler results remain published.
