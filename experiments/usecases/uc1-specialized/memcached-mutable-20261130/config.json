@@ -1,0 +1,27 @@
+{
+  "scope": "/sys/fs/cgroup/memcached",
+  "protocol": "ASCII",
+  "key": "key:1",
+  "value_bytes": 256,
+  "initial_flags": 0,
+  "initial_ttl": 0,
+  "policy": "template permanently invalidated before native receive;no refill within an arm",
+  "mix_set_get": [
+    "1:99",
+    "1:9",
+    "1:1"
+  ],
+  "pairs_per_mix": 5,
+  "seconds": 30,
+  "threads": 4,
+  "clients_per_thread": 8,
+  "pipeline": 1,
+  "guest_vcpus": 4,
+  "memory_mib": 2048,
+  "component_roots": [
+    "inet_accept",
+    "tcp_close",
+    "tcp_recvmsg"
+  ],
+  "neighbour": "root nginx8081"
+}

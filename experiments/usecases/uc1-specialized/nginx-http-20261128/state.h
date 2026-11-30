@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* Immutable selected request/response captured from nginx. */
+/* Selected wire template; mutable Memcached invalidates it once per arm. */
+#ifndef RC_MEMCACHED_MUTABLE
+#define RC_MEMCACHED_MUTABLE 0
+#endif
 #define RC_BYTES (64UL * 1024 * 1024)
 struct rc_config {
  u32 request_len, response_len, date_offset, pad;
@@ -9,7 +12,9 @@ struct rc_connection { u32 blocked, pending; u64 hits; unsigned char request[512
 struct rc_stats { u64 hits, bytes; };
 struct {
  int (*type)[BPF_MAP_TYPE_ARRAY];
+#if !RC_MEMCACHED_MUTABLE
  int (*map_flags)[BPF_F_RDONLY_PROG];
+#endif
  int (*max_entries)[1];
  unsigned int *key;
  struct rc_config *value;

@@ -8,6 +8,20 @@
 /* Called under the existing TCP receive serialization or accept's lock_sock.
  * Complete replies are queued before consuming their complete request. No
  * wait, user copy, task work, new hook or kernel helper is introduced. */
+/* A write or any ambiguous native handoff permanently retires this template.
+ * Native receive invalidation also covers already-delegated connections.
+ * Configuration is initialized only before the client phase;no refill occurs. */
+#if RC_MEMCACHED_MUTABLE
+static __always_inline void rc_invalidate(void)
+{
+ unsigned int zero = 0;
+ struct rc_config *cfg = ((void *(*)(const void *, const void *))
+  (unsigned long)BPF_FUNC_map_lookup_elem)(&uc1_http_config, &zero);
+ if (cfg && !READ_ONCE(cfg->pad)) __sync_fetch_and_or(&cfg->pad, 1);
+}
+#else
+#define rc_invalidate() do { } while (0)
+#endif
 static __always_inline struct rc_connection *rc_find(struct sock *sk)
 {
  u64 key = (unsigned long)sk;
@@ -50,6 +64,9 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  cfg = ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem)
   (&uc1_http_config, &zero);
  if (!cfg || !cfg->request_len) goto delegate;
+#if RC_MEMCACHED_MUTABLE
+ if (READ_ONCE(cfg->pad)) goto delegate;
+#endif
  input = tcp_recv_skb(sk, tp->copied_seq, &offset);
  if (!input) return 1;
  if (offset > input->len || input->len - offset != cfg->request_len ||
@@ -105,6 +122,7 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  if (tp->rcv_nxt != tp->copied_seq) goto delegate;
  return 1;
 delegate:
+ rc_invalidate();
  c->blocked = 1;
  return 0;
 }
@@ -113,7 +131,7 @@ static noinline void rc_ready(struct sock *sk)
  struct rc_connection *c;
  /* tcp_set_rcvlowat and user-owned receive callbacks retain their original
   * behavior;softirq calls already hold the TCP socket's BH serialization. */
- if (sock_owned_by_user(sk)) { rc_detach(sk); sock_def_readable(sk); return; }
+ if (sock_owned_by_user(sk)) { rc_invalidate(); rc_detach(sk); sock_def_readable(sk); return; }
  c = rc_find(sk);
- if (!c || !rc_receive(sk, c)) { rc_detach(sk); sock_def_readable(sk); }
+ if (!c || !rc_receive(sk, c)) { rc_invalidate(); rc_detach(sk); sock_def_readable(sk); }
 }
