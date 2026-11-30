@@ -100,3 +100,36 @@ verified gets its existing service measurement once, retaining every number.
 A refusal in unchanged Linux code bounds this task rather than authorizing
 a compiler/verifier/image modification. A fresh read-only plan review is
 in progress before guest submission.
+
+
+Normal diagnostic3084/trial1796066133387321365 returns1 in6.928129s.
+All11 entries have a record:1 verified,6 rejected,4 load_infrastructure.
+The verified entry is unchanged TTWU_QUEUE-off ttwu_queue_wakelist
+(2 instructions,0 stack,221us verification). There is no trusted retry,
+no publication and no service measurement in this job. The11-row
+normal-verifier-results.csv preserves each errno and first diagnostic.
+
+Rejected: sched_tick -13/insn39 ptr_or_null access; NEXT_BUDDY
+wakeup_preempt_fair -13/insn4 R6 rcu_untrusted_ptr_or_null access;
+NI_RANDOM pick_next_task_fair -13/insn2672 R2 trusted_ptr_or_null
+write; WAKEUP_PREEMPTION wakeup_preempt_fair -13/insn1 R1
+rcu_untrusted_ptr_or_null access; kmem_cache_free -22/insn14
+unbounded pointer arithmetic; kfree -22 recursive free_to_partial_list
+call to kfree. The four HTTP/Memcached inet_accept/tcp_close entries
+return-22/load_infrastructure with empty verifier diagnostics. These four
+are not verifier refusals and need the loader failure explained.
+
+The retained exporter is tree/inputs/exporter/image_export,3895360B,
+mtime2026-11-29 15:15UTC,older than the current loader source. The
+actual export stderr says workers1 despite --load-jobs0 and4guestCPUs;
+this retained executable therefore does not establish parallel loading.
+No image/kernel/verifier was changed. The fresh plan reviewer found no
+blocking issue, confirmed separate object identities for same-named roots,
+and noted that the diagnostic-only combined map omits publication metadata.
+The normal-load result is not an actual trusted execution count.
+
+The TTWU_QUEUE component already has a normal accepted body. Its service
+continuation uses the original retained package, requests its known verified
+entry via tools.aot.prepare census_tiers, and invokes the loader's existing
+--load-verified-tiers mode in the existing scheduler service runner. No
+replacement body or workload setting needs a change for this component.

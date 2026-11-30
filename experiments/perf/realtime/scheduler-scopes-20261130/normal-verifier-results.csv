@@ -1,0 +1,12 @@
+job,component,function,program,status,load_error,instruction,first_diagnostic,raw
+3084,preempt-none-20261130,sched_tick,sched_tick,rejected,-13,39,R7 invalid mem access 'ptr_or_null_',/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,nginx-http-component-20261128,inet_accept,inet_accept,load_infrastructure,-22,,,/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,nginx-http-component-20261128,tcp_close,tcp_close,load_infrastructure,-22,,,/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,memcached-tcp-20261130/component,inet_accept,inet_accept,load_infrastructure,-22,,,/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,memcached-tcp-20261130/component,tcp_close,tcp_close,load_infrastructure,-22,,,/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,slab-free-zeroing-20261130,kmem_cache_free,kmem_cache_free,rejected,-22,14,math between mem_or_null pointer and register with unbounded min value is not allowed,/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,slab-free-zeroing-20261130,kfree,kfree,rejected,-22,,recursive call from __wk_btf_667265655f746f5f7061727469616c5f6c697374() to kfree(),/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,scheduler-next-buddy-20261130,wakeup_preempt_fair,wakeup_preempt_fair,rejected,-13,4,R6 invalid mem access 'rcu_untrusted_ptr_or_null_',/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,scheduler-ni-random-off-20261130,pick_next_task_fair,pick_next_task_fair,rejected,-13,2672,R2 invalid mem access 'trusted_ptr_or_null_',/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,scheduler-wakeup-off-20261130,wakeup_preempt_fair,wakeup_preempt_fair,rejected,-13,1,R1 invalid mem access 'rcu_untrusted_ptr_or_null_',/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
+3084,scheduler-ttwu-off-retained-20261130,ttwu_queue_wakelist,ttwu_queue_wakelist,verified,0,,no terminating verifier diagnostic,/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130
