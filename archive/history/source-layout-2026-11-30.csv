@@ -848,3 +848,11 @@ compiler_workload_source_bytes,6236
 compiler_workload_config_bytes,1401
 compiler_workload_new_compilations,0
 compiler_workload_new_guests,0
+measurement_context_config_files,1
+measurement_context_source_tables,2
+measurement_context_source_rows,30
+measurement_context_recorded_fields,120
+measurement_context_source_bytes,6021
+measurement_context_json_bytes,12851
+measurement_context_gzip_bytes,864
+measurement_context_new_executions,0
