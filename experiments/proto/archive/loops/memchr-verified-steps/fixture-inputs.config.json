@@ -1,0 +1,39 @@
+{
+  "kind": "recorded_fixture_inputs",
+  "scope": "Input-column mapping into the original fixture tables in their saved row order. Values remain in those canonical tables, alongside original outcomes and errors; they are not duplicated here. Numeric pattern/kind labels remain original codes: generator semantics, byte contents and launch commands are not reconstructed. Row counts count saved records, not independent executions. Guest profiles remain separate source observations.",
+  "input_tables": [
+    {
+      "source_record": "cases.csv",
+      "row_identity_column": "id",
+      "input_columns": [
+        "quantum",
+        "bytes",
+        "start",
+        "pattern",
+        "character",
+        "byte_value",
+        "null_input"
+      ],
+      "recorded_rows": 2452,
+      "recorded_input_cells": 17164,
+      "quantum_values_recorded": [
+        "1",
+        "16"
+      ]
+    },
+    {
+      "source_record": "native.csv",
+      "row_identity_column": "id",
+      "input_columns": [
+        "bytes",
+        "start",
+        "pattern",
+        "character",
+        "byte_value",
+        "null_input"
+      ],
+      "recorded_rows": 1226,
+      "recorded_input_cells": 7356
+    }
+  ]
+}

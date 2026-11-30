@@ -927,3 +927,11 @@ spelled_guest_source_bytes,38908
 spelled_guest_json_bytes,3967
 spelled_guest_gzip_bytes,2089
 spelled_guest_new_executions,0
+fixture_input_config_files,4
+fixture_input_source_tables,7
+fixture_input_source_bytes,342824
+fixture_input_recorded_rows,6072
+fixture_input_recorded_cells,32644
+fixture_input_column_bindings,26
+fixture_input_config_bytes,4033
+fixture_input_new_executions,0
