@@ -7,3 +7,4 @@ host,guest-launch-dry-run,0,,libMicro,3,planned-windows,4vCPU2GiB snapshot ext4;
 2988,finite-preflight,0,1,libMicro,0.273,usecs/call,994contained invocations;1trusted pubrestore1/1;update0
 2988,finite-preflight,0,2,libMicro,0.273,usecs/call,1043contained invocations;update0 detach0;negative per-invocation medians retained
 2995,finite-preflight,0,all3,libMicro,,,folioorderunknown tracefsEINVAL;raw retained;no timed cohort yet
+2996,finite-preflight,1,all3,libMicro,,,observerEINVAL anddriverNameError target;fixed4efe8368c1;raw retained

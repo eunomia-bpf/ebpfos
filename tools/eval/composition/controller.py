@@ -632,11 +632,14 @@ def libmicro_folio_probe(args):
     root=Path('/sys/kernel/tracing');event=root/'events/kprobes/uc_libmicro_folio'
     subprocess.run(['/bin/busybox','mkdir','-p',str(root)],check=True)
     if not(root/'tracing_on').exists():subprocess.run(['/bin/busybox','mount','-t','tracefs','tracefs',str(root)],check=True)
+    observation=dict(method='native-kprobe',order=None);stage='trace-reset'
     try:
         (root/'tracing_on').write_text('0');(root/'trace').write_text('')
+        stage='define'
         with(root/'kprobe_events').open('a')as out:
             out.write('p:uc_libmicro_folio ext4_block_write_begin flags=+0(%si):x64 flags1=+'+str(args.folio_page_bytes)+'(%si):x64\n')
-        (event/'enable').write_text('1');(root/'tracing_on').write_text('1')
+        stage='enable';(event/'enable').write_text('1');(root/'tracing_on').write_text('1')
+        stage='native-write'
         command=['/usr/local/bin/libmicro-pwrite','-C','1','-D','1','-N','folio_probe','-s','1k','-f','/data/libmicro-vfile']
         with Path('/output/libmicro-folio-probe.stdout').open('w')as out,Path('/output/libmicro-folio-probe.stderr').open('w')as err:
             rc=subprocess.run(command,stdout=out,stderr=err).returncode
@@ -646,10 +649,17 @@ def libmicro_folio_probe(args):
         flags,flags1=[int(x,16)for x in match.groups()]
         return dict(method='native-kprobe',returncode=rc,flags=flags,flags1=flags1,order=flags1&255 if flags&64 else 0,
                     page_bytes=args.folio_page_bytes,scope=Path('/proc/self/cgroup').read_text())
+    except Exception as error:
+        observation.update(error=repr(error),stage=stage)
+        if(root/'error_log').exists():observation['tracefs_error_log']=(root/'error_log').read_text()
+        return observation
     finally:
-        (root/'tracing_on').write_text('0')
-        if(event/'enable').exists():(event/'enable').write_text('0')
-        with(root/'kprobe_events').open('a')as out:out.write('-:uc_libmicro_folio\n')
+        try:
+            (root/'tracing_on').write_text('0')
+            if(event/'enable').exists():
+                (event/'enable').write_text('0')
+                with(root/'kprobe_events').open('a')as out:out.write('-:uc_libmicro_folio\n')
+        except Exception as error:observation['cleanup_error']=repr(error)
 
 
 def libmicro_loop(args):
