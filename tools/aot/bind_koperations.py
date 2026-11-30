@@ -3,6 +3,8 @@ import argparse
 import csv
 import json
 import io
+import gzip
+import shutil
 import subprocess
 from pathlib import Path
 from threading import Lock
@@ -184,18 +186,46 @@ def prepare(entries, bindings, output, *, codegen=None, original_entries=None, j
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('entries', 'bindings', 'output'):
+    for name in ('entries', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
+    target=parser.add_mutually_exclusive_group(required=True)
+    target.add_argument('--bindings',type=Path)
+    target.add_argument('--target-image',type=Path,help='resolve retained symbolic operations against this image')
     parser.add_argument('--codegen', type=Path, required=True)
+    parser.add_argument('--entry-object-root',type=Path,help='restored directory holding the existing entry objects')
+    parser.add_argument('--load-ir',type=Path,help='retained single-module LLVM input, optionally gzip compressed')
+    parser.add_argument('--bind-pools',action='store_true')
+    parser.add_argument('--dry-run',action='store_true')
     parser.add_argument('--original-entries', type=Path,
                         help='unmodified source entries supplying option B field paths')
     parser.add_argument('--jobs', type=int, default=4)
     args = parser.parse_args()
-    rows = list(csv.DictReader(args.bindings.open()))
-    bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
-                for row in rows}
-    prepare(json.loads(args.entries.read_text()), bindings, args.output.resolve(),
+    entries=json.loads(args.entries.read_text())
+    if args.dry_run:
+        print(json.dumps(dict(entries=len(entries),target_image=str(args.target_image),
+            bindings=str(args.bindings),output=str(args.output),load_ir=str(args.load_ir),
+            source_compilation=False,component_codegen=True,image_build=False)))
+        return
+    output=args.output.resolve();output.mkdir(parents=True,exist_ok=True)
+    ir=args.load_ir
+    if ir is not None and ir.suffix=='.gz':
+        restored=output/'retained-load.ll'
+        with gzip.open(ir,'rb')as source,restored.open('wb')as destination:
+            shutil.copyfileobj(source,destination)
+        ir=restored
+    for entry in entries:
+        if args.entry_object_root:entry['object']=str((args.entry_object_root/Path(entry['object']).name).resolve())
+        if ir is not None:entry['load_ir']=str(ir.resolve())
+    if args.target_image:
+        bindings=TargetBindings(args.target_image,census=args.codegen.parent/'census-unit',
+                                ids=args.codegen.parent/'koperation-ids')
+    else:
+        rows = list(csv.DictReader(args.bindings.open()))
+        bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
+                    for row in rows}
+    prepare(entries, bindings, output,
             codegen=args.codegen.resolve(), jobs=args.jobs,
+            bind_pools=args.bind_pools,
             original_entries=json.loads(args.original_entries.read_text()) if args.original_entries else None)
 
 
