@@ -145,10 +145,12 @@ def upstream_index(args):
         return records
     previous=args.out/'upstream-index.json'
     retained={r['commit']:r for r in json.loads(previous.read_text())}if previous.exists()else{}
-    with ThreadPoolExecutor(max_workers=min(16,os.cpu_count()or 1))as pool:
-        retained.update((r['commit'],r)for group in pool.map(patch,commits.items())for r in group)
-    records=sorted(retained.values(),key=lambda r:(r['merged_date'],r['commit']),reverse=True)
-    (args.out/'upstream-index.json').write_text(json.dumps(records,indent=2)+'\n')
+    try:
+        with ThreadPoolExecutor(max_workers=min(16,os.cpu_count()or 1))as pool:
+            retained.update((r['commit'],r)for group in pool.map(patch,commits.items())for r in group)
+    finally:
+        records=sorted(retained.values(),key=lambda r:(r['merged_date'],r['commit']),reverse=True)
+        previous.write_text(json.dumps(records,indent=2)+'\n')
     for record in records:
         if record['functions']:print(record['commit'],','.join(record['functions']),len(record['userspace_test_paths']))
 
