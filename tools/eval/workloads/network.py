@@ -667,7 +667,7 @@ upgrade_pid=$!
 def segmented_publication_script(a,captures=None):
     control=('/usr/bin/python3.12 /segment-control.py --entry-segments --library /libcomponent.so --marker /dev/console '
         '--segment-seconds '+str(a.segment_seconds)+' --switches '+str(a.within_boot_switches)+
-        (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk or getattr(a,'postgres_data_disk',None) else''))
+        (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk or getattr(a,'postgres_data_disk',None) or getattr(a,'libmicro_data_disk',None) else''))
     if getattr(a,'selection_cgroup',None):
         control+=' --selection-cgroup '+shlex.quote(a.selection_cgroup)+' --bootstrap-receipt /output/tx-1-1.json --bootstrap-plan /switch/image.tsv'
     if getattr(a,'retain_stored_addresses',False):
@@ -693,7 +693,10 @@ segment_pg_pid=$!
 $bb touch /output/segment-workloads-ready
 '''if getattr(a,'postgres_data_disk',None)else'')+('echo CS2_SWITCH bootstrap_begin 0 upstream > /dev/console\n'if getattr(a,'switch_markers',False)else'')+('('+captures['before']+') || :\n'if captures else'')+('''$bb cat /proc/meminfo > /output/segment-meminfo-before-load
 '''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
-'''+command+''' > /output/link-1-1.log 2>&1 &
+'''+('''$bb sh -c 'echo 0 > /sys/fs/cgroup/libmicro/cgroup.procs; exec /usr/bin/python3.12 /segment-control.py --libmicro-loop' > /output/libmicro-loop.stdout 2>/output/libmicro-loop.stderr &
+libmicro_pid=$!
+$bb touch /output/segment-workloads-ready
+'''if getattr(a,'libmicro_data_disk',None)else'')+command+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
 '''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''
 monitor_pid=$!
@@ -733,6 +736,10 @@ pg_amcheck --install-missing --heapallindexed --parent-check --jobs=4 -h /data/p
 echo $? > /output/segment-pg-check.rc
 su -s /bin/sh -c 'pg_ctl -D /data/pg/data -m fast -w stop' postgres > /output/segment-pg-stop.txt 2>&1
 '''if a.build_data_disk or getattr(a,'postgres_data_disk',None) else'')+'''
+'''+('''$bb touch /output/segment-workloads-stop
+wait "$libmicro_pid"
+echo $? > /output/libmicro-loop.rc
+'''if getattr(a,'libmicro_data_disk',None)else'')+'''
 snapshot rollback-1
 $bb touch /output/upgrade-done
 $bb printf '\nCS2_UPGRADE_DONE\n' > /dev/console
@@ -757,6 +764,13 @@ def segment_database(a):
     timed=next(line for line in database.splitlines()if line.startswith('pgbench ')and'/output/database.txt'in line)
     before=database.split(timed,1)[0]
     return before.replace('/tmp/pg','/data/pg'),timed.replace('/tmp/pg','/data/pg')
+
+
+def segment_libmicro_setup(a):
+    device='/dev/vdb'if a.workload_disk else'/dev/vda'
+    return ('$bb mkdir -p /sys/fs/cgroup\n$bb mount -t cgroup2 none /sys/fs/cgroup\n'
+            '$bb mkdir -p /sys/fs/cgroup/libmicro /data\n$bb mount -t ext4 '+device+' /data\n'
+            '$bb dd if=/dev/zero of=/data/libmicro-vfile bs=1048576 count=10 > /output/libmicro-dd.stdout 2>/output/libmicro-dd.stderr\n')
 
 
 def segment_postgres_setup(a):
@@ -855,7 +869,7 @@ done
                 release_trace_offset=getattr(a,'capture_release_trace_offset',None),callback_offsets=callback_offsets)
                 for moment in ('before','live','rollback')}
         if getattr(a,'within_boot_switches',0):
-            setup=segment_postgres_setup(a)if getattr(a,'postgres_data_disk',None)else segment_build_setup(a)if a.build_data_disk else''
+            setup=segment_libmicro_setup(a)if getattr(a,'libmicro_data_disk',None)else segment_postgres_setup(a)if getattr(a,'postgres_data_disk',None)else segment_build_setup(a)if a.build_data_disk else''
             publication=segmented_publication_script(a,captures)
         else:
             setup='';publication=publication_script(a.switch_rounds,a.rules,0 if getattr(a,'congestion_config',None) else a.switch_hold,a.switch_wait,(a.scope_pair or bool(getattr(a,'congestion_config',None))),bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False),bool(getattr(a,'congestion_config',None)))
@@ -1048,6 +1062,7 @@ def main():
     parser.add_argument('--stored-image-plan',type=Path,
         help='plan the sites were reviewed against; defaults to the staged package image.tsv')
     parser.add_argument('--segment-seconds',type=float,default=30)
+    parser.add_argument('--libmicro-data-disk',type=Path,help='existing ext4 input for official cached pwrite workload')
     parser.add_argument('--postgres-data-disk',type=Path,help='existing ext4 data input for continuous pgbench without a compiler workload')
     parser.add_argument('--build-data-disk',type=Path,help='keep the existing libbpf/Pg workload beside segmented ext4 HTTP/Redis')
     parser.add_argument('--m10-pair',type=Path,help='existing four-family M10 pair under continuous clients')
@@ -1098,6 +1113,7 @@ def main():
     with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(require_static_binary,[a.applications/n for n in names]))
     files={'usr/local/bin/'+n:a.applications/n for n in names}
     files.update(measurement_files(a.tree,out))
+    if a.libmicro_data_disk:files['usr/local/bin/libmicro-pwrite']=a.applications/'libmicro-pwrite'
     if a.within_boot_switches:
         from tools.toolchain import HOME
         from tools.eval.workloads.applications import runtime_dependencies
@@ -1169,10 +1185,10 @@ def main():
         options+=['-drive',f'if=virtio,format=raw,file={a.m10_data_disk},snapshot=on']
     if a.workload_disk:
         options+=['-drive',f'if=virtio,format=raw,file={a.workload_disk},snapshot=on']
-    if a.build_data_disk or a.postgres_data_disk:
+    if a.build_data_disk or a.postgres_data_disk or a.libmicro_data_disk:
         from tools.eval.workloads.compilation import disk_args
         options+=[option.replace('readonly=on','snapshot=on')if a.within_boot_switches else option
-                  for option in disk_args(a.postgres_data_disk or a.build_data_disk)]
+                  for option in disk_args(a.libmicro_data_disk or a.postgres_data_disk or a.build_data_disk)]
     for side,network,mac in [('selected',71,'52:54:00:71:00:01'),('peer',72,'52:54:00:72:00:01')]:
         forward=f'hostfwd=tcp:127.0.0.1:{ports[side]}-10.{network}.0.15:8080'
         if side=='selected': forward+=f',hostfwd=tcp:127.0.0.1:{ports["redis"]}-10.71.0.15:6379'

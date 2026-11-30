@@ -626,6 +626,40 @@ def callback_workload(args):
         for fd in fds:os.close(fd)
 
 
+def libmicro_loop(args):
+    """Repeat the official pwrite_u1k case across existing publication windows."""
+    import mmap,struct
+    target=Path('/data/libmicro-vfile')
+    observation={}
+    try:
+        with target.open('rb')as file,mmap.mmap(file.fileno(),0,access=mmap.ACCESS_COPY)as mapping:
+            # Read fault only: do not modify the file or its folio allocation.
+            address=C.addressof(C.c_char.from_buffer(mapping));unused=mapping[0]
+            with open('/proc/self/pagemap','rb',buffering=0)as pagemap:
+                pagemap.seek((address//4096)*8);entry=struct.unpack('Q',pagemap.read(8))[0]
+            pfn=entry&((1<<55)-1)
+            with open('/proc/kpageflags','rb',buffering=0)as flags:
+                flags.seek(pfn*8);first=struct.unpack('Q',flags.read(8))[0];pages=1
+                if first&(1<<15):
+                    while pages<1024 and struct.unpack('Q',flags.read(8))[0]&(1<<16):pages+=1
+            observation=dict(present=bool(entry&(1<<63)),first_kpageflags=first,compound_pages=pages,
+                order=pages.bit_length()-1 if pages&(pages-1)==0 else None,
+                scope=Path('/proc/self/cgroup').read_text())
+    except Exception as error:observation['error']=repr(error)
+    Path('/output/libmicro-folio.json').write_text(json.dumps(observation)+'\n')
+    iteration=0
+    with Path('/output/segment-libmicro.jsonl').open('w',buffering=1)as log:
+        while not Path('/output/segment-workloads-stop').exists():
+            command=['/usr/local/bin/libmicro-pwrite','-E','-C','200','-L','-S','-N','pwrite_u1k','-s','1k','-f',str(target)]
+            begin=time.monotonic_ns()
+            with Path('/output/libmicro-'+str(iteration)+'.txt').open('w')as out,Path('/output/libmicro-'+str(iteration)+'.stderr').open('w')as err:
+                rc=subprocess.run(command,stdout=out,stderr=err).returncode
+            log.write(json.dumps(dict(iteration=iteration,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,command=command))+'\n')
+            iteration+=1
+            if rc:return rc
+    return 0
+
+
 def build_loop(args):
     from importlib import import_module
     workload=import_module('compile-workload')
@@ -709,6 +743,7 @@ def main():
     parser.add_argument('--image-only-segments',action='store_true',
         help='same workload windows and callback writes without loading or publishing an experimental graph')
     parser.add_argument('--build-loop',action='store_true')
+    parser.add_argument('--libmicro-loop',action='store_true')
     parser.add_argument('--callback-witness',action='store_true')
     parser.add_argument('--callback-workload',action='store_true')
     parser.add_argument('--callback-root',type=Path,default=Path('/tmp/nginx/html/retirement'))
@@ -777,6 +812,7 @@ def main():
         print(json.dumps(dict(version=result['version'],programs=len(result['programs']),
             bytes_jited=result['bytes_jited'],bytes_memlock=result['bytes_memlock'],planning_only=True)))
     elif args.callback_workload:callback_workload(args)
+    elif args.libmicro_loop:raise SystemExit(libmicro_loop(args))
     elif args.build_loop:raise SystemExit(build_loop(args))
     elif args.image_only_segments:print(json.dumps(image_segments(args)))
     else:
