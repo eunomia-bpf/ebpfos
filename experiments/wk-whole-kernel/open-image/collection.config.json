@@ -1,0 +1,24 @@
+{
+  "kind": "report_collection",
+  "scope": "Index of the named historical reports and their own recorded settings and count tables. The child records remain separate cohorts. This collection specifies no guest execution.",
+  "reports": [
+    {
+      "directory": "wk-open-image-20261017T055349Z",
+      "analysis": "wk-open-image-20261017T055349Z/analysis.md",
+      "reported_configuration": "wk-open-image-20261017T055349Z/reported-setup.config.json",
+      "counts": "wk-open-image-20261017T055349Z/counts.csv"
+    },
+    {
+      "directory": "wk-open-image-20261018T032107Z",
+      "analysis": "wk-open-image-20261018T032107Z/analysis.md",
+      "reported_configuration": "wk-open-image-20261018T032107Z/reported-setup.config.json",
+      "counts": "wk-open-image-20261018T032107Z/counts.csv"
+    },
+    {
+      "directory": "wk-open-image-20261018T152115Z",
+      "analysis": "wk-open-image-20261018T152115Z/analysis.md",
+      "reported_configuration": "wk-open-image-20261018T152115Z/reported-setup.config.json",
+      "counts": "wk-open-image-20261018T152115Z/counts.csv"
+    }
+  ]
+}
