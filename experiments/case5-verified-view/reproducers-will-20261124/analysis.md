@@ -346,3 +346,7 @@ guest size and one host load is still missing.
 ## Queue record location
 
 The submission and completion records are retained under `/workspaces/store/trees/edit-loop-native/raw/orchestration-records-20261130/experiments/case5-verified-view/reproducers-will-20261124`, mirroring their original relative paths. This set contains 1 requests and 8 receipts; recorded return codes: 0 = 5, 1 = 3. Their original local reader paths remain aliases. These are queue outcomes, with the workload evidence and reported numbers retained separately; this move adds no execution.
+
+## Recorded execution inputs
+
+[config-01.json.gz](config-01.json.gz) from `/workspaces/store/trees/edit-loop-native/raw/orchestration-records-20261130/experiments/case5-verified-view/reproducers-will-20261124/queue-request.json`. These snapshots retain the original command arguments, working directory and declared queue resources. Queue bookkeeping remains in the raw record locations above. They document the retained inputs; no command or cohort is executed by this packaging step.

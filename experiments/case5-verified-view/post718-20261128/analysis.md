@@ -41,3 +41,7 @@ comparison.csv retains the two original assertions;services.csv retains the sing
 ## Queue record location
 
 The submission and completion records are retained under `/workspaces/store/trees/edit-loop-native/raw/orchestration-records-20261130/experiments/case5-verified-view/post718-20261128`, mirroring their original relative paths. This set contains 2 requests and 2 receipts; recorded return codes: 0 = 2. Their original local reader paths remain aliases. These are queue outcomes, with the workload evidence and reported numbers retained separately; this move adds no execution.
+
+## Recorded execution inputs
+
+[config-01.json.gz](config-01.json.gz) from `/workspaces/store/trees/edit-loop-native/raw/orchestration-records-20261130/experiments/case5-verified-view/post718-20261128/build-2305/request.json`; [config-02.json.gz](config-02.json.gz) from `/workspaces/store/trees/edit-loop-native/raw/orchestration-records-20261130/experiments/case5-verified-view/post718-20261128/inside-2307/request.json`. These snapshots retain the original command arguments, working directory and declared queue resources. Queue bookkeeping remains in the raw record locations above. They document the retained inputs; no command or cohort is executed by this packaging step.
