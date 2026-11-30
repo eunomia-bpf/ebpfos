@@ -234,3 +234,18 @@ Native controls and five-pair cohorts remain;no extra controls or repeated
 pair series. These measurements observe the new execution-tier mixture,
 not an all-verified fast-reply graph or an isolated performance effect.
 The actual receipts must still establish1verified/1trusted and publication.
+
+
+The independent result review confirms3085's6raw wrk/pgbench values,
+the two actual1verified/0trusted receipts,and the unchanged6old3056rows.
+Its additional limit is retained:global-on PostgreSQL warmup records
+0transactions/NaN%,so it does not establish effective first prewarming.
+No rerun is made. The mixed-tier fast-reply plan/source review finds
+0blocking findings;auto manifests retain the prior command.
+
+Apache service3088/trial1796066875267197404 and Memcached service3089/
+trial1796066876358600683 are submitted once with their normal/trusted
+packages,same original candidate30s workload and peer,VIEW/kvm/2GiB
+references. Available memory before submission26GiB. Request ownership
+and exact commands are read from their own trial files. Their actual tiers,
+publication and service observations are pending at submission.
