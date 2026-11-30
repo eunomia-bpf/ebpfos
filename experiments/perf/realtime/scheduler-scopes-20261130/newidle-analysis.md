@@ -37,3 +37,13 @@ Download 2940 returns 0 in 3.201 s, retaining the official 149614860-byte
 archive. Its extracted canonical application binary reports v26.3.6;
 start-single-node and workload run kv help were read from that binary.
 Runtime uses the existing ELF dependency mapper. No application is compiled.
+
+
+Producer 2941 returns 0 in 7.078 s but reports zero entries: the selected
+sched_balance_newidle has no separate symbol in the frozen Native image;
+its deciding code is inlined into pick_next_task_fair. The retained
+preparation records this zero-entry result. Select the real existing
+pick_next_task_fair entry for the same source patch so the inlined decision
+is replaced as part of one component. No noinline attribute, new entry,
+hook or kernel change is introduced. The producer and runtime still decide
+whether that compiled component can be emitted and loaded.

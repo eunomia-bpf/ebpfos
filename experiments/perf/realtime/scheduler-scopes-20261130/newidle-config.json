@@ -1,7 +1,7 @@
 {
   "question": "Use original NI_RANDOM for nginx and NO_NI_RANDOM for CockroachDB in one boot, beside both global settings.",
   "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
-  "target": "sched_balance_newidle",
+  "target": "pick_next_task_fair",
   "source": "kernel/sched/fair.c",
   "recipe": "kernel/sched/.fair.o.cmd",
   "source_patch": "experiments/perf/realtime/scheduler-scopes-20261130/ni-random-off.patch",
@@ -32,5 +32,6 @@
     "https://docs.cockroachlabs.com/docs/releases/v26.3",
     "https://docs.cockroachlabs.com/docs/stable/cockroach-workload"
   ],
-  "scope": "Source current remains on_cpu while picking; per-cgroup selection follows the triggering task, and shared runqueue state remains shared. One four-vCPU guest is not a reproduction of a 96-vCPU/two-NUMA report. Every observation is reported."
+  "scope": "Source current remains on_cpu while picking; per-cgroup selection follows the triggering task, and shared runqueue state remains shared. One four-vCPU guest is not a reproduction of a 96-vCPU/two-NUMA report. Every observation is reported.",
+  "inlined_decider": "sched_balance_newidle"
 }

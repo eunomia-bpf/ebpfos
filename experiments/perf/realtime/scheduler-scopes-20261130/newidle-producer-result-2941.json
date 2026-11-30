@@ -1,0 +1,49 @@
+{
+  "target": "sched_balance_newidle",
+  "source": "/workspaces/repository/kernel/kernel/sched/fair.c",
+  "definition": null,
+  "recipe": "kernel/sched/.fair.o.cmd",
+  "source_patch": "experiments/perf/realtime/scheduler-scopes-20261130/ni-random-off.patch",
+  "image_build": false,
+  "guest": false,
+  "publication": false,
+  "site_review": "pending",
+  "original_field_facts": true,
+  "native_entry_abi": true,
+  "functions": [
+    "sched_balance_newidle"
+  ],
+  "definitions": {},
+  "preamble": null,
+  "original_callee_imports": [],
+  "support_functions": [],
+  "entry_functions": [
+    "sched_balance_newidle"
+  ],
+  "projection": {
+    "direction": "forward",
+    "files": [
+      "fair.c"
+    ],
+    "attempts": [
+      {
+        "direction": "forward",
+        "returncode": 0,
+        "stdout": "checking file fair.c\n",
+        "stderr": ""
+      },
+      {
+        "direction": "forward",
+        "applied": true,
+        "returncode": 0,
+        "stdout": "patching file fair.c\n",
+        "stderr": ""
+      }
+    ],
+    "status": "projected"
+  },
+  "package": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ni-random-off-20261130/package",
+  "changed_source": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ni-random-off-20261130/fair.c",
+  "overlay": "/workspaces/store/trees/edit-loop-native/raw/scheduler-ni-random-off-20261130/source-overlay.json",
+  "entries": []
+}
