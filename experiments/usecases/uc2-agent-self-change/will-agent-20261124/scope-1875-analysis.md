@@ -32,3 +32,31 @@ actual QEMU process, recorded pinning and a growing host-contention trace;
 no terminal receipt or exported workload timing yet. The original/split
 pair is a new concurrent setup, not a repeat of the prior separate-workload
 cohorts. Request and selection records are adjacent to this report.
+
+
+## Next scheduler use case: source-grounded preparation
+
+The [disable commit](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/4f70f106bca1a56bd66d00830ac91680bd754974%5E%21/)
+turns NEXT_BUDDY off globally. The [upstream regression thread](https://lore-kernel.gnuweeb.org/lkml/176339661525.498.7070393041762616565.tip-bot2@tip-bot2/T/)
+reports nginx at 200/1000 connections improving 17.54%/20.41%, while
+pgbench scale 1 with 1000 read-only clients loses 11.37% versus 6.18;
+disabling both original patches gives +0.48% for that pgbench row. These
+are upstream Arm measurements, not predictions for this Workspace.
+Nginx and PostgreSQL are both already available here, so they provide the
+first real-application pair after 2923: global off, global on, and nginx-on
+with PostgreSQL-default in one boot, each reported independently.
+
+Frozen source has NEXT_BUDDY=false, with its deciding predicate inside
+wakeup_preempt_fair (fair.c:9149). Its feature-on replacement can change
+that predicate through the existing single-component producer, preserving
+the remaining function and helpers. Scope follows the executing task;
+server and client membership must be recorded with the runtime publication.
+No scheduler component has been compiled or measured in this preparation.
+
+The [Red Hat report](https://developers.redhat.com/articles/2026/08/04/mitigate-newidle-linux-kernel-scheduler-regression)
+identifies NI_RANDOM-dependent CockroachDB throughput loss up to 93% on
+large multi-NUMA systems. Small single-NUMA systems were mostly unaffected.
+Frozen source has NI_RANDOM=true in sched_balance_newidle (fair.c:13257),
+so this is a separate feature-off specialization; the reported multi-NUMA
+failure is not asserted for our four-vCPU KVM setup. No local NI_RANDOM
+performance measurement exists yet.
