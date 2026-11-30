@@ -54,7 +54,7 @@
   "validation": {
     "cli_dry_run": 0,
     "generated_shell_syntax": 0,
-    "extra_program_fd_holder": false
+    "guest_observer_argument_dry_run": 0
   },
   "toolchain_alias": ".build/toolchain -> /workspaces/.agent-state/toolchain",
   "observed_native_offsets": {
@@ -62,5 +62,7 @@
     "inode_number_relative_to_work": -680,
     "inode_superblock_relative_to_work": -704,
     "superblock_device": 16
-  }
+  },
+  "job": 2509,
+  "trial": "1796051186399999771"
 }
