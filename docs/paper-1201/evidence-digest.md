@@ -675,6 +675,12 @@ source-export 的 Native 作用域臂执行 p99 低 8.73%、TPS 高 4.76%；AOT 
 
 保留cache的只读scan为 **21,830 member commits/186 hunk-context candidates**。宽泛shell pattern另匹配 **20a6a9ec19e5、75f4197f1e11、ba985ce08471、c206cdfee6c0、eb644ed5c6d9** 五条；各条patch message里的mount/umount/unshare option lines、shell-prompt lines、numbered command lines均 **0/0/0**，尚未建立额外supplied test program。以上partial index、patch cache、member/context数量按各自阶段和分母保留，不称完整post-v7.1.8修复集。九项测试表仍 **3 measured pairs/2 exit-code differences**；这次source记录新增 **0 guest runs/0 component builds/0 runtime outcomes**。
 
+**VIEW3028终局与request工具诊断（1abee121d8）**：3028在e761a88cedeb的patch API请求返回 **1**；cache **6,599 patches/125 comparison pages**，persisted index仍为 **6,086 records/161 published hunk contexts**。同一请求单独重试返回 **0/58,650 B**，与后续retry实现的host诊断分开记。
+
+现有upstream-index对transient HTTP **429/500/502/503/504** 及transport failure采用至多 **4 requests**、**1/2/4s** 延迟；其他HTTP路径保持，含 **422** merge-member fallback。并行patch按submission order收集，每个失败保留，成功请求继续进入persisted index；只要有失败仍返回nonzero，已有index记录继续作为输入。这是现有工具行为的发布记录，未改变runtime/verifier。
+
+**5** 个focused host诊断场景通过：503后success、502用尽重试、422不retry、transport timeout后success，以及parallel collection含 **1 failure/3 retained records（包含1条prior record）**。生产CLI dry-run为 **1,368 functions/315 source files**。这次新增 **0 guest runs/0 runtime verdicts**，测试表仍 **3 measured changed-component pairs/2 exit-code differences**；没有把host场景、请求成功或partial index当作新增运行功能结果。
+
 4a8625f3e5 发布时，测试表共 **9 项** source/test/configuration 记录，当时只有下面 **2 对**是完成的 changed-component 比较，**2 对均有功能差异**；它们的两次 inside publication 均为 **1,368 verified / 0 trusted**。该阶段没有新增 guest；2957 与 2369 的服务窗口仍是各自独立观测。后续3005/3006结果见下，当前为3对比较/2对退出码不同。
 
 | 上游条目 / 程序 | 保留结果或源码前提 |
@@ -1239,7 +1245,10 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 5 merge parent comparison 进展 | 2981 | `experiments/case5-verified-view/tstamp/analysis.md`（4a8625f3e5、32314d8456） | 早期记录仍在进行、terminal rc 未记；一个 merge diff 38,480,387 B，comparison 9,815 members；combined diff 尚不将变化分配到独立 fix；后续最终 rc 1、patch request 非零，保留 2,854 patches/30 comparison pages；中间扫描18,614 members/185 contexts/3 C/4 shell matches，无新 guest |
 | case 5 同 API 请求与索引接续 | host / 2987 | `experiments/case5-verified-view/tstamp/analysis.md`（32314d8456、bbdc3d2cd7） | 原失败请求后续 rc 0/3,265 B，2987复用缓存接续；早期 terminal receipt 未列；后续2987 rc1、4,619patches/71comparison pages、final index1,297records，未把中间 inventory 当完整修复集 |
 | case 5 partial upstream index | 3014 | `experiments/case5-verified-view/tstamp/analysis.md`（31279acf89） | rc1、patch API8fd2b30d187f；persisted partial index6,086records/161published hunk contexts，cache6,169patches/118comparison pages；只读scan21,830members/186contexts；五个broad shell匹配各0option/0prompt/0numbered command lines，未建立新增程序；无新guest/build/runtime |
-| case 5 同patch API重试与inventory接续 | host / 3028排队 | `experiments/case5-verified-view/tstamp/analysis.md`（31279acf89） | 同请求后续rc0/6,744B；315sources/cutoff2026-11-30T23:59:59Z/同output目录，VIEW heavy trial1796052947000882312/4GiB reference；receipt pending；test表仍3measured pairs/2exit-code differences |
+| case 5 同patch API重试与inventory接续 | host / 3028排队 | `experiments/case5-verified-view/tstamp/analysis.md`（31279acf89） | 同请求后续rc0/6,744B；315sources/cutoff2026-11-30T23:59:59Z/同output目录，VIEW heavy trial1796052947000882312/4GiB reference；31279发布点receipt pending；test表仍3measured pairs/2exit-code differences |
+| case 5 inventory接续3028终局 | 3028 | `experiments/case5-verified-view/tstamp/analysis.md`（1abee121d8） | rc1、e761a88cedeb patch API；cache6,599patches/125comparison pages，persisted6,086records/161hunk contexts；partial进度，不是完整修复集 |
+| case 5 同一patch API独立重试 | host | `experiments/case5-verified-view/tstamp/analysis.md`（1abee121d8） | e761a88cedeb请求后续rc0/58,650B，与下列host retry诊断分别记，无新增guest结果 |
+| case 5 upstream request retry host诊断 | host | `experiments/case5-verified-view/tstamp/analysis.md`（1abee121d8） | 5focused场景通过；transient429/500/502/503/504/transport最多4requests、delay1/2/4s，422不retry；parallel场景1failure/3retainedrecords含prior1；CLI dryrun1,368functions/315sourcefiles；新增guest/runtime verdict0，measured pairs3/exit-code差异2 |
 | case 5 六个源码版本的 host CLI 准备 | 2989/2990/2991/2992/2993/2994 | `experiments/case5-verified-view/tstamp/analysis.md`、`upstream-tests.csv`（32314d8456） | 六项 host dry-run 通过；6版本/7 requested entry bodies，2991两个根；24 GiB available、每请求4 GiB reference；该阶段 heavy queue receipts/prepare rc/entries 均待返回；随后回执另逐项列出；guest差异仍2/2 |
 | case 5 __detach_mounts host准备回执 | 2989 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（bbdc3d2cd7） | rc0、1entry；bound package present；无新增guest/tier/test结论 |
 | case 5 step_into_slowpath host准备回执 | 2990 | `experiments/case5-verified-view/upstream-tests.csv`、`tstamp/analysis.md`（bbdc3d2cd7） | rc0、1entry；bound package present；无新增guest/tier/test结论 |
