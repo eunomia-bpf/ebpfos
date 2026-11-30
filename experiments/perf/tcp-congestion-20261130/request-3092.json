@@ -1,0 +1,1 @@
+{"command": ["python3", "-m", "experiments.perf.tcp-congestion-20261130.bbr-init"], "cwd": "/workspaces/repository", "lane": "VERIFY", "group": "heavy", "priority": 0, "memory_gib": 6.0, "task": "3092", "key": "job-3092", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-3092"}

@@ -1,0 +1,15 @@
+{
+  "catalog": "/workspaces/repository/experiments/perf/tcp-congestion-20261130/bbr-port-component.json",
+  "units": "/workspaces/store/trees/edit-loop-native/raw/tcp-bbr-port-init-20261130/units/compiled/compilation.json",
+  "linker": "/workspaces/store/trees/edit-loop-native/compiler/linker",
+  "driver": "/workspaces/store/trees/edit-loop-native/compiler/driver",
+  "packager": "/workspaces/store/trees/edit-loop-native/compiler/native-component",
+  "codegen": "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen",
+  "native_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "environment": {
+    "EBPFOS_TYPE_BTF": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux"
+  },
+  "codegen_options": [],
+  "continue_failures": true,
+  "jobs": 1
+}

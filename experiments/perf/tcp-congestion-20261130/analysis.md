@@ -566,3 +566,20 @@ callbacks andguest behavior remain to inspect after queued producer3092;
 these are setup facts, not BBR performance. No new kernel baseline is run.
 
 Before any newguest, the executable command now explicitly sets --guest-vcpus4 --memory-mib4096. The config shape fields alone do not set CLI defaults (memory defaults2048); this host configuration mismatch was caught before execution. Updated host dry-run passes. No guest rerun or changed measurement contract. Final narrow review confirms corrected timeline labels/per-window late counts with no remaining implementation blocker.
+
+Producer3092 completed0 in20.480597709s.18retained unit rows (all18requested bodies)
+compile without errors. Discovery retains two tcp_init groups:the complete
+18-body candidate is unbound;the original Native-only holder has no source
+body in this appended BBR TU. Both raw groups remain in selected.json. No
+candidate was loaded and no BBR execution is inferred from this metadata.
+
+Use the existing explicit entry_bindings input for the coordinator-named
+Native tcp_init_congestion_control target. The candidate's C prototype is
+from frozen tcp.h,its Native ABI was prepared,andthe actual resident symbol
+is ffffffff8175a790,size79. bbr-port-component.json records this explicit
+binding origin;original discovery diagnostics,includingreplaceablefalse and
+unbound_entries,remain visible. No debug source rename,identity/proof claim
+or original unchecked field facts. The whole18-member closure andnative
+storage package use shared image_source.compile_components;no Cubic table
+binding. Actual target binding/load/dispatch andport map stillrequire guest
+evidence. No new verifier or source-matching admission rule is introduced.
