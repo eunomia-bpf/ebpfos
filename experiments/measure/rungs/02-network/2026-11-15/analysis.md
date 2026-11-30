@@ -47,3 +47,6 @@ so the boot's silence is recorded, not explained.
 
 Next: keep the 26,850 verified verdicts when one load fails (`tools/aot/export.py`, a relax, not a check),
 then rebuild the network configuration in a 00:00-08:00 UTC window and take `boot live` in the same job.
+## Recorded configuration
+
+The configuration cited by this report is retained in [config.json.gz](config.json.gz), from `experiments/aot/a3d/rung2/config.json` at the report publication revision `f8a9dffe4741467dda74ed68202d67fd3b1462a5`. The JSON contents are unchanged. This packaging step retains the documented input parameters and adds no build, guest run or measurement.
