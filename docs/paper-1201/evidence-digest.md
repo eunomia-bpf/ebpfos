@@ -1315,6 +1315,10 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 
 两段官方average packet size均request **32B**、response **48B**；kernel上述wire-byte counter独立保留，不混用分母。原output缺 **query-interrupted**、无per-query **p99**，两者unknown而不是0或由max估算。shutdown **0**，drain **0.108930322s**，running PIDs/socket entries **0/0**。3077缺库失败保留，未重建component/正式cohort。正确payload后的两个formal control/candidate launch host dry-runs均 **0**；后续5 alternating pairs/30s每arm仍待正式结果，不以这两个setup绝对值称性能加速。DATA核对raw/dns-tcp-20261130/preflight2/result.json与原dnsperf-preflight.txt/dns-warm.txt及3078 worker receipt。
 
+**VERIFY matched stock/configuration与五对scope计划**（e2ac5ae483）：fresh plan review核对保留Ubuntu **7.1.8-070108-generic /17,478,144B** binary及image-only路径；复用stock/Native/AOT/sched_tick包，无编译或image替换。计划 **8vCPU/4GiB/host0–15、256PG clients/8threads/max_connections288**，PG在/database、HTTP/Redis root，保留实际5s warmup交易数（含0）。四个matched baseline boots为stock shipped、stock bundled-flags、Native、AOT，各 **3×30s image-only/no graph**；stock clock不强制并读回，Native/AOT保留TSC约束。另一个Native boot做 **10×30s/seconds300、9switches、5forward nonoverlap pairs**（0,1至8,9），image/scoped交替；这些image controls保留resident graph/policy0开销，不与前四个graph-free boots合并。反向adjacent comparisons不增算重复次数，scope仍只是tick分支，不是完整PREEMPT_NONE。
+
+先host dry-run及stock-shipped **3×3s** finite preflight，再按同一已有CLI串行5formal commands，独立臂失败也保留；此发布点preflight及formal均pending，无新实际吞吐/tier结论。Native/AOT分别的throughput gap fraction closed按 **(stock_shipped−stock_adjusted)/(stock_shipped−target)**，negative/>100%保留、零分母undefined；additive decomposition统一分母stock_shipped−AOT，config/adjusted-stock−Native/Native−AOT相加为总gap，另列绝对差。bundled flags仍未统一NO_HZ_FULL/SCHED_MC/build差异，residual不是纯eBPF成本，也不能拆作单flag效应。实际cmdline/clock/8onlineCPUs、PG completion与network issue windows、host/初态/固定顺序/缺instruction witness均待记录，原有未匹配stock/单scope结果仍保留。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1328,6 +1332,7 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 | 安静主机三臂 120 臂（stock/Native/AOT） | 原记录未列完整 job 清单（120 臂） | `quiet-host-20261124`（3fc22b9429） | 105 臂的原汇总 / 另 15 臂的逐臂等待记录均保留；相对 stock：nginx Native 0.7803、AOT 0.6275；PostgreSQL 0.5325、0.5049；Redis GET 0.8875、0.8369；编译 0.8731、0.9216 |
 | 4,096 MiB 三臂（视图外/内对照） | 1674 | `experiments/case5-verified-view/analysis.md`（5dff35bfb0） | native-out 7,274.26 req/s、PG 486.05 TPS；aot-out 5,704.78、436.79；aot-census-view 5,084.03 / 453.55；三臂 nginx p99 16.01/19.21/19.39 ms、PG p99 122.01/145.78/144.16 ms；视图内 trusted 0 / verified 1,368，单次启动观测 |
 | ext4 分层替换整镜像 | 1720 | c83292f1b4 | 99 verified / 743 trusted 按请求加载，800/800 入口换上并恢复 |
+| matched stock/config与5对scoped tick计划review | host / plan review | `experiments/perf/realtime/preempt-none-20261130/stock-analysis.md`、`stock-plan-review.md`（e2ac5ae483） | retained stock7.1.8-070108-generic17478144B；8vCPU4GiB/256clients8threads/maxconnections288；计划4个no-graph baseline boots各3×30s、另Native10×30s/seconds300/9switches/5forward pairs；stock3×3s预检pending，无新guest/perf/tier，paired graph-resident controls与graph-free baselines分开 |
 
 ### 9.2 组件组成
 
