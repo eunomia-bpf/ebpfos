@@ -53,6 +53,11 @@ def prepare_haproxy(applications,plan_only=False):
   ['usr/sbin/haproxy'],prefixes=('usr/lib/x86_64-linux-gnu/','usr/share/doc/haproxy/'),plan_only=plan_only)
 
 
+def prepare_bind(applications,plan_only=False):
+ return stage_packages(applications,'bind9',['bind9','bind9-libs','bind9-utils','libcap2','libjson-c5','liblmdb0','libmaxminddb0','libnghttp2-14','libssl3t64','libsystemd0','libuv1t64','libxml2','libicu74','libgssapi-krb5-2'],
+  ['usr/sbin/named','usr/bin/named-checkconf','usr/bin/named-checkzone'],prefixes=('usr/lib/x86_64-linux-gnu/',),plan_only=plan_only)
+
+
 def prepare_unbound(applications,plan_only=False):
  return stage_packages(applications,'unbound',['unbound','dnsperf','libldns3t64','libevent-2.1-7t64','libhiredis1.1.0','libprotobuf-c1','libnghttp2-14','libssl3t64','libsystemd0','libpython3.12t64'],
   ['usr/sbin/unbound','usr/bin/dnsperf'],prefixes=('usr/lib/x86_64-linux-gnu/',),plan_only=plan_only)
@@ -317,9 +322,10 @@ def valid(row):
 def main():
  import argparse,statistics
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--server',choices=('nginx','apache','memcached','unbound','haproxy'),default='nginx');p.add_argument('--prepare-haproxy',action='store_true');p.add_argument('--prepare-unbound',action='store_true');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--prepare-memcached',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--server',choices=('nginx','apache','memcached','unbound','haproxy'),default='nginx');p.add_argument('--prepare-bind',action='store_true');p.add_argument('--prepare-haproxy',action='store_true');p.add_argument('--prepare-unbound',action='store_true');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--prepare-memcached',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--memcached-mix',help='official memtier SET:GET ratio with monotonic template invalidation')
  p.add_argument('--request-classes',action='store_true',help='compare selected and other HTTP classes with the same total4threads/32connections');p.add_argument('--resume',action='store_true',help='resume uncompleted arms only after an explicitly recorded named bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
+ if a.prepare_bind:return prepare_bind(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_haproxy:return prepare_haproxy(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_unbound:return prepare_unbound(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_memcached:return prepare_memcached(Path('/workspaces/store/apps/static'),a.prepare_only)
