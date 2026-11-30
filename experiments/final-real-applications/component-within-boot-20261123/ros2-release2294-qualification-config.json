@@ -1,0 +1,108 @@
+{
+  "qualifications": [
+    {
+      "previous_job": 2406,
+      "previous_trial_request": "/workspaces/store/queue/job-2406/trials/1795464480294305251/request.json",
+      "previous_status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "image": "native",
+      "command": [
+        "python3",
+        "tools/eval/workloads/realtime.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--loop-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+        "--run",
+        "ros2-release2294-qual-native",
+        "--pilot-image",
+        "native",
+        "--loop-mode",
+        "workloads",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-register-abi-20261123/native",
+        "--ros2-statistics",
+        "ros2-load-pilot",
+        "--bootstrap-package",
+        "/workspaces/store/trees/edit-loop-native/raw/release-2294-restored-20261130/package"
+      ],
+      "scope": "Original unstarted ROS2 shared-workload qualification, existing release2294 repair prerequisite, unchanged application settings; not an official timed cohort",
+      "validation": {
+        "cli_dry_run": 0,
+        "input_shell_preparation": 0
+      }
+    },
+    {
+      "previous_job": 2407,
+      "previous_trial_request": "/workspaces/store/queue/job-2407/trials/1795464481122890005/request.json",
+      "previous_status": {
+        "Stashed": {
+          "enqueue_at": null
+        }
+      },
+      "image": "aot",
+      "command": [
+        "python3",
+        "tools/eval/workloads/realtime.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--loop-package",
+        "/workspaces/store/trees/edit-loop-native/raw/final-real-components/loop/candidate",
+        "--run",
+        "ros2-release2294-qual-aot",
+        "--pilot-image",
+        "aot",
+        "--loop-mode",
+        "workloads",
+        "--map-create-package",
+        "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "--ros2-statistics",
+        "ros2-load-pilot",
+        "--bootstrap-package",
+        "/workspaces/store/trees/edit-loop-native/raw/release-2294-aot-binding-20261130"
+      ],
+      "scope": "Original unstarted ROS2 shared-workload qualification, existing release2294 repair prerequisite, unchanged application settings; not an official timed cohort",
+      "validation": {
+        "cli_dry_run": 0,
+        "input_shell_preparation": 0
+      }
+    }
+  ],
+  "guest_memory_mib": 4096,
+  "guest_vcpus": 4,
+  "host_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "new_source_compilation": false,
+  "image_build": false,
+  "workload_settings": {
+    "period_us": 1000,
+    "priority": 80,
+    "threads": 4,
+    "guest_memory_mib": 4096,
+    "duration_seconds": 60,
+    "warmup_seconds": 5,
+    "pairs": 10,
+    "host_cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "stress_cpu_workers": 4,
+    "stress_vm_workers": 2,
+    "stress_vm_bytes": "128M",
+    "rt_tests_version": "2.11",
+    "rt_tests_source": "https://www.kernel.org/pub/linux/utils/rt-tests/rt-tests-2.11.tar.gz",
+    "stress_ng_version": "0.17.06",
+    "stress_ng_source": "https://github.com/ColinIanKing/stress-ng/tree/V0.17.06",
+    "scope": "Feasibility on the one installed Native base and eBPFOS image; ordinary KVM host scheduling remains part of observed latency. PREEMPT_RT is a published comparison only."
+  },
+  "scope": "Unstarted original ROS2 shared-workload qualifications under the already-qualified conservative release prerequisite; simultaneous diagnostics are not an official latency cohort"
+}

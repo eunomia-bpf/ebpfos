@@ -381,7 +381,7 @@ def collect_ros2(tree, applications, output, image, config, interference=False, 
     if interference:
         files.update(application_files(applications, ('database',), 'postgres'))
         files['usr/local/bin/stress-ng'] = applications/'stress-ng'
-    if config.get('ros2_statistics'):files['ros2-statistics.py']=HERE/'ros2_statistics.py'
+    if config.get('ros2_statistics'):files['ros2-statistics.py']=Path(__file__).with_name('ros2_statistics.py')
     libraries = output/'library-path'
     libraries.write_text(runtime_library_path(files)+'\n')
     files['ros2-library-path'] = libraries
