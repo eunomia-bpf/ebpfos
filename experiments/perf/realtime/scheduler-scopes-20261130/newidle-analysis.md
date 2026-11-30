@@ -24,3 +24,16 @@ every idle CPU used a specific body. Actual loaded tier and results are
 reported separately; trusted execution provides isolation, not verification.
 
 Component production and all six workload observations are pending.
+
+
+Preparation 2939 returns 1 after 0.488 s before compilation: the patch
+used kernel/sched/fair.c while this producer's source-projection input map
+uses the basename fair.c. The projected flat fair.c was absent. Corrected
+only the two patch header paths to a/fair.c and b/fair.c; actual projection
+now produces projection/new/fair.c on the host. The failed job receipt and
+original projection records remain. No guest was launched by this failure.
+
+Download 2940 returns 0 in 3.201 s, retaining the official 149614860-byte
+archive. Its extracted canonical application binary reports v26.3.6;
+start-single-node and workload run kv help were read from that binary.
+Runtime uses the existing ELF dependency mapper. No application is compiled.
