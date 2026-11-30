@@ -32,3 +32,8 @@ timestamps, marker presence and sampler errors remain available alongside
 the image/census symbol reduction. Observed distinct definitions form a
 finite lower bound, not a frequency profile or complete execution total.
 Older application datasets retain their original provenance and numbers.
+
+LTP job 2526 has completed: [its retained result](ltp-2526/analysis.md) observes
+160 census names in 2,260 RIPs / 565 rounds, with both markers and no sampler
+error. All 214 AOT exit codes match their original per-case exits. The separate
+kselftest job 2527 remains pending; no count is inferred for it.

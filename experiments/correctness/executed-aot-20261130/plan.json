@@ -55,7 +55,16 @@
         "0.1"
       ],
       "memory_reference_gib": 12,
-      "address_space_limit_bytes": 12884901888
+      "address_space_limit_bytes": 12884901888,
+      "actual_result": {
+        "queue_returncode": 0,
+        "report": "ltp-2526/analysis.md",
+        "observed_census_names": 160,
+        "samples": 2260,
+        "sampling_rounds": 565,
+        "markers_complete": true,
+        "sampler_error": null
+      }
     },
     {
       "suite": "kselftest",
