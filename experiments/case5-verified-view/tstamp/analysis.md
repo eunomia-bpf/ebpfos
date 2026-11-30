@@ -484,3 +484,17 @@ source patch; the requested memory reference is4GiB and observed available
 memory before submission is24GiB. Their receipts are pending at this
 record. The table has separate preparation job, return code, entry count
 and stage columns; it still contains2measured guest pairs and2differences.
+
+
+Component receipts2989/2990/2993/2994 return0; each preparation.json
+contains1entry and the bound package exists. They prepare __detach_mounts,
+step_into_slowpath,ovl_create_real andovl_permission respectively.
+2991 returns1 with20frontend error diagnostics:the frozen mnt_pcp lacks
+mnt_gets/mnt_puts.2992 returns1 before compilation:the forward projection
+produces no new/namespace.c,then source.py raises FileNotFoundError.
+No package is reported for either failure; both rows retain their inputs
+and raw output. These host results carry no runtime tier or test verdict.
+
+Index2987 returns1 on patch requestaca39607c173;4619patches and71comparison
+pages remain. Its final index is still the earlier1297-record version.
+The14:30 backlog puts guest test pairs before further index work.
