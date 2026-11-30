@@ -1,1 +1,3 @@
 job,stage,returncode,application,segment,throughput,p99_ms,note
+2976,component-preparation,0,,,,,one __release_sock entry;no guest run
+2977,official-workload-preparation,0,neper,,,,official tcp_stream static build;getaddrinfo static-link warning retained
