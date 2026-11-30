@@ -12,8 +12,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from runtime.link.components import Components
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from probe_release import probe_sources, subsystem_sources
+from tools.eval.composition.probe_release import probe_sources, subsystem_sources
 
 SUBSYSTEM_QUERY = ('fromstream(2|truncate_stream(inputs|select(.[0][0]=="components"))) | '
                    'select($wanted[0][.root_function // ""] or '
