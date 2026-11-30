@@ -1076,6 +1076,20 @@ done
                     inode_number=offsets['inode.i_ino']-work,
                     inode_superblock=offsets['inode.i_sb']-work,
                     superblock_device=offsets['super_block.s_dev'])
+                journal_workers={'retained_entry_release_work':'release_work',
+                                 'retained_entry_retire_work':'retire_work'}
+                requested=set(getattr(a,'capture_work_function',())) & journal_workers.keys()
+                if requested:
+                    try:
+                        fields=['count','code_count','active','published','programs','code_programs']
+                        journal=struct_members(a.tree/'inputs'/(a.image+'.vmlinux'),
+                            dict(entry_set=['release_work','retire_work',*fields],delayed_work=['work']))
+                        callback_offsets['worker_journals']={name:dict(
+                            work_offset=journal['entry_set.'+journal_workers[name]]+journal['delayed_work.work'],
+                            fields={field:journal['entry_set.'+field]for field in fields})
+                            for name in sorted(requested)}
+                    except (OSError,ValueError,KeyError) as error:
+                        callback_offsets['worker_journal_error']=str(error)
             captures={moment:loader_capture_command(a.package.parent.name,a.image,a.run,moment,
                 '/output/tx-'+('$1-$2' if moment=='live' else '$round-$rule')+'.json',
                 '$1-$2' if moment=='live' else '$round-$rule',

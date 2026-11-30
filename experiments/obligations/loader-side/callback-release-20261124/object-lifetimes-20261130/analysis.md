@@ -77,3 +77,32 @@ must preserve that raw-pointer-to-stock-token association explicitly.
 All application numbers, the Native 2520 OOM, the suite sampler error, and
 the frozen images/settings remain unchanged. Physical reclamation, complete
 escape closure and callback composition inheritance remain separate gaps.
+
+## New raw journal observation
+
+The existing optional `--capture-work-function` route now obtains journal
+offsets from the frozen image's BTF for these two named private workers.
+`journal-layout-native2520.json` independently retains the same offsets from
+the existing repair program's archived BTF: entry_set size 392, release work
+at 64, retire work at 152, delayed work's work member at 0, and function
+pointer at work+24. No inode offset is applied to an entry_set.
+
+Separate `journal_release`/`journal_release_return` and retire equivalents
+probe the existing native `__queue_work`, filtering by the actual exported
+callback address. Entry records carry raw work, callback, journal count,
+code_count, active, published and program-array pointers; return records
+carry work and callback. Original stock queue/start/end events stay enabled.
+Completed call boundaries can associate the raw work pointer with its stock
+printed identifier. Header values are queue-entry observations, not a graph
+membership dump, worker outcome or an unchanged-state assertion at return.
+Registration failures and missing/mismatched boundaries stay in the raw
+record; the observer neither accepts nor refuses a publication.
+
+The independent Native plan is `journal-observation-plan.json`: original
+Native 2470 package, existing release 2294 repair, 2 GiB/four CPUs, eleven
+30-second segments and ten updates with the same real applications. This
+adds a raw-journal observation population, not another performance estimate
+or a retry to replace the earlier OOM. The 13,596-byte launch passes the CLI
+and BusyBox shell dry run; all 1,697 runtime file references exist. The two
+modified source files pass AST parsing. Actual registrations, journal values,
+application outcomes and ended worker CC/LD/AR counts await the queued run.

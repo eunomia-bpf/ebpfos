@@ -202,6 +202,36 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
                     (location/'enable').write_text('1\n')
                 observations.append(dict(definition=definition,error=None,enabled=bool(callbacks)))
             except OSError as error:observations.append(dict(definition=definition,error=str(error)))
+        # Stock workqueue %p tokens cannot recover raw work/journal addresses.
+        # Keep private worker observations separate from the inode layout above.
+        journals=callback_offsets.get('worker_journals',{})
+        if callback_offsets.get('worker_journal_error'):
+            observations.append(dict(worker_journal_error=callback_offsets['worker_journal_error']))
+        for row in work_metadata:
+            layout=journals.get(row['function'])
+            if layout is None:
+                observations.append(dict(function=row['function'],worker_journal_layout=None))
+                continue
+            role='release' if row['function']=='retained_entry_release_work' else 'retire'
+            for kind,suffix in [('p',''),('r','_return')]:
+                event='journal_'+role+suffix
+                definition=(f'{kind}:usecase_callback/{event} __queue_work work=$arg3:x64 '
+                            f'callback=+{member}($arg3):x64')
+                if kind=='p':
+                    for field,offset in layout['fields'].items():
+                        width='u8'if field=='published'else'x64'if field in ('programs','code_programs')else'u32'
+                        definition+=f' journal_{field}={offset-layout["work_offset"]:+d}($arg3):{width}'
+                definition+='\n'
+                try:
+                    append_trace_definition(trace/'kprobe_events',definition)
+                    location=trace/'events/usecase_callback'/event
+                    (location/'filter').write_text('callback == '+str(row['address'])+'\n')
+                    (location/'enable').write_text('1\n')
+                    observations.append(dict(definition=definition,error=None,enabled=True,
+                        worker_function=row['function'],journal_layout=layout))
+                except OSError as error:
+                    observations.append(dict(definition=definition,error=str(error),
+                        worker_function=row['function'],journal_layout=layout))
         for event in ('workqueue_queue_work','workqueue_execute_start','workqueue_execute_end'):
             try:
                 location=trace/'events/workqueue'/event
