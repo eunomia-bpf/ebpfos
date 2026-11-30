@@ -1,0 +1,48 @@
+{
+  "job": 2520,
+  "trial": "1796076737608762167",
+  "passed": false,
+  "build_iterations": 40,
+  "build_returncode_zero": 39,
+  "build_elf_and_validation_zero": 39,
+  "build_failures": [
+    {
+      "iteration": 39,
+      "returncode": 2,
+      "elf_returncode": null,
+      "validation_returncode": null,
+      "wall_ns": 17279587865
+    }
+  ],
+  "kernel_headers": [
+    {
+      "line": 257,
+      "text": "io_thd_1 invoked oom-killer: gfp_mask=0xc2cc0(GFP_KERNEL|__GFP_NOWARN|__GFP_COMP|__GFP_NOMEMALLOC), order=0, oom_score_adj=0"
+    },
+    {
+      "line": 370,
+      "text": "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=cc1,pid=3760,uid=0"
+    },
+    {
+      "line": 371,
+      "text": "Out of memory: Killed process 3760 (cc1) total-vm:113332kB, anon-rss:73684kB, file-rss:24kB, shmem-rss:0kB, UID:0 pgtables:260kB oom_score_adj:0"
+    }
+  ],
+  "meminfo": {
+    "before": {
+      "MemTotal": "2039812 kB",
+      "MemAvailable": "1534004 kB",
+      "Slab": "10208 kB",
+      "SUnreclaim": "10208 kB",
+      "Unevictable": "418252 kB"
+    },
+    "after": {
+      "MemTotal": "2039812 kB",
+      "MemAvailable": "353328 kB",
+      "Slab": "789220 kB",
+      "SUnreclaim": "789220 kB",
+      "Unevictable": "713376 kB"
+    }
+  },
+  "attribution": "Guest OOM killed cc1; this finite run does not isolate the cause of memory growth or attribute it solely to observer overhead."
+}

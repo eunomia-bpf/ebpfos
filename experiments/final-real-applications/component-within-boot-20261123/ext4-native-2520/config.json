@@ -1,0 +1,16 @@
+{
+  "job": 2520,
+  "trial": "1796076737608762167",
+  "initial_reader_job": 2521,
+  "reader_job": 2522,
+  "reader_trial": "1796078189853169971",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261130-ext4-native-release-private-workers",
+  "kernel": "c6426300d8",
+  "component": "existing release2294",
+  "performance_claim": false,
+  "worker_cc_ld_ar_lines": {
+    "2520": 0,
+    "2521": 0,
+    "2522": 0
+  }
+}

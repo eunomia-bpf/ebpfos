@@ -1,0 +1,38 @@
+[
+  {
+    "line": 22935,
+    "text": "      image-link-370     [002] d..2.   842.408793: workqueue_queue_work: work struct=000000007229b003 function=bpf_prog_b8630ed9f75459c0_retained_entry_release_work workqueue=events req_cpu=8 cpu=2\n"
+  },
+  {
+    "line": 22936,
+    "text": "     kworker/2:1-53      [002] .....   842.410864: workqueue_execute_start: work struct 000000007229b003: function bpf_prog_b8630ed9f75459c0_retained_entry_release_work\n"
+  },
+  {
+    "line": 22937,
+    "text": "     kworker/2:1-53      [002] .....   842.756881: workqueue_execute_end: work struct 000000007229b003: function bpf_prog_b8630ed9f75459c0_retained_entry_release_work\n"
+  },
+  {
+    "line": 24069,
+    "text": "     kworker/1:1-49      [001] d..2.   903.836923: workqueue_queue_work: work struct=0000000015342db8 function=bpf_prog_b8630ed9f75459c0_retained_entry_release_work workqueue=events req_cpu=8 cpu=1\n"
+  },
+  {
+    "line": 24070,
+    "text": "     kworker/1:1-49      [001] .....   903.836926: workqueue_execute_start: work struct 0000000015342db8: function bpf_prog_b8630ed9f75459c0_retained_entry_release_work\n"
+  },
+  {
+    "line": 24071,
+    "text": "     kworker/1:1-49      [001] .....   904.063874: workqueue_execute_end: work struct 0000000015342db8: function bpf_prog_b8630ed9f75459c0_retained_entry_release_work\n"
+  },
+  {
+    "line": 24076,
+    "text": "      image-link-78      [001] d..2.  1229.814046: workqueue_queue_work: work struct=000000005f4e1885 function=bpf_prog_b8630ed9f75459c0_retained_entry_release_work workqueue=events req_cpu=8 cpu=1\n"
+  },
+  {
+    "line": 24077,
+    "text": "     kworker/1:1-49      [001] .....  1229.814065: workqueue_execute_start: work struct 000000005f4e1885: function bpf_prog_b8630ed9f75459c0_retained_entry_release_work\n"
+  },
+  {
+    "line": 24079,
+    "text": "     kworker/1:1-49      [001] .....  1230.145878: workqueue_execute_end: work struct 000000005f4e1885: function bpf_prog_b8630ed9f75459c0_retained_entry_release_work\n"
+  }
+]
