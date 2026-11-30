@@ -898,12 +898,12 @@ def release_trace_results(out,root,image):
         by_address[row['address']][(row['program_id'],row['function'])]=row
     counts=Counter();joins=[];work_rows=[]
     names={'entry_release','entry_free','code_put','prog_free','jit_free',
-           'workqueue_queue_work','workqueue_execute_start','workqueue_execute_end'}
+           'workqueue_queue_work','workqueue_execute_start','workqueue_execute_end','queue','queue_return'}
     # The common trace parser retains printed CPU/PID/time and source lines;
     # cross-CPU adjacency is not promoted to an ownership or causal edge.
     for row in events(serial,event_names=names,decode_fields=True):
         counts[row['event']]+=1
-        if row['event'].startswith('workqueue_'):work_rows.append(row)
+        if row['event'].startswith('workqueue_')or row['event']in('queue','queue_return'):work_rows.append(row)
         candidate=row['_fields'].get('function_candidate')
         if not candidate:continue
         for metadata in by_address.get(int(candidate,16),{}).values():
@@ -927,13 +927,15 @@ def release_trace_results(out,root,image):
         with gzip.open(witness/'writes.jsonl.gz','rt')as stream:
             writes=[json.loads(line)for line in stream]
         completed,state=workqueue_intervals(work_rows,queue_after_ns=barrier,
-            writes=writes,witness_pid=ready['pid'])
+            writes=writes,witness_pid=ready['pid'],witness_files=ready['files'])
         write_csv(out/(image+'-post-loader-callbacks.csv'),completed,
                   fields=None if completed else ['work','queue_ns','start_ns','end_ns'])
         (out/(image+'-callback-setup.json')).write_text(json.dumps(callback_setup,indent=2)+'\n')
         summary['callback_witness']=dict(post_loader_barrier_upper_ns=barrier,
             writes=len(writes),ready=ready,done=done,completed_triples=len(completed),
             write_correlated_triples=sum(row['witness_write_matches']==1 for row in completed),
+            inode_joined_triples=sum(bool(row.get('witness_inode_match'))for row in completed),
+            object_write_correlated_triples=sum(row.get('object_write_matches',0)==1 for row in completed),
             registration_errors=sum(bool(row.get('error'))for row in callback_setup['observations']),
             **state)
         shutil.copyfile(witness/'writes.jsonl.gz',out/(image+'-callback-writes.jsonl.gz'))

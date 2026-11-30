@@ -5,6 +5,7 @@ import io
 import itertools
 import json
 import multiprocessing
+import os
 import re
 import shlex
 from collections import Counter, defaultdict, deque
@@ -262,12 +263,41 @@ def events(path, *, event_names=None, decode_fields=False):
             yield row
 
 
-def workqueue_intervals(rows, *, queue_after_ns=None, writes=(), witness_pid=None):
+def workqueue_intervals(rows, *, queue_after_ns=None, writes=(), witness_pid=None,
+                        witness_files=()):
     """Pair retained stock queue/start/end events by their printed work ID."""
     pending=defaultdict(deque);running=defaultdict(deque);completed=[];unmatched=Counter()
+    calls=defaultdict(list);objects={};boundaries=Counter()
+    wanted={(f['inode'],os.major(f['device']),os.minor(f['device'])):f for f in witness_files}
     for row in sorted(rows,key=lambda item:(item['monotonic_ns'],item['line'])):
+        event=row['event'];context=(row['cpu'],row['pid'])
+        if event=='queue':
+            calls[context].append(dict(entry=row,stock=[]));continue
+        if event=='queue_return':
+            if not calls[context]:boundaries['return_without_entry']+=1;continue
+            call=calls[context].pop();entry=call['entry'];fields=entry['_fields']
+            # Only complete matching call boundaries establish the raw-pointer
+            # to printed stock-event ID association. No nearest-time fallback.
+            if any(fields.get(k)!=row['_fields'].get(k)
+                   for k in ('work','callback','inode_number','device')):
+                boundaries['changed_return_fields']+=1;continue
+            if len(call['stock'])!=1:
+                boundaries['ambiguous_stock_event_count']+=1;continue
+            if not all(k in fields for k in ('work','callback','inode_number','device')):
+                boundaries['missing_object_fields']+=1;continue
+            try:device=int(fields['device']);inode=int(fields['inode_number'])
+            except ValueError:boundaries['unreadable_object_fields']+=1;continue
+            identity=(inode,device>>20,device&((1<<20)-1))
+            objects[call['stock'][0]['line']]=dict(raw_work=fields['work'],
+                callback_address=fields['callback'],inode_number=inode,kernel_device=device,
+                device_major=identity[1],device_minor=identity[2],
+                witness_inode_match=identity in wanted,
+                witness_path=wanted.get(identity,{}).get('path'),
+                entry_line=entry['line'],return_line=row['line'],
+                entry_ns=entry['monotonic_ns'],return_ns=row['monotonic_ns'])
+            boundaries['object_call_joins']+=1;continue
+        if event=='workqueue_queue_work' and calls[context]:calls[context][-1]['stock'].append(row)
         work=row['detail'].split('work struct',1)[1].lstrip('= ').split()[0].rstrip(':')
-        event=row['event']
         if event=='workqueue_queue_work':pending[work].append(row)
         elif event=='workqueue_execute_start':
             if pending[work]:running[work].append((pending[work].popleft(),row))
@@ -282,9 +312,25 @@ def workqueue_intervals(rows, *, queue_after_ns=None, writes=(), witness_pid=Non
                 start_ns=start['monotonic_ns'],end_ns=row['monotonic_ns'],
                 queue_line=queue['line'],start_line=start['line'],end_line=row['line'],
                 witness_write_matches=len(linked),inode=linked[0]['inode']if len(linked)==1 else None))
-    return completed,dict(unmatched_trace_events=dict(unmatched),
+    for row in completed:
+        if objects:
+            row.update(dict.fromkeys(('raw_work','callback_address','inode_number','kernel_device',
+                'device_major','device_minor','witness_inode_match','witness_path','entry_line',
+                'return_line','entry_ns','return_ns','object_write_matches')))
+        observed=objects.get(row['queue_line'])
+        if observed:
+            row.update(observed)
+            # I/O completion can queue work in another task or IRQ context.
+            # Keep PID/time correlation separate from observed object identity.
+            row['object_write_matches']=sum(w['inode']==row['inode_number']and
+                os.major(w['device'])==row['device_major']and os.minor(w['device'])==row['device_minor']and
+                w['begin_ns']<=row['queue_ns']<=w['end_ns']for w in writes)
+    state=dict(unmatched_trace_events=dict(unmatched),
         unpaired_trace_queues=sum(map(len,pending.values())),
         unfinished_trace_executions=sum(map(len,running.values())))
+    if boundaries or any(calls.values()):
+        state['queue_call_boundaries']=dict(boundaries,unreturned_entries=sum(map(len,calls.values())))
+    return completed,state
 
 
 def wakeup_context(path, comm, *, priority=None):
