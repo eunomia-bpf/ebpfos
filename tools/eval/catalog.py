@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: GPL-2.0-only
+"""List source-layout references and experiment materials without running experiments."""
+import argparse
+import csv
+from concurrent.futures import ThreadPoolExecutor
+import gzip
+import os
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+INTERNAL = (r'\b([Cc][Oo][Dd][Ee][Xx]|[Cc]laude|[Oo]pen[Cc]ode|[Aa]nthropic|'
+            r'[Cc]hat[Gg][Pp][Tt]|[Ss]onnet|[Oo]pus|[Qq]wen|[Dd]eep[Ss]eek|'
+            r'[Gg][Pp][Tt]-[0-9][^ /]*|DEFECT|USECASE|AOTLINK|AOTJIT)\b|'
+            r'ebpfos-lanes|\.agent-state|agent-loop|lane-keeper')
+CODE = {'.py', '.sh', '.mk', '.c', '.h', '.cpp', '.cmake'}
+REFERENCE = re.compile(r'experiments/[A-Za-z0-9_./-]+\.(?:py|sh|mk|c|h|cpp)\b')
+MODULE = re.compile(r'experiments(?:\.[A-Za-z0-9_-]+)+')
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=ROOT)
+
+
+def scope(path):
+    if path.startswith(('archive/', 'docs/history/')):
+        return 'history'
+    if path.startswith(('docs/paper', 'docs/design', 'formal/design')):
+        return 'frozen_document'
+    return 'active'
+
+
+def write(out, name, fields, rows):
+    with (out/name).open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(name, len(rows), flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, required=True)
+    options = parser.parse_args()
+    out = options.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    paths = git('ls-files', '-z').decode().split('\0')[:-1]
+    known = set(paths)
+    result = subprocess.run(['git', 'grep', '-I', '-l', '-z', '-E', INTERNAL],
+                            cwd=ROOT, capture_output=True)
+    if result.returncode not in (0, 1):
+        raise RuntimeError('git grep exit '+str(result.returncode))
+    matches = result.stdout.decode().split('\0')[:-1]
+    write(out, 'internal-references.csv', ['path', 'scope'],
+          [dict(path=p, scope=scope(p)) for p in sorted(matches)])
+    subjects = git('log', '--format=%h %s').decode()
+    with gzip.open(out/'commit-subjects.txt.gz', 'wt') as stream:
+        stream.write(subjects)
+    catalog = list(csv.DictReader((ROOT/'archive/history/experiments-catalog-2026-10-24.csv').open()))
+    referenced = {r['study'] for r in catalog if r['kept_referenced'] not in ('', '0')}
+    code = [p for p in paths if scope(p) == 'active' and
+            (Path(p).suffix in CODE or Path(p).name == 'Makefile')]
+    def calls(p):
+        text = (ROOT/p).read_text(errors='replace')
+        targets = set(REFERENCE.findall(text))
+        targets.update(m.replace('.', '/')+'.py' for m in MODULE.findall(text))
+        return [dict(caller=p, target=t, catalog_kept_referenced=int(
+                    any(t.startswith(d+'/') for d in referenced)))
+                for t in sorted(targets & known) if Path(p).parent != Path(t).parent]
+    with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
+        edges = sorted((r for batch in pool.map(calls, code) for r in batch),
+                       key=lambda r: (r['target'], r['caller']))
+    write(out, 'experiment-callers.csv', ['caller', 'target', 'catalog_kept_referenced'], edges)
+    by_directory = {}
+    for p in paths:
+        if not p.startswith('experiments/'):
+            continue
+        for parent in Path(p).parents:
+            name = parent.as_posix()
+            if name == 'experiments':
+                break
+            by_directory.setdefault(name, []).append(p)
+    studies = {str(Path(p).parent) for p in paths if p.startswith('experiments/') and
+               (Path(p).name == 'analysis.md' or Path(p).name in
+                ('run.py', 'prepare.py', 'runner.py', 'Makefile'))}
+    studies.update(r['study'] for r in catalog if r['study'] in by_directory)
+    def materials(study):
+        members = by_directory[study]
+        direct = [p for p in members if str(Path(p).parent) == study]
+        configs = [p for p in direct if 'config' in Path(p).name.lower() and
+                   Path(p).suffix in ('.json', '.yaml', '.yml', '.toml', '.config')]
+        analyses = [p for p in direct if Path(p).name == 'analysis.md']
+        data = [p for p in members if Path(p).suffix == '.csv' or
+                (Path(p).suffix == '.json' and any(n in Path(p).name for n in
+                 ('results', 'summary', 'receipt')))]
+        pointers = []
+        for p in analyses:
+            text = (ROOT/p).read_text(errors='replace')
+            if re.search(r'results/|/workspaces/store/|/srv/archive/|\braw/', text):
+                pointers.append(p)
+        missing = [part for part, present in [('config', configs),
+                   ('data_or_pointer', data or pointers), ('analysis', analyses)] if not present]
+        return dict(study=study, config=';'.join(configs), data_files=len(data),
+                    raw_pointer=';'.join(pointers), analysis=';'.join(analyses),
+                    missing=';'.join(missing))
+    with ThreadPoolExecutor(max_workers=len(os.sched_getaffinity(0))) as pool:
+        rows = list(pool.map(materials, sorted(studies)))
+    write(out, 'experiment-materials.csv',
+          ['study', 'config', 'data_files', 'raw_pointer', 'analysis', 'missing'], rows)
+    write(out, 'summary.csv', ['item', 'count'], [
+        dict(item='tracked_paths', count=len(paths)),
+        dict(item='internal_reference_paths', count=len(matches)),
+        dict(item='cross_directory_calls', count=len(edges)),
+        dict(item='called_experiment_scripts', count=len({r['target'] for r in edges})),
+        dict(item='studies', count=len(rows)),
+        dict(item='studies_missing_parts', count=sum(bool(r['missing']) for r in rows))])
+    print('REVISION', git('rev-parse', 'HEAD').decode().strip(), flush=True)
+
+
+if __name__ == '__main__':
+    main()

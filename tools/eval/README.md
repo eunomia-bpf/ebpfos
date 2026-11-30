@@ -230,3 +230,10 @@ The [mergeable-byte comparison and CSVs](../../archive/experiments/rt-linking/re
 Image preparation uses the queued `tools/aot/pipeline_run.sh`
 and `tools/aot/tree.mk`. Run `make kernel-image RUNG=01-minimal`;
 measurement consumes the tree's `inputs/measurement.json`.
+
+`python3 -m tools.eval.catalog --out OUTPUT` lists tracked internal references,
+literal references to experiment scripts from other directories, and study
+materials (configuration, data or a raw-store pointer, and analysis). It uses
+the historical experiment catalog together with current study entrypoints.
+The CSVs record missing parts; no experiment is executed or result selected.
+Commit subjects are written separately as a compressed text file for maintainers.
