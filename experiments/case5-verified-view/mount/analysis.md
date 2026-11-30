@@ -1,5 +1,10 @@
 # Mount function versions
 
+Job 2957 publishes the changed clone_mnt as verified and preserves the
+mount's unbindable state: its bind returns EINVAL, while the frozen AOT
+image outside publication (2945) permits it. All six measured arms, including
+the trusted component and loop setup observations, are retained below.
+
 ## Question
 
 Case 5: does a published mount function version change a userspace mount
@@ -23,6 +28,7 @@ changed mount body. Full paths and all numeric rows are in results.csv.
 | 2918 | aot-census-view-frozen | 0 | 3 | 9793.79 / 9.45 | 11805.25 / 9.36 | 784.934304 / 81.253 | 4.09 / 15.60021 |
 | 2945 | clone-mnt-aot-out | 0 | not run | 6507.42 / 271.93 | 7475.22 / 284.91 | 404.260535 / 222.982 | 6.18 / 43364.261504 |
 | 2946 | clone-mnt-aot-view | 1 | not run | 9148.68 / 10.32 | 12216.27 / 8.49 | 833.602842 / 78.278 | 6.23 / 17.44955 |
+| 2957 | clone-mnt-imports-aot-view | 1 | not run | 8969.37 / 36.73 | 11570.98 / 31.07 | 729.038963 / 91.764 | 3.33 / 16.15636 |
 
 For jobs 2916-2918, unbindable_copy reports bindable, mount rc=0 and
 errno=0 in all three arms. loop_cycle reports setup-failed no-device and rc=3 in all three;
@@ -41,7 +47,7 @@ No changed clone_mnt component has been executed in these three runs.
 
 ## Limits and next step
 
-The five service windows are individual concurrent runs, not paired causal
+The six service windows are individual concurrent runs, not paired causal
 performance estimates. The loop program did not reach its functional path.
 The uncommitted console probe from the preceding loop was removed before
 execution. Jobs 2945-2946 select only unbindable_copy through the existing
@@ -112,7 +118,8 @@ or positive-control guest was executed in this continuation (0 programs,
 These observations alone cannot establish the behavior of all paths or a
 frozen-kernel positive control. A further functional comparison needs a
 working mount-lifecycle test, and verifier-strict execution of the changed
-clone_mnt remains blocked by the recorded -13 percpu-pointer rejection.
+clone_mnt in job 2946 is limited by the recorded -13 percpu-pointer
+rejection; the later imported-callee preparation and job 2957 are below.
 No image, kernel, verifier rule or verifier budget was changed.
 
 
@@ -161,7 +168,8 @@ boundary would make the new body pass verification. The newly compiled
 original body has not been submitted to the guest verifier.
 
 No compiler, verifier, runtime, kernel, image or test program was modified
-in this inspection. No new guest arm ran; the five rows in results.csv and
+in this inspection. No new guest arm ran during that inspection; the five rows then recorded
+in results.csv and
 job 2946's verified_error=-13, 1367 verified / 1 trusted remain the runtime
 results. Restoring consistent source-to-image calling contracts belongs in
 the shared producer; no per-function compiler flag or verifier relaxation
@@ -219,3 +227,34 @@ component's source import boundaries from job 2946's preparation; its C
 replacement definition is unchanged. No new outside arm is planned: job
 2945 already records the frozen AOT image outside publication. Their
 separate service windows remain individual observations.
+
+
+## Imported-callee guest result
+
+KVM job 2957 returned 0. Raw output is retained under
+raw/usecase-applications/case5-clone-mnt-imports-20261130-aot-view in the
+existing configuration tree. unbindable_copy returned 1 and printed
+refused, mount rc=-1, errno=22 (EINVAL). Its exit 1 identifies the fixed
+behavior. The unchanged outside AOT arm 2945 returned 0, bindable,
+mount rc=0 and errno=0. No outside arm was replayed.
+
+The publication record identifies clone_mnt from tstamp-clone_mnt.o.gz
+with tier=verified, execution_tier=verified, load_error=0,
+verified_error=0 and no rejection. Its kernel rule was published and
+restored. The receipt reports 1368 verified, 0 trusted, 0 native,
+1334 linked and restored entries, and publication/restoration errors 0.
+This establishes verified execution for this component in the measured
+arm; job 2946 remains a separate trusted execution result.
+
+nginx reports 8969.37 req/s with p99 36.73 ms; peer reports 11570.98 req/s
+with p99 31.07 ms; PostgreSQL reports 729.038963 TPS with p99 91.764 ms.
+HTTP connect/read/write/timeout and response errors are all 0. Launch,
+container overlay/root/server/file checks, publication and database
+integrity all return 0. Host load1 max is 3.33, with four-vCPU runqueue
+wait totaling 16.15636 ms across 30.061074893 s and 27 samples.
+
+The functional difference follows the published source version. These
+separate service windows do not isolate its performance effect. No image,
+kernel, verifier semantics, budgets or runtime checks were changed. The
+remaining loop setup issue and source-only vulnerability observations
+above remain separate from this completed verified functional comparison.
