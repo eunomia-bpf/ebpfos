@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'online_cpus', 'forms', 'patterns', 'flag_states', 'source_slots', 'movbe_supported', 'mapped', 'guard_present', 'setup_errors', 'page_size', 'context', 'width', 'source_slot', 'pattern', 'flag_slot', 'kind', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'before', 'source_value', 'source_offset', 'initial_arithmetic', 'expected', 'output', 'armed', 'returned', 'fault', 'fault_entries', 'pf_error', 'fault_address_matches', 'fault_cpu', 'fault_hard', 'fault_irq', 'source_after', 'guards', 'value_errors', 'flag_errors', 'fault_errors', 'elapsed_ns', 'wait_ns', 'context_errors', 'timeout', 'cases', 'interrupts', 'faults', 'successes', 'unsafe_differences', 'failures', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'error']
 

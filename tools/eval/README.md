@@ -268,6 +268,8 @@ tables. The private-index publisher preserves other staged and working edits.
 Queue return codes describe the submitted commands, not kernel or workload acceptance.
 
 
+Historical experiment entry points locate the repository through the tracked `tools/jobs/__init__.py` marker. Local operational records are optional for root discovery.
+
 Study material discovery includes compressed CSV, TSV, JSONL and result/receipt JSON records. A standard configuration may be an original workload input matrix (`config.csv` or `config.tsv`); relative report and configuration links preserve a single copy of historical content. Submitted command snapshots describe the saved request, while its original receipt and result files describe the outcome.
 
 The [numeric summary](../../archive/history/source-layout-2026-11-30.csv) records each source-layout checkpoint. Job 3037 recorded runner revision `a08e29738643`; its [reference paths](../../archive/history/source-internal-references-input-matrix-2026-11-30.csv.gz), [callers](../../archive/history/experiment-callers-input-matrix-2026-11-30.csv.gz), and [material gaps](../../archive/history/experiments-catalog-input-matrix-2026-11-30.csv.gz) accompany the earlier snapshots in [archive/history/](../../archive/history/). Original queue and host records remain at the raw-store paths indexed beside their studies. These inventories record file layout; execution outcomes remain in the original receipts and analyses.

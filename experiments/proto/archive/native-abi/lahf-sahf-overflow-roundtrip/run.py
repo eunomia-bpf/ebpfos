@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'forms', 'modes', 'flag_states', 'online_cpus', 'sahf_supported', 'context', 'mode', 'flag_slot', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'input_rax', 'initial_arithmetic', 'canonical_ah', 'expected_saved', 'expected_output0', 'expected_output1', 'expected_partial', 'output0', 'output1', 'saved0', 'saved1', 'armed0', 'armed1', 'returned0', 'returned1', 'overflow0', 'overflow1', 'value_errors', 'flag_errors', 'consumer_errors', 'elapsed0', 'elapsed1', 'wait_ns', 'context_errors', 'timeout', 'cases', 'interrupts', 'overflow_losses', 'consumer_differences', 'ah_changes', 'failures', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'error']
 

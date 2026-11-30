@@ -13,7 +13,7 @@ import tarfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 spec = importlib.util.spec_from_file_location(
     'px3_guest', HERE / '../koperation-instructions/run.py')
 guest = importlib.util.module_from_spec(spec)

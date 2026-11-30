@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'online_cpus', 'vector', 'lvtt_vector', 'mode', 'trial', 'task_cpu', 'task_pc', 'original_irq', 'pending_before', 'prepare_timeout', 'prepare_ns', 'first_delivered', 'first_marker', 'pending_after', 'pulse_irq', 'callback_phase', 'callback_marker', 'callback_cpu', 'callback_pc', 'callback_hard', 'callback_irq', 'saved_regs', 'saved_irq', 'final_irq', 'ambient_irq', 'context_errors', 'timeout', 'wait_ns', 'cases', 'interrupts', 'first_entries', 'fallback_entries', 'before_store', 'after_store', 'failures', 'error', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model']
 

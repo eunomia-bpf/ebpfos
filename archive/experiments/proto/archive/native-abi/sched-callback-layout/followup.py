@@ -2,7 +2,7 @@
 """Reconcile the host prediction with P's independently pushed KVM journals."""
 from pathlib import Path
 import csv,gzip,hashlib,io,json
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 def read(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
 def write(name,rows):
  with (HERE/name).open('w') as f:

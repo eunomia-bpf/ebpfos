@@ -2,7 +2,7 @@
 """Audit source string reads and saved state; Python only reports the experiment."""
 import argparse,csv,gzip,io,json,re,struct
 from pathlib import Path
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 BASE=0x100000000;REJECT_BASE=BASE+4096;SENTINEL=0xa55a1234deadcafe
 
 def main():

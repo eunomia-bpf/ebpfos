@@ -29,7 +29,7 @@ def main():
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--csv-dir',type=Path,required=True)
     args=parser.parse_args()
-    root=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
+    root=next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file())
     here=Path(__file__).resolve().parent
     out=args.out
     read=lambda stem:gzip.decompress((out/(stem+'.gz')).read_bytes()).decode()

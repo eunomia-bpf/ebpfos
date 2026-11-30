@@ -6,7 +6,7 @@ import importlib.util
 import re
 import tarfile
 from pathlib import Path
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file())
 HERE = Path(__file__).resolve().parent
 # Load only the shared transport helpers; keep local module lookup unchanged.
 spec = importlib.util.spec_from_file_location(

@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'forms', 'widths', 'modes', 'trials', 'controls', 'online_cpus', 'sahf_supported', 'context', 'width', 'form', 'mode', 'trial', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'input_d', 'input_s', 'old_destination', 'old_source', 'sum', 'initial_arithmetic', 'd0', 'd1', 's0', 's1', 'armed0', 'armed1', 'returned0', 'returned1', 'expected_d', 'expanded_expected_d', 'expected_s', 'expected_flags', 'value_difference', 'value_errors', 'flag_errors', 'elapsed0', 'elapsed1', 'wait_ns', 'context_errors', 'timeout', 'cases', 'interrupts', 'value_differences', 'same_register_sum_wins', 'failures', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'error']
 

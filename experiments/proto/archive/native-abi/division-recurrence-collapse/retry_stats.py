@@ -2,7 +2,7 @@
 """Reload only the two unchanged objects whose full diagnostics saturated."""
 import argparse,gzip,importlib.util,json,subprocess,tarfile
 from pathlib import Path
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 CANONICAL=Path('/workspaces/canonical/20261006-2d3e88d9f')
 def packed(p,b):p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(gzip.compress(b))
 def main():

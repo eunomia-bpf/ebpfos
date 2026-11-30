@@ -2,7 +2,7 @@
 """Extract the final KVM cases, all preparation attempts and machine evidence."""
 import argparse,csv,gzip,io,json,re,struct,subprocess,tempfile
 from pathlib import Path
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 def read(p):return gzip.decompress(p.read_bytes()).decode()
 def write(name,rows):
  fields=list(dict.fromkeys(k for r in rows for k in r))

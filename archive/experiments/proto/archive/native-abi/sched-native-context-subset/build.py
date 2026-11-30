@@ -2,7 +2,7 @@
 """Select source members from RT's exact checked library with LLVM tools."""
 from pathlib import Path
 import argparse,csv,gzip,json,shlex,subprocess,traceback
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 RT=ROOT/'.build/rt-scheduler-switch-20261015-05'
 def pack(path,data):path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(gzip.compress(data))
 def main():

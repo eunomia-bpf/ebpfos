@@ -3,9 +3,9 @@
 import argparse,base64,gzip,json,re,shutil,subprocess,sys,tarfile,time,io,hashlib
 from pathlib import Path
 
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
-ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
+ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file())
 CASES=[('chain-trusted','device_is_bound'),('chain-untrusted','device_is_bound'),
        ('current-task','task_prio'),('global-trusted','task_prio'),
        ('global-untrusted','task_prio'),('list-write','__bpf_lru_node_move_to_free')]

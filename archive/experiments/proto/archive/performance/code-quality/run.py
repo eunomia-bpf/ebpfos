@@ -2,7 +2,7 @@
 """One admitted real function timing control; twenty-function WK availability."""
 import argparse, csv, gzip, json, re, shutil, subprocess, sys, tarfile
 from pathlib import Path
-ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
+ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file())
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 import run as wk
 NAMES='strlen strnlen memcmp bcmp memchr memchr_inv strcmp strncmp strcpy strncpy strcat strncat strsep strspn strcspn skip_spaces strim hex_to_bin bin2hex hex2bin'.split()

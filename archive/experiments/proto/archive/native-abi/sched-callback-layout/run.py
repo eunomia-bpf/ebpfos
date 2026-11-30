@@ -2,7 +2,7 @@
 """Replay the retained scheduler type refusals; perform no activation."""
 from pathlib import Path
 import argparse,csv,gzip,io,json,subprocess,hashlib
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file());RT=ROOT/'.build/rt-scheduler-switch-20261015-05'
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file());RT=ROOT/'.build/rt-scheduler-switch-20261015-05'
 def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args();out=a.out.resolve();out.mkdir(parents=True,exist_ok=True);w=out/'work';w.mkdir(exist_ok=True)
  def command(label,args):

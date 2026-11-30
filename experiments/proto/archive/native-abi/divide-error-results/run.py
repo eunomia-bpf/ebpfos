@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'online_cpus', 'forms', 'modes', 'trials', 'context', 'kind', 'mode', 'trial', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'input_lo', 'input_hi', 'divisor', 'output_lo', 'output_hi', 'fault', 'entries', 'trap', 'error', 'event', 'signal', 'frame_lo', 'frame_hi', 'saved_irq', 'exception_cpu', 'exception_pc', 'exception_hard', 'exception_irq', 'elapsed_ns', 'wait_ns', 'context_errors', 'timeout', 'cases', 'interrupts', 'faults', 'successes', 'zero_faults', 'overflow_faults', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'failures']
 

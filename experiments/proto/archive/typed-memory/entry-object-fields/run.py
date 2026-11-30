@@ -11,7 +11,7 @@ import traceback
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 KERNEL = ROOT / '.build/kvm-test-kernel-x86_64'
 HEADERS = ROOT / 'results/proto-active-helper-rebind-20261011-03/headers-and-build-source.tar.gz'
 SOURCES = ('abi.h', 'body.h', 'step.h', 'object.h', 'Makefile', 'probe.c',

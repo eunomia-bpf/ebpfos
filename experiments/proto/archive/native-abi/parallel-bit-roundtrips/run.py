@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'online_cpus', 'forms', 'widths', 'modes', 'masks', 'trials', 'bmi2_supported', 'sahf_supported', 'context', 'width', 'mode', 'mask_slot', 'trial', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'initial', 'source_input', 'mask_input', 'source_low', 'mask_low', 'population', 'compact_mask', 'initial_arithmetic', 'expected0', 'expected1', 'expected2', 'expected3', 'scatter_loses_value', 'gather_loses_value', 'output0', 'output1', 'output2', 'output3', 'source0', 'source1', 'source2', 'source3', 'mask0', 'mask1', 'mask2', 'mask3', 'armed0', 'armed1', 'armed2', 'armed3', 'returned0', 'returned1', 'returned2', 'returned3', 'elapsed0', 'elapsed1', 'elapsed2', 'elapsed3', 'value_errors', 'flag_errors', 'source_errors', 'wait_ns', 'context_errors', 'timeout', 'cases', 'interrupts', 'scatter_losses', 'gather_losses', 'zero_results_with_zf_clear', 'nonzero_results_with_zf_set', 'failures', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'error']
 

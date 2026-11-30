@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import argparse,gzip,json,re,statistics,subprocess,tempfile
 from pathlib import Path
-ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file());HERE=Path(__file__).resolve().parent
+ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file());HERE=Path(__file__).resolve().parent
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()

@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'vendor', 'device', 'identity', 'bar', 'bar_bytes', 'dma', 'allocation', 'bytes', 'destination', 'online_cpus', 'irq_line', 'mode', 'trial', 'generation', 'words', 'command_quiesced', 'status_quiesced', 'poison_quiesced', 'matches_quiesced', 'events_quiesced', 'scope_ns', 'command_joined', 'status_joined', 'matches_joined', 'events_joined', 'events', 'timeout', 'unexpected', 'guards', 'command_final', 'final_status', 'slow_waits', 'irq_status', 'command', 'matches', 'poison', 'hardirq', 'irq_disabled', 'pc', 'cpu', 'elapsed_ns', 'trials', 'joins', 'interrupts', 'failures', 'error', 'status', 'removed_notices', 'notice', 'model']
 

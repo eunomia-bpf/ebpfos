@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'online_cpus', 'workers', 'forms', 'opcodes', 'domains', 'width', 'trials', 'aligned', 'mode', 'opcode', 'domain', 'trial', 'initial', 'final', 'expected_final', 'serial_orders', 'memory_match', 'carry_hidden', 'cf0', 'cf1', 'cf2', 'cf3', 'bit0', 'bit1', 'bit2', 'bit3', 'elapsed0', 'elapsed1', 'elapsed2', 'elapsed3', 'cpu0', 'cpu1', 'cpu2', 'cpu3', 'pc0', 'pc1', 'pc2', 'pc3', 'arrived', 'wait_ns', 'context_errors', 'worker_timeouts', 'guard_errors', 'failures', 'cases', 'operations', 'nonserial_cases', 'memory_mismatches', 'hidden_cases', 'generation', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'error']
 

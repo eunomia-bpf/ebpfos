@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'layout', 'variant', 'slot', 'trial', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'window_irq', 'usable', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'usable_after', 'cr2_before', 'cr2_after', 'fault_offset', 'guard_delta', 'mask', 'ax_input', 'dx_input', 'ax_after', 'dx_after', 'address', 'address_after', 'fault', 'offset', 'copied', 'prepared_header', 'original_header', 'pattern0', 'pattern1', 'pattern2', 'pattern3', 'before0', 'before1', 'before2', 'before3', 'replacement0', 'replacement1', 'replacement2', 'replacement3', 'after0', 'after1', 'after2', 'after3', 'restored0', 'restored1', 'restored2', 'restored3', 'caller0', 'caller1', 'caller2', 'caller3', 'mxcsr_before', 'mxcsr_after', 'mxcsr_restored', 'caller_mxcsr', 'memory_changed', 'xcr0_before', 'xcr0_after', 'cr4_before', 'cr4_after', 'armed', 'returned', 'value_errors', 'flag_errors', 'elapsed_ns', 'context_errors', 'online_cpus', 'layouts', 'variants', 'slots', 'trials', 'supported', 'enabled', 'supported_mask', 'xcr0', 'enabled_size', 'avx_offset', 'avx_size', 'original_base', 'prepared_base', 'page_base', 'guard_unmapped', 'setup_errors', 'cases', 'pf_cases', 'successes', 'failures', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'error']
 

@@ -4,10 +4,10 @@ import argparse, base64, csv, gzip, io, json, re, shutil, subprocess, tarfile, t
 from pathlib import Path
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 HERE=Path(__file__).resolve().parent
-ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 def linux_guest(out, image, files, launch, append='', cpus=4, cpu_model='host'):
     """Run only the supplied small probe. Image is always read in place."""
     with tempfile.TemporaryDirectory(prefix='px3-',dir=out) as tmp:

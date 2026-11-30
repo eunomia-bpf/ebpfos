@@ -2,7 +2,7 @@
 """Extract only completed KVM observations; compare all result words."""
 from pathlib import Path
 import csv,gzip,json,re,subprocess
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 R=ROOT/'results/proto-typed-global-contexts-20261014-02'
 SELECTED=[('3120','ptrace_may_access'),('4530','cputime_adjust'),('4774','swake_up_one')]
 def read(p):return gzip.decompress(p.read_bytes()).decode()

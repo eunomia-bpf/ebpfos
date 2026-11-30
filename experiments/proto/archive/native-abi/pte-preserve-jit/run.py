@@ -2,7 +2,7 @@
 """One real typed PTE store, separate native and compiled KVM guests."""
 import argparse,gzip,importlib.util,json,subprocess,tarfile
 from pathlib import Path
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 IMAGE=ROOT/'.build/wk-typed-store-a79e8e343/image/arch/x86/boot/bzImage'
 def packed(p,b):p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(gzip.compress(b))
 def command(out,args,name):

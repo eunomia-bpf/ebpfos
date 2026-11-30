@@ -2,7 +2,7 @@
 """Use the retained native trace to select twenty functions, not a whole batch."""
 import csv,gzip,importlib.util,json,sys
 from pathlib import Path
-ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
+ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file())
 HERE=Path(__file__).resolve().parent
 def main():
  # Forward the same --compiler, --inventory, --boundaries, --out options to

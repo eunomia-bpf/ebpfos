@@ -2,7 +2,7 @@
 """Can exact stock JIT text from a mitigation-enabled image stand alone?"""
 import argparse,gzip,importlib.util,json,re,subprocess,tempfile
 from pathlib import Path
-ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file());HERE=Path(__file__).resolve().parent
+ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file());HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('machine_runner',HERE / '../koperation-instructions/run.py');helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--image',type=Path,default=ROOT/'.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage');a=p.parse_args()

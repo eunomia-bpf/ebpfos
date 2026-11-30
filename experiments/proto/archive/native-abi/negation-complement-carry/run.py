@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'forms', 'widths', 'modes', 'trials', 'online_cpus', 'sahf_supported', 'context', 'width', 'mode', 'trial', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'initial', 'receiver_input', 'initial_arithmetic', 'expected_output', 'expected_arithmetic', 'ordinary_expected_arithmetic', 'expected_receiver', 'ordinary_expected_receiver', 'carry', 'ordinary_carry', 'output', 'ordinary_output', 'receiver_output', 'ordinary_receiver_output', 'armed_arithmetic', 'ordinary_armed', 'returned_arithmetic', 'ordinary_arithmetic', 'flag_difference', 'value_errors', 'flag_errors', 'receiver_errors', 'elapsed_ns', 'ordinary_elapsed_ns', 'wait_ns', 'context_errors', 'timeout', 'cases', 'interrupts', 'values_equal', 'cf_differences', 'af_differences', 'receiver_differences', 'failures', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'error']
 

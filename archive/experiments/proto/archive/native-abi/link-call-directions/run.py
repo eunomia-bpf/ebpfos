@@ -2,7 +2,7 @@
 """Focused direct bindings; native and compiled run in separate KVM guests."""
 import argparse,gzip,importlib.util,json,resource,shutil,subprocess,traceback
 from pathlib import Path
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file());KERNEL=ROOT/'.build/kvm-test-kernel-x86_64';CANON=Path('/workspaces/canonical/20261006-2d3e88d9f')
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file());KERNEL=ROOT/'.build/kvm-test-kernel-x86_64';CANON=Path('/workspaces/canonical/20261006-2d3e88d9f')
 def pack(p,b):p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(gzip.compress(b))
 def main():
  resource.setrlimit(resource.RLIMIT_CORE,(0,0));p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--stage',choices=['build','native','compiled'],required=True);a=p.parse_args();out=a.out.resolve();out.mkdir(exist_ok=True);w=out/'work';w.mkdir(exist_ok=True);attempts=out/'attempts';attempts.mkdir(exist_ok=True);receipt=attempts/(str(len(list(attempts.iterdir()))+1).zfill(2)+'-'+a.stage);receipt.mkdir()

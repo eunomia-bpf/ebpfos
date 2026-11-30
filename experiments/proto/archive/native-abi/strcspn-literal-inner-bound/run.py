@@ -2,7 +2,7 @@
 """Recover actual literal reject bounds before cutting a string scan."""
 import argparse,csv,gzip,hashlib,importlib.util,json,resource,shlex,shutil,subprocess,traceback
 from pathlib import Path
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 CANONICAL=Path('/workspaces/canonical/20261006-2d3e88d9f')
 def packed(p,data):p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(gzip.compress(data))
 def command(out,args,name):

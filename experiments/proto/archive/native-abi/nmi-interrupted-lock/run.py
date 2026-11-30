@@ -2,7 +2,7 @@
 """Interrupted compiled ownership and nonblocking NMI acquisition under KVM."""
 import argparse,gzip,importlib.util,json,shutil,subprocess,tarfile
 from pathlib import Path
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 KERNEL=ROOT/'.build/kvm-test-kernel-x86_64'
 HEADERS=ROOT/'results/px3-percpu-context-exclusion-20261010-01/headers-and-build-source.tar.gz'
 def packed(p,b):p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(gzip.compress(b))

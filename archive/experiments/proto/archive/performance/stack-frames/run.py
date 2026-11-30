@@ -2,7 +2,7 @@
 """Read WK's stack failures; measure only those 17 units, never a whole batch."""
 import argparse,csv,gzip,json,re,shutil,subprocess,sys
 from pathlib import Path
-ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file());sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
+ROOT=next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file());sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 import run as wk
 HERE=Path(__file__).resolve().parent
 def main():

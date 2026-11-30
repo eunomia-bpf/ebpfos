@@ -2,7 +2,7 @@
 """Three actual Linux definitions, focused caller changes and separate KVM oracle."""
 from pathlib import Path
 import argparse,csv,gzip,hashlib,importlib.util,json,os,resource,shlex,shutil,subprocess,tarfile
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 IMAGE=ROOT/'.build/p-native-next-layer-bulk-20261014/image'
 NATIVE=ROOT/'.build/kvm-test-kernel-x86_64'
 SELECTED=[('3120','ptrace_may_access'),('4530','cputime_adjust'),('4774','swake_up_one')]

@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'dirty', 'context', 'layout', 'slot', 'trial', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'window_irq', 'usable', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'usable_after', 'mask', 'ax_input', 'dx_input', 'ax_after', 'dx_after', 'address', 'address_after', 'fault', 'offset', 'changed', 'first', 'last', 'legacy_changed', 'header_changed', 'avx_changed', 'outside_changed', 'header_mapped', 'xmm_mapped', 'header', 'saved0', 'saved1', 'pattern0', 'pattern1', 'xmm_before0', 'xmm_before1', 'xmm_after0', 'xmm_after1', 'caller_after0', 'caller_after1', 'xcr0_before', 'xcr0_after', 'cr4_before', 'cr4_after', 'armed', 'returned', 'value_errors', 'flag_errors', 'elapsed_ns', 'wait_ns', 'context_errors', 'timeout', 'online_cpus', 'dirty_modes', 'layouts', 'slots', 'trials', 'supported', 'enabled', 'supported_mask', 'xcr0', 'enabled_size', 'avx_offset', 'avx_size', 'page_size', 'page_base', 'guard_unmapped', 'setup_errors', 'cases', 'interrupts', 'gp_cases', 'pf_cases', 'successes', 'failures', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'error']
 

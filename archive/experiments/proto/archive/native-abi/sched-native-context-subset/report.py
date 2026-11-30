@@ -2,7 +2,7 @@
 """Compare unchanged source bodies and extract native-context KVM verdicts."""
 from pathlib import Path
 import argparse,csv,gzip,hashlib,importlib.util,json,re,struct
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 RT=ROOT/'.build/rt-scheduler-switch-20261015-05'
 def write(name,rows):
  with (HERE/name).open('w') as f:writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)

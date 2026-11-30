@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'online_cpus', 'dirty_modes', 'slots', 'trials', 'supported', 'enabled', 'supported_mask', 'xgetbv1', 'index1_read', 'xcr0', 'setup_errors', 'dirty', 'context', 'slot', 'trial', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'window_irq', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'index', 'value', 'ax_input', 'dx_input', 'cx_input', 'ax_after', 'dx_after', 'cx_after', 'fault', 'saved', 'observed', 'restored', 'xcr0_after', 'cr4_before', 'cr4_after', 'armed', 'returned', 'value_errors', 'flag_errors', 'elapsed_ns', 'wait_ns', 'context_errors', 'timeout', 'cases', 'interrupts', 'gp_cases', 'successes', 'failures', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'error']
 

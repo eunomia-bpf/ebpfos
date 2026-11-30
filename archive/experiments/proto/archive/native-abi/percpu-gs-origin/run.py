@@ -2,7 +2,7 @@
 """Native GS-origin measurements and eight small landed-rule loads."""
 import argparse,base64,gzip,hashlib,io,json,shutil,subprocess,sys,tarfile,time
 from pathlib import Path
-HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+HERE=Path(__file__).resolve().parent;ROOT=next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 sys.path.insert(0,str(ROOT/'tools'))
 from kvm_guest import GuestProcess
 NATIVE=ROOT/'.build/kvm-test-kernel-x86_64'

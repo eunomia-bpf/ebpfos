@@ -9,7 +9,7 @@ import tarfile
 from pathlib import Path
 from extract import extract
 
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file())
 HERE = Path(__file__).resolve().parent
 BOUNDS = [1,1,1]
 SHAPES = ['o1','s1','n1']

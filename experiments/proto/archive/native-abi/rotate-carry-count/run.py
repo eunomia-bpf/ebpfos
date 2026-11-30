@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'invocation', 'online_cpus', 'forms', 'widths', 'counts', 'modes', 'trials', 'sahf_supported', 'context', 'kind', 'width', 'count_slot', 'count', 'masked', 'steps', 'mode', 'trial', 'task_cpu', 'task_pc', 'cpu', 'pc', 'hard', 'irq_disabled', 'pf_disabled', 'cpu_after', 'pc_after', 'hard_after', 'irq_after', 'pf_after', 'initial', 'initial_arithmetic', 'armed_arithmetic', 'output', 'returned_arithmetic', 'expected_low', 'expected_output', 'expected_carry', 'flag_mask', 'expected_arithmetic', 'value_errors', 'flag_errors', 'upper_cleared', 'full_retained', 'all_flags_retained', 'elapsed_ns', 'wait_ns', 'context_errors', 'timeout', 'cases', 'interrupts', 'zero_steps', 'masked_zero', 'ring_zero', 'zero32', 'zero_upper_cleared', 'zero_full_retained', 'zero_flags_retained', 'one_masked', 'one_step_multibit', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model', 'failures', 'error']
 

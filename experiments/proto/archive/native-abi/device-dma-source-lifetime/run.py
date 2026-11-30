@@ -16,11 +16,11 @@ import tempfile
 import time
 
 import sys
-sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'AGENTS.md').is_file()) / "tools"))
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / 'tools/jobs/__init__.py').is_file()) / "tools"))
 from kvm_guest import GuestProcess
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / 'AGENTS.md').is_file())
+ROOT = next(p for p in HERE.parents if (p / 'tools/jobs/__init__.py').is_file())
 HEADER_REVISION = 'b809cfaaf37b'
 FIELDS = ['run', 'record', 'vendor', 'device', 'identity', 'bar', 'bar_bytes', 'dma', 'allocation', 'bytes', 'destination', 'online_cpus', 'invocation', 'mode', 'trial', 'generation', 'words', 'command_issued', 'command_before_mutation', 'command_after_mutation', 'command_completed', 'command_returned', 'source_old', 'source_new', 'returned_old', 'returned_new', 'returned_poison', 'unexpected', 'guards', 'context_errors', 'pc_during', 'cpu', 'scope_ns', 'completion_ns', 'return_ns', 'slow_waits', 'trials', 'joins', 'failures', 'error', 'status', 'removed_notices', 'notice', 'model']
 
