@@ -349,9 +349,11 @@ echo RT_COMPONENT_COMPLETE
             if archive.wait():
                 errors.seek(0)
                 raise subprocess.CalledProcessError(archive.returncode,archive.args,stderr=errors.read())
-    # Both arms use the same explicit clock contract. Check actual before/after
-    # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
-    args=qemu_command(image,initrd,'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs'+(' '+kernel_args if kernel_args else ''),
+    # Enforce the requested clock contract and retain actual before/after
+    # readbacks. An unforced stock control uses its kernel-selected clock.
+    args=qemu_command(image,initrd,'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0'+
+        (' clocksource=tsc tsc=reliable' if require_tsc else '')+' init=/init rootfstype=ramfs'+
+        (' '+kernel_args if kernel_args else ''),
         options=('-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib)),extra_qemu_args=input_args)
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image=str(image.resolve()))).encode())
     # Bound this guest against what is actually free. The queue checks memory
