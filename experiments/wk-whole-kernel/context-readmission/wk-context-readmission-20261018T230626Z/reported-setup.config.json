@@ -1,0 +1,22 @@
+{
+  "configuration_origin": "reported_settings",
+  "source_record": "analysis.md",
+  "provenance": "Settings transcribed from the original report and its named identity tables. Only explicitly recorded values are present. This does not restore retired raw inputs or establish a new execution.",
+  "settings": {
+    "guest_vcpus": 4,
+    "guest_memory_mib": 4096,
+    "llvm_version_reported": "18.1.3",
+    "bpf_isa_version_reported": 4,
+    "compiler_plugins_revision_reported": "95c4",
+    "instruction_limit": 1000000,
+    "subprogram_limit": 2048,
+    "image_sha256_reported": "68bcde363c4b5fa73d6c14d51fc7b6bc7dd0ebb4d17cae3289d344ec6c3215ac"
+  },
+  "input_records": [
+    "counts.csv",
+    "identities.csv",
+    "compiler-inputs.csv",
+    "selected-sources.csv",
+    "preparation.csv"
+  ]
+}
