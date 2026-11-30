@@ -815,3 +815,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA：VERIFY 已移除 timing_usable 筛选并发布保留行（ae28257fe7、4147d24737），未新跑 guest。source-export 36/40 导出，Native/AOT 8/9 对的作用域/共享执行 p99 比 0.912700/1.103749、TPS 比 1.047597/0.941760；packed 39/40 计时臂，10/9 对的执行 p99 比 1.168191/1.195978、完成间隔 p99 比 0.905062/0.764823、TPS 比 1.061280/1.276766。全部状态、findings、缺失臂与 2650 OOM 数字保留，case 3 现有数字收尾；此前 DATA 的 AOT/Native 进行中读数另列在摘要，不与同镜像作用域/共享比混用。
 
 2026-11-30 DATA：按论文评估的六组汇总现为 141 行；31 个原始 case 2 cohort 全部逐 job 保留时间列、host load 与执行/完整性状态。加入 2923 的 Linux/LLVM/npm 六项时间与 2936 的 nginx/PG 六项观测；其同次启动次序、未换函数 peer 的变化及非零 suite 状态均保留。记录路径和提交逐行列出；case 1 的配置/绑定/调试/Wine、LLVM/npm 三次 runner 状态以及 W2/W3 已补齐。
+
+2026-11-30 DATA（NI_RANDOM，2944 / e5f0e0d7dd）：on/off/split 的 nginx 18,897.15/20,972.18/20,201.48 req/s、p99 80.72/51.02/45.04 ms；CockroachDB 1,736.2/1,561.7/1,654.5 ops/s、p99 486.5/352.3/318.8 ms。六命令 rc 0、错误 0，两 publisher trusted 1 / verified 0。顺序窗口、共享状态和 host load1 max 19.77 与数字同时报告；2939 路径错误、2941 零 entry 及 2943 单 entry 结果已入摘要/总表。

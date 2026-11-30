@@ -45,6 +45,18 @@
 
 global-on 两负载吞吐均高于 default；作用域阶段两者吞吐均低。该本地组未复现上游 Arm 报告中负载方向相反的现象，所有六项观测及其运行条件均报告。
 
+**11-30 NI_RANDOM 的整机/作用域比较（2944，e5f0e0d7dd）**：`experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`、`newidle-results.csv`。同一四 vCPU guest，每阶段 nginx 200 连接与 CockroachDB v26.3.6 内置 kv（128 workers、60% reads）并发，预热 5 s、计时 20 s。以下是三个顺序窗口的六项观测；CockroachDB 的吞吐单位是 operations/s，不是 SQL TPS。
+
+| NI_RANDOM 设置 | nginx req/s | nginx p99 ms | CockroachDB ops/s | CockroachDB p99 ms | ops/errors |
+|---|---:|---:|---:|---:|---:|
+| global-on | 18897.15 | 80.72 | 1736.2 | 486.5 | 34749/0 |
+| global-off | 20972.18 | 51.02 | 1561.7 | 352.3 | 31240/0 |
+| nginx-on-cockroach-off | 20201.48 | 45.04 | 1654.5 | 318.8 | 33093/0 |
+
+六个计时命令、六个 warmup、三个 controller 全 rc 0；nginx 379,865/421,209/405,839 请求，CockroachDB 34,749/31,240/33,093 operations（共 99,082），所有应用错误 0。global-off 和 split 各实际加载 trusted 1 / verified 0，发布恢复 1/1、错误 0；原版 global-on 无 publisher。global-off 相对 global-on 提高 nginx 吞吐、降低 CockroachDB 吞吐；split 两服务 p99 都低于两个整机窗口。split 对 default：nginx 吞吐 +6.902%、p99 −44.202%，CockroachDB 吞吐 −4.706%、p99 −34.471%；对 global-off 分别 −3.675%/−11.721%、+5.942%/−9.509%。
+
+这是同次启动的顺序观测，包含数据库演进、共享 runqueue 与主机争用；发布与成员关系不证明每个 idle CPU 选中的函数体，trusted 执行不提供 verifier 证明。host load1 max 19.77、81 个样本、vCPU runnable wait 89,420.135437 ms / 93.51618857 s，内核 OOM/WARNING/BUG/Oops 0。此前 2939 投影路径错误 rc 1 / 0.488 s、2941 无独立符号的零 entry 结果 rc 0 / 7.078 s 均保留；2943 选择原有 resident caller 后产出 1 entry、rc 0 / 18.224 s（514e385049、e5f0e0d7dd）。
+
 ### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺漏洞/作用域臂）
 
 见第二节。
@@ -651,6 +663,11 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 
 | 运行 | 作业 | 记录与提交 | 数字 |
 |---|---|---|---|
+| NI_RANDOM 投影准备 | 2939 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`（c443b6c8f3） | rc 1、0.488 s；投影输入 basename 与 patch 路径不符，未编译、未启动 guest |
+| CockroachDB 应用准备 | 2940 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`（514e385049） | rc 0、3.201 s；官方 archive 149,614,860 B，二进制版本 v26.3.6，未编译应用 |
+| NI_RANDOM 原函数 producer | 2941 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`（514e385049） | rc 0、7.078 s、0 entry；sched_balance_newidle 在冻结 Native 内无独立符号，相关决策已内联 |
+| NI_RANDOM resident caller producer | 2943 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`（e5f0e0d7dd） | rc 0、18.224 s、peak PSS 480,728,064 B；产出原有 pick_next_task_fair 的 1 entry，无新增 native entry 或镜像构建 |
+| NI_RANDOM 整机与作用域 | 2944 | `experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md`、`newidle-results.csv`（e5f0e0d7dd） | on/off/split：nginx 18,897.15/20,972.18/20,201.48 req/s，p99 80.72/51.02/45.04 ms；CockroachDB 1,736.2/1,561.7/1,654.5 ops/s，p99 486.5/352.3/318.8 ms；99,082 operations、应用错误 0、六命令 rc 0；两 publisher 各 trusted 1、verified 0、发布恢复 1/1；load1 max 19.77 |
 | 上游 NEXT_BUDDY 整机与作用域 | 2932 producer / 2936 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`results.csv`（1f32d1e873） | off / on / nginx-only：nginx 15,379.62 / 16,235.99 / 9,001.65 req/s、p99 98.630 / 52.910 / 98.690 ms；PG 51,286.705400 / 54,286.696209 / 24,978.404606 TPS、平均 4.875 / 4.605 / 10.009 ms；六命令 rc 0、错误 0；两 publisher 各 trusted 1、发布恢复 1/1；load1 max 6.9 |
 | virtio-net 换成 v7.2-rc1（十对交替） | 2324/2325（11-23） | `virtio-ten-pairs-20261123/analysis.md`（acd954a799） | 101 个程序（96 入口 + 6 操作表）、40 臂干净、HTTP/Redis 字节 0 错；上游/镜像中位 Native 吞吐 0.983（p99 1.030）、AOT 0.995（0.993） |
 | virtio-net 同一次启动 11 段 10 次切换 | 2423（AOT）、2424（Native） | `component-within-boot-20261123/analysis.md`（9644c7d158） | 选中 HTTP 吞吐 Native 0.992269、AOT 1.035117；p99 1.026654、0.997394 |
