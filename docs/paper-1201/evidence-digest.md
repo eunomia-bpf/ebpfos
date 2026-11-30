@@ -258,6 +258,8 @@ eval.tex "What Keeps the Rest from Verifying" 用的是 numbers.tex 的宏：02-
 
 前置记录同样保留：2929 rc 1、template oracle ConnectionReset104，原版预热 1 请求/5.01 s（0.20 req/s）、39 read errors / 1 timeout，无时延样本；2931 无组件诊断 rc 1、0 请求/5.01 s、81 read errors，31 UID 查找失败 / 31 child abort / 31 缺 unwind 库；修复运行依赖后 2935 rc 0，2 个实际 fast GET / 8,604 B，7 类 fallback 与 fragmented input 匹配，完整性 0 错、trusted 2 / 发布恢复 2/2、正常关闭 0 / 进程 socket 0。2935 的 leader-ID wakeup 0 只覆盖 7 个 leader，未完整覆盖 event-MPM worker TID；其预热 68,029 请求/5.10 s、13,340.72 req/s、p99 13.92 ms 是准备观测，不能代替 cohort 计时或说明零 worker wakeup。
 
+**11-30 Memcached 的准备记录（2969 / host，2bbd07fd9c）**：`experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`。2969 官方包暂存 rc **0**，包版本 memcached **1.6.24-1ubuntu0.3** 与 memtier **2.6.1**；随后 host 的 client --version rc **127**，缺 libevent core/extra/pthreads/openssl 四项运行依赖，原诊断保留，同一 package staging 已补这些依赖。该阶段 guest、吞吐和 p99 观测均未产生；结果 CSV 的这两行是准备/诊断。计划的 immutable key:1 / 256 B GET 与原策略 nginx 对照尚未成为运行结果（91298fb080）。
+
 ### Case 2 agent 以普通用户改自己的内核 —— 部分
 
 计划的决定性数字：
@@ -778,6 +780,8 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | case 1 Native 调试 | 2209 | `experiments/case1-per-process-config/debug-20261123/analysis.md`（10c8e95a68） | 原版/调试版 nginx 吞吐比 0.959，host load1 max 11.35；PID 109 的注入链损坏触发 Linux list checker WARNING，debugger 恢复 8 B 链接并改返回值后继续 |
 | case 1 AOT 调试 | 2216 | `experiments/case1-per-process-config/debug-20261123/analysis.md`（10c8e95a68） | 原版/调试版 nginx 吞吐比 1.018，host load1 max 36.22；PID 100 同样触发 checker；检出与 debugger 修复分别报告 |
 | case 1 Wine64 八臂 | 2150/2154/2151/2155/2156/2157/2158/2159；reader 2172 | `experiments/case1-per-process-config/wine-20261123/analysis.md`、`config.json`（9f5017bf63） | 16 workers 的 16,384 值全一致；每镜像 machine-off/on、process-tree/cgroup 的 selected/peer 映射为 0/0、1/1、1/0、1/0；四个作用域发布 trusted 1、verified 0、发布恢复 1/1；registry 不依赖 page 0 映射 |
+| case 1 Memcached 官方包准备 | 2969 | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（2bbd07fd9c） | rc 0；暂存 memcached 1.6.24-1ubuntu0.3 与 memtier 2.6.1 官方 deb；未安装系统服务、未构建镜像；guest 吞吐/p99 未测 |
+| case 1 Memcached client 运行依赖诊断 | host（无 guest） | `experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md`、`results.csv`（2bbd07fd9c） | client --version rc 127；缺 libevent core/extra/pthreads/openssl 四项运行依赖；同一 staging 已补依赖；rps/p99 未测 |
 | case 1 Apache 应用准备 | 2927 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 0；Apache 2.4.58-1ubuntu8.20、APR 1.7.2-3.1ubuntu0.1、APR-util 1.6.3-1.1ubuntu7.1，1,539 kB 包；未编译组件/镜像 |
 | case 1 Apache 首次 preflight | 2929 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1、ConnectionReset104；原版预热 1 请求/5.01 s（0.20 req/s）、39 read errors / 1 timeout，时延样本缺失；trusted 2、发布恢复 2/2、错误 0；关闭后 sockets 0 |
 | case 1 Apache 原版诊断 | 2931 | `experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md`、`results.csv`（5e9fdf0f4d） | rc 1；0 请求/5.01 s、81 read errors / 0 timeout；31 UID 查找失败、31 child abort、31 缺 libgcc_s unwind；无组件；正常关闭 0 / sockets 0 |
