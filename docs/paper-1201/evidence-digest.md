@@ -1268,6 +1268,37 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 
 **DNS官方client线程口径与plan review**（fea24d43c2、2cfef0f0be）：官方per_thread分配下，4thread groups对应 **8sender/receiver OS threads**，**4total sockets/4total outstanding**，每connection一个outstanding；Unbound独立 **4threads**。官方latency行是average与同一行括号(min,max)，adapter读取该格式并保留RCODE，不合成p99。Fresh PLAN REVIEW及actual-code followup无blocking defect；确认原local-data TTL使用time0、private reply ID patching和同connection Native oracle委派的计划语义。此为guest前review/解析修正，不是新科学结果或cohort replay；actual producer/有限预检待执行。
 
+**历史isolated-entry rt-live final stages补列**（fdfdbcfadf、b547e0953c）：ORG转录原parent配置并索引原CSV，未新增compile/load/guest执行。原final entry verdict标签 **preflight04**，execution标签 **paired05**；**4vCPU/1,024MiB**，image SHA256 `ce79bfa9328c654e6c419cf3bc79c91659e4e7bfae683a8b8f137cfa3f31f134`。Manager revision **88fc8c514/LLVM18.1.3/instruction limit1,000,000**，input unit compiler_id **1496379919**，source identities在reported-parent.config.json。均是历史parent-reported settings，不是11-30冻结镜像或本轮预算修改。
+
+下表保留原fields；all/scheduler/busybox scopes重叠，不相加。替换体逐个驻留，配置no-op bodies及unexercised publications均在原functions.csv可见；原差分结果不确立joint kernel replacement或whole-image source equivalence。原calls/costs/host controls各自scope仍保留：
+
+| scope | selected_own_admitted | entry_verified | published | running_in_place | both_versions_executed | differential_failed | unexercised | activation_refused |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | 232 | 20 | 19 | 14 | 14 | 0 | 5 | 1 |
+| scheduler | 142 | 4 | 4 | 4 | 4 | 0 | 0 | 0 |
+| busybox | 100 | 18 | 18 | 14 | 14 | 0 | 4 | 0 |
+
+**原whole-call observations**：仅原wholly-version2窗口；separate-run traces包括调度/observation/BPF stats开销，带符号delta不解释为独立因果加速。完整costs.csv的ratio/p90及calls.csv分布仍原样链接在原记录；下表保留每个函数样本数、median/delta和p99，单位ns：
+
+| function | Native samples | compiled samples | Native median | compiled median | median delta | Native p99 | compiled p99 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| fault_in_kernel_space | 12474 | 12461 | 100.0 | 180.0 | 80.0 | 871.0 | 1370.0 |
+| copy_from_kernel_nofault_allowed | 228 | 228 | 300.0 | 475.0 | 175.0 | 4102.229999999991 | 5152.999999999999 |
+| pid_child_should_wake | 149 | 148 | 1251.0 | 1440.0 | 189.0 | 3600.200000000002 | 19930.00000000001 |
+| sigaction_compat_abi | 601 | 601 | 391.0 | 340.0 | -51.0 | 3621.0 | 5270.0 |
+| __x64_sys_rseq | 113 | 113 | 1641.0 | 2550.0 | 909.0 | 3519.8 | 6979.679999999996 |
+| vruntime_eligible | 664 | 763 | 420.0 | 800.0 | 380.0 | 2834.7 | 6727.6 |
+| arch_cpu_idle_exit | 504 | 592 | 820.0 | 1310.0 | 490.0 | 2078.5699999999974 | 105011.00000000013 |
+| __accumulate_pelt_segments | 589 | 665 | 461.0 | 550.0 | 89.0 | 2977.8000000000006 | 3331.560000000002 |
+| swake_up_one | 29 | 35 | 8832.0 | 10311.0 | 1479.0 | 80498.95999999999 | 282629.1399999992 |
+| rcu_gp_slow | 102 | 90 | 100.0 | 200.0 | 100.0 | 3358.999999999999 | 7644.809999999996 |
+| is_mergeable_anon_vma | 113 | 113 | 1641.0 | 2100.0 | 459.0 | 3733.7999999999997 | 6147.28 |
+| __zone_watermark_ok | 336 | 407 | 500.0 | 1010.0 | 510.0 | 3212.999999999998 | 6847.0 |
+| inode_just_drop | 276 | 276 | 415.0 | 380.0 | -35.0 | 3351.0 | 6467.75 |
+| pid_delete_dentry | 225 | 225 | 930.0 | 1200.0 | 270.0 | 3953.759999999996 | 4291.199999999997 |
+
+原cost-distribution记录 **14functions**，per-function median delta的p10 **-0.4999999999999929ns**、median **229.5ns**、p90 **789.3000000000004ns**、minimum **-51.0ns**、maximum **1479.0ns**；两项delta较低、十二项较高，未把函数/cut的样本当作独立应用运行。DATA核对原24count rows/14cost rows/1distribution row，未执行fresh replay。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1599,6 +1630,8 @@ Global与PG-only的五类吞吐都高于image；PG-only的五类吞吐都低于g
 | 历史whole-image open-boundary census | wk-open-image-20261018T032107Z | `experiments/wk-whole-kernel/open-image/wk-open-image-20261018T032107Z/analysis.md`、`counts.csv`、`reported-setup.config.json`（b936aa6eb8、cd6451efb2） | total/completed20965/20965、pending0，compiled11187/own-body admitted4573/complete-load admitted4494、entries executed0；4vCPU4096MiB/compiler e98bb0237fc343adeb66ee1a3af148ac85b7f790，checked Native imports；不测closed image/执行/每call代价，新增索引无新运行 |
 | 历史whole-image open-boundary census | wk-open-image-20261018T152115Z | `experiments/wk-whole-kernel/open-image/wk-open-image-20261018T152115Z/analysis.md`、`counts.csv`、`reported-setup.config.json`（b936aa6eb8、cd6451efb2） | total/completed20965/20965、pending0，compiled11247/own-body admitted4672/complete-load admitted4594、entries executed0；4vCPU4096MiB/compiler 95c4f4e871d4d367fbe94ce23d12458c02292843，checked Native imports；不测closed image/执行/每call代价，新增索引无新运行 |
 | 历史context-transfer readmission | wk-context-readmission-20261018T230626Z | `experiments/wk-whole-kernel/context-readmission/wk-context-readmission-20261018T230626Z/analysis.md`、`counts.csv`、`reported-setup.config.json`（b936aa6eb8、cd6451efb2） | selected46、host-context22/storage24、compiled22/own-body12/complete objects11/own-positive helper refused1；successful KVM1/QEMU attempts2/pre-guest source failure1；new links/witnesses/closure0，entry-context阻止发布执行；4vCPU4096MiB/LLVM18.1.3/BPFv4/plugins95c4，历史设置/retired raw与当前冻结镜像分开 |
+| 历史isolated-entry final entry verdicts | rt-live preflight04（原标签） | `experiments/rt-live/data/analysis.md`、`counts.csv`、`reported-parent.config.json`（fdfdbcfadf、b547e0953c） | 4vCPU1024MiB；all selected232/entry_verified20/published19/unexercised5/activation_refused1，scheduler142/4/4/0/0，busybox100/18/18/4/0；scopes重叠不求和，原configured no-op/unexercised保留，非新load或当前image普查 |
+| 历史isolated-entry both-version执行与whole-call observations | rt-live paired05（原标签） | `experiments/rt-live/data/analysis.md`、`counts.csv`、`costs.csv`、`cost-distribution.csv`（fdfdbcfadf、b547e0953c） | all running/bothversions14/14、differential_failed0；scheduler4/4/0、busybox14/14/0，scopes重叠；14whole-call median deltas中位229.5ns/min−51/max1479，完整14函数样本数/median/p99见上表；逐个resident/separate-run traces含观测开销，不赋joint-kernel/source-equivalence或独立因果性能结论 |
 | 103 对真实修复的分组重核 | 无 guest | `defect-pairs-20261128/analysis.md`（11398c714f） | 103 对里两端都拒 **26**、两端都过 **11**、0 个"拒→过"，其余 66 对至少一侧未定（基础设施/基础设施 28、无记录 22、不完整 5、拒/基础设施 9、基础设施/拒 1、不完整/拒 1） |
 | 103 对七次重放（132 版本槽） | 2455/2469/2470/2471/2488/2659–2660/2749/2796/2799 | `component-frontend-evidence-20261129/verdict-summary.json`、`pair-verdicts.csv`（0eeb7bb40c） | 132 个版本槽：87 拒 / 13 verified / 26 输入缺失 / 5 加载基础设施 / 1 不完整；pair 级 69 双拒 / 17 双验 / 1 拒→验 / 16 未定，fully_decided 85、verdict_pairs 87、changed_hunk_pairs 1 |
 | 上游内存安全修复 40 对 | MS031 等 | `memory-safety-fixes-20261127/analysis.md`（292a673a6e） | 80 个半边：普通拒绝 66 / 普通通过 9 / 符号解析失败 2 / 生产失败 3；成对双拒 32、双过 4、**旧拒新过 1**、双基础设施失败 1、生产不完整 2 |
