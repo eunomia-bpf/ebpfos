@@ -168,6 +168,25 @@ BBR3018为load-only，worker rc **0**、**4.455794021s**，controller **1**、tr
 
 后续CUBIC计划把同一已批准Native bootstrap固定覆盖image/requested-upstream/restored三个30s窗，保留20ms buffering、payload/data检查、deadline及post-drain witness；不能将该baseline说成没有bootstrap的镜像。BBR在 **3018无map/population−22→3020缺private units→3027完整map创建EPERM** 三个不同blockers后已报告coordinator，source未再添加BBR运行。共享permission diagnosis没有解决BBR fresh-state、socket绑定或继承旧CUBIC callbacks的问题；本条不提供BBR性能数据。
 
+**CUBIC v6.12 的nginx task-view实测（3035，a08e297386）**：一个4-vCPU/4,096-MiB真实KVM，两个NIC均为20ms QEMU periodic buffer，保持相同payload/commands/deadlines；不是netem恒定rate/loss。三计时窗全部完成，但job rc **1** / **162.406202155s**，端到端数据contract失败。已批准map_create bootstrap固定贯穿全部phase：实际 **1trusted、1global entry linked、restored0**，link持有到VM shutdown，不声称bootstrap rollback。baseline是带此bootstrap的image-CUBIC，随后v6.12 task view，再恢复image-CUBIC。
+
+| Operation | Image-CUBIC rps | v6.12 task view rps | Restored rps | Image p99 ms | v6.12 p99 ms | Restored p99 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| nginx | 19.700000000 | 19.366666667 | 19.758939697 | 608.677301 | 709.923847 | 458.124660 |
+| redis | 116.533333333 | 116.200000000 | 118.586958483 | 111.078278 | 113.174161 | 74.040185 |
+| redis-set | 57.933333333 | 58.066666667 | 59.410100302 | 113.257124 | 115.269165 | 73.584046 |
+| redis-get | 58.600000000 | 58.133333333 | 59.176858181 | 102.130785 | 103.864800 | 75.146079 |
+
+请求数依次：nginx **591/581/593**，Redis combined **3,496/3,486/3,559**、SET **1,738/1,742/1,783**、GET **1,758/1,744/1,776**；issue-time窗口时长 **30/30/30.01173185929656s**。每phase保留 **8 HTTP + 8 Redis** 个跨结束边界的迟完成，p99按nearest-rank、issue时刻半开区间计算。对first image的描述变化为nginx RPS **−1.692047377%** / p99 **+16.633862612%**，Redis combined **−0.286041190%/+1.886852261%**；restored p99低于两个先前窗。固定顺序、cache/startup、周期batch与共享host条件保留，不作独立因果或性能优越结论。
+
+candidate raw receipt实际 **6trusted/0verified**，entries linked/restored **6/6**、operations **1/1**、target VAR **77704** / map **21** populated=true，transaction/publication/restoration/refusal/pipeline errors **0**。这是实际替换与回滚结果，与另一个bootstrap回执分开。function_counts.verified=6是inventory标注，arena compat隔离不提供验证。outer result upgrade_executed=true、passed=false；host-only client report的upgrade_executed=false是client模板字段（a08e297386的network.py），不作为publication判定。
+
+硬件observer在候选 **cubictcp_cong_avoid/program61** 的JIT内命中，task **nginx/PID115**；RDI解出 **AF_INET/family2、local8080/peer58614**，匹配持续连接的selected HTTP **worker2**。alternate RDI-pointee decode为ValueError，保留为诊断失败，不当第二个socket hit。最后primary completion **10530058.957990885** < drain **10530058.959174728** < witness start **10530059.216713317** < hit **10530059.382895380**；停止CPU的观察不延迟这些primary请求。这证明一个callback/socket被观测到执行，不证明全部6callbacks、全部socket归属、Redis/softirq immunity或语义等价。
+
+HTTP continuity/payload errors **0**，Redis GET payload errors **0**；**4** 个SET workers在restored窗后WAIT1/10000失败。512键中 **256 writer keys** 的aggregate master-or-replica比较失败、**256 read keys** 通过；未保留per-end值，不能把全部mismatch归给replica。full/partial sync deltas0、link up不证明最后writes已正确复制；CSV错误列为whole-connection lifetime，不按phase/combined和SET重复求和。端到端失败与source/body激活、计时数据分别保留。
+
+host load1 max **1.72**、**128 samples/145.521600485s**；guest steal0和缺少vCPU wait不证明无争用。独立结果review完成，DATA另从16份原latency文件复算 **12/12** counts/rates/p99及迟完成，核对candidate/bootstrap回执、socket/worker关联、时序和host错误计数；全部匹配。3035与失败3017的各窗口并列，不以这一次替换命中或吞吐方向宣称verifier安全、全面socket隔离或performance gain；未新增unchanged replay。
+
 ### 2. 五个 case study 各自的决定性数字 —— 部分（case 3、case 5 缺漏洞/作用域臂）
 
 见第二节。
@@ -1113,6 +1132,7 @@ operator：「还有啥 osdi 需要的 case 还没做? 是不是有啥在一直�
 | TCP standard helper refresh | 3030 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3030.json`（7cbb20740d） | rc0；刷新后仍正确type35，没有新socket或应用性能数据 |
 | CUBIC helper-refresh后recomposition | 3031 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`receipt-3031.json`（7cbb20740d） | rc0，6entries/6rows、type35；与map_create dispatch依赖分别记 |
 | CUBIC已批准bootstrap load/publish/restore | 3034 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`transaction-3034.json.gz`、`receipt-3034.json`（7cbb20740d） | 4vCPU/4096MiB、复用1963Native map_create包；worker/controller/transaction0，6trusted0verified、populatedtrue、VAR77704/map5、entries6/6/operations1/1、全部相关errors0；bootstrap保持VM生命周期，无socket或新性能结论 |
+| CUBIC v6.12 nginx task-view 三窗执行 | 3035 | `experiments/perf/tcp-congestion-20261130/analysis.md`、`results-3035.csv`、`result-review-3035.md`（a08e297386） | 4vCPU/4096MiB、bootstrap1trusted贯穿全窗；worker1/162.406202155s、12行计时完整；nginx19.7/19.366666667/19.758939697rps、Redis116.533333333/116.2/118.586958483ops/s；候选6trusted0verified/entries6/6/ops1/1/VAR77704-map21/errors0，一个PID115-program61-nginx socket8080↔58614 hit；4WAIT错误/256of512键不符，不能称端到端成功或性能收益；全部分项p99/时序/限界见§一 |
 | 上游 NEXT_BUDDY 整机与作用域 | 2932 producer / 2936 | `experiments/perf/realtime/scheduler-scopes-20261130/analysis.md`、`results.csv`（1f32d1e873、40a0d39bb4） | off / on / nginx-only：nginx 15,379.62 / 16,235.99 / 9,001.65 req/s、p99 98.630 / 52.910 / 98.690 ms；PG 51,286.705400 / 54,286.696209 / 24,978.404606 TPS、平均 4.875 / 4.605 / 10.009 ms；六命令 rc 0、错误 0；两 publisher 各 trusted 1、发布恢复 1/1；load1 max 6.9；同一 guest 按 off/on/split 顺序，服务/数据库持续存活，各 5 s 预热/20 s 计时，实际重叠 20.79/20.14/20.16 s；nginx server/client 同 scope，PG server/client 保留 default，无新运行 |
 | virtio-net 换成 v7.2-rc1（十对交替） | 2324/2325（11-23） | `virtio-ten-pairs-20261123/analysis.md`（acd954a799） | 101 个程序（96 入口 + 6 操作表）、40 臂干净、HTTP/Redis 字节 0 错；上游/镜像中位 Native 吞吐 0.983（p99 1.030）、AOT 0.995（0.993） |
 | virtio-net 同一次启动 11 段 10 次切换 | 2423（AOT）、2424（Native） | `component-within-boot-20261123/analysis.md`（9644c7d158） | 选中 HTTP 吞吐 Native 0.992269、AOT 1.035117；p99 1.026654、0.997394 |
