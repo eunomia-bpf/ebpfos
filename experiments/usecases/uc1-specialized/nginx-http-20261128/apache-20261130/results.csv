@@ -56,3 +56,5 @@ host,preflight-prepare-only,0,,candidate,,,,shell syntax and dependency staging
 2937,paired-difference,0,2,candidate-minus-control,nginx-neighbour,11878.080000000002,-4.62,rps_percent=97.713882385;p99_percent=-47.727272727
 2937,paired-difference,0,3,candidate-minus-control,nginx-neighbour,11770.66,-5.46,rps_percent=106.051345074;p99_percent=-52.753623188
 2937,paired-difference,0,4,candidate-minus-control,nginx-neighbour,6067.580000000002,-1.92,rps_percent=36.200476700;p99_percent=-27.785817656
+3088,normal-tier-candidate,0,,candidate,apache,55699.48,14.91,"actual verified1/trusted1;tcp_close verified,inet_accept trusted;linked/restored2/2;publication/restoration errors0/0;integrity mismatches0;socket entries0;host load1max7.3;runqueue_ms57432.698796"
+3088,normal-tier-candidate,0,,candidate,nginx-peer,11527.73,31.54,"actual verified1/trusted1;tcp_close verified,inet_accept trusted;linked/restored2/2;publication/restoration errors0/0;integrity mismatches0;socket entries0;host load1max7.3;runqueue_ms57432.698796"

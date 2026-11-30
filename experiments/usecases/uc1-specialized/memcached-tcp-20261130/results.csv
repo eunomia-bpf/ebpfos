@@ -31,3 +31,5 @@ host,preflight-prepare-only,0,,,memcached,,,startup readiness repair and actual 
 2984,paired-median,0,all5,candidate-control,nginx-original-neighbour,2380.649999999998,-1.0599999999999996,throughput_pct=11.555369814062733
 2984,post-timing-cleanup,0,all10,all,memcached,,,10missingPIDfile+10kill-noPID diagnostics after normal shutdown/drain;raw retained
 2984,host-observation,0,1and3,control,host,,,8missing final vCPU observations;runqueue waits are last-readable intervals
+3089,normal-tier-candidate,0,,candidate,memcached,64157.31,9.343,"actual verified1/trusted1;tcp_close verified,inet_accept trusted;linked/restored2/2;publication/restoration errors0/0;integrity mismatches0;socket entries0;host load1max7.3;runqueue_ms53478.906724"
+3089,normal-tier-candidate,0,,candidate,nginx-peer,12263.48,31.6,"actual verified1/trusted1;tcp_close verified,inet_accept trusted;linked/restored2/2;publication/restoration errors0/0;integrity mismatches0;socket entries0;host load1max7.3;runqueue_ms53478.906724"

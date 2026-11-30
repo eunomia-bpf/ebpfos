@@ -249,3 +249,35 @@ packages,same original candidate30s workload and peer,VIEW/kvm/2GiB
 references. Available memory before submission26GiB. Request ownership
 and exact commands are read from their own trial files. Their actual tiers,
 publication and service observations are pending at submission.
+
+
+The candidate service receipts3088/3089 complete rc0. Each changes
+0verified/2trusted to1verified/1trusted:tcp_close verified,inet_accept
+trusted. Each publishes/restores2/2,errors0/0,refused0,pipelinebugs0.
+Apache55699.48req/s,p9914.91ms;peer11527.73/31.54ms. Memcached
+64157.31GET/s,p999.343ms;peer12263.48/31.60ms. All numeric rows
+are appended to the existing service results.csv/analysis.md.
+
+|Component|Prior actual V/T|Normal diagnostic V/rejected|New actual V/T|
+|---|---:|---:|---|
+|preemption sched_tick|0/1|0/1|no new service load|
+|HTTP reply|0/2|1/1|1/1,3088|
+|Memcached reply|0/2|1/1|1/1,3089|
+|slab zeroing|0/2|0/2|no new service load|
+|NEXT_BUDDY|0/1|0/1|no new service load|
+|NI_RANDOM|0/1|0/1|no new service load|
+|WAKEUP_PREEMPTION|0/1|0/1|no new service load|
+|TTWU_QUEUE-off|0/1|1/0|1/0,3085|
+
+Three of11program identities have normal accepted bodies;8retain their
+first unchanged-Linux-path refusals. Three service continuations establish
+actual verified execution for those accepted roots,including two mixed
+reply graphs. No replacement body was rewritten:every first refusal is
+in an unchanged path. Image/verifier/kernel/Native stay fixed.
+
+A fresh independent result reviewer checked original benchmark outputs,
+actual publications and counters for3085/3088/3089 and the diagnostic
+records. Verdict:valid supporting component evidence,partial verification
+migration,0blocking findings. Initial PG warmup0transactions,fixed order,
+shared host and Memcached4missingfinalvCPUsamples remain limits. No
+verification-layer throughput causality or all-verified reply graph claim.

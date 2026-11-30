@@ -40,3 +40,25 @@ All-arm host load1 maximum range3.30–6.26;four-vCPU observed runqueue wait14.7
 Independent raw review also found all10arms retain1missingpidfile diagnostic in controller.stderr and1kill-without-PID diagnostic in outer-shutdown.stderr after successful in-guest shutdown/drain removed the PID file. These are post-timing redundant cleanup errors,not measurement failure;raw remains and no arm is replayed. The outer fallback shutdown now runs only while its PID file exists.
 
 Fresh independent result review opened all10vendorJSON/text and peerwrk logs,actual QEMU command and recorded input size/mtime,cgroups,receipts,byte files,stderr andhost samples. It independently reproduced all paired statistics and totals,confirmed22803635GET/0ConnectionErrors/0misses and the bounded supporting protocol-extension conclusion. No additional run or baseline was needed. Aggregate counter agreement is not a one-to-one attribution proof.
+
+
+## Normal-tier candidate,job3089,2026-11-30
+
+The existing candidate workload runs once for30s,with its original
+neighbour and unchanged objects. Previous Native controls and five-pair
+cohort remain. The actual graph changes0verified/2trusted to1verified/
+1trusted:tcp_close verified,inet_accept trusted. Its unchanged Linux
+prefix is rejected before the new receive hook. Both roots load/bind0,
+2linked/2restored,publication/restoration errors0/0,refused0,pipelinebugs0.
+
+|Service|Rate|p99ms|
+|---|---:|---:|
+|memcached|64157.31|9.343|
+|nginx-peer|12263.48|31.6|
+
+Queue/controller/benchmark/complete rc0;both benchmark commands0,
+integrity mismatches0,shutdown0,final socket entries0. Requests1924725,fast-path counter hits1924725,queued bytes542772450.
+Host load1max7.3,runqueue wait53478.906724ms,window30.588251072s/28samples;vCPU sampled span28.779491928s,4finalvCPU samples missing.
+Counter/window boundaries and host contention remain. This mixed graph
+and single candidate window cannot isolate a verification-layer performance
+effect. Raw:/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130/memcached-service.

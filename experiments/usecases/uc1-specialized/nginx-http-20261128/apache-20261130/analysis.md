@@ -57,3 +57,25 @@ The measured scope is one fixed 40-byte GET, one immutable 4096-byte object, thi
 A fresh independent reviewer recomputed all twenty Apache/neighbour wrk logs and confirmed every RPS/p99 and paired statistic. Input size/mtime records agree for the frozen image, Apache, wrk and candidate objects; actual 4-vCPU/2048-MiB KVM pinning and cgroups were confirmed. The review supports this fixed-request third-service result as additional RQ evidence, subject to the counter, wakeup, host-variation and lifecycle boundaries above. No repeat was requested or run.
 
 Raw evidence is reachable through untracked results/apache-http-20261130, a link to the one persistent tree raw/apache-http-20261130, including earlier failures and cohort. Queue 2937/trial1796037888630484709 returned 0. Raw guest logs remain compressed. Full arm, counter, host and paired numbers are in results.csv; no result selection rule is applied. No paper edit or benchmark/image rebuild occurred.
+
+
+## Normal-tier candidate,job3088,2026-11-30
+
+The existing candidate workload runs once for30s,with its original
+neighbour and unchanged objects. Previous Native controls and five-pair
+cohort remain. The actual graph changes0verified/2trusted to1verified/
+1trusted:tcp_close verified,inet_accept trusted. Its unchanged Linux
+prefix is rejected before the new receive hook. Both roots load/bind0,
+2linked/2restored,publication/restoration errors0/0,refused0,pipelinebugs0.
+
+|Service|Rate|p99ms|
+|---|---:|---:|
+|apache|55699.48|14.91|
+|nginx-peer|11527.73|31.54|
+
+Queue/controller/benchmark/complete rc0;both benchmark commands0,
+integrity mismatches0,shutdown0,final socket entries0. Requests1675619,fast-path counter hits1675648,queued bytes7208637696.
+Host load1max7.3,runqueue wait57432.698796ms,window30.066688015s/27samples;vCPU sampled span30.066688015s,0finalvCPU samples missing.
+Counter/window boundaries and host contention remain. This mixed graph
+and single candidate window cannot isolate a verification-layer performance
+effect. Raw:/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130/apache-service.
