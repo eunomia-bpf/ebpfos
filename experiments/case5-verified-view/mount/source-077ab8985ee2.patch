@@ -1,0 +1,12 @@
+diff --git a/dir.c b/dir.c
+index a7a393b04277a9..3cd8194cbb1df1 100644
+--- a/dir.c
++++ b/dir.c
+@@ -188,7 +188,6 @@ struct dentry *ovl_create_real(struct ovl_fs *ofs, struct dentry *parent,
+ 			if (!err && ofs->casefold != ovl_dentry_casefolded(newdentry)) {
+ 				pr_warn_ratelimited("wrong inherited casefold (%pd2)\n",
+ 						    newdentry);
+-				end_creating(newdentry);
+ 				err = -EINVAL;
+ 			}
+ 			break;

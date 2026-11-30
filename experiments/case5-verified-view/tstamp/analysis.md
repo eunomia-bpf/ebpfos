@@ -452,3 +452,18 @@ returns1 outside1618 and inside1622 with frozen definitions; its separate
 selftest update is not itself a published kernel function replacement.
 Further rows need their own source/test and runtime evidence before
 contributing to the difference count; the full inventory is in progress.
+
+
+The next component preparations cover six retained production changes:
+528b383dc35d (__detach_mounts),8189ab688f5a (step_into_slowpath),
+7eb84d54fac5 (__legitimize_mnt and mntput_no_expire),01cbebb42070
+(__detach_mounts),077ab8985ee2 (ovl_create_real),and21b9aa3b8025
+(ovl_permission):six fix versions and seven requested entry bodies.
+Their source-<commit>.patch inputs beside mount/results.csv contain only
+the selected production translation-unit diff. The three patch path
+headers use the source basename, matching the existing producer's flat
+projection input. Original upstream evidence stays in the retained patch
+files; test-message delay patches are not proposal inputs. Namespace and
+overlayfs headers remain the frozen inputs, so header/layout dependencies
+will appear as actual preparation results. These are host component jobs;
+the table's guest exit-code cells stay unchanged until a guest runs.

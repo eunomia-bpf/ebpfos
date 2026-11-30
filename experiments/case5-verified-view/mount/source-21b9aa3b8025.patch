@@ -1,0 +1,12 @@
+diff --git a/inode.c b/inode.c
+index 00c69707bda984..f59db57dfd55c9 100644
+--- a/inode.c
++++ b/inode.c
+@@ -306,7 +306,7 @@ int ovl_permission(struct mnt_idmap *idmap,
+ 	 * Check overlay inode with the creds of task and underlying inode
+ 	 * with creds of mounter
+ 	 */
+-	err = generic_permission(&nop_mnt_idmap, inode, mask);
++	err = generic_permission(idmap, inode, mask);
+ 	if (err)
+ 		return err;
