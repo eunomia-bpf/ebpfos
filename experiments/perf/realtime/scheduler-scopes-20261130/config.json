@@ -1,0 +1,32 @@
+{
+  "question": "Coexisting upstream scheduler decisions for nginx and PostgreSQL in one boot.",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "target": "wakeup_preempt_fair",
+  "source": "kernel/sched/fair.c",
+  "recipe": "kernel/sched/.fair.o.cmd",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/scheduler-next-buddy-20261130/package",
+  "change": "Remove the NEXT_BUDDY feature predicate from the existing deciding function; all remaining source unchanged. Existing producer makes one component.",
+  "phases": [
+    "global-off",
+    "global-on",
+    "nginx-on-postgres-off"
+  ],
+  "nginx_connections": 200,
+  "nginx_threads": 4,
+  "postgres_clients": 250,
+  "postgres_threads": 4,
+  "postgres_scale": 1,
+  "postgres_query": "read-only",
+  "warmup_seconds": 5,
+  "duration_seconds": 20,
+  "guest_memory_mib": 8192,
+  "timeout_seconds": 600,
+  "cpus": 4,
+  "repeat": false,
+  "global_setting": "Frozen CONFIG_SCHED_DEBUG and DEBUG_FS are unset. Global-on uses the same feature-on component published globally; global-off is the unchanged default. Scoped phase uses the same component for the nginx cgroup only.",
+  "primary_sources": [
+    "https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/4f70f106bca1a56bd66d00830ac91680bd754974%5E%21/",
+    "https://lore-kernel.gnuweeb.org/lkml/176339661525.498.7070393041762616565.tip-bot2@tip-bot2/T/"
+  ],
+  "scope": "Both server and client belong to each workload cgroup. Record membership and publication. Report every workload under every phase; upstream gains are not local predictions."
+}
