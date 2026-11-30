@@ -21,7 +21,7 @@ own comment states. Cgroup selection follows the task triggering the
 call, while runqueue/domain objects stay shared. Scope publication and
 process membership are evidence of selection setup, not a proof that
 every idle CPU used a specific body. Actual loaded tier and results are
-reported separately; trusted execution provides isolation, not verification.
+reported separately; trusted execution is not verification.
 
 Component production and all six workload observations are pending.
 
@@ -61,3 +61,12 @@ with configured default/global/scoped phase selection. CockroachDB keeps
 phases. Its own workload __result totals supply cumulative ops/s and p99
 using the upstream formatter's fields. No per-operation trace is added.
 Both server/client cgroup memberships and overlapping windows are retained.
+
+
+Actual cohort 2944/trial1796038542130546203 starts 2026-11-30
+11:35:42.748 UTC, kvm/VERIFY, 12 GiB memory reference, AS limit 20 GiB.
+The exact live queue command and request are checked; host preparation
+parses four shells and maps 20 actual application/component/runtime files.
+27 GiB was available before submission. This is the first newidle guest
+cohort; no previously measured setting is repeated. All six numbers and
+actual publication/restoration results remain pending until guest export.

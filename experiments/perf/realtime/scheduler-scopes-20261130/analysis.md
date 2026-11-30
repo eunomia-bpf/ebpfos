@@ -24,7 +24,7 @@ Producer 2932/trial1796037557483400712 completes with return 0 in
 134760-byte object. No image or guest is built by this component producer.
 All six application observations remain pending.
 Publication tier is reported from actual loaded_programs/execution_tier;
-a trusted load establishes execution isolation, not verification. No result
+a trusted load establishes execution, not verification. No result
 selection predicate, quiet-host requirement or unchanged rerun is added.
 
 The coordinator relocated the shared runner to tools/eval/workloads/realtime.py
