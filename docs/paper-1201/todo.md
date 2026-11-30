@@ -895,3 +895,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA（02b166e34b）：VIEW完整upstream mntns_unbindable程序227行/6assertions准备；315source index中1205selftest-change commits、288patches lexical scan111sections/101commits（非执行证据）。复用2957 clone_mnt/1368-row view，无component/kernel/image重建，新程序区别于原three-command；build及两guest pending。CSV19→20行，仍4measured/3different（2verified改变体+1trusted改变体）。补1host阶段，总表282行/176提交引用；历史与旧失败数字保留。
 
 2026-11-30 DATA（ceb7fc17a6）：上游mntns_unbindable build3064 rc0/ELF0/40864B；两application host dry-runs syntax/package resolution通过，inside复用view-clone-mnt-imports、outside无发布，未作新component/kernel/image构建。Guest outputs待返回，20行表仍4measured/3different。新增build与host预检2阶段，总表284行/177提交引用。
+
+2026-11-30 DATA（5f71c55344）：上游mount outside3065/inside3066各VIEW4096MiB、available28GiB，复用组件与服务，实际tier/发布/功能/服务指标pending。1205selftest commits中6message-reference links，4changed bodies均不在retained published bodies/2配置关系，另2packetdrill文件为删除；新增measured pairs0。请求与source观察各列1阶段，总表286行/178提交引用，仍4pairs/3different。
