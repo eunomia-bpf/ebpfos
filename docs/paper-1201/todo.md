@@ -819,3 +819,5 @@ operator 2026-11-30「不允许撤回任何结果, 以后记住, 我来挑选结
 2026-11-30 DATA（NI_RANDOM，2944 / e5f0e0d7dd）：on/off/split 的 nginx 18,897.15/20,972.18/20,201.48 req/s、p99 80.72/51.02/45.04 ms；CockroachDB 1,736.2/1,561.7/1,654.5 ops/s、p99 486.5/352.3/318.8 ms。六命令 rc 0、错误 0，两 publisher trusted 1 / verified 0。顺序窗口、共享状态和 host load1 max 19.77 与数字同时报告；2939 路径错误、2941 零 entry 及 2943 单 entry 结果已入摘要/总表。
 
 2026-11-30 DATA（Apache，2937 / 5e9fdf0f4d）：五对十臂全部保留；Apache 吞吐中位配对 +85,848.41 req/s（+622.1143%）、p99 −6.76 ms；原策略 nginx +11,770.66 req/s（+97.7139%）、p99 −4.62 ms。五候选 trusted 2 / verified 0、发布恢复 2/2、错误 0。141 个排队/完成差、leader wakeup 观测范围与 host wait 15.244–36,550.160 ms 同时报；2927、2929、2931、2935 的准备/失败数字与二十项服务观测已入摘要/总表。
+
+2026-11-30 DATA（mount，6241e2659a、8f95973907）：2916–2918 冻结 clone_mnt 的 unbindable rc 均 0、loop setup rc 均 3；2945 视图外 mount 成功，2946 换体后 errno 22、测试 rc 1 表示修正行为。新 clone_mnt verified_error −13、实际 trusted；view 1,367 verified / 1 trusted、1,334 发布恢复、错误 0，verifier 规则/预算未改。五组服务与 host queue 数字逐行保留；准备 marker 的 mount namespace 差异解释 loop 结果未测。源码保护观察运行漏洞程序 0、positive control 0。六组总表现为 158 行。
