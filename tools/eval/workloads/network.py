@@ -733,7 +733,6 @@ $bb touch /output/segment-workloads-ready
 '''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
 '''+('''$bb sh -c 'echo 0 > /sys/fs/cgroup/libmicro/cgroup.procs; exec /usr/bin/python3.12 /segment-control.py --libmicro-loop' > /output/libmicro-loop.stdout 2>/output/libmicro-loop.stderr &
 libmicro_pid=$!
-$bb touch /output/segment-workloads-ready
 '''if getattr(a,'libmicro_data_disk',None)else'')+command+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
 '''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''
@@ -924,6 +923,10 @@ done
                 'baseline',a.image,a.run,'rollback',None)+'snapshot after\n')
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
                               diagnostic+'$bb touch /output/upgrade-done\necho CS2_NETWORK_READY > /dev/console')
+    if getattr(a,'libmicro_data_disk',None):
+        from tools.aot.tasks import btf_types
+        page_bytes=next(size for _,name,kind,size,_ in btf_types(a.tree/'inputs'/(a.image+'.vmlinux'))if kind==4 and name=='page')
+        script=script.replace('--libmicro-loop','--libmicro-loop --folio-page-bytes '+str(page_bytes))
     return observed_launch(script,compress_counts=bool(getattr(a,'update_stream',None)))
 
 

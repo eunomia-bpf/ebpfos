@@ -626,6 +626,33 @@ def callback_workload(args):
         for fd in fds:os.close(fd)
 
 
+def libmicro_folio_probe(args):
+    """One untimed native write observes the actual folio at write_begin."""
+    import re
+    root=Path('/sys/kernel/tracing');event=root/'events/kprobes/uc_libmicro_folio'
+    subprocess.run(['/bin/busybox','mkdir','-p',str(root)],check=True)
+    if not(root/'tracing_on').exists():subprocess.run(['/bin/busybox','mount','-t','tracefs','tracefs',str(root)],check=True)
+    try:
+        (root/'tracing_on').write_text('0');(root/'trace').write_text('')
+        with(root/'kprobe_events').open('a')as out:
+            out.write('p:uc_libmicro_folio ext4_block_write_begin flags=+0($arg2):x64 flags1=+'+str(args.folio_page_bytes)+'($arg2):x64\n')
+        (event/'trigger').write_text('traceoff:1');(event/'enable').write_text('1');(root/'tracing_on').write_text('1')
+        command=['/usr/local/bin/libmicro-pwrite','-C','1','-D','1','-N','folio_probe','-s','1k','-f','/data/libmicro-vfile']
+        with Path('/output/libmicro-folio-probe.stdout').open('w')as out,Path('/output/libmicro-folio-probe.stderr').open('w')as err:
+            rc=subprocess.run(command,stdout=out,stderr=err).returncode
+        (root/'tracing_on').write_text('0');trace=(root/'trace').read_text();Path('/output/libmicro-folio.trace').write_text(trace)
+        match=re.search(r'flags=(0x[0-9a-f]+) flags1=(0x[0-9a-f]+)',trace)
+        if not match:return dict(method='native-kprobe',returncode=rc,error='no write_begin event observed',order=None)
+        flags,flags1=[int(x,16)for x in match.groups()]
+        return dict(method='native-kprobe',returncode=rc,flags=flags,flags1=flags1,order=flags1&255 if flags&64 else 0,
+                    page_bytes=args.folio_page_bytes,scope=Path('/proc/self/cgroup').read_text())
+    finally:
+        (root/'tracing_on').write_text('0')
+        if(event/'enable').exists():(event/'enable').write_text('0')
+        if(event/'trigger').exists():(event/'trigger').write_text('!traceoff')
+        with(root/'kprobe_events').open('a')as out:out.write('-:uc_libmicro_folio\n')
+
+
 def libmicro_loop(args):
     """Repeat the official pwrite_u1k case across existing publication windows."""
     import mmap,struct
@@ -645,8 +672,12 @@ def libmicro_loop(args):
             observation=dict(present=bool(entry&(1<<63)),first_kpageflags=first,compound_pages=pages,
                 order=pages.bit_length()-1 if entry&(1<<63)and pfn and pages&(pages-1)==0 else None,
                 scope=Path('/proc/self/cgroup').read_text())
-    except Exception as error:observation['error']=repr(error)
+    except Exception as error:
+        observation['pagemap_error']=repr(error)
+        try:observation.update(libmicro_folio_probe(args))
+        except Exception as probe_error:observation.update(order=None,error=repr(probe_error))
     Path('/output/libmicro-folio.json').write_text(json.dumps(observation)+'\n')
+    Path('/output/segment-workloads-ready').touch()
     iteration=0
     with Path('/output/segment-libmicro.jsonl').open('w',buffering=1)as log:
         while not Path('/output/segment-workloads-stop').exists():
@@ -744,6 +775,7 @@ def main():
         help='same workload windows and callback writes without loading or publishing an experimental graph')
     parser.add_argument('--build-loop',action='store_true')
     parser.add_argument('--libmicro-loop',action='store_true')
+    parser.add_argument('--folio-page-bytes',type=int)
     parser.add_argument('--callback-witness',action='store_true')
     parser.add_argument('--callback-workload',action='store_true')
     parser.add_argument('--callback-root',type=Path,default=Path('/tmp/nginx/html/retirement'))

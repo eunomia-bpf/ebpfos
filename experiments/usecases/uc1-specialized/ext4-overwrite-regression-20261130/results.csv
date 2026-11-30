@@ -3,3 +3,6 @@ host,component-dry-run,0,,ext4,1,requested-root,complete stable function versus 
 host,guest-launch-dry-run,0,,libMicro,3,planned-windows,4vCPU2GiB snapshot ext4;official CLI;complete invocation assignment
 2985,official-libMicro-build,0,,pwrite,1,static-binary,pinned f5dbb6e036398048f079c989e214a6d72aaa9aba;Linux make target
 2986,component-producer,0,,ext4_block_write_begin,1,entry,stable a11dedb18cd0;package present;no image rebuild
+2988,finite-preflight,0,0,libMicro,0.273,usecs/call,1177contained invocations;folioorderunknown PROC_PAGE_MONITOR absent
+2988,finite-preflight,0,1,libMicro,0.273,usecs/call,994contained invocations;1trusted pubrestore1/1;update0
+2988,finite-preflight,0,2,libMicro,0.273,usecs/call,1043contained invocations;update0 detach0;negative per-invocation medians retained
