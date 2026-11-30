@@ -70,18 +70,52 @@ def upstream_index(args):
         return result
     with ThreadPoolExecutor(max_workers=min(16,os.cpu_count()or 1))as pool:
         commits={r['sha']:r for items in pool.map(listing,paths)for r in items}
+    cached_members={}
+    for cached_patch in args.out.glob('*.patch'):
+        for member in re.split(r'(?m)(?=^From [0-9a-f]{40} Mon Sep 17 00:00:00 2001$)',
+                               cached_patch.read_text(errors='replace')):
+            identity=re.match(r'^From ([0-9a-f]{40}) ',member)
+            if identity:cached_members.setdefault(identity.group(1),(cached_patch,member))
+    def merge_members(commit,record):
+        records=[]
+        for parent in record['parents'][1:]:
+            page=1
+            while True:
+                target=args.out/('series-'+commit+'-'+parent['sha']+'-'+str(page)+'.json')
+                if target.exists():comparison=json.loads(target.read_bytes())
+                else:
+                    url=('repos/torvalds/linux/compare/'+record['parents'][0]['sha']+
+                         '...'+parent['sha']+'?per_page=100&page='+str(page))
+                    body=subprocess.run(['gh','api',url],check=True,capture_output=True).stdout
+                    target.write_bytes(body);comparison=json.loads(body)
+                items=comparison['commits']
+                for item in items:
+                    if len(item.get('parents',[]))!=1:continue
+                    for row in patch((item['sha'],item)):
+                        row['series_commit']=commit
+                        row['merged_date']=record['commit']['committer']['date']
+                        records.append(row)
+                if len(items)<100:break
+                page+=1
+        return records
     def patch(item):
         commit,record=item
         target=args.out/(commit+'.patch')
+        cached=cached_members.get(commit)
+        if cached:target=cached[0]
         if not target.exists():
             if shutil.which('gh'):
-                body=subprocess.run(['gh','api','repos/torvalds/linux/commits/'+commit,
-                    '-H','Accept: application/vnd.github.patch'],check=True,capture_output=True).stdout
+                result=subprocess.run(['gh','api','repos/torvalds/linux/commits/'+commit,
+                    '-H','Accept: application/vnd.github.patch'],capture_output=True)
+                if (result.returncode and b'patch is taking too long' in result.stderr
+                        and len(record.get('parents',[]))>1):
+                    return merge_members(commit,record)
+                result.check_returncode();body=result.stdout
             else:
                 with urlopen('https://github.com/torvalds/linux/commit/'+commit+'.patch',timeout=60)as response:
                     body=response.read()
             target.write_bytes(body)
-        text=target.read_text(errors='replace')
+        text=cached[1] if cached else target.read_text(errors='replace')
         records=[]
         for member in re.split(r'(?m)(?=^From [0-9a-f]{40} Mon Sep 17 00:00:00 2001$)',text):
             identity=re.match(r'^From ([0-9a-f]{40}) ',member)
