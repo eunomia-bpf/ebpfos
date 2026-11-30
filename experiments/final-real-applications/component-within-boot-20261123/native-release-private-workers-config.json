@@ -82,5 +82,7 @@
     ]
   },
   "trace_join": "Actual same-boot BTF/JIT addresses joined to captured kallsyms symbols and stock workqueue queue/start/end records. Missing symbols/events remain observation gaps.",
-  "additional_raw_estimate_bytes": 419430400
+  "additional_raw_estimate_bytes": 419430400,
+  "job": 2520,
+  "trial": "1796076737608762167"
 }
