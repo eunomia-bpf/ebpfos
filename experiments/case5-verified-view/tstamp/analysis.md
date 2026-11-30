@@ -688,3 +688,13 @@ available host memory is 28 GiB. Jobs 3058 (outside, exact trial
 request 4096 MiB guests and the unchanged trusted services. Both requests
 are verified as VIEW. Exit codes, tiers and service metrics remain pending;
 no previously completed cohort is repeated.
+
+Outside job 3058 returns runner rc0 and btf_names rc1: plain control
+loads, upstream ?foo returns -1/EINVAL with Invalid name, and the
+nonprintable FWD returns -1/EINVAL as expected (2 pass, 1 fail).
+Nginx is 8472.82 requests/s, p99 25.20 ms; peer is 8713.63 requests/s,
+p99 25.96 ms; PostgreSQL is 541.159503 TPS, p99 144.561 ms. All HTTP
+error counters are zero. Host load1 maximum is 4.33, vCPU runqueue wait
+26128.227794 ms, over 31.166067385 seconds and 28 samples. This arm
+publishes nothing. The inside result remains pending; these are outside
+observations, not a completed changed-component comparison.
