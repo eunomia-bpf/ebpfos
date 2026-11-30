@@ -162,7 +162,7 @@ def install_subset(tree, rows, out, jobs):
                 str(tree/'inputs/native.vmlinux'),str(tree/'inputs/aot.vmlinux'),
                 str(tree/'inputs/feature-bits.tsv'),'--manifest',str(manifest),
                 '--out',str(out/'subset-special')]),
-            ('frames', [sys.executable,str(ROOT/'experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py'),
+            ('frames', [sys.executable,str(ROOT/'tools/eval/specialization/stackuse.py'),
                 str(tree/'inputs/native.vmlinux'),str(tree/'inputs/aot.vmlinux'),
                 '--pressure-cohort',str(manifest),'--out',str(out/'subset-frames')])]
         def report(item):

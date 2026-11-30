@@ -141,7 +141,7 @@ def test_file_scope_snapshots_surround_publication(tmp_path):
     import runpy
     import shlex
     module = runpy.run_path(str(Path(__file__).resolve().parents[2]/
-        'experiments/usecases/uc1-specialized/codegen/e2-whole-chain/measure3.py'))
+        'tools/eval/specialization/measure3.py'))
     # Execute the generated controller with a loader that records each
     # completed restoration. Workload snapshots observe that state, so an
     # "after" read accidentally scheduled before publication sees zero.

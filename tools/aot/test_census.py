@@ -20,7 +20,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     # Generated Source definitions need not have existed in the old Native
     # inventory. An explicit retained-TU request lowers only the new names.
     from importlib import import_module
-    stream=import_module('experiments.usecases.update-stream-20261124.packages')
+    stream=import_module('tools.eval.composition.packages')
     tree=tmp_path/'refresh-tree';stage=tree/stream.STREAM/'stage-13'
     proposal=stage/'producer/candidate-units/fs/example.c'
     unit=proposal/'compiled/0';unit.mkdir(parents=True)

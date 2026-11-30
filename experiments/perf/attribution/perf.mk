@@ -9,12 +9,12 @@ perf-real-applications:
 .PHONY: perf-case1-config perf-case1-throughput
 # Retained components and userspace binary; these targets perform no codegen.
 perf-case1-config:
-	$(PYTHON) experiments/case1-per-process-config/runner.py --tree $(T) \
+	$(PYTHON) tools/eval/scopes/runner.py --tree $(T) \
 	 --raw $(T)/raw/case1/$(PERF_RUN) --image $(or $(PERF_CASE1_IMAGE),native) \
 	 --arms $(PERF_CASE1_ARM) --boots 7 \
 	 --workload-binary $(T)/raw/case1/20261117/workload-maps.bin run
 perf-case1-throughput:
-	$(PYTHON) experiments/case1-per-process-config/throughput.py --tree $(T) \
+	$(PYTHON) tools/eval/scopes/throughput.py --tree $(T) \
 	 --raw $(T)/raw/case1/$(PERF_RUN) --image $(or $(PERF_CASE1_IMAGE),native) \
 	 --arms $(PERF_CASE1_ARM) --boots 3 --warm 10 --duration 30 run
 .PHONY: perf-workload-tools perf-workload-products
@@ -199,10 +199,10 @@ perf-pread-attribution:
 	$(PYTHON) tools/eval/workloads/attribution.py --tree $(T) --out $(T)/raw/attribution/$(PERF_RUN)/aot --image aot --workload pread --cpus 0-3 --pin-vcpus
 .PHONY: perf-register-scheduling
 perf-register-scheduling:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure --scheduler-variants
+	$(PYTHON) tools/eval/specialization/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure --scheduler-variants
 .PHONY: perf-symbolic-load-lifetimes
 perf-symbolic-load-lifetimes:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --mir-folder $(T)/raw/attribution/$(PERF_MIR_RUN)/register-pressure --out $(T)/raw/attribution/$(PERF_RUN)/symbolic-load-lifetimes
+	$(PYTHON) tools/eval/specialization/stackuse.py --mir-folder $(T)/raw/attribution/$(PERF_MIR_RUN)/register-pressure --out $(T)/raw/attribution/$(PERF_RUN)/symbolic-load-lifetimes
 .PHONY: perf-toolchain-recovery
 perf-toolchain-recovery:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tests/test_toolchain.py::test_ninja_rebuilds_only_after_a_change
@@ -212,7 +212,7 @@ perf-publication-gitlink:
 .PHONY: perf-koperation-register-contract
 .PHONY: perf-koperation-register-traffic
 perf-koperation-register-traffic: perf-koperation-register-contract
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure --contract-btf $(T)/raw/koperation-register-contract/$(PERF_RUN)/compiler-operation-bindings/declared-register-contract.btf
+	$(PYTHON) tools/eval/specialization/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure --contract-btf $(T)/raw/koperation-register-contract/$(PERF_RUN)/compiler-operation-bindings/declared-register-contract.btf
 perf-koperation-register-contract: $(T)/inputs/exporter/image_export
 	$(PYTHON) -m tools.toolchain bpf-codegen --output $(T)/compiler/bpf-codegen
 	$(PYTHON) -c 'import sys; from tools.kvm_guest import write_case_arguments; write_case_arguments(sys.argv[1], "tools/aot/test_bind_koperations.py", sys.argv[2:])' \
@@ -264,7 +264,7 @@ perf-realtime-pilot perf-realtime-contention-pilot perf-realtime-tools-pilot per
 	$(PYTHON) tools/eval/workloads/realtime.py --tree $(T) --run $(PERF_RUN) $(if $(PERF_REALTIME_PILOT_IMAGE),--pilot-image $(PERF_REALTIME_PILOT_IMAGE),) $(if $(PERF_REALTIME_PILOT_SAMPLE),--pilot-sample,) $(if $(PERF_HOST_SCHEDULER_TRACE),--host-scheduler-trace,) $(if $(PERF_PILOT_EVENT_TRACE),--pilot-event-trace,) $(patsubst perf-realtime-%,%,$@)
 .PHONY: perf-address-candidates perf-pairs perf-bodies
 perf-address-candidates:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --objects $(T)/units --out $(T)/raw/attribution/$(PERF_RUN)/address-candidates
+	$(PYTHON) tools/eval/specialization/addressing.py --objects $(T)/units --out $(T)/raw/attribution/$(PERF_RUN)/address-candidates
 perf-bodies:
 	$(PYTHON) tools/aot/compare_bodies.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux $(T)/inputs/feature-bits.tsv --manifest $(T)/inputs/export/bound-manifest.json --out $(T)/raw/attribution/$(PERF_RUN)/bodies
 perf-pairs:
@@ -310,7 +310,7 @@ perf-syscall-contention-control:
 
 .PHONY: perf-register-pressure
 perf-register-pressure: tools
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure $(if $(PERF_ALLOCATION_VARIANTS),--allocator-variants,) $(if $(PERF_ALLOCATION_ALGORITHMS),--allocation-algorithms,) $(if $(PERF_DIVISION_VARIANTS),--division-variants,) $(if $(PERF_UNIT_BATCH),--pressure-cohort $(PERF_UNIT_BATCH),)
+	$(PYTHON) tools/eval/specialization/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure $(if $(PERF_ALLOCATION_VARIANTS),--allocator-variants,) $(if $(PERF_ALLOCATION_ALGORITHMS),--allocation-algorithms,) $(if $(PERF_DIVISION_VARIANTS),--division-variants,) $(if $(PERF_UNIT_BATCH),--pressure-cohort $(PERF_UNIT_BATCH),)
 
 .PHONY: perf-integer-div-kvm
 perf-integer-div-kvm: tools
@@ -367,11 +367,11 @@ perf-address-model-controls: tools
 
 .PHONY: perf-address-model-export
 perf-address-model-export: native tools $(T)/inputs/exporter/image_export
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --model-controls $(T) --out $(T)/raw/attribution/$(PERF_RUN)/address-models
+	$(PYTHON) tools/eval/specialization/addressing.py --model-controls $(T) --out $(T)/raw/attribution/$(PERF_RUN)/address-models
 
 .PHONY: perf-address-load-controls
 perf-address-load-controls:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --model-controls $(T) --load-controls --out $(T)/raw/attribution/$(PERF_RUN)/address-loads
+	$(PYTHON) tools/eval/specialization/addressing.py --model-controls $(T) --load-controls --out $(T)/raw/attribution/$(PERF_RUN)/address-loads
 
 # Observe the failed candidate with early console and stopped CPU registers.
 # The shared guest runner prepares its initramfs; the image is read in place.
@@ -419,18 +419,18 @@ perf-cpu-coordinate-kvm:
 
 .PHONY: perf-stack-traffic
 perf-stack-traffic:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux --out $(T)/raw/attribution/$(PERF_RUN)/stack-traffic
+	$(PYTHON) tools/eval/specialization/stackuse.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux --out $(T)/raw/attribution/$(PERF_RUN)/stack-traffic
 
 .PHONY: perf-call-boundaries
 perf-call-boundaries:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -c "from pathlib import Path; from tools.eval.workloads.attribution import record_inputs; record_inputs(Path('$(T)'), Path('$(T)/raw/attribution/$(PERF_RUN)/call-boundaries'), 'host-only inspection')"
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux --pressure-cohort $(PERF_UNIT_BATCH) --retain-call-ir --out $(T)/raw/attribution/$(PERF_RUN)/call-boundaries
+	$(PYTHON) tools/eval/specialization/stackuse.py $(T)/inputs/native.vmlinux $(T)/inputs/aot.vmlinux --pressure-cohort $(PERF_UNIT_BATCH) --retain-call-ir --out $(T)/raw/attribution/$(PERF_RUN)/call-boundaries
 
 .PHONY: perf-unit-batch-control perf-object-before perf-object-after
 perf-unit-batch-control: tools
 	$(PYTHON) -m tools.aot.lower_unit --compiler $(T)/compiler --native $(T)/inputs/native.vmlinux --batch $(PERF_UNIT_BATCH) --jobs $(JOBS)
 perf-object-before perf-object-after:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --object-cohort $(PERF_UNIT_BATCH) --out $(T)/raw/attribution/$(PERF_RUN)/objects-$(patsubst perf-object-%,%,$@)
+	$(PYTHON) tools/eval/specialization/stackuse.py --object-cohort $(PERF_UNIT_BATCH) --out $(T)/raw/attribution/$(PERF_RUN)/objects-$(patsubst perf-object-%,%,$@)
 
 # Current compiler only; the same established four-field call/spill oracle.
 .PHONY: perf-stack-slot-kvm
@@ -439,19 +439,19 @@ perf-stack-slot-kvm:
 
 .PHONY: perf-symbolic-hint-cohort
 perf-symbolic-hint-cohort: tools
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --pressure-cohort $(PERF_UNIT_BATCH) --symbolic-hints --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure
+	$(PYTHON) tools/eval/specialization/stackuse.py --units $(T)/units --entries $(T)/inputs/usecases/specialization/specialized/package/entries.json --pressure-cohort $(PERF_UNIT_BATCH) --symbolic-hints --codegen $(T)/compiler/bpf-codegen --out $(T)/raw/attribution/$(PERF_RUN)/register-pressure
 
 .PHONY: perf-symbolic-load-kvm
 perf-symbolic-load-kvm:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --model-controls $(T) --load-controls --llvm-option=--bpf-symbolic-load-hints=true --out $(T)/raw/attribution/$(PERF_RUN)/symbolic-loads
+	$(PYTHON) tools/eval/specialization/addressing.py --model-controls $(T) --load-controls --llvm-option=--bpf-symbolic-load-hints=true --out $(T)/raw/attribution/$(PERF_RUN)/symbolic-loads
 
 .PHONY: perf-symbolic-real-bodies
 perf-symbolic-real-bodies:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --hint-body-controls $(T) --hint-pairs $(PERF_HINT_PAIRS) --out $(T)/raw/attribution/$(PERF_RUN)/real-bodies
+	$(PYTHON) tools/eval/specialization/addressing.py --hint-body-controls $(T) --hint-pairs $(PERF_HINT_PAIRS) --out $(T)/raw/attribution/$(PERF_RUN)/real-bodies
 
 .PHONY: perf-division-real-bodies
 perf-division-real-bodies:
-	$(PYTHON) experiments/usecases/uc1-specialized/codegen/e2-whole-chain/addressing.py --hint-body-controls $(T) --division-comparison $(T)/raw/attribution/$(PERF_RUN)/register-pressure/pressure.csv --out $(T)/raw/attribution/$(PERF_RUN)/division-real-bodies
+	$(PYTHON) tools/eval/specialization/addressing.py --hint-body-controls $(T) --division-comparison $(T)/raw/attribution/$(PERF_RUN)/register-pressure/pressure.csv --out $(T)/raw/attribution/$(PERF_RUN)/division-real-bodies
 
 .PHONY: perf-compiler-subset-boot
 .PHONY: perf-compiler-subset-lower

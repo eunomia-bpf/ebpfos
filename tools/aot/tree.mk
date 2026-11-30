@@ -319,43 +319,43 @@ $(C)/version-object: tools/componentizer/component_link/version_object.cpp tools
 	mkdir -p $(C)
 	$(PYTHON) -m tools.toolchain test-component_link-version_object --output $@
 
-$(SPECIAL)/generic.bc $(SPECIAL)/specialized.bc: $(IN)/linked-ir.preopt.bc $(C)/version-object $(SPECIAL_SOURCE)/config.json $(SPECIAL_SOURCE)/source.py
-	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --arm $(basename $(notdir $@)) generate
+$(SPECIAL)/generic.bc $(SPECIAL)/specialized.bc: $(IN)/linked-ir.preopt.bc $(C)/version-object $(SPECIAL_SOURCE)/config.json tools/eval/specialization/source.py
+	$(PYTHON) tools/eval/specialization/source.py --tree $(T) --arm $(basename $(notdir $@)) generate
 
 .PHONY: special-control special-source special-prepare special-admit
 special-control: $(C)/version-object
-	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) control
+	$(PYTHON) tools/eval/specialization/source.py --tree $(T) control
 SPECIAL_CODEGEN_OPTIONS ?=
 .PHONY: special-codegen-probe
 special-codegen-probe: tools $(C)/version-object $(IN)/native.btf $(IN)/native-callable-symbols.txt
-	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --config $(SPECIAL_SOURCE)/config-read-method.json --scope read-method-backends $(SPECIAL_CODEGEN_OPTIONS) codegen-probe
+	$(PYTHON) tools/eval/specialization/source.py --tree $(T) --config $(SPECIAL_SOURCE)/config-read-method.json --scope read-method-backends $(SPECIAL_CODEGEN_OPTIONS) codegen-probe
 special-source: $(SPECIAL)/generic.bc $(SPECIAL)/specialized.bc
-$(SPECIAL)/%/package/image.tsv: $(SPECIAL)/%.bc $(IN)/native.vmlinux $(IN)/native.btf $(IN)/native-callable-symbols.txt $(SPECIAL_SOURCE)/source.py runtime/link/source_proposal.py runtime/link/pipeline.py $(wildcard $(C)/*) $(wildcard $(T)/units/*.recipe.json)
-	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --arm $* package
+$(SPECIAL)/%/package/image.tsv: $(SPECIAL)/%.bc $(IN)/native.vmlinux $(IN)/native.btf $(IN)/native-callable-symbols.txt tools/eval/specialization/source.py runtime/link/source_proposal.py runtime/link/pipeline.py $(wildcard $(C)/*) $(wildcard $(T)/units/*.recipe.json)
+	$(PYTHON) tools/eval/specialization/source.py --tree $(T) --arm $* package
 special-prepare: $(SPECIAL)/generic/package/image.tsv $(SPECIAL)/specialized/package/image.tsv
 special-admit: special-prepare
-	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) admit
+	$(PYTHON) tools/eval/specialization/source.py --tree $(T) admit
 
 .PHONY: special-preflight special-measure special-summary
 special-preflight: special-prepare
-	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) preflight
+	$(PYTHON) tools/eval/specialization/source.py --tree $(T) preflight
 
 # E2 paired boots: generic, specialized and the Native base (the one base).
 # Raw evidence stays under T/raw; the paired ratios are printed; SPECIAL_RUN names one cohort.
 SPECIAL_RUN ?= measure
 special-measure: special-prepare
-	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) pairs
+	$(PYTHON) tools/eval/specialization/measure.py --tree $(T) --run $(SPECIAL_RUN) pairs
 special-summary:
-	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) summarize
+	$(PYTHON) tools/eval/specialization/measure.py --tree $(T) --run $(SPECIAL_RUN) summarize
 
 # The fork scope exists for membership, not timing: it gives the fork
 # explanation a chain from the compiler instead of a hand list.
 SPECIAL_FORK := $(IN)/usecases/fork
 .PHONY: special-fork-prepare
 special-fork-prepare:
-	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --config $(SPECIAL_SOURCE)/config-fork.json \
+	$(PYTHON) tools/eval/specialization/source.py --tree $(T) --config $(SPECIAL_SOURCE)/config-fork.json \
 	  --scope fork --arms fork --arm fork generate
-	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --config $(SPECIAL_SOURCE)/config-fork.json \
+	$(PYTHON) tools/eval/specialization/source.py --tree $(T) --config $(SPECIAL_SOURCE)/config-fork.json \
 	  --scope fork --arms fork --arm fork package
 
 # Selection scopes with an unchanged peer: one process in the selected
@@ -363,17 +363,17 @@ special-fork-prepare:
 SPECIAL_SELECTION_RUN ?= selection
 .PHONY: special-selection special-selection-summary
 special-selection: special-prepare
-	$(PYTHON) $(SPECIAL_SOURCE)/measure2.py --tree $(T) --run $(SPECIAL_SELECTION_RUN) pairs
+	$(PYTHON) tools/eval/specialization/measure2.py --tree $(T) --run $(SPECIAL_SELECTION_RUN) pairs
 special-selection-summary:
-	$(PYTHON) $(SPECIAL_SOURCE)/measure2.py --tree $(T) --run $(SPECIAL_SELECTION_RUN) summarize
+	$(PYTHON) tools/eval/specialization/measure2.py --tree $(T) --run $(SPECIAL_SELECTION_RUN) summarize
 
 # Per file: the assumed file and a file outside the assumption, in one process.
 SPECIAL_PERFILE_RUN ?= perfile
 .PHONY: special-perfile special-perfile-summary
 special-perfile: special-prepare
-	$(PYTHON) $(SPECIAL_SOURCE)/measure3.py --tree $(T) --run $(SPECIAL_PERFILE_RUN) pairs
+	$(PYTHON) tools/eval/specialization/measure3.py --tree $(T) --run $(SPECIAL_PERFILE_RUN) pairs
 special-perfile-summary:
-	$(PYTHON) $(SPECIAL_SOURCE)/measure3.py --tree $(T) --run $(SPECIAL_PERFILE_RUN) summarize
+	$(PYTHON) tools/eval/specialization/measure3.py --tree $(T) --run $(SPECIAL_PERFILE_RUN) summarize
 
 # Image cost, no policy attached: the compiled image against its own Native
 # image on the same three workload cases.
