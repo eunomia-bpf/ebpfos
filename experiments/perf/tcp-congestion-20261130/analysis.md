@@ -94,3 +94,59 @@ and its parameters (for example, an established TAP path). Integrate that
 transport in the existing runner, observe qdisc statistics and guest TCP
 RTT/algorithm selection, then run the one4-vCPU/4096-MiB cohort. Do not
 interpret this prepared usernet dry script as an executed netem experiment.
+
+## Coordinator packet-path decision and current plan (14:30 UTC)
+
+RQ2 verbatim: 整个子系统能在应用运行时换成另一个上游实现并回滚吗？带来什么差别、代价？
+RQ3 connection: 两个进程能在同一个内核上同时跑不同组合吗？粒度能到文件、请求吗？
+This supporting experiment tests whether the complete six-callback v6.12
+CUBIC implementation can replace the image implementation for nginx sockets
+under delayed ACK traffic while Redis keeps the image implementation. The
+uncertainty is whole-algorithm execution and service-specific performance,
+not compilation. Existing scheduler/driver results cannot answer this TCP
+algorithm comparison. The image is the current-practice baseline in the
+same boot; restored-image is the rollback control. A gain, cost or mixed
+result bounds the tested implementation/services; a crash, missing executed
+scope observation or indistinguishable mechanism stays explicit and does
+not become a thesis-wide judgment. No result is removed by a direction test.
+
+The coordinator replaces the earlier requested tc/netem resource with
+QEMU's own filter-buffer, queue=all, between each guest NIC and usernet.
+This is periodic buffering, not netem's constant delay/rate/loss model.
+Official QEMU documentation/source describe the interval in microseconds
+and periodic flush; unsent queued packets can be dropped. Record the actual
+QEMU version and guest-observed RTT, without claiming25Mbit/s or0.1% loss.
+Sources: https://www.qemu.org/docs/master/system/invocation.html and
+https://gitlab.com/qemu-project/qemu/-/blob/master/net/filter-buffer.c.
+
+Real preflight: one4-vCPU/4096-MiB frozen Native guest, using the shared
+QEMU argument path and standard QMP client. Set/read back interval5000,
+10000 and20000us through QOM, and run guest busybox ping to the usernet
+gateway20 times per setting; retain each sample, packet counts, exit code
+and RTT summaries. This is setup evidence, not an application result. Use
+the requested20000us setting for the cohort, reporting the calibration
+rather than treating the requested interval as an RTT guarantee.
+
+Cohort command after preflight:
+
+```sh
+python3 -m tools.eval.workloads.network \
+  --tree /workspaces/store/trees/edit-loop-native \
+  --applications /workspaces/store/apps/static \
+  --run tcp-cubic-v6.12-buffer20-20261130 --image native \
+  --guest-vcpus 4 --memory-mib 4096 \
+  --package /workspaces/store/trees/edit-loop-native/raw/tcp-cubic-v6.12-20261130/package \
+  --congestion-config experiments/perf/tcp-congestion-20261130/config.json \
+  --filter-buffer-us 20000 --measured-window --switch-rounds 1 --rules 1 \
+  --switch-wait 30 --switch-hold 30 --seconds 30 --capture-loader
+```
+
+Raw calibration and
+cohort outputs use the existing raw/driver-upgrade run directories. Host
+syntax/QEMU option dry checks precede queued guests. One cohort, no unchanged
+replay; payloads, continuity checks and issue-time metric definitions above
+stay fixed. Report every service/window and all publication/restoration
+errors. Periodic batching, serial phase boundaries, ordering/cache and
+shared-host contention remain limitations. A fresh plan review precedes the
+preflight; a fresh result review follows the completed cohort. Paper files
+stay paused; hand off this report for evaluation-index updates.

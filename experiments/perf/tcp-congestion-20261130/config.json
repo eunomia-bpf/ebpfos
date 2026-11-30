@@ -31,13 +31,22 @@
   "nginx_response_bytes": 1048576,
   "redis_value_bytes": 65536,
   "duration_seconds": 30,
-  "netem": {
+  "guest_vcpus": 4,
+  "guest_memory_mib": 4096,
+  "netem_location": "Superseded by coordinator14:30 decision: native QEMU filter-buffer between guest NIC and usernet; guest RTT calibrated at5/10/20ms before cohort.",
+  "replay": false,
+  "requested_netem": {
     "delay_ms": 20,
     "rate_mbit": 25,
     "loss_percent": 0.1
   },
-  "guest_vcpus": 4,
-  "guest_memory_mib": 4096,
-  "netem_location": "Coordinator must provide isolated shaping of actual guest TCP packets (e.g. an established TAP path). Frozen guest CONFIG_NET_SCHED unset; Workspace unshare -n denied. Current QEMU usernet host forwarding terminates TCP and cannot establish the requested guest TCP RTT by shaping outer loopback alone. Transport integration follows the supplied path.",
-  "replay": false
+  "filter_buffer": {
+    "interval_us": 20000,
+    "queue": "all",
+    "netdevs": [
+      "selected",
+      "peer"
+    ],
+    "model": "QEMU periodic batch flush on guest packet path; not constant delay, rate limit or configured loss"
+  }
 }

@@ -1048,6 +1048,63 @@ def run_pairs(a):
         clean_pairs=sum(r['clean']for r in pairs),raw=str(out))))
 
 
+def delay_calibration(a):
+    """Observe guest RTT while changing QEMU's native buffer interval."""
+    from tools.kvm_guest.memory import QMP
+    script=r'''
+bb=/bin/busybox
+$bb stty -F /dev/ttyS0 -echo
+$bb ip link set eth0 up
+$bb ip addr add 10.71.0.15/24 dev eth0
+for interval in 5000 10000 20000; do
+ echo "TCP_DELAY_SET $interval" > /dev/console
+ while read -r reply; do [ "$reply" = "TCP_DELAY_GO $interval" ] && break; done < /dev/ttyS0
+ $bb ping -c 20 -i .05 -W 2 10.71.0.2 > /output/ping-$interval 2>&1
+ echo $? > /output/ping-$interval.rc
+done
+'''
+    subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
+    if a.dry_run:
+        print(json.dumps(dict(guest=False,cpus=a.guest_vcpus,intervals_us=[5000,10000,20000],launch=script)));return
+    out=a.tree/'raw/driver-upgrade'/a.run
+    out.mkdir(parents=True,exist_ok=False)
+    (out/'launch.sh').write_text(script)
+    subprocess.run(['taskset','-cp',a.cpus,str(os.getpid())],check=True,stdout=subprocess.DEVNULL)
+    settings=[]
+    with tempfile.TemporaryDirectory(prefix='tcp-delay-',dir='/var/tmp')as temporary:
+        qmp_path=Path(temporary)/'qmp.sock'
+        def callback(process,line):
+            if not line.startswith(b'TCP_DELAY_SET '):return
+            interval=int(line.split()[1]);qmp=QMP(qmp_path)
+            try:
+                qmp.command('qom-set',dict(path='/objects/fb0',property='interval',value=interval))
+                actual=qmp.command('qom-get',dict(path='/objects/fb0',property='interval'))
+                settings.append(dict(requested_us=interval,actual_us=actual,host_monotonic=time.monotonic()))
+                (out/'settings.json').write_text(json.dumps(settings,indent=2)+'\n')
+            finally:qmp.close()
+            process.stdin.write(f'TCP_DELAY_GO {interval}\n'.encode());process.stdin.flush()
+        options=['-netdev','user,id=selected,net=10.71.0.0/24',
+                 '-device','virtio-net-pci,netdev=selected,mac=52:54:00:71:00:01',
+                 '-object','filter-buffer,id=fb0,netdev=selected,queue=all,interval=5000',
+                 '-qmp',f'unix:{qmp_path},server=on,wait=off']
+        guest(out/'staging',out,a.tree/'inputs'/(a.image+'.bzImage'),{},script,'guest',
+              memory_mib=a.memory_mib,cpus=a.guest_vcpus,timeout_seconds=180,
+              extra_qemu_args=options,on_serial=callback,retire_staging=True)
+    rows=[]
+    for interval in (5000,10000,20000):
+        text=gzip.decompress((out/f'guest/ping-{interval}.gz').read_bytes()).decode()
+        status=int(gzip.decompress((out/f'guest/ping-{interval}.rc.gz').read_bytes()))
+        samples=sorted(float(v)for v in re.findall(r'time[=<]([0-9.]+) ms',text))
+        packet=re.search(r'(\d+) packets transmitted, (\d+) packets received',text)
+        rows.append(dict(interval_us=interval,returncode=status,transmitted=int(packet[1])if packet else None,
+            received=int(packet[2])if packet else None,samples=len(samples),
+            mean_ms=statistics.mean(samples)if samples else None,min_ms=min(samples)if samples else None,
+            max_ms=max(samples)if samples else None,p99_ms=samples[max(0,math.ceil(.99*len(samples))-1)]if samples else None))
+    with (out/'calibration.csv').open('w')as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    print(json.dumps(dict(raw=str(out),rows=rows)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree',type=Path,required=True)
@@ -1068,6 +1125,8 @@ def main():
     parser.add_argument('--peer-package', type=Path, help='second composition on the peer HTTP server')
     parser.add_argument('--workload-disk', type=Path, help='existing ext4 workload data, QEMU snapshot writes only')
     parser.add_argument('--scope-pair', action='store_true')
+    parser.add_argument('--delay-calibration',action='store_true',help='guest ping RTT at QEMU buffer intervals5/10/20ms')
+    parser.add_argument('--filter-buffer-us',type=int,default=0,help='QEMU guest NIC periodic buffering;0 leaves it absent')
     parser.add_argument('--congestion-config',type=Path,help='whole TCP component socket scope and bulk payloads')
     parser.add_argument('--capture-loader',action='store_true',help='read exposed binding/rule/provider/reference interfaces before/live/after rollback')
     parser.add_argument('--load-verified-tiers',action='store_true',help='explicit item24 arm: stock-verifier loads for manifest verified entries; receipt records actual execution tiers')
@@ -1111,6 +1170,7 @@ def main():
     parser.add_argument('--m10-data-disk',type=Path,help='existing ext4 input, QEMU snapshot writes')
     parser.add_argument('--m10-rounds',type=int,default=13)
     a=parser.parse_args()
+    if a.delay_calibration:return delay_calibration(a)
     congestion=json.loads(a.congestion_config.read_text())if a.congestion_config else None
     if a.prepare_libmicro:return prepare_libmicro(a.applications,a.dry_run)
     if a.prepare_neper:return prepare_neper(a.applications,a.dry_run)
@@ -1236,6 +1296,8 @@ def main():
         if side=='selected': forward+=f',hostfwd=tcp:127.0.0.1:{ports["redis"]}-10.71.0.15:6379'
         options+=['-netdev',f'user,id={side},net=10.{network}.0.0/24,{forward}',
                   '-device',f'virtio-net-pci,netdev={side},mac={mac}']
+        if a.filter_buffer_us:
+            options+=['-object',f'filter-buffer,id=buffer-{side},netdev={side},queue=all,interval={a.filter_buffer_us}']
     observer_jit=None
     m10_scopes={}
     witness_directory=tempfile.TemporaryDirectory(prefix='nic-body-',dir='/var/tmp') if a.witness else None
