@@ -2305,3 +2305,6 @@ original job numbers and counts rather than changing the source records.
 - 2026-11-30 ~06:02 UTC，operator：「代码和实验去整理好; 然后还没做的实验让 cdex 补充; 垃圾先删掉」协调员据此：先删垃圾（临时文件、中断留下的半成品、重复副本和可再生的中间产物，删前核对没有记录引用；测量原始数据保留），再整理代码与实验，没做的实验交给 assistant lane。
 
 - 2026-11-30 ~10:40 UTC，operator：「还有没有更有趣的 usecase? 探索一下?」
+
+- 2026-11-30 ~10:55 UTC，operator（针对协调员说集群 assistant 额度到 12-05、lane 都在 contributor 上跑）：「用本地的assistant啊」
+协调员据此：VERIFY、USECASE、DEFECT 从 10:58 起改由协调员 Windows 机器上的本地 assistant（assistant model）跑，经 ws.sh 操作 Workspace；三个 lane 的 Workspace 文件夹放 STOP，contributor 跑完当前一轮即退出；VIEW、DATA 继续在 Workspace 的 contributor 上。
