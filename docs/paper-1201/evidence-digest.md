@@ -1146,6 +1146,28 @@ inside nginx **10,172.57 req/s / p99 9.39ms**，peer **12,292.61 / 8.49ms**，PG
 
 **USECASE image/global/PostgreSQL-only tick计划与review**（3cbfc9ee75、14fb0aab4f，17:35）：原128/256client image/scoped/image没有global臂，不能回答同语义global与scope的邻居tradeoff。新计划复用同一sched_tick包，**8vCPU/4GiB、256clients/8threads、max_connections288、host0–15**；image default/global candidate/PG-only依次 **3个30s窗**，先做 **3个3s窗** setup run。graph先staging/restore后全窗resident，三个既有query选择Native0/candidate1全局/仅database1，boundary对同一link原子policy update，服务全程运行，最终detach。计划是既有tick lazy→immediate branch特化，不是完整PREEMPT_NONE build，不外推16/96core。Fresh review核对global target_fd0/cgroup_under语义、detach前member recovery、FD lifetime、launch/placement及adjacent-window metrics后无blocking issue。此发布点只有计划/review，无新增guest结果；fixed order/shared host/resident-graph baseline overhead/可能无效5s warmup/tick-only范围均保留，吞吐/p99/完整性/更新/host数字待实际回执。
 
+**USECASE image/global/scoped实际KVM预检**（3069，e3f6482bde）：job **rc0**，controller记录 **1 resident function/3 loaded policies/1 component load/2successful updates**，update **7.249424/3.215391ms**、final detach **0**。global link无scope ID，scoped predicate目标database cgroup inode **13**；PG报告 **0::/database、256clients/8threads**，amcheck/pgbench/loader rc **0**。该cohort计划8vCPU，以下是 **3s setup windows**，不是后续30s正式cohort；服务持续、image0中graph仍resident。全 **15** 个应用窗按原CSV rate/p99/hostseconds逐行保留：
+
+| phase | application | rate（CSV tps） | p99 ms | CSV note hostseconds（s） |
+|---|---|---:|---:|---:|
+| image | http/peer | 1345.2211264960274 | 8.857733 | 2.7229724004864693 |
+| image | http/selected | 1443.6429834168396 | 8.466653 | 2.7229724004864693 |
+| image | postgres/selected | 10370.449203204545 | 61.866 | 3.004595017 |
+| image | redis-get/selected | 1374.9680310131384 | 14.26551 | 2.7229724004864693 |
+| image | redis/selected | 1374.2335395435803 | 14.933416 | 2.7229724004864693 |
+| global | http/peer | 1304.8311030676 | 8.75785 | 3.355989897623658 |
+| global | http/selected | 1368.0017342277579 | 8.301649 | 3.355989897623658 |
+| global | postgres/selected | 10658.947469915911 | 51.511 | 3.008646031 |
+| global | redis-get/selected | 1491.6612244705198 | 9.960191 | 3.355989897623658 |
+| global | redis/selected | 1474.6766679793452 | 10.614847 | 3.355989897623658 |
+| scoped | http/peer | 1274.9611972833918 | 8.889063 | 2.6675321627408266 |
+| scoped | http/selected | 1319.1968401176878 | 8.968256 | 2.6675321627408266 |
+| scoped | postgres/selected | 10829.773062065582 | 50.518 | 3.007265232 |
+| scoped | redis-get/selected | 1500.2630730750175 | 10.297059 | 2.6675321627408266 |
+| scoped | redis/selected | 1494.6398981384543 | 10.046533 | 2.6675321627408266 |
+
+**预检状态与下一阶段**：5s PG warmup **0transactions**，不能称已有效预热；network clients errors **0**、**8,000 Redis keys/0mismatch**、**70,999** 个测量窗外network completions保留。上述短窗不取代正式cohort，不从固定顺序/共享host/驻留graph成本推出独立因果。计划30s/window的host dry-run另 **rc0**，记录于raw/preempt-global-scoped-256-20261130/cohort-host-plan.json；该host记录没有guest执行，正式结果待发布。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -1362,6 +1384,8 @@ inside nginx **10,172.57 req/s / p99 9.39ms**，peer **12,292.61 / 8.49ms**，PG
 | case 3 TTWU_QUEUE used入口host产物 | 3055 | `experiments/perf/realtime/scheduler-scopes-20261130/ttwu-analysis.md`、`ttwu-receipt-3055.json`（631fe5bcf0） | rc0/15.634s、1真实text-target entry；4shell host dry-run通过，Native ABI/源码scope保留；guest0、实际tier/服务性能未测，scope是current waker |
 | case 3 TTWU_QUEUE服务三窗 | 3056 | `experiments/perf/realtime/scheduler-scopes-20261130/ttwu-analysis.md`、`ttwu-results.csv`、`ttwu-output-3056.tar.gz`（2423a9ad29） | rc0/101.630666013s，4vCPU/8192MiB；nginx15261.37/17893.26/13835.18rps、p99145.99/34.97/38.26ms，PG51712.568260/87775.583799/89609.926130TPS、mean4.834/2.848/2.790ms；两发布各1trusted0verified、pubrestore1/1/errors0；15statuses0但PGwarm tx0/308856/303589，query532非body-hit，全部比较/初态/host限界见上文 |
 | case 3 image/global/PG-only tick计划与review | host / plan review（guest结果待返回） | `experiments/perf/realtime/preempt-none-20261130/analysis.md`（3cbfc9ee75、14fb0aab4f） | 复用package/8vCPU4GiB/256clients8threads/max_connections288，计划3×3s setup后3×30s窗；同一resident graph的Native0/global1/database1 policy，review无blocking issue；无新guest结果/性能数，非完整PREEMPT_NONE构建 |
+| case 3 image/global/scoped有限KVM预检 | 3069 | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（e3f6482bde） | rc0、1resident function/3policies/1component load/2updates7.249424和3.215391ms/detach0；3s窗PG10370.449203/10658.947470/10829.773062TPS、p9961.866/51.511/50.518ms，完整15应用窗及真实hostseconds见上表；PG256clients8threads、cgroup13，amcheck/pgbench/loader0，warm0tx、8000Rediskeys0mismatch/networkerrors0/70999late；非30s正式cohort |
+| case 3 global/scoped正式cohort host dry-run | host | `experiments/perf/realtime/preempt-none-20261130/analysis.md`、`results.csv`（e3f6482bde） | rc0；3×30s/8vCPU/256clients exact host plan保留，未据此声称guest执行或正式性能结果 |
 | case 3 ROS2 十对（同源 unroll4 对照） | 2153 | `ros2-scoped-20261123/analysis.md`（10c8e95a68） | 19/20 次回到目标位置；AOT/Native 最大日志超限比中位 **1.661782**、状态送达间隔比 1.15625、PostgreSQL 成本比 **1.109023**；每臂 receipt −1、848 条 pipeline findings、681 trusted / 0 verified |
 | case 3 PREEMPT_RT 对照 | 2009 | `will-20261127/preempt-rt.md`（4c0229a235） | 官方 7.1.8 RT：超期 **20/18,555（0.108%）**、执行 p99 **189.99 µs**、完成间隔 p99 1.245 ms / 最大 130.785 ms、PG 962.42 TPS；load1 3.41 |
 | case 3 Native 对照 | 1725 | `will-20261127/preempt-rt.md`（4c0229a235） | 143/18,849（0.759%）、执行 p99 873.79 µs、完成间隔 p99 3.781 ms / 最大 896.456 ms、PG 265.19 TPS；load1 7.60 |
