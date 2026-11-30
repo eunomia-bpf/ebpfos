@@ -20,5 +20,9 @@
   "original_field_facts": false,
   "image_build": false,
   "socket_binding": "Requires demonstrated frozen owner binding and initialization of fresh BBR private state; current CUBIC bytes cannot be reused as BBR state.",
-  "packet_delay_us": 20000
+  "packet_delay_us": 20000,
+  "package": "/workspaces/store/trees/edit-loop-native/raw/tcp-bbr-cubic-table-20261130/package",
+  "emitted_callbacks": 9,
+  "compiled_component_members": 17,
+  "operations_rows": 9
 }

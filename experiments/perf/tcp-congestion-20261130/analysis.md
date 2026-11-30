@@ -250,3 +250,21 @@ primary request is therefore delayed by the stopped-CPU observation. All
 raw samples/errors remain; exact drain/observer/rollback times are retained.
 This CUBIC task-view execution does not solve BBR initialization: BBR remains
 prepared/unexecuted because CUBIC private bytes cannot become BBR state.
+
+BBR complete-table job3010 completed0 in20.338909301s. Through the existing
+projection/Source/target-binding/component discovery APIs it emitted9
+callback programs and a17-member compiler component, with9 table bindings
+and9 operations rows (414bytes); bound objects total266552bytes. The only
+ELF undefined names are shared __SCT__WARN_trap, get_random_u8, jiffies_64
+and minmax_running_max; no private BBR body is imported from the image.
+All upstream private algorithm bodies belong to this Source component.
+Original unchecked field facts remain disabled. No verifier verdict, kernel
+build, socket execution or performance comparison is implied.
+
+Next real load preflight: in one4-vCPU4096-MiB frozen guest, stage the existing
+image-link and this package, publish its operations map into an empty
+cgroup, run busybox true in the root cgroup, restore and retain full load/
+publication receipts. This tests new nonresident callbacks/table admission
+without executing BBR on CUBIC state. It is a dependency of the requested
+BBR comparison; the comparison still needs valid fresh-state/socket scope.
+No application metric is claimed from that load preflight.
