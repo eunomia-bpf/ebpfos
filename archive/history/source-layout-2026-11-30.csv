@@ -950,3 +950,12 @@ spelled_fixture_resolved_previous_material_gaps,5
 spelled_fixture_new_studies,6
 spelled_fixture_new_material_gaps,2
 spelled_fixture_new_internal_reference_paths,1
+tty_request_config_files,2
+tty_request_source_files,2
+tty_request_source_bytes,129255
+tty_request_source_rows,988
+tty_request_selected_rows,792
+tty_request_nonempty_input_cells,2340
+tty_request_column_bindings,4
+tty_request_config_bytes,2154
+tty_request_new_executions,0

@@ -1,0 +1,44 @@
+{
+  "kind": "recorded_request_inputs",
+  "scope": "Reported request-field mapping in the original table. Values remain in results.csv; all rows with a nonempty listed request field are selected, irrespective of errors or outcome. Input/output codes retain their source spelling and are not converted to baud rates. Observed input, timing, transition and error fields remain outcomes. This partial context does not reconstruct the historical executable, environment or launch command, and adds no execution.",
+  "input_table": {
+    "source_record": "results.csv",
+    "input_columns": [
+      "repeats",
+      "requested_output",
+      "input_flag"
+    ],
+    "context_columns": [
+      "kind",
+      "run",
+      "phase"
+    ],
+    "row_selector": {
+      "any_nonempty_columns": [
+        "repeats",
+        "requested_output",
+        "input_flag"
+      ]
+    },
+    "recorded_rows": 937,
+    "selected_rows": 774,
+    "nonempty_input_cells": 2322,
+    "recorded_value_domains": {
+      "repeats": [
+        "1",
+        "128",
+        "4"
+      ],
+      "requested_output": [
+        "13",
+        "14",
+        "15"
+      ],
+      "input_flag": [
+        "13",
+        "14",
+        "15"
+      ]
+    }
+  }
+}
