@@ -633,3 +633,19 @@ bodies in those published source files. The stack-limit policy in
 9cfc28c9a8e6 is recorded separately under the current invariant against
 raising verifier budgets. No kernel, image or verifier setting changes.
 This preparation step adds 0 guest runs and establishes 0 new runtime pairs.
+
+Functional preparation jobs 3039–3045 each return 1 before C compilation.
+The exact trials remain in upstream-tests.csv. Forward zero-fuzz patch
+probes fail with hunk counts 1/1/2/1/1/1/1 in submission order. Every
+producer then reports FileNotFoundError for projection/new/<source>.c;
+0 changed translation units reach the frontend and 0 packages are produced.
+These 7 preparation outcomes remain separate from runtime results; no guest
+is submitted for them. Source configuration/header facts remain unchanged.
+
+The frozen BTF identifier function still contains the two pre-fix
+__btf_name_char_ok calls, and the frozen symbol-name function contains the
+original snprintf/return sequence. Their upstream production edits can be
+represented through the producer's existing function-definition input,
+without requiring surrounding translation-unit hunks to match. That next
+input form keeps the same frozen headers and native-entry ABI. It is a
+changed proposal input, not a rerun of a completed guest pair.
