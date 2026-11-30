@@ -4,8 +4,8 @@ These experiments select kernel implementation versions for individual workloads
 
 | Recorded workload | Job | Result | Record |
 |---|---:|---|---|
-| Apache receive specialization |3088|55,699.48 requests/s; p99 14.91 ms; 1 verified / 1 trusted program|[results](uc1-specialized/nginx-http-20261128/apache-20261130/results.csv)|
-| Memcached immutable-key GET |3089|64,157.31 GET/s; p99 9.343 ms; 1 verified / 1 trusted program|[results](uc1-specialized/memcached-tcp-20261130/results.csv)|
+| Apache receive specialization |3088|55,699.48 requests/s; p99 14.91 ms; 1 verified / 1 trusted program|[results](uc1-specialized/nginx-http-20261128/apache-20261130/results.csv) ([setup](uc1-specialized/nginx-http-20261128/apache-20261130/config.json))|
+| Memcached immutable-key GET |3089|64,157.31 GET/s; p99 9.343 ms; 1 verified / 1 trusted program|[results](uc1-specialized/memcached-tcp-20261130/results.csv) ([setup](uc1-specialized/memcached-tcp-20261130/config.json))|
 | Process-bound allocation configuration, AOT |2030|Median 1,669.156579 PostgreSQL TPS across three boots|[configuration comparison](summary-20261128.md)|
 
 The receive graphs have a verified tcp_close and trusted inet_accept. Trusted components provide isolation; these measurements do not establish verification of the whole reply graph. The service windows have different host contention and support descriptive comparisons.
