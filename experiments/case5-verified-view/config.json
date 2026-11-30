@@ -43,9 +43,9 @@
     "dry_run": "/workspaces/.agent-state/ebpfos-lanes/KOPS/case5-frozen-native-dry-run-20261119.log",
     "status": "cancelled before submission by coordinator 2026-11-19 06:39 reassignment; no job was created"
   },
-  "execution_owner": "KOPS, sole will Codex lane after coordinator 2026-11-21 15:45 assignment",
   "kops_task": "1502/1802 raw drop analysis published; post1100 will census1101 running, then case5 guest arms when executable",
   "current_priority": "During the cut Native build, prepare the next census table analysis; preserve the census1502 cohort and separate the checker, definition corpus, graph and compiled-image observations",
   "current_writeup": "experiments/case5-verified-view/census1802-analysis.md",
-  "current_writeup_inputs": "experiments/case5-verified-view/census1502-config.json"
+  "current_writeup_inputs": "experiments/case5-verified-view/census1502-config.json",
+  "orchestration_record": "/workspaces/store/trees/edit-loop-native/raw/release-configuration-records-20261130/experiments/case5-verified-view/config.json"
 }

@@ -243,7 +243,6 @@
     "image_AR": 0
   },
   "shared_lane_protocol": "Coordinator19:32: VERIFY owns quiet.lock from timed CLI entry to exit (including cleanup); USECASE starts no guest and no heavy host work while it exists. Inspect actual running jobs before the timed invocation; no automatic queue policy is added.",
-  "lane_assignment": "VERIFY: case3 timed arms, item26 triples, retirement, W1, item21. USECASE: case2 agent loop, case5, W2/W3.",
   "quiet_lock_control": {
     "job": 1424,
     "returncode": 0,
@@ -253,5 +252,6 @@
     "dry_run_creates_no_marker": true,
     "new_test_nodes": 0,
     "new_guest": 0
-  }
+  },
+  "orchestration_record": "/workspaces/store/trees/edit-loop-native/raw/release-configuration-records-20261130/experiments/eval/quiet-host-20261124/config.json"
 }
