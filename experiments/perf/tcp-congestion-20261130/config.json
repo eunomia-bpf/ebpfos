@@ -38,6 +38,6 @@
   },
   "guest_vcpus": 4,
   "guest_memory_mib": 4096,
-  "netem_location": "Requires coordinator isolated host shaping path. Frozen guest CONFIG_NET_SCHED unset; Workspace unshare -n denied. No shared-interface shaping and no synthetic delay substitute.",
+  "netem_location": "Coordinator must provide isolated shaping of actual guest TCP packets (e.g. an established TAP path). Frozen guest CONFIG_NET_SCHED unset; Workspace unshare -n denied. Current QEMU usernet host forwarding terminates TCP and cannot establish the requested guest TCP RTT by shaping outer loopback alone. Transport integration follows the supplied path.",
   "replay": false
 }

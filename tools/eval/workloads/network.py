@@ -251,6 +251,9 @@ def worker(kind, side, port, index, barrier, window, stop, out):
                   max_response_gap_ns=0)
     client = None
     observations=[]
+    http_bytes=window.get('http_response_bytes',4096)
+    redis_bytes=window.get('redis_value_bytes',256)
+    redis_keys=window.get('redis_key_count',1000)
     try:
         if kind == 'http':
             client = http.client.HTTPConnection('127.0.0.1', port, timeout=30)
@@ -258,13 +261,13 @@ def worker(kind, side, port, index, barrier, window, stop, out):
             client.request('GET', '/', headers={'Connection':'keep-alive'})
             response = client.getresponse(); body = response.read()
             identity = response.getheader('X-CS2-Connection')
-            if response.status != 200 or body != b'x'*4096 or not identity or response.will_close:
+            if response.status != 200 or body != b'x'*http_bytes or not identity or response.will_close:
                 raise ValueError('HTTP warmup/keep-alive contract failed')
             result.update(server_connection=identity, local_endpoint=client.sock.getsockname())
         else:
             client = Redis(port)
             if client.command('PING') != b'PONG': raise ValueError('Redis warmup failed')
-            if kind=='redis-get':result['expected']={f'cs2:read:{index}:{i}':('r'*256).encode()for i in range(1000)}
+            if kind=='redis-get':result['expected']={f'cs2:read:{index}:{i}':('r'*redis_bytes).encode()for i in range(redis_keys)}
         barrier.wait(timeout=30)
         previous = time.perf_counter_ns()
         while not stop.is_set() and (window.get('continuous') or time.monotonic() < window['end']):
@@ -273,20 +276,20 @@ def worker(kind, side, port, index, barrier, window, stop, out):
                 client.request('GET', '/', headers={'Connection':'keep-alive'})
                 response = client.getresponse(); body = response.read()
                 current_identity=response.getheader('X-CS2-Connection')
-                if (response.status != 200 or body != b'x'*4096 or response.will_close or
+                if (response.status != 200 or body != b'x'*http_bytes or response.will_close or
                     current_identity != identity or client.sock is not original_socket):
                     result['http_failure']=dict(status=response.status,body_bytes=len(body),
-                        body_matches_expected=body==b'x'*4096,will_close=response.will_close,
+                        body_matches_expected=body==b'x'*http_bytes,will_close=response.will_close,
                         expected_connection=identity,observed_connection=current_identity,
                         same_socket=client.sock is original_socket)
                     raise ValueError('HTTP connection identity or payload changed')
             elif kind=='redis-get':
-                key=f'cs2:read:{index}:{result["requests"]%1000}'
-                if client.command('GET',key)!=b'r'*256:raise ValueError('Redis GET payload changed')
+                key=f'cs2:read:{index}:{result["requests"]%redis_keys}'
+                if client.command('GET',key)!=b'r'*redis_bytes:raise ValueError('Redis GET payload changed')
             else:
                 sequence = result['requests']
-                key = f'cs2:writer:{index}:{sequence % 1000}'
-                value = (f'{index}:{sequence}:'+('v'*256)).encode()
+                key = f'cs2:writer:{index}:{sequence % redis_keys}'
+                value = (f'{index}:{sequence}:'+('v'*redis_bytes)).encode()
                 if client.command('SET', key, value) != b'OK': raise ValueError('Redis SET failed')
                 result['expected'][key] = value
             done = time.perf_counter_ns()
@@ -329,8 +332,38 @@ def worker(kind, side, port, index, barrier, window, stop, out):
     return result
 
 
+def congestion_results(out, connections, window, seconds):
+    """Issue-time windows; retain late completions and all raw samples."""
+    begin=window.get('initial_start')
+    spans=[('image',begin,begin+seconds if begin is not None else None),
+           ('upstream-nginx',window.get('measured_start'),window.get('measured_end')),
+           ('restored-image',window.get('rollback_at'),window.get('end'))]
+    samples={kind:[]for kind in ('http','redis','redis-get')}
+    for connection in connections:
+        samples[connection['kind']].extend(json.loads(gzip.decompress((out/connection['raw_latencies']).read_bytes())))
+    rows=[]
+    for phase,start,end in spans:
+        for operation,kinds in [('nginx',('http',)),('redis',('redis','redis-get')),
+                                ('redis-set',('redis',)),('redis-get',('redis-get',))]:
+            values=sorted((done-issued)/1e6 for kind in kinds for issued,done in samples[kind]
+                          if start is not None and end is not None and start<=issued/1e9<end)
+            duration=end-start if start is not None and end is not None else None
+            rows.append(dict(phase=phase,operation=operation,start=start,end=end,seconds=duration,
+                requests=len(values),rps=len(values)/duration if duration and duration>0 else None,
+                p99_ms=values[max(0,math.ceil(.99*len(values))-1)]if values else None,
+                errors=sum(len(c['errors'])for c in connections if c['kind']in kinds),
+                error_scope='whole connection lifetime; raw error timestamps retained'))
+    with (out/'congestion-windows.csv').open('w')as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+    return rows
+
+
 def host_workload(out, ports, applications, seconds, processes, stop, phase_events=None, started_callback=None,
-                  measured_window=False,expect_live=False,measurement_finished=None,post_seconds=5,within_boot=False,switches=10):
+                  measured_window=False,expect_live=False,measurement_finished=None,post_seconds=5,within_boot=False,switches=10,congestion=None):
+    congestion=congestion or {}
+    readers=within_boot or bool(congestion)
+    redis_keys=congestion.get('redis_key_count',1000)
+    redis_bytes=congestion.get('redis_value_bytes',256)
     replica_log = (out/'replica.log').open('wb')
     replica = subprocess.Popen([str(applications/'redis-server'),'--bind','127.0.0.1','--port',str(ports['replica']),
         '--save','','--appendonly','no','--replicaof','127.0.0.1',str(ports['redis']),
@@ -356,22 +389,22 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
             time.sleep(.1)
         if not ready: raise RuntimeError('replica startup/synchronization failed')
         before = info(master, 'stats'); replication_before = info(slave, 'replication')
-        if within_boot:
+        if readers:
             for worker_index in range(4):
-                for offset in range(0,1000,100):
-                    values=[part for i in range(offset,offset+100)for part in(f'cs2:read:{worker_index}:{i}','r'*256)]
+                for offset in range(0,redis_keys,100):
+                    values=[part for i in range(offset,min(offset+100,redis_keys))for part in(f'cs2:read:{worker_index}:{i}','r'*redis_bytes)]
                     master.command('MSET',*values)
-        window = dict(measured_window=measured_window,continuous=measured_window,segmented=within_boot,events=phase_events)
+        window = dict(measured_window=measured_window,continuous=measured_window,segmented=within_boot,events=phase_events,**{k:congestion[k]for k in ('http_response_bytes','redis_value_bytes','redis_key_count')if k in congestion})
         def start_window():
-            start = time.monotonic(); window.update(start=start, end=start+seconds)
+            start = time.monotonic(); window.update(start=start, initial_start=start, end=start+seconds)
             if started_callback:
                 started_callback()
-        barrier = threading.Barrier(17 if within_boot else 13, action=start_window)
-        with ThreadPoolExecutor(max_workers=16 if within_boot else 12) as pool:
+        barrier = threading.Barrier(17 if readers else 13, action=start_window)
+        with ThreadPoolExecutor(max_workers=16 if readers else 12) as pool:
             futures = [pool.submit(worker,'http',side,ports[side],i,barrier,window,stop,out)
                        for side in ('selected','peer') for i in range(4)]
             futures += [pool.submit(worker,'redis','selected',ports['redis'],i,barrier,window,stop,out) for i in range(4)]
-            if within_boot:futures += [pool.submit(worker,'redis-get','selected',ports['redis'],i,barrier,window,stop,out)for i in range(4)]
+            if readers:futures += [pool.submit(worker,'redis-get','selected',ports['redis'],i,barrier,window,stop,out)for i in range(4)]
             startup_error = None
             try: barrier.wait(timeout=30)
             except threading.BrokenBarrierError as error:
@@ -424,7 +457,7 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
                 timeline.setdefault((r['kind'],r['side'],second),[]).extend(latencies)
         with (out/'timeline.csv').open('w') as stream:
             writer = csv.writer(stream); writer.writerow(('application','device','second','phase','completed','p50_ms','p99_ms','max_ms'))
-            series=[('http','selected'),('http','peer'),('redis','selected')]+([('redis-get','selected')]if within_boot else[])
+            series=[('http','selected'),('http','peer'),('redis','selected')]+([('redis-get','selected')]if readers else[])
             for kind,side in series:
                 last = max((key[2] for key in timeline if key[:2]==(kind,side)), default=-1)
                 for second in range(max(math.ceil(seconds),last+1)):
@@ -445,6 +478,7 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
             http_continuity_failures=sum(bool(r['errors']) for r in results if r['kind']=='http'))
         if measured_window:report['measurement_window']=window
         if within_boot:report['within_boot']=segment_summary
+        if congestion:report['congestion_windows']=congestion_results(out,results,window,seconds)
         (out/'host-results.json').write_text(json.dumps(report,indent=2)+'\n')
         return report
     finally:
@@ -526,7 +560,7 @@ echo baseline-complete > /output/complete
 
 
 def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, witness_function='', diagnostic=False,
-                       measured_window=False, captures=None,loader_diagnostic=False,load_verified_tiers=False):
+                       measured_window=False, captures=None,loader_diagnostic=False,load_verified_tiers=False,object_scope=False):
     """Existing entry/scoped links while the same HTTP/Redis connections run."""
     captures=captures or dict(before='',live='',rollback='')
     child=captures['live']+'/bin/busybox touch /output/live-$1-$2; while [ ! -f /output/release-$1 ]; do sleep .05; done'
@@ -555,7 +589,7 @@ def publication_script(rounds, rules, hold, wait, scoped, peer, witness=False, w
      plan=/peer-switch/image.tsv
     fi
     $bb mkdir -p "$group"
-    scope="--cgroup $group"
+    scope="--cgroup $group {'--objects' if object_scope else ''}"
    fi
    {captures['before']}
    {'/usr/local/bin/strace -qq -ttt -T -e trace=bpf,close -o /output/switch-syscalls-$round-$rule.log' if measured_window else ''} /image-link --result /output/tx-$round-$rule.json --jit-metadata {'--load-verified-tiers' if load_verified_tiers else ''} $scope "$plan" -- \
@@ -736,6 +770,13 @@ def segment_build_setup(a):
 
 def configured_launch(a):
     script=launch()
+    if getattr(a,'congestion_config',None):
+        config=json.loads(a.congestion_config.read_text())
+        script=script.replace('bs=4096 count=1',f'bs={config["nginx_response_bytes"]} count=1',1)
+        startup='nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n'
+        scoped='$bb mkdir -p /sys/fs/cgroup\n$bb mount -t cgroup2 none /sys/fs/cgroup\n$bb mkdir -p /sys/fs/cgroup/nginx-selected\n'
+        scoped+='$bb sh -c \'echo 0 > /sys/fs/cgroup/nginx-selected/cgroup.procs; exec nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\'\n'
+        script=script.replace(startup,scoped,1)
     if a.workload_disk:
         script=script.replace('$bb dd if=/dev/zero', '$bb mount -t ext4 /dev/vda /tmp/nginx/html\n$bb dd if=/dev/zero',1)
         # Continuous application SETs reach ext4's buffered write/folio path.
@@ -800,7 +841,7 @@ done
             setup=segment_postgres_setup(a)if getattr(a,'postgres_data_disk',None)else segment_build_setup(a)if a.build_data_disk else''
             publication=segmented_publication_script(a,captures)
         else:
-            setup='';publication=publication_script(a.switch_rounds,a.rules,a.switch_hold,a.switch_wait,a.scope_pair,bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False))
+            setup='';publication=publication_script(a.switch_rounds,a.rules,0 if getattr(a,'congestion_config',None) else a.switch_hold,a.switch_wait,(a.scope_pair or bool(getattr(a,'congestion_config',None))),bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False),bool(getattr(a,'congestion_config',None)))
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
             setup+'echo CS2_NETWORK_READY > /dev/console\n'+publication)
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
@@ -953,6 +994,7 @@ def main():
     parser.add_argument('--peer-package', type=Path, help='second composition on the peer HTTP server')
     parser.add_argument('--workload-disk', type=Path, help='existing ext4 workload data, QEMU snapshot writes only')
     parser.add_argument('--scope-pair', action='store_true')
+    parser.add_argument('--congestion-config',type=Path,help='whole TCP component socket scope and bulk payloads')
     parser.add_argument('--capture-loader',action='store_true',help='read exposed binding/rule/provider/reference interfaces before/live/after rollback')
     parser.add_argument('--load-verified-tiers',action='store_true',help='explicit item24 arm: stock-verifier loads for manifest verified entries; receipt records actual execution tiers')
     parser.add_argument('--capture-jit-program',action='append',default=[],help='diagnostic JIT/function inventories mirrored to serial for these program names')
@@ -994,6 +1036,7 @@ def main():
     parser.add_argument('--m10-data-disk',type=Path,help='existing ext4 input, QEMU snapshot writes')
     parser.add_argument('--m10-rounds',type=int,default=13)
     a=parser.parse_args()
+    congestion=json.loads(a.congestion_config.read_text())if a.congestion_config else None
     if a.prepare_neper:return prepare_neper(a.applications,a.dry_run)
     if a.update_stream:
         a.within_boot_switches=len(json.loads(a.update_stream.read_text())['records'])+1
@@ -1222,7 +1265,9 @@ def main():
                 def finish_window():
                     process.stdin.write(b'CS2_MEASUREMENT_DONE\n');process.stdin.flush()
                 try: state['report']=host_workload(out,ports,a.applications,a.seconds,processes,stop,phase_events,notify_started,
-                    a.measured_window,bool(a.package),finish_window,a.switch_hold,bool(a.within_boot_switches),a.within_boot_switches)
+                    a.measured_window,bool(a.package),finish_window,a.switch_hold,bool(a.within_boot_switches),a.within_boot_switches,
+                    dict(http_response_bytes=congestion['nginx_response_bytes'],
+                         redis_value_bytes=congestion['redis_value_bytes'],redis_key_count=64)if congestion else None)
                 except Exception as error:
                     state['error']=repr(error); (out/'host-error.json').write_text(json.dumps(state)+'\n')
                 finally:
