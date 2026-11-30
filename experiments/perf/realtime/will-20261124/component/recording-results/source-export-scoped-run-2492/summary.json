@@ -42,7 +42,10 @@
     "lifetime": "Existing global shared-entry publisher encloses map-create and scoped publishers with keep_published=True. The exported bootstrap.ready marker is an empty signal file, not a content-bearing receipt; the owner remains through guest shutdown."
   },
   "loop_per_completed_guest": {
-    "loaded_programs": {"trusted": 1020, "verified": 0},
+    "loaded_programs": {
+      "trusted": 1020,
+      "verified": 0
+    },
     "linked_entries": 853,
     "restored_entries": 853,
     "linked_operations": 53,
@@ -66,7 +69,14 @@
     "process_controller_manager_one_other_commands_zero": 18,
     "scope": "Process mode wraps the manager command with the scoped publisher. Its command status is retained without inferring an unobserved controller exit cause."
   },
-  "positions": {"one": 34, "zero": 2, "zero_arms": ["09-aot-workloads", "09-native-workloads"]},
+  "positions": {
+    "one": 34,
+    "zero": 2,
+    "zero_arms": [
+      "09-aot-workloads",
+      "09-native-workloads"
+    ]
+  },
   "period_us": 1000,
   "nominal_pgbench_seconds": 10,
   "nominal_stress_seconds": 15,
@@ -78,20 +88,152 @@
   "observed_completion_intervals": 634367,
   "missing_statistics_attempts": 43628,
   "groups": [
-    {"image": "native", "mode": "workloads", "observed_arms": 8, "planned_arms": 10, "execution_over_period": 496, "execution_samples": 138505, "execution_p99_us_arm_median": 467.7785, "completion_p99_us_arm_median": 2924.0345, "completion_max_us_observed_max": 1182667.144, "postgres_tps_arm_median": 343.353524, "completion_intervals": 136904, "missing_statistics_attempts": 7958},
-    {"image": "native", "mode": "process", "observed_arms": 9, "planned_arms": 10, "execution_over_period": 941, "execution_samples": 160379, "execution_p99_us_arm_median": 428.201, "completion_p99_us_arm_median": 3439.693, "completion_max_us_observed_max": 4764790.301, "postgres_tps_arm_median": 391.087071, "completion_intervals": 158079, "missing_statistics_attempts": 12887},
-    {"image": "aot", "mode": "workloads", "observed_arms": 10, "planned_arms": 10, "execution_over_period": 723, "execution_samples": 177060, "execution_p99_us_arm_median": 426.5745, "completion_p99_us_arm_median": 2975.5655, "completion_max_us_observed_max": 2186679.251, "postgres_tps_arm_median": 395.544851, "completion_intervals": 175369, "missing_statistics_attempts": 10844},
-    {"image": "aot", "mode": "process", "observed_arms": 9, "planned_arms": 10, "execution_over_period": 588, "execution_samples": 166086, "execution_p99_us_arm_median": 484.293, "completion_p99_us_arm_median": 3278.202, "completion_max_us_observed_max": 673936.619, "postgres_tps_arm_median": 370.079179, "completion_intervals": 164015, "missing_statistics_attempts": 11939}
+    {
+      "image": "native",
+      "mode": "workloads",
+      "observed_arms": 8,
+      "planned_arms": 10,
+      "execution_over_period": 496.0,
+      "execution_samples": 138505.0,
+      "execution_p99_us_arm_median": 467.7785,
+      "completion_p99_us_arm_median": 2924.0344999999998,
+      "completion_max_us_observed_max": 1182667.144,
+      "postgres_tps_arm_median": 343.353524,
+      "completion_intervals": 136904,
+      "missing_statistics_attempts": 7958
+    },
+    {
+      "image": "native",
+      "mode": "process",
+      "observed_arms": 9,
+      "planned_arms": 10,
+      "execution_over_period": 941.0,
+      "execution_samples": 160379.0,
+      "execution_p99_us_arm_median": 428.201,
+      "completion_p99_us_arm_median": 3439.693,
+      "completion_max_us_observed_max": 4764790.301,
+      "postgres_tps_arm_median": 391.087071,
+      "completion_intervals": 158079,
+      "missing_statistics_attempts": 12887
+    },
+    {
+      "image": "aot",
+      "mode": "workloads",
+      "observed_arms": 10,
+      "planned_arms": 10,
+      "execution_over_period": 723.0,
+      "execution_samples": 177060.0,
+      "execution_p99_us_arm_median": 426.5745,
+      "completion_p99_us_arm_median": 2975.5654999999997,
+      "completion_max_us_observed_max": 2186679.251,
+      "postgres_tps_arm_median": 395.544851,
+      "completion_intervals": 175369,
+      "missing_statistics_attempts": 10844
+    },
+    {
+      "image": "aot",
+      "mode": "process",
+      "observed_arms": 9,
+      "planned_arms": 10,
+      "execution_over_period": 588.0,
+      "execution_samples": 166086.0,
+      "execution_p99_us_arm_median": 484.293,
+      "completion_p99_us_arm_median": 3278.202,
+      "completion_max_us_observed_max": 673936.619,
+      "postgres_tps_arm_median": 370.079179,
+      "completion_intervals": 164015,
+      "missing_statistics_attempts": 11939
+    }
   ],
   "retained_baselines": [
-    {"job": 1704, "label": "global Native", "execution_over_period": 20, "execution_samples": 15394, "execution_p99_us": 258.286, "completion_p99_us": 1311.389, "completion_max_us": 6195.458, "postgres_tps": 748.833055},
-    {"job": 1725, "label": "Native control", "execution_over_period": 143, "execution_samples": 18849, "execution_p99_us": 873.789, "completion_p99_us": 3781.7, "completion_max_us": 896456.4, "postgres_tps": 265.19},
-    {"job": 2009, "label": "Debian PREEMPT_RT", "execution_over_period": 20, "execution_samples": 18555, "execution_p99_us": 189.99, "completion_p99_us": 1244.53, "completion_max_us": 130784.665, "postgres_tps": 962.42183}
+    {
+      "job": 1704,
+      "label": "global Native",
+      "execution_over_period": 20,
+      "execution_samples": 15394,
+      "execution_p99_us": 258.286,
+      "completion_p99_us": 1311.389,
+      "completion_max_us": 6195.458,
+      "postgres_tps": 748.833055
+    },
+    {
+      "job": 1725,
+      "label": "Native control",
+      "execution_over_period": 143,
+      "execution_samples": 18849,
+      "execution_p99_us": 873.789,
+      "completion_p99_us": 3781.7,
+      "completion_max_us": 896456.4,
+      "postgres_tps": 265.19
+    },
+    {
+      "job": 2009,
+      "label": "Debian PREEMPT_RT",
+      "execution_over_period": 20,
+      "execution_samples": 18555,
+      "execution_p99_us": 189.99,
+      "completion_p99_us": 1244.53,
+      "completion_max_us": 130784.665,
+      "postgres_tps": 962.42183
+    }
   ],
-  "host_load1_max_range": [4.26, 26.35],
-  "host_vcpu_runqueue_wait_ms_range": [1726.07979, 123800.541167],
-  "existing_timing_usable_true_rows": 0,
+  "host_load1_max_range": [
+    4.26,
+    26.35
+  ],
+  "host_vcpu_runqueue_wait_ms_range": [
+    1726.07979,
+    123800.541167
+  ],
   "verifier_and_site": "Independent diagnostic results stay beside execution. No old version's verdict is transferred to the final ten-root component, and no verdict decides trusted publication.",
   "conclusion": "The corrected component passes the prior CPA/publication-startup fault in 36 finite completed guests. All original planned arms were attempted once. The incomplete cohort, remaining loop findings, process wrapper statuses, two unchanged position observations and statistics gaps do not establish a scoped performance benefit or complete code execution. The historical first corrupting write is still untraced.",
-  "aggregation": "Misses and sample counts are sums over available observations. p99 and TPS summaries are medians of per-arm values, not pooled percentiles or paired causal estimates. Completion max is the maximum across available arms. Missing arms and statistics samples are not treated as meeting the deadline. All 40 rows, including failures, remain in scope-windows.csv; all 20 existing pair rows remain in scope-pairs.csv."
+  "aggregation": "Every retained arm is reported. Misses/samples are sums; p99/TPS are medians of per-arm values; completion max is the observed maximum. Ratios use each available scoped/shared pair. Missing values and zero denominators remain missing. Statuses, findings and positions do not filter observations.",
+  "window_rows": 40,
+  "pair_rows": 20,
+  "scoped_over_shared": {
+    "native": {
+      "execution_p99_us_scoped_over_shared": {
+        "observed_pairs": 8,
+        "median": 0.9127002928772601
+      },
+      "execution_max_us_scoped_over_shared": {
+        "observed_pairs": 8,
+        "median": 1.621073215779653
+      },
+      "inter_completion_p99_us_scoped_over_shared": {
+        "observed_pairs": 8,
+        "median": 1.0233164716977439
+      },
+      "inter_completion_max_us_scoped_over_shared": {
+        "observed_pairs": 8,
+        "median": 0.6726880405259481
+      },
+      "postgres_tps_scoped_over_shared": {
+        "observed_pairs": 8,
+        "median": 1.0475970404324884
+      }
+    },
+    "aot": {
+      "execution_p99_us_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 1.1037487139917697
+      },
+      "execution_max_us_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 2.266645237115363
+      },
+      "inter_completion_p99_us_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 0.6140154932253791
+      },
+      "inter_completion_max_us_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 0.49016487428270317
+      },
+      "postgres_tps_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 0.9417601200292833
+      }
+    }
+  }
 }

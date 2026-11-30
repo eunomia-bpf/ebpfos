@@ -130,7 +130,7 @@ stage receipts; interrupted/killed commands and zero restoration do not
 establish a completed successful transaction. All18process manager wrappers
 return137; their other command statuses are0 and positions[1.0]. The18
 workloads arms have missing command/timing/TPS observations, with only15
-spawner0statuses retained. No timing_usable row is true.
+spawner0statuses retained. Every retained timing is reported independently of statuses and findings.
 
 All36kernel logs have OOM evidence:18workloads logs identify image-link as
 the killed process before any timed-start marker;18process logs identify
@@ -291,3 +291,17 @@ continuation and small record updates proceed:there is no new packing,
 in-place compression on the volume,source build or diagnostic guest. No
 existing raw data is removed. Final metrics will be reported beside1725,
 2009 and the2492+2508code-generation control after the original group ends.
+
+
+2026-11-30 retained-row recomputation: all 40 arms and 20 pair rows of
+2650 remain, with every available miss count, execution/completion p99,
+maximum and TPS in cohort-2650/scope-windows.csv. Native process records
+397/133654 misses, 231.698 us execution p99, 3213.426/14336.779 us
+completion p99/max and 699.112896 TPS. AOT process records 67/137017,
+175.294 us, 1230.295/7339.884 us and 695.418576 TPS. Each is a nine-arm
+summary (misses/samples summed, p99/TPS medians, maximum observed).
+Both workload-scope groups have nine exports and zero timed observations:
+there are zero observed scoped/shared ratios. Those ratios remain missing
+because their denominators were not measured. The 1750 OOM victim records
+and killed interference remain beside these numbers. This recomputation
+runs on the host and launches no guest; it adds no result-selection rule.

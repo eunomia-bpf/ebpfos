@@ -3687,10 +3687,9 @@ measure observed completion intervals. Host load1 maxima range4.26–26.35,
 and summed vCPU runnable wait ranges1,726.080–123,800.541ms. No host wait is
 subtracted and no quiet-host selection is made.
 
-The original cohort is finished, with incomplete observations and no
-established scoped performance benefit. Existing timing_usable remains
-false for all40rows; this does not suppress the raw values above and is
-not a publication gate. Verifier/site results stay independent, and old
+The original cohort is finished with all available observations reported.
+The 2026-11-30 instruction removes the former timing filter; statuses,
+publication findings and positions remain independent observations. Verifier/site results stay independent, and old
 component verdicts are not transferred to the final ten-root component.
 The frozen kernel,Native,images,benchmark commands and paper are unchanged.
 
@@ -3703,3 +3702,21 @@ historical interruption checkpoint, superseded by this final summary.
 Full compressed guest output,statistics,host tracebacks and queue resource
 records stay in the original store. No additional guest,build or timing
 cohort is needed to finish this collection.
+
+
+2026-11-30 retained-row recomputation, without a guest run: all 40 arm
+rows and 20 pair rows remain. Native has 8 paired timing/TPS observations;
+AOT has 9. The median of each pair's process/workloads ratio is:
+
+| Image | execution p99 | execution max | completion p99 | completion max | pgbench TPS |
+|---|---:|---:|---:|---:|---:|
+|Native|0.912700|1.621073|1.023316|0.672688|1.047597|
+|AOT|1.103749|2.266645|0.614015|0.490165|0.941760|
+
+Native's process scope has 8.73% lower execution p99 and 4.76% higher
+pgbench TPS in these paired medians. AOT has 10.37% higher execution p99,
+38.60% lower completion p99 and 5.82% lower TPS. These are paired
+observations under the reported shared host load; every arm's numbers,
+including the two zero-position observations, remain in the CSV. The
+summary retains all original diagnostic and resource fields. No status,
+position or publication result filters a timing or chooses publication.

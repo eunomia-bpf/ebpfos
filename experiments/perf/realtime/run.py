@@ -810,7 +810,7 @@ def summarize_ros2_scopes(raw):
         row.pop('timing_usable',None)
     with (raw/'scope-windows.csv').open('w') as stream:
         write_csv_stream(stream,rows,list(rows[0]))
-    fields=('execution_over_period','execution_samples','execution_p99_us',
+    fields=('execution_p99_us',
             'execution_max_us','inter_completion_p99_us','inter_completion_max_us','postgres_tps')
     comparisons=[]
     for cycle in sorted({int(r['cycle']) for r in rows}):
@@ -832,8 +832,10 @@ def summarize_ros2_scopes(raw):
     for image in ('native','aot'):
         for mode in ('workloads','process'):
             arms=[r for r in rows if r['image']==image and r['mode']==mode]
-            group=dict(image=image,mode=mode,planned_arms=len(arms),
-                       observed_arms=sum(bool(r.get('execution_p99_us')) for r in arms))
+            group=next((dict(g) for g in summary.get('groups',[])
+                        if g['image']==image and g['mode']==mode),{})
+            group.update(image=image,mode=mode,planned_arms=len(arms),
+                         observed_arms=sum(bool(r.get('execution_p99_us')) for r in arms))
             for key,operation,name in (
                 ('execution_over_period',sum,'execution_over_period'),
                 ('execution_samples',sum,'execution_samples'),
@@ -842,7 +844,7 @@ def summarize_ros2_scopes(raw):
                 ('inter_completion_max_us',max,'completion_max_us_observed_max'),
                 ('postgres_tps',statistics.median,'postgres_tps_arm_median')):
                 values=[float(r[key]) for r in arms if r.get(key) not in (None,'')]
-                group[name]=operation(values) if values else None
+                group[name]=operation(values) if values and (key!='execution_samples' or group['observed_arms']) else None
             groups.append(group)
     summary.update(groups=groups,window_rows=len(rows),pair_rows=len(comparisons),
         scoped_over_shared={image:{key:dict(observed_pairs=len(values),
