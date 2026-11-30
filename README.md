@@ -58,6 +58,98 @@ make busybox-kernel    # adds the BusyBox guest image
 
 `make kernel-image` drives [`tools/aot/tree.mk`](tools/aot/README.md) through [`tools/aot/pipeline_run.sh`](tools/aot/) in one persistent build tree. Each configuration in [`configs/`](configs/README.md) publishes its results under `experiments/measure/rungs/<configuration>/`. [tools/README.md](tools/README.md) describes the tree layout and the job rules.
 
+### Reproduce the four configurations
+
+The evaluated source pins `kernel/` at
+`c6426300d83284b1a41d6fc039ca20944912e017`. The configuration ladder is
+`01-minimal`, `02-network`, `03-filesystems`, and `04-isolation`.
+Each uses the same persistent tree. Build one configuration at a time and
+save its completed image set to an external artifact store before selecting
+the next configuration. Existing frozen experiments use their retained images.
+
+Set `rung` to each configuration above in order:
+
+```sh
+tree=/workspaces/store/trees/edit-loop-native
+rung=01-minimal
+make -n -f tools/aot/tree.mk T="$tree" RUNG="$rung" \
+  OUT="$tree/raw/reproduce-$rung" IMAGE_TARGETS="config boot" image
+make kernel-image RUNG="$rung" TREE="$tree" LANE=BUILD
+```
+
+The first command prints the host plan; the second queues the build and boot.
+Read the returned job's `receipt.json` and the boot transcript under the
+run directory before selecting the next rung. The output set lives in
+`$tree/inputs/`: `native.vmlinux`, `native.bzImage`, and `aot.bzImage`.
+The shared producer updates the configured tree incrementally.
+[tools/aot/README.md](tools/aot/README.md) describes the compilation stages.
+
+### Boot the selected image in KVM
+
+The guest launcher accepts a JSON file listing guest files and launch commands.
+This minimal example records the running kernel and exits:
+
+```sh
+mkdir -p results/boot-example
+cat > results/boot-example/config.json <<'JSON'
+{"files": {}, "launch": ["/bin/busybox uname -a > /output/uname.txt"]}
+JSON
+python3 -m tools.jobs submit --kvm --lane BUILD -- \
+  python3 -m tools.kvm_guest --config results/boot-example/config.json \
+  --image "$tree/inputs/aot.bzImage" --work /var/tmp/ebpfos-boot-example \
+  --out results/boot-example
+```
+
+The queue receipt records the command status. The guest launcher writes the
+compressed serial transcript and `guest/launch.rc.gz`; read those together
+with `guest/uname.txt.gz` to establish which kernel ran.
+
+### Publish one component to a cgroup and roll back
+
+Use a catalog discovered from the selected image's original IR and one
+version's BPF IR emitted by the existing component producer. Set `CATALOG`,
+`COMPONENT`, and `VERSION_IR` to those matching inputs; `COMPONENT` is one
+syscall-entry component ID from `components list --catalog "$CATALOG"`.
+The [component guide](runtime/link/component_version.md) describes discovery,
+source preparation, entry coverage, and the supported scope operations.
+Package the selected IR on the host before staging it into the guest:
+
+```sh
+python3 tools/rt.py components load --catalog "$CATALOG" \
+  --component "$COMPONENT" --ir "$VERSION_IR" --prepare-only \
+  --work "$tree/component-example" --out "$tree/component-example/version.o"
+```
+
+Run the following in the matching KVM guest, as root, with the repository,
+Python runtime, component library, catalog and prepared object staged there.
+The existing [cgroup guest fixture](runtime/tests/test_component_cgroup_kvm.py)
+shows that staging through the shared guest launcher. Set `CATALOG`,
+`COMPONENT`, and `VERSION_OBJECT` to their guest paths/ID, and
+`RT_COMPONENT_LIBRARY` to the staged `libcomponent.so`.
+
+```sh
+mkdir -p /sys/fs/bpf /sys/fs/cgroup
+mount -t bpf bpf /sys/fs/bpf
+mount -t cgroup2 none /sys/fs/cgroup
+mkdir /sys/fs/cgroup/component-example
+python3 tools/rt.py components load --catalog "$CATALOG" \
+  --component "$COMPONENT" --object "$VERSION_OBJECT" --pin /sys/fs/bpf/example-v1
+python3 tools/rt.py components bind --catalog "$CATALOG" \
+  --component "$COMPONENT" --version-pin /sys/fs/bpf/example-v1 \
+  --scope cgroup --cgroup /sys/fs/cgroup/component-example --pin /sys/fs/bpf/example-link
+python3 tools/rt.py components list --link-pin /sys/fs/bpf/example-link
+sh -c 'echo $$ > /sys/fs/cgroup/component-example/cgroup.procs; exec /path/to/workload'
+python3 tools/rt.py components unlink --link-pin /sys/fs/bpf/example-link
+python3 tools/rt.py components unload --catalog "$CATALOG" \
+  --component "$COMPONENT" --version-pin /sys/fs/bpf/example-v1
+```
+
+The selected workload joins the cgroup before it starts. Unlinking detaches
+the publication and restores the image's original entries; unloading releases
+the pinned version. Compare the workload's recorded behavior before publication,
+while selected, and after unlinking. These commands describe reproduction;
+this guide does not claim a new run or a new component's admission.
+
 ### Run the tests
 
 ```sh
