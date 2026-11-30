@@ -404,8 +404,51 @@ raw/case5-upstream-20261130, preserving the retained index and patches.
 Its host dry run reports functions=1368, source_files=315, guest=false,
 build=false; the single-path override reports source_files=1.
 
-This inventory step does not execute a guest. timestamp_truncate remains
-outside rc1 / inside rc0; clone_mnt remains outside job2945 rc0 / verified
-inside job2957 rc1. Both functional differences and all earlier measured
-arms remain in their existing CSVs. Further inventory rows need individual
-source/test and runtime results before contributing to a difference count.
+Job 2970 returns 1 after a patch-download timeout: all 315 listings and
+500 patches are retained. Job 2975 returns 0 after patch retrieval uses
+the authenticated API: 1,297 single-parent commits, with 139 records whose
+hunk context names a published function. The listing also contains 159
+merges, for 1,456 distinct listing entries. Omitting merges misses the
+associated overlayfs test series present in the historical selection.
+The index now decomposes merge patch series into individual commit ids.
+
+Job 2980 returns 1 when the API cannot generate a large merge patch
+(HTTP 422). Its 1,416 patch files remain. Parsing those cached files finds
+13,239 distinct member commits and 183 published-function hunk contexts;
+40 listing merges still have no generated patch. These cache counts do
+not establish a complete post-v7.1.8 fix set. Job 2981 uses paginated
+parent comparisons for the affected merges, reusing cached member patches.
+The API's diff response is available for the observed merge (38,480,387
+bytes), while the comparison reports 9,815 members; a combined diff does
+not assign a change to its individual fix commit.
+
+The initial [test table](../upstream-tests.csv) contains 9 source/test or
+configuration records. Two changed-component pairs are complete and both
+differ: timestamp_truncate jobs2368/2369 return1/0; clone_mnt jobs2945/2957
+return0/1. Both inside publications report1368 verified and0 trusted.
+The table carries each arm's nginx and peer requests/s and p99, PostgreSQL
+transactions/s and p99, load1 maximum and summed vCPU runqueue delay.
+These separate arm windows do not establish a causal service speedup.
+All earlier arms remain in their original CSVs, including job2946's
+1367 verified/1 trusted and the three loop setup results (2916/2917/2918,
+rc3 each). No new guest runs are part of this inventory step.
+
+Hunk context is a candidate locator, not evidence that the named body was
+changed:15da1e4978dd adds a new protection-path helper after the published
+mem_cgroup_calculate_protection and changes shrink_one;CONFIG_LRU_GEN is
+unset. Likewise01cbebb42070's clone_mnt hunk actually changes cleanup_mnt;
+its __detach_mounts change depends on new mount-cover fields and helpers.
+The table names the observed source prerequisites rather than assigning
+runtime exit codes to unexecuted components.
+
+The remaining observed prerequisites are explicit:CONFIG_DEBUG_FS is
+unset for7eb84d54fac5;CONFIG_UNICODE is unset for077ab8985ee2;528b383dc35d
+and8189ab688f5a use an image delay patch for their reported observation.
+The21b9aa3b8025 ovl_permission fix has idmapped_mounts.c in its merge series
+(test commit1ec284f38b9f), but the frozen ovl_fs_type.fs_flags only contains
+FS_USERNS_MOUNT, without FS_ALLOW_IDMAP. Replacing its permission body alone
+does not enable an idmapped overlay mount. The retained layer-FD program
+returns1 outside1618 and inside1622 with frozen definitions; its separate
+selftest update is not itself a published kernel function replacement.
+Further rows need their own source/test and runtime evidence before
+contributing to the difference count; the full inventory is in progress.
