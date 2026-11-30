@@ -802,6 +802,59 @@ def ros2_pairs(tree, applications, raw, config, *, retained=False, report_output
     print(json.dumps(summary))
 
 
+def summarize_ros2_scopes(raw):
+    """Report every retained arm and available ratio without rerunning guests."""
+    raw=Path(raw)
+    rows=list(csv.DictReader((raw/'scope-windows.csv').open()))
+    for row in rows:
+        row.pop('timing_usable',None)
+    with (raw/'scope-windows.csv').open('w') as stream:
+        write_csv_stream(stream,rows,list(rows[0]))
+    fields=('execution_over_period','execution_samples','execution_p99_us',
+            'execution_max_us','inter_completion_p99_us','inter_completion_max_us','postgres_tps')
+    comparisons=[]
+    for cycle in sorted({int(r['cycle']) for r in rows}):
+        for image in ('native','aot'):
+            arms={r['mode']:r for r in rows if int(r['cycle'])==cycle and r['image']==image}
+            shared,scoped=arms['workloads'],arms['process']
+            row=dict(cycle=cycle,image=image)
+            for key in fields:
+                row[key+'_scoped_over_shared']=(float(scoped[key])/float(shared[key])
+                    if shared.get(key) not in (None,'') and float(shared[key])!=0
+                    and scoped.get(key) not in (None,'') else None)
+            comparisons.append(row)
+    with (raw/'scope-pairs.csv').open('w') as stream:
+        write_csv_stream(stream,comparisons,list(comparisons[0]))
+    summary_path=raw/'summary.json'
+    summary=json.loads(summary_path.read_text()) if summary_path.exists() else {}
+    summary.pop('existing_timing_usable_true_rows',None)
+    groups=[]
+    for image in ('native','aot'):
+        for mode in ('workloads','process'):
+            arms=[r for r in rows if r['image']==image and r['mode']==mode]
+            group=dict(image=image,mode=mode,planned_arms=len(arms),
+                       observed_arms=sum(bool(r.get('execution_p99_us')) for r in arms))
+            for key,operation,name in (
+                ('execution_over_period',sum,'execution_over_period'),
+                ('execution_samples',sum,'execution_samples'),
+                ('execution_p99_us',statistics.median,'execution_p99_us_arm_median'),
+                ('inter_completion_p99_us',statistics.median,'completion_p99_us_arm_median'),
+                ('inter_completion_max_us',max,'completion_max_us_observed_max'),
+                ('postgres_tps',statistics.median,'postgres_tps_arm_median')):
+                values=[float(r[key]) for r in arms if r.get(key) not in (None,'')]
+                group[name]=operation(values) if values else None
+            groups.append(group)
+    summary.update(groups=groups,window_rows=len(rows),pair_rows=len(comparisons),
+        scoped_over_shared={image:{key:dict(observed_pairs=len(values),
+            median=statistics.median(values) if values else None)
+            for key in comparisons[0] if key.endswith('_scoped_over_shared')
+            for values in [[r[key] for r in comparisons if r['image']==image and r[key] is not None]]}
+            for image in ('native','aot')},
+        aggregation='Every retained arm is reported. Misses/samples are sums; p99/TPS are medians of per-arm values; completion max is the observed maximum. Ratios use each available scoped/shared pair. Missing values and zero denominators remain missing. Statuses, findings and positions do not filter observations.')
+    summary_path.write_text(json.dumps(summary,indent=2)+'\n')
+    return summary
+
+
 def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_after=None):
     """One serial queue job compares a common workload scope with ROS2 scope."""
     plans=[]
@@ -860,9 +913,6 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_afte
             linked=receipt.get('linked_entries'),restored=receipt.get('restored_entries'),
             linked_operations=receipt.get('linked_operations'),restored_operations=receipt.get('restored_operations'),
             actual_tiers=json.dumps(receipt.get('loaded_programs',{}),sort_keys=True),
-            timing_usable=metrics['commands_completed'] and receipt.get('returncode')==0 and
-                          receipt.get('pipeline_bugs')==0 and execution.get('samples',0)>0 and
-                          metrics.get('observed_joint_positions')==[1.0],
             observed_joint_positions=json.dumps(metrics.get('observed_joint_positions')),
             period_us=config['period_us'],execution_samples=execution.get('samples',0),
             execution_p99_us=execution.get('p99'),execution_p999_us=execution.get('p999'),
@@ -876,17 +926,7 @@ def ros2_scope_pairs(tree,applications,raw,config,prepare_only=False,resume_afte
         with (raw/'scope-windows.csv').open('w')as stream:
             write_csv_stream(stream,rows,list(row))
         print(json.dumps(row),flush=True)
-    comparisons=[]
-    for cycle in range(config['pairs']):
-        for image in ('native','aot'):
-            arms={r['mode']:r for r in rows if r['cycle']==cycle and r['image']==image}
-            shared,scoped=arms['workloads'],arms['process']
-            row=dict(cycle=cycle,image=image,both_usable=shared['timing_usable']and scoped['timing_usable'])
-            for key in ('execution_p99_us','execution_max_us','postgres_tps'):
-                row[key+'_scoped_over_shared']=(scoped[key]/shared[key]if row['both_usable']and shared.get(key)and scoped.get(key)is not None else None)
-            comparisons.append(row)
-    with (raw/'scope-pairs.csv').open('w')as stream:
-        write_csv_stream(stream,comparisons,list(comparisons[0]))
+    summarize_ros2_scopes(raw)
     if any(row['infrastructure_error'] for row in rows):
         raise RuntimeError('Scoped cohort finished with retained infrastructure failures')
 
