@@ -889,3 +889,11 @@ analysis_input_recorded_fields,28
 analysis_input_json_bytes,4786
 analysis_input_gzip_bytes,2410
 analysis_input_new_executions,0
+clock_shape_config_files,5
+clock_shape_source_files,5
+clock_shape_source_bytes,3832
+clock_shape_source_rows,29
+clock_shape_recorded_fields,47
+clock_shape_json_bytes,8138
+clock_shape_gzip_bytes,2094
+clock_shape_new_executions,0
