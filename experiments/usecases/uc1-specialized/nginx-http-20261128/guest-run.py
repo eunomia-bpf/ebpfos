@@ -4,8 +4,90 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from guest_http import response,read_response
 from redis_bpf import map_open,map_update,map_lookup,bpf
-SERVER='apache'if'apache'in sys.argv[3:]else'nginx'
+SERVER='memcached'if'memcached'in sys.argv[3:]else'apache'if'apache'in sys.argv[3:]else'nginx'
+PORT=11211 if SERVER=='memcached'else 8080
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
+def read_memcached_response(stream,head=False):
+ parts=[]
+ while True:
+  line=stream.readline()
+  if not line:raise RuntimeError('EOF in Memcached response')
+  parts.append(line)
+  if line.startswith(b'VALUE '):
+   length=int(line.split()[3]);data=stream.read(length+2)
+   if len(data)!=length+2:raise RuntimeError('short Memcached value')
+   parts.append(data)
+  else:return b''.join(parts)
+
+
+def memcached_response(wire,native=False):
+ with socket.create_connection(('127.0.0.1',11211),timeout=5)as connection,connection.makefile('rb')as stream:
+  if native:
+   connection.sendall(b'version\r\n');read_memcached_response(stream)
+  connection.sendall(wire);return read_memcached_response(stream)
+
+
+def response_body(raw):
+ if SERVER=='memcached':
+  header,rest=raw.split(b'\r\n',1);return rest[:int(header.split()[3])]
+ return raw.split(b'\r\n\r\n',1)[1]
+
+
+def memtier_command(seconds,output):
+ return ['memtier_benchmark','--server=127.0.0.1','--port=11211','--protocol=memcache_text',
+         '--ratio=0:1','--key-prefix=key:','--key-minimum=1','--key-maximum=1',
+         '--threads=4','--clients=8','--pipeline=1','--test-time='+str(seconds),
+         '--json-out-file='+str(output)]
+
+
+def memtier_metrics(path):
+ report=json.loads(path.read_text())['ALL STATS'];values=report['Gets'];tails=values['Percentile Latencies']
+ return dict(requests=values['Count'],service_rps=values['Ops/sec'],
+             service_p99_ms=next(value for key,value in tails.items()if float(key[1:])==99),
+             hits_per_second=values.get('Hits/sec'),misses_per_second=values.get('Misses/sec'))
+
+
+def run_memtier(seconds,name):
+ command=memtier_command(seconds,OUT/(name+'.json'))
+ with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:
+  rc=subprocess.run(command,stdout=out,stderr=err).returncode
+ return dict(command=command,returncode=rc,**memtier_metrics(OUT/(name+'.json')))
+
+
+def memcached_measure(result):
+ def peer():
+  command=['wrk','--latency','-t4','-c32','-d30s','http://127.0.0.1:8081/']
+  with (OUT/'nginx-peer.txt').open('w')as out,(OUT/'nginx-peer.stderr').open('w')as err:
+   return dict(command=command,returncode=subprocess.run(command,stdout=out,stderr=err).returncode)
+ with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')
+ started=time.monotonic()
+ with ThreadPoolExecutor(max_workers=2)as pool:
+  primary=pool.submit(run_memtier,30,'memcached');neighbour=pool.submit(peer)
+  primary,neighbour=primary.result(),neighbour.result()
+ result.update({key:value for key,value in primary.items()if key!='returncode'});result['commands']=[primary,neighbour]
+ result['benchmark_seconds']=time.monotonic()-started
+ with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_END\n')
+ return primary['returncode']or neighbour['returncode']
+
+
+def seed_memcached():
+ started=time.monotonic()
+ while True:
+  try:
+   with socket.create_connection(('127.0.0.1',11211),timeout=5):break
+  except ConnectionRefusedError:
+   if time.monotonic()-started>=5:raise
+   time.sleep(.05)
+ value=Path('/tmp/nginx/html/index.html').read_bytes()
+ answer=memcached_response(b'set key:1 0 0 '+str(len(value)).encode()+b'\r\n'+value+b'\r\n')
+ (OUT/'memcached-seed-response.bin').write_bytes(answer)
+ if answer!=b'STORED\r\n':raise RuntimeError('Memcached seed failed')
+
+
+if SERVER=='memcached':
+ WIRE=b'get key:1\r\n';response=memcached_response;read_response=read_memcached_response
+
+
 def progress(text):
  with open('/dev/console','w') as f:f.write('NGINX_HTTP '+text+'\n')
 def stats():
@@ -32,18 +114,20 @@ def socket_count():
    previous=bytes(nxt);count+=1
   return count
  finally:os.close(fd)
-def oracle(wire):return response(wire[:-2]+b'X-Native-Oracle: 1\r\n\r\n')
+def oracle(wire):
+ return memcached_response(wire,native=True)if SERVER=='memcached'else response(wire[:-2]+b'X-Native-Oracle: 1\r\n\r\n')
 def compare(wire,label,fragment=False):
  attempts=[]
  for attempt in range(5):
   native=oracle(wire)
-  with socket.create_connection(('127.0.0.1',8080),timeout=5) as s:
+  with socket.create_connection(('127.0.0.1',PORT),timeout=5) as s:
    if fragment:s.sendall(wire[:10]);time.sleep(.02);s.sendall(wire[10:])
    else:s.sendall(wire)
    with s.makefile('rb') as f:actual=read_response(f,wire.startswith(b'HEAD '))
   (OUT/(label+'-'+str(attempt)+'-native.bin')).write_bytes(native);(OUT/(label+'-'+str(attempt)+'-actual.bin')).write_bytes(actual)
   attempts.append(dict(equal=actual==native,native_sha256=hashlib.sha256(native).hexdigest(),actual_sha256=hashlib.sha256(actual).hexdigest()))
   if actual==native:return attempts
+  if SERVER=='memcached':break
   date=lambda data:next(l for l in data.split(b'\r\n') if l.startswith(b'Date: '))
   if date(actual)==date(native):break
  raise RuntimeError('HTTP byte mismatch '+label+' '+repr(attempts))
@@ -71,6 +155,7 @@ def live_pids():
 
 def shutdown(result,candidate):
   command=['/usr/sbin/apache2','-f','/tmp/apache.conf','-k','graceful-stop']if SERVER=='apache'else['nginx','-p','/tmp/nginx/','-c','/tmp/nginx/nginx.conf','-s','quit']
+  if SERVER=='memcached':command=['/bin/busybox','kill','-TERM',Path('/tmp/memcached.pid').read_text().strip()]
   shutdown=subprocess.run(command,capture_output=True,text=True)
   result['shutdown_returncode']=shutdown.returncode;drain=[];start=time.monotonic()
   while True:
@@ -98,10 +183,10 @@ def main():
  try:
   file=Path('/tmp/nginx/html/index.html');initial=file.read_bytes();result['file_sha256_before']=hashlib.sha256(initial).hexdigest()
   raw=oracle(WIRE);(OUT/'nginx-template.bin').write_bytes(raw)
-  header,body=raw.split(b'\r\n\r\n',1)
-  if body!=initial or len(initial)!=4096:raise RuntimeError('native template/file mismatch')
-  offset=raw.index(b'Date: ')+6
-  if len(raw)>8192 or len(WIRE)>512 or raw[offset+29:offset+31]!=b'\r\n':raise RuntimeError('unexpected native template domain')
+  body=response_body(raw);header=raw.split(b'\r\n\r\n',1)[0]
+  if body!=initial or len(initial)!=(256 if SERVER=='memcached'else 4096):raise RuntimeError('native template/file mismatch')
+  offset=0 if SERVER=='memcached'else raw.index(b'Date: ')+6
+  if len(raw)>8192 or len(WIRE)>512 or (SERVER!='memcached'and raw[offset+29:offset+31]!=b'\r\n'):raise RuntimeError('unexpected native template domain')
   if candidate:
    fd=map_open('uc1_http_config')
    try:map_update(fd,bytes(4),struct.pack('<4I512s8192s21s36s3x',len(WIRE),len(raw),offset,0,WIRE,raw,b'SunMonTueWedThuFriSat',b'JanFebMarAprMayJunJulAugSepOctNovDec'))
@@ -111,49 +196,62 @@ def main():
   if classes:result['other_before_bytes']=compare(other_wire,'other-before')
   result['before_bytes']=compare(WIRE,'before')
   if preflight:
-   with socket.create_connection(('127.0.0.1',8080),timeout=5) as s,s.makefile('rb') as f:
+   with socket.create_connection(('127.0.0.1',PORT),timeout=5) as s,s.makefile('rb') as f:
     s.sendall(WIRE);read_response(f)
     before=stats() if candidate else dict(hits=0,bytes=0)
     trace(True)
     for i in range(2):
      s.sendall(WIRE);data=read_response(f)
      (OUT/('fast-'+str(i)+'.bin')).write_bytes(data)
-     if data.split(b'\r\n\r\n',1)[1]!=initial:raise RuntimeError('fast reply body mismatch')
+     if response_body(data)!=initial:raise RuntimeError('fast reply body mismatch')
     result['two_get_worker_wakeups']=trace(False)
+    result['wakeup_scope']='recorded process leader IDs only; worker TIDs not fully covered'
     after=stats() if candidate else before
     result['two_get_stats_delta']={k:after[k]-before[k] for k in before}
     if candidate and result['two_get_stats_delta']['hits']!=2:raise RuntimeError('missing actual fast replies')
-   forms=dict(head=WIRE.replace(b'GET ',b'HEAD ',1),query=WIRE.replace(b'GET / ',b'GET /?x=1 ',1),other_file=WIRE.replace(b'GET / ',b'GET /missing ',1),host=WIRE.replace(b'127.0.0.1:8080',b'localhost:8080'),extra=WIRE[:-2]+b'X-Test: yes\r\n\r\n',range=WIRE[:-2]+b'Range: bytes=0-15\r\n\r\n',conditional=WIRE[:-2]+b'If-None-Match: '+next(l.split(b': ',1)[1] for l in header.split(b'\r\n') if l.startswith(b'ETag: '))+b'\r\n\r\n')
+   forms={}
+   if SERVER!='memcached':forms=dict(head=WIRE.replace(b'GET ',b'HEAD ',1),query=WIRE.replace(b'GET / ',b'GET /?x=1 ',1),other_file=WIRE.replace(b'GET / ',b'GET /missing ',1),host=WIRE.replace(b'127.0.0.1:8080',b'localhost:8080'),extra=WIRE[:-2]+b'X-Test: yes\r\n\r\n',range=WIRE[:-2]+b'Range: bytes=0-15\r\n\r\n',conditional=WIRE[:-2]+b'If-None-Match: '+next(l.split(b': ',1)[1] for l in header.split(b'\r\n') if l.startswith(b'ETag: '))+b'\r\n\r\n')
+   if SERVER=='memcached':forms=dict(miss=b'get missing\r\n',multi=b'get key:1 missing\r\n',duplicate=b'get key:1 key:1\r\n',version=b'version\r\n',cas=b'gets key:1\r\n')
    result['fallbacks']={name:compare(wire,name) for name,wire in forms.items()};result['fragment']=compare(WIRE,'fragment',True)
+   if SERVER=='memcached':
+    before=stats()if candidate else dict(hits=0,bytes=0)
+    result['client_preflight']=run_memtier(1,'memcached-preflight')
+    after=stats()if candidate else before
+    result['client_preflight_stats_delta']={k:after[k]-before[k]for k in before}
+    if result['client_preflight']['returncode']:raise RuntimeError('memtier preflight failed')
   else:
    before=stats() if candidate else dict(hits=0,bytes=0)
    def bench(item):
     name,url=item;command=['wrk','--latency','-t2','-c16','-d30s','http://127.0.0.1:8080/'+url]
     with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:
      return dict(command=command,returncode=subprocess.run(command,stdout=out,stderr=err).returncode)
-   if classes:
-    with open('/dev/console','w')as f:f.write('CASE_REALTIME_START\n')
-    start=time.monotonic()
-    with ThreadPoolExecutor(max_workers=2)as pool:measured=list(pool.map(bench,[('nginx',''),('nginx-other','other.dat')]))
-    result['commands']=measured;rc=next((r['returncode']for r in measured if r['returncode']),0)
-    result['benchmark_seconds']=time.monotonic()-start
-    with open('/dev/console','w')as f:f.write('CASE_REALTIME_END\n')
+   if SERVER=='memcached':rc=memcached_measure(result)
    else:
-    command=['wrk','--latency','-t4','-c32','-d30s','http://127.0.0.1:8080/'];result['command']=command
-    with open('/dev/console','w') as f:f.write('CASE_REALTIME_START\n')
-    start=time.monotonic()
-    def measure(item):
-     name,port=item;cmd=['wrk','--latency','-t4','-c32','-d30s',f'http://127.0.0.1:{port}/']
-     with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:
-      return dict(service=SERVER if port==8080 else'nginx-neighbour',command=cmd,returncode=subprocess.run(cmd,stdout=out,stderr=err).returncode)
-    if SERVER=='apache':
-     with ThreadPoolExecutor(max_workers=2)as pool:measured=list(pool.map(measure,[('nginx',8080),('nginx-peer',8081)]))
+    if classes:
+     with open('/dev/console','w')as f:f.write('CASE_REALTIME_START\n')
+     start=time.monotonic()
+     with ThreadPoolExecutor(max_workers=2)as pool:measured=list(pool.map(bench,[('nginx',''),('nginx-other','other.dat')]))
      result['commands']=measured;rc=next((r['returncode']for r in measured if r['returncode']),0)
-    else:rc=measure(('nginx',8080))['returncode']
-    result['benchmark_seconds']=time.monotonic()-start
-    with open('/dev/console','w') as f:f.write('CASE_REALTIME_END\n')
+     result['benchmark_seconds']=time.monotonic()-start
+     with open('/dev/console','w')as f:f.write('CASE_REALTIME_END\n')
+    else:
+     command=['wrk','--latency','-t4','-c32','-d30s','http://127.0.0.1:8080/'];result['command']=command
+     with open('/dev/console','w') as f:f.write('CASE_REALTIME_START\n')
+     start=time.monotonic()
+     def measure(item):
+      name,port=item;cmd=['wrk','--latency','-t4','-c32','-d30s',f'http://127.0.0.1:{port}/']
+      with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:
+       return dict(service=SERVER if port==8080 else'nginx-neighbour',command=cmd,returncode=subprocess.run(cmd,stdout=out,stderr=err).returncode)
+     if SERVER=='apache':
+      with ThreadPoolExecutor(max_workers=2)as pool:measured=list(pool.map(measure,[('nginx',8080),('nginx-peer',8081)]))
+      result['commands']=measured;rc=next((r['returncode']for r in measured if r['returncode']),0)
+     else:rc=measure(('nginx',8080))['returncode']
+     result['benchmark_seconds']=time.monotonic()-start
+     with open('/dev/console','w') as f:f.write('CASE_REALTIME_END\n')
    after=stats() if candidate else before;result['benchmark_stats_delta']={k:after[k]-before[k]for k in before}
-   text=(OUT/'nginx.txt').read_text();result['requests']=int(re.search(r'(\d+) requests in',text)[1]);result['fast_path_share']=result['benchmark_stats_delta']['hits']/result['requests']
+   if SERVER!='memcached':
+    text=(OUT/'nginx.txt').read_text();result['requests']=int(re.search(r'(\d+) requests in',text)[1])
+   result['fast_path_share']=result['benchmark_stats_delta']['hits']/result['requests']if result['requests']else None
    result['benchmark_returncode']=rc
    if rc:raise RuntimeError('wrk failed')
   if classes:
@@ -171,5 +269,7 @@ def main():
    (OUT/'http-result.json').write_text(json.dumps(result,indent=2)+'\n')
   else:shutdown(result,candidate)
 if __name__=='__main__':
- if sys.argv[1]=='after-restore':after_restore()
+ if sys.argv[1]=='seed':seed_memcached()
+ elif sys.argv[1]=='warm':raise SystemExit(subprocess.run(memtier_command(5,OUT/'memcached-warm.json')).returncode)
+ elif sys.argv[1]=='after-restore':after_restore()
  else:main()

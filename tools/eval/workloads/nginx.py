@@ -57,6 +57,24 @@ def apache_files(applications):
  return files
 
 
+def memcached_files(applications):
+ files={'usr/bin/'+name:applications/('usr/bin/'+name)for name in ('memcached','memtier_benchmark')}
+ files.update({str(p.relative_to(applications)):p for p in (applications/'usr/lib/x86_64-linux-gnu').glob('libevent*.so*')if p.is_file()})
+ files['lib/x86_64-linux-gnu/libgcc_s.so.1']=Path('/lib/x86_64-linux-gnu/libgcc_s.so.1')
+ files.update(runtime_dependencies(files,((applications,''),)))
+ return files
+
+
+MEMCACHED_SETUP="""
+mkdir -p /tmp/nginx/html
+/bin/busybox dd if=/dev/zero bs=256 count=1 2>/dev/null | /bin/busybox tr '\\000' x > /tmp/nginx/html/index.html
+memcached -V > /output/memcached-version
+memtier_benchmark --version > /output/memtier-version
+$bb sh -c 'echo 0 > /sys/fs/cgroup/memcached/cgroup.procs; exec memcached -u root -l 127.0.0.1 -p 11211 -t 4 -m 64 -d -P /tmp/memcached.pid'
+/usr/bin/python3.12 /guest-run.py seed setup memcached > /output/memcached-seed.stdout 2>/output/memcached-seed.stderr
+"""
+
+
 APACHE_SETUP="""
 echo 'nobody:x:65534:65534:nobody:/nonexistent:/bin/false' >> /etc/passwd
 echo 'nogroup:x:65534:' >> /etc/group
@@ -91,6 +109,7 @@ def prepare(a,arm,out):
  out.mkdir(parents=True,exist_ok=True)
  files=application_files(Path('/workspaces/store/apps/static'),('nginx',),'postgres')
  if a.server=='apache':files.update(apache_files(Path('/workspaces/store/apps/static')))
+ if a.server=='memcached':files.update(memcached_files(Path('/workspaces/store/apps/static')))
  files.update(python_runtime_files());files['guest-run.py']=HERE/'guest-run.py';files['guest_http.py']=HERE/'guest-http.py'
  files['redis_bpf.py']=ROOT/'tools/eval/workloads/tcp_receive_guest.py'
  if arm=='candidate':
@@ -98,12 +117,12 @@ def prepare(a,arm,out):
   loader=HOME/'llvm-bpf/bin/image-link';files['usr/local/bin/image-link']=loader
   files.update(runtime_dependencies({'usr/local/bin/image-link':loader},()))
  mode='preflight' if a.preflight else 'cohort'
- run='/usr/bin/python3.12 /guest-run.py '+arm+' '+mode+(' request-classes'if a.request_classes else'')+(' apache'if a.server=='apache'else'')
+ run='/usr/bin/python3.12 /guest-run.py '+arm+' '+mode+(' request-classes'if a.request_classes else'')+(' '+a.server if a.server!='nginx'else'')
  if arm=='candidate':run='/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/nginx /switch/image.tsv -- '+run
  config=NGINX.split('wrk --latency',1)[0].replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf\n',"$bb sh -c 'echo 0 > /sys/fs/cgroup/nginx/cgroup.procs; exec nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf'\n")
- if a.server=='apache':
+ if a.server in ('apache','memcached'):
   neighbour=NGINX.split('wrk --latency',1)[0].replace('/tmp/nginx/','/tmp/peer-nginx/').replace('127.0.0.1:8080','127.0.0.1:8081')
-  config=APACHE_SETUP+neighbour
+  config=(APACHE_SETUP if a.server=='apache'else MEMCACHED_SETUP)+neighbour
  if a.request_classes:
   config+="/usr/bin/python3.12 -c 'from pathlib import Path; Path(\"/tmp/nginx/html/other.dat\").write_bytes(bytes(range(256))*32)'\n"
  script=SETUP+"""
@@ -131,10 +150,14 @@ exit "$status"
   script=script.replace(warm,'wrk --latency -t2 -c16 -d5s http://127.0.0.1:8080/ > /output/nginx-warm.txt 2>/output/nginx-warm.stderr &\nwarm_selected=$!\nwrk --latency -t2 -c16 -d5s http://127.0.0.1:8080/other.dat > /output/nginx-other-warm.txt 2>/output/nginx-other-warm.stderr &\nwarm_other=$!\nwait "$warm_selected"\nwait "$warm_other"')
   quit='nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :'
   script=script.replace(quit,'/usr/bin/python3.12 /guest-run.py after-restore > /output/after-withdraw.stdout 2>/output/after-withdraw.stderr\npost_status=$?\nif [ "$post_status" -ne 0 ]; then status=$post_status; fi')
- if a.server=='apache':
-  script=script.replace('/sys/fs/cgroup/nginx','/sys/fs/cgroup/apache')
+ if a.server in ('apache','memcached'):
+  script=script.replace('/sys/fs/cgroup/nginx','/sys/fs/cgroup/'+a.server)
+  if a.server=='memcached':
+   script=script.replace('wrk --latency -t4 -c32 -d5s http://127.0.0.1:8080/ > /output/nginx-warm.txt 2>/output/nginx-warm.stderr',
+       '/usr/bin/python3.12 /guest-run.py warm setup memcached > /output/nginx-warm.txt 2>/output/nginx-warm.stderr',1)
+  quit=('/usr/sbin/apache2 -f /tmp/apache.conf -k graceful-stop'if a.server=='apache'else'$bb kill -TERM $($bb cat /tmp/memcached.pid)')
   script=script.replace('nginx -p /tmp/nginx/ -c /tmp/nginx/nginx.conf -s quit > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :',
-      '/usr/sbin/apache2 -f /tmp/apache.conf -k graceful-stop > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :\n'+
+      quit+' > /output/outer-shutdown.stdout 2>/output/outer-shutdown.stderr || :\n'+
       '$bb cat /proc/$($bb cat /tmp/peer-nginx/nginx.pid)/cgroup > /output/peer-cgroup 2>/output/peer-cgroup.stderr || :\n'+
       'nginx -p /tmp/peer-nginx/ -c /tmp/peer-nginx/nginx.conf -s quit')
  subprocess.run(['sh','-n'],input=script,text=True,check=True)
@@ -154,6 +177,8 @@ def run_arm(a,arm,out):
   data=read(out,'http-result.json');row['result']=json.loads(data) if data else None
   pub=read(out,'publication.json');row['publication']=json.loads(pub) if pub else None
   row['controller_rc']=read(out,'controller.rc');row['complete']=read(out,'complete')
+  if a.server=='memcached'and row['result']and not a.preflight:
+   row['http_rps']=row['result'].get('service_rps');row['http_p99_ms']=row['result'].get('service_p99_ms')
   text=read(out,'nginx.txt')
   if text:
    rps=re.search(r'Requests/sec:\s+([\d.]+)',text);tail=re.search(r'^\s*99%\s+([\d.]+)(us|ms|s)',text,re.M)
@@ -197,7 +222,7 @@ def valid(row):
 def main():
  import argparse,statistics
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--server',choices=('nginx','apache'),default='nginx');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--prepare-memcached',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--server',choices=('nginx','apache','memcached'),default='nginx');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--prepare-memcached',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--request-classes',action='store_true',help='compare selected and other HTTP classes with the same total4threads/32connections');p.add_argument('--resume',action='store_true',help='resume uncompleted arms only after an explicitly recorded named bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
  if a.prepare_memcached:return prepare_memcached(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_apache:return prepare_apache(Path('/workspaces/store/apps/static'),a.prepare_only)
