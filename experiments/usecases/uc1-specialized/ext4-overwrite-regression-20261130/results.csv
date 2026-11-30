@@ -1,1 +1,3 @@
 job,stage,returncode,segment,application,value,unit,note
+host,component-dry-run,0,,ext4,1,requested-root,complete stable function versus frozen headers;no guest
+host,guest-launch-dry-run,0,,libMicro,3,planned-windows,4vCPU2GiB snapshot ext4;official CLI;complete invocation assignment
