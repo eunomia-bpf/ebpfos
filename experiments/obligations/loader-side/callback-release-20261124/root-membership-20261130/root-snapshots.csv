@@ -1,0 +1,9 @@
+image,job,moment,root,metadata_line,program_id,exported_function_rows,exported_source_names,metadata_errors,missing_kernel_symbols,source_transport_name_joins,retained_inventory_present,published,observed_present,userspace_pids
+native,2520,live,ext4_destroy_inode,13964,162,26,26,0,0,0,True,True,True,[]
+native,2520,live,ext4_alloc_inode,13965,164,56,56,0,0,3,True,True,True,[]
+native,2520,rollback,ext4_destroy_inode,24014,162,26,26,0,0,0,True,True,True,[]
+native,2520,rollback,ext4_alloc_inode,24015,164,56,56,0,0,3,True,True,True,[]
+aot,2523,live,ext4_destroy_inode,13808,162,26,26,0,0,0,True,True,True,[]
+aot,2523,live,ext4_alloc_inode,13809,164,56,56,0,0,3,True,True,True,[]
+aot,2523,rollback,ext4_destroy_inode,22906,162,26,26,0,0,0,True,True,True,[]
+aot,2523,rollback,ext4_alloc_inode,22987,164,56,56,0,0,3,True,True,True,[]

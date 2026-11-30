@@ -1,0 +1,70 @@
+{
+  "source_module": {
+    "module": "609",
+    "logical_ir": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc",
+    "retained_ir": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc.zst",
+    "targets": "ext4_alloc_inode;ext4_destroy_inode;ext4_dirty_inode;ext4_drop_inode;ext4_evict_inode;ext4_free_in_core_inode;ext4_freeze;ext4_put_super;ext4_show_options;ext4_shutdown;ext4_statfs;ext4_sync_fs;ext4_unfreeze;ext4_write_inode",
+    "functions": "737",
+    "definitions": "478",
+    "direct_callee_uses": "1420",
+    "noncallee_uses": "524",
+    "error": "",
+    "retained_bytes": "21507402",
+    "bitcode_bytes": "56882600"
+  },
+  "source_noncallee_records": 524,
+  "source_instruction_noncallee_uses": 46,
+  "source_direct_stores": 24,
+  "snapshots": 8,
+  "exported_function_rows": 328,
+  "transport_name_joins": 12,
+  "observations": [],
+  "arms": [
+    {
+      "image": "native",
+      "job": 2520,
+      "comparisons": [
+        {
+          "root": "ext4_alloc_inode",
+          "live_present": true,
+          "rollback_present": true,
+          "identical_exported_rows": true
+        },
+        {
+          "root": "ext4_destroy_inode",
+          "live_present": true,
+          "rollback_present": true,
+          "identical_exported_rows": true
+        }
+      ]
+    },
+    {
+      "image": "aot",
+      "job": 2523,
+      "comparisons": [
+        {
+          "root": "ext4_alloc_inode",
+          "live_present": true,
+          "rollback_present": true,
+          "identical_exported_rows": true
+        },
+        {
+          "root": "ext4_destroy_inode",
+          "live_present": true,
+          "rollback_present": true,
+          "identical_exported_rows": true
+        }
+      ]
+    }
+  ],
+  "archive_comparisons": 8,
+  "serial_archive_equal": 8,
+  "raw_info_btf_equal": 8,
+  "scope": "Exact source-name membership joins, not JIT instruction/store witnesses, dynamic reachability, complete escape analysis or lifetime proof. AOT membership uses a Native IR reference; its source bodies are not compared.",
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

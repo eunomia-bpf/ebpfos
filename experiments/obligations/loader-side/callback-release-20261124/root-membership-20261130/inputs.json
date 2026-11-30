@@ -1,0 +1,42 @@
+[
+  {
+    "path": "experiments/obligations/loader-side/callback-release-20261124/ir-use-census-20261130/full-2519/ir-modules.csv",
+    "bytes": 164749,
+    "sha256": "ad3450d8f723c286900f989ba613c08abd7d1f047cec61bb95e67f8def0793c0"
+  },
+  {
+    "path": "experiments/obligations/loader-side/callback-release-20261124/ir-use-census-20261130/full-2519/ir-0609-uses.jsonl.gz",
+    "bytes": 50715,
+    "sha256": "158fae13bdcf6d8244a700211620ae9533c3a6f42536e85df3331211b7205354"
+  },
+  {
+    "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2520/native-guest-serial.log.gz",
+    "bytes": 50167959,
+    "sha256": "2ac861271df07f965878846d3169eac76009f2b407a2fb54791e8012ab06f6fc"
+  },
+  {
+    "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2520/native-candidate-retention.csv",
+    "bytes": 41083,
+    "sha256": "cf0a476865a147062e33f6b2d12f66e8a04c2f95e37a8bf3fa1738809c2d228c"
+  },
+  {
+    "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2520/native-guest-output.tar.gz",
+    "bytes": 50846685,
+    "sha256": "95dc63367dd17963ded4e8fe06de6eb396d856e813bafc4ece5e5aa782b063a4"
+  },
+  {
+    "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2523/aot-guest-serial.log.gz",
+    "bytes": 49483077,
+    "sha256": "caf8ad315e48bc9b23ef4f97085e2fc0d5aca16558a5e093bfef3513264cc09c"
+  },
+  {
+    "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2523/aot-candidate-retention.csv",
+    "bytes": 41084,
+    "sha256": "e8143dc5c02ca44ed0bcc95458c9856e3b330947c5db76c1c1119a786e62a10f"
+  },
+  {
+    "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2523/aot-guest-output.tar.gz",
+    "bytes": 49792601,
+    "sha256": "4d86ed909804ad292b1fcdc4fd448bacaf14b62ecc3606fa0261ff29efedf998"
+  }
+]

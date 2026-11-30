@@ -1,0 +1,9 @@
+image,job,moment,root,serial_matches_archived_metadata,raw_info_present,btf_dump_present,raw_info_errors,raw_reconstructed_rows,raw_rows_match_serial
+native,2520,live,ext4_destroy_inode,True,True,True,0,26,True
+native,2520,live,ext4_alloc_inode,True,True,True,0,56,True
+native,2520,rollback,ext4_destroy_inode,True,True,True,0,26,True
+native,2520,rollback,ext4_alloc_inode,True,True,True,0,56,True
+aot,2523,live,ext4_destroy_inode,True,True,True,0,26,True
+aot,2523,live,ext4_alloc_inode,True,True,True,0,56,True
+aot,2523,rollback,ext4_destroy_inode,True,True,True,0,26,True
+aot,2523,rollback,ext4_alloc_inode,True,True,True,0,56,True
