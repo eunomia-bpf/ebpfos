@@ -1,5 +1,31 @@
 # 证据摘要：审稿人视角（2026-11-24）
 
+## 数字速览（单页，2026-11-30）
+
+供operator挑选的应用与功能数字；完整逐臂、失败和准备记录均在§九。
+
+| 范围 | 已测数字与比较条件 | Job | 记录 · commit |
+|---|---|---|---|
+| 整镜像 | 每负载10对；Native/AOT吞吐成本比 nginx **1.142**、PG **1.058**、Redis GET/SET **1.014/1.067**。 | 1950–1952 | [nginx](../../experiments/final-real-applications/nginx-1950/analysis.md) · `22c261a3be`；[PG](../../experiments/final-real-applications/postgres-1951/analysis.md)；[Redis](../../experiments/final-real-applications/redis-1952/analysis.md) · `b8975db07e` |
+| 上游整组件 | virtio-net五对 HTTP **+4.357115%**、p99 **−4.608415%**；ext4五对PG差 **−32.625 TPS**。 | 2235/2259 | [live](../../experiments/final-real-applications/upstream-live-20261128/analysis.md) · `152d7924d0` |
+| case 1 独立配置 | process/cgroup映射selected **7/7**、peer **0/7**；另Wine **16,384** 值一致（分开实验）。 | 1912/1913/1918/1919；Wine reader2172 | [config](../../experiments/case1-per-process-config/final-20261122/analysis.md) · `5a6e388212`；[Wine](../../experiments/case1-per-process-config/wine-20261123/analysis.md) · `9f5017bf63` |
+| HTTP fast path | Apache五对 **+622.1143% / p99−6.76ms**；nginx静态GET **+473.2273% / −5.542ms**。 | 2937/2159 | [Apache](../../experiments/usecases/uc1-specialized/nginx-http-20261128/apache-20261130/analysis.md) · `5e9fdf0f4d`；[nginx](../../experiments/usecases/uc1-specialized/nginx-http-20261128/analysis.md) · `f9753fde9b` |
+| KV fast path | Redis GET五对 **+144.9179% / −2.016ms**；immutable Memcached **+115.056840% / −0.368ms**。 | 2144/2984 | [Redis](../../experiments/usecases/uc1-specialized/redis-tcp-20261127/analysis.md) · `364b9e50cc`；[Memcached](../../experiments/usecases/uc1-specialized/memcached-tcp-20261130/analysis.md) · `ecc5e7fd3e` |
+| case 2 自改作用域 | 提案1875：LLVM **−40.947779s**，Linux **−1.573127s**；npm **+19.159s**（套件105/107 passed）。 | 2026/2011/2064 | [LLVM](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/llvm-1875-plan.md) · `4e5f4d5fd6`；[Linux](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-1875-plan.md) · `e63071434f`；[npm](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/npm-1875-plan.md) · `4bed2cc9fa` |
+| case 3 共存 | packed AOT保留计时9对：PG **+27.68%**、完成间隔p99 **−23.52%**，执行p99 **+19.60%**。 | 2780/2905 | [packed](../../experiments/perf/realtime/scoped-sleeper-20261129/packed-summary.json) · `4147d24737` |
+| case 4 请求 | 固定两类URI五对：selected **+296.601756%**、p99 **−1.000ms**；原服务类 **+12,645.91req/s**。 | 2303 | [URI](../../experiments/usecases/uc1-specialized/request-http-20261123/cohort-2303/analysis.md) · `93d11219ec` |
+| case 5 应用 | nginx verified-view **5,932.42** vs gVisor **637.83req/s**（观测比9.30，各1臂，非配对）。 | 1622/2008 | [view/gVisor](../../experiments/case5-verified-view/gvisor-20261127/analysis.md) · `370426148f` |
+| verified view 功能 | timestamp **rc1→0→1**（外/修正/冻结）；clone_mnt允许copy→**EINVAL（test rc0→1）**。inside请求 **1,368verified/0trusted**、绑定1,334。 | 2368/2369/2423；2945/2957 | [timestamp](../../experiments/case5-verified-view/tstamp/analysis.md) · `45ea027319`；[mount](../../experiments/case5-verified-view/mount/analysis.md) · `65d7797dfe` |
+| scheduler feature | NI_RANDOM on→split：nginx p99 **80.72→45.04ms**；CockroachDB **1,736.2→1,654.5ops/s**、p99 **486.5→318.8ms**。 | 2944 | [NI_RANDOM](../../experiments/perf/realtime/scheduler-scopes-20261130/newidle-analysis.md) · `e5f0e0d7dd` |
+| 作用域tick/PG | 256 clients三窗TPS **10,902.03/11,766.68/10,390.96**；候选对前/后 **+7.931096%/+13.239593%**（单boot）。 | 3001 | [sched_tick](../../experiments/perf/realtime/preempt-none-20261130/analysis.md) · `448272ae92` |
+| regression pins | UDP **4.928643×/3.556751× reported-attempt pps**（非交付）；ext4 **+0.010µs/call/+3.952569%**（folio未知）。 | 3015/2998 | [UDP](../../experiments/usecases/uc1-specialized/udp-reconnect-regression-20261130/analysis.md) · `64842d2dbb`；[ext4](../../experiments/usecases/uc1-specialized/ext4-overwrite-regression-20261130/analysis.md) · `8636bb854a` |
+| mutable fallback | 三mix Total **−3.612468%/−16.307677%/−5.860952%**；30个final值均匹配Native；3入口组件保留，非持续mutable加速。 | 3022–3024 | [mutable](../../experiments/usecases/uc1-specialized/memcached-mutable-20261130/analysis.md) · `883480240b` |
+| TCP task view | CUBIC **6/6 entries+1/1 ops** 回滚；**1 nginx socket** callback命中；仍有 **4 WAIT/256of512键不符**，job1。 | 3035 | [CUBIC](../../experiments/perf/tcp-congestion-20261130/analysis.md) · `a08e297386` |
+
+**读法**：只作数字选择页；完整逐臂、准备、失败及缺失均保留在§九和链接记录。比值方向按行定义；共享host/顺序窗不等于独立因果。Fast paths限固定key/payload；case3为保留计时且有findings/缺失；view/gVisor跨image/host单臂。Trusted compat是隔离，不是verification；verified view不代表所有callee或全kernel均verified。
+
+---
+
 读取时间 2026-11-24 23:20–23:40 UTC，读取的 origin/main 为 ddecdcdb79；**11-25、11-27/28、11-29 三节及正文里带日期的括号是后来补的**，每条都按当时发布的记录重写，未回改 11-24 的读数。只读 Git 里已发布的 analysis.md、CSV、docs/evaluation.md、docs/paper-1201/{todo.md,rq.md,draft/}。最终镜像是内核 c6426300d8（下称 c642）的 Native 和 AOT。没有运行任何作业。
 
 状态的含义：
