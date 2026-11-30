@@ -1,0 +1,5 @@
+# Existing release component runtime restoration2511
+
+Question: can the already-compiled release component2294 be reused without another build?
+
+The existing generic runtime restorer selected package/ from the original component-runtime.tar.gz and restored34 archive members. All5 runtime file references resolve; producer entries.json was absent and remains absent (entries:null), while image.tsv names the existing trusted entry_alloc root. The restorer rebases file paths only. Original archive/object bytes, private-worker closure and historical2294/2295 records remain available. CC/LD/AR0/0/0, image_compile=false; no guest was executed. This qualifies data restoration, not runtime publication, memory safety or physical reclamation. The next real-application diagnostic reuses these bytes plus the frozen2470 package and existing map_create holder, with the same eleven segments/ten transitions and the now-working object-field observer. Published graphs remain conservatively retained for guest lifetime; this is not a physical-reclamation experiment.
