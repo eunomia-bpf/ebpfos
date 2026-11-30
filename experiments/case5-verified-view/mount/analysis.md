@@ -285,3 +285,20 @@ host dry runs pass syntax and package resolution. The inside dry run uses
 the retained view-clone-mnt-imports package; the outside publishes nothing.
 The earlier20-row table contains4 measured program pairs/3 different exits;
 the new upstream program has no runtime claim until its guest outputs exist.
+
+Actual KVM requests3065 outside (trial1796059254985960379) and3066 inside
+(trial1796059256022035457) select VIEW,4096MiB guests, the six-assertion
+upstream program and unchanged services. Available host memory is28GiB
+before submission. No component is recompiled. Guest output, actual tiers,
+publication and services are pending; earlier results remain in their rows.
+
+The same1205 selftest commits contain6 message-reference links to indexed
+commits changing a published source file. Inspection distinguishes changed
+bodies from file overlap:2640e6419594 changes ipv4_default_advmss,056069eb2b66
+changes __range_close,7c0ec6288b49 changes netlink_native_seq_show, and
+cda2962b6e2b changes neighbour-table allocation/namespace helpers. None is
+one of that source file's retained published function bodies. The other2
+links concern the already-recorded Landlock configuration prerequisite and
+scheduler/selftest configuration. b4aac29a21d9 deletes both referenced
+packetdrill files rather than adding an executable test. These links add
+zero measured pairs and do not turn lexical matches into execution evidence.
