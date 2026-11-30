@@ -225,3 +225,28 @@ The next preparation applies bbr-table-port.patch through source_projection,
 uses the existing Source producer without original-field authority, then
 normal target binding/image preparation. It neither adds a socket hook nor
 claims the still-missing lifecycle/state transition is implemented.
+
+## Task-view plan deviation before the CUBIC cohort
+
+The object-only condition was a lane choice, not a coordinator-required CLI.
+Use the existing nginx task/cgroup view with the complete six-field table.
+The final plan review finds this bounded comparison executable and useful:
+it measures real service rates under that policy without claiming all
+sockets are owner-bound or Redis immune to current-task/softirq effects.
+Report observed leakage; unsampled cases stay unknown. No manual hook,
+kernel change or another baseline is required.
+
+Keep the same three30s windows, continuous connections, payload/data checks
+and20000us buffer. Add --witness --witness-function cubictcp_cong_avoid to
+the recorded command. The existing post-timed hardware observer reads RDI
+and its context pointee and records socket family/local/peer ports. Image
+BTF (including anonymous unions) gives dport12, num14, family16 bytes;
+these observed offsets are retained in config for this frozen image. This
+proves only an observed callback/socket, not all six callbacks or ownership.
+
+Before allowing this observation, each sequential client completes requests
+issued before measurement end, or terminates with a retained error. No
+primary request is therefore delayed by the stopped-CPU observation. All
+raw samples/errors remain; exact drain/observer/rollback times are retained.
+This CUBIC task-view execution does not solve BBR initialization: BBR remains
+prepared/unexecuted because CUBIC private bytes cannot become BBR state.

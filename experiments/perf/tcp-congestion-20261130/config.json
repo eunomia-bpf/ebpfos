@@ -18,7 +18,7 @@
   "abi_port": "Frozen callback API delivers TX_START via one-argument cwnd_event_tx_start. Adapt the upstream event callback to that existing signature and rename its ops/BTF references; no new hook or runtime guard. Remaining functions use v6.12 source.",
   "private_state": "struct bictcp text identical between upstream and frozen image; existing socket private-storage layout remains unchanged.",
   "package": "/workspaces/store/trees/edit-loop-native/raw/tcp-cubic-v6.12-20261130/package-operations",
-  "scope": "nginx socket object contexts via existing --objects and nginx cgroup; Redis remains default. Verify actual socket selection/publication observations.",
+  "scope": "Six-field CUBIC replacement in nginx task/cgroup view. Socket ownership and immunity of Redis ACK processing are not assumed; report stopped callback socket/comm observations.",
   "applications": [
     "nginx",
     "redis"
@@ -49,5 +49,12 @@
     ],
     "model": "QEMU periodic batch flush on guest packet path; not constant delay, rate limit or configured loss"
   },
-  "socket_binding_status": "Compiler-derived complete operations table is prepared; frozen Native socket lifecycle has no observed owner binding. No application cohort yet."
+  "socket_binding_status": "Bounded task-view cohort uses existing AUTOBIND path. General object-owner binding remains unknown.",
+  "object_scope": false,
+  "socket_btf_offsets": {
+    "sock_common.skc_dport": 12,
+    "sock_common.skc_num": 14,
+    "sock_common.skc_family": 16
+  },
+  "socket_btf_source": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux; recursively resolve anonymous struct/union members of sock_common"
 }

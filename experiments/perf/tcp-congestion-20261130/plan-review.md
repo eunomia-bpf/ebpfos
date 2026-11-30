@@ -34,3 +34,12 @@ source_copies alone cannot derive missing bindings. Frozen Native socket
 creation/assignment/init disassembly still does not show an operations-owner
 resolver. Full table packaging and owner acquisition remain separate facts.
 No additional manual hook, image change or performance replay was requested.
+
+Second/final targeted follow-up (same reviewer): task/cgroup-view CUBIC
+comparison is executable/useful under the revised scope. A stopped candidate
+cong_avoid hit on an nginx socket proves that observation, not six-callback
+coverage or immunity of Redis. Retain leakage/unknowns. Hardware observation
+must be outside timed requests. Same bictcp layout supports bounded use,
+not semantic equivalence. Keep all rates/errors/outcomes even without a
+witness. BBR correctly waits for fresh initialization. No extra baseline,
+kernel change or repetition requested.

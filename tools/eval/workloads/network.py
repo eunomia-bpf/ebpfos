@@ -367,6 +367,8 @@ def worker(kind, side, port, index, barrier, window, stop, out):
                 if client.command('SET', key, value) != b'OK': raise ValueError('Redis SET failed')
                 result['expected'][key] = value
             done = time.perf_counter_ns()
+            if window.get('congestion') and done/1e9>=window.get('measured_end',float('inf')):
+                window.setdefault('drained',{})[f'{kind}-{side}-{index}']=done
             if window.get('measured_window'):observations.append((start,done))
             bucket = int((time.monotonic()-window['start']))
             result['buckets'].setdefault(bucket, []).append(done-start)
@@ -399,6 +401,7 @@ def worker(kind, side, port, index, barrier, window, stop, out):
             raw=out/f'latencies-{kind}-{side}-{index}.json.gz'
             raw.write_bytes(gzip.compress(json.dumps(observations).encode()))
             result['raw_latencies']=raw.name
+        if window.get('congestion'):window.setdefault('finished_workers',{})[f'{kind}-{side}-{index}']=time.perf_counter_ns()
         if client:
             try: client.close()
             except OSError: pass
@@ -468,7 +471,7 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
                 for offset in range(0,redis_keys,100):
                     values=[part for i in range(offset,min(offset+100,redis_keys))for part in(f'cs2:read:{worker_index}:{i}','r'*redis_bytes)]
                     master.command('MSET',*values)
-        window = dict(measured_window=measured_window,continuous=measured_window,segmented=within_boot,events=phase_events,**{k:congestion[k]for k in ('http_response_bytes','redis_value_bytes','redis_key_count')if k in congestion})
+        window = dict(measured_window=measured_window,continuous=measured_window,segmented=within_boot,events=phase_events,congestion=bool(congestion),**{k:congestion[k]for k in ('http_response_bytes','redis_value_bytes','redis_key_count')if k in congestion})
         def start_window():
             start = time.monotonic(); window.update(start=start, initial_start=start, end=start+seconds)
             if started_callback:
@@ -498,6 +501,9 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
                     begin=live['host_monotonic']if expect_live else time.monotonic()
                     window.update(start=begin,measured_start=begin,measured_end=begin+seconds)
                     while not stop.is_set() and time.monotonic()<begin+seconds:time.sleep(.01)
+                    if congestion:
+                        while not stop.is_set() and len(set(window.get('drained',{}))|set(window.get('finished_workers',{})))<16:time.sleep(.01)
+                        window['measurement_drained_at']=time.monotonic()
                     if measurement_finished:measurement_finished()
                     if expect_live:
                         while not stop.is_set():
@@ -937,7 +943,7 @@ done
             setup=segment_libmicro_setup(a)if getattr(a,'libmicro_data_disk',None)or getattr(a,'udp_hash4',False)else segment_postgres_setup(a)if getattr(a,'postgres_data_disk',None)else segment_build_setup(a)if a.build_data_disk else''
             publication=segmented_publication_script(a,captures)
         else:
-            setup='';publication=publication_script(a.switch_rounds,a.rules,0 if getattr(a,'congestion_config',None) else a.switch_hold,a.switch_wait,(a.scope_pair or bool(getattr(a,'congestion_config',None))),bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False),bool(getattr(a,'congestion_config',None)))
+            setup='';publication=publication_script(a.switch_rounds,a.rules,0 if getattr(a,'congestion_config',None) else a.switch_hold,a.switch_wait,(a.scope_pair or bool(getattr(a,'congestion_config',None))),bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False),bool(getattr(a,'congestion_config',None)) and config.get('object_scope',True))
         script=script.replace('echo CS2_NETWORK_READY > /dev/console',
             setup+'echo CS2_NETWORK_READY > /dev/console\n'+publication)
         script=script.replace('snapshot after\n','wait "$upgrade_pid"\nsnapshot after\n')
@@ -1345,6 +1351,30 @@ def main():
         offsets=struct_members(a.tree/'inputs/native.vmlinux',dict(task_struct=['comm','pid','tgid']))
         observer_jit.task_context=dict(percpu_offset=current_task_offset(a.tree,a.image),
             **{field+'_offset':offsets['task_struct.'+field] for field in ('comm','pid','tgid')})
+        if congestion:
+            sock_offsets=congestion['socket_btf_offsets']
+            def congestion_hit(observer,row):
+                def read(address,width):
+                    reply=observer.request(f'm{address:x},{width:x}')
+                    return bytes.fromhex(reply)
+                observer.register_number('rdi');offset,width=observer.offsets['rdi']
+                argument=int.from_bytes(bytes.fromhex(row['registers_reply'][offset*2:(offset+width)*2]),'little')
+                candidates=[('rdi',argument)]
+                try:candidates.append(('rdi-pointee',int.from_bytes(read(argument,8),'little')))
+                except Exception as error:row['socket_argument_error']=repr(error)
+                observed=[]
+                for source,address in candidates:
+                    record=dict(source=source,address=address)
+                    try:
+                        record.update(family=int.from_bytes(read(address+sock_offsets['sock_common.skc_family'],2),'little'),
+                            local_port=int.from_bytes(read(address+sock_offsets['sock_common.skc_num'],2),'little'),
+                            peer_port=int.from_bytes(read(address+sock_offsets['sock_common.skc_dport'],2),'big'))
+                        record['service']={8080:'nginx',6379:'redis'}.get(record['local_port'])if record['family']==2 else None
+                    except Exception as error:record['error']=repr(error)
+                    observed.append(record)
+                row.update(socket_candidates=observed,socket_btf_offsets=sock_offsets,
+                           socket_observation_scope='one stopped callback; task view, not proof of all socket ownership')
+            observer_jit.on_hit=congestion_hit
         if a.m10_pair:
             membership=struct_members(a.tree/'inputs/native.vmlinux',
                 dict(task_struct=['cgroups'],css_set=['dfl_cgrp'],cgroup=['kn'],kernfs_node=['id']))
