@@ -663,22 +663,25 @@ def libmicro_folio_probe(args):
 
 
 def libmicro_loop(args):
-    """Repeat the official pwrite_u1k case across existing publication windows."""
+    """Repeat an official benchmark across existing publication windows."""
     target=Path('/data/libmicro-vfile')
-    observation={}
-    try:observation.update(libmicro_folio_probe(args))
+    name='udp-hash4'if args.udp_hash4_loop else'libmicro'
+    observation=dict(scope=Path('/proc/self/cgroup').read_text())
+    try:
+        if name=='libmicro':observation.update(libmicro_folio_probe(args))
     except Exception as error:
         observation.update(order=None,error=repr(error))
         diagnostic=Path('/sys/kernel/tracing/error_log')
         if diagnostic.exists():observation['tracefs_error_log']=diagnostic.read_text()
-    Path('/output/libmicro-folio.json').write_text(json.dumps(observation)+'\n')
+    Path('/output/'+name+('-folio.json'if name=='libmicro'else'-context.json')).write_text(json.dumps(observation)+'\n')
     Path('/output/segment-workloads-ready').touch()
     iteration=0
-    with Path('/output/segment-libmicro.jsonl').open('w',buffering=1)as log:
+    with Path('/output/segment-'+name+'.jsonl').open('w',buffering=1)as log:
         while not Path('/output/segment-workloads-stop').exists():
             command=['/usr/local/bin/libmicro-pwrite','-E','-C','200','-L','-S','-N','pwrite_u1k','-s','1k','-f',str(target)]
+            if name=='udp-hash4':command=['/usr/local/bin/udp-hash4-bench','buggy','500','200000']
             begin=time.monotonic_ns()
-            with Path('/output/libmicro-'+str(iteration)+'.txt').open('w')as out,Path('/output/libmicro-'+str(iteration)+'.stderr').open('w')as err:
+            with Path('/output/'+name+'-'+str(iteration)+'.txt').open('w')as out,Path('/output/'+name+'-'+str(iteration)+'.stderr').open('w')as err:
                 rc=subprocess.run(command,stdout=out,stderr=err).returncode
             log.write(json.dumps(dict(iteration=iteration,begin_ns=begin,end_ns=time.monotonic_ns(),returncode=rc,command=command))+'\n')
             iteration+=1
@@ -770,6 +773,7 @@ def main():
         help='same workload windows and callback writes without loading or publishing an experimental graph')
     parser.add_argument('--build-loop',action='store_true')
     parser.add_argument('--libmicro-loop',action='store_true')
+    parser.add_argument('--udp-hash4-loop',action='store_true')
     parser.add_argument('--folio-page-bytes',type=int)
     parser.add_argument('--callback-witness',action='store_true')
     parser.add_argument('--callback-workload',action='store_true')
@@ -839,7 +843,7 @@ def main():
         print(json.dumps(dict(version=result['version'],programs=len(result['programs']),
             bytes_jited=result['bytes_jited'],bytes_memlock=result['bytes_memlock'],planning_only=True)))
     elif args.callback_workload:callback_workload(args)
-    elif args.libmicro_loop:raise SystemExit(libmicro_loop(args))
+    elif args.libmicro_loop or args.udp_hash4_loop:raise SystemExit(libmicro_loop(args))
     elif args.build_loop:raise SystemExit(build_loop(args))
     elif args.image_only_segments:print(json.dumps(image_segments(args)))
     else:

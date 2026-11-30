@@ -164,16 +164,23 @@ def within_boot_results(out,clients,events,switches,requested_seconds=30):
     return summary
 
 
-def within_boot_libmicro_results(out,events):
+def within_boot_libmicro_results(out,events,workload='libmicro'):
     """Report official invocation medians without assigning cross-window work."""
+    metric='usecs_per_call'if workload=='libmicro'else'packets_per_second'
     windows=[w for w in segment_windows(events)if 'begin'in w and'end'in w];rows=[]
-    source=out/'guest/segment-libmicro.jsonl.gz'
+    source=out/('guest/segment-'+workload+'.jsonl.gz')
     if source.exists():
         for line in gzip.decompress(source.read_bytes()).decode().splitlines():
             invocation=json.loads(line);index=invocation['iteration']
-            path=out/('guest/libmicro-'+str(index)+'.txt.gz')
+            path=out/('guest/'+workload+'-'+str(index)+'.txt.gz')
             text=gzip.decompress(path.read_bytes()).decode()if path.exists()else''
             match=next((line.split()for line in text.splitlines()if line.startswith('pwrite_u1k ')),None)
+            value=float(match[3])if match else None;samples=int(match[4])if match else None
+            if workload=='udp-hash4':
+                found=re.search(r'elapsed=([0-9.]+)s\s+([0-9]+) pps',text)
+                value=float(found[2])if found else None;samples=None
+            diagnostic=out/('guest/'+workload+'-'+str(index)+'.stderr.gz')
+            diagnostic_text=gzip.decompress(diagnostic.read_bytes()).decode()if diagnostic.exists()else''
             overlaps=[];contained=None
             for w in windows:
                 begin=w['begin']['guest_monotonic_ns'];end=w['end']['guest_monotonic_ns']
@@ -181,25 +188,24 @@ def within_boot_libmicro_results(out,events):
                 if overlap:overlaps.append(dict(segment=w['segment'],overlap_ns=overlap))
                 if begin<=invocation['begin_ns']and invocation['end_ns']<=end:contained=w
             rows.append(dict(iteration=index,begin_ns=invocation['begin_ns'],end_ns=invocation['end_ns'],
-                returncode=invocation['returncode'],usecs_per_call=float(match[3])if match else None,
-                samples=int(match[4])if match else None,
+                returncode=invocation['returncode'],**{metric:value},samples=samples,stderr_nonempty=bool(diagnostic_text.strip()),
                 segment=contained['segment']if contained else None,variant=contained['variant']if contained else None,
                 overlaps=json.dumps(overlaps),raw=str(path)))
     if rows:
-        with(out/'libmicro-invocations.csv').open('w')as stream:
+        with(out/(workload+'-invocations.csv')).open('w')as stream:
             writer=csv.DictWriter(stream,list(rows[0]));writer.writeheader();writer.writerows(rows)
     summary=[]
     for w in windows:
-        values=[r['usecs_per_call']for r in rows if r['segment']==w['segment']and r['usecs_per_call']is not None]
+        values=[r[metric]for r in rows if r['segment']==w['segment']and r[metric]is not None]
         summary.append(dict(segment=w['segment'],variant=w['variant'],contained_invocations=len(values),
-            median_invocation_usecs_per_call=statistics.median(values)if values else None,
-            min_invocation_usecs_per_call=min(values)if values else None,max_invocation_usecs_per_call=max(values)if values else None))
+            **{'median_invocation_'+metric:statistics.median(values)if values else None,
+               'min_invocation_'+metric:min(values)if values else None,'max_invocation_'+metric:max(values)if values else None}))
     if summary:
-        with(out/'libmicro-segments.csv').open('w')as stream:
+        with(out/(workload+'-segments.csv')).open('w')as stream:
             writer=csv.DictWriter(stream,list(summary[0]));writer.writeheader();writer.writerows(summary)
     return dict(invocations=len(rows),not_fully_contained=sum(r['segment']is None for r in rows),
                 errors=sum(r['returncode']!=0 for r in rows),windows=summary,
-                metric='Median of official per-invocation median usecs/call; crossing invocations retained separately')
+                metric='Median of official invocation '+metric+'; crossing invocations retained separately')
 
 
 def within_boot_guest_results(out,events,*,include_build=True):
@@ -716,9 +722,21 @@ upgrade_pid=$!
 
 
 def segmented_publication_script(a,captures=None):
+    benchmark=bool(getattr(a,'libmicro_data_disk',None)or getattr(a,'udp_hash4',False))
+    benchmark_start="""$bb sh -c 'echo 0 > /sys/fs/cgroup/libmicro/cgroup.procs; exec /usr/bin/python3.12 /segment-control.py --libmicro-loop' > /output/libmicro-loop.stdout 2>/output/libmicro-loop.stderr &
+benchmark_pid=$!
+while [ ! -e /output/segment-workloads-ready ] && kill -0 "$benchmark_pid" 2>/dev/null; do $bb sleep .01; done
+"""if benchmark else''
+    benchmark_stop="""$bb touch /output/segment-workloads-stop
+wait "$benchmark_pid"
+echo $? > /output/libmicro-loop.rc
+"""if benchmark else''
+    if getattr(a,'udp_hash4',False):
+        benchmark_start=benchmark_start.replace('libmicro','udp-hash4')
+        benchmark_stop=benchmark_stop.replace('libmicro','udp-hash4')
     control=('/usr/bin/python3.12 /segment-control.py --entry-segments --library /libcomponent.so --marker /dev/console '
         '--segment-seconds '+str(a.segment_seconds)+' --switches '+str(a.within_boot_switches)+
-        (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk or getattr(a,'postgres_data_disk',None) or getattr(a,'libmicro_data_disk',None) else''))
+        (' --ready-file /output/segment-ready --go-file /output/segment-workloads-ready'if a.build_data_disk or getattr(a,'postgres_data_disk',None) or getattr(a,'libmicro_data_disk',None) or getattr(a,'udp_hash4',False) else''))
     if getattr(a,'selection_cgroup',None):
         control+=' --selection-cgroup '+shlex.quote(a.selection_cgroup)+' --bootstrap-receipt /output/tx-1-1.json --bootstrap-plan /switch/image.tsv'
     if getattr(a,'retain_stored_addresses',False):
@@ -744,10 +762,7 @@ segment_pg_pid=$!
 $bb touch /output/segment-workloads-ready
 '''if getattr(a,'postgres_data_disk',None)else'')+('echo CS2_SWITCH bootstrap_begin 0 upstream > /dev/console\n'if getattr(a,'switch_markers',False)else'')+('('+captures['before']+') || :\n'if captures else'')+('''$bb cat /proc/meminfo > /output/segment-meminfo-before-load
 '''if (getattr(a,'record_update_memory',False) or getattr(a,'retain_stored_addresses',False))else'')+'''
-'''+('''$bb sh -c 'echo 0 > /sys/fs/cgroup/libmicro/cgroup.procs; exec /usr/bin/python3.12 /segment-control.py --libmicro-loop' > /output/libmicro-loop.stdout 2>/output/libmicro-loop.stderr &
-libmicro_pid=$!
-while [ ! -e /output/segment-workloads-ready ] && kill -0 "$libmicro_pid" 2>/dev/null; do $bb sleep .01; done
-'''if getattr(a,'libmicro_data_disk',None)else'')+command+''' > /output/link-1-1.log 2>&1 &
+'''+benchmark_start+command+''' > /output/link-1-1.log 2>&1 &
 loader_pid=$!
 '''+loader_progress_script('kill -0 "$loader_pid" 2>/dev/null')+'''
 monitor_pid=$!
@@ -787,10 +802,7 @@ pg_amcheck --install-missing --heapallindexed --parent-check --jobs=4 -h /data/p
 echo $? > /output/segment-pg-check.rc
 su -s /bin/sh -c 'pg_ctl -D /data/pg/data -m fast -w stop' postgres > /output/segment-pg-stop.txt 2>&1
 '''if a.build_data_disk or getattr(a,'postgres_data_disk',None) else'')+'''
-'''+('''$bb touch /output/segment-workloads-stop
-wait "$libmicro_pid"
-echo $? > /output/libmicro-loop.rc
-'''if getattr(a,'libmicro_data_disk',None)else'')+'''
+'''+benchmark_stop+'''
 snapshot rollback-1
 $bb touch /output/upgrade-done
 $bb printf '\nCS2_UPGRADE_DONE\n' > /dev/console
@@ -818,6 +830,8 @@ def segment_database(a):
 
 
 def segment_libmicro_setup(a):
+    if getattr(a,'udp_hash4',False):
+        return '$bb mkdir -p /sys/fs/cgroup\n$bb mount -t cgroup2 none /sys/fs/cgroup\n$bb mkdir -p /sys/fs/cgroup/udp-hash4\n'
     device='/dev/vdb'if a.workload_disk else'/dev/vda'
     return ('$bb mkdir -p /sys/fs/cgroup\n$bb mount -t cgroup2 none /sys/fs/cgroup\n'
             '$bb mkdir -p /sys/fs/cgroup/libmicro /data\n$bb mount -t ext4 '+device+' /data\n'
@@ -920,7 +934,7 @@ done
                 release_trace_offset=getattr(a,'capture_release_trace_offset',None),callback_offsets=callback_offsets)
                 for moment in ('before','live','rollback')}
         if getattr(a,'within_boot_switches',0):
-            setup=segment_libmicro_setup(a)if getattr(a,'libmicro_data_disk',None)else segment_postgres_setup(a)if getattr(a,'postgres_data_disk',None)else segment_build_setup(a)if a.build_data_disk else''
+            setup=segment_libmicro_setup(a)if getattr(a,'libmicro_data_disk',None)or getattr(a,'udp_hash4',False)else segment_postgres_setup(a)if getattr(a,'postgres_data_disk',None)else segment_build_setup(a)if a.build_data_disk else''
             publication=segmented_publication_script(a,captures)
         else:
             setup='';publication=publication_script(a.switch_rounds,a.rules,0 if getattr(a,'congestion_config',None) else a.switch_hold,a.switch_wait,(a.scope_pair or bool(getattr(a,'congestion_config',None))),bool(a.peer_package),a.witness,a.witness_function,a.publication_diagnostic,a.measured_window,captures,getattr(a,'loader_diagnostic',False),getattr(a,'load_verified_tiers',False),bool(getattr(a,'congestion_config',None)))
@@ -1181,6 +1195,7 @@ def main():
     parser.add_argument('--stored-image-plan',type=Path,
         help='plan the sites were reviewed against; defaults to the staged package image.tsv')
     parser.add_argument('--segment-seconds',type=float,default=30)
+    parser.add_argument('--udp-hash4',action='store_true',help='repeat published UDP reconnect lookup benchmark')
     parser.add_argument('--libmicro-data-disk',type=Path,help='existing ext4 input for official cached pwrite workload')
     parser.add_argument('--postgres-data-disk',type=Path,help='existing ext4 data input for continuous pgbench without a compiler workload')
     parser.add_argument('--build-data-disk',type=Path,help='keep the existing libbpf/Pg workload beside segmented ext4 HTTP/Redis')
@@ -1234,6 +1249,7 @@ def main():
     with ThreadPoolExecutor(max_workers=3) as pool: list(pool.map(require_static_binary,[a.applications/n for n in names]))
     files={'usr/local/bin/'+n:a.applications/n for n in names}
     files.update(measurement_files(a.tree,out))
+    if a.udp_hash4:files['usr/local/bin/udp-hash4-bench']=a.applications/'udp-hash4-bench'
     if a.libmicro_data_disk:files['usr/local/bin/libmicro-pwrite']=a.applications/'libmicro-pwrite'
     if a.within_boot_switches:
         from tools.toolchain import HOME
@@ -1508,12 +1524,13 @@ def main():
         result['m10_controller_returncode']=int(gzip.decompress(status.read_bytes()))if status.exists()else None
         result['passed']=result['passed']and result['m10_controller_returncode']==0 and all(str(row['loader_rc'])=='0' for row in result['m10']['phases'])
     if a.libmicro_data_disk:result['libmicro']=within_boot_libmicro_results(out,phase_events)
+    if a.udp_hash4:result['udp_hash4']=within_boot_libmicro_results(out,phase_events,'udp-hash4')
     if a.within_boot_switches:
         result['within_boot']=json.loads((out/'within-boot-summary.json').read_text())
         result['controller']=json.loads(gzip.decompress((out/'guest/segment-controller.json.gz').read_bytes()))if(out/'guest/segment-controller.json.gz').exists()else None
         result['workload_status']={name:(gzip.decompress((out/'guest'/(name+'.gz')).read_bytes()).decode().strip()
-            if(out/'guest'/(name+'.gz')).exists()else None)for name in ['segment-loader.rc','segment-build-loop.rc','segment-pgbench.rc','segment-pg-check.rc','libmicro-loop.rc']}
-        statuses=[int(result['workload_status'][name])for name in ['segment-loader.rc','segment-build-loop.rc','segment-pg-check.rc','libmicro-loop.rc']if result['workload_status'][name]is not None]
+            if(out/'guest'/(name+'.gz')).exists()else None)for name in ['segment-loader.rc','segment-build-loop.rc','segment-pgbench.rc','segment-pg-check.rc','libmicro-loop.rc','udp-hash4-loop.rc']}
+        statuses=[int(result['workload_status'][name])for name in ['segment-loader.rc','segment-build-loop.rc','segment-pg-check.rc','libmicro-loop.rc','udp-hash4-loop.rc']if result['workload_status'][name]is not None]
         result['controller_returncode']=next((rc for rc in statuses if rc),0)
         result['passed']=result['passed']and result['controller_returncode']==0
     if a.measured_window:
