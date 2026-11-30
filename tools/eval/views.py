@@ -397,6 +397,25 @@ def build_reproducers(args):
         return int(any(r['build_returncode'] or r['elf_returncode'] for r in records))
     source=ROOT/'kernel/tools/testing/selftests/filesystems/overlayfs'
     destination=args.tree/'inputs/correctness/case5/overlayfs'
+    if args.selftest_case==['idmapped_mounts']:
+        retained=next((HERE/'view-selection-20261128').glob('aaed66fadba2*.patch'))
+        section=retained.read_text().split('diff --git a/tools/testing/selftests/filesystems/overlayfs/idmapped_mounts.c',1)[1].split('\ndiff --git ',1)[0]
+        body=''.join(line[1:]+'\n' for line in section.splitlines()
+                     if line.startswith('+')and not line.startswith('+++'))
+        proposed=destination/'idmapped_mounts.c'
+        command=['cc','-O2','-Wall','-isystem',str(ROOT/'kernel/tools/include/uapi'),
+            '-I',str(source.parent.parent),'-I',str(source),str(proposed),
+            str(source.parent/'utils.c'),'-lcap','-o',str(destination/'idmapped_mounts')]
+        if args.dry_run:
+            print(json.dumps(dict(command=command,retained_patch=str(retained),kernel_build=False,guest=False)));return 0
+        destination.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
+        proposed.write_text(body)
+        with (args.out/'idmapped_mounts.build.log').open('a')as log:
+            result=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+        record=dict(describe('idmapped_mounts',proposed,destination/'idmapped_mounts',result.returncode),
+                    command=command,upstream_commit='1ec284f38b9f',retained_patch=str(retained))
+        (args.out/'build.json').write_text(json.dumps(dict(kernel_build=False,guest=False,records=[record]),indent=2)+'\n')
+        print(json.dumps(record));return int(record['build_returncode']or record['elf_returncode'])
     destination.mkdir(parents=True,exist_ok=True)
     command=['make','--output-sync=target','-j2','-C',str(source),
         'OUTPUT='+str(destination),
@@ -490,7 +509,7 @@ def application_arm(args):
     for binary in cases:
         if binary.is_file():files['kst/'+binary.name]=binary
     for binary in sorted((args.tree/'inputs/correctness/case5/overlayfs').glob('*')):
-        if binary.name in ('dev_in_maps','set_layers_via_fds') and binary.is_file():
+        if binary.name in ('dev_in_maps','set_layers_via_fds','idmapped_mounts') and binary.is_file():
             name='filesystems__overlayfs__'+binary.name
             files['kst/'+name]=binary
     for name in ('splice_read','cow','gup_longterm'):
