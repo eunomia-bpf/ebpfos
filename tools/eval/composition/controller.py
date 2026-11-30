@@ -654,6 +654,7 @@ def libmicro_folio_probe(args):
 
 def libmicro_loop(args):
     """Repeat the official pwrite_u1k case across existing publication windows."""
+    target=Path('/data/libmicro-vfile')
     observation={}
     try:observation.update(libmicro_folio_probe(args))
     except Exception as error:
