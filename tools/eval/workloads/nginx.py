@@ -8,20 +8,22 @@ from tools.toolchain import HOME
 HERE=ROOT/'experiments/usecases/uc1-specialized/nginx-http-20261128'
 
 
-def prepare_apache(applications, plan_only=False):
- """Stage Ubuntu's existing Apache binary and APR libraries in the one app base."""
- import shutil,tarfile
- packages=['apache2-bin','libapr1t64','libaprutil1t64']
+def stage_packages(applications, service, packages, names, prefixes=(), downloads=(), plan_only=False):
+ """Stage prebuilt application payloads in the existing canonical app base."""
+ import shutil,tarfile,urllib.request
  if plan_only:
-  print(json.dumps(dict(packages=packages,applications=str(applications),kernel_build=False)));return
- archive=applications/'_build/apache2-packages';archive.mkdir(parents=True,exist_ok=True)
+  print(json.dumps(dict(packages=packages,downloads=list(downloads),applications=str(applications),kernel_build=False)));return
+ archive=applications/('_build/'+service+'-packages');archive.mkdir(parents=True,exist_ok=True)
  subprocess.run(['apt-get','download',*packages],cwd=archive,check=True)
+ for url in downloads:
+  target=archive/url.rsplit('/',1)[1]
+  if not target.exists():urllib.request.urlretrieve(url,target)
  for package in sorted(archive.glob('*.deb')):
   producer=subprocess.Popen(['dpkg-deb','--fsys-tarfile',str(package)],stdout=subprocess.PIPE)
   with tarfile.open(fileobj=producer.stdout,mode='r|')as contents:
    for member in contents:
     name=member.name.removeprefix('./')
-    selected=(name=='usr/sbin/apache2' or name in ['usr/lib/apache2/modules/mod_mpm_event.so','usr/lib/apache2/modules/mod_authz_core.so','usr/lib/apache2/modules/mod_dir.so'] or name.startswith('usr/lib/x86_64-linux-gnu/libapr'))
+    selected=name in names or any(name.startswith(prefix)for prefix in prefixes)
     if not selected or not(member.isfile()or member.issym()):continue
     target=applications/name;target.parent.mkdir(parents=True,exist_ok=True)
     if member.issym():
@@ -32,6 +34,17 @@ def prepare_apache(applications, plan_only=False):
   producer.wait()
   if producer.returncode:raise subprocess.CalledProcessError(producer.returncode,producer.args)
  print(json.dumps(dict(packages=[p.name for p in archive.glob('*.deb')],applications=str(applications),kernel_build=False)))
+
+
+def prepare_apache(applications,plan_only=False):
+ return stage_packages(applications,'apache2',['apache2-bin','libapr1t64','libaprutil1t64'],
+  ['usr/sbin/apache2','usr/lib/apache2/modules/mod_mpm_event.so','usr/lib/apache2/modules/mod_authz_core.so','usr/lib/apache2/modules/mod_dir.so'],
+  prefixes=('usr/lib/x86_64-linux-gnu/libapr',),plan_only=plan_only)
+
+
+def prepare_memcached(applications,plan_only=False):
+ return stage_packages(applications,'memcached',['memcached'],['usr/bin/memcached','usr/bin/memtier_benchmark'],
+  downloads=('https://github.com/redis/memtier_benchmark/releases/download/2.6.1/memtier-benchmark_2.6.1.noble_amd64.deb',),plan_only=plan_only)
 
 
 def apache_files(applications):
@@ -183,8 +196,9 @@ def valid(row):
 def main():
  import argparse,statistics
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--server',choices=('nginx','apache'),default='nginx');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--server',choices=('nginx','apache'),default='nginx');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--prepare-memcached',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--request-classes',action='store_true',help='compare selected and other HTTP classes with the same total4threads/32connections');p.add_argument('--resume',action='store_true',help='resume uncompleted arms only after an explicitly recorded named bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
+ if a.prepare_memcached:return prepare_memcached(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_apache:return prepare_apache(Path('/workspaces/store/apps/static'),a.prepare_only)
  if not a.cohort:
   row=run_arm(a,a.arm,a.out)

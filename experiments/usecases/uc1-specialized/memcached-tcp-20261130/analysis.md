@@ -1,0 +1,9 @@
+# Scoped Memcached ASCII GET receive path
+
+RQ7/RQ3: does the existing scoped receive implementation extend to Memcached's real ASCII protocol while an nginx neighbour keeps the original? This is the coordinator13:30UTC task2. The comparison adds another protocol and real service, beyond Apache/HTTP and Redis/RESP. Positive, mixed and negative performance are all reported;the experiment bounds this immutable GET workload rather than changing the paper thesis.
+
+Reuse the existing inet_accept/tcp_close component producer and receive implementation. Specialize port11211 and omit HTTP Date formatting at compile time. No image/kernel build or new hook. The existing request/response map holds the actual Memcached response for one immutable key with256byte value. Nonmatching/fragmented forms permanently delegate that socket to the original server, as in the retained component. No mutable-cache invalidation claim.
+
+Use official memcached1.6.24Ubuntu binary and official memtier_benchmark2.6.1Ubuntu asset,staged in the existing canonical app base. Planned memtier load:ASCII,read-only ratio0:1,key:1 only,pipeline1,4threads/8clients each,30seconds,5second warmup. Concurrent nginx8081 uses unchanged wrk4threads32connections30seconds outside/memcached. Compare five alternating control/candidate pairs once after finite protocol/counter preflight;report every per-service ops/s,p99,error/counter/pub/restore/integrity/drain and host observation. Real Memcached without the component is the required matched baseline. Raw paths are in the existing tree;plan review precedes guest execution.
+
+Userspace staging is setup only. Primary client metrics and percentile format follow the official [memtier documentation](https://github.com/redis/memtier_benchmark/tree/2.6.1). Kernel/compiler/source image remain frozen. Implementation and plan review pending.
