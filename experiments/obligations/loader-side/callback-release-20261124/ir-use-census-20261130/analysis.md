@@ -64,6 +64,16 @@ preserves those actual LLVM records. Their later SSA/constant uses were not
 followed by this first-use reader. They are unjoined sites, rather than
 evidence that the ELF stores disappeared or lack lifetime obligations.
 
+A subsequent read of the two original definitions in retained module 532
+resolves both named transport paths manually. In init_8259A, the PHI at
+line 54 feeds the store to i8259A_chip field 7 at line 84. In native_kick_ap,
+the constant ptrtoint is directly stored to initial_code. The unmodified
+function excerpts and [manual-transport-paths.csv](manual-transport-paths.csv)
+retain these paths. Together with the 51 direct joins, all 53 old ELF
+direct-store rows now have corresponding IR path evidence. The automatic
+first-use comparison remains 51/53; this focused manual read does not
+silently extend its algorithm to other PHIs, constants or aliases.
+
 The former 186 producer-table bindings and 45 reviewed handoff-contract sites
 remain separate evidence classes. This exact direct-store comparison does
 not transfer its 51 matches to those 231 rows or establish their full closure.
