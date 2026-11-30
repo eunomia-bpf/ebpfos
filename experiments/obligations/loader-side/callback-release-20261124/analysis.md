@@ -325,3 +325,5 @@ read through the configured live Pueue client: its durable state file lagged
 the actual2149 DependencyFailed transition during this turn. No regression
 was restarted or duplicated. Case3 remains unresolved and the agent loop
 remains paused while the independent release result is pending.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

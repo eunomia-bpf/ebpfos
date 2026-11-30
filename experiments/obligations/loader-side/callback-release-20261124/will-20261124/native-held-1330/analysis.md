@@ -45,3 +45,5 @@ Two Native boots and one AOT boot now supply actual held-code evidence.
 The planned repeated Native boots, full692-IR escape inventory and physical
 drain/reclamation remain open. This284-site subclause result does not close
 the full retirement obligation. No paper or image was changed.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

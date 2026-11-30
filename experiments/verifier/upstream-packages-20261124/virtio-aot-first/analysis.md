@@ -31,3 +31,5 @@ selects these two entries using the existing20-entry failure-isolation
 partition, unchanged per-load settings and separate output. The original
 results stay intact. Native1314 has the same first-pass counts; this alone
 does not establish performance or a whole-package safety property.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

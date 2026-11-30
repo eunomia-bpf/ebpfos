@@ -34,3 +34,5 @@ client snapshots are null/absent, separately from successful worker exits.
 Static call-surface and direct-call counter/attribution limits are recorded
 with the Native fixed control and apply here too. Concurrent normal census
 precludes an isolated performance comparison from these application timings.
+
+Configuration provenance: `configuration.json.gz` preserves 2 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

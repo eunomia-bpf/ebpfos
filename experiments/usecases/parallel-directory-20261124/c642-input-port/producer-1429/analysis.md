@@ -22,3 +22,5 @@ Candidate frontends26,image CC/LD/AR0/0/0,guest0. No failure is hidden and
 no unexecuted safety or speed result is inferred.
 
 Nested TU diagnostic files are retained using their actual per-file paths,including notification,overlay and security directories. This completes the diagnostic copy without a new compiler run or changed root verdict.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

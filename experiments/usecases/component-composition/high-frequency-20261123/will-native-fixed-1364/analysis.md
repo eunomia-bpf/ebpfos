@@ -78,3 +78,5 @@ the recorded persistent tree path. Full compressed paired-operation/work
 rows, receipts, control results and application summaries accompany this
 analysis. Native switching1372 and AOT fixed/switch1373–1374 now follow
 the recovered host summary1369; their results are not included here.
+
+Configuration provenance: `configuration.json.gz` preserves 5 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

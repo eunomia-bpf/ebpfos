@@ -41,3 +41,5 @@ The three generic midrun client snapshots also remain null/absent. Static
 call-surface and per-program runtime-attribution limits are recorded with
 the Native fixed control. No missing observation is replaced by a successful
 application return code or promoted to a universal safety proof.
+
+Configuration provenance: `configuration.json.gz` preserves 2 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

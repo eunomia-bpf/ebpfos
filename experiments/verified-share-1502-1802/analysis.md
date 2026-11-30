@@ -155,3 +155,5 @@ execution uncertainty, and a small verified-numerator membership component.
 The two end-to-end runs do not isolate all individual sweep effects. Next is
 will's post1100 re-lower census, with its actual kernel/image identity kept
 separate from phobos1802 and any corpus change reported explicitly.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

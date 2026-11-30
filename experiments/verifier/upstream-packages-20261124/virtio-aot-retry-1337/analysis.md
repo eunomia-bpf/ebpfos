@@ -28,3 +28,5 @@ programs and restored96 entries/6 tables with zero errors. This AOT replay
 does not establish an AOT publication result. The item24 virtio normal-load
 comparison and required one real replacement are now reported; ext4
 unknown-only censuses and verified-tier publication remain open.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

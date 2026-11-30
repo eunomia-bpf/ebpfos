@@ -61,3 +61,5 @@ four CPU streams, probes and final per-CPU stats. Full compressed operation,
 work and transition rows, load receipts, application records and the prefix
 case accompany this analysis. Serial remains at the persistent source path
 recorded in transport.json. AOT fixed/switch outcomes are separate runs.
+
+Configuration provenance: `configuration.json.gz` preserves 2 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

@@ -23,3 +23,5 @@ The replay domain is two programs, not a new101-program sample. Actual
 mixed-tier publication1338 independently confirms21 verified/80 trusted
 loads and successful publication/restoration. Full replay diagnostics,
 exact attempts, kernel log and receipts are retained beside this analysis.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

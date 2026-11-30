@@ -50,3 +50,5 @@ verdict; their exact kill-source record remains absent. AOT proof replay
 and the ext4 unknown-only censuses continue separately, preserving their
 original inputs and first-pass results. Item24 remains open for those
 ext4 outcomes and a corresponding ext4 verified-tier replacement.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

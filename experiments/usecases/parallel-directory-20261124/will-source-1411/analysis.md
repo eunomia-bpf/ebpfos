@@ -47,3 +47,5 @@ with exact cause per missing row. Functional Native/AOT retirement runs
 continue alongside1400; case3 and item26 timing remain separate and quiet.
 
 Nested TU diagnostic files are retained using their actual per-file paths,including notification,overlay and security directories. This completes the diagnostic copy without a new compiler run or changed root verdict.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

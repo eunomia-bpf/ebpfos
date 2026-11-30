@@ -48,3 +48,5 @@ the ten-boot experiment without dropping the OOM outcome. All raw archive,
 serial, kernel and failed-build logs accompany the compact report. Existing
 success-only queue dependencies propagated its return2 to the next jobs;
 those dependency-failed jobs never booted and are recorded separately.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

@@ -83,3 +83,5 @@ image CC/LD/AR0/0/0 and run no guest. Raw guest archive/serial and compact
 CSV/JSON evidence are retained here and at the original tree run path.
 AOT1306 is running with the same held-version diagnostics and settings;
 its result is not included in this Native boot.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

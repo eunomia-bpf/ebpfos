@@ -1,1 +1,3 @@
 Existing focused packaging/retention node1466 passes1 in2.86s. The xz -1 representation preserves decoded bytes and hard-link aliases, and explicit xz restoration returns the current bytes. Host fixture only; no image/kernel/Native compilation or guest. Image CC/LD/AR0/0/0.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.

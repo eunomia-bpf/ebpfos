@@ -33,3 +33,5 @@ not a physical-retirement proof. The decision does not assert continued
 installation after the five per-arm restorations/guest shutdowns. No rerun.
 The earlier first qualifying cohort1623 and its25777.788270558-second time
 remain unchanged;1875 is the fourth qualifying build proposal.
+
+Configuration provenance: `configuration.json.gz` preserves 1 original submitted command and resource snapshots from this directory. Each entry identifies its original request and retained raw-store location. These are request configurations; the receipts and analysis above provide execution outcomes. No command was rerun to package these snapshots.
