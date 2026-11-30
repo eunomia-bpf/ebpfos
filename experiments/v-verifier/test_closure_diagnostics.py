@@ -15,7 +15,7 @@ def main():
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    here = Path(__file__).resolve().parent
+    here = Path(__file__).resolve().parents[2] / 'tools/componentizer/fixtures'
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     commands = []
 
@@ -32,7 +32,7 @@ def main():
         (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         return status
 
-    fixture = here / 'fixtures/closure_failures.ll'
+    fixture = here / 'closure_failures.ll'
     assert select('previous', args.previous_tool, fixture, 'root') != 0
     assert select('default', args.tool, fixture, 'root') != 0
     assert select('diagnostic', args.tool, fixture, 'root', True, True) == 1
@@ -58,7 +58,7 @@ def main():
         assert not (out / (label + '.bc')).exists()
     assert not (out / 'diagnostic-selection.json').exists()
 
-    fixture = here / 'fixtures/assembly_closure.ll'
+    fixture = here / 'assembly_closure.ll'
     # A successful diagnostic follows exactly the existing extraction path.
     assert select('good-previous', args.previous_tool, fixture, 'root') == 0
     assert select('good-default', args.tool, fixture, 'root') == 0

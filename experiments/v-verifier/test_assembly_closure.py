@@ -15,7 +15,7 @@ def main():
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    fixture = Path(__file__).resolve().parent / 'fixtures/assembly_closure.ll'
+    fixture = Path(__file__).resolve().parents[2] / 'tools/componentizer/fixtures/assembly_closure.ll'
     harness = fixture.with_name('assembly_closure_compare.c')
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     records = []
