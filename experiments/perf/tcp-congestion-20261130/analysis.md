@@ -461,3 +461,13 @@ p99 is lower than both earlier arms. Fixed order and the failing workload
 contract prevent isolated causal/superiority claims. The useful bounded
 result is actual component replacement/execution/rollback, all service
 observations, and explicit end-to-end failure. No unchanged replay follows.
+
+## BBR socket initialization route (16:30)
+
+The coordinator replaced the old table-overlay route with a version of tcp_init_congestion_control that chooses the component-owned upstream BBR table by the socket cgroup. All 17 BBR bodies plus the initialization function are retained; only the initialization entry is a Native publication target. The table and every code/storage owner remain live until VM shutdown. Each measured phase opens fresh connections; nginx starts inside nginx-selected before creating its listeners, while Redis stays outside. The image and the 20 ms periodic NIC filters are unchanged. An independent plan review requested actual accepted-socket algorithm evidence for both services and confirmed that retaining owners through shutdown covers asynchronous retirement. The function can also be called during explicit algorithm reinitialization; this workload requests no such switch.
+
+Producer3046 returned1 before compilation: direct script execution omitted the repository from Python import search (ModuleNotFoundError runtime). The corrected module invocation is a named launch fix, with the failed request and receipt retained.
+
+Producer3048 returned1 before compilation because the extraction expected an EXPORT_SYMBOL_GPL line absent from this frozen source. Extraction now ends at the actual function closing brace; upstream body retained verbatim. Both preparation launch failures remain recorded; neither loaded a component or ran a TCP oracle.
+
+Producer3049 returned1 at the first C frontend in1.929 s: sock_cgroup_ptr is not declared. This is the first compilation attempt, after the two launch/extraction failures above. The frozen configuration omits CONFIG_SOCK_CGROUP_DATA (CGROUP_BPF/NET_PRIO/NET_CLASSID all unset). Native BTF confirms sock_cgroup_data has size0 and0members. Its alloc/clone/free inline bodies are empty, so no creating-socket cgroup was stored. A task-cgroup test at TCP init would select RX softirq context rather than the creating socket, and a port predicate would change the requested scope. Neither substitution was made. Implementing this exact route requires a coordinator decision on a creation-time owner source under the frozen-image/no-manual-hook rules; no guest run was submitted. socket-cgroup-config.json records the actual Native layout. The existing standalone17-member BBR object remains available, and the new preparation script records the requested18-member candidate.

@@ -1,0 +1,18 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "native_image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "btf": [
+    {
+      "id": 104307,
+      "name": "sock_cgroup_data",
+      "kind": 4,
+      "size": 0,
+      "members": 0
+    }
+  ],
+  "configuration": "CONFIG_SOCK_CGROUP_DATA absent; CONFIG_CGROUP_BPF, CONFIG_CGROUP_NET_PRIO and CONFIG_CGROUP_NET_CLASSID unset",
+  "source_effect": "sock_cgroup_data is an empty struct; cgroup_sk_alloc/clone/free are empty inline functions; sock_cgroup_ptr is not declared",
+  "job": 3049,
+  "returncode": 1,
+  "guest_runs": 0
+}
