@@ -615,7 +615,7 @@ DATA重读原 mutable-oracle.json 的 **278** 条wire记录：每条actual都是
 
 ### Case 3 实时控制环和通用负载并存
 
-**应用结果概述**：packed AOT 的作用域臂相对同镜像 workloads 臂，配对 PostgreSQL TPS 中位比 **1.276766（+27.68%）**、控制环完成间隔 p99 比 **0.764823（−23.52%）**，执行 p99 比 1.195978（+19.60%）；Native 对应 TPS 1.061280、完成间隔 p99 0.905062（2780/2905，4147d24737）。source-export 的 Native 执行 p99 比 0.912700、TPS 1.047597，AOT 完成间隔 p99 比 0.614015、TPS 0.941760（2492/2508，ae28257fe7）。这些配对值与全部绝对值并列：packed 39 份 metrics、1 臂缺失；旧 ROS2 十对 19/20 到位（2153），2650 的 36 份导出均有 OOM 且 workloads 臂缺计时。历史整机组件超期 20/15,394（0.130%）与 PREEMPT_RT 20/18,555（0.108%）、Native 143/18,849（0.759%）分别来自单次非配对运行（1704/2009/1725，4c0229a235）；执行 p99/TPS、故障和缺失值一并列在下文，case 3 按现有数字收尾。 TTWU normal-mode3085另有两actual发布各1verified/0trusted，PG三窗60,946.603862/78,708.952529/84,943.903391TPS、nginx p99106.35/609.07/36.67ms；原3056trusted数值保留，current-waker作用域、warm0tx/固定顺序/shared state限界分别列出（4481c10fe6）。
+**应用结果概述**：packed AOT 的作用域臂相对同镜像 workloads 臂，配对 PostgreSQL TPS 中位比 **1.276766（+27.68%）**、控制环完成间隔 p99 比 **0.764823（−23.52%）**，执行 p99 比 1.195978（+19.60%）；Native 对应 TPS 1.061280、完成间隔 p99 0.905062（2780/2905，4147d24737）。source-export 的 Native 执行 p99 比 0.912700、TPS 1.047597，AOT 完成间隔 p99 比 0.614015、TPS 0.941760（2492/2508，ae28257fe7）。这些配对值与全部绝对值并列：packed 39 份 metrics、1 臂缺失；旧 ROS2 十对 19/20 到位（2153），2650 的 36 份导出均有 OOM 且 workloads 臂缺计时。历史整机组件超期 20/15,394（0.130%）与 PREEMPT_RT 20/18,555（0.108%）、Native 143/18,849（0.759%）分别来自单次非配对运行（1704/2009/1725，4c0229a235）；执行 p99/TPS、故障和缺失值一并列在下文，case 3 按现有数字收尾。 新2517/2518资格均在controller前失败，无新增ROS2时延；较新ae282原source-export已40臂尝试/36导出，10个配对统计的host重核另列（e768f613b3、d32c514553）。 TTWU normal-mode3085另有两actual发布各1verified/0trusted，PG三窗60,946.603862/78,708.952529/84,943.903391TPS、nginx p99106.35/609.07/36.67ms；原3056trusted数值保留，current-waker作用域、warm0tx/固定顺序/shared state限界分别列出（4481c10fe6）。
 
 计划的决定性数字：控制环的最坏和尾部延迟相对周期；通用负载的吞吐。
 
@@ -1732,6 +1732,27 @@ Reader2516rc0/requested attachments missing0（1e71c77daf、a67d62806b）；Nati
 | 9/upstream/build/selected | 4/0.13212940209983481 | 8427.171049/8219.2630025/8427.171049 |  | 30.273352761996648/8.37/23583.768053/4 |
 | 10/image/build/selected | 4/0.13269901224725283 | 11167.847128/8028.5530094999995/11167.847128 |  | 30.143404477999866/9.08/23963.241106/4 |
 
+**ROS2 release2294 qualifications2517/2518**（13a2034971、e392a45a9e、e768f613b3）：两次都在controller开始前失败，各worker1、CC/LD/AR0。Native2517有1guest export、1BusyBox SIGSEGV/child139，实际1026trusted/0verified、entries857/857、maps53/53、pub/restore errors0；completed publication receipt return139不等于应用启动成功。Reader原本以controller-manager.txt.gz缺失抛FileNotFoundError掩盖该状态，既有reader现保留6个command statuses为null、commands_completed=false，无guest重放。AOT2518无guest export，1BUG/1Oops在__rmqueue_pcplist、CR2=8，最后console linked518；final publication/restoration receipt缺失，不能补0。两次无ROS2 timing/latency观察。Release2294只是保守保留entry图，ext4功能资格2512/2515不证明旧ROS2 view/visitor实现正确，也不由有限栈定位first corrupting write。
+
+**原source-export ROS2 cohort重核**（e768f613b3、d32c514553）：较新ae28257fe7记录已经收齐原2492/2508的40unique windows/20pair rows、36exports/4QMP failures（01-native-process、01-native-workloads、03-aot-process、08-native-workloads），不是本Workspace同号queue的新job。使用producer2491的10-root修正组件；本地原store/package不在，只重读committed tables。Native8/AOT9有效观察pairs；642030execution samples、2748超过1000us、634367completion intervals、43628missing statistics attempts；18process-wrapper status1、2zero-position、publication findings/host contention与计时分别保留。PG10s/stress15s是该ROS2 branch原命令，generic config60s不是本分支负载时长。DATA重算下列10个median/count全部一致，没有开启新的40-arm cohort。
+
+| image | metric（scoped/shared） | observed pairs | median |
+|---|---|---|---|
+| native | execution_p99_us_scoped_over_shared | 8 | 0.9127002928772601 |
+| native | execution_max_us_scoped_over_shared | 8 | 1.621073215779653 |
+| native | inter_completion_p99_us_scoped_over_shared | 8 | 1.0233164716977439 |
+| native | inter_completion_max_us_scoped_over_shared | 8 | 0.6726880405259481 |
+| native | postgres_tps_scoped_over_shared | 8 | 1.0475970404324884 |
+| aot | execution_p99_us_scoped_over_shared | 9 | 1.1037487139917697 |
+| aot | execution_max_us_scoped_over_shared | 9 | 2.266645237115363 |
+| aot | inter_completion_p99_us_scoped_over_shared | 9 | 0.6140154932253791 |
+| aot | inter_completion_max_us_scoped_over_shared | 9 | 0.49016487428270317 |
+| aot | postgres_tps_scoped_over_shared | 9 | 0.9417601200292833 |
+
+Source-export Native执行p99下降/PG TPS上升，完成间隔p99上升；AOT完成间隔p99下降、执行p99上升/PG TPS下降，绝对数与所有失败在各自原记录内。与packed2780/2905是不同cohort，不混合抽样。
+
+**原M10高频选择重核**（d32c514553）：Native1372/AOT1374各4000成功updates、0failed，2000selection/rollback cycles/两项preloaded policies。Complete two-function operations **816749/656769**，version1 **407822/330943**、version2 **408927/325826**，mixed recomputed/recorded、peer/unknown scope均0。Unfinished selected work **96/118**保持分母边界；跨完整update操作 **288/281**、scope-origin deferred crossing **5807/5980**、operation-owned **179/204**，4CPU captured loss-counter sum0。DATA核对两版本和、complete分母及mixed/peer字段一致；本轮没有重新解码原raw trace或增加per-program硬件见证。Syscall时长是控制延迟，不是all-CPU quiescent pause；callback composition继承、physical retirement、Native boundary-censored操作的原限制保留。旧local2401/2402未启动队列仍stashed，不再提交重复cohort。
+
 ## 九、每一个用例运行，按论文评价的分区（DATA，2026-11-30）
 
 分组照 `docs/paper-1201/draft/sections/eval.tex` 的小节：整镜像（`sec:eval-scope` 的镜像级与 `sec:eval-perf`）、组件组成（`sec:eval-scope`）、五个 case study（`sec:eval-usecases`）、上游组件与更新流（`sec:eval-usecases` 与 `sec:eval-perf` 的上游段）、其它真实负载、verifier 研究（`sec:eval-verified`）。**一行一次运行**，数字只取该运行自己的记录；「作业」写 job 或 trial，主机侧运行写「无 guest」。前面第 1–8 节有同样的数字和限界，本表只做汇总，不改那些判断。
@@ -2100,6 +2121,11 @@ Reader2516rc0/requested attachments missing0（1e71c77daf、a67d62806b）；Nati
 | existing release2294 retained-IR AOT binding | 2514 / 2515请求 | `experiments/final-real-applications/component-within-boot-20261123/release-2294-aot-binding-2514/analysis.md`、`results.csv`（ae13a0a004、07766f2419） | rc0/1module210bindings、sourcecompile0/imagebuildfalse/CCLDAR0；component_codegen=true，既有BPF重新发出非零编译；runtime auto非actualverified，此阶段guest0；随后复用AOT2394包 | [K42][prior-k42]；复用现有Linux组件IR并对目标AOT输入绑定，产物和实际guest准入分阶段报告。 |
 | existing release2294 AOT保守保留与文件callback资格 | 2515 | `experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2515/analysis.md`、`results.csv`（a67d62806b） | pass/11segments10updates；repair1trusted0verified/filesystem842trusted0verified，800/800 entries36/36maps/errors0；8000keys0错42builds0错；800published保留42unpublished消失/0PIDowners，101triples100inode53write1PID、1744boundaries/unreturned0；JIT24205387B/memlock14647296B分开，非physical reclaim | [K42][prior-k42]；在冻结AOT镜像资格化同一现存保守修复和kept-file callback完成，不把单次功能观察扩成完整寿命保证。 |
 | existing release2294 AOT host reader | 2516 | `experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2515/aot-candidate-retention.csv`、`aot-repair-snapshots.json`、`aot-post-loader-callbacks.csv`（1e71c77daf、a67d62806b） | reader0/缺附件0；DATA842program rows/101callback rows重数：800/42与101/100/53/1一致，JIT/memlock逐行求和匹配；3repair snapshots保留program/link/member与0/842/800候选数，unfinished bootstrap receipt非最终link状态；66segment metrics保留 | [K42][prior-k42]；增加AOT运行时现存组件和candidate图的逐程序观察，保留未直接追踪private worker与物理回收的边界。 |
+| ROS2 existing release2294资格输入与请求 | host / 2517、2518请求 | `experiments/final-real-applications/component-within-boot-20261123/ros2-release2294-qualification-config.json`（13a2034971、e392a45a9e） | Native/AOT两请求，原loop包+2294 entry_alloc保守保留组件，无新增image/C frontend构建；原loop包不含后续view/visitor修正，ext4资格不转为ROS2实现正确性；随后实际失败另列 | [K42][prior-k42]；把既有保留组件纳入真实ROS2资格请求，输入准备与应用启动结果分阶段报告。 |
+| ROS2 release2294 Native启动失败 | 2517 | `experiments/final-real-applications/component-within-boot-20261123/ros2-release2294-2517-2518/analysis.md`、`results.csv`（e768f613b3） | worker1/export1/controller log0/ROSmetrics0；1BusyBox SIGSEGV/child139，1026trusted0verified、857/857 entries53/53maps/errors0，publicationreturn139非启动成功；6command statuses=null/commands_completedfalse，reader缺文件修正无重放，CCLDAR0 | [PREEMPT_RT][prior-rt]；保留实时应用启动前失败及Linux组件publication的独立数字，本行没有新增时延观察。 |
+| ROS2 release2294 AOT启动失败 | 2518 | `experiments/final-real-applications/component-within-boot-20261123/ros2-release2294-2517-2518/analysis.md`、`results.csv`（e768f613b3） | worker1/export0/controller未见/ROSmetrics0，1BUG1Oops/__rmqueue_pcplist/CR2=8/last linked518；final publication/restoration receipt缺失，tiers/entries/errors字段未知非0；CCLDAR0，不由有限stack确定first corrupting write | [PREEMPT_RT][prior-rt]；保留AOT实时应用启动失败和不完整publication边界，不从缺失值补时延或安全结论。 |
+| 原ROS2 source-export完整cohort host重核 | 原2492、2508（原queue）/host | `experiments/final-real-applications/component-within-boot-20261123/ros2-release2294-2517-2518/retained-pair-recomputation.csv`、`retained-cohort-reconciliation.json`（e768f613b3、d32c514553） | 40unique windows/20pairs/36exports/4QMPfailures，8Native9AOTpairs，10median-count重算一致；642030exec samples2748over1ms/634367intervals43628missingattempts，18wrapper1/2zero-position保留；原PG10s/stress15s非generic60s，无新guest，原raw/package本地缺失；10完整median见上表 | [PREEMPT_RT][prior-rt]；以保留的真实ROS2共存数据补齐原cohort分母和缺失，保持source-export与packed分开。 |
+| 原M10两函数高频selection host重核 | 原1372/1374 / host | `experiments/final-real-applications/m10-retained-reconciliation-20261130/analysis.md`、`results.csv`（d32c514553） | 各4000updates/2000cycles/two preloaded policies；Native816749=407822+408927、AOT656769=330943+325826完整操作，mixed/peer/unknown0，unfinished96/118；跨完整update288/281、scope-deferred5807/5980、operation-owned179/204、4CPU capturedloss0；host重读无guest/compile，不称physical retirement/allCPU pause | [K42][prior-k42]；在Linux并存版本选择记录中重现完整操作与未完成分母，限定为预加载policy选择和有限捕获。 |
 
 ### 9.6 verifier 研究
 
