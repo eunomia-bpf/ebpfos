@@ -36,3 +36,4 @@ host,cohort-dry-run,0,allservices,,,,3x30s/8vCPU256clients;no guest execution
 3073,formal-window,0,postgres/selected,1,11203.873633197465,56.698,global;seconds=30.005782911;vcpuwaitms=295.61612
 3073,formal-window,0,postgres/selected,2,10842.923944856548,58.683,scoped;seconds=30.000302654;vcpuwaitms=410.40658
 3073,formal-status,0,allservices,all3,,,1000566PGtx0failed;949217inside51349outside;2trusted0verified;2pub2restore;updates39.415233/.139523ms;detach0;8000keys0mismatch;hostlate_completions99632;8finalvcpuunreadable
+3073,independent-review,0,network,all3,,,552620raw493067inside59553outside48crossend;97counterobservations79perrootrunstats0;217scopequeries147positive;observererrors0
