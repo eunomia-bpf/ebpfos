@@ -675,3 +675,16 @@ upstream test_progs suite. It does not exercise symbol sanitization in
 bpf_prog_ksym_set_name. The existing case5 builder/stager accepts this
 BTF group. The existing retained-view helper can append absent functions
 with a verified request; actual loader tiers remain guest results.
+
+BTF userspace build 3057 returns 0 (ELF inspection 0), producing a
+16,280-byte binary. The retained-view helper appends the two BTF entries:
+1,370 requested rows, with the original 1,368 rows unchanged. This is a
+request count, not a verified-execution count. The core preparation marks
+bpf_prog_ksym_set_name text_target=false; the BTF identifier entry is a
+text target. Neither host observation proves guest admission/publication.
+Both application-arm host dry runs return 0. Before KVM submission,
+available host memory is 28 GiB. Jobs 3058 (outside, exact trial
+1796057369769350813) and 3059 (inside, exact trial1796057370708955012)
+request 4096 MiB guests and the unchanged trusted services. Both requests
+are verified as VIEW. Exit codes, tiers and service metrics remain pending;
+no previously completed cohort is repeated.
