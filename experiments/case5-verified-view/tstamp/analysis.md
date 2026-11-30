@@ -653,8 +653,8 @@ changed proposal input, not a rerun of a completed guest pair.
 For bed1986a1932, the existing definition-input route retains the frozen
 btf_name_valid_identifier body with exactly its two upstream condition
 replacements, and the frozen bpf_prog_ksym_set_name body with the upstream
-four-line sanitizing loop and ctype include. The two inputs have 23 and
-47 lines respectively. Both existing producer CLI dry runs return 0.
+four-line sanitizing loop and ctype include. The two inputs have 20 and
+42 lines respectively. Both existing producer CLI dry runs return 0.
 The source-patch failures 3043/3044 remain recorded; this input form changes
 only these proposed C definitions and uses the same frozen recipe/headers.
 No new verifier rule or compiler transformation is introduced.
