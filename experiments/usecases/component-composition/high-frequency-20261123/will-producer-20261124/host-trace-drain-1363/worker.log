@@ -1,3 +1,0 @@
-[1/3] cd /workspaces/.agent-state/toolchain/llvm-bpf && /usr/bin/make -s -C /workspaces/repository/kernel/tools/lib/bpf OUTPUT=/workspaces/.agent-state/toolchain/llvm-bpf/libbpf/ "EXTRA_CFLAGS=-fPIC -I/workspaces/.agent-state/toolchain/llvm-bpf/uapi" /workspaces/.agent-state/toolchain/llvm-bpf/libbpf/libbpf.a
-[2/3] Building C object CMakeFiles/trace-drain.dir/source/runtime/measure/trace_drain.c.o
-[3/3] Linking C executable bin/trace-drain
