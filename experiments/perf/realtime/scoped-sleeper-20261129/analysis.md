@@ -305,3 +305,24 @@ there are zero observed scoped/shared ratios. Those ratios remain missing
 because their denominators were not measured. The 1750 OOM victim records
 and killed interference remain beside these numbers. This recomputation
 runs on the host and launches no guest; it adds no result-selection rule.
+
+
+2026-11-30 closure of the original packed cohort (2780 + continuation
+2905): 40 retained arm rows, 39 metrics files, and 20 pair rows. The
+07-aot-process attempt remains missing; it is not run again. Every
+available timing is reported in packed-scope-windows.csv; paired ratios
+are in packed-scope-pairs.csv and the numeric summary is packed-summary.json.
+No new guest runs for this closure.
+
+| Image/scope | timed arms | misses/samples | execution p99 us | completion p99/max us | TPS |
+|---|---:|---:|---:|---:|---:|
+|native/workloads|10|435/180873|479.796|2788.043/862140.490|449.612316|
+|native/process|10|503/174302|480.716|2709.462/1461105.933|447.370303|
+|aot/workloads|10|550/169913|473.295|3640.959/1205104.898|376.997576|
+|aot/process|9|408/150880|514.141|2681.387/1740631.841|343.253434|
+
+Counts are sums, p99/TPS are medians of per-arm values, and maxima
+are observed maxima. Earlier 2650 OOM and interrupted/restarted 2780
+records remain separate. Historical 1725 and 2009 values in the earlier
+table remain comparisons, without a claim that these separate cohorts
+establish a host-independent causal gain. Case 3 closes on these numbers.

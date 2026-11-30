@@ -1,0 +1,101 @@
+{
+  "groups": [
+    {
+      "image": "native",
+      "mode": "workloads",
+      "planned_arms": 10,
+      "observed_arms": 10,
+      "execution_over_period": 435.0,
+      "execution_samples": 180873.0,
+      "execution_p99_us_arm_median": 479.796,
+      "completion_p99_us_arm_median": 2788.043,
+      "completion_max_us_observed_max": 862140.49,
+      "postgres_tps_arm_median": 449.6123155
+    },
+    {
+      "image": "native",
+      "mode": "process",
+      "planned_arms": 10,
+      "observed_arms": 10,
+      "execution_over_period": 503.0,
+      "execution_samples": 174302.0,
+      "execution_p99_us_arm_median": 480.7165,
+      "completion_p99_us_arm_median": 2709.462,
+      "completion_max_us_observed_max": 1461105.933,
+      "postgres_tps_arm_median": 447.370303
+    },
+    {
+      "image": "aot",
+      "mode": "workloads",
+      "planned_arms": 10,
+      "observed_arms": 10,
+      "execution_over_period": 550.0,
+      "execution_samples": 169913.0,
+      "execution_p99_us_arm_median": 473.295,
+      "completion_p99_us_arm_median": 3640.9595,
+      "completion_max_us_observed_max": 1205104.898,
+      "postgres_tps_arm_median": 376.997576
+    },
+    {
+      "image": "aot",
+      "mode": "process",
+      "planned_arms": 10,
+      "observed_arms": 9,
+      "execution_over_period": 408.0,
+      "execution_samples": 150880.0,
+      "execution_p99_us_arm_median": 514.141,
+      "completion_p99_us_arm_median": 2681.387,
+      "completion_max_us_observed_max": 1740631.841,
+      "postgres_tps_arm_median": 343.253434
+    }
+  ],
+  "window_rows": 40,
+  "pair_rows": 20,
+  "scoped_over_shared": {
+    "native": {
+      "execution_p99_us_scoped_over_shared": {
+        "observed_pairs": 10,
+        "median": 1.168191012699165
+      },
+      "execution_max_us_scoped_over_shared": {
+        "observed_pairs": 10,
+        "median": 1.4423122882965118
+      },
+      "inter_completion_p99_us_scoped_over_shared": {
+        "observed_pairs": 10,
+        "median": 0.9050615611259754
+      },
+      "inter_completion_max_us_scoped_over_shared": {
+        "observed_pairs": 10,
+        "median": 1.3202621248271136
+      },
+      "postgres_tps_scoped_over_shared": {
+        "observed_pairs": 10,
+        "median": 1.0612801777317213
+      }
+    },
+    "aot": {
+      "execution_p99_us_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 1.195977542254863
+      },
+      "execution_max_us_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 1.0467529157095334
+      },
+      "inter_completion_p99_us_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 0.7648230464600736
+      },
+      "inter_completion_max_us_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 2.8411949529039524
+      },
+      "postgres_tps_scoped_over_shared": {
+        "observed_pairs": 9,
+        "median": 1.2767658940063544
+      }
+    }
+  },
+  "aggregation": "Every retained arm is reported. Misses/samples are sums; p99/TPS are medians of per-arm values; completion max is the observed maximum. Ratios use each available scoped/shared pair. Missing values and zero denominators remain missing. Statuses, findings and positions do not filter observations."
+}
