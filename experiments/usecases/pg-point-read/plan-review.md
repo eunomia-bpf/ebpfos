@@ -23,3 +23,22 @@ runner lines reuse existing execution/metrics, with no test/fixture bloat.
 The review requested checking actual loaded tier, publication/restoration
 errors and nonmissing CAL/RES endpoints before reporting completion; these
 existing result fields are now included in the completion check.
+
+## Request-response services and neighbour
+
+Fresh review finds no scientific blocker for the three matched cohorts.
+Actual Redis commandstats counts/errors,wrk request/socket/HTTP counts,
+root clients,recorded server cgroups and joint PG/nginx interrupt accounting
+are appropriate. Each case uses its own Native comparison; prior PG results
+are not pooled.
+
+Implementation follow-up confirms the generated cgroup daemon launch,
+concurrent neighbour clients,per-operation brackets and existing metric
+parsers. One material initial-keyspace issue was corrected before execution:
+both Redis arms now require FLUSHDB SYNC to return exact OK before identical
+seeded warmups. The affected host dry run passes again. This confirms script
+preparation,not yet a successful guest FLUSHDB or performance result.
+Allocator history/fixed order remain explicit. No blocking finding remains.
+Approximately175added runner lines serve all3cases through shared
+application/execution/metric APIs; no new tests,fixtures or control framework.
+Host preparations:Redis11files,nginx11files,PG/nginx737files,shell0.

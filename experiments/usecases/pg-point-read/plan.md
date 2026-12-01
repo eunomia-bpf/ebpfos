@@ -86,3 +86,50 @@ policy is not part of this package.
 Actual package host dry run must precede this cohort. Raw output is
 T/raw/pg-point-read/cohort-direct-queue; prior cohorts and producer3157's
 empty output remain retained.
+
+## Request-response services and unselected neighbour
+
+Coordinator2026-12-01T02:15UTC extends the same supporting RQ7 experiment:
+does the unchanged direct-queueing policy transfer beyond PostgreSQL, and
+what happens to an unselected service sharing the guest? PostgreSQL3161
+remains measured as recorded. Positive, mixed or negative transfer bounds
+the policy's workload scope; neighbour changes bound interference. Prior
+PostgreSQL runs cannot answer these two uncertainties. Native remains the
+matched current-practice baseline; no extra baseline or image is introduced.
+
+Reuse the exact producer3160 one-entry ttwu_queue_wakelist package and shared
+application_files/application_launch/realtime APIs. Three once-only cohorts,
+each one boot with Native then selected-component windows:
+1.Redis in /redis-wakeup: standard redis-benchmark SET and GET separately,
+threads4/seed42/client32/random100000/value256B,100000warm requests per test,
+1000000timed requests per operation and arm. Use server INFO commandstats
+before/after for actual processed/error counts, official CSV rate/p50/p99
+and benchmark returncode/stderr. Bracket each operation's CAL/RES separately.
+2.nginx in /nginx-wakeup: shared4KB HTTP payload,4workers,wrk --latency
+-t4 -c32,warm5s/timed30s. Use completed request count,rate,p50/p99,socket
+and HTTP errors,returncode,and per-window CAL/RES.
+3.PostgreSQL in /postgres-point-read selected,nginx in /nginx-wakeup
+unselected: job3161 PG parameters and the same nginx load concurrently,
+both warm5s/timed30s per arm. Report both services independently. One joint
+CAL/RES bracket covers both concurrent clients, and the common counts are
+normalized by each service's own completed requests. This is all-guest
+shared-window accounting,not per-service IPI attribution.
+
+Every cohort uses frozen Native4vCPU/2048MiB,pinned host0-3,existing static
+applications,tmpfs/loopback,root clients,and one service cgroup publication.
+The selector uses current/waker context; the unselected neighbour's task
+context keeps Native selection,while shared CPU/runqueue effects remain
+possible. Each Redis arm synchronously flushes this guest's ephemeral DB before the
+identical seeded warmup; fixed-order/allocator-state limitations remain. No tracing or RIP
+sampling is enabled during timing. Timed errors and partial/missing data
+are retained,never converted to zero or discarded for performance.
+
+Host dry run of each actual package/payload/launch precedes its guest job.
+Each window's normal warmup is integrated real preflight. Queue these cohorts
+in sequence to avoid adding this experiment's own competing VMs; unrelated
+host activity remains observed without filtering. Raw:
+T/raw/pg-point-read/{redis-wakeup,nginx-wakeup,postgres-nginx-neighbour}.
+Commands use run.py --service {redis,nginx,pg-neighbour} --package P;
+--prepare-only is the host dry run. Actual tier,publication/restoration,
+scope,metrics and host contention accompany every result. One cohort per
+case supplies descriptive evidence,not a significance or isolation proof.
