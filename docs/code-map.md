@@ -789,6 +789,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | L7: real overlay files and accepted sockets in separate containers. | [test_handle_binding_kvm.py](../runtime/tests/test_handle_binding_kvm.py) |
 | Cgroup selection and concurrent container versions through image links. | [test_image_canary_kvm.py](../runtime/tests/test_image_canary_kvm.py) |
 | One real image-link owner across multiple objects, with guaranteed restore. | [test_image_link_kvm.py](../runtime/tests/test_image_link_kvm.py) |
+| A loader whose verifier run exhausts guest memory keeps its shard; the definition alone ends without a program. | [test_publish_image_kvm.py](../runtime/tests/test_publish_image_kvm.py) |
 | Trusted native entry calls execute an unmodified Linux function's BPF body; prepared inputs and expected outcomes come from guest config. | [test_image_source_kvm.py](../runtime/tests/test_image_source_kvm.py) |
 | Normal verifier acceptance and privileged retry, failed-object continuation with sibling publication/restoration, and retained-name KOperation relocation/execution on the installed Native and AOT images. | [test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) |
 | Keep workload comparisons separate from their timing columns. | [test_image_workloads.py](../runtime/tests/test_image_workloads.py) |

@@ -9,6 +9,7 @@
 #include <bpf/libbpf.h>
 #include <linux/bpf.h>
 #include <linux/btf.h>
+#include <sys/mman.h>
 #include <sys/wait.h>
 #include <sys/resource.h>
 #include <signal.h>
@@ -134,6 +135,38 @@ static char *log_text(const char *log)
 {
  if (!log || !*log) return NULL;
  return strndup(log, VERIFIER_LOG_BYTES);
+}
+/* A verifier run needs kernel memory in proportion to the states it keeps, and a
+ * definition whose proof does not finish keeps them until the instruction limit.
+ * In job 3309 (one guest, 7,125,268 kB) the guest's OOM killer took 16 loaders
+ * this way, each with every program it had loaded; 17,918 definitions ended
+ * without a program. A load that runs the verifier therefore runs in a child
+ * process that is the preferred OOM victim, while the loader itself is not a
+ * victim. The child's result and its verifier log come back through shared
+ * memory; a child that does not return a result counts as a failed first
+ * attempt, which the tier policy below already retries as trusted. */
+struct attempt {volatile int rc, entry, load_error, native_error;};
+static struct attempt *attempt;
+static bool attempt_child;
+static void oom_score_adjust(const char *value)
+{
+ int fd = open("/proc/self/oom_score_adj", O_WRONLY | O_CLOEXEC);
+ if (fd < 0) return;
+ ssize_t written = write(fd, value, strlen(value));
+ (void)written;
+ close(fd);
+}
+/* The receipt is rewritten whole, so a write per finished object costs the
+ * receipt's size each time; one write per interval keeps the answers on disk. */
+static bool receipt_due(void)
+{
+ static int64_t last;
+ struct timespec now;
+ if (clock_gettime(CLOCK_MONOTONIC, &now)) return true;
+ int64_t seconds = now.tv_sec;
+ if (last && seconds - last < 30) return false;
+ last = seconds ?: 1;
+ return true;
 }
 static unsigned rejection_log_level = 4;
 static const struct btf *source_types;
@@ -323,6 +356,7 @@ static int prepare_program(struct bpf_program *program,
   if (!object->loading->verification) return -ENOMEM;
  }
  object->loading = entry;
+ if (attempt_child) attempt->entry = (int)(entry - entries);
  int relocated = entry->koperations_relocated ? 0 : relocate_koperations(object, program);
  if (!relocated && !entry->koperations_relocated) relocated = relocate_native_calls(object, program, opts);
  if (relocated) return relocated;
@@ -871,6 +905,44 @@ static int load_object_attempt(struct object *object)
  return result;
 }
 
+static int load_object_attempt_disposable(struct object *object)
+{
+ bool verifier = false;
+ for (size_t i = 0; i < count; ++i)
+  if (entries[i].object == object && entries[i].tier != BPF_PROG_TIER_TRUSTED) verifier = true;
+ if (!load_verified_tiers || !verifier) return load_object_attempt(object);
+ if (!attempt) {
+  attempt = mmap(NULL, sizeof(*attempt), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+  if (attempt == MAP_FAILED) {attempt = NULL;return -errno;}
+  oom_score_adjust("-1000");
+ }
+ attempt->rc = -ECHILD;attempt->entry = -1;attempt->load_error = 0;attempt->native_error = 0;
+ fflush(stdout);fflush(stderr);
+ pid_t child = fork();
+ if (child < 0) return -errno;
+ if (!child) {
+  oom_score_adjust("1000");
+  attempt_child = true;
+  if (!freopen("/dev/null", "w", stdout) || !freopen("/dev/null", "w", stderr)) _exit(1);
+  int rc = load_object_attempt(object);
+  attempt->load_error = object->load_error;
+  attempt->native_error = object->native_error;
+  if (object->loading) attempt->entry = (int)(object->loading - entries);
+  attempt->rc = rc;
+  _exit(0);
+ }
+ int status;
+ while (waitpid(child, &status, 0) < 0) if (errno != EINTR) return -errno;
+ int rc = attempt->rc;
+ if (WIFSIGNALED(status))
+  fprintf(stderr, "load child\t%s\tended by signal %d\n", object->path, WTERMSIG(status));
+ if (!rc) return load_object_attempt(object);
+ object->loading = attempt->entry >= 0 ? &entries[attempt->entry] : NULL;
+ object->load_error = attempt->load_error ?: rc;
+ object->native_error = attempt->native_error;
+ return rc;
+}
+
 static bool retain_native_object(struct object *object, int rc)
 {
  /* Only an observed missing JIT image permits native retention. A generic
@@ -907,11 +979,11 @@ static int load_object(struct object *object)
    rc = frames_read ? 0 : read_frames(object);frames_read = true;break;
   }
  if (rc) goto done;
- object->log = calloc(1, VERIFIER_LOG_BYTES);
- if (!object->log) {rc = -ENOMEM;goto done;}
+ object->log = mmap(NULL, VERIFIER_LOG_BYTES, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+ if (object->log == MAP_FAILED) {object->log = NULL;rc = -errno;goto done;}
  for (;;) {
   object->load_error = 0;
-  rc = load_object_attempt(object);
+  rc = load_object_attempt_disposable(object);
   struct entry *failed = object->loading;
   if (!rc || !failed)
    break;
@@ -951,7 +1023,7 @@ static int load_object(struct object *object)
     * here cannot turn a successful proof into a trusted program. */
    bpf_object__close(object->bpf);object->bpf = NULL;
    object->diagnostic = failed;
-   int diagnostic_rc = load_object_attempt(object);
+   int diagnostic_rc = load_object_attempt_disposable(object);
    object->diagnostic = NULL;
    object->native_error = 0;
    if (diagnostic_rc && object->loading == failed && *object->log) {
@@ -986,7 +1058,8 @@ static int load_object(struct object *object)
   rc = 0;
  }
 done:
- free(object->log);object->log = NULL;
+ if (object->log) munmap(object->log, VERIFIER_LOG_BYTES);
+ object->log = NULL;
  free(object->prototype_types);object->prototype_types = NULL;object->prototype_type_count = 0;
  /* Frame names and load-option arrays are consumed by the synchronous
   * load callbacks, including all verifier/trusted retries above. */
@@ -1133,7 +1206,7 @@ int main(int argc, char **argv)
    * definition in the piece lost its result. A per-object write costs the
    * piece's own size each time, which the tmpfs output holds for a
    * thousand definitions. Publication below updates it once more. */
-  if (result_path)
+  if (result_path && receipt_due())
    write_tier_result(result_path, rc, false, false, (cgroup || process_scope || object_scope) ? "kernel_rule" : "entry_link",
                      false, 0, 0);
   if (object->native_error) {free(object->data);object->data = NULL;continue;}
