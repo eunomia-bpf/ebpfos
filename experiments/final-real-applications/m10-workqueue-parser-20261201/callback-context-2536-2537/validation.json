@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "image": "native",
+      "decoded_counts_equal": true,
+      "rows": 5808,
+      "jsonl_rows": 5808,
+      "group_sum": 5808,
+      "expected": 5808,
+      "copy_hashes_equal": {
+        "summary.json": true,
+        "crossing-context.csv": true,
+        "callback-context-counts.csv": true,
+        "crossing-source-records.jsonl.gz": true
+      }
+    },
+    {
+      "image": "aot",
+      "decoded_counts_equal": true,
+      "rows": 5981,
+      "jsonl_rows": 5981,
+      "group_sum": 5981,
+      "expected": 5981,
+      "copy_hashes_equal": {
+        "summary.json": true,
+        "crossing-context.csv": true,
+        "callback-context-counts.csv": true,
+        "crossing-source-records.jsonl.gz": true
+      }
+    }
+  ],
+  "source_before_after_rebase_identical": true,
+  "source_sha256": "98cfc5dde2b9168d8811badcd405d01725ae9b7293e09c5841d1137fb1b9e0e2",
+  "scope": "Data consistency and retained-byte comparisons, no guest or compilation"
+}

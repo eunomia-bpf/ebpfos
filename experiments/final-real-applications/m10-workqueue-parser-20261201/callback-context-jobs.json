@@ -33,6 +33,42 @@
       "output": "/workspaces/store/trees/edit-loop-native/raw/m10-callback-context-20261201/aot"
     }
   ],
-  "results_pending": true,
-  "worker_cc_ld_ar_lines": null
+  "results_pending": false,
+  "worker_cc_ld_ar_lines": 0,
+  "actual_results": [
+    {
+      "image": "native",
+      "job": 2536,
+      "trial": "1796088060841460164",
+      "receipt": "/workspaces/store/queue/job-2536/trials/1796088060841460164/receipt.json",
+      "returncode": 0,
+      "start": "2026-12-01T01:21:01.442007285Z",
+      "end": "2026-12-01T01:21:09.791225886Z",
+      "elapsed_seconds": 8.349218,
+      "worker_sha256": "5d9127478c21f0afc02a7cccb5589eba0dfffea1df7bc53f1758fde652cdb009",
+      "worker_compilation_lines": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      },
+      "source_snapshot": null
+    },
+    {
+      "image": "aot",
+      "job": 2537,
+      "trial": "1796088061731316701",
+      "receipt": "/workspaces/store/queue/job-2537/trials/1796088061731316701/receipt.json",
+      "returncode": 0,
+      "start": "2026-12-01T01:21:02.472855890Z",
+      "end": "2026-12-01T01:21:10.218520856Z",
+      "elapsed_seconds": 7.745665,
+      "worker_sha256": "ebffdcc0099ad580b823017b47c351da484fe4b702bc696ec9349751a7593567",
+      "worker_compilation_lines": {
+        "CC": 0,
+        "LD": 0,
+        "AR": 0
+      },
+      "source_snapshot": null
+    }
+  ]
 }

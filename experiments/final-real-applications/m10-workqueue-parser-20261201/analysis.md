@@ -14,6 +14,13 @@ unfinished counts become 0/0 after recognizing 96/118 workqueue completions.
 Original operation streams are byte-identical, all old timer fields match,
 and the remaining global peer/unknown timers are retained as 4/5.
 
+The subsequent [callback context read](callback-context-2536-2537/analysis.md)
+identifies all 179/204 rows labelled operation-owned as scheduler timers:
+hrtick 10/9 and tick_nohz_handler 169/195, all expiring in hardirq context.
+Their existing PID/open-operation join is a temporal association, not an
+application-request ownership or callback-composition witness. All original
+fields/counts remain retained beside this source-line interpretation.
+
 The correction accepts the space-delimited execute token as well as the
 existing equals/colon forms. It changes no operation-version pairing,
 scope rule, timer format or runtime acceptance condition.

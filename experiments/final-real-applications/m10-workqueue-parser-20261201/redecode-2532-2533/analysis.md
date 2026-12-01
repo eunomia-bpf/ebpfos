@@ -19,7 +19,7 @@ No guest, image, component, benchmark or measurement setting changes.
 | Newly decoded ordinary workqueue completions | 96 | 118 |
 | Total selected-origin completions | 164707 | 168949 |
 | Completions crossing an update | 5808 | 5981 |
-| Operation-owned crossing subset | 179 | 204 |
+| Temporal operation-associated crossing subset (legacy operation_owned field) | 179 | 204 |
 | Historical selected-origin unfinished count | 96 | 118 |
 | Corrected selected-origin unfinished count | 0 | 0 |
 | All-scope remaining queued items | 4 | 5 |
@@ -55,6 +55,13 @@ completion crossing an update (cycles 1422 and 1642). Those two records
 have no operation_start_ns or origin_version: the scope-origin completion
 count increases, with the operation-owned 179/204 subset unchanged.
 Completion timing does not record a callback's composition decision.
+
+The later [source-line context read](../callback-context-2536-2537/analysis.md)
+identifies the 179/204 legacy operation-owned rows as hrtick 10/9 and
+tick_nohz_handler 169/195, all expiring in hardirq context. The decoder
+associates an open operation by the queue event's current PID; this does
+not establish application-request ownership. The source records and all
+counts are preserved, with this interpretation made explicit.
 
 ## Remaining items and observation limits
 

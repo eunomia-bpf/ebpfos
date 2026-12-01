@@ -1,0 +1,11 @@
+image,callback,crossing_completed,temporal_operation_subset
+native,hrtick,485,10
+native,hrtimer_wakeup,1962,0
+native,it_real_fn,854,0
+native,tick_nohz_handler,2506,169
+native,vmstat_update,1,0
+aot,hrtick,556,9
+aot,hrtimer_wakeup,1892,0
+aot,it_real_fn,868,0
+aot,tick_nohz_handler,2664,195
+aot,vmstat_update,1,0

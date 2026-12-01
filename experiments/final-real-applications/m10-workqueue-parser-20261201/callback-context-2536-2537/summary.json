@@ -1,0 +1,141 @@
+{
+  "results": [
+    {
+      "image": "native",
+      "job": 2536,
+      "original_job": 1372,
+      "returncode": 0,
+      "elapsed_seconds": 8.349218,
+      "queue_source_missing": 0,
+      "queue_source_disagreement": 0,
+      "start_source_missing": 0,
+      "start_source_disagreement": 0,
+      "callback_missing_or_disagreement": 0,
+      "crossing_completions": 5808,
+      "temporal_operation_subset": 179,
+      "temporal_operation_missing": 0,
+      "same_pid": 1024,
+      "different_pid": 4784,
+      "same_cpu": 5808,
+      "different_or_missing_cpu": 0,
+      "temporal_same_pid": 47,
+      "temporal_different_pid": 132,
+      "expiry_hardirq": 5807,
+      "temporal_expiry_hardirq": 179,
+      "temporal_hrtick": 10,
+      "temporal_hrtick_completed": 10,
+      "temporal_tick_nohz_handler_completed": 169,
+      "temporal_queue_hardirq": 169,
+      "temporal_start_after_operation_return": 167,
+      "temporal_operation_return_after_start": 12,
+      "source_lines_retained": 11616,
+      "source_lines_requested": 11616,
+      "worker_CC_lines": 0,
+      "worker_LD_lines": 0,
+      "worker_AR_lines": 0
+    },
+    {
+      "image": "aot",
+      "job": 2537,
+      "original_job": 1374,
+      "returncode": 0,
+      "elapsed_seconds": 7.745665,
+      "queue_source_missing": 0,
+      "queue_source_disagreement": 0,
+      "start_source_missing": 0,
+      "start_source_disagreement": 0,
+      "callback_missing_or_disagreement": 0,
+      "crossing_completions": 5981,
+      "temporal_operation_subset": 204,
+      "temporal_operation_missing": 0,
+      "same_pid": 1162,
+      "different_pid": 4819,
+      "same_cpu": 5981,
+      "different_or_missing_cpu": 0,
+      "temporal_same_pid": 51,
+      "temporal_different_pid": 153,
+      "expiry_hardirq": 5980,
+      "temporal_expiry_hardirq": 204,
+      "temporal_hrtick": 9,
+      "temporal_hrtick_completed": 9,
+      "temporal_tick_nohz_handler_completed": 195,
+      "temporal_queue_hardirq": 195,
+      "temporal_start_after_operation_return": 195,
+      "temporal_operation_return_after_start": 9,
+      "source_lines_retained": 11962,
+      "source_lines_requested": 11962,
+      "worker_CC_lines": 0,
+      "worker_LD_lines": 0,
+      "worker_AR_lines": 0
+    }
+  ],
+  "callbacks": [
+    {
+      "image": "native",
+      "callback": "hrtick",
+      "crossing_completed": 485,
+      "temporal_operation_subset": 10
+    },
+    {
+      "image": "native",
+      "callback": "hrtimer_wakeup",
+      "crossing_completed": 1962,
+      "temporal_operation_subset": 0
+    },
+    {
+      "image": "native",
+      "callback": "it_real_fn",
+      "crossing_completed": 854,
+      "temporal_operation_subset": 0
+    },
+    {
+      "image": "native",
+      "callback": "tick_nohz_handler",
+      "crossing_completed": 2506,
+      "temporal_operation_subset": 169
+    },
+    {
+      "image": "native",
+      "callback": "vmstat_update",
+      "crossing_completed": 1,
+      "temporal_operation_subset": 0
+    },
+    {
+      "image": "aot",
+      "callback": "hrtick",
+      "crossing_completed": 556,
+      "temporal_operation_subset": 9
+    },
+    {
+      "image": "aot",
+      "callback": "hrtimer_wakeup",
+      "crossing_completed": 1892,
+      "temporal_operation_subset": 0
+    },
+    {
+      "image": "aot",
+      "callback": "it_real_fn",
+      "crossing_completed": 868,
+      "temporal_operation_subset": 0
+    },
+    {
+      "image": "aot",
+      "callback": "tick_nohz_handler",
+      "crossing_completed": 2664,
+      "temporal_operation_subset": 195
+    },
+    {
+      "image": "aot",
+      "callback": "vmstat_update",
+      "crossing_completed": 1,
+      "temporal_operation_subset": 0
+    }
+  ],
+  "source_commit": "513ad564e9",
+  "original_execution_source_commit": "7f5c4d07b6",
+  "host_only": true,
+  "new_guest": false,
+  "new_compilation": false,
+  "original_counts_unchanged": true,
+  "source_output_root": "/workspaces/store/trees/edit-loop-native/raw/m10-callback-context-20261201"
+}
