@@ -45,3 +45,31 @@ observed application improvement. Value: supporting evidence. Interpret
 so use each matched Native baseline and do not rank policies by cross-cohort
 raw TPS. Fixed order/shared guest/all-guest interrupt limitations remain.
 No new experiment is requested.
+
+## Service transfer3184/3185 and neighbour3186
+
+Fresh independent read-only review directly reparsed all10rows: Redis CSV/
+commandstats,wrk completion/latency/error output,PG transaction logs and all
+four-CPU CAL/RES snapshots. Exact metrics match services.csv; all request
+counts and errors agree. Redis flush OK both arms;clients root and recorded
+server cgroups correct. Actual0verified/1trusted,16JIT bytes,published/
+restored1/1,all loading/binding/publication/restoration errors0 in every run.
+No corresponding captured kernel/serial/controller/client error headers.
+
+3184: valid descriptive comparison; gain-transfer hypothesis contradicted
+for SET/GET; supporting workload-boundary evidence. Throughput−14.107888%/
+−43.048747%,both latency percentiles worsen; CAL reductions are offset by
+large RES increases.
+3185: valid; gain-transfer hypothesis contradicted for this HTTP load;
+supporting boundary evidence. Throughput−15.474034%,p50/p99 worsen.
+3186: valid;mixed neighbour hypothesis; supporting interference evidence.
+PG/nginx throughput+9.724998%/+10.728106%,but unselected nginx p99+28.146417%.
+Joint IPI total247864→255142 increases; per-service denominator normalization
+does not supply service-origin counts or a total-reduction claim.
+
+Host contention differs sharply from PG3161. Keep matched Native controls,
+fixed-order/shared-state limits and all negative rows. Startup nginx
+cgroup snapshot3versus neighbour5processes is not a complete timed worker
+census. Trusted isolation is not verification; no per-body hit count or
+post-rollback performance window exists. Prior PG3161 numbers stand unchanged.
+No additional experiment is requested by this review.
