@@ -1,0 +1,11 @@
+job,pair,arm,primary_rate,primary_p50_ms,primary_p99_ms,failures,peer_rate,host_load1_max,vcpu_runqueue_wait_ms,tiers_verified_trusted,execution_error
+3304,0,candidate,8657.67,3.31,19.56,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",13346.56,8.28,20173.067056,5/0,
+3304,0,control,9515.54,3.06,18.14,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",11709.4,6.17,33002.139125,,
+3304,1,candidate,8294.75,3.36,17.77,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",12761.91,10.4,25403.229684,5/0,
+3304,1,control,16275.36,1.74,10.75,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",15638.22,11.15,7354.421759,,
+3304,2,candidate,,,,null,,,,,
+3304,2,control,11040.1,2.52,15.89,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",13018.45,11.12,30346.642093,,
+3304,3,candidate,9011.46,3.13,18.12,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",15541.6,10.97,14475.587155,5/0,
+3304,3,control,15116.38,1.93,9.95,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",15880.5,9.92,7005.144247,,
+3304,4,candidate,7723.2,3.79,17.22,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",12036.33,11.95,31327.562838,5/0,
+3304,4,control,9401.25,3.12,15.86,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",11496.72,10.81,33497.984419,,
