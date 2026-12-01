@@ -1,0 +1,26 @@
+{
+  "original_guest_export_present": false,
+  "derived_functions": 56,
+  "raw_info_errors": [],
+  "missing_kernel_symbols": 0,
+  "recovered_rows_equal_live": true,
+  "inputs": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261201-ext4-aot-release-journals/guest/capture/raw/aot/20261201-ext4-aot-release-journals/1-1/rollback/jit/164.json.gz.gz",
+      "bytes": 610112,
+      "sha256": "4341f27634384098f8198851337d2bb368d40a31c2096e48556e0ddf36d7cab6"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261201-ext4-aot-release-journals/guest/capture/raw/aot/20261201-ext4-aot-release-journals/1-1/rollback/jit/164-btf.json.gz",
+      "bytes": 735906,
+      "sha256": "e55a3ca5f2adeccab95bfaa62ef84a0fe70d6b3c4649f381395912bcba1bb41a"
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261201-ext4-aot-release-journals/guest/capture/raw/aot/20261201-ext4-aot-release-journals/1-1/rollback/kallsyms.txt.gz.gz",
+      "bytes": 1765368,
+      "sha256": "28226eb0d8972bc67dcdc9837b535f9ee734b5e022fae8af7359d67511b124cd"
+    }
+  ],
+  "source_serial_rows_unchanged": true,
+  "guest_rerun": false
+}

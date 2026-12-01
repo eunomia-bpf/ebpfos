@@ -106,3 +106,38 @@ or a retry to replace the earlier OOM. The 13,596-byte launch passes the CLI
 and BusyBox shell dry run; all 1,697 runtime file references exist. The two
 modified source files pass AST parsing. Actual registrations, journal values,
 application outcomes and ended worker CC/LD/AR counts await the queued run.
+
+## Completed raw-journal populations
+
+[raw-journal-results.csv](raw-journal-results.csv) records Native 2528 and
+AOT 2530 independently. Each has three complete raw queue boundaries
+associated with three complete stock release-worker triples. Queue-entry
+count/code_count pairs are 614/0, 0/614 and 1/0, with active=0/published=1
+in both boots. The recorded program arrays remain pointers rather than
+membership dumps; the two 614 values are not pooled into a graph total.
+Both boots retain all 800 published candidate programs, while all 42
+unpublished candidates are absent at rollback. New private probes enable
+with zero errors; private retire-worker events are zero in these captures.
+
+Native records 43/43 successful builds and zero OOM kills. AOT records
+42/42 successful builds and one OOM-killed python process; its application
+runner and queue return 0. Native's rollback capture has 1251 index rows
+and an end-link inventory. AOT has zero rollback index rows, no end-link
+inventory and 26 retained rollback files. The victim's argv is not retained.
+These facts remain together rather than reducing them to one status.
+
+From AOT's saved raw program-info, BTF and kallsyms, a host read recovers
+56 missing alloc function rows, all identical to the live rows. The original
+126 serial-derived rows stay unchanged, and recovery does not complete
+the missing rollback index/end-link/task/FD/trace-stat observations.
+Both original archives, ended worker logs, observed application values,
+OOM diagnostics and separate recovered data remain in the per-job reports.
+
+This finite raw-journal collection is finished. It records queue-associated
+container bases and header shapes, not private-worker-entry register reads,
+full graph journals, global trace coverage, pointer non-reuse, callback
+leases or physical reclamation. Full escape closure, callback composition
+inheritance and the historical 2472 last-free journal remain separate gaps.
+No additional guest repeats this population to improve a status. All four
+ended guest/report worker logs have zero CC/LD/AR lines. Paper and settings
+stay unchanged.

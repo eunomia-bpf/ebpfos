@@ -76,5 +76,19 @@
   },
   "job": "2530",
   "receipt": "/workspaces/store/queue/job-2530/trials/1796083950284369959/receipt.json",
-  "prepared_source_commit": "cd3a9380dbb5d9c1aa468b92511b8c2825786daf"
+  "prepared_source_commit": "cd3a9380dbb5d9c1aa468b92511b8c2825786daf",
+  "actual_result": {
+    "job": 2530,
+    "reader_job": 2531,
+    "queue_returncode": 0,
+    "application_runner_passed": true,
+    "raw_journal_boundaries": 3,
+    "joined_callback_triples": 3,
+    "guest_oom_kills": 1,
+    "rollback_capture_index_records": 0,
+    "host_recovered_alloc_functions": 56,
+    "worker_cc_ld_ar_lines": 0,
+    "report": "experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2530",
+    "result_commit": "ea676526a0"
+  }
 }

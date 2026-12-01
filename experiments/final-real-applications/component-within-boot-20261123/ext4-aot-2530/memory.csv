@@ -1,0 +1,3 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+aot,20261201-ext4-aot-release-journals,meminfo-after-apps,2024684,366440,789080
+aot,20261201-ext4-aot-release-journals,meminfo-before-apps,2024684,1511044,10780

@@ -1,0 +1,176 @@
+[
+  {
+    "moment": "before",
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261201-ext4-aot-release-journals/guest/capture/raw/aot/20261201-ext4-aot-release-journals/1-1/before/programs.json.gz",
+    "repair_programs": [
+      {
+        "id": 6,
+        "type": "tracing",
+        "name": "entry_alloc",
+        "tag": "054386cd278d4fe4",
+        "gpl_compatible": true,
+        "tier": "trusted",
+        "loaded_at": 1796083961,
+        "uid": 0,
+        "orphaned": false,
+        "bytes_xlated": 6704,
+        "jited": true,
+        "bytes_jited": 3881,
+        "bytes_memlock": 8192,
+        "btf_id": 14,
+        "pids": [
+          {
+            "pid": 64,
+            "comm": "image-link"
+          }
+        ]
+      }
+    ],
+    "repair_links": [
+      {
+        "id": 1,
+        "type": "entry",
+        "prog_id": 0,
+        "count": 1,
+        "target_btf_obj_id": 1,
+        "revision": 1,
+        "cgroup_id": 0,
+        "detached": false,
+        "epoch_flags": 0,
+        "migration_prog_id": 0,
+        "reverse_prog_id": 0,
+        "operations_ids": [],
+        "members": [
+          {
+            "target_btf_id": 80874,
+            "prog_id": 6
+          }
+        ],
+        "pids": [
+          {
+            "pid": 64,
+            "comm": "image-link"
+          }
+        ]
+      }
+    ],
+    "candidate_programs_present": 0,
+    "candidate_programs_with_userspace_pids": 0
+  },
+  {
+    "moment": "live",
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261201-ext4-aot-release-journals/guest/capture/raw/aot/20261201-ext4-aot-release-journals/1-1/live/programs.json.gz",
+    "repair_programs": [
+      {
+        "id": 6,
+        "type": "tracing",
+        "name": "entry_alloc",
+        "tag": "054386cd278d4fe4",
+        "gpl_compatible": true,
+        "tier": "trusted",
+        "loaded_at": 1796083961,
+        "uid": 0,
+        "orphaned": false,
+        "bytes_xlated": 6704,
+        "jited": true,
+        "bytes_jited": 3881,
+        "bytes_memlock": 8192,
+        "btf_id": 14,
+        "pids": [
+          {
+            "pid": 64,
+            "comm": "image-link"
+          }
+        ]
+      }
+    ],
+    "repair_links": [
+      {
+        "id": 1,
+        "type": "entry",
+        "prog_id": 0,
+        "count": 1,
+        "target_btf_obj_id": 1,
+        "revision": 1,
+        "cgroup_id": 0,
+        "detached": false,
+        "epoch_flags": 0,
+        "migration_prog_id": 0,
+        "reverse_prog_id": 0,
+        "operations_ids": [],
+        "members": [
+          {
+            "target_btf_id": 80874,
+            "prog_id": 6
+          }
+        ],
+        "pids": [
+          {
+            "pid": 64,
+            "comm": "image-link"
+          }
+        ]
+      }
+    ],
+    "candidate_programs_present": 842,
+    "candidate_programs_with_userspace_pids": 842
+  },
+  {
+    "moment": "rollback",
+    "path": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261201-ext4-aot-release-journals/guest/capture/raw/aot/20261201-ext4-aot-release-journals/1-1/rollback/programs.json.gz",
+    "repair_programs": [
+      {
+        "id": 6,
+        "type": "tracing",
+        "name": "entry_alloc",
+        "tag": "054386cd278d4fe4",
+        "gpl_compatible": true,
+        "tier": "trusted",
+        "loaded_at": 1796083961,
+        "uid": 0,
+        "orphaned": false,
+        "bytes_xlated": 6704,
+        "jited": true,
+        "bytes_jited": 3881,
+        "bytes_memlock": 8192,
+        "btf_id": 14,
+        "pids": [
+          {
+            "pid": 64,
+            "comm": "image-link"
+          }
+        ]
+      }
+    ],
+    "repair_links": [
+      {
+        "id": 1,
+        "type": "entry",
+        "prog_id": 0,
+        "count": 1,
+        "target_btf_obj_id": 1,
+        "revision": 1,
+        "cgroup_id": 0,
+        "detached": false,
+        "epoch_flags": 0,
+        "migration_prog_id": 0,
+        "reverse_prog_id": 0,
+        "operations_ids": [],
+        "members": [
+          {
+            "target_btf_id": 80874,
+            "prog_id": 6
+          }
+        ],
+        "pids": [
+          {
+            "pid": 64,
+            "comm": "image-link"
+          }
+        ]
+      }
+    ],
+    "candidate_programs_present": 800,
+    "candidate_programs_with_userspace_pids": 0
+  }
+]

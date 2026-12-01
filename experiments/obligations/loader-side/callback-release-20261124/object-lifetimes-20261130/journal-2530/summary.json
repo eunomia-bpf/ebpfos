@@ -1,0 +1,108 @@
+{
+  "serial": "/workspaces/store/trees/edit-loop-native/raw/driver-upgrade/20261201-ext4-aot-release-journals/guest-serial.log.gz",
+  "serial_sha256": "38866cb04dd4ecab42c621001269be252f0e3e923fccba553a756eedbbb8e39a",
+  "event_counts": {
+    "journal_release": 3,
+    "workqueue_queue_work": 3,
+    "journal_release_return": 3,
+    "workqueue_execute_start": 3,
+    "workqueue_execute_end": 3
+  },
+  "completed_raw_boundaries": 3,
+  "stock_states": [
+    {
+      "function": "retained_entry_release_work",
+      "completed_triples": 3,
+      "unmatched_trace_events": {},
+      "unpaired_trace_queues": 0,
+      "unfinished_trace_executions": 0
+    },
+    {
+      "function": "retained_entry_retire_work",
+      "completed_triples": 0,
+      "unmatched_trace_events": {},
+      "unpaired_trace_queues": 0,
+      "unfinished_trace_executions": 0
+    }
+  ],
+  "joined_callback_triples": 3,
+  "observed_printed_token_aliases": {},
+  "observations": [],
+  "private_probe_observations": [
+    {
+      "definition": "p:usecase_callback/journal_release __queue_work work=$arg3:x64 callback=+24($arg3):x64 journal_count=+312($arg3):u32 journal_code_count=+264($arg3):u32 journal_active=+316($arg3):u32 journal_published=+324($arg3):u8 journal_programs=+248($arg3):x64 journal_code_programs=+256($arg3):x64\n",
+      "error": null,
+      "enabled": true,
+      "worker_function": "retained_entry_release_work",
+      "journal_layout": {
+        "work_offset": 64,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      }
+    },
+    {
+      "definition": "r:usecase_callback/journal_release_return __queue_work work=$arg3:x64 callback=+24($arg3):x64\n",
+      "error": null,
+      "enabled": true,
+      "worker_function": "retained_entry_release_work",
+      "journal_layout": {
+        "work_offset": 64,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      }
+    },
+    {
+      "definition": "p:usecase_callback/journal_retire __queue_work work=$arg3:x64 callback=+24($arg3):x64 journal_count=+224($arg3):u32 journal_code_count=+176($arg3):u32 journal_active=+228($arg3):u32 journal_published=+236($arg3):u8 journal_programs=+160($arg3):x64 journal_code_programs=+168($arg3):x64\n",
+      "error": null,
+      "enabled": true,
+      "worker_function": "retained_entry_retire_work",
+      "journal_layout": {
+        "work_offset": 152,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      }
+    },
+    {
+      "definition": "r:usecase_callback/journal_retire_return __queue_work work=$arg3:x64 callback=+24($arg3):x64\n",
+      "error": null,
+      "enabled": true,
+      "worker_function": "retained_entry_retire_work",
+      "journal_layout": {
+        "work_offset": 152,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      }
+    }
+  ],
+  "scope": "Queue-entry journal headers and exact call-boundary association to printed stock tokens. Computed container bases are not worker-entry register reads, complete graph membership, callback leases or physical reclamation proof.",
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "guest": false
+}

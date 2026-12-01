@@ -1,0 +1,27 @@
+{
+  "guest_oom_kills": 1,
+  "kernel_oom_lines": [
+    {
+      "line": 256,
+      "text": "python3.12 invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=0"
+    },
+    {
+      "line": 355,
+      "text": "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=python3.12,pid=29633,uid=0"
+    },
+    {
+      "line": 356,
+      "text": "Out of memory: Killed process 29633 (python3.12) total-vm:334704kB, anon-rss:117700kB, file-rss:7624kB, shmem-rss:0kB, UID:0 pgtables:312kB oom_score_adj:0"
+    }
+  ],
+  "killed_pid": 29633,
+  "killed_comm": "python3.12",
+  "victim_argv_retained": false,
+  "rollback_capture_files": 26,
+  "rollback_index_records": 0,
+  "rollback_links_end_present": false,
+  "rollback_alloc_function_export_present": false,
+  "original_outcomes_preserved": true,
+  "host_recovery_functions": 56,
+  "scope": "OOM victim command line is not retained; incomplete rollback capture and OOM remain observable facts, not a claim of a measured causal role"
+}

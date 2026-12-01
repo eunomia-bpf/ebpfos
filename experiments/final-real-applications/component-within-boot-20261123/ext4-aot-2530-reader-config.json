@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "experiments/measure/paper-host-analyses-20261122/report.py",
+    "component-application-results",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--manifest",
+    "experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2530-export-config.json",
+    "--out",
+    "experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2530"
+  ],
+  "dry_run": 0,
+  "source_job": 2530,
+  "source_trial": "1796083950284369959",
+  "host_only": true,
+  "job": "2531",
+  "receipt": "/workspaces/store/queue/job-2531/trials/1796085042277390628/receipt.json"
+}
