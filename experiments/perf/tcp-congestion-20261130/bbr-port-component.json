@@ -12,7 +12,16 @@
         }
       ],
       "entry_points": [
-        "tcp_init_congestion_control"
+        "tcp_init_congestion_control",
+        "bbr_cwnd_event_tx_start",
+        "bbr_get_info",
+        "bbr_init",
+        "bbr_main",
+        "bbr_min_tso_segs",
+        "bbr_set_state",
+        "bbr_sndbuf_expand",
+        "bbr_ssthresh",
+        "bbr_undo_cwnd"
       ],
       "id": "function:tcp_init_congestion_control",
       "imports": [
@@ -95,5 +104,5 @@
       ]
     }
   ],
-  "binding_origin": "Coordinator19:25 explicitly named Native target; source discovery remains unbound in retained selected.json; no source identity or original field facts inferred"
+  "binding_origin": "Coordinator19:25 explicitly named Native target; source discovery remains unbound in retained selected.json; no source identity or original field facts inferred Callback load-only entries come from the actual emitted Source native pointer initializers; only tcp_init has an entry binding. Original discovery diagnostics remain unchanged."
 }

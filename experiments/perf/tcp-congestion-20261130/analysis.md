@@ -650,3 +650,14 @@ and4perSET/GET. This finite activation diagnostic is retained in full.
 Next inspect the existing load-only callable interface for the nine emitted
 Source callback initializers;noimage,verifier,budget orkernelchange. Formal
 30sphases have not run.
+
+Named3135activation fix:export the nine Source pointer-initializer functions
+as load-only callable entries through existing catalog.entry_points. Names
+come from the emitted .BPF.native_initializers,not Native/Cubic slot aliases.
+The catalog keeps only tcp_init_congestion_control in entry_bindings,so the
+existing compiled_entry_records marks the other9as text_targetfalse. Same
+18-memberSource component,data allocation,andexisting producer/loader. No
+runtime/kernel/compilerchange. New raw composition-callables output retains
+the original3135 package andallfailure artifacts. The same Native image and
+compiler remain frozen. Updated3scommand hostdry passes;independent plan
+follow-up reviews the load-only interface andlifetime before realactivation.
