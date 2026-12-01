@@ -77,6 +77,14 @@ component rather than overwriting it.
 The VM command prints the JSON observations summarized above and returns
 the guest's exit status. Logs and compressed guest output stay under `output/`.
 
+To look at the kernel image without the `ebpfos` command, unpack the release file
+`ebpfos-image-x86_64.tar.gz` and boot it in QEMU with its initramfs (details in
+`tools/release/RELEASE-NOTES.md`):
+
+```sh
+qemu-system-x86_64 -enable-kvm -cpu host -m 1024 -smp 2 -kernel aot.bzImage   -initrd initramfs.cpio.gz -append "console=ttyS0" -nographic
+```
+
 ## Examples
 
 The [five component examples](examples/README.md) contain source, catalogs,
@@ -91,6 +99,8 @@ setup repairs. Only the failed PostgreSQL example was retried:
 | [redis-get](examples/redis-get/README.md) | First two GETs reach Redis 2 → 0 → 2 times; peer receives 2; binary replies match. |
 | [bbr-local-port](examples/bbr-local-port/README.md) | Port 8080: cubic → bbr → cubic; port 8081 stays cubic; each connection transfers 4096 bytes. |
 | [pg-wakeup](examples/pg-wakeup/README.md) | Native: 34113.827136 TPS / 1023404 transactions; Native + component: 40502.670693 TPS / 1213923 transactions; failures 0 in both; one publication and rollback. |
+| [apache-fastpath](examples/apache-fastpath/README.md) | Native: 18538.73 req/s; Native + verified component: 249368.77 req/s (13.45x); two verified programs; one publication and rollback. |
+| [unbound-fastpath](examples/unbound-fastpath/README.md) | Native: 7795.79 queries/s; Native + verified component: 4665.06 queries/s (0.60x), all queries on the fast path, 0 lost; two verified programs. |
 
 Redis and BBR use the existing prepared compat/native packages. These
 isolation results do not establish static verification. The executable

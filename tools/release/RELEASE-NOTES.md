@@ -19,9 +19,28 @@ Its build records state:
   42,264 eBPF programs; 28,346 bytes (0.2%) are native assembly stubs (1,214 pieces:
   1,149 static-call trampolines, entry and string-copy assembly, one 24-byte C function);
   the rest is alignment padding.
-- Also in the image: 22,039 native-instruction fragments inside the JIT bodies
-  (symbols `.__bpf_native_*`); their byte size is not recorded.
-- The verified and trusted split by bytes is not measured.
+- Bytes by tier (symbol sizes in the linked `aot.vmlinux`; tiers per definition from the
+  2026-11-20 census, job 1802: 20,980 verified, 10,712 not verified, which the census does not
+  split further and which are counted as trusted; the one definition that stays native is in
+  that group). Shares are of the 15,887,114 occupied text bytes:
+
+  | Class | Programs | Bytes | Share |
+  |---|---|---|---|
+  | JIT of verified definitions | 20,980 | 3,851,230 | 24.24% |
+  | JIT of trusted definitions | 10,711 | 6,922,562 | 43.57% |
+  | JIT batch copies of verified definitions | 3,697 | 1,396,617 | 8.79% |
+  | JIT batch copies of trusted definitions | 3,010 | 2,852,844 | 17.96% |
+  | JIT helper programs without a census definition (`__wk_btf_*` and others) | 3,838 | 516,692 | 3.25% |
+  | Native text symbols (entry code, assembly stubs, the 24-byte C function) | 1,317 | 33,512 | 0.21% |
+
+  A batch copy is a program named `<definition>__batch_N_entry_M`, the callee body compiled into a
+  batch entry; it takes the tier of its base definition. Verified in total: 5,247,847 bytes (33.03%);
+  trusted in total: 9,775,406 bytes (61.53%). The JIT rows sum to 15,539,945 bytes (97.82%), 302 bytes
+  below the 15,540,247 of the build records. The native symbol sum is larger than the 28,346 bytes
+  of the build records because it also counts section markers.
+- Also in the image: 22,039 native-instruction fragments inside the JIT bodies (symbols
+  `.__bpf_native_*`). Their size is not available: the symbols have size 0 and no end marker, so
+  the disassembly does not delimit them.
 - This image is not the Native kernel: `native.bzImage` is the same configuration compiled normally.
 
 ## Assets
@@ -37,6 +56,19 @@ Its build records state:
 Follow the README quick start (`ebpfos fetch`, then `ebpfos vm --image aot`). It needs an
 x86-64 Linux host with `/dev/kvm`, QEMU, Python 3.12 and LLVM 18. The `hello` example
 prints the selected worker's `getpgid` as 0, 63001, 0 and leaves the peer at 0.
+
+Without the `ebpfos` command, unpack `ebpfos-image-x86_64.tar.gz` and run QEMU on it:
+
+```sh
+qemu-system-x86_64 -enable-kvm -cpu host -m 1024 -smp 2 -kernel aot.bzImage   -initrd initramfs.cpio.gz -append "console=ttyS0" -nographic
+```
+
+`initramfs.cpio.gz` holds the BusyBox of the bundle's root file system and an `/init` that mounts
+proc, sysfs, bpffs and cgroup2, prints the kernel version and a status line, and starts a shell
+(`poweroff -f` stops the machine; QEMU exits with Ctrl-a x). Boot check, queue job 3298: the kernel
+prints `eBPFOS: Linux version 7.1.8+` and `eBPFOS: JIT-compiled bpf_prog symbols in kallsyms: 139;
+bpffs mounted; cgroup2 mounted`, `uname -r` in the shell answers `7.1.8+` and `mount` lists bpffs on
+`/sys/fs/bpf` and cgroup2 on `/sys/fs/cgroup`.
 
 ## Licenses
 
