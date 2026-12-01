@@ -1,0 +1,59 @@
+{
+  "results": [
+    {
+      "image": "native",
+      "original_job": 1372,
+      "reader_job": 2532,
+      "complete_operations": 816749,
+      "mixed_operations": 0,
+      "successful_updates": 4000,
+      "peer_entries": 0,
+      "operations_byte_identical": true,
+      "hrtimer_completed": 164611,
+      "hrtimer_crossing_update": 5807,
+      "ordinary_work_completed": 96,
+      "ordinary_work_crossing_update": 1,
+      "deferred_completed_crossing_update": 5808,
+      "operation_owned_crossing_update": 179,
+      "old_unfinished_selected": 96,
+      "corrected_unfinished_selected": 0,
+      "all_scope_unfinished": 4,
+      "remaining_peer": 3,
+      "remaining_unknown": 1,
+      "lost_counter_sum": 0,
+      "old_timer_row_differences": 0,
+      "unmatched_old_timer_rows": 0
+    },
+    {
+      "image": "aot",
+      "original_job": 1374,
+      "reader_job": 2533,
+      "complete_operations": 656769,
+      "mixed_operations": 0,
+      "successful_updates": 4000,
+      "peer_entries": 0,
+      "operations_byte_identical": true,
+      "hrtimer_completed": 168831,
+      "hrtimer_crossing_update": 5980,
+      "ordinary_work_completed": 118,
+      "ordinary_work_crossing_update": 1,
+      "deferred_completed_crossing_update": 5981,
+      "operation_owned_crossing_update": 204,
+      "old_unfinished_selected": 118,
+      "corrected_unfinished_selected": 0,
+      "all_scope_unfinished": 5,
+      "remaining_peer": 2,
+      "remaining_unknown": 3,
+      "lost_counter_sum": 0,
+      "old_timer_row_differences": 0,
+      "unmatched_old_timer_rows": 0
+    }
+  ],
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Corrected host decoding of original 1372/1374 captures. Historical reports retained; finite completion timing does not prove callback composition inheritance, physical reclamation or all-CPU quiescence."
+}

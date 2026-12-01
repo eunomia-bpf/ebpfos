@@ -18,10 +18,18 @@
     "returncode": 255,
     "diagnostic": "connect to host will port 22: Connection timed out"
   },
-  "historical_m10_redecode_completed": false,
+  "historical_m10_redecode_completed": true,
   "new_guest": false,
   "raw_deletion_performed": false,
   "historical_git_revision": "6972cc3325^",
   "historical_git_blobs_present_locally": true,
-  "local_historical_restore_available": true
+  "local_historical_restore_available": true,
+  "corrected_reader_jobs": [
+    2532,
+    2533
+  ],
+  "restored_archive_paths": [
+    "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/native/original-run-output.tar.gz",
+    "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/original-run-output.tar.gz"
+  ]
 }

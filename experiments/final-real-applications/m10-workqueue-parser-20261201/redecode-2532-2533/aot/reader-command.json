@@ -1,0 +1,17 @@
+[
+  "/usr/bin/python3",
+  "-m",
+  "verifier.tools.componentizer.effects.switch_records",
+  "--input",
+  "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/witness.trace-parts.json.gz",
+  "--input",
+  "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/selected-probe.jsonl.gz.gz",
+  "--input",
+  "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/peer-probe.jsonl.gz.gz",
+  "--trace-stats",
+  "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/trace-stats/after",
+  "--expected-cpus",
+  "4",
+  "--out",
+  "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/corrected-reader"
+]

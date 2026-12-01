@@ -1,0 +1,113 @@
+{
+  "report_only": true,
+  "counts": {
+    "cancelled_selected_work": 19919,
+    "replaced_pending_work": 2922849,
+    "entry_events": 1313538,
+    "other_scope_entries": 0,
+    "unknown_scope_entries": 0,
+    "unfinished_operations": 0,
+    "unfinished_transitions": 0,
+    "unfinished_work": 5,
+    "unfinished_selected_work": 0,
+    "closed_operations": 656769,
+    "paired_selected_operations": 656769,
+    "mixed_selected_operations": 0,
+    "closed_without_inner": 0,
+    "transitions": 4000,
+    "successful_transitions": 4000,
+    "failed_transitions": 0,
+    "operations_spanning_transition": 281,
+    "deferred_completed_after_switch": 5981,
+    "operation_owned_deferred_after_switch": 204,
+    "completed_origin_work": 168949
+  },
+  "coverage": "observed",
+  "open_reasons": [],
+  "control_latency": {
+    "1": {
+      "count": 2000,
+      "status": "observed",
+      "min_ns": 79000,
+      "median_ns": 229500.0,
+      "p95_ns": 1798000,
+      "p99_ns": 3960000,
+      "max_ns": 21493000
+    },
+    "2": {
+      "count": 2000,
+      "status": "observed",
+      "min_ns": 52000,
+      "median_ns": 234000.0,
+      "p95_ns": 1755000,
+      "p99_ns": 3532000,
+      "max_ns": 18275000
+    }
+  },
+  "overlapping_probe_completion_gap": {
+    "selected": {
+      "count": 4000,
+      "status": "observed",
+      "min_ns": 1105182,
+      "median_ns": 1924761.5,
+      "p95_ns": 5371843,
+      "p99_ns": 7565064,
+      "max_ns": 110567872
+    },
+    "peer": {
+      "count": 4000,
+      "status": "observed",
+      "min_ns": 1054630,
+      "median_ns": 1816494.5,
+      "p95_ns": 5097787,
+      "p99_ns": 7311350,
+      "max_ns": 37452715
+    }
+  },
+  "quiescent_pause": {
+    "status": "open",
+    "reason": "policy syscall duration and probe gaps do not measure an all-CPU quiescent interval"
+  },
+  "deferred_version_inheritance": {
+    "status": "open",
+    "reason": "work completion timing alone does not record the callback composition decision"
+  },
+  "boundary": "finite instrumented observations; zero observed mixtures requires its denominator and retained capture-loss record",
+  "window_policy": "explicit controller window for streamed per-CPU capture",
+  "capture_loss": {
+    "status": "observed",
+    "complete_cpus": true,
+    "lost_counter_sum": 0,
+    "observations": [
+      {
+        "overrun": 0,
+        "commit overrun": 0,
+        "dropped events": 0,
+        "cpu": 0,
+        "file": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/trace-stats/after/per_cpu/cpu0/stats.gz"
+      },
+      {
+        "overrun": 0,
+        "commit overrun": 0,
+        "dropped events": 0,
+        "cpu": 1,
+        "file": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/trace-stats/after/per_cpu/cpu1/stats.gz"
+      },
+      {
+        "overrun": 0,
+        "commit overrun": 0,
+        "dropped events": 0,
+        "cpu": 2,
+        "file": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/trace-stats/after/per_cpu/cpu2/stats.gz"
+      },
+      {
+        "overrun": 0,
+        "commit overrun": 0,
+        "dropped events": 0,
+        "cpu": 3,
+        "file": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/trace-stats/after/per_cpu/cpu3/stats.gz"
+      }
+    ],
+    "reason": "complete zero-loss per-CPU snapshots"
+  }
+}

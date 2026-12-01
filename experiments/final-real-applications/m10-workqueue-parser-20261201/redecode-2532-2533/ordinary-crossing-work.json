@@ -1,0 +1,44 @@
+[
+  {
+    "image": "native",
+    "work": "0000000039bf9c47",
+    "queue_ns": 119190955000,
+    "origin_pid": 2114,
+    "origin_scope": "selected",
+    "operation_start_ns": null,
+    "origin_version": null,
+    "queue_trace_part": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/native/run/witness.cpu3.trace.gz.gz",
+    "queue_line": 2862979,
+    "queue_message": "workqueue_queue_work: work struct=0000000039bf9c47 function=vmstat_update workqueue=mm_percpu_wq req_cpu=3 cpu=3",
+    "start_ns": 119202463000,
+    "worker_pid": 52,
+    "start_trace_part": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/native/run/witness.cpu3.trace.gz.gz",
+    "start_line": 2863035,
+    "end_ns": 119202466000,
+    "crossed_cycles": [
+      1422
+    ],
+    "callback": "vmstat_update"
+  },
+  {
+    "image": "aot",
+    "work": "000000000b487081",
+    "queue_ns": 116703151000,
+    "origin_pid": 116,
+    "origin_scope": "selected",
+    "operation_start_ns": null,
+    "origin_version": null,
+    "queue_trace_part": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/witness.cpu3.trace.gz.gz",
+    "queue_line": 2524649,
+    "queue_message": "workqueue_queue_work: work struct=000000000b487081 function=vmstat_update workqueue=mm_percpu_wq req_cpu=3 cpu=3",
+    "start_ns": 116704667000,
+    "worker_pid": 33,
+    "start_trace_part": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/witness.cpu3.trace.gz.gz",
+    "start_line": 2524723,
+    "end_ns": 116704717000,
+    "crossed_cycles": [
+      1642
+    ],
+    "callback": "vmstat_update"
+  }
+]

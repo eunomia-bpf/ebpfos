@@ -1,0 +1,3 @@
+image,original_job,reader_job,queue_returncode,paired_selected_operations,mixed_selected_operations,successful_transitions,other_scope_entries,old_completed_origin_work,corrected_completed_origin_work,old_unfinished_selected_work,corrected_unfinished_selected_work,all_scope_unfinished_work,deferred_completed_crossing_update,operation_owned_crossing_update,lost_counter_sum,worker_cc_ld_ar_lines
+native,1372,2532,0,816749,0,4000,0,164611,164707,96,0,4,5808,179,0,0
+aot,1374,2533,0,656769,0,4000,0,168831,168949,118,0,5,5981,204,0,0

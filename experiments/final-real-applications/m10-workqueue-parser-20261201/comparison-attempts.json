@@ -10,6 +10,19 @@
       "worker_log": "/workspaces/store/queue/job-2534/trials/1796086979630772801/worker.log",
       "correction": "Add repository root to the standalone script import path",
       "guest_rerun": false
+    },
+    {
+      "job": 2535,
+      "trial": "1796087127872309910",
+      "started": "2026-12-01T01:05:28.448228665Z",
+      "ended": "2026-12-01T01:05:41.798980495Z",
+      "elapsed_seconds": 13.350752,
+      "returncode": 0,
+      "worker_cc_ld_ar_lines": 0,
+      "request": "/workspaces/store/queue/job-2535/trials/1796087127872309910/request.json",
+      "receipt": "/workspaces/store/queue/job-2535/trials/1796087127872309910/receipt.json",
+      "worker_log": "/workspaces/store/queue/job-2535/trials/1796087127872309910/worker.log",
+      "guest_rerun": false
     }
   ]
 }

@@ -1,0 +1,96 @@
+{
+  "image": "aot",
+  "original_job": 1374,
+  "historical_revision": "6972cc3325^",
+  "parts": [
+    {
+      "path": "experiments/usecases/component-composition/high-frequency-20261123/will-aot-switch-1374/run-output.tar.gz.part-00",
+      "git_blob": "bb9ad56e5c16c27fce342a10c40c68bb3f121673",
+      "bytes": 67108864,
+      "recorded_bytes": 67108864
+    },
+    {
+      "path": "experiments/usecases/component-composition/high-frequency-20261123/will-aot-switch-1374/run-output.tar.gz.part-01",
+      "git_blob": "67211be3e27577ea99b6222bdd1d6e203b4fb823",
+      "bytes": 43404568,
+      "recorded_bytes": 43404568
+    }
+  ],
+  "archive": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/original-run-output.tar.gz",
+  "archive_bytes": 110513432,
+  "recorded_archive_bytes": 110513432,
+  "restored": [
+    {
+      "member": "./peer-probe.jsonl.gz",
+      "bytes": 633823,
+      "sha256": "3ad39d05541ee2ee2c4b18480e9a3837277a909c4e5eb3a2d7c7ba3101c8d6a3",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/peer-probe.jsonl.gz.gz"
+    },
+    {
+      "member": "./selected-probe.jsonl.gz",
+      "bytes": 621439,
+      "sha256": "9b3aea267e189e708e3ab0633d3c9c264411e803fe7f474d55160425733f0bd3",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/selected-probe.jsonl.gz.gz"
+    },
+    {
+      "member": "./witness.cpu3.trace.gz",
+      "bytes": 27640486,
+      "sha256": "ae1382d916343a1a554d0fa8c22ce55bd8ee7e1f76b1c3734a68452185c41756",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/witness.cpu3.trace.gz.gz"
+    },
+    {
+      "member": "./witness.cpu2.trace.gz",
+      "bytes": 25662001,
+      "sha256": "1731eecb0d435ff94ec61ee2f748d8d8ef0245d68ac2d965d6ec185ab0832e80",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/witness.cpu2.trace.gz.gz"
+    },
+    {
+      "member": "./witness.cpu1.trace.gz",
+      "bytes": 29158322,
+      "sha256": "1ecef4b35fb8bb00ef80de8cb7c5474b53af9911dfbf3030ae5f94718df79491",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/witness.cpu1.trace.gz.gz"
+    },
+    {
+      "member": "./witness.cpu0.trace.gz",
+      "bytes": 28135722,
+      "sha256": "505e6a765aaf193363fbce81b02d8b5e47f32cd0302355dfa0a5166fa06dbd71",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/witness.cpu0.trace.gz.gz"
+    },
+    {
+      "member": "./witness.trace-parts.json",
+      "bytes": 99,
+      "sha256": "0cc3dda16af26cd31c22f3bf6946fc81b57d11ca9a0303a2b69285b63484dd60",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/witness.trace-parts.json.gz"
+    },
+    {
+      "member": "./trace-stats/after/per_cpu/cpu3/stats",
+      "bytes": 139,
+      "sha256": "7784a58654a712903ea4234a9ee6ae44ec7dea7c44e7c52b82e369ce4baed619",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/trace-stats/after/per_cpu/cpu3/stats.gz"
+    },
+    {
+      "member": "./trace-stats/after/per_cpu/cpu2/stats",
+      "bytes": 139,
+      "sha256": "0c7d7777d580733f28e6bcd3cb89163cd9f5764eaa8b7fcd959059a574c467bd",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/trace-stats/after/per_cpu/cpu2/stats.gz"
+    },
+    {
+      "member": "./trace-stats/after/per_cpu/cpu1/stats",
+      "bytes": 139,
+      "sha256": "195c71600f1c9984b80d05d277758261846716426cd73a4605008ec4b99eb669",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/trace-stats/after/per_cpu/cpu1/stats.gz"
+    },
+    {
+      "member": "./trace-stats/after/per_cpu/cpu0/stats",
+      "bytes": 139,
+      "sha256": "586dc9c1d9b7530dbf830c0877d5cfbe7b185473ef251425e513cdf4fd935b97",
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/run/trace-stats/after/per_cpu/cpu0/stats.gz"
+    }
+  ],
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

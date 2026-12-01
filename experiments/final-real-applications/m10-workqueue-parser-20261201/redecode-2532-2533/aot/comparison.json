@@ -1,0 +1,15 @@
+{
+  "old_operations": {
+    "bytes": 131204185,
+    "sha256": "ebd6f9cf494af8793a6158bbde3a55cc425054341c395851a082a6c91cb36aaa"
+  },
+  "new_operations": {
+    "bytes": 131204185,
+    "sha256": "ebd6f9cf494af8793a6158bbde3a55cc425054341c395851a082a6c91cb36aaa"
+  },
+  "operations_byte_identical": true,
+  "old_timer_row_differences": 0,
+  "unmatched_old_timer_rows": 0,
+  "source": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/corrected-reader",
+  "historical_results": "/workspaces/repository/experiments/usecases/component-composition/high-frequency-20261123/will-aot-switch-1374"
+}

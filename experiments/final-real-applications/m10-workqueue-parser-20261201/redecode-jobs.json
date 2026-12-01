@@ -37,7 +37,13 @@
       "memory_reference_gib": 12,
       "address_space_limit_bytes": 12884901888,
       "job": "2532",
-      "receipt": "/workspaces/store/queue/job-2532/trials/1796086385954250516/receipt.json"
+      "receipt": "/workspaces/store/queue/job-2532/trials/1796086385954250516/receipt.json",
+      "actual_result": {
+        "returncode": 0,
+        "worker_cc_ld_ar_lines": 0,
+        "restored_members": 11,
+        "summary": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/native/corrected-reader/summary.json"
+      }
     },
     {
       "image": "aot",
@@ -76,10 +82,16 @@
       "memory_reference_gib": 12,
       "address_space_limit_bytes": 12884901888,
       "job": "2533",
-      "receipt": "/workspaces/store/queue/job-2533/trials/1796086386736755093/receipt.json"
+      "receipt": "/workspaces/store/queue/job-2533/trials/1796086386736755093/receipt.json",
+      "actual_result": {
+        "returncode": 0,
+        "worker_cc_ld_ar_lines": 0,
+        "restored_members": 11,
+        "summary": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot/corrected-reader/summary.json"
+      }
     }
   ],
-  "source_results_pending": true,
+  "source_results_pending": false,
   "new_guest": false,
   "new_compilation": false
 }
