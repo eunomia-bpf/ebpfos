@@ -70,5 +70,7 @@
       },
       "source_snapshot": null
     }
-  ]
+  ],
+  "delivered_result_commit": "2bfc06758f",
+  "public_source_commit": "513ad564e9"
 }
