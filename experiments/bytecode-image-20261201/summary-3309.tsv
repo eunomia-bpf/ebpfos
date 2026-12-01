@@ -1,0 +1,38 @@
+shard	defs	obj_started	obj_loaded	loaded_verified	loaded_trusted	pipeline_bugs	first_errno	linked	restored	seconds	too_large	verification_s
+shard-000	1846	736	735	480	255	1111	-13:12,-22:6,-28:6	0	0	831.5	6	660.9
+shard-001	1878	230	229	153	76	1649	-13:3,-22:5,-28:2	0	0	283.1	2	199.6
+shard-002	1889	1889	1889	1271	618	0	-13:27,-22:13,-28:16	1858	0	2708.5	16	1315.8
+shard-003	1842	500	499	341	158	1343	-13:2,-22:3,-28:7	0	0	776.6	7	702.3
+shard-004	1848	440	439	295	144	1409	-13:7,-22:2,-28:4	0	0	468.7	4	363.5
+shard-005	1867	158	157	104	53	1710	-13:4,-22:3,-28:2	0	0	176.3	2	156.5
+shard-006	1883	1220	1219	810	409	664	-13:25,-22:9,-28:7	0	0	722.5	7	582.8
+shard-007	1841	1841	1841	1212	629	0	-13:27,-22:12,-28:18	1794	0	2866.2	18	1519.4
+shard-008	1850	167	166	97	69	1684	-13:4,-22:3,-28:2	0	0	234.2	2	170.6
+shard-009	1845	309	308	211	97	1537	-13:4,-22:2,-28:6	0	0	573.5	6	509.0
+shard-010	1557	454	453	261	192	1104	-13:12,-22:1,-28:7	0	0	683.7	7	573.4
+shard-011	1946	122	121	68	53	1825	-13:5,-28:4	0	0	389.1	4	309.0
+shard-012	1930	75	74	48	26	1856	-13:2,-22:1,-28:2	0	0	237.6	2	166.8
+shard-013	1948	734	733	433	300	1215	-13:32,-22:1,-28:20	0	0	1930.6	20	1655.2
+shard-014	1134	736	735	489	246	399	-13:24,-22:2,-28:9	0	0	893.2	9	721.0
+shard-015	693	693	693	465	228	0	-13:12,-22:2,-28:2	683	683	601.9	2	170.0
+shard-016	1615	1204	1203	779	424	412	-13:28,-22:2,-28:1	0	0	157.0	1	85.0
+shard-017	74	74	74	50	24	0	-13:1	69	69	41.1	0	0.0
+shard-018	239	239	239	45	194	0	-13:1	201	201	119.7	0	0.0
+total	defs=29725	started=11821	finished=11807	verified=7612	trusted=4195	bugs=17918	linked=4605	restored=953	large=115
+out-of-memory kills in the guest kernel log: 16
+  pid 78 image-link anon-rss 39856 kB
+  pid 798 image-link anon-rss 16764 kB
+  pid 1074 image-link anon-rss 92056 kB
+  pid 2586 image-link anon-rss 42744 kB
+  pid 3698 image-link anon-rss 30472 kB
+  pid 4216 image-link anon-rss 18188 kB
+  pid 4409 image-link anon-rss 46876 kB
+  pid 5138 image-link anon-rss 100236 kB
+  pid 6676 image-link anon-rss 18248 kB
+  pid 6926 image-link anon-rss 34104 kB
+  pid 7453 image-link anon-rss 39212 kB
+  pid 8024 image-link anon-rss 24576 kB
+  pid 8383 image-link anon-rss 18324 kB
+  pid 8622 image-link anon-rss 96164 kB
+  pid 9811 image-link anon-rss 50768 kB
+  pid 11032 image-link anon-rss 24124 kB

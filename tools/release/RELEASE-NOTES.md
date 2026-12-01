@@ -106,6 +106,12 @@ ebpfos --bundle "$BUNDLE" vm --image native --publish-image PLAN --dry-run   # c
 Application check on Native alone (four vCPUs): `hello` returns 0, 63001, 0; Redis 7.2.5 served 1,996,677
 commands in 30 s under `redis-benchmark -t set,get -c 20`.
 
+Whole-image publication of the 29,725-object plan (job 3309, `ebpfos vm --image native --memory 7168 --publish-image PLAN`,
+19 shards): 14,728.6 s for the 19 shards; loaded 7,612 at the verified tier and 4,195 at the trusted tier; linked 4,605;
+restored 953; refused 0; pipeline_bugs 17,918. `hello` returns 0, 63001, 0 with 1 publication and 1 rollback; Redis served
+1,953,569 commands in 30 s. MemAvailable 6,201,128 kB at boot, 5,104,824 kB published, 5,161,624 kB restored
+(experiments/bytecode-image-20261201).
+
 ## Licenses
 
 The kernel and the repository are GPL-2.0-only (see `LICENSE`); `ebpfos-source.tar.gz`
