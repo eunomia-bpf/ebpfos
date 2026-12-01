@@ -69,7 +69,6 @@ foreach(source IN ITEMS
   tools/componentizer/component_link/link_units.cpp
   tools/componentizer/component_link/native_component.cpp
   tools/componentizer/idioms/effect_field_writes.cpp
-  tools/componentizer/idioms/effect_field_writes.cpp
   tools/componentizer/idioms/test_container_vocabulary.cpp
   tools/componentizer/idioms/test_image_integer_contracts.cpp
   tools/componentizer/idioms/test_incoming_address_copies.cpp
