@@ -1,0 +1,41 @@
+% eBPF OS paper, version 2 (2026-12-01).
+% Bilingual source: one English sentence per line, its Chinese translation as a % comment on the next line.
+% The earlier drafts under docs/paper-1201/ and docs/paper/ stay unchanged.
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix-2020-09}
+\usepackage{amsmath,amssymb,booktabs,array,tikz,pgfplots}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\pgfplotsset{compat=1.17}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={}}
+\pagestyle{plain}
+
+% The system name.
+\newcommand{\sys}{eBPF OS}
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+\newcommand{\tier}[1]{\textsf{#1}}
+\input{numbers}
+
+\title{\sys{}: Turning All of Linux into\\Dynamically Composable eBPF Components}
+% 标题：\sys{}：把整个 Linux 变成可动态组合的 eBPF 组件
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/background}
+\input{sections/compile}
+\input{sections/aot}
+\input{sections/scope}
+\input{sections/safety}
+\input{sections/impl}
+\input{sections/eval}
+\input{sections/limits}
+\input{sections/related}
+\input{sections/conclusion}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

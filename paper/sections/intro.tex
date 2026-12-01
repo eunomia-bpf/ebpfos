@@ -1,0 +1,95 @@
+\section{Introduction}
+% 引言
+\label{sec:intro}
+
+The operating system is the hardest layer of the software stack to change.
+% 操作系统是软件栈中最难改变的一层。
+Applications roll forward service by service, and language runtimes swap libraries while they run, yet the kernel beneath them remains one program.
+% 应用一个服务一个服务地向前演进，语言运行时也能在运行中替换库，可它们下面的内核始终是一个整体程序。
+On one machine, a database, a real-time control loop, a build farm and an untrusted container all execute the same file systems, drivers, schedulers and system calls.
+% 在一台机器上，数据库、实时控制环、编译集群和不受信任的容器执行的是同一套文件系统、驱动、调度器和系统调用。
+Their needs differ, and the kernel serves all of them with one version of each function.
+% 它们的需求各不相同，而内核用每个函数的同一个版本为它们全部服务。
+
+However, a kernel change today applies to every process at once, so each service runs with the code that suits the machine as a whole.
+% 然而，今天的内核改动一次就作用于所有进程，所以每个服务运行的都是适合"整台机器"的代码。
+A legacy program that needs low memory mappings forces \texttt{mmap\_min\_addr} down for every process on the machine.
+% 一个需要低地址映射的旧程序，会迫使整台机器上所有进程的 \texttt{mmap\_min\_addr} 一起调低。
+A memory-management change that we measured shortens a full kernel build by \AgentKernelBuildGain{} and an LLVM build by \AgentLlvmGain{} (\AgentLlvmShare{}), and lengthens an npm test run by \AgentNpmCost{}; on one kernel, the machine either takes all three effects or none.
+% 我们测过的一项内存管理改动，让完整内核编译缩短 \AgentKernelBuildGain{}、LLVM 编译缩短 \AgentLlvmGain{}（\AgentLlvmShare{}），却让 npm 测试变长 \AgentNpmCost{}；在同一个内核上，整台机器只能三种效果全要或全不要。
+Each such change also needs a new kernel and a reboot, which stops every service the machine runs.
+% 而且每一项这样的改动都需要新内核和重启，这会让机器上的所有服务停下来。
+
+The cause is structural: Linux binds every function into one image at build time, and code can differ per process only at extension points its developers prepared.
+% 原因在结构上：Linux 在构建时把每个函数绑定进同一个镜像，只有在开发者预先准备好的扩展点上，代码才能按进程不同。
+A function outside those points has exactly one body for the whole machine, for the whole uptime.
+% 不在这些扩展点上的函数，在整台机器、整个运行期间都只有一个函数体。
+
+Each earlier line of work removes part of this restriction, and each fixes in advance where a change may happen.
+% 以往的每一类工作都解除了这一限制的一部分，而每一类都预先规定了改动可以发生在哪里。
+Extensible kernels admit new code at interfaces their designers declared: SPIN links type-safe extensions to kernel events, VINO grafts a new method onto one kernel object, and an exokernel hands policy to a library operating system~\cite{spin,vino,exokernel}.
+% 可扩展内核在设计者声明的接口处接纳新代码：SPIN 把类型安全的扩展挂到内核事件上，VINO 给单个内核对象嫁接新方法，exokernel 把策略交给库操作系统~\cite{spin,vino,exokernel}。
+eBPF follows the same pattern in Linux, and its fast paths for caches and packets run only where a hook exists.
+% eBPF 在 Linux 中沿用了同一模式，它为缓存和数据包做的快路径只能运行在已有挂钩的地方。
+Microkernels and component systems replace a service as a unit behind an address-space or language boundary, and Singularity, RedLeaf and Theseus build the kernel anew in a safe language~\cite{minix3,genode,sel4,singularity,redleaf,theseus}.
+% 微内核和组件系统在地址空间或语言边界之后把服务作为一个整体替换，Singularity、RedLeaf 和 Theseus 则用安全语言重新构建内核~\cite{minix3,genode,sel4,singularity,redleaf,theseus}。
+Live-update systems move every instance to the next version: K42 hot-swaps objects through the factories it was built around, and Ksplice and livepatch reach ordinary Linux functions machine-wide in unchecked native code~\cite{k42,proteos,ksplice,livepatch}.
+% 在线更新系统把所有实例都移到下一个版本：K42 通过它为此设计的工厂热替换对象，Ksplice 和 livepatch 则以未经检查的原生代码对整台机器替换普通 Linux 函数~\cite{k42,proteos,ksplice,livepatch}。
+Unikraft composes micro-libraries at build time, Asterinas re-implements the Linux ABI in Rust, and the WebAssembly component model composes components that each own their memory~\cite{unikraft,asterinas,wasmcm}.
+% Unikraft 在构建时组合微库，Asterinas 用 Rust 重新实现 Linux ABI，WebAssembly 组件模型组合的是各自拥有内存的组件~\cite{unikraft,asterinas,wasmcm}。
+All of them share a prerequisite: somebody prepared the kernel for the change, by designing it, rewriting it, annotating it, or writing the update by hand.
+% 它们都有一个共同的前提：有人事先为改动准备好了内核，要么设计它，要么重写它，要么给它加注解，要么手写更新。
+
+We observe that Linux already carries a checker for kernel code it did not ship: the eBPF verifier, together with a JIT and a loader that attach checked code to a running kernel.
+% 我们注意到，Linux 本身已经带着一个检查器，用来检查并非随内核发布的代码：eBPF verifier，以及把检查过的代码挂到运行中内核上的 JIT 和加载器。
+If the kernel's own C source is compiled to eBPF, every function of the kernel becomes code of that kind.
+% 如果把内核自己的 C 源码编译成 eBPF，内核的每个函数就都成了这种代码。
+Each function can then be checked by the kernel's verifier, linked like any other program, and replaced in the running kernel for a chosen scope.
+% 于是每个函数都能由内核的 verifier 检查，像其他程序一样被链接，并在运行中的内核里为选定的作用域替换。
+A monolith built as one program thereby becomes a system whose every part composes, without a rewrite.
+% 一个作为单一程序构建的单体内核，由此不经重写就变成了每个部分都可组合的系统。
+
+Realizing this insight raises three problems.
+% 实现这一想法会遇到三个问题。
+The first is \emph{automation}: Linux C was written for a C compiler, and it is full of inline assembly, per-CPU storage, indirect calls and idioms a verifier struggles to follow.
+% 第一是\emph{自动化}：Linux 的 C 代码是为 C 编译器写的，里面满是内联汇编、per-CPU 存储、间接调用，以及 verifier 难以跟踪的惯用写法。
+The second is \emph{many versions over shared objects}: different versions must operate on the same inode and the same socket at once, the setting that component models avoid by giving each component its own memory.
+% 第二是\emph{共享对象上的多版本}：不同版本必须同时操作同一个 inode、同一个 socket，而组件模型正是靠给每个组件独立内存来回避这种情形。
+The third is \emph{guarantees}: a kernel that mixes versions at run time needs a precise account of what each operation sees and when a switch takes effect.
+% 第三是\emph{保证}：一个在运行时混用版本的内核，需要精确说明每个操作看到的是什么、切换何时生效。
+
+\sys{} answers each problem with one mechanism.
+% \sys{} 对每个问题各用一种机制回答。
+Generic compiler rules convert every instance of each Linux idiom, and each function lands in one of three tiers, \tier{verified}, \tier{trusted} or \tier{native}, while the whole kernel keeps booting (\S\ref{sec:compile}); ahead-of-time linking places the JIT output in the boot image, so ordinary calls stay direct calls (\S\ref{sec:aot}).
+% 通用的编译规则转换每种 Linux 惯用写法的所有实例，每个函数落入 \tier{verified}、\tier{trusted} 或 \tier{native} 三个层级之一，而整个内核仍能启动（\S\ref{sec:compile}）；预先链接把 JIT 产物放进启动镜像，使普通调用仍是直接调用（\S\ref{sec:aot}）。
+A version is resolved once, at the outermost binding point of an operation, and inner calls and deferred work inherit that choice (\S\ref{sec:scope}).
+% 版本只在一个操作最外层的绑定点解析一次，内部调用和延迟执行的工作沿用这一选择（\S\ref{sec:scope}）。
+A Lean model of the running mixed-version system states four guarantees: every operation runs under one version configuration, a version published to one scope runs only there, deferred work completes, and a switch takes effect at one instant and can be undone (\S\ref{sec:safety}).
+% 一个关于运行中多版本系统的 Lean 模型陈述了四条保证：每个操作都在同一组版本配置下运行，发布到一个作用域的版本只在那里运行，延迟的工作会完成，切换在一个瞬间生效并且可以撤销（\S\ref{sec:safety}）。
+
+We evaluate \sys{} on Linux 7.1.8 in KVM, comparing each application on the native build of the same source against that build plus one component.
+% 我们在 KVM 中基于 Linux 7.1.8 评估 \sys{}：每个应用都在同一源码的原生编译版上，与"该编译版加一个组件"对比。
+In the isolation configuration, \RfourRunning{} of \RfourDefinitions{} functions run as eBPF from boot, \RfourVerified{} (\RfourVerifiedShare{}) verify, and \RfourLiveReplaceable{} (\RfourLiveShare{}) can each be replaced and restored in the running kernel; applications run at \RealRedisGetCost{}--\RealNginxCost{} times the native build's cost (\S\ref{sec:eval-coverage}).
+% 在隔离配置中，\RfourDefinitions{} 个函数里有 \RfourRunning{} 个从启动起以 eBPF 运行，\RfourVerified{} 个（\RfourVerifiedShare{}）通过验证，\RfourLiveReplaceable{} 个（\RfourLiveShare{}）可以在运行中的内核里逐个替换并恢复；应用的开销是原生编译版的 \RealRedisGetCost{}--\RealNginxCost{} 倍（\S\ref{sec:eval-coverage}）。
+Whole upstream components replace their running counterparts while applications keep running: the virtio-net driver of Linux v7.2-rc1 publishes all \VirtWholeEntries{} entries under HTTP and Redis and lowers HTTP p99 latency by \VirtHttpTailShare{}, and the upstream ext4 file system publishes and restores \ExtWholeEntries{} entries and \ExtWholeOperations{} operation tables.
+% 整个上游组件在应用持续运行时替换正在运行的对应部分：Linux v7.2-rc1 的 virtio-net 驱动在 HTTP 和 Redis 负载下发布了全部 \VirtWholeEntries{} 个入口，并让 HTTP 的 p99 延迟降低 \VirtHttpTailShare{}；上游 ext4 文件系统发布并恢复了 \ExtWholeEntries{} 个入口和 \ExtWholeOperations{} 张操作表。
+Across \SwitchCount{} switches per image under load, no operation mixed two versions (\S\ref{sec:eval-scope}).
+% 在负载下每个镜像 \SwitchCount{} 次切换中，没有任何操作混用两个版本（\S\ref{sec:eval-scope}）。
+Five case studies give one service the kernel it needs while its neighbours keep theirs (\S\ref{sec:eval-usecases}).
+% 五个案例研究让一个服务得到它需要的内核，而它的邻居保留各自的内核（\S\ref{sec:eval-usecases}）。
+Components scoped to one service raise throughput on the requests they serve by \UcBindRatio{}$\times$ for BIND, \UcApacheRatio{}$\times$ for Apache and \UcMemcachedRatio{}$\times$ for Memcached; a scoped scheduler component halves a real-time loop's deadline misses beside general load; and inside a verified view an upstream mount test passes all \MountInsidePass{} assertions, against \MountOutsidePass{} of \MountOutsidePass{}+\MountOutsideFail{} outside it.
+% 只作用于一个服务的组件，在它服务的请求上把吞吐提升了：BIND \UcBindRatio{} 倍、Apache \UcApacheRatio{} 倍、Memcached \UcMemcachedRatio{} 倍；作用域内的调度组件让一般负载旁的实时控制环错过截止时间的比例减半；在验证视图内，一个上游挂载测试的全部 \MountInsidePass{} 个断言都通过，而在视图外只通过 \MountOutsidePass{} 个（共 \MountOutsidePass{}+\MountOutsideFail{} 个）。
+
+\paragraph{Contributions.}
+% 贡献。
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item A compiler and linker that turn Linux, with a small patch, into replaceable eBPF components automatically, with a verdict and its evidence for every function (\S\ref{sec:compile}, \S\ref{sec:aot}).
+% 一套编译器和链接器，只需一个小补丁就能把 Linux 自动变成可替换的 eBPF 组件，并为每个函数给出判定及其证据（\S\ref{sec:compile}、\S\ref{sec:aot}）。
+\item Per-scope publication of operating-system components over shared kernel objects, with direct calls on ordinary paths (\S\ref{sec:scope}).
+% 在共享内核对象之上按作用域发布操作系统组件，普通路径上仍是直接调用（\S\ref{sec:scope}）。
+\item A mechanized model of the running mixed-version system and its four guarantees, mapped to the implementation (\S\ref{sec:safety}).
+% 一个机械化的运行中多版本系统模型及其四条保证，并与实现对应（\S\ref{sec:safety}）。
+\item An evaluation on real applications: whole-kernel coverage and cost, whole upstream components replaced under load, and five case studies with scoped components (\S\ref{sec:eval}).
+% 一套基于真实应用的评估：全内核覆盖与开销、在负载下替换整个上游组件，以及五个使用作用域组件的案例研究（\S\ref{sec:eval}）。
+\end{itemize}

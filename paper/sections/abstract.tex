@@ -1,0 +1,16 @@
+\begin{abstract}
+Linux runs every service on a machine over one kernel, and that kernel is one program: a database, a real-time control loop and an untrusted container all use the same file systems, drivers, schedulers and system calls.
+% Linux 让一台机器上的所有服务共用一个内核，而这个内核是一个整体程序：数据库、实时控制环和不受信任的容器用的是同一套文件系统、驱动、调度器和系统调用。
+Changing that code for one service changes it for every process, through a new kernel and a reboot, so a kernel change that speeds up one workload and slows another must be taken or refused for the whole machine.
+% 为一个服务改这份代码就是为所有进程改，要换内核并重启；于是一项让某个负载变快、另一个负载变慢的内核改动，只能对整台机器要么全接受、要么全拒绝。
+Extensible kernels and eBPF admit new code only at hooks their designers declared, live patching replaces functions for the whole machine, and component kernels gain replaceable parts by being rewritten.
+% 可扩展内核和 eBPF 只在设计者预先声明的挂钩处接纳新代码，热补丁对整台机器替换函数，组件化内核则靠重写内核获得可替换部件。
+We show that an existing monolith can become a dynamically composable operating system without being rewritten: compiled from its own C source to eBPF, every function becomes a component that the kernel's own verifier checks and the running kernel can replace for one scope.
+% 我们表明，现有的单体内核无需重写就能成为可动态组合的操作系统：把它自己的 C 源码编译成 eBPF，每个函数都成为一个组件，由内核自带的 verifier 检查，并能在运行中只为一个作用域替换。
+\sys{} compiles Linux 7.1.8 to eBPF, verifies and JIT-compiles every function at build time, links the machine code into the boot image ahead of time so that ordinary calls stay direct calls, and publishes a new version of any component to the whole machine, a process tree, a cgroup or one object while applications run, under four guarantees stated in a Lean model.
+% \sys{} 把 Linux 7.1.8 编译成 eBPF，在构建时对每个函数做验证和 JIT 编译，预先把机器码链接进启动镜像，使普通调用仍是直接调用；应用运行时，它把任意组件的新版本发布到整机、一棵进程树、一个 cgroup 或单个对象，并满足 Lean 模型陈述的四条保证。
+We evaluate it in KVM on four kernel configurations and on real applications, comparing each application on the native build of the same kernel source against that native build plus one component.
+% 我们在 KVM 中用四种内核配置和真实应用评估它：每个应用都在同一内核源码的原生编译版上，与"原生编译版加一个组件"对比。
+In the largest configuration, \RfourRunning{} of \RfourDefinitions{} functions run as eBPF from boot, \RfourVerifiedShare{} of them verify and \RfourLiveShare{} can be replaced live, at \RealRedisGetCost{}--\RealNginxCost{} times the native build's cost on applications; a whole upstream virtio-net driver and the upstream ext4 file system replace their running counterparts under HTTP, Redis and PostgreSQL load, with zero operations mixing two versions across \SwitchCount{} switches; and components scoped to one service raise BIND's throughput \UcBindRatio{}$\times$, Apache's \UcApacheRatio{}$\times$ and Memcached's \UcMemcachedRatio{}$\times$ on the requests they serve, and halve a real-time loop's deadline misses beside general load.
+% 在最大的配置中，\RfourDefinitions{} 个函数里有 \RfourRunning{} 个从启动起以 eBPF 运行，其中 \RfourVerifiedShare{} 通过验证，\RfourLiveShare{} 可在运行中替换，应用上的开销是原生编译版的 \RealRedisGetCost{}--\RealNginxCost{} 倍；整个上游 virtio-net 驱动和上游 ext4 文件系统在 HTTP、Redis 和 PostgreSQL 负载下替换了正在运行的对应部分，\SwitchCount{} 次切换中没有任何操作混用两个版本；只作用于一个服务的组件让 BIND 的吞吐提升 \UcBindRatio{} 倍、Apache 提升 \UcApacheRatio{} 倍、Memcached 提升 \UcMemcachedRatio{} 倍（针对它们服务的请求），并让一般负载旁的实时控制环错过截止时间的比例减半。
+\end{abstract}

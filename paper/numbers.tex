@@ -1,0 +1,415 @@
+% Paper v2 numbers. The first block is carried from docs/paper-1201/draft/numbers.tex (its source comments kept);
+% the v2 block at the end adds 11-24 to 12-01 results, each with its record.
+% One place for the published configuration numbers (the six numbers of docs/measurement.md).
+% Each value is read from experiments/measure/rungs/<configuration>/runs.csv; "trusted" is derived as compiled minus verified.
+% Final values come from the builds of 2026-11-19/20 (docs/paper-milestones.md, "Builds of 2026-11-19 15:55 UTC"):
+% 02-network at kernel 7538567c23; 04-isolation and 03-filesystems at the sweep cut d7eaa641dc; 01-minimal census after its copy-back.
+
+% 01-minimal, row 2026-11-19 (kernel 7538567c23); verified from census 1931 on the restored set (09526e091c, b0cb1d1fdc).
+\newcommand{\RoneDefinitions}{22,217}
+\newcommand{\RoneCompiled}{22,217}
+\newcommand{\RoneRunning}{22,216}
+\newcommand{\RoneVerified}{15,540}
+\newcommand{\RoneTrusted}{6,677}
+\newcommand{\RoneNative}{1}
+\newcommand{\RoneVerifiedShare}{69.9\%}
+\newcommand{\RoneLiveReplaceable}{20,117}
+% 02-network, row 2026-11-19 (kernel 7538567c23; build 2026-11-19 20:20, census 20:47-22:54, live 23:06-05:31).
+\newcommand{\RtwoDefinitions}{26,867}
+\newcommand{\RtwoCompiled}{26,867}
+\newcommand{\RtwoRunning}{26,866}
+\newcommand{\RtwoVerified}{18,794}
+\newcommand{\RtwoTrusted}{8,073}
+\newcommand{\RtwoNative}{1}
+\newcommand{\RtwoVerifiedShare}{70.0\%}
+\newcommand{\RtwoLiveReplaceable}{24,327}
+% 03-filesystems: row 2026-11-21 (kernel c6426300d8, image and matching Native boot f16393067a, one object loaded 5a0cd6c6ab, census 1899 published 034352e007, live 1901 published ac190e83a8 with its partial failure kept).
+\newcommand{\RthreeDefinitions}{30,738}
+\newcommand{\RthreeCompiled}{30,738}
+\newcommand{\RthreeRunning}{30,737}
+\newcommand{\RthreeVerified}{20,539}
+\newcommand{\RthreeTrusted}{10,199}
+\newcommand{\RthreeNative}{1}
+\newcommand{\RthreeVerifiedShare}{66.8\%}
+\newcommand{\RthreeLiveReplaceable}{28,132}
+\newcommand{\RthreeLiveShare}{91.5\%}
+% 04-isolation: row 2026-11-20 (kernel c6426300d8, image built 2026-11-20 20:18, census 1802); live from the relinked image.
+\newcommand{\RfourDefinitions}{31,692}
+\newcommand{\RfourCompiled}{31,692}
+\newcommand{\RfourRunning}{31,691}
+\newcommand{\RfourVerified}{20,980}
+\newcommand{\RfourTrusted}{10,712}
+\newcommand{\RfourNative}{1}
+\newcommand{\RfourVerifiedShare}{66.2\%}
+\newcommand{\RfourLiveReplaceable}{29,094}
+\newcommand{\RfourLiveShare}{91.8\%}
+% LTP final image: job1975/reader1987, experiments/correctness/ltp/final-20261122 (214 identical outcomes).
+% kselftest final image: job1976/reader2016, experiments/correctness/kselftest/final-20261122 (125 identical outcomes).
+\newcommand{\LtpIdentical}{214}
+\newcommand{\KselftestIdentical}{125}
+
+% Standalone retained review: retained-review-20261123/report; job1171, source ef920de28a.
+% Package controls: job1170 / 1795410343074583867 ran this module with the
+% reader and checker and recorded 59 rows; job1652 (controls-06) records 146
+% today, a superset of the same 59 after the module gained site, stack,
+% escaped-address, operation and boundary controls. Both are reported.
+% Source controls: job1166.
+\newcommand{\LoaderObligations}{10}
+\newcommand{\LoaderPackageControls}{59}
+\newcommand{\LoaderAllControls}{146}
+\newcommand{\LoaderEffectsControls}{18}
+
+% Case2 normal1905--1909 verdicts; corrected per-version report in retained-review-20261123.
+\newcommand{\LoaderCaseTwoReports}{10}
+\newcommand{\LoaderCaseTwoOpenRows}{92}
+\newcommand{\LoaderCaseTwoDischargedRows}{8}
+
+% M10 candidate AOT-left1812 matches; Native and right candidate descriptions stay separate.
+\newcommand{\LoaderMtenReports}{16}
+\newcommand{\LoaderMtenOpenRows}{152}
+\newcommand{\LoaderMtenDischargedRows}{8}
+
+% Fixed map_create outer entry receipts2018--2021 and2034--2037.
+\newcommand{\LoaderMapCreateReports}{2}
+\newcommand{\LoaderMapCreateOpenRows}{16}
+\newcommand{\LoaderMapCreateDischargedRows}{4}
+\newcommand{\LoaderRetainedReports}{28}
+\newcommand{\LoaderRetainedDischargedRows}{20}
+\newcommand{\LoaderRetainedOpenRows}{260}
+\newcommand{\LoaderProtocolPartsDischarged}{54}
+\newcommand{\LoaderCodeVerdictFailures}{2}
+% Whole ext4/virtio-net upstream candidates: phobos-2323 plus the captured virtio replay1247.
+\newcommand{\LoaderWholeReports}{8}
+\newcommand{\LoaderWholeDischargedRows}{0}
+\newcommand{\LoaderWholeOpenRows}{80}
+\newcommand{\LoaderAllReports}{36}
+\newcommand{\LoaderAllDischargedRows}{20}
+\newcommand{\LoaderAllOpenRows}{340}
+% Whole ext4 component at run time: eleven driver-upgrade boots,
+% experiments/final-real-applications/ext4-whole-component-runtime.md.
+\newcommand{\ExtWholeBoots}{11}
+\newcommand{\ExtWholePassed}{7}
+\newcommand{\ExtWholeEntries}{800}
+\newcommand{\ExtWholeOperations}{36}
+\newcommand{\ExtWholePrograms}{842}
+\newcommand{\ExtWholePubErrors}{0}
+\newcommand{\ExtWholeRestoreErrors}{0}
+\newcommand{\ExtWholeBuildLoopFailed}{4}
+% Whole virtio-net component in one boot: driver-upgrade/
+% 20261124-will-virtio-native-tiered-01/result.json.gz.
+\newcommand{\VirtWholeEntries}{96}
+\newcommand{\VirtWholeOperations}{6}
+\newcommand{\VirtWholeVerified}{21}
+\newcommand{\VirtWholeTrusted}{80}
+\newcommand{\VirtWholeSegments}{11}
+
+% Final real applications: jobs1950--1952, readers1964--1966; all ten pairs retained.
+\newcommand{\RealAppPairs}{10}
+\newcommand{\RealAppVcpus}{4}
+\newcommand{\RealAppWarmup}{5}
+\newcommand{\RealAppDuration}{30}
+\newcommand{\RealAppRedisRequests}{1,000,000}
+\newcommand{\RealAppRequestErrors}{0}
+\newcommand{\RealNginxCost}{1.142}
+\newcommand{\RealNginxTail}{0.877}
+\newcommand{\RealPgCost}{1.058}
+\newcommand{\RealPgTail}{1.016}
+\newcommand{\RealRedisGetCost}{1.014}
+\newcommand{\RealRedisGetTail}{0.950}
+\newcommand{\RealRedisSetCost}{1.067}
+\newcommand{\RealRedisSetTail}{1.219}
+\newcommand{\RealHostLoadMin}{6.69}
+\newcommand{\RealHostLoadMax}{13.35}
+\newcommand{\RealHostWaitMin}{1.499}
+\newcommand{\RealHostWaitMax}{65.927}
+\newcommand{\RealNginxTailMin}{0.436}
+\newcommand{\RealNginxTailMax}{2.444}
+\newcommand{\RealRedisSetTailMin}{0.805}
+\newcommand{\RealRedisSetTailMax}{2.550}
+\newcommand{\RealMemSnapshots}{120}
+\newcommand{\RealNativeMemTotal}{2,039,836}
+\newcommand{\RealAotMemTotal}{2,024,708}
+\newcommand{\RealMemTotalGap}{15,128}
+% Final AOT disassembly: job1961, paper-host-analyses-20261122/disassembly.
+\newcommand{\DisasmExtCalls}{24}
+\newcommand{\DisasmTcpCalls}{3}
+
+% Retained real-fix census1942 and reader1972, final-isolation-20261122.
+\newcommand{\RealFixPairs}{103}
+\newcommand{\RealFixSlots}{206}
+\newcommand{\RealFixVerified}{22}
+\newcommand{\RealFixRejected}{63}
+\newcommand{\RealFixInfrastructure}{66}
+\newcommand{\RealFixIncomplete}{11}
+\newcommand{\RealFixMissing}{44}
+\newcommand{\RealFixVariants}{168}
+\newcommand{\RealFixVariantVerified}{22}
+\newcommand{\RealFixVariantRejected}{66}
+\newcommand{\RealFixVariantInfrastructure}{69}
+\newcommand{\RealFixVariantIncomplete}{11}
+\newcommand{\RealFixBothVerified}{11}
+% Matched option replay1971, reader1977; logged options A--E only.
+\newcommand{\OptionSample}{2,098}
+\newcommand{\OptionComplete}{2,089}
+\newcommand{\OptionOverflow}{9}
+\newcommand{\OptionA}{306}
+\newcommand{\OptionB}{829}
+\newcommand{\OptionC}{1,529}
+\newcommand{\OptionD}{1,529}
+\newcommand{\OptionE}{247}
+\newcommand{\OptionZeroLogged}{370}
+
+% Restored case1 jobs1910--1921, case2 normal verdicts1905--1909.
+\newcommand{\CaseConfigBoots}{7}
+\newcommand{\CasePgBoots}{3}
+\newcommand{\CasePgFailed}{6}
+% Current-image sk_alloc component, Native2023/AOT2030, reader2033.
+\newcommand{\CasePgBoundNative}{1,414.72}
+\newcommand{\CasePgBoundAot}{1,669.16}
+% Case4 global receipts2018--2021 and2034--2037; current operations2034--2037.
+\newcommand{\CaseMapPublications}{8}
+\newcommand{\CaseOpsCurrentRuns}{4}
+% Case4 final Native/AOT file choices2060/2061/2066/2067, reader2070.
+\newcommand{\CaseOpsHandles}{40}
+\newcommand{\CaseOpsBytes}{38}
+\newcommand{\CaseOpsErrors}{0}
+\newcommand{\CaseOpsNginxMin}{25,134.31}
+\newcommand{\CaseOpsNginxMax}{33,500.87}
+\newcommand{\CaseOpsPgMin}{883.08}
+\newcommand{\CaseOpsPgMax}{1,495.37}
+\newcommand{\CaseOpsHttpTailMin}{22.52}
+\newcommand{\CaseOpsHttpTailMax}{50.59}
+\newcommand{\CaseOpsPgTailMin}{66.21}
+\newcommand{\CaseOpsPgTailMax}{113.36}
+\newcommand{\CaseOverrunCombined}{8,808}
+
+% M10 final image1812, host timing/reclamation reader1923; finite observation windows.
+\newcommand{\MtenPublishMedian}{13.303}
+\newcommand{\MtenDetachMedian}{56.406}
+\newcommand{\MtenAppGapMax}{111.024}
+\newcommand{\MtenIdDelay}{3}
+\newcommand{\MtenIdsPresent}{8}
+\newcommand{\MtenIdsAbsent}{8}
+\newcommand{\MtenReturnedBytes}{24,576}
+\newcommand{\MtenReturnPhases}{12}
+\newcommand{\MtenRetainedPhases}{4}
+\newcommand{\MtenFinalArea}{98,304}
+
+% Rule-count real applications: jobs1981--1986, reader1999; stable whole-second bins.
+\newcommand{\RuleTransactions}{102}
+\newcommand{\RuleNativeZero}{2,892}
+\newcommand{\RuleNativeOne}{3,250}
+\newcommand{\RuleNativeSixteen}{3,257}
+\newcommand{\RuleAotZero}{2,986}
+\newcommand{\RuleAotOne}{3,124}
+\newcommand{\RuleAotSixteen}{3,061}
+\newcommand{\RuleHostLoadMin}{8.25}
+\newcommand{\RuleHostLoadMax}{11.01}
+
+% Existing final-image M10 and per-case result opening, retained sources in todo8/13.
+\newcommand{\MtenPhases}{16}
+\newcommand{\CaseAcceptedChanged}{4}
+\newcommand{\CaseRejectedChanged}{1}
+\newcommand{\CaseViewVerified}{1,368}
+\newcommand{\CaseViewMatched}{2,218}
+\newcommand{\CaseViewShare}{61.7\%}
+
+% Installed-toolchain userland compilation, job 2094, ten alternating pairs.
+\newcommand{\RealBuildCost}{1.030}
+% Quiet-host three-kernel retest (item 26): experiments/eval/quiet-host-20261124.
+% Stock, Native and AoT boot in one cycle; ratios are per-cycle medians.
+\newcommand{\QuietCycles}{10}
+\newcommand{\QuietArms}{120}
+\newcommand{\QuietNginxNativeVsStock}{0.780}
+\newcommand{\QuietNginxAotVsStock}{0.628}
+\newcommand{\QuietPgNativeVsStock}{0.533}
+\newcommand{\QuietPgAotVsStock}{0.505}
+\newcommand{\QuietRedisSetNativeVsStock}{1.031}
+\newcommand{\QuietRedisGetNativeVsStock}{0.937}
+\newcommand{\QuietRedisGetAotVsNative}{0.915}
+\newcommand{\QuietRedisSetAotVsNative}{0.925}
+\newcommand{\QuietLibBytes}{1,975,704}
+\newcommand{\QuietCompileStockSeconds}{7.55}
+\newcommand{\QuietCompileNativeSeconds}{6.62}
+\newcommand{\QuietCompileAotSeconds}{6.97}
+\newcommand{\QuietCompileWaitMinMs}{23}
+\newcommand{\QuietCompileWaitMaxMs}{235}
+\newcommand{\QuietWorstWaitSeconds}{5.51}
+\newcommand{\QuietMedianWaitSeconds}{2.59}
+% ext4 Native within-boot switch cohort: job1651, quiet-host-20261124/
+% ext4-within-boot.md. 11 segments x 30 s, 10 adjacent pairs, one boot.
+\newcommand{\ExtSwitchSegments}{11}
+\newcommand{\ExtSwitchPairs}{10}
+\newcommand{\ExtSwitchFirstGapMs}{306}
+\newcommand{\ExtSwitchSteadyGapMinMs}{13}
+\newcommand{\ExtSwitchSteadyGapMaxMs}{75}
+\newcommand{\ExtUpstreamPgThroughput}{0.836}
+\newcommand{\ExtUpstreamRedisThroughput}{0.830}
+\newcommand{\ExtUpstreamBuildThroughput}{0.672}
+\newcommand{\ExtUpstreamHttpThroughput}{0.979}
+% Second Redis cohort (job 1646): the same command with no contaminated cycle.
+% Native and AoT reproduce across the two cohorts; the stock arm does not.
+\newcommand{\QuietRedisRerunCycles}{10}
+\newcommand{\QuietStockShiftSet}{5.2}
+\newcommand{\QuietStockShiftGet}{3.7}
+\newcommand{\QuietNativeSpreadMax}{0.8}
+\newcommand{\QuietAotVsNativeAgreementSet}{1.6}
+\newcommand{\QuietAotVsNativeAgreementGet}{0.8}
+\newcommand{\RealBuildCostMin}{0.918}
+\newcommand{\RealBuildCostMax}{1.147}
+\newcommand{\RealBuildNativeSeconds}{4.264}
+\newcommand{\RealBuildAotSeconds}{4.400}
+\newcommand{\RealBuildMemSnapshots}{40}
+\newcommand{\RealBuildLoadMin}{6.53}
+\newcommand{\RealBuildLoadMax}{8.30}
+
+% Frozen-image nginx request-boundary measurements, 2112/2113 and 2117/2118.
+\newcommand{\CaseRequestResponses}{994,872}
+\newcommand{\CaseRequestWitnessWindows}{8}
+\newcommand{\CaseRequestSelectedHits}{4}
+\newcommand{\CaseRequestOtherHits}{0}
+\newcommand{\CaseRequestNativeEnter}{56.35}
+\newcommand{\CaseRequestNativeLeave}{46.07}
+\newcommand{\CaseRequestAotEnter}{66.65}
+\newcommand{\CaseRequestAotLeave}{59.68}
+\newcommand{\CaseRequestNativeCost}{1.672}
+\newcommand{\CaseRequestAotCost}{1.559}
+\newcommand{\CaseRequestNativeOtherCost}{0.902}
+\newcommand{\CaseRequestAotOtherCost}{0.953}
+\newcommand{\CaseRequestNativeGenericCost}{1.101}
+\newcommand{\CaseRequestAotGenericCost}{1.004}
+
+% Real compilation with concurrent services, 2114/2115/2121/2122.
+\newcommand{\CaseCompileNativeControl}{30.126}
+\newcommand{\CaseCompileAotControl}{30.097}
+\newcommand{\CaseCompileNativeLogic}{30.285}
+\newcommand{\CaseCompileAotLogic}{30.412}
+\newcommand{\CaseCompileHttpTailMin}{24.52}
+\newcommand{\CaseCompileHttpTailMax}{32.27}
+\newcommand{\CaseCompilePgTailMin}{91.397}
+\newcommand{\CaseCompilePgTailMax}{105.462}
+\newcommand{\CaseCompileArms}{4}
+\newcommand{\CaseCompileHostLoadMin}{14.19}
+\newcommand{\CaseCompileHostLoadMax}{14.57}
+
+% Standalone site policy: retained2088/2089, host review1185.
+% Controls: 119 rows, all pass, in results/loader-obligations/site-controls-20,
+% -21 and -22 (job1184 recorded an earlier 107-row set; the module grew).
+\newcommand{\SiteControls}{119}
+\newcommand{\SiteImages}{2}
+\newcommand{\SiteChangedPackages}{5}
+\newcommand{\SiteChangedRejected}{10}
+\newcommand{\SiteContractRejected}{8}
+\newcommand{\SiteStockRejected}{2}
+
+% Retained Wine64 and finite debug-entry application observations.
+\newcommand{\CaseWineBoots}{8}
+\newcommand{\CaseWineWorkers}{16}
+\newcommand{\CaseWineValues}{16,384}
+\newcommand{\CaseWineErrors}{0}
+\newcommand{\CaseDebugHits}{4}
+
+% ROS2 same-source scoped control, retained 2153 and separate witnesses 2196/97.
+\newcommand{\RosScopedPairs}{10}
+\newcommand{\RosScopedArms}{20}
+\newcommand{\RosNativeTargets}{10}
+\newcommand{\RosAotTargets}{9}
+\newcommand{\RosTargetMatches}{19}
+\newcommand{\RosPublished}{514}
+\newcommand{\RosTrusted}{681}
+\newcommand{\RosUnroll}{4}
+\newcommand{\RosWrapperStatus}{1}
+\newcommand{\RosLoaderStatus}{-1}
+\newcommand{\RosPipelineBugs}{848}
+\newcommand{\RosOverrunRatio}{1.662}
+\newcommand{\RosPgCost}{1.109}
+\newcommand{\RosHostMin}{3.98}
+\newcommand{\RosHostMax}{34.20}
+\newcommand{\RosWitnesses}{2}
+
+% Native Linux list-debug fault, separate untimed job 2209.
+\newcommand{\CaseDebugFaultWarnings}{1}
+
+% Retained site correction: corrected-0900, jobs1213--1216.
+% 2098 is the accepted subset of 2188 original self-comparisons
+% (phobos-followup-analysis.md table row 'Original self-comparison, 2188').
+\newcommand{\SiteSelfControls}{2098}
+\newcommand{\SiteLegitimateComparisons}{28}
+\newcommand{\SiteLegitimateAccepted}{12}
+\newcommand{\SiteLegitimateRejected}{11}
+\newcommand{\SiteLegitimateOpen}{5}
+\newcommand{\SiteLegitimateStockRefusals}{9}
+\newcommand{\SiteLegitimateProtocolFindings}{2}
+\newcommand{\SiteFixedVariants}{84}
+\newcommand{\SiteFixedAccepted}{0}
+\newcommand{\SiteFixedContractFindings}{1}
+\newcommand{\SiteFixedOpen}{83}
+\newcommand{\SiteRealVariants}{168}
+\newcommand{\SiteRealOOMKills}{8}
+\newcommand{\SiteNormalCompletionReceipts}{20}
+\newcommand{\SiteFixPairs}{103}
+\newcommand{\SiteFixCompared}{1}
+\newcommand{\SiteFixNoteChanges}{0}
+\newcommand{\SiteFixOpen}{102}
+
+% ---------------------------------------------------------------------------
+% v2 block (2026-12-01). Each value names its record; values marked CHECK are
+% taken from the daily and weekly reports and still need a reread of the record.
+% Whole virtio-net v7.2-rc1 driver under HTTP and Redis, five within-boot pairs, job 2235 (weekly W48). CHECK
+\newcommand{\VirtHttpTailDelta}{$-$0.48\,ms}
+\newcommand{\VirtHttpTailShare}{4.6\%}
+\newcommand{\VirtHttpRateGain}{4.4\%}
+% Upstream ext4 under PostgreSQL, job 2259 (weekly W48). CHECK
+\newcommand{\ExtUpstreamPgDelta}{32.6}
+% Live update stream: 11-25 run and 2317 (weekly W48). CHECK
+\newcommand{\UpdLiveApplied}{12}
+\newcommand{\UpdLiveTotal}{14}
+\newcommand{\UpdPauseMedian}{87\,ms}
+\newcommand{\UpdPgTransactions}{200,179}
+% Switching under load, 4,000 switches per arm (weekly W48, item 8). CHECK
+\newcommand{\SwitchCount}{4,000}
+\newcommand{\SwitchOpsNative}{816,749}
+\newcommand{\SwitchOpsAot}{656,769}
+% virtio switches at 2 s (weekly W48, item 11). CHECK
+\newcommand{\SwitchGapMedian}{26.5\,ms}
+\newcommand{\SwitchGapMax}{51.9\,ms}
+% Functions observed executing under real applications (weekly W48, item 6). CHECK
+\newcommand{\ExecutedDefinitions}{1,165}
+% Case 3, misses over 1 ms: control 1725, global 1704, scoped 2492+2508, PREEMPT_RT 2009 (weekly W48). CHECK
+\newcommand{\RtControlMiss}{0.76\%}
+\newcommand{\RtGlobalMiss}{0.13\%}
+\newcommand{\RtScopedMissMin}{0.35\%}
+\newcommand{\RtScopedMissMax}{0.59\%}
+\newcommand{\RtPreemptMiss}{0.11\%}
+% Case 2, proposal 1875 (weekly W48). CHECK
+\newcommand{\AgentKernelBuildGain}{1.57\,s}
+\newcommand{\AgentKernelBuildShare}{0.84\%}
+\newcommand{\AgentLlvmGain}{40.9\,s}
+\newcommand{\AgentLlvmShare}{4.9\%}
+\newcommand{\AgentNpmCost}{19.2\,s}
+% Case 1, Redis in-kernel GET fast path, five pairs, job 2097 (weekly W48). CHECK
+\newcommand{\RedisGetGain}{8.6\%}
+% Case 4, static component for selected requests, job 2303 (weekly W48). CHECK
+\newcommand{\CaseRequestStaticGain}{296.6\%}
+% Case 5, services inside the verified view (weekly W48). CHECK
+\newcommand{\ViewNginxShare}{69.9\%}
+\newcommand{\ViewPgShare}{93.3\%}
+\newcommand{\ViewGvisorShare}{0.073}
+% Case 5, upstream mount selftest outside 3065 and inside 3066, commit 323f2ec422 (daily 11-30). CHECK
+\newcommand{\MountOutsidePass}{1}
+\newcommand{\MountOutsideFail}{5}
+\newcommand{\MountInsidePass}{6}
+\newcommand{\MountInsideFail}{0}
+% Application fast paths, five pairs each (daily 11-30): Apache 2937, Memcached GET 2984, Unbound DNS over TCP 3079;
+% experiments/usecases/uc1-specialized/{nginx-http-20261128/apache-20261130,memcached-tcp-20261130,dns-tcp-20261130}/analysis.md. CHECK
+\newcommand{\UcApacheRatio}{7.22}
+\newcommand{\UcMemcachedRatio}{2.15}
+\newcommand{\UcDnsRatio}{8.01}
+% BIND, cohort 3152 (task report 12-01, commit 10bfbddc18). CHECK
+\newcommand{\UcBindRatio}{11.1}
+\newcommand{\UcBindNative}{847.14}
+\newcommand{\UcBindComponent}{9,419.63}
+% Real-fix pairs decided by the verifier (weekly W48, item 12). CHECK
+\newcommand{\FixDecided}{85}
+\newcommand{\FixBothRefused}{69}
+\newcommand{\FixBothAccepted}{17}
