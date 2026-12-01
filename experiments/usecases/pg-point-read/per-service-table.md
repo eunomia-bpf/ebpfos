@@ -2,7 +2,8 @@
 
 Question: which measured wakeup version suits each service's throughput and
 latency, with its own Native comparator? The observed choices are direct
-queueing for PostgreSQL, placement for Redis, and Native for nginx. Redis's
+queueing for PostgreSQL, placement for Redis, and, among the first two versions, Native for nginx; three further nginx-scoped
+versions are in the last section. Redis's
 large single-cohort gain is provisional: fixed arm order and substantial host
 contention prevent attributing the whole change to placement. No universal
 wakeup policy or cross-cohort causal ranking follows.
@@ -47,6 +48,12 @@ Each Native row belongs only to the component row with the same job.
 | nginx HTTP |3201|Placement|457751|15209.62|1.14|130.14|0|0.242485543|0.000013108|0.242498651|
 | nginx HTTP |3185|Native|569433|18935.14|1.01|55.85|0|0.257203218|0.000007025|0.257210242|
 | nginx HTTP |3185|Direct queueing|481298|16005.11|1.22|60.83|0|0.235319906|0.000083109|0.235403014|
+| nginx HTTP |3234|Native|416241|13830.43|1.39|95.84|0|0.236449557|0.000014415|0.236463972|
+| nginx HTTP |3234|Idle previous CPU|492140|16352.55|1.14|47.79|0|0.279239647|0.000010160|0.279249807|
+| nginx HTTP |3235|Native|410775|13653.47|1.4|98.11|0|0.238473617|0.000012172|0.238485789|
+| nginx HTTP |3235|Restricted wake_affine|563497|18764.30|1.06|42.06|0|0.291078746|0.000014197|0.291092943|
+| nginx HTTP |3236|Native|1168000|38912.64|0.767|2.77|0|0.346285103|0.000004281|0.346289384|
+| nginx HTTP |3236|Idle search|1161337|38693.20|0.773|2.64|0|0.335712201|0.000004305|0.335716506|
 
 PostgreSQL: direct queueing3161 gives throughput +15.559240%, p50 −8.029197%,
 p99 −21.380244%, IPI/transaction −70.060412%. Placement3155 is mixed:
@@ -125,3 +132,69 @@ startup. They add zero cohorts and zero measurements. Their preparation
 refreshed generated host launch/configuration diagnostics, not the original
 inputs.json, compressed guest output, serial logs or saved service results.
 Both failed queue logs/receipts are retained; no rerun is scheduled.
+
+## nginx-scoped versions (jobs 3234-3236)
+
+Wakeups in the nginx runs. nginx runs five processes (master and four
+workers), all in /nginx-wakeup; the wrk client (4 threads, 32 connections)
+stays in the root cgroup. Publication selects by the waker's cgroup, so only
+wakeups issued from nginx tasks use the component: the wrk threads woken when
+a worker sends a response over loopback TCP. Workers woken by wrk (request
+arrival, connection data) have a root-cgroup waker and keep the Native
+decision. This follows from the scope record and the kernel's loopback wakeup
+path; no per-wakeup trace was taken for nginx. Counts: 3201 Native 146085 CAL
+and 8 RES for 583614 requests (about four requests per function-call IPI),
+placement 110998 and 6 for 457751; 3185 Native 146460 and 4 for 569433,
+direct queueing 113259 and 40 for 481298. RES stays in the tens in every arm,
+so the IPI count is not what costs throughput. Reading of the cost (not
+measured): placement puts the woken wrk thread on the worker's CPU ahead of an
+idle previous CPU, behind a worker that still serves other ready connections
+(4 workers and 4 wrk threads on 4 vCPUs), which fits p99 +28.915305% and
+throughput -21.627529% in 3201. Direct queueing removes 8.478367% of
+IPI/request in 3185 but makes the worker take the remote runqueue lock and
+raises RES from 4 to 40, with throughput -15.474034%.
+
+Versions, each produced by the same producer command as placement
+(tools/eval/composition/source.py on kernel/sched/fair.c, function
+select_task_rq_fair, one --source-patch; producer jobs 3231, 3232, 3233, all
+rc0, one entry each, host dry runs run.py --prepare-only 11 files shell rc0):
+
+- Idle previous CPU (nginx-idleprev.patch, 3234): an idle allowed previous
+  CPU first; the waker CPU only for a synchronous wakeup when the waker is the
+  only task there (this_rq()->nr_running == 1); otherwise the frozen decision.
+- Restricted wake_affine (nginx-affine.patch, 3235): the frozen wake_affine
+  result is kept except that the waker CPU is dropped for the previous CPU when
+  the waker shares its CPU with another task.
+- Idle search (nginx-idlesearch.patch, 3236): frozen decision, then a scan of
+  the allowed CPUs for an idle one when the frozen search returned a busy CPU.
+
+Same guest and load as 3185/3201 (4 vCPUs, 2048 MiB, host CPUs 0-3, 4KB payload,
+4 workers, wrk -t4 -c32, 5s warmup, 30s measurement, Native first). Rows are in
+the table above; services.csv carries the full values. Native to Native plus
+the component: Idle previous CPU 3234 throughput +18.236020%, p50 -17.985612%,
+p99 -50.135643%, CAL+RES/request +18.094019%; Restricted wake_affine 3235
++37.432462%, p50 -24.285714%, p99 -57.129752%, CAL+RES/request +22.058821%;
+Idle search 3236 -0.563930%, p50 +0.782269%, p99 -4.693141%,
+CAL+RES/request -3.053191%. Errors 0 in all arms; every command and launch
+rc0; each published and restored 1/1, load, binding, publication and
+restoration errors 0, 0 verified/1 trusted (execution_tier trusted, proof
+skipped); JIT bytes 10421/10281/10756; publish/detach ms 42.212542/0.066771,
+61.097534/0.045761, 19.857246/0.041371; five processes in /nginx-wakeup,
+client 0::/; no WARNING/BUG/Oops/panic in the serial logs.
+
+Host conditions decide how to read these. 3234 and 3235 ran under host load1
+max 26.28 (both), aggregate vCPU runqueue wait 146266.651444 and
+141185.041929 ms over 71.000107772 and 71.904807803 s; their Native arms
+(13830.43 and 13653.47 requests/s) are below the 3185/3201 Native arms
+(18935.14, 19406.84). 3236 ran with load1 max 20.73, wait 234.212580 ms over
+70.685235431 s, and its Native arm is 38912.64 requests/s, twice any earlier
+nginx Native. The 3234/3235 gains therefore cannot be separated from host drift
+between the Native window (guest 9.73-39.86 s, 11.09-41.24 s) and the later
+component window (46.15-76.27 s, 47.47-77.51 s); the one run on a quiet host,
+3236, shows no throughput change (-0.56%) and a p99 change of -4.69% on a 2.77
+ms baseline. No version is declared the nginx choice; no run was repeated, no
+pooled baseline or significance is claimed. Raw directories nginx-idleprev,
+nginx-affine, nginx-idlesearch under
+/workspaces/store/trees/edit-loop-native/raw/pg-point-read/; trials
+1796097971812581496 (3234), 1796097974506237578 (3235),
+1796097978922583080 (3236), all receipt returncode0.
