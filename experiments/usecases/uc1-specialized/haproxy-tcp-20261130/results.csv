@@ -82,3 +82,4 @@ host,version,0,haproxy,,,,,,2.8.30;not guest execution
 3187,eof-finite-connection,0,haproxy,candidate-29,,,,0,"responses=1000;bytes=4335995;request=1000;native_eof=True;proxy_eof=True;native_local=['127.0.0.1', 42746];proxy_local=['127.0.0.1', 39790]"
 3187,eof-finite-connection,0,haproxy,candidate-30,,,,0,"responses=1000;bytes=4335995;request=1000;native_eof=True;proxy_eof=True;native_local=['127.0.0.1', 42762];proxy_local=['127.0.0.1', 39866]"
 3187,eof-finite-connection,1,haproxy,candidate-31,,,,RuntimeError('EOF before HTTP status'),"responses=999;bytes=4331664;request=1000;native_eof=True;proxy_eof=unrecorded;native_local=['127.0.0.1', 42766];proxy_local=['127.0.0.1', 39922]"
+3220,component-build,0,haproxy,,,,,,49.880583s;4entries;1linked runtime object30237B;no image build;no guest;fresh workload prepare-only/sh-n passed

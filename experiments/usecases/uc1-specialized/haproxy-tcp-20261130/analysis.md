@@ -171,3 +171,10 @@ Host checks: Python syntax and both producer dry runs pass; the unchanged worklo
 Repair commit b4d9ef0837 is pushed. Host inspection confirms the parser differs from frozen source only by the EOF drain call. Three host capture cases pass: complete response, EOF before status and short body, preserving every consumed byte. Component-only producer job3217/trial1796096311465031513 is submitted in the heavy queue (8GiB reference), using the same component-eof output in place. Guest preflight is not submitted until that package builds and its fresh host preparation passes; no cohort has been queued. The code-map paragraph landed concurrently in11276b84cc and is not duplicated.
 
 Job3217 failed1 before packaging/guest: the tcp.c unit passed, but the parser translation unit failed four declarations of __sock_gen_cookie because tcp_bpf.c lacks linux/sock_diag.h. The common preamble now includes its owning header explicitly. The original unit logs and compiler diagnostic are retained in trial1796096311465031513 (parser-component-frontend.log). No KVM or response comparison ran.
+
+
+## Build3220 and EOF preflight dispatch, 2026-12-01
+
+Coordinator (verbatim): "component build 3220 has finished. If it succeeded, run the 32,000-comparison EOF preflight; when every comparison and every connection close passes, queue the one cohort (Native against Native plus the component: req/s, p50, p99, read events, neighbour) and end naming the job. If the build or preflight fails, record it, fix once, and end naming the next job."
+
+Build3220/trial1796096417401980653 succeeded0 at03:40:18.498508–03:41:08.379091UTC (49.880583s), producing four entries tcp_sendmsg/tcp_recvmsg/tcp_close/tcp_bpf_recvmsg_parser and one linked compressed runtime object30237B in the existing component-eof/package. Its request and receipt match the HAProxy component producer; no image build or guest ran. The fresh --preflight --prepare-only pass against this built package succeeds, including sh -n. The unchanged32000-comparison/32connection oracle is the next KVM job; no new application throughput or close result exists yet.
