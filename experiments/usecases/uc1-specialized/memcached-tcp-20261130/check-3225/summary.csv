@@ -1,0 +1,3 @@
+program,status,instruction,category
+inet_accept,kernel_fault,,bpf_do_misc_fixups_null_map_ptr
+tcp_close,accepted,,verified

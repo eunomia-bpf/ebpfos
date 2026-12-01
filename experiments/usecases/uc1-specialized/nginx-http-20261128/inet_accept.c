@@ -30,7 +30,10 @@ int inet_accept(struct socket *sock, struct socket *newsock,
    write_lock_bh(&sk2->sk_callback_lock);
    WRITE_ONCE(sk2->sk_data_ready, rc_ready);
    write_unlock_bh(&sk2->sk_callback_lock);
-   if (!rc_receive(sk2, c)) rc_detach(sk2);
+   /* A connection that left ESTABLISHED before accept takes the callback's own
+    * delegation body; the call also keeps that body inside the verified graph. */
+   if (sk2->sk_state != TCP_ESTABLISHED) rc_ready(sk2);
+   else if (!rc_receive(sk2, c)) rc_detach(sk2);
   } else rc_invalidate();
  } else rc_invalidate();
 	release_sock(sk2);
