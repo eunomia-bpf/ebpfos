@@ -1699,3 +1699,19 @@ latency maximum. No hard real-time bound, PREEMPT_RT comparison, changed
 real-time implementation or ROS2 result follows from this cohort.
 `arms-20261121.csv` preserves all twenty image/pinning/host-exposure rows;
 `pairs-20261121.csv` preserves all ten matched pairs and both image identities.
+
+## Scoped arms of case 3, jobs 2492 and 2508: miss share per run and per group (2026-12-01)
+
+Source: `will-20261124/component/recording-results/source-export-scoped-run-2492/scope-windows.csv` (40 planned arms: 10 cycles x {Native, AOT} x {workloads, process}; 36 observed, 4 infrastructure failures). The queue directories `/workspaces/store/queue/job-2492` and `job-2508` hold only logs and receipts; the raw trees are `/workspaces/store/trees/edit-loop-native/raw/realtime/20261129-verify-ros2-scopes-source-export/`. Per-run rows: `scoped-ros2-2492-2508-runs.csv`; group sums: `scoped-ros2-2492-2508-groups.csv`.
+
+Definition, identical to the 1725, 1704 and 2009 rows: miss share = `execution_over_period` / `execution_samples`, where execution is the controller_manager total_time read/update/write measurement excluding sleep, period 1000 us, 10 s window per run (requested_duration_seconds 10).
+
+| Group | Arms observed | Executions over 1000 us / samples | Share |
+|---|---:|---:|---:|
+| Native, workloads scope | 8/10 | 496 / 138,505 | 0.358% |
+| Native, process scope | 9/10 | 941 / 160,379 | 0.587% |
+| AOT, workloads scope | 10/10 | 723 / 177,060 | 0.408% |
+| AOT, process scope | 9/10 | 588 / 166,086 | 0.354% |
+| All 36 runs | 36/40 | 2,748 / 642,030 | 0.428% |
+
+The paper's 0.35%-0.59% is the range of these four pooled group shares (0.354% to 0.587%). Single runs range from 0.006% (cycle 0, Native process) to 2.323% (cycle 4, Native process); per-run samples 11,774 to 23,113, execution max 1,679.9 us to 77,379.1 us (single-run maximum of completion interval 4,764,790 us), host load1 max 4.26 to 26.35. The four missing arms (01-native-process, 01-native-workloads, 03-aot-process, 08-native-workloads) are not counted as meeting a deadline. Each arm was run once; the control (1725), global (1704) and RT (2009) arms are single runs with 0.759%, 0.130% and 0.108%.

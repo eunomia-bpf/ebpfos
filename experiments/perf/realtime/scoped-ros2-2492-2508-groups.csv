@@ -1,0 +1,5 @@
+image,mode,arms_observed,execution_over_1000us,execution_samples,miss_share_percent
+native,workloads,8,496,138505,0.358
+native,process,9,941,160379,0.587
+aot,workloads,10,723,177060,0.408
+aot,process,9,588,166086,0.354
