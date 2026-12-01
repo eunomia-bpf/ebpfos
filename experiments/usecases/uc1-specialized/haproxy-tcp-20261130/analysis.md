@@ -178,3 +178,23 @@ Job3217 failed1 before packaging/guest: the tcp.c unit passed, but the parser tr
 Coordinator (verbatim): "component build 3220 has finished. If it succeeded, run the 32,000-comparison EOF preflight; when every comparison and every connection close passes, queue the one cohort (Native against Native plus the component: req/s, p50, p99, read events, neighbour) and end naming the job. If the build or preflight fails, record it, fix once, and end naming the next job."
 
 Build3220/trial1796096417401980653 succeeded0 at03:40:18.498508–03:41:08.379091UTC (49.880583s), producing four entries tcp_sendmsg/tcp_recvmsg/tcp_close/tcp_bpf_recvmsg_parser and one linked compressed runtime object30237B in the existing component-eof/package. Its request and receipt match the HAProxy component producer; no image build or guest ran. The fresh --preflight --prepare-only pass against this built package succeeds, including sh -n. The unchanged32000-comparison/32connection oracle is the next KVM job; no new application throughput or close result exists yet.
+
+
+## EOF preflight3226:32000 comparisons and32 closes pass
+
+Question: does moving the EOF drain to the sockmap parser preserve the final response before HAProxy closes its forwarding connection? Job3226/trial1796096759439842694 ran03:46:00.291821–03:47:11.816427UTC (71.524605s),returncode0. Request uses --server haproxy --preflight and the3220 component-eof/package, with the same frozen c6426300d8 Native kernel/image,4vCPU/2048MiB,hostCPU0–3,HAProxy2.8.30,4096B backend,32connections/1000responses and Native neighbour. Raw artifacts remain at T/raw/haproxy-tcp-20261201-fin/preflight-parser.
+
+All32000/32000 normalized response comparisons pass,138751840 complete-response bytes,0mismatches,32/32 Native EOF and32/32 proxy EOF. Each connection completes1000responses/4335995B. All32 retained final Native/proxy replies are4331/4331B and compare equal after Date normalization. Existing fragment,pipeline,half-close,query,missing,changed-backend,32distinct-body checks,before and after all pass. The CSV retains every connection's counts,byte totals,final-byte counts and endpoints.
+
+|4s diagnostic application|req/s|p50ms|p99ms|read events|connect/write/timeout/status events|completed requests|
+|---|---:|---:|---:|---:|---|---:|
+|Native+component HAProxy|6209.98|4.87|43.64|0|0/0/0/0|25333|
+|Native neighbour|13124.03|1.92|38.05|0|0/0/0/0|53703|
+
+These are unpaired setup diagnostics,not a throughput gain or the formal cohort. Publication/restoration4/4,error0/0,refused0,pipeline_bugs0. All four source entries actually load as trusted,zero source entries verified; requested function tier labels are not safety proofs. The separate ordinary verdict loads with flags0:41instructions,245JITbytes/408translated bytes. Helper invocation is now observed: before wrk EOF counters[70,70],pending_eof[0,2],residual_eof[0,0]; final EOF[92,92],pending_eof[0,8],residual_eof[0,5]. Thus the finite checks have no recorded residual but the smoke records5returns with target ingress still queued; it raises no client read event and does not establish universal drain completion. No residual event is suppressed or relabelled. The workload remains the next matched test of this limitation.
+
+Smoke routing deltas are25338packets/1012680attempted bytes frontend-to-backend and50721/109917595reverse,helpererrors0/0,controlskbs21/21. Final captured105,promoted104,refused0. Shutdown0/drain11.247450ms leaves0servicePIDs/0socket entries and hold/active maps0/0.
+
+Conclusion: this stronger finite EOF oracle now passes completely and the parser helper executes; the earlier3187 failure and3170 read events remain unchanged. The coordinator's required32000comparisons/everyconnectionclose condition is met. Queue the one matched five-pair30s Native versus Native+component cohort,keeping primary and neighbour req/s,p50,p99,error events and all arms. No successful formal measurement is claimed yet.
+
+The attempted --cohort --prepare-only diagnostic generates all10scripts (each sh -n succeeds),then the existing controller returns1 because prepared rows contain no measured metrics. It runs no guest. These dry-run artifacts stay under cohort-parser; the actual cohort uses fresh cohort-parser-measured output. The supported per-arm --prepare-only form is used for successful Native and candidate host preparation before submission; no workload parameter changes.
