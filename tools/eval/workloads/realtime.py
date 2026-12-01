@@ -48,6 +48,15 @@ def loop_binding(config):
     files = {'rt-version/'+name:Path(source) for name,source in
              json.loads((package/'files.json').read_text()).items()}
     files['usr/local/bin/image-link'] = HOME/'llvm-bpf/bin/image-link'
+    native = config.get('loop_native_functions')
+    if native:
+        # Entries named here stay Native: the plan loses their lines; every
+        # other entry, object and the retained version are the package's own.
+        kept = [line for line in (package/'image.tsv').read_text().splitlines()
+                if line.split('\t')[1] not in native and line.split('\t')[2] not in native]
+        filtered = Path(tempfile.mkdtemp(prefix='loop-plan-'))/'image.tsv'
+        filtered.write_text('\n'.join(kept)+'\n')
+        files['rt-version/image.tsv'] = filtered
     retained_prefix=''
     if config.get('retain_loop_version'):
         from tools.eval.workloads.applications import runtime_dependencies
@@ -1090,6 +1099,8 @@ def main():
     parser.add_argument('--resume-after-arm',help='reuse retained scoped results and launch only original arms after this attempted arm')
     parser.add_argument('--quiet-lock',type=Path,help='hold the shared task quiet marker for this timed cohort')
     parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
+    parser.add_argument('--loop-native-function',action='append',default=[],
+        help='leave this function Native: its entry is removed from the package plan')
     parser.add_argument('--retain-loop-version',action='store_true',
         help='reuse the experiment program-FD holder until guest shutdown, including after rollback')
     parser.add_argument('--loop-mode', choices=('shared', 'process','workloads'), default='process',
@@ -1134,6 +1145,7 @@ def main():
     config = json.loads(config_path.read_text())
     if args.loop_package:
         config.update(loop_package=str(args.loop_package), loop_mode=args.loop_mode)
+    if args.loop_native_function:config['loop_native_functions']=args.loop_native_function
     if args.retain_loop_version:config.update(retain_loop_version=True,tree=str(args.tree))
     if args.witness_function:config['witness_function']=args.witness_function
     if args.bootstrap_package:config['bootstrap_package']=str(args.bootstrap_package)
