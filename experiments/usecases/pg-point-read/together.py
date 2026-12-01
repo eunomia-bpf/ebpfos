@@ -13,7 +13,7 @@ spec=importlib.util.spec_from_file_location('pg_run',HERE/'run.py')
 pg=importlib.util.module_from_spec(spec);spec.loader.exec_module(pg)
 base,read,interrupts=pg.base,pg.read,pg.interrupts
 from tools.eval.workloads.applications import application_files
-SECONDS=40;ROUND=20000
+SECONDS=40;ROUND=10000
 WINDOWS=('a','b','c','d')
 GROUPS=dict(pg='postgres-point-read',redis='redis-wakeup',nginx='nginx-wakeup')
 
@@ -90,10 +90,10 @@ def prepare(a):
         files.update({f'sw-{key}/{n}':Path(p) for n,p in json.loads((package/'files.json').read_text()).items()})
     loader=pg.HOME/'llvm-bpf/bin/image-link';files['usr/local/bin/image-link']=loader
     files.update(pg.runtime_dependencies({'usr/local/bin/image-link':loader},()))
-    IL='/usr/local/bin/image-link --jit-metadata'
+    IL='/usr/local/bin/image-link'
     def link(window,key,cgroup,inner):
         scope=' --cgroup /sys/fs/cgroup/'+GROUPS[cgroup] if cgroup else ''
-        return f'{IL} --result /output/{window}/pub-{key}.json{scope} /sw-{key}/image.tsv -- {inner}'
+        return f'{IL} --result /output/{window}/pub-{key}.json --jit-metadata{scope} /sw-{key}/image.tsv -- {inner}'
     run=lambda w:f'/bin/sh /win.sh {w}'
     stage={
      'a':run('a'),
