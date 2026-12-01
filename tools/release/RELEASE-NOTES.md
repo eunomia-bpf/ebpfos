@@ -70,6 +70,42 @@ prints `eBPFOS: Linux version 7.1.8+` and `eBPFOS: JIT-compiled bpf_prog symbols
 bpffs mounted; cgroup2 mounted`, `uname -r` in the shell answers `7.1.8+` and `mount` lists bpffs on
 `/sys/fs/bpf` and cgroup2 on `/sys/fs/cgroup`.
 
+## Second image form: eBPF bytecode
+
+The bytecode form boots `native.bzImage` (5,006,336 bytes, kernel `c6426300d83284b1a41d6fc039ca20944912e017`)
+and loads the eBPF programs of the same 31,692 definitions through BPF_PROG_LOAD at run time: the running
+kernel's verifier and JIT produce the machine code, and machine-wide entry links publish it. `aot.bzImage`
+holds the same functions as JIT output linked at build time (6,685,696 bytes, 1,679,360 more than Native).
+
+What exists as bytecode (04-isolation, build tree `edit-loop-native`, release bundle):
+
+| Where | Content | Loadable |
+|---|---|---|
+| `catalog.json.gz` (1,431,416,805 bytes) | 12,402 components (9,308 function, 3,094 operations), 15,332 entry points, 38,662,199 member records | none: component membership metadata, no eBPF object |
+| build tree `inputs/prepared` | 31,692 eBPF objects, one per definition: 933,959,184 bytes (281,512,857 bytes at gzip level 1); export receipt without failures | 31,692 |
+| measurement 2026-11-20 (04-isolation) | 31,692 definitions; the build records 20,980 verified and 10,711 trusted; published and restored in the running AOT kernel: 29,094 (19,094 verified, 10,000 trusted); on the Native kernel through the machine-wide entry link: 29,109 | 29,094 / 29,109 |
+
+The measurement publishes batches of about 1,700 definitions one batch at a time (19 guests); it never held all
+definitions published together, and the `ebpfos` command had no whole-image mode. `ebpfos vm --publish-image PLAN`
+is that mode: one Native guest, every shard loaded by `image-link` and kept published side by side, then the
+command runs, then every shard is restored. Left out of the plan: 1,967 definitions that live only in init text
+(no resident native body after boot). The six definitions that hung the Native kernel in the 2026-11 entry-link
+measurement are not left out: their list (`raw/live-hangs.txt`) no longer exists.
+
+Package for the bytecode form (`python3 -m tools.release.bytecode`): 29,725 objects (gzip level 1), 19 shard plans
+and `plan.json`, 59,450 members and 271,521,809 bytes in all; 20,388 definitions request the verified tier and
+9,337 the trusted tier (the newest verification census, `verified-census-post1100-20261121T153927Z`). The loader
+`image-link` (2,569,424 bytes) and the guest userspace are in the release bundle already. A user downloads
+`native.bzImage` (5.0 MB, in the bundle) and the plan (271.5 MB) instead of `aot.bzImage` (6.7 MB).
+
+```sh
+ebpfos --bundle "$BUNDLE" vm --image native --memory 7168 --idle-timeout 3600 --publish-image PLAN --command 'sh image-check.sh'
+ebpfos --bundle "$BUNDLE" vm --image native --publish-image PLAN --dry-run   # checks the plan, boots nothing
+```
+
+Application check on Native alone (four vCPUs): `hello` returns 0, 63001, 0; Redis 7.2.5 served 1,996,677
+commands in 30 s under `redis-benchmark -t set,get -c 20`.
+
 ## Licenses
 
 The kernel and the repository are GPL-2.0-only (see `LICENSE`); `ebpfos-source.tar.gz`
