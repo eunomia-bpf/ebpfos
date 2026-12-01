@@ -4,7 +4,7 @@ Windows: a Native; b each service's own version in its own cgroup
 (direct queueing -> PostgreSQL, placement -> Redis, restricted wake_affine ->
 nginx); c direct queueing machine-wide; d placement machine-wide. Each
 publication is restored when its image-link exits, before the next window.
-Clients run in their own service's cgroup in every window.
+Clients run in the root cgroup in every window (each moves itself out of the cgroup image-link joined it to).
 """
 import argparse,csv,importlib.util,json,subprocess
 from pathlib import Path
@@ -12,6 +12,7 @@ HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('pg_run',HERE/'run.py')
 pg=importlib.util.module_from_spec(spec);spec.loader.exec_module(pg)
 base,read,interrupts=pg.base,pg.read,pg.interrupts
+host_window,uptime=pg.host_window,pg.uptime
 from tools.eval.workloads.applications import application_files
 SECONDS=40;ROUND=10000
 WINDOWS=('a','b','c','d')
@@ -19,7 +20,7 @@ GROUPS=dict(pg='postgres-point-read',redis='redis-wakeup',nginx='nginx-wakeup')
 
 def window_body(pg_warm,pg_timed,ng_warm,ng_timed,rd_warm,rd_timed):
     o=lambda s:s.replace('/output/','$o/')
-    join=lambda g:'echo 0 > /sys/fs/cgroup/'+GROUPS[g]+'/cgroup.procs\n'
+    root='echo 0 > /sys/fs/cgroup/cgroup.procs\n'
     stamp=lambda n:'cat /proc/interrupts > $o/interrupts-'+n+'\ncat /proc/uptime > $o/time-'+n+'\n'
     timed_pg=o(pg_timed).replace('--log-prefix=/tmp/pgbench','--log-prefix=/tmp/${w}-pgbench')
     round_=o(rd_timed).replace('-t set,get','-t $op').replace('-n 1000000','-n '+str(ROUND))
@@ -31,20 +32,22 @@ mkdir -p $o
 redis-cli -h 127.0.0.1 -p 6379 FLUSHDB SYNC > $o/redis-flush.txt 2>$o/redis-flush.stderr
 grep -qx OK $o/redis-flush.txt || echo 1 > $o/flush.bad
 cat /proc/self/cgroup > $o/control-cgroup
-( {join('pg')}{o(pg_warm)} ) & a=$!
-( {join('nginx')}{o(ng_warm)} ) & b=$!
-( {join('redis')}{o(rd_warm)} ) & c=$!
+( {root}{o(pg_warm)} ) & a=$!
+( {root}{o(ng_warm)} ) & b=$!
+( {root}{o(rd_warm)} ) & c=$!
 wait $a; wait $b; wait $c
 cat /proc/stat > $o/stat-start
-{stamp('start')}( {join('pg')}cat /proc/self/cgroup > $o/pg-client-cgroup
+{stamp('start')}( /bin/busybox sleep 15
+{pg.SNAPSHOT}) > $o/client-cgroups 2>&1 &
+( {root}cat /proc/self/cgroup > $o/pg-client-cgroup
 {timed_pg}
 echo $? > $o/database.rc
 {stamp('pg-end')}) & a=$!
-( {join('nginx')}cat /proc/self/cgroup > $o/nginx-client-cgroup
+( {root}cat /proc/self/cgroup > $o/nginx-client-cgroup
 {o(ng_timed).replace('-d30s','-d'+str(SECONDS)+'s')}
 echo $? > $o/nginx.rc
 {stamp('nginx-end')}) & b=$!
-( {join('redis')}cat /proc/self/cgroup > $o/redis-client-cgroup
+( {root}cat /proc/self/cgroup > $o/redis-client-cgroup
 rc=0
 redis-cli -h 127.0.0.1 -p 6379 INFO commandstats > $o/redis-stats-before
 read up _ < /proc/uptime
@@ -129,18 +132,6 @@ def parse_redis(raw):
                      rounds=n,errors=failed,rc=read(raw,'redis.rc').strip())
     return ops
 
-def host_window(a,start,end):
-    """Host load1 max and summed vCPU runqueue wait between two offsets from the window start marker."""
-    rows=[json.loads(l) for l in (a.out/'host-contention.jsonl').read_text().splitlines() if l.strip()]
-    t0=rows[0]['monotonic_ns']
-    sel=[r for r in rows if start<=(r['monotonic_ns']-t0)/1e9<=end]
-    if len(sel)<2:return dict(load1_max=None,wait_ms=None,samples=len(sel))
-    wait=lambda r:sum(v['schedstat'][1] for v in r['vcpus'])
-    return dict(load1_max=max(float(r['loadavg'].split()[0]) for r in sel),wait_ms=(wait(sel[-1])-wait(sel[0]))/1e6,samples=len(sel),span_s=(sel[-1]['monotonic_ns']-sel[0]['monotonic_ns'])/1e9)
-
-def uptime(raw,name):
-    t=read(raw,name).split();return float(t[0]) if t else None
-
 def steal(raw,name):
     for line in read(raw,name).splitlines():
         if line.startswith('cpu '):
@@ -174,7 +165,7 @@ def report(a):
             if text:
                 j=json.loads(text)
                 pubs[key]=dict(linked=j.get('linked_entries'),restored=j.get('restored_entries'),publication_error=j.get('publication_error'),restoration_error=j.get('restoration_error'),loaded=j.get('loaded_programs'),returncode=j.get('returncode'))
-        windows[w]=dict(launch_rc=read(raw,'launch.rc').strip(),publications=pubs,
+        windows[w]=dict(client_snapshot=pg.client_cgroups(raw),launch_rc=read(raw,'launch.rc').strip(),publications=pubs,
                         loader_lines=[l for l in read(raw,'loader.stdout').splitlines() if l.split('\t')[0] in ('linked','restored','publish','detach')],
                         loader_stderr=read(raw,'loader.stderr')[-400:],redis_flush_bad=bool(read(raw,'flush.bad')),
                         clients=dict(pg=read(raw,'pg-client-cgroup').strip(),nginx=read(raw,'nginx-client-cgroup').strip(),redis=read(raw,'redis-client-cgroup').strip()),
@@ -187,7 +178,7 @@ def report(a):
     with (a.out/'concurrent-metrics.csv').open('w',newline='') as f:
         wr=csv.DictWriter(f,fieldnames=cols,lineterminator='\n');wr.writeheader();wr.writerows(rows)
     print(json.dumps(result),flush=True)
-    return all(r['rc']=='0' and r['errors']==0 and r['requests']>0 for r in rows) and all(v['launch_rc']=='0' for v in windows.values())
+    return all(r['rc']=='0' and r['errors']==0 and r['requests']>0 for r in rows) and all(v['launch_rc']=='0' for v in windows.values()) and all(pg.clients_root(v['client_snapshot']) for v in windows.values())
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

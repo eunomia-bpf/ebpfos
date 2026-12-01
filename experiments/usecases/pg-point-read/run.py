@@ -8,6 +8,38 @@ base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
 from runtime.measure.native_trace import capture_start,capture_end
 from tools.eval.workloads.applications import SETUP,application_files,application_launch,parse,runtime_dependencies
 from tools.toolchain import HOME
+ARMS=('native','component','native2')
+SNAPSHOT=('for d in /proc/[0-9]*; do c=$(cat $d/comm 2>/dev/null) || continue; '
+ 'case $c in pgbench|wrk|redis-benchmark) echo "$c ${d#/proc/} $(cat $d/cgroup)";; esac; done\n')
+
+def prologue(arm,groups):
+    """Clients stay in the root cgroup: image-link joins its command to the selected cgroup before exec, so every phase moves itself out first and records where its clients run."""
+    servers=''.join('echo "server '+g+' $(cat /sys/fs/cgroup/'+g+'/cgroup.procs | /bin/busybox wc -l)"\n' for g in groups)
+    return ('echo 0 > /sys/fs/cgroup/cgroup.procs\ncat /proc/self/cgroup > /output/'+arm+'/phase-cgroup\n'
+            '( /bin/busybox sleep 8\n'+SNAPSHOT+servers+'/bin/busybox sleep 12\n'+SNAPSHOT+') > /output/'+arm+'/client-cgroups 2>&1 &\n')
+
+def uptime(raw,name):
+    stamp=read(raw,name).split()
+    return float(stamp[0]) if stamp else None
+
+def client_cgroups(raw):
+    clients={};servers={}
+    for line in read(raw,'client-cgroups').splitlines():
+        part=line.split(None,2)
+        if len(part)==3:(servers.setdefault(part[1],set()) if part[0]=='server' else clients.setdefault(part[0],set())).add(part[2])
+    return dict(clients={k:sorted(v) for k,v in clients.items()},servers={k:sorted(v) for k,v in servers.items()})
+
+def clients_root(found):
+    return bool(found['clients']) and all(v==['0::/'] for v in found['clients'].values())
+
+def host_window(a,start,end):
+    """Host load1 max and summed vCPU runqueue wait between two offsets from the window start marker."""
+    rows=[json.loads(l) for l in (a.out/'host-contention.jsonl').read_text().splitlines() if l.strip()]
+    t0=rows[0]['monotonic_ns']
+    sel=[r for r in rows if start<=(r['monotonic_ns']-t0)/1e9<=end]
+    if len(sel)<2:return dict(load1_max=None,wait_ms=None,samples=len(sel))
+    wait=lambda r:sum(v['schedstat'][1] for v in r['vcpus'])
+    return dict(load1_max=max(float(r['loadavg'].split()[0]) for r in sel),wait_ms=(wait(sel[-1])-wait(sel[0]))/1e6,samples=len(sel),span_s=(sel[-1]['monotonic_ns']-sel[0]['monotonic_ns'])/1e9)
 
 def prepare(a):
     files,script=base.prepare(1 if a.trace else 30)
@@ -20,12 +52,12 @@ def prepare(a):
         begin=script.index('pgbench --random-seed=42')
         end=script.index('cat /tmp/pg/data/postmaster.pid')
         window=script[begin:end]
-        for arm in ('native','component'):
+        for arm in ARMS:
             phase=window.replace('/output/','/output/'+arm+'/').replace('/tmp/pgbench','/tmp/'+arm+'-pgbench')
             for label,when in (('START','before'),('END','after')):
                 marker='echo CASE_REALTIME_'+label+' > /dev/console'
-                phase=phase.replace(marker,'/bin/busybox cat /proc/interrupts > /output/'+arm+'/interrupts-'+when+'\necho PGPOINT_'+arm.upper()+'_'+label+' > /dev/console')
-            phase='set -e\n'+phase+f'''
+                phase=phase.replace(marker,'/bin/busybox cat /proc/interrupts > /output/'+arm+'/interrupts-'+when+'\n/bin/busybox cat /proc/uptime > /output/'+arm+'/time-'+when+'\necho PGPOINT_'+arm.upper()+'_'+label+' > /dev/console')
+            phase='set -e\n'+prologue(arm,('postgres-point-read',))+phase+f'''
 for log in /tmp/{arm}-pgbench.*; do
  name=${{log##*/}}
  cp "$log" "/output/{arm}/${{name#{arm}-}}"
@@ -39,11 +71,12 @@ exit "$(cat /output/{arm}/database.rc)"
         add_package(a,files)
         shutdown=script[end:].replace('for log in /tmp/pgbench.*; do cp "$log" /output/; done','')
         script=script[:begin]+'''
-mkdir -p /sys/fs/bpf /output/native /output/component
+mkdir -p /sys/fs/bpf /output/native /output/component /output/native2
 /bin/busybox mount -t bpf bpf /sys/fs/bpf
 cat /sys/fs/cgroup/postgres-point-read/cgroup.procs > /output/postgres-server-pids
 for pid in $(cat /output/postgres-server-pids); do cat /proc/$pid/cgroup; done > /output/postgres-server-cgroups
 echo CASE_REALTIME_START > /dev/console
+cat /proc/uptime > /output/time-zero
 set +e
 /bin/sh /pg-native.sh
 native_rc=$?
@@ -51,9 +84,12 @@ echo "$native_rc" > /output/native/launch.rc
 /usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/postgres-point-read /switch/image.tsv -- /bin/sh /pg-component.sh > /output/publication.stdout 2>/output/publication.stderr
 component_rc=$?
 echo "$component_rc" > /output/component/launch.rc
+/bin/sh /pg-native2.sh
+native2_rc=$?
+echo "$native2_rc" > /output/native2/launch.rc
 echo CASE_REALTIME_END > /dev/console
 set -e
-'''+shutdown+'\n[ "$native_rc" = 0 ] && [ "$component_rc" = 0 ]\n'
+'''+shutdown+'\n[ "$native_rc" = 0 ] && [ "$component_rc" = 0 ] && [ "$native2_rc" = 0 ]\n'
     subprocess.run(['sh','-n'],input=script,text=True,check=True)
     for path in files.values():path.stat()
     (a.out/'launch-prepared.sh').write_text(script)
@@ -76,14 +112,16 @@ def interrupts(text):
     return result
 
 def report(a):
-    rows=[]
-    for arm in ('native','component'):
+    rows=[];zero=uptime(a.out/'run','time-zero')
+    for arm in ARMS:
         folder=a.out/'metrics'/arm;folder.mkdir(parents=True,exist_ok=True)
         link=folder/'run'
         if not link.exists():link.symlink_to((a.out/'run'/arm).resolve(),target_is_directory=True)
         metrics=base.report(folder)
         before=interrupts(read(link,'interrupts-before'));after=interrupts(read(link,'interrupts-after'))
         row=dict(arm=arm,**metrics)
+        start=uptime(link,'time-before');end=uptime(link,'time-after')
+        row['clients']=client_cgroups(link);row['host']=host_window(a,start-zero,end-zero)
         for name in ('CAL','RES'):
             row[name.lower()+'_delta']=after[name]-before[name] if name in before and name in after else None
         deltas=[row['cal_delta'],row['res_delta']]
@@ -100,7 +138,7 @@ def report(a):
     with (a.out/'cohort.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
     print(json.dumps(result),flush=True)
-    valid=all(r['benchmark_rc']=='0' and r['launch_rc']=='0' and r['failed_transactions']==0 and r['tps'] is not None and r['ipi_delta'] is not None and r['malformed_log_rows']==0 for r in rows)
+    valid=all(r['benchmark_rc']=='0' and r['launch_rc']=='0' and r['failed_transactions']==0 and r['tps'] is not None and r['ipi_delta'] is not None and r['malformed_log_rows']==0 and clients_root(r['clients']) for r in rows)
     valid=valid and result['launch_rc']=='0' and publication is not None and publication.get('returncode')==0
     valid=valid and publication.get('linked_entries')==1 and publication.get('restored_entries')==1 and publication.get('publication_error')==0 and publication.get('restoration_error')==0 and sum(publication.get('loaded_programs',{}).values())==1
     return valid
@@ -118,7 +156,7 @@ def main():
     files,script=prepare(a) if a.service=='postgres' else prepare_services(a)
     if a.prepare_only:
         print(json.dumps(dict(guest=False,files=len(files),shell_rc=0,trace=a.trace)));return
-    base.execute(a.tree,a.out,'native',dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),1 if a.trace else 70,files,script,sampled=False,timeout_seconds=300 if a.service=='postgres' else 600)
+    base.execute(a.tree,a.out,'native',dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),1 if a.trace else 70,files,script,sampled=False,timeout_seconds=900 if a.service=='postgres' else 2700)
     if a.trace:print(json.dumps(base.report(a.out)),flush=True)
     elif not (report(a) if a.service=='postgres' else report_services(a)):raise SystemExit(1)
 
@@ -168,7 +206,7 @@ def prepare_services(a):
     setup+='cat /proc/self/cgroup > /output/client-cgroup\n'
     for group in groups:
         setup+=f'for pid in $(cat /sys/fs/cgroup/{group}/cgroup.procs); do echo "$pid"; cat /proc/$pid/cgroup; done > /output/{group}-cgroups\n'
-    for arm in ('native','component'):
+    for arm in ARMS:
         phase='set -eu\n'
         if a.service=='redis':
             phase+='redis-cli -h 127.0.0.1 -p 6379 FLUSHDB SYNC > /output/redis-flush.txt 2>/output/redis-flush.stderr\n'
@@ -187,6 +225,7 @@ def prepare_services(a):
             phase+='(\n'+benchmark(pg_timed,'database')+') & pg_pid=$!\n'
             phase+='(\n'+benchmark(timed,'nginx')+') & http_pid=$!\nwait "$pg_pid"\nwait "$http_pid"\n'+endpoint('after')
         phase=phase.replace('/output/','/output/'+arm+'/').replace('/tmp/pgbench','/tmp/'+arm+'-pgbench')
+        phase=phase.replace('set -eu\n','set -eu\n'+prologue(arm,groups),1)
         if a.service=='pg-neighbour':
             phase+=f'''
 for log in /tmp/{arm}-pgbench.*; do
@@ -199,9 +238,10 @@ done
         subprocess.run(['sh','-n',str(path)],check=True);files['pg-'+arm+'.sh']=path
     add_package(a,files)
     script=setup+'''
-mkdir -p /sys/fs/bpf /output/native /output/component
+mkdir -p /sys/fs/bpf /output/native /output/component /output/native2
 /bin/busybox mount -t bpf bpf /sys/fs/bpf
 echo CASE_REALTIME_START > /dev/console
+cat /proc/uptime > /output/time-zero
 set +e
 /bin/sh /pg-native.sh
 native_rc=$?
@@ -210,9 +250,12 @@ echo "$native_rc" > /output/native/launch.rc
       ' /switch/image.tsv -- /bin/sh /pg-component.sh > /output/publication.stdout 2>/output/publication.stderr\n')+'''
 component_rc=$?
 echo "$component_rc" > /output/component/launch.rc
+/bin/sh /pg-native2.sh
+native2_rc=$?
+echo "$native2_rc" > /output/native2/launch.rc
 echo CASE_REALTIME_END > /dev/console
 set -e
-'''+shutdown+'\n[ "$native_rc" = 0 ] && [ "$component_rc" = 0 ]\n'
+'''+shutdown+'\n[ "$native_rc" = 0 ] && [ "$component_rc" = 0 ] && [ "$native2_rc" = 0 ]\n'
     subprocess.run(['sh','-n'],input=script,text=True,check=True)
     for path in files.values():path.stat()
     (a.out/'launch-prepared.sh').write_text(script)
@@ -236,8 +279,8 @@ def nginx_metrics(raw):
                 error_details=errors,command_rc=read(raw,'nginx.rc').strip())
 
 def report_services(a):
-    rows=[]
-    for arm in ('native','component'):
+    rows=[];hosts={};zero=uptime(a.out/'run','time-zero')
+    for arm in ARMS:
         raw=a.out/'run'/arm;current=[]
         if a.service=='redis':
             for op in ('set','get'):
@@ -267,7 +310,7 @@ def report_services(a):
         for row in current:
             prefix='redis-'+row['operation'].lower()+'-' if a.service=='redis' else 'nginx-' if a.service=='nginx' else ''
             before=interrupts(read(raw,prefix+'interrupts-before'));after=interrupts(read(raw,prefix+'interrupts-after'))
-            row.update(case=a.service,arm=arm)
+            row.update(case=a.service,arm=arm,clients=client_cgroups(raw))
             for name in ('CAL','RES'):
                 key=name.lower();value=after[name]-before[name] if name in after and name in before else None
                 row[key+'_delta']=value
@@ -278,15 +321,17 @@ def report_services(a):
                 stamp=read(raw,prefix+'time-'+label).split()
                 row['guest_time_'+label]=float(stamp[0]) if stamp else None
             rows.append(row)
+        mine=[r for r in rows if r['arm']==arm]
+        hosts[arm]=host_window(a,min(r['guest_time_before'] for r in mine)-zero,max(r['guest_time_after'] for r in mine)-zero)
     publication=json.loads(read(a.out/'run','publication.json') or 'null')
-    result=dict(case=a.service,rows=rows,publication=publication,launch_rc=read(a.out/'run','launch.rc').strip(),
+    result=dict(case=a.service,rows=rows,host_windows=hosts,publication=publication,launch_rc=read(a.out/'run','launch.rc').strip(),
                 contention=json.loads((a.out/'contention.json').read_text()))
     (a.out/'service-result.json').write_text(json.dumps(result,indent=2)+'\n')
     columns=list(dict.fromkeys(k for row in rows for k in row))
     with (a.out/'service-metrics.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=columns,lineterminator='\n');writer.writeheader();writer.writerows(rows)
     print(json.dumps(result),flush=True)
-    valid=all(row['command_rc']=='0' and row['errors']==0 and row['requests']>0 and row['ipi_per_request'] is not None and not row.get('client_error_text',False) and not row['error_details'].get('malformed',0) for row in rows)
+    valid=all(row['command_rc']=='0' and row['errors']==0 and row['requests']>0 and row['ipi_per_request'] is not None and not row.get('client_error_text',False) and not row['error_details'].get('malformed',0) and clients_root(row['clients']) for row in rows)
     return valid and result['launch_rc']=='0' and publication is not None and publication.get('returncode')==0 and publication.get('linked_entries')==1 and publication.get('restored_entries')==1 and publication.get('publication_error')==0 and publication.get('restoration_error')==0 and sum(publication.get('loaded_programs',{}).values())==1
 
 if __name__=='__main__':main()
