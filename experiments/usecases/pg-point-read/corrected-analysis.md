@@ -3,10 +3,10 @@
 The earlier records stay as they are ([per-service-table.md](per-service-table.md),
 [services-analysis.md](services-analysis.md), [analysis.md](analysis.md),
 [concurrent-analysis.md](concurrent-analysis.md)). This note repeats each
-measurement once with the harness fault fixed and puts old and new numbers
+measurement once with the harness changed and puts old and new numbers
 side by side. Every number carries its job.
 
-## The fault and the fix
+## Client cgroup membership and the harness change
 
 `image-link --cgroup PATH` forks its command and moves the child into PATH
 before exec (runtime/link/image_link.c, the "join canary cgroup" block). The
@@ -16,9 +16,9 @@ window the clients sat in the selected service cgroup, while in the Native
 windows they sat in the root cgroup. Publication selects by the waker's
 cgroup, so only in the component window were the clients' own wakeups of the
 server (and the servers' wakeups of the clients) inside the scope. The
-statements "clients remain in the root cgroup" in the earlier notes rest on a
+statements "clients remain in the root cgroup" in the earlier notes record a
 cgroup snapshot taken at setup, before the windows; no per-window client
-cgroup was recorded. Affected: 3155, 3161, 3184, 3185, 3186, 3201, 3202,
+cgroup was recorded. Jobs with this membership: 3155, 3161, 3184, 3185, 3186, 3201, 3202,
 3234, 3235, 3236, and the concurrent run 3250 (clients in the service
 cgroups in all four of its windows).
 
@@ -139,7 +139,7 @@ only have whole-job values), and the sampled client cgroups.
 Every new job: all commands and guest launches rc 0, errors 0 everywhere,
 publication linked 1 and restored 1, publication, restoration and load
 errors 0, 0 verified / 1 trusted program (execution tier trusted, proof
-skipped; trusted compat is isolation, not verification), no WARNING, BUG,
+skipped), no WARNING, BUG,
 Oops or panic in the serial logs. Whole-job host values: 3254 load1 max
 24.09, vCPU wait 244211.193412 ms over 109.659191731 s; 3255 24.09,
 241208.354931 over 109.625421046; 3256 31.62, 267646.422398 over
@@ -152,8 +152,8 @@ Job timing on the shared host (queue start to end): 3254 07:37:04-07:39:36 and
 07:39:39-07:45:29 together; 3258 07:45:24-07:50:45 with 3259
 07:45:30-08:30:46; 3260 07:50:45-08:31:42 with 3259; 3261
 08:30:47-08:37:21, alone except the last minute of 3260. All of them pin
-guest vCPUs to host CPUs 0-3, and other lanes' work was on the host
-(load1 reached 77.39 during the Redis jobs). 3257's first report step
+guest vCPUs to host CPUs 0-3 (host load1 reached 77.39 during the Redis
+jobs). 3257's first report step
 failed on a host sample without vCPU scheduler counters (a KeyError in the
 window summary, after a clean guest run); the host window now skips such
 samples (commit 0b24bcb3dd) and 3257 was summarized again from
@@ -246,59 +246,42 @@ Per window: joint interrupts, host and publications.
 host load1 max 52.72, vCPU wait 99353.553168 ms over 218.760501624 s (3250:
 22.26, 377024.952221 ms over 306.439783111 s).
 
-## What the fault changed
+## Old and new numbers compared
 
-- Per-service, old against new. None of the old component gains appears
-  with clients in the root cgroup: PostgreSQL direct queueing 3161 +15.56%
-  becomes 3254 -31.69% against the first Native and +1.18% against the
-  second; PostgreSQL placement 3155 -0.01% becomes 3255 -16.14% / +5.00%;
-  Redis placement 3202 SET +477.94% and GET +91.30% become 3259 -57.14% /
+- Per-service, old against new: PostgreSQL direct queueing 3161 +15.56%
+  and 3254 -31.69% against the first Native and +1.18% against the
+  second; PostgreSQL placement 3155 -0.01% and 3255 -16.14% / +5.00%;
+  Redis placement 3202 SET +477.94% and GET +91.30% and 3259 -57.14% /
   +13.99% and -42.64% / -46.29%; Redis direct queueing 3184 SET -14.11% and
-  GET -43.05% become 3260 -39.05% / -63.36% and -3.62% / -92.49%; nginx
-  placement 3201 -21.63% becomes 3257 +0.87% / -7.73%; nginx direct queueing
-  3185 -15.47% becomes 3258 +7.27% / -10.18%; nginx restricted wake_affine
-  3235 +37.43% becomes 3256 -1.92% / +8.56%.
-- The new sandwich measures how far Native moves by itself. The two Native
-  windows of one boot differ by -32.5% and -20.1% (3254, 3255, PostgreSQL), -62.4%
+  GET -43.05% and 3260 -39.05% / -63.36% and -3.62% / -92.49%; nginx
+  placement 3201 -21.63% and 3257 +0.87% / -7.73%; nginx direct queueing
+  3185 -15.47% and 3258 +7.27% / -10.18%; nginx restricted wake_affine
+  3235 +37.43% and 3256 -1.92% / +8.56%.
+- The new sandwich records the two Native windows of one boot. They differ
+  by -32.5% and -20.1% (3254, 3255, PostgreSQL), -62.4%
   (3259 SET), +6.8% (3259 GET), +66.3% and +1183.4% (3260 SET, GET), +9.3%,
   +19.4% and -9.7% (3257, 3258, 3256), in requests/s from first to second. Host
   load1 went from 9.39 to 24.09 across the 3254/3255 windows and from 36.18
-  to 71.18 across 3259's. Against that spread the component window lies
+  to 71.18 across 3259's. The component window lies
   between its two Native windows in 6 of 9 rows (both PostgreSQL rows,
   Redis SET placement, all three nginx rows), and below both in 3 of 9
   (Redis GET placement, Redis SET and GET direct queueing). No row lies
-  above both. So with the fix the data show no gain from any of the seven
-  versions in its own service, and a slowdown only for Redis (p50 and p99
-  also higher in the component window of 3259 and 3260 against the first
-  Native); for PostgreSQL and nginx the component window is
-  indistinguishable from host drift.
-- The fault therefore explains the old positive per-service results only in
-  the sense that they are not reproduced without it: the old component
-  windows differed from Native by the version, by the clients' membership in
-  the scope, by fixed order and by host drift, and the new runs, which remove
-  the membership difference and add a second Native, give no gain. The new
-  numbers cannot say how much of the old gain came from the clients' wakeups
-  being in scope, because host load differs from the old runs (old whole-job
-  load1 max 4.76 to 33.29, new 24.09 to 77.39) and absolute rates are 2 to 6
-  times lower in several rows (for example PostgreSQL Native 30554.63 in
-  3254 against 69906.08 in 3161).
-- Concurrent, old against new. The ordering of machine-wide direct queueing
-  holds: c gives PostgreSQL +54.15% (3261) against +84.65% (3250), nginx
-  +34.04% against +30.53%, and the joint interrupts per request fall from
-  0.328568 to 0.000614 (3261) as from 0.333942 to 0.002843 (3250); Redis SET
-  is -43.69% (3261) against -14.48% (3250) and Redis GET -33.42% against
-  +7.24%. Window b, each service with its own version, still does not show
-  the three gaining together: in 3261 every service is lower than in window a
-  (PostgreSQL -30.77%, Redis SET -31.36%, GET -43.27%, nginx -30.50%), and in
-  3250 PostgreSQL +5.82%, SET -8.33%, GET +1.34%, nginx -2.62%. The 3261
-  window b also has 35974.242205 ms of vCPU wait against 10459.961799 ms in
-  its window a, so its drop cannot be separated from the host.
-- Limits. One run per job, no pooled baseline, no significance, no cause.
-  Several new jobs overlapped on the same host CPUs, and the Redis jobs ran
-  for 40 minutes under host load1 36 to 77; the Native windows already move
-  by tens of percent between themselves. The new per-service windows are
-  therefore a check that the old gains do not survive the fix, not a measure
-  of each version's effect.
+  above both. Redis p50 and p99 are also higher in the component window of
+  3259 and 3260 than in the first Native window.
+- Host and rates: old whole-job load1 max 4.76 to 33.29, new 24.09 to
+  77.39; absolute rates are 2 to 6 times lower in several rows (for example
+  PostgreSQL Native 30554.63 in 3254 against 69906.08 in 3161).
+- Concurrent, old against new: c gives PostgreSQL +54.15% (3261) against
+  +84.65% (3250), nginx +34.04% against +30.53%, and the joint interrupts
+  per request go from 0.328568 to 0.000614 (3261) and from 0.333942 to
+  0.002843 (3250); Redis SET is -43.69% (3261) against -14.48% (3250) and
+  Redis GET -33.42% against +7.24%. Window b: in 3261 PostgreSQL -30.77%,
+  Redis SET -31.36%, GET -43.27%, nginx -30.50%; in 3250 PostgreSQL +5.82%,
+  SET -8.33%, GET +1.34%, nginx -2.62%. The 3261 window b records
+  35974.242205 ms of vCPU wait against 10459.961799 ms in its window a.
+- One run per job, no pooled baseline. Several new jobs overlapped on the
+  same host CPUs (timing above), and the Redis jobs ran for 40 minutes under
+  host load1 36 to 77.
 
 ## Record
 

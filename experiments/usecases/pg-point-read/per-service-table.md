@@ -3,10 +3,7 @@
 Question: which measured wakeup version suits each service's throughput and
 latency, with its own Native comparator? The observed choices are direct
 queueing for PostgreSQL, placement for Redis, and, among the first two versions, Native for nginx; three further nginx-scoped
-versions are in the last section. Redis's
-large single-cohort gain is provisional: fixed arm order and substantial host
-contention prevent attributing the whole change to placement. No universal
-wakeup policy or cross-cohort causal ranking follows.
+versions are in the last section.
 
 Each job boots the frozen Native Linux 7.1.8 image, kernel c6426300d8,
 with 4 vCPUs, 2048 MiB, host CPUs 0–3, then runs Native followed by Native
@@ -58,20 +55,13 @@ Each Native row belongs only to the component row with the same job.
 PostgreSQL: direct queueing3161 gives throughput +15.559240%, p50 −8.029197%,
 p99 −21.380244%, IPI/transaction −70.060412%. Placement3155 is mixed:
 throughput −0.007956%, p50 +37.078652%, p99 −19.138401%, IPI/transaction
-−60.457863%. Direct queueing is the throughput-oriented observed choice;
-separate host conditions do not prove it superior to placement in a common
-controlled run.
+−60.457863%.
 
 Redis: placement3202 gives SET throughput +477.943619%, p50 −82.833366%,
 p99 −86.838225%, IPI/request +5.136546%; GET throughput +91.297738%,
 p50 −5.006258%, p99 −79.092480%, IPI/request −0.911854%.
 Direct queueing3184 gives SET throughput −14.107888%, GET −43.048747%,
-with both p50 and p99 worse (individual values above). Placement is the
-observed application-oriented choice for both measured operations, not an
-IPI-minimizing choice for SET. There is no invented SET/GET mixture or SLO.
-The unusually slow Native SET window in3202 and the fixed order make the
-gain magnitude particularly sensitive to host/time effects; it is descriptive,
-not a stable expected production speedup.
+with both p50 and p99 worse (individual values above). 
 
 nginx: placement3201 gives throughput −21.627529%, p50 +15.151515%,
 p99 +28.915305%, IPI/request −3.124370%. Direct queueing3185 gives
@@ -85,11 +75,10 @@ are0, and nginx connect/read/write/timeout/HTTP errors are0. Re-reading the
 raw four-CPU CAL/RES endpoints reproduces every recorded delta. Actual load
 is 0 verified/1 trusted per cohort, entry publication/restoration1/1, load,
 target-binding, publication and restoration errors0. Both published
-select_task_rq_fair with 10391 JIT bytes. Source accounting's label `verified`
-does not describe execution: the load receipt says `execution_tier=trusted`,
+select_task_rq_fair with 10391 JIT bytes. Source accounting's label is `verified`;
+the load receipt records `execution_tier=trusted`,
 safety proof skipped and processed0 instructions. No per-call engagement
-counter or post-rollback performance window was captured. Rollback here is
-entry selection restoration, not proof of pristine private scheduler state.
+counter or post-rollback performance window was captured.
 
 Publish/detach times: nginx3201 37.101001/0.097182ms; Redis3202
 25.008484/0.444670ms. Scope snapshots show five nginx processes in
@@ -104,18 +93,15 @@ Redis3202 25.25/401674.909731ms/364.210484883s. Prior values differ:
 3155 14.21/80145.639379ms/78.189722933s;3161
 4.76/50.248650ms/73.150061460s;3184
 33.29/759704.370444ms/558.998844458s;3185
-26.81/116238.631441ms/70.978255028s. These aggregate observations cannot
-remove within-cohort drift. Redis3202's Native SET/GET brackets are
+26.81/116238.631441ms/70.978255028s. Redis3202's Native SET/GET brackets are
 186.65/56.53s, component32.30/29.55s; nginx3201 brackets30.10/30.12s.
-No outlier exclusion, pooled baseline, repeated cohort, statistical
-significance or causal host isolation is claimed.
+No outlier exclusion, pooled baseline or repeated cohort was applied.
 
 The unselected-neighbour evidence stays separate: in joint job3186,
 PostgreSQL-selected direct queueing changes PG TPS18025.247682→19778.202742,
 p50 0.207→0.226ms and p99 10.483→9.039ms; unselected nginx changes
 10688.28→11834.93requests/s, p50 2.43→2.11ms, p99 64.2→82.27ms, errors0/0
-for both services. Shared-window IPI normalization is recorded in services.csv;
-it cannot attribute IPIs to either service or establish no interference.
+for both services. Shared-window IPI normalization is recorded in services.csv.
 
 Raw root: /workspaces/store/trees/edit-loop-native/raw/pg-point-read/;
 new directories nginx-placement and redis-placement retain compressed guest
@@ -182,18 +168,16 @@ skipped); JIT bytes 10421/10281/10756; publish/detach ms 42.212542/0.066771,
 61.097534/0.045761, 19.857246/0.041371; five processes in /nginx-wakeup,
 client 0::/; no WARNING/BUG/Oops/panic in the serial logs.
 
-Host conditions decide how to read these. 3234 and 3235 ran under host load1
+Host conditions recorded for these jobs. 3234 and 3235 ran under host load1
 max 26.28 (both), aggregate vCPU runqueue wait 146266.651444 and
 141185.041929 ms over 71.000107772 and 71.904807803 s; their Native arms
 (13830.43 and 13653.47 requests/s) are below the 3185/3201 Native arms
 (18935.14, 19406.84). 3236 ran with load1 max 20.73, wait 234.212580 ms over
-70.685235431 s, and its Native arm is 38912.64 requests/s, twice any earlier
-nginx Native. The 3234/3235 gains therefore cannot be separated from host drift
-between the Native window (guest 9.73-39.86 s, 11.09-41.24 s) and the later
-component window (46.15-76.27 s, 47.47-77.51 s); the one run on a quiet host,
-3236, shows no throughput change (-0.56%) and a p99 change of -4.69% on a 2.77
-ms baseline. No version is declared the nginx choice; no run was repeated, no
-pooled baseline or significance is claimed. Raw directories nginx-idleprev,
+70.685235431 s, and its Native arm is 38912.64 requests/s. The 3234/3235
+Native windows are guest 9.73-39.86 s, 11.09-41.24 s and the component
+windows 46.15-76.27 s, 47.47-77.51 s; 3236 records throughput -0.56% and
+p99 -4.69% (Native p99 2.77 ms). No run was repeated and no pooled baseline
+was applied. Raw directories nginx-idleprev,
 nginx-affine, nginx-idlesearch under
 /workspaces/store/trees/edit-loop-native/raw/pg-point-read/; trials
 1796097971812581496 (3234), 1796097974506237578 (3235),

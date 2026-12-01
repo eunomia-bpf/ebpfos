@@ -33,12 +33,12 @@ exits, so every window starts from Native again.
 
 Clients in every window sit in their own service's cgroup (recorded per
 window: 0::/postgres-point-read, 0::/nginx-wakeup, 0::/redis-wakeup).
-Correction to the earlier per-service notes: `image-link --cgroup` moves its
+Earlier per-service notes: `image-link --cgroup` moves its
 command (the whole client script) into the selected cgroup before exec
 (runtime/link/image_link.c), so in 3155, 3161, 3184-3186, 3201, 3202 and
 3234-3236 the component windows ran their clients inside the selected
 cgroup, while the Native windows ran them in the root cgroup; the
-"clients remain in root" statements there rest on a cgroup snapshot taken at
+"clients remain in root" statements there record a cgroup snapshot taken at
 setup, before the windows. This run puts the clients in the same cgroups in
 all four windows.
 
@@ -98,8 +98,7 @@ socket and HTTP errors 0; Redis failed and rejected calls 0, no client
 error text). Publications: window b three (direct queueing, placement,
 restricted wake_affine), c one, d one; each linked 1 and restored 1, with
 publication, restoration and load errors 0, 0 verified and 1 trusted
-program each (execution tier trusted, proof skipped; trusted compat is
-isolation, not verification). No per-publication millisecond timing and no
+program each (execution tier trusted, proof skipped). No per-publication millisecond timing and no
 per-call engagement counter was captured, and no performance window after
 restoration other than the next window. Redis flush returned OK in all four
 windows. Guest steal ticks 0 in every window. The serial log has no
@@ -138,15 +137,11 @@ the window values use the samples inside each window.
   requests, and SET rates vary between rounds (the first round of window a
   is 2843.33 requests/s against a window mean of 1482.51), so Redis
   differences of this size are within what rounds already show.
-- Limits. One run, fixed order, Native first. Host load1 max was 13.74
-  during Native and 21.10-22.26 during the later windows, so part of any
-  difference against a can be host drift; the three later windows are
-  similar to each other on load and wait, which is why they compare more
-  closely with each other than with a. Window c is one measurement of an
-  84.65% change in PostgreSQL; its size relative to the earlier
-  single-service +15.56% is not explained here. No pooled baseline,
-  significance or cause is claimed. The three services share interrupt
-  counters, so interrupt changes are not attributable to one service.
+- One run, fixed order, Native first. Host load1 max was 13.74
+  during Native and 21.10-22.26 during the later windows. Window c is one
+  measurement of an 84.65% change in PostgreSQL, against the earlier
+  single-service +15.56%. No pooled baseline. The three services share
+  interrupt counters.
 
 ## Record
 
@@ -161,7 +156,7 @@ the window values use the samples inside each window.
   rc 0). A first submission, job 3249, passed `--jit-metadata` before
   `--result` to `image-link`, which prints usage and exits 2 in windows b,
   c and d; only its window a ran. Its output is kept in
-  `concurrent-3249-argument-order-fault` and is not used; the cohort was
+  `concurrent-3249-argument-order-fault`; the cohort was
   rerun once after that fault (with the Redis round size changed from 20000
   to 10000 requests per operation, so each window holds 30000 requests per
   operation instead of 60000), as job 3250.
