@@ -102,5 +102,6 @@
     "corrected_returncode": 0,
     "receipt": "/workspaces/store/queue/job-2535/trials/1796087127872309910/receipt.json",
     "new_guest": false
-  }
+  },
+  "delivered_result_commit": "52c65b95cc"
 }
