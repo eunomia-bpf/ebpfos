@@ -180,9 +180,9 @@
   "selected_group": "kvm",
   "selected_memory_gib": 12.0,
   "cli_dry_run_returncode": 0,
-  "results_pending": true,
-  "worker_cc_ld_ar_lines": null,
-  "actual_c_frontends": null,
+  "results_pending": false,
+  "worker_cc_ld_ar_lines": 0,
+  "actual_c_frontends": 0,
   "source_patch": {
     "constructor_hooks": 1,
     "common_final_free_hooks": 1,
@@ -190,5 +190,10 @@
     "operations_maps": 0,
     "side_maps": 1
   },
-  "guest_submitted": false
+  "guest_submitted": false,
+  "returncode": 1,
+  "elapsed_seconds": 1.342500338,
+  "frontend_attempts": 1,
+  "component_entries": 0,
+  "diagnostic": "LLVM pass loader: Plugin entry point not found in existing frontend declaration plugin"
 }

@@ -1,0 +1,23 @@
+{
+  "job": 2546,
+  "returncode": 1,
+  "seconds": "1.342500338",
+  "CC": 0,
+  "LD": 0,
+  "AR": 0,
+  "frontend_attempts": 1,
+  "frontend_completed": 0,
+  "component_entries": 0,
+  "guest_runs": 0,
+  "diagnostic": "LLVM pass loader: Plugin entry point not found in existing frontend declaration plugin",
+  "frontend_exit": 2,
+  "bitcode_present": false,
+  "source_new_bitcode_present": false,
+  "image_build": false,
+  "tool_build": false,
+  "actual_worker_counts": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}
