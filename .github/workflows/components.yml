@@ -5,6 +5,7 @@ on:
     paths:
       - 'runtime/**'
       - 'tools/**'
+      - 'examples/**'
       - 'tests/compiler/cases.json'
       - 'conftest.py'
       - 'pytest.ini'
@@ -16,6 +17,7 @@ on:
     paths:
       - 'runtime/**'
       - 'tools/**'
+      - 'examples/**'
       - 'tests/compiler/cases.json'
       - 'conftest.py'
       - 'pytest.ini'
@@ -37,6 +39,7 @@ jobs:
           sparse-checkout: |
             runtime
             tools
+            examples
             tests/compiler
             .github
       - name: Install command and test dependencies
@@ -48,6 +51,7 @@ jobs:
         run: >-
           make test PYTHON=.venv/bin/python
           PYTEST_ARGS='-p no:tools.eval.function_receipts runtime/tests/test_cli.py
+          runtime/tests/test_examples.py
           runtime/tests/test_kvm_guest.py::GuestLifecycle::test_controller_sigkill
           runtime/tests/test_kvm_guest.py::GuestLifecycle::test_shell_controller_sigkill
           tools/eval/whole_image/test_cache.py'
