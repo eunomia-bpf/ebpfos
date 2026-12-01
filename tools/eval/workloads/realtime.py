@@ -215,7 +215,7 @@ def execute(tree, output, image, config, seconds, files, script, sampled=False, 
             worker.start()
         try:
             guest(Path(scratch), output, boot_image, files,
-                  script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'],
+                  script, 'run', cpus=config['threads'], memory_mib=config['guest_memory_mib'], reserve_mib=config.get('reserve_mib',12*1024),
                   extra_qemu_args=('-qmp', f'unix:{qmp},server=on,wait=off',
                                    *config.get('extra_qemu_args',())),
                   timeout_seconds=timeout_seconds or seconds+180,
