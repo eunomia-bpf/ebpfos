@@ -86,3 +86,29 @@ replayed. The next step is the existing producer followed by normal guest
 verification of each resulting component; reply comparisons and a single
 matched cohort are pending full verified admission.
 Raw: /workspaces/store/trees/edit-loop-native/raw/verifyfast-20261201/baseline-memcached-verdicts/verifications.json.
+
+## Normal check after accept guards, job 3177
+
+Job 3177 completed with queue and receipt rc0 on frozen Native
+c6426300d8, 4 vCPUs, 2048 MiB, --verify-only and no trusted retry.
+The complete, untruncated normal diagnostics report:
+
+| Program | Normal result | Instruction | Category | Message |
+|---|---|---:|---|---|
+| inet_accept | rejected, errno -13 | 153 | pointer_provenance | R1 invalid mem access 'untrusted_ptr_or_null_' |
+| tcp_close | verified | none | verified | no terminating verifier diagnostic |
+
+The first accept-prefix guards pass. The next refusal is the nullable
+sk_prot read inside the inlined sk_stream_memory_free predicate, after
+request matching. The common receive source now retains the original
+queued-bytes/sndbuf predicate and optional protocol stream_memory_free
+callback, capturing sk_prot once and checking it before dereference.
+A null protocol delegates without consuming the request or queuing a reply.
+The kernel checker, image and Native base are unchanged.
+
+This is one additional source adjustment, pending a new normal guest
+check; it establishes neither full verified admission nor reply equality
+for the changed component. The previous version has one verified and one
+refused program, so no verified-component cohort is run for this version.
+No new throughput or p99 observation exists.
+Raw: /workspaces/store/trees/edit-loop-native/raw/verifyfast-20261201/pointer-memcached-verdicts/verifications.json.

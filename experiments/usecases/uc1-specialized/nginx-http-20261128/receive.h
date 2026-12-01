@@ -47,6 +47,7 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
 {
  struct tcp_sock *tp = tcp_sk(sk);
  struct sk_buff *input, *reply;
+ struct proto *prot;
  unsigned int zero = 0;
  struct rc_config *cfg;
  struct rc_stats *stats;
@@ -84,7 +85,12 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
 #endif
  /* Linear atomic skb uses the stock TCP headroom,checksum,queue and memory
   * accounting APIs. Nothing is consumed on allocation/memory refusal. */
- if (!sk_stream_memory_free(sk)) goto delegate;
+ if (READ_ONCE(sk->sk_wmem_queued) >= READ_ONCE(sk->sk_sndbuf)) goto delegate;
+ prot = READ_ONCE(sk->sk_prot);
+ if (!prot) goto delegate;
+ if (prot->stream_memory_free &&
+     !INDIRECT_CALL_INET_1(prot->stream_memory_free, tcp_stream_memory_free, sk, 0))
+  goto delegate;
  reply = alloc_skb_fclone(MAX_TCP_HEADER + cfg->response_len, GFP_ATOMIC);
  if (!reply) goto delegate;
  reply->truesize = SKB_TRUESIZE(skb_end_offset(reply));
