@@ -10,7 +10,7 @@ MIX=next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith('memcached-mi
 def option(name,default):
  return next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith(name+'=')),default)
 # Client concurrency and the peer wrk neighbour are explicit: the corrected protocol is a saturating client with the measured service alone in its window.
-CONNECTIONS=int(option('connections','32'));PEER=option('peer','0')=='1';SECONDS=int(option('seconds','30'));INTERVAL=option('interval','0');TRACE=option('trace','0')=='1'
+CONNECTIONS=int(option('connections','32'));PEER=option('peer','0')=='1';SECONDS=int(option('seconds','30'));INTERVAL=option('interval','0');TRACE=option('trace','0');BATCH=option('batch','0')=='1'
 JIFFIES=['user','nice','system','idle','iowait','irq','softirq','steal']
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def read_memcached_response(stream,head=False):
@@ -88,10 +88,11 @@ def net_counters():
 
 
 def service_measure(result,runner,name,seconds=SECONDS):
- before=guest_cpu();net_before=net_counters();tracer=None
- if TRACE:
-  import stall_trace,threading
-  tracer=threading.Thread(target=stall_trace.window,args=(1.0,1.0,OUT));tracer.start()
+ trace_status=None
+ if TRACE!='0':
+  import stall_trace
+  trace_status=stall_trace.start(TRACE)
+ before=guest_cpu();net_before=net_counters()
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')
  started=time.monotonic()
  if PEER:
@@ -103,7 +104,7 @@ def service_measure(result,runner,name,seconds=SECONDS):
  result['benchmark_seconds']=time.monotonic()-started;result['guest_cpu_jiffies']=dict(zip(JIFFIES,[b-a for a,b in zip(before,guest_cpu())]))
  result['peer']=PEER;result['connections']=CONNECTIONS;result['seconds']=seconds
  net_after=net_counters();result['net_counters_delta']={key:net_after[key]-value for key,value in net_before.items()if net_after.get(key,value)!=value}
- if tracer:tracer.join()
+ if trace_status:stall_trace.finish(OUT,trace_status)
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_END\n')
  return next((command['returncode']for command in commands if command['returncode']),0)
 
@@ -344,7 +345,7 @@ def guest_cpu():
 def run_dnsperf(seconds,name):
  # 16 connections with one outstanding query each: enough concurrency that the client does not pace a 4-vCPU guest's server, and no pipelining (pipelined input is delegated to the service by the component).
  command=['dnsperf','-m','tcp','-s','127.0.0.1','-p','5353','-d','/tmp/dns-queries.txt','-l',str(seconds),'-T','4','-c','16','-q','16','-O','latency-histogram']+(['-S',INTERVAL]if INTERVAL!='0'else[])
- client=run_client(command,name,batch=True);rc=client['returncode']
+ client=run_client(command,name,batch=BATCH);rc=client['returncode']
  text=(OUT/(name+'.txt')).read_text()
  def number(label):
   found=re.search(re.escape(label)+r'\s*:\s*([0-9]+(?:\.[0-9]+)?)',text,re.I)
