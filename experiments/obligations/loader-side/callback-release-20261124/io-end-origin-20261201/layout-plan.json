@@ -180,5 +180,25 @@
   "previous_log_bytes": {
     "producer/frontend.log": 22770,
     "producer/lower.log": 870
-  }
+  },
+  "job": 2548,
+  "trial": "1796101438314498410",
+  "receipt": "/workspaces/store/queue/job-2548/trials/1796101438314498410/receipt.json",
+  "source_commit": "16c6408a27",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/obligations/loader-side/callback-release-20261124/io-end-origin-20261201/prepare.py",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201"
+  ],
+  "request_matches_command": true,
+  "selected_lane": "USECASE",
+  "selected_group": "kvm",
+  "selected_memory_gib": 12.0,
+  "worker_cc_ld_ar_lines": null,
+  "actual_side_payload_bytes": null,
+  "actual_complete_original_types": null
 }
