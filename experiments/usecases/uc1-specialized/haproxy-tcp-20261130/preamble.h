@@ -2,6 +2,7 @@
 #include <net/tcp.h>
 #include <linux/bpf.h>
 #include <linux/skmsg.h>
+#include <linux/sock_diag.h>
 #include <linux/workqueue.h>
 #define PX_SLOTS 4096
 struct px_control { u32 enabled, next_slot; u64 captured, promoted, refused;
