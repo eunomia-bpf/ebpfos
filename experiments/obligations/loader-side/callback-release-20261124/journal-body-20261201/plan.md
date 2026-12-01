@@ -54,5 +54,6 @@ retain the actual hit, 1,228 slots/614 distinct programs, and ended worker
 CC/LD/AR 0/0/0. `collect-plan.json` describes host-only collection of complete
 application outputs, same-boot BTF and per-ID joins. It invokes the existing
 application exporter and queue-boundary reader, then joins their evidence to
-the saved debugger bytes. Its CLI dry run returns 0. Collection remains
-pending; no additional guest or producer is requested.
+the saved debugger bytes. Its CLI dry run returns 0. Collection completed in host job 2543. [Full results](results-2542/analysis.md)
+are published in 461b0a5d93; both jobs are terminal. No additional guest or
+producer was run.

@@ -1,0 +1,2 @@
+native_job,host_job,native_returncode,host_returncode,native_elapsed_seconds,host_elapsed_seconds,worker_CC_LD_AR,hardware_hits,program_pointer_slots,unique_text_programs,paired_identical_pointers,aux_refcnt,program_read_errors,ID_join_missing,BTF_offset_disagreements,published_table_only_programs_outside_array,unpublished_programs,table_count_in_header,complete_application_builds,key_mismatches,postgres_check_rc
+2542,2543,0,0,1413.394364904,6.761135784,0,1,1228,614,614,5,0,0,0,186,42,36,42,0,0

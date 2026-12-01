@@ -1,0 +1,274 @@
+{
+  "builds": [
+    {
+      "file": "build-metrics-41.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-40.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-39.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-38.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-37.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-36.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-35.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-34.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-33.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-32.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-31.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-30.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-29.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-28.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-27.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-26.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-25.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-24.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-23.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-22.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-21.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-20.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-19.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-18.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-17.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-16.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-15.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-14.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-13.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-12.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-11.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-10.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-9.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-8.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-7.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-6.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-5.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-4.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-3.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-2.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-1.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    },
+    {
+      "file": "build-metrics-0.json",
+      "returncode": 0,
+      "elf_returncode": 0,
+      "validation_returncode": 0
+    }
+  ],
+  "build_count": 42,
+  "build_errors": 0,
+  "elf_errors": 0,
+  "validation_errors": 0,
+  "statuses": {
+    "segment-pg-check.rc": "0\n",
+    "segment-pg-check.txt": "",
+    "segment-build-loop.rc": "0\n"
+  },
+  "console_findings": 0,
+  "work_layout_records": 2,
+  "work_layout_disagreements": 0,
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  }
+}

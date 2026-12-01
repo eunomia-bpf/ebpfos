@@ -1,0 +1,44 @@
+[
+  {
+    "member": "./segment-controller.json",
+    "bytes": 13027,
+    "sha256": "e4b5717850d4073bfa76dbcb7a6218a38066af71e383445e72d3913716a72dfd",
+    "delivered": "sources/controller.json.gz"
+  },
+  {
+    "member": "./capture/raw/native/20261201-ext4-native-journal-body/1-1/rollback/jit/6-btf.json",
+    "bytes": 62795,
+    "sha256": "1ad58a75154652532f5746110b2ba6ef94a372436ef19961630a0c6d2eb63c59",
+    "delivered": "sources/rollback-repair-btf.json.gz"
+  },
+  {
+    "member": "./capture/raw/native/20261201-ext4-native-journal-body/1-1/rollback/programs.json",
+    "bytes": 219754,
+    "sha256": "68a9f5208bd4f0395b750495970b284842c4703f8696f047cb881aedb5c05c6d",
+    "delivered": "sources/rollback-programs.json.gz"
+  },
+  {
+    "member": "./capture/raw/native/20261201-ext4-native-journal-body/1-1/live/jit/6-btf.json",
+    "bytes": 62795,
+    "sha256": "1ad58a75154652532f5746110b2ba6ef94a372436ef19961630a0c6d2eb63c59",
+    "delivered": "sources/live-repair-btf.json.gz"
+  },
+  {
+    "member": "./capture/raw/native/20261201-ext4-native-journal-body/1-1/live/programs.json",
+    "bytes": 265629,
+    "sha256": "3a17a7b62065410aeadd276b2d2e7c37090f70fa02e238e9a85f31529239ae4b",
+    "delivered": "sources/live-programs.json.gz"
+  },
+  {
+    "member": "./capture/raw/native/20261201-ext4-native-journal-body/1-1/before/jit/6-btf.json",
+    "bytes": 62795,
+    "sha256": "1ad58a75154652532f5746110b2ba6ef94a372436ef19961630a0c6d2eb63c59",
+    "delivered": "sources/before-repair-btf.json.gz"
+  },
+  {
+    "member": "./capture/raw/native/20261201-ext4-native-journal-body/1-1/before/programs.json",
+    "bytes": 586,
+    "sha256": "c5ea2a10891b167180904b3dc6393052c836edf24454ce809c9730b21c182df4",
+    "delivered": "sources/before-programs.json.gz"
+  }
+]

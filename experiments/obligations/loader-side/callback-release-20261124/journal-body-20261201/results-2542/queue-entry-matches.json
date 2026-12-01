@@ -1,0 +1,26 @@
+[
+  {
+    "function": "retained_entry_release_work",
+    "program_id": "6",
+    "callback_address": "0xffffffffa0000258",
+    "kernel_symbol": "bpf_prog_b8630ed9f75459c0_retained_entry_release_work",
+    "raw_work": "0xffff888059bafc40",
+    "printed_work": "0000000089c34bde",
+    "journal_work_offset": "64",
+    "queue_associated_entry_set": "0xffff888059bafc00",
+    "entry_line": "22452",
+    "queue_line": "22453",
+    "return_line": "22454",
+    "cpu": "1",
+    "pid": "376",
+    "entry_ns": "978835707000",
+    "queue_ns": "978835711000",
+    "return_ns": "978835714000",
+    "journal_count": "614",
+    "journal_code_count": "0",
+    "journal_active": "0",
+    "journal_published": "1",
+    "journal_programs": "0xffff88804a618000",
+    "journal_code_programs": "0x0"
+  }
+]

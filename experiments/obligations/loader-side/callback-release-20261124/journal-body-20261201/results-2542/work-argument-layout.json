@@ -1,0 +1,58 @@
+[
+  {
+    "record": {
+      "id": 92,
+      "kind": "STRUCT",
+      "name": "work_struct",
+      "size": 32,
+      "vlen": 3,
+      "members": [
+        {
+          "name": "data",
+          "type_id": 94,
+          "bits_offset": 0
+        },
+        {
+          "name": "entry",
+          "type_id": 103,
+          "bits_offset": 64
+        },
+        {
+          "name": "func",
+          "type_id": 106,
+          "bits_offset": 192
+        }
+      ]
+    },
+    "expected_func_offset": 24,
+    "agrees": true
+  },
+  {
+    "record": {
+      "id": 231,
+      "kind": "STRUCT",
+      "name": "work_struct",
+      "size": 32,
+      "vlen": 3,
+      "members": [
+        {
+          "name": "data",
+          "type_id": 202,
+          "bits_offset": 0
+        },
+        {
+          "name": "entry",
+          "type_id": 233,
+          "bits_offset": 64
+        },
+        {
+          "name": "func",
+          "type_id": 236,
+          "bits_offset": 192
+        }
+      ]
+    },
+    "expected_func_offset": 24,
+    "agrees": true
+  }
+]

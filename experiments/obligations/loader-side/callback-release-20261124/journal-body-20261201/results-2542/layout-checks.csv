@@ -1,0 +1,15 @@
+field,capture_offset,btf_bits_offset,agrees,type_id,source
+entry_set.count,376,3008,True,331,same-boot repair BTF
+entry_set.code_count,328,2624,True,331,same-boot repair BTF
+entry_set.active,380,3040,True,331,same-boot repair BTF
+entry_set.published,388,3104,True,331,same-boot repair BTF
+entry_set.programs,312,2496,True,331,same-boot repair BTF
+entry_set.code_programs,320,2560,True,331,same-boot repair BTF
+entry_set.release_work,64,512,True,331,same-boot repair BTF
+delayed_work.work,0,0,True,276,same-boot repair BTF
+delayed_work.work,0,0,True,333,same-boot repair BTF
+bpf_prog.aux,80,640,True,367,same-boot repair BTF
+bpf_prog_aux.id,44,352,True,73359,retained frozen Native vmlinux BTF; full record absent from repair BTF
+bpf_prog_aux.refcnt,0,0,True,73359,retained frozen Native vmlinux BTF; full record absent from repair BTF
+task_struct.mm,984,7872,True,105662,retained frozen Native vmlinux BTF; full record absent from repair BTF
+task_struct.active_mm,992,7936,True,105662,retained frozen Native vmlinux BTF; full record absent from repair BTF
