@@ -161,5 +161,34 @@
   "capture_hook_present": true,
   "release_hook_present": true,
   "include_hook_present": true,
-  "scope": "Per-io_end retained task decision; no callback context enter/restore, global code lease, or retirement claim"
+  "scope": "Preparation only; callback execution/context, rollback coverage and complete object/code ownership remain open",
+  "source_commit": "38dc994c9b",
+  "job": 2546,
+  "trial": "1796100793938227522",
+  "receipt": "/workspaces/store/queue/job-2546/trials/1796100793938227522/receipt.json",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/obligations/loader-side/callback-release-20261124/io-end-origin-20261201/prepare.py",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201"
+  ],
+  "request_command_matches": true,
+  "selected_lane": "USECASE",
+  "selected_group": "kvm",
+  "selected_memory_gib": 12.0,
+  "cli_dry_run_returncode": 0,
+  "results_pending": true,
+  "worker_cc_ld_ar_lines": null,
+  "actual_c_frontends": null,
+  "source_patch": {
+    "constructor_hooks": 1,
+    "common_final_free_hooks": 1,
+    "allocation_failure_unwind": 1,
+    "operations_maps": 0,
+    "side_maps": 1
+  },
+  "guest_submitted": false
 }
