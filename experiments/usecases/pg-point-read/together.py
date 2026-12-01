@@ -193,7 +193,7 @@ def window_services(a,w,zero):
     before=interrupts(read(raw,'interrupts-start'))
     services=[]
     p=base.report(folder)
-    services.append(dict(service='postgres',operation='SELECT',requests=p['transactions'],rate=p['tps'],p50_ms=p['p50_ms'],p99_ms=p['p99_ms'],errors=p['failed_transactions']+p['malformed_log_rows'],rc=p['benchmark_rc'],end='pg'))
+    services.append(dict(service='postgres',operation='SELECT',requests=p['transactions'],rate=p['tps'],p50_ms=p['p50_ms'],p99_ms=p['p99_ms'],errors=(p['failed_transactions'] or 0)+p['malformed_log_rows'],rc=p['benchmark_rc'],end='pg'))
     n=pg.nginx_metrics(raw)
     services.append(dict(service='nginx',operation='HTTP',requests=n['requests'],rate=n['rate'],p50_ms=n['p50_ms'],p99_ms=n['p99_ms'],errors=n['errors'],rc=n['command_rc'],end='nginx'))
     for op,r in parse_redis(raw).items():

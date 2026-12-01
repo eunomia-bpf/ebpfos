@@ -35,7 +35,7 @@ echo $? > $o/nginx-bytes.rc
 n=0;bad=0
 for k in $(redis-cli -h 127.0.0.1 -p 6379 --scan --count 1000 | /bin/busybox head -n 50); do
   redis-cli -h 127.0.0.1 -p 6379 GET "$k" > /tmp/rv
-  n=$((n+1)); /bin/busybox cmp -s /tmp/rv /tmp/ref/redis-value || bad=$((bad+1))
+  n=$((n+1)); /bin/busybox cmp -s /tmp/rv /tmp/ref/redis-value || { bad=$((bad+1)); [ -e $o/redis-mismatch ] || { /bin/busybox head -c 300 /tmp/rv > $o/redis-mismatch; echo "$k" > $o/redis-mismatch-key; }; }
 done
 echo "$n $bad" > $o/redis-values.txt
 redis-cli -h 127.0.0.1 -p 6379 DBSIZE > $o/redis-dbsize.txt
@@ -82,7 +82,7 @@ def guest_script(a,files):
     redis=redis.replace('--appendonly no','--appendonly yes --appendfsync everysec')
     setup+='mkdir -p /sys/fs/cgroup/nginx-wakeup /sys/fs/cgroup/redis-wakeup /sys/fs/bpf /tmp/ref /data/nginx /data/redis\n'
     setup+='/bin/busybox dd if=/dev/zero of=/tmp/ref/index.html bs=4096 count=1 2>/dev/null\n'
-    setup+='/bin/busybox head -c 256 /dev/zero | /bin/busybox tr "\\0" x > /tmp/ref/redis-value\necho >> /tmp/ref/redis-value\n'
+    setup+='/bin/busybox head -c 256 /dev/zero | /bin/busybox tr "\\000" x > /tmp/ref/redis-value\necho >> /tmp/ref/redis-value\n'
     setup+=nginx+redis+'/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
     win=a.out/'win.sh';win.write_text(tg.window_body(pg_warm,pg_timed,ng[1],ng[2],rd[1],rd[2]))
     chk=a.out/'check.sh';chk.write_text(CHECK)
@@ -110,7 +110,7 @@ touch /output/go
                  f'grep -q "^CS2_SEGMENT end {i} " /output/markers.txt && echo 1 > /output/{w}/ended-before-window-finished\n'
                  f'/bin/sh /check.sh {w}; }}\n')
     script+='wait $loader\necho $? > /output/loader.rc\ncp /output/markers.txt /output/markers-final.txt\necho CASE_REALTIME_END > /dev/console\nset -e\n'
-    script+=rd[3].splitlines()[0]+'\n'+ng[3].splitlines()[0]+'\n'+pg_stop+'\n'
+    script+=rd[3].splitlines()[0]+'\n'+ng[3].splitlines()[0].replace('/tmp/nginx','/data/nginx')+'\n'+pg_stop+'\n'
     return script
 
 def prepare(a):

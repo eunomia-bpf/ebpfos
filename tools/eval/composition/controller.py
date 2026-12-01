@@ -820,7 +820,6 @@ def main():
     parser.add_argument('--fixed-seconds',type=float,default=80)
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
-    if args.global_then_cgroup:args.switches=2
     if args.cycles<0 or args.hold_ms<0 or args.fixed_seconds<0:parser.error('nonnegative cycles/hold/control duration required')
     if args.dry_run:
         chosen=holder_selection(args)
