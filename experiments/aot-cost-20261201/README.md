@@ -39,5 +39,9 @@ Runs (code commit named; every run stays):
   (fixed in 6c6c9b801f: fio files only when USE_FIO).
 - 3401 (code 6c6c9b801f): syscall-bench, 1 cycle, Native vs AOT+version, ns per operation, ratio: exec 1,539,256 / 1,370,240 = 0.890; file-stat 592.1 / 789.0 = 1.333;
   socket 854.9 / 1,323.9 = 1.549; file-write 1.349; pipe 1.364; read 1.221; write 1.169; getpid 1.127; mmap 1.241; file-fault 2.275; kv 1.040.
-- 3402 (code 6c6c9b801f): syscall-bench, 10 cycles; 3403: nginx 10 pairs after 3402 (queued, results follow in this file).
+- 3402 (code 6c6c9b801f, run 20261201-aotcost-syscalls-10cycles-r3): syscall-bench, 10 alternating cycles, Native vs AOT+version, median of paired ratios (min-max):
+  exec 1.1096 (0.8308-1.3423); file-stat 1.3023 (0.9448-1.4624); socket 1.4288 (1.3336-1.5380); file-write 1.2839; file-fault 1.8082; mmap 1.2753; pipe 1.1329;
+  read 1.1266; write 1.1448; getpid 1.1496; kv 1.0222. Native median ns / AOT median ns: exec 1,335,250 / 1,432,215; file-stat 597.8 / 783.9; socket 874.9 / 1,239.5.
+  The driver has no fork mode in this run. Recorded values before the version: exec 1.17, file stat 1.22, socket 1.17 (job 1460 family).
+- 3403 (code 6c6c9b801f, run 20261201-aotcost-nginx-10pairs-r3): nginx 10 pairs, queued after 3402; raw output edit-loop-native/raw/attribution/20261201-aotcost-nginx-10pairs-r3; its table follows in this file when it ends.
 Earlier nginx without the version: 1.1424 (job 1950, 10 pairs), 1.2378 (job 3363, 2 pairs, 1.2424 and 1.2333).
