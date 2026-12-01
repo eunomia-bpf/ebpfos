@@ -1,0 +1,23 @@
+{
+  "controls": [
+    {
+      "declarations": false,
+      "only_removed_argument": "-fpass-plugin=/workspaces/store/trees/edit-loop-native/compiler/source-declarations.so",
+      "ast_action_retained": true,
+      "unrelated_pass_retained": true,
+      "abi_mode_preserved": true,
+      "passed": true
+    },
+    {
+      "declarations": true,
+      "only_removed_argument": "-fpass-plugin=/workspaces/store/trees/edit-loop-native/compiler/source-declarations.so",
+      "ast_action_retained": true,
+      "unrelated_pass_retained": true,
+      "abi_mode_preserved": true,
+      "passed": true
+    }
+  ],
+  "external_commands": false,
+  "compilation": false,
+  "passed": true
+}

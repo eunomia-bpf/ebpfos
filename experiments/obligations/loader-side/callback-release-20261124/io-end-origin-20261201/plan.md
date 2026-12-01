@@ -45,3 +45,13 @@ need to be qualified against the decision destructor before publication.
 This version is prepared for inspecting that concrete implementation and its
 actual lowered references; it is not submitted to a guest yet. Keep all old
 2544 OOM/partial results and all previous cohorts unchanged.
+
+Producer2546 failed before emitting bitcode: its existing AST plugin has no
+LLVM pass-plugin entry point. The host producer now exposes the declaration
+plugin's two roles separately, with its previous default retained. Only this
+component invocation selects the restored binary's frontend-only role. The
+Clang AST action, selected definitions, saved ABI-types mode and unrelated
+init-sections pass stay requested. No binary, optimization pipeline, verifier
+or toolchain is changed. Two offline command controls compare both declaration
+modes, and the exact dry command now includes the plugin arguments. A corrected
+producer continues this unbuilt version; 2546's failed command and log remain.

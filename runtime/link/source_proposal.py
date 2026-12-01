@@ -58,7 +58,8 @@ def original_facts(entries, codegen, out, *, jobs=None):
 def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
             bitcode=None, direct_call_closure=False, original=False, codegen_options=None,
             lower_only=False, source_identities=None, native_formals=None, native_entry_abi=False,
-            native_pointer_fields=None,reuse_frontend=False,lower_functions=None):
+            native_pointer_fields=None,reuse_frontend=False,lower_functions=None,
+            source_declarations_pass=True):
     """original: also compile the unmodified translation unit and give the change
     only that original's unchecked field paths (option B, docs/design/verifier-scope.md).
     Without it a change carries no source tags, so its pointers stay nullable; the
@@ -91,7 +92,7 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         argv = frontend_command(build, Path(recipe), pending, source=source)
         argv += ['-MD', '-MF', str(out/'source.d'), '-MT', str(frontend)]
         argv = source_type_command(argv, functions, compiler/'source-declarations.so', out,
-                                   declarations=lower_only)
+                                   declarations=lower_only,pass_plugin=source_declarations_pass)
         if overlay is not None:
             argv += ['-ivfsoverlay', str(Path(overlay).resolve())]
     else:
@@ -103,6 +104,7 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
         native_formals=str(native_formals),native_entry_abi=native_entry_abi,
         native_pointer_fields=str(native_pointer_fields),
         direct_call_closure=direct_call_closure,reuse_frontend=reuse_frontend,
+        source_declarations_pass=source_declarations_pass,
         frontend=list(map(str, argv)),
         **(dict(lower_functions=lower_functions)if lower_functions is not None else{})))+chr(10))
     makefile = out/'proposal.mk'

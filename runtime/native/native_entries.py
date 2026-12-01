@@ -23,8 +23,13 @@ def source_type_tool(work, helper, run):
     return tool
 
 
-def source_type_command(command, names, tool, work, *, declarations=False):
-    """The selected declarations are inputs to the C frontend, not signatures."""
+def source_type_command(command, names, tool, work, *, declarations=False,
+                        pass_plugin=True):
+    """The selected declarations are inputs to the C frontend, not signatures.
+
+    Restored frontend-only plugins retain the AST action but do not implement
+    the later LLVM pass interface. Their producer explicitly selects that role.
+    """
     work.mkdir(parents=True, exist_ok=True)
     selected=work/'source-types.functions';selected.write_text('\n'.join(names)+'\n')
     from tools.componentizer.native_set.compile_original_unit import without_source_declaration_plugin
@@ -32,18 +37,19 @@ def source_type_command(command, names, tool, work, *, declarations=False):
     command=without_source_declaration_plugin(command,arguments=options)
     frontend=['-Xclang','-load','-Xclang',str(tool),'-Xclang','-add-plugin',
               '-Xclang','ebpfos-source-declarations']
+    ir_plugin=[] if not pass_plugin or "-fpass-plugin="+str(tool) in command else ["-fpass-plugin="+str(tool)]
     if declarations:
         # Multi-unit composition needs the genuine source prototypes of
         # referenced externs too, as in the existing Native source capture.
         # The kept plugin's default mode emits those declaration witnesses.
-        return [*command,*frontend] + ([] if "-fpass-plugin=" + str(tool) in command else ["-fpass-plugin=" + str(tool)])
+        return [*command,*frontend,*ir_plugin]
     # Match the retained native compile job's metadata, rather than adding
     # facts only to its witness. Install the action once: duplicate actions
     # would define the same witness twice, and Clang combines their options.
     if 'abi-types' in options:
         frontend += ['-Xclang','-plugin-arg-ebpfos-source-declarations','-Xclang','abi-types']
     return [*command,*frontend,'-Xclang','-plugin-arg-ebpfos-source-declarations',
-            '-Xclang','defined-functions='+str(selected)] + ([] if "-fpass-plugin=" + str(tool) in command else ["-fpass-plugin=" + str(tool)])
+            '-Xclang','defined-functions='+str(selected),*ir_plugin]
 
 
 def compile_source_entries(command, names, tool, work, label, run, cwd, inlining=None, partial=False):

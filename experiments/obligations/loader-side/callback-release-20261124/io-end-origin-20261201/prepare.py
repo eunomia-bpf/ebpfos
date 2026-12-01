@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 from runtime.link.source_proposal import prepare
 from tools.aot.outputs import point
 from tools.componentizer.native_set.compile_original_unit import frontend_command
+from runtime.native.native_entries import source_type_command
 
 FUNCTIONS = ['ext4_init_io_end', 'ext4_put_io_end', 'ext4_put_io_end_defer',
              'ext4_end_io_rsv_work']
@@ -44,13 +45,18 @@ def main():
     (args.out/'source.diff').write_text(diff)
     recipe = Path('fs/ext4/.page-io.o.cmd')
     plugin = Path('/workspaces/.agent-state/toolchain/01b19c42b89e91ad/bin/source-declarations.so')
-    frontend = frontend_command(args.tree/'build', recipe, args.out/'source.new.bc', source=source)
+    producer = args.out/'producer'
+    frontend = frontend_command(args.tree/'build', recipe, producer/'source.new.bc', source=source)
+    frontend += ['-MD','-MF',str(producer/'source.d'),'-MT',str(producer/'source.bc')]
+    frontend = source_type_command(frontend, FUNCTIONS,
+        args.tree/'compiler/source-declarations.so', producer, pass_plugin=False)
     plan = dict(functions=FUNCTIONS, source=str(source), image_source=str(original),
         image_source_sha256=hashlib.sha256(original.read_bytes()).hexdigest(),
         source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
         fragment_sha256=hashlib.sha256((BASE/'origin.inc').read_bytes()).hexdigest(),
         recipe=str(recipe), frontend=list(map(str,frontend)), plugin=str(plugin),
         plugin_present=plugin.is_file(), new_component_frontend=True,
+        source_declarations_pass=False,
         image_build=False, native_build=False, tool_build=False,
         capture_hook_present='if (io_end && io_origin_capture(io_end))' in text,
         release_hook_present='io_origin_release(io_end);' in text,
@@ -64,7 +70,8 @@ def main():
     # point() creates an alias; no plugin/tool build or second product occurs.
     point(args.tree/'compiler/source-declarations.so', plugin)
     entries = prepare(args.tree, recipe, FUNCTIONS, args.out/'producer',
-        source=source, direct_call_closure=True, native_entry_abi=True)
+        source=source, direct_call_closure=True, native_entry_abi=True,
+        source_declarations_pass=False)
     (args.out/'entries.json').write_text(json.dumps(entries,indent=2)+'\n')
     print(json.dumps(dict(entries=len(entries), functions=FUNCTIONS, image_build=False,
         source=str(source), callback_context_implemented=False)))
