@@ -1,0 +1,76 @@
+{
+  "entries_manifest": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+  "entries_sha256": "cd4d30e06ff2419746ff327a968f9c0fa659b51e67a24248501e6284500e36d5",
+  "entries": 842,
+  "errors": 0,
+  "unique_objects": 786,
+  "image_groups": [
+    {
+      "image": "native",
+      "group": "livepatch_shadow",
+      "requested": 3,
+      "exact_func_symbols": 0
+    },
+    {
+      "image": "native",
+      "group": "plt_request_handoff",
+      "requested": 4,
+      "exact_func_symbols": 0
+    },
+    {
+      "image": "native",
+      "group": "explicit_owner",
+      "requested": 10,
+      "exact_func_symbols": 10
+    },
+    {
+      "image": "aot",
+      "group": "livepatch_shadow",
+      "requested": 3,
+      "exact_func_symbols": 0
+    },
+    {
+      "image": "aot",
+      "group": "plt_request_handoff",
+      "requested": 4,
+      "exact_func_symbols": 0
+    },
+    {
+      "image": "aot",
+      "group": "explicit_owner",
+      "requested": 10,
+      "exact_func_symbols": 10
+    }
+  ],
+  "images_match_prior": true,
+  "elapsed_seconds": 5.228816411996377,
+  "host_only": true,
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Exact selected FUNC symbols and named ELF storage conventions, plus bounded source contracts. No callback execution, object ownership, indirect integration, publication or retirement proof.",
+  "storage_counts": [
+    {
+      "population": "entry_positions",
+      "records": 842,
+      "with_map_sections": 186,
+      "with_side_object_maps": 0,
+      "with_side_scalar_sections": 0,
+      "with_default_side_lookup_names": 0,
+      "errors": 0
+    },
+    {
+      "population": "unique_object_paths",
+      "records": 786,
+      "with_map_sections": 130,
+      "with_side_object_maps": 0,
+      "with_side_scalar_sections": 0,
+      "with_default_side_lookup_names": 0,
+      "errors": 0
+    }
+  ],
+  "postprocessing": "Labels now distinguish entry positions from unique object paths; derived only from the original package-storage.csv."
+}

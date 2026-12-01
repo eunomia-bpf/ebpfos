@@ -1,0 +1,16 @@
+[
+  {
+    "image": "native",
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+    "sha256": "3fd48b2c1016dd50c3721366496aa6e6ffe1b4f0455a9ddb5d67139add20ee5f",
+    "prior_sha256": "3fd48b2c1016dd50c3721366496aa6e6ffe1b4f0455a9ddb5d67139add20ee5f",
+    "same_as_2540_2541": true
+  },
+  {
+    "image": "aot",
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+    "sha256": "1363f23f5c061700b83d206f25035a9caceeb161f4626bd47a85929a511f15a7",
+    "prior_sha256": "1363f23f5c061700b83d206f25035a9caceeb161f4626bd47a85929a511f15a7",
+    "same_as_2540_2541": true
+  }
+]

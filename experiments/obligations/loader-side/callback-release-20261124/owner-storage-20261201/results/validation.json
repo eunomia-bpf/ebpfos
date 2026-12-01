@@ -1,0 +1,11 @@
+{
+  "entry_rows": 842,
+  "unique_object_paths": 786,
+  "duplicate_positions": 56,
+  "duplicate_path_sha_disagreements": 0,
+  "source_hash_disagreements": 0,
+  "image_symbol_rows": 34,
+  "recorded_image_hash_matches": true,
+  "errors": 0,
+  "new_elf_scan": false
+}

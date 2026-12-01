@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "experiments/obligations/loader-side/callback-release-20261124/owner-storage-20261201/read.py",
+    "--out",
+    "experiments/obligations/loader-side/callback-release-20261124/owner-storage-20261201/results"
+  ],
+  "dry_run_returncode": 0,
+  "returncode": 0,
+  "reader_sha256_at_run": "6d115c0f7035772bdbff301ba9553a6a568acdc1b156414e082c425fcbf24698",
+  "kernel_pin": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "repository_at_run": "b3dbbc3db0",
+  "new_guest": false,
+  "new_job": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "initial_summary_sha256": "fdeb087675bfaff7c42f84b9f0c929b1b9338d4390042109f73e8bc1e0605dbe",
+  "reader_sha256_delivered": "022609ba1bcad78a2fd95b053d7c43e3991a7047d66051830577d2f5eebb7c5c",
+  "postprocessing": "No ELF re-read. Original summary retained. Count labels disambiguated by the saved CSV; initializer excerpt extended from the unchanged source file."
+}

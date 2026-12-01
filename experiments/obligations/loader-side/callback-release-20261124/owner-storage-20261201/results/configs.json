@@ -1,0 +1,112 @@
+[
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/kernel.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_HAVE_LIVEPATCH",
+    "records": [
+      {
+        "line": 427,
+        "text": "CONFIG_HAVE_LIVEPATCH=y"
+      }
+    ],
+    "absent": false
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/kernel.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_LIVEPATCH",
+    "records": [],
+    "absent": true
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/kernel.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_EBPFOS_PLT",
+    "records": [
+      {
+        "line": 265,
+        "text": "# CONFIG_EBPFOS_PLT is not set"
+      }
+    ],
+    "absent": false
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/kernel.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_EBPFOS_PTVIEW",
+    "records": [
+      {
+        "line": 266,
+        "text": "CONFIG_EBPFOS_PTVIEW=y"
+      }
+    ],
+    "absent": false
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/inputs/kernel.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_EBPFOS_AUTOBIND",
+    "records": [
+      {
+        "line": 267,
+        "text": "CONFIG_EBPFOS_AUTOBIND=y"
+      }
+    ],
+    "absent": false
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/build/.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_HAVE_LIVEPATCH",
+    "records": [
+      {
+        "line": 427,
+        "text": "CONFIG_HAVE_LIVEPATCH=y"
+      }
+    ],
+    "absent": false
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/build/.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_LIVEPATCH",
+    "records": [],
+    "absent": true
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/build/.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_EBPFOS_PLT",
+    "records": [
+      {
+        "line": 265,
+        "text": "# CONFIG_EBPFOS_PLT is not set"
+      }
+    ],
+    "absent": false
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/build/.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_EBPFOS_PTVIEW",
+    "records": [
+      {
+        "line": 266,
+        "text": "CONFIG_EBPFOS_PTVIEW=y"
+      }
+    ],
+    "absent": false
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/build/.config",
+    "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+    "key": "CONFIG_EBPFOS_AUTOBIND",
+    "records": [
+      {
+        "line": 267,
+        "text": "CONFIG_EBPFOS_AUTOBIND=y"
+      }
+    ],
+    "absent": false
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "path": "runtime/link/object_side.h",
+    "sha256": "734ff3be735af71ea3e2f12f51a704e2a6034d61511208fc25f166c06bab5455",
+    "excerpts": [
+      {
+        "first": 10,
+        "last": 27,
+        "text": "/* Native first-use/lifetime adapter, not an ordinary-call accessor. The owner\n * supplies a live original object, its existing exclusion, drained operations\n * and aliases, and a complete free hook. Cache the returned pointer only after\n * success; ordinary methods use it directly. Free the side state before the\n * original allocation can be reused, after draining every cached side pointer.\n *\n * Reserve id for this adapter within the object lifetime; do not mix raw\n * klp_shadow users into that group. version names its prepared BTF layout, shared\n * only by compatible versions; the link plan retains the complete BTF hashes.\n * Neither a token nor this helper proves layout compatibility or lifetime.\n * Payload alignment is at most that of unsigned long long. Constructors and\n * destructors run under the livepatch shadow spinlock and must not sleep. A\n * failed constructor must release its own partial resources and restore any\n * original/external state it touched. Return zero or a negative Linux errno.\n * Keep their module\n * code alive until every object using it has been freed. This adapter requires\n * CONFIG_LIVEPATCH; it uses the kernel's existing table, not a new registry.\n */"
+      },
+      {
+        "first": 80,
+        "last": 100,
+        "text": "static inline int rt_side_first(void *object, const struct rt_side_layout *layout,\n\t\t\t\tgfp_t flags, void *context, void **out)\n{\n\tstruct rt_side_construction work = { .layout = layout, .context = context };\n\tstruct rt_side_storage *storage;\n\n\t\n\tstorage = klp_shadow_get_or_alloc(object, layout->id,\n\t\t\tsizeof(*storage) + layout->bytes, flags, rt_side_construct, &work);\n\tif (!storage)\n\t\treturn work.error ? work.error : -ENOMEM;\n\t*out = storage->data;\n\treturn 0;\n}\n\nstatic inline void rt_side_forget(void *object, unsigned long id)\n{\n\tklp_shadow_free(object, id, rt_side_destruct);\n}\n\nstruct rt_side_request {"
+      },
+      {
+        "first": 186,
+        "last": 230,
+        "text": "static inline int rt_side_maps_prepare(struct bpf_object *object)\n{\n struct bpf_map *map;const struct btf *types=bpf_object__btf(object);\n int mounted=0;\n bpf_object__for_each_map(map,object) {\n  if(!rt_side_object_map(bpf_map__name(map)))continue;\n  if(!mounted) {\n   struct statfs state;\n   if(statfs(\"/sys/fs/bpf\",&state)||state.f_type!=BPF_FS_MAGIC) {\n    if(mkdir(\"/sys/fs/bpf\",0755)&&errno!=EEXIST)return -errno;\n    if(mount(\"bpf\",\"/sys/fs/bpf\",\"bpf\",0,NULL))return -errno;\n   }\n   mounted=1;\n  }\n  if(bpf_map__max_entries(map))continue;\n  const struct btf_type *value=btf__type_by_id(types,bpf_map__btf_value_type_id(map));\n  long bytes=-EINVAL;\n  if(value&&btf_is_struct(value))for(unsigned i=0;i<btf_vlen(value);++i) {\n   const struct btf_member *member=btf_members(value)+i;\n   const char *name=btf__name_by_offset(types,member->name_off);\n   if(!name||strcmp(name,\"original\"))continue;\n   int id=btf__resolve_type(types,member->type);\n   const struct btf_type *pointer=id>0?btf__type_by_id(types,id):NULL;\n   if(pointer&&btf_is_ptr(pointer))bytes=btf__resolve_size(types,pointer->type);\n  }\n  if(bytes<=0)return bytes?bytes:-EINVAL;\n  long pages=sysconf(_SC_PHYS_PAGES),page_size=sysconf(_SC_PAGESIZE);\n  if(pages<0||page_size<0)return errno?-errno:-EINVAL;\n  uint64_t entries=(uint64_t)pages*(uint64_t)page_size/(uint64_t)bytes;\n  int error=bpf_map__set_max_entries(map,entries>UINT32_MAX?UINT32_MAX:(entries?entries:1));\n  if(error)return error;\n }\n return 0;\n}\n\nstatic inline int rt_side_object_maps_reuse(struct bpf_object *next,struct bpf_object *previous)\n{\n struct bpf_map *map;\n bpf_object__for_each_map(map,next) {\n  const char *name=bpf_map__name(map);if(!rt_side_object_map(name))continue;\n  struct bpf_map *old=bpf_object__find_map_by_name(previous,name);\n  if(!old||bpf_map__fd(old)<0)continue;\n  int error=bpf_map__reuse_fd(map,bpf_map__fd(old));if(error)return error;\n }\n return 0;"
+      }
+    ]
+  },
+  {
+    "path": "tools/componentizer/migrate/object_fields.cpp",
+    "sha256": "0c3df6824caeecd9ab2b930598c29862ddd49f6f15318ceb1aa717b47e4e0d5b",
+    "excerpts": [
+      {
+        "first": 17,
+        "last": 35,
+        "text": " auto *integer=debug.createBasicType(\"unsigned int\",32,dwarf::DW_ATE_unsigned);\n auto *key=debug.createBasicType(\"side_object_key\",64,dwarf::DW_ATE_unsigned);\n SmallVector<Type *,6> cells(6,pointer);SmallVector<Metadata *,6> members;\n unsigned index=0;\n for(auto [label,value]:{std::pair<const char *,uint32_t>{\"type\",BPF_MAP_TYPE_HASH},{\"max_entries\",entries},{\"map_flags\",0},{\"pinning\",1}}) {\n  auto *array=debug.createArrayType(uint64_t(value)*32,32,integer,\n   debug.getOrCreateArray({debug.getOrCreateSubrange(0,value)}));\n  members.push_back(debug.createMemberType(file,label,file,1,64,64,64*index++,DINode::FlagZero,debug.createPointerType(array,64)));\n }\n members.push_back(debug.createMemberType(file,\"key\",file,1,64,64,64*index++,DINode::FlagZero,debug.createPointerType(key,64)));\n members.push_back(debug.createMemberType(file,\"value\",file,1,64,64,64*index++,DINode::FlagZero,debug.createPointerType(viewDebug,64)));\n auto *type=StructType::create(context,cells,\"object_side_map\");\n auto *description=debug.createStructType(file,\"object_side_map\",file,1,384,64,DINode::FlagZero,nullptr,debug.getOrCreateArray(members));\n // Ordinary weak map definitions coalesce across producer units and remain\n // allocated variables in BTF. Linkonce-ODR variables lose that BTF record.\n auto *map=new GlobalVariable(module,type,false,GlobalValue::WeakAnyLinkage,ConstantAggregateZero::get(type),name);\n map->setDSOLocal(true);map->setSection(\".maps\");map->setAlignment(Align(8));\n map->addDebugInfo(debug.createGlobalVariableExpression(file,name,name,file,1,description,false));\n return map;"
+      },
+      {
+        "first": 60,
+        "last": 81,
+        "text": "  auto *type=FunctionType::get(returnType,types,false);\n  return builder.CreateCall(type,ConstantExpr::getIntToPtr(builder.getInt64(id),pointer),arguments);\n };\n if(forget) {\n  builder.CreateRet(helper(BPF_FUNC_map_delete_elem,builder.getInt64Ty(),{map,key}));return function;\n }\n auto *payload=builder.CreateAlloca(view);auto alignment=module.getDataLayout().getABITypeAlign(view);payload->setAlignment(alignment);\n auto *present=helper(BPF_FUNC_map_lookup_elem,pointer,{map,key});\n auto *found=BasicBlock::Create(context,\"found\",function),*missing=BasicBlock::Create(context,\"missing\",function);\n builder.CreateCondBr(builder.CreateICmpNE(present,ConstantPointerNull::get(pointer)),found,missing);\n builder.SetInsertPoint(found);builder.CreateRet(present);\n builder.SetInsertPoint(missing);\n builder.CreateMemSet(payload,builder.getInt8(0),module.getDataLayout().getTypeAllocSize(view).getFixedValue(),alignment);\n builder.CreateCall(initialize,{function->getArg(0),payload,ConstantPointerNull::get(pointer)});\n helper(BPF_FUNC_map_update_elem,builder.getInt64Ty(),{map,key,payload,builder.getInt64(BPF_NOEXIST)});\n // A competing first user may have inserted the same object. Read the\n // table's winner; never replace an already-live payload with defaults.\n builder.CreateRet(helper(BPF_FUNC_map_lookup_elem,pointer,{map,key}));return function;\n}\n}\n\nint main(int argc,char **argv) {"
+      },
+      {
+        "first": 277,
+        "last": 294,
+        "text": "    unsigned index=releases.at(target->getName().str());if(index>=call->arg_size())continue;\n    int64_t argumentOffset=0,nativeOffset=0;\n    auto *argument=call->getArgOperand(index);\n    if(!argument->getType()->isPointerTy())continue;\n    auto *base=GetPointerBaseWithConstantOffset(argument,argumentOffset,layout);\n    auto *nativeBase=GetPointerBaseWithConstantOffset(plan.native,nativeOffset,layout);\n    if(base!=nativeBase||argumentOffset!=nativeOffset)continue;\n    IRBuilder<> builder(call);builder.CreateCall(forget,{argument});\n    released.insert(call);lookupUsers.insert(call->getFunction());\n    releaseSites.push_back(json::Object{{\"function\",call->getFunction()->getName()},\n     {\"release\",target->getName()},{\"argument\",int64_t(index)}});\n   }\n  }\n  // First construction can allocate, synchronize and retain the object key.\n  // Relax the old field-only promises at every affected function and caller,\n  // so later optimization cannot erase or reorder these added-field effects.\n  auto relax=[](auto &value) {\n   value.setMemoryEffects(MemoryEffects::unknown());"
+      },
+      {
+        "first": 320,
+        "last": 334,
+        "text": "  if(model->hasFnAttribute(Attribute::NoRedZone))init->addFnAttr(Attribute::NoRedZone);\n  for(auto name:{\"target-cpu\",\"target-features\",\"tune-cpu\",\"frame-pointer\",\"function-return\"})\n   if(model->hasFnAttribute(name))init->addFnAttr(model->getFnAttribute(name));\n  auto *voidPointer=debug.createPointerType(nullptr,layout.getPointerSizeInBits());auto *integer=debug.createBasicType(\"int\",32,dwarf::DW_ATE_signed);\n  auto *scope=debug.createFunction(cu,init->getName(),init->getName(),file,1,debug.createSubroutineType(debug.getOrCreateTypeArray({integer,voidPointer,voidPointer,voidPointer})),1,DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);\n  init->setSubprogram(scope);builder.SetInsertPoint(BasicBlock::Create(context,\"entry\",init));builder.SetCurrentDebugLocation(DILocation::get(context,1,0,scope));\n  for(unsigned index=0;index<3;++index) {\n   const char *name=index==0?\"object\":index==1?\"storage\":\"context\";\n   init->getArg(index)->setName(name);\n   debug.insertDbgValueIntrinsic(init->getArg(index),\n    debug.createParameterVariable(scope,name,index+1,file,1,voidPointer,true),\n    debug.createExpression(),DILocation::get(context,1,0,scope),builder.GetInsertBlock());\n  }\n  builder.CreateStore(init->getArg(0),builder.CreateStructGEP(view,init->getArg(1),0));\n  for(auto &[name,field]:additions) {"
+      },
+      {
+        "first": 333,
+        "last": 350,
+        "text": "  builder.CreateStore(init->getArg(0),builder.CreateStructGEP(view,init->getArg(1),0));\n  for(auto &[name,field]:additions) {\n   Constant *value=ConstantInt::get(context,defaults.at(name).zextOrTrunc(layout.getTypeSizeInBits(field.type).getFixedValue()));\n   if(field.type->isPointerTy())value=ConstantExpr::getIntToPtr(value,field.type);\n   else if(!field.type->isIntegerTy()&&!field.type->isAggregateType())value=ConstantExpr::getBitCast(value,field.type);\n   // Aggregate defaults are already specified as target memory bits. Store\n   // those bits directly instead of an invalid integer-to-aggregate bitcast.\n   builder.CreateAlignedStore(value,builder.CreateStructGEP(view,init->getArg(1),indexes.at(name)),layout.getABITypeAlign(field.type));\n   storage.push_back(json::Object{{\"field\",name},{\"offset\",int64_t(positions->getElementOffset(indexes.at(name)))},{\"bytes\",int64_t(field.size)}});\n  }\n  builder.CreateRet(builder.getInt32(0));\n  std::string forget;\n  if(!mapName.empty()) {\n   init->setLinkage(GlobalValue::LinkOnceODRLinkage);\n   auto *map=objectSideMap(*after,debug,file,view,viewDebug,mapName,mapEntries);\n   objectSideService(*after,debug,file,view,map,init,lookup,false);\n   forget=lookup+\"_forget\";objectSideService(*after,debug,file,view,map,init,forget,true);\n  }"
+      }
+    ]
+  },
+  {
+    "path": "runtime/link/component_version.py",
+    "sha256": "a242b771e200e5c7d1ef10942ca9ef91f6e20ee85cc80f007abadb61cb906f28",
+    "excerpts": [
+      {
+        "first": 182,
+        "last": 205,
+        "text": "    def prepare_object_fields(cls, original_ir, new_ir, *, owner='', data_field='',\n                              state, initializer, defaults, work, tool=None, lookup=None,\n                              side_map=None, map_entries=0, releases=None):\n        \"\"\"Lower cached opaque-slot accesses, without choosing a code version.\n\n        The Native owner supplies first use/free, exclusion, complete users and\n        a live original allocation. Ordinary methods access retained fields in\n        that allocation and additions in the cached side payload. The compiler\n        emits the constructor; this wrapper only invokes it and returns IR.\n        For offset-only changes the slot keeps the original pointer, side_bytes\n        is zero and initializer is None: no owner setup or first-use hook runs.\n        No pointer trust, ownership proof or general dynamic policy is inferred.\n        With lookup, slots and record arguments keep the original object\n        pointer; only added fields call lookup(object) for the side payload.\n        The supplied lookup owns first construction and object lifetime.\n        Empty owner/data_field uses described record arguments,loads and\n        factory results directly,including embedded-object callbacks.\n        side_map emits a stock BPF hash lookup/first-use/delete service. Zero\n        map_entries lets the loader size its preallocated table from RAM and\n        the original object's BTF size.\n        releases maps compiler-known release symbols to zero-based pointer\n        arguments. Calls consuming this record's original allocation forget\n        its side payload immediately before the unchanged release call.\n        \"\"\""
+      }
+    ]
+  },
+  {
+    "path": "runtime/link/image_link.c",
+    "sha256": "ac22dd540897a2906014ed01d73bd76afdaaa597afbacf5ba1cbd28d8db80fc8",
+    "excerpts": [
+      {
+        "first": 646,
+        "last": 655,
+        "text": " char *suffix = strchr(name, '.');if (suffix) *suffix = 0;\n struct bpf_object_open_opts options = {.sz=sizeof(options), .object_name=name};\n object->bpf = bpf_object__open_mem(object->data, object->data_size, &options);\n rc = libbpf_get_error(object->bpf);\n if (rc) {object->bpf = NULL;object->load_error = rc;return rc;}\n rc=rt_side_maps_prepare(object->bpf);\n if(rc){object->load_error=rc;return rc;}\n rc = rt_source_native_reuse(object->source_storage, object->bpf);\n if (rc) {object->load_error = rc;return rc;}\n for (size_t i = 0; i < count; ++i)"
+      }
+    ]
+  },
+  {
+    "path": "runtime/link/component_version.c",
+    "sha256": "453194ef3b88f9e5edfb8c614312359a78196cc093348313aab49ac72d3e9dbb",
+    "excerpts": [
+      {
+        "first": 240,
+        "last": 249,
+        "text": "int rt_component_version_reuse_side_fields(struct rt_component_version *next,\n const struct rt_component_version *previous)\n{\n if(!next||!previous||!next->object)return -EOPNOTSUPP;\n if(previous->object) {\n  int error=rt_side_object_maps_reuse(next->object,previous->object);if(error)return error;\n }\n \n struct bpf_map *map;\n bpf_object__for_each_map(map,next->object) {"
+      }
+    ]
+  },
+  {
+    "path": "tools/componentizer/migrate/side_fields.cpp",
+    "sha256": "963bf32717cb18ac2c421745a47de13c932a48d40d4e2531ad5f00045b7771ca",
+    "excerpts": [
+      {
+        "first": 1,
+        "last": 3,
+        "text": "// SPDX-License-Identifier: GPL-2.0-only\n// Split added scalar fields of static objects from their original storage.\n// Original fields remain native imports; only additions become BPF data."
+      },
+      {
+        "first": 30,
+        "last": 49,
+        "text": "  const auto &layout=next->getDataLayout();std::vector<Plan> plans;\n  // Plan the complete supplied component before rewriting any field.\n  for(auto &global:next->globals()) {\n   auto *original=old->getGlobalVariable(global.getName(),true);\n   if(!original||!global.hasInitializer()||!original->hasInitializer()||\n      !isa<StructType>(global.getValueType())||!isa<StructType>(original->getValueType()))continue;\n   auto previous=names(*original),current=names(global);\n   if(previous.empty()||llvm::none_of(current,[&](auto &name){return !previous.count(name);}))continue;\n   if(global.isThreadLocal()||global.getAddressSpace()||global.isConstant()||original->isConstant())\n    throw std::runtime_error(\"side storage needs an ordinary mutable static object\");\n   auto before=record(*original,old->getDataLayout()),after=record(global,layout);\n   std::set<std::string> added;\n   for(auto &[name,field]:before.fields) {\n    auto found=after.fields.find(name);\n    if(found==after.fields.end())throw std::runtime_error(\"removed field requires migration\");\n    if(!sameFieldType(field,found->second))throw std::runtime_error(\"changed field representation requires migration\");\n   }\n   for(auto &[name,field]:after.fields)if(!before.fields.count(name)) {\n    if(!scalarInteger(field))throw std::runtime_error(\"added side field needs a full-width integer\");\n    if(!isa_and_nonnull<ConstantInt>(global.getInitializer()->getAggregateElement(field.index)))"
+      }
+    ]
+  },
+  {
+    "path": "kernel/include/linux/ebpfos_task_rule.h",
+    "sha256": "f5b55f21b4f91efbb874edca058c0283618997774603e6ab5107e35e663d3a9d",
+    "excerpts": [
+      {
+        "first": 11,
+        "last": 23,
+        "text": "#ifdef CONFIG_EBPFOS_PLT\nstruct ebpfos_task_rule;\nstruct ebpfos_task_rule_state { struct ebpfos_task_rule *binding; u32 version; };\nstruct ebpfos_task_rule *ebpfos_task_rule_request(u64 object, u64 request, u64 descriptor);\nvoid ebpfos_task_rule_put(struct ebpfos_task_rule *);\nstruct ebpfos_task_rule_state ebpfos_task_rule_enter(struct ebpfos_task_rule *);\nvoid ebpfos_task_rule_leave(struct ebpfos_task_rule_state);\nstruct ebpfos_function_binding;\ntypedef int (*ebpfos_rule_binding_visit)(const struct ebpfos_function_binding *, void *);\nint ebpfos_rule_task_bindings(struct ebpfos_task_view_request *, ebpfos_rule_binding_visit, void *);\nint ebpfos_rule_selected_bindings(struct ebpfos_rule_decision *, ebpfos_rule_binding_visit, void *);\nvoid ebpfos_task_rule_started(struct task_struct *);\n#endif"
+      }
+    ]
+  },
+  {
+    "path": "kernel/include/linux/ebpfos_rule_cache.h",
+    "sha256": "5f3c272759489c449eed48c60d7c1bf77010baf51b8baa51a0e8707ff2324f7f",
+    "excerpts": [
+      {
+        "first": 20,
+        "last": 42,
+        "text": "void ebpfos_rule_cache_init(struct ebpfos_rule_cache *, void **slot,\n const void *original, const void *resolver, u32 type, u32 size,\n const struct bpf_kernel_rule_ctx *);\n/* A generated binding can instead cache one typed function-pointer member\n * directly in work->func, timer->function, bi_end_io or another existing slot.\n * member is the compiler's constant offsetof in the admitted original table.\n * The owner supplies a resolver with that member's exact C prototype. */\nvoid ebpfos_rule_cache_init_member(struct ebpfos_rule_cache *, void **slot,\n const void *original, const void *resolver, u32 type, u32 size, u32 member,\n const struct bpf_kernel_rule_ctx *);\n/* Only the typed first-use resolver calls this, under the owner's lock.\n * An inherited decision belongs to the outer operation, even if rules have\n * changed since it started. NULL starts an operation from this context. */\nint ebpfos_rule_cache_resolve(struct ebpfos_rule_cache *, struct ebpfos_rule_decision *, gfp_t);\n/* Call only when the owner has no operation in flight. Queued work retains\n * its separate decision until its callback and all work it queues finish. */\nvoid ebpfos_rule_cache_quiescent(struct ebpfos_rule_cache *);\n/* An owner which admits different originating operations performs this handoff\n * at its existing quiet boundary, under its existing exclusion. It installs\n * the inherited configuration without running a rule. No cached call checks\n * this state. A NULL origin starts a new object-owned operation. */\nvoid ebpfos_rule_cache_quiescent_inherit(struct ebpfos_rule_cache *, struct ebpfos_rule_decision *);\nvoid ebpfos_rule_cache_destroy(struct ebpfos_rule_cache *);"
+      }
+    ]
+  },
+  {
+    "path": "kernel/kernel/ebpfos/rule_tasks.c",
+    "sha256": "f5f2ede7ff376d776232c80d6444136da987fd6c3900a7bb16b09ac75af045fb",
+    "excerpts": [
+      {
+        "first": 35,
+        "last": 46,
+        "text": "static void task_rule_put(struct ebpfos_task_rule *binding)\n{\n if (!binding) return;\n ebpfos_rule_decision_put(binding->decision);kfree(binding);\n}\nstruct ebpfos_rule_decision *ebpfos_task_rule_decision(void)\n{\n struct ebpfos_task_rule *binding;\n binding = current->ebpfos_task_rule;\n return binding ? binding->decision : NULL;\n}\nEXPORT_SYMBOL_GPL(ebpfos_task_rule_decision);"
+      }
+    ]
+  },
+  {
+    "path": "kernel/kernel/ebpfos/operations.c",
+    "sha256": "46601eb2741d5ee69cd1d52cc2a55e2642e26f3e9a2e2a093b2b8c44f5394fd3",
+    "excerpts": [
+      {
+        "first": 510,
+        "last": 517,
+        "text": " struct bpf_operations_set *global;\n struct ebpfos_rule_decision *decision;\n struct ebpfos_operations *bound;\n struct rcu_head rcu;\n u32 type;\n bool resolved;\n};\nstatic bool operations_type(struct bpf_operations_set *set, u32 type)"
+      },
+      {
+        "first": 554,
+        "last": 584,
+        "text": "EXPORT_SYMBOL_GPL(ebpfos_operations_reserve);\nconst void *ebpfos_operations_resolve(struct ebpfos_operations_owner *owner, const void *original)\n{\n struct ebpfos_operations *ops;\n if (!owner || owner->resolved) return original;\n owner->resolved = true;\n ops = ebpfos_rule_operations(owner->decision, original, owner->type, 0);\n if (!ops) {\n  ops = operations_find(owner->global, original, owner->type, 0);\n  ops = ebpfos_operations_get(ops);\n }\n /* Selection sets are needed only until the actual table is known. Retain\n  * the matching map before dropping them; unrelated inodes must not keep\n  * every selected module alive until their own eventual destruction.\n  * The caller's publication lock serializes resolution with owner release.\n  */\n owner->bound = ops;\n ebpfos_rule_decision_put(owner->decision);owner->decision = NULL;\n bpf_operations_set_put(owner->global);owner->global = NULL;\n return ops ? ops->table : original;\n}\nEXPORT_SYMBOL_GPL(ebpfos_operations_resolve);\nstatic void operations_owner_rcu(struct rcu_head *rcu)\n{\n struct ebpfos_operations_owner *owner = container_of(rcu, struct ebpfos_operations_owner, rcu);\n ebpfos_operations_put(owner->bound);\n ebpfos_rule_decision_put(owner->decision);\n bpf_operations_set_put(owner->global);kfree(owner);\n}\nvoid ebpfos_operations_owner_put(struct ebpfos_operations_owner *owner)\n{ if (owner) call_rcu(&owner->rcu, operations_owner_rcu); }"
+      }
+    ]
+  },
+  {
+    "path": "kernel/kernel/ebpfos/kernel_rule.c",
+    "sha256": "e86b76d9148e112688f330fb4276106a310d5e03be0b61bafe346df74b079ef3",
+    "excerpts": [
+      {
+        "first": 223,
+        "last": 235,
+        "text": "int ebpfos_rule_bind_view(struct ebpfos_rule_decision *decision)\n{\n struct ebpfos_ptview **inputs, *view;\n int error, count = rule_views(decision, &inputs);\n if (count < 0) return count;\n view = ebpfos_ptview_compose(inputs, count);kfree(inputs);\n if (IS_ERR(view)) return PTR_ERR(view);\n error = ebpfos_ptview_bind(view);\n if (!error && view)\n  ebpfos_ptview_mm_retain(current->mm, release_decision, ebpfos_rule_decision_get(decision));\n ebpfos_ptview_put(view);\n return error;\n}"
+      }
+    ]
+  },
+  {
+    "path": "kernel/kernel/ebpfos/ptview.c",
+    "sha256": "41a0e61d40aa065b2cc6b1b58c9dafbbcc425cc6ba042a383a00bf5507df778d",
+    "excerpts": [
+      {
+        "first": 145,
+        "last": 150,
+        "text": "void ebpfos_ptview_mm_retain(struct mm_struct *mm, void (*release)(void *), void *lease)\n{\n struct ptview_mm *binding = mm->context.ptview;\n if (binding->release) binding->release(binding->lease);\n binding->release = release;binding->lease = lease;\n}"
+      },
+      {
+        "first": 312,
+        "last": 322,
+        "text": "int ebpfos_ptview_bind(struct ebpfos_ptview *view)\n{\n struct mm_struct *mm = current->mm;\n struct ptview_mm *old, *next = NULL;\n unsigned int i;\n int error = 0;\n \n mmap_write_lock(mm);\n old = mm->context.ptview;\n if ((old ? old->view : NULL) == view) goto out;\n if (view) {"
+      },
+      {
+        "first": 342,
+        "last": 355,
+        "text": "  on_each_cpu_mask(mm_cpumask(mm), evict_lazy_borrower, mm, true);\n }\n /* Only root slots for changed kernel paths are published. User mappings\n  * and all unaffected leaves remain the very same mappings. */\n if (old) for_each_set_bit(i, old->changed, PTRS_PER_PGD) set_pgd(mm->pgd + i, old->original[i]);\n if (next) for_each_set_bit(i, next->changed, PTRS_PER_PGD) set_pgd(mm->pgd + i, next->root[i]);\n WRITE_ONCE(mm->context.ptview, next);\n flush_tlb_mm(mm);\n free_mapping(old);\nout:\n mmap_write_unlock(mm);return error;\n}\nEXPORT_SYMBOL_GPL(ebpfos_ptview_bind);\n"
+      }
+    ]
+  },
+  {
+    "path": "kernel/fs/ext4/page-io.c",
+    "sha256": "fac0294adfec599415c1e1738adec64ffc70e65b665e9b803c86d79662d2e497",
+    "excerpts": [
+      {
+        "first": 248,
+        "last": 270,
+        "text": "\n/* Add the io_end to per-inode completed end_io list. */\nstatic void ext4_add_complete_io(ext4_io_end_t *io_end)\n{\n\tstruct ext4_inode_info *ei = EXT4_I(io_end->inode);\n\tstruct ext4_sb_info *sbi = EXT4_SB(io_end->inode->i_sb);\n\tstruct workqueue_struct *wq;\n\tunsigned long flags;\n\n\t/* Only reserved conversions or pending IO errors will enter here. */\n\tWARN_ON(!(io_end->flag & EXT4_IO_END_DEFER_COMPLETION));\n\tWARN_ON(io_end->flag & EXT4_IO_END_UNWRITTEN &&\n\t\t!io_end->handle && sbi->s_journal);\n\tWARN_ON(!io_end->bio);\n\n\tspin_lock_irqsave(&ei->i_completed_io_lock, flags);\n\twq = sbi->rsv_conversion_wq;\n\tif (list_empty(&ei->i_rsv_conversion_list))\n\t\tqueue_work(wq, &ei->i_rsv_conversion_work);\n\tlist_add_tail(&io_end->list, &ei->i_rsv_conversion_list);\n\tspin_unlock_irqrestore(&ei->i_completed_io_lock, flags);\n}\n"
+      },
+      {
+        "first": 273,
+        "last": 319,
+        "text": "{\n\text4_io_end_t *io_end;\n\tstruct list_head unwritten;\n\tunsigned long flags;\n\tstruct ext4_inode_info *ei = EXT4_I(inode);\n\tint err, ret = 0;\n\n\tspin_lock_irqsave(&ei->i_completed_io_lock, flags);\n\tdump_completed_IO(inode, head);\n\tlist_replace_init(head, &unwritten);\n\tspin_unlock_irqrestore(&ei->i_completed_io_lock, flags);\n\n\twhile (!list_empty(&unwritten)) {\n\t\tio_end = list_entry(unwritten.next, ext4_io_end_t, list);\n\t\tBUG_ON(!(io_end->flag & EXT4_IO_END_DEFER_COMPLETION));\n\t\tlist_del_init(&io_end->list);\n\n\t\terr = ext4_end_io_end(io_end);\n\t\tif (unlikely(!ret && err))\n\t\t\tret = err;\n\t}\n\treturn ret;\n}\n\n/*\n * Used to convert unwritten extents to written extents upon IO completion,\n * or used to abort the journal upon IO errors.\n */\nvoid ext4_end_io_rsv_work(struct work_struct *work)\n{\n\tstruct ext4_inode_info *ei = container_of(work, struct ext4_inode_info,\n\t\t\t\t\t\t  i_rsv_conversion_work);\n\text4_do_flush_completed_IO(&ei->vfs_inode, &ei->i_rsv_conversion_list);\n}\n\next4_io_end_t *ext4_init_io_end(struct inode *inode, gfp_t flags)\n{\n\text4_io_end_t *io_end = kmem_cache_zalloc(io_end_cachep, flags);\n\n\tif (io_end) {\n\t\tio_end->inode = inode;\n\t\tINIT_LIST_HEAD(&io_end->list);\n\t\tINIT_LIST_HEAD(&io_end->list_vec);\n\t\trefcount_set(&io_end->count, 1);\n\t}\n\treturn io_end;\n}"
+      }
+    ]
+  }
+]
