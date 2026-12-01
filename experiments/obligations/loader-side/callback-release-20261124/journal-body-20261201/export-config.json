@@ -1,0 +1,43 @@
+{
+  "arms": [
+    {
+      "image": "native",
+      "run": "20261201-ext4-native-journal-body",
+      "extra_files": [
+        "result.json.gz",
+        "guest-output.tar.gz",
+        "guest-serial.log.gz",
+        "guest-command.json.gz",
+        "guest-memory.json.gz",
+        "guest-export.json.gz",
+        "inputs.json",
+        "pinning.json",
+        "host-contention.jsonl",
+        "timeline.csv",
+        "worker-http-selected-0.json.gz",
+        "worker-http-selected-1.json.gz",
+        "worker-http-selected-2.json.gz",
+        "worker-http-selected-3.json.gz",
+        "worker-http-peer-0.json.gz",
+        "worker-http-peer-1.json.gz",
+        "worker-http-peer-2.json.gz",
+        "worker-http-peer-3.json.gz",
+        "worker-redis-selected-0.json.gz",
+        "worker-redis-selected-1.json.gz",
+        "worker-redis-selected-2.json.gz",
+        "worker-redis-selected-3.json.gz",
+        "worker-redis-get-selected-0.json.gz",
+        "worker-redis-get-selected-1.json.gz",
+        "worker-redis-get-selected-2.json.gz",
+        "worker-redis-get-selected-3.json.gz",
+        "witness.json",
+        "journal-body-layout.json",
+        "registers.json"
+      ],
+      "release_trace": true,
+      "retained_bootstrap": true
+    }
+  ],
+  "job": 2542,
+  "scope": "All Native2542 diagnostic outcomes, raw worker-entry journal witness and existing application observations; no performance estimate or earlier-cohort replacement"
+}

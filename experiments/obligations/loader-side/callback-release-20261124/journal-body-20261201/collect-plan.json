@@ -1,0 +1,25 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/obligations/loader-side/callback-release-20261124/journal-body-20261201/collect.py",
+    "--out",
+    "experiments/obligations/loader-side/callback-release-20261124/journal-body-20261201/results-2542",
+    "--application-out",
+    "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2542"
+  ],
+  "dry_run_returncode": 0,
+  "source_native_job": 2542,
+  "source_trial": "1796094019197739630",
+  "native_primary_commit": "37c953e701",
+  "new_guest": false,
+  "new_compilation": false,
+  "lane": "USECASE",
+  "group": "kvm",
+  "memory_reference_gib": 12,
+  "address_space_limit_bytes": 12884901888,
+  "results_pending": true,
+  "worker_cc_ld_ar_lines": null
+}
