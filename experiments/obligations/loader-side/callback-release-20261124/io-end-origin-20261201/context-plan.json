@@ -186,5 +186,24 @@
     "producer/frontend.log": 34622,
     "producer/lower.log": 1740
   },
-  "actual_callback_context_executed": false
+  "actual_callback_context_executed": false,
+  "job": 2549,
+  "trial": "1796102211174889652",
+  "receipt": "/workspaces/store/queue/job-2549/trials/1796102211174889652/receipt.json",
+  "source_commit": "7231409a2d",
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/obligations/loader-side/callback-release-20261124/io-end-origin-20261201/prepare.py",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201"
+  ],
+  "request_matches_command": true,
+  "selected_lane": "USECASE",
+  "selected_group": "kvm",
+  "selected_memory_gib": 12.0,
+  "worker_cc_ld_ar_lines": null,
+  "actual_component_entries": null
 }
