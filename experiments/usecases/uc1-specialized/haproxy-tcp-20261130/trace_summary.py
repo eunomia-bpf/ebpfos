@@ -12,6 +12,7 @@ def main(path):
     for line in stream:
         if stack is not None and line.lstrip().startswith('=>'):
             stack.append(line.strip()[2:].strip().split('+')[0]);continue
+        if stack is not None and 'kernel_stack' in line:continue
         if stack:
             stacks[' < '.join(stack[:8])]+=1
         stack=None
