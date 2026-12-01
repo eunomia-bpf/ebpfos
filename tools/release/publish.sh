@@ -1,13 +1,38 @@
 #!/bin/sh
-# Upload the release bundle as the asset ebpfos-x86_64.tar.gz of a GitHub
-# release. Run it once, after the repository is public:
+# Create a GitHub release with three assets. Run it once, after the repository is public:
 #   tools/release/publish.sh <tag> [bundle]
-# The asset name is the one `ebpfos fetch` and the README download at
-# https://github.com/eunomia-bpf/ebpfos/releases/latest/download/ebpfos-x86_64.tar.gz use.
+#   ebpfos-x86_64.tar.gz        the release bundle (the name `ebpfos fetch` and the README download use)
+#   ebpfos-image-x86_64.tar.gz  the kernel images alone: aot.bzImage, native.bzImage, native.btf,
+#                               the resolved kernel configuration and LICENSE (cut from the bundle)
+#   ebpfos-source.tar.gz        corresponding source: this repository at HEAD, the kernel tree at the
+#                               pinned commit (kernel/), and the resolved kernel configuration
+# Each asset must stay below the GitHub limit of 2 GiB per file.
 set -eu
 tag=${1:?usage: publish.sh <tag> [bundle]}
 bundle=${2:-/workspaces/store/releases/ebpfos-x86_64.tar.gz}
 [ "$(basename "$bundle")" = ebpfos-x86_64.tar.gz ] || { echo "bundle file must be named ebpfos-x86_64.tar.gz" >&2; exit 1; }
 [ -f "$bundle" ] || { echo "missing bundle $bundle" >&2; exit 1; }
-exec gh release create "$tag" "$bundle" --repo eunomia-bpf/ebpfos --title "$tag" \
-  --notes "The release bundle ebpfos-x86_64.tar.gz is attached."
+root=$(cd "$(dirname "$0")/../.." && pwd)
+work=$(mktemp -d "${TMPDIR:-/var/tmp}/ebpfos-release.XXXXXX")
+trap 'rm -rf "$work"' EXIT
+config=$root/configs/isolation-kernel.config
+
+# Image kit: members of the bundle plus the configuration they were built with.
+mkdir "$work/image"
+tar -xzf "$bundle" -C "$work/image" aot.bzImage native.bzImage native.btf LICENSE
+cp "$config" "$work/image/kernel.config"
+tar -czf "$work/ebpfos-image-x86_64.tar.gz" -C "$work/image" .
+
+# Source: committed files of this repository, the pinned kernel tree, the resolved configuration.
+pin=$(git -C "$root" rev-parse HEAD:kernel)
+mkdir "$work/source"
+git -C "$root" archive --prefix=ebpfos/ HEAD | tar -x -C "$work/source"
+git -C "$root/kernel" archive --prefix=ebpfos/kernel/ "$pin" | tar -x -C "$work/source"
+tar -czf "$work/ebpfos-source.tar.gz" -C "$work/source" ebpfos
+
+for asset in "$bundle" "$work/ebpfos-image-x86_64.tar.gz" "$work/ebpfos-source.tar.gz"; do
+  size=$(wc -c < "$asset")
+  [ "$size" -lt 2147483648 ] || { echo "$asset is $size bytes, over the 2 GiB asset limit" >&2; exit 1; }
+done
+gh release create "$tag" "$bundle" "$work/ebpfos-image-x86_64.tar.gz" "$work/ebpfos-source.tar.gz" \
+  --repo eunomia-bpf/ebpfos --title "$tag" --notes-file "$root/tools/release/RELEASE-NOTES.md"
