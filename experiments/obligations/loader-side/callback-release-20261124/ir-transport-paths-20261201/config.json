@@ -98,5 +98,6 @@
       "AR": 0
     },
     "scope": "Retained-module occurrences and explicit use paths; no memory-alias, object-lifetime, executed-store, callback-composition or physical reclamation proof"
-  }
+  },
+  "delivered_result_commit": "16618ba72b"
 }
