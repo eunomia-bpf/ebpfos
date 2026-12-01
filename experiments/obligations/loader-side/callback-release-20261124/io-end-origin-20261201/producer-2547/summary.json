@@ -1,0 +1,74 @@
+{
+  "job": 2547,
+  "returncode": 0,
+  "seconds": "4.323591148",
+  "entries": 4,
+  "C_frontends_completed": 1,
+  "worker_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "objects": [
+    {
+      "target": "ext4_end_io_rsv_work",
+      "bytes": 75856,
+      "machine": 247,
+      "maps": 1,
+      "map_name": "__side_objects_ext4_io_end_origin",
+      "lookup_helpers": 1,
+      "insert_helpers": 0,
+      "delete_helpers": 1,
+      "btf_returncode": 0,
+      "side_value_bytes": 16,
+      "original_kind": "STRUCT",
+      "original_bytes": 64
+    },
+    {
+      "target": "ext4_init_io_end",
+      "bytes": 22512,
+      "machine": 247,
+      "maps": 1,
+      "map_name": "__side_objects_ext4_io_end_origin",
+      "lookup_helpers": 0,
+      "insert_helpers": 1,
+      "delete_helpers": 0,
+      "btf_returncode": 0,
+      "side_value_bytes": 16,
+      "original_kind": "FWD",
+      "original_bytes": null
+    },
+    {
+      "target": "ext4_put_io_end_defer",
+      "bytes": 63032,
+      "machine": 247,
+      "maps": 1,
+      "map_name": "__side_objects_ext4_io_end_origin",
+      "lookup_helpers": 1,
+      "insert_helpers": 0,
+      "delete_helpers": 1,
+      "btf_returncode": 0,
+      "side_value_bytes": 16,
+      "original_kind": "STRUCT",
+      "original_bytes": 64
+    },
+    {
+      "target": "ext4_put_io_end",
+      "bytes": 77160,
+      "machine": 247,
+      "maps": 1,
+      "map_name": "__side_objects_ext4_io_end_origin",
+      "lookup_helpers": 1,
+      "insert_helpers": 0,
+      "delete_helpers": 1,
+      "btf_returncode": 0,
+      "side_value_bytes": 16,
+      "original_kind": "STRUCT",
+      "original_bytes": 64
+    }
+  ],
+  "new_guest": false,
+  "image_build": false,
+  "tool_build": false,
+  "scope": "One new component version via existing producer; emitted storage helpers and BTF only, not load, callback execution/context or retirement evidence"
+}

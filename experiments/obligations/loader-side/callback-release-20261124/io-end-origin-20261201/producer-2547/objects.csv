@@ -1,0 +1,5 @@
+target,bytes,machine,maps,map_name,lookup_helpers,insert_helpers,delete_helpers,btf_returncode,side_value_bytes,original_kind,original_bytes
+ext4_end_io_rsv_work,75856,247,1,__side_objects_ext4_io_end_origin,1,0,1,0,16,STRUCT,64
+ext4_init_io_end,22512,247,1,__side_objects_ext4_io_end_origin,0,1,0,0,16,FWD,
+ext4_put_io_end_defer,63032,247,1,__side_objects_ext4_io_end_origin,1,0,1,0,16,STRUCT,64
+ext4_put_io_end,77160,247,1,__side_objects_ext4_io_end_origin,1,0,1,0,16,STRUCT,64

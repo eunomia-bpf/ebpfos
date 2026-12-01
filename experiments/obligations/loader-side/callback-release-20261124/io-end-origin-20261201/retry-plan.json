@@ -175,5 +175,16 @@
   "previous_failed_job": 2546,
   "previous_result_commit": "cc6bbec7f2",
   "cli_dry_run_returncode": 0,
-  "results_pending": true
+  "results_pending": false,
+  "job": 2547,
+  "trial": "1796101119486700506",
+  "source_commit": "25197ae799",
+  "returncode": 0,
+  "elapsed_seconds": 4.323591148,
+  "worker_cc_ld_ar_lines": 0,
+  "actual_c_frontends": 1,
+  "component_entries": 4,
+  "complete_original_btf": 3,
+  "forward_original_btf": 1,
+  "guest_submitted": false
 }
