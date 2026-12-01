@@ -76,8 +76,17 @@ Candidate/control per pair: 0.222, 0.898, 0.833, 0.759, 0.327; median 0.759 (old
 |4|control|24,906.96|0.163|0.767|0|2.5+28.0|7.79|243 ms|0|16|5,642|
 |4|candidate|9,324.97|0.012|0.119|0|0.9+6.8|8.18|1,018 ms|1.000|16|11,094|
 
-Candidate/control per pair: 0.619, 0.452, 0.510, 0.165, 0.374; median 0.452 (old cohort 3283: median 13.97x for the best pair, pair medians 8.5-18.6x).
+Candidate/control per pair: 0.619, 0.452, 0.510, 0.165, 0.374; median 0.452 (old cohort 3283: median 13.97x).
 
 ## Old numbers (4 connections, peer wrk in the guest)
 
 Unbound 3248 q/s control / candidate: 893.62 / 9,471.28; 764.62 / 8,850.58; 595.16 / 7,933.52; 591.43 / 8,883.39; 1,063.90 / 9,376.73 (median ratio 11.58). BIND 3283: 469.53 / 8,193.10; 364.66 / 8,511.98; 883.46 / 10,478.43; 725.11 / 9,060.03; 641.49 / 8,963.95 (median ratio 13.97). Trusted-tier cohorts (BIND 847.14 / 9,419.63, 11.1x; Unbound 8.0x) used the same client and neighbour. Example job 3297: Native 7,795.79, Native + component 4,665.06 (0.60x).
+
+## Reading
+
+- Native capacity: with 16 connections and no neighbour Native Unbound reaches 21,600-22,000 q/s and Native BIND up to 26,083 q/s when the host is quiet; in pairs with large host vCPU run-queue wait (17-35 s summed) Native fell to 8,400-10,300. The old 600-1,000 q/s was a starvation artifact of the 4-in-flight client beside wrk, not a property of Native.
+- The component arm is below Native in 10 of 10 pairs at this client concurrency (Unbound 0.22-0.90x, BIND 0.17-0.62x). Its latency is far lower (p50 0.005-0.019 ms against 0.14-0.24 ms, p99 0.1-1.5 ms against 0.6-5.0 ms) and nearly every query is a fast-path hit (share 0.85-1.0; 0.851 in Unbound pair 1), but the guest is 70-85 percent idle (candidate idle jiffies 11,000-13,100 against 5,600-7,400 for control) and client CPU is 2-8 s against 14-28 s. Throughput is therefore set by waits that do not show up as CPU or per-query latency.
+- Candidate-only faults seen in these windows: 1-3 lost queries (DNSperf timeout) in 8 of 10 arms with extra connection attempts (29-34 against 16; the same 16-connection client opened exactly 16 on every control), but also candidate windows with 0 lost and exactly 16 connections (BIND pairs 1 and 4: 3,794.55 and 9,324.97 q/s) that are still far below Native. So loss and reconnects do not alone explain the gap. Not root-caused here: the candidates are the consume-after-reply path (request skb consumed in the receive callback, reply sent in the same context); the task did not trace it. Named for follow-up: a stall between a fast-path reply and the client's next send (TCP accounting or ACK handling of the consumed request) and the connection resets/closes behind the extra attempts.
+- Decision: the paper's DNS ratios (13.97x, 11.58x, 11.1x, 8.0x) compare a starved Native path with the fast path and should not be cited as speedups. The measurement that reflects each path's capacity is the saturated-client one in this note: Native is faster in throughput; the fast path is faster in latency. The example's 0.60x agrees in direction.
+- Limits: shared host (load1 max 4.2-11.9), host vCPU wait differs by arm and pair, no quiet-host selection, no rerun; guest CPU jiffies are for the DNSperf window only; p50/p99 are official histogram upper bounds; the throughput gap is independent of host wait order (candidate lost in pairs with low wait too, e.g. Unbound pair 2: 0.096 s vs 0.810 s wait).
+- Frozen: images, Native kernel and kernel c6426300d8 unchanged; the component package is the existing producer output of job 3076.
