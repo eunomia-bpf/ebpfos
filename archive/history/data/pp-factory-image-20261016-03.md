@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-factory-image-20261016-03`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [docs/lessons/frozen-compiler-header-layout.md](../../../docs/lessons/frozen-compiler-header-layout.md):
+From [docs/lessons/frozen-compiler-header-layout.md](../../../docs/dev/lessons/frozen-compiler-header-layout.md):
 
 > The PP file-constructor refresh
 > repeats the initcall trap after deleting one unnecessary C statement. The owner

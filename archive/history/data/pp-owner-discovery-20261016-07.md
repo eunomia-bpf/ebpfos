@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-owner-discovery-20261016-07`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [docs/lessons/llvm-json-object-ownership.md](../../../docs/lessons/llvm-json-object-ownership.md):
+From [docs/lessons/llvm-json-object-ownership.md](../../../docs/dev/lessons/llvm-json-object-ownership.md):
 
 > The factory-source discovery/CSVs
 > repeats the borrowed-name defect when its analysis-only LLVM module is destroyed

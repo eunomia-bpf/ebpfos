@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-direct-link-20261012-07.tar.gz`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [docs/lessons/shared-checkout-commits.md](../../../docs/lessons/shared-checkout-commits.md):
+From [docs/lessons/shared-checkout-commits.md](../../../docs/dev/lessons/shared-checkout-commits.md):
 
 > RT's typed static publication
 > in `fa12ef3c5` repeats the shared-document race on October 12. Its pre-staging
