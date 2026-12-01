@@ -28,8 +28,16 @@ def main():
     text = original.read_text()
     # The component has one constructor return and one common final free.
     # Preserve the existing refcount, completed-I/O lists and bio release body.
+    def declaration(path, name):
+        contents = path.read_text()
+        start = contents.index('struct '+name+' {')
+        return contents[start:contents.index('\n};',start)+3]
+    declarations = [declaration(ROOT/'kernel/kernel/ebpfos/ptview.c','ptview_mm'),
+                    declaration(ROOT/'kernel/kernel/ebpfos/rule_tasks.c','ebpfos_task_rule')]
     include = '#include "ext4_jbd2.h"'
-    text = text.replace(include, include+'\n#include "'+str(BASE/'origin.inc')+'"', 1)
+    prefix = '\n'.join(['#include <linux/mm.h>','#include <linux/kthread.h>',
+        '#include <linux/ebpfos_ptview.h>','#include <asm/syscall.h>',*declarations])
+    text = text.replace(include, include+'\n'+prefix+'\n#include "'+str(BASE/'origin.inc')+'"', 1)
     release = '\tkmem_cache_free(io_end_cachep, io_end);'
     text = text.replace(release, '\tio_origin_release(io_end);\n'+release, 1)
     constructor = '\treturn io_end;\n}\n\nvoid ext4_put_io_end_defer'
@@ -37,6 +45,21 @@ def main():
         '\tif (io_end && io_origin_capture(io_end)) {\n'
         '\t\tkmem_cache_free(io_end_cachep, io_end);\n'
         '\t\treturn NULL;\n\t}\n'+constructor, 1)
+    text = text.replace('\text4_io_end_t *io_end;\n\tstruct list_head unwritten;',
+        '\text4_io_end_t *io_end;\n\tstruct io_origin_context origin_context;\n\tstruct list_head unwritten;',1)
+    conversion = '\t\terr = ext4_end_io_end(io_end);'
+    text = text.replace(conversion,
+        '\t\terr = io_origin_enter(io_end, &origin_context);\n'
+        '\t\tif (err) {\n'
+        '\t\t\t/* Keep the original request and its origin for retry. */\n'
+        '\t\t\tspin_lock_irqsave(&ei->i_completed_io_lock, flags);\n'
+        '\t\t\tlist_add(&io_end->list, &unwritten);\n'
+        '\t\t\tlist_splice_init(&unwritten, head);\n'
+        '\t\t\tqueue_work(EXT4_SB(inode->i_sb)->rsv_conversion_wq,\n'
+        '\t\t\t\t   &ei->i_rsv_conversion_work);\n'
+        '\t\t\tspin_unlock_irqrestore(&ei->i_completed_io_lock, flags);\n'
+        '\t\t\treturn ret ? ret : err;\n\t\t}\n'+conversion+
+        '\n\t\tio_origin_leave(&origin_context);',1)
     args.out.mkdir(parents=True, exist_ok=True)
     source = args.out/'page-io.c'
     source.write_text(text)
@@ -60,8 +83,10 @@ def main():
         image_build=False, native_build=False, tool_build=False,
         capture_hook_present='if (io_end && io_origin_capture(io_end))' in text,
         release_hook_present='io_origin_release(io_end);' in text,
+        completion_context_hook_present='io_origin_enter(io_end, &origin_context);' in text,
+        private_type_declarations=declarations,
         include_hook_present=str(BASE/'origin.inc') in text,
-        scope='Per-io_end retained task decision; no callback context enter/restore, global code lease, or retirement claim')
+        scope='Prepared per-io_end decision/view and sleepable deferred-conversion context; no runtime, global code lease, or rollback/retirement claim')
     (args.out/'plan.json').write_text(json.dumps(plan,indent=2)+'\n')
     if args.dry_run:
         print(json.dumps({k:v for k,v in plan.items() if k!='frontend'}))
@@ -74,7 +99,7 @@ def main():
         source_declarations_pass=False)
     (args.out/'entries.json').write_text(json.dumps(entries,indent=2)+'\n')
     print(json.dumps(dict(entries=len(entries), functions=FUNCTIONS, image_build=False,
-        source=str(source), callback_context_implemented=False)))
+        source=str(source), callback_context_source=True, callback_context_executed=False)))
 
 
 if __name__ == '__main__':
