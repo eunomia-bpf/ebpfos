@@ -37,10 +37,15 @@ the compressed copy is saved as `output/vm/scopes.json.gz`.
 ## Quick start
 
 You need an x86-64 Linux host, Python 3.12 or newer, LLVM 18 (`clang-18`
-and `opt-18`), QEMU, and access to `/dev/kvm`. Start in a source checkout
-containing `runtime/`, `tools/`, and `examples/`; see [Build from source](#build-from-source)
-for the light checkout. The bundle supplies the frozen kernels, compiler
-helpers, and guest userspace, so this route requires no kernel build.
+and `opt-18`), QEMU, and access to `/dev/kvm`. The bundle supplies the frozen kernels, compiler
+helpers, and guest userspace, so this route requires no kernel build. Get the
+code without the large archive and experiment collections:
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/eunomia-bpf/ebpfos.git
+cd ebpfos
+git sparse-checkout set configs runtime tools examples
+```
 
 Install the public command from the checkout:
 
