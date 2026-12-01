@@ -1,0 +1,2 @@
+arm,job,tps,transactions,latency_average_ms,p50_ms,p99_ms,failed_transactions,latency_samples,malformed_log_rows,benchmark_rc,launch_rc,samples,samples_in_definitions,samples_other_image_text,samples_no_text_symbol,host_window_seconds,host_load1_max,host_vcpu_runqueue_wait_ms
+Native-profile,3139,54756.885438,1753085,0.292,0.157,0.895,0,1753085,0,0,0,8532,4273,396,3863,32.573605674,18.04,243.85288
