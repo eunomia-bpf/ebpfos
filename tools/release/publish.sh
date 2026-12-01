@@ -5,7 +5,7 @@
 #   ebpfos-image-x86_64.tar.gz  the kernel images alone: aot.bzImage, native.bzImage, native.btf,
 #                               the resolved kernel configuration, LICENSE and initramfs.cpio.gz, the
 #                               initramfs for a plain QEMU boot (cut from the bundle)
-#   ebpfos-source.tar.gz        corresponding source: this repository at HEAD, the kernel tree at the
+#   ebpfos-source.tar.gz        corresponding source: this repository at origin/main, the kernel tree at the
 #                               pinned commit (kernel/); configs/isolation-kernel.config is the resolved kernel configuration
 # Each asset must stay below the GitHub limit of 2 GiB per file.
 set -eu
@@ -35,7 +35,8 @@ tar -czf "$work/ebpfos-image-x86_64.tar.gz" -C "$work/image" .
 # left out: the asset limit is 2 GiB and they are not source of the images. KERNEL_TREE is a git checkout of eunomia-bpf/ebpfos-linux (default: kernel/).
 pin=$(git -C "$root" rev-parse HEAD:kernel)
 kernel_tree=${KERNEL_TREE:-$root/kernel}
-(cd "$root" && python3 -m tools.release.source_archive "$work/ebpfos-source.tar.gz"   "ebpfos/=$root@HEAD!archive,experiments" "ebpfos/kernel/=$kernel_tree@$pin")
+git -C "$root" fetch -q origin main
+(cd "$root" && python3 -m tools.release.source_archive "$work/ebpfos-source.tar.gz"   "ebpfos/=$root@origin/main!archive,experiments" "ebpfos/kernel/=$kernel_tree@$pin")
 
 for asset in "$bundle" "$work/ebpfos-image-x86_64.tar.gz" "$work/ebpfos-source.tar.gz"; do
   size=$(wc -c < "$asset")
