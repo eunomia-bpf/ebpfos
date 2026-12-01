@@ -36,7 +36,7 @@ def host_window(a,start,end):
     """Host load1 max and summed vCPU runqueue wait between two offsets from the window start marker."""
     rows=[json.loads(l) for l in (a.out/'host-contention.jsonl').read_text().splitlines() if l.strip()]
     t0=rows[0]['monotonic_ns']
-    sel=[r for r in rows if start<=(r['monotonic_ns']-t0)/1e9<=end]
+    sel=[r for r in rows if start<=(r['monotonic_ns']-t0)/1e9<=end and all('schedstat' in v for v in r['vcpus'])]
     if len(sel)<2:return dict(load1_max=None,wait_ms=None,samples=len(sel))
     wait=lambda r:sum(v['schedstat'][1] for v in r['vcpus'])
     return dict(load1_max=max(float(r['loadavg'].split()[0]) for r in sel),wait_ms=(wait(sel[-1])-wait(sel[0]))/1e6,samples=len(sel),span_s=(sel[-1]['monotonic_ns']-sel[0]['monotonic_ns'])/1e9)
