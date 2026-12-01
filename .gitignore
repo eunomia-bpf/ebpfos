@@ -27,3 +27,4 @@ __pycache__/
 # Python distribution build products.
 /build/
 /ebpfos.egg-info/
+/.venv/
