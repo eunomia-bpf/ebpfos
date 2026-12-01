@@ -51,13 +51,18 @@ def live_package(a):
     refused=refused_entries(targets,image,image.with_name('linked-ir.opt.yaml'))
     rows=(a.package/'image.tsv').read_text().splitlines()
     kept=[r for r in rows if r.split('\t')[1] not in refused]
+    objects={r.split('\t')[0] for r in rows}-{r.split('\t')[0] for r in kept}
     folder=a.out/'package';folder.mkdir(parents=True,exist_ok=True)
-    (folder/'image.tsv').write_text('\n'.join(kept)+'\n')
     names={n:Path(p) for n,p in json.loads((a.package/'files.json').read_text()).items()}
-    assert 'image.tsv' in names
-    names['image.tsv']=folder/'image.tsv'
+    # the three tables name objects; a row of a removed object goes with it (column of the object: image 0, operations 0, functions 1)
+    counts={}
+    for name,column,table in (('image.tsv',0,kept),('operations.tsv',0,None),('functions.tsv',1,None)):
+        if table is None:
+            lines=(a.package/name).read_text().splitlines()
+            table=[l for l in lines if l.split('\t')[column] not in objects];counts[name]=len(lines)-len(table)
+        (folder/name).write_text('\n'.join(table)+'\n');names[name]=folder/name
     (a.out/'live-entries.json').write_text(json.dumps(dict(package=str(a.package),image=str(image),entries=len(rows),text_targets=len(targets),
-        refused=len(refused),accepted=len(targets)-len(refused),rows_kept=len(kept),rows_removed=len(rows)-len(kept),reasons=refused),indent=1)+'\n')
+        refused=len(refused),accepted=len(targets)-len(refused),rows_kept=len(kept),rows_removed=len(rows)-len(kept),removed_objects=len(objects),other_rows_removed=counts,reasons=refused),indent=1)+'\n')
     return names
 
 def guest_script(a,files):
