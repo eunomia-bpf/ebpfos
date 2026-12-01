@@ -121,5 +121,18 @@
       "files": 5,
       "missing": []
     }
-  ]
+  ],
+  "job": "2542",
+  "receipt": "/workspaces/store/queue/job-2542/trials/1796094019197739630/receipt.json",
+  "trial": "1796094019197739630",
+  "source_commit": "8d215d10cb",
+  "submit_returncode": 0,
+  "request_matches_command": true,
+  "selected_lane": "USECASE",
+  "selected_group": "kvm",
+  "selected_memory_gib": 12.0,
+  "source_sha256": {
+    "tools/eval/workloads/network.py": "af6b5d0da4924050963bea62936440929f9fc1b57802c7ce0ac20c942cbad79e",
+    "tools/eval/composition/journal_memory.py": "43a592bcce9260ec5c180d47f57640d7129a38213fd305b1b41a54414af94cc5"
+  }
 }
