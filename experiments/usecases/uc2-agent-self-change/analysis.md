@@ -16,8 +16,8 @@ Can a process supply a C change, pass the existing compiler, normal verifier and
 |---|---|---|
 | Five syscall getters returned as constants (getuid, geteuid, getgid, getegid, sched_get_priority_max) | yes | 1.018, 0.972, 1.022, 1.004, 1.010: none stable |
 | `fileattr_fill_flags`: eight conditions as masked shifts (contributor agent, E7) | yes | 1.026, 2 of 9 pairs faster |
-| `fileattr_fill_flags`: guard the rare flags, accumulate in a local (subagent, agent-1) | yes | 1.052, 2 of 9 faster |
-| `fileattr_fill_flags`: shifts for the dense bits, guard for the rare (subagent, agent-2) | yes | 1.026, 3 of 9 faster |
+| `fileattr_fill_flags`: guard the rare flags, accumulate in a local (helper, agent-1) | yes | 1.052, 2 of 9 faster |
+| `fileattr_fill_flags`: shifts for the dense bits, guard for the rare (helper, agent-2) | yes | 1.026, 3 of 9 faster |
 
 No good change gains anything: every median is at or above 1 and the original drifts by up to 35% across repetitions, which is larger than any effect. The changed function is a small part of each call.
 
@@ -135,7 +135,7 @@ application, and is a new unchecked dereference of a pointer the original checke
 Tree `edit-loop-native` (04-isolation, one Native base, one compiled image). `source_proposal.prepare(original=True)` compiles the
 unmodified translation unit with `--source-invariants` and writes its facts, and the proposal with `--source-invariants-from`
 (commit e50fcef41e); an untransformed, original-less compile carries no tags. E7's guest scanner (`FS_IOC_GETFLAGS`/`FSGETXATTR`, 64 ext4 files,
-real `lsattr -R`, an unchanged peer, nine alternating pairs) ran two proposals written by a real subagent that could not compile
+real `lsattr -R`, an unchanged peer, nine alternating pairs) ran two proposals written by a real helper that could not compile
 its C (rebuilt text in `TREE/raw/uc2-proposals/`, `agent_proposals.py`; the measured text was lost with a /var/tmp clear and is
 rebuilt from the agent's reported lines). The bad change is made on the census's retained IR (`agent-workload/ir_pair.py`): the
 function's first NULL test made constant, so the code after it dereferences a pointer the original checked. Control and bad both take
