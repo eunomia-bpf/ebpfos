@@ -78,3 +78,27 @@ All arms share the host pool with other work; no quiet-host selection or outlier
 Fresh independent RESULT REVIEW recomputes all10DNSperf/wrk texts and every5pair ratio/delta, with no discrepancy. QEMU/actual versions/cgroups/tiers/restore/drain and sampled bytes match the plan. -c4 is concurrent clients; actual connection attempts(control each4;candidate6/8/4/8/4) all succeed.337program observations include145each root/scope-query; root runstats0,145positive queries andobserver errors0. These are distinct from actual reply counters matched to independent client completions.19missing finalvCPU samples are pair1control4,pair3candidateCPUs1–3,pair3control4,pair4both4;guest CPU counters unknown. Kernel BUG/Oops/WARNING/OOM/panic0;70libbpf-skipping and10legacy-stack notices remain. Pair0candidate's one timeout remains in the result and no rows are removed.
 
 Review judgments: valid for this finite comparison; fixed-local-record hypothesis supported with neighbour tradeoffs; supporting research value/additional RQ evidence/workload boundary. No rerun. Not an unbounded/general DNS ranking, quiet-host causal constant, full reply-body proof or security-effectiveness result. The coordinator's19:05 cancellation of new stock/profile/repeated-preemption tasks does not remove any of this Native-versus-Native-plus-component evidence.
+
+## Normal-check source preparation, 2026-12-01
+
+The retained Unbound TCP component was loaded with the existing exporter
+--verify-only, without a trusted retry, on frozen Native c6426300d8,
+4 vCPUs and 2048 MiB. Job 3165 completed with queue and receipt rc0;
+rc0 means the diagnostic completed, not that both programs passed.
+
+| Program | Normal result | Instruction | Category | Message |
+|---|---|---:|---|---|
+| inet_accept | rejected, errno -13 | 5 | pointer_provenance | R1 invalid mem access 'untrusted_ptr_or_null_' |
+| tcp_close | verified | none | verified | no terminating verifier diagnostic |
+
+tcp_close processes 55 instructions, stack depth 8, with 83018 usec
+verification time. inet_accept stops in the unchanged accept prefix before
+the receive hook. The common component source now checks sock->sk and the
+single READ_ONCE(sk_prot) result before dereferencing either pointer;
+the valid-socket accept/reply path is unchanged. This is source preparation,
+not an accepted changed-version verdict or a new performance result.
+The kernel, checker, image and Native base are unchanged. No cohort is
+replayed. The next step is the existing producer followed by normal guest
+verification of each resulting component; reply comparisons and a single
+matched cohort are pending full verified admission.
+Raw: /workspaces/store/trees/edit-loop-native/raw/verifyfast-20261201/baseline-unbound-verdicts/verifications.json.

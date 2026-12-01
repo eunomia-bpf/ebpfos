@@ -79,3 +79,27 @@ Host load1max7.3,runqueue wait57432.698796ms,window30.066688015s/27samples;vCPU 
 Counter/window boundaries and host contention remain. This mixed graph
 and single candidate window cannot isolate a verification-layer performance
 effect. Raw:/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130/apache-service.
+
+## Normal-check source preparation, 2026-12-01
+
+The retained Apache component was loaded with the existing exporter
+--verify-only, without a trusted retry, on frozen Native c6426300d8,
+4 vCPUs and 2048 MiB. Job 3163 completed with queue and receipt rc0;
+rc0 means the diagnostic completed, not that both programs passed.
+
+| Program | Normal result | Instruction | Category | Message |
+|---|---|---:|---|---|
+| inet_accept | rejected, errno -13 | 5 | pointer_provenance | R1 invalid mem access 'untrusted_ptr_or_null_' |
+| tcp_close | verified | none | verified | no terminating verifier diagnostic |
+
+tcp_close processes 55 instructions, stack depth 8, with 57718 usec
+verification time. inet_accept stops in the unchanged accept prefix before
+the receive hook. The common component source now checks sock->sk and the
+single READ_ONCE(sk_prot) result before dereferencing either pointer;
+the valid-socket accept/reply path is unchanged. This is source preparation,
+not an accepted changed-version verdict or a new performance result.
+The kernel, checker, image and Native base are unchanged. No cohort is
+replayed. The next step is the existing producer followed by normal guest
+verification of each resulting component; reply comparisons and a single
+matched cohort are pending full verified admission.
+Raw: /workspaces/store/trees/edit-loop-native/raw/verifyfast-20261201/baseline-apache-verdicts/verifications.json.

@@ -8,10 +8,16 @@ int inet_accept(struct socket *sock, struct socket *newsock,
 		struct proto_accept_arg *arg)
 {
 	struct sock *sk1 = sock->sk, *sk2;
+	struct proto *prot;
 
 	/* IPV6_ADDRFORM can change sk->sk_prot under us. */
 	arg->err = -EINVAL;
-	sk2 = READ_ONCE(sk1->sk_prot)->accept(sk1, arg);
+	if (!sk1)
+		return arg->err;
+	prot = READ_ONCE(sk1->sk_prot);
+	if (!prot)
+		return arg->err;
+	sk2 = prot->accept(sk1, arg);
 	if (!sk2)
 		return arg->err;
 
