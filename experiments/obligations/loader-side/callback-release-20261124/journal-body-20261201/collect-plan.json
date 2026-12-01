@@ -120,5 +120,6 @@
     },
     "scope": "One entry journal snapshot. Text programs, table-only roots and unloaded roots have separate denominators; no complete owner, request composition or reclamation proof."
   },
-  "reader_sha256_matches_at_submission": true
+  "reader_sha256_matches_at_submission": true,
+  "delivered_result_commit": "461b0a5d93"
 }
