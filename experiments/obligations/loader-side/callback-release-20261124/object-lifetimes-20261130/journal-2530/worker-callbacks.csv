@@ -1,0 +1,4 @@
+function,work,queue_pid,queue_ns,start_ns,end_ns,queue_line,start_line,end_line,witness_write_matches,inode,raw_boundary_joined,raw_work,queue_associated_entry_set
+retained_entry_release_work,0000000094de5b77,359,639604539000,639616336000,640184869000,22041,22043,22048,0,,True,0xffff888023101840,0xffff888023101800
+retained_entry_release_work,0000000058c83e42,29608,723727358000,723727362000,723942902000,23138,23140,23141,0,,True,0xffff88805ca1d640,0xffff88805ca1d600
+retained_entry_release_work,000000008393b13d,69,1022487685000,1022491918000,1022831831000,23147,23149,23151,0,,True,0xffff88807c8ca040,0xffff88807c8ca000

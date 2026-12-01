@@ -1,0 +1,62 @@
+[
+  {
+    "line": 22040,
+    "text": "      image-link-359     [000] d....   639.604536: journal_release: (__queue_work+0x0/0x80 <ffffffff812d5ac0>) work=0xffff888023101840 callback=0xffffffffa000025c journal_count=614 journal_code_count=0 journal_active=0 journal_published=1 journal_programs=0xffff88805ad94000 journal_code_programs=0x0\n"
+  },
+  {
+    "line": 22041,
+    "text": "      image-link-359     [000] d..2.   639.604539: workqueue_queue_work: work struct=0000000094de5b77 function=bpf_prog_a7bd553727dc4f81_retained_entry_release_work workqueue=events req_cpu=8 cpu=0\n"
+  },
+  {
+    "line": 22042,
+    "text": "      image-link-359     [000] d....   639.604543: journal_release_return: ([unknown/kretprobe'd] <ffffffff81205392> <- __queue_work <ffffffff812d5ac0>) work=0xffff888023101840 callback=0xffffffffa000025c\n"
+  },
+  {
+    "line": 22043,
+    "text": "     kworker/0:1-10      [000] .....   639.616336: workqueue_execute_start: work struct 0000000094de5b77: function bpf_prog_a7bd553727dc4f81_retained_entry_release_work\n"
+  },
+  {
+    "line": 22048,
+    "text": "     kworker/0:1-10      [000] .....   640.184869: workqueue_execute_end: work struct 0000000094de5b77: function bpf_prog_a7bd553727dc4f81_retained_entry_release_work\n"
+  },
+  {
+    "line": 23137,
+    "text": "     kworker/0:8-29608   [000] d....   723.727356: journal_release: (__queue_work+0x0/0x80 <ffffffff812d5ac0>) work=0xffff88805ca1d640 callback=0xffffffffa000025c journal_count=0 journal_code_count=614 journal_active=0 journal_published=1 journal_programs=0x0 journal_code_programs=0xffff88805d214000\n"
+  },
+  {
+    "line": 23138,
+    "text": "     kworker/0:8-29608   [000] d..2.   723.727358: workqueue_queue_work: work struct=0000000058c83e42 function=bpf_prog_a7bd553727dc4f81_retained_entry_release_work workqueue=events req_cpu=8 cpu=0\n"
+  },
+  {
+    "line": 23139,
+    "text": "     kworker/0:8-29608   [000] d....   723.727359: journal_release_return: ([unknown/kretprobe'd] <ffffffff81205392> <- __queue_work <ffffffff812d5ac0>) work=0xffff88805ca1d640 callback=0xffffffffa000025c\n"
+  },
+  {
+    "line": 23140,
+    "text": "     kworker/0:8-29608   [000] .....   723.727362: workqueue_execute_start: work struct 0000000058c83e42: function bpf_prog_a7bd553727dc4f81_retained_entry_release_work\n"
+  },
+  {
+    "line": 23141,
+    "text": "     kworker/0:8-29608   [000] .....   723.942902: workqueue_execute_end: work struct 0000000058c83e42: function bpf_prog_a7bd553727dc4f81_retained_entry_release_work\n"
+  },
+  {
+    "line": 23146,
+    "text": "      image-link-69      [000] d....  1022.487679: journal_release: (__queue_work+0x0/0x80 <ffffffff812d5ac0>) work=0xffff88807c8ca040 callback=0xffffffffa000025c journal_count=1 journal_code_count=0 journal_active=0 journal_published=1 journal_programs=0xffff8880008728d0 journal_code_programs=0x0\n"
+  },
+  {
+    "line": 23147,
+    "text": "      image-link-69      [000] d..2.  1022.487685: workqueue_queue_work: work struct=000000008393b13d function=bpf_prog_a7bd553727dc4f81_retained_entry_release_work workqueue=events req_cpu=8 cpu=0\n"
+  },
+  {
+    "line": 23148,
+    "text": "      image-link-69      [000] d....  1022.487689: journal_release_return: ([unknown/kretprobe'd] <ffffffff81205392> <- __queue_work <ffffffff812d5ac0>) work=0xffff88807c8ca040 callback=0xffffffffa000025c\n"
+  },
+  {
+    "line": 23149,
+    "text": "     kworker/0:8-29608   [000] .....  1022.491918: workqueue_execute_start: work struct 000000008393b13d: function bpf_prog_a7bd553727dc4f81_retained_entry_release_work\n"
+  },
+  {
+    "line": 23151,
+    "text": "     kworker/0:8-29608   [000] .....  1022.831831: workqueue_execute_end: work struct 000000008393b13d: function bpf_prog_a7bd553727dc4f81_retained_entry_release_work\n"
+  }
+]

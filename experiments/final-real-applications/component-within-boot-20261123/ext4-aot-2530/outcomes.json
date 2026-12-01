@@ -1,0 +1,50 @@
+{
+  "job": 2530,
+  "queue_returncode": 0,
+  "functional_pass": true,
+  "segments": 11,
+  "updates": 10,
+  "loaded_trusted": 842,
+  "loaded_verified": 0,
+  "published_entries": 800,
+  "restored_entries": 800,
+  "published_operations": 36,
+  "restored_operations": 36,
+  "keys_checked": 8000,
+  "key_mismatches": 0,
+  "client_errors": 0,
+  "builds": 42,
+  "valid_builds": 42,
+  "workload_status": {
+    "segment-loader.rc": "0",
+    "segment-build-loop.rc": "0",
+    "segment-pgbench.rc": "0",
+    "segment-pg-check.rc": "0",
+    "libmicro-loop.rc": null,
+    "udp-hash4-loop.rc": null
+  },
+  "kernel_anomaly_headers": {
+    "WARNING": 0,
+    "BUG": 0,
+    "Oops": 0,
+    "OOM": 2
+  },
+  "private_release_work_triples": 3,
+  "private_retire_work_triples": 0,
+  "raw_journal_boundaries": 3,
+  "journal_joined_callback_triples": 3,
+  "post_loader_inode_callbacks": 100,
+  "post_loader_callback_triples": 101,
+  "unique_write_interval_joins": 74,
+  "queue_call_object_joins": 1723,
+  "published_programs_present": 800,
+  "unpublished_programs_absent": 42,
+  "worker_cc_ld_ar_lines": {
+    "2530": 0,
+    "2531": 0
+  },
+  "guest_oom_kills": 1,
+  "rollback_capture_index_records": 0,
+  "rollback_capture_files": 26,
+  "host_recovered_alloc_functions": 56
+}

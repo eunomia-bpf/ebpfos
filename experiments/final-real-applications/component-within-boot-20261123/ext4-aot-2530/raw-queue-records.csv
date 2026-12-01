@@ -1,0 +1,3 @@
+job,trial,started,ended,elapsed_seconds,returncode,worker_cc_ld_ar_lines,receipt,request,worker_log
+2530,1796083950284369959,2026-12-01T00:12:31.005483751Z,2026-12-01T00:30:12.607191917Z,1061.601708,0,0,/workspaces/store/queue/job-2530/trials/1796083950284369959/receipt.json,/workspaces/store/queue/job-2530/trials/1796083950284369959/request.json,/workspaces/store/queue/job-2530/trials/1796083950284369959/worker.log
+2531,1796085042277390628,2026-12-01T00:30:42.874734754Z,2026-12-01T00:30:45.978982529Z,3.104248,0,0,/workspaces/store/queue/job-2531/trials/1796085042277390628/receipt.json,/workspaces/store/queue/job-2531/trials/1796085042277390628/request.json,/workspaces/store/queue/job-2531/trials/1796085042277390628/worker.log

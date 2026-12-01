@@ -1,0 +1,8 @@
+{
+  "stage": "extra host summary after original report 2531 succeeded",
+  "error": "TypeError: object of type 'int' has no len()",
+  "field": "controller.segments",
+  "guest_rerun": false,
+  "source_guest_job": 2530,
+  "raw_data_retained": true
+}
