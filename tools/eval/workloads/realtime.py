@@ -50,10 +50,12 @@ def loop_binding(config):
     files['usr/local/bin/image-link'] = HOME/'llvm-bpf/bin/image-link'
     native = config.get('loop_native_functions')
     if native:
-        # Entries named here stay Native: the plan loses their lines; every
-        # other entry, object and the retained version are the package's own.
-        kept = [line for line in (package/'image.tsv').read_text().splitlines()
-                if line.split('\t')[1] not in native and line.split('\t')[2] not in native]
+        # Entries named here stay Native: the plan marks them table-only (loaded
+        # for operations tables, not linked as function entries); every other
+        # entry, object and the retained version are the package's own.
+        kept = [line+'\t0\ttable' if len(line.split('\t')) == 5 and
+                (line.split('\t')[1] in native or line.split('\t')[2] in native) else line
+                for line in (package/'image.tsv').read_text().splitlines()]
         filtered = Path(tempfile.mkdtemp(prefix='loop-plan-'))/'image.tsv'
         filtered.write_text('\n'.join(kept)+'\n')
         files['rt-version/image.tsv'] = filtered
@@ -1100,7 +1102,7 @@ def main():
     parser.add_argument('--quiet-lock',type=Path,help='hold the shared task quiet marker for this timed cohort')
     parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
     parser.add_argument('--loop-native-function',action='append',default=[],
-        help='leave this function Native: its entry is removed from the package plan')
+        help='leave this function Native: its plan line becomes table-only, not linked as an entry')
     parser.add_argument('--retain-loop-version',action='store_true',
         help='reuse the experiment program-FD holder until guest shutdown, including after rollback')
     parser.add_argument('--loop-mode', choices=('shared', 'process','workloads'), default='process',
