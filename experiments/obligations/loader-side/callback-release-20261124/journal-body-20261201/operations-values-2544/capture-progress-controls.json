@@ -1,0 +1,190 @@
+{
+  "results": [
+    {
+      "synthetic": true,
+      "interrupted": false,
+      "expected_error": null,
+      "operation_reads_completed_before_bulk": true,
+      "retained_index_records": 9,
+      "completed_index": [
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/links.begin.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"link\", \"show\"]",
+          "rc": "0",
+          "read_begin_ns": "54892552946788",
+          "read_end_ns": "54892552992794",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/maps.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"map\", \"show\"]",
+          "rc": "0",
+          "read_begin_ns": "54892554090399",
+          "read_end_ns": "54892554160433",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/programs.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"prog\", \"show\"]",
+          "rc": "0",
+          "read_begin_ns": "54892553812637",
+          "read_end_ns": "54892553883969",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/modules.txt.gz",
+          "command": "read /proc/modules",
+          "rc": "2",
+          "read_begin_ns": "54892555171675",
+          "read_end_ns": "54892555574471",
+          "missing_reason": "[Errno 2] No such file or directory: '/tmp/tmp2trik94d/guest/proc/modules'"
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/kallsyms.txt.gz",
+          "command": "read /proc/kallsyms",
+          "rc": "2",
+          "read_begin_ns": "54892556096607",
+          "read_end_ns": "54892556260222",
+          "missing_reason": "[Errno 2] No such file or directory: '/tmp/tmp2trik94d/guest/proc/kallsyms'"
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/operations/9.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"map\", \"lookup\", \"id\", \"9\", \"key\", \"hex\", \"00\", \"00\", \"00\", \"00\"]",
+          "rc": "0",
+          "read_begin_ns": "54892557940413",
+          "read_end_ns": "54892557991417",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/operations/10.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"map\", \"lookup\", \"id\", \"10\", \"key\", \"hex\", \"00\", \"00\", \"00\", \"00\"]",
+          "rc": "0",
+          "read_begin_ns": "54892558025491",
+          "read_end_ns": "54892558082286",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/maps/7.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"map\", \"dump\", \"id\", \"7\"]",
+          "rc": "0",
+          "read_begin_ns": "54892559056030",
+          "read_end_ns": "54892559339513",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/links.end.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"link\", \"show\"]",
+          "rc": "0",
+          "read_begin_ns": "54892560539552",
+          "read_end_ns": "54892560568724",
+          "missing_reason": ""
+        }
+      ],
+      "no_duplicate_index_rows": true,
+      "capture_pid_recorded": true
+    },
+    {
+      "synthetic": true,
+      "interrupted": true,
+      "expected_error": "synthetic bulk-read interruption",
+      "operation_reads_completed_before_bulk": true,
+      "retained_index_records": 7,
+      "completed_index": [
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/links.begin.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"link\", \"show\"]",
+          "rc": "0",
+          "read_begin_ns": "54892561931033",
+          "read_end_ns": "54892561967812",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/programs.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"prog\", \"show\"]",
+          "rc": "0",
+          "read_begin_ns": "54892562586371",
+          "read_end_ns": "54892562649803",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/kallsyms.txt.gz",
+          "command": "read /proc/kallsyms",
+          "rc": "2",
+          "read_begin_ns": "54892563253360",
+          "read_end_ns": "54892563585299",
+          "missing_reason": "[Errno 2] No such file or directory: '/tmp/tmpm3f2qvwp/guest/proc/kallsyms'"
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/maps.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"map\", \"show\"]",
+          "rc": "0",
+          "read_begin_ns": "54892563432316",
+          "read_end_ns": "54892563498078",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/modules.txt.gz",
+          "command": "read /proc/modules",
+          "rc": "2",
+          "read_begin_ns": "54892562848439",
+          "read_end_ns": "54892563215581",
+          "missing_reason": "[Errno 2] No such file or directory: '/tmp/tmpm3f2qvwp/guest/proc/modules'"
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/operations/9.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"map\", \"lookup\", \"id\", \"9\", \"key\", \"hex\", \"00\", \"00\", \"00\", \"00\"]",
+          "rc": "0",
+          "read_begin_ns": "54892565584043",
+          "read_end_ns": "54892565639461",
+          "missing_reason": ""
+        },
+        {
+          "moment": "live",
+          "capture_pid": "172040",
+          "file": "live/operations/10.json",
+          "command": "[\"fixture-bpftool\", \"-j\", \"map\", \"lookup\", \"id\", \"10\", \"key\", \"hex\", \"00\", \"00\", \"00\", \"00\"]",
+          "rc": "0",
+          "read_begin_ns": "54892565670298",
+          "read_end_ns": "54892565728854",
+          "missing_reason": ""
+        }
+      ],
+      "no_duplicate_index_rows": true,
+      "capture_pid_recorded": true
+    }
+  ],
+  "passed": true,
+  "actual_guest": false,
+  "external_commands_executed": false,
+  "scope": "Synthetic exception control, not an OOM reproduction or runtime map-value observation"
+}
