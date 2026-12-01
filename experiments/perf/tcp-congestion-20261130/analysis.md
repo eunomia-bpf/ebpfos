@@ -596,3 +596,14 @@ records include the callback names/offsets. Binding3118 completed0 in
 pool. Bound ELF observations are retained separately. Neither artifact proves
 guest map creation,callback execution orverification tier. Package3122 is
 queued after3118;no duplicate submission and0BBRguest runs so far.
+
+Package3122 completed0 in0.430358100s via the existing runtime.link.image
+command. Its image.tsv has one tcp_init_congestion_control auto-tier entry;
+operations.tsv is empty. All6package files exist. The actual-package host
+dry-run and3s-per-phase preflight command both parse with busybox sh -n.
+The preflight keeps4vCPU/4096MiB,two20000usNICbuffers,newphaseconnections,
+existing lifetime holder,socket snapshot andbbr_mainwitness. The executable
+preflight command is retained in bbr-port-config.json. This is a finite
+activation diagnostic before the one30s-per-phase cohort;0BBRguest results
+yet. Earlier35dde95dc6 is now an ancestor of origin/main;its push completed
+through the concurrent shared checkout,so no duplicate commit was made.
