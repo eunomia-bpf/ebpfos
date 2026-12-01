@@ -1,0 +1,11 @@
+job,pair,arm,primary_rate,primary_p50_ms,primary_p99_ms,failures,peer_rate,peer_p99_ms,host_load1_max,vcpu_runqueue_wait_ms,tiers_verified_trusted,integrity_mismatches,remaining_socket_entries,execution_error
+3292,0,candidate,9714.82,2.89,21.2,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",15490.21,16.75,8.1,11036.96128,4/0,0,0,
+3292,0,control,9635.05,2.85,26.78,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",13541.94,23.48,6.14,33731.760824,,0,0,
+3292,1,candidate,,,,,,,,,,,,
+3292,1,control,18320.59,1.6,4.96,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",17495.55,6.83,6.59,21.96438,,0,0,
+3292,2,candidate,10809.23,2.84,7.01,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",17058.5,6.43,7.95,19.59503,4/0,0,0,
+3292,2,control,17994.14,1.63,4.91,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",17098.47,6.68,7.94,26.84488,,0,0,
+3292,3,candidate,10933.03,2.73,7.88,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",17876.18,6.71,7.91,19.44203,4/0,0,0,
+3292,3,control,17694.41,1.65,6.1,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",18433.69,6.68,7.13,20.67605,,0,0,
+3292,4,candidate,10846.3,2.74,14.39,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",17110.42,10.99,6.88,25.38174,4/0,0,0,
+3292,4,control,17511.5,1.64,131.45,"{""connect"": 0, ""read"": 0, ""write"": 0, ""timeout"": 0, ""http_status"": 0}",18055.68,68.49,6.88,21.02201,,0,0,
