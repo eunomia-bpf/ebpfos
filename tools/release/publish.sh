@@ -3,7 +3,8 @@
 #   tools/release/publish.sh <tag> [bundle]
 #   ebpfos-x86_64.tar.gz        the release bundle (the name `ebpfos fetch` and the README download use)
 #   ebpfos-image-x86_64.tar.gz  the kernel images alone: aot.bzImage, native.bzImage, native.btf,
-#                               the resolved kernel configuration and LICENSE (cut from the bundle)
+#                               the resolved kernel configuration, LICENSE and initramfs.cpio.gz, the
+#                               initramfs for a plain QEMU boot (cut from the bundle)
 #   ebpfos-source.tar.gz        corresponding source: this repository at HEAD, the kernel tree at the
 #                               pinned commit (kernel/), and the resolved kernel configuration
 # Each asset must stay below the GitHub limit of 2 GiB per file.
@@ -17,9 +18,14 @@ work=$(mktemp -d "${TMPDIR:-/var/tmp}/ebpfos-release.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 config=$root/configs/isolation-kernel.config
 
-# Image kit: members of the bundle plus the configuration they were built with.
-mkdir "$work/image"
+# Image kit: members of the bundle plus the configuration they were built with, and an initramfs
+# of the busybox from the bundle's root file system with tools/release/initramfs-init as /init.
+mkdir "$work/image" "$work/rootfs" "$work/initramfs"
 tar -xzf "$bundle" -C "$work/image" aot.bzImage native.bzImage native.btf LICENSE
+tar -xzf "$bundle" -C "$work/rootfs" rootfs.tar.gz
+tar -xzf "$work/rootfs/rootfs.tar.gz" -C "$work/initramfs" ./bin/busybox
+cp "$root/tools/release/initramfs-init" "$work/initramfs/init"
+(cd "$work/initramfs" && find . | cpio -o -H newc -R 0:0 --quiet | gzip -9) > "$work/image/initramfs.cpio.gz"
 cp "$config" "$work/image/kernel.config"
 tar -czf "$work/ebpfos-image-x86_64.tar.gz" -C "$work/image" .
 
