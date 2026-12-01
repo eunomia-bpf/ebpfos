@@ -1,4 +1,4 @@
-"""Prepare the HAProxy roots and parser EOF repair with the shared producer."""
+"""Prepare the HAProxy roots, the parser EOF repair and the ptview lease repair with the shared producer."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -20,12 +20,16 @@ def main():
     common = [sys.executable, str(ROOT/'tools/eval/composition/source.py'),
               '--tree', str(args.tree), '--definitions', str(HERE),
               '--preamble', str(HERE/'preamble.h')]
+    plain = [sys.executable, str(ROOT/'tools/eval/composition/source.py'),
+             '--tree', str(args.tree), '--definitions', str(HERE)]
     commands = [common + ['--out', str(args.out), '--function', 'tcp_recvmsg',
         '--also-function', 'tcp_sendmsg', '--also-function', 'tcp_close',
         '--source', 'net/ipv4/tcp.c', '--recipe', 'net/ipv4/.tcp.o.cmd',
         '--import-callee', 'tcp_recvmsg_locked'],
         common + ['--out', str(args.out/'parser'), '--function', 'tcp_bpf_recvmsg_parser',
-        '--source', 'net/ipv4/tcp_bpf.c', '--recipe', 'net/ipv4/.tcp_bpf.o.cmd']]
+        '--source', 'net/ipv4/tcp_bpf.c', '--recipe', 'net/ipv4/.tcp_bpf.o.cmd'],
+        plain + ['--out', str(args.out/'ptview'), '--function', 'ebpfos_ptview_mm_retain',
+        '--source', 'kernel/ebpfos/ptview.c', '--recipe', 'kernel/ebpfos/.ptview.o.cmd']]
     if args.dry_run:
         for command in commands:
             subprocess.run(command + ['--dry-run'], cwd=ROOT, check=True)
@@ -36,10 +40,10 @@ def main():
         with (args.out/f'unit-{index}.log').open('w') as log:
             log.write(json.dumps(command)+'\n');log.flush()
             subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(compile_unit, enumerate(commands)))
     entries = []
-    for folder in (args.out, args.out/'parser'):
+    for folder in (args.out, args.out/'parser', args.out/'ptview'):
         entries.extend(json.loads((folder/'bound/entries.json').read_text()))
     from runtime.link.image import link_objects, prepare
     from tools.toolchain import path
