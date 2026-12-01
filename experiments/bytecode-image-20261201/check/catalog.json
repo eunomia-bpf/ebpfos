@@ -1,0 +1,20 @@
+{
+  "components": [
+    {
+      "id": "function:__x64_sys_getpgid",
+      "kind": "function",
+      "members": [
+        "__x64_sys_getpgid"
+      ],
+      "entry_points": [
+        "__x64_sys_getpgid"
+      ],
+      "entry_bindings": [
+        {
+          "function": "__x64_sys_getpgid",
+          "target": "__x64_sys_getpgid"
+        }
+      ]
+    }
+  ]
+}

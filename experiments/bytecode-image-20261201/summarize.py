@@ -30,6 +30,8 @@ for line in text('progress.txt').splitlines():
     previous = float(fields[1])
 print('shard\tdefs\tobj_started\tobj_loaded\tloaded_verified\tloaded_trusted\tpipeline_bugs\tfirst_errno\tlinked\trestored\tseconds\ttoo_large\tverification_s')
 total = collections.Counter()
+errnos = collections.Counter()
+verification = 0.0
 for path in sorted(vm.glob('shard-*.json.gz')):
     name = path.name.removesuffix('.json.gz')
     receipt = json.loads(gzip.decompress(path.read_bytes()))
@@ -44,10 +46,14 @@ for path in sorted(vm.glob('shard-*.json.gz')):
                trusted=receipt['loaded_programs']['trusted'], bugs=receipt['pipeline_bugs'],
                linked=receipt['linked_entries'], restored=receipt['restored_entries'], large=large)
     total.update(row)
+    errnos.update(errno)
+    verification += seconds
     print('\t'.join(str(v) for v in (name, definitions, started, finished, row['verified'], row['trusted'], row['bugs'],
           ','.join('%s:%d' % kv for kv in sorted(errno.items())), row['linked'], row['restored'],
           '%.1f' % marks[name][1], large, '%.1f' % seconds)))
 print('total\t'+'\t'.join('%s=%d' % kv for kv in total.items()))
+print('first-attempt errnos	'+','.join('%s:%d' % kv for kv in sorted(errnos.items())))
+print('verification time of the logged attempts (s)	%.1f' % verification)
 kernel = text('kernel.log')
 kills = re.findall(r'Out of memory: Killed process (\d+) \((\S+)\) total-vm:(\d+)kB, anon-rss:(\d+)kB', kernel)
 print('out-of-memory kills in the guest kernel log: %d' % len(kills))
