@@ -1,0 +1,28 @@
+{
+  "modules": 1,
+  "modules_with_errors": 0,
+  "totals": {
+    "functions": 737,
+    "definitions": 478,
+    "direct_callee_uses": 1420,
+    "noncallee_uses": 524
+  },
+  "scope": "LLVM first-use-list records, including raw constant/alias users; no complete escape/alias or lifetime proof",
+  "guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "transport_totals": {
+    "transport_nodes": 783,
+    "transport_edges": 525
+  },
+  "transport_terminal_kinds": {
+    "call_argument": 21,
+    "global_initializer": 478,
+    "other_user": 1,
+    "store_value": 24
+  },
+  "transport_scope": "Explicit constant/alias and SSA derivation paths; global initializers and instruction consumers retained; no memory-alias, API, object-lifetime or execution proof"
+}

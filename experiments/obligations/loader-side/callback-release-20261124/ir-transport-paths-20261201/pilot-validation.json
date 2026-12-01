@@ -1,0 +1,18 @@
+[
+  {
+    "pilot": "pilot",
+    "logical_ir": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc",
+    "original_module": 609,
+    "original_rows": 524,
+    "current_rows": 524,
+    "all_first_use_rows_equal": true
+  },
+  {
+    "pilot": "phi-pilot",
+    "logical_ir": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/227.bc",
+    "original_module": 143,
+    "original_rows": 325,
+    "current_rows": 325,
+    "all_first_use_rows_equal": true
+  }
+]

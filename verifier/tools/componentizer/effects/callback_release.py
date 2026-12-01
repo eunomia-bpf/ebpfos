@@ -23,13 +23,14 @@ from verifier.tools.componentizer.effects.bytecode import decode
 def survey_ir(item):
     """Read LLVM's actual use lists; report non-callee uses, without alias inference."""
     import ctypes as C
-    ordinal, logical, targets, output, library = item
+    ordinal, logical, targets, output, library = item[:5]
+    follow_transports = bool(item[5]) if len(item)>5 else False
     path = Path(logical)
     retained = path if path.exists() else Path(str(path) + '.zst')
     result = dict(module=ordinal, logical_ir=logical, retained_ir=str(retained),
                   targets=';'.join(targets), functions=0, definitions=0,
                   direct_callee_uses=0, noncallee_uses=0, error='')
-    context = module = buffer = None
+    context = module = buffer = transport_stream = None
     try:
         llvm = C.CDLL(library)
         def api(name, returns, *arguments):
@@ -63,6 +64,7 @@ def survey_ir(item):
         called_value = api('LLVMGetCalledValue', P, P)
         print_value = api('LLVMPrintValueToString', P, P)
         message_free = api('LLVMDisposeMessage', None, P)
+        section_of = api('LLVMGetSection', C.c_char_p, P)
         def name(value):
             length = N()
             address = value_name(value, C.byref(length))
@@ -92,6 +94,84 @@ def survey_ir(item):
             raise ValueError('LLVM could not parse retained bitcode')
         module = parsed.value
         function = first(module)
+        transport_stream = None
+        node_ids, graph_edges, terminal_counts = {}, set(), {}
+        def node(value):
+            if value in node_ids:
+                return node_ids[value]
+            identity = len(node_ids)
+            node_ids[value] = identity
+            kind, is_instruction = value_kind(value), bool(instruction(value))
+            row = dict(record='node', node=identity, value_kind=kind, name=name(value),
+                       opcode=opcode(value) if is_instruction else None,
+                       containing_function=name(parent_function(parent_block(value))) if is_instruction else '')
+            # Printing a Function value would print its whole body. Its symbol
+            # and declaration flag suffice to identify a graph root here.
+            if kind==5:
+                row['declaration'] = bool(declaration(value))
+            else:
+                printed = print_value(value)
+                try:
+                    row['ir'] = C.string_at(printed).decode(errors='replace')
+                finally:
+                    message_free(printed)
+            if kind==8:
+                row['section'] = (section_of(value) or b'').decode(errors='replace')
+            transport_stream.write(json.dumps(row)+'\n')
+            return identity
+        def follow(function):
+            root = node(function)
+            pending, visited = [(function, [root])], set()
+            while pending:
+                value, path_nodes = pending.pop()
+                if value in visited:
+                    continue
+                visited.add(value)
+                use, found_users = first_use(value), False
+                while use:
+                    user = user_of(use)
+                    indices = [i for i in range(operands(user)) if operand_use(user, i)==use]
+                    is_call = bool(call(user) or invoke(user) or callbr(user))
+                    is_callee = is_call and called_value(user)==value and indices==[operands(user)-1]
+                    if value==function and is_callee:
+                        use = next_use(use)
+                        continue
+                    found_users = True
+                    user_node = node(user)
+                    edge = (node(value), user_node, tuple(indices))
+                    if edge not in graph_edges:
+                        graph_edges.add(edge)
+                        transport_stream.write(json.dumps(dict(record='edge', source=edge[0],
+                            user=user_node, operand_indices=indices))+'\n')
+                    kind, op = value_kind(user), opcode(user) if instruction(user) else None
+                    # This is explicit SSA/constant use reachability. Loads,
+                    # call internals and memory aliases are not traversed.
+                    transparent = kind in (6,10,11,12,13) or (
+                        kind==24 and (op in (30,31,32,39,40,41,44,60,68) or
+                                      op==46 and all(i in (1,2) for i in indices) or
+                                      op==29 and indices==[0]))
+                    path = path_nodes+[user_node]
+                    if transparent:
+                        pending.append((user,path))
+                    else:
+                        terminal = ('global_initializer' if kind==8 else
+                                    'store_value' if op==28 and indices==[0] else
+                                    'store_destination' if op==28 else
+                                    'call_callee' if is_callee else
+                                    'call_argument' if is_call else
+                                    'other_user')
+                        terminal_counts[terminal] = terminal_counts.get(terminal,0)+1
+                        transport_stream.write(json.dumps(dict(record='terminal',root=root,
+                            callback=name(function),declaration=bool(declaration(function)),
+                            terminal=terminal,node=user_node,operand_indices=indices,path=path))+'\n')
+                    use = next_use(use)
+                if value!=function and not found_users:
+                    terminal_counts['unconsumed_value'] = terminal_counts.get('unconsumed_value',0)+1
+                    transport_stream.write(json.dumps(dict(record='terminal',root=root,
+                        callback=name(function),declaration=bool(declaration(function)),
+                        terminal='unconsumed_value',node=node(value),operand_indices=[],path=path_nodes))+'\n')
+        if follow_transports:
+            transport_stream = gzip.open(Path(output)/f'ir-{ordinal:04d}-transports.jsonl.gz','wt')
         with gzip.open(Path(output)/f'ir-{ordinal:04d}-uses.jsonl.gz', 'wt') as stream:
             while function:
                 symbol = name(function)
@@ -120,10 +200,17 @@ def survey_ir(item):
                             stream.write(json.dumps(row)+'\n')
                             result['noncallee_uses'] += 1
                         use = next_use(use)
+                    if follow_transports:
+                        follow(function)
                 function = next_function(function)
+        if transport_stream:
+            transport_stream.close()
+            result.update(transport_nodes=len(node_ids),transport_edges=len(graph_edges),
+                          transport_terminals=terminal_counts)
     except Exception as error:
         result['error'] = str(error)
     finally:
+        if transport_stream and not transport_stream.closed: transport_stream.close()
         if module: module_free(module)
         if buffer: buffer_free(buffer)
         if context: context_free(context)
@@ -144,7 +231,7 @@ def ir_inventory(args):
             out=str(args.out), compilation=False, guest=False, report_only=True)))
         return 0
     args.out.mkdir(parents=True, exist_ok=True)
-    work = [(i, path, targets, str(args.out), str(args.llvm_library))
+    work = [(i, path, targets, str(args.out), str(args.llvm_library), args.ir_follow_transports)
             for i, (path, targets) in enumerate(sorted(modules.items()))]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows = list(pool.map(survey_ir, work))
@@ -158,6 +245,12 @@ def ir_inventory(args):
                 ('functions', 'definitions', 'direct_callee_uses', 'noncallee_uses')},
         scope='LLVM first-use-list records, including raw constant/alias users; no complete escape/alias or lifetime proof',
         guest=False, compilation=dict(CC=0, LD=0, AR=0))
+    if args.ir_follow_transports:
+        summary['transport_totals'] = {key:sum(r.get(key,0) for r in rows)
+                                       for key in ('transport_nodes','transport_edges')}
+        summary['transport_terminal_kinds'] = {key:sum(r.get('transport_terminals',{}).get(key,0) for r in rows)
+            for key in sorted({k for r in rows for k in r.get('transport_terminals',{})})}
+        summary['transport_scope'] = 'Explicit constant/alias and SSA derivation paths; global initializers and instruction consumers retained; no memory-alias, API, object-lifetime or execution proof'
     (args.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))
     return 0
@@ -289,6 +382,8 @@ def main(argv=None):
     inputs.add_argument('--retirement-run',type=Path,help='completed held-version guest run; read receipts/trace only')
     inputs.add_argument('--ir-entries',type=Path,help='retained entries.json; read original LLVM use lists only')
     parser.add_argument('--ir-target',action='append',help='read the retained module for this target only')
+    parser.add_argument('--ir-follow-transports',action='store_true',
+                        help='also report constant/alias and SSA use paths to terminal consumers; no loading')
     parser.add_argument('--llvm-library',type=Path,default=Path('/usr/lib/llvm-18/lib/libLLVM.so'))
     parser.add_argument('--stored-sites',type=Path,help='reviewed CSV for a completed retirement run')
     parser.add_argument('--out', type=Path, required=True)

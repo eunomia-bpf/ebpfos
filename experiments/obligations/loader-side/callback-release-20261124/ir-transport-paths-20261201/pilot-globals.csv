@@ -1,0 +1,3 @@
+pilot,global_name,section,node
+pilot,llvm.compiler.used,llvm.metadata,2
+phi-pilot,llvm.compiler.used,llvm.metadata,2

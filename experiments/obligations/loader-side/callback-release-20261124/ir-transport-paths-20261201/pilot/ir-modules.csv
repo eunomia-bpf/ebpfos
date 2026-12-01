@@ -1,0 +1,2 @@
+module,logical_ir,retained_ir,targets,functions,definitions,direct_callee_uses,noncallee_uses,error,retained_bytes,bitcode_bytes,transport_nodes,transport_edges,transport_terminals
+0,/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc,/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/ir/647.bc.zst,ext4_alloc_inode,737,478,1420,524,,21507402,56882600,783,525,"{'global_initializer': 478, 'store_value': 24, 'call_argument': 21, 'other_user': 1}"
