@@ -1,10 +1,34 @@
 """Populate the fixed GET snapshot from Redis and run the retained client."""
-import ctypes,hashlib,json,os,socket,struct,subprocess,sys,time
+import csv,ctypes,hashlib,json,os,resource,socket,struct,subprocess,sys,time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 OUT=Path('/output')
 BINARY=bytes(range(16));BINARY_VALUE=bytes(range(256))
-COMMAND=['redis-benchmark','-h','127.0.0.1','-p','6379','--threads','4','--seed','42','-t','set,get','-n','1000000','-c','32','-r','100000','-d','256','--csv']
+def option(name,default):
+ return next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith(name+'=')),default)
+CONNECTIONS=int(option('connections','32'))
+JIFFIES=['user','nice','system','idle','iowait','irq','softirq','steal']
+def benchmark_command(tests,requests,connections):
+ return ['redis-benchmark','-h','127.0.0.1','-p','6379','--threads','4','--seed','42','-t',tests,'-n',str(requests),'-c',str(connections),'-r','100000','-d','256','--csv']
+COMMAND=benchmark_command('set,get',1000000,CONNECTIONS)
+def guest_cpu():
+ return [int(v)for v in Path('/proc/stat').read_text().splitlines()[0].split()[1:9]]
+def window_cpu(before,child_before):
+ child=resource.getrusage(resource.RUSAGE_CHILDREN)
+ return dict(client_cpu_seconds=dict(user=child.ru_utime-child_before.ru_utime,system=child.ru_stime-child_before.ru_stime),guest_cpu_jiffies=dict(zip(JIFFIES,[b-a for a,b in zip(before,guest_cpu())])))
+def sweep():
+ # Native arm only: each level is a GET window of Redis alone, two ascending passes.
+ rows=[]
+ for round in range(2):
+  for level in (16,32,64,128,256,512):
+   name='sweep-%d-%d'%(round,level);before,child_before=guest_cpu(),resource.getrusage(resource.RUSAGE_CHILDREN)
+   with (OUT/(name+'.csv')).open('w') as out,(OUT/(name+'.stderr')).open('w') as err:rc=subprocess.run(benchmark_command('get',300000,level),stdout=out,stderr=err).returncode
+   row=dict(round=round,connections=level,returncode=rc,**window_cpu(before,child_before))
+   for entry in csv.DictReader((OUT/(name+'.csv')).open()):
+    if entry.get('test')=='GET':row.update(service_rps=float(entry['rps']),service_p50_ms=float(entry['p50_latency_ms']),service_p99_ms=float(entry['p99_latency_ms']))
+   rows.append(row);progress('sweep '+json.dumps(row));time.sleep(3)
+ (OUT/'sweep-result.json').write_text(json.dumps(dict(service='redis',window_seconds=None,requests=300000,rows=rows),indent=2)+'\n')
+ return 0 if all(not row['returncode']for row in rows)else 1
 def progress(text):
  with open('/dev/console','w') as f:f.write('REDIS_GET '+text+'\n')
 def connect():
@@ -139,6 +163,7 @@ def main():
     except subprocess.TimeoutExpired:progress('prefill-running')
    if worker.returncode:raise RuntimeError('seeded SET prefill failed')
   return
+ if sys.argv[2]=='sweep':raise SystemExit(sweep())
  candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight'
  COMMAND[COMMAND.index('set,get')]='get'
  fd=map_open('uc1_redis_cache') if candidate else None
@@ -155,14 +180,14 @@ def main():
   result['redis_get_before']=calls()
   progress('benchmark-start')
   with open('/dev/console','w') as f:f.write('CASE_REALTIME_START\n')
-  start=time.monotonic()
+  start=time.monotonic();before_cpu,child_before=guest_cpu(),resource.getrusage(resource.RUSAGE_CHILDREN)
   with (OUT/'redis.csv').open('w') as out,(OUT/'redis.stderr').open('w') as err:
    worker=subprocess.Popen(COMMAND,stdout=out,stderr=err)
    while worker.poll() is None:
     try:worker.wait(timeout=5)
     except subprocess.TimeoutExpired:progress('get-calls '+str(calls()))
    result['benchmark_returncode']=worker.returncode
-  result['benchmark_seconds']=time.monotonic()-start
+  result['benchmark_seconds']=time.monotonic()-start;result.update(window_cpu(before_cpu,child_before),connections=CONNECTIONS,peer=False)
   with open('/dev/console','w') as f:f.write('CASE_REALTIME_END\n')
   result['redis_get_after']=calls();result['redis_get_delta']=result['redis_get_after']-result['redis_get_before'];result['kernel_get_replies']=1000000-result['redis_get_delta'] if candidate else 0
   after=snapshot();result['after_snapshot_digest']=digest(after);result['integrity_mismatches']=sum(before[k]!=after[k] for k in before)

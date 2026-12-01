@@ -15,8 +15,8 @@ def prepare(a,arm,out):
   files.update({'switch/'+name:Path(path) for name,path in json.loads((a.package/'files.json').read_text()).items()})
   loader=HOME/'llvm-bpf/bin/image-link';files['usr/local/bin/image-link']=loader
   files.update(runtime_dependencies({'usr/local/bin/image-link':loader},()))
- mode='preflight' if a.preflight else 'cohort'
- run='/usr/bin/python3.12 /guest-get.py '+arm+' '+mode
+ mode='sweep' if a.sweep else 'preflight' if a.preflight else 'cohort'
+ run='/usr/bin/python3.12 /guest-get.py '+arm+' '+mode+' connections=%d'%a.connections
  if arm=='candidate':
   tiers={row.split('	')[3] for row in (a.package/'image.tsv').read_text().splitlines()}
   normal_option='--load-verified-tiers ' if 'verified' in tiers and tiers<={'verified','trusted'} else ''
@@ -63,12 +63,13 @@ def run_arm(a,arm,out):
  try:
   execute(a.tree,out,'native',dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),30,files,script,timeout_seconds=600)
   data=read(out,'get-result.json');row['result']=json.loads(data) if data else None
+  sweep=read(out,'sweep-result.json');row['sweep']=json.loads(sweep) if sweep else None
   pub=read(out,'publication.json');row['publication']=json.loads(pub) if pub else None
   row['controller_rc']=read(out,'controller.rc');row['complete']=read(out,'complete')
   text=read(out,'redis.csv')
   if text:
    for r in csv.DictReader(io.StringIO(text)):
-    if r.get('test')=='GET':row.update(get_rps=float(r['rps']),get_p99_ms=float(r['p99_latency_ms']))
+    if r.get('test')=='GET':row.update(get_rps=float(r['rps']),get_p50_ms=float(r['p50_latency_ms']),get_p99_ms=float(r['p99_latency_ms']))
   row['contention']=json.loads((out/'contention.json').read_text()) if (out/'contention.json').exists() else None
   row['redis_shutdown']=json.loads(read(out,'redis-shutdown.json') or 'null')
   row['shutdown_drain']=json.loads(read(out,'shutdown-drain.json') or 'null')
@@ -96,14 +97,18 @@ def main():
  import argparse,statistics
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
- p.add_argument('--resume',action='store_true',help='resume uncompleted arms after the named callback ownership bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
+ p.add_argument('--resume',action='store_true',help='resume uncompleted arms after the named callback ownership bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--connections',type=int,default=32,help='redis-benchmark -c');p.add_argument('--pairs',type=int,default=5);p.add_argument('--sweep',action='store_true',help='Native-only client concurrency sweep of Redis GET');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
+ if a.sweep:
+  row=run_arm(a,'control',a.out)
+  if not a.prepare_only and not row.get('sweep'):raise SystemExit(1)
+  return
  if not a.cohort:
   row=run_arm(a,a.arm,a.out)
   if not a.prepare_only and not valid(row):raise SystemExit(1)
   return
  rows=[];pairs=[];a.out.mkdir(parents=True,exist_ok=True)
  retained=json.loads((a.out/'arms.json').read_text()) if a.resume and (a.out/'arms.json').exists() else []
- for pair in range(5):
+ for pair in range(a.pairs):
   order=['control','candidate'] if pair%2==0 else ['candidate','control'];arms={}
   for arm in order:
    prior=next((x for x in retained if x.get('pair')==pair and x['arm']==arm and valid(x) and (arm=='control' or (x.get('package')==str(a.package) and x.get('remaining_socket_entries')==0))),None)

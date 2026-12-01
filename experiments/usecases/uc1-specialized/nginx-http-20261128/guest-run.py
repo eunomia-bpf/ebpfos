@@ -1,5 +1,5 @@
 """Populate nginx response template and run the unchanged wrk workload."""
-import hashlib,json,os,re,resource,socket,struct,subprocess,sys,time
+import hashlib,json,os,re,socket,struct,subprocess,sys,time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from guest_http import response,read_response
@@ -7,6 +7,11 @@ from redis_bpf import map_open,map_update,map_lookup,bpf
 SERVER='bind'if'bind'in sys.argv[3:]else'haproxy'if'haproxy'in sys.argv[3:]else'unbound'if'unbound'in sys.argv[3:]else'memcached'if'memcached'in sys.argv[3:]else'apache'if'apache'in sys.argv[3:]else'nginx'
 PORT=5353 if SERVER in ('unbound','bind')else 11211 if SERVER=='memcached'else 8080
 MIX=next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith('memcached-mix=')),None)
+def option(name,default):
+ return next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith(name+'=')),default)
+# Client concurrency and the peer wrk neighbour are explicit: the corrected protocol is a saturating client with the measured service alone in its window.
+CONNECTIONS=int(option('connections','32'));PEER=option('peer','0')=='1'
+JIFFIES=['user','nice','system','idle','iowait','irq','softirq','steal']
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def read_memcached_response(stream,head=False):
  parts=[]
@@ -37,7 +42,7 @@ def response_body(raw):
 def memtier_command(seconds,output):
  command=['memtier_benchmark','--server=127.0.0.1','--port=11211','--protocol=memcache_text',
          '--ratio='+(MIX or'0:1'),'--key-prefix=key:','--key-minimum=1','--key-maximum=1',
-         '--threads=4','--clients=8','--pipeline=1','--test-time='+str(seconds),
+         '--threads=4','--clients='+str(CONNECTIONS//4),'--pipeline=1','--test-time='+str(seconds),
          '--json-out-file='+str(output)]
  if MIX:command+=['--data-size=256','--random-data']
  return command
@@ -45,39 +50,45 @@ def memtier_command(seconds,output):
 
 def memtier_metrics(path):
  report=json.loads(path.read_text())['ALL STATS'];values=report['Totals'if MIX else'Gets']
- def tail(row):
-  return next((value for key,value in row.get('Percentile Latencies',{}).items()if float(key[1:])==99),None)
- result=dict(requests=values['Count'],service_rps=values['Ops/sec'],service_p99_ms=tail(values),
+ def tail(row,percent=99):
+  return next((value for key,value in row.get('Percentile Latencies',{}).items()if float(key[1:])==percent),None)
+ result=dict(requests=values['Count'],service_rps=values['Ops/sec'],service_p99_ms=tail(values),service_p50_ms=tail(values,50),
              hits_per_second=report['Gets'].get('Hits/sec'),misses_per_second=report['Gets'].get('Misses/sec'))
  if MIX:result['operations']={name:dict(count=report[name]['Count'],ops_per_second=report[name]['Ops/sec'],p99_ms=tail(report[name]))for name in ('Sets','Gets')}
  return result
 
 
-def run_memtier(seconds,name):
- command=memtier_command(seconds,OUT/(name+'.json'))
+def run_client(command,name):
+ # wait4 reports the child's own CPU even while a peer client runs beside it.
  with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:
-  rc=subprocess.run(command,stdout=out,stderr=err).returncode
- return dict(command=command,returncode=rc,**memtier_metrics(OUT/(name+'.json')))
+  child=subprocess.Popen(command,stdout=out,stderr=err);_,status,usage=os.wait4(child.pid,0)
+ child.returncode=os.waitstatus_to_exitcode(status)
+ return dict(command=command,returncode=child.returncode,client_cpu_seconds=dict(user=usage.ru_utime,system=usage.ru_stime))
 
 
-def service_measure(result,runner,name):
- def peer():
-  command=['wrk','--latency','-t4','-c32','-d30s','http://127.0.0.1:8081/']
-  with (OUT/'nginx-peer.txt').open('w')as out,(OUT/'nginx-peer.stderr').open('w')as err:
-   return dict(command=command,returncode=subprocess.run(command,stdout=out,stderr=err).returncode)
+def run_wrk(seconds,name):
+ return run_client(['wrk','--latency','-t4','-c'+str(CONNECTIONS),'-d'+str(seconds)+'s','http://127.0.0.1:8080/'],name)
+
+
+def run_memtier(seconds,name):
+ client=run_client(memtier_command(seconds,OUT/(name+'.json')),name)
+ return dict(**client,**memtier_metrics(OUT/(name+'.json')))
+
+
+def service_measure(result,runner,name,seconds=30):
+ before=guest_cpu()
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')
  started=time.monotonic()
- if SERVER in ('unbound','bind'):
-  # The DNS window runs alone: a concurrent wrk neighbour starved the 4-vCPU guest's DNSperf client (cohorts 3248/3283).
-  primary=runner(30,name);neighbour=dict(returncode=0)
- else:
+ if PEER:
   with ThreadPoolExecutor(max_workers=2)as pool:
-   primary=pool.submit(runner,30,name);neighbour=pool.submit(peer)
-   primary,neighbour=primary.result(),neighbour.result()
- result.update({key:value for key,value in primary.items()if key!='returncode'});result['commands']=[primary] if SERVER in ('unbound','bind') else [primary,neighbour]
- result['benchmark_seconds']=time.monotonic()-started
+   primary=pool.submit(runner,seconds,name);neighbour=pool.submit(run_client,['wrk','--latency','-t4','-c32','-d'+str(seconds)+'s','http://127.0.0.1:8081/'],'nginx-peer')
+   commands=[primary.result(),neighbour.result()]
+ else:commands=[runner(seconds,name)]
+ result.update({key:value for key,value in commands[0].items()if key!='returncode'});result['commands']=commands
+ result['benchmark_seconds']=time.monotonic()-started;result['guest_cpu_jiffies']=dict(zip(JIFFIES,[b-a for a,b in zip(before,guest_cpu())]))
+ result['peer']=PEER;result['connections']=CONNECTIONS
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_END\n')
- return primary['returncode']or neighbour['returncode']
+ return next((command['returncode']for command in commands if command['returncode']),0)
 
 
 def memcached_measure(result):
@@ -316,10 +327,7 @@ def guest_cpu():
 def run_dnsperf(seconds,name):
  # 16 connections with one outstanding query each: enough concurrency that the client does not pace a 4-vCPU guest's server, and no pipelining (pipelined input is delegated to the service by the component).
  command=['dnsperf','-m','tcp','-s','127.0.0.1','-p','5353','-d','/tmp/dns-queries.txt','-l',str(seconds),'-T','4','-c','16','-q','16','-O','latency-histogram']
- cpu_before,child_before=guest_cpu(),resource.getrusage(resource.RUSAGE_CHILDREN)
- with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:rc=subprocess.run(command,stdout=out,stderr=err).returncode
- child_after,cpu_after=resource.getrusage(resource.RUSAGE_CHILDREN),guest_cpu()
- jiffies=dict(zip(['user','nice','system','idle','iowait','irq','softirq','steal'],[b-a for a,b in zip(cpu_before,cpu_after)]))
+ client=run_client(command,name);rc=client['returncode']
  text=(OUT/(name+'.txt')).read_text()
  def number(label):
   found=re.search(re.escape(label)+r'\s*:\s*([0-9]+(?:\.[0-9]+)?)',text,re.I)
@@ -331,7 +339,7 @@ def run_dnsperf(seconds,name):
  combined=re.search(r'\(min ([0-9.]+), max ([0-9.]+)\)',text,re.I)
  if combined:latency.update(minimum_seconds=float(combined[1]),maximum_seconds=float(combined[2]))
  result=dict(command=command,returncode=rc,requests=int(completed),service_rps=qps,service_p99_ms=None,
-             client_cpu_seconds=dict(user=child_after.ru_utime-child_before.ru_utime,system=child_after.ru_stime-child_before.ru_stime),guest_cpu_jiffies=jiffies,
+             client_cpu_seconds=client['client_cpu_seconds'],
              latency=latency,queries_sent=number('Queries sent'),queries_lost=number('Queries lost'),queries_interrupted=number('Queries interrupted'),response_codes=next((line.split(':',1)[1].strip()for line in text.splitlines()if 'Response codes:'in line),None))
 
 
@@ -412,7 +420,31 @@ def dns_main():
  finally:shutdown(result,candidate)
 
 
+def wrk_metrics(path):
+ text=path.read_text();rate=re.search(r'Requests/sec:\s+([\d.]+)',text)
+ def latency(percent):
+  found=re.search(r'^\s*'+str(percent)+r'%\s+([\d.]+)(us|ms|s)',text,re.M)
+  return float(found[1])*{'us':.001,'ms':1,'s':1000}[found[2]]if found else None
+ return dict(service_rps=float(rate[1]),service_p50_ms=latency(50),service_p99_ms=latency(99),errors=re.findall(r'Socket errors:.*|Non-2xx or 3xx responses:.*',text))
+
+
+def sweep_main():
+ # Native arm only: each level is a 10 s window of the service alone, two ascending passes.
+ global CONNECTIONS
+ rows=[]
+ for round in range(2):
+  for level in (16,32,64,128,256,512):
+   CONNECTIONS=level;name='sweep-%d-%d'%(round,level);before=guest_cpu()
+   client=(run_memtier if SERVER=='memcached'else run_wrk)(10,name);after=guest_cpu()
+   row=dict(round=round,connections=level,returncode=client['returncode'],client_cpu_seconds=client['client_cpu_seconds'],guest_cpu_jiffies=dict(zip(JIFFIES,[b-a for a,b in zip(before,after)])))
+   row.update({key:value for key,value in client.items()if key.startswith('service_')or key.endswith('_per_second')}if SERVER=='memcached'else wrk_metrics(OUT/(name+'.txt')))
+   rows.append(row);progress('sweep '+json.dumps(row));time.sleep(3)
+ (OUT/'sweep-result.json').write_text(json.dumps(dict(service=SERVER,window_seconds=10,rows=rows),indent=2)+'\n')
+ return 0 if all(not row['returncode']for row in rows)else 1
+
+
 def main():
+ if sys.argv[2]=='sweep':raise SystemExit(sweep_main())
  if SERVER=='haproxy':
   import haproxy_guest
   return haproxy_guest.main(sys.modules[__name__])
@@ -471,19 +503,7 @@ def main():
      result['benchmark_seconds']=time.monotonic()-start
      with open('/dev/console','w')as f:f.write('CASE_REALTIME_END\n')
     else:
-     command=['wrk','--latency','-t4','-c32','-d30s','http://127.0.0.1:8080/'];result['command']=command
-     with open('/dev/console','w') as f:f.write('CASE_REALTIME_START\n')
-     start=time.monotonic()
-     def measure(item):
-      name,port=item;cmd=['wrk','--latency','-t4','-c32','-d30s',f'http://127.0.0.1:{port}/']
-      with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:
-       return dict(service=SERVER if port==8080 else'nginx-neighbour',command=cmd,returncode=subprocess.run(cmd,stdout=out,stderr=err).returncode)
-     if SERVER=='apache':
-      with ThreadPoolExecutor(max_workers=2)as pool:measured=list(pool.map(measure,[('nginx',8080),('nginx-peer',8081)]))
-      result['commands']=measured;rc=next((r['returncode']for r in measured if r['returncode']),0)
-     else:rc=measure(('nginx',8080))['returncode']
-     result['benchmark_seconds']=time.monotonic()-start
-     with open('/dev/console','w') as f:f.write('CASE_REALTIME_END\n')
+     rc=service_measure(result,run_wrk,'nginx')
    after=stats() if candidate else before;result['benchmark_stats_delta']={k:after[k]-before[k]for k in before}
    if SERVER!='memcached':
     text=(OUT/'nginx.txt').read_text();result['requests']=int(re.search(r'(\d+) requests in',text)[1])

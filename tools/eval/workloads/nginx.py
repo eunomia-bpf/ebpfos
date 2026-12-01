@@ -254,9 +254,10 @@ def prepare(a,arm,out):
   files.update({'switch/'+name:Path(path) for name,path in json.loads((a.package/'files.json').read_text()).items()})
   loader=HOME/'llvm-bpf/bin/image-link';files['usr/local/bin/image-link']=loader
   files.update(runtime_dependencies({'usr/local/bin/image-link':loader},()))
- mode='preflight' if a.preflight else 'cohort'
+ mode='sweep' if a.sweep else 'preflight' if a.preflight else 'cohort'
  run='/usr/bin/python3.12 /guest-run.py '+arm+' '+mode+(' request-classes'if a.request_classes else'')+(' '+a.server if a.server!='nginx'else'')
  if a.memcached_mix:run+=' '+shlex.quote('memcached-mix='+a.memcached_mix)
+ run+=' connections=%d peer=%d'%(a.connections,a.peer)
  if arm=='candidate':
   tiers={row.split('\t')[3] for row in (a.package/'image.tsv').read_text().splitlines()}
   normal_option='--load-verified-tiers ' if 'verified' in tiers and tiers<={'verified','trusted'} else ''
@@ -320,6 +321,7 @@ def run_arm(a,arm,out):
  try:
   execute(a.tree,out,'native',dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),30,files,script,timeout_seconds=600)
   data=read(out,'http-result.json');row['result']=json.loads(data) if data else None
+  sweep=read(out,'sweep-result.json');row['sweep']=json.loads(sweep) if sweep else None
   pub=read(out,'publication.json');row['publication']=json.loads(pub) if pub else None
   row['controller_rc']=read(out,'controller.rc');row['complete']=read(out,'complete')
   if a.server in ('memcached','unbound','bind')and row['result']and not a.preflight:
@@ -388,19 +390,23 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  p.add_argument('--server',choices=('nginx','apache','memcached','unbound','haproxy','bind'),default='nginx');p.add_argument('--prepare-bind',action='store_true');p.add_argument('--prepare-haproxy',action='store_true');p.add_argument('--prepare-unbound',action='store_true');p.add_argument('--prepare-apache',action='store_true');p.add_argument('--prepare-memcached',action='store_true');p.add_argument('--tree',type=Path,required=True);p.add_argument('--package',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
  p.add_argument('--memcached-mix',help='official memtier SET:GET ratio with monotonic template invalidation')
- p.add_argument('--request-classes',action='store_true',help='compare selected and other HTTP classes with the same total4threads/32connections');p.add_argument('--resume',action='store_true',help='resume uncompleted arms only after an explicitly recorded named bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
+ p.add_argument('--request-classes',action='store_true',help='compare selected and other HTTP classes with the same total4threads/32connections');p.add_argument('--resume',action='store_true',help='resume uncompleted arms only after an explicitly recorded named bug');p.add_argument('--arm',choices=['control','candidate'],default='candidate');p.add_argument('--connections',type=int,default=32,help='client connections of the measured service (wrk -c; memtier 4 threads x connections/4)');p.add_argument('--peer',action='store_true',help='run the peer nginx wrk load (4 threads, 32 connections) in the measured window');p.add_argument('--pairs',type=int,default=5);p.add_argument('--sweep',action='store_true',help='Native-only client concurrency sweep of the measured service alone');p.add_argument('--preflight',action='store_true');p.add_argument('--cohort',action='store_true');p.add_argument('--prepare-only',action='store_true');a=p.parse_args()
  if a.prepare_bind:return prepare_bind(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_haproxy:return prepare_haproxy(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_unbound:return prepare_unbound(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_memcached:return prepare_memcached(Path('/workspaces/store/apps/static'),a.prepare_only)
  if a.prepare_apache:return prepare_apache(Path('/workspaces/store/apps/static'),a.prepare_only)
+ if a.sweep:
+  row=run_arm(a,'control',a.out)
+  if not a.prepare_only and not row.get('sweep'):raise SystemExit(1)
+  return
  if not a.cohort:
   row=run_arm(a,a.arm,a.out)
   if not a.prepare_only and not valid(row):raise SystemExit(1)
   return
  rows=[];pairs=[];a.out.mkdir(parents=True,exist_ok=True)
  retained=json.loads((a.out/'arms.json').read_text()) if a.resume and (a.out/'arms.json').exists() else []
- for pair in range(5):
+ for pair in range(a.pairs):
   order=['control','candidate'] if pair%2==0 else ['candidate','control'];arms={}
   for arm in order:
    prior=next((x for x in retained if x.get('pair')==pair and x['arm']==arm and valid(x) and (arm=='control' or (x.get('package')==str(a.package) and x.get('remaining_socket_entries')==0))),None)

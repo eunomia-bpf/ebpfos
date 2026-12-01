@@ -134,11 +134,6 @@ def keepalive_boundary(index,barrier):
  (OUT/(label+'.json')).write_text(json.dumps(record)+'\n')
  return record
 
-def measure(seconds,name):
- command=['wrk','--latency','-t4','-c32','-d'+str(seconds)+'s','http://127.0.0.1:'+('8081'if name=='nginx-peer'else'8080')+'/']
- with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:rc=subprocess.run(command,stdout=out,stderr=err).returncode
- return dict(command=command,returncode=rc)
-
 def main(base):
  import sys,traceback
  candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight';prog=None
@@ -168,18 +163,13 @@ def main(base):
    seconds=4
   else:seconds=30
   before=counters()if candidate else None
-  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')
-  started=time.monotonic()
-  with ThreadPoolExecutor(max_workers=2)as pool:
-   measured=list(pool.map(lambda name:measure(seconds,name),['nginx','nginx-peer']))
-  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_END\n')
-  result.update(commands=measured,benchmark_seconds=time.monotonic()-started,benchmark_returncode=next((r['returncode']for r in measured if r['returncode']),0))
+  result['benchmark_returncode']=base.service_measure(result,base.run_wrk,'nginx',seconds)
   if candidate:
    after=counters();result.update(proxy_before=before,proxy_after=after)
    result['proxy_deltas']=[{k:after['directions'][d][k]-before['directions'][d][k]for k in before['directions'][d]}for d in range(2)]
    if preflight and any(row['bytes']==0 for row in result['proxy_deltas']):raise RuntimeError('no actual bidirectional SOCKMAP engagement')
   if result['benchmark_returncode']:raise RuntimeError('wrk failed')
-  for name in ['nginx','nginx-peer']:
+  for name in (['nginx','nginx-peer']if base.PEER else['nginx']):
    text=(OUT/(name+'.txt')).read_text()
    if 'Socket errors:'in text or 'Non-2xx or 3xx responses:'in text:raise RuntimeError(name+' official client errors')
   result['after']=compare(result,WIRE,'after')
