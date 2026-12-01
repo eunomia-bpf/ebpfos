@@ -1,0 +1,199 @@
+{
+  "image": "native",
+  "workload": "ros2_control",
+  "simulated_hardware": true,
+  "requested_update_rate_hz": 1000,
+  "statuses": {
+    "spawner": 0,
+    "controller-manager": 0,
+    "robot-description": 0,
+    "controllers": 0,
+    "command": 0,
+    "position": 0,
+    "database-client": 0,
+    "stress": 0
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261201-rtscoped-final-preempt-rt/pilot-native",
+  "state_rate_observer_returncode": 0,
+  "controllers": {
+    "forward_position_controller": "active",
+    "joint_state_broadcaster": "active"
+  },
+  "observed_joint_positions": [
+    1.0
+  ],
+  "reported_lost_state_messages": 1,
+  "reported_joint_state_rates_hz": [
+    829.289,
+    831.758
+  ],
+  "max_reported_state_delivery_gap_ms": 7.0,
+  "max_logged_overrun_loop_ms": 4.580768,
+  "interfering_load": true,
+  "controller_statistics": {
+    "period_us": 1000,
+    "window": "signalled workload interval",
+    "phase_marks": {
+      "start": 1796159199619555770,
+      "end": 1796159223590348770
+    },
+    "execution_us": {
+      "samples": 18308,
+      "min": 8.61,
+      "median": 49.94,
+      "p99": 200.07999999999998,
+      "p999": 3187.13,
+      "max": 4484.5199999999995
+    },
+    "inter_completion_us": {
+      "samples": 18119,
+      "min": 68.61,
+      "median": 1000.21,
+      "p99": 4096.87,
+      "p999": 6400.05,
+      "max": 176290.203
+    },
+    "observed_execution_over_period": 49,
+    "first_attempt": 7780,
+    "last_attempt": 27033,
+    "missing_attempts": 946,
+    "skipped_completion_intervals": 188,
+    "publisher_errors": {
+      "topic_stats.~/statistics.publish_async_failures": 7.0,
+      "topic_stats.~/statistics.publish_buffer_full_errors": 0.0
+    },
+    "nonmonotonic_completion_timestamps": 0,
+    "percentile_method": "nearest rank",
+    "measurement": "controller_manager.total_time: sum of its read/update/write steady-clock timings in microseconds; source Statistics header stamps measure observed inter-completion intervals; excludes sleep from execution time",
+    "source": "https://github.com/ros-controls/ros2_control/blob/5.18.1/controller_manager/src/controller_manager.cpp"
+  },
+  "postgres_tps": 1230.89483,
+  "postgres_p99_ms": 70.954,
+  "requested_duration_seconds": 10,
+  "contention": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": {
+      "cpu0": {
+        "delta_ticks": [
+          871,
+          0,
+          442,
+          692,
+          0,
+          0,
+          10,
+          1443
+        ],
+        "steal_ticks": 1443,
+        "steal_fraction": 0.41729323308270677
+      },
+      "cpu": {
+        "delta_ticks": [
+          4549,
+          0,
+          1545,
+          4733,
+          0,
+          0,
+          51,
+          2257
+        ],
+        "steal_ticks": 2257,
+        "steal_fraction": 0.17183098591549295
+      },
+      "cpu2": {
+        "delta_ticks": [
+          1166,
+          0,
+          399,
+          1349,
+          0,
+          0,
+          15,
+          298
+        ],
+        "steal_ticks": 298,
+        "steal_fraction": 0.0923458320421444
+      },
+      "cpu3": {
+        "delta_ticks": [
+          1273,
+          0,
+          321,
+          1331,
+          0,
+          0,
+          15,
+          236
+        ],
+        "steal_ticks": 236,
+        "steal_fraction": 0.0743073047858942
+      },
+      "cpu1": {
+        "delta_ticks": [
+          1240,
+          0,
+          384,
+          1361,
+          0,
+          0,
+          11,
+          280
+        ],
+        "steal_ticks": 280,
+        "steal_fraction": 0.08547008547008547
+      }
+    },
+    "host_samples": 19,
+    "host_load1_max": 12.89,
+    "host_window_seconds": 23.623587767,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 1568960,
+        "runtime_ns": 10322703828,
+        "runqueue_wait_ns": 10409488479,
+        "timeslices": 18238,
+        "sampled_span_seconds": 23.623587767,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 23.623587767,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 1,
+        "tid": 1568961,
+        "runtime_ns": 16785026767,
+        "runqueue_wait_ns": 2729014220,
+        "timeslices": 37010,
+        "sampled_span_seconds": 23.623587767,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 23.623587767,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 2,
+        "tid": 1568962,
+        "runtime_ns": 16696877186,
+        "runqueue_wait_ns": 2845821690,
+        "timeslices": 35885,
+        "sampled_span_seconds": 23.623587767,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 23.623587767,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 3,
+        "tid": 1568963,
+        "runtime_ns": 17453917987,
+        "runqueue_wait_ns": 2293560290,
+        "timeslices": 36639,
+        "sampled_span_seconds": 23.623587767,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 23.623587767,
+        "final_window_sample_readable": true
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 18277.884679
+  },
+  "commands_completed": true
+}

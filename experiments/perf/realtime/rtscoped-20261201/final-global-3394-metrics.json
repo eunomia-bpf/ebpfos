@@ -1,0 +1,575 @@
+{
+  "image": "native",
+  "workload": "ros2_control",
+  "simulated_hardware": true,
+  "requested_update_rate_hz": 1000,
+  "statuses": {
+    "spawner": 0,
+    "controller-manager": 1,
+    "robot-description": 0,
+    "controllers": 0,
+    "command": 0,
+    "position": 0,
+    "database-client": 0,
+    "stress": 0
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261201-rtscoped-final-global/pilot-native",
+  "state_rate_observer_returncode": 0,
+  "controllers": {
+    "forward_position_controller": "active",
+    "joint_state_broadcaster": "active"
+  },
+  "observed_joint_positions": [
+    1.0
+  ],
+  "reported_lost_state_messages": 1,
+  "reported_joint_state_rates_hz": [
+    986.17,
+    945.424
+  ],
+  "max_reported_state_delivery_gap_ms": 14.0,
+  "max_logged_overrun_loop_ms": 4.077971,
+  "interfering_load": true,
+  "controller_statistics": {
+    "period_us": 1000,
+    "window": "signalled workload interval",
+    "phase_marks": {
+      "start": 1796159484647317650,
+      "end": 1796159510712629835
+    },
+    "execution_us": {
+      "samples": 10796,
+      "min": 8.7,
+      "median": 75.262,
+      "p99": 804.7370000000001,
+      "p999": 3220.157,
+      "max": 10536.071
+    },
+    "inter_completion_us": {
+      "samples": 10338,
+      "min": 63.501,
+      "median": 1002.191,
+      "p99": 3507.034,
+      "p999": 4732.429,
+      "max": 107225.725
+    },
+    "observed_execution_over_period": 62,
+    "first_attempt": 13168,
+    "last_attempt": 26618,
+    "missing_attempts": 2655,
+    "skipped_completion_intervals": 457,
+    "publisher_errors": {
+      "topic_stats.~/statistics.publish_async_failures": 22.0,
+      "topic_stats.~/statistics.publish_buffer_full_errors": 455.0
+    },
+    "nonmonotonic_completion_timestamps": 0,
+    "percentile_method": "nearest rank",
+    "measurement": "controller_manager.total_time: sum of its read/update/write steady-clock timings in microseconds; source Statistics header stamps measure observed inter-completion intervals; excludes sleep from execution time",
+    "source": "https://github.com/ros-controls/ros2_control/blob/5.18.1/controller_manager/src/controller_manager.cpp"
+  },
+  "postgres_tps": 269.764416,
+  "postgres_p99_ms": 792.979,
+  "requested_duration_seconds": 10,
+  "publication": {
+    "linked_operations": 53,
+    "restored_operations": 53,
+    "returncode": -2,
+    "linked_entries": 848,
+    "restored_entries": 848,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 1020
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "operations_tables": [
+      {
+        "name": "x86_topology",
+        "target_id": 112794,
+        "map_id": 5,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "watchdog_work",
+        "target_id": 112360,
+        "map_id": 6,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "watchdog_cpu_data",
+        "target_id": 112351,
+        "map_id": 11,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "vmstat_table",
+        "target_id": 112075,
+        "map_id": 12,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "trace_clocks",
+        "target_id": 106769,
+        "map_id": 14,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "timer_list_sops",
+        "target_id": 106501,
+        "map_id": 15,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "timekeeping_syscore_ops",
+        "target_id": 106478,
+        "map_id": 17,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "sync_work",
+        "target_id": 105238,
+        "map_id": 19,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "stop_sched_class",
+        "target_id": 104966,
+        "map_id": 21,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "sched_rt_sysctls",
+        "target_id": 101872,
+        "map_id": 22,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "sched_clock_work",
+        "target_id": 101809,
+        "map_id": 24,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "rt_sched_class",
+        "target_id": 101250,
+        "map_id": 26,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "printk_sysctls",
+        "target_id": 98156,
+        "map_id": 28,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "posix_clock_file_operations",
+        "target_id": 97425,
+        "map_id": 30,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "netns_core_table",
+        "target_id": 92683,
+        "map_id": 32,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "net_core_table",
+        "target_id": 92087,
+        "map_id": 34,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "neigh_sysctl_template",
+        "target_id": 92048,
+        "map_id": 37,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "ipv4_table",
+        "target_id": 88124,
+        "map_id": 39,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "ipv4_route_table",
+        "target_id": 88115,
+        "map_id": 41,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "ipv4_route_netns_table",
+        "target_id": 88114,
+        "map_id": 43,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "ipv4_net_table",
+        "target_id": 88107,
+        "map_id": 45,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "ip4_frags_ns_ctl_table",
+        "target_id": 87794,
+        "map_id": 47,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "ip4_frags_ctl_table",
+        "target_id": 87793,
+        "map_id": 49,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "idle_sched_class",
+        "target_id": 86384,
+        "map_id": 51,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "hrtimer_work",
+        "target_id": 86062,
+        "map_id": 53,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "hrtimer_hres_work",
+        "target_id": 86041,
+        "map_id": 55,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "hrtimer_bases",
+        "target_id": 86030,
+        "map_id": 56,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "fair_sched_class",
+        "target_id": 83462,
+        "map_id": 58,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "dummy_clock",
+        "target_id": 79601,
+        "map_id": 60,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "dl_sched_class",
+        "target_id": 79084,
+        "map_id": 61,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "dev_attr_unbind_device",
+        "target_id": 78352,
+        "map_id": 63,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "dev_attr_unbind_clocksource",
+        "target_id": 78351,
+        "map_id": 65,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "dev_attr_current_device",
+        "target_id": 78134,
+        "map_id": 67,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "dev_attr_current_clocksource",
+        "target_id": 78133,
+        "map_id": 69,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "dev_attr_available_clocksource",
+        "target_id": 78095,
+        "map_id": 71,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "default_topology",
+        "target_id": 77926,
+        "map_id": 73,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "cpuhp_hp_states",
+        "target_id": 77427,
+        "map_id": 74,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clocksource_jiffies",
+        "target_id": 76490,
+        "map_id": 76,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_thread",
+        "target_id": 76450,
+        "map_id": 77,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_tai",
+        "target_id": 76449,
+        "map_id": 78,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_realtime_coarse",
+        "target_id": 76446,
+        "map_id": 80,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_realtime",
+        "target_id": 76445,
+        "map_id": 81,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_process",
+        "target_id": 76444,
+        "map_id": 83,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_posix_dynamic",
+        "target_id": 76443,
+        "map_id": 85,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_posix_cpu",
+        "target_id": 76442,
+        "map_id": 87,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_monotonic_raw",
+        "target_id": 76441,
+        "map_id": 89,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_monotonic_coarse",
+        "target_id": 76440,
+        "map_id": 90,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_monotonic",
+        "target_id": 76439,
+        "map_id": 91,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "clock_boottime",
+        "target_id": 76435,
+        "map_id": 93,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "ce_broadcast_hrtimer",
+        "target_id": 75803,
+        "map_id": 95,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "balance_push_callback",
+        "target_id": 63335,
+        "map_id": 97,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "alarmtimer_pm_ops",
+        "target_id": 62018,
+        "map_id": 99,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      },
+      {
+        "name": "alarm_clock",
+        "target_id": 61994,
+        "map_id": 100,
+        "populated": true,
+        "population_error": 0,
+        "map_info_error": 0
+      }
+    ],
+    "function_counts": {
+      "verified": 1605,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 150
+  },
+  "contention": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": null,
+    "host_samples": 21,
+    "host_load1_max": 11.93,
+    "host_window_seconds": 25.631435534,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 1562093,
+        "runtime_ns": 21383741626,
+        "runqueue_wait_ns": 1152485330,
+        "timeslices": 14093,
+        "sampled_span_seconds": 25.631435534,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 25.631435534,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 1,
+        "tid": 1562094,
+        "runtime_ns": 20617273687,
+        "runqueue_wait_ns": 823316560,
+        "timeslices": 14717,
+        "sampled_span_seconds": 25.631435534,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 25.631435534,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 2,
+        "tid": 1562095,
+        "runtime_ns": 21411195657,
+        "runqueue_wait_ns": 521007600,
+        "timeslices": 16535,
+        "sampled_span_seconds": 25.631435534,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 25.631435534,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 3,
+        "tid": 1562096,
+        "runtime_ns": 21625582737,
+        "runqueue_wait_ns": 346276970,
+        "timeslices": 16731,
+        "sampled_span_seconds": 25.631435534,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 25.631435534,
+        "final_window_sample_readable": true
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 2843.08646
+  },
+  "commands_completed": false
+}

@@ -1,0 +1,978 @@
+{
+ "loop_tids": [
+  5700
+ ],
+ "events": 2659298,
+ "thread_table": [
+  "5659 2 0 0",
+  "5682 3 0 0",
+  "5683 0 0 0",
+  "5695 2 0 0",
+  "5697 2 0 0",
+  "5698 1 0 0",
+  "5700 0 50 1",
+  "5701 0 0 0",
+  "5702 2 0 0",
+  "5703 1 0 0",
+  "5746 0 0 0",
+  "5748 2 0 0"
+ ],
+ "trace_window_ms": 13446.173,
+ "events_by_name": {
+  "hrtimer_expire_entry": 165900,
+  "hrtimer_expire_exit": 165900,
+  "softirq_entry": 39717,
+  "softirq_exit": 39717,
+  "sched_wakeup": 18831,
+  "sched_switch": 37628,
+  "sys_exit": 52538,
+  "sys_enter": 52538,
+  "diagkp_try_to_wake_up": 174342,
+  "diagkp_ttwu_do_activate": 218074,
+  "diagkp_wakeup_preempt": 225533,
+  "diagkp_enqueue_task_fair": 206984,
+  "diagkp_pick_next_task_fair": 249112,
+  "diagkp___schedule": 261970,
+  "diagkp_update_curr": 750411,
+  "diagkp_hrtimer_nanosleep": 47,
+  "diagkp_do_nanosleep": 47,
+  "tracing_mark_write": 2,
+  "irq_handler_entry": 2,
+  "irq_handler_exit": 2,
+  "sched_migrate_task": 3
+ },
+ "irq_softirq_by_cpu_ms": {
+  "0": {
+   "irq_ms": 1.575,
+   "softirq_ms": 76.088,
+   "hrtimer_callbacks_ms": 170.074,
+   "irq_count": 2,
+   "softirq_count": 11725,
+   "max_irq_us": 1559.0,
+   "max_softirq_us": 1222.0
+  },
+  "1": {
+   "irq_ms": 0.0,
+   "softirq_ms": 66.853,
+   "hrtimer_callbacks_ms": 125.549,
+   "irq_count": 0,
+   "softirq_count": 9805,
+   "max_irq_us": 0.0,
+   "max_softirq_us": 1132.0
+  },
+  "2": {
+   "irq_ms": 0.0,
+   "softirq_ms": 71.214,
+   "hrtimer_callbacks_ms": 131.157,
+   "irq_count": 0,
+   "softirq_count": 9240,
+   "max_irq_us": 0.0,
+   "max_softirq_us": 3251.0
+  },
+  "3": {
+   "irq_ms": 0.0,
+   "softirq_ms": 46.005,
+   "hrtimer_callbacks_ms": 122.569,
+   "irq_count": 0,
+   "softirq_count": 8947,
+   "max_irq_us": 0.0,
+   "max_softirq_us": 307.0
+  }
+ },
+ "irq_softirq_by_name": {
+  "hrtimer": {
+   "hrtimer_wakeup": {
+    "count": 60089,
+    "total_us": 247052.0,
+    "max_us": 3162.0
+   },
+   "tick_nohz_handler": {
+    "count": 74577,
+    "total_us": 209879.0,
+    "max_us": 309.0
+   },
+   "bpf_prog_5a1e8bb0fbc35583_hrtimer_wakeup": {
+    "count": 18831,
+    "total_us": 72887.0,
+    "max_us": 302.0
+   },
+   "hrtick": {
+    "count": 12320,
+    "total_us": 18020.0,
+    "max_us": 78.0
+   },
+   "it_real_fn": {
+    "count": 83,
+    "total_us": 1511.0,
+    "max_us": 123.0
+   }
+  },
+  "softirq": {
+   "RCU]": {
+    "count": 17043,
+    "total_us": 145814.0,
+    "max_us": 3251.0
+   },
+   "NET_RX]": {
+    "count": 7385,
+    "total_us": 80711.0,
+    "max_us": 600.0
+   },
+   "SCHED]": {
+    "count": 13178,
+    "total_us": 28327.0,
+    "max_us": 422.0
+   },
+   "TIMER]": {
+    "count": 2111,
+    "total_us": 5308.0,
+    "max_us": 177.0
+   }
+  },
+  "irq": {
+   "ttyS0": {
+    "count": 2,
+    "total_us": 1575.0,
+    "max_us": 1559.0
+   }
+  }
+ },
+ "loop_threads": {
+  "5700": {
+   "wakeup_to_run_ns": {
+    "n": 18811,
+    "mean": 10007.442453883366,
+    "p50": 3000,
+    "p99": 75000,
+    "p999": 265000,
+    "max": 4545000
+   },
+   "wakeup_to_run_counts": {
+    "over_20us": 1298,
+    "over_50us": 326,
+    "over_100us": 95,
+    "over_200us": 25,
+    "over_500us": 7,
+    "over_1000us": 1
+   },
+   "cycles": 18811,
+   "cycle_run_wall_ns": {
+    "n": 18811,
+    "mean": 114896.12460794215,
+    "p50": 98000,
+    "p99": 461000,
+    "p999": 1659000,
+    "max": 5900000
+   },
+   "cycle_on_cpu_ns": {
+    "n": 18811,
+    "mean": 114872.20243474563,
+    "p50": 98000,
+    "p99": 461000,
+    "p999": 1659000,
+    "max": 5900000
+   },
+   "cycles_run_wall_over_1000us": 49,
+   "cycles_with_preemption": 3,
+   "preempted_by_count": {
+    "migration/0": 3
+   },
+   "preempted_by_off_cpu_us": {
+    "migration/0": 450.0
+   },
+   "cpus_switched_in": {
+    "0": 11555,
+    "3": 6469,
+    "1": 790
+   },
+   "migrations": 3,
+   "irq_softirq_ns_during_on_cpu_segments": 703000,
+   "on_cpu_ns_total": 2160861000,
+   "late_cycles": [
+    {
+     "wall_us": 5900.0,
+     "on_cpu_us": 5900.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 3.0
+    },
+    {
+     "wall_us": 3231.0,
+     "on_cpu_us": 3231.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 3.0
+    },
+    {
+     "wall_us": 3053.0,
+     "on_cpu_us": 3053.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 2831.0,
+     "on_cpu_us": 2831.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 422.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 202.0
+    },
+    {
+     "wall_us": 2227.0,
+     "on_cpu_us": 2227.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 4.0
+    },
+    {
+     "wall_us": 2143.0,
+     "on_cpu_us": 2143.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 5.0
+    },
+    {
+     "wall_us": 2132.0,
+     "on_cpu_us": 2132.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 1.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 1,
+     "wake_to_run_us": 102.0
+    },
+    {
+     "wall_us": 2122.0,
+     "on_cpu_us": 2122.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 2.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 1,
+     "wake_to_run_us": 3.0
+    },
+    {
+     "wall_us": 2103.0,
+     "on_cpu_us": 2103.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 32.0
+    },
+    {
+     "wall_us": 2066.0,
+     "on_cpu_us": 2066.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 281.0
+    },
+    {
+     "wall_us": 2042.0,
+     "on_cpu_us": 2042.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 180.0
+    },
+    {
+     "wall_us": 2029.0,
+     "on_cpu_us": 2029.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 1979.0,
+     "on_cpu_us": 1979.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 1941.0,
+     "on_cpu_us": 1941.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 1936.0,
+     "on_cpu_us": 1936.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 4.0
+    },
+    {
+     "wall_us": 1935.0,
+     "on_cpu_us": 1935.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 18.0
+    },
+    {
+     "wall_us": 1873.0,
+     "on_cpu_us": 1873.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 4.0
+    },
+    {
+     "wall_us": 1701.0,
+     "on_cpu_us": 1701.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 270.0
+    },
+    {
+     "wall_us": 1659.0,
+     "on_cpu_us": 1659.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 5.0
+    },
+    {
+     "wall_us": 1607.0,
+     "on_cpu_us": 1607.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 362.0
+    },
+    {
+     "wall_us": 1561.0,
+     "on_cpu_us": 1561.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 1507.0,
+     "on_cpu_us": 1507.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 124.0
+    },
+    {
+     "wall_us": 1492.0,
+     "on_cpu_us": 1492.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 171.0
+    },
+    {
+     "wall_us": 1349.0,
+     "on_cpu_us": 1349.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 4.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 118.0
+    },
+    {
+     "wall_us": 1316.0,
+     "on_cpu_us": 1316.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 4.0
+    },
+    {
+     "wall_us": 1292.0,
+     "on_cpu_us": 1292.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 3.0
+    },
+    {
+     "wall_us": 1259.0,
+     "on_cpu_us": 1259.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 1238.0,
+     "on_cpu_us": 1238.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 725.0
+    },
+    {
+     "wall_us": 1235.0,
+     "on_cpu_us": 1235.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 3,
+     "wake_to_run_us": 83.0
+    },
+    {
+     "wall_us": 1210.0,
+     "on_cpu_us": 1210.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 98.0
+    },
+    {
+     "wall_us": 1190.0,
+     "on_cpu_us": 1190.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 1187.0,
+     "on_cpu_us": 1187.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 4.0
+    },
+    {
+     "wall_us": 1180.0,
+     "on_cpu_us": 1180.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 3.0
+    },
+    {
+     "wall_us": 1167.0,
+     "on_cpu_us": 1167.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 1150.0,
+     "on_cpu_us": 1150.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 21.0
+    },
+    {
+     "wall_us": 1148.0,
+     "on_cpu_us": 1148.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 1131.0,
+     "on_cpu_us": 1131.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 1,
+     "wake_to_run_us": 3.0
+    },
+    {
+     "wall_us": 1110.0,
+     "on_cpu_us": 1110.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 5.0
+    },
+    {
+     "wall_us": 1108.0,
+     "on_cpu_us": 1108.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 2.0
+    },
+    {
+     "wall_us": 1061.0,
+     "on_cpu_us": 1061.0,
+     "off_cpu_us": 0.0,
+     "irq_softirq_on_cpu_us": 0.0,
+     "segments": 1,
+     "preemptors": [],
+     "first_cpu": 0,
+     "wake_to_run_us": 4.0
+    }
+   ],
+   "late_cycle_totals": {
+    "cycles": 49,
+    "wall_us": 80628.0,
+    "on_cpu_us": 80628.0,
+    "off_cpu_us": 0.0,
+    "irq_softirq_on_cpu_us": 429.0,
+    "with_preemption": 0
+   }
+  }
+ },
+ "loop_syscalls": {
+  "5700:futex": {
+   "n": 33665,
+   "mean": 34145.55175998812,
+   "p50": 41000,
+   "p99": 183000,
+   "p999": 669000,
+   "max": 1996000
+  },
+  "5700:clock_nanosleep": {
+   "n": 18830,
+   "mean": 919248.2209240573,
+   "p50": 922000,
+   "p99": 1230000,
+   "p999": 3652000,
+   "max": 6649000
+  },
+  "5700:write": {
+   "n": 28,
+   "mean": 11500.0,
+   "p50": 2000,
+   "p99": 159000,
+   "p999": 159000,
+   "max": 159000
+  },
+  "5700:ioctl": {
+   "n": 14,
+   "mean": 43142.857142857145,
+   "p50": 3000,
+   "p99": 567000,
+   "p999": 567000,
+   "max": 567000
+  }
+ },
+ "probed_original_body_hits": {
+  "__schedule": {
+   "other": 261970
+  },
+  "do_nanosleep": {
+   "other": 47
+  },
+  "enqueue_task_fair": {
+   "other": 205892,
+   "loop": 1092
+  },
+  "hrtimer_nanosleep": {
+   "other": 47
+  },
+  "pick_next_task_fair": {
+   "other": 249112
+  },
+  "try_to_wake_up": {
+   "other": 174019,
+   "loop": 323
+  },
+  "ttwu_do_activate": {
+   "other": 216990,
+   "loop": 1084
+  },
+  "update_curr": {
+   "other": 749381,
+   "loop": 1030
+  },
+  "wakeup_preempt": {
+   "other": 224441,
+   "loop": 1092
+  }
+ },
+ "scope_probe_scoped": {
+  "sched_yield": {
+   "calls": 20000,
+   "mean_ns": 236.2,
+   "p50_ns": 200,
+   "p99_ns": 250,
+   "max_ns": 291796
+  },
+  "sched_getaffinity": {
+   "calls": 20000,
+   "mean_ns": 127.6,
+   "p50_ns": 120,
+   "p99_ns": 120,
+   "max_ns": 53821
+  },
+  "sched_setaffinity_all": {
+   "calls": 20000,
+   "mean_ns": 251.9,
+   "p50_ns": 230,
+   "p99_ns": 290,
+   "max_ns": 70841
+  },
+  "sched_getscheduler": {
+   "calls": 20000,
+   "mean_ns": 79.4,
+   "p50_ns": 80,
+   "p99_ns": 90,
+   "max_ns": 55752
+  },
+  "getrusage_self": {
+   "calls": 20000,
+   "mean_ns": 261.5,
+   "p50_ns": 230,
+   "p99_ns": 290,
+   "max_ns": 93932
+  },
+  "clock_gettime_process_cputime": {
+   "calls": 20000,
+   "mean_ns": 209.4,
+   "p50_ns": 180,
+   "p99_ns": 181,
+   "max_ns": 150623
+  },
+  "clock_gettime_thread_cputime": {
+   "calls": 20000,
+   "mean_ns": 189.7,
+   "p50_ns": 160,
+   "p99_ns": 200,
+   "max_ns": 159403
+  },
+  "clock_gettime_realtime_syscall": {
+   "calls": 20000,
+   "mean_ns": 136.9,
+   "p50_ns": 120,
+   "p99_ns": 130,
+   "max_ns": 61471
+  },
+  "nanosleep_50us_total": {
+   "calls": 4000,
+   "mean_ns": 167235.0,
+   "p50_ns": 146583,
+   "p99_ns": 412720,
+   "max_ns": 1314150
+  },
+  "clock_nanosleep_abs_50us_late": {
+   "calls": 4000,
+   "mean_ns": 115930.9,
+   "p50_ns": 67083,
+   "p99_ns": 741448,
+   "max_ns": 1965836
+  },
+  "pipe_round_trip_two_threads": {
+   "calls": 4000,
+   "mean_ns": 202342.7,
+   "p50_ns": 180444,
+   "p99_ns": 506132,
+   "max_ns": 4948603
+  }
+ },
+ "scope_probe_scoped_rc": "0",
+ "scope_probe_plain": {
+  "sched_yield": {
+   "calls": 20000,
+   "mean_ns": 164.9,
+   "p50_ns": 130,
+   "p99_ns": 170,
+   "max_ns": 125933
+  },
+  "sched_getaffinity": {
+   "calls": 20000,
+   "mean_ns": 143.8,
+   "p50_ns": 120,
+   "p99_ns": 150,
+   "max_ns": 77312
+  },
+  "sched_setaffinity_all": {
+   "calls": 20000,
+   "mean_ns": 195.3,
+   "p50_ns": 170,
+   "p99_ns": 210,
+   "max_ns": 103742
+  },
+  "sched_getscheduler": {
+   "calls": 20000,
+   "mean_ns": 99.9,
+   "p50_ns": 80,
+   "p99_ns": 100,
+   "max_ns": 100663
+  },
+  "getrusage_self": {
+   "calls": 20000,
+   "mean_ns": 237.9,
+   "p50_ns": 200,
+   "p99_ns": 250,
+   "max_ns": 139523
+  },
+  "clock_gettime_process_cputime": {
+   "calls": 20000,
+   "mean_ns": 176.7,
+   "p50_ns": 150,
+   "p99_ns": 180,
+   "max_ns": 81112
+  },
+  "clock_gettime_thread_cputime": {
+   "calls": 20000,
+   "mean_ns": 162.6,
+   "p50_ns": 140,
+   "p99_ns": 170,
+   "max_ns": 80202
+  },
+  "clock_gettime_realtime_syscall": {
+   "calls": 20000,
+   "mean_ns": 151.6,
+   "p50_ns": 120,
+   "p99_ns": 150,
+   "max_ns": 163864
+  },
+  "nanosleep_50us_total": {
+   "calls": 4000,
+   "mean_ns": 135561.6,
+   "p50_ns": 116763,
+   "p99_ns": 360679,
+   "max_ns": 693346
+  },
+  "clock_nanosleep_abs_50us_late": {
+   "calls": 4000,
+   "mean_ns": 80255.0,
+   "p50_ns": 63003,
+   "p99_ns": 261627,
+   "max_ns": 802499
+  },
+  "pipe_round_trip_two_threads": {
+   "calls": 4000,
+   "mean_ns": 202754.0,
+   "p50_ns": 177974,
+   "p99_ns": 504601,
+   "max_ns": 7454990
+  }
+ },
+ "scope_probe_plain_rc": "0",
+ "counters": {
+  "interrupts": {
+   "4 IO-APIC 4-edge ttyS0": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "LOC Local timer interrupts": [
+    40451,
+    33753,
+    33925,
+    35964
+   ],
+   "RES Rescheduling interrupts": [
+    38,
+    21,
+    24,
+    26
+   ],
+   "CAL Function call interrupts": [
+    17809,
+    16374,
+    22138,
+    21922
+   ],
+   "TLB TLB shootdowns": [
+    54,
+    57,
+    49,
+    67
+   ]
+  },
+  "softirqs": {
+   "TIMER ": [
+    546,
+    109,
+    504,
+    744
+   ],
+   "NET_RX ": [
+    3388,
+    1566,
+    1242,
+    1119
+   ],
+   "SCHED ": [
+    3237,
+    2940,
+    3058,
+    3436
+   ],
+   "RCU ": [
+    3868,
+    4639,
+    3852,
+    3030
+   ]
+  },
+  "stat_ticks": {
+   "cpu0": {
+    "user": 1070,
+    "nice": 0,
+    "system": 284,
+    "idle": 404,
+    "iowait": 0,
+    "irq": 0,
+    "softirq": 4,
+    "steal": 0
+   },
+   "cpu1": {
+    "user": 946,
+    "nice": 0,
+    "system": 278,
+    "idle": 463,
+    "iowait": 0,
+    "irq": 0,
+    "softirq": 2,
+    "steal": 0
+   },
+   "cpu2": {
+    "user": 754,
+    "nice": 0,
+    "system": 500,
+    "idle": 485,
+    "iowait": 0,
+    "irq": 0,
+    "softirq": 2,
+    "steal": 0
+   },
+   "cpu3": {
+    "user": 977,
+    "nice": 0,
+    "system": 378,
+    "idle": 411,
+    "iowait": 0,
+    "irq": 0,
+    "softirq": 1,
+    "steal": 0
+   }
+  }
+ },
+ "kprobe_registration": [
+  "kprobe try_to_wake_up 0",
+  "kprobe ttwu_do_activate 0",
+  "kprobe wakeup_preempt 0",
+  "kprobe enqueue_task_fair 0",
+  "kprobe pick_next_task_fair 0",
+  "kprobe __schedule 0",
+  "kprobe do_nanosleep 0",
+  "kprobe hrtimer_nanosleep 0",
+  "kprobe update_curr 0"
+ ],
+ "controller_statistics": {
+  "execution_us": {
+   "samples": 13370,
+   "min": 10.580000000000002,
+   "median": 71.292,
+   "p99": 207.10399999999998,
+   "p999": 395.949,
+   "max": 859.6690000000001
+  },
+  "over_period": 0,
+  "inter_completion_us": {
+   "samples": 13368,
+   "min": 160.074,
+   "median": 999.853,
+   "p99": 1311.31,
+   "p999": 3704.924,
+   "max": 4761.438
+  }
+ },
+ "publication": {
+  "loaded_programs": {
+   "verified": 0,
+   "trusted": 1020
+  },
+  "linked_entries": 853,
+  "restored_entries": 853,
+  "publication_error": 0,
+  "restoration_error": 0,
+  "returncode": -2
+ },
+ "host": {
+  "host_load1_max": 8.88,
+  "host_vcpu_runqueue_wait_ms": 2403.613309
+ }
+}

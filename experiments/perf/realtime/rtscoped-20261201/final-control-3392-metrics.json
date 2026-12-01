@@ -1,0 +1,129 @@
+{
+  "image": "native",
+  "workload": "ros2_control",
+  "simulated_hardware": true,
+  "requested_update_rate_hz": 1000,
+  "statuses": {
+    "spawner": 0,
+    "controller-manager": 0,
+    "robot-description": 0,
+    "controllers": 0,
+    "command": 0,
+    "position": 0,
+    "database-client": 0,
+    "stress": 0
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/realtime/20261201-rtscoped-final-control/pilot-native",
+  "state_rate_observer_returncode": 0,
+  "controllers": {
+    "forward_position_controller": "active",
+    "joint_state_broadcaster": "active"
+  },
+  "observed_joint_positions": [
+    1.0
+  ],
+  "reported_lost_state_messages": 1,
+  "reported_joint_state_rates_hz": [
+    889.956,
+    907.341,
+    878.441
+  ],
+  "max_reported_state_delivery_gap_ms": 8.0,
+  "max_logged_overrun_loop_ms": 751.547005,
+  "interfering_load": true,
+  "controller_statistics": {
+    "period_us": 1000,
+    "window": "signalled workload interval",
+    "phase_marks": {
+      "start": 1796158919333262253,
+      "end": 1796158942928177002
+    },
+    "execution_us": {
+      "samples": 18822,
+      "min": 9.16,
+      "median": 62.631,
+      "p99": 312.82700000000006,
+      "p999": 713.277,
+      "max": 7312.937
+    },
+    "inter_completion_us": {
+      "samples": 18615,
+      "min": 64.162,
+      "median": 999.633,
+      "p99": 3605.322,
+      "p999": 5207.099,
+      "max": 753296.5
+    },
+    "observed_execution_over_period": 12,
+    "first_attempt": 11919,
+    "last_attempt": 33269,
+    "missing_attempts": 2529,
+    "skipped_completion_intervals": 206,
+    "publisher_errors": {
+      "topic_stats.~/statistics.publish_async_failures": 16.0,
+      "topic_stats.~/statistics.publish_buffer_full_errors": 659.0
+    },
+    "nonmonotonic_completion_timestamps": 0,
+    "percentile_method": "nearest rank",
+    "measurement": "controller_manager.total_time: sum of its read/update/write steady-clock timings in microseconds; source Statistics header stamps measure observed inter-completion intervals; excludes sleep from execution time",
+    "source": "https://github.com/ros-controls/ros2_control/blob/5.18.1/controller_manager/src/controller_manager.cpp"
+  },
+  "postgres_tps": 482.143073,
+  "postgres_p99_ms": 186.881,
+  "requested_duration_seconds": 10,
+  "contention": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": null,
+    "host_samples": 18,
+    "host_load1_max": 19.29,
+    "host_window_seconds": 22.821692516,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 1548592,
+        "runtime_ns": 16994936576,
+        "runqueue_wait_ns": 1099589340,
+        "timeslices": 13812,
+        "sampled_span_seconds": 22.821692516,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 22.821692516,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 1,
+        "tid": 1548593,
+        "runtime_ns": 17614638187,
+        "runqueue_wait_ns": 1369361790,
+        "timeslices": 14631,
+        "sampled_span_seconds": 22.821692516,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 22.821692516,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 2,
+        "tid": 1548594,
+        "runtime_ns": 13668347867,
+        "runqueue_wait_ns": 3712550719,
+        "timeslices": 14829,
+        "sampled_span_seconds": 22.821692516,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 22.821692516,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 3,
+        "tid": 1548595,
+        "runtime_ns": 17616005646,
+        "runqueue_wait_ns": 2087221410,
+        "timeslices": 16050,
+        "sampled_span_seconds": 22.821692516,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 22.821692516,
+        "final_window_sample_readable": true
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 8268.723259
+  },
+  "commands_completed": true
+}
