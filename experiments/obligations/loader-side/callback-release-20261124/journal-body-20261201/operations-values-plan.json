@@ -95,8 +95,8 @@
   "segment_seconds": 30,
   "updates": 10,
   "cli_dry_run_returncode": 0,
-  "results_pending": true,
-  "worker_cc_ld_ar_lines": null,
+  "results_pending": false,
+  "worker_cc_ld_ar_lines": 0,
   "source_sha256": {
     "runtime/measure/host_contention.py": "b875ff0353fd719b3b4337f36609d0e1918fdfec9cbba9e1b154d1719aff82d6",
     "tools/eval/workloads/network.py": "af6b5d0da4924050963bea62936440929f9fc1b57802c7ce0ac20c942cbad79e"
@@ -128,5 +128,33 @@
   "selected_group": "kvm",
   "selected_memory_gib": 12.0,
   "submit_returncode": 0,
-  "source_hashes_still_match": true
+  "source_hashes_still_match": true,
+  "returncode": 0,
+  "elapsed_seconds": 1269.33774327,
+  "worker_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "actual_live_payloads": 36,
+  "actual_rollback_payloads": 0,
+  "actual_live_method_matches": 186,
+  "actual_method_mismatches": 0,
+  "missing_rollback_methods": 186,
+  "oom_kills": 1,
+  "result_commit": "d441e2e51f",
+  "application_export_job": 2545,
+  "application_export_trial": "1796100166711069108",
+  "application_export_pending": false,
+  "collector_correction_scope": "Ordering and incremental completed-read journal for future captures; not used in job2544; no replay",
+  "application_export_returncode": 0,
+  "application_export_seconds": 4.008627292,
+  "application_export_worker_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "application_export_missing_files": 0,
+  "application_export_source_commit": "d89d6c3877",
+  "application_result_commit": "250bdee69f"
 }

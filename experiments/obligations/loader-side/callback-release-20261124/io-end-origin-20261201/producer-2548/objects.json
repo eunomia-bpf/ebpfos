@@ -1,0 +1,721 @@
+[
+  {
+    "target": "ext4_end_io_rsv_work",
+    "bytes": 76056,
+    "machine": 247,
+    "maps": 1,
+    "map_name": "__side_objects_ext4_io_end_origin",
+    "lookup_helpers": 1,
+    "insert_helpers": 0,
+    "delete_helpers": 1,
+    "btf_returncode": 0,
+    "side_value_bytes": 16,
+    "original_kind": "STRUCT",
+    "original_bytes": 64,
+    "layout_witness_elements": 0,
+    "layout_witness_element_matches_original": true,
+    "executable_bytes_equal_2547": true,
+    "executable_relocations_equal_2547": true,
+    "helper_sites": [
+      {
+        "section": "component/ext4_end_io_rsv_work",
+        "offset": 3024,
+        "helper": 1
+      },
+      {
+        "section": "component/ext4_end_io_rsv_work",
+        "offset": 3088,
+        "helper": 3
+      }
+    ],
+    "map_descriptor": {
+      "type": 1,
+      "max_entries": 0,
+      "map_flags": 1,
+      "pinning": 1,
+      "key": {
+        "type_id": 8,
+        "name": "unsigned long",
+        "kind": "INT"
+      },
+      "value": {
+        "type_id": 10,
+        "name": "__side_ext4_io_end_origin",
+        "kind": "STRUCT"
+      }
+    },
+    "side_value_record": {
+      "id": 10,
+      "kind": "STRUCT",
+      "name": "__side_ext4_io_end_origin",
+      "size": 16,
+      "vlen": 3,
+      "members": [
+        {
+          "name": "original",
+          "type_id": 12,
+          "bits_offset": 0
+        },
+        {
+          "name": "decision",
+          "type_id": 14,
+          "bits_offset": 64
+        },
+        {
+          "name": "original_layout",
+          "type_id": 34,
+          "bits_offset": 128
+        }
+      ]
+    },
+    "original_record": {
+      "id": 16,
+      "kind": "STRUCT",
+      "name": "ext4_io_end",
+      "size": 64,
+      "vlen": 7,
+      "members": [
+        {
+          "name": "list",
+          "type_id": 18,
+          "bits_offset": 0
+        },
+        {
+          "name": "handle",
+          "type_id": 21,
+          "bits_offset": 128
+        },
+        {
+          "name": "inode",
+          "type_id": 23,
+          "bits_offset": 192
+        },
+        {
+          "name": "bio",
+          "type_id": 24,
+          "bits_offset": 256
+        },
+        {
+          "name": "flag",
+          "type_id": 25,
+          "bits_offset": 320
+        },
+        {
+          "name": "count",
+          "type_id": 26,
+          "bits_offset": 352
+        },
+        {
+          "name": "list_vec",
+          "type_id": 18,
+          "bits_offset": 384
+        }
+      ]
+    },
+    "layout_witness": {
+      "id": 34,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 13,
+      "index_type_id": 4,
+      "nr_elems": 0
+    },
+    "layout_witness_element": {
+      "id": 16,
+      "kind": "STRUCT",
+      "name": "ext4_io_end",
+      "size": 64,
+      "vlen": 7,
+      "members": [
+        {
+          "name": "list",
+          "type_id": 18,
+          "bits_offset": 0
+        },
+        {
+          "name": "handle",
+          "type_id": 21,
+          "bits_offset": 128
+        },
+        {
+          "name": "inode",
+          "type_id": 23,
+          "bits_offset": 192
+        },
+        {
+          "name": "bio",
+          "type_id": 24,
+          "bits_offset": 256
+        },
+        {
+          "name": "flag",
+          "type_id": 25,
+          "bits_offset": 320
+        },
+        {
+          "name": "count",
+          "type_id": 26,
+          "bits_offset": 352
+        },
+        {
+          "name": "list_vec",
+          "type_id": 18,
+          "bits_offset": 384
+        }
+      ]
+    },
+    "btf_command": [
+      "/workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/bpftool",
+      "-j",
+      "btf",
+      "dump",
+      "file",
+      "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/4/program.o",
+      "format",
+      "raw"
+    ],
+    "executable_sha256": {
+      ".text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "component/ext4_end_io_rsv_work": "80e74c25f79c2bc82ad0b4ccb1c4426d722b2881016e7a1d2b4f58aa5197bbc7"
+    },
+    "prior_object_sha256": "ee5471f9caeae506e24f59b9730d1140edfdddd6e0817e2b5b8c595df9f567cf"
+  },
+  {
+    "target": "ext4_init_io_end",
+    "bytes": 22840,
+    "machine": 247,
+    "maps": 1,
+    "map_name": "__side_objects_ext4_io_end_origin",
+    "lookup_helpers": 0,
+    "insert_helpers": 1,
+    "delete_helpers": 0,
+    "btf_returncode": 0,
+    "side_value_bytes": 16,
+    "original_kind": "STRUCT",
+    "original_bytes": 64,
+    "layout_witness_elements": 0,
+    "layout_witness_element_matches_original": true,
+    "executable_bytes_equal_2547": true,
+    "executable_relocations_equal_2547": true,
+    "helper_sites": [
+      {
+        "section": "component/ext4_init_io_end",
+        "offset": 240,
+        "helper": 2
+      }
+    ],
+    "map_descriptor": {
+      "type": 1,
+      "max_entries": 0,
+      "map_flags": 1,
+      "pinning": 1,
+      "key": {
+        "type_id": 8,
+        "name": "unsigned long",
+        "kind": "INT"
+      },
+      "value": {
+        "type_id": 10,
+        "name": "__side_ext4_io_end_origin",
+        "kind": "STRUCT"
+      }
+    },
+    "side_value_record": {
+      "id": 10,
+      "kind": "STRUCT",
+      "name": "__side_ext4_io_end_origin",
+      "size": 16,
+      "vlen": 3,
+      "members": [
+        {
+          "name": "original",
+          "type_id": 12,
+          "bits_offset": 0
+        },
+        {
+          "name": "decision",
+          "type_id": 14,
+          "bits_offset": 64
+        },
+        {
+          "name": "original_layout",
+          "type_id": 34,
+          "bits_offset": 128
+        }
+      ]
+    },
+    "original_record": {
+      "id": 16,
+      "kind": "STRUCT",
+      "name": "ext4_io_end",
+      "size": 64,
+      "vlen": 7,
+      "members": [
+        {
+          "name": "list",
+          "type_id": 18,
+          "bits_offset": 0
+        },
+        {
+          "name": "handle",
+          "type_id": 21,
+          "bits_offset": 128
+        },
+        {
+          "name": "inode",
+          "type_id": 23,
+          "bits_offset": 192
+        },
+        {
+          "name": "bio",
+          "type_id": 24,
+          "bits_offset": 256
+        },
+        {
+          "name": "flag",
+          "type_id": 25,
+          "bits_offset": 320
+        },
+        {
+          "name": "count",
+          "type_id": 26,
+          "bits_offset": 352
+        },
+        {
+          "name": "list_vec",
+          "type_id": 18,
+          "bits_offset": 384
+        }
+      ]
+    },
+    "layout_witness": {
+      "id": 34,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 13,
+      "index_type_id": 4,
+      "nr_elems": 0
+    },
+    "layout_witness_element": {
+      "id": 16,
+      "kind": "STRUCT",
+      "name": "ext4_io_end",
+      "size": 64,
+      "vlen": 7,
+      "members": [
+        {
+          "name": "list",
+          "type_id": 18,
+          "bits_offset": 0
+        },
+        {
+          "name": "handle",
+          "type_id": 21,
+          "bits_offset": 128
+        },
+        {
+          "name": "inode",
+          "type_id": 23,
+          "bits_offset": 192
+        },
+        {
+          "name": "bio",
+          "type_id": 24,
+          "bits_offset": 256
+        },
+        {
+          "name": "flag",
+          "type_id": 25,
+          "bits_offset": 320
+        },
+        {
+          "name": "count",
+          "type_id": 26,
+          "bits_offset": 352
+        },
+        {
+          "name": "list_vec",
+          "type_id": 18,
+          "bits_offset": 384
+        }
+      ]
+    },
+    "btf_command": [
+      "/workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/bpftool",
+      "-j",
+      "btf",
+      "dump",
+      "file",
+      "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/5/program.o",
+      "format",
+      "raw"
+    ],
+    "executable_sha256": {
+      ".text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "component/ext4_init_io_end": "f3422f550868cefc971d3b75a21dde0b97fa672067af5881fca0a561fe0239e0"
+    },
+    "prior_object_sha256": "93ff4d1470b330a54b33c46614eed1c89cc016b059517881e6e466ba555a250b"
+  },
+  {
+    "target": "ext4_put_io_end_defer",
+    "bytes": 63080,
+    "machine": 247,
+    "maps": 1,
+    "map_name": "__side_objects_ext4_io_end_origin",
+    "lookup_helpers": 1,
+    "insert_helpers": 0,
+    "delete_helpers": 1,
+    "btf_returncode": 0,
+    "side_value_bytes": 16,
+    "original_kind": "STRUCT",
+    "original_bytes": 64,
+    "layout_witness_elements": 0,
+    "layout_witness_element_matches_original": true,
+    "executable_bytes_equal_2547": true,
+    "executable_relocations_equal_2547": true,
+    "helper_sites": [
+      {
+        "section": "component/ext4_put_io_end_defer",
+        "offset": 2936,
+        "helper": 1
+      },
+      {
+        "section": "component/ext4_put_io_end_defer",
+        "offset": 3000,
+        "helper": 3
+      }
+    ],
+    "map_descriptor": {
+      "type": 1,
+      "max_entries": 0,
+      "map_flags": 1,
+      "pinning": 1,
+      "key": {
+        "type_id": 8,
+        "name": "unsigned long",
+        "kind": "INT"
+      },
+      "value": {
+        "type_id": 10,
+        "name": "__side_ext4_io_end_origin",
+        "kind": "STRUCT"
+      }
+    },
+    "side_value_record": {
+      "id": 10,
+      "kind": "STRUCT",
+      "name": "__side_ext4_io_end_origin",
+      "size": 16,
+      "vlen": 3,
+      "members": [
+        {
+          "name": "original",
+          "type_id": 12,
+          "bits_offset": 0
+        },
+        {
+          "name": "decision",
+          "type_id": 14,
+          "bits_offset": 64
+        },
+        {
+          "name": "original_layout",
+          "type_id": 34,
+          "bits_offset": 128
+        }
+      ]
+    },
+    "original_record": {
+      "id": 16,
+      "kind": "STRUCT",
+      "name": "ext4_io_end",
+      "size": 64,
+      "vlen": 7,
+      "members": [
+        {
+          "name": "list",
+          "type_id": 18,
+          "bits_offset": 0
+        },
+        {
+          "name": "handle",
+          "type_id": 21,
+          "bits_offset": 128
+        },
+        {
+          "name": "inode",
+          "type_id": 23,
+          "bits_offset": 192
+        },
+        {
+          "name": "bio",
+          "type_id": 24,
+          "bits_offset": 256
+        },
+        {
+          "name": "flag",
+          "type_id": 25,
+          "bits_offset": 320
+        },
+        {
+          "name": "count",
+          "type_id": 26,
+          "bits_offset": 352
+        },
+        {
+          "name": "list_vec",
+          "type_id": 18,
+          "bits_offset": 384
+        }
+      ]
+    },
+    "layout_witness": {
+      "id": 34,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 13,
+      "index_type_id": 4,
+      "nr_elems": 0
+    },
+    "layout_witness_element": {
+      "id": 16,
+      "kind": "STRUCT",
+      "name": "ext4_io_end",
+      "size": 64,
+      "vlen": 7,
+      "members": [
+        {
+          "name": "list",
+          "type_id": 18,
+          "bits_offset": 0
+        },
+        {
+          "name": "handle",
+          "type_id": 21,
+          "bits_offset": 128
+        },
+        {
+          "name": "inode",
+          "type_id": 23,
+          "bits_offset": 192
+        },
+        {
+          "name": "bio",
+          "type_id": 24,
+          "bits_offset": 256
+        },
+        {
+          "name": "flag",
+          "type_id": 25,
+          "bits_offset": 320
+        },
+        {
+          "name": "count",
+          "type_id": 26,
+          "bits_offset": 352
+        },
+        {
+          "name": "list_vec",
+          "type_id": 18,
+          "bits_offset": 384
+        }
+      ]
+    },
+    "btf_command": [
+      "/workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/bpftool",
+      "-j",
+      "btf",
+      "dump",
+      "file",
+      "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/6/program.o",
+      "format",
+      "raw"
+    ],
+    "executable_sha256": {
+      ".text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "component/ext4_put_io_end_defer": "9dc4d79f05c1482c6629319e4597f94b14a2a6c93667f183052f770496963465"
+    },
+    "prior_object_sha256": "741bf0f8a38e50118abfae59427d3ebe83bed3b5a4f85b98a8ce1c885e5fdb72"
+  },
+  {
+    "target": "ext4_put_io_end",
+    "bytes": 77216,
+    "machine": 247,
+    "maps": 1,
+    "map_name": "__side_objects_ext4_io_end_origin",
+    "lookup_helpers": 1,
+    "insert_helpers": 0,
+    "delete_helpers": 1,
+    "btf_returncode": 0,
+    "side_value_bytes": 16,
+    "original_kind": "STRUCT",
+    "original_bytes": 64,
+    "layout_witness_elements": 0,
+    "layout_witness_element_matches_original": true,
+    "executable_bytes_equal_2547": true,
+    "executable_relocations_equal_2547": true,
+    "helper_sites": [
+      {
+        "section": ".text",
+        "offset": 2344,
+        "helper": 1
+      },
+      {
+        "section": ".text",
+        "offset": 2408,
+        "helper": 3
+      }
+    ],
+    "map_descriptor": {
+      "type": 1,
+      "max_entries": 0,
+      "map_flags": 1,
+      "pinning": 1,
+      "key": {
+        "type_id": 8,
+        "name": "unsigned long",
+        "kind": "INT"
+      },
+      "value": {
+        "type_id": 10,
+        "name": "__side_ext4_io_end_origin",
+        "kind": "STRUCT"
+      }
+    },
+    "side_value_record": {
+      "id": 10,
+      "kind": "STRUCT",
+      "name": "__side_ext4_io_end_origin",
+      "size": 16,
+      "vlen": 3,
+      "members": [
+        {
+          "name": "original",
+          "type_id": 12,
+          "bits_offset": 0
+        },
+        {
+          "name": "decision",
+          "type_id": 14,
+          "bits_offset": 64
+        },
+        {
+          "name": "original_layout",
+          "type_id": 34,
+          "bits_offset": 128
+        }
+      ]
+    },
+    "original_record": {
+      "id": 16,
+      "kind": "STRUCT",
+      "name": "ext4_io_end",
+      "size": 64,
+      "vlen": 7,
+      "members": [
+        {
+          "name": "list",
+          "type_id": 18,
+          "bits_offset": 0
+        },
+        {
+          "name": "handle",
+          "type_id": 21,
+          "bits_offset": 128
+        },
+        {
+          "name": "inode",
+          "type_id": 23,
+          "bits_offset": 192
+        },
+        {
+          "name": "bio",
+          "type_id": 24,
+          "bits_offset": 256
+        },
+        {
+          "name": "flag",
+          "type_id": 25,
+          "bits_offset": 320
+        },
+        {
+          "name": "count",
+          "type_id": 26,
+          "bits_offset": 352
+        },
+        {
+          "name": "list_vec",
+          "type_id": 18,
+          "bits_offset": 384
+        }
+      ]
+    },
+    "layout_witness": {
+      "id": 34,
+      "kind": "ARRAY",
+      "name": "(anon)",
+      "type_id": 13,
+      "index_type_id": 4,
+      "nr_elems": 0
+    },
+    "layout_witness_element": {
+      "id": 16,
+      "kind": "STRUCT",
+      "name": "ext4_io_end",
+      "size": 64,
+      "vlen": 7,
+      "members": [
+        {
+          "name": "list",
+          "type_id": 18,
+          "bits_offset": 0
+        },
+        {
+          "name": "handle",
+          "type_id": 21,
+          "bits_offset": 128
+        },
+        {
+          "name": "inode",
+          "type_id": 23,
+          "bits_offset": 192
+        },
+        {
+          "name": "bio",
+          "type_id": 24,
+          "bits_offset": 256
+        },
+        {
+          "name": "flag",
+          "type_id": 25,
+          "bits_offset": 320
+        },
+        {
+          "name": "count",
+          "type_id": 26,
+          "bits_offset": 352
+        },
+        {
+          "name": "list_vec",
+          "type_id": 18,
+          "bits_offset": 384
+        }
+      ]
+    },
+    "btf_command": [
+      "/workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/bpftool",
+      "-j",
+      "btf",
+      "dump",
+      "file",
+      "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/9/program.o",
+      "format",
+      "raw"
+    ],
+    "executable_sha256": {
+      ".text": "7f7f851e6eed53a80b7225f2e0952ce30c552554b280ad68754cfc197716440b",
+      "component/ext4_put_io_end": "8ff1fff2c010f1292bc610a75bd9669a7254edc1736f040d116b45b0e445943d"
+    },
+    "prior_object_sha256": "cbf2ceead7dce1ff02836068dd28dc9bb8a0d28493377af7a8546332c207fb6d"
+  }
+]

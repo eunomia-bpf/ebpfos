@@ -1,0 +1,49 @@
+{
+  "synthetic": true,
+  "external_commands_executed": false,
+  "actual_guest": false,
+  "ordinary_map_dump_preserved": true,
+  "operations_map_also_in_program_map_ids_read_once": true,
+  "operations_map_absent_from_program_map_ids_captured": true,
+  "lookup_results_indexed": true,
+  "map_commands": [
+    [
+      "fixture-bpftool",
+      "-j",
+      "map",
+      "lookup",
+      "id",
+      "9",
+      "key",
+      "hex",
+      "00",
+      "00",
+      "00",
+      "00"
+    ],
+    [
+      "fixture-bpftool",
+      "-j",
+      "map",
+      "lookup",
+      "id",
+      "10",
+      "key",
+      "hex",
+      "00",
+      "00",
+      "00",
+      "00"
+    ],
+    [
+      "fixture-bpftool",
+      "-j",
+      "map",
+      "dump",
+      "id",
+      "7"
+    ]
+  ],
+  "passed": true,
+  "scope": "Capture integration control; synthetic values are not runtime map-program observations"
+}

@@ -178,7 +178,7 @@ def main():
     controls = loader_map_capture_jobs('bpftool', [dict(map_ids=[7,9])],
                                       [dict(id=9,type='operations'),dict(id=10,type='operations')])
     assert len(controls) == 3
-    assert [j['argv'][3] for j in controls] == ['dump','lookup','lookup']
+    assert [j['argv'][3] for j in controls] == ['lookup','lookup','dump']
     assert loader_map_capture_jobs('bpftool', [], []) == []
     save(args.out/'capture-controls.json', dict(synthetic=True, overlapping_operations_map=controls,
         empty_input=[], passed=True, scope='Command planning only; no bpftool or guest execution'))

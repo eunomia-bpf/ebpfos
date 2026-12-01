@@ -27,12 +27,12 @@ def loader_map_capture_jobs(bpftool, programs, map_inventory):
     """
     operations={row['id'] for row in map_inventory if row.get('type')=='operations'}
     referenced={identity for row in programs for identity in row.get('map_ids',[])}
-    return ([dict(name='maps/'+str(identity)+'.json',
-                  argv=[bpftool,'-j','map','dump','id',identity])
-             for identity in sorted(referenced-operations)]+
-            [dict(name='operations/'+str(identity)+'.json',
+    return ([dict(name='operations/'+str(identity)+'.json',
                   argv=[bpftool,'-j','map','lookup','id',identity,'key','hex','00','00','00','00'])
-             for identity in sorted(operations)])
+             for identity in sorted(operations)]+
+            [dict(name='maps/'+str(identity)+'.json',
+                  argv=[bpftool,'-j','map','dump','id',identity])
+             for identity in sorted(referenced-operations)])
 
 
 def guest_loader_capture(output, moment, bpftool, transaction=None, *,
@@ -51,6 +51,7 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
             source=Path('/switch')/name
             if source.is_file() and not (output/name).exists():os.link(source,output/name)
     records=[]
+    index=output/'capture-index.csv';index_lock=threading.Lock()
     def command(name, argv=None, source=None, value=None, stat_source=None, link_source=None):
         path=root/name;path.parent.mkdir(parents=True,exist_ok=True)
         if source is not None:path=path.with_name(path.name+'.gz')
@@ -77,11 +78,18 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
                 with gzip.open(path,'wb',compresslevel=1) as retained:retained.write(data)
             else:path.write_bytes(data)
         path.with_name(path.name+'.stderr').write_bytes(error)
-        return dict(moment=moment,file=str(path.relative_to(output)),
+        record=dict(moment=moment,capture_pid=os.getpid(),file=str(path.relative_to(output)),
             command=json.dumps(list(map(str,argv))) if argv is not None else
                 'read '+str(source) if source else 'stat '+str(stat_source) if stat_source else
                 'readlink '+str(link_source) if link_source else 'observed value',
             rc=rc,read_begin_ns=begin,read_end_ns=end,missing_reason=error.decode(errors='replace') if rc else '')
+        # Preserve completed reads even if a later command or the process
+        # itself stops before the whole phase finishes.
+        with index_lock,index.open('a',newline='') as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(record))
+            if stream.tell()==0:writer.writeheader()
+            writer.writerow(record)
+        return record
     def batch(jobs):
         with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
             records.extend(pool.map(lambda job:command(**job),jobs))
@@ -268,9 +276,13 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         records.append(command('callback-trace.json',value=json.dumps(result).encode()))
         print('LOADER_CALLBACK_TRACE\t'+json.dumps(result),flush=True)
     policies={row.get('prog_id') for row in links if row.get('type')=='kernel_rule'}
+    map_jobs=loader_map_capture_jobs(bpftool,programs,parsed('maps.json'))
+    # Finish the targeted single-key reads before the bulk program-map dumps.
+    # Return codes are recorded; they do not decide whether capture continues.
+    batch([job for job in map_jobs if job['argv'][3]=='lookup'])
     batch([dict(name='policy-'+str(identity)+'.json',argv=[bpftool,'-j','prog','dump','xlated','id',identity])
            for identity in policies if identity is not None]+
-          loader_map_capture_jobs(bpftool,programs,parsed('maps.json')))
+          [job for job in map_jobs if job['argv'][3]!='lookup'])
     jobs=[]
     # A global experiment need not mount cgroupfs. Program-owner inventories
     # still expose independent holders after the original publisher exits.
@@ -325,11 +337,6 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
                           begin_ns=records[0]['read_begin_ns'],end_ns=records[-1]['read_end_ns']))
     if moment in ('before','live'):
         (output/('publish-state.json' if moment=='before' else 'unlink-state.json')).write_text(json.dumps(state,indent=2)+'\n')
-    index=output/'capture-index.csv';existed=index.exists()
-    with index.open('a',newline='') as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(records[0]))
-        if not existed:writer.writeheader()
-        writer.writerows(records)
     return dict(moment=moment,reads=len(records),errors=sum(row['rc']!=0 for row in records),report_only=True)
 
 

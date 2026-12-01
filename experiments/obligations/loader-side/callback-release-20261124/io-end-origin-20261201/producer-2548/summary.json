@@ -1,0 +1,107 @@
+{
+  "job": 2548,
+  "returncode": 0,
+  "start": "2026-12-01T05:03:58.946954202Z",
+  "end": "2026-12-01T05:04:03.298344059Z",
+  "elapsed_ns": 4351389857,
+  "seconds": "4.351389857",
+  "entries": 4,
+  "C_frontend_commands": 1,
+  "log_slices": {
+    "producer/frontend.log": {
+      "previous_bytes": 22770,
+      "current_bytes": 11852,
+      "sha256": "3d9de60af69a5c8ade9190a1c6f6e2b3a8bc9fc3bfce9c6d522827b3fc2a9305",
+      "prior_prefix_matches_2547": true
+    },
+    "producer/lower.log": {
+      "previous_bytes": 870,
+      "current_bytes": 870,
+      "sha256": "599530c904a47742a4b95d7c4491d88a99e6c1a7becd867740be223da17897e4",
+      "prior_prefix_matches_2547": true
+    }
+  },
+  "worker_compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "objects": [
+    {
+      "target": "ext4_end_io_rsv_work",
+      "bytes": 76056,
+      "machine": 247,
+      "maps": 1,
+      "map_name": "__side_objects_ext4_io_end_origin",
+      "lookup_helpers": 1,
+      "insert_helpers": 0,
+      "delete_helpers": 1,
+      "btf_returncode": 0,
+      "side_value_bytes": 16,
+      "original_kind": "STRUCT",
+      "original_bytes": 64,
+      "layout_witness_elements": 0,
+      "layout_witness_element_matches_original": true,
+      "executable_bytes_equal_2547": true,
+      "executable_relocations_equal_2547": true
+    },
+    {
+      "target": "ext4_init_io_end",
+      "bytes": 22840,
+      "machine": 247,
+      "maps": 1,
+      "map_name": "__side_objects_ext4_io_end_origin",
+      "lookup_helpers": 0,
+      "insert_helpers": 1,
+      "delete_helpers": 0,
+      "btf_returncode": 0,
+      "side_value_bytes": 16,
+      "original_kind": "STRUCT",
+      "original_bytes": 64,
+      "layout_witness_elements": 0,
+      "layout_witness_element_matches_original": true,
+      "executable_bytes_equal_2547": true,
+      "executable_relocations_equal_2547": true
+    },
+    {
+      "target": "ext4_put_io_end_defer",
+      "bytes": 63080,
+      "machine": 247,
+      "maps": 1,
+      "map_name": "__side_objects_ext4_io_end_origin",
+      "lookup_helpers": 1,
+      "insert_helpers": 0,
+      "delete_helpers": 1,
+      "btf_returncode": 0,
+      "side_value_bytes": 16,
+      "original_kind": "STRUCT",
+      "original_bytes": 64,
+      "layout_witness_elements": 0,
+      "layout_witness_element_matches_original": true,
+      "executable_bytes_equal_2547": true,
+      "executable_relocations_equal_2547": true
+    },
+    {
+      "target": "ext4_put_io_end",
+      "bytes": 77216,
+      "machine": 247,
+      "maps": 1,
+      "map_name": "__side_objects_ext4_io_end_origin",
+      "lookup_helpers": 1,
+      "insert_helpers": 0,
+      "delete_helpers": 1,
+      "btf_returncode": 0,
+      "side_value_bytes": 16,
+      "original_kind": "STRUCT",
+      "original_bytes": 64,
+      "layout_witness_elements": 0,
+      "layout_witness_element_matches_original": true,
+      "executable_bytes_equal_2547": true,
+      "executable_relocations_equal_2547": true
+    }
+  ],
+  "new_guest": false,
+  "image_build": false,
+  "tool_build": false,
+  "scope": "One new component version via existing producer; emitted storage helpers and BTF only, not load, callback execution/context or retirement evidence"
+}

@@ -1,0 +1,20 @@
+{
+  "oom_kills": [
+    {
+      "line": 414,
+      "text": "Out of memory: Killed process 5540 (python3.12) total-vm:363956kB, anon-rss:67684kB, file-rss:7584kB, shmem-rss:0kB, UID:0 pgtables:268kB oom_score_adj:0"
+    }
+  ],
+  "context": [
+    {
+      "line": 312,
+      "text": "bpftool invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=0"
+    },
+    {
+      "line": 413,
+      "text": "oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),global_oom,task_memcg=/,task=python3.12,pid=5540,uid=0"
+    }
+  ],
+  "victim_argv_available": false,
+  "victim_role": "not established from PID/comm alone"
+}

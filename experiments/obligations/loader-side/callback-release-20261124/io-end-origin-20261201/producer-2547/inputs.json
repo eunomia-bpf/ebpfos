@@ -1,0 +1,218 @@
+[
+  {
+    "source": "/workspaces/store/queue/job-2547/trials/1796101119486700506/receipt.json",
+    "delivered": "receipt.json.gz",
+    "bytes": 521,
+    "sha256": "929432ea4ee3cf893b099c95011f967d533da6a18162796fb0a2e457bd8c8fc8"
+  },
+  {
+    "source": "/workspaces/store/queue/job-2547/trials/1796101119486700506/worker.log",
+    "delivered": "worker.log.gz",
+    "bytes": 354,
+    "sha256": "c4eb0486a6be70dd48c1597f210deec370fa103ca598ff0e70bef51a5ef25934"
+  },
+  {
+    "source": "/workspaces/store/queue/job-2547/trials/1796101119486700506/request.json",
+    "delivered": "request.json.gz",
+    "bytes": 434,
+    "sha256": "0818572e9667a4385fa2b3fdea0d810ed5561fe7fba906ead49dcfaaefcff2d7"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/entries.json",
+    "delivered": "entries.json.gz",
+    "bytes": 64281,
+    "sha256": "8272962b6e5dab4da72e820dc42d3cd03eae4bd297ddbfbe316c7acde31b27ba"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/plan.json",
+    "delivered": "plan.json.gz",
+    "bytes": 5787,
+    "sha256": "bd7e23a542bcd0e0dfbd13fbb40886651106e625d241452811cc93e0b82f98dc"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/source.diff",
+    "delivered": "source.diff.gz",
+    "bytes": 764,
+    "sha256": "4c7b5231c050c71ee8e0b5ad921e85c37de6ed670ea4b8ef0617120d2ca58d74"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/proposal.json",
+    "delivered": "producer/proposal.json.gz",
+    "bytes": 4582,
+    "sha256": "760bcb151258b7b2889cbd15d98df109c178a525fca2db5d5ee03a3fe2efd8a5"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/frontend.log",
+    "delivered": "producer/frontend.log.gz",
+    "bytes": 22770,
+    "sha256": "6d5d95db60a5c6829a06a0d4b33e7822f0110cecfb6089e671707f8eb781e5d5"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/lower.log",
+    "delivered": "producer/lower.log.gz",
+    "bytes": 870,
+    "sha256": "d4cf9d8fdf02f882ef2b6b4092842008e468c8daf58e9a4a94046b069ce19516"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/compiled/compilation.json",
+    "delivered": "producer/compiled/compilation.json.gz",
+    "bytes": 875,
+    "sha256": "ea7d50522db7a52737d1d31cffc768ad504d3d17d52a68339f0e775f57328832"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/entries.json",
+    "delivered": "producer/prepared/entries.json.gz",
+    "bytes": 64281,
+    "sha256": "8272962b6e5dab4da72e820dc42d3cd03eae4bd297ddbfbe316c7acde31b27ba"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/functions.tsv",
+    "delivered": "producer/prepared/functions.tsv.gz",
+    "bytes": 39539,
+    "sha256": "71cc46c476dd3082c91b37363e228f81cf298a0705a2c9423ba2549da6307511"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/4/program.o",
+    "delivered": "objects/ext4_end_io_rsv_work/program.o.gz",
+    "bytes": 75856,
+    "sha256": "ee5471f9caeae506e24f59b9730d1140edfdddd6e0817e2b5b8c595df9f567cf"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/4/program.o.frames.tsv",
+    "delivered": "objects/ext4_end_io_rsv_work/program.o.frames.tsv.gz",
+    "bytes": 25,
+    "sha256": "5e4ae6d3bca022394de7ca10259da56db026177f215804cbd90df3ee4c0ae7eb"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/4/codegen.json",
+    "delivered": "objects/ext4_end_io_rsv_work/codegen.json.gz",
+    "bytes": 348,
+    "sha256": "4f3c872e712a2f596b9516c2fa4420da5b7c504d53166d7583b9b8bc0ae62aba"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/4/codegen.log",
+    "delivered": "objects/ext4_end_io_rsv_work/codegen.log.gz",
+    "bytes": 461,
+    "sha256": "0d0a5b71810cef4183fc327e011acafc95486b7ce4fe7ae54cb46b33c69f0b7c"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/4/package.json",
+    "delivered": "objects/ext4_end_io_rsv_work/package.json.gz",
+    "bytes": 874,
+    "sha256": "a3b7e901c3560ac91d590ce3697c00756d643692866a53e8b08da2e14b24dfff"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/4/package.log",
+    "delivered": "objects/ext4_end_io_rsv_work/package.log.gz",
+    "bytes": 939,
+    "sha256": "26a08b9a5e658c931fcf95ff5f20bb7885acdd3465a28b664730cdcf0740cbbb"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/5/program.o",
+    "delivered": "objects/ext4_init_io_end/program.o.gz",
+    "bytes": 22512,
+    "sha256": "93ff4d1470b330a54b33c46614eed1c89cc016b059517881e6e466ba555a250b"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/5/program.o.frames.tsv",
+    "delivered": "objects/ext4_init_io_end/program.o.frames.tsv.gz",
+    "bytes": 20,
+    "sha256": "f6a8a6151e26eb16186a9aa10e1ba5cdb213795338addd9902afd870c133fd01"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/5/codegen.json",
+    "delivered": "objects/ext4_init_io_end/codegen.json.gz",
+    "bytes": 348,
+    "sha256": "afc73d282f012cd5a344325e122956c4c5c689c9657faa5a7e6f462612689020"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/5/codegen.log",
+    "delivered": "objects/ext4_init_io_end/codegen.log.gz",
+    "bytes": 413,
+    "sha256": "b67e1cb345a46070f7cf99c582948a96d9f73c9505eb34f533ebd81e42ade9cd"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/5/package.json",
+    "delivered": "objects/ext4_init_io_end/package.json.gz",
+    "bytes": 866,
+    "sha256": "ce3ce39b317f2266ddcf2dcbb5179f51f734119ec96dfdb2bb659d7ce2b567d0"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/5/package.log",
+    "delivered": "objects/ext4_init_io_end/package.log.gz",
+    "bytes": 931,
+    "sha256": "708793e7c07cba0bde55d240c40531add6917b090050f387205b3863ba7b5173"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/6/program.o",
+    "delivered": "objects/ext4_put_io_end_defer/program.o.gz",
+    "bytes": 63032,
+    "sha256": "741bf0f8a38e50118abfae59427d3ebe83bed3b5a4f85b98a8ce1c885e5fdb72"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/6/program.o.frames.tsv",
+    "delivered": "objects/ext4_put_io_end_defer/program.o.frames.tsv.gz",
+    "bytes": 25,
+    "sha256": "74be8f48a47e12d0ab92ceef5f06a5578a625b15b7afce85160ab0c5d7522879"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/6/codegen.json",
+    "delivered": "objects/ext4_put_io_end_defer/codegen.json.gz",
+    "bytes": 348,
+    "sha256": "ab7734e9cbb62cd44b09c09b8c97c7393be749454d8540eaacab9fe147860acd"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/6/codegen.log",
+    "delivered": "objects/ext4_put_io_end_defer/codegen.log.gz",
+    "bytes": 413,
+    "sha256": "eab0c02fa1f7eac84c722488b1d18c7a2177f535ef74f3b67a15d641d5d521f3"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/6/package.json",
+    "delivered": "objects/ext4_put_io_end_defer/package.json.gz",
+    "bytes": 876,
+    "sha256": "da4ed9f42daaeb5b536446bfd8e49ed6e2beae8390c3b48772fe739c245efcc9"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/6/package.log",
+    "delivered": "objects/ext4_put_io_end_defer/package.log.gz",
+    "bytes": 941,
+    "sha256": "4eb2556a1574559fcb64e383e60e7f9b561fe1acf05e0b39bf7e7361e02a8995"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/9/program.o",
+    "delivered": "objects/ext4_put_io_end/program.o.gz",
+    "bytes": 77160,
+    "sha256": "cbf2ceead7dce1ff02836068dd28dc9bb8a0d28493377af7a8546332c207fb6d"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/9/program.o.frames.tsv",
+    "delivered": "objects/ext4_put_io_end/program.o.frames.tsv.gz",
+    "bytes": 41,
+    "sha256": "b1f3f808798e60553d36c7449e8b36ed3cd4787e5ade67f6866f2f9607189b20"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/9/codegen.json",
+    "delivered": "objects/ext4_put_io_end/codegen.json.gz",
+    "bytes": 348,
+    "sha256": "1e1c9e7a2dd5a0aea216a073ec27b670c64c5d219037b9d9f06f633973df5f4b"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/9/codegen.log",
+    "delivered": "objects/ext4_put_io_end/codegen.log.gz",
+    "bytes": 413,
+    "sha256": "a769992ce237a85e47c21b9999ac2ea7e1774749b29932f0c8f98ca25720b5d2"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/9/package.json",
+    "delivered": "objects/ext4_put_io_end/package.json.gz",
+    "bytes": 864,
+    "sha256": "8b18dd7b931ad1386661a324c31419ad9ffeb58777bd4907be2e8e5cf22e5822"
+  },
+  {
+    "source": "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/producer/prepared/9/package.log",
+    "delivered": "objects/ext4_put_io_end/package.log.gz",
+    "bytes": 929,
+    "sha256": "e36c0d6e7703c1739ab06e3fcb05c165c7393a1ad380d26bb8c0f32ac966c3b0"
+  }
+]

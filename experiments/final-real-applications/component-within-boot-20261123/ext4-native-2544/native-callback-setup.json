@@ -1,0 +1,177 @@
+{
+  "offsets": {
+    "work": 728,
+    "function": 752,
+    "inode_number": -680,
+    "inode_superblock": -704,
+    "superblock_device": 16,
+    "worker_journals": {
+      "retained_entry_release_work": {
+        "work_offset": 64,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      },
+      "retained_entry_retire_work": {
+        "work_offset": 152,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      }
+    }
+  },
+  "observations": [
+    {
+      "definition": "r:usecase_callback/inode_164_18446744072099240400 0xffffffffa00499d0 inode=$retval:x64 callback=+752($retval):x64\n",
+      "error": "[Errno 22] Invalid argument"
+    },
+    {
+      "definition": "p:usecase_callback/queue __queue_work work=$arg3:x64 callback=+24($arg3):x64 inode_number=-680($arg3):u64 device=+16(-704($arg3)):u32\n",
+      "error": null,
+      "enabled": true
+    },
+    {
+      "definition": "r:usecase_callback/queue_return __queue_work work=$arg3:x64 callback=+24($arg3):x64 inode_number=-680($arg3):u64 device=+16(-704($arg3)):u32\n",
+      "error": null,
+      "enabled": true
+    },
+    {
+      "definition": "p:usecase_callback/execute process_one_work work=$arg2:x64 callback=+24($arg2):x64 inode_number=-680($arg2):u64 device=+16(-704($arg2)):u32\n",
+      "error": "[Errno 22] Invalid argument"
+    },
+    {
+      "definition": "p:usecase_callback/journal_release __queue_work work=$arg3:x64 callback=+24($arg3):x64 journal_count=+312($arg3):u32 journal_code_count=+264($arg3):u32 journal_active=+316($arg3):u32 journal_published=+324($arg3):u8 journal_programs=+248($arg3):x64 journal_code_programs=+256($arg3):x64\n",
+      "error": null,
+      "enabled": true,
+      "worker_function": "retained_entry_release_work",
+      "journal_layout": {
+        "work_offset": 64,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      }
+    },
+    {
+      "definition": "r:usecase_callback/journal_release_return __queue_work work=$arg3:x64 callback=+24($arg3):x64\n",
+      "error": null,
+      "enabled": true,
+      "worker_function": "retained_entry_release_work",
+      "journal_layout": {
+        "work_offset": 64,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      }
+    },
+    {
+      "definition": "p:usecase_callback/journal_retire __queue_work work=$arg3:x64 callback=+24($arg3):x64 journal_count=+224($arg3):u32 journal_code_count=+176($arg3):u32 journal_active=+228($arg3):u32 journal_published=+236($arg3):u8 journal_programs=+160($arg3):x64 journal_code_programs=+168($arg3):x64\n",
+      "error": null,
+      "enabled": true,
+      "worker_function": "retained_entry_retire_work",
+      "journal_layout": {
+        "work_offset": 152,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      }
+    },
+    {
+      "definition": "r:usecase_callback/journal_retire_return __queue_work work=$arg3:x64 callback=+24($arg3):x64\n",
+      "error": null,
+      "enabled": true,
+      "worker_function": "retained_entry_retire_work",
+      "journal_layout": {
+        "work_offset": 152,
+        "fields": {
+          "count": 376,
+          "code_count": 328,
+          "active": 380,
+          "published": 388,
+          "programs": 312,
+          "code_programs": 320
+        }
+      }
+    },
+    {
+      "event": "workqueue_queue_work",
+      "addresses": [
+        18446744072098939488,
+        18446744072098943244,
+        18446744072104615936
+      ],
+      "error": null
+    },
+    {
+      "event": "workqueue_execute_start",
+      "addresses": [
+        18446744072098939488,
+        18446744072098943244,
+        18446744072104615936
+      ],
+      "error": null
+    },
+    {
+      "event": "workqueue_execute_end",
+      "addresses": [
+        18446744072098939488,
+        18446744072098943244,
+        18446744072104615936
+      ],
+      "error": null
+    }
+  ],
+  "callbacks": [
+    18446744072104615936
+  ],
+  "stock_callbacks": [
+    18446744072098939488,
+    18446744072098943244,
+    18446744072104615936
+  ],
+  "work_functions": [
+    {
+      "program_id": 6,
+      "btf_id": 14,
+      "type_id": 110,
+      "function": "retained_entry_release_work",
+      "address": 18446744072098939488,
+      "length": 2108,
+      "kernel_symbol": "bpf_prog_b8630ed9f75459c0_retained_entry_release_work"
+    },
+    {
+      "program_id": 6,
+      "btf_id": 14,
+      "type_id": 86,
+      "function": "retained_entry_retire_work",
+      "address": 18446744072098943244,
+      "length": 14,
+      "kernel_symbol": "bpf_prog_e1425229c865ac8b_retained_entry_retire_work"
+    }
+  ],
+  "scope": "trace observations only; failed registration or absent constructor join stays open"
+}

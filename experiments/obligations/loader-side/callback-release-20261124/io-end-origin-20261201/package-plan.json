@@ -1,0 +1,20 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/obligations/loader-side/callback-release-20261124/io-end-origin-20261201/package.py",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/package"
+  ],
+  "producer_job": 2549,
+  "producer_result_commit": "d2880cc5f8",
+  "CLI_dry_returncode": 0,
+  "guest": false,
+  "compilation": false,
+  "bpf_load": false,
+  "results_pending": true,
+  "worker_cc_ld_ar_lines": null,
+  "scope": "Existing metadata pack and read-only libbpf open; map default sizing/pinning observations, not a ready-to-run or runtime-lease verdict"
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "name": "ptview_mm",
+    "source_type_id": 6558,
+    "source_node": "distinct !DICompositeType(tag: DW_TAG_structure_type, name: \"ptview_mm\", file: !2, line: 34, size: 33664, elements: !6559, annotations: !1785)",
+    "source_bits": 33664,
+    "members": [
+      {
+        "name": "view",
+        "bits_offset": 0,
+        "node": "!DIDerivedType(tag: DW_TAG_member, name: \"view\", scope: !6558, file: !2, line: 35, baseType: !6561, size: 64)",
+        "id": 6560
+      },
+      {
+        "name": "tables",
+        "bits_offset": 64,
+        "node": "!DIDerivedType(tag: DW_TAG_member, name: \"tables\", scope: !6558, file: !2, line: 36, baseType: !1780, size: 128, offset: 64)",
+        "id": 6564
+      },
+      {
+        "name": "root",
+        "bits_offset": 192,
+        "node": "!DIDerivedType(tag: DW_TAG_member, name: \"root\", scope: !6558, file: !2, line: 37, baseType: !3526, size: 64, offset: 192)",
+        "id": 6565
+      },
+      {
+        "name": "changed",
+        "bits_offset": 256,
+        "node": "!DIDerivedType(tag: DW_TAG_member, name: \"changed\", scope: !6558, file: !2, line: 38, baseType: !6567, size: 512, offset: 256)",
+        "id": 6566
+      },
+      {
+        "name": "original",
+        "bits_offset": 768,
+        "node": "!DIDerivedType(tag: DW_TAG_member, name: \"original\", scope: !6558, file: !2, line: 39, baseType: !6569, size: 32768, offset: 768)",
+        "id": 6568
+      },
+      {
+        "name": "release",
+        "bits_offset": 33536,
+        "node": "!DIDerivedType(tag: DW_TAG_member, name: \"release\", scope: !6558, file: !2, line: 40, baseType: !3729, size: 64, offset: 33536)",
+        "id": 6572
+      },
+      {
+        "name": "lease",
+        "bits_offset": 33600,
+        "node": "!DIDerivedType(tag: DW_TAG_member, name: \"lease\", scope: !6558, file: !2, line: 41, baseType: !1701, size: 64, offset: 33600)",
+        "id": 6573
+      }
+    ],
+    "frozen_records": [
+      {
+        "id": 98837,
+        "kind": "STRUCT",
+        "name": "ptview_mm",
+        "size": 4208,
+        "vlen": 7,
+        "members": [
+          {
+            "name": "view",
+            "type_id": 8371,
+            "bits_offset": 0
+          },
+          {
+            "name": "tables",
+            "type_id": 89776,
+            "bits_offset": 64
+          },
+          {
+            "name": "root",
+            "type_id": 258,
+            "bits_offset": 192
+          },
+          {
+            "name": "changed",
+            "type_id": 4259,
+            "bits_offset": 256
+          },
+          {
+            "name": "original",
+            "type_id": 8440,
+            "bits_offset": 768
+          },
+          {
+            "name": "release",
+            "type_id": 272,
+            "bits_offset": 33536
+          },
+          {
+            "name": "lease",
+            "type_id": 6,
+            "bits_offset": 33600
+          }
+        ]
+      }
+    ],
+    "top_level_size_offsets_match": true
+  },
+  {
+    "name": "ebpfos_task_rule",
+    "source_type_id": 6488,
+    "source_node": "distinct !DICompositeType(tag: DW_TAG_structure_type, name: \"ebpfos_task_rule\", file: !2, line: 43, size: 30272, elements: !6489, annotations: !1785)",
+    "source_bits": 30272,
+    "members": [
+      {
+        "name": "decision",
+        "bits_offset": 0,
+        "node": "!DIDerivedType(tag: DW_TAG_member, name: \"decision\", scope: !6488, file: !2, line: 44, baseType: !6491, size: 64)",
+        "id": 6490
+      },
+      {
+        "name": "table",
+        "bits_offset": 64,
+        "node": "!DIDerivedType(tag: DW_TAG_member, name: \"table\", scope: !6488, file: !2, line: 45, baseType: !6494, size: 30208, offset: 64)",
+        "id": 6493
+      }
+    ],
+    "frozen_records": [
+      {
+        "id": 80678,
+        "kind": "STRUCT",
+        "name": "ebpfos_task_rule",
+        "size": 3784,
+        "vlen": 2,
+        "members": [
+          {
+            "name": "decision",
+            "type_id": 8356,
+            "bits_offset": 0
+          },
+          {
+            "name": "table",
+            "type_id": 8321,
+            "bits_offset": 64
+          }
+        ]
+      }
+    ],
+    "top_level_size_offsets_match": true
+  }
+]
