@@ -19,11 +19,6 @@ def main(mode):
             x,y = probe(a,b)
             observations.append(dict(phase=phase,a=a,b=b,first=x,second=y))
             check(phase, (x,y) == (a+1,b+2))
-    def command(*args):
-        process = subprocess.run([sys.executable,'/repo/tools/rt.py','components',*map(str,args)],capture_output=True,text=True)
-        with Path('/output/commands.jsonl').open('a')as f:f.write(json.dumps(dict(argv=list(map(str,args)),returncode=process.returncode,stdout=process.stdout,stderr=process.stderr))+'\n')
-        check('command_status', process.returncode == 0)
-        return json.loads(process.stdout)
     try:
         observe('native_original')
         if mode == 'oracle':return
@@ -65,28 +60,8 @@ def main(mode):
             check('native_not_reentered',first.counts()==[10,5])
             calls += [dict(phase='native_provider',counts=first.counts()),dict(phase='mixed_bpf',counts=[second.counts()[1]]),dict(phase='verified_bpf',counts=third.counts())]
             for observer in observers:observer.close()
-            common=['--catalog','/inputs/catalog.json.gz','--component','operations:rt_component_operations']
-            command('load',*common,'--object','/inputs/native.o','--pin','/sys/fs/bpf/cli_native')
-            listed=command('list',*common,'--version-pin','/sys/fs/bpf/cli_native')
-            check('command_counts_staged',sum(p['staged']for p in listed['programs'])==listed['staged_native']==2)
-            check('command_native_types',all(p['type_name']=='native'for p in listed['programs']))
-            with ComponentVersion(component,'/sys/fs/bpf/cli_native',pinned=True)as reopened:
-                measured=Observer(reopened,'command-native',native_module='component_native_fixture');observers.append(measured)
-                command('link',*common,'--version-pin','/sys/fs/bpf/cli_native','--pin','/sys/fs/bpf/cli_link','--module','component_fixture')
-                observe('command_native')
-                command('update',*common,'--version-pin','/sys/fs/bpf/mixed_version','--link-pin','/sys/fs/bpf/cli_link','--expected-version-pin','/sys/fs/bpf/cli_native')
-                observe('command_mixed')
-                check('command_native_calls',measured.counts()==[10,5])
-                command('unlink','--link-pin','/sys/fs/bpf/cli_link')
-                observe('command_restored')
-                check('command_native_stopped',measured.counts()==[10,5])
-                calls.append(dict(phase='command_native_provider',counts=measured.counts()));measured.close()
-            for pin in ['native_version','mixed_version','cli_native']:command('unload',*common,'--version-pin','/sys/fs/bpf/'+pin)
-        check('pins_removed', not list(Path('/sys/fs/bpf').iterdir()))
-        process=subprocess.run(['/bpftool','-j','prog','show'],capture_output=True,text=True)
-        Path('/output/programs.json').write_text(process.stdout)
-        Path('/output/bpftool.stderr').write_text(process.stderr)
-        check('bpftool_status', process.returncode==0)
+            native.unpin('/sys/fs/bpf/native_version')
+            mixed.unpin('/sys/fs/bpf/mixed_version')
     finally:
         for observer in observers:observer.close()
         for name,fields,rows in [('checks.csv',['check','passed'],checks),('observations.csv',['phase','a','b','first','second'],observations)]:

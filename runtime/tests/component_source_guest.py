@@ -27,13 +27,6 @@ def main(mode):
             check(name, error.errno in (errno.EAGAIN, errno.EBUSY))
         else:
             raise AssertionError(name+' succeeded')
-    def command(*args, success=True):
-        result = subprocess.run([sys.executable, '/repo/tools/rt.py', 'components', *map(str,args)], capture_output=True, text=True)
-        with Path('/output/commands.jsonl').open('a') as f:
-            f.write(json.dumps(dict(argv=list(map(str,args)), returncode=result.returncode,
-                                    stdout=result.stdout, stderr=result.stderr))+'\n')
-        check('command_status', (result.returncode == 0) == success)
-        return json.loads(result.stdout if success else result.stderr)
     family = int(Path('/sys/module/component_socket_fixture/parameters/family').read_text())
     def create():
         return socket.socket(family, socket.SOCK_STREAM)
@@ -99,7 +92,6 @@ def main(mode):
         descriptor_btf()
         component = Components.open('/inputs/catalog.json.gz').get('operations:rt_component_socket_ops')
         first, second = NativeComponent('/inputs/first'), NativeComponent('/inputs/second')
-        common = ['--catalog','/inputs/catalog.json.gz','--component',component['id']]
         with first.load(component, module='component_socket_fixture', pin='/sys/fs/bpf/source_first') as one, \
              ComponentVersion(component, '/inputs/first.o') as bpf:
             check('source_members_native', len(one.programs()) == 3 and all(p['staged'] for p in one.programs()))
@@ -117,8 +109,8 @@ def main(mode):
             inspect(bpf,'verified')
             traced = Observer(bpf,'verified',native_module='component_socket_fixture')
             observers.append(traced)
-            loaded = command('load',*common,'--native-bundle','/inputs/second','--module','component_socket_fixture','--pin','/sys/fs/bpf/source_second')
-            check('command_native_count', loaded['staged_native'] == 3)
+            with second.load(component, module='component_socket_fixture', pin='/sys/fs/bpf/source_second') as loaded:
+                check('loaded_native_count', loaded.verification()['native_members'] == 3)
             with ComponentVersion(component, '/sys/fs/bpf/source_second', pinned=True) as two:
                 inspect(two,'source_second')
                 with one.bind(scope='object') as link:
@@ -150,8 +142,7 @@ def main(mode):
                     one.unpin('/sys/fs/bpf/source_first')
                     one.close()
                     refused('native_retained_before_object_close', lambda: first.uninstall(wait=0.2))
-                    command('update',*common,'--version-pin','/sys/fs/bpf/source_second',
-                            '--expected-version-pin','/sys/fs/bpf/verified','--link-pin','/sys/fs/bpf/source_link')
+                    link.update(two, expected=bpf)
                     check('second_whole_table_published',link.info()['operations_ids'] == [two.tables()[0]['id']])
                     retained.close()
                     first.uninstall(wait=10)
@@ -160,19 +151,24 @@ def main(mode):
                         observe('source_second_temporary', sock, (errno.ENOSPC,errno.EROFS))
                     retained = create()
                     observe('source_second_retained', retained, (errno.ENOSPC,errno.EROFS))
-                    command('unlink','--link-pin','/sys/fs/bpf/source_link')
+                    link.unlink(pin='/sys/fs/bpf/source_link')
                     check('detached', link.info()['detached'])
                     observe('source_second_after_detach', retained, (errno.ENOSPC,errno.EROFS))
                     with create() as sock:
                         observe('original_after_detach', sock)
                 two.close()
-                result = command('unload',*common,'--version-pin','/sys/fs/bpf/source_second',
-                                 '--native-bundle','/inputs/second',success=False)
-                check('unload_retained_errno', result['errno'] in (errno.EAGAIN,errno.EBUSY))
+                with ComponentVersion(component, '/sys/fs/bpf/source_second', pinned=True) as pinned:
+                    pinned.unpin('/sys/fs/bpf/source_second')
+                try:
+                    second.uninstall(wait=0.2)
+                except OSError as error:
+                    check('unload_retained_errno', error.errno in (errno.EAGAIN,errno.EBUSY))
+                else:
+                    raise AssertionError('retained module was removed')
                 check('unpin_preserves_live_object_code', not Path('/sys/fs/bpf/source_second').exists() and Path('/sys/module/'+second.module).exists())
                 observe('source_second_after_unpin',retained,(errno.ENOSPC,errno.EROFS))
                 retained.close()
-                command('unload',*common,'--version-pin','/sys/fs/bpf/source_second','--native-bundle','/inputs/second')
+                second.uninstall(wait=10)
                 check('retired_native_module_removed', not Path('/sys/module/'+second.module).exists())
             check('verified_methods_observed', traced.counts()[:2] == [1,1])
             finish(traced, 'verified_methods_and_original_cleanup')

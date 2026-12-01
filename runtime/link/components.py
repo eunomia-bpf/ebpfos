@@ -1,14 +1,13 @@
-"""Read the compiler's component catalog through the shared RT command/library.
+"""Read the compiler's component catalog through the shared component library.
 
 The catalog is a discovery result. It does not stand in for link-time checks or
 the entry-replacement bpf_link. No existing journal is modified by listing it.
 """
-import argparse
 import csv
+from contextlib import ExitStack
 import gzip
 import io
 import json
-from contextlib import ExitStack
 import sys
 import subprocess
 import shutil
@@ -35,6 +34,69 @@ def _catalog_object(row):
                 if isinstance(item, str):
                     value[index] = sys.intern(item)
     return row
+
+
+def iter_components(path):
+    """Read one catalog component at a time, including compressed image catalogs."""
+    path = Path(path)
+    opener = gzip.open if path.suffix == '.gz' else open
+    decoder = json.JSONDecoder(object_hook=_catalog_object)
+    with opener(path, 'rt', encoding='utf-8') as stream:
+        buffer = ''
+        ended = False
+        def fill():
+            nonlocal buffer, ended
+            chunk = stream.read(65536)
+            ended = not chunk
+            buffer += chunk
+        def whitespace():
+            nonlocal buffer
+            buffer = buffer.lstrip()
+            while not buffer and not ended:
+                fill()
+                buffer = buffer.lstrip()
+        def token(expected):
+            nonlocal buffer
+            whitespace()
+            if not buffer.startswith(expected):
+                raise ValueError('invalid component catalog')
+            buffer = buffer[len(expected):]
+        def value():
+            nonlocal buffer
+            whitespace()
+            while True:
+                try:
+                    item, end = decoder.raw_decode(buffer)
+                except json.JSONDecodeError:
+                    if ended:
+                        raise
+                    fill()
+                else:
+                    buffer = buffer[end:]
+                    return item
+        token('{')
+        while True:
+            name = value()
+            token(':')
+            if name == 'components':
+                token('[')
+                whitespace()
+                if buffer.startswith(']'):
+                    return
+                while True:
+                    item = value()
+                    if not isinstance(item, dict):
+                        raise ValueError('catalog component must be an object')
+                    yield item
+                    whitespace()
+                    if buffer.startswith(']'):
+                        return
+                    token(',')
+            value()
+            whitespace()
+            if buffer.startswith('}'):
+                raise ValueError('catalog has no components')
+            token(',')
 
 
 class Components:
@@ -375,191 +437,3 @@ class Components:
                         **{key: len(component[key]) for key in fields[3:-1]},
                         owned_types_complete=component['owned_types_complete']))
 
-
-def main(arguments=None):
-    parser = argparse.ArgumentParser(description='Manage component catalogs, BPF objects and entry links.')
-    commands = parser.add_subparsers(dest='command', required=True)
-    discover = commands.add_parser('discover')
-    discover.add_argument('--ir', type=Path, help='Supplied original IR, optionally a seed for configured caller intake')
-    discover.add_argument('--build', type=Path, help='Configured Native build; derive caller units from its image archive')
-    discover.add_argument('--source-tree', type=Path, help='Original source tree if its saved location moved')
-    discover.add_argument('--reader', type=Path, help='Existing shared component reader')
-    discover.add_argument('--source-module', type=Path, action='append', default=[], help='Additional original Source module in the matching native image')
-    discover.add_argument('--image', type=Path, required=True)
-    discover.add_argument('--work', type=Path, required=True)
-    discover.add_argument('--out', type=Path, required=True)
-    discover.add_argument('--remarks', type=Path, action='append', default=[])
-    discover.add_argument('--after-initmem', action='store_true')
-    discover.add_argument('--task-view', action='store_true', help='Use actual syscall-table task bindings as component entries')
-    discover.add_argument('--per-view-change', action='append', default=[],
-                          help='changed Source member; derive its caller paths to existing binding holders')
-    discover.add_argument('--type-btf', type=Path, help='Original native BTF for production ownership analysis')
-    sources = commands.add_parser('discover-users', help='Compile layout users from every configured archive member')
-    for name in ['build', 'archive', 'plugin', 'work', 'out']:
-        sources.add_argument('--'+name, type=Path, required=True)
-    sources.add_argument('--source-tree', type=Path)
-    sources.add_argument('--type', dest='types', action='append', default=[], help='Optional record filter; default reads all source records')
-    epoch = commands.add_parser('plan-epoch', help='Include source layout users and their containing entries')
-    epoch.add_argument('--catalog', type=Path, required=True)
-    epoch.add_argument('--inventory', type=Path, required=True)
-    epoch.add_argument('--source-users', type=Path, action='append', required=True)
-    epoch.add_argument('--type', dest='types', action='append', help='Changed records; --owned defaults to every catalog-owned record')
-    epoch.add_argument('--out', type=Path, required=True)
-    epoch.add_argument('--owned', action='store_true', help='Require a source owner for every changed type')
-    epoch.add_argument('--population-users', type=Path,
-                       help='JSON mapping of changed type to original source allocation/free or other lifetime users')
-    listing = commands.add_parser('list')
-    listing.add_argument('--catalog', type=Path)
-    listing.add_argument('--kind')
-    listing.add_argument('--name')
-    listing.add_argument('--component')
-    listing.add_argument('--link-pin', type=Path)
-    listing.add_argument('--version-pin', type=Path)
-    listing.add_argument('--library', type=Path)
-    for operation in ['load', 'link', 'bind', 'update', 'unload']:
-        command = commands.add_parser(operation)
-        command.add_argument('--catalog', type=Path, required=True)
-        command.add_argument('--component', required=True)
-        command.add_argument('--library', type=Path)
-        if operation == 'load':
-            inputs = command.add_mutually_exclusive_group(required=True)
-            inputs.add_argument('--object', type=Path)
-            inputs.add_argument('--ir', type=Path, help='Compiler-produced BPF IR to package')
-            inputs.add_argument('--native-source', type=Path, help='Source build description')
-            inputs.add_argument('--native-bundle', type=Path, help='Prepared native component directory')
-            command.add_argument('--work', type=Path)
-            command.add_argument('--out', type=Path)
-            command.add_argument('--prepare-only', action='store_true')
-            command.add_argument('--logs', type=Path)
-            command.add_argument('--module')
-            command.add_argument('--pin', type=Path)
-        else:
-            command.add_argument('--version-pin', type=Path, required=True)
-        if operation in ['link', 'bind']:
-            command.add_argument('--pin', type=Path, required=True)
-            command.add_argument('--module')
-            command.add_argument('--epoch', action='store_true', help='Create an owned-layout epoch link')
-        if operation == 'bind':
-            command.add_argument('--scope', choices=['global', 'cgroup', 'object'], default='global')
-            command.add_argument('--cgroup', type=Path)
-        if operation == 'update':
-            command.add_argument('--link-pin', type=Path, required=True)
-            command.add_argument('--expected-version-pin', type=Path)
-            command.add_argument('--migration-member')
-            command.add_argument('--reverse-member')
-            command.add_argument('--migration-version-pin', type=Path,
-                                 help='Retained callback version; defaults to the new version')
-            command.add_argument('--migration-component',
-                                 help='Callback component in the catalog; requires --migration-version-pin')
-        if operation == 'unload':
-            command.add_argument('--native-bundle', type=Path,
-                                 help='Also remove its source-built module after retirement')
-    unlink = commands.add_parser('unlink')
-    unlink.add_argument('--link-pin', type=Path, required=True)
-    unlink.add_argument('--library', type=Path)
-    args = parser.parse_args(arguments)
-    if args.command == 'discover-users':
-        from runtime.link.layout_sources import scan_archive
-        result = scan_archive(args.build, args.archive, args.types, plugin=args.plugin,
-                              source_tree=args.source_tree, out=args.work)
-        data = (json.dumps(result, indent=2)+'\n').encode()
-        args.out.write_bytes(gzip.compress(data, mtime=0) if args.out.suffix == '.gz' else data)
-        return
-    if args.command == 'discover':
-        catalog=Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
-                                    after_initmem=args.after_initmem, changed_members=args.per_view_change,
-                                    build=args.build,source_tree=args.source_tree,reader=args.reader,task_view=args.task_view,source_modules=args.source_module)
-        if args.type_btf:
-            catalog=catalog.with_owned_types(catalog.catalog.get('source_ir',args.ir),args.type_btf,work=args.work/'ownership')
-        catalog.write(args.out)
-        return
-    if args.command == 'plan-epoch':
-        from runtime.link.layout_users import publication, owned_publication
-        from runtime.link.link_units import read
-        prepare=owned_publication if args.owned else publication
-        plan = prepare(Components.open(args.catalog).catalog,
-                           [read(path) for path in args.source_users], read(args.inventory), args.types,
-                           population_users=read(args.population_users) if args.population_users else None)
-        data = (json.dumps(plan, indent=2)+'\n').encode()
-        args.out.write_bytes(gzip.compress(data, mtime=0) if args.out.suffix == '.gz' else data)
-        print(json.dumps(plan))
-        return
-    from runtime.link.component_version import ComponentVersion, ComponentLink
-    from runtime.link.native_component import NativeComponent
-    try:
-        if args.command == 'unlink':
-            with ComponentLink.open(args.link_pin, library=args.library) as link:
-                link.unlink(pin=args.link_pin)
-            print(json.dumps(dict(unlinked=True)))
-            return
-        if args.command == 'list' and args.link_pin:
-            with ComponentLink.open(args.link_pin, library=args.library) as link:
-                print(json.dumps(link.info()))
-            return
-        catalog = Components.open(args.catalog)
-        if args.command == 'list' and not args.version_pin:
-            print(json.dumps(catalog.get(args.name) if args.name else catalog.list(kind=args.kind)))
-            return
-        component = catalog.get(args.component)
-        native = None
-        if args.command == 'load':
-            if args.ir:
-                args.object = ComponentVersion.build(component, args.ir, work=args.work, out=args.out)
-            if args.native_source:
-                native = NativeComponent.build(component, args.native_source, work=args.work, out=args.out)
-            elif args.native_bundle:
-                native = NativeComponent(args.native_bundle)
-            if args.prepare_only:
-                if args.ir:
-                    with ComponentVersion(component, args.object, library=args.library) as version:
-                        print(json.dumps(dict(component=component['id'], object=str(args.object),
-                                              verification=version.verification())))
-                    return
-                print(json.dumps(dict(component=component['id'], native_module=native.module,
-                                      bundle=str(native.directory), staged_native=len(native.document['versions'][0]['entries']))))
-                return
-        if args.command == 'unload' and args.native_bundle and not args.version_pin.exists():
-            NativeComponent(args.native_bundle).uninstall(library=args.library, wait=10)
-            print(json.dumps(dict(unpinned=True, native_unloaded=True)))
-            return
-        path = args.object if args.command == 'load' else args.version_pin
-        owner = (native.load(component, library=args.library, logs=args.logs, module=args.module, pin=args.pin)
-                 if native else ComponentVersion(component, path, library=args.library, pinned=args.command != 'load'))
-        with owner as version:
-            if args.command == 'load' and native is None:
-                version.load(logs=args.logs, module=args.module).pin(args.pin)
-            elif args.command in ['link', 'bind']:
-                with version.bind(scope=getattr(args, 'scope', 'global'), module=args.module,
-                                  cgroup=getattr(args, 'cgroup', None), epoch=args.epoch) as link:
-                    link.pin(args.pin)
-                    print(json.dumps(link.info()))
-                return
-            elif args.command == 'update':
-                with ComponentLink.open(args.link_pin, library=args.library) as link:
-                    from contextlib import ExitStack
-                    with ExitStack() as stack:
-                        previous = (stack.enter_context(ComponentVersion(component, args.expected_version_pin,
-                                    library=args.library, pinned=True)) if args.expected_version_pin else None)
-                        callback_component = catalog.get(args.migration_component) if args.migration_component else component
-                        callbacks = (stack.enter_context(ComponentVersion(callback_component, args.migration_version_pin,
-                                     library=args.library, pinned=True)) if args.migration_version_pin else version)
-                        migration = callbacks.program_fd(args.migration_member) if args.migration_member else None
-                        reverse = callbacks.program_fd(args.reverse_member) if args.reverse_member else None
-                        link.update(version, expected=previous, migration=migration, reverse=reverse)
-                    print(json.dumps(link.info()))
-                return
-            elif args.command == 'unload':
-                version.unpin(args.version_pin)
-                if args.native_bundle:
-                    version.close()
-                    NativeComponent(args.native_bundle).uninstall(library=args.library, wait=10)
-                print(json.dumps(dict(unpinned=True, **({'native_unloaded': True} if args.native_bundle else {}))))
-                return
-            programs = version.programs()
-            print(json.dumps(dict(component=component['id'], libbpf=version.libbpf_version,
-                                 staged_native=version.verification()['native_members'],
-                                 verification=version.verification(), members=version.members(),
-                                 programs=programs, tables=version.tables())))
-    except OSError as error:
-        print(json.dumps(dict(errno=error.errno, error=str(error))), file=sys.stderr)
-        raise SystemExit(1) from error

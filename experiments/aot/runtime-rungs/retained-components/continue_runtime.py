@@ -220,13 +220,11 @@ def full(inputs, raw, scratch):
     # The command above selects its cache with the explicit --cache argument.
     run_step(raw, 'full-source', argv, resume=True, minimum_memory=12)
     catalog = inputs/'full-catalog/catalog.json'
-    argv = [sys.executable, 'tools/rt.py', 'components', 'discover',
-        '--ir', sources[0], '--image', str(inputs/'native.vmlinux'),
-        '--reader', str(inputs.parent/'runtime-reader-static'),
-        '--work', str(catalog.parent), '--out', str(catalog), '--after-initmem']
-    for source in sources[1:]:
-        argv += ['--source-module', source]
-    run_step(raw, 'full-discovery', argv, resume=True, minimum_memory=12)
+    from runtime.link.components import Components
+    if not catalog.exists():
+        Components.discover(sources[0], inputs/'native.vmlinux',
+            reader=inputs.parent/'runtime-reader-static', work=catalog.parent,
+            after_initmem=True, source_modules=sources[1:]).write(catalog)
     compose_full(inputs, raw, scratch)
 
 

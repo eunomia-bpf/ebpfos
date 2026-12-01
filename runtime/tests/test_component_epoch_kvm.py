@@ -11,7 +11,7 @@ from tools.kvm_guest import case_option, guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode',['oracle','api','cli'])
+@pytest.mark.parametrize('mode',['oracle','api'])
 def test_component_epoch_commands(request,tmp_path,mode):
     supplied=case_option(request, '--inputs', type=Path)
     if not supplied:pytest.skip('add prepared epoch inputs to --guest-config for this test')

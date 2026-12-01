@@ -84,14 +84,6 @@ def main(mode):
             return
         raise AssertionError(name+' unexpectedly succeeded')
 
-    def command(*args, success=True):
-        process = subprocess.run([sys.executable, '/repo/tools/rt.py', 'components', *map(str, args)],
-                                 capture_output=True, text=True)
-        with Path('/output/commands.jsonl').open('a') as stream:
-            stream.write(json.dumps(dict(argv=list(map(str, args)), returncode=process.returncode,
-                                        stdout=process.stdout, stderr=process.stderr))+'\n')
-        check('command_status', (process.returncode == 0) == success)
-        return json.loads(process.stdout) if success else json.loads(process.stderr)
 
     root = Path('/sys/fs/cgroup')
     parent, child = root/'component', root/'component/child'
@@ -149,37 +141,14 @@ def main(mode):
             one.close();two.close()
             first.pin('/sys/fs/bpf/api_first')
             second.pin('/sys/fs/bpf/api_second')
-        common = ['--catalog', CATALOG, '--component', NAME]
-        command('load', *common, '--object', '/inputs/first.o', '--pin', '/sys/fs/bpf/cli_first')
-        command('load', *common, '--object', '/inputs/second.o', '--pin', '/sys/fs/bpf/cli_second')
-        with ComponentVersion(component, '/sys/fs/bpf/cli_first', pinned=True) as first, \
-             ComponentVersion(component, '/sys/fs/bpf/cli_second', pinned=True) as second:
-            one, two = Observer(first, 'command-first'), Observer(second, 'command-second')
-            observers += [one, two]
-            command('bind', *common, '--version-pin', '/sys/fs/bpf/cli_first', '--scope', 'cgroup',
-                    '--cgroup', parent, '--pin', '/sys/fs/bpf/cli_link')
-            observe('command_selected', a, [63001, 63002]);observe('command_inherited', b, [63001, 63002])
-            observe('command_unselected_peer')
-            command('update', *common, '--version-pin', '/sys/fs/bpf/cli_second', '--link-pin', '/sys/fs/bpf/cli_link',
-                    '--expected-version-pin', '/sys/fs/bpf/cli_first')
-            failed = command('update', *common, '--version-pin', '/sys/fs/bpf/cli_first', '--link-pin', '/sys/fs/bpf/cli_link',
-                             '--expected-version-pin', '/sys/fs/bpf/cli_first', success=False)
-            check('command_stale_errno', failed['errno'] == errno.EPERM)
-            observe('command_updated_parent', a, [64001, 64002]);observe('command_updated_child', b, [64001, 64002])
-            state = command('list', '--link-pin', '/sys/fs/bpf/cli_link')
-            check('command_list_scope', state['cgroup_id'] == info['cgroup_id'] and state['revision'] == 2)
-            command('unlink', '--link-pin', '/sys/fs/bpf/cli_link')
-            observe('command_restored_parent', a);observe('command_restored_child', b)
-            check('command_jit_calls', one.counts() == two.counts() == [2, 2])
-            calls += [dict(phase='command_first', counts=one.counts()), dict(phase='command_second', counts=two.counts())]
-            one.close();two.close()
         with ComponentVersion(component, '/sys/fs/bpf/api_first', pinned=True) as first:
             link = first.bind(scope='cgroup', cgroup=parent)
             observe('last_reference_active', a, [63001, 63002])
             link.close()
             observe('last_reference_restored', a)
-        for pin in ['api_first', 'api_second', 'cli_first', 'cli_second']:
-            command('unload', *common, '--version-pin', '/sys/fs/bpf/'+pin)
+        for pin in ['api_first', 'api_second']:
+            with ComponentVersion(component, '/sys/fs/bpf/'+pin, pinned=True) as version:
+                version.unpin('/sys/fs/bpf/'+pin)
         check('pins_removed', not list(Path('/sys/fs/bpf').iterdir()))
         move(a, root);move(b, root)
         child.rmdir()

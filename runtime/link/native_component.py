@@ -56,7 +56,7 @@ class NativeComponent:
                                'build-native-component', packager,
                                '--kernel-source', path('source_tree')])
         native = work/'native'
-        command = [sys.executable, ROOT/'tools/rt.py', 'native-build', '--source-tree', path('source_tree'),
+        command = [sys.executable, '-m', 'runtime.native.native_build', '--source-tree', path('source_tree'),
                    '--build', path('build'), '--module', configuration['module'], '--version', source,
                    '--roots', roots, '--extractor', extractor, '--out', native]
         for key in ['native_ir', 'imports', 'extra_symbols']:

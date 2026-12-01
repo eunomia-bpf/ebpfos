@@ -23,11 +23,6 @@ def main():
             values = probe(a,b)
             observations.append(dict(phase=phase,a=a,b=b,first=values[0],second=values[1]))
             check(phase,values==(a+step,b+step+1))
-    def command(*args):
-        p = subprocess.run([sys.executable,'/repo/tools/rt.py','components',*map(str,args)],capture_output=True,text=True)
-        with Path('/output/commands.jsonl').open('a') as f:f.write(json.dumps(dict(argv=list(map(str,args)),rc=p.returncode,stdout=p.stdout,stderr=p.stderr))+'\n')
-        check('command',p.returncode==0)
-        return json.loads(p.stdout)
     try:
         observe('native',1)
         with ComponentVersion(component,'/inputs/native.o') as native:
@@ -83,17 +78,6 @@ def main():
                 Path('/output/jit-hits.json').write_text(json.dumps([one.counts(),two.counts()])+'\n')
             finally:one.close();two.close()
             first.unpin('/sys/fs/bpf/version')
-        common=['--catalog','/inputs/catalog.json.gz','--component',component['id']]
-        loaded=command('load',*common,'--object','/inputs/changed.o','--pin','/sys/fs/bpf/cli')
-        check('cli_program_count',len(loaded['programs'])==2)
-        check('cli_static_count',loaded['verification']['static_members']==0)
-        listed=command('list',*common,'--version-pin','/sys/fs/bpf/cli')
-        check('cli_modes_reopen',loaded['verification']==listed['verification'])
-        command('link',*common,'--version-pin','/sys/fs/bpf/cli','--module','component_fixture','--pin','/sys/fs/bpf/link')
-        observe('command',11)
-        command('unlink','--link-pin','/sys/fs/bpf/link');observe('command_detached',1)
-        command('unload',*common,'--version-pin','/sys/fs/bpf/cli')
-        check('pins_removed',not list(Path('/sys/fs/bpf').iterdir()))
     finally:
         for name,rows,fields in [('checks.csv',checks,['check','passed']),
                                 ('observations.csv',observations,['phase','a','b','first','second'])]:

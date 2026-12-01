@@ -46,7 +46,7 @@ def build_versions(*,source_tree,build,recipe,root,module,units,work,out,run,pah
  sources,effects=compile_units(build=build,recipe=recipe,units=units,work=work,out=out,run=run)
  extractor=work/'native-version';run('native-tool',['python3', ROOT/'tools/compiler.py', 'component-link', 'build-native-version',extractor])
  roots=work/'roots.txt';roots.write_text('\n'.join([root] if isinstance(root,str) else root)+'\n');module_work=work/'versions'
- run('native-build',[sys.executable,ROOT/'tools/rt.py','native-build','--build',build,'--source-tree',source_tree,'--recipe',recipe,'--extractor',extractor,'--out',module_work,'--roots',roots,'--module',module,'--pahole',pahole,*(['--native-ir',native_ir] if native_ir else []),*[word for path in sources for word in ['--source',path]]])
+ run('native-build',[sys.executable,'-m','runtime.native.native_build','--build',build,'--source-tree',source_tree,'--recipe',recipe,'--extractor',extractor,'--out',module_work,'--roots',roots,'--module',module,'--pahole',pahole,*(['--native-ir',native_ir] if native_ir else []),*[word for path in sources for word in ['--source',path]]])
  versions=json.loads((module_work/'versions.json').read_text())['versions']
  for path in module_work.iterdir():
   if path.suffix in ['.json','.gz','.ko','.bc']:

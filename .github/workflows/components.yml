@@ -1,0 +1,25 @@
+name: Component CLI
+on:
+  push:
+    branches: [main]
+    paths: ['runtime/cli.py', 'runtime/link/components.py', 'runtime/tests/test_cli.py', 'pyproject.toml', '.github/workflows/components.yml']
+  pull_request:
+    paths: ['runtime/cli.py', 'runtime/link/components.py', 'runtime/tests/test_cli.py', 'pyproject.toml', '.github/workflows/components.yml']
+  workflow_dispatch:
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /runtime/
+            /tools/
+            /pyproject.toml
+            /.github/
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -e . pytest
+          .venv/bin/ebpfos --help
+          .venv/bin/python -m pytest runtime/tests/test_cli.py -q

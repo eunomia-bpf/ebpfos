@@ -9,7 +9,7 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True);source=work/'source';source.mkdir(exist_ok=True);tools=work/'tools';tools.mkdir(exist_ok=True)
     census='tools/eval'if(root/'tools/eval/whole_image').is_dir()else'tools/whole_image'
     paths=subprocess.check_output(['rg','--files','tools/componentizer','tools/componentizer/btf',census,'runtime','archive/experiments/wk-whole-kernel','kernel/tools/include','kernel/tools/lib','kernel/tools/arch','kernel/kernel/ebpfos'],cwd=root,text=True).splitlines()
-    selected=[p for p in paths if (Path(p).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'} or Path(p).name=='commands.json')]+['tools/rt.py']
+    selected=[p for p in paths if (Path(p).suffix in {'.h','.cpp','.c','.py','.inc','.def','.sh'} or Path(p).name=='commands.json')]+['pyproject.toml']
     if(root/'tools/kvm_guest').is_dir():
         selected += [str(p.relative_to(root)) for p in sorted((root/'tools/kvm_guest').iterdir()) if p.is_file() and p.suffix in {'.py','.c'}]
     elif(root/'tools/kvm_guest.py').exists():selected.append('tools/kvm_guest.py')

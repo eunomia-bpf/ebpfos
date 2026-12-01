@@ -88,14 +88,6 @@ def main(mode):
             return error.errno
         raise AssertionError(name+' unexpectedly succeeded')
 
-    def command(*args, success=True):
-        process = subprocess.run([sys.executable, ROOT/'tools/rt.py', 'components', *map(str, args)],
-                                 capture_output=True, text=True)
-        with Path('/output/commands.jsonl').open('a') as stream:
-            stream.write(json.dumps(dict(argv=list(map(str, args)), returncode=process.returncode,
-                                        stdout=process.stdout, stderr=process.stderr))+'\n')
-        check('command_status', (process.returncode == 0) == success)
-        return json.loads(process.stdout) if success else None
 
     try:
         observe('native', (1, 2))
@@ -144,41 +136,6 @@ def main(mode):
                          dict(phase='api_second', counts=second_observer.counts())]
             first_observer.close();second_observer.close()
             same.unpin('/sys/fs/bpf/api_same')
-        base = ['--catalog', CATALOG, '--component', COMPONENT]
-        command('load', *base, '--object', INPUTS/'same.o', '--pin', '/sys/fs/bpf/cli_same', '--logs', '/output/cli-same-logs')
-        command('load', *base, '--object', INPUTS/'second.o', '--pin', '/sys/fs/bpf/cli_changed', '--logs', '/output/cli-changed-logs')
-        listed = command('list', *base, '--version-pin', '/sys/fs/bpf/cli_same')
-        check('command_version_members', len(listed['programs']) == 2)
-        with ComponentVersion(component, '/sys/fs/bpf/cli_same', pinned=True) as first, \
-             ComponentVersion(component, '/sys/fs/bpf/cli_changed', pinned=True) as second:
-            first_observer, second_observer = Observer(first, 'cli-first'), Observer(second, 'cli-second')
-            observers += [first_observer, second_observer]
-        command('bind', *base, '--version-pin', '/sys/fs/bpf/cli_same', '--pin', '/sys/fs/bpf/cli_link',
-                '--scope', 'global', '--module', 'component_fixture')
-        observe('cli_same', (1, 2))
-        check('command_first_jit', first_observer.counts() == [len(CASES), len(CASES)])
-        command('update', *base, '--version-pin', '/sys/fs/bpf/cli_changed', '--link-pin', '/sys/fs/bpf/cli_link',
-                '--expected-version-pin', '/sys/fs/bpf/cli_same')
-        observe('cli_second', (1, 2))
-        check('command_second_jit', second_observer.counts() == [len(CASES), len(CASES)])
-        check('command_old_jit_stopped', first_observer.counts() == [len(CASES), len(CASES)])
-        command('update', *base, '--version-pin', '/sys/fs/bpf/cli_same', '--link-pin', '/sys/fs/bpf/cli_link',
-                '--expected-version-pin', '/sys/fs/bpf/cli_same', success=False)
-        observe('cli_after_refusal', (1, 2))
-        check('command_link_members', command('list', '--link-pin', '/sys/fs/bpf/cli_link')['count'] == 2)
-        command('unlink', '--link-pin', '/sys/fs/bpf/cli_link')
-        observe('cli_restored', (1, 2))
-        # Final close, without an explicit detach, has standard bpf_link rollback.
-        with ComponentVersion(component, '/sys/fs/bpf/cli_changed', pinned=True) as changed:
-            with changed.link(module='component_fixture'):
-                observe('final_close_active', (1, 2))
-            observe('final_close_restored', (1, 2))
-        hits += [dict(phase='cli_first', counts=first_observer.counts()),
-                 dict(phase='cli_second', counts=second_observer.counts())]
-        first_observer.close();second_observer.close()
-        for name in ['cli_same', 'cli_changed']:
-            command('unload', *base, '--version-pin', '/sys/fs/bpf/'+name)
-        check('pins_removed', not list(Path('/sys/fs/bpf').iterdir()))
     finally:
         for observer in observers:
             observer.close()

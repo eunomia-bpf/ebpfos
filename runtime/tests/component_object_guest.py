@@ -121,14 +121,6 @@ def main(mode, kind='file'):
         raise AssertionError(name+' unexpectedly succeeded')
     def move(group):
         (group/'cgroup.procs').write_text(str(os.getpid()))
-    def command(*args, success=True):
-        process = subprocess.run([sys.executable, '/repo/tools/rt.py', 'components', *map(str,args)],
-                                 capture_output=True, text=True)
-        with Path('/output/commands.jsonl').open('a') as stream:
-            stream.write(json.dumps(dict(argv=list(map(str,args)), returncode=process.returncode,
-                                        stdout=process.stdout, stderr=process.stderr))+'\n')
-        check('command_status', (process.returncode == 0) == success)
-        return json.loads(process.stdout if success else process.stderr)
     root = Path('/sys/fs/cgroup');group = root/'component'
     try:
         if not inode and not sockets:
@@ -197,47 +189,9 @@ def main(mode, kind='file'):
             record('api_first',one,native=True);record('api_second',two)
             check('api_jit_executed', all(v > 0 for v in one.counts()+two.counts()))
             one.close();two.close()
-        common = ['--catalog', CATALOG, '--component', name]
-        for version in ['first','second']:
-            command('load', *common, '--module', module, '--object', '/inputs/'+version+'.o',
-                    '--pin', '/sys/fs/bpf/cli_'+version)
-        listed = command('list', *common, '--version-pin', '/sys/fs/bpf/cli_first')
-        check('command_lists_table', len(listed['tables']) == 1 and listed['tables'][0]['id'] > 0)
-        if sockets:
-            check('command_lists_staged_release', listed['staged_native'] == 1 and [p['staged']for p in listed['programs']] == [False,False,True])
-        with ComponentVersion(component, '/sys/fs/bpf/cli_first', pinned=True) as first, \
-             ComponentVersion(component, '/sys/fs/bpf/cli_second', pinned=True) as second:
-            inspect_socket_version(first,'command_first');inspect_socket_version(second,'command_second')
-            one, two = Observer(first, 'command-object-first', native_module=module), Observer(second, 'command-object-second', native_module=module)
-            observers += [one,two]
-            command('bind', *common, '--version-pin', '/sys/fs/bpf/cli_first', '--scope', 'object', '--pin', '/sys/fs/bpf/cli_link')
-            a = opened();observe('command_first', a, (110,220))
-            close_temporary()
-            command('update', *common, '--version-pin', '/sys/fs/bpf/cli_second', '--expected-version-pin', '/sys/fs/bpf/cli_first',
-                    '--link-pin', '/sys/fs/bpf/cli_link')
-            observe('command_retained_first', a, (110,220))
-            if inode: observe('command_reopen_first_inode', opened(a), (110,220))
-            b = opened();observe('command_second', b, (1110,2220))
-            close_temporary()
-            failed = command('update', *common, '--version-pin', '/sys/fs/bpf/cli_first', '--expected-version-pin', '/sys/fs/bpf/cli_first',
-                             '--link-pin', '/sys/fs/bpf/cli_link', success=False)
-            check('command_stale_errno', failed['errno'] == errno.EPERM)
-            command('unlink', '--link-pin', '/sys/fs/bpf/cli_link')
-            observe('command_future_native', opened())
-            observe('command_old_second_retained', b, (1110,2220))
-            group.mkdir()
-            command('bind', *common, '--version-pin', '/sys/fs/bpf/cli_first', '--scope', 'object', '--cgroup', group,
-                    '--pin', '/sys/fs/bpf/cli_group')
-            observe('command_cgroup_peer_native', opened())
-            move(group);held = opened();observe('command_cgroup_created', held, (110,220));move(root)
-            observe('command_cgroup_move_retained', held, (110,220))
-            command('unlink', '--link-pin', '/sys/fs/bpf/cli_group');group.rmdir()
-            observe('command_cgroup_detach_retained', held, (110,220))
-            record('command_first',one,native=True);record('command_second',two)
-            check('command_jit_executed', all(v > 0 for v in one.counts()+two.counts()))
-            one.close();two.close()
-        for pin in ['api_first','api_second','cli_first','cli_second']:
-            command('unload', *common, '--version-pin', '/sys/fs/bpf/'+pin)
+        for pin in ['api_first','api_second']:
+            with ComponentVersion(component, '/sys/fs/bpf/'+pin, pinned=True) as version:
+                version.unpin('/sys/fs/bpf/'+pin)
         check('pins_removed', not list(Path('/sys/fs/bpf').iterdir()))
         observe('existing_object_after_unpin', selected, (110,220))
         if inode: observe('reopen_inode_after_unpin', opened(selected), (110,220))

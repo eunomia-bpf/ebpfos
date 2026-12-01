@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ebpfos"
+version = "0.1.0"
+description = "Build and publish scoped eBPFOS components"
+requires-python = ">=3.12"
+
+[project.scripts]
+ebpfos = "runtime.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["runtime*", "tools*"]
+
+[tool.setuptools.package-data]
+"tools.kvm_guest" = ["export.c"]

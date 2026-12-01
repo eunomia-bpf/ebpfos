@@ -275,7 +275,7 @@ def retire_launch_payload(staging):
     shutil.rmtree(staging)
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None,export_transport=None,function_events=None):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,staging_root=None,export_transport=None,function_events=None,rootfs=None,reserve_mib=12*1024,interactive=False):
     from tools.eval.function_table import observe
     from tools.kvm_guest.command import qemu_command
     observe('guest', journal=function_events, image=str(image), raw=str(out), label=label,
@@ -290,8 +290,13 @@ def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=()
         # the caller's stable launch path only after preserving that attempt.
         staging.rename(staging.parent/(label+'-guest-failed-'+str(time.time_ns())))
     fs=staging/'fs';fs.mkdir(parents=True)
-    for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
-    shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
+    if rootfs is not None:
+        with tarfile.open(rootfs) as payload:
+            payload.extractall(fs, filter='data')
+    for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir(exist_ok=True)
+    if not (fs/'bin/busybox').exists():
+        shutil.copyfile('/bin/busybox',fs/'bin/busybox')
+    (fs/'bin/busybox').chmod(0o755)
     for name, source in files.items():
         target = fs/name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -358,18 +363,19 @@ echo RT_COMPONENT_COMPLETE
     # only when a job starts, so several 8 GiB guests can otherwise overlap
     # and OOM the container (five times so far). Reserve 12 GB for everything
     # else, wait until the guest fits, then record what it reached.
-    reserve_mib = 12 * 1024
     guest_mib = memory_mib + 1024          # QEMU overhead beside the RAM
     for attempt in range(360):
         free_mib = available_memory_mib()
         if free_mib is None or free_mib - reserve_mib >= guest_mib:
             break
+        if reserve_mib == 0:
+            raise RuntimeError('available memory is insufficient for this guest')
         time.sleep(10)
     admission = dict(free_mib_before=available_memory_mib(), reserve_mib=reserve_mib,
                      guest_mib=guest_mib, waited_seconds=attempt * 10)
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
-        process=GuestProcess(args,timeout=timeout_seconds,export_transport='ram' if export_transport is None else export_transport,stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.PIPE if on_serial else None);serial_offset=0
+        process=GuestProcess(args,timeout=timeout_seconds,export_transport='ram' if export_transport is None else export_transport,stdout=stream,stderr=subprocess.STDOUT,stdin=None if interactive else subprocess.PIPE if on_serial else None);serial_offset=0
         try:
             while process.poll() is None:
                 with serial.open('rb') as source:
