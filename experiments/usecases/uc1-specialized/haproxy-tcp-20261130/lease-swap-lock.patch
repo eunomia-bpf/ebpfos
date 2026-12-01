@@ -1,0 +1,30 @@
+--- a/kernel/ebpfos/ptview.c	2026-12-01 15:25:18.752575520 +0000
++++ b/kernel/ebpfos/ptview.c	2026-12-01 15:25:18.765575800 +0000
+@@ -144,9 +144,24 @@
+ 
+ void ebpfos_ptview_mm_retain(struct mm_struct *mm, void (*release)(void *), void *lease)
+ {
+- struct ptview_mm *binding = mm->context.ptview;
+- if (binding->release) binding->release(binding->lease);
+- binding->release = release;binding->lease = lease;
++ struct ptview_mm *binding;
++ void (*previous_release)(void *) = NULL;
++ void *previous = NULL;
++ /* The threads of one process bind at their first system call together. Reading
++  * the previous lease and storing the next one is one step under the mm write
++  * lock that ebpfos_ptview_bind holds while it replaces and frees a mapping, so
++  * each lease is released exactly once and the mapping cannot be freed under
++  * this store. The old lease is released after the lock; a mapping that was
++  * removed meanwhile releases the new lease at once. */
++ mmap_write_lock(mm);
++ binding = mm->context.ptview;
++ if (binding) {
++  previous_release = binding->release;previous = binding->lease;
++  binding->release = release;binding->lease = lease;
++ }
++ mmap_write_unlock(mm);
++ if (!binding) release(lease);
++ else if (previous_release) previous_release(previous);
+ }
+ struct ebpfos_ptview *ebpfos_ptview_get(struct ebpfos_ptview *view)
+ { if (view) refcount_inc(&view->refs);return view; }

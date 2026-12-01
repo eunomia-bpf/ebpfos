@@ -1,4 +1,4 @@
-"""Prepare the HAProxy roots, the parser EOF repair and the ptview lease repair with the shared producer."""
+"""Prepare the HAProxy roots, the parser EOF repair and the lease-swap repair (ebpfos_ptview_mm_retain and its only caller ebpfos_rule_bind_view, which the image inlines it into) with the shared producer."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -29,7 +29,9 @@ def main():
         common + ['--out', str(args.out/'parser'), '--function', 'tcp_bpf_recvmsg_parser',
         '--source', 'net/ipv4/tcp_bpf.c', '--recipe', 'net/ipv4/.tcp_bpf.o.cmd'],
         plain + ['--out', str(args.out/'ptview'), '--function', 'ebpfos_ptview_mm_retain',
-        '--source', 'kernel/ebpfos/ptview.c', '--recipe', 'kernel/ebpfos/.ptview.o.cmd']]
+        '--source', 'kernel/ebpfos/ptview.c', '--recipe', 'kernel/ebpfos/.ptview.o.cmd'],
+        plain + ['--out', str(args.out/'bindview'), '--function', 'ebpfos_rule_bind_view',
+        '--source', 'kernel/ebpfos/kernel_rule.c', '--recipe', 'kernel/ebpfos/.kernel_rule.o.cmd']]
     if args.dry_run:
         for command in commands:
             subprocess.run(command + ['--dry-run'], cwd=ROOT, check=True)
@@ -40,10 +42,10 @@ def main():
         with (args.out/f'unit-{index}.log').open('w') as log:
             log.write(json.dumps(command)+'\n');log.flush()
             subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(compile_unit, enumerate(commands)))
     entries = []
-    for folder in (args.out, args.out/'parser', args.out/'ptview'):
+    for folder in (args.out, args.out/'parser', args.out/'ptview', args.out/'bindview'):
         entries.extend(json.loads((folder/'bound/entries.json').read_text()))
     from runtime.link.image import link_objects, prepare
     from tools.toolchain import path
