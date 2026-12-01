@@ -10,7 +10,7 @@ PROBES=['sk_psock_backlog','skb_send_sock','sk_psock_skb_redirect','sk_psock_ver
  '__sk_msg_recvmsg','tcp_recvmsg_locked','tcp_sendmsg_locked','tcp_v4_rcv','tcp_data_queue','tcp_ack','ep_poll_callback','sock_def_readable',
  'ebpfos_operations_resolve','ebpfos_operations_reserve','task_rule_resolve','ebpfos_task_rule_resume','ebpfos_rule_decision_get',
  'ebpfos_rule_decision_put','tcp_write_xmit','__tcp_cleanup_rbuf','sk_stream_wait_memory']
-EVENTS=['sched/sched_switch','sched/sched_wakeup','workqueue/workqueue_execute_start','raw_syscalls/sys_enter','raw_syscalls/sys_exit',
+EVENTS=['sched/sched_switch','sched/sched_wakeup','workqueue/workqueue_execute_start','workqueue/workqueue_execute_end','raw_syscalls/sys_enter','raw_syscalls/sys_exit',
  'lock/contention_begin','lock/contention_end','mmap_lock/mmap_lock_start_locking','mmap_lock/mmap_lock_acquire_returned',
  'irq/softirq_entry','irq/softirq_exit','irq/irq_handler_entry']
 FILTERS={'raw_syscalls/sys_enter':'COMM == "haproxy"','raw_syscalls/sys_exit':'COMM == "haproxy"'}
@@ -96,6 +96,11 @@ def main():
     wr('events/%s/enable'%e,'1');ev[e]='ok'
    except OSError as err:ev[e]=repr(err)
   result['events']=ev
+  # Stack of every wakeup of a haproxy task (diagnostic).
+  try:
+   wr('events/sched/sched_wakeup/trigger','stacktrace if comm == "haproxy"')
+   result['wakeup_stack_trigger']='ok'
+  except OSError as err:result['wakeup_stack_trigger']=repr(err)
   profile0=(TR/'kprobe_profile').read_text()
   p=wrk(PHASE_SECONDS,'wrk-b');time.sleep(3);t1=time.monotonic();wr('tracing_on','1');time.sleep(WINDOW);wr('tracing_on','0')
   result['window_seconds']=time.monotonic()-t1
