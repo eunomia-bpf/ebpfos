@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "job": 2534,
+      "trial": "1796086979630772801",
+      "returncode": 1,
+      "error": "ModuleNotFoundError: No module named 'runtime'",
+      "stage": "host report import before raw input processing",
+      "receipt": "/workspaces/store/queue/job-2534/trials/1796086979630772801/receipt.json",
+      "worker_log": "/workspaces/store/queue/job-2534/trials/1796086979630772801/worker.log",
+      "correction": "Add repository root to the standalone script import path",
+      "guest_rerun": false
+    }
+  ]
+}

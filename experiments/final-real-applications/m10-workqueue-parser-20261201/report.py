@@ -8,6 +8,9 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from runtime.measure.native_trace import trace_text
 
