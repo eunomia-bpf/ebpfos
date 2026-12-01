@@ -1,25 +1,53 @@
-name: Component CLI
+name: Host tests
 on:
   push:
     branches: [main]
-    paths: ['runtime/cli.py', 'runtime/link/components.py', 'runtime/tests/test_cli.py', 'pyproject.toml', '.github/workflows/components.yml']
+    paths:
+      - 'runtime/**'
+      - 'tools/**'
+      - 'tests/compiler/cases.json'
+      - 'conftest.py'
+      - 'pytest.ini'
+      - 'Makefile'
+      - 'pyproject.toml'
+      - 'requirements-test.txt'
+      - '.github/workflows/components.yml'
   pull_request:
-    paths: ['runtime/cli.py', 'runtime/link/components.py', 'runtime/tests/test_cli.py', 'pyproject.toml', '.github/workflows/components.yml']
+    paths:
+      - 'runtime/**'
+      - 'tools/**'
+      - 'tests/compiler/cases.json'
+      - 'conftest.py'
+      - 'pytest.ini'
+      - 'Makefile'
+      - 'pyproject.toml'
+      - 'requirements-test.txt'
+      - '.github/workflows/components.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   host:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /runtime/
-            /tools/
-            /pyproject.toml
-            /.github/
-      - run: |
+            runtime
+            tools
+            tests/compiler
+            .github
+      - name: Install command and test dependencies
+        run: |
           python3 -m venv .venv
-          .venv/bin/python -m pip install -e . pytest
+          .venv/bin/python -m pip install -e . -r requirements-test.txt
           .venv/bin/ebpfos --help
-          .venv/bin/python -m pytest runtime/tests/test_cli.py -q
+      - name: Run host tests without KVM
+        run: >-
+          make test PYTHON=.venv/bin/python
+          PYTEST_ARGS='-p no:tools.eval.function_receipts runtime/tests/test_cli.py
+          runtime/tests/test_kvm_guest.py::GuestLifecycle::test_controller_sigkill
+          runtime/tests/test_kvm_guest.py::GuestLifecycle::test_shell_controller_sigkill
+          tools/eval/whole_image/test_cache.py'
