@@ -36,7 +36,7 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1,root='/guest
         commands=[['/usr/bin/make','--output-sync=target','-j4','-C',
             '/src/kernel-tools/tools/lib/api','OUTPUT=/build/linux/','/build/linux/libapi.a']]
     elif workload=='linux-kernel':
-        # Case 2 full kernel build (coordinator 2026-11-27): the official linux-7.1.8 release on the
+        # Case 2 full kernel build: the official linux-7.1.8 release on the
         # workload disk at /workspaces/store/linux-build-workload-20261127, tinyconfig then vmlinux
         # with make -j4; fixed build identity so both arms build the same bytes.
         (root/'build/linux-kernel').mkdir(parents=True,exist_ok=True)
@@ -102,7 +102,7 @@ def guest_build(workload='libbpf',force=False,lease=None,lease_id=1,root='/guest
         # The suite's own result stays in validation_returncode. A completed run whose only
         # nonzero status is failing tests (test/lib/commands/pack.js in every arm of job 2048)
         # returns 0 here, so the build-disk hold under `set -eu` goes on to its before-withdraw
-        # integrity phase instead of ending at the workload's status (coordinator 2026-11-27).
+        # integrity phase instead of ending at the workload's status.
         import re
         text=re.sub(r'\x1b\[[0-9;]*[A-Za-z]|\u200b','',(output/'build.log').read_text(errors='replace'))
         if re.search(r'Suites:.*\b(\d+) of \1 completed',text):

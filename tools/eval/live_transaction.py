@@ -107,7 +107,7 @@ def census_tiers(census):
     first, and a refused body's verifier state is what fills a live guest: on
     2026-11-19 a six-object piece died on its first object with
     slab_unreclaimable 5.68 GiB of a 6,144 MiB guest, and only the automatic
-    tier pays that bill (2026-11-17, cont.md 991-999: a loader went from
+    tier pays that bill (2026-11-17, notes 991-999: a loader went from
     5.5 MB to 5.3 GB under the verifier, while the trusted tier stayed at
     5.5 MB). The census already answered every definition in this image
     (22,061 verified of 31,750), so the plan takes its answer: verified stays
@@ -382,8 +382,7 @@ def isolate_levels(pool, attempt, pending):
     `pending` holds the pieces a failed batch produced. Every piece in it is
     submitted together, so a level's halves run concurrently instead of one
     guest at a time, and pieces the level produces are drained next round.
-    Serial recursion made the minimal configuration take seven hours (operator,
-    2026-11-13: isolate failures in parallel, as many guests as memory allows).
+    Serial recursion made the minimal configuration take seven hours.
     Returns the number of guests run.
     """
     total = 0
@@ -439,7 +438,7 @@ def main(argv=None):
     parser.add_argument('--workers', type=int, default=0,
                         help='concurrent guests; 0 takes the memory bound (4 GiB guest + 1 GiB overhead, '
                              '12 GiB reserved). The isolation hands a failing batch\'s halves to this '
-                             'many guests at once (operator, 2026-11-13).')
+                             'many guests at once.')
     parser.add_argument('--only', action='append', default=[], help='ARM:BATCH to run alone (repeat), with kernel messages at level 7')
     parser.add_argument('--timeout', type=int, default=900,
                         help='per-guest wall bound. A healthy piece publishes in a few minutes; a hung '
@@ -627,7 +626,7 @@ def main(argv=None):
         if mode and not (healthy(raw/arm/label, lines) and answered(raw/arm/label, lines)):
             # A failing piece is retried in smaller pieces, and every retry of
             # a level is handed to as many guests at once as the memory bound
-            # allows (operator, 2026-11-13): recursing one guest at a time made
+            # allows: recursing one guest at a time made
             # the minimal configuration take seven hours. `pending` collects a
             # level's pieces below; this folder stays as raw evidence.
             #

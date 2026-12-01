@@ -149,8 +149,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     # each function is in, and the tree writes it as its own table (make target
     # `tree sections`). Reading the table when it is beside the object keeps the
     # object's mtime out of the corpus's freshness: a verifier edit relinks the
-    # object, changes no section, and must recompile nothing (operator,
-    # 2026-11-18: "verifier 要确保不允许重新编译").
+    # object, changes no section, and must recompile nothing.
     table = Path(native).parent/'native-sections.tsv'
     functions = {}
     if table.is_file():
@@ -218,7 +217,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     # the walk asks the image for ids, not only for names. A package is
     # therefore current against the type bytes the image carries, which
     # `native.btf` holds and replaces only when they differ, so a relink that
-    # changes no type wakes no package (operator, 2026-11-18).
+    # changes no type wakes no package.
     type_fact = Path(native).parent/'native.btf'
     if not type_fact.is_file():
         type_fact = None

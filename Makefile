@@ -21,7 +21,7 @@ PYTEST_ARGS ?=
 
 .PHONY: test
 
-# TESTLOCK: the operator requires one full test run at a time.
+# TESTLOCK: the project requires one full test run at a time.
 test:
 	@mkdir -p .build/locks
 	@flock --close .build/locks/make-test.lock $(PYTHON) -m pytest -n $(JOBS) $(PYTEST_ARGS)

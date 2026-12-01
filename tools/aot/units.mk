@@ -38,7 +38,7 @@ NATIVE := $(T)/inputs/native.vmlinux
 # is replaced only when they differ; the sections table is write_if_changed; the
 # feature table and per-CPU layout are their own tables. A verifier edit
 # relinks the image and changes none of them, so it re-lowers no unit
-# (operator, 2026-11-18: "verifier 要确保不允许重新编译").
+#.
 BASE_FACTS := $(T)/inputs/native.btf $(T)/inputs/native-sections.tsv $(T)/inputs/percpu-layout.tsv
 # BASE_FACTS names this fact, and this file is also run on its own
 # (`make -f units.mk all`), where tree.mk's rule for it is not loaded. Without

@@ -20,7 +20,7 @@ ROOT=Path(__file__).resolve().parents[2] if len(Path(__file__).resolve().parents
 sys.path.insert(0,str(ROOT))
 
 HERE=ROOT/'experiments/case5-verified-view' if len(Path(__file__).resolve().parents)>2 else Path(__file__).resolve().parent
-# Official gVisor runsc 20261123.1 (apt index hash match), staged by the coordinator 2026-11-27;
+# Official gVisor runsc 20261123.1 (apt index hash match), staged by the Maintainer 2026-11-27;
 # the native-gvisor arm runs the same untrusted container under it (systrap, host network).
 GVISOR=Path('/workspaces/store/gvisor-runsc-20261127/x/usr/bin/runsc')
 RUNSC='/usr/bin/runsc --root=/run/runsc --network=host --ignore-cgroups do -force-overlay=false -quiet -- '

@@ -745,7 +745,7 @@ def analyze(out, rounds, pair, components, combined=False):
         row['deferred_completed'] = (deferral.get('events') == '1' and
                                      deferral.get('result') == '1' and
                                      deferral.get('timer_fired') == '1')
-        # M10's temporal version consistency (operator, 2026-10-28): every
+        # M10's temporal version consistency: every
         # logical operation runs wholly in one version configuration. The
         # deferred_crossed_switch column above only orders a queue time
         # before the window's close, which a 31 s window against a 3 s

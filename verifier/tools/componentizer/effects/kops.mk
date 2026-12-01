@@ -117,7 +117,7 @@ kops-proof-objects:
 	  KCFLAGS="$$(cat $(T)/inputs/native-kcflags.txt)" \
 	  $(KOPS_KERNEL_OBJECTS)
 .PHONY: kops-native-boot
-# The coordinator's November20 09:00 cut precedes the explicit native step.
+# the maintainer's November20 09:00 cut precedes the explicit native step.
 # This target only boots that existing artifact through the shared launcher.
 kops-native-boot:
 	$(PYTHON) -m tools.kvm_guest --config experiments/unapproved-checks/config.json \

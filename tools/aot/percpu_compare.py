@@ -182,7 +182,7 @@ def compare(tree, mode):
             source = tree/'src'/(row['id']+'.bc')
             planned = None
             if mode == 'candidate':
-                # The shared extractor can refresh src while other lanes
+                # The shared extractor can refresh src while other jobs
                 # build Native. Compare from the retained offset-free input
                 # immediately before assembly, not a moving source symlink.
                 source = output/'baseline'/row['id']/'idioms.bc'

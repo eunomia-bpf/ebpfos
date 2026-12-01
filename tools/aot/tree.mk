@@ -6,7 +6,7 @@
 #
 #   image     the one build entry point: switch the rung, then run the steps
 #             (IMAGE_TARGETS, default "config boot") recording each one's rc
-#             and wall time under OUT. Lanes call this, not a second script.
+#             and wall time under OUT. Jobs call this, not a second script.
 #   sync      point T/kernel at the project's sole kernel submodule
 #   native    Kbuild in T/build, which relinks only when a source changed
 #   tools     compiler tools from the shared Ninja build
@@ -64,7 +64,7 @@ RETAINED_ONLY = $(and $(filter $(RETAINED_TARGETS),$(ENTRY_TARGETS)),$(if $(filt
 all: boot
 
 # The one image entry point: switch the rung, then build it, recording each
-# step's rc and wall time. A lane that needs a recorded build calls this, not a
+# step's rc and wall time. A job that needs a recorded build calls this, not a
 # second script -- `tools/aot/step_profile record` keeps the cpu sampler beside
 # the step times. OUT names where the records land; IMAGE_TARGETS overrides the
 # steps (the default config+boot). `boot` reaches every stage, so a caller that
@@ -132,7 +132,7 @@ $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 	@# A rebuilt native image whose feature bits are identical changes no fact a
 	# lowerer reads, so the stamp keeps its time and nothing downstream reruns.
 	# Touching it unconditionally made every native relink re-extract and
-	# re-verify all 29,422 definitions (operator: 为啥任何改动都要把三步全部重跑一遍?).
+	# re-verify all 29,422 definitions.
 	@if cmp -s $(T)/features.capture/feature-bits.tsv $(IN)/feature-bits.tsv; then \
 	  :; \
 	else \
@@ -186,7 +186,7 @@ $(C)/types.so: tools/componentizer/btf/btf_model.cpp tools/toolchain/targets.cma
 # The one fact packaging reads out of native.o: each function's section. It is
 # written through write_if_changed, so a relink that adds no section keeps the
 # file and its time and re-packages nothing, while a real section change still
-# does (operator, 2026-11-18: "verifier 要确保不允许重新编译").
+# does.
 $(IN)/native-sections.tsv: $(IN)/native.o tools/aot/tree.py $(C)/types.so
 	$(PYTHON) -m tools.aot.tree sections --tree $(T)
 
@@ -255,8 +255,7 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 #
 # The image depends on the compiler, the JIT and the driver, never on the verifier:
 # every definition loads through the one trusted load, so a verifier verdict is a
-# label in the measurement and a verifier edit rebuilds nothing here (coordinator,
-# 2026-11-14). The JIT stays, because its object IS the code the image embeds.
+# label in the measurement and a verifier edit rebuilds nothing here. The JIT stays, because its object IS the code the image embeds.
 #
 # The Native link produces the verifier and JIT archives in the same run, after make
 # read this file, so they are named rather than wildcarded.
@@ -643,7 +642,7 @@ $(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp $
 LINK_CODE := tools/aot/build.py tools/aot/ld.py tools/aot/link.py tools/aot/replace.py tools/aot/elf.py \
   tools/aot/btf.py tools/aot/btf_ids.c tools/aot/x86.py tools/aot/alternatives.py tools/aot/native_sections.py
 # The link writes its three products straight into inputs/: one image at any time
-# (operator: "任何时候只允许一个镜像和一个底座", "不能有多个编译产物"). The boot is the
+#. The boot is the
 # separate B target below; a link that fails to boot is rebuilt in place, and its
 # boot log and receipt stay in raw/.
 aot: export $(IN)/aot.vmlinux
@@ -665,7 +664,7 @@ boot: aot $(IN)/measurement.json
 # CENSUS=<dir or manifest>: the verdict record the live plan names, so no live
 # guest re-runs a verification that record already answered. It defaults to the
 # tree's own export, whose per-batch tier records are the rung's own; an
-# `auto` plan would make every guest pay for the verifier (cont.md, 2026-11-19).
+# `auto` plan would make every guest pay for the verifier (notes, 2026-11-19).
 CENSUS ?= $(IN)/export
 
 # The live transaction (docs/measurement.md, number 5): every entry of the image published

@@ -756,7 +756,7 @@ def test_a_rung_switch_waits_for_its_marker_and_records_every_step(tmp_path):
     """`rung-build` must not take an image another measurement is reading.
 
     The tree holds one image at a time, so a switch waits on a marker written
-    by the measuring lane. The wait is recorded before the first poll (a
+    by the measurement job. The wait is recorded before the first poll (a
     waiting build must be distinguishable from a stuck one), an absent marker
     exits 3 without touching the tree, and the steps' own rc lines are read
     back from tree_steps.sh's record rather than assumed from one exit code.

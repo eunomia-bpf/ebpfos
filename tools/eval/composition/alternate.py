@@ -159,8 +159,7 @@ def splice(image_text, release_source, names, whole=False, preserve_lines=False)
     Only definitions that actually differ are replaced, unless `whole` asks
     for the whole closure: then every definition the release carries is
     spliced in, so the version differs across the closure rather than at one
-    definition (operator, 2026-11-12: a version must differ across the whole
-    closure). A name whose image and release definitions are identical, or
+    definition. A name whose image and release definitions are identical, or
     that only the image defines, keeps the image's text; one only the release
     defines is reported missing so no definition is ever invented.
     """

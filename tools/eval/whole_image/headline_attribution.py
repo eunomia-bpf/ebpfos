@@ -1,4 +1,4 @@
-"""Freeze the coordinator's observed headline drop and subsequent checked gains."""
+"""Freeze the maintainer's observed headline drop and subsequent checked gains."""
 from pathlib import Path
 from collections import Counter
 import csv, gzip, io, json, subprocess, sys
@@ -56,7 +56,7 @@ Raw: `'''+str(raw.relative_to(ROOT))+'''/`. This reconciles actual published nam
 
 The coordinator observed3,568 linked/271 witnessed. U adds two links and one witness (`__ns_common_init`, `put_pipe_info`), while WK's real VMA caller composition adds two links/two witnesses:3,572/274. P/SC's stronger entry-context check then makes79 historical source receipts across46 names ineligible; WK recounts3,526/260. The46 link losses and14 witness losses are **eligibility recounts after a check**, not newly executed native unlinks or46 new verifier failures. Each lost name retains its exact earlier source IDs, contract-check source and P/SC owner; WK owns the accounting. The [fresh body/entry replay](../../context-readmission/wk-context-readmission-20261018T230626Z/analysis.md) recovers zero entries, despite12 own-body/11 complete admissions among22 compiled bodies.
 
-P's [scalar-record ABI step](../../../p-asm-files/record-results-20261018/analysis.md) subsequently adds ten checked links and no witnesses:3,536/260. All ten names appear in the source run; this is binding evidence, not their execution or per-call cost. The [coordinator-to-current comparison](coordinator-comparison.csv) therefore gains14/loses46 links and gains3/loses14 witnesses, net−32/−11. [Every name in that comparison](coordinator-named-changes.csv). No stale-image loss is inferred from a differing compiler recipe.
+P's [scalar-record ABI step](../../../p-asm-files/record-results-20261018/analysis.md) subsequently adds ten checked links and no witnesses:3,536/260. All ten names appear in the source run; this is binding evidence, not their execution or per-call cost. The [coordinator-to-current comparison] therefore gains14/loses46 links and gains3/loses14 witnesses, net−32/−11. [Every name in that comparison]. No stale-image loss is inferred from a differing compiler recipe.
 
 The live STATUS shows gains/losses against the last distinct published named set, including zero-net membership changes. Identical reporting refreshes do not erase the last transition. Recent losses retain their reason and owner next to the headline; the persistent context-withdrawal count remains separate. A reporting message had repeated3,526 after the pushed STATUS already included P's ten additions; the published ledger and named transition now drive the displayed value. This corrects the report, not an execution result. Canonical IR/BTF/images are not copied; limits remain unchanged.
 ''')

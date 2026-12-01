@@ -221,7 +221,7 @@ def _run(args):
             # The image path (every definition loaded through the one trusted load)
             # does not depend on the verifier: its verdict is a label in the
             # measurement, so a verifier edit must not invalidate the batches
-            # (coordinator, 2026-11-14). A verify-only run keeps them, because
+            #. A verify-only run keeps them, because
             # its verdicts ARE the verifier's answer.
             sources += [args.kernel_image, args.driver]
             if verify_only:

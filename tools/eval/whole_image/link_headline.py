@@ -1,4 +1,4 @@
-"""Keep the coordinator's link headline independent of application trial counts."""
+"""Keep the maintainer's link headline independent of application trial counts."""
 import csv
 import os
 from pathlib import Path

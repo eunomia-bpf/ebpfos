@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compress finished raw directories in place with xz -1, leaving a .PACKED.md.
 
-Coordinator 2026-11-25 10:15 UTC: compress the closed parts of the lane's raw
+Maintainer 2026-11-25 10:15 UTC: compress the closed parts of the lane's raw
 directories, files of 64 KiB or more, a .PACKED.md beside them, keeping what
 case 3 and the retirement work still read. Restore with `unxz -r`.
 
@@ -78,7 +78,7 @@ def main():
         lines = ['# Raw compressed in place, files of %d bytes or more, xz -1.'
                  % a.min_bytes,
                  '',
-                 'coordinator 2026-11-25 10:15 UTC: close the finished raw directories',
+                 'Maintainer 2026-11-25 10:15 UTC: close the finished raw directories',
                  'until /workspaces has 25 GB free; keep what case 3 and the retirement',
                  'work still read. Restore with `unxz -r` in this directory.',
                  '',

@@ -62,7 +62,7 @@ def compiler_flags(inputs, plugin, producer, link_only, native_ir=None, *, sourc
 
 def _relink(work):
     """Make Kbuild link vmlinux.o again: the previous one moves aside and
-    nothing is deleted (operator, 2026-11-07: "工具链里面也没任何 rm")."""
+    nothing is deleted."""
     current = Path(work)/'vmlinux.o'
     if current.exists():
         os.replace(current, current.with_name('vmlinux.o.previous'))

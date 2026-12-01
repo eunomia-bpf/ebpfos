@@ -56,7 +56,7 @@ def make_rules(tree, compiler, native, planned=None):
             # the image file: its sections table (`tree sections`) and, below,
             # the readers reduced from the linked IR. A verifier edit relinks
             # the image and changes neither, so it recompiles no unit
-            # (operator, 2026-11-18: "verifier 要确保不允许重新编译").
+            #.
             features += ' $(BASE_FACTS)'
         # A stage that imports Native readers reruns when their bodies change.
         if name != 'codegen' and 'EBPFOS_NATIVE_BODY_IR' in named:

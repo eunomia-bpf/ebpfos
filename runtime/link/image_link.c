@@ -706,7 +706,7 @@ static int load_object_attempt_inner(struct object *object)
   if (rc) return rc;
   /* The image path takes every definition through the one trusted load, so the
    * verifier's verdict is a label in the measurement and never a byte of the image
-   * (coordinator, 2026-11-14: 改 verifier 的部分不应该和启动镜像相交). Before this,
+   *. Before this,
    * the flag followed the entry's tier, so a verdict moving between verified and
    * trusted changed this program's flags, hence the image and its JIT output.
    *

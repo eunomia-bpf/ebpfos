@@ -19,7 +19,7 @@ the others, so a partial base is still usable and the report says what is missin
 
     applications.py --sources DIR --output DIR [--jobs N] [--only nginx,redis]
 
---sources holds the fetched tarballs (the operator keeps raw downloaded data); the
+--sources holds the fetched tarballs; the
 trees are extracted under --output/_build so nothing is fetched twice.
 """
 import argparse

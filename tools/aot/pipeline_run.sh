@@ -1,6 +1,6 @@
 #!/bin/sh
 # Run tree targets from the one shared checkout and its kernel submodule.
-# Operator, 2026-11-11 (highest priority): one kernel version, one worktree,
+ one kernel version, one worktree,
 # one image and one base per Workspace; no new worktree, clone or snapshot.
 # Commit before submitting: a tree job builds what the checkout holds when it
 # starts. Nothing is locked here: producers rename their outputs into place.
@@ -26,7 +26,7 @@ function_events_make=$(printf '%s' "$function_events" | sed 's/\$/$$/g')
 shared=/workspaces/repository
 
 
-# No lock. Coordinator, 2026-11-14 (operator: "我们不应该有莫名其妙的锁吧?"): an
+# No lock. Maintainer, 2026-11-14: an
 # exclusion exists only where two processes write the same file, and the answer there is
 # write-to-a-temporary-name-then-rename, not a lease. Every producer here already does
 # that through tools/aot/outputs.py, and installing a new image is that same rename after

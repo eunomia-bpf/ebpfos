@@ -201,8 +201,7 @@ def start(home=HOME):
                 time.sleep(.1)
         groups = json.loads(client(home, 'group', '--json'))
         # Two kvm jobs at once: a live configuration and a build each hold one
-        # guest at a time, and the queue already waits for memory (operator,
-        # 2026-11-13: the kvm group runs two jobs at once).
+        # guest at a time, and the queue already waits for memory.
         for group, limit in [('heavy', 1), ('light', 2), ('kvm', 2)]:
             if group not in groups:
                 client(home, 'group', 'add', group)
@@ -251,7 +250,7 @@ def run(request, home=HOME):
         with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
             _atomic_stream.write(_atomic_text)
         os.replace(_atomic_stream.name, _atomic_path)
-        # One checkout, one kernel: a job runs its command in the shared tree (operator: "不新建 worktree, 不能 clone").
+        # One checkout, one kernel: a job runs its command in the shared tree.
         command, cwd = spec['command'], spec['cwd']
         scratch = Path(spec.get('scratch',Path('/var/tmp/ebpfos')/key/trial.name))
         scratch.mkdir(parents=True,exist_ok=True)
@@ -293,5 +292,5 @@ def callback(identity, home=HOME):
         _atomic_stream.write(_atomic_text)
     os.replace(_atomic_stream.name, _atomic_path)
     # A finished job keeps its work: nothing is deleted to be rebuilt later
-    # (operator, 2026-11-07: "任何脚本也都不应该删掉东西重新构建").
+    #.
     return receipt

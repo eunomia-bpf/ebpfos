@@ -1040,7 +1040,7 @@ def kernel_pin(config):
     It is what the tree held when the attempt was configured, not a claim
     about which commit produced the image (the record says so itself). A row
     that names no pin cannot be placed against the kernel its numbers came
-    from, so the pin is printed beside them (coordinator, 2026-11-20 06:18).
+    from, so the pin is printed beside them.
     """
     record = (config.get('source_state_observation') or {}).get('record') or {}
     return (record.get('kernel') or {}).get('commit') or ''
@@ -1052,8 +1052,7 @@ def comparison_rows(raw):
     A paired number is a paired number only when both arms produced the same
     output, so `matched` is published next to the timing and the paper selects
     the `matched=1` rows. This adds no gate: a mismatch is reported, and the
-    stage still publishes every number it measured (coordinator, 2026-11-20
-    06:18, audit 2026-11-20 06 finding 2).
+    stage still publishes every number it measured.
     """
     raw = Path(raw)
 
@@ -1092,7 +1091,7 @@ def record_image_observations(config, raw, stage):
     that publishes later gives no record of what was on disk when it read.
     Each publish therefore appends its own observation, which is a record and
     no precondition: a swapped image is visible in the table and still
-    publishes (coordinator, 2026-11-20 06:18; audit 2026-11-20 06 finding 2).
+    publishes.
     """
     path = Path(raw)/'image-observations.csv'
     try:
@@ -1422,7 +1421,7 @@ def measurement_main(argv=None):
     # and that record decides where the numbers are published. A caller's
     # --rung only names one when the recipe carries none, so a command run
     # without RUNG cannot write the isolation tree's numbers into another
-    # configuration's record (coordinator, 2026-11-12).
+    # configuration's record.
     recorded = configured_measurement_rung(config)
     # A resume names the attempt it continues, and the tree may have switched
     # configuration since that attempt was published: on 2026-11-19 the tree
@@ -1430,7 +1429,7 @@ def measurement_main(argv=None):
     # the tree's record sent the resume into 02-network's folder. An explicit
     # --rung therefore wins on a resume; a fresh run still takes the tree's
     # record, so an unlabelled command cannot write one tree's numbers into
-    # another configuration (coordinator, 2026-11-12).
+    # another configuration.
     rung = (args.rung if args.resume and args.rung else None) or recorded or args.rung
     if recorded and args.rung and args.rung != recorded and not (args.resume and args.rung):
         print('measure: tree records '+recorded+'; ignoring --rung '+args.rung, file=sys.stderr)

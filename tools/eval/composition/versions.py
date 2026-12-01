@@ -180,7 +180,7 @@ def main():
     holders = json.loads(row['holder_functions'])
     if args.whole_closure:
         # The closure, not only the holder's entries: the version must differ
-        # across the closure (operator, 2026-11-12).
+        # across the closure.
         from runtime.link.components import Components
         catalog = Components.open(inputs/'selection'/'catalog.json.gz').list()
         closure = {name for component in catalog for name in component['members']}

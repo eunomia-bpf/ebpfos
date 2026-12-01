@@ -12,7 +12,7 @@
 // declaration to carry (BTF refuses a nameless forward type), so it stays
 // defined at any distance. An edit to
 // a header then changes the units whose code uses the edited types, and a
-// shifted line or a file checksum alone changes none (operator, 2026-11-07: "13038 个单元变化这个要先修").
+// shifted line or a file checksum alone changes none.
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/BinaryFormat/Dwarf.h"

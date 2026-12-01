@@ -98,8 +98,7 @@ def sections_table(tree):
     definition's entry section and the sections a source function came from.
     The object's mtime therefore stood for the whole corpus's freshness, and a
     verifier edit - which relinks the object and changes nothing here -
-    re-packaged all 71,948 units (operator, 2026-11-18: "verifier 要确保不允许
-    重新编译"). This table is the fact itself: equal bytes keep their file and
+    re-packaged all 71,948 units. This table is the fact itself: equal bytes keep their file and
     time, so a relink that adds no section wakes nothing, and a real section
     change still does.
     """
@@ -311,7 +310,7 @@ def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config
                    kernel_revision=None, retained_census=False, census=None):
     """Build one rung once the measurements reading the current image are done.
 
-    The tree holds one image and one base at a time (operator, 2026-11-11), so
+    The tree holds one image and one base at a time, so
     a rung switch must wait until the measurements that read the current image
     have finished. `marker` is a file, not a queue dependency: a queued
     `--after` follows a job id, and the measurements are several jobs whose

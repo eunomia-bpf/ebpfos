@@ -12,7 +12,7 @@
 #   RAW   where the guest receipts go; raw is never deleted
 # Queue it with tools.jobs submit --kvm; it boots one guest.
 set -eu
-# pytest lives in the agent-state user base, not the system one.
+# pytest lives in the user base, not the system one.
 export PYTHONUSERBASE=${PYTHONUSERBASE:-/workspaces/store/tools/python}
 tree=$(realpath "$1")
 raw=$(realpath "$2")

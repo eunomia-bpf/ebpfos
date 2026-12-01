@@ -1769,7 +1769,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
         Removing the output-mismatch refusal left the numbers without the fact
         that decides what they mean: a timing whose two arms printed different
         output is not a paired number. The comparison is published next to it
-        and the paper selects `matched=1` (coordinator, 2026-11-20 06:18).
+        and the paper selects `matched=1`.
         """
         with tempfile.TemporaryDirectory() as directory:
             raw = Path(directory)
@@ -1795,7 +1795,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
         The pin is the configuration-time record's own field, read beside the
         six numbers so the row can be placed against the kernel it came from;
         an attempt with no record says so rather than inheriting today's pin
-        (coordinator, 2026-11-20 06:18).
+.
         """
         config = dict(source_state_observation=dict(record=dict(kernel=dict(commit='7538567c23'))))
         self.assertEqual(measure.kernel_pin(config), '7538567c23')
@@ -1808,7 +1808,7 @@ class Measurement(MeasurementIOAssertions, unittest.TestCase):
         The attempt-start record describes the start; a resumed publish reads
         whatever is on disk then, and with no comparison a swapped image is
         invisible. Both observations are kept, side by side, in publish order
-        (coordinator, 2026-11-20 06:18).
+.
         """
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
