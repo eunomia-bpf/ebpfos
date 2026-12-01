@@ -62,7 +62,27 @@ Client-origin wakeups retain Native selection.
 Prepare this second source unit through the existing producer, with frozen
 kernel/sched/core.c and kernel/sched/.core.o.cmd. Host dry run passes and the
 replacement signature matches one frozen definition. Queue producer output
-at T/raw/pg-point-read/producer-direct-queue. Once available, use existing
-package composition/publication to evaluate the cumulative placement and
-queueing version with the same application load and CAL/RES metrics.
+at T/raw/pg-point-read/producer-direct-queue. The current coordinator requests the direct-queueing component against
+Native using the existing runner and the same application load/CAL/RES
+metrics. This cohort publishes only ttwu_queue_wakelist; the3155 placement
+comparison and its measured mixed results remain separate.
 This producer job itself supplies no guest or application gain result.
+
+
+## Direct queueing cohort
+
+One same-boot Native→direct-queueing comparison, using
+producer-direct-queue-entry/package after retaining the constant-return
+publication root. PostgreSQL current/waker cgroup only; clients remain root.
+Each window uses5s SELECT warmup,30s measurement,scale1/seed42/prepared
+TCP127.0.0.1,c16/j4,4vCPU/2048MiB/host0-3. No RIP sampling or tracefs.
+Report TPS,p50,p99,failed transactions,CAL and RES separately per transaction,
+their sum,actual load tier,publication/restoration and host contention.
+The direct path can reduce queueing IPIs while increasing on_cpu spin or rq
+lock cost. Performance remains unknown. Existing Native scheduler placement
+decides the CPU in this standalone comparison;3155's separate placement
+policy is not part of this package.
+
+Actual package host dry run must precede this cohort. Raw output is
+T/raw/pg-point-read/cohort-direct-queue; prior cohorts and producer3157's
+empty output remain retained.

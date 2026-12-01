@@ -94,5 +94,31 @@
     "published_entries": 1,
     "restored_entries": 1
   },
-  "initial_profile_decision": "No single defensible scoped function selected from this mixed profile"
+  "initial_profile_decision": "No single defensible scoped function selected from this mixed profile",
+  "direct_queue": {
+    "original_producer_job": 3157,
+    "original_producer_returncode": 0,
+    "original_entries": 0,
+    "retained_entry_producer_job": 3160,
+    "producer_returncode": 0,
+    "entries": 1,
+    "source": "ttwu_queue_wakelist.c",
+    "source_unit": "kernel/sched/core.c",
+    "recipe": "kernel/sched/.core.o.cmd",
+    "package": "/workspaces/store/trees/edit-loop-native/raw/pg-point-read/producer-direct-queue-entry/package",
+    "scope": "current waker cgroup /sys/fs/cgroup/postgres-point-read",
+    "loaded_targets": [
+      "ttwu_queue_wakelist"
+    ],
+    "placement_component_included": false,
+    "host_preparation": {
+      "files": 734,
+      "shell_rc": 0,
+      "guest": false,
+      "rip_sampling": false
+    },
+    "cohort_raw": "/workspaces/store/trees/edit-loop-native/raw/pg-point-read/cohort-direct-queue",
+    "workload": "same guest and application parameters as job3155",
+    "cohort_status": "prepared"
+  }
 }

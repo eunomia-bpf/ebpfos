@@ -254,3 +254,19 @@ kernel/image change, ABI change or verifier change is introduced.
 Preserve3157 output; repaired preparation uses producer-direct-queue-entry.
 The coordinator's direct-queueing cohort will compare this one entry against
 Native with the3155 runner/load. The3155 placement results stay unchanged.
+
+Retained-entry producer3160 completed0 and generated exactly1bound entry,
+ttwu_queue_wakelist. Actual BPF disassembly is w0=0 followed by exit
+(2instructions). Actual-package cohort host dry run passes734files,
+shell0,guest=false,sampling=false. This confirms a usable producer artifact,
+not guest load/execution or verifier acceptance.
+
+The direct-queueing cohort uses only that root, selected for PostgreSQL
+current/waker cgroup, against Native in one boot with the3155 load and
+two30s windows/five-second warmups. Existing run.py reports both TPS,
+p50/p99,failed transactions,CAL/RES deltas and per-transaction rates,
+publication/restoration and actual tier. Output is cohort-direct-queue.
+The3155 placement result and cohort.csv are unchanged, including
+IPI/transaction−60.457863%,TPS43285.866225/43282.422337,
+p500.089/0.122ms and p994.039/3.266ms.
+No direct-queueing performance number exists before its guest run.
