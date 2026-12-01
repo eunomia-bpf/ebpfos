@@ -28,7 +28,7 @@ from tools.kvm_guest import guest
 from runtime.measure.host_contention import observe_host, contention_metrics, loader_progress_script, host_snapshot
 
 
-SOCKET_STATE = r'''import ctypes,json,os,pathlib,socket
+SOCKET_STATE = r'''import ctypes,json,os,pathlib,socket,time
 lib=ctypes.CDLL(None,use_errno=True);lib.syscall.restype=ctypes.c_long
 rows=[];errors=[]
 for root in pathlib.Path('/proc').glob('[0-9]*'):
@@ -54,7 +54,7 @@ for root in pathlib.Path('/proc').glob('[0-9]*'):
                 except OSError as error:errors.append(dict(pid=pid,fd=path.name,error=str(error)))
         finally:os.close(pidfd)
     except OSError as error:errors.append(dict(process=root.name,error=str(error)))
-print(json.dumps(dict(sockets=rows,errors=errors)))
+print(json.dumps(dict(monotonic_ns=time.monotonic_ns(),sockets=rows,errors=errors)))
 '''
 
 
@@ -380,6 +380,7 @@ def worker(kind, side, port, index, barrier, window, stop, out):
             result.update(server_connection=identity, local_endpoint=client.sock.getsockname())
         else:
             client = Redis(port)
+            result['local_endpoint']=client.socket.getsockname()
             if client.command('PING') != b'PONG': raise ValueError('Redis warmup failed')
             if kind=='redis-get':result['expected']={f'cs2:read:{index}:{i}':('r'*redis_bytes).encode()for i in range(redis_keys)}
         barrier.wait(timeout=30)
@@ -476,7 +477,7 @@ def congestion_results(out, connections, window, seconds):
     return rows
 
 
-def fresh_congestion_workers(out, ports, seconds, stop, events, started, measured, config):
+def fresh_congestion_workers(out, ports, seconds, stop, events, started, measured, config, phase_started=None):
     """New measured sockets in each phase; retain each connection's full checks."""
     results=[];overall=dict(fresh_phase_connections=True,probe_errors=[])
     def phase(name):
@@ -485,6 +486,7 @@ def fresh_congestion_workers(out, ports, seconds, stop, events, started, measure
                     rollback_at=overall.get('restoration_marker_at',float('inf')),
                     **{k:config[k]for k in ('http_response_bytes','redis_value_bytes','redis_key_count')})
         def begin():
+            if phase_started:phase_started(name)
             now=time.monotonic();window.update(start=now,end=now+seconds,
                 measured_start=now,measured_end=now+seconds)
             if name=='image' and started:started()
@@ -554,7 +556,7 @@ def fresh_congestion_workers(out, ports, seconds, stop, events, started, measure
 
 
 def host_workload(out, ports, applications, seconds, processes, stop, phase_events=None, started_callback=None,
-                  measured_window=False,expect_live=False,measurement_finished=None,post_seconds=5,within_boot=False,switches=10,congestion=None):
+                  measured_window=False,expect_live=False,measurement_finished=None,post_seconds=5,within_boot=False,switches=10,congestion=None,phase_started=None):
     congestion=congestion or {}
     readers=within_boot or bool(congestion)
     redis_keys=congestion.get('redis_key_count',1000)
@@ -591,7 +593,7 @@ def host_workload(out, ports, applications, seconds, processes, stop, phase_even
                     master.command('MSET',*values)
         if congestion.get('fresh_phase_connections'):
             results,window,startup_error=fresh_congestion_workers(out,ports,seconds,stop,phase_events,
-                started_callback,measurement_finished,congestion)
+                started_callback,measurement_finished,congestion,phase_started)
         else:
             window = dict(measured_window=measured_window,continuous=measured_window,segmented=within_boot,events=phase_events,congestion=bool(congestion),**{k:congestion[k]for k in ('http_response_bytes','redis_value_bytes','redis_key_count')if k in congestion})
             def start_window():
@@ -761,6 +763,7 @@ while :; do
  CS2_WORKLOAD_START) $bb touch /output/host-load-active ;;
  CS2_NETWORK_FINISH) $bb touch /output/host-finished ;;
  CS2_MEASUREMENT_DONE) $bb touch /output/measurement-done ;;
+ CS2_PHASE_READY) /usr/bin/python3.12 /socket-state.py > /output/socket-state-$2.json; echo $? > /output/socket-state-$2.rc ;;
  CS2_WITNESS_GO) $bb touch /output/witness-go-$2-$3 ;;
  CS2_WITNESS_RELEASE) $bb touch /output/witness-release-$2-$3 ;;
  esac
@@ -1703,13 +1706,16 @@ def main():
             def run():
                 def notify_started():
                     process.stdin.write(b'CS2_WORKLOAD_START\n');process.stdin.flush()
+                def notify_phase(name):
+                    process.stdin.write(('CS2_PHASE_READY '+name+'\n').encode());process.stdin.flush()
                 def finish_window():
                     process.stdin.write(b'CS2_MEASUREMENT_DONE\n');process.stdin.flush()
                 try: state['report']=host_workload(out,ports,a.applications,a.seconds,processes,stop,phase_events,notify_started,
                     a.measured_window,bool(a.package),finish_window,a.switch_hold,bool(a.within_boot_switches),a.within_boot_switches,
                     dict(http_response_bytes=congestion['nginx_response_bytes'],
                          redis_value_bytes=congestion['redis_value_bytes'],redis_key_count=64,
-                         fresh_phase_connections=congestion.get('fresh_phase_connections',False))if congestion else None)
+                         fresh_phase_connections=congestion.get('fresh_phase_connections',False))if congestion else None,
+                    phase_started=notify_phase if congestion and congestion.get('fresh_phase_connections')else None)
                 except Exception as error:
                     state['error']=repr(error); (out/'host-error.json').write_text(json.dumps(state)+'\n')
                 finally:

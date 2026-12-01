@@ -671,3 +671,23 @@ lane owning the active cleanup. Resume the existing producer after its fix,
 without a monkeypatch ornewtoolchain. Independent review confirms the10-root/
 1Native-binding input;its minorprivate-membersoverlap is now synchronized.
 This is a host producer failure,not another TCP oracle run.
+
+## Bounded bbr task, 2026-12-01
+
+Shared ExitStack import restored by coordinator. Resumed composition3143
+completed0in1.961949178s with10loadentries/1texttarget/9load-onlycallbacks,
+0Nativefallbackand0producerfailures. Binding3144completed0in1.726917858s;
+package3146completed0in0.431408452s. Allthreeuseexistingproducerandfrozen
+Native/compiler.3135failedaftertransientJITloadatdeferredpointerresolution,
+notaverifierrefusalorpublicationpolicy;the10-entryinputcorrectsthatcause.
+
+To record measured connections rather than only untimed probes,eachfresh
+phasebarriersendsaphase-readynotificationonceallsocketsarewarmedup. Existing
+serialcommandlooprunstheread-onlypidfd/TCP_CONGESTIONsnapshotandretainsits
+JSON+rcperphase. HostRedisrowsnowretainlocalendpointsasHTTPalreadydoes.
+No connectionpause,additionalpayload,algorithmsettingorwindowlengthchange;
+snapshotCPUworkmayoverlapwindowstartandiscommonacrossphases. Pythonand
+embeddedobservercompile,andactualpackagehostdrypasses. The first host-only
+observer-check command omitted __file__ while executing module text;using
+ast literal extraction corrected that check without product changes.
+Actualguestcoverageanderrorswillbereportedwithoutadmissionthresholds.
