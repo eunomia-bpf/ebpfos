@@ -1,6 +1,6 @@
 # Typed kernel memory control
 
-An isolated feasibility control for U's operator-approved memory-model task;
+An isolated feasibility control for U's memory-model task;
 not a component runtime or a compiler rollout. `prepare.cpp` uses LLVM APIs to
 wrap selected bodies from the canonical IR. It preserves pointer reads and
 uses existing source BTF access metadata for a diagnostic field table. The
