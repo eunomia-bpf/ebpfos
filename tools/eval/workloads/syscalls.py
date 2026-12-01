@@ -243,8 +243,9 @@ def main():
                   observer.start()
                   try:
                       arm_files = {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
-                                   'low-level': tree/'inputs/workloads/low-level',
-                                   'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}
+                                   'low-level': tree/'inputs/workloads/low-level'}
+                      if USE_FIO:
+                          arm_files.update({'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'})
                       arm_launch = launch
                       if args.package and image == 'aot':
                           from tools.eval.workloads.applications import PACKAGE_LAUNCH, package_files
