@@ -1,5 +1,9 @@
 # Direct queueing across services and a neighbour
 
+Placement cohorts3201/3202 and the completed Native/placement/direct-queueing
+comparison are in [per-service-table.md](per-service-table.md). The direct
+queueing and neighbour results below remain unchanged.
+
 The PostgreSQL-alone gain does not transfer uniformly. In these matched
 cohorts, standalone Redis and nginx regress, while selected PostgreSQL with
 an unselected nginx neighbour has mixed latency/interference effects.
