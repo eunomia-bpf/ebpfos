@@ -67,15 +67,24 @@ deferred-work completion remain separate gaps.
 
 The transport manifests point to the original run-output archives under
 the raw tree, and commit 6972cc3325 records that split transport parts stay
-in that raw tree rather than Git history. The two original archive paths
+in that raw tree rather than the current Git tree. The two original archive paths
 and local part files are absent in this checkout. A read-only SSH probe to
 will times out at connection setup; no guest or remote command runs.
 source-availability.json records the exact paths and observed diagnostic.
 
-Once the original traces are accessible, the corrected reader can re-read
-them in a separate output directory and retain every original result. No
-new guest is needed for that step. Until then, the historical workqueue
-denominator and the effect on 96/118 remain unmeasured. The current host
+A subsequent historical-object lookup finds all four transport blobs in
+commit 6972cc3325's parent, and all four objects are present locally. Their
+sizes exactly match the original manifests: Native 122,222,779 B and AOT
+110,513,432 B. The SSH failure therefore does not block a local restoration.
+Two independent host-only jobs restore these exact archive bytes, extract
+only the original trace/probe/stats members with the original outer gzip
+wrapping, then invoke the existing corrected reader with its original
+inputs. The original current-tree paths and old reports stay unchanged.
+The reader now additionally exports unfinished rows with their queued/running
+state and source location, supplying the identities behind any remaining
+count. This adds report data rather than an acceptance condition. The
+actual corrected historical counts await those jobs; the effect on 96/118
+remains unmeasured until completion. No new guest is needed. The current host
 read has zero CC/LD/AR steps; paper and published numbers stay unchanged.
 
 Reproduce with `PYTHONPATH=. python3` followed by this directory's read.py

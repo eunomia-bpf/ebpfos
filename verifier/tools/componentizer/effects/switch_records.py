@@ -57,7 +57,7 @@ def trace_message(base,message):
             # print "work struct ID:" on the same frozen kernel.
             work = re.search(r'\bwork(?: struct)?(?:[=:]|\s+)([0-9a-fA-Fx]+)(?=\s|:|$)',message)
             if work:
-                yield dict(base,kind={'workqueue_queue_work':'work_queue','workqueue_execute_start':'work_start','workqueue_execute_end':'work_end'}[event],work=work[1])
+                yield dict(base,kind={'workqueue_queue_work':'work_queue','workqueue_execute_start':'work_start','workqueue_execute_end':'work_end'}[event],work=work[1],raw_message=message)
         else:
             timer=re.search(r'hrtimer_(start|expire_entry|expire_exit|cancel):.*?hrtimer[=:]([0-9a-fA-Fx]+)',message)
             if timer:
@@ -149,7 +149,9 @@ def assess(records, *, streamed=False):
                 counts['replaced_pending_work']+=len(queued[event['work']]);queued[event['work']].clear()
             queued[event['work']].append(dict(work=event['work'],queue_ns=now,origin_pid=pid,
                 origin_scope=scopes.get(pid,'unknown'),operation_start_ns=owner['start_ns'] if owner else None,
-                origin_version=owner['versions'][0] if owner else None))
+                origin_version=owner['versions'][0] if owner else None,
+                queue_trace_part=event.get('trace_part'),queue_line=event.get('line'),
+                queue_message=event.get('raw_message')))
         elif kind=='work_cancel':
             counts['cancelled_selected_work']+=sum(item.get('origin_scope')=='selected' for item in queued[event['work']])
             queued[event['work']].clear()
@@ -158,7 +160,8 @@ def assess(records, *, streamed=False):
             if event['work'] in active:
                 gaps.append(dict(reason='overlapping work executions at same address',event=event))
             item=queued[event['work']].popleft() if queued[event['work']] else dict(work=event['work'],queue_ns=None)
-            active[event['work']]=dict(item,start_ns=now,worker_pid=pid)
+            active[event['work']]=dict(item,start_ns=now,worker_pid=pid,
+                start_trace_part=event.get('trace_part'),start_line=event.get('line'))
         elif kind=='work_end':
             if not window and event['work'] not in active:continue
             item=active.pop(event['work'],None)
@@ -221,6 +224,8 @@ def assess(records, *, streamed=False):
         quiescent_pause=dict(status='open',reason='policy syscall duration and probe gaps do not measure an all-CPU quiescent interval'),
         deferred_version_inheritance=dict(status='open',reason='work completion timing alone does not record the callback composition decision'),
         operations=operations,work_completions=crossed,switches=switches,gaps=gaps,
+        unfinished_work_rows=[dict(item,state='running')for item in active.values()]+[
+            dict(item,state='queued')for rows in queued.values()for item in rows],
         boundary='finite instrumented observations; zero observed mixtures requires its denominator and retained capture-loss record')
 
 
@@ -288,7 +293,7 @@ def main():
     if result['capture_loss']['status']=='open':
         result['coverage']='open';result['open_reasons'].append(result['capture_loss']['reason'])
     args.out.mkdir(parents=True,exist_ok=True)
-    for name in ('operations','work_completions','switches','gaps'):
+    for name in ('operations','work_completions','switches','gaps','unfinished_work_rows'):
         with (args.out/(name+'.jsonl')).open('w') as stream:
             for row in result.pop(name):stream.write(json.dumps(row)+'\n')
     (args.out/'summary.json').write_text(json.dumps(result,indent=2)+'\n')

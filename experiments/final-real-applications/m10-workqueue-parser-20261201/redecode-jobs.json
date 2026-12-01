@@ -1,0 +1,81 @@
+{
+  "jobs": [
+    {
+      "image": "native",
+      "command": [
+        "python3",
+        "experiments/final-real-applications/m10-workqueue-parser-20261201/restore_read.py",
+        "--image",
+        "native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/native"
+      ],
+      "dry_run": {
+        "image": "native",
+        "original_job": 1372,
+        "parts": [
+          {
+            "path": "experiments/usecases/component-composition/high-frequency-20261123/will-native-switch-1372/run-output.tar.gz.part-00",
+            "git_blob": "135b38b23230e18a68c39b2a9f21b33acacd30a1",
+            "bytes": 67108864,
+            "recorded_bytes": 67108864
+          },
+          {
+            "path": "experiments/usecases/component-composition/high-frequency-20261123/will-native-switch-1372/run-output.tar.gz.part-01",
+            "git_blob": "0b8db91a31934162c1e70969bbb453a3fc310506",
+            "bytes": 55113915,
+            "recorded_bytes": 55113915
+          }
+        ],
+        "archive_bytes": 122222779,
+        "recorded_archive_bytes": 122222779,
+        "guest": false,
+        "compilation": false,
+        "out": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/native"
+      },
+      "host_only": true,
+      "memory_reference_gib": 12,
+      "address_space_limit_bytes": 12884901888
+    },
+    {
+      "image": "aot",
+      "command": [
+        "python3",
+        "experiments/final-real-applications/m10-workqueue-parser-20261201/restore_read.py",
+        "--image",
+        "aot",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot"
+      ],
+      "dry_run": {
+        "image": "aot",
+        "original_job": 1374,
+        "parts": [
+          {
+            "path": "experiments/usecases/component-composition/high-frequency-20261123/will-aot-switch-1374/run-output.tar.gz.part-00",
+            "git_blob": "bb9ad56e5c16c27fce342a10c40c68bb3f121673",
+            "bytes": 67108864,
+            "recorded_bytes": 67108864
+          },
+          {
+            "path": "experiments/usecases/component-composition/high-frequency-20261123/will-aot-switch-1374/run-output.tar.gz.part-01",
+            "git_blob": "67211be3e27577ea99b6222bdd1d6e203b4fb823",
+            "bytes": 43404568,
+            "recorded_bytes": 43404568
+          }
+        ],
+        "archive_bytes": 110513432,
+        "recorded_archive_bytes": 110513432,
+        "guest": false,
+        "compilation": false,
+        "out": "/workspaces/store/trees/edit-loop-native/raw/m10-workqueue-redecode-20261201/aot"
+      },
+      "host_only": true,
+      "memory_reference_gib": 12,
+      "address_space_limit_bytes": 12884901888
+    }
+  ],
+  "source_results_pending": true,
+  "new_guest": false,
+  "new_compilation": false
+}

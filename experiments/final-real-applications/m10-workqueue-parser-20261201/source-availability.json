@@ -20,5 +20,8 @@
   },
   "historical_m10_redecode_completed": false,
   "new_guest": false,
-  "raw_deletion_performed": false
+  "raw_deletion_performed": false,
+  "historical_git_revision": "6972cc3325^",
+  "historical_git_blobs_present_locally": true,
+  "local_historical_restore_available": true
 }

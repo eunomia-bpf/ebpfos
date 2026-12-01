@@ -22,7 +22,8 @@
         "cpu": 3,
         "line": 14064,
         "kind": "work_queue",
-        "work": "0000000022e0e230"
+        "work": "0000000022e0e230",
+        "raw_message": "workqueue_queue_work: work struct=0000000022e0e230 function=bpf_prog_0e8c66f3a61d64d6_ext4_end_io_rsv_work [generated-elf] workqueue=ext4-rsv-conversion req_cpu=8 cpu=-1"
       }
     ]
   },
@@ -40,7 +41,8 @@
         "cpu": 3,
         "line": 14066,
         "kind": "work_start",
-        "work": "0000000022e0e230"
+        "work": "0000000022e0e230",
+        "raw_message": "workqueue_execute_start: work struct 0000000022e0e230: function bpf_prog_0e8c66f3a61d64d6_ext4_end_io_rsv_work [generated-elf]"
       }
     ]
   },
@@ -58,7 +60,8 @@
         "cpu": 3,
         "line": 14067,
         "kind": "work_end",
-        "work": "0000000022e0e230"
+        "work": "0000000022e0e230",
+        "raw_message": "workqueue_execute_end: work struct 0000000022e0e230: function bpf_prog_0e8c66f3a61d64d6_ext4_end_io_rsv_work [generated-elf]"
       }
     ]
   },
@@ -85,7 +88,8 @@
         "cpu": 2,
         "line": 13908,
         "kind": "work_queue",
-        "work": "000000009cbee3d4"
+        "work": "000000009cbee3d4",
+        "raw_message": "workqueue_queue_work: work struct=000000009cbee3d4 function=bpf_prog_16887f271ab4e8c9_ext4_end_io_rsv_work [generated-elf] workqueue=ext4-rsv-conversion req_cpu=8 cpu=-1"
       }
     ]
   },
@@ -103,7 +107,8 @@
         "cpu": 2,
         "line": 13910,
         "kind": "work_start",
-        "work": "000000009cbee3d4"
+        "work": "000000009cbee3d4",
+        "raw_message": "workqueue_execute_start: work struct 000000009cbee3d4: function bpf_prog_16887f271ab4e8c9_ext4_end_io_rsv_work [generated-elf]"
       }
     ]
   },
@@ -121,7 +126,8 @@
         "cpu": 2,
         "line": 13911,
         "kind": "work_end",
-        "work": "000000009cbee3d4"
+        "work": "000000009cbee3d4",
+        "raw_message": "workqueue_execute_end: work struct 000000009cbee3d4: function bpf_prog_16887f271ab4e8c9_ext4_end_io_rsv_work [generated-elf]"
       }
     ]
   }
