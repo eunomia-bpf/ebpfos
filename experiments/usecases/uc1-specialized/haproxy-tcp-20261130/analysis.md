@@ -38,3 +38,26 @@ Artifact follow-up2 complete: actual six shared map BTF layouts agree in all obj
 Candidate finite3141/trial1796085909297480409 completed0/26.035019s. All40normalized-date byte comparisons/32simultaneous distinct connections/fragment/pipeline/halfclose/changedbackend matched. Actual3trusted/0verified source programs published/restored3/3,errors0; ordinary SK_SKB flags0/type14 loaded ID12,36raw instructions,37processed verifierinsns,228JITbytes/368translatedbytes. Independent verdict validation is not source-component verification. Benchmark attempted relay deltas9207skbs/367880B frontend→backend and18466/40016944B back→front,helpererrors0. Captures/promotions38→70; one pre-measurement capture refusal retained (not an application error). Hold/active maps drained0/0,PIDs0,stop0,drain0.002137486s. Official1s diagnostic primary9172.65req/s,p503.25ms,p997.53ms; peer19609.56,p501.45,p996.16ms; all connect/read/write/timeout/HTTP failure events0. These short unpaired rates do not establish speedup.
 
 Formal host preparations both0;3145/trial1796086378728817037 runs the one planned five-pair cohort. Early30s candidate arms have read failures and lower throughput; retain every arm,finish the planned matrix and review it. No result replacement or quiet-host rerun. BIND host work proceeds separately.
+
+## Formal3145: all10arms retained; proxy configuration failed
+
+3145/trial1796086378728817037 completed all five alternating pairs once,wrapperexit1,491.498170s. Same Native image,HAProxy/config/backend/Native neighbour;30s requested per arm. Values are official completed req/s,p50/p99ms and read-error EVENTS,not unique failed-request counts. All connect/write/timeout/HTTPstatus and peer failure events0.
+
+|Pair|Arm|Proxy req/s|p50ms|p99ms|Read events|Peer req/s|p50ms|p99ms|
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|0|control|15933.46|1.790|441.910|0|16897.46|1.730|385.990|
+|0|candidate|10054.07|2.960|7.940|142|15360.23|2.010|7.330|
+|1|candidate|9750.27|3.080|10.320|124|15169.60|2.050|7.950|
+|1|control|15949.56|1.840|7.430|0|17123.07|1.750|8.110|
+|2|control|15682.84|1.880|6.340|0|16692.43|1.830|6.850|
+|2|candidate|8190.50|3.360|19.380|105|12238.85|2.250|17.250|
+|3|candidate|8066.34|3.180|33.380|91|11198.81|2.360|30.050|
+|3|control|13329.28|2.000|21.660|0|16131.88|1.770|16.510|
+|4|control|11065.62|2.240|32.080|0|12641.75|2.150|31.440|
+|4|candidate|10049.62|3.030|7.580|145|16602.19|1.850|6.650|
+
+Primary component/Native ratios[0.6310035610595565, 0.6113190583313898, 0.5222587235475207, 0.6051594684784174, 0.9081840872901835];paired median0.611319058x(-38.868094%). Peer ratios[0.9090259719508139, 0.8859159017629432, 0.7331976231141901, 0.6942036514033082, 1.3132825755927777];median0.885915902x(-11.408410%). Paired proxy p50 median ratio1.653631285;p991.388963661. All five primary throughput ratios below1. Completed proxy requests Native2163012,component1386681. Read events607(142/124/105/91/145),Native0;candidate controllers all1,Native all0. No positive-row selection or replay.
+
+Latency is conditional on completed requests; candidate failures and host variation preclude a quality-preserving latency gain claim. Native pair0 p99441.91ms/peer385.99ms retained. Independently queued BIND preflight3149(00:59:21–00:59:50UTC) overlaps later proxy arms;shared host activity is a limitation,not excluded. No quiet-host rerun.
+
+Every candidate publishes/restores3/3 with3trusted/0verified source programs;separate ordinary SK_SKB verification does not verify the source graph. Formal frontend→backend redirect-helper refusals8/10/7/6/13(total44),reverse0;helper acceptance is not delivery. Earlier1s samples cannot establish30s correctness. All candidates have a before sample but NOafter sample because the official client-error exception skips it;integrity_mismatches=0 is not a full pre/post byte pass. Clean teardown cannot rescue failure. A closure/EOF interaction is a hypothesis,not an established root cause or an executed repair. This adapter is not demonstrated transparent,lossless acceleration;negative throughput and failures bound this constructor/profile,not the central thesis. Retain every raw arm for operator selection. Independent RESULT REVIEW in progress.
