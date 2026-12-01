@@ -17,3 +17,39 @@ Fresh independent PLAN REVIEW completed: actual template/ID/fallback,launch/cgro
 Finite3149/trial1796086690111096978 completed0/29.542715s. BIND4CPU/4workers loaded zone serial1,rcode0/oneA/192.0.2.7/TTL3600 oracle passed. Ten full-wire comparisons(ID0/65535,AAAA,missing,RDflags,fragment,pipeline,before/after)match;twoactual fast replies/100B. Official1s DNSperf+histogram5634sent/completed,NOERROR5634,lost0,interruptedlineomitted; histogram population5634. Diagnostic5631.139381queries/s,p50[0.088,0.089]ms,p99[0.244,0.247]ms,mean0.087ms,min0.004,max8.113,stddev0.124ms. Scalar0.089/0.247 upper bounds,not exact sample percentiles. Setup/engagement evidence,not formal speedup. Shutdown0,PIDs0/socketentries0,drain0.055469883s. Post-shutdown outer PID-file read warning retained;not a query failure or missing drain. No secret key contents captured.
 
 Both formal host preparations0;3152/trial1796087019229933812 runs planned five-pair30s cohort once. Primary/Nativepeer rates,p50/p99,failure vectors and all histograms retained. No result before completion;fresh RESULT REVIEW follows.
+
+## Full cohort 3152: all five alternating pairs
+
+Job3152/trial1796087019229933812 completed Success, 2026-12-01 01:03:39.914–01:12:19.672 UTC (519.758388s). All ten arms/controller/client return0; no filtering or second cohort. Raw `T/raw/bind-tcp-20261201/cohort/arms.json`, every arm launch/configuration/serial/output archive, and cohort-result.json retained; `results/bind-tcp-20261201` links the raw root.
+
+Each row is one arm, not pooled requests. p50/p99 are the official printed answer-histogram intervals in ms; scalar compatibility values are upper endpoints. Degenerate printed intervals reflect vendor precision and do not establish exact per-query timestamps. DNS lost counts are queries; HTTP failures are connect/read/write/timeout/status events. Interrupted line is omitted in every official DNSperf output, retained as null; all completed DNS responses are NOERROR.
+
+| Pair/order | Arm | Queries/s | p50 ms interval | p99 ms interval | Completed / lost | Native peer req/s | peer p50 / p99 ms | peer failures |
+|---|---|---:|---|---|---:|---:|---|---:|
+| 0/1 | Native | 954.639682 | [0.168, 0.171] | [2.112, 2.175] | 28640 / 0 | 35937.65 | 0.821 / 2.94 | 0 |
+| 0/2 | Native + component | 8709.841246 | [0.009, 0.009] | [1.44, 1.471] | 261331 / 0 | 25398.24 | 0.95 / 12.71 | 0 |
+| 1/3 | Native + component | 7263.228414 | [0.009, 0.009] | [3.136, 3.199] | 217898 / 1 | 18273.58 | 1.22 / 20.93 | 0 |
+| 1/4 | Native | 536.990835 | [0.136, 0.139] | [8.448, 8.703] | 16110 / 0 | 22779.96 | 1.03 / 14.31 | 0 |
+| 2/5 | Native | 489.625707 | [0.16, 0.163] | [5.376, 5.503] | 14691 / 0 | 26037.9 | 1 / 9.88 | 0 |
+| 2/6 | Native + component | 9808.535591 | [0.012, 0.012] | [0.768, 0.783] | 294258 / 0 | 35134.28 | 0.786 / 3.97 | 0 |
+| 3/7 | Native + component | 9664.411562 | [0.01, 0.01] | [0.752, 0.767] | 289936 / 0 | 34509.56 | 0.793 / 5.11 | 0 |
+| 3/8 | Native | 884.59525 | [0.07, 0.071] | [9.472, 9.727] | 26540 / 0 | 14724.8 | 1.3 / 47.4 | 0 |
+| 4/9 | Native | 847.143991 | [0.2, 0.203] | [2.112, 2.175] | 25415 / 0 | 37031.06 | 0.792 / 2.94 | 0 |
+| 4/10 | Native + component | 9419.631915 | [0.012, 0.012] | [0.768, 0.783] | 282592 / 0 | 33209.53 | 0.84 / 4.36 | 0 |
+
+Aggregate summaries are medians across arms, not a pooled latency distribution or uncertainty interval:
+
+- control: queries/s 847.143991; p50 [0.16, 0.163]ms; p99 [5.376, 5.503]ms; completed 111396; lost 0.
+- candidate: queries/s 9419.631915; p50 [0.01, 0.01]ms; p99 [0.768, 0.783]ms; completed 1346015; lost 1.
+
+Paired candidate/Native throughput ratios: 9.123695, 13.525796, 20.032722, 10.925236, 11.119281; median 11.119281x.
+
+All ten before/after Native wire comparisons match (20 full responses total); finite preflight's ten broader protocol/fallback comparisons are separate. The 111396 Native and 1346015 component completed queries all report NOERROR; one additional candidate query was sent but lost in pair1 (217899 sent/217898 completed). Completed-query percentiles omit that lost query. This is not an error-free replacement claim, and payload equality was sampled, not checked for every benchmark response. Official interrupted lines are absent, not observed zero counters.
+
+Every candidate actually loaded two trusted roots and zero verified roots; requested/function-count `verified` labels do not change execution tier. Both roots published/restored2/2 with zero publication/restoration errors. Source callbacks provide compat isolation, not verification. Counter deltas equal each candidate's completed count:261331/217898/294258/289936/282592 hits; bytes13066550/10894900/14712900/14496800/14129600. These corroborate engagement, not independent proof of every delivered body. All final service PID/socket lists empty, stop0, candidate drain51.223/266.758/55.034/53.299/51.504ms; Native54.961/205.391/109.184/106.917/109.418ms.
+
+Native peer HTTP independently per-arm median26037.90req/s,p501.000ms,p999.880ms; candidate peer33209.53req/s,p500.840ms,p995.110ms. These unpaired medians must not replace paired effects. Pairwise candidate/Native peer throughput .706731/.802178/1.349352/2.343635/.896802, median.896802 (−10.319796%); p50 median ratio1.060606 (+6.060606%),p99 median1.462614 (+46.261356%). All peer connect/read/write/timeout/status event counts zero. Mixed neighbour changes rule out a no-neighbour-cost claim.
+
+The shared host was nonstationary; no quiet-host selection, exclusions or replay. Sum of sampled vCPU runqueue waits in Native/component milliseconds per pair:19.159/19325.388,23984.534/36281.030,17940.654/87.852,56671.308/2944.163,25.758/218.663. Five of ten arm final samples are absent (all Native except pair3, plus candidatepair2); sampled spans are not complete-window totals. Guest CPU counters unknown in all arms. Native/component pair1 elapsed benchmark windows30.169/35.421s differ because a lost query can extend drain/timeout; reported QPS uses official DNSperf measurement time, not controller wall time. Do not recast these observed cohort ratios as an isolated causal speedup independent of host scheduling or the identical histogram instrumentation.
+
+Run completed on the fixed immutable authoritative record and equal official clients/configuration. Large primary throughput/latency improvements coexist with one lost candidate query and mixed/worse paired neighbour metrics. This adds bounded BIND application evidence for RQ3/RQ7; it does not prove general BIND semantics, mutation/DNSSEC/recursion coverage, universal correctness, tuned-cache superiority, or a necessary central-thesis prediction. Independent RESULT REVIEW follows on these retained raw outputs; no additional experiment is scheduled.

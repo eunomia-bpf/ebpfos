@@ -2,3 +2,23 @@ job,stage,returncode,application,arm,throughput,p50_ms,p99_ms,failures,note
 3131,application-preparation,0,bind,,,,,,14official packages;16.1MB;no guest
 host,version,0,bind,,,,,,named9.18.39;not guest
 3149,finite-candidate,0,bind,candidate,5631.139381,"[0.088, 0.089]","[0.244, 0.247]",lost=0;NOERROR=5634;interrupted_line_omitted,1s diagnostic;5634completed;10wirecomparisons0mismatch;twofast/100B;not speedup
+3152,cohort,0,bind,control,954.639682,"[0.168, 0.171]","[2.112, 2.175]",lost=0;NOERROR=28640;interrupted_line_omitted,pair=0;order=1;completed=28640;histogram_n=28640;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,control,35937.65,0.821,2.94,connect=0;read=0;write=0;timeout=0;http_status=0,pair=0;order=1;wrk percentiles
+3152,cohort,0,bind,candidate,8709.841246,"[0.009, 0.009]","[1.44, 1.471]",lost=0;NOERROR=261331;interrupted_line_omitted,pair=0;order=2;completed=261331;histogram_n=261331;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,candidate,25398.24,0.95,12.71,connect=0;read=0;write=0;timeout=0;http_status=0,pair=0;order=2;wrk percentiles
+3152,cohort,0,bind,candidate,7263.228414,"[0.009, 0.009]","[3.136, 3.199]",lost=1;NOERROR=217898;interrupted_line_omitted,pair=1;order=3;completed=217898;histogram_n=217898;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,candidate,18273.58,1.22,20.93,connect=0;read=0;write=0;timeout=0;http_status=0,pair=1;order=3;wrk percentiles
+3152,cohort,0,bind,control,536.990835,"[0.136, 0.139]","[8.448, 8.703]",lost=0;NOERROR=16110;interrupted_line_omitted,pair=1;order=4;completed=16110;histogram_n=16110;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,control,22779.96,1.03,14.31,connect=0;read=0;write=0;timeout=0;http_status=0,pair=1;order=4;wrk percentiles
+3152,cohort,0,bind,control,489.625707,"[0.16, 0.163]","[5.376, 5.503]",lost=0;NOERROR=14691;interrupted_line_omitted,pair=2;order=5;completed=14691;histogram_n=14691;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,control,26037.9,1,9.88,connect=0;read=0;write=0;timeout=0;http_status=0,pair=2;order=5;wrk percentiles
+3152,cohort,0,bind,candidate,9808.535591,"[0.012, 0.012]","[0.768, 0.783]",lost=0;NOERROR=294258;interrupted_line_omitted,pair=2;order=6;completed=294258;histogram_n=294258;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,candidate,35134.28,0.786,3.97,connect=0;read=0;write=0;timeout=0;http_status=0,pair=2;order=6;wrk percentiles
+3152,cohort,0,bind,candidate,9664.411562,"[0.01, 0.01]","[0.752, 0.767]",lost=0;NOERROR=289936;interrupted_line_omitted,pair=3;order=7;completed=289936;histogram_n=289936;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,candidate,34509.56,0.793,5.11,connect=0;read=0;write=0;timeout=0;http_status=0,pair=3;order=7;wrk percentiles
+3152,cohort,0,bind,control,884.59525,"[0.07, 0.071]","[9.472, 9.727]",lost=0;NOERROR=26540;interrupted_line_omitted,pair=3;order=8;completed=26540;histogram_n=26540;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,control,14724.8,1.3,47.4,connect=0;read=0;write=0;timeout=0;http_status=0,pair=3;order=8;wrk percentiles
+3152,cohort,0,bind,control,847.143991,"[0.2, 0.203]","[2.112, 2.175]",lost=0;NOERROR=25415;interrupted_line_omitted,pair=4;order=9;completed=25415;histogram_n=25415;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,control,37031.06,0.792,2.94,connect=0;read=0;write=0;timeout=0;http_status=0,pair=4;order=9;wrk percentiles
+3152,cohort,0,bind,candidate,9419.631915,"[0.012, 0.012]","[0.768, 0.783]",lost=0;NOERROR=282592;interrupted_line_omitted,pair=4;order=10;completed=282592;histogram_n=282592;official printed bucket bounds
+3152,cohort,0,nginx-neighbour,candidate,33209.53,0.84,4.36,connect=0;read=0;write=0;timeout=0;http_status=0,pair=4;order=10;wrk percentiles
