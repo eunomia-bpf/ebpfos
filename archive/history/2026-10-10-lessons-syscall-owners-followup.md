@@ -1,6 +1,6 @@
 # Syscall pointer contracts, socket owners and completed stock results
 
-This continuation reviews source **`ce2d51087d9d9ebb7784cbecf09ba3e50cfe92d8`**, following [the private-frames review](2026-10-10-lessons-private-frames-followup.md) at `594f665b`. It adds **one distinct lesson**, completes **seven current records** and updates **six related records**. Current verification, runtime ownership and performance evidence come first. The grouped [index](../../docs/lessons.md) receives individual manual lines; concurrent entries and removals remain. No script generates Markdown or the index.
+This continuation reviews source **`ce2d51087d9d9ebb7784cbecf09ba3e50cfe92d8`**, following [the private-frames review](2026-10-10-lessons-private-frames-followup.md) at `594f665b`. It adds **one distinct lesson**, completes **seven current records** and updates **six related records**. Current verification, runtime ownership and performance evidence come first. The grouped [index](../../docs/dev/lessons.md) receives individual manual lines; concurrent entries and removals remain. No script generates Markdown or the index.
 
 ## Source coverage
 

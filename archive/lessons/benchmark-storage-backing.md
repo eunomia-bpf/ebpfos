@@ -28,4 +28,4 @@ Follow the timed path through guest mount, virtual device and host backing. Keep
 
 ## Related lessons
 
-[performance attribution](performance-attribution.md), [workload oracle boundaries](workload-oracle-boundaries.md), [disk pressure](../../docs/lessons/disk-pressure.md).
+[performance attribution](performance-attribution.md), [workload oracle boundaries](workload-oracle-boundaries.md), [disk pressure](../../docs/dev/lessons/disk-pressure.md).

@@ -26,7 +26,7 @@ Run once with optional input, then with the variable absent and with it empty in
 
 ## Related lessons
 
-[Report field quoting](report-field-quoting.md), [disk pressure](../../docs/lessons/disk-pressure.md), [offline cache validity](offline-cache-validity.md).
+[Report field quoting](report-field-quoting.md), [disk pressure](../../docs/dev/lessons/disk-pressure.md), [offline cache validity](offline-cache-validity.md).
 
 ## Copy frozen inputs without copying an old successful image, 2026-10-16
 

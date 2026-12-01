@@ -31,7 +31,7 @@ Compile against the actual pin first, then read definitions and consumers of the
 
 ## Related lessons
 
-[LLVM attribute queries](llvm-string-parameter-attribute-query.md), [typed-store read facts](typed-store-read-facts.md), [memory model](typed-memory-model.md), [frozen compiler inputs](../../docs/lessons/frozen-compiler-header-layout.md).
+[LLVM attribute queries](llvm-string-parameter-attribute-query.md), [typed-store read facts](typed-store-read-facts.md), [memory model](typed-memory-model.md), [frozen compiler inputs](../../docs/dev/lessons/frozen-compiler-header-layout.md).
 
 ## Retained preparation snapshot
 

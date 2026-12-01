@@ -39,4 +39,4 @@ Inspect verifier/JIT context conversion and construct the actual runtime object.
 
 ## Related lessons
 
-[execution context](../../docs/lessons/execution-context.md), [typed memory model](typed-memory-model.md).
+[execution context](../../docs/dev/lessons/execution-context.md), [typed memory model](typed-memory-model.md).

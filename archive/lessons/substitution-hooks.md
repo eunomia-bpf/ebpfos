@@ -30,4 +30,4 @@ Probe the exact target program type, extension nesting and link-update operation
 
 ## Related lessons
 
-[live object ownership](live-object-ownership.md), [native caller bridges](native-caller-bridges.md), [execution context](../../docs/lessons/execution-context.md).
+[live object ownership](live-object-ownership.md), [native caller bridges](native-caller-bridges.md), [execution context](../../docs/dev/lessons/execution-context.md).

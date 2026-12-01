@@ -221,7 +221,7 @@ Check that the exact shared pin survives through every dependent splitter, compi
 
 ## Related lessons
 
-[changed vmlinux](changed-vmlinux.md), [disk pressure](../../docs/lessons/disk-pressure.md), [measurement identity drift](measurement-identity-drift.md).
+[changed vmlinux](changed-vmlinux.md), [disk pressure](../../docs/dev/lessons/disk-pressure.md), [measurement identity drift](measurement-identity-drift.md).
 
 ## Prepared-input retirement during a scoped check, 2026-10-11
 

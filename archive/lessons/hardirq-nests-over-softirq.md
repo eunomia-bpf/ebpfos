@@ -39,4 +39,4 @@ Test nested context bits and the actual required state, not one exclusive label.
 
 ## Related lessons
 
-[execution context](../../docs/lessons/execution-context.md), [percpu delta](percpu-delta.md).
+[execution context](../../docs/dev/lessons/execution-context.md), [percpu delta](percpu-delta.md).

@@ -46,7 +46,7 @@ against the actual target ELF, then re-emits through the backend. Parallel
 modules share target resolutions by operation name; each module keeps its own
 old IDs. The target ELF and resolver tools are ordinary make dependencies.
 The original failure and focused proof are recorded in the
-[KOperation analysis](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
+[KOperation analysis](../../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
 
 The follow-up722 exposes why resolving after import linking is too late:
 root and provider modules assign71190 to frame_address0 and fault_movzx64rm16
@@ -68,7 +68,7 @@ through relocation. Decoded KOperation memory uses also need their original
 source-use coordinates. After those repairs the unchanged driver baseline and
 its retained candidate both load normally on Native and the isolation image;
 the process component advances to an independent stack-index refusal. The
-full evidence and remaining limits are in the [attribution analysis](../../experiments/perf/attribution/analysis.md).
+full evidence and remaining limits are in the [attribution analysis](../../../experiments/perf/attribution/analysis.md).
 
 November 24's agent-loop replay1503 repeats that source-scope loss in an
 experiment adapter: source_proposal.prepare(original=True) retained limited

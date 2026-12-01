@@ -1,6 +1,6 @@
 # Gs and nmi entry state
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="swapgs-active-base-state"></a>
 <a id="swapgs-active-base-state--kernel-privilege-did-not-identify-the-active-gs-base"></a>
@@ -51,7 +51,7 @@ Test both mapped bases at the same CPL, and distinguish active GS state from pri
 <a id="swapgs-active-base-state--related-lessons"></a>
 ## Related lessons
 
-[percpu pointer cpu identity](percpu-pointer-cpu-identity.md), [execution context](../../docs/lessons/execution-context.md), [koperation scalar and irq token](koperation-scalar-and-irq-token.md).
+[percpu pointer cpu identity](percpu-pointer-cpu-identity.md), [execution context](../../docs/dev/lessons/execution-context.md), [koperation scalar and irq token](koperation-scalar-and-irq-token.md).
 
 
 <a id="nmi-interrupted-gs-owner"></a>
@@ -230,7 +230,7 @@ Record actual GS, translation root and stack separately at each handoff boundary
 <a id="nmi-partial-entry-stack-and-root--related-lessons"></a>
 ## Related lessons
 
-[SYSCALL machine state](syscall-entry-mixed-machine-state.md), [interrupted GS ownership](gs-and-nmi-entry-state.md#nmi-interrupted-gs-owner), [typed execution context](../../docs/lessons/execution-context.md).
+[SYSCALL machine state](syscall-entry-mixed-machine-state.md), [interrupted GS ownership](gs-and-nmi-entry-state.md#nmi-interrupted-gs-owner), [typed execution context](../../docs/dev/lessons/execution-context.md).
 
 
 <a id="nmi-exception-return-live-stack"></a>
@@ -313,7 +313,7 @@ Track actual NMI blocking/pending state, saved RIP/RSP, live locals and saved so
 <a id="nmi-exception-return-live-stack--related-lessons"></a>
 ## Related lessons
 
-[Queued IST reuse](nmi-queued-ist-reuse.md), [partial-entry root/stack](gs-and-nmi-entry-state.md#nmi-partial-entry-stack-and-root), [interrupted GS owner](gs-and-nmi-entry-state.md#nmi-interrupted-gs-owner), [private stack guard](private-stack-entry-guard.md), [execution context](../../docs/lessons/execution-context.md).
+[Queued IST reuse](nmi-queued-ist-reuse.md), [partial-entry root/stack](gs-and-nmi-entry-state.md#nmi-partial-entry-stack-and-root), [interrupted GS owner](gs-and-nmi-entry-state.md#nmi-interrupted-gs-owner), [private stack guard](private-stack-entry-guard.md), [execution context](../../docs/dev/lessons/execution-context.md).
 
 
 <!-- End of merged records. -->

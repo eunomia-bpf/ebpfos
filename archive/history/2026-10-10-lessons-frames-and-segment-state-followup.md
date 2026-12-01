@@ -111,7 +111,7 @@ One publication recurrence occurred after the technical review: the LS status
 commit [39a2d17ad](https://github.com/eunomia-bpf/ebpfos/commit/39a2d17ad)
 also captured M2's concurrent row. The ownership assertion failed correctly,
 but the outer shell continued to its dependent commit command. The existing
-[shared-checkout lesson](../../docs/lessons/shared-checkout-commits.md) records this
+[shared-checkout lesson](../../docs/dev/lessons/shared-checkout-commits.md) records this
 third related update, alongside the two technical updates above. M2's text
 is preserved without claiming that LS audited its later maintenance. The
 corrected operation couples the ownership assertion to the helper through

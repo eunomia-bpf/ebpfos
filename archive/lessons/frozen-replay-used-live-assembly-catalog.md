@@ -144,4 +144,4 @@ baseline, rather than inferring unchanged input from the canonical filenames.
 
 ## Related lessons
 
-[Offline cache validity](offline-cache-validity.md), [watcher input coverage](compiler-watcher-input-omission.md), [frozen compiler layout](../../docs/lessons/frozen-compiler-header-layout.md).
+[Offline cache validity](offline-cache-validity.md), [watcher input coverage](compiler-watcher-input-omission.md), [frozen compiler layout](../../docs/dev/lessons/frozen-compiler-header-layout.md).

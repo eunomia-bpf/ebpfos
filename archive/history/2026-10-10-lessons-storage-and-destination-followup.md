@@ -116,7 +116,7 @@ in touched lessons are checked separately from the catalog. No new lesson or
 index generator was created.
 
 One audit bookkeeping race is retained with the
-[shared-checkout lesson](../../docs/lessons/shared-checkout-commits.md): a post-helper
+[shared-checkout lesson](../../docs/dev/lessons/shared-checkout-commits.md): a post-helper
 `rev-parse HEAD` captured concurrent data commit `4c9ce0b13` instead of LS's
 actual `e56eec92f`. The former is the latter's direct child. The uncommitted
 audit label was corrected before report publication; no foreign file was

@@ -6,7 +6,7 @@ The exact request is retained in [user instructions](../../docs/user-instruction
 Earlier LS work was already committed and pushed; this step changes reading
 and organization rather than extending the chronological compiler review.
 
-[Must read](../../docs/lessons.md#must-read) now contains 28 single-line entries for
+[Must read](../../docs/dev/lessons.md#must-read) now contains 28 single-line entries for
 process, verification, compilation/lifting, measurement and infrastructure.
 [59fc3a32c](https://github.com/eunomia-bpf/ebpfos/commit/59fc3a32c)
 inserted that section without changing the existing index bytes. The grouped
@@ -21,7 +21,7 @@ Thirteen overlapping files were moved into five surviving lessons:
 - [Repeated cache compression](../lessons/cached-log-recompression.md)
   keeps archive writing and terminal restoration as separate controls of
   repeated host work, including validation, storage and downstream-reader costs.
-- [Incomplete compiler snapshots](../../docs/lessons/frozen-compiler-header-layout.md)
+- [Incomplete compiler snapshots](../../docs/dev/lessons/frozen-compiler-header-layout.md)
   keeps missing, flattened and mixed live/archive headers, with failed
   preparation separated from compilation, admission and unexplained retries.
 - [Shared index maintenance](../lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries)

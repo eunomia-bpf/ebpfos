@@ -1,6 +1,6 @@
 # Shared index maintenance
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="shared-document-rewrite-lost-entries"></a>
 <a id="shared-document-rewrite-lost-entries--regenerating-a-shared-index-removed-concurrent-lessons"></a>
@@ -44,7 +44,7 @@ Read the live diff before staging: a small addition should not remove another le
 <a id="shared-document-rewrite-lost-entries--related-lessons"></a>
 ## Related lessons
 
-[Shared checkout commits](../../docs/lessons/shared-checkout-commits.md), [archive relocation](retained-archive-layout.md#archive-relocation), [stale output files](stale-output-files.md).
+[Shared checkout commits](../../docs/dev/lessons/shared-checkout-commits.md), [archive relocation](retained-archive-layout.md#archive-relocation), [stale output files](stale-output-files.md).
 
 
 <a id="shared-document-rewrite-lost-entries--manual-index-duplicate-insertion"></a>
@@ -86,7 +86,7 @@ Regenerating the index risks the separate observed loss of other lanes' entries 
 <a id="shared-document-rewrite-lost-entries--decision-and-rule-location-1"></a>
 #### Decision and rule location
 
-The index retains one line per target and remains manually edited. [AGENTS.md Git workflow](../../AGENTS.md) owns explicit paths and preservation of shared work; [the index](../../docs/lessons.md) records the operator's manual-edit direction. No product gate or duplicated architecture rule is added.
+The index retains one line per target and remains manually edited. [AGENTS.md Git workflow](../../AGENTS.md) owns explicit paths and preservation of shared work; [the index](../../docs/dev/lessons.md) records the operator's manual-edit direction. No product gate or duplicated architecture rule is added.
 
 <a id="shared-document-rewrite-lost-entries--notice-it-early-1"></a>
 #### Notice it early
@@ -161,7 +161,7 @@ pending newer link must not silently enlarge a claimed completed review.
 <a id="index-check-crossed-publication-snapshot--related-lessons"></a>
 ## Related lessons
 
-[Shared-checkout commits](../../docs/lessons/shared-checkout-commits.md),
+[Shared-checkout commits](../../docs/dev/lessons/shared-checkout-commits.md),
 [lost index entries](shared-index-maintenance.md#shared-document-rewrite-lost-entries),
 [unpublished reader records](reader-restart-unpublished-records.md).
 

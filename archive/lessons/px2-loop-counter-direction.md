@@ -53,4 +53,4 @@ Inspect the actual exit/backedge and compare independent-global work against cal
 
 ## Related lessons
 
-[Loop mask placement](px2-loop-mask-call-placement.md), [counter width](px2-loop-counter-width.md), [global loop bounds](px2-global-loop-caller-bounds.md), [helper import shadowing](../../docs/lessons/px2-prototype-helper-import-shadowing.md).
+[Loop mask placement](px2-loop-mask-call-placement.md), [counter width](px2-loop-counter-width.md), [global loop bounds](px2-global-loop-caller-bounds.md), [helper import shadowing](../../docs/dev/lessons/px2-prototype-helper-import-shadowing.md).

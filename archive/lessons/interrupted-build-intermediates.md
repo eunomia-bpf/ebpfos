@@ -129,7 +129,7 @@ completion and the sole stock controller's completed named audit.
 
 ## Related lessons
 
-[Workspace memory kills](../../docs/lessons/workspace-group-oom.md),
-[frozen compiler dependencies](../../docs/lessons/frozen-compiler-header-layout.md),
-[one whole-image batch](../../docs/lessons/duplicate-image-batches.md),
+[Workspace memory kills](../../docs/dev/lessons/workspace-group-oom.md),
+[frozen compiler dependencies](../../docs/dev/lessons/frozen-compiler-header-layout.md),
+[one whole-image batch](../../docs/dev/lessons/duplicate-image-batches.md),
 [comparable cohorts](measurement-identity-drift.md).

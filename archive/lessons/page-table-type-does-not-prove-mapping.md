@@ -110,5 +110,5 @@ success leaves remote completion and reclamation to separate evidence.
 
 [Fence versus TLB invalidation](pte-fence-versus-tlb-invalidation.md),
 [typed memory obligations](typed-memory-model.md),
-[execution context](../../docs/lessons/execution-context.md), and
+[execution context](../../docs/dev/lessons/execution-context.md), and
 [suspended task state](task-switch-suspended-frame-proof.md).

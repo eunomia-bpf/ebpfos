@@ -66,7 +66,7 @@ protocol accounts for every skipped or deferred request.
 [corrupted entry-kind accounting](entry-kind-spill-accounting.md),
 [work enqueue versus source requests](delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request),
 [rollback lost pending work](px1-rollback-pending-work.md),
-[execution context](../../docs/lessons/execution-context.md).
+[execution context](../../docs/dev/lessons/execution-context.md).
 
 ## Removable entry counters also skip observations, October 17
 

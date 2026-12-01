@@ -5,7 +5,7 @@ This file records current assignments and next work.
 The [design index](design/README.md), [formal design](../formal/design.md)
 and [AGENTS.md](../AGENTS.md) retain their authority.
 
-Earlier assignments and outcomes are retained in [implementation history](history/implementation-2026-11-03.md) and the owning experiment reports.
+Earlier assignments and outcomes are retained in [implementation history](dev/history/implementation-2026-11-03.md) and the owning experiment reports.
 
 ## Current acceptance
 

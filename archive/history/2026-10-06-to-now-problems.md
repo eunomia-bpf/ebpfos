@@ -117,7 +117,7 @@ H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state
 decision into compilation, static admission and runtime obligations. The
-[grouped lesson index](../../docs/lessons.md) includes all three eras. Each linked
+[grouped lesson index](../../docs/dev/lessons.md) includes all three eras. Each linked
 lesson contains its evidence and trade-offs; this collection introduces no
 additional product rule.
 
@@ -207,7 +207,7 @@ failure after each repair rather than declaring a compiled body complete.
 | October 9–10 | [Optional program BTF](../lessons/px2-optional-program-btf.md) | Discarded BTF made a supposed global typed-contract control uninterpretable. |
 | October 10 | [Canonical global BTF ambiguity](../lessons/canonical-global-btf-ambiguity.md) | Five inlined current-task outputs matched, but canonical global task_struct resolution still failed. |
 | October 10 | [Typed helper versus instruction emission](../lessons/typed-helper-versus-instruction-emission.md) | Earlier admitted helper still called native code in JIT text; later single-GS control has narrower scope. |
-| October 8–10 | [Execution context](../../docs/lessons/execution-context.md) | A callable prototype does not establish sleep, IRQ, RCU or CPU protection. |
+| October 8–10 | [Execution context](../../docs/dev/lessons/execution-context.md) | A callable prototype does not establish sleep, IRQ, RCU or CPU protection. |
 | October 10 | [Inherited protection/local unlock](../lessons/inherited-protection-and-local-unlock.md) | Balanced controls passed, four negatives rejected; arbitrary entry/lifetime contracts remain untested. |
 | October 8–10 | [KOperation result contracts](../lessons/koperation-scalar-and-irq-token.md) | Scalars, pointer capabilities and saved IRQ tokens require different contracts. |
 | October 8–10 | [Fault semantics](../lessons/fault-semantics.md) | Accepted fault recovery is not necessarily native Linux recovery. |
@@ -282,7 +282,7 @@ inconsistency remains visible rather than silently reinterpreting evidence.
 | October 10 | [Fixed-code scratch addresses](../lessons/px2-native-scratch-access-boundaries.md) | Valid unaligned accesses across a 4 KiB interval had positive penalties; the hardware mechanism is unisolated. |
 | October 10 | [Locked scratch sharing](../lessons/locked-barrier-scratch-false-sharing.md) | Values stayed equal while shared/adjacent workers contended; no source ordering or per-CPU-storage proof. |
 | October 10 | [Native call history](../lessons/px2-native-call-history.md) | Fixed code/storage retained short-batch sensitivity to prior targets; TSC ticks are not hardware cycles. |
-| October 10 | [Early boot clock resolution](../../docs/lessons/early-boot-timing-resolution.md) | Zero early-clock intervals did not establish free loading or JIT. |
+| October 10 | [Early boot clock resolution](../../docs/dev/lessons/early-boot-timing-resolution.md) | Zero early-clock intervals did not establish free loading or JIT. |
 
 ## Infrastructure and process
 
@@ -290,10 +290,10 @@ inconsistency remains visible rather than silently reinterpreting evidence.
 | --- | --- | --- |
 | October 6–10 | [Canonical inputs in /tmp](../lessons/canonical-inputs-tmp.md) | Lost exact IR/traces blocked comparable reruns; persistent inputs are read in place. |
 | October 6–10 | [Changed vmlinux](../lessons/changed-vmlinux.md) | Changed ELF hash could not redefine the canonical denominator. |
-| October 6–10 | [Workspace group OOM](../../docs/lessons/workspace-group-oom.md) | Competing compiler memory could kill the whole Workspace. |
+| October 6–10 | [Workspace group OOM](../../docs/dev/lessons/workspace-group-oom.md) | Competing compiler memory could kill the whole Workspace. |
 | October 6–10 | [Dev-image dependency](../lessons/workspace-dev-image.md) | Cleanup removed an external bootstrap dependency. |
-| October 6–10 | [Shared disk pressure](../../docs/lessons/disk-pressure.md) | Duplicate inputs and raw small files filled the 125 GB disk. |
-| October 7–10 | [Duplicate whole-image batches](../../docs/lessons/duplicate-image-batches.md) | Parallel full rounds duplicated parsing, guests and memory. |
+| October 6–10 | [Shared disk pressure](../../docs/dev/lessons/disk-pressure.md) | Duplicate inputs and raw small files filled the 125 GB disk. |
+| October 7–10 | [Duplicate whole-image batches](../../docs/dev/lessons/duplicate-image-batches.md) | Parallel full rounds duplicated parsing, guests and memory. |
 | October 7–10 | [Zero-gain probes](../lessons/zero-gain-probes.md) | Other barriers prevented a plausible isolated repair from moving admissions. |
 | October 9–10 | [Regressions before more rules](../lessons/regressions-before-new-rules.md) | Preparation repairs required real completed stock loads before recovery credit. |
 | October 10 | [Configured BTF layout cohort](../lessons/configured-btf-layout-cohort.md) | A NET-enabled image did not describe the canonical NET-disabled source layouts. |
@@ -305,7 +305,7 @@ inconsistency remains visible rather than silently reinterpreting evidence.
 | October 10 | [Dominance control self-use](../lessons/dominance-self-use-control.md) | A value declared at the checked use was unavailable there and hid the intended omission. |
 | October 10 | [Shared index regeneration](../lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries) | This lane's stale helper erased concurrent lines; restore by hand and delete the writer. |
 | October 10 | [Archive relocation](../lessons/retained-archive-layout.md#archive-relocation) | Moving stopped runners changed repository-root lookup. |
-| October 10 | [Shared checkout commits](../../docs/lessons/shared-checkout-commits.md) | Explicit paths and bounded retries preserved other lanes through index/ref races. |
+| October 10 | [Shared checkout commits](../../docs/dev/lessons/shared-checkout-commits.md) | Explicit paths and bounded retries preserved other lanes through index/ref races. |
 
 ## Delivery and open questions
 

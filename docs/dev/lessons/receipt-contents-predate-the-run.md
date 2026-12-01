@@ -25,7 +25,7 @@ now holds the compressed identity until needed, preserving a summary's own
 context and its existing filters. The synthetic host control fails before
 the repair and the affected two-item module passes afterward, including
 nested externally bundled history. See the
-[cleanup report](../../experiments/testclean/applied/analysis.md); this fixes
+[cleanup report](../../../experiments/testclean/applied/analysis.md); this fixes
 metadata selection rather than asserting any new kernel result.
 
 The follow-up catches independent missing fields in the same historical
@@ -133,7 +133,7 @@ The pinned `ec59ec433` source already selects separate component budgets of
 instruction constant, explaining a log that says `processed 128000001 insns
 (limit 32000000)`. The branch selecting the budget, rather than one constant
 or the summary label alone, determines its meaning. The
-[focused report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-missing-symbol-class-refresh-job-732)
+[focused report](../../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-missing-symbol-class-refresh-job-732)
 and result note are corrected; the original base-mismatch inference is
 withdrawn, with raw data and actual verdicts unchanged.
 

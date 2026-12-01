@@ -137,7 +137,7 @@
 - [Recoverable kernel loads returned through hard-interrupt entry state](hard-interrupt-load-fixup.md) — Real hard-timer faults restored measured entry boundaries while retaining different native, typed-read and helper fault contracts.
 - [An 8-bit countdown lost admission despite a 0–31 source range](px2-paired-byte-counter.md) — Byte narrowing added a masked exit-test copy and reached the stock pending-path limit. Related control retained in the same record: px2-paired-byte-up-counter.
 - [The negative load oracle expected the wrong verifier errno](negative-verifier-test-wrong-errno.md) — Operation-specific errors and raw diagnostics distinguished rejection from setup failure; authored checks and reported preflight stay separate.
-- [SMAP can reject an access before exception-table lookup](../../docs/lessons/smap-before-exception-fixup.md) — A native NULL access oopsed before fixup lookup, so address class and entry flags belong to the access contract.
+- [SMAP can reject an access before exception-table lookup](../../docs/dev/lessons/smap-before-exception-fixup.md) — A native NULL access oopsed before fixup lookup, so address class and entry flags belong to the access contract.
 - [A zero branch weight did not make the continuation unreachable](zero-weight-not-unreachable.md) — Valid countdown inputs traversed a continuation with zero predicted weight, so frequency metadata cannot remove source paths.
 - [Paired recurrence steps reduced proof work but enlarged code](px2-loop-pairing.md) — Pairing a pure bounded recurrence reduced measured stock proof work while increasing BPF and JIT size.
 - [Moving the odd recurrence step changed proof work without changing code size](px2-paired-odd-placement.md) — Equal-size placements helped one static caller arrangement and hurt another.
@@ -193,7 +193,7 @@
 - [A read-only cast could erase a source null check](readonly-cast-source-nullness.md) — August return casts and the later field-load trial rewrote null observations; non-null verifier descriptions must stay separate from source values.
 - [A compiled exception path lacked the guest’s unwind support](bpf-exception-unwinder-support.md) — Noreturn terminal emission and configured bpf_throw support failed independently.
 - [Privileged admission tolerated uninitialized stack reads](privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
-- [A callable prototype did not establish its execution context](../../docs/lessons/execution-context.md) — Sleeping, IRQ, RCU and per-CPU contracts had to come from real callers.
+- [A callable prototype did not establish its execution context](../../docs/dev/lessons/execution-context.md) — Sleeping, IRQ, RCU and per-CPU contracts had to come from real callers.
 - [A fixed wait slot did not identify every Linux wait queue](fixed-wait-slot-versus-queue-identity.md) — A wait marker's fixed slot left actual queue identity, variants and condition/wake protocols unresolved.
 - [A legacy replacement fixture failed in both control and candidate](legacy-replacement-fixture-shared-failure.md) — A same-image control failed too; unavailable debug exit explains the later timeout, not replacement EIO.
 - [Reference guards and context state](reference-guard-versus-context-state.md) — Release balance, entry lifetime and preemption state require separate evidence.

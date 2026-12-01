@@ -13,6 +13,6 @@ Start with the [design](design/README.md), [current work](implementation.md) and
 | Standalone checks | [verifier/](../verifier/README.md) |
 | Paper goals and claim criteria | [Milestones](paper-milestones.md) |
 | Formal models and correspondence | [Formal project](../formal/README.md), [mapping](../formal/mapping.md) |
-| Operational lessons | [Lessons](lessons.md) |
+| Operational lessons | [Lessons](dev/lessons.md) |
 | Prior work | [Related work](related-work/positioning-2026-10-28.md) |
 | Historical records and reports | [Archive](../archive/README.md), [reports](reports/README.md) |

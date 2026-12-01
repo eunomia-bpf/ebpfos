@@ -9,12 +9,12 @@ JIT refusal, a resource pause or a failed KVM verdict, and neither shows up in a
 rung whose configuration does not compile that translation unit.
 
 Three occurrences share this mechanism in the refusal-deletion campaign:
-`kernel/bpf/verifier.c` (kernel `ff8a800de`, [analysis](../../archive/experiments/aot/a3d/repro/native-verifier-loop/analysis.md)),
+`kernel/bpf/verifier.c` (kernel `ff8a800de`, [analysis](../../../archive/experiments/aot/a3d/repro/native-verifier-loop/analysis.md)),
 `kernel/ebpfos/function_entries.c` (kernel `3ed558e8e`,
-[analysis](../../archive/experiments/aot/a3d/repro/native-entry-loops/analysis.md)), and
+[analysis](../../../archive/experiments/aot/a3d/repro/native-entry-loops/analysis.md)), and
 `kernel/ebpfos/koperation.c`, where `fab85d877` left `##endif` inside
 `#ifndef CONFIG_X86` (kernel `102ae46c6`,
-[analysis](../../archive/experiments/aot/a3d/repro/native-current-task-guard/analysis.md)).
+[analysis](../../../archive/experiments/aot/a3d/repro/native-current-task-guard/analysis.md)).
 The first two reached a native build; the third stayed hidden because the rung1
 configuration leaves `CONFIG_EBPFOS_KOPERATION` off, and it fails at the first
 KOperations object under every configuration in `configs/ebpfos.config`,

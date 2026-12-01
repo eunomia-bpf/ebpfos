@@ -91,7 +91,7 @@ Refuse the publisher while fixture objects are still present, and verify every a
 
 ## Related lessons
 
-[Interrupted replay](interrupted-replay-request.md), [damaged cache output](damaged-generated-cache-output.md), [compact metadata loss](retained-archive-layout.md#compact-archive-lost-report-metadata), [register traces versus key data](verifier-register-traces-versus-key-data.md), [disk pressure](../../docs/lessons/disk-pressure.md).
+[Interrupted replay](interrupted-replay-request.md), [damaged cache output](damaged-generated-cache-output.md), [compact metadata loss](retained-archive-layout.md#compact-archive-lost-report-metadata), [register traces versus key data](verifier-register-traces-versus-key-data.md), [disk pressure](../../docs/dev/lessons/disk-pressure.md).
 
 ## Retry overwrite, 2026-10-11
 

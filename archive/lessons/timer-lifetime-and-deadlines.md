@@ -1,6 +1,6 @@
 # Timer lifetime and deadlines
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="px1-timer-deadline-state"></a>
 <a id="px1-timer-deadline-state--a-recreated-timer-timeout-did-not-retain-its-original-expiry"></a>
@@ -240,7 +240,7 @@ Identify the progress dependency of the release path and keep failed watchdog ev
 <a id="px1-timer-release-progress--related-lessons"></a>
 ## Related lessons
 
-[execution context](../../docs/lessons/execution-context.md), [px1 entry gate existing sleepers](px1-entry-gate-existing-sleepers.md).
+[execution context](../../docs/dev/lessons/execution-context.md), [px1 entry gate existing sleepers](px1-entry-gate-existing-sleepers.md).
 
 
 <a id="px1-posix-timer-pending-invalidation"></a>

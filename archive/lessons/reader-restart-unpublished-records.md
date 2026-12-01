@@ -41,4 +41,4 @@ Interrupt between local extraction and publication, then compare every inventory
 
 ## Related lessons
 
-[Publication before retention](raw-retention-before-data-publication.md), [headerless tables](headerless-result-tables.md), [shared checkout commits](../../docs/lessons/shared-checkout-commits.md), [outcome-column selection](result-outcome-column-selection.md).
+[Publication before retention](raw-retention-before-data-publication.md), [headerless tables](headerless-result-tables.md), [shared checkout commits](../../docs/dev/lessons/shared-checkout-commits.md), [outcome-column selection](result-outcome-column-selection.md).

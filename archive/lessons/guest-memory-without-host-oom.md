@@ -30,7 +30,7 @@ Keep guest panic text, loader return, complete result markers and host counters 
 
 ## Related lessons
 
-[Host group OOM](../../docs/lessons/workspace-group-oom.md), [guest output attribution](interleaved-serial-records.md), [deferred BPF destruction](deferred-bpf-object-destruction.md), [offline cache validity](offline-cache-validity.md).
+[Host group OOM](../../docs/dev/lessons/workspace-group-oom.md), [guest output attribution](interleaved-serial-records.md), [deferred BPF destruction](deferred-bpf-object-destruction.md), [offline cache validity](offline-cache-validity.md).
 
 ## Complete source contracts exhausted a controller guest, October26
 

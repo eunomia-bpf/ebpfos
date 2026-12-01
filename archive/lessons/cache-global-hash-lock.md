@@ -29,4 +29,4 @@ Pause one actual file read until another independent read begins, then check bot
 ## Related lessons
 
 
-[Offline cache validity](offline-cache-validity.md), [duplicate image batches](../../docs/lessons/duplicate-image-batches.md), [shared build races](shared-build-output-races.md).
+[Offline cache validity](offline-cache-validity.md), [duplicate image batches](../../docs/dev/lessons/duplicate-image-batches.md), [shared build races](shared-build-output-races.md).

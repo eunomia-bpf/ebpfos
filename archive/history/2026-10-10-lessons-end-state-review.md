@@ -5,7 +5,7 @@ This continues [the first review](2026-10-10-lessons-review.md) and
 [220aef4f](https://github.com/eunomia-bpf/ebpfos/commit/220aef4f) through
 [bce656d72f0b10b80adae44ef50228a17ddad818](https://github.com/eunomia-bpf/ebpfos/commit/bce656d72f0b10b80adae44ef50228a17ddad818). The source cutoff
 is frozen because other lanes continue committing in the shared checkout.
-The [grouped index](../../docs/lessons.md) contains **188 complete lesson
+The [grouped index](../../docs/dev/lessons.md) contains **188 complete lesson
 files**, **37 more than the previous delivery**. All 34 starting
 entries remain represented. Delivery commits after the cutoff publish this
 review; source findings after it belong to the next continuation.

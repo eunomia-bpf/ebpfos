@@ -46,7 +46,7 @@ The foreign writer exited before a fresh exact listing and received no KOPS
 signal. This recurrence distinguishes a supervisor signal from a queue receipt:
 the active process tree and artifact timestamps establish whether a base writer
 has ended. Raw receipts and the two artifact times remain in the
-[KOperation analysis](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
+[KOperation analysis](../../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md).
 
 On November 16, phobos-vt's cancelled job 1082 supplied a delayed recurrence.
 Its queue entry said Killed, but shell 2336164, parent 1, had survived since
@@ -142,7 +142,7 @@ nor work paused before subprocess creation can start a late export. Saved
 checkpoint behavior and normal load commands stay. This closes Python
 exception cleanup ordering; it is separate from the signal-handler and
 SIGKILL cases above. Raw/control details are in the
-[test cleanup analysis](../../experiments/testclean/analysis.md#collector-interruption-repair-2026-11-19).
+[test cleanup analysis](../../../experiments/testclean/analysis.md#collector-interruption-repair-2026-11-19).
 
 ## A stopped wait looks like a finished one in Pueue
 
@@ -192,7 +192,7 @@ the commands had their own sessions and wrote final producer results through
 The remaining six wrappers also finalized in pairs without rerunning Source.
 Exact producer-result and queue-end times, free-space observations and all
 partial/final data are retained in
-[production-20261124](../../experiments/usecases/update-stream-20261124/production-20261124/analysis.md).
+[production-20261124](../../../experiments/usecases/update-stream-20261124/production-20261124/analysis.md).
 A Paused label describes the wrapper; it does not establish that the separate
 producer session has stopped. No image, kernel or guest setting changed.
 
@@ -224,4 +224,4 @@ nested-session structure,not an arbitrary unrecorded process-creation proof.
 Coordinator02:46UTC authorized one corrected full cohort only for this named
 runner defect. The component,benchmark,images,settings and legitimate parallel
 jobs remain unchanged;quiet-host reruns are not authorized.
-**Procfs exit observation (2026-11-28).** A task can disappear after opening /proc/PID/stat and before reading it: nginx cohort2159 got ESRCH/ProcessLookupError in the shutdown observer, which caught only ENOENT/FileNotFoundError. The timed stock arm and response checks had completed, but final result/drain JSON was not written. Handle both disappearance errors as exited tasks. Repair6016cfcd86 and continuation2162 reused9valid arms and replaced only the failed stock arm; full original evidence remains in [the named-defect record](../../experiments/usecases/uc1-specialized/nginx-http-20261128/drain-observer-bug.md).
+**Procfs exit observation (2026-11-28).** A task can disappear after opening /proc/PID/stat and before reading it: nginx cohort2159 got ESRCH/ProcessLookupError in the shutdown observer, which caught only ENOENT/FileNotFoundError. The timed stock arm and response checks had completed, but final result/drain JSON was not written. Handle both disappearance errors as exited tasks. Repair6016cfcd86 and continuation2162 reused9valid arms and replaced only the failed stock arm; full original evidence remains in [the named-defect record](../../../experiments/usecases/uc1-specialized/nginx-http-20261128/drain-observer-bug.md).

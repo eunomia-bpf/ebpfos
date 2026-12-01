@@ -76,7 +76,7 @@ no verifier or new memory contract was introduced.
 
 ## Related lessons
 
-[Integer-field value transport](integer-field-address-bits-versus-pointer-authority.md), [prototype helper shadowing](../../docs/lessons/px2-prototype-helper-import-shadowing.md), [frozen compiler inputs](../../docs/lessons/frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers), [materializer lookup](materializer-method-hid-body-helper.md), [combined CR3 site](combined-cr3-source-site-contract.md).
+[Integer-field value transport](integer-field-address-bits-versus-pointer-authority.md), [prototype helper shadowing](../../docs/dev/lessons/px2-prototype-helper-import-shadowing.md), [frozen compiler inputs](../../docs/dev/lessons/frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers), [materializer lookup](materializer-method-hid-body-helper.md), [combined CR3 site](combined-cr3-source-site-contract.md).
 
 ## Saved hub pipeline recurrence, 2026-10-09
 

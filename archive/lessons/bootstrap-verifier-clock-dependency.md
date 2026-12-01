@@ -68,11 +68,11 @@ the permitted verifier changes. The fixture waits until the measured working bou
 Follow the loader's first operations, including
 diagnostic reads, before attributing an early crash to the program or JIT.
 Keep pre-timekeeping faults separate from the later
-[zero-resolution timing observation](../../docs/lessons/early-boot-timing-resolution.md) and from
+[zero-resolution timing observation](../../docs/dev/lessons/early-boot-timing-resolution.md) and from
 [file-descriptor publication dependencies](bootstrap-file-descriptor-publication.md).
 
 Retain an early console and bracket the suspected prerequisite on the same image. Separate host compilation failures, entry faults, analysis outcomes, JIT publication, execution and reclamation; the [key-data extract](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/key-data.csv) does so without turning an unreached negative control into a rejection.
 
 ## Related lessons
 
-[Already-admitted code versus a loader](bootstrap-code-and-loader-dependencies.md), [BTF and call registration](bootstrap-btf-call-registration.md), [descriptor publication](bootstrap-file-descriptor-publication.md), [early timing resolution](../../docs/lessons/early-boot-timing-resolution.md), [mutable compiler inputs](../../docs/lessons/frozen-compiler-header-layout.md).
+[Already-admitted code versus a loader](bootstrap-code-and-loader-dependencies.md), [BTF and call registration](bootstrap-btf-call-registration.md), [descriptor publication](bootstrap-file-descriptor-publication.md), [early timing resolution](../../docs/dev/lessons/early-boot-timing-resolution.md), [mutable compiler inputs](../../docs/dev/lessons/frozen-compiler-header-layout.md).

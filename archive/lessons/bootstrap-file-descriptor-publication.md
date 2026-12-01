@@ -24,4 +24,4 @@ Trace wrapper allocation/publication calls as well as core verification. Test pr
 
 ## Related lessons
 
-[bootstrap code and loader dependencies](bootstrap-code-and-loader-dependencies.md), [jit return thunk closure](jit-return-thunk-closure.md), [early boot timing resolution](../../docs/lessons/early-boot-timing-resolution.md).
+[bootstrap code and loader dependencies](bootstrap-code-and-loader-dependencies.md), [jit return thunk closure](jit-return-thunk-closure.md), [early boot timing resolution](../../docs/dev/lessons/early-boot-timing-resolution.md).

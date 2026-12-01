@@ -24,7 +24,7 @@ Inspect the submodule's actual branch and upstream before pushing. Confirm the k
 
 ## Related lessons
 
-[Shared checkout commits](../../docs/lessons/shared-checkout-commits.md), [changed vmlinux](changed-vmlinux.md), [unlocked carry contract](unlocked-bit-carry-contract.md).
+[Shared checkout commits](../../docs/dev/lessons/shared-checkout-commits.md), [changed vmlinux](changed-vmlinux.md), [unlocked carry contract](unlocked-bit-carry-contract.md).
 
 ## Cache-control publication recurrence, 2026-10-11
 

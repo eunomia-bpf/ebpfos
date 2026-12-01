@@ -3,7 +3,7 @@
 This extends [the first historical review](2026-10-10-lessons-review.md),
 whose source cutoff was [144d5fc8](https://github.com/eunomia-bpf/ebpfos/commit/144d5fc8),
 through [220aef4fb52e27b3a416c731848e0e0ff4f1d91b](https://github.com/eunomia-bpf/ebpfos/commit/220aef4fb52e27b3a416c731848e0e0ff4f1d91b).
-The grouped [index](../../docs/lessons.md) now contains **151 lessons**,
+The grouped [index](../../docs/dev/lessons.md) now contains **151 lessons**,
 including **31 additional files**. All 34 starting entries remain covered.
 Documentation-only formatting and indexing commits after the source cutoff
 publish this review; concurrent source findings after it belong to later updates.

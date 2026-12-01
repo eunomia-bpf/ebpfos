@@ -185,7 +185,7 @@ the stock CFG analysis; ordinary MAY_GOTO keeps its timed machinery. Raw:
 `results/p-protected-call-20261012/load-controls-scc/`. Both cycle controls
 are load-only; no fault or infinite native loop is executed.
 
-[llvm fence](llvm-fence.md), [execution context](../../docs/lessons/execution-context.md), [assembly stack and vectors](assembly-stack-and-vectors.md).
+[llvm fence](llvm-fence.md), [execution context](../../docs/dev/lessons/execution-context.md), [assembly stack and vectors](assembly-stack-and-vectors.md).
 
 
 ## Core atomic-OR retries, 2026-10-11

@@ -8,7 +8,7 @@ freezes the complete local include graph and both separate KVM controllers
 return zero. Sources, the reused C++ cut, selected IR, objects, commands,
 disassembly, stack sizes, complete read streams, verifier logs and serial
 output remain compressed. The recurrence updates the existing
-[header lesson](../../../../../../docs/lessons/frozen-compiler-header-layout.md).
+[header lesson](../../../../../../docs/dev/lessons/frozen-compiler-header-layout.md).
 
 The [fixed priority list](../integer-parser-verified-steps/priority.csv) ranks
 `__lookup_mnt` sixteenth: WK `20261011T175901Z`, load ID 13621, loop-bound

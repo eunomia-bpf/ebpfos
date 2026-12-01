@@ -24,4 +24,4 @@ Check envbuilder/Coder references before deleting development configuration. Pre
 
 ## Related lessons
 
-[workspace group oom](../../docs/lessons/workspace-group-oom.md), [canonical inputs tmp](canonical-inputs-tmp.md), [transitional removal](transitional-removal.md).
+[workspace group oom](../../docs/dev/lessons/workspace-group-oom.md), [canonical inputs tmp](canonical-inputs-tmp.md), [transitional removal](transitional-removal.md).

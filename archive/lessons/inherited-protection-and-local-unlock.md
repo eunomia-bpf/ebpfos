@@ -51,4 +51,4 @@ Test the same admitted program under both enabled and inherited-disabled IRQ sta
 
 [IRQ tokens](koperation-scalar-and-irq-token.md),
 [nested interrupt context](hardirq-nests-over-softirq.md),
-[execution context](../../docs/lessons/execution-context.md).
+[execution context](../../docs/dev/lessons/execution-context.md).

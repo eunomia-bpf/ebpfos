@@ -28,4 +28,4 @@ Pair an IRQ-disabled task with a real interrupt on the same waiting task and res
 
 ## Related lessons
 
-[Kernel-destination helper mismatch](user-write-helper-kernel-destination.md), [execution contexts](../../docs/lessons/execution-context.md), [store-prefix effects](nofault-store-prefix-effects.md), [user residency and sleeping](user-memory-residency-and-sleeping.md), [POSIX name collision](prototype-posix-link-name-collision.md).
+[Kernel-destination helper mismatch](user-write-helper-kernel-destination.md), [execution contexts](../../docs/dev/lessons/execution-context.md), [store-prefix effects](nofault-store-prefix-effects.md), [user residency and sleeping](user-memory-residency-and-sleeping.md), [POSIX name collision](prototype-posix-link-name-collision.md).

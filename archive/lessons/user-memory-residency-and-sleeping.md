@@ -24,4 +24,4 @@ Test untouched-but-mapped pages separately from resident and invalid pages. Reco
 
 ## Related lessons
 
-[user copy partial prefix](user-copy-partial-prefix.md), [execution context](../../docs/lessons/execution-context.md), [pointer roundtrip origin](pointer-roundtrip-origin.md).
+[user copy partial prefix](user-copy-partial-prefix.md), [execution context](../../docs/dev/lessons/execution-context.md), [pointer roundtrip origin](pointer-roundtrip-origin.md).

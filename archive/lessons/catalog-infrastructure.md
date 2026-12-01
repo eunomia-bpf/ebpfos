@@ -132,7 +132,7 @@
 - [Runtime packaging did not preserve compiled absolute paths](embedded-build-paths-in-runtime-bundle.md) — An executable bundle is not necessarily relocatable.
 - [A variable-length directory record used the wrong header size](variable-dirent-header-size.md) — A directory record with a trailing variable-length name must be parsed from the name field’s offset.
 - [Inherited pipe ends prevented a barrier from seeing child failure](inherited-barrier-pipe-writers-hid-child-failure.md) — A parent waiting for a child’s ready byte can block after that child exits if another process retains an unused write end of the pipe.
-- [A shared helper search path selected the wrong audit module](../../docs/lessons/px2-prototype-helper-import-shadowing.md) — Changing import order redirected postprocessing to WK's audit after the prototype's guest results were complete.
+- [A shared helper search path selected the wrong audit module](../../docs/dev/lessons/px2-prototype-helper-import-shadowing.md) — Changing import order redirected postprocessing to WK's audit after the prototype's guest results were complete.
 - [The declared-input map could not hold the planned workload](policy-map-capacity-versus-workload-scale.md) — A workload can be correct at small scale while its policy representation cannot encode the full planned input set.
 - [Multiline Make arguments gained leading whitespace](multiline-make-call-leading-whitespace.md) — A multiline Make call can pass indentation as literal argument bytes.
 - [Recursive evidence counts escaped direct-boot validation](recursive-evidence-count-versus-direct-validation.md) — A validator can count recursively discovered files while checking only direct boot directories.
@@ -218,16 +218,16 @@
 - [Another round’s cleanup deleted reused guest scratch](experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.
 - [A shared cleanup removed another lane’s route source](shared-source-cleanup-removal.md) — Shared source cleanup must preserve code another active lane still needs.
 - [Kernel callback signature propagation](kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
-- [Incomplete compiler snapshots broke header dependencies](../../docs/lessons/frozen-compiler-header-layout.md) — Missing, flattened or live-tree headers broke frozen comparisons; capture the selected relative dependency graph and retain preparation failures separately from admission.
+- [Incomplete compiler snapshots broke header dependencies](../../docs/dev/lessons/frozen-compiler-header-layout.md) — Missing, flattened or live-tree headers broke frozen comparisons; capture the selected relative dependency graph and retain preparation failures separately from admission.
 - [A retained encoder loaded an older shared library](frozen-tool-shared-library-drift.md) — The executable alone did not retain the patched BTF encoder implementation.
 - [A patch command skipped the ignored private source tree](patch-ignored-source-snapshot.md) — Successful invocation did not modify the encoder or kernel fixture source.
 - [The persistent vmlinux no longer matched the saved image](changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.
-- [One process OOM killed the whole Workspace](../../docs/lessons/workspace-group-oom.md) — cgroup group-kill policy enlarged the impact of competing compiler jobs.
+- [One process OOM killed the whole Workspace](../../docs/dev/lessons/workspace-group-oom.md) — cgroup group-kill policy enlarged the impact of competing compiler jobs.
 - [A guest memory panic did not increment the host OOM counter](guest-memory-without-host-oom.md) — QEMU returned zero after incomplete stock output and a guest memory deadlock; host counters stayed unchanged.
 - [Completed-record compression reduced stock-guest transport time](result-transport-compression.md) — Six real KVM transfers preserved all loader records; scoped gzip/zstd medians were 14.84/6.89 seconds, with whole-rerun timing pending.
 - [Raising the virtual UART clock did not speed up result transport](uart-clock-transport-control.md) — Exact KVM payload transfers slowed in the higher-clock control; automatic serial routing first produced only monitor output.
 - [Deleting the devcontainer broke the Workspace bootstrap](workspace-dev-image.md) — Repository cleanup removed an external Workspace configuration dependency.
-- [Shared disk filled with duplicate inputs and raw runs](../../docs/lessons/disk-pressure.md) — Canonical copies and small-file overhead exhausted the 125 GB volume.
+- [Shared disk filled with duplicate inputs and raw runs](../../docs/dev/lessons/disk-pressure.md) — Canonical copies and small-file overhead exhausted the 125 GB volume.
 - [Repinning copied a retained library onto itself](same-library-copy.md) — SameFileError stopped orchestration before the intended measurement.
 - [Kernel wording triggered an agent-session risk flag](agent-session-wording.md) — The recorded tooling interruption required clearer compiler and OS descriptions.
 - [Reused output directories retained an obsolete optional report](stale-output-files.md) — Absent input left old candidate-opcodes.tsv looking current.

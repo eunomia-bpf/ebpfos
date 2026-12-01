@@ -31,4 +31,4 @@ Compile the standalone translation unit with its actual includes and chosen libr
 
 ## Related lessons
 
-[LLVM compiler API compatibility](newer-mc-decoder-does-not-port-compiler-apis.md), [frozen header layout](../../docs/lessons/frozen-compiler-header-layout.md).
+[LLVM compiler API compatibility](newer-mc-decoder-does-not-port-compiler-apis.md), [frozen header layout](../../docs/dev/lessons/frozen-compiler-header-layout.md).

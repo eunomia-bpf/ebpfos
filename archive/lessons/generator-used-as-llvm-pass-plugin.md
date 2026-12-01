@@ -77,7 +77,7 @@ command logs, not compressed ELF plugins; treating one as a binary produces
 loads the existing ELF products in place. Neither failed preparation ran BPF.
 
 [PIC static-library linkage](pic-libbpf-shared-llvm-plugin.md),
-[compiler snapshot layout](../../docs/lessons/frozen-compiler-header-layout.md), and
+[compiler snapshot layout](../../docs/dev/lessons/frozen-compiler-header-layout.md), and
 [product generator boundary](product-generators.md).
 
 The October 12 [LGDT check/CSV](../../experiments/p-asm-files/lgdt-20261012.md)

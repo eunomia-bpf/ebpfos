@@ -5135,7 +5135,7 @@ The six measurement definitions, frozen kernel/C++ implementation and resource
 settings stay. No compiler, unit, kernel, image or guest is run, and new
 definition proofs remain zero. Existing green serializer/raw-row controls
 are unrelated and not replayed. The linked
-[lesson](../../docs/lessons/cmake-cached-launcher.md) records the cached-option
+[lesson](../../docs/dev/lessons/cmake-cached-launcher.md) records the cached-option
 behavior and its current configuration boundary without adding a new rule.
 The three 01-minimal dry runs were repeated in parallel after this new source
 change and compared against the original before files: every make and cmp

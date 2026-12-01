@@ -51,7 +51,7 @@ a host test correction, with no KVM or admission credit.
 
 ## Related lessons
 
-[Unlocked carry contract](unlocked-bit-carry-contract.md), [unnecessary admission gates](unnecessary-admission-gates.md), [unwired regression tests](unwired-regression-tests.md), [frozen compiler header layout](../../docs/lessons/frozen-compiler-header-layout.md).
+[Unlocked carry contract](unlocked-bit-carry-contract.md), [unnecessary admission gates](unnecessary-admission-gates.md), [unwired regression tests](unwired-regression-tests.md), [frozen compiler header layout](../../docs/dev/lessons/frozen-compiler-header-layout.md).
 
 
 ## Native runtime catalog counts, 2026-10-16

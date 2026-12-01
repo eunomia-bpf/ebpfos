@@ -11,7 +11,7 @@ lesson updates were read as chronological deltas. Data inventory inspection
 projects 29 changed run names, allocated bytes and raw statuses; it does
 not claim a fresh reading of every retained-data record.
 
-[AGENTS.md](../../AGENTS.md), the [Must read list](../../docs/lessons.md#must-read),
+[AGENTS.md](../../AGENTS.md), the [Must read list](../../docs/dev/lessons.md#must-read),
 [design](../../docs/design.md) and the current phase/lane table were read first.
 There are no product source, kernel gitlink, design or idiom changes in this
 fixed interval. Earlier eras, stopped-lane experiments and design pivots

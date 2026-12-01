@@ -57,6 +57,6 @@ objects must stay intact.
 
 ## Related lessons
 
-[Complete compiler snapshots](../../docs/lessons/frozen-compiler-header-layout.md),
+[Complete compiler snapshots](../../docs/dev/lessons/frozen-compiler-header-layout.md),
 [measurement identity drift](measurement-identity-drift.md),
-[shared disk pressure](../../docs/lessons/disk-pressure.md).
+[shared disk pressure](../../docs/dev/lessons/disk-pressure.md).

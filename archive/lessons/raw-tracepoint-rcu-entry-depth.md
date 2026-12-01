@@ -55,4 +55,4 @@ not establish the contracts of other entry mechanisms or NMI.
 
 ## Related lessons
 
-[Saved RCU qualifiers](rcu-pointer-qualifier-after-unlock.md), [inherited protection](inherited-protection-and-local-unlock.md), [execution contexts](../../docs/lessons/execution-context.md), [protocol observation phase](protocol-oracle-phase-state.md).
+[Saved RCU qualifiers](rcu-pointer-qualifier-after-unlock.md), [inherited protection](inherited-protection-and-local-unlock.md), [execution contexts](../../docs/dev/lessons/execution-context.md), [protocol observation phase](protocol-oracle-phase-state.md).

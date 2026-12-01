@@ -45,7 +45,7 @@ Exercise mapped zero, the source sentinel, the destination's existing word and t
 
 ## Related lessons
 
-[Store events versus final values](store-event-versus-final-value.md), [fault contracts](fault-semantics.md), [exception-table types](exception-table-types.md), [SMAP before fixup](../../docs/lessons/smap-before-exception-fixup.md).
+[Store events versus final values](store-event-versus-final-value.md), [fault contracts](fault-semantics.md), [exception-table types](exception-table-types.md), [SMAP before fixup](../../docs/dev/lessons/smap-before-exception-fixup.md).
 
 Raw: `results/px3-fault-conditional-store-20261010-01/`; its committed
 CSV extract is next to the prototype README. The destination was private

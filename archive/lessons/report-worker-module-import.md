@@ -35,6 +35,6 @@ Test worker submission before treating inventory publication as completed inspec
 
 ## Related lessons
 
-[Main-module state](python-main-module-state.md), [helper import shadowing](../../docs/lessons/px2-prototype-helper-import-shadowing.md), [publication before retention cleanup](raw-retention-before-data-publication.md).
+[Main-module state](python-main-module-state.md), [helper import shadowing](../../docs/dev/lessons/px2-prototype-helper-import-shadowing.md), [publication before retention cleanup](raw-retention-before-data-publication.md).
 
 The [October26 field-projection check and CSV](../experiments/compiler/p-verifier-scope-20261026/current-source/field-projection/analysis.md) repeats the host import problem with a direct CLI: importing the new field transport reaches the repository cache package before the repository root is on sys.path, yielding `ModuleNotFoundError: No module named 'tools'`. Setting the same repository import path before dependent imports fixes the CLI; the failed attempt starts no guest. The diagnostic extract distinguishes that host failure from the subsequent 25 successful KVM load comparisons.

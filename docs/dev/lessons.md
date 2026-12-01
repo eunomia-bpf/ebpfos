@@ -4,7 +4,7 @@
 
 - [Guest runtime object packing](lessons/runtime-object-packaging.md) — Packaging: compiler entry objects can be much larger than the measured runtime payload; reuse the existing packing and provider metadata when merging a component.
 
-Start with these operational lessons for the current work. Historical compiler and verification lessons record the behavior of their original cohorts; current check integration is specified by [verifier/README.md](../verifier/README.md). The grouped catalog below is a reference, not a reading assignment. Recurrences belong in the existing lesson; add a file only for a genuinely new problem.
+Start with these operational lessons for the current work. Historical compiler and verification lessons record the behavior of their original cohorts; current check integration is specified by [verifier/README.md](../../verifier/README.md). The grouped catalog below is a reference, not a reading assignment. Recurrences belong in the existing lesson; add a file only for a genuinely new problem.
 
 - [Shared checkout commits](lessons/shared-checkout-commits.md) — Process: explicit paths do not isolate foreign hunks within a shared file, and a failed ownership check must stop its dependent commit.
 - [Incremental rule loses its trigger](lessons/incremental-rule-loses-its-trigger.md) — Build: a `FORCE` target whose recipe runs an already-incremental stage re-does the whole corpus; declare the real inputs.
@@ -20,28 +20,28 @@ Start with these operational lessons for the current work. Historical compiler a
 - [A reused boot directory holds the previous attempt's receipt](lessons/reused-boot-directory-holds-the-previous-attempts-receipt.md) — Build: the export receipt in a reused boot folder can describe an earlier attempt and report success for a boot that printed nothing; compare each file's mtime with the attempt's start, and decide on the serial transcript.
 - [A resumed rung live can run on the wrong image](lessons/a-resumed-rung-live-can-run-on-the-wrong-image.md) — Build: the old join compared only the Native path; the repaired resume compares each attempt's saved input size/mtime before stages. Missing legacy observations stay unrecorded, and time ordering against current files cannot recover a historical image identity.
 - [The export manifest labels every admitted body trusted](lessons/export-manifest-labels-every-body-trusted.md) — Measurement: since the image began loading every body with `BPF_F_TRUSTED_KERNEL`, the exporter's manifest and per-batch `functions.csv` carry no verifier verdict (35,362 of 35,362 `trusted`), so a row built from them alone publishes `verified` blank even when the census of the same image verified 18,794 -- and blank reads as a zero unless the mechanism is known. A census directory is the verdict record; pass it as `--verdicts` **with the manifest as `--verdict-fallback`**, because without the fallback a census's lost definitions (1,751 `incomplete`, 2 `load_infrastructure`) fall through to `native` (running 26,866 -> 25,114, native 1 -> 1,753). The build-time half of the same number is a separate stage key, `--verification-census`, and `--resume` only fills keys a saved config lacks, so patch the run's `config.json` before publishing. 2026-11-20.
-- [Shared index maintenance](../archive/lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries) — Process: edit the live index by hand and preserve other lanes' entries.
-- [Whole-image course correction](../archive/lessons/whole-image-course-correction.md) — Process: pilots and documents support the whole-image compiler loop but do not replace it.
-- [Regressions first](../archive/lessons/regressions-before-new-rules.md) — Process: recover lost admissions before adding more compiler rules.
-- [Typed memory-model obligations](../archive/lessons/typed-memory-model.md) — Verification: field permission alone cannot establish stored-value type, lifetime or the current function's write authority.
-- [Runtime fallback](../archive/lessons/native-fallback.md) — Verification: matching output through native fallback does not establish static admission or compiled execution.
-- [Function and type safety units](../archive/lessons/function-type-safety-units.md) — Verification: component names cannot define write authority or layout compatibility.
-- [Source completion versus loop caps](../archive/lessons/loop-caps-short-io.md) — Verification: a compiler work limit cannot justify truncating Linux I/O, retries or cleanup.
-- [Synthetic entry contracts](../archive/lessons/synthetic-entry-memory.md) — Verification: NULL and bounded map arguments prove only the fixture's contract.
-- [Per-function compilation](../archive/lessons/per-function-compilation.md) — Compilation: measure own-body failures separately while retaining real callees and complete closure obligations.
-- [C++ product passes](../archive/lessons/product-generators.md) — Compilation: source and IR transformations belong in LLVM and BTF compiler passes rather than Python or regex generators.
-- [MC lifting versus assembly spelling](../archive/lessons/exact-text-assembly.md) — Lifting: decode instructions and kernel sections rather than matching template text.
-- [Machine effects](../archive/lessons/machine-flags-and-atomicity.md) — Lifting: preserve flags, operand widths, DF, neighboring bytes and atomicity as well as returned values.
-- [Indirect calls](../archive/lessons/indirect-callx.md) — Compilation: callx needs field prototypes, verifier and JIT support; code generation alone is not admission.
-- [Static-call bindings](../archive/lessons/static-call-bindings.md) — Compilation: an initial trampoline target does not close Linux's mutable binding.
-- [Generic idiom fixes](../archive/lessons/idiom-census-before-patches.md) — Compilation: distinguish source candidates from measured failures before designing a generic lowering.
-- [Cause-first failure clusters](../archive/lessons/failure-cause-clustering.md) — Compilation: crossing errors with complete idiom sets hides the largest common cause.
-- [Comparable measurement cohorts](../archive/lessons/measurement-identity-drift.md) — Measurement: changed inputs, recipes or execution windows cannot support one causal compiler delta.
-- [Partial stock checkpoints](../archive/lessons/partial-stock-cohort-scope.md) — Measurement: selected verdicts are feedback while whole-image admission and closure remain pending.
-- [Performance attribution](../archive/lessons/performance-attribution.md) — Measurement: compiler output, verifier work and workload timing support different claims.
-- [Timing across loaded copies](../archive/lessons/px2-resident-jit-timing-spread.md) — Measurement: narrow within-copy spreads can miss rankings that reverse between identical loaded copies.
-- [Durable canonical inputs](../archive/lessons/canonical-inputs-tmp.md) — Infrastructure: losing exact IR and traces prevents comparable reruns.
-- [Complete compiler snapshots](lessons/frozen-compiler-header-layout.md) — Infrastructure: capture relative dependencies and directory layout without mixing archived and live headers. [Fresh caller-build recurrence](../experiments/wk-whole-kernel/caller-input-replay/analysis.md) retains a stale helper-arity refusal and the checked image argument repair.
+- [Shared index maintenance](../../archive/lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries) — Process: edit the live index by hand and preserve other lanes' entries.
+- [Whole-image course correction](../../archive/lessons/whole-image-course-correction.md) — Process: pilots and documents support the whole-image compiler loop but do not replace it.
+- [Regressions first](../../archive/lessons/regressions-before-new-rules.md) — Process: recover lost admissions before adding more compiler rules.
+- [Typed memory-model obligations](../../archive/lessons/typed-memory-model.md) — Verification: field permission alone cannot establish stored-value type, lifetime or the current function's write authority.
+- [Runtime fallback](../../archive/lessons/native-fallback.md) — Verification: matching output through native fallback does not establish static admission or compiled execution.
+- [Function and type safety units](../../archive/lessons/function-type-safety-units.md) — Verification: component names cannot define write authority or layout compatibility.
+- [Source completion versus loop caps](../../archive/lessons/loop-caps-short-io.md) — Verification: a compiler work limit cannot justify truncating Linux I/O, retries or cleanup.
+- [Synthetic entry contracts](../../archive/lessons/synthetic-entry-memory.md) — Verification: NULL and bounded map arguments prove only the fixture's contract.
+- [Per-function compilation](../../archive/lessons/per-function-compilation.md) — Compilation: measure own-body failures separately while retaining real callees and complete closure obligations.
+- [C++ product passes](../../archive/lessons/product-generators.md) — Compilation: source and IR transformations belong in LLVM and BTF compiler passes rather than Python or regex generators.
+- [MC lifting versus assembly spelling](../../archive/lessons/exact-text-assembly.md) — Lifting: decode instructions and kernel sections rather than matching template text.
+- [Machine effects](../../archive/lessons/machine-flags-and-atomicity.md) — Lifting: preserve flags, operand widths, DF, neighboring bytes and atomicity as well as returned values.
+- [Indirect calls](../../archive/lessons/indirect-callx.md) — Compilation: callx needs field prototypes, verifier and JIT support; code generation alone is not admission.
+- [Static-call bindings](../../archive/lessons/static-call-bindings.md) — Compilation: an initial trampoline target does not close Linux's mutable binding.
+- [Generic idiom fixes](../../archive/lessons/idiom-census-before-patches.md) — Compilation: distinguish source candidates from measured failures before designing a generic lowering.
+- [Cause-first failure clusters](../../archive/lessons/failure-cause-clustering.md) — Compilation: crossing errors with complete idiom sets hides the largest common cause.
+- [Comparable measurement cohorts](../../archive/lessons/measurement-identity-drift.md) — Measurement: changed inputs, recipes or execution windows cannot support one causal compiler delta.
+- [Partial stock checkpoints](../../archive/lessons/partial-stock-cohort-scope.md) — Measurement: selected verdicts are feedback while whole-image admission and closure remain pending.
+- [Performance attribution](../../archive/lessons/performance-attribution.md) — Measurement: compiler output, verifier work and workload timing support different claims.
+- [Timing across loaded copies](../../archive/lessons/px2-resident-jit-timing-spread.md) — Measurement: narrow within-copy spreads can miss rankings that reverse between identical loaded copies.
+- [Durable canonical inputs](../../archive/lessons/canonical-inputs-tmp.md) — Infrastructure: losing exact IR and traces prevents comparable reruns.
+- [Complete compiler snapshots](lessons/frozen-compiler-header-layout.md) — Infrastructure: capture relative dependencies and directory layout without mixing archived and live headers. [Fresh caller-build recurrence](../../experiments/wk-whole-kernel/caller-input-replay/analysis.md) retains a stale helper-arity refusal and the checked image argument repair.
 - [Shared disk pressure](lessons/disk-pressure.md) — Infrastructure: reuse canonical inputs and compress raw outputs, retaining evidence until analysis and CSV are pushed.
 - [A missing kernel token starts a 1–1.4 GB download](lessons/kernel-object-read-fetches-1gb.md) — Infrastructure: the `kernel` submodule is a `blob:none` partial clone, so `cat-file`/`show`/`log -p` on an object it lacks lazy-fetches and an interrupted fetch leaves a temporary pack; set `GIT_NO_LAZY_FETCH=1` and read upstream content from the retained patch files.
 - [Workspace OOM scope](lessons/workspace-group-oom.md) — Infrastructure: distinguish process loss and group kills from compiler or verifier rejection.
@@ -53,19 +53,19 @@ Start with these operational lessons for the current work. Historical compiler a
 - [One make per build tree, and compiling one object counts](lessons/one-make-per-build-tree.md) — a lane's own `make kernel/bpf/verifier.o` rebuilt objtool while a queued native build ran, and that build died on a missing `.vmlinux.export.o`.
 - [pipeline_run.sh has no dry-run mode](lessons/pipeline-run-has-no-dry-run.md) — Build: extra words after the output path become make targets, so an appended `--dry-run-flag` ran `config` and `boot` for real and switched the tree for three minutes; the dry-run form is `make -n -f tools/aot/tree.mk … IMAGE_TARGETS="config boot" image`, and restoring a mislabeled tree is `tree config --rung <the rung the images are>`.
 
-One section per trap or learned fact; related records share a topic file. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
+One section per trap or learned fact; related records share a topic file. Read after [the design](../design.md) and [the implementation plan](../implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
 ## Topic catalog
 
 The full entries are preserved in these topic catalogs and their linked lessons.
 
 - [Recent entries](lessons/catalog-recent.md)
-- [Compilation and lifting](../archive/lessons/catalog-compilation.md)
-- [Verification model](../archive/lessons/catalog-verification.md)
-- [Components and switching](../archive/lessons/catalog-components.md)
-- [Measurement](../archive/lessons/catalog-measurement.md)
-- [Infrastructure](../archive/lessons/catalog-infrastructure.md)
-- [Process](../archive/lessons/catalog-process.md)
+- [Compilation and lifting](../../archive/lessons/catalog-compilation.md)
+- [Verification model](../../archive/lessons/catalog-verification.md)
+- [Components and switching](../../archive/lessons/catalog-components.md)
+- [Measurement](../../archive/lessons/catalog-measurement.md)
+- [Infrastructure](../../archive/lessons/catalog-infrastructure.md)
+- [Process](../../archive/lessons/catalog-process.md)
 - [A component package keeps its compile-time types](lessons/component-package-keeps-its-compile-time-types.md) — Build: an empty-prerequisite rule ends the compile chain, so a recompiled frontend never reaches the packaged object and the loader rejects an extern whose array count changed.
 - [`versions.csv`'s `*_bytes` are characters of disassembly text](lessons/versions-bytes-are-disassembly-text.md) — `versions.py:300-301` sums `len(line)` over objdump output, so 5,483 for `alloc_pid` sits beside 318 instructions, a 2,632 B section and a 2,098 B image body; and reading the image's tier table to `_end` instead of `__ebpfos_aot_tiers_end` yields 57,151 rows instead of 43,657.
 - [The loader's `linked`/`restored` lines count programs, the receipt counts entries](lessons/loader-linked-lines-count-programs-not-entries.md) — A table-published selected body prints `linked 0`/`restored 0` while its receipt reads `linked_entries 1`: `linked_count` skips `table_only` entries and `entry_bound()` does not. Read the receipt, and `linked_operations`, before calling a publication empty.

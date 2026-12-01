@@ -6,7 +6,7 @@ This extends [LS's October 6–10 collection](2026-10-06-to-now-problems.md)
 from `d3f05b5f` through
 [e9c50b0432f96483de3ea6e566f1c1bbb50c4343](https://github.com/eunomia-bpf/ebpfos/commit/e9c50b0432f96483de3ea6e566f1c1bbb50c4343).
 H1 still owns [pre-October history](before-2026-10-problems.md); H2 owns
-[October 1–6](2026-10-01-to-06-problems.md). The [grouped index](../../docs/lessons.md)
+[October 1–6](2026-10-01-to-06-problems.md). The [grouped index](../../docs/dev/lessons.md)
 retains all eras and concurrent entries. The source boundary is fixed;
 later prototype/compiler findings indexed during delivery are outside this
 review rather than silently included in its evidence claims.

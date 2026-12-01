@@ -110,7 +110,7 @@ address. Raw: `results/sc-native-delay-identities-20261012/` (compressed).
 
 ## Related lessons
 
-[Loaded addresses and pointer authority](loaded-pointer-is-scalar.md), [constant storage address chains](constant-storage-address-chains.md), [per-function units](per-function-compilation.md), [compiler snapshot dependencies](../../docs/lessons/frozen-compiler-header-layout.md).
+[Loaded addresses and pointer authority](loaded-pointer-is-scalar.md), [constant storage address chains](constant-storage-address-chains.md), [per-function units](per-function-compilation.md), [compiler snapshot dependencies](../../docs/dev/lessons/frozen-compiler-header-layout.md).
 
 
 ## Registry dependency references, 2026-10-13

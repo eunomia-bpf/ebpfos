@@ -4,9 +4,9 @@ An x86 exception-table entry does not make every numeric address recoverable. A 
 
 ## What happened
 
-On 2026-10-10 [56d13791](https://github.com/eunomia-bpf/ebpfos/commit/56d13791) recorded the failed and corrected controls below. The running image was dirty Linux `7.1.8-00269-gb809cfaaf37b` #63 in four-vCPU KVM; components used Clang 18.1.3/BPF v3. The [committed extract](../../experiments/proto/archive/native-abi/untrusted-btf-faults/measurements.csv) marks run 01 as incomplete.
+On 2026-10-10 [56d13791](https://github.com/eunomia-bpf/ebpfos/commit/56d13791) recorded the failed and corrected controls below. The running image was dirty Linux `7.1.8-00269-gb809cfaaf37b` #63 in four-vCPU KVM; components used Clang 18.1.3/BPF v3. The [committed extract](../../../experiments/proto/archive/native-abi/untrusted-btf-faults/measurements.csv) marks run 01 as incomplete.
 
-The [untrusted BTF fault prototype](../../experiments/proto/archive/native-abi/untrusted-btf-faults/analysis.md)
+The [untrusted BTF fault prototype](../../../experiments/proto/archive/native-abi/untrusted-btf-faults/analysis.md)
 first included NULL alongside native kernel guard-page addresses. In real
 KVM, its native `EX_TYPE_UACCESS` MOV oopsed at `native_load+0xf` on address
 zero. The two compiled programs had admitted, but their NULL input was never
@@ -31,7 +31,7 @@ An exception record alone therefore does not promise recovery for every
 numeric address; the instruction's address class and entry flags matter.
 The module's MOV had AC clear, as shown by its saved EFLAGS.
 
-The [inspected x86 fault path](../../kernel/arch/x86/mm/fault.c) explains the native oops. The final kernel-range control confirmed a genuinely unmapped `vmalloc`
+The [inspected x86 fault path](../../../kernel/arch/x86/mm/fault.c) explains the native oops. The final kernel-range control confirmed a genuinely unmapped `vmalloc`
 guard and seven crossing reads. Native type-3 recovery retained the
 initialized value with fault flag 1, while compiled untrusted BTF reads
 returned zero. All 1,280 compiled calls completed in run 02. This does not
@@ -44,7 +44,7 @@ Restricting this diagnostic to confirmed kernel-range faults allowed comparison 
 
 ## Decision and rule location
 
-For P4 in [design.md](../design.md), preserve the source access protocol,
+For P4 in [design.md](../../design.md), preserve the source access protocol,
 address classification and exception continuation together. Use Linux's
 matching user/kernel access primitive when that is the source operation.
 Extending one successful kernel-address fixup to NULL would change its
@@ -56,4 +56,4 @@ Record the faulting instruction, address class and saved flags before assuming t
 
 ## Related lessons
 
-[Source fault semantics](../../archive/lessons/fault-semantics.md), [exception-table types](../../archive/lessons/exception-table-types.md), [signed-load dump modes](../../archive/lessons/signed-probe-dump-modes.md), [guest failure attribution](../../archive/lessons/interleaved-serial-records.md).
+[Source fault semantics](../../../archive/lessons/fault-semantics.md), [exception-table types](../../../archive/lessons/exception-table-types.md), [signed-load dump modes](../../../archive/lessons/signed-probe-dump-modes.md), [guest failure attribution](../../../archive/lessons/interleaved-serial-records.md).

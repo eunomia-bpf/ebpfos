@@ -37,4 +37,4 @@ Exercise the helper from the real CLI identity with a pending marker, rather tha
 
 ## Related lessons
 
-[offline cache validity](offline-cache-validity.md), [test snapshot runtime fixtures](test-snapshot-runtime-fixtures.md), [duplicate image batches](../../docs/lessons/duplicate-image-batches.md).
+[offline cache validity](offline-cache-validity.md), [test snapshot runtime fixtures](test-snapshot-runtime-fixtures.md), [duplicate image batches](../../docs/dev/lessons/duplicate-image-batches.md).

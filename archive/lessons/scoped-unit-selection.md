@@ -37,7 +37,7 @@ correctly cannot repair extraction at the wrong prototype stage.
 
 ## Related lessons
 
-[Per-function units](per-function-compilation.md), [prepared inventory identity](px2-prepared-inventory.md), [duplicate image batches](../../docs/lessons/duplicate-image-batches.md), [shared disk pressure](../../docs/lessons/disk-pressure.md).
+[Per-function units](per-function-compilation.md), [prepared inventory identity](px2-prepared-inventory.md), [duplicate image batches](../../docs/dev/lessons/duplicate-image-batches.md), [shared disk pressure](../../docs/dev/lessons/disk-pressure.md).
 
 ## Configured source selection recurrence, October26
 

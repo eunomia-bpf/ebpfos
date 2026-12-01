@@ -74,7 +74,7 @@ Measure missed links with small real member sets and inspect when bodies are mat
 
 ## Related lessons
 
-[Recursive source walks](repeated-recursive-source-closure-walks.md), [evidence-cache validity](offline-cache-validity.md), [actual retained source closure](retained-local-closure.md), [host memory kills](../../docs/lessons/workspace-group-oom.md), [materializer name lookup](materializer-method-hid-body-helper.md), [result readiness](result-manifest-before-payload-completion.md).
+[Recursive source walks](repeated-recursive-source-closure-walks.md), [evidence-cache validity](offline-cache-validity.md), [actual retained source closure](retained-local-closure.md), [host memory kills](../../docs/dev/lessons/workspace-group-oom.md), [materializer name lookup](materializer-method-hid-body-helper.md), [result readiness](result-manifest-before-payload-completion.md).
 
 The [October31 alias extraction follow-up](../experiments/p-compiler/lazy-function-aliases/analysis.md)
 compares direct and addressed aliases, pointer-result contracts, closures and

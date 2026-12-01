@@ -24,4 +24,4 @@ Resolve source/destination identity before copying retained dependencies. Preser
 
 ## Related lessons
 
-[canonical inputs tmp](canonical-inputs-tmp.md), [disk pressure](../../docs/lessons/disk-pressure.md), [measurement identity drift](measurement-identity-drift.md).
+[canonical inputs tmp](canonical-inputs-tmp.md), [disk pressure](../../docs/dev/lessons/disk-pressure.md), [measurement identity drift](measurement-identity-drift.md).

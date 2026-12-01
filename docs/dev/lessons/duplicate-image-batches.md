@@ -4,7 +4,7 @@ Owner lanes running their own image-wide batches multiply the memory and disk co
 
 ## What happened
 
-The starting lessons name V/P [574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) and U [92b72088](https://github.com/eunomia-bpf/ebpfos/commit/92b72088) as competing full-run evidence associated with OOM kills. [Implementation lane rules](../../archive/history/2026-10-25-implementation-before-organization.md) now reserve full runs to WK. The [WK archive](../../archive/history/2026-10-10-wk-whole-kernel-rounds.md) describes bounded LLVM readers, four-vCPU/4-GiB guests and sequential watcher benchmarks. The OOM attribution is inherited from the original index; this lane has not reproduced the kill.
+The starting lessons name V/P [574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) and U [92b72088](https://github.com/eunomia-bpf/ebpfos/commit/92b72088) as competing full-run evidence associated with OOM kills. [Implementation lane rules](../../../archive/history/2026-10-25-implementation-before-organization.md) now reserve full runs to WK. The [WK archive](../../../archive/history/2026-10-10-wk-whole-kernel-rounds.md) describes bounded LLVM readers, four-vCPU/4-GiB guests and sequential watcher benchmarks. The OOM attribution is inherited from the original index; this lane has not reproduced the kill.
 
 ## Root cause
 
@@ -16,13 +16,13 @@ Independent full batches simplify local experiments but increase peak RAM, guest
 
 ## Decision and rule location
 
-[Implementation Current phase](../../archive/history/2026-10-25-implementation-before-organization.md) says WK is the only full run. Focused checks cover only touched functions; execution claims require the actual execution records.
+[Implementation Current phase](../../../archive/history/2026-10-25-implementation-before-organization.md) says WK is the only full run. Focused checks cover only touched functions; execution claims require the actual execution records.
 
 ## Notice it early
 
 Inspect running image readers and guest launchers before starting a diagnostic. Derive a bounded target set from WK rows and leave the final full-image count to WK.
 
-The [October 11 matching-L1 regression checkpoint/CSV](../../archive/history/wk-runs/wk-20261011T175901Z-regression-checkpoint.md)
+The [October 11 matching-L1 regression checkpoint/CSV](../../../archive/history/wk-runs/wk-20261011T175901Z-regression-checkpoint.md)
 repeats a process-inventory trap: searching all `ps args` text counts the
 diagnostic shell containing that same search string as another watcher.
 Its publication assertion stops without deleting raw or launching a batch.
@@ -42,24 +42,24 @@ or new compiler, verifier or JIT check.
 
 ## Related lessons
 
-The [TRAP compression diagnostic/CSV](../../experiments/p-asm-files/trap-cluster-20261012.md)
+The [TRAP compression diagnostic/CSV](../../../experiments/p-asm-files/trap-cluster-20261012.md)
 repeats the command-text self-match during an interruption: the selector
 matched its own bash, so its Python helper also ended with SIGTERM (143).
 The intended experiments verifier ended with the same status; raw remained.
 Use the recorded process identity for interruption, rather than searching
 script text that contains the selector. No watcher or guest was targeted.
 
-[workspace group oom](workspace-group-oom.md), [disk pressure](disk-pressure.md), [zero gain probes](../../archive/lessons/zero-gain-probes.md).
+[workspace group oom](workspace-group-oom.md), [disk pressure](disk-pressure.md), [zero gain probes](../../../archive/lessons/zero-gain-probes.md).
 
 ## Unstarted scoped backlog, October 14
 
-The [22-plan consolidation/CSVs](../../archive/history/wk-runs/wk-busybox-queue-consolidation-20261014.md) finds that serial scheduling can still defer the useful latest-code measurement behind many obsolete intermediate combinations. None of these 22 plans executed. Their waiting processes are retired while exact plans remain marked superseded; one latest committed compiler/image waits for the active cohort's audited push and retirement. The initial CLI control reproduces an ignored superseded state; nine queue controls, the complete 33-test suite and all 22 actual plan replays pass after the launcher recognizes it. Both active batches keep their pins. The eventual delta is explicitly combined; no isolated intermediate experiment or new admission is invented.
+The [22-plan consolidation/CSVs](../../../archive/history/wk-runs/wk-busybox-queue-consolidation-20261014.md) finds that serial scheduling can still defer the useful latest-code measurement behind many obsolete intermediate combinations. None of these 22 plans executed. Their waiting processes are retired while exact plans remain marked superseded; one latest committed compiler/image waits for the active cohort's audited push and retirement. The initial CLI control reproduces an ignored superseded state; nine queue controls, the complete 33-test suite and all 22 actual plan replays pass after the launcher recognizes it. Both active batches keep their pins. The eventual delta is explicitly combined; no isolated intermediate experiment or new admission is invented.
 
 2026-10-18 scheduling recurrence:the whole-image supervisor's compiler key
 included receipt reporters and Python tests. Two actual ledger-only commits
 changed that key even though source lowering/load inputs did not change.
 After the12-hour cadence window,this could schedule redundant inventory work.
-The [observed comparison and repair](../../archive/history/wk-runs/wk-refresh-reporting-20261018/analysis.md)
+The [observed comparison and repair](../../../archive/history/wk-runs/wk-refresh-reporting-20261018/analysis.md)
 omit only known reporting/supervision modules and tests,retain the real native
 storage rule's invalidation,and recompute an adopted old pin under the same
 projection. Eight host methods pass. Only the supervisor is replaced;the
@@ -71,19 +71,19 @@ that failed assertion left two adopting supervisors,though neither started
 a duplicate compiler. The extra owner was terminated and the supervisor now
 holds one nonblocking exclusive lease. The corrected restart retains the
 Popen handle through readiness and terminates that exact child on failure.
-The [adoption receipt and9 host controls](../../archive/history/wk-runs/wk-refresh-reporting-20261018/analysis.md)
+The [adoption receipt and9 host controls](../../../archive/history/wk-runs/wk-refresh-reporting-20261018/analysis.md)
 retain the mistake and correction;the original compiler/KVM never stops.
 
 After that census actually completed,the fixed-raw frontier/hint watchers would
 remain on its final batch while the sole supervisor started the next epoch.
-The [epoch-follow repair and18 controls](../../archive/history/wk-runs/wk-reporting-epoch-follow-20261018/analysis.md)
+The [epoch-follow repair and18 controls](../../../archive/history/wk-runs/wk-reporting-epoch-follow-20261018/analysis.md)
 follow only a successor with a published batch,include run identity in the
 report cursor,and give each hint epoch separate CSV shards. A newly launched
 but unpublished census does not erase the completed hint frontier. This
 changes reporting only;the one compiler and its content-addressed caches
 continue without another full run.
 
-The [October19 accounting cleanup/readback](../../experiments/eval/agent-evolution-memory-20261018/accounting/analysis.md)
+The [October19 accounting cleanup/readback](../../../experiments/eval/agent-evolution-memory-20261018/accounting/analysis.md)
 finds a different worker-lifetime failure: the yielded execution session can no
 longer be resumed, no cleaner process matches its exact argv, and its output
 log is empty. All9 duplicate guest exports and the build still exist. The cause
@@ -102,7 +102,7 @@ Measurement retries now retain that stage's old log, command and memory record
 before running again. A focused control executes a real host command and
 checks both retained output and the new exit receipt. The native preparation
 and full test run restart with file-backed output, independent process
-sessions and explicit exit records. [Measurement controls](../../experiments/measure/ladder/runs.csv).
+sessions and explicit exit records. [Measurement controls](../../../experiments/measure/ladder/runs.csv).
 
 The 07:38 UTC storage restart killed the pending measurement test processes
 without an exit receipt. The restored Python environment also lacked pytest.
@@ -110,7 +110,7 @@ The first recovery attempt records that setup failure; installing the declared
 `requirements-test.txt` restores the test dependencies, and fresh focused
 controls pass before the full check restarts through the existing Makefile
 lock. Completed native builds and KVM controls are retained. The
-[measurement report](../../experiments/measure/ladder/analysis.md) records the
+[measurement report](../../../experiments/measure/ladder/analysis.md) records the
 interruption separately from compiler, verifier and execution outcomes.
 
 A later Workspace start also removed the user-installed test dependencies.
@@ -128,14 +128,14 @@ open. The existing recipe now supplies completed substep names to the same
 cadence. Focused controls retain the first failed receipt, permit one attempt
 for the new completion, and skip the unchanged declaration. The actual next
 native/AOT KVM pair matches BusyBox and virtio stdout/stderr; full-source
-compilation remains pending. The [startup milestone report](../../experiments/measure/rungs/01-minimal/2026-10-30-02/analysis.md)
+compilation remains pending. The [startup milestone report](../../../experiments/measure/rungs/01-minimal/2026-10-30-02/analysis.md)
 retains that scope and the first early-boot failure.
 
 
 2026-10-19 retention recurrence: a following hint reader had moved to the
 published successor in memory while its process arguments still named the
 older raw corpus. The active-input check correctly refused deletion on
-`2850325:argv`. The [restart and refusal evidence](../../archive/experiments/wk-whole-kernel/open-image/wk-open-image-20261019T194106Z/reader-retention/analysis.md)
+`2850325:argv`. The [restart and refusal evidence](../../../archive/experiments/wk-whole-kernel/open-image/wk-open-image-20261019T194106Z/reader-retention/analysis.md)
 retains the actual process arguments and replaces only that owned reader at
 the published successor. Do not weaken the reader protection or infer that a
 follow flag makes the original path safe to delete. The sole compiler/guest
@@ -146,7 +146,7 @@ argument and chooses only an epoch with a published batch. This avoids a
 stale process-argument retention pin;24 host controls retain the unpublished
 successor behavior. The guard itself is unchanged.
 
-The [October26 scope preparation and CSVs](../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/preparation/analysis.md) expose the same resource class inside focused argument readers. Two large readers end with SIGKILL; a completed reader reports a 7,601,944 KiB peak. This record has no host OOM attribution. Parsing retained output finds two truncated bitcode files, which remain raw with their diagnostics. Readers now process at most 256 units per process and reuse only parsed completed files or exact baseline inputs. The affected set comes from real imports, callbacks and event entries, while source closure stays separate. The sole WK census continues; these are option-class comparisons, not another full compiler census.
+The [October26 scope preparation and CSVs](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/preparation/analysis.md) expose the same resource class inside focused argument readers. Two large readers end with SIGKILL; a completed reader reports a 7,601,944 KiB peak. This record has no host OOM attribution. Parsing retained output finds two truncated bitcode files, which remain raw with their diagnostics. Readers now process at most 256 units per process and reuse only parsed completed files or exact baseline inputs. The affected set comes from real imports, callbacks and event entries, while source closure stays separate. The sole WK census continues; these are option-class comparisons, not another full compiler census.
 
 The W2 completion census repeated the lost-session case: the yielded session
 could no longer be resumed and no census controller remained. Its completed

@@ -124,7 +124,7 @@ The [index publication e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e
 also captured ten concurrently staged SC files and two SC index lines. The
 staged-path assertion detected those paths, but the shell continued after
 its failure and after a whitespace check failure. The following plain commit
-therefore included them. The [shared-checkout lesson](../../docs/lessons/shared-checkout-commits.md)
+therefore included them. The [shared-checkout lesson](../../docs/dev/lessons/shared-checkout-commits.md)
 records this recurrence separately from the two fixed-source related updates.
 LS's documentation checks do not validate the SC compiler changes or its
 execution claims. Foreign changes were preserved; no main history was reset,

@@ -18,7 +18,7 @@ The read-only representative receives the actual `init_mnt_ns.ns` member and cur
 
 The existing BTF-to-debug importer is shared with the typing pass rather than duplicated. A before/after control recovers 13 prototypes, one containing-object relation and nine field accesses with **identical typed bitcode**. Three embedded paths and eight metadata exclusions pass, as does full imported-parent layout matching. The existing 17-candidate whole-storage control still accepts four and excludes thirteen. Initial malformed synthetic BTF construction and unspecified pointer width were host test-setup errors, corrected before the passing controls; they receive no execution credit.
 
-The first private publication-helper invocation also hit the existing Python `types.so`/standard-library name collision before staging. The same helper ran successfully with `python3 -P`; no compiler or guest rerun was needed. The [existing lesson](../../../../docs/lessons/px2-prototype-helper-import-shadowing.md) and raw `host-publication.json.gz` record the host-only recovery.
+The first private publication-helper invocation also hit the existing Python `types.so`/standard-library name collision before staging. The same helper ran successfully with `python3 -P`; no compiler or guest rerun was needed. The [existing lesson](../../../../docs/dev/lessons/px2-prototype-helper-import-shadowing.md) and raw `host-publication.json.gz` record the host-only recovery.
 
 Production annotations added **0**, cumulative field/type total **1** (`__percpu_layout.current_task:nonnull`). The representative uses **two test-only checked `arg:trusted` parameter contracts**; the negative metadata control adds one synthetic RCU type tag. None changes a production field or reader fact.
 

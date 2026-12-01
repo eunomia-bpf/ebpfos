@@ -131,7 +131,7 @@ Four related updates link the split obligations or retain scope:
 [retired-object recovery](../lessons/retired-assembly-object-image-recovery.md),
 [actual signature records](../lessons/signature-btf-records.md),
 [selected checkpoint limits](../lessons/partial-stock-cohort-scope.md), and
-[shared-checkout commits](../../docs/lessons/shared-checkout-commits.md).
+[shared-checkout commits](../../docs/dev/lessons/shared-checkout-commits.md).
 The first lesson batch also captured another lane's index line before its
 `native-record-padding-and-debug-slices.md` target was committed. LS preserved
 the line, checked the owner's later

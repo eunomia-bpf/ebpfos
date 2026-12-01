@@ -1,6 +1,6 @@
 # Retained archive layout
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="archive-relocation"></a>
 <a id="archive-relocation--archiving-runners-can-break-repository-lookup"></a>
@@ -272,7 +272,7 @@ Render a report from live inputs and from the compact archive, comparing the act
 <a id="compact-archive-lost-report-metadata--related-lessons"></a>
 ## Related lessons
 
-[Publication before deletion](raw-retention-before-data-publication.md), [interrupted replay](interrupted-replay-request.md), [reader restart publication](reader-restart-unpublished-records.md), [archive overlay order](retained-archive-layout.md#archive-overlay-order), [disk pressure](../../docs/lessons/disk-pressure.md).
+[Publication before deletion](raw-retention-before-data-publication.md), [interrupted replay](interrupted-replay-request.md), [reader restart publication](reader-restart-unpublished-records.md), [archive overlay order](retained-archive-layout.md#archive-overlay-order), [disk pressure](../../docs/dev/lessons/disk-pressure.md).
 
 
 <a id="archive-overlay-order"></a>

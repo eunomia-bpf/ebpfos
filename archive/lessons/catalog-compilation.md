@@ -34,7 +34,7 @@
 
 - [An entry patch had no caller left to observe it](native-entry-caller-was-folded.md) — LLVM folded a noinline constant-return callee in its native caller; entry-switch success did not establish that call.
 
-- [Native padding is independent of function tracing](../../docs/lessons/native-entry-padding-is-not-ftrace.md) — LLVM keeps entry/prefix counters separate; its NOP encoding differs from stock text-patcher emulation.
+- [Native padding is independent of function tracing](../../docs/dev/lessons/native-entry-padding-is-not-ftrace.md) — LLVM keeps entry/prefix counters separate; its NOP encoding differs from stock text-patcher emulation.
 
 - [Function-view file types belong to one implementation](function-view-file-type-per-compilation-unit.md) — A header produced distinct file types across C units; a common owner preserves recognition and leases across producer/consumer reload.
 
@@ -303,7 +303,7 @@
 - [A literal address in bounds did not cover the complete read](mc-literal-needs-complete-access-span.md) — The MC access width had to fit the remaining section contents while zero-byte one-past address formation stayed valid.
 - [A named register crashed numeric assembly operand expansion](provider-retries-stopped-before-stock-load.md) — Numeric suffix conversion aborted inventory before stock loading; the later source repair did not replay the exact failed input.
 - [MC expressions outlived their parser context](mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
-- [LLVM JSON objects need explicit ownership when reused](../../docs/lessons/llvm-json-object-ownership.md) — Copy a stored object before moving it into output; repeated scoped requests retain their observations.
+- [LLVM JSON objects need explicit ownership when reused](../../docs/dev/lessons/llvm-json-object-ownership.md) — Copy a stored object before moving it into output; repeated scoped requests retain their observations.
 - [Replacing LLVM constant operands](llvm-constant-operand-replacement.md) — Let LLVM rebuild shared constants when changing address uses; direct operand edits corrupted whole-source packaging.
 - [Preprocessor callback state must outlive the plugin action](clang-preprocessor-callback-lifetime.md) — Own capture state across Clang action, consumer and preprocessor callback lifetimes.
 - [Instruction values alone did not preserve machine effects](machine-flags-and-atomicity.md) — Flags, widths, DF and LOCK semantics require exact lifting; September i32 flags use the same wrapped RMW result and refuse overflow-output substitution.

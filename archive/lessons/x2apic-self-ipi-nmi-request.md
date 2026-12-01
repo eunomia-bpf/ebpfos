@@ -55,4 +55,4 @@ Inspect the selected driver's emitted request, then observe the native handler's
 
 ## Related lessons
 
-[Same-program NMI suppression](private-stack-nmi-work-suppression.md), [private kernel-call module thunk](private-kernel-call-module-thunk.md), [interrupt component context](../../docs/lessons/execution-context.md), [GS ownership at NMI entry](gs-and-nmi-entry-state.md#nmi-interrupted-gs-owner).
+[Same-program NMI suppression](private-stack-nmi-work-suppression.md), [private kernel-call module thunk](private-kernel-call-module-thunk.md), [interrupt component context](../../docs/dev/lessons/execution-context.md), [GS ownership at NMI entry](gs-and-nmi-entry-state.md#nmi-interrupted-gs-owner).

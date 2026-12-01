@@ -812,7 +812,7 @@ The [immutable PELT readback/CSVs](../history/wk-runs/wk-sched-compiler-refresh-
 
 ## The selected emitter was absent from the scoped tool manifest,October17
 
-The [actual emitter inventory/readback](../history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/emitter-manifest.md) finds that active scheduler3931 already runs bpf-codegen successfully,but the scoped compiler manifest's fixed allowlist omits it. The current stage cache already hashes the executed binary,so this is not a demonstrated false-verdict reuse. It does prevent reconstructing the selected emitter from that manifest alone. The allowlist now includes the real emitter:both active inventories keep all36 prior hashes andadd exactly the65112-byte backend. Its bytes differ from SCH's retained host-control artifact despite the same tool name. Actual binaries andcommand evidence are compressed before cleanup;the active frozen identities are not rewritten,andfuture committed snapshots include the tool. This extends the [complete snapshot lesson](../../docs/lessons/frozen-compiler-header-layout.md) with an observed scoped manifest omission rather than crediting a new admission or changing a cache/verifier rule.
+The [actual emitter inventory/readback](../history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/emitter-manifest.md) finds that active scheduler3931 already runs bpf-codegen successfully,but the scoped compiler manifest's fixed allowlist omits it. The current stage cache already hashes the executed binary,so this is not a demonstrated false-verdict reuse. It does prevent reconstructing the selected emitter from that manifest alone. The allowlist now includes the real emitter:both active inventories keep all36 prior hashes andadd exactly the65112-byte backend. Its bytes differ from SCH's retained host-control artifact despite the same tool name. Actual binaries andcommand evidence are compressed before cleanup;the active frozen identities are not rewritten,andfuture committed snapshots include the tool. This extends the [complete snapshot lesson](../../docs/dev/lessons/frozen-compiler-header-layout.md) with an observed scoped manifest omission rather than crediting a new admission or changing a cache/verifier rule.
 
 
 ## Independent-body open boundary, October17
@@ -885,7 +885,7 @@ The same completed readback also checks the archived parser before deleting
 the build:flat Python extraction loses tools/kvm_guest.py at import,while
 preserving the frozen relative layout reproduces all328 batch rows. The
 [retirement readback](../history/wk-runs/wk-open-image-completed-20261018/retirement-readback.csv)
-extends the existing [complete snapshot lesson](../../docs/lessons/frozen-compiler-header-layout.md)
+extends the existing [complete snapshot lesson](../../docs/dev/lessons/frozen-compiler-header-layout.md)
 with this observed reader dependency;the refused import gets no execution
 credit,and the canonical inputs remain borrowed in place.
 

@@ -28,4 +28,4 @@ Treat parent and submodule remotes, checked-out refs and available access as sep
 
 ## Related lessons
 
-[Kernel upstream refs](submodule-upstream-ref.md), [shared checkout publication](../../docs/lessons/shared-checkout-commits.md), [authorization scope](artificial-authorization-stops.md).
+[Kernel upstream refs](submodule-upstream-ref.md), [shared checkout publication](../../docs/dev/lessons/shared-checkout-commits.md), [authorization scope](artificial-authorization-stops.md).

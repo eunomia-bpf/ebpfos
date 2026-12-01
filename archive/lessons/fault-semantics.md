@@ -16,7 +16,7 @@ native type-3 exception load retained its nonzero initialized destination
 and fault flag 1. Each matched its measured contract; the three contracts
 are not semantically interchangeable. Raw:
 `results/px3-untrusted-btf-faults-20261010-02/`. The failed native NULL
-control is documented separately in [SMAP before fixup](../../docs/lessons/smap-before-exception-fixup.md).
+control is documented separately in [SMAP before fixup](../../docs/dev/lessons/smap-before-exception-fixup.md).
 
 On 2026-10-10 [0a827ae8](https://github.com/eunomia-bpf/ebpfos/commit/0a827ae8) extended the control to signed/unsigned narrow loads and BPF v3/v4: sixteen admitted components, 6,656 compiled reads including 2,432 actual faults. Signed v4 saved two instructions for mapped sign extension but still returned zero on faults without the native sentinel or flag. [Signed-load analysis and extracts](../../experiments/proto/archive/native-abi/narrow-signed-faults/analysis.md) retain the separate contracts; [the dump-mode lesson](signed-probe-dump-modes.md) covers their representation difference. These are kernel guard/crossing fixtures, not reclamation evidence.
 

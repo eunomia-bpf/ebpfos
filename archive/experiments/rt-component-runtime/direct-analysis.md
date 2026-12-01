@@ -97,6 +97,6 @@ Publication `fa12ef3c5` also captured PX2's concurrent byte-width paragraph
 in the shared implementation plan, after an earlier diff showed only the RT
 row. That text remains preserved and is not validated by these RT results.
 The final raw directory retains `publication-commit.diff.gz`; the
-[existing shared-checkout lesson](../../../docs/lessons/shared-checkout-commits.md)
+[existing shared-checkout lesson](../../../docs/dev/lessons/shared-checkout-commits.md)
 records this recurrence. This is a documentation publication scope error,
 not another runtime test or a change to the KVM verdicts.

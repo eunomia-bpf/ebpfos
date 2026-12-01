@@ -26,7 +26,7 @@ List the state and effects a continuation must retain, and measure the actual re
 
 ## Related lessons
 
-[px2 loop proof work](px2-loop-proof-work.md), [loop caps short io](loop-caps-short-io.md), [execution context](../../docs/lessons/execution-context.md), [performance attribution](performance-attribution.md).
+[px2 loop proof work](px2-loop-proof-work.md), [loop caps short io](loop-caps-short-io.md), [execution context](../../docs/dev/lessons/execution-context.md), [performance attribution](performance-attribution.md).
 
 ## Actual bitmap LLVM cut, 2026-10-11
 

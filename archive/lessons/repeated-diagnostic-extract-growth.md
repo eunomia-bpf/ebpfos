@@ -26,4 +26,4 @@ Inspect total extract volume, sampled repeated values and per-member occurrence 
 
 ## Related lessons
 
-[Register traces versus results](verifier-register-traces-versus-key-data.md), [bounded previews](bounded-log-previews.md), [numbered failure reasons](numbered-failure-text-filter.md), [disk pressure](../../docs/lessons/disk-pressure.md).
+[Register traces versus results](verifier-register-traces-versus-key-data.md), [bounded previews](bounded-log-previews.md), [numbered failure reasons](numbered-failure-text-filter.md), [disk pressure](../../docs/dev/lessons/disk-pressure.md).

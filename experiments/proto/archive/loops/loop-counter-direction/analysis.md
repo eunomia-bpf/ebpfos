@@ -47,7 +47,7 @@ Cycles, load time and individual callee visit counts were not measured.
 module-name collision stopped host postprocessing. The import was repaired
 and the saved archive audited without another guest run; the preceding
 width prototype's same import was repaired too;
-[trap](../../../../../docs/lessons/px2-prototype-helper-import-shadowing.md).
+[trap](../../../../../docs/dev/lessons/px2-prototype-helper-import-shadowing.md).
 Canonical image/library used in place; no whole-image compilation or load.
 
 

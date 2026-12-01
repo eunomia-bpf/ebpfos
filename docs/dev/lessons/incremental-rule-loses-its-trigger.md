@@ -68,7 +68,7 @@ that mixed reader and an explicitly stale normal Source stage. Its first
 normal-stage assertion was wrong because all producer inputs were marked
 old; forcing work in that intercepted fixture corrected the test. Fresh
 normal image/census/live previews remain byte-identical. The
-[follow-up report](../../experiments/testclean/retained-mixed-entry-20261119.json)
+[follow-up report](../../../experiments/testclean/retained-mixed-entry-20261119.json)
 keeps both failures, the passing host control and the actual compiler-fixture
 scope; these are not new kernel/image executions.
 
@@ -84,4 +84,4 @@ scheduled the tail for roots whose current source still existed. Finish the
 current canonical unit graph and its existing collection before packaging a
 current-configuration census; preserve the retired data rather than aliasing
 suffixes or screening individual function names. The generated verdicts and
-scope are in the [KOPS report](../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-missing-symbol-class-refresh-job-732).
+scope are in the [KOPS report](../../../experiments/verifier/2026-11-08-raise-verified/kops/analysis.md#current-missing-symbol-class-refresh-job-732).

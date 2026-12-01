@@ -20,7 +20,7 @@ projection improves known pairing while public inputs, mutable writers and
 unknown residuals keep every binding incomplete. Eleven host variants pass;
 forced selection still refuses. Erased slots supply values without callable
 field prototypes or pointer authority. No KVM, new image discovery round or
-admission gain follows. The related [frozen-header lesson](../../docs/lessons/frozen-compiler-header-layout.md)
+admission gain follows. The related [frozen-header lesson](../../docs/dev/lessons/frozen-compiler-header-layout.md)
 moves the SC recurrence under dated evidence and preserves its unresolved
 transient header failure, matching later header and successful retry.
 

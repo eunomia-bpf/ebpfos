@@ -259,5 +259,5 @@
 - [Recording teardown did not establish when it happened](continuation-teardown-event-order.md) — Event order alone was insufficient; later scoped KVM continuation retained object identities and zero post-teardown policy deltas.
 - [A typed helper result did not prove single-instruction emission](typed-helper-versus-instruction-emission.md) — The per-CPU control’s JIT still called a native selector despite accepted pointer typing.
 - [Zero BPF stack storage still produced a machine frame](px2-jit-zero-stack-frames.md) — The stock x86 JIT’s prologue and epilogue remained even for tiny stackless BPF callees.
-- [Early boot clock differences hid loader work](../../docs/lessons/early-boot-timing-resolution.md) — Zero durations before the clocksource switch did not show free verification or JIT compilation.
+- [Early boot clock differences hid loader work](../../docs/dev/lessons/early-boot-timing-resolution.md) — Zero durations before the clocksource switch did not show free verification or JIT compilation.
 - [Thousands of sequential cases left one argument untested](multivariate-input-sampling.md) — Mixed-radix seeds stayed on one input axis and missed the decoder’s other return.

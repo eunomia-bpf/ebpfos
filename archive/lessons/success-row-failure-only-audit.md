@@ -37,4 +37,4 @@ Exercise reporting on admitted, rejected and not-checked rows, including absent 
 
 ## Related lessons
 
-[Partial cohort scope](partial-stock-cohort-scope.md), [own-body attribution](global-verification-attribution.md), [outcome columns](result-outcome-column-selection.md), [host versus guest failures](../../docs/lessons/px2-prototype-helper-import-shadowing.md).
+[Partial cohort scope](partial-stock-cohort-scope.md), [own-body attribution](global-verification-attribution.md), [outcome columns](result-outcome-column-selection.md), [host versus guest failures](../../docs/dev/lessons/px2-prototype-helper-import-shadowing.md).

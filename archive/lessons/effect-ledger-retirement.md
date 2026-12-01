@@ -125,7 +125,7 @@ keeps the returned drain function separate from code used during task exit;
 [exact serial recovery](interleaved-serial-records.md) preserves the notices
 that split source keys in this run.
 
-[switching rollback state](switching-rollback-state.md), [static call bindings](static-call-bindings.md), [execution context](../../docs/lessons/execution-context.md).
+[switching rollback state](switching-rollback-state.md), [static call bindings](static-call-bindings.md), [execution context](../../docs/dev/lessons/execution-context.md).
 
 ## Exit callbacks can produce work after task death and a callback barrier
 

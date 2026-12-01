@@ -1,6 +1,6 @@
 # Private frames, installed owners and matched sharing controls
 
-This documentation continuation reviews source **`594f665b0e70cfd69b983286f06a848d1ee407ee`**, following [the code/queued-owners review](2026-10-10-lessons-code-and-queued-owners-followup.md) at `b0e8b468`. It adds **one distinct lesson**, completes **seven current records** and updates **six related records**. Current compilation, stock checking, runtime ownership and measurement come first. The grouped [index](../../docs/lessons.md) is edited by hand; concurrent entries and removals are preserved. No script generates Markdown or the index.
+This documentation continuation reviews source **`594f665b0e70cfd69b983286f06a848d1ee407ee`**, following [the code/queued-owners review](2026-10-10-lessons-code-and-queued-owners-followup.md) at `b0e8b468`. It adds **one distinct lesson**, completes **seven current records** and updates **six related records**. Current compilation, stock checking, runtime ownership and measurement come first. The grouped [index](../../docs/dev/lessons.md) is edited by hand; concurrent entries and removals are preserved. No script generates Markdown or the index.
 
 ## Source coverage
 

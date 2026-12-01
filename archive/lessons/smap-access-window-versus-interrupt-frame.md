@@ -73,4 +73,4 @@ Record flags before entry, in the saved frame, live around callback work and aft
 ## Related lessons
 
 [Saved direction flag at interrupt entry](interrupt-direction-flag-versus-saved-frame.md),
-[SMAP before exception fixup](../../docs/lessons/smap-before-exception-fixup.md).
+[SMAP before exception fixup](../../docs/dev/lessons/smap-before-exception-fixup.md).

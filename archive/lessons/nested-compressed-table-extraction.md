@@ -24,7 +24,7 @@ Compare compressed and uncompressed representations of a table using the same sc
 
 ## Related lessons
 
-[Header recognition](headerless-result-tables.md), [outcome columns](result-outcome-column-selection.md), [streamed archive adapters](streaming-tar-text-wrapper.md), [bounded previews](bounded-log-previews.md), [disk pressure](../../docs/lessons/disk-pressure.md).
+[Header recognition](headerless-result-tables.md), [outcome columns](result-outcome-column-selection.md), [streamed archive adapters](streaming-tar-text-wrapper.md), [bounded previews](bounded-log-previews.md), [disk pressure](../../docs/dev/lessons/disk-pressure.md).
 
 ## Stage logs without an inner log suffix
 

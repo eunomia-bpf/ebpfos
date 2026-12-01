@@ -9,7 +9,7 @@ H1 owns [history through September](before-2026-10-problems.md), H2 owns
 [October 1–6](2026-10-01-to-06-problems.md), and LS owns this continuation
 of [October 6–10](2026-10-06-to-now-problems.md) plus the shared index.
 Later source findings remain outside this fixed review boundary even when
-their lessons are preserved in [the index](../../docs/lessons.md).
+their lessons are preserved in [the index](../../docs/dev/lessons.md).
 
 ## Review performed
 
@@ -77,7 +77,7 @@ records 1,854 admitted originals out of 7,810 prepared originals, with
 stops and five are unmeasured; seven auxiliary loads have six successes.
 Thirty-five saturated logs remain uncached. Its raw-only ID/scope recovery
 and stop before duplicate load groups repeat [prepared inventory](../lessons/px2-prepared-inventory.md)
-and [duplicate batches](../../docs/lessons/duplicate-image-batches.md), without a new
+and [duplicate batches](../../docs/dev/lessons/duplicate-image-batches.md), without a new
 whole-image result. Interrupted checks remain unmeasured.
 
 The private-stack and caller-bound controls repeat

@@ -38,4 +38,4 @@ Force migration between selection and use; check both old and executing CPU slot
 
 ## Related lessons
 
-[percpu delta](percpu-delta.md), [execution context](../../docs/lessons/execution-context.md).
+[percpu delta](percpu-delta.md), [execution context](../../docs/dev/lessons/execution-context.md).

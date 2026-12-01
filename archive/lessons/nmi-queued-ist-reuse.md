@@ -61,4 +61,4 @@ Record request acceptance, blocked/pending snapshots, body depth and saved frame
 
 ## Related lessons
 
-[Exception-return nesting](gs-and-nmi-entry-state.md#nmi-exception-return-live-stack), [partial-entry stack/root](gs-and-nmi-entry-state.md#nmi-partial-entry-stack-and-root), [execution context](../../docs/lessons/execution-context.md), [private stack guard](private-stack-entry-guard.md).
+[Exception-return nesting](gs-and-nmi-entry-state.md#nmi-exception-return-live-stack), [partial-entry stack/root](gs-and-nmi-entry-state.md#nmi-partial-entry-stack-and-root), [execution context](../../docs/dev/lessons/execution-context.md), [private stack guard](private-stack-entry-guard.md).

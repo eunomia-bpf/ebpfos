@@ -22,13 +22,13 @@
 - [Shared index edits lost or duplicated lesson entries](shared-index-maintenance.md#shared-document-rewrite-lost-entries) — Hand-edit the live index, search the exact target first and check both missing entries and duplicate occurrences.
 - [Pilots and documents displaced the whole-image compiler](whole-image-course-correction.md) — Local closures and extensive design work provided little whole-kernel progress.
 - [Splitting an idiom’s design and implementation delayed correction](split-idiom-ownership.md) — Per-CPU design and code needed one owner able to change both.
-- [Competing whole-image batches caused memory pressure](../../docs/lessons/duplicate-image-batches.md) — Independent full runs duplicated parsing and guests on the shared host.
+- [Competing whole-image batches caused memory pressure](../../docs/dev/lessons/duplicate-image-batches.md) — Independent full runs duplicated parsing and guests on the shared host.
 - [Testing rules with no expected admission gain](zero-gain-probes.md) — A plausible idiom fix could not move functions with other unresolved barriers.
 - [New rules accumulated while old admissions regressed](regressions-before-new-rules.md) — Broad pass cleanup and changed contracts could invalidate formerly admitted bodies.
 - [A successful retry inherited the failed base verdict](retry-selection-coverage-consistency.md) — Select and describe the actual admitted retry, including when the original root failed compilation.
 - [Removing an architecture required removing its consumers](transitional-removal.md) — Retired recipes and adapters could restore deleted transitional mechanisms.
 - [Checks without a safety property obstructed delivery](unnecessary-admission-gates.md) — Retired claim gates, signatures and byte-distinct role checks exceeded their properties; dry-run cleanup was not a guest result.
-- [Concurrent Git operations needed explicit-path commits and retries](../../docs/lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
+- [Concurrent Git operations needed explicit-path commits and retries](../../docs/dev/lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
 - [Adding timing overflowed the compact cause-ranked report](report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.
 - [A repeated report appended an inherited timing as another current result](repeated-report-inherited-timing.md) — Repeated formatting must replace the generated annotation while preserving prior raw timing and distinguishing a queued replay from a measurement.
 - [Native asm-goto flag outputs need a working oracle](asm-goto-native-flag-output.md) — The saved initial native flag-output mismatch remains distinct from the later explicit SETC comparison.

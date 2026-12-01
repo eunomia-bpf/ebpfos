@@ -44,7 +44,7 @@ Inspect sampled CSV values and total size, not only each split's size. Compare r
 
 ## Related lessons
 
-[Numbered failure text](numbered-failure-text-filter.md), [outcome-column selection](result-outcome-column-selection.md), [bounded previews](bounded-log-previews.md), [publication before deletion](raw-retention-before-data-publication.md), [disk pressure](../../docs/lessons/disk-pressure.md).
+[Numbered failure text](numbered-failure-text-filter.md), [outcome-column selection](result-outcome-column-selection.md), [bounded previews](bounded-log-previews.md), [publication before deletion](raw-retention-before-data-publication.md), [disk pressure](../../docs/dev/lessons/disk-pressure.md).
 
 The distinct [repeated-diagnostic lesson](repeated-diagnostic-extract-growth.md) records the 2026-10-10 `i-array-unified-20261005` extraction excess and exact-text aggregation repair. Removing register traces does not aggregate repeated relevant failure text.
 

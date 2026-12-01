@@ -47,7 +47,7 @@ Check whether a machine result is an address, offset or slot containing another 
 
 ## Related lessons
 
-[btf datasec pointer](btf-datasec-pointer.md), [loaded pointer is scalar](loaded-pointer-is-scalar.md), [execution context](../../docs/lessons/execution-context.md).
+[btf datasec pointer](btf-datasec-pointer.md), [loaded pointer is scalar](loaded-pointer-is-scalar.md), [execution context](../../docs/dev/lessons/execution-context.md).
 
 ## GS observations under the landed store rule
 

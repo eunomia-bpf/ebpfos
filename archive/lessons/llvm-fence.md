@@ -24,4 +24,4 @@ Compile barrier-containing IR early, inspect emitted operations and use ordering
 
 ## Related lessons
 
-[execution context](../../docs/lessons/execution-context.md), [typed memory model](typed-memory-model.md), [machine flags and atomicity](machine-flags-and-atomicity.md).
+[execution context](../../docs/dev/lessons/execution-context.md), [typed memory model](typed-memory-model.md), [machine flags and atomicity](machine-flags-and-atomicity.md).

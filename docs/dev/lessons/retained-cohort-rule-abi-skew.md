@@ -48,7 +48,7 @@ fixtures before trusting either side: the Nov-4 pair's own fixture carries no
 Evidence: `results/live-scope/current-rungs/retained-control-causes-20261105/`
 (matrix legs `guest-matrix-*`, old loader `guest-documented-oct30loader`,
 retained cohort `guest-refreshed`), analysis in
-[the current-rung report](../../experiments/aot/liveaot/current-rungs/analysis.md#retained-live-control-failures-after-the-2026-11-05-one-shot).
+[the current-rung report](../../../experiments/aot/liveaot/current-rungs/analysis.md#retained-live-control-failures-after-the-2026-11-05-one-shot).
 
 Rule: when a retained-input function check fails with a publication errno,
 identify the pair's kernel date and diff the loader's ABI-dependent lines

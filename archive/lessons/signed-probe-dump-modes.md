@@ -47,7 +47,7 @@ Inspect signed and unsigned byte/halfword/word loads separately, using mapped ne
 
 ## Related lessons
 
-[Unsigned dump normalization](translated-bytecode-load-modes.md), [source fault semantics](fault-semantics.md), [SMAP before fixup](../../docs/lessons/smap-before-exception-fixup.md), [placed fault metadata](jit-fault-fixup-placement.md).
+[Unsigned dump normalization](translated-bytecode-load-modes.md), [source fault semantics](fault-semantics.md), [SMAP before fixup](../../docs/dev/lessons/smap-before-exception-fixup.md), [placed fault metadata](jit-fault-fixup-placement.md).
 
 Raw: `results/px3-narrow-signed-faults-20261010-01/`; committed opcode
 and execution extracts are next to the prototype README. No product compiler,

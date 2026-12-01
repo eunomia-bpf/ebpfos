@@ -34,4 +34,4 @@ Pass a valid same-sized unrelated map to the result operation, for both NULL and
 
 ## Related lessons
 
-[Fault semantics](fault-semantics.md), [safe MSR fault status](msr-safe-fault-status.md), [execution context](../../docs/lessons/execution-context.md).
+[Fault semantics](fault-semantics.md), [safe MSR fault status](msr-safe-fault-status.md), [execution context](../../docs/dev/lessons/execution-context.md).

@@ -1,6 +1,6 @@
 # Register definitions, narrowed indices and queued ownership
 
-This continuation reviews source **`74626249036b515229ae197adf37722840372acb`**, following [the syscall/owners review](2026-10-10-lessons-syscall-owners-followup.md) at `ce2d5108`. It adds **two individual lessons**, completes **five current records** and updates **eight related records**. Compilation and verification come before runtime ownership and measurement. The grouped [index](../../docs/lessons.md) receives individual manual lines; no script writes Markdown or regenerates the index.
+This continuation reviews source **`74626249036b515229ae197adf37722840372acb`**, following [the syscall/owners review](2026-10-10-lessons-syscall-owners-followup.md) at `ce2d5108`. It adds **two individual lessons**, completes **five current records** and updates **eight related records**. Compilation and verification come before runtime ownership and measurement. The grouped [index](../../docs/dev/lessons.md) receives individual manual lines; no script writes Markdown or regenerates the index.
 
 ## Source coverage
 

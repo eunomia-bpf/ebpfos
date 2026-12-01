@@ -17,4 +17,4 @@ The existing host argument control checks absent/present/absent launcher
 selection for inherited and explicit worker counts, intercepting all actual
 configure/build processes. Queue1017 passes; the check establishes emitted
 arguments, not a compiled result. Details and limits are in the
-[cleanup report](../../experiments/testclean/analysis.md#cmake-launcher-cache-recurrence-2026-11-19).
+[cleanup report](../../../experiments/testclean/analysis.md#cmake-launcher-cache-recurrence-2026-11-19).

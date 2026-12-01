@@ -28,4 +28,4 @@ Compare register/immediate forms with unrelated full RDX live, partial accumulat
 
 ## Related lessons
 
-[Fixed-register coverage](fixed-register-operand-coverage.md), [operation discovery](mc-rule-without-image-binding.md), [narrow register facts](narrow-asm-input-upper-register-bits.md), [execution contexts](../../docs/lessons/execution-context.md), [descriptor identity](descriptor-id-drift.md).
+[Fixed-register coverage](fixed-register-operand-coverage.md), [operation discovery](mc-rule-without-image-binding.md), [narrow register facts](narrow-asm-input-upper-register-bits.md), [execution contexts](../../docs/dev/lessons/execution-context.md), [descriptor identity](descriptor-id-drift.md).

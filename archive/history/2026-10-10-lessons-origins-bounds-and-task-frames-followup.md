@@ -20,7 +20,7 @@ status projections, not a fresh reading of the whole retained-data ledger.
 The first projection assumed a `name` column and failed; inspecting the
 actual `run` schema repaired this read-only audit. No data was modified.
 
-[AGENTS.md](../../AGENTS.md), the 28-entry [Must read list](../../docs/lessons.md#must-read),
+[AGENTS.md](../../AGENTS.md), the 28-entry [Must read list](../../docs/dev/lessons.md#must-read),
 [design](../../docs/design.md) and the current implementation phase/lane table were
 read before editing. No `docs/design.md` revision occurs in this interval.
 Earlier full histories, design pivots, stopped lanes and idiom coverage stay

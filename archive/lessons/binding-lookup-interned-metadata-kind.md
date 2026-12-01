@@ -103,7 +103,7 @@ and present. Retain the original failure beside the successful control.
 
 [Binding contract loss](delete-body-clears-binding-metadata.md),
 [unchanged instruction counts do not establish unchanged IR](noop-bitcode-roundtrip.md),
-[shared publication](../../docs/lessons/shared-checkout-commits.md).
+[shared publication](../../docs/dev/lessons/shared-checkout-commits.md).
 
 ## Area source-effect metadata recurrence, 2026-10-11
 

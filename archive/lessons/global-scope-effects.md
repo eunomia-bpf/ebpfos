@@ -24,4 +24,4 @@ Test branch-equivalent scope openers and disable reporting options. Admission be
 
 ## Related lessons
 
-[execution context](../../docs/lessons/execution-context.md), [global verification attribution](global-verification-attribution.md), [optimizer attributes effects](optimizer-attributes-effects.md).
+[execution context](../../docs/dev/lessons/execution-context.md), [global verification attribution](global-verification-attribution.md), [optimizer attributes effects](optimizer-attributes-effects.md).

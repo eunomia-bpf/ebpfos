@@ -75,7 +75,7 @@ layout. [Observed offset comparison](../../experiments/proto/archive/native-abi/
 ## Related lessons
 
 [Private subprogram frames](private-stack-subprogram-nmi.md),
-[mixed source headers](../../docs/lessons/frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers),
+[mixed source headers](../../docs/dev/lessons/frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers),
 [measurement identity](measurement-identity-drift.md).
 
 ## PP recurrence, October 16

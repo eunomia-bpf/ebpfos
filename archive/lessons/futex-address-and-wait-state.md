@@ -1,6 +1,6 @@
 # Futex address and wait state
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="px1-futex-address-reuse"></a>
 <a id="px1-futex-address-reuse--reusing-an-address-let-an-old-waker-reach-a-new-objects-waiter"></a>
@@ -650,7 +650,7 @@ Test stop/continue and a delivered handler separately. Observe actual errno and 
 <a id="futex-handled-signal-restart--related-lessons"></a>
 ## Related lessons
 
-[Restarted futex key](futex-address-and-wait-state.md#px1-futex-restart-address-deadline), [relative timeout replay](futex-address-and-wait-state.md#futex-relative-timeout-replay), [entry restart effects](px1-entry-restart-partial-effects.md), [execution context](../../docs/lessons/execution-context.md).
+[Restarted futex key](futex-address-and-wait-state.md#px1-futex-restart-address-deadline), [relative timeout replay](futex-address-and-wait-state.md#futex-relative-timeout-replay), [entry restart effects](px1-entry-restart-partial-effects.md), [execution context](../../docs/dev/lessons/execution-context.md).
 
 
 <a id="futex-relative-timeout-replay"></a>

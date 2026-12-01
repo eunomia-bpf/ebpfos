@@ -46,4 +46,4 @@ Compare short and sustained batches under the same code/storage setup. Label TSC
 
 ## Related lessons
 
-[Resident JIT timing](px2-resident-jit-timing-spread.md), [native scratch costs](px2-native-scratch-access-boundaries.md), [early timing resolution](../../docs/lessons/early-boot-timing-resolution.md), [performance attribution](performance-attribution.md).
+[Resident JIT timing](px2-resident-jit-timing-spread.md), [native scratch costs](px2-native-scratch-access-boundaries.md), [early timing resolution](../../docs/dev/lessons/early-boot-timing-resolution.md), [performance attribution](performance-attribution.md).

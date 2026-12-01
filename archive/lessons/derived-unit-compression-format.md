@@ -57,5 +57,5 @@ together, and confirm guest evidence belongs to the corrected invocation.
 
 [Required test input](test-runner-required-input.md),
 [narrow scalar diagnostic ABI](narrow-scalar-differential-driver.md),
-[shared disk pressure](../../docs/lessons/disk-pressure.md),
+[shared disk pressure](../../docs/dev/lessons/disk-pressure.md),
 [live mutable table reads](mutable-table-loads-stay-live.md).

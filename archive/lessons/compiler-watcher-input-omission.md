@@ -26,4 +26,4 @@ Compare the watch set with actual compiler dependency output. Change one source 
 
 ## Related lessons
 
-[Offline cache validity](offline-cache-validity.md), [frozen compiler header layout](../../docs/lessons/frozen-compiler-header-layout.md), [shared build races](shared-build-output-races.md), [unwired regression tests](unwired-regression-tests.md).
+[Offline cache validity](offline-cache-validity.md), [frozen compiler header layout](../../docs/dev/lessons/frozen-compiler-header-layout.md), [shared build races](shared-build-output-races.md), [unwired regression tests](unwired-regression-tests.md).

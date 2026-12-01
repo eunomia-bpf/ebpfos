@@ -1,6 +1,6 @@
 # Llvm debug containers
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="llvm-debug-annotation-operand-shape"></a>
 <a id="llvm-debug-annotation-operand-shape--an-annotation-iterator-assumed-the-wrong-llvm-metadata-operand-kind"></a>

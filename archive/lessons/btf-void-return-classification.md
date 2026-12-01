@@ -16,7 +16,7 @@ Recognizing the void sentinel improves honest classification at small compiler e
 
 ## Decision and rule location
 
-Void results reached argument/effect analysis and unsupported effects remained excluded. [Design Compilation and Calls through function pointers](../../docs/design.md), [execution context](../../docs/lessons/execution-context.md) and [AGENTS.md](../../AGENTS.md) own actual source effects and stock admission. The classification defect was fixed; complete compiled effect closure remains **open**. [Whole U void-authority record](../history/2026-10-10-u-imports-rounds.md), [classifier commit](https://github.com/eunomia-bpf/ebpfos/commit/e56bbea8).
+Void results reached argument/effect analysis and unsupported effects remained excluded. [Design Compilation and Calls through function pointers](../../docs/design.md), [execution context](../../docs/dev/lessons/execution-context.md) and [AGENTS.md](../../AGENTS.md) own actual source effects and stock admission. The classification defect was fixed; complete compiled effect closure remains **open**. [Whole U void-authority record](../history/2026-10-10-u-imports-rounds.md), [classifier commit](https://github.com/eunomia-bpf/ebpfos/commit/e56bbea8).
 
 ## Notice it early
 

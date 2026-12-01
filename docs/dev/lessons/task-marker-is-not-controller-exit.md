@@ -16,7 +16,7 @@ Its output does not reveal whether this particular failure path occurred.
 Do not attribute that timeout to an early Python exception without its output.
 The four revised stat/clockevent arm scripts pass shell syntax preparation;
 that preparation is not a runtime failure-path test. Evidence is retained in
-[the agent-loop report](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/analysis.md)
+[the agent-loop report](../../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/analysis.md)
 and its controller-previews.json and measurement-1516/control records.
 
 Native diagnostic1518 reached BUILD_END but then also timed out without an

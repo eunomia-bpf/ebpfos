@@ -29,7 +29,7 @@ storage guards remain in place. This is one bounded function, not a general
 NMI safety proof or a compiled NMI entry/return implementation.
 
 **Evidence.** [Analysis](analysis.md), [key CSV](measurements.csv), and the
-updated [execution-context lesson](../../../../../../docs/lessons/execution-context.md).
+updated [execution-context lesson](../../../../../../docs/dev/lessons/execution-context.md).
 Raw directories: `results/px3-nmi-context-contract-20261010-01/` and
 `results/px3-nmi-context-contract-20261011-{02,03,04}/`, compressed and retained.
 The image is Linux `7.1.8-00269-gb809cfaaf37b-dirty`, build #63; Clang 18.1.3,

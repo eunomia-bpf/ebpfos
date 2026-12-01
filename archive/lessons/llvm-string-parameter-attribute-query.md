@@ -24,6 +24,6 @@ Check the actual LLVM API signature against the attribute representation, then c
 
 ## Related lessons
 
-[Checked index copies](truncated-index-check-copy.md), [physical argument contracts](bpf-call-abi.md), [compiler fixtures lagging contracts](compiler-fixtures-lagged-call-contract.md), [header layout](../../docs/lessons/frozen-compiler-header-layout.md).
+[Checked index copies](truncated-index-check-copy.md), [physical argument contracts](bpf-call-abi.md), [compiler fixtures lagging contracts](compiler-fixtures-lagged-call-contract.md), [header layout](../../docs/dev/lessons/frozen-compiler-header-layout.md).
 
 The October18 [P writer-view class/CSVs](../experiments/p-asm-files/entry-writer-20261018/analysis.md) repeats this distinction with Argument::getAttribute(StringRef),which only accepts AttrKind in LLVM18. AttributeList::getParamAttr(index,StringRef) reads the existing generated extent marker. The failed first build remains in results/p-entry-writer-20261018/register-entry-after-build-string-attribute-failed.json.gz;35 corrected host controls pass. The API repair supplies no bound or pointer authority.
