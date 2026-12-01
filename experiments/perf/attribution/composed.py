@@ -295,7 +295,7 @@ def main():
                          # A median without its spread cannot be compared with
                          # another run: the same tool gave 0.9965-1.0069 under
                          # a quiet host and 0.95-1.12 medians with cv up to
-                         # 0.74 under load 9-12 from other lanes (2026-11-13).
+                         # 0.74 under load 9-12 from other tasks (2026-11-13).
                          ratio_cv=round(statistics.stdev(ratios)/statistics.mean(ratios), 3)
                          if len(ratios) > 1 and statistics.mean(ratios) else None,
                          pairs=args.pairs))

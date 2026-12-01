@@ -11,8 +11,8 @@ from verifier_diagnostics import classify
 from hint_triage import decision
 
 def label(row):return 'admitted'if row['own_body_verdict']=='admitted'else cause(row)
-def lane(row):
- return ''if row['own_body_verdict']=='admitted'else decision(row.get('verifier_message')or row.get('load_verifier_message',''),row.get('verifier_class')or row.get('load_verifier_class',''))['lane']
+def task(row):
+ return ''if row['own_body_verdict']=='admitted'else decision(row.get('verifier_message')or row.get('load_verifier_message',''),row.get('verifier_class')or row.get('load_verifier_class',''))['task']
 
 def table(name,rows):
  with(HERE/(name+'.csv')).open('w')as f:
@@ -35,7 +35,7 @@ def main():
  functions=[];subs=[];offers=[];groups={arm:[]for arm in ('before','after')}
  for r in rows:
   groups[r['arm']].append(r)
-  functions.append(dict(function=r['function'],source_id=r['source_id'],load_id=r['id'],arm=r['arm'],own_body_verdict=r['own_body_verdict'],complete_load_admitted=r['rc']==0,rc=r['rc'],own_stop=r.get('verifier_message',''),own_instruction=r.get('verifier_instruction'),load_stop=r.get('load_verifier_message',''),load_instruction=r.get('load_verifier_instruction'),cause=label(r),owner=lane(r)))
+  functions.append(dict(function=r['function'],source_id=r['source_id'],load_id=r['id'],arm=r['arm'],own_body_verdict=r['own_body_verdict'],complete_load_admitted=r['rc']==0,rc=r['rc'],own_stop=r.get('verifier_message',''),own_instruction=r.get('verifier_instruction'),load_stop=r.get('load_verifier_message',''),load_instruction=r.get('load_verifier_instruction'),cause=label(r),owner=task(r)))
   for sub in r['subprogram_verdicts']:
    subs.append(dict(load_id=r['id'],arm=r['arm'],root=r['function'],function=sub['function'],subprogram=sub['subprogram'],verdict=sub['verdict'],instruction=sub.get('instruction'),message=sub.get('message','')))
   if r['arm']=='after'and r['rc']==0 and r['own_body_verdict']=='admitted':
@@ -55,7 +55,7 @@ def main():
   summary.append(dict(arm=arm,compiled=len(selected),own_admitted=sum(r['own_body_verdict']=='admitted'for r in selected),own_rejected=sum(r['own_body_verdict']=='rejected'for r in selected),not_checked=sum(r['own_body_verdict']=='not_checked'for r in selected),complete_load_admitted=sum(r['rc']==0 for r in selected),closure_complete='unmeasured; checked native boundary',linked_in_place=0,new_original_body_compiles=0))
  table('counts',summary)
  ranked=Counter(cause(r)for r in groups['after']if r['own_body_verdict']!='admitted')
- classes=[dict(cause=c,owner='/'.join(sorted({lane(r)for r in groups['after']if r['own_body_verdict']!='admitted'and cause(r)==c})),functions=n)for c,n in ranked.most_common()]
+ classes=[dict(cause=c,owner='/'.join(sorted({task(r)for r in groups['after']if r['own_body_verdict']!='admitted'and cause(r)==c})),functions=n)for c,n in ranked.most_common()]
  for c,o in [('inline_assembly','P'),('unimplemented_opcode','U'),('dependency_not_compiled','P/U/V/SC')]:classes.append(dict(cause=c,owner=o,functions=0))
  table('classes',classes)
  (HERE/'blocking-callees.csv').write_text('callee,functions,owner\n')

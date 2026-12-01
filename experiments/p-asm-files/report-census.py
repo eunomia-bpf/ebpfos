@@ -10,12 +10,12 @@ def render(data):
     matched = sum(any(c['nonrelocated_bytes_match'] for c in r['source_candidates']) for r in rows)
     module_aliases=[r for r in rows if r.get('module_asm_alias_matches_image_extent') and r.get('module_asm_alias_target_has_body')]
     module_bodies=[r for r in rows if r.get('module_asm_label') and not r['function'].startswith('__SCT__')]
-    lane_rows=[r for r in rows if r.get('size') and not r['function'].startswith('__SCT__') and not r.get('ir_alias_source')]
+    task_rows=[r for r in rows if r.get('size') and not r['function'].startswith('__SCT__') and not r.get('ir_alias_source')]
     lines = [
         '# Configured-image functions without IR bodies', '',
         'Canonical BusyBox image: `20261006-2d3e88d9f`, Linux `2d3e88d9f`, LLVM 18.1.3.', '',
-        f"The read-only C++ census covers all {data['missing_ir_bodies']} missing bodies in the original {data['image_functions']:,}-function M2 denominator. {matched} have matching assembled-object source candidates. The lane started with 66 assembled-source matches and 54 decoded but unattributed extents; their 120 rows remain ranked below by the number of original-IR image closures that reach each body. Counts overlap. Inline-assembly callers are reported separately because M2's headline graph does not include those edges. Intrinsic memory operations also do not add ordinary C call edges.", '',
-        'The 374 `__SCT__*` entries belong to lane SC. Under `docs/design.md` (commit `3ccb12e3`) they compile to typed runtime bindings; their trampoline bytes are not assembly bodies to lift. They remain in the raw 497-row census for denominator accounting and are excluded from the lane ranking below. Two explicit IR aliases (`cpu_show_ghostwrite`, `sched_clock_noinstr`) and the one zero-size extent are also accounted separately.', '',
+        f"The read-only C++ census covers all {data['missing_ir_bodies']} missing bodies in the original {data['image_functions']:,}-function M2 denominator. {matched} have matching assembled-object source candidates. The task started with 66 assembled-source matches and 54 decoded but unattributed extents; their 120 rows remain ranked below by the number of original-IR image closures that reach each body. Counts overlap. Inline-assembly callers are reported separately because M2's headline graph does not include those edges. Intrinsic memory operations also do not add ordinary C call edges.", '',
+        'The 374 `__SCT__*` entries belong to task SC. Under `docs/design.md` (commit `3ccb12e3`) they compile to typed runtime bindings; their trampoline bytes are not assembly bodies to lift. They remain in the raw 497-row census for denominator accounting and are excluded from the task ranking below. Two explicit IR aliases (`cpu_show_ghostwrite`, `sched_clock_noinstr`) and the one zero-size extent are also accounted separately.', '',
         f"LLVM MC identifies {len(module_aliases)} of the originally unattributed extents as weak module-assembly aliases of an existing C IR definition. Each alias and its target have exactly the same address and size in the saved image. These are additional names for existing code, not {len(module_aliases)} distinct assembly implementations. They remain explicit rows and are not inferred admitted. LLVM MC also identifies {len(module_bodies)} non-trampoline module-assembly labels; three in `arch/x86/kernel/alternative.c` have reconstructed object bytes matching the saved image. `int3_selftest_asm` needs its exception context; `int3_selftest_callee` and `nop_func` are plain computation. Neither a label nor an assignment supplies a calling convention.", '',
         'The persistent canonical `vmlinux` has changed. Code and special sections below come from the ELF extracted from the original pinned `image.bzImage`, with addresses and exact extents from its saved LLD map. The stripped ELF has no symbol table. Ordinary object input uses ELF symbols and relocations. Source attribution compares every non-relocation byte and exact symbol size with the image; a candidate that differs is retained as unconfirmed. It is never used as an image replacement.', '',
         'Rows without a matching object remain explicitly unresolved. No source filename or ABI is inferred from an entry name. An unattributed extent is not asserted to originate in a `.S` file: boot-time C code outside the linked IR and compiler-generated code also need source attribution.', '',
@@ -27,7 +27,7 @@ def render(data):
         '| Function | Original closures blocked | Inline callers | Source / attribution | Bytes | Caller ABI | Sections | MC opcodes (count) |',
         '| --- | ---: | ---: | --- | ---: | --- | --- | --- |',
     ]
-    for row in lane_rows:
+    for row in task_rows:
         candidates = row['source_candidates']
         sources = sorted({c['source'].removeprefix('kernel/') for c in candidates if c['nonrelocated_bytes_match']})
         if not sources:

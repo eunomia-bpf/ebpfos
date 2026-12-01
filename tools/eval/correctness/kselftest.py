@@ -7,7 +7,7 @@ compares per binary the exit code and the TAP verdict lines (ok / not ok / skip,
 without numbers). Every difference is a row in differences.csv; results.csv lists
 every binary with both verdicts.
 
-usage (queue: python3 -m tools.jobs submit --kvm --lane CORE -- ...):
+usage (queue: python3 -m tools.jobs submit --kvm --task CORE -- ...):
   python3 tools/eval/correctness/kselftest.py --tree T --out DIR [--timeout 40]
 """
 import argparse

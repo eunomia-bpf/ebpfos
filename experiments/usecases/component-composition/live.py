@@ -12,7 +12,7 @@ descriptors and progress counters before, during and after every switch.
 With --witness, a QEMU hardware breakpoint on each loaded method's JIT
 address records whether that version's code executed during the phase.
 
-usage (queue: python3 -m tools.jobs submit --kvm --lane COORD -- ...):
+usage (queue: python3 -m tools.jobs submit --kvm --task COORD -- ...):
   python3 experiments/usecases/component-composition/live.py --tree T \
       --versions DIR --run NAME [--rounds 2] [--hold 5] [--witness]
 """

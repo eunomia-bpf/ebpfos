@@ -16,7 +16,7 @@ def headline_blocks(text, current_headline):
     return [current_headline,*sources,*[block for block in blocks if not block.startswith(source_prefixes)]]
 
 def completed_status(text, current_headline, counts, report, status):
-    """Replace the completed census paragraph while preserving other lane reports."""
+    """Replace the completed census paragraph while preserving other task reports."""
     link=os.path.relpath(report,status.parent)
     paragraph=(f"Latest completed census: {counts['total']:,} originals, "
         f"{counts['compiled']:,} compiled, {counts['source_admitted']:,} independently verified source bodies, "

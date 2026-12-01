@@ -7,7 +7,7 @@ unmodified BusyBox application the live run uses (workload.sh) for a fixed
 time; kprobe_profile then gives each entry's hit count. Holders, classes and
 closure sizes come from the discovery output; no function name is listed.
 
-usage (queue: python3 -m tools.jobs submit --kvm --lane COORD -- ...):
+usage (queue: python3 -m tools.jobs submit --kvm --task COORD -- ...):
   python3 experiments/usecases/component-composition/reach.py --tree T --out DIR [--seconds 30]
 """
 import argparse

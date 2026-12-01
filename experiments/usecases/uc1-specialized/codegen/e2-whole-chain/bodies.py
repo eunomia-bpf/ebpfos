@@ -9,7 +9,7 @@ role, so a difference names the kind of work that changed rather than a count.
 
 usage: bodies.py NATIVE AOT [FUNCTION...] [--out DIR]
 
-The function list defaults to the two paths this lane measures: the read chain
+The function list defaults to the two paths this task measures: the read chain
 reached from __x64_sys_pread64 and the process-creation path from
 copy_process. Bodies come from the same two images the KVM boots used.
 """

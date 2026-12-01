@@ -108,7 +108,7 @@ def canonical_input(path):
 def capture_native_inline(run, source):
     # Canonical inputs are durable borrowed assets, including the small native
     # frame IR. Its digest is already in identity.json; do not duplicate it in
-    # raw output. Noncanonical derived inputs can disappear with lane scratch.
+    # raw output. Noncanonical derived inputs can disappear with task scratch.
     if not canonical_input(source):
         packed(run/'native-inline.bc.gz', Path(source).read_bytes())
 
@@ -128,8 +128,8 @@ def native_inline_ir(build=None):
         frozen.parent.mkdir(parents=True, exist_ok=True)
         frozen.symlink_to(emitted.resolve())
         return frozen
-    # This derived compiler input may be borrowed through a lane's build
-    # symlink. Keep its actual bytes before that lane retires its scratch.
+    # This derived compiler input may be borrowed through a task's build
+    # symlink. Keep its actual bytes before that task retires its scratch.
     data = emitted.read_bytes()
     frozen.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=frozen.parent, delete=False) as stream:

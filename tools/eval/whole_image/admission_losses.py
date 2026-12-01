@@ -15,14 +15,14 @@ def measure(rows, before, previous, busybox_names=()):
         if not own_lost and not closure_lost:
             continue
         if row['admitted']:
-            normalized, lane = 'dependency closure incomplete', 'P/U/V/SC (callees)'
+            normalized, task = 'dependency closure incomplete', 'P/U/V/SC (callees)'
         else:
             normalized = row.get('failure_cause') or cause(row)
-            lane = row.get('failure_owner') or owner(normalized, [])
+            task = row.get('failure_owner') or owner(normalized, [])
         losses.append(dict(function=name, own_body_lost=own_lost,
             closure_lost=closure_lost, busybox_path=name in busybox_names,
             compiled=row['compiled'], own_body_verdict=row.get('own_body_verdict', 'not_checked'),
-            cause=normalized, owner=lane,
+            cause=normalized, owner=task,
             diagnostic=row.get('compiler_diagnostic', row.get('compiler_message', ''))
                        if not row['compiled'] else row.get('verifier_message', ''),
             responsible_commit='', attribution='cause-based triage; causal commit not isolated'))
@@ -31,8 +31,8 @@ def measure(rows, before, previous, busybox_names=()):
         closure_lost=sum(row['closure_lost'] for row in losses),
         closure_only_lost=sum(row['closure_lost'] and not row['own_body_lost'] for row in losses),
         busybox_closure_lost=sum(row['closure_lost'] and row['busybox_path'] for row in losses),
-        causes=[dict(cause=cause, owner=lane, functions=count)
-                for (cause, lane), count in sorted(Counter((row['cause'], row['owner'])
+        causes=[dict(cause=cause, owner=task, functions=count)
+                for (cause, task), count in sorted(Counter((row['cause'], row['owner'])
                     for row in losses).items(), key=lambda item: (-item[1], item[0]))])
 
 

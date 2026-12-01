@@ -25,7 +25,7 @@ tools/eval/composition/scoped.py uses. What differs is the
 workload: a real server under a real load generator, and a stage layout that
 answers a deployment question (did any request fail, what did the switch cost).
 
-usage (queue: python3 -m tools.jobs submit --kvm --lane CORE -- ...):
+usage (queue: python3 -m tools.jobs submit --kvm --task CORE -- ...):
   q1_nginx.py --tree T --out DIR --applications /workspaces/store/apps/static
       --pair PAIR.json [--cpu host,pcid=off,la57=off] [--seconds 90]
       [--switch-after 30] [--all-after 60]

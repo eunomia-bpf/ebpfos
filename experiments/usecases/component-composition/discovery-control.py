@@ -7,7 +7,7 @@ memory is what the coordinator bounds.
 
 The run itself is heavy: submit it through the queue, never directly.
 
-usage: python3 -m tools.jobs submit --heavy --lane COMPOSE -- \
+usage: python3 -m tools.jobs submit --heavy --task COMPOSE -- \
     python3 experiments/usecases/component-composition/discovery-control.py \
       --tree T --binary B --out DIR [--jobs N]
 """

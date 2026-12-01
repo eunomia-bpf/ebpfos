@@ -17,9 +17,9 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
         assert pytestconfig.getoption('--guest-config') == selected
         assert pytestconfig.getoption('--compiler-config') == selected
     target = 'print-audit-root:;@echo $(KERNEL_OUT) $(LIBBPF_OUT) $(BPFTOOL_OUT) $(KERNEL_IMAGE)'
-    def roots(lane, **values):
+    def roots(task, **values):
         return subprocess.check_output(['make', '-s', '--no-print-directory',
-            '--eval=' + target, 'print-audit-root', 'LANE=' + lane], cwd=ROOT,
+            '--eval=' + target, 'print-audit-root', 'TASK=' + task], cwd=ROOT,
             env={**os.environ, **values}, text=True).strip().split()
     first, second = roots('AUDIT'), roots('OTHER')
     assert first == second
@@ -28,7 +28,7 @@ def test_make_build_roots_share_the_tree_and_honor_environment_overrides(tmp_pat
     override = str(tmp_path / 'supplied')
     assert roots('AUDIT', KERNEL_OUT=override, LIBBPF_OUT=override)[0:2] == [override, override]
     for target in ['kernel-image', 'busybox-kernel']:
-        command = subprocess.check_output(['make', '-n', target, 'LANE=AUDIT'], cwd=ROOT, text=True)
+        command = subprocess.check_output(['make', '-n', target, 'TASK=AUDIT'], cwd=ROOT, text=True)
         assert 'tools.jobs submit --heavy' in command
         assert 'tools/aot/pipeline_run.sh' in command
         assert 'config boot' in command

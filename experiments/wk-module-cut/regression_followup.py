@@ -49,7 +49,7 @@ def publish_busybox(output, raw):
         f'All **{len(records)} original regression names** are measured in the completed '
         f'1,012-function trace cohort; **{own}** currently have own-body admission. '
         f'Same-cohort first-stop movement: {dict(movement)}. '
-        '[Every original commit/lane attribution and current stop](busybox-145.csv); '
+        '[Every original commit/task attribution and current stop](busybox-145.csv); '
         '[counts](busybox-145-counts.csv). The '
         '[original controls](../wk-module-cut-20261015T044116Z/regressions.md) distinguish '
         'demonstrated parent/commit effects from unresolved unique attribution. '

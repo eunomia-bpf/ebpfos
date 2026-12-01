@@ -52,7 +52,7 @@ def main():
         (raw/'measurement.py.gz').write_bytes(gzip.compress((ROOT/'runtime/measure/measurement.py').read_bytes(),mtime=0))
         (out/'analysis.md').write_text('''# The headline withdrawal and subsequent gains
 
-Raw: `'''+str(raw.relative_to(ROOT))+'''/`. This reconciles actual published named ledgers, not a new KVM experiment. [Round-by-round counts](rounds.csv), [every link/witness gain and loss](changes.csv), [loss causes and responsible lanes](loss-causes.csv).
+Raw: `'''+str(raw.relative_to(ROOT))+'''/`. This reconciles actual published named ledgers, not a new KVM experiment. [Round-by-round counts](rounds.csv), [every link/witness gain and loss](changes.csv), [loss causes and responsible tasks](loss-causes.csv).
 
 The coordinator observed3,568 linked/271 witnessed. U adds two links and one witness (`__ns_common_init`, `put_pipe_info`), while WK's real VMA caller composition adds two links/two witnesses:3,572/274. P/SC's stronger entry-context check then makes79 historical source receipts across46 names ineligible; WK recounts3,526/260. The46 link losses and14 witness losses are **eligibility recounts after a check**, not newly executed native unlinks or46 new verifier failures. Each lost name retains its exact earlier source IDs, contract-check source and P/SC owner; WK owns the accounting. The [fresh body/entry replay](../../context-readmission/wk-context-readmission-20261018T230626Z/analysis.md) recovers zero entries, despite12 own-body/11 complete admissions among22 compiled bodies.
 

@@ -560,7 +560,7 @@ The focused KOperation register adapter control is `kops-register-observations`
 in `verifier/tools/componentizer/effects/kops.mk`. It uses the existing
 KVM operation observer to compare processor MOVs with the pinned kprog C
 width/slice macros, covering every GPR, aliases, partial SP writes and legal
-high-byte lanes. Independent processes split the forms because the upstream
+high-byte tasks. Independent processes split the forms because the upstream
 native wrapper uses one process-local stack marker. Its bounded observations
 complement the universal numeric-frame laws; they do not establish a native
 entry certificate, memory authority or a whole-definition verdict.

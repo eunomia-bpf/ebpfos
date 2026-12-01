@@ -60,7 +60,7 @@ def commit(repo, edits, title):
         Path(index).unlink(missing_ok=True)
         return commit(repo,edits,title)
     # Apply just our semantic deletion to both the live file and the existing
-    # default-index blob. Other lanes' staged/unstaged changes remain in place.
+    # default-index blob. Other tasks' staged/unstaged changes remain in place.
     for path in content:
         live = repo / path
         live.write_text(edits[path](live.read_text()))

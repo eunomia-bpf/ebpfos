@@ -1,4 +1,4 @@
-"""Pueue commands, resource observations and lane wake-up."""
+"""Pueue commands, resource observations and task wake-up."""
 import base64
 import json
 import os
@@ -227,7 +227,7 @@ def submit(spec, *, home=HOME, after=()):
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
                           '--label', key, '--working-directory', ROOT,
                           *[arg for identity in after for arg in ('--after', identity)], '--', command).strip()
-        _atomic_path, _atomic_text = request, json.dumps(dict(spec, task=identity, key=key, cleanup=True,
+        _atomic_path, _atomic_text = request, json.dumps(dict(spec, queue_id=identity, key=key, cleanup=True,
             scratch=str(Path('/var/tmp/ebpfos')/key)))
         _atomic_path = Path(_atomic_path)
         _atomic_path.parent.mkdir(parents=True, exist_ok=True)
@@ -280,8 +280,8 @@ def callback(identity, home=HOME):
     spec = json.loads(request.read_text())
     if task['status']['Done'].get('result')=='Killed':
         reap_owned(request.parent)
-    receipt = dict(job=str(identity), key=spec['key'], snapshot=spec.get('snapshot'), lane=spec.get('lane'),
-                   task={name: task.get(name) for name in
+    receipt = dict(job=str(identity), key=spec['key'], snapshot=spec.get('snapshot'), task=spec.get('task'),
+                   queue={name: task.get(name) for name in
                    ('command', 'path', 'group', 'priority', 'status')},
                    ended=time.time(), returncode=0 if 'Success' in str(task['status']) else 1)
     text = json.dumps(receipt)+chr(10)

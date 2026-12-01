@@ -3,7 +3,7 @@ SHELL := /bin/sh
 
 ROOT := $(CURDIR)
 KERNEL := $(ROOT)/kernel
-LANE ?= IMAGE
+TASK ?= IMAGE
 TREE ?= /workspaces/store/trees/edit-loop-native
 BUILD_ROOT ?= $(TREE)/build
 KERNEL_OUT ?= $(BUILD_ROOT)
@@ -39,15 +39,15 @@ check-submodule:
 	}
 
 kernel-image: check-submodule
-	@$(PYTHON) -m tools.jobs submit --heavy --lane "$(LANE)" -- env RUNG="$(RUNG)" JOBS="$(JOBS)" sh tools/aot/pipeline_run.sh "$(TREE)" "$(TREE)/raw/$(RUN_ID)" config boot
+	@$(PYTHON) -m tools.jobs submit --heavy --task "$(TASK)" -- env RUNG="$(RUNG)" JOBS="$(JOBS)" sh tools/aot/pipeline_run.sh "$(TREE)" "$(TREE)/raw/$(RUN_ID)" config boot
 
 bpftool: check-submodule
 	@mkdir -p "$(BPFTOOL_OUT)"
-	@$(PYTHON) -m tools.jobs submit --light --lane "$(LANE)" -- make -C "$(KERNEL)/tools/bpf/bpftool" OUTPUT="$(BPFTOOL_OUT)/" -j"$(JOBS)"
+	@$(PYTHON) -m tools.jobs submit --light --task "$(TASK)" -- make -C "$(KERNEL)/tools/bpf/bpftool" OUTPUT="$(BPFTOOL_OUT)/" -j"$(JOBS)"
 
 libbpf: check-submodule
 	@mkdir -p "$(LIBBPF_OUT)"
-	@$(PYTHON) -m tools.jobs submit --light --lane "$(LANE)" -- make -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
+	@$(PYTHON) -m tools.jobs submit --light --task "$(TASK)" -- make -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
 
 # Both names reach the same persistent make tree.
 busybox-kernel: kernel-image

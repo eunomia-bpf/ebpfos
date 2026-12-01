@@ -8,7 +8,7 @@ be set against the same workload on the Native base.
 
 workloads: fork (fork, exit, wait of an empty subshell), pread (the shared
 low-level file-read workload).
-usage (queue: python3 -m tools.jobs submit --kvm --lane CORE -- ...):
+usage (queue: python3 -m tools.jobs submit --kvm --task CORE -- ...):
   python3 tools/eval/workloads/attribution.py --tree T --out DIR --image native|aot
       --workload fork|pread [--samples 3000 --interval 0.1 --delay 20]
 """

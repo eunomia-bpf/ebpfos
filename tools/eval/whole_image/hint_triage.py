@@ -33,10 +33,10 @@ def write(p,rows,fields=None):
 def decision(message,category=''):
  """A fact obligation is conditional; unsupported operations stay separate."""
  s=message.lower()
- def d(group,lane,fact,why):return dict(group=group,lane=lane,fact=fact,reason=why)
- H=lambda lane,fact,why:d(GROUPS[0],lane,fact,why)
- N=lambda lane,why:d(GROUPS[1],lane,'',why)
- U=lambda lane,why:d(GROUPS[2],lane,'',why)
+ def d(group,task,fact,why):return dict(group=group,task=task,fact=fact,reason=why)
+ H=lambda task,fact,why:d(GROUPS[0],task,fact,why)
+ N=lambda task,why:d(GROUPS[1],task,'',why)
+ U=lambda task,why:d(GROUPS[2],task,'',why)
  if not s or s.startswith('no terminating verifier diagnostic')or category.startswith('no_diagnostic'):
   return U('V','No terminating diagnostic; recover the saved receipt before inferring a repair')
  if 'caller passes invalid args' in s:return U('V','Generic caller-contract refusal does not identify the missing fact or ABI defect')
@@ -172,14 +172,14 @@ def caller_argument(message,log):
 
 def caller_choice(detail):
  if re.search(r'expects a user address value|requires BTF object offset|has incompatible address space',detail):
-  return dict(group='not hint-able',lane='WK/V',fact='',reason='Actual load-test caller supplies an incompatible address/object representation; repair the caller/entry composition, not a field fact. Original body remains unchecked')
+  return dict(group='not hint-able',task='WK/V',fact='',reason='Actual load-test caller supplies an incompatible address/object representation; repair the caller/entry composition, not a field fact. Original body remains unchecked')
  if 'Buggy compiler.'in detail:
-  return dict(group='not hint-able',lane='U',fact='',reason='Global signature exceeds the BPF argument ABI; original body remains unchecked')
+  return dict(group='not hint-able',task='U',fact='',reason='Global signature exceeds the BPF argument ABI; original body remains unchecked')
  if 'min value is negative'in detail:
-  return dict(group='hint-able',lane='V',fact='bound',reason='Checked caller needs a proved nonnegative scalar range; this is a load-driver obligation, not evidence about later original-body stops')
+  return dict(group='hint-able',task='V',fact='bound',reason='Checked caller needs a proved nonnegative scalar range; this is a load-driver obligation, not evidence about later original-body stops')
  if 'differently-permissioned region'in detail:
-  return dict(group='hint-able',lane='U',fact='write authority',reason='Checked caller needs a proved compatible context extent/permission region; original-body checks remain censored')
- return dict(group='unknown',lane='V',fact='',reason='Actual caller reports ambiguous/mismatched BTF candidates; inspect full types and producer before choosing fact inference versus representation repair')
+  return dict(group='hint-able',task='U',fact='write authority',reason='Checked caller needs a proved compatible context extent/permission region; original-body checks remain censored')
+ return dict(group='unknown',task='V',fact='',reason='Actual caller reports ambiguous/mismatched BTF candidates; inspect full types and producer before choosing fact inference versus representation repair')
 
 def caller_cause(detail):
  if 'expects a user address value'in detail:return 'caller_contract: incompatible user-address representation'
@@ -209,9 +209,9 @@ def record(row,batch,raw,full_load=False,producer=None):
  choice=decision(message,category)
  if producer and producer.get('producer_kind')=='caller_contract':choice=caller_choice(producer['producer_detail'])
  elif producer and producer.get('producer_kind')=='literal_null':
-  choice=dict(group='not hint-able',lane='P/WK',fact='',reason='Actual native argument is literal NULL; a non-NULL hint would be false. Repair the checked nullable/NULL boundary composition, retaining valid source behavior')
+  choice=dict(group='not hint-able',task='P/WK',fact='',reason='Actual native argument is literal NULL; a non-NULL hint would be false. Repair the checked nullable/NULL boundary composition, retaining valid source behavior')
  elif producer:
-  choice=dict(group='not hint-able',lane='P',fact='',reason='Saved native call receives an actual frame pointer to a pointer-bearing record; requires checked local-record transport/ABI, not a field/type fact')
+  choice=dict(group='not hint-able',task='P',fact='',reason='Saved native call receives an actual frame pointer to a pointer-bearing record; requires checked local-record transport/ABI, not a field/type fact')
  label=caller_cause(producer['producer_detail'])if producer and producer.get('producer_kind')=='caller_contract'else normalized(message,category)
  return dict(id=row['id'],function=row['function'],batch=batch,**choice,cause=label,own_body_verdict=own,
   own_instruction=row.get('verifier_instruction'),load_instruction=row.get('load_verifier_instruction'),stop_subprogram=row.get('failed_subprogram')or'',
@@ -266,18 +266,18 @@ def render(raw,out=OUT):
  summary=[]
  for g in GROUPS:
   selected=[r for r in functions if r['group']==g]
-  summary.append(dict(group=g,primary_stop_functions=len(selected),observed_only_this_group=sum(r['observed_only_primary_group']for r in selected),observed_other_group_in_history=sum(not r['observed_only_primary_group']for r in selected),only_this_group_proven='unmeasured',lanes=';'.join(f'{k}:{v}'for k,v in sorted(Counter(r['lane']for r in selected).items())),later_stops_censored=len(selected)))
+  summary.append(dict(group=g,primary_stop_functions=len(selected),observed_only_this_group=sum(r['observed_only_primary_group']for r in selected),observed_other_group_in_history=sum(not r['observed_only_primary_group']for r in selected),only_this_group_proven='unmeasured',tasks=';'.join(f'{k}:{v}'for k,v in sorted(Counter(r['task']for r in selected).items())),later_stops_censored=len(selected)))
  ranked=[]
  for g in GROUPS:
   groups=defaultdict(list)
   for r in functions:
    if r['group']==g:groups[r['cause']].append(r)
-  for rank,(c,rs)in enumerate(sorted(groups.items(),key=lambda p:(-len(p[1]),p[0])),1):ranked.append(dict(group=g,rank=rank,cause=c,functions=len(rs),lane='/'.join(sorted({r['lane']for r in rs})),own_rejected=sum(r['own_body_verdict']=='rejected'for r in rs),not_checked=sum(r['own_body_verdict']=='not_checked'for r in rs)))
+  for rank,(c,rs)in enumerate(sorted(groups.items(),key=lambda p:(-len(p[1]),p[0])),1):ranked.append(dict(group=g,rank=rank,cause=c,functions=len(rs),task='/'.join(sorted({r['task']for r in rs})),own_rejected=sum(r['own_body_verdict']=='rejected'for r in rs),not_checked=sum(r['own_body_verdict']=='not_checked'for r in rs)))
  out.mkdir(parents=True,exist_ok=True);table_parts(out,'functions',functions)
  if load_only:table_parts(out,'own-admitted-load-refused',load_only)
  write(out/'groups.csv',summary);write(out/'causes.csv',ranked);write(out/'top10-causes.csv',[r for r in ranked if r['rank']<=10])
  if triaged:write(out/'producer-triage.csv',triaged)
- write(out/'lanes.csv',[dict(group=g,lane=lane,functions=n)for(g,lane),n in sorted(Counter((r['group'],r['lane'])for r in functions).items())])
+ write(out/'tasks.csv',[dict(group=g,task=task,functions=n)for(g,task),n in sorted(Counter((r['group'],r['task'])for r in functions).items())])
  if sequences:table_parts(out,'historical-stop-chains',sequences)
  transitions=defaultdict(list)
  for r in sequences:transitions[(r['before_group'],r['after_group'])].append(r)
@@ -290,18 +290,18 @@ def render(raw,out=OUT):
  prior=[r for r in prior if (r['source_run'],int(r['through_batch']))!=(snapshot['source_run'],last)]+[snapshot];write(out/'rounds.csv',prior)
  text=f'''# What hints can and cannot fix in the open-boundary census
 
-Through published batch **{last}**: **{counts['completed']:,}/20,965 completed;{counts['compiled']:,} compiled;{counts['own_body_admitted']:,} own-body admitted;{len(functions):,} compiled without own-body admission**. Every such original is in the numbered [per-function CSVs](functions-01.csv),with exact saved stop,own/load PC,subprogram,stage,classification reason and owning lane. [Snapshot](snapshot.csv),[all updates](rounds.csv). Compiler`{snapshot['compiler']}`;image/configuration/limits are those of the unchanged active census. No compiler or KVM is run by this report.
+Through published batch **{last}**: **{counts['completed']:,}/20,965 completed;{counts['compiled']:,} compiled;{counts['own_body_admitted']:,} own-body admitted;{len(functions):,} compiled without own-body admission**. Every such original is in the numbered [per-function CSVs](functions-01.csv),with exact saved stop,own/load PC,subprogram,stage,classification reason and owning task. [Snapshot](snapshot.csv),[all updates](rounds.csv). Compiler`{snapshot['compiler']}`;image/configuration/limits are those of the unchanged active census. No compiler or KVM is run by this report.
 
 | Group | Current first stops | Only this group observed* | Also another group in historical checks* | Owners |
 |---|---:|---:|---:|---|
 '''
- for r in summary:text+=f"| {r['group']} | {r['primary_stop_functions']:,} | {r['observed_only_this_group']:,} | {r['observed_other_group_in_history']:,} | {r['lanes']} |\n"
- text+='''\n*“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[lane totals](lanes.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier. [Semantic normalization readback](semantic-normalization-readback.csv) checks the same4676 batch221 originals:316 labels and0 owners change after removing incidental symbol/type-driven lock categories,with0 group or verdict changes. [Every correction](semantic-normalization.csv);the earlier source/tables remain compressed.\n'''
+ for r in summary:text+=f"| {r['group']} | {r['primary_stop_functions']:,} | {r['observed_only_this_group']:,} | {r['observed_other_group_in_history']:,} | {r['tasks']} |\n"
+ text+='''\n*“Only observed” is a statement about saved evidence,not proof that this is the function's sole remaining blocker. All functions stop at a first failing obligation;unvisited instructions and unexamined bodies remain censored. Proven exclusive-blocker counts are **unmeasured for all three groups**,not zero. Historical checks use separate compiler/image/entry recipes;they identify observed masking and mixed obligations,not a causal change in the current program. The longitudinal supplement is limited to committed`experiments/proto/archive/typed-memory/*/changed-bodies.csv`tables;it is not an exhaustive search of all past experiments. Every current unverified census function is classified regardless of historical coverage. [Group counts](groups.csv),[task totals](tasks.csv),[historical changed-stop chains](historical-stop-chains-01.csv),[counted transitions](masking-summary.csv). This selected historical population cannot supply an unbiased success-rate multiplier. [Semantic normalization readback](semantic-normalization-readback.csv) checks the same4676 batch221 originals:316 labels and0 owners change after removing incidental symbol/type-driven lock categories,with0 group or verdict changes. [Every correction](semantic-normalization.csv);the earlier source/tables remain compressed.\n'''
  text+=f"\n[Actual argument/caller triage](producer-triage.csv) inspects{len(triaged)} saved STRUCT-pointee, generic caller or possibly-NULL stops. {sum(str(r.get('producer_state','')).startswith('fp')for r in triaged)} receive a proved actual frame pointer at a native call and move unknown→not hint-able(P):local pointer-bearing record transport needs ABI/code shape work. {sum(r.get('producer_kind')=='literal_null'for r in triaged)} have an executed immediate-zero argument at the failing native call and move hint-able→not hint-able(P/WK):a non-NULL hint would be false;repair the checked boundary composition. Generic caller refusals additionally retain their immediately preceding executed-call explanation. Address-space/object representation and argument ABI failures stay separate from conditional range/permission facts;ambiguous type candidates remain unknown. No load-driver PC becomes an own-body PC. `expected=fp` means frame pointer(P/V),while `expected pointer to func` remains callx prototype/linkage(CALLX). This changes0 compilation,verdict,PC or link flags. Topological listings,prototype preambles and stale argument states supply no evidence. [Earlier same-batch readback](producer-triage-readback.csv) retains the initial99 corrections;the [caller/frame readback](../wk-entry-contract-triage-20261018/analysis.md) records the next complete saved-log analysis.\n"
  for g in GROUPS:
   text+=f'\n## {g}: top ten normalized stops\n\n| Cause | Functions | Owner | Own rejected /not checked |\n|---|---:|---|---|\n'
   for r in ranked:
-   if r['group']==g and r['rank']<=10:text+=f"| {r['cause']} | {r['functions']} | {r['lane']} | {r['own_rejected']}/{r['not_checked']} |\n"
+   if r['group']==g and r['rank']<=10:text+=f"| {r['cause']} | {r['functions']} | {r['task']} | {r['own_rejected']}/{r['not_checked']} |\n"
  text+=f'''\n## Ceiling and what remains unknown
 
 **Hint ceiling: at most{H:,} additional own-body admissions among the classified hint-able frontier**,or at most{counts['own_body_admitted']+H:,}/{counts['compiled']:,} own admissions including those already admitted,conditional on every required fact being valid,proved and transported,and no later non-hint-able stop. This is an optimistic conditional ceiling,not an expected gain. It would be incorrect to say all{H:,} would verify. The data provides no positive guaranteed gain:the defensible range is0..{H:,}. If every unknown also turns out hint-able,the looser additional ceiling is{H+unknown:,}. [Ceiling scenarios](ceiling.csv).

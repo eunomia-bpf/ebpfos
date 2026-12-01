@@ -61,7 +61,7 @@ def retry_source(s,w,raw):
 def retry_driver(s,w,raw):
  # The borrowed component-driver is another build of the same common caller
  # source. Apply our verified product fix in an owned toolkit, leaving the
- # other lane's live tools untouched. Keep both actual failed KVM arms.
+ # other task's live tools untouched. Keep both actual failed KVM arms.
  (raw/'runtime').rename(raw/'runtime-before-driver')
  (raw/'runtime-result.json.gz').rename(raw/'runtime-before-driver-result.json.gz')
  (w/'runtime').rename(w/'runtime-before-driver')

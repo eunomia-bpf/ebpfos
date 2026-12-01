@@ -25,7 +25,7 @@ def main():
     inputs.mkdir(parents=True)
     out.mkdir(parents=True, exist_ok=True)
     # Recover one complete earlier filesystem; never rebuild the controller
-    # against another lane's changing runtime sources.
+    # against another task's changing runtime sources.
     prefix = 'runs/ordinary/repeat-00/compiled-plain/compiled-plain-guest/fs/'
     for archive in ['executed-components.tar.gz', 'executed-tools.tar.gz']:
         with tarfile.open(a.source_run/archive, 'r|gz') as source:

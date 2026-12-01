@@ -38,7 +38,7 @@ def definition_text(tree, kernel, holder, release, scope):
                for line in csv.DictReader((tree/'inputs'/scope/'function-sources.csv').open())}
     catalog = tree/'inputs'/scope/'components.csv'
     # Discovery streams this file in place: header first, then one row per
-    # component. A sweep that reads it while another lane's discovery is
+    # component. A sweep that reads it while another task's discovery is
     # writing sees a short file, so say that instead of failing obscurely.
     row = next((row for row in csv.DictReader(catalog.open()) if row['id'] == holder), None)
     if row is None:

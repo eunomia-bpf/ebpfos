@@ -490,7 +490,7 @@ def register_observations(tree,output,jobs,*,stack_aliases=False,dispatch=False,
     offsets={reg:-(reg%5)*8 for reg in range(16) if reg!=4}
     forms=[(width,dst,src,0,0) for width in (8,16,32,64) for dst in range(16)
            for src in (dst,(dst+1)%16)]
-    # Legacy high-byte lanes cannot coexist with a REX prefix. Cover alias,
+    # Legacy high-byte tasks cannot coexist with a REX prefix. Cover alias,
     # distinct-register and mixed high/low writes in the encodable bank.
     forms += [(8,dst,src,dshift,sshift) for dst in range(4)
               for src,dshift,sshift in ((dst,8,8),((dst+1)%4,8,8),(dst,8,0),(dst,0,8))]

@@ -42,11 +42,12 @@ def differences(before, after, withdrawals):
         for change, names, snapshot, records in [
                 ('gained', new[index]-old[index], after, current),
                 ('lost', old[index]-new[index], before, previous)]:
-            lanes = {r['source_id']: r['lane'] for r in snapshot['sources']}
+            # Published snapshots recorded before the rename store the work stream under the field 'lane'.
+            tasks = {r['source_id']: r['lane'] for r in snapshot['sources']}
             for name in sorted(names):
                 row = records[name]
                 source_ids = row['evidence_sources'].split(';')
-                lane = ';'.join(sorted({lanes.get(source, source.split('-')[0])
+                task = ';'.join(sorted({tasks.get(source, source.split('-')[0])
                                         for source in source_ids}))
                 category = 'checked evidence'
                 reason = 'new checked entry receipt' if metric=='linked' else 'positive compiled-entry observation'
@@ -56,13 +57,13 @@ def differences(before, after, withdrawals):
                     reason = 'current checked entry evidence no longer retained' if metric=='linked' else 'no retained compiled-entry witness'
                     affected = [r for r in context.get(name, []) if r['source_id'] in source_ids]
                     if affected:
-                        lane = 'P/SC'
+                        task = 'P/SC'
                         reason = ('historical source receipts withheld after entry-context tightening; '
                                   'fresh entry readmission not established')
                         check_source = ';'.join(sorted({r['withdrawal_source'] for r in affected}))
                 result.append(dict(before_reference=before['reference'], after_reference=after['reference'],
                     metric=metric, change=change, function=name, category=category,
-                    responsible_lane=lane, accounting_lane='WK', reason=reason,
+                    responsible_task=task, accounting_task='WK', reason=reason,
                     evidence_sources=';'.join(source_ids), check_source=check_source))
     return result
 
@@ -91,9 +92,9 @@ def recent_changes(ledger, sources, withdrawals, history, limit=4):
             before_witnessed=len(old[1]), after_witnessed=len(new[1]),
             witnesses_gained=counts['witnessed', 'gained'], witnesses_lost=counts['witnessed', 'lost']))
     grouped = Counter((r['before_reference'], r['after_reference'], r['metric'], r['category'],
-                       r['responsible_lane'], r['reason']) for r in events if r['change']=='lost')
+                       r['responsible_task'], r['reason']) for r in events if r['change']=='lost')
     losses = [dict(before_reference=a, after_reference=b, metric=m, category=c,
-                   responsible_lane=l, reason=r, functions=n, accounting_lane='WK')
+                   responsible_task=l, reason=r, functions=n, accounting_task='WK')
               for (a,b,m,c,l,r),n in grouped.items()]
     return dict(rounds=rounds, events=events, losses=losses)
 
@@ -102,10 +103,10 @@ def status_line(changes):
     if not changes['rounds']:
         return 'Headline change: initial named baseline; no preceding published value.\n\n'
     r = changes['rounds'][0]
-    gain_lanes = Counter(event['responsible_lane'] for event in changes['events']
+    gain_tasks = Counter(event['responsible_task'] for event in changes['events']
                          if event['after_reference']==r['after_reference']
                          and event['metric']=='linked' and event['change']=='gained')
-    owners = ', '.join(f'{lane} +{count}' for lane,count in gain_lanes.items())
+    owners = ', '.join(f'{task} +{count}' for task,count in gain_tasks.items())
     text = (f"Since the last distinct value **{r['before_linked']:,}→{r['after_linked']:,}: "
             f"+{r['linked_gained']}/−{r['linked_lost']} linked; "
             f"witnesses +{r['witnesses_gained']}/−{r['witnesses_lost']}**")
@@ -116,7 +117,7 @@ def status_line(changes):
     loss = next((r for r in changes['rounds'] if r['linked_lost'] or r['witnesses_lost']), None)
     if loss:
         reasons = [r for r in changes['losses'] if r['after_reference']==loss['after_reference']]
-        owners = ', '.join(sorted({r['responsible_lane'] for r in reasons}))
+        owners = ', '.join(sorted({r['responsible_task'] for r in reasons}))
         text += (f" Recent withdrawal: {loss['before_linked']:,}→{loss['after_linked']:,}, "
                  f"−{loss['linked_lost']} links/−{loss['witnesses_lost']} witnesses; "
                  f"recount after entry checks ({owners}; WK accounting). "

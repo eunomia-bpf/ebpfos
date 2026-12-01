@@ -7,7 +7,7 @@ It is the guest-level check of the eight-byte store widening of REP STOS and mem
 (host differentials: tools/componentizer/plan/test_asm_string_store.py,
 test_memset_loops.py).
 
-usage (queue: python3 -m tools.jobs submit --kvm --lane CORE -- ...):
+usage (queue: python3 -m tools.jobs submit --kvm --task CORE -- ...):
   python3 tools/eval/correctness/widen.py --tree T --out DIR
 """
 import argparse

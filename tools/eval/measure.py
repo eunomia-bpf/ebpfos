@@ -1198,12 +1198,12 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
         receipt['image_observations'] = str(observations)
         shutil.copyfile(observations, report/'image-observations.csv')
     (report/'result.json').write_text(json.dumps(receipt, indent=2)+'\n')
-    lane_csv = output.parent/'runs.csv'
-    runs = read_tiers(lane_csv) if lane_csv.exists() else []
+    task_csv = output.parent/'runs.csv'
+    runs = read_tiers(task_csv) if task_csv.exists() else []
     counts = {r['metric']: r['value'] for r in summary if not r['cause']}
     record = dict(run=output.stem, status=status, **counts, step_seconds=seconds, raw=str(raw))
     runs = [r for r in runs if r['raw'] != str(raw)]+[record]
-    write_tiers(lane_csv, runs)
+    write_tiers(task_csv, runs)
     diagnostic = compare_diagnostics(config['diagnostics'], report) if config.get('diagnostics') else None
     lines = ['# Kernel measurement', '', 'Path: '+path+'. Stage: '+stage+'.', '', 'Scope: '+config.get('input_scope', 'Configured C definitions; missing stage evidence remains unknown.') , '',
              'Question: how many C definitions in the configured ELF image compile, run from boot, verify, and can be replaced live?', '',

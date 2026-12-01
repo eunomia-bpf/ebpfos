@@ -335,7 +335,7 @@ def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config
     print('waited %s seconds, marker found %s' % (seconds, found), flush=True)
     if not found:
         print('marker did not appear: a rung switch now would take the image the measuring '
-              'lane is still reading', flush=True)
+              'task is still reading', flush=True)
         return 3
     if kernel_revision:
         code = subprocess.call(['git', '-C', str(ROOT/'kernel'), 'checkout', '--detach', kernel_revision], cwd=ROOT)
@@ -364,7 +364,7 @@ def wait_and_build(tree, rung, marker, out, timeout=0, jobs=16, targets=('config
             return preview
         return subprocess.call(command, cwd=ROOT)
     # The rung switch and the build through the tree's one image entry point,
-    # so no lane carries a second copy of the target loop. The steps' rc and
+    # so no task carries a second copy of the target loop. The steps' rc and
     # wall time are read back from the record tree_steps.sh writes.
     started = time.time()
     code = subprocess.call(['sh', str(ROOT/'tools/aot/pipeline_run.sh'),

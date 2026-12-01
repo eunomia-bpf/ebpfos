@@ -192,7 +192,7 @@ relieves workspace pressure but may disappear with the container. Authoritative
 compressed measurement evidence remains on the workspace volume; missing cache
 blobs trigger recomputation rather than admission or a cached rejection. The [RT pinned-page test](../../../archive/experiments/rt-live/pipe-pinned-pages-views-20261021/analysis.md) hit the same limit during guest staging: its command receipt was empty and no completed guest output or exit status survived. Moving only regenerable guest staging to `/var/tmp` let the same test continue; retain the incomplete record and keep compressed evidence on the workspace.
 
-Inference: redundant canonical artifacts, expanded raw output and large numbers of compressed tiny files all contributed; no per-lane disk attribution is inferred without an inventory.
+Inference: redundant canonical artifacts, expanded raw output and large numbers of compressed tiny files all contributed; no per-task disk attribution is inferred without an inventory.
 
 The later [data retirement continuation](../../../archive/history/data/RETIREMENT.md) found
 another source of retained output: the data cleanup selected directories and

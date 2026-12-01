@@ -11,7 +11,7 @@ Start with [the job-to-module map](../docs/code-map.md) to find the implementati
 Every compile, export or guest command goes through Pueue:
 
 ~~~sh
-python3 -m tools.jobs submit --heavy --lane NAME -- COMMAND ARGUMENTS...
+python3 -m tools.jobs submit --heavy --task NAME -- COMMAND ARGUMENTS...
 ~~~
 
 Use `--light` for a focused job under 2 GiB. Heavy jobs use the shared group resource rules.

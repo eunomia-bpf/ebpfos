@@ -102,16 +102,16 @@ def generate(parent, raw, output):
     rows=[]
     for name in sorted(boundary,key=lambda n:(-len(paths[n]),n)):
         record=original.get(name) or auxiliary['rows'].get(name,{}).get('row',{})
-        if graph.get(name,{}).get('native_entry'):why,lane='provided native; no eBPF admission','Native set'
+        if graph.get(name,{}).get('native_entry'):why,task='provided native; no eBPF admission','Native set'
         elif name not in original and name in recorded_blockers:
             # Auxiliary recovery keeps compiler rows and named successes;
             # the completed blocker census holds their terminal load causes.
-            blocker=recorded_blockers[name];why=blocker['cause'];lane=blocker['owner']
+            blocker=recorded_blockers[name];why=blocker['cause'];task=blocker['owner']
         elif record:
-            why=cause(record);lane=owner(why,[])
-            if why=='pending':why,lane='own body not checked; terminal diagnostic unavailable','P/U/V/SC (callees)'
-        else:why,lane='no recorded eBPF body/verdict','P / SC'
-        rows.append(dict(function=name,native_symbol=mapping.get(name,name),cause=why,owner=lane,
+            why=cause(record);task=owner(why,[])
+            if why=='pending':why,task='own body not checked; terminal diagnostic unavailable','P/U/V/SC (callees)'
+        else:why,task='no recorded eBPF body/verdict','P / SC'
+        rows.append(dict(function=name,native_symbol=mapping.get(name,name),cause=why,owner=task,
             callers=len(callers[name]),busybox_paths=len(paths[name]),trace_function=int(name in roots),
             source_body=int(name in bodies),edge_kinds='; '.join(sorted(set().union(*(kinds[s,name] for s in callers[name])))),
             existing_native_entry=int(mapping.get(name,name) in native_entries)))

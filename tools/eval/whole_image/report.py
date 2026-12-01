@@ -469,7 +469,7 @@ def dependency_rank(rows, graph, root_names=None, assembly=()):
     for name,callers in sorted(groups.items(),key=lambda x:(-len(x[1]),x[0])):
         state = 'not compiled' if name in by_name else 'unavailable body or binding'
         failure = by_name[name].get('compiler_cause') if name in by_name else None
-        lane = owner(failure or '',[]) if name in by_name else 'SC'
+        task = owner(failure or '',[]) if name in by_name else 'SC'
         # An absent IR body can have a concrete failure in the assembly
         # preparation. It is a dependency on that failed body, not evidence
         # of an open call binding. Keep the actual failing stage and message;
@@ -481,9 +481,9 @@ def dependency_rank(rows, graph, root_names=None, assembly=()):
                  ('assembly_lifting','failure')] if source.get(key)), (None,None))
             if diagnostic:
                 state, failure = 'unavailable assembly body', stage+': '+diagnostic
-                lane = owner(failure,[])
+                task = owner(failure,[])
         ranked.append(dict(callee=name,functions=len(callers),examples=sorted(callers)[:3],
-                           state=state,compiler_cause=failure,owner=lane))
+                           state=state,compiler_cause=failure,owner=task))
     return ranked
 
 
@@ -663,18 +663,18 @@ def failure_clusters(rows, auxiliary=()):
     candidates = idioms() if any('idiom_candidates' not in row
         for members in groups.values() for row in members) else {}
     clusters = []
-    callee_lanes = {r['function']:owner(r.get('compiler_cause',''),[]) for r in [*rows,*auxiliary] if not r['compiled']}
+    callee_tasks = {r['function']:owner(r.get('compiler_cause',''),[]) for r in [*rows,*auxiliary] if not r['compiled']}
     for normalized, members in sorted(groups.items(), key=lambda pair:(-len(pair[1]),pair[0])):
         breakdown = Counter((r.get('idiom_annotation_status',
             'available' if 'idiom_candidates' in r or r['function'] in candidates else 'unavailable'),
             tuple(r['idiom_candidates'] if 'idiom_candidates' in r
                   else candidates.get(r['function'], ()))) for r in members)
         diagnostics = Counter(r.get('compiler_diagnostic',r.get('verifier_message','')) for r in members)
-        lane = owner(normalized,[])
+        task = owner(normalized,[])
         if normalized == 'dependency not compiled':
-            lanes = {callee_lanes.get(n,'SC') for r in members for n in r['blocking_dependencies']}
-            lane = '/'.join(n for n in ['P','U','V','SC'] if n in lanes)+' (callees)'
-        clusters.append(dict(cause=normalized, functions=len(members), owner=lane,
+            tasks = {callee_tasks.get(n,'SC') for r in members for n in r['blocking_dependencies']}
+            task = '/'.join(n for n in ['P','U','V','SC'] if n in tasks)+' (callees)'
+        clusters.append(dict(cause=normalized, functions=len(members), owner=task,
             examples=sorted(r['function'] for r in members)[:3],
             idiom_breakdown=[dict(annotation_status=status,idioms=list(i),functions=n)
                             for (status,i),n in breakdown.most_common()],
@@ -853,7 +853,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         header += (f'BusyBox worklist (`184705Z`): **{int(counts["union_bodies"]):,} bodies '
             f'+{counts["external_targets"]} open targets; {counts["own_body_admitted"]} own-body admitted**. '
             f'Missing admission: **{int(counts["non_native_own_not_admitted"]):,}** ('+
-            '; '.join(f'{lane} {number:,}' for lane, number in sorted(owners.items(), key=lambda item: -item[1]))+
+            '; '.join(f'{task} {number:,}' for task, number in sorted(owners.items(), key=lambda item: -item[1]))+
             f'), plus {counts["native_provided"]} provided native bodies. Recorded-graph 80% minimum: '
             f'**{int(counts["minimum_functions"]):,} function repairs +{counts["mandatory_external"]} bindings**. '
             '[Complete list/cause groups and greedy proof](../../docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/analysis.md).\n\n')

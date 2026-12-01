@@ -4,7 +4,7 @@ Case study 1's debug arm publishes a version body that carries a check the
 image does not compile in (`DEBUG_LIST`, `BUG_ON_DATA_CORRUPTION`). The check
 lives in function bodies and leaves data layouts alone, so the body is the
 same function compiled with the check's define - the image, its
-`kernel.config` and every other lane's measurements stay as they are.
+`kernel.config` and every other task's measurements stay as they are.
 
 The unit's exact Kbuild command is already in the tree (`build/<unit>.cmd`,
 written by the same compile that produced the image), so this replays it with

@@ -388,7 +388,7 @@ def file_lock(path, operation=None):
 
 
 def quiet_main(main):
-    """Own the requested lane-coordination marker for one timed invocation."""
+    """Own the requested task-coordination marker for one timed invocation."""
     import argparse
     import signal
     import sys

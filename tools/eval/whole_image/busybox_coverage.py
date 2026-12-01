@@ -38,17 +38,17 @@ def measure(rows, graph, names):
                 blocked[name] += 1
                 continue
             if int(graph[name]['indirect']):
-                state, diagnostic, lane = 'indirect source edge', 'unresolved indirect source edge', 'SC'
+                state, diagnostic, task = 'indirect source edge', 'unresolved indirect source edge', 'SC'
             elif not row['compiled']:
                 state, diagnostic = 'not compiled', cause(row)
-                lane = owner(diagnostic, [])
+                task = owner(diagnostic, [])
             elif not row['admitted']:
                 state, diagnostic = row.get('own_body_verdict', 'not checked'), cause(row)
-                lane = owner(diagnostic, [])
+                task = owner(diagnostic, [])
             else:
                 continue
             blocked[name] += 1
-            details[name] = (state, diagnostic, lane)
+            details[name] = (state, diagnostic, task)
     denominator = len(names)
     target = (4 * denominator + 4) // 5
     return dict(denominator=denominator, matched=len(names & by_name.keys()),

@@ -47,8 +47,8 @@ def main():
    if actual['own_body_verdict']=='not_checked':failed.update(verifier_message=actual.get('load_verifier_message'),verifier_class=actual.get('load_verifier_class'))
    label=''if actual['own_body_verdict']=='admitted'else cause(failed)
    stop=actual.get('verifier_message')or actual.get('load_verifier_message')or''
-   lane='P/WK'if triage.null_argument(stop,payload['verifier'].decode(errors='replace'))else owner(label,[])if label else''
-   functions.append(dict(load_id=index,function=row['function'],source_id=int(meta['id']),arm=meta['arm'],compiled=True,own_body_verdict=actual['own_body_verdict'],full_load_admitted=actual['rc']==0,all_ebpf_closure='unmeasured',own_pc=actual.get('verifier_instruction'),load_pc=actual.get('load_verifier_instruction'),saved_stop=stop,normalized_cause=label,owner=lane,receipt_archive=archive,verdict_cached=bool(row.get('verdict_cached')),null_calls_projected=int(meta['null_calls_projected'])))
+   task='P/WK'if triage.null_argument(stop,payload['verifier'].decode(errors='replace'))else owner(label,[])if label else''
+   functions.append(dict(load_id=index,function=row['function'],source_id=int(meta['id']),arm=meta['arm'],compiled=True,own_body_verdict=actual['own_body_verdict'],full_load_admitted=actual['rc']==0,all_ebpf_closure='unmeasured',own_pc=actual.get('verifier_instruction'),load_pc=actual.get('load_verifier_instruction'),saved_stop=stop,normalized_cause=label,owner=task,receipt_archive=archive,verdict_cached=bool(row.get('verdict_cached')),null_calls_projected=int(meta['null_calls_projected'])))
    for r in actual.get('subprogram_verdicts',[]):subprograms.append(dict(load_id=index,root_function=row['function'],arm=meta['arm'],**r))
  pairs=[]
  for name in dict.fromkeys(r['function']for r in functions):
@@ -61,8 +61,8 @@ def main():
   selected=[r for r in functions if r['arm']==arm]
   counts.extend(dict(arm=arm,metric=k,value=v)for k,v in dict(prepared=len(selected),compiled=len(selected),own_body_admitted=sum(r['own_body_verdict']=='admitted'for r in selected),full_load_admitted=sum(r['full_load_admitted']for r in selected),all_ebpf_closure='unmeasured').items())
   c=Counter((r['normalized_cause'],r['owner'])for r in selected if r['normalized_cause'])
-  causes.extend(dict(arm=arm,normalized_cause=label,functions=n,owner=lane)for(label,lane),n in c.most_common())
-  causes.extend(dict(arm=arm,normalized_cause=label,functions=0,owner=lane)for label,lane in [('inline asm','P'),('unimplemented opcode','U'),('dependency not compiled','SC')])
+  causes.extend(dict(arm=arm,normalized_cause=label,functions=n,owner=task)for(label,task),n in c.most_common())
+  causes.extend(dict(arm=arm,normalized_cause=label,functions=0,owner=task)for label,task in [('inline asm','P'),('unimplemented opcode','U'),('dependency not compiled','SC')])
  counts.extend(dict(arm='both',metric=k,value=v)for k,v in metrics['operations'].items())
  counts.extend(dict(arm='both',metric=k,value=v)for k,v in dict(new_guest_boots=len(list((a.raw/'kvm').glob('*.serial.gz'))),cache_scope_seconds=metrics['elapsed_seconds'],replayed_triplets=len(records),newly_admitted=sum(r['newly_admitted']for r in pairs),regressed=sum(r['regressed']for r in pairs),new_linked_names=0,entry_execution='unmeasured',canonical_copies=0).items())
  identity=unpack(a.raw/'identity.json.gz');base=identity['base']

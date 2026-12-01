@@ -128,9 +128,9 @@ def main():
                         (target / child.name).symlink_to(child, target_is_directory=child.is_dir())
             else:
                 (source / entry.name).symlink_to(entry, target_is_directory=entry.is_dir())
-        # A live source symlink saw another lane's header mid-edit and Clang
+        # A live source symlink saw another task's header mid-edit and Clang
         # crashed. Keep those observed mutable files at the pinned commit in
-        # our own overlay, leaving the other lane's working files untouched.
+        # our own overlay, leaving the other task's working files untouched.
         pinned_files = ('include/linux/bpf.h', 'include/linux/bpf_types.h',
                         'include/uapi/linux/bpf.h', 'kernel/bpf/btf.c',
                         'kernel/bpf/syscall.c', 'kernel/bpf/verifier.c',

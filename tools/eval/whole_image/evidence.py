@@ -243,7 +243,7 @@ def detailed_render(name, data):
              and not identity.get('kernel_build') else page_clusters(summary.get('clusters',[])))
     for cluster in shown:
         row('normalized cause',cluster['cause'],cluster['functions'])
-        row('cause owner',cluster['cause'],cluster.get('owner',''),'lane')
+        row('cause owner',cluster['cause'],cluster.get('owner',''),'task')
         row('cause examples',cluster['cause'],'; '.join(cluster.get('examples',[])[:3]),'examples')
     for callee in summary.get('blocking_callees',[])[:10]:row('blocking callee (overlapping sets)',callee['callee'],callee['functions'])
     for metric,value in summary.get('incremental',{}).get('operations',{}).items():row('cache operation',metric,value,'operations')

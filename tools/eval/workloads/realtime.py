@@ -1081,7 +1081,7 @@ def main():
     parser.add_argument('--applications', type=Path, default=Path('/workspaces/store/apps/static'))
     parser.add_argument('--run', required=True)
     parser.add_argument('--resume-after-arm',help='reuse retained scoped results and launch only original arms after this attempted arm')
-    parser.add_argument('--quiet-lock',type=Path,help='hold the shared lane quiet marker for this timed cohort')
+    parser.add_argument('--quiet-lock',type=Path,help='hold the shared task quiet marker for this timed cohort')
     parser.add_argument('--loop-package', type=Path, help='already prepared scheduling/timer component version; no compilation')
     parser.add_argument('--retain-loop-version',action='store_true',
         help='reuse the experiment program-FD holder until guest shutdown, including after rollback')

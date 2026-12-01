@@ -123,9 +123,9 @@ def integrate_remote(root, revision='origin/main'):
     else:
         tree = _git(root, 'merge-tree', '--write-tree', head, remote).decode().splitlines()[0]
         subject = _git(root, 'log', '-1', '--format=%s', head).decode().strip()
-        lane = subject.partition(':')[0] if ':' in subject else 'AUDIT'
+        task = subject.partition(':')[0] if ':' in subject else 'AUDIT'
         commit = _git(root, 'commit-tree', tree, '-p', head, '-p', remote,
-                      data=(lane + ': integrate upstream preserving shared edits\n').encode()).decode().strip()
+                      data=(task + ': integrate upstream preserving shared edits\n').encode()).decode().strip()
     gitdir = Path(_git(root, 'rev-parse', '--absolute-git-dir').decode().strip())
     index_ready(root, gitdir=gitdir)
     lock = gitdir / 'index.lock'
@@ -239,7 +239,7 @@ def _push(root, path, state, now):
     try:
         git(root, 'push', 'origin', 'main')
     except RuntimeError as error:
-        # Another lane's push may already contain this phase.
+        # Another task's push may already contain this phase.
         try:
             git(root, 'merge-base', '--is-ancestor', receipt['commit'], 'origin/main')
         except RuntimeError:
@@ -283,7 +283,7 @@ def _flush(root, path, state, now, completed_run=None):
     if difference.returncode not in (0, 1):
         raise RuntimeError('WK staged phase comparison failed')
     if difference.returncode == 1:
-        message = 'WK: publish lane observations'
+        message = 'WK: publish task observations'
         notes = list(state.get('notes', []))
         if notes:
             message += '\n\n' + '\n'.join(notes)

@@ -497,7 +497,7 @@ def debug(tree, raw):
 
     The check is compiled into the body from the unit's saved Kbuild command
     (`debug_body.py`), and the body replaces its functions in the shared IR.
-    Nothing in the image, its kernel.config or another lane's input moves.
+    Nothing in the image, its kernel.config or another task's input moves.
     """
     from runtime.link.source_proposal import prepare as compile_proposal
     from runtime.link.image import prepare

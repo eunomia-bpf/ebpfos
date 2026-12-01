@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compress finished raw directories in place with xz -1, leaving a .PACKED.md.
 
-Maintainer 2026-11-25 10:15 UTC: compress the closed parts of the lane's raw
+Maintainer 2026-11-25 10:15 UTC: compress the closed parts of the task's raw
 directories, files of 64 KiB or more, a .PACKED.md beside them, keeping what
 case 3 and the retirement work still read. Restore with `unxz -r`.
 

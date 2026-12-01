@@ -83,7 +83,7 @@ def main():
                '--group', args.group, '--memory-gib', str(args.memory_gib),
                '--self', '/tmp/chain-probe-'+args.label+'.json', '--', *command]
     submission = subprocess.run([sys.executable, '-m', 'tools.jobs', 'submit',
-                                 '--'+args.group, '--lane', 'CORE',
+                                 '--'+args.group, '--task', 'CORE',
                                  '--memory-gib', str(args.memory_gib),
                                  '--', *request], cwd=ROOT, capture_output=True, text=True)
     if submission.returncode:

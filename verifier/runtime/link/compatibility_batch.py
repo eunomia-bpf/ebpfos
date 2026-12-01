@@ -35,7 +35,7 @@ class SourceBatches:
             data = path.read_bytes()
             if path.suffix == '.gz':
                 data = gzip.decompress(data)
-            # Capture the bytes read, even if another lane retires its inputs.
+            # Capture the bytes read, even if another task retires its inputs.
             captured.write_bytes(data)
             retained = captured.with_suffix('.bc.gz')
             retained.write_bytes(gzip.compress(data))

@@ -18,7 +18,7 @@ shared=/workspaces/repository
 tree=/workspaces/store/trees/edit-loop-native
 rev=$1 census=$2
 shift 2
-exec python3 -m tools.jobs submit --kvm --lane VERIFIED --memory-gib 20 -- \
+exec python3 -m tools.jobs submit --kvm --task VERIFIED --memory-gib 20 -- \
   env RUNG=04-isolation REV="$rev" JOBS=16 \
   CENSUS_DIR="$census" \
   CENSUS_MEMORY_MIB=6144 CENSUS_LOAD_JOBS=4 CENSUS_LOAD_CPU_SECONDS=60 \

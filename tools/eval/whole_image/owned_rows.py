@@ -113,7 +113,7 @@ def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_e
     selected.add(name);rows.pop(name,None)
    notes=list(state.get('notes',[]))
   selected=sorted(selected)
-  subject=note.splitlines()[0]if note.startswith('WK: ')else'WK: publish lane observations'
+  subject=note.splitlines()[0]if note.startswith('WK: ')else'WK: publish task observations'
   commit=commit_selected(root,selected,rows,subject+'\n\n'+note+(''if not notes else'\n\n'+'\n'.join(notes)),patch_edits=patch_edits)
   expected={}
   for path in sorted(set(selected)|set(rows)|set(patch_edits)):

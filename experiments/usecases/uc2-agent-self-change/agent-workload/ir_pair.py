@@ -12,7 +12,7 @@ verdict was made on, and gives both variants only the original's unchecked set
 Both go through the census's relocation, pools and verify-only guest load
 (tools.aot.census_export --verify-only) and the loader's logs are the result.
 
-usage (queue: python3 -m tools.jobs submit --kvm --lane CORE -- ...):
+usage (queue: python3 -m tools.jobs submit --kvm --task CORE -- ...):
   python3 ir_pair.py --tree T --function d_alloc_cursor --out DIR
 """
 import argparse
