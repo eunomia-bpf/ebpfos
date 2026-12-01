@@ -1,0 +1,60 @@
+{
+  "jobs": [
+    {
+      "image": "native",
+      "job": 2540,
+      "trial": "1796091143227341182",
+      "receipt": "/workspaces/store/queue/job-2540/trials/1796091143227341182/receipt.json",
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/obligations/loader-side/callback-release-20261124/async-binding-20261201/read.py",
+        "--image",
+        "native",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/async-binding-20261201/native"
+      ],
+      "lane": "USECASE",
+      "group": "kvm",
+      "memory_reference_gib": 12.0,
+      "address_space_limit_bytes": 12884901888,
+      "cli_dry_run": 0,
+      "source_commit": "7cc9b3d3fb",
+      "host_only": true,
+      "new_guest": false,
+      "new_compilation": false,
+      "out": "/workspaces/store/trees/edit-loop-native/raw/async-binding-20261201/native"
+    },
+    {
+      "image": "aot",
+      "job": 2541,
+      "trial": "1796091144110103322",
+      "receipt": "/workspaces/store/queue/job-2541/trials/1796091144110103322/receipt.json",
+      "command": [
+        "prlimit",
+        "--as=12884901888",
+        "--",
+        "python3",
+        "experiments/obligations/loader-side/callback-release-20261124/async-binding-20261201/read.py",
+        "--image",
+        "aot",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/async-binding-20261201/aot"
+      ],
+      "lane": "USECASE",
+      "group": "kvm",
+      "memory_reference_gib": 12.0,
+      "address_space_limit_bytes": 12884901888,
+      "cli_dry_run": 0,
+      "source_commit": "7cc9b3d3fb",
+      "host_only": true,
+      "new_guest": false,
+      "new_compilation": false,
+      "out": "/workspaces/store/trees/edit-loop-native/raw/async-binding-20261201/aot"
+    }
+  ],
+  "results_pending": true,
+  "worker_cc_ld_ar_lines": null
+}
