@@ -73,5 +73,8 @@
       }
     ],
     "journal_layout_capture_commands": 3
-  }
+  },
+  "job": "2530",
+  "receipt": "/workspaces/store/queue/job-2530/trials/1796083950284369959/receipt.json",
+  "prepared_source_commit": "cd3a9380dbb5d9c1aa468b92511b8c2825786daf"
 }
