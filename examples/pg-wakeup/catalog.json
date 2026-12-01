@@ -1,0 +1,20 @@
+{
+  "components": [
+    {
+      "id": "function:ttwu_queue_wakelist",
+      "kind": "function",
+      "members": [
+        "ttwu_queue_wakelist"
+      ],
+      "entry_points": [
+        "ttwu_queue_wakelist"
+      ],
+      "entry_bindings": [
+        {
+          "function": "ttwu_queue_wakelist",
+          "target": "ttwu_queue_wakelist"
+        }
+      ]
+    }
+  ]
+}

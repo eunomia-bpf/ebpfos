@@ -1,0 +1,20 @@
+{
+  "components": [
+    {
+      "id": "function:cap_mmap_addr",
+      "kind": "function",
+      "members": [
+        "cap_mmap_addr"
+      ],
+      "entry_points": [
+        "cap_mmap_addr"
+      ],
+      "entry_bindings": [
+        {
+          "function": "cap_mmap_addr",
+          "target": "cap_mmap_addr"
+        }
+      ]
+    }
+  ]
+}

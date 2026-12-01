@@ -1,0 +1,99 @@
+{
+  "components": [
+    {
+      "assembly_sites": 6,
+      "bindings": [],
+      "boot_only": false,
+      "callable_bindings": [],
+      "entry_bindings": [
+        {
+          "function": "tcp_init_congestion_control",
+          "target": "tcp_init_congestion_control"
+        }
+      ],
+      "entry_points": [
+        "tcp_init_congestion_control",
+        "bbr_cwnd_event_tx_start",
+        "bbr_get_info",
+        "bbr_init",
+        "bbr_main",
+        "bbr_min_tso_segs",
+        "bbr_set_state",
+        "bbr_sndbuf_expand",
+        "bbr_ssthresh",
+        "bbr_undo_cwnd"
+      ],
+      "id": "function:tcp_init_congestion_control",
+      "imports": [
+        "__SCT__WARN_trap",
+        "get_random_u8",
+        "minmax_running_max"
+      ],
+      "incomplete_inline_members": [],
+      "inline_ranges_complete": true,
+      "kind": "function",
+      "members": [
+        "bbr_check_probe_rtt_done",
+        "bbr_cwnd_event_tx_start",
+        "bbr_get_info",
+        "bbr_init",
+        "bbr_init_pacing_rate_from_rtt",
+        "bbr_lt_bw_interval_done",
+        "bbr_lt_bw_sampling",
+        "bbr_main",
+        "bbr_min_tso_segs",
+        "bbr_packets_in_net_at_edt",
+        "bbr_quantization_budget",
+        "bbr_reset_probe_bw_mode",
+        "bbr_set_pacing_rate",
+        "bbr_set_state",
+        "bbr_sndbuf_expand",
+        "bbr_ssthresh",
+        "bbr_undo_cwnd",
+        "tcp_init_congestion_control"
+      ],
+      "native_only_holders": [],
+      "open_indirect_calls": 1,
+      "operations_table_copy_barriers": [],
+      "operations_tables": [],
+      "owned_types": [],
+      "owned_types_complete": false,
+      "private_members": [
+        "bbr_check_probe_rtt_done",
+        "bbr_init_pacing_rate_from_rtt",
+        "bbr_lt_bw_interval_done",
+        "bbr_lt_bw_sampling",
+        "bbr_packets_in_net_at_edt",
+        "bbr_quantization_budget",
+        "bbr_reset_probe_bw_mode",
+        "bbr_set_pacing_rate"
+      ],
+      "replaceable": false,
+      "root_function": "tcp_init_congestion_control",
+      "source_functions": [
+        "bbr_check_probe_rtt_done",
+        "bbr_cwnd_event_tx_start",
+        "bbr_get_info",
+        "bbr_init",
+        "bbr_init_pacing_rate_from_rtt",
+        "bbr_lt_bw_interval_done",
+        "bbr_lt_bw_sampling",
+        "bbr_main",
+        "bbr_min_tso_segs",
+        "bbr_packets_in_net_at_edt",
+        "bbr_quantization_budget",
+        "bbr_reset_probe_bw_mode",
+        "bbr_set_pacing_rate",
+        "bbr_set_state",
+        "bbr_sndbuf_expand",
+        "bbr_ssthresh",
+        "bbr_undo_cwnd",
+        "tcp_init_congestion_control"
+      ],
+      "unbound_entries": [
+        "tcp_init_congestion_control"
+      ]
+    }
+  ],
+  "binding_origin": "Coordinator19:25 explicitly named Native target; source discovery remains unbound in retained selected.json; no source identity or original field facts inferred Callback load-only entries come from the actual emitted Source native pointer initializers; only tcp_init has an entry binding. Original discovery diagnostics remain unchanged."
+}

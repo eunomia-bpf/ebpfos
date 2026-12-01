@@ -1,0 +1,26 @@
+{
+  "components": [
+    {
+      "id": "redis-get",
+      "kind": "function",
+      "members": [
+        "inet_accept",
+        "tcp_close"
+      ],
+      "entry_points": [
+        "inet_accept",
+        "tcp_close"
+      ],
+      "entry_bindings": [
+        {
+          "function": "inet_accept",
+          "target": "inet_accept"
+        },
+        {
+          "function": "tcp_close",
+          "target": "tcp_close"
+        }
+      ]
+    }
+  ]
+}
