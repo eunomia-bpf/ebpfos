@@ -84,3 +84,35 @@ Repair finite3168/trial1796091289036908211 completed0,02:14:49.656–02:15:08.36
 Actual source roots3trusted/0verified,published/restored3/3/errors0. Separate ordinary verdict41rawinstructions,245JITbytes/408translatedbytes at flags0; no source verification claim. Official1s diagnostic primary10613.39req/s,p502.76ms,p996.24ms; Nativepeer18385.89,p501.42,p998.78; all socket/HTTP failure events0. Short unpaired rates are setup diagnostics,not a formal gain. Smoke redirected positive payload465800B frontend→backend and50631472B reverse, six control skbs per direction,helpererrors0. Final source maps hold/active0/0,servicePIDs0,shutdown0/drain1.486093ms. Both formal host preparations/sh-n0. Frozen original graph is reused unchanged: the repaired ordinary verdict is built by the existing guest adapter and verified by the real kernel,not an unexecuted recompilation. Proceed once to the coordinator-authorized named-fault cohort under `T/raw/haproxy-tcp-20261201-fin/cohort`.
 
 Finite ordinary verdict verifier reports56processed instructions (41raw);5totalstates/5peakstates,actual proof separate from3trusted source roots.
+
+## Repair cohort3170: complete, read-error goal NOT met
+
+Trial1796092045053079478 ran02:27:25.856–02:36:30.927UTC,545.071328s,Failed1 after all10arms. The frozen payload for this run is106ad24def,41instruction verdict with empty-skb consumption,unchanged three source roots. All later EOF code is excluded from this run. Five Native pass;five candidates fail the same official-client oracle;no excluded/replaced rows.
+
+|Pair|Arm|Proxy req/s|p50ms|p99ms|Read events|Completed requests|Native peer req/s|peer p50ms|peer p99ms|
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|0|control|16437.73|1.78|6.96|0|494130|17425.28|1.74|7.45|
+|0|candidate|10393.5|2.9|7.36|154|312387|16456.11|1.9|6.26|
+|1|candidate|10441.08|2.85|8.65|152|314111|16849.32|1.8|7.2|
+|1|control|16235.32|1.77|496.94|0|488102|16884.01|1.8|183.92|
+|2|control|16701.15|1.73|6.71|0|502706|16669.22|1.83|7.17|
+|2|candidate|10363.62|2.9|7.19|168|311507|15761.88|1.99|6.33|
+|3|candidate|10264.88|2.94|8.32|160|308773|16200.0|1.9|6.45|
+|3|control|15766.73|1.86|10.69|0|474511|16243.07|1.88|7.75|
+|4|control|15900.8|1.85|7.29|0|478021|15973.16|1.9|7.62|
+|4|candidate|10582.17|2.82|7.89|142|318209|16393.83|1.9|6.41|
+
+All primary connect/write/timeout/status and all neighbour error events0. Candidate read events154/152/168/160/142,total776;not unique failed requests. Completed Native/component requests {'control': 2437470, 'candidate': 1564987}. All10before full responses match;candidateafter absent because the unchanged client-error oracle raises before that comparison. Finite8000 comparisons and1s client0 are insufficient evidence for the formal30s condition.
+
+- http_rps: Native/component separate-arm medians [16235.32, 10393.5];paired ratios [0.6322953351831427, 0.6431089747538083, 0.6205333165680208, 0.6510468562599854, 0.6655117981485209];median 0.6431089747538083.
+- http_p50_ms: Native/component separate-arm medians [1.78, 2.9];paired ratios [1.6292134831460674, 1.6101694915254237, 1.676300578034682, 1.5806451612903225, 1.524324324324324];median 1.6101694915254237.
+- http_p99_ms: Native/component separate-arm medians [7.29, 7.89];paired ratios [1.0574712643678161, 0.017406527951060492, 1.0715350223546944, 0.7782974742750235, 1.082304526748971];median 1.0574712643678161.
+- peer_http_rps: Native/component separate-arm medians [16669.22, 16393.83];paired ratios [0.9443813815330372, 0.9979453933040789, 0.9455679389917464, 0.9973484076593895, 1.0263360537301325];median 0.9973484076593895.
+- peer_http_p50_ms: Native/component separate-arm medians [1.83, 1.9];paired ratios [1.0919540229885056, 1.0, 1.087431693989071, 1.0106382978723405, 1.0];median 1.0106382978723405.
+- peer_http_p99_ms: Native/component separate-arm medians [7.62, 6.41];paired ratios [0.8402684563758389, 0.039147455415398005, 0.8828451882845189, 0.832258064516129, 0.8412073490813649];median 0.8402684563758389.
+
+Control-skb consumption during candidate measurement per pair(front/reverse):[[266, 304], [276, 305], [260, 301], [247, 297], [273, 303]]. The zero-length branch engages but does NOT remove the read-error fault. No blanket attribution of3145's607events to zero FIN is supported. Preserve this negative attempt. Tail-work/EOF investigation continues as a separate source repair: Native tcp_bpf_recvmsg falls back to tcp_recvmsg at RCV_SHUTDOWN, and exposing0 to HAProxy can allow shutdown of the peer before its queued relay data has reached TCP. A proposed existing-root helper takes peer socket/psock references, flushes native delayed work without socket locks/RCU spanning the wait, records pending work by direction/cookie and returnsEOF after the queued data is resolved. Native/kernel/image/verifier/benchmark remain unchanged. Producer3179 is queued; no successful EOF repair is claimed yet. The strengthened finite oracle will use32simultaneous proxy connections after collecting Native replies first,with1000responses each,then4s official smoke to cross the wrk connection lifetime;formal duration remains30s. No further full cohort is submitted under the one-cohort task budget.
+
+Fresh independent RESULT REVIEW /root/haproxy_fin_result_review independently read106ad24def and all ten raw arm artifacts, decoded all41verdict instructions and recomputed all official metrics. Verdict: valid complete FAILED repair experiment; tested no-read-error/reduced-cost hypothesis contradicted; supporting causal discrimination; mechanism/workload boundary only,not a central-thesis challenge. The zero-control branch executes and helper_errors vanish, but five candidate correctness failures remain; neither3168 nor control-skb counters establish formal correctness. No successful-use-case or benefit claim follows and no review authorizes another cohort.
+
+Independent totals match: primary2437470/1564987completed;776read events;peer2501664/2453834completed,allpeererrors0. Paired primarythroughput median0.643108975(−35.689102%),p501.610169492,p991.057471264;peer throughput.997348408(−0.265159%). All10before and5Nativeafter4336B match(Date normalized);fivecandidateafter absent. Source3trusted0verified,pubrestore3/3/errors0;ordinary verdict41raw/56processed,245JIT/408translated,all5binarySHA8599831e987c6770beeb3293879399df0fc0f7ab1f7a78f707addac88d92a3f6. Control counters1322front/1510reverse,positive attempted bytes62570160/6789726308,helpererrors0;not delivery proof. AllservicePIDs/maps0,shutdown0;candidate drain4.925–5.253ms. Nativepair1 p99496.94/peer183.92ms retained;8/10all-final-vCPU samples absent and1partly missing,guestCPUunknown. Exact official receive bytes unavailable beyond wrk rounded GB;never multiply request count to invent observed bytes. Existing counter/instruction/code growth proportionate to local repair;no verifier/budget/newframework. Later EOF code is not evidence for3170.
