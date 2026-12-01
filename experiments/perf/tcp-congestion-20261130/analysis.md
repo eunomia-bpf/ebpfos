@@ -741,3 +741,83 @@ payloads,socketsandduration,withoutwaitingforacknowledgement. Onlyactual
 endpointmatchesestablishcoverage;observationCPUworkcanoverlapwindowstart.
 Nextone3x30sformalcohort,sameNative,component,payloads,4vCPU4GiBandboth
 20000usperiodicNICbuffers. Nootherkernelbaselineorfinishedcohortrepeat.
+
+### Formal port-selected BBR cohort3153
+
+One cohort completed0 in211.515363060s. Actual KVM (-enable-kvm),4vCPU,
+4096MiB, frozen Native/compiler; both NICs use QEMU20000us periodic buffers.
+This is packet batching, not fixed-delay/rate/loss netem. Same1MiB HTTP and
+64KiB Redis payloads;8HTTP+4SET+4GET fresh connections per30s phase, fixed
+image/candidate/restored order in one boot. Raw evidence is linked at
+results/tcp-bbr-port-buffer20-20261130; no cohort replay or row exclusion.
+
+|phase|operation|requests|requests/s|p99ms|errors|
+|---|---|---:|---:|---:|---:|
+|image|nginx|366|12.2|10841.626847|0|
+|image|redis|1619|53.96666666666667|267.185691|0|
+|image|redis-set|807|26.9|265.73756|0|
+|image|redis-get|812|27.066666666666666|277.385398|0|
+|upstream-nginx|nginx|446|14.866666666666667|1219.98826|0|
+|upstream-nginx|redis|3171|105.7|155.899973|0|
+|upstream-nginx|redis-set|1577|52.56666666666667|187.67999|0|
+|upstream-nginx|redis-get|1594|53.13333333333333|145.225016|0|
+|restored-image|nginx|556|18.533333333333335|791.537536|0|
+|restored-image|redis|3299|109.96666666666667|140.435765|0|
+|restored-image|redis-set|1639|54.63333333333333|143.570782|0|
+|restored-image|redis-get|1660|55.333333333333336|120.680853|0|
+
+All48 measured connections join exactly once to accepted guest sockets:16
+each phase. Image8HTTP/8Redis CUBIC;candidate8HTTP BBR(local8080)/8Redis
+CUBIC(6379);restored all CUBIC. Both HTTP NICs use8080 and are selected.
+connections-3153.csv retains each endpoint,algorithm,request count,count/30
+RPS,nearest-rank p99,error count and raw latency path. HTTP worker counts
+34-70 mean per-worker p99 equals the observed maximum, not a confidence
+interval. Snapshots are asynchronous, non-atomic guest observations.
+
+Transaction0:entry published1/1 and restored1/1;10actual trusted programs,
+0verified,0refusals/pipeline or entry errors. Inventory verified18 is not
+verification evidence. The holder records11programFDs, including cold Source
+allocation plus10component entries, through guest shutdown; safe early
+reclamation is not measured. Only tcp_init binds Native(targetBTF105922);
+no CUBIC operations slots are overwritten. An untimed hardware breakpoint
+hits bbr_main58 on an actual8080/bbr socket in ksoftirqd/1. This observes
+one callback, not all nine; alternate pointer decode failure is retained.
+Restoration evidence is for the initializer and new connections, not an
+algorithm switch on existing sockets. Port policy is not cgroup isolation.
+
+Business integrity:512key checks,0mismatch,0HTTP continuity/request/startup/
+probe errors,0replication resync delta; all12SET WAIT results equal1. Image
+snapshot has1 transient /proc/421/comm ENOENT;other phase snapshot errors0,
+with all48endpoints covered. Interface captures are partial(before1error,
+rollback0);raw loader/capture warnings remain. Host-only raw summary flags
+still have non-transaction defaults;final result,transaction and sockets
+record actual activation. No verification or publication claim uses rc0 alone.
+
+Candidate versus first image:nginx RPS+21.8579%,p99-88.7472%;Redis
+RPS+95.8616%,p99-41.6511%. Versus restored image:nginx RPS-19.7842%,
+p99+54.1289%;Redis RPS-3.8800%,p99+11.0116%. Functional selection and
+coexistence are demonstrated; causal or stable performance benefit remains
+inconclusive in this fixed-order boot. Redis remains CUBIC yet nearly
+doubles its first-window rate, reinforcing the phase/order confound.
+
+Four selected-NIC image HTTP requests above5s start at+6.17-7.23s and finish
+at+17.53-18.08s, wholly inside the first window(max11.4021s). Their cause
+is unresolved; subsequent cold loading does not explain them. Requests are
+assigned by issue time and late completions retained:8per aggregate,4per
+SET/GET per phase. Last measured completions are0.41985/0.57659/0.41475s
+after window ends. Candidate drain ends10.08840s after its window, but that
+is not a ten-second timed response; post-request WAIT/teardown durations
+are not separately retained and no named cause is assigned to that gap.
+
+Host load1 max11.99,135samples;host-vCPU scheduler wait is unavailable.
+Zero reported guest steal does not establish a quiet host. Read-only
+snapshot work can overlap window starts. One boot is not an independent
+replicate set. Fresh independent review recomputes all12rows and48joins
+and supports the bounded activation/restore claim, not a stable speedup.
+No separate map_create bootstrap was loaded;all arms use the same frozen
+Native L1 substrate. This algorithm-changing comparison does not isolate
+runtime overhead. Detailed independent findings:result-review-3153.md.
+
+Task code:production measurement tool network.py+12/-6lines,runtime/kernel0,
+test-source0. Device jobs:activation preflight3148 and one formal cohort3153.
+Host setup jobs3143/3144/3146 are producer,binding,packaging respectively.
