@@ -13,6 +13,7 @@ You can use eBPFOS without reproducing its research evaluation. Start with
 | Locations of retained results | [Results index](results-index.md) |
 | Every paper number with its record and command | [Paper numbers](paper-numbers.md) |
 | Application case studies | [Case studies](case-studies.md) |
+| Every use case with recorded results, grouped, with job ids and reproduction commands | [Use cases](use-cases.md) |
 | Individual study configurations, data and analyses | [Study records](../../experiments/README.md) |
 | Manuscript sources | [December manuscript](../paper-1201/README.md), [earlier manuscript](../paper/README.md) |
 | Formal manuscript | [Formal paper](../../formal/paper/) |
