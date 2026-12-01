@@ -1,0 +1,5 @@
+target,program_id,moment,predicted,captured,type_ids_equal,predicted_only,captured_only
+ext4_alloc_inode,164,live,56,56,True,[],[]
+ext4_alloc_inode,164,rollback,56,56,True,[],[]
+ext4_destroy_inode,162,live,26,26,True,[],[]
+ext4_destroy_inode,162,rollback,26,26,True,[],[]

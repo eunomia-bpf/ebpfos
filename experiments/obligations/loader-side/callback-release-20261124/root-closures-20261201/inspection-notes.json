@@ -1,0 +1,20 @@
+{
+  "initial_name_comparison": {
+    "alloc_count": 56,
+    "destroy_count": 26,
+    "alloc_printed_name_differences": 1,
+    "destroy_printed_name_differences": 2,
+    "reason": "BTF helper names encode original source names but omit some ELF clone suffixes; no name-normalization match is used for the captured comparison."
+  },
+  "btf_helper_attempt": {
+    "returncode": 1,
+    "error": "FileNotFoundError: /workspaces/repository/kernel/tools/bpf/bpftool/bpftool",
+    "scope": "Initial optional btf_records() inspection invoked an absent default bpftool. Closure reading uses only the existing direct BTF.ext parser and does not call bpftool or build it."
+  },
+  "actual_type_id_comparison": {
+    "snapshots": 4,
+    "equal": 4,
+    "missing": 0,
+    "extra": 0
+  }
+}

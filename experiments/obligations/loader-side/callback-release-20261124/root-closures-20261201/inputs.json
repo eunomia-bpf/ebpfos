@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/ext4-native-runtime-inputs-2470/entries.json",
+      "bytes": 3904235,
+      "sha256": "cd4d30e06ff2419746ff327a968f9c0fa659b51e67a24248501e6284500e36d5"
+    },
+    {
+      "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2528/native-tx-1-1.json.gz",
+      "bytes": 5114153,
+      "sha256": "b2a9fdde5a3753caad165b4cb49a3e489edeefbd0f06d92062259963f93fbd57"
+    },
+    {
+      "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2528/native-private-functions.csv",
+      "bytes": 23724,
+      "sha256": "3bc70a8fccdaedbf5a7b79887ce5987e942a3f1662b72337262f30f968b7142f"
+    }
+  ],
+  "read_only": true,
+  "new_guest": false,
+  "new_compilation": false
+}
