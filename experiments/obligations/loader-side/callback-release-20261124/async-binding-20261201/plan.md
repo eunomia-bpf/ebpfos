@@ -42,3 +42,10 @@ image, each after a CLI dry run and under the existing 12 GiB address-space
 bound. Use the already built bpftool under the restored tree; build
 nothing. No guest, source tree, image, component, measurement setting,
 paper, design, loader or admission path changes.
+
+Completed results are in [results-2540-2541](results-2540-2541/analysis.md).
+Both jobs and both tools return 0. The source's default-global paths have
+concrete binary witnesses, alongside the explicit binding APIs. A named
+focused-capture defect is corrected by rereading the original selected
+ELF extents; the original full scans and BTF outputs are retained unchanged.
+Actual application callback composition adoption remains unobserved.

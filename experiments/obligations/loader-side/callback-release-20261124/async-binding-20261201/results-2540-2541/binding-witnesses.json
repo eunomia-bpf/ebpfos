@@ -1,0 +1,284 @@
+[
+  {
+    "image": "native",
+    "function": "process_scheduled_works",
+    "extent_start": "0xffffffff81279cf0",
+    "extent_bytes": 800,
+    "disassembly": "native/focus/function-16.txt.gz",
+    "instruction": "ffffffff81279e9f:\tcall   *0x18(%rbx)",
+    "context": [
+      "ffffffff81279e8a:\tcall   ffffffff817be940 <_raw_spin_unlock_irq>",
+      "ffffffff81279e8f:\tcmpl   $0x0,0xe9ae72(%rip)        # ffffffff82114d08 <__tracepoint_workqueue_execute_start+0x8>",
+      "ffffffff81279e96:\tjg     ffffffff81279fe0 <process_scheduled_works+0x2f0>",
+      "ffffffff81279e9c:\tmov    %r12,%rdi",
+      "ffffffff81279e9f:\tcall   *0x18(%rbx)",
+      "ffffffff81279ea2:\tmov    0x18(%rbx),%rsi",
+      "ffffffff81279ea6:\tcmpl   $0x0,0xe9ae9b(%rip)        # ffffffff82114d48 <__tracepoint_workqueue_execute_end+0x8>",
+      "ffffffff81279ead:\tjg     ffffffff81279fed <process_scheduled_works+0x2fd>",
+      "ffffffff81279eb3:\tcmpq   $0x0,0x58(%rbx)"
+    ]
+  },
+  {
+    "image": "native",
+    "function": "__schedule",
+    "extent_start": "0xffffffff817b8870",
+    "extent_bytes": 1800,
+    "disassembly": "native/focus/function-17.txt.gz",
+    "instruction": "ffffffff817b8e42:\tmov    $0xffffffff820c6340,%rsi",
+    "context": [
+      "ffffffff817b8e33:\ttest   %rax,%rax",
+      "ffffffff817b8e36:\tje     ffffffff817b8e65 <__schedule+0x5f5>",
+      "ffffffff817b8e38:\tcmpq   $0x0,0x418(%rax)",
+      "ffffffff817b8e40:\tje     ffffffff817b8e65 <__schedule+0x5f5>",
+      "ffffffff817b8e42:\tmov    $0xffffffff820c6340,%rsi",
+      "ffffffff817b8e49:\tmov    %rbx,%rdx",
+      "ffffffff817b8e4c:\tcall   ffffffff8124c180 <switch_mm_irqs_off>",
+      "ffffffff817b8e51:\tmovq   $0xffffffff820c6340,0x3e0(%rbx)",
+      "ffffffff817b8e5c:\tlock incl 0x90d4dd(%rip)        # ffffffff820c6340 <init_mm>"
+    ]
+  },
+  {
+    "image": "native",
+    "function": "__schedule",
+    "extent_start": "0xffffffff817b8870",
+    "extent_bytes": 1800,
+    "disassembly": "native/focus/function-17.txt.gz",
+    "instruction": "ffffffff817b8e51:\tmovq   $0xffffffff820c6340,0x3e0(%rbx)",
+    "context": [
+      "ffffffff817b8e40:\tje     ffffffff817b8e65 <__schedule+0x5f5>",
+      "ffffffff817b8e42:\tmov    $0xffffffff820c6340,%rsi",
+      "ffffffff817b8e49:\tmov    %rbx,%rdx",
+      "ffffffff817b8e4c:\tcall   ffffffff8124c180 <switch_mm_irqs_off>",
+      "ffffffff817b8e51:\tmovq   $0xffffffff820c6340,0x3e0(%rbx)",
+      "ffffffff817b8e5c:\tlock incl 0x90d4dd(%rip)        # ffffffff820c6340 <init_mm>",
+      "ffffffff817b8e63:\tjmp    ffffffff817b8e0b <__schedule+0x59b>",
+      "ffffffff817b8e65:\tmov    %gs:0xcc2013(%rip),%rax        # ffffffff8247ae80 <cpu_tlbstate>",
+      "ffffffff817b8e6d:\tcmp    $0xffffffff820c6340,%rax"
+    ]
+  },
+  {
+    "image": "native",
+    "function": "__schedule",
+    "extent_start": "0xffffffff817b8870",
+    "extent_bytes": 1800,
+    "disassembly": "native/focus/function-17.txt.gz",
+    "instruction": "ffffffff817b8e5c:\tlock incl 0x90d4dd(%rip)        # ffffffff820c6340 <init_mm>",
+    "context": [
+      "ffffffff817b8e42:\tmov    $0xffffffff820c6340,%rsi",
+      "ffffffff817b8e49:\tmov    %rbx,%rdx",
+      "ffffffff817b8e4c:\tcall   ffffffff8124c180 <switch_mm_irqs_off>",
+      "ffffffff817b8e51:\tmovq   $0xffffffff820c6340,0x3e0(%rbx)",
+      "ffffffff817b8e5c:\tlock incl 0x90d4dd(%rip)        # ffffffff820c6340 <init_mm>",
+      "ffffffff817b8e63:\tjmp    ffffffff817b8e0b <__schedule+0x59b>",
+      "ffffffff817b8e65:\tmov    %gs:0xcc2013(%rip),%rax        # ffffffff8247ae80 <cpu_tlbstate>",
+      "ffffffff817b8e6d:\tcmp    $0xffffffff820c6340,%rax",
+      "ffffffff817b8e73:\tje     ffffffff817b8e7d <__schedule+0x60d>"
+    ]
+  },
+  {
+    "image": "native",
+    "function": "__schedule",
+    "extent_start": "0xffffffff817b8870",
+    "extent_bytes": 1800,
+    "disassembly": "native/focus/function-17.txt.gz",
+    "instruction": "ffffffff817b8e6d:\tcmp    $0xffffffff820c6340,%rax",
+    "context": [
+      "ffffffff817b8e51:\tmovq   $0xffffffff820c6340,0x3e0(%rbx)",
+      "ffffffff817b8e5c:\tlock incl 0x90d4dd(%rip)        # ffffffff820c6340 <init_mm>",
+      "ffffffff817b8e63:\tjmp    ffffffff817b8e0b <__schedule+0x59b>",
+      "ffffffff817b8e65:\tmov    %gs:0xcc2013(%rip),%rax        # ffffffff8247ae80 <cpu_tlbstate>",
+      "ffffffff817b8e6d:\tcmp    $0xffffffff820c6340,%rax",
+      "ffffffff817b8e73:\tje     ffffffff817b8e7d <__schedule+0x60d>",
+      "ffffffff817b8e75:\tmovb   $0x1,%gs:0xcc2083(%rip)        # ffffffff8247af00 <cpu_tlbstate_shared>",
+      "ffffffff817b8e7d:\tmov    0x3e0(%r12),%rax",
+      "ffffffff817b8e85:\tmov    %rax,0x3e0(%rbx)"
+    ]
+  },
+  {
+    "image": "native",
+    "function": "handle_softirqs",
+    "extent_start": "0xffffffff81266c80",
+    "extent_bytes": 714,
+    "disassembly": "native/focus/function-18.txt.gz",
+    "instruction": "ffffffff81266cb0:\tcall   ffffffff8124c7a0 <use_temporary_mm>",
+    "context": [
+      "ffffffff81266c9d:\tje     ffffffff81266cb7 <handle_softirqs+0x37>",
+      "ffffffff81266c9f:\tcmpq   $0x0,0x418(%rax)",
+      "ffffffff81266ca7:\tje     ffffffff81266cb7 <handle_softirqs+0x37>",
+      "ffffffff81266ca9:\tmov    $0xffffffff820c6340,%rdi",
+      "ffffffff81266cb0:\tcall   ffffffff8124c7a0 <use_temporary_mm>",
+      "ffffffff81266cb5:\tjmp    ffffffff81266cb9 <handle_softirqs+0x39>",
+      "ffffffff81266cb7:\txor    %eax,%eax",
+      "ffffffff81266cb9:\tmov    %rax,0x8(%rsp)",
+      "ffffffff81266cbe:\tmov    0xda16bb(%rip),%rax        # ffffffff82008380 <jiffies>"
+    ]
+  },
+  {
+    "image": "native",
+    "function": "ebpfos_ptview_irq_enter",
+    "extent_start": "0xffffffff813ec280",
+    "extent_bytes": 73,
+    "disassembly": "native/focus/function-03.txt.gz",
+    "instruction": "ffffffff813ec2a7:\tcall   ffffffff8124c7a0 <use_temporary_mm>",
+    "context": [
+      "ffffffff813ec294:\tje     ffffffff813ec2ae <ebpfos_ptview_irq_enter+0x2e>",
+      "ffffffff813ec296:\tcmpq   $0x0,0x418(%rax)",
+      "ffffffff813ec29e:\tje     ffffffff813ec2ae <ebpfos_ptview_irq_enter+0x2e>",
+      "ffffffff813ec2a0:\tmov    $0xffffffff820c6340,%rdi",
+      "ffffffff813ec2a7:\tcall   ffffffff8124c7a0 <use_temporary_mm>",
+      "ffffffff813ec2ac:\tjmp    ffffffff813ec2b0 <ebpfos_ptview_irq_enter+0x30>",
+      "ffffffff813ec2ae:\txor    %eax,%eax",
+      "ffffffff813ec2b0:\tmov    -0x7db88500(%rbx),%ecx",
+      "ffffffff813ec2b6:\tlea    0x1(%rcx),%edx"
+    ]
+  },
+  {
+    "image": "native",
+    "function": "ebpfos_ptview_work_enter",
+    "extent_start": "0xffffffff813eabf0",
+    "extent_bytes": 60,
+    "disassembly": "native/focus/function-00.txt.gz",
+    "instruction": "ffffffff813eac23:\tcall   ffffffff8124c7a0 <use_temporary_mm>",
+    "context": [
+      "ffffffff813eac1a:\tjmp    ffffffff813eac1e <ebpfos_ptview_work_enter+0x2e>",
+      "ffffffff813eac1c:\txor    %ecx,%ecx",
+      "ffffffff813eac1e:\tcmp    %rcx,%rax",
+      "ffffffff813eac21:\tje     ffffffff813eac29 <ebpfos_ptview_work_enter+0x39>",
+      "ffffffff813eac23:\tcall   ffffffff8124c7a0 <use_temporary_mm>",
+      "ffffffff813eac28:\tret",
+      "ffffffff813eac29:\txor    %eax,%eax",
+      "ffffffff813eac2b:\tret"
+    ]
+  },
+  {
+    "image": "aot",
+    "function": "process_scheduled_works",
+    "extent_start": "0xffffffff812d5060",
+    "extent_bytes": 905,
+    "disassembly": "aot/focus/function-16.txt.gz",
+    "instruction": "ffffffff812d5292:\tcall   *%rsi",
+    "context": [
+      "ffffffff812d5283:\tmov    %r15,%rdi",
+      "ffffffff812d5286:\tcall   ffffffff812d53f0 <__do_trace_workqueue_execute_start>",
+      "ffffffff812d528b:\tmov    0x18(%rbx),%rsi",
+      "ffffffff812d528f:\tmov    %r15,%rdi",
+      "ffffffff812d5292:\tcall   *%rsi",
+      "ffffffff812d5294:\tmov    0x18(%rbx),%rsi",
+      "ffffffff812d5298:\tmov    0x1e3faaa(%rip),%edi        # ffffffff83114d48 <__tracepoint_workqueue_execute_end+0x8>",
+      "ffffffff812d529e:\tcmp    $0x1,%edi",
+      "ffffffff812d52a1:\tjl     ffffffff812d52ab <.__bpf_native_process_scheduled_works_1_1+0x65>"
+    ]
+  },
+  {
+    "image": "aot",
+    "function": "__schedule",
+    "extent_start": "0xffffffff81fae740",
+    "extent_bytes": 2350,
+    "disassembly": "aot/focus/function-17.txt.gz",
+    "instruction": "ffffffff81faeeee:\tlea    0x111744b(%rip),%rbx        # ffffffff830c6340 <init_mm>",
+    "context": [
+      "ffffffff81faeee0:\tje     ffffffff81faef59 <.__bpf_native___schedule_2_1+0x22c>",
+      "ffffffff81faeee2:\tmov    0x418(%rsi),%rdi",
+      "ffffffff81faeee9:\ttest   %rdi,%rdi",
+      "ffffffff81faeeec:\tje     ffffffff81faef59 <.__bpf_native___schedule_2_1+0x22c>",
+      "ffffffff81faeeee:\tlea    0x111744b(%rip),%rbx        # ffffffff830c6340 <init_mm>",
+      "ffffffff81faeef5:\txor    %edi,%edi",
+      "ffffffff81faeef7:\tlea    0x1117442(%rip),%rsi        # ffffffff830c6340 <init_mm>",
+      "ffffffff81faeefe:\tmov    %r13,%rdx",
+      "ffffffff81faef01:\tcall   ffffffff81285d60 <switch_mm_irqs_off>"
+    ]
+  },
+  {
+    "image": "aot",
+    "function": "__schedule",
+    "extent_start": "0xffffffff81fae740",
+    "extent_bytes": 2350,
+    "disassembly": "aot/focus/function-17.txt.gz",
+    "instruction": "ffffffff81faeef7:\tlea    0x1117442(%rip),%rsi        # ffffffff830c6340 <init_mm>",
+    "context": [
+      "ffffffff81faeee9:\ttest   %rdi,%rdi",
+      "ffffffff81faeeec:\tje     ffffffff81faef59 <.__bpf_native___schedule_2_1+0x22c>",
+      "ffffffff81faeeee:\tlea    0x111744b(%rip),%rbx        # ffffffff830c6340 <init_mm>",
+      "ffffffff81faeef5:\txor    %edi,%edi",
+      "ffffffff81faeef7:\tlea    0x1117442(%rip),%rsi        # ffffffff830c6340 <init_mm>",
+      "ffffffff81faeefe:\tmov    %r13,%rdx",
+      "ffffffff81faef01:\tcall   ffffffff81285d60 <switch_mm_irqs_off>",
+      "ffffffff81faef06:\tmov    %rbx,0x3e0(%r13)",
+      "ffffffff81faef0d:\tmov    $0x1,%edi"
+    ]
+  },
+  {
+    "image": "aot",
+    "function": "__schedule",
+    "extent_start": "0xffffffff81fae740",
+    "extent_bytes": 2350,
+    "disassembly": "aot/focus/function-17.txt.gz",
+    "instruction": "ffffffff81faef68:\tlea    0x11173d1(%rip),%rdi        # ffffffff830c6340 <init_mm>",
+    "context": [
+      "ffffffff81faef4c:\tmovq   $0x0,0x3e0(%r14)",
+      "ffffffff81faef57:\tjmp    ffffffff81faefb2 <.__bpf_native___schedule_2_1+0x285>",
+      "ffffffff81faef59:\tlea    0x15700a0(%rip),%rdi        # ffffffff8351f000 <irq_stack_backing_store>",
+      "ffffffff81faef60:\tmov    %gs:0x25e80(%rdi),%rax",
+      "ffffffff81faef68:\tlea    0x11173d1(%rip),%rdi        # ffffffff830c6340 <init_mm>",
+      "ffffffff81faef6f:\tcmp    %rdi,%rax",
+      "ffffffff81faef72:\tje     ffffffff81faef8f <.__bpf_native___schedule_2_1+0x262>",
+      "ffffffff81faef74:\tlea    0x1570085(%rip),%rdi        # ffffffff8351f000 <irq_stack_backing_store>",
+      "ffffffff81faef7b:\tmovb   $0x1,%gs:0x25f00(%rdi)"
+    ]
+  },
+  {
+    "image": "aot",
+    "function": "handle_softirqs",
+    "extent_start": "0xffffffff812b7430",
+    "extent_bytes": 1338,
+    "disassembly": "aot/focus/function-18.txt.gz",
+    "instruction": "ffffffff812b747f:\tcall   ffffffff81286ae0 <use_temporary_mm>",
+    "context": [
+      "ffffffff812b746c:\tmov    0x418(%rax),%rdi",
+      "ffffffff812b7473:\ttest   %rdi,%rdi",
+      "ffffffff812b7476:\tje     ffffffff812b7487 <handle_softirqs+0x57>",
+      "ffffffff812b7478:\tlea    0x1e0eec1(%rip),%rdi        # ffffffff830c6340 <init_mm>",
+      "ffffffff812b747f:\tcall   ffffffff81286ae0 <use_temporary_mm>",
+      "ffffffff812b7484:\tmov    %rax,%rsi",
+      "ffffffff812b7487:\tmov    %rsi,-0x28(%rbp)",
+      "ffffffff812b748b:\tmov    0x1d50eee(%rip),%rdi        # ffffffff83008380 <jiffies>",
+      "ffffffff812b7492:\tmov    %rdi,-0x20(%rbp)"
+    ]
+  },
+  {
+    "image": "aot",
+    "function": "ebpfos_ptview_irq_enter",
+    "extent_start": "0xffffffff81586b90",
+    "extent_bytes": 129,
+    "disassembly": "aot/focus/function-03.txt.gz",
+    "instruction": "ffffffff81586be9:\tcall   ffffffff81286ae0 <use_temporary_mm>",
+    "context": [
+      "ffffffff81586bd6:\tmov    0x418(%rdi),%rdi",
+      "ffffffff81586bdd:\ttest   %rdi,%rdi",
+      "ffffffff81586be0:\tje     ffffffff81586bee <ebpfos_ptview_irq_enter+0x5e>",
+      "ffffffff81586be2:\tlea    0x1b3f757(%rip),%rdi        # ffffffff830c6340 <init_mm>",
+      "ffffffff81586be9:\tcall   ffffffff81286ae0 <use_temporary_mm>",
+      "ffffffff81586bee:\tadd    $0x22b00,%rbx",
+      "ffffffff81586bf5:\tmov    0x0(%rbx),%edi",
+      "ffffffff81586bf8:\tmov    %edi,%esi",
+      "ffffffff81586bfa:\tadd    $0x1,%esi"
+    ]
+  },
+  {
+    "image": "aot",
+    "function": "ebpfos_ptview_work_enter",
+    "extent_start": "0xffffffff81584b00",
+    "extent_bytes": 83,
+    "disassembly": "aot/focus/function-00.txt.gz",
+    "instruction": "ffffffff81584b4c:\tcall   ffffffff81286ae0 <use_temporary_mm>",
+    "context": [
+      "ffffffff81584b42:\txor    %eax,%eax",
+      "ffffffff81584b44:\tcmp    %rdi,%rdx",
+      "ffffffff81584b47:\tje     ffffffff81584b51 <ebpfos_ptview_work_enter+0x51>",
+      "ffffffff81584b49:\tmov    %rsi,%rdi",
+      "ffffffff81584b4c:\tcall   ffffffff81286ae0 <use_temporary_mm>",
+      "ffffffff81584b51:\tleave",
+      "ffffffff81584b52:\tret"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+image,function,symbols,direct_calls,direct_jumps,source_symbols
+native,ebpfos_ptview_work_enter,1,0,0,
+native,ebpfos_ptview_global_enter,1,0,0,
+native,ebpfos_ptview_global_exit,1,0,0,
+native,ebpfos_ptview_irq_enter,1,1,0,irq_enter_rcu
+native,ebpfos_ptview_irq_exit,1,0,1,__irq_exit_rcu
+native,ebpfos_ptview_mm,1,0,0,
+native,ebpfos_rule_cache_init,1,0,0,
+native,ebpfos_rule_cache_init_member,1,0,0,
+native,ebpfos_rule_cache_resolve,1,0,1,ebpfos_rule_cache_quiescent_inherit
+native,ebpfos_rule_cache_quiescent_inherit,1,0,0,
+native,kthread_use_mm,1,0,0,
+native,kthread_unuse_mm,1,0,0,
+native,use_temporary_mm,1,6,0,__text_poke;ebpfos_ptview_global_enter;ebpfos_ptview_irq_enter;ebpfos_ptview_read_native;ebpfos_ptview_work_enter;handle_softirqs
+native,unuse_temporary_mm,1,2,1,__text_poke;ebpfos_ptview_read_native;handle_softirqs

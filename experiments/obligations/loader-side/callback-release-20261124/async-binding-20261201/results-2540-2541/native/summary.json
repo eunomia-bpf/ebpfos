@@ -1,0 +1,222 @@
+{
+  "image": "native",
+  "objdump_returncode": 0,
+  "btf_returncode": 0,
+  "objdump_stdout_sha256": "8e4633c83b9f5f4bed65569edee04cbb6384dba081a9bd3e8b76c796f773e7d9",
+  "objdump_stdout_bytes": 127569430,
+  "objdump_stdout_lines": 4031502,
+  "decoded_instruction_lines": 3965535,
+  "focused_body_headers": {
+    "use_temporary_mm": 1,
+    "unuse_temporary_mm": 1,
+    "handle_softirqs": 1,
+    "irq_enter_rcu": 1,
+    "irq_exit_rcu": 1,
+    "__irq_exit_rcu": 1,
+    "worker_thread": 1,
+    "process_scheduled_works": 1,
+    "__queue_work": 1,
+    "kthread_use_mm": 1,
+    "kthread_unuse_mm": 1,
+    "hrtimer_interrupt": 1,
+    "__hrtimer_run_queues": 1,
+    "hrtimer_run_softirq": 1,
+    "ebpfos_rule_cache_resolve": 1,
+    "ebpfos_rule_cache_quiescent_inherit": 1,
+    "ebpfos_rule_cache_init_member": 1,
+    "ebpfos_rule_cache_init": 1,
+    "ebpfos_ptview_work_enter": 1,
+    "ebpfos_ptview_global_exit": 1,
+    "ebpfos_ptview_global_enter": 1,
+    "ebpfos_ptview_mm": 1,
+    "ebpfos_ptview_irq_enter": 1,
+    "ebpfos_ptview_irq_exit": 1,
+    "__schedule": 1,
+    "__do_softirq": 1
+  },
+  "missing_focus_symbols": [
+    "process_one_work",
+    "__run_hrtimer"
+  ],
+  "btf_stdout_bytes": 15195913,
+  "btf_stdout_sha256": "72c70a5915b5c7c895ff0ada0cf23f110f84c780623f73cb46b5c508eea6680a",
+  "selected_layouts": [
+    {
+      "name": "ebpfos_rule_cache",
+      "type_id": 80657,
+      "bytes": 128,
+      "members": 11
+    },
+    {
+      "name": "hrtimer",
+      "type_id": 86027,
+      "bytes": 80,
+      "members": 9
+    },
+    {
+      "name": "mm_struct",
+      "type_id": 91056,
+      "bytes": 1280,
+      "members": 2
+    },
+    {
+      "name": "task_struct",
+      "type_id": 105662,
+      "bytes": 2560,
+      "members": 187
+    },
+    {
+      "name": "work_struct",
+      "type_id": 112438,
+      "bytes": 32,
+      "members": 3
+    },
+    {
+      "name": "worker",
+      "type_id": 112439,
+      "bytes": 176,
+      "members": 18
+    }
+  ],
+  "direct_incoming": [
+    {
+      "image": "native",
+      "function": "ebpfos_ptview_work_enter",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "native",
+      "function": "ebpfos_ptview_global_enter",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "native",
+      "function": "ebpfos_ptview_global_exit",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "native",
+      "function": "ebpfos_ptview_irq_enter",
+      "symbols": 1,
+      "direct_calls": 1,
+      "direct_jumps": 0,
+      "source_symbols": "irq_enter_rcu"
+    },
+    {
+      "image": "native",
+      "function": "ebpfos_ptview_irq_exit",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 1,
+      "source_symbols": "__irq_exit_rcu"
+    },
+    {
+      "image": "native",
+      "function": "ebpfos_ptview_mm",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "native",
+      "function": "ebpfos_rule_cache_init",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "native",
+      "function": "ebpfos_rule_cache_init_member",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "native",
+      "function": "ebpfos_rule_cache_resolve",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 1,
+      "source_symbols": "ebpfos_rule_cache_quiescent_inherit"
+    },
+    {
+      "image": "native",
+      "function": "ebpfos_rule_cache_quiescent_inherit",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "native",
+      "function": "kthread_use_mm",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "native",
+      "function": "kthread_unuse_mm",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "native",
+      "function": "use_temporary_mm",
+      "symbols": 1,
+      "direct_calls": 6,
+      "direct_jumps": 0,
+      "source_symbols": "__text_poke;ebpfos_ptview_global_enter;ebpfos_ptview_irq_enter;ebpfos_ptview_read_native;ebpfos_ptview_work_enter;handle_softirqs"
+    },
+    {
+      "image": "native",
+      "function": "unuse_temporary_mm",
+      "symbols": 1,
+      "direct_calls": 2,
+      "direct_jumps": 1,
+      "source_symbols": "__text_poke;ebpfos_ptview_read_native;handle_softirqs"
+    }
+  ],
+  "selected_indirect_transfers": 10,
+  "commands": [
+    [
+      "/usr/bin/objdump",
+      "-d",
+      "--no-show-raw-insn",
+      "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux"
+    ],
+    [
+      "/workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/bpftool",
+      "-j",
+      "btf",
+      "dump",
+      "file",
+      "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "format",
+      "raw"
+    ]
+  ],
+  "report_only": true,
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Static decoded direct call/unconditional-jump references and selected BTF layouts. Indirect callers, runtime modules, dynamic replacement code and actual callback view choices are not counted as incoming direct references."
+}

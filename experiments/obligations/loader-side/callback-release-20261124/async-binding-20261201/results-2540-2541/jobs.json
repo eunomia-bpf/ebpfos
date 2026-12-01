@@ -1,0 +1,32 @@
+[
+  {
+    "image": "native",
+    "job": 2540,
+    "trial": "1796091143227341182",
+    "returncode": 0,
+    "started": "2026-12-01T02:12:23.938784530Z",
+    "ended": "2026-12-01T02:12:31.110983916Z",
+    "elapsed_seconds": 7.172199,
+    "worker_compilation_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "worker_sha256": "e7b919d3567efbb41900eb01b6cf96f2c402da5807a769e686b4e1ae1a622b19"
+  },
+  {
+    "image": "aot",
+    "job": 2541,
+    "trial": "1796091144110103322",
+    "returncode": 0,
+    "started": "2026-12-01T02:12:24.700378950Z",
+    "ended": "2026-12-01T02:12:35.457696607Z",
+    "elapsed_seconds": 10.757318,
+    "worker_compilation_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "worker_sha256": "582d39f69f84870f029648565f79fe78c6462ff2ef260506c5e0ecd8fa80a586"
+  }
+]

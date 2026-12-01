@@ -1,0 +1,207 @@
+{
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "bytes": 176860424,
+  "sha256": "1363f23f5c061700b83d206f25035a9caceeb161f4626bd47a85929a511f15a7",
+  "function_symbols": {
+    "ebpfos_ptview_work_enter": [
+      {
+        "address": 18446744071584631552,
+        "bytes": 83,
+        "section": ".text"
+      }
+    ],
+    "ebpfos_ptview_global_enter": [
+      {
+        "address": 18446744071584634960,
+        "bytes": 63,
+        "section": ".text"
+      }
+    ],
+    "ebpfos_ptview_global_exit": [
+      {
+        "address": 18446744071584634928,
+        "bytes": 24,
+        "section": ".text"
+      }
+    ],
+    "ebpfos_ptview_irq_enter": [
+      {
+        "address": 18446744071584639888,
+        "bytes": 129,
+        "section": ".text"
+      }
+    ],
+    "ebpfos_ptview_irq_exit": [
+      {
+        "address": 18446744071584640032,
+        "bytes": 69,
+        "section": ".text"
+      }
+    ],
+    "ebpfos_ptview_mm": [
+      {
+        "address": 18446744071584639312,
+        "bytes": 47,
+        "section": ".text"
+      }
+    ],
+    "ebpfos_rule_cache_init": [
+      {
+        "address": 18446744071584560640,
+        "bytes": 247,
+        "section": ".text"
+      }
+    ],
+    "ebpfos_rule_cache_init_member": [
+      {
+        "address": 18446744071584560368,
+        "bytes": 261,
+        "section": ".text"
+      }
+    ],
+    "ebpfos_rule_cache_resolve": [
+      {
+        "address": 18446744071584559872,
+        "bytes": 238,
+        "section": ".text"
+      }
+    ],
+    "ebpfos_rule_cache_quiescent_inherit": [
+      {
+        "address": 18446744071584560112,
+        "bytes": 128,
+        "section": ".text"
+      }
+    ],
+    "kthread_use_mm": [
+      {
+        "address": 18446744071581869760,
+        "bytes": 249,
+        "section": ".text"
+      }
+    ],
+    "kthread_unuse_mm": [
+      {
+        "address": 18446744071581870016,
+        "bytes": 346,
+        "section": ".text"
+      }
+    ],
+    "use_temporary_mm": [
+      {
+        "address": 18446744071581493984,
+        "bytes": 202,
+        "section": ".text"
+      }
+    ],
+    "unuse_temporary_mm": [
+      {
+        "address": 18446744071581494192,
+        "bytes": 174,
+        "section": ".text"
+      }
+    ],
+    "__queue_work": [
+      {
+        "address": 18446744071581817536,
+        "bytes": 1507,
+        "section": ".text"
+      }
+    ],
+    "worker_thread": [
+      {
+        "address": 18446744071581812912,
+        "bytes": 980,
+        "section": ".text"
+      }
+    ],
+    "process_one_work": [],
+    "process_scheduled_works": [
+      {
+        "address": 18446744071581814880,
+        "bytes": 905,
+        "section": ".text"
+      }
+    ],
+    "__schedule": [
+      {
+        "address": 18446744071595288384,
+        "bytes": 2350,
+        "section": ".text"
+      }
+    ],
+    "handle_softirqs": [
+      {
+        "address": 18446744071581692976,
+        "bytes": 1338,
+        "section": ".text"
+      }
+    ],
+    "__do_softirq": [
+      {
+        "address": 18446744071595996816,
+        "bytes": 21,
+        "section": ".text"
+      }
+    ],
+    "irq_enter_rcu": [
+      {
+        "address": 18446744071581695184,
+        "bytes": 183,
+        "section": ".text"
+      }
+    ],
+    "irq_exit_rcu": [
+      {
+        "address": 18446744071581695408,
+        "bytes": 19,
+        "section": ".text"
+      }
+    ],
+    "__irq_exit_rcu": [
+      {
+        "address": 18446744071581695440,
+        "bytes": 290,
+        "section": ".text"
+      }
+    ],
+    "__run_hrtimer": [],
+    "__hrtimer_run_queues": [
+      {
+        "address": 18446744071582522720,
+        "bytes": 777,
+        "section": ".text"
+      }
+    ],
+    "hrtimer_interrupt": [
+      {
+        "address": 18446744071582522048,
+        "bytes": 666,
+        "section": ".text"
+      }
+    ],
+    "hrtimer_run_softirq": [
+      {
+        "address": 18446744071582526048,
+        "bytes": 293,
+        "section": ".text"
+      }
+    ]
+  },
+  "globals": [
+    {
+      "name": "init_mm",
+      "address": 18446744071613211456,
+      "bytes": 1288
+    },
+    {
+      "name": "cpu_tlbstate",
+      "address": 18446744071617924736,
+      "bytes": 128
+    }
+  ],
+  "objdump": "/usr/bin/objdump",
+  "objdump_sha256": "d7b5d43b2cf4578dfbadf908379ed01ad62af37b3e10f9a73382ef16b8488057",
+  "bpftool": "/workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/bpftool",
+  "bpftool_sha256": "4460e4288333713e50c65bc90412707c21aa477775bde37a78a8189ca4384365"
+}

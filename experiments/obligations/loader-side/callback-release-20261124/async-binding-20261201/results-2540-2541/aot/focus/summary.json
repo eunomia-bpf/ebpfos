@@ -1,0 +1,22 @@
+{
+  "functions": 26,
+  "command_errors": 0,
+  "image_sha256": "1363f23f5c061700b83d206f25035a9caceeb161f4626bd47a85929a511f15a7",
+  "image_hash_matches_original": true,
+  "selected_extent_bytes": 11589,
+  "decoded_instruction_addresses": 3076,
+  "functions_with_old_missing_instructions": 9,
+  "old_missing_instruction_addresses": 1386,
+  "old_addresses_not_recovered": 0,
+  "old_focus_addresses_outside_extents": 126,
+  "transfer_instructions": 446,
+  "indirect_transfers": 10,
+  "report_only": true,
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Bounded reread of the original named ELF function extents only. Original full-image incoming-reference scan and BTF outputs are unchanged."
+}

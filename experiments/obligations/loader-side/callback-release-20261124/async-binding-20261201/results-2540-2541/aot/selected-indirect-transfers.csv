@@ -1,0 +1,7 @@
+source_symbol,instruction_address,mnemonic,operand,original_line
+handle_softirqs,ffffffff812b7635,call,*%rdi,ffffffff812b7635:	call   *%rdi
+__hrtimer_run_queues,ffffffff81381f0e,call,*%r14,ffffffff81381f0e:	call   *%r14
+__schedule,ffffffff81faeb56,call,*%rcx,ffffffff81faeb56:	call   *%rcx
+__schedule,ffffffff81faec4b,call,*%rcx,ffffffff81faec4b:	call   *%rcx
+__schedule,ffffffff81faeca5,call,*%rcx,ffffffff81faeca5:	call   *%rcx
+__schedule,ffffffff81faeccc,call,*%rdx,ffffffff81faeccc:	call   *%rdx

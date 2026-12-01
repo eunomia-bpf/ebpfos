@@ -1,0 +1,11 @@
+function,source_symbol,instruction_address,mnemonic,operand,indirect,original_line
+process_scheduled_works,process_scheduled_works,ffffffff81279e9f,call,*0x18(%rbx),True,ffffffff81279e9f:	call   *0x18(%rbx)
+__schedule,__schedule,ffffffff817b8a3c,call,*0x8(%rax),True,ffffffff817b8a3c:	call   *0x8(%rax)
+__schedule,__schedule,ffffffff817b8b74,call,*0x40(%rax),True,ffffffff817b8b74:	call   *0x40(%rax)
+__schedule,__schedule,ffffffff817b8b89,call,*0x48(%rax),True,ffffffff817b8b89:	call   *0x48(%rax)
+__schedule,__schedule,ffffffff817b8ca3,call,*%rax,True,ffffffff817b8ca3:	call   *%rax
+__schedule,__schedule,ffffffff817b8cf2,call,*%rax,True,ffffffff817b8cf2:	call   *%rax
+__schedule,__schedule,ffffffff817b8d02,call,*0x30(%rcx),True,ffffffff817b8d02:	call   *0x30(%rcx)
+__schedule,__schedule,ffffffff817b8f6b,call,*0x8(%rax),True,ffffffff817b8f6b:	call   *0x8(%rax)
+handle_softirqs,handle_softirqs,ffffffff81266d62,call,*0x0(%rbp),True,ffffffff81266d62:	call   *0x0(%rbp)
+__hrtimer_run_queues,__hrtimer_run_queues,ffffffff812e0446,call,*%rbx,True,ffffffff812e0446:	call   *%rbx

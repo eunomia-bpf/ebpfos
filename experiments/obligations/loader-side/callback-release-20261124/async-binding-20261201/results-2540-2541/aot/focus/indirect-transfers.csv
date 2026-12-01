@@ -1,0 +1,11 @@
+function,source_symbol,instruction_address,mnemonic,operand,indirect,original_line
+process_scheduled_works,.__bpf_native_process_scheduled_works_1_1,ffffffff812d5292,call,*%rsi,True,ffffffff812d5292:	call   *%rsi
+__schedule,__schedule,ffffffff81faeb56,call,*%rcx,True,ffffffff81faeb56:	call   *%rcx
+__schedule,__schedule,ffffffff81faec4b,call,*%rcx,True,ffffffff81faec4b:	call   *%rcx
+__schedule,__schedule,ffffffff81faeca5,call,*%rcx,True,ffffffff81faeca5:	call   *%rcx
+__schedule,__schedule,ffffffff81faeccc,call,*%rdx,True,ffffffff81faeccc:	call   *%rdx
+__schedule,.__bpf_native___schedule_2_1,ffffffff81faed6f,call,*%rcx,True,ffffffff81faed6f:	call   *%rcx
+__schedule,.__bpf_native___schedule_2_1,ffffffff81faed87,call,*%rcx,True,ffffffff81faed87:	call   *%rcx
+__schedule,.__bpf_native___schedule_2_1,ffffffff81faf036,call,*%rsi,True,ffffffff81faf036:	call   *%rsi
+handle_softirqs,handle_softirqs,ffffffff812b7635,call,*%rdi,True,ffffffff812b7635:	call   *%rdi
+__hrtimer_run_queues,__hrtimer_run_queues,ffffffff81381f0e,call,*%r14,True,ffffffff81381f0e:	call   *%r14

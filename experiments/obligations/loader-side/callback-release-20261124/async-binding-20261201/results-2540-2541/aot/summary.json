@@ -1,0 +1,222 @@
+{
+  "image": "aot",
+  "objdump_returncode": 0,
+  "btf_returncode": 0,
+  "objdump_stdout_sha256": "c9889641b4bc4579a81a7e424b6e8599fe77a0a69cdb980bd18ee9f203908736",
+  "objdump_stdout_bytes": 243236081,
+  "objdump_stdout_lines": 6751221,
+  "decoded_instruction_lines": 6620418,
+  "focused_body_headers": {
+    "use_temporary_mm": 1,
+    "unuse_temporary_mm": 1,
+    "handle_softirqs": 1,
+    "irq_enter_rcu": 1,
+    "irq_exit_rcu": 1,
+    "__irq_exit_rcu": 1,
+    "worker_thread": 1,
+    "process_scheduled_works": 1,
+    "__queue_work": 1,
+    "kthread_use_mm": 1,
+    "kthread_unuse_mm": 1,
+    "hrtimer_interrupt": 1,
+    "__hrtimer_run_queues": 1,
+    "hrtimer_run_softirq": 1,
+    "ebpfos_rule_cache_resolve": 1,
+    "ebpfos_rule_cache_quiescent_inherit": 1,
+    "ebpfos_rule_cache_init_member": 1,
+    "ebpfos_rule_cache_init": 1,
+    "ebpfos_ptview_work_enter": 1,
+    "ebpfos_ptview_global_exit": 1,
+    "ebpfos_ptview_global_enter": 1,
+    "ebpfos_ptview_mm": 1,
+    "ebpfos_ptview_irq_enter": 1,
+    "ebpfos_ptview_irq_exit": 1,
+    "__schedule": 1,
+    "__do_softirq": 1
+  },
+  "missing_focus_symbols": [
+    "process_one_work",
+    "__run_hrtimer"
+  ],
+  "btf_stdout_bytes": 15192896,
+  "btf_stdout_sha256": "2b63250ce8fb29395a6b2b316491fe1385ae999c8ef7271ddd9981fb4ff8187f",
+  "selected_layouts": [
+    {
+      "name": "ebpfos_rule_cache",
+      "type_id": 80657,
+      "bytes": 128,
+      "members": 11
+    },
+    {
+      "name": "hrtimer",
+      "type_id": 86027,
+      "bytes": 80,
+      "members": 9
+    },
+    {
+      "name": "mm_struct",
+      "type_id": 91056,
+      "bytes": 1280,
+      "members": 2
+    },
+    {
+      "name": "task_struct",
+      "type_id": 105662,
+      "bytes": 2560,
+      "members": 187
+    },
+    {
+      "name": "work_struct",
+      "type_id": 112438,
+      "bytes": 32,
+      "members": 3
+    },
+    {
+      "name": "worker",
+      "type_id": 112439,
+      "bytes": 176,
+      "members": 18
+    }
+  ],
+  "direct_incoming": [
+    {
+      "image": "aot",
+      "function": "ebpfos_ptview_work_enter",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "aot",
+      "function": "ebpfos_ptview_global_enter",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "aot",
+      "function": "ebpfos_ptview_global_exit",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "aot",
+      "function": "ebpfos_ptview_irq_enter",
+      "symbols": 1,
+      "direct_calls": 1,
+      "direct_jumps": 0,
+      "source_symbols": "irq_enter_rcu"
+    },
+    {
+      "image": "aot",
+      "function": "ebpfos_ptview_irq_exit",
+      "symbols": 1,
+      "direct_calls": 1,
+      "direct_jumps": 0,
+      "source_symbols": "__irq_exit_rcu"
+    },
+    {
+      "image": "aot",
+      "function": "ebpfos_ptview_mm",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "aot",
+      "function": "ebpfos_rule_cache_init",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "aot",
+      "function": "ebpfos_rule_cache_init_member",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "aot",
+      "function": "ebpfos_rule_cache_resolve",
+      "symbols": 1,
+      "direct_calls": 1,
+      "direct_jumps": 0,
+      "source_symbols": "ebpfos_rule_cache_quiescent_inherit"
+    },
+    {
+      "image": "aot",
+      "function": "ebpfos_rule_cache_quiescent_inherit",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "aot",
+      "function": "kthread_use_mm",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "aot",
+      "function": "kthread_unuse_mm",
+      "symbols": 1,
+      "direct_calls": 0,
+      "direct_jumps": 0,
+      "source_symbols": ""
+    },
+    {
+      "image": "aot",
+      "function": "use_temporary_mm",
+      "symbols": 1,
+      "direct_calls": 6,
+      "direct_jumps": 0,
+      "source_symbols": ".__bpf_native___text_poke_5_1;ebpfos_ptview_global_enter;ebpfos_ptview_irq_enter;ebpfos_ptview_read_native;ebpfos_ptview_work_enter;handle_softirqs"
+    },
+    {
+      "image": "aot",
+      "function": "unuse_temporary_mm",
+      "symbols": 1,
+      "direct_calls": 5,
+      "direct_jumps": 0,
+      "source_symbols": ".__bpf_native___text_poke_5_1;.__bpf_native_handle_softirqs_2_1;ebpfos_ptview_global_exit;ebpfos_ptview_irq_exit;ebpfos_ptview_read_native"
+    }
+  ],
+  "selected_indirect_transfers": 6,
+  "commands": [
+    [
+      "/usr/bin/objdump",
+      "-d",
+      "--no-show-raw-insn",
+      "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux"
+    ],
+    [
+      "/workspaces/store/trees/edit-loop-native/build/tools/bpf/bpftool/bpftool",
+      "-j",
+      "btf",
+      "dump",
+      "file",
+      "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "format",
+      "raw"
+    ]
+  ],
+  "report_only": true,
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Static decoded direct call/unconditional-jump references and selected BTF layouts. Indirect callers, runtime modules, dynamic replacement code and actual callback view choices are not counted as incoming direct references."
+}

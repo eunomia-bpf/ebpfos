@@ -1,6 +1,7 @@
 """Read frozen-image async binding helpers, direct references and object layouts."""
 import argparse
 from collections import Counter, defaultdict
+from bisect import bisect_right
 import csv
 import gzip
 import hashlib
@@ -64,6 +65,12 @@ def main():
     for name in HELPERS:
         for symbol in symbols[name]:
             watched[symbol['address']].append(name)
+    ranges = sorted((s['address'],s['address']+s['bytes'],name)
+                    for name in FOCUS+HELPERS for s in symbols[name])
+    range_starts = [r[0] for r in ranges]
+    def selected_owner(address):
+        index = bisect_right(range_starts,address)-1
+        return ranges[index][2] if index>=0 and address<ranges[index][1] else None
     globals_kept = []
     for symbol in elf.symbols:
         name = elf.symbol_name(symbol)
@@ -76,7 +83,7 @@ def main():
     (args.out/'inputs.json').write_text(json.dumps(metadata,indent=2)+'\n')
     incoming,indirect,body_headers = [],[],Counter()
     scan_hash,scan_bytes,scan_lines,instructions = hashlib.sha256(),0,0,0
-    source = None
+    source,selected_function = None,None
     header = re.compile(r'^\s*([0-9a-f]+) <([^>]+)>:$')
     instruction = re.compile(r'^\s*([0-9a-f]+):\s+(\S+)\s*(.*)$')
     command = [str(args.objdump),'-d','--no-show-raw-insn',str(image)]
@@ -90,12 +97,14 @@ def main():
             found = header.match(line)
             if found:
                 source = found[2]
+                selected_function = selected_owner(int(found[1],16))
                 if source in FOCUS+HELPERS:
                     body_headers[source] += 1
-            selected = source in FOCUS+HELPERS
-            if selected:
-                focused.write(line+'\n')
             found = instruction.match(line)
+            if found:
+                selected_function = selected_owner(int(found[1],16))
+            if selected_function:
+                focused.write(line+'\n')
             if not found:
                 continue
             instructions += 1
@@ -103,8 +112,8 @@ def main():
             if mnemonic not in ('call','callq','jmp','jmpq'):
                 continue
             if operand.startswith('*'):
-                if selected:
-                    indirect.append(dict(source_symbol=source,instruction_address=at,
+                if selected_function:
+                    indirect.append(dict(source_symbol=source,selected_function=selected_function,instruction_address=at,
                                          mnemonic=mnemonic,operand=operand,original_line=line))
                 continue
             target = re.match(r'([0-9a-f]+)\b',operand)
@@ -115,7 +124,7 @@ def main():
         dump_rc = process.wait()
     (args.out/'direct-incoming.json').write_text(json.dumps(incoming,indent=2)+'\n')
     table(args.out/'selected-indirect-transfers.csv',indirect,
-          ['source_symbol','instruction_address','mnemonic','operand','original_line'])
+          ['source_symbol','selected_function','instruction_address','mnemonic','operand','original_line'])
     count_rows = []
     for name in HELPERS:
         rows = [r for r in incoming if name in r['target_names']]

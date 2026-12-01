@@ -1,0 +1,11 @@
+source_symbol,instruction_address,mnemonic,operand,original_line
+handle_softirqs,ffffffff81266d62,call,*0x0(%rbp),ffffffff81266d62:	call   *0x0(%rbp)
+process_scheduled_works,ffffffff81279e9f,call,*0x18(%rbx),ffffffff81279e9f:	call   *0x18(%rbx)
+__hrtimer_run_queues,ffffffff812e0446,call,*%rbx,ffffffff812e0446:	call   *%rbx
+__schedule,ffffffff817b8a3c,call,*0x8(%rax),ffffffff817b8a3c:	call   *0x8(%rax)
+__schedule,ffffffff817b8b74,call,*0x40(%rax),ffffffff817b8b74:	call   *0x40(%rax)
+__schedule,ffffffff817b8b89,call,*0x48(%rax),ffffffff817b8b89:	call   *0x48(%rax)
+__schedule,ffffffff817b8ca3,call,*%rax,ffffffff817b8ca3:	call   *%rax
+__schedule,ffffffff817b8cf2,call,*%rax,ffffffff817b8cf2:	call   *%rax
+__schedule,ffffffff817b8d02,call,*0x30(%rcx),ffffffff817b8d02:	call   *0x30(%rcx)
+__schedule,ffffffff817b8f6b,call,*0x8(%rax),ffffffff817b8f6b:	call   *0x8(%rax)

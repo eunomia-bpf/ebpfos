@@ -1,0 +1,122 @@
+[
+  {
+    "source_symbol": "__text_poke",
+    "instruction_address": "ffffffff8122b128",
+    "mnemonic": "call",
+    "target_address": "ffffffff8124c7a0",
+    "target_names": [
+      "use_temporary_mm"
+    ],
+    "original_line": "ffffffff8122b128:\tcall   ffffffff8124c7a0 <use_temporary_mm>"
+  },
+  {
+    "source_symbol": "__text_poke",
+    "instruction_address": "ffffffff8122b209",
+    "mnemonic": "call",
+    "target_address": "ffffffff8124c810",
+    "target_names": [
+      "unuse_temporary_mm"
+    ],
+    "original_line": "ffffffff8122b209:\tcall   ffffffff8124c810 <unuse_temporary_mm>"
+  },
+  {
+    "source_symbol": "handle_softirqs",
+    "instruction_address": "ffffffff81266cb0",
+    "mnemonic": "call",
+    "target_address": "ffffffff8124c7a0",
+    "target_names": [
+      "use_temporary_mm"
+    ],
+    "original_line": "ffffffff81266cb0:\tcall   ffffffff8124c7a0 <use_temporary_mm>"
+  },
+  {
+    "source_symbol": "handle_softirqs",
+    "instruction_address": "ffffffff81266f36",
+    "mnemonic": "jmp",
+    "target_address": "ffffffff8124c810",
+    "target_names": [
+      "unuse_temporary_mm"
+    ],
+    "original_line": "ffffffff81266f36:\tjmp    ffffffff8124c810 <unuse_temporary_mm>"
+  },
+  {
+    "source_symbol": "irq_enter_rcu",
+    "instruction_address": "ffffffff8126713c",
+    "mnemonic": "call",
+    "target_address": "ffffffff813ec280",
+    "target_names": [
+      "ebpfos_ptview_irq_enter"
+    ],
+    "original_line": "ffffffff8126713c:\tcall   ffffffff813ec280 <ebpfos_ptview_irq_enter>"
+  },
+  {
+    "source_symbol": "__irq_exit_rcu",
+    "instruction_address": "ffffffff81267246",
+    "mnemonic": "jmp",
+    "target_address": "ffffffff813ec2d0",
+    "target_names": [
+      "ebpfos_ptview_irq_exit"
+    ],
+    "original_line": "ffffffff81267246:\tjmp    ffffffff813ec2d0 <ebpfos_ptview_irq_exit>"
+  },
+  {
+    "source_symbol": "ebpfos_rule_cache_quiescent_inherit",
+    "instruction_address": "ffffffff813e0a55",
+    "mnemonic": "jmp",
+    "target_address": "ffffffff813e0940",
+    "target_names": [
+      "ebpfos_rule_cache_resolve"
+    ],
+    "original_line": "ffffffff813e0a55:\tjmp    ffffffff813e0940 <ebpfos_rule_cache_resolve>"
+  },
+  {
+    "source_symbol": "ebpfos_ptview_work_enter",
+    "instruction_address": "ffffffff813eac23",
+    "mnemonic": "call",
+    "target_address": "ffffffff8124c7a0",
+    "target_names": [
+      "use_temporary_mm"
+    ],
+    "original_line": "ffffffff813eac23:\tcall   ffffffff8124c7a0 <use_temporary_mm>"
+  },
+  {
+    "source_symbol": "ebpfos_ptview_read_native",
+    "instruction_address": "ffffffff813eac7b",
+    "mnemonic": "call",
+    "target_address": "ffffffff8124c7a0",
+    "target_names": [
+      "use_temporary_mm"
+    ],
+    "original_line": "ffffffff813eac7b:\tcall   ffffffff8124c7a0 <use_temporary_mm>"
+  },
+  {
+    "source_symbol": "ebpfos_ptview_read_native",
+    "instruction_address": "ffffffff813eac9c",
+    "mnemonic": "call",
+    "target_address": "ffffffff8124c810",
+    "target_names": [
+      "unuse_temporary_mm"
+    ],
+    "original_line": "ffffffff813eac9c:\tcall   ffffffff8124c810 <unuse_temporary_mm>"
+  },
+  {
+    "source_symbol": "ebpfos_ptview_global_enter",
+    "instruction_address": "ffffffff813eb52e",
+    "mnemonic": "call",
+    "target_address": "ffffffff8124c7a0",
+    "target_names": [
+      "use_temporary_mm"
+    ],
+    "original_line": "ffffffff813eb52e:\tcall   ffffffff8124c7a0 <use_temporary_mm>"
+  },
+  {
+    "source_symbol": "ebpfos_ptview_irq_enter",
+    "instruction_address": "ffffffff813ec2a7",
+    "mnemonic": "call",
+    "target_address": "ffffffff8124c7a0",
+    "target_names": [
+      "use_temporary_mm"
+    ],
+    "original_line": "ffffffff813ec2a7:\tcall   ffffffff8124c7a0 <use_temporary_mm>"
+  }
+]

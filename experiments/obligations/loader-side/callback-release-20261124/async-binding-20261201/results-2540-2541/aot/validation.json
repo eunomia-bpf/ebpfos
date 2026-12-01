@@ -1,0 +1,50 @@
+{
+  "btf_output_hash_equal": true,
+  "btf_output_bytes_equal": true,
+  "selected_structures_exact": true,
+  "corrected_image_hash_equal": true,
+  "focus_commands": 26,
+  "focus_command_errors": 0,
+  "original_in_extent_addresses_missing_after_reread": 0,
+  "scan_counts_recomputed_from_original_records": {
+    "ebpfos_ptview_work_enter": 0,
+    "ebpfos_ptview_global_enter": 0,
+    "ebpfos_ptview_global_exit": 0,
+    "ebpfos_ptview_irq_enter": 1,
+    "ebpfos_ptview_irq_exit": 1,
+    "ebpfos_ptview_mm": 0,
+    "ebpfos_rule_cache_init": 0,
+    "ebpfos_rule_cache_init_member": 0,
+    "ebpfos_rule_cache_resolve": 1,
+    "ebpfos_rule_cache_quiescent_inherit": 0,
+    "kthread_use_mm": 0,
+    "kthread_unuse_mm": 0,
+    "use_temporary_mm": 6,
+    "unuse_temporary_mm": 5
+  },
+  "all_direct_record_counts_equal_summary": true,
+  "old_indirect_addresses_all_retained": true,
+  "restored_indirect_transfers": [
+    {
+      "function": "process_scheduled_works",
+      "instruction_address": "ffffffff812d5292",
+      "operand": "*%rsi"
+    },
+    {
+      "function": "__schedule",
+      "instruction_address": "ffffffff81faed6f",
+      "operand": "*%rcx"
+    },
+    {
+      "function": "__schedule",
+      "instruction_address": "ffffffff81faed87",
+      "operand": "*%rcx"
+    },
+    {
+      "function": "__schedule",
+      "instruction_address": "ffffffff81faf036",
+      "operand": "*%rsi"
+    }
+  ],
+  "selected_function_extent_overlaps": 0
+}

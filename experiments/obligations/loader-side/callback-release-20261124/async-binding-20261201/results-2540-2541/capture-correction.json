@@ -1,0 +1,13 @@
+{
+  "initial_reader_source_commit": "7cc9b3d3fb",
+  "initial_reader_sha256": "d50b865ec62d0bd44380030c59f64893cb3728d3cc65844ab1e24e534856f259",
+  "corrected_reader_sha256": "d2ca99df09569d7563b08a2e65a50a92835aed947268a867f5b143f285de228a",
+  "bounded_focus_reader_sha256": "1a81b90359d862a124aa0384ed3aa213530b51ae4e3be90c34d28abfa2a3ccfa",
+  "cause": "Selecting by nearest symbol label drops instructions following nested symbols inside an AOT function, and retains alignment/out-of-extent instructions.",
+  "correction": "Select by original ELF function address extents; recover only the existing 26 selected function ranges per image.",
+  "original_full_scans_repeated": false,
+  "original_btf_repeated": false,
+  "new_guest": false,
+  "new_compilation": false,
+  "original_focus_retained": true
+}
