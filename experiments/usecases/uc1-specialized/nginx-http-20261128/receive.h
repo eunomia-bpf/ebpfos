@@ -8,6 +8,9 @@
 #ifndef RC_HTTP_DATE
 #define RC_HTTP_DATE 1
 #endif
+#ifndef RC_HEARTBEAT_US
+#define RC_HEARTBEAT_US 50000
+#endif
 /* Called under the existing TCP receive serialization or accept's lock_sock.
  * Complete replies are queued before consuming their complete request. No
  * wait, user copy, task work, new hook or kernel helper is introduced. */
@@ -60,6 +63,9 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  u32 offset, request_len, response_len;
 
  int mss;
+#if RC_DNS_TCP
+ u64 now;
+#endif
  if (c->blocked) return 0;
  /* Select the one server/request shape; all other bytes remain untouched. */
  if (sk->sk_num != RC_SERVER_PORT || sk->sk_rcv_saddr != htonl(INADDR_LOOPBACK)) goto delegate;
@@ -93,6 +99,25 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
      memcmp(c->request + 4, cfg->request + 4, request_len - 4)) goto delegate;
 #else
  if (memcmp(c->request, cfg->request, request_len)) goto delegate;
+#endif
+#if RC_DNS_TCP
+ /* The service's idle timers see only the queries that reach it, and a connection whose
+  * queries are all answered here looks idle to it (Unbound closes a connection that has
+  * shown no query shortly after accept, BIND at its initial timeout). One query per
+  * RC_HEARTBEAT_US goes to the service, which answers it and restarts its timers. The
+  * service owns the connection until it has written that answer (write_seq moved) and has
+  * read the next request: a later fast reply never passes the service's reply. */
+ tcp_mstamp_refresh(tp);
+ now = tp->tcp_mstamp;
+ if (!c->seen) c->seen = now;
+ if (c->deleg) {
+  if (offset || tp->write_seq == c->wseq) goto delegate;
+  c->deleg = 0;
+ }
+ if (now - c->seen >= RC_HEARTBEAT_US) {
+  c->deleg = 1; c->wseq = tp->write_seq; c->seen = now;
+  return 2;
+ }
 #endif
  /* Linear atomic skb uses the stock TCP headroom,checksum,queue and memory
   * accounting APIs. Nothing is consumed on allocation/memory refusal. */
@@ -175,7 +200,19 @@ static noinline void rc_ready(struct sock *sk)
  struct rc_connection *c;
  /* tcp_set_rcvlowat and user-owned receive callbacks retain their original
   * behavior;softirq calls already hold the TCP socket's BH serialization. */
- if (sock_owned_by_user(sk)) { rc_invalidate(); rc_detach(sk); sock_def_readable(sk); return; }
+ int r;
  c = rc_find(sk);
- if (!c || !rc_receive(sk, c)) { rc_invalidate(); rc_detach(sk); sock_def_readable(sk); }
+ if (sock_owned_by_user(sk)) {
+#if RC_DNS_TCP
+  /* The service is inside a call on this socket while the next request arrives: it has
+   * answered the handed-over query, so it also takes this one. */
+  if (c && c->deleg && tcp_sk(sk)->write_seq != c->wseq) {
+   c->wseq = tcp_sk(sk)->write_seq; sock_def_readable(sk); return;
+  }
+#endif
+  rc_invalidate(); rc_detach(sk); sock_def_readable(sk); return;
+ }
+ r = c ? rc_receive(sk, c) : 0;
+ if (r == 2) sock_def_readable(sk);
+ else if (!r) { rc_invalidate(); rc_detach(sk); sock_def_readable(sk); }
 }

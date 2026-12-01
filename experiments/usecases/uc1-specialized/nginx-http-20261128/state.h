@@ -8,7 +8,7 @@ struct rc_config {
  u32 request_len, response_len, date_offset, pad;
  unsigned char request[512], response[8192], weekdays[21], months[36], padding[3];
 };
-struct rc_connection { u32 blocked, pending; u64 hits; unsigned char request[512]; };
+struct rc_connection { u32 blocked, pending; u64 hits; u64 seen; u32 deleg, wseq; unsigned char request[512]; };
 struct rc_stats { u64 hits, bytes; };
 struct {
  int (*type)[BPF_MAP_TYPE_ARRAY];
