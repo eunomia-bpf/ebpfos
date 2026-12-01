@@ -118,5 +118,15 @@
       "count": 5,
       "missing": []
     }
-  ]
+  ],
+  "job": "2544",
+  "trial": "1796098033114781264",
+  "receipt": "/workspaces/store/queue/job-2544/trials/1796098033114781264/receipt.json",
+  "preparation_commit": "8df4609aec",
+  "request_matches_command": true,
+  "selected_lane": "USECASE",
+  "selected_group": "kvm",
+  "selected_memory_gib": 12.0,
+  "submit_returncode": 0,
+  "source_hashes_still_match": true
 }
