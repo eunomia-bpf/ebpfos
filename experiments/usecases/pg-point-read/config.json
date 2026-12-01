@@ -119,6 +119,17 @@
     },
     "cohort_raw": "/workspaces/store/trees/edit-loop-native/raw/pg-point-read/cohort-direct-queue",
     "workload": "same guest and application parameters as job3155",
-    "cohort_status": "prepared"
+    "cohort_status": "completed",
+    "cohort_job": 3161,
+    "cohort_trial": "1796088643589777298",
+    "cohort_returncode": 0,
+    "actual_loaded_programs": {
+      "trusted": 1,
+      "verified": 0
+    },
+    "published_entries": 1,
+    "restored_entries": 1,
+    "publication_error": 0,
+    "restoration_error": 0
   }
 }

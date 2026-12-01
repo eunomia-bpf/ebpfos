@@ -270,3 +270,41 @@ The3155 placement result and cohort.csv are unchanged, including
 IPI/transaction−60.457863%,TPS43285.866225/43282.422337,
 p500.089/0.122ms and p994.039/3.266ms.
 No direct-queueing performance number exists before its guest run.
+
+## Native, placement and direct queueing
+
+Cohort3161 completed0. Independent reparse matches all2096781/2419274
+successful transaction logs, malformed0/0, and four-CPU interrupt endpoints.
+cohort.csv preserves3155's two rows and adds3161's two complete rows.
+
+| Cohort / arm | TPS | p50 ms | p99 ms | Failed | CAL / transaction | RES / transaction | CAL+RES / transaction |
+|---|---:|---:|---:|---:|---:|---:|---:|
+|3155 Native|43285.866225|0.089|4.039|0|0.08229126261413522|0.000016162101257873253|0.0823074247153931|
+|3155 placement|43282.422337|0.122|3.266|0|0.03252638493988626|0.000019729789570833232|0.032546114729457086|
+|3161 Native|69906.080024|0.137|0.739|0|0.11223298952060325|0.000012876881276585395|0.11224586640187983|
+|3161 direct queueing|80782.934726|0.126|0.581|0|0.033593135791977265|0.000012813761483817046|0.03360594955346108|
+
+For3161,CAL deltas235328/81271 and RES27/31 give total235355/81302.
+Both guest marker spans are30.02s. Actual load is1trusted/0verified,
+program5/16JIT bytes; kernel_rule published/restored1/1, all load/binding/
+publication/restoration errors0,loader/guest returncode0. Publish70.924539ms,
+detach0.043301ms. Trusted compat provides isolation,not verification: the
+log says safety proof skipped/processed0instructions. Six server cgroups
+match /postgres-point-read; selection is current/waker context. There is no
+post-rollback timing or per-body hit-count claim. Kernel/serial/server/
+controller logs contain no WARNING/BUG/Oops/panic or PostgreSQL FATAL/PANIC.
+
+Against its own Native, direct queueing improves TPS15.559240%,p508.029197%,
+p9921.380244% and IPI/transaction70.060412%. Placement stays mixed:
+TPS−0.007956%,p50+37.078652%,p99−19.138401%,IPI/transaction−60.457863%.
+Fewer IPIs alone did not ensure throughput gain; direct activation has the
+stronger observed same-cohort application result.
+
+Both cohorts use the same frozen Native image and load. However,host
+load1max is14.21/4.76 and aggregate vCPU wait80145.639379/50.248650ms over
+78.189722933/73.150061460s. Use each matched Native baseline: these separate,
+fixed-order single cohorts do not establish direct queueing's superiority
+over placement under matched host conditions. All-guest CAL/RES includes
+background work; no runs are pooled or repeated.
+Raw3161: /workspaces/store/trees/edit-loop-native/raw/pg-point-read/cohort-direct-queue;
+receipt: /workspaces/store/queue/job-3161/trials/1796088643589777298/receipt.json.

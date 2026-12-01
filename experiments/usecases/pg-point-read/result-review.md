@@ -26,3 +26,22 @@ PostgreSQL FATAL/PANIC found in retained logs.
 
 Scope and growth are reasonable:7 C additions and the existing reuse
 adapter; no fixture/test bloat. No repeated cohort is requested by this review.
+
+## Cohort3161
+
+Fresh independent read-only reparse found no blocking discrepancy.
+All2096781/2419274latency rows match,failed/malformed0/0; CAL235328/81271,
+RES27/31. TPS+15.559240%,p50−8.029197%,p99−21.380244%,
+IPI/transaction−70.060412% versus this cohort's Native. Exact rates match
+cohort.csv. Actual0verified/1trusted,published/restored1/1,errors0.
+Both guest spans30.02s. Four pinned vCPUs/2048MiB/frozen Native confirmed;
+six server cgroups match. No retained kernel/serial/server/controller error
+headers. Trusted isolation is not verification; per-body hit counts and a
+post-rollback performance window are absent.
+
+Run: valid descriptive comparison. Hypothesis: supported for this cohort's
+observed application improvement. Value: supporting evidence. Interpret
+3155's original mixed result unchanged. Host contention differs sharply,
+so use each matched Native baseline and do not rank policies by cross-cohort
+raw TPS. Fixed order/shared guest/all-guest interrupt limitations remain.
+No new experiment is requested.
