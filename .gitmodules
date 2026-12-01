@@ -7,3 +7,7 @@
 	path = references/academic-writing-skills
 	url = https://github.com/yunwei37/academic-writing-skills.git
 	branch = master
+[submodule "paper"]
+	path = paper
+	url = https://github.com/yunwei37/ebpfos-paper.git
+	branch = main
