@@ -19,3 +19,8 @@ manifest records file names and sizes; release transport uses HTTPS and GitHub
 release downloads. Component publication and rollback happen inside the guest.
 The Redis and BBR examples use the existing prepared compat/native packages;
 their successful isolation does not establish static verification.
+
+The 2026-12-01 bundle checks passed all five examples: four in job 3219 and
+PostgreSQL in job 3229 after two setup repairs. Each example's README contains
+its actual output and numbers. The [run record](../experiments/release-examples-20261201/analysis.md)
+retains the setup, result table, failed attempts and raw-output locations.

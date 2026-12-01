@@ -78,8 +78,9 @@ the guest's exit status. Logs and compressed guest output stay under `output/`.
 ## Examples
 
 The [five component examples](examples/README.md) contain source, catalogs,
-and commands for the release bundle. The 2026-12-01 guest check completed
-four examples and failed the PostgreSQL example (exit status 255):
+and commands for the release bundle. The 2026-12-01 guest checks completed
+all five examples: four in job 3219 and PostgreSQL in job 3229 after two
+setup repairs. Only the failed PostgreSQL example was retried:
 
 | Example | Recorded result |
 |---|---|
@@ -87,12 +88,13 @@ four examples and failed the PostgreSQL example (exit status 255):
 | [mmap-min-addr](examples/mmap-min-addr/README.md) | Selected PID maps page zero only while published; peer keeps EPERM; machine policy stays 4096. |
 | [redis-get](examples/redis-get/README.md) | First two GETs reach Redis 2 → 0 → 2 times; peer receives 2; binary replies match. |
 | [bbr-local-port](examples/bbr-local-port/README.md) | Port 8080: cubic → bbr → cubic; port 8081 stays cubic; each connection transfers 4096 bytes. |
-| [pg-wakeup](examples/pg-wakeup/README.md) | Guest command exited 255; no successful release-example result yet. |
+| [pg-wakeup](examples/pg-wakeup/README.md) | Native: 34113.827136 TPS / 1023404 transactions; Native + component: 40502.670693 TPS / 1213923 transactions; failures 0 in both; one publication and rollback. |
 
 Redis and BBR use the existing prepared compat/native packages. These
 isolation results do not establish static verification. The executable
 checks are in [runtime/tests/test_examples.py](runtime/tests/test_examples.py).
-The public download and a successful PostgreSQL example remain outstanding.
+The PostgreSQL numbers come from one functional Native/component pair.
+The public download remains outstanding.
 
 For the broader studies, browse the source recipes, configurations, and
 retained data in these directories:

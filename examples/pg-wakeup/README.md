@@ -17,4 +17,13 @@ The first attempt, job 3219 (2026-12-01), exited 255 during setup: `mountpoint: 
 
 Job 3228 initialized and started PostgreSQL, then exited 1 before either measurement window: a task from the cgroup task listing exited before its `/proc/PID/cgroup` diagnostic was read. The script now reads the running server's PID from `postmaster.pid` for that diagnostic.
 
+Recorded output, job 3229 (2026-12-01), Native bundle kernel, four vCPUs and 2048 MiB RAM: guest command exit 0; pgbench 16.4 reported:
+
+| Window | TPS, excluding connection time | Transactions | Failed | Average latency (ms) |
+|---|---:|---:|---:|---:|
+| Native | 34113.827136 | 1023404 | 0 | 0.469 |
+| Native + component | 40502.670693 | 1213923 | 0 | 0.395 |
+
+`result.json` recorded `publications=1`, `rollbacks=1`, `component_rc=0`; both pgbench commands exited 0. The server's cgroup was `0::/postgres-point-read`. Only this failed example was retried; the successful run measured one Native/component pair with the original settings. This pair is a functional example with recorded throughput, and does not establish a repeatable performance improvement.
+
 See the [PostgreSQL point-read experiment](../../experiments/usecases/pg-point-read/analysis.md) for the original measurements and limitations. This example checks functionality once, without repeating the performance cohort. Guest output and verifier/loader logs are returned under host `output/vm/` (compressed); `result.json.gz` contains the observations.

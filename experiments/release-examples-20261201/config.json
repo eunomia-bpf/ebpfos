@@ -1,0 +1,38 @@
+{
+  "question": "Do the five release examples run with the existing frozen bundle kernels and restore their selected behavior?",
+  "kernel_source": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "bundle": "/workspaces/store/releases/ebpfos-x86_64.tar.gz",
+  "bundle_bytes": 1592592262,
+  "bundle_members": 10,
+  "bundle_source_revision": "d27a9315dc7413f4cee976eb189e2adcd373c6fd",
+  "bundle_directory": "/workspaces/store/releases/examples-bundle-20261201/bundle",
+  "inputs": "/workspaces/store/releases/examples-inputs-20261201/cases",
+  "guest_config": "/workspaces/store/releases/examples-inputs-20261201/guest-config.json",
+  "vcpus": 4,
+  "memory_mib": 2048,
+  "image_builds": 0,
+  "examples": [
+    {"name": "hello", "image": "aot", "job": 3219},
+    {"name": "mmap-min-addr", "image": "native", "job": 3219},
+    {"name": "redis-get", "image": "native", "job": 3219},
+    {"name": "bbr-local-port", "image": "native", "job": 3219},
+    {"name": "pg-wakeup", "image": "native", "job": 3229}
+  ],
+  "postgresql": {
+    "pgbench_version": "16.4",
+    "scale": 1,
+    "seed": 42,
+    "clients": 16,
+    "threads": 4,
+    "query_mode": "prepared",
+    "workload": "select only over TCP",
+    "warmup_seconds_per_window": 5,
+    "measurement_seconds_per_window": 30,
+    "measured_pairs": 1
+  },
+  "raw_outputs": {
+    "3219": "results/cli-examples-3220-20261201",
+    "3228": "results/cli-pg-wakeup-retry-20261201",
+    "3229": "results/cli-pg-wakeup-postmaster-20261201"
+  }
+}
