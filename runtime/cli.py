@@ -141,7 +141,7 @@ def build(args):
     (destination/'component.json').write_text(json.dumps(component, indent=2)+'\n')
     ir = destination/'source.bc'
     frontend = destination/'frontend.bc'
-    subprocess.run([args.clang, '-g', '-O1', '-fno-discard-value-names',
+    subprocess.run([args.clang, '-target', 'bpf', '-g', '-O1', '-fno-discard-value-names',
         '-Xclang', '-disable-llvm-passes', '-emit-llvm', '-c',
         str(Path(source).resolve()), '-o', str(frontend), *args.cflag], check=True)
     simplified = destination/'simplified.bc'

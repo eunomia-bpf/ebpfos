@@ -13,6 +13,7 @@ ebpfos = "runtime.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["runtime*", "tools*"]
+exclude = ["kernel*", "archive*", "experiments*", "docs*", "results*", "formal*", "research-skills*"]
 
 [tool.setuptools.package-data]
 "tools.kvm_guest" = ["export.c"]
