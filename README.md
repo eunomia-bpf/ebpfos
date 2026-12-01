@@ -2,32 +2,27 @@
 
 eBPFOS is a research Linux kernel for developers who want to replace kernel functions for selected applications while their programs keep running.
 
-## Demo: two shells, one kernel
+## Demo: one syscall, one cgroup
 
-You can give one shell a changed kernel function while another shell keeps
-the original implementation. Both shells run on the same kernel.
-After rollback, new calls use the original implementation again.
+The [hello example](examples/hello/README.md) changes `getpgid(0)` to 63001
+for a worker in one cgroup. A peer outside the cgroup keeps the original
+implementation. Both processes run on the same kernel; rollback restores
+the worker's original result.
 
-With a matching component prepared using the
-[component guide](docs/writing-a-component.md), your control session is:
+The release example check recorded these values on a four-vCPU guest on
+2026-12-01:
 
-```sh
-# Run inside the matching eBPFOS guest as root.
-mkdir -p /sys/fs/cgroup/demo
-ebpfos publish change.component --scope cgroup --cgroup /sys/fs/cgroup/demo
-ebpfos list
-ebpfos rollback
-```
+| Phase | Inside the selected cgroup | Outside the cgroup |
+|---|---:|---:|
+| Original | 0 | 0 |
+| Published | 63001 | 0 |
+| Rolled back | 0 | 0 |
 
-Publication prints JSON containing its `id` and `scope`; listing reads the
-kernel link; rollback prints the detached publication ID.
-You enter the cgroup from a second shell before running your component's
-test command. Run the same command outside it to compare the two behaviors.
-The [two-shell walkthrough](docs/scopes-and-rollback.md) explains the setup.
-
-The packaged demonstration and downloadable bundle are being prepared.
-Until they are available, use the [developer setup](docs/dev/building.md)
-for matching build inputs; this is a workflow, not a recorded terminal trace.
+The run completed one publication and one rollback. The original process
+group value can vary between runs. The commands below run the committed
+`run.py`, which starts the worker, publishes the component, checks the
+selection, and rolls it back. The guest returns the observations in JSON;
+the compressed copy is saved as `output/vm/scopes.json.gz`.
 
 ## What you can do
 
@@ -41,35 +36,66 @@ for matching build inputs; this is a workflow, not a recorded terminal trace.
 
 ## Quick start
 
-You need an x86-64 Linux host, Python 3.12 or newer, QEMU, and access to
-`/dev/kvm`. The prebuilt route is intended to take about ten minutes after
-you have downloaded a matching bundle; it avoids building Linux yourself.
+You need an x86-64 Linux host, Python 3.12 or newer, LLVM 18 (`clang-18`
+and `opt-18`), QEMU, and access to `/dev/kvm`. Start in a source checkout
+containing `runtime/`, `tools/`, and `examples/`; see [Build from source](#build-from-source)
+for the light checkout. The bundle supplies the frozen kernels, compiler
+helpers, and guest userspace, so this route requires no kernel build.
 
-The public command is `ebpfos`. Its committed interface includes:
+Install the public command from the checkout:
 
 ```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -e .
 ebpfos --help
-ebpfos fetch --help
-ebpfos vm --help
 ```
 
-These commands print the available options without downloading or booting
-anything. Install the command from your source checkout as described below.
+The packaged archive is 1,592,592,262 bytes with 10 members. Its local
+example check has run, but publication at the default
+[release download](https://github.com/eunomia-bpf/ebpfos/releases/latest/download/ebpfos-x86_64.tar.gz)
+is still outstanding: the latest-release API returned 404 on 2026-12-01.
+For a supplied copy of `ebpfos-x86_64.tar.gz`, set `BUNDLE_URL` to its HTTPS
+URL or an absolute `file:///.../ebpfos-x86_64.tar.gz` URL before running:
 
-The bundle download and ready-made example are not yet a verified quick
-start. Follow [getting started](docs/getting-started.md) and the
-[developer build guide](docs/dev/building.md) for the current setup.
-Once a matching bundle is available, `ebpfos fetch` downloads it and
-`ebpfos vm` starts its kernel with QEMU/KVM.
+```sh
+export BUNDLE="$HOME/.local/share/ebpfos/bundle"
+ebpfos --bundle "$BUNDLE" fetch --url "$BUNDLE_URL"
+cd examples/hello
+ebpfos --bundle "$BUNDLE" component build syscall.c:__x64_sys_getpgid --catalog catalog.json --out syscall.component
+ebpfos --bundle "$BUNDLE" list --catalog catalog.json
+ebpfos --bundle "$BUNDLE" vm --image aot --command 'python3 run.py'
+```
 
-You can find published downloads on the
-[releases page](https://github.com/eunomia-bpf/ebpfos/releases).
-Use a bundle matching your kernel and component inputs.
+Use a new `BUNDLE` directory for the first fetch, then reuse it across
+examples. Once the archive is published at the default release URL,
+`ebpfos --bundle "$BUNDLE" fetch` selects that download without `--url`.
+The build expects `syscall.component` not to exist; it preserves any earlier
+component rather than overwriting it.
+The VM command prints the JSON observations summarized above and returns
+the guest's exit status. Logs and compressed guest output stay under `output/`.
 
 ## Examples
 
-You can browse the source recipes, configurations, and retained data in
-these directories:
+The [five component examples](examples/README.md) contain source, catalogs,
+and commands for the release bundle. The 2026-12-01 guest check completed
+four examples and failed the PostgreSQL example (exit status 255):
+
+| Example | Recorded result |
+|---|---|
+| [hello](examples/hello/README.md) | Selected worker: 0 → 63001 → 0; peer stays 0. |
+| [mmap-min-addr](examples/mmap-min-addr/README.md) | Selected PID maps page zero only while published; peer keeps EPERM; machine policy stays 4096. |
+| [redis-get](examples/redis-get/README.md) | First two GETs reach Redis 2 → 0 → 2 times; peer receives 2; binary replies match. |
+| [bbr-local-port](examples/bbr-local-port/README.md) | Port 8080: cubic → bbr → cubic; port 8081 stays cubic; each connection transfers 4096 bytes. |
+| [pg-wakeup](examples/pg-wakeup/README.md) | Guest command exited 255; no successful release-example result yet. |
+
+Redis and BBR use the existing prepared compat/native packages. These
+isolation results do not establish static verification. The executable
+checks are in [runtime/tests/test_examples.py](runtime/tests/test_examples.py).
+The public download and a successful PostgreSQL example remain outstanding.
+
+For the broader studies, browse the source recipes, configurations, and
+retained data in these directories:
 
 - [Per-process kernel configuration](experiments/case1-per-process-config/): select kernel behavior for an application group.
 - [Application-specific components](experiments/usecases/uc1-specialized/): HTTP, key-value, and request-specific paths.
@@ -89,7 +115,7 @@ included by sparse checkout.
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/eunomia-bpf/ebpfos.git
 cd ebpfos
-git sparse-checkout set .devcontainer configs formal runtime scripts tests tools verifier kernel docs
+git sparse-checkout set .devcontainer configs formal runtime scripts tests tools verifier kernel docs examples
 git submodule update --init --depth 1 kernel
 ```
 
