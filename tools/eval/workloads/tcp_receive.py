@@ -17,7 +17,10 @@ def prepare(a,arm,out):
   files.update(runtime_dependencies({'usr/local/bin/image-link':loader},()))
  mode='preflight' if a.preflight else 'cohort'
  run='/usr/bin/python3.12 /guest-get.py '+arm+' '+mode
- if arm=='candidate':run='/usr/local/bin/image-link --result /output/publication.json --jit-metadata --cgroup /sys/fs/cgroup/redis /switch/image.tsv -- '+run
+ if arm=='candidate':
+  tiers={row.split('	')[3] for row in (a.package/'image.tsv').read_text().splitlines()}
+  normal_option='--load-verified-tiers ' if 'verified' in tiers and tiers<={'verified','trusted'} else ''
+  run='/usr/local/bin/image-link --result /output/publication.json --jit-metadata '+normal_option+'--cgroup /sys/fs/cgroup/redis /switch/image.tsv -- '+run
  script=SETUP+"""
 set -eu
 bb=/bin/busybox
