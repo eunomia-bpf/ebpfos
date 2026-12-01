@@ -13,5 +13,7 @@
   "dry_run": 0,
   "source_job": 2528,
   "source_trial": "1796082220438557331",
-  "host_only": true
+  "host_only": true,
+  "job": "2529",
+  "receipt": "/workspaces/store/queue/job-2529/trials/1796083578914169859/receipt.json"
 }

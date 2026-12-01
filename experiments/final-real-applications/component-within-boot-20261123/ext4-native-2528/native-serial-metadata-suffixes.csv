@@ -1,0 +1,3 @@
+serial_line,marker,suffix
+23421,LOADER_JIT_FUNCTIONS,"        postgres-20432   [001] d.h2.   839.322446: queue_return: ([unknown/kretprobe'd] <ffffffff81207392> <- __queue_work <ffffffff8127a430>) work=0xffff888066ae83b8 callback=0xffffffffa056a000 inode_number=25 device=266338304
+"
