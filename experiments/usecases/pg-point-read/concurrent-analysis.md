@@ -163,5 +163,5 @@ the window values use the samples inside each window.
   c and d; only its window a ran. Its output is kept in
   `concurrent-3249-argument-order-fault` and is not used; the cohort was
   rerun once after that fault (with the Redis round size changed from 20000
-  to 10000 requests, which gives three rounds per window instead of
-  two to three), as job 3250.
+  to 10000 requests per operation, so each window holds 30000 requests per
+  operation instead of 60000), as job 3250.
