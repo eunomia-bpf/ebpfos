@@ -1,0 +1,55 @@
+"""Prepare the HAProxy roots and parser EOF repair with the shared producer."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[4]
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--dry-run', action='store_true')
+    args = parser.parse_args()
+    common = [sys.executable, str(ROOT/'tools/eval/composition/source.py'),
+              '--tree', str(args.tree), '--definitions', str(HERE),
+              '--preamble', str(HERE/'preamble.h')]
+    commands = [common + ['--out', str(args.out), '--function', 'tcp_recvmsg',
+        '--also-function', 'tcp_sendmsg', '--also-function', 'tcp_close',
+        '--source', 'net/ipv4/tcp.c', '--recipe', 'net/ipv4/.tcp.o.cmd',
+        '--import-callee', 'tcp_recvmsg_locked'],
+        common + ['--out', str(args.out/'parser'), '--function', 'tcp_bpf_recvmsg_parser',
+        '--source', 'net/ipv4/tcp_bpf.c', '--recipe', 'net/ipv4/.tcp_bpf.o.cmd']]
+    if args.dry_run:
+        for command in commands:
+            subprocess.run(command + ['--dry-run'], cwd=ROOT, check=True)
+        return
+    args.out.mkdir(parents=True, exist_ok=True)
+    def compile_unit(item):
+        index, command = item
+        with (args.out/f'unit-{index}.log').open('w') as log:
+            log.write(json.dumps(command)+'\n');log.flush()
+            subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(compile_unit, enumerate(commands)))
+    entries = []
+    for folder in (args.out, args.out/'parser'):
+        entries.extend(json.loads((folder/'bound/entries.json').read_text()))
+    from runtime.link.image import link_objects, prepare
+    from tools.toolchain import path
+    entries = link_objects(entries, args.out/'elf-link', linker=path('elf-link'), jobs=2)
+    prepare(entries, args.out/'package', pack_objects=True,
+            native_image=args.tree/'inputs/native.vmlinux')
+    (args.out/'package/entries.json').write_text(json.dumps(entries, indent=2)+'\n')
+    print(json.dumps(dict(entries=len(entries), package=str(args.out/'package'),
+                          image_build=False)))
+
+
+if __name__ == '__main__':
+    main()

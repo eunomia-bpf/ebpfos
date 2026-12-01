@@ -31,6 +31,5 @@ int tcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len, int flags)
 		}
 	}
  px_record(sk,px_address,ret,flags,px_first);
- if(!ret && (READ_ONCE(sk->sk_shutdown)&RCV_SHUTDOWN))px_eof(sk);
 	return ret;
 }

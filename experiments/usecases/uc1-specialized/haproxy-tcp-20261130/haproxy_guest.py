@@ -1,5 +1,5 @@
 """HAProxy adapter for the existing receive-component guest and official wrk."""
-import ctypes,hashlib,json,os,re,socket,struct,subprocess,time,threading
+import ctypes,json,os,re,socket,struct,subprocess,time,threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from redis_bpf import bpf,map_open,map_update,map_lookup
@@ -89,7 +89,15 @@ def compare(result,wire,label,**options):
  def normalized(raw):return re.sub(rb'\r\nDate:[^\r\n]*',b'\r\nDate:<clock>',raw)
  if normalized(expected)!=normalized(actual):
   result['integrity_mismatches']+=1;raise RuntimeError(label+' backend/proxy mismatch')
- return dict(bytes=len(actual),sha256=hashlib.sha256(actual).hexdigest())
+ return dict(bytes=len(actual))
+
+class ReplyCapture:
+ # Keep bytes consumed by the existing parser, including an incomplete tail.
+ def __init__(self,stream):self.stream=stream;self.parts=[]
+ def read(self,size):
+  data=self.stream.read(size);self.parts.append(data);return data
+ def readline(self):
+  data=self.stream.readline();self.parts.append(data);return data
 
 def keepalive_boundary(index,barrier):
  # Collect Native replies first. Proxy reads have no oracle IO delay that
@@ -106,7 +114,14 @@ def keepalive_boundary(index,barrier):
   with socket.create_connection(('127.0.0.1',8080),timeout=5)as proxy,proxy.makefile('rb')as actual:
    record['proxy_local']=proxy.getsockname()
    for request in range(1000):
-    record['request']=request+1;proxy.sendall(WIRE);received=read_response(actual)
+    record['request']=request+1;proxy.sendall(WIRE);capture=ReplyCapture(actual)
+    try:received=read_response(capture)
+    finally:
+     if request==999 or len(capture.parts)<2:
+      raw=b''.join(capture.parts)
+      (OUT/(label+'-backend.bin')).write_bytes(expected[request])
+      (OUT/(label+'-proxy.bin')).write_bytes(raw)
+      record['last_native_bytes']=len(expected[request]);record['last_proxy_bytes']=len(raw)
     normalize=lambda raw:re.sub(rb'\r\nDate:[^\r\n]*',b'\r\nDate:<clock>',raw)
     if request==999 or normalize(expected[request])!=normalize(received):
      (OUT/(label+'-backend.bin')).write_bytes(expected[request]);(OUT/(label+'-proxy.bin')).write_bytes(received)
