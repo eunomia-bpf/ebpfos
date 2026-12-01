@@ -1,0 +1,2 @@
+job,trial,returncode,start,end,elapsed_seconds,worker_CC,worker_LD,worker_AR,hardware_hit,work_argument_matches,declared_program_slots,read_program_slots,unique_programs,null_program_slots,identical_slot_pairs,program_read_errors,observed_refcnt_values,count,code_count,active,published,task_pid,task_comm,task_mm,task_active_mm,observer_host_interval_ms
+2542,1796094019197739630,0,2026-12-01T03:00:19.843517063Z,2026-12-01T03:23:53.237881967Z,1413.394364904,0,0,0,True,True,1228,1228,614,0,614,0,5,614,0,0,1,23,kworker/1:0,0x0,0xffff88807c4de540,70.060706
