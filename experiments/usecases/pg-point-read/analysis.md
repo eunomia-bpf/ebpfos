@@ -229,3 +229,16 @@ replicated significance claim. All raw output stays in the named cohort
 directory; cohort.csv contains both full metric rows, including negative
 and mixed changes. This is a valid descriptive supporting comparison of this
 policy, not proof that IPI reduction necessarily increases application TPS.
+
+## Next source preparation
+
+Select the second queueing decision ttwu_queue_wakelist after the mixed3155
+result. Returning false retains the frozen direct activation/on_cpu wait
+alternative; it may remove queued wakeups that bypass the first placement
+decision, while potentially adding spin/lock cost. This is a hypothesis.
+Native try_to_wake_up calls the real wakelist entry at0xffffffff8128f077
+and0xffffffff8128f0f3, with select_task_rq at0xffffffff8128f097 between them.
+The five-line replacement preserves its exact signature, found once.
+Existing source.py host dry run0 selects core.c/core.o.cmd with image_build,
+guest and publication allfalse. The next queued step is producer preparation;
+actual package/runtime/cohort results remain to be obtained.

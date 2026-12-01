@@ -39,3 +39,30 @@ placement-cost estimate is claimed. No additional cohort is authorized.
 Command entry: run.py --tree T --out O --trace or --package P for cohort;
 --prepare-only performs host preparation. Raw data stays in
 T/raw/pg-point-read/{wakeup-trace,cohort}; producer in T/raw/pg-point-read/producer.
+
+## Next decision after3155: direct wakeup queueing
+
+The coordinator authorizes another gain-oriented step after recording3155.
+IPI/transaction fell60.457863%, but TPS did not improve and p50 worsened.
+Next test the second queueing decision, rather than assume more IPI reduction
+guarantees throughput. Frozen try_to_wake_up can call ttwu_queue_wakelist
+while the wakee is still on_cpu, before select_task_rq_fair is reached.
+Native disassembly confirms two calls to the actual out-of-line wakelist
+entry, one before select_task_rq and one for final activation.
+
+The scoped replacement returns false, selecting the existing on_cpu
+acquire-wait and direct rq-lock activation paths, as when TTWU_QUEUE is
+disabled. It changes neither task state/order protocol nor CPU affinity/
+migration fallback. This can let early wakeups reach the already-produced
+local placement decision, but may increase waker spinning or runqueue lock
+cost. That tradeoff, not an assumed guaranteed gain, motivates the next step.
+Scope remains PostgreSQL current/waker context, including backend-to-client.
+Client-origin wakeups retain Native selection.
+
+Prepare this second source unit through the existing producer, with frozen
+kernel/sched/core.c and kernel/sched/.core.o.cmd. Host dry run passes and the
+replacement signature matches one frozen definition. Queue producer output
+at T/raw/pg-point-read/producer-direct-queue. Once available, use existing
+package composition/publication to evaluate the cumulative placement and
+queueing version with the same application load and CAL/RES metrics.
+This producer job itself supplies no guest or application gain result.
