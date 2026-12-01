@@ -1,0 +1,36 @@
+"""Guest-side tracefs window for the DNS fast-path stall diagnosis (diagnostic jobs only)."""
+import json,time
+from pathlib import Path
+ROOT=Path('/sys/kernel/tracing')
+KPROBES=['tcp_sendmsg sk=%di size=%dx','tcp_recvmsg sk=%di','sock_def_readable sk=%di','tcp_write_xmit sk=%di mss=%si nonagle=%dx',
+ 'ip_queue_xmit sk=%di','tcp_rcv_established sk=%di skb=%si','tcp_add_backlog sk=%di skb=%si','release_sock sk=%di','tcp_release_cb sk=%di',
+ 'tcp_send_delayed_ack sk=%di','tcp_send_ack sk=%di','tcp_delack_timer_handler sk=%di','tcp_write_timer_handler sk=%di',
+ 'inet_csk_accept sk=%di','tcp_v4_connect sk=%di','ep_poll ep=%di','do_sys_poll','do_select','__sys_sendto fd=%di','__sys_recvfrom fd=%di']
+EVENTS=['tcp/tcp_probe','tcp/tcp_retransmit_skb','tcp/tcp_send_reset','tcp/tcp_receive_reset','tcp/tcp_destroy_sock','sock/inet_sock_set_state','sched/sched_wakeup','sched/sched_switch']
+FILTERS={'sched/sched_wakeup':'comm == "dnsperf"','sched/sched_switch':'prev_comm == "dnsperf" || next_comm == "dnsperf"'}
+def write(name,value):
+ (ROOT/name).write_text(value)
+def setup():
+ if not (ROOT/'tracing_on').exists():
+  import subprocess
+  subprocess.run(['/bin/busybox','mkdir','-p',str(ROOT)],check=True);subprocess.run(['/bin/busybox','mount','-t','tracefs','tracefs',str(ROOT)],check=True)
+ write('tracing_on','0');write('current_tracer','nop');write('events/enable','0');write('kprobe_events','')
+ write('buffer_size_kb','49152');write('trace','')
+ status=dict(kprobes={},events={})
+ for spec in KPROBES:
+  name='k_'+spec.split()[0].strip('_')
+  try:
+   with (ROOT/'kprobe_events').open('a') as f:f.write('p:ks/%s %s\n'%(name,spec))
+   write('events/ks/%s/enable'%name,'1');status['kprobes'][name]='ok'
+  except OSError as error:status['kprobes'][name]=repr(error)
+ for event in EVENTS:
+  try:
+   if event in FILTERS:write('events/%s/filter'%event,FILTERS[event])
+   write('events/%s/enable'%event,'1');status['events'][event]='ok'
+  except OSError as error:status['events'][event]=repr(error)
+ return status
+def window(delay,length,out):
+ """Trace `length` seconds starting `delay` seconds from now; write the trace and the probe status under `out`."""
+ status=setup();time.sleep(delay);write('tracing_on','1');time.sleep(length);write('tracing_on','0')
+ text=(ROOT/'trace').read_text();(out/'stall.trace').write_text(text)
+ status['lines']=text.count('\n');(out/'stall-trace.json').write_text(json.dumps(status,indent=1)+'\n')

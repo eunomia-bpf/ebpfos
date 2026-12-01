@@ -10,7 +10,7 @@ MIX=next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith('memcached-mi
 def option(name,default):
  return next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith(name+'=')),default)
 # Client concurrency and the peer wrk neighbour are explicit: the corrected protocol is a saturating client with the measured service alone in its window.
-CONNECTIONS=int(option('connections','32'));PEER=option('peer','0')=='1'
+CONNECTIONS=int(option('connections','32'));PEER=option('peer','0')=='1';SECONDS=int(option('seconds','30'));TRACE=option('trace','0')=='1'
 JIFFIES=['user','nice','system','idle','iowait','irq','softirq','steal']
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def read_memcached_response(stream,head=False):
@@ -75,8 +75,21 @@ def run_memtier(seconds,name):
  return dict(**client,**memtier_metrics(OUT/(name+'.json')))
 
 
-def service_measure(result,runner,name,seconds=30):
- before=guest_cpu()
+def net_counters():
+ # Kernel TCP/IP counters (netstat and snmp tables) as name -> value; the window reports the non-zero deltas.
+ out={}
+ for table in ('netstat','snmp'):
+  lines=Path('/proc/net/'+table).read_text().splitlines()
+  for head,values in zip(lines[::2],lines[1::2]):
+   out.update({head.split(':')[0]+'.'+key:int(value)for key,value in zip(head.split()[1:],values.split()[1:])if value.lstrip('-').isdigit()})
+ return out
+
+
+def service_measure(result,runner,name,seconds=SECONDS):
+ before=guest_cpu();net_before=net_counters();tracer=None
+ if TRACE:
+  import stall_trace,threading
+  tracer=threading.Thread(target=stall_trace.window,args=(1.5,1.0,OUT));tracer.start()
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')
  started=time.monotonic()
  if PEER:
@@ -86,7 +99,9 @@ def service_measure(result,runner,name,seconds=30):
  else:commands=[runner(seconds,name)]
  result.update({key:value for key,value in commands[0].items()if key!='returncode'});result['commands']=commands
  result['benchmark_seconds']=time.monotonic()-started;result['guest_cpu_jiffies']=dict(zip(JIFFIES,[b-a for a,b in zip(before,guest_cpu())]))
- result['peer']=PEER;result['connections']=CONNECTIONS
+ result['peer']=PEER;result['connections']=CONNECTIONS;result['seconds']=seconds
+ net_after=net_counters();result['net_counters_delta']={key:net_after[key]-value for key,value in net_before.items()if net_after.get(key,value)!=value}
+ if tracer:tracer.join()
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_END\n')
  return next((command['returncode']for command in commands if command['returncode']),0)
 
