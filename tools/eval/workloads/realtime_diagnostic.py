@@ -74,7 +74,7 @@ for st in /proc/[0-9]*/task/[0-9]*/stat; do
  case "$diag_line" in *"(ros2_control_no)"*)
   diag_t=${st#/proc/*/task/}
   diag_t=${diag_t%/stat}
-  echo "$diag_t $(echo "$diag_line" | /bin/busybox sed 's/^.*) //' | /bin/busybox awk '{print $38, $39, $40}')" >> /output/diag-threads
+  echo "$diag_t $(echo "$diag_line" | /bin/busybox sed 's/^.*) //' | /bin/busybox awk '{print $37, $38, $39}')" >> /output/diag-threads
   ;;
  esac
 done
