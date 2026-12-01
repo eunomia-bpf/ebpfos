@@ -1,0 +1,9 @@
+event,observed
+code_put,1
+jit_free,250
+prog_free,110
+queue,1750
+queue_return,1750
+workqueue_execute_end,1753
+workqueue_execute_start,1753
+workqueue_queue_work,1753

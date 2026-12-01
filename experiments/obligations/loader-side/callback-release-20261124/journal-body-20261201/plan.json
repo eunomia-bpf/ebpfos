@@ -135,7 +135,7 @@
     "tools/eval/workloads/network.py": "af6b5d0da4924050963bea62936440929f9fc1b57802c7ce0ac20c942cbad79e",
     "tools/eval/composition/journal_memory.py": "43a592bcce9260ec5c180d47f57640d7129a38213fd305b1b41a54414af94cc5"
   },
-  "postprocessing_pending": true,
+  "postprocessing_pending": false,
   "actual_primary": {
     "job": 2542,
     "trial": "1796094019197739630",
@@ -164,5 +164,81 @@
     "task_mm": "0x0",
     "task_active_mm": "0xffff88807c4de540",
     "observer_host_interval_ms": 70.060706
+  },
+  "actual_complete_report": "results-2542/analysis.md",
+  "actual_complete_summary": {
+    "hardware_hit": true,
+    "argument_matches": true,
+    "header": {
+      "count": 614,
+      "code_count": 0,
+      "active": 0,
+      "published": 1,
+      "programs": 18446612683317936128,
+      "code_programs": 0
+    },
+    "additional_header": {
+      "tables_pointer": "0xffff888059bafe00",
+      "table_count": 36,
+      "slot_count": 3039
+    },
+    "program_slots": 1228,
+    "unique_programs": 614,
+    "null_slots": 0,
+    "identical_pairs": 614,
+    "even_ids_equal_controller_order": true,
+    "odd_ids_equal_controller_order": true,
+    "program_ids_missing_from_transaction": 0,
+    "program_ids_missing_from_live": 0,
+    "program_ids_missing_from_rollback": 0,
+    "refcnt_values": [
+      5
+    ],
+    "raw_array_decode_disagreements": [],
+    "aux_decode_disagreements": [],
+    "layout_checks": 14,
+    "layout_offset_disagreements": 0,
+    "layout_fields_missing": [],
+    "queue_entry_matches": 1,
+    "publication_groups": [
+      {
+        "plan_kind": "text",
+        "published": true,
+        "programs": 614,
+        "observed_in_journal": 614
+      },
+      {
+        "plan_kind": "text",
+        "published": false,
+        "programs": 0,
+        "observed_in_journal": 0
+      },
+      {
+        "plan_kind": "table",
+        "published": true,
+        "programs": 186,
+        "observed_in_journal": 0
+      },
+      {
+        "plan_kind": "table",
+        "published": false,
+        "programs": 42,
+        "observed_in_journal": 0
+      }
+    ],
+    "task_mm": "0x0",
+    "task_active_mm": "0xffff88807c4de540",
+    "application_export": {
+      "arms": 1,
+      "missing_extra_files": [],
+      "scope": "Retained real-application windows; actual trusted tier, unpublished entries and host contention retained. Segmented arms export every segment and adjacent pair without treating overlapping pairs as independent replicates."
+    },
+    "new_guest": false,
+    "compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "scope": "One entry journal snapshot. Text programs, table-only roots and unloaded roots have separate denominators; no complete owner, request composition or reclamation proof."
   }
 }

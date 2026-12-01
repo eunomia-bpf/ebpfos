@@ -1,0 +1,29 @@
+{
+  "path": "/workspaces/repository/experiments/obligations/loader-side/callback-release-20261124/async-binding-20261201/results-2540-2541/native/image-btf.json.gz",
+  "bytes": 15195913,
+  "sha256": "72c70a5915b5c7c895ff0ada0cf23f110f84c780623f73cb46b5c508eea6680a",
+  "basis": "Existing Native2540 full BTF observation",
+  "job2542_input_artifacts": [
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 5006336,
+      "mtime_ns": 1795211259000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 6685696,
+      "mtime_ns": 1795245295000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+      "bytes": 153108960,
+      "mtime_ns": 1795211253000000000
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "bytes": 176860424,
+      "mtime_ns": 1795245280000000000
+    }
+  ],
+  "limitation": "Job input records preserve image size/mtime, not an independently hashed running guest ELF"
+}

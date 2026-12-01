@@ -1,0 +1,3 @@
+image,run,phase,MemTotal,MemAvailable,Slab
+native,20261201-ext4-native-journal-body,meminfo-after-apps,2039812,335172,789960
+native,20261201-ext4-native-journal-body,meminfo-before-apps,2039812,1533404,10252

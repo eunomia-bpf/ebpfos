@@ -20,8 +20,8 @@
   "group": "kvm",
   "memory_reference_gib": 12,
   "address_space_limit_bytes": 12884901888,
-  "results_pending": true,
-  "worker_cc_ld_ar_lines": null,
+  "results_pending": false,
+  "worker_cc_ld_ar_lines": 0,
   "job": "2543",
   "trial": "1796096097529256239",
   "receipt": "/workspaces/store/queue/job-2543/trials/1796096097529256239/receipt.json",
@@ -31,5 +31,94 @@
   "selected_lane": "USECASE",
   "selected_group": "kvm",
   "selected_memory_gib": 12.0,
-  "reader_sha256": "e160d76a937ba03d1036c198e6df04042b7a2f410e4645bcc2bf6366c06b6a09"
+  "reader_sha256": "e160d76a937ba03d1036c198e6df04042b7a2f410e4645bcc2bf6366c06b6a09",
+  "actual_job_result": {
+    "job": 2543,
+    "trial": "1796096097529256239",
+    "returncode": 0,
+    "start": "2026-12-01T03:34:58.262572002Z",
+    "end": "2026-12-01T03:35:05.023707786Z",
+    "worker_sha256": "096edcf3014441ce771737ab56518a2e606fc40baa66e300ce274c07bcbfe2a1",
+    "compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    }
+  },
+  "actual_summary": {
+    "hardware_hit": true,
+    "argument_matches": true,
+    "header": {
+      "count": 614,
+      "code_count": 0,
+      "active": 0,
+      "published": 1,
+      "programs": 18446612683317936128,
+      "code_programs": 0
+    },
+    "additional_header": {
+      "tables_pointer": "0xffff888059bafe00",
+      "table_count": 36,
+      "slot_count": 3039
+    },
+    "program_slots": 1228,
+    "unique_programs": 614,
+    "null_slots": 0,
+    "identical_pairs": 614,
+    "even_ids_equal_controller_order": true,
+    "odd_ids_equal_controller_order": true,
+    "program_ids_missing_from_transaction": 0,
+    "program_ids_missing_from_live": 0,
+    "program_ids_missing_from_rollback": 0,
+    "refcnt_values": [
+      5
+    ],
+    "raw_array_decode_disagreements": [],
+    "aux_decode_disagreements": [],
+    "layout_checks": 14,
+    "layout_offset_disagreements": 0,
+    "layout_fields_missing": [],
+    "queue_entry_matches": 1,
+    "publication_groups": [
+      {
+        "plan_kind": "text",
+        "published": true,
+        "programs": 614,
+        "observed_in_journal": 614
+      },
+      {
+        "plan_kind": "text",
+        "published": false,
+        "programs": 0,
+        "observed_in_journal": 0
+      },
+      {
+        "plan_kind": "table",
+        "published": true,
+        "programs": 186,
+        "observed_in_journal": 0
+      },
+      {
+        "plan_kind": "table",
+        "published": false,
+        "programs": 42,
+        "observed_in_journal": 0
+      }
+    ],
+    "task_mm": "0x0",
+    "task_active_mm": "0xffff88807c4de540",
+    "application_export": {
+      "arms": 1,
+      "missing_extra_files": [],
+      "scope": "Retained real-application windows; actual trusted tier, unpublished entries and host contention retained. Segmented arms export every segment and adjacent pair without treating overlapping pairs as independent replicates."
+    },
+    "new_guest": false,
+    "compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "scope": "One entry journal snapshot. Text programs, table-only roots and unloaded roots have separate denominators; no complete owner, request composition or reclamation proof."
+  },
+  "reader_sha256_matches_at_submission": true
 }

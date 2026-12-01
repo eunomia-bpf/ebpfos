@@ -1,0 +1,5 @@
+{
+  "pattern": "^\\s*(?:\\[\\s*[0-9.]+\\]\\s*)?(?:BUG:|Oops:|Kernel panic - not syncing|Out of memory: Killed process|oom-kill:|WARNING: CPU:|\\S+ invoked oom-killer:)",
+  "findings": [],
+  "scope": "Matching console lines only; not exhaustive absence of all kernel errors"
+}
