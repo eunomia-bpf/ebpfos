@@ -192,7 +192,7 @@ def _component_contract_arguments(root):
         Path(command[command.index('--out')+1]).write_bytes(b'unused composed Source')
     def retained_compile(roots,scratch,**kwargs):
         kept=scratch/'kept.bc';kept.write_bytes(b'final load input')
-        return [dict(function='entry',object=str(scratch/'program.o'),load_ir=str(kept))]
+        return [dict(component_id='fixture',function='entry',object=str(scratch/'program.o'),load_ir=str(kept))]
     retained=root/'source-retention'
     with patch.object(image_source,'run',side_effect=retained_compose), \
             patch.object(image_source,'compile_trusted',side_effect=retained_compile), \
@@ -230,8 +230,10 @@ def _component_contract_arguments(root):
     original=canonical.read_bytes()
     unused.write_bytes(b'a different compiler product')
     compress_retained([unused],retained/'changed-retention',jobs=2)
-    assert len(list(unused.parent.glob('lowered.bc*.zst')))==2
-    assert canonical.read_bytes()==original
+    # The canonical name holds the current bytes; the previous product is archived.
+    archived=[path for path in unused.parent.glob('lowered.bc*.zst') if path!=canonical]
+    assert len(archived)==1 and archived[0].read_bytes()==original
+    assert canonical.read_bytes()!=original
 
     # A failing producer keeps its own diagnostic, and independent closures
     # still contribute their real output; producer faults are not native.
@@ -246,7 +248,7 @@ def _component_contract_arguments(root):
         if name=='backend-failed':
             raise BackendFailure(8,command)
     def emitted(roots,*args,**kwargs):
-        return [dict(function=roots[0]['function'],object=str(root/'kept.o'))]
+        return [dict(component_id=roots[0]['function'],function=roots[0]['function'],object=str(root/'kept.o'))]
     with patch.object(image_source,'run',side_effect=compose), \
             patch.object(image_source,'compile_trusted',side_effect=emitted), \
             patch.object(image_source,'prepare_components',side_effect=lambda c,e,n,*a,**k:(e,n)):

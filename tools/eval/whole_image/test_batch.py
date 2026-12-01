@@ -41,7 +41,7 @@ class Results(unittest.TestCase):
             first, changed, extra = (gzip.compress(value) for value in [b'old attempt', b'rebuilt attempt', b'new pass'])
             (path/'changed.gz').write_bytes(first); (path/'retained.gz').write_bytes(first)
             bundle_raw(path)
-            path.mkdir(); (path/'changed.gz').write_bytes(changed); (path/'new.gz').write_bytes(extra)
+            (path/'changed.gz').write_bytes(changed); (path/'new.gz').write_bytes(extra)
             bundle_raw(path)
             with RawDirectory(path) as raw:
                 self.assertEqual(raw.read('changed.gz'), changed)
@@ -50,7 +50,7 @@ class Results(unittest.TestCase):
             older, = Path(tmp).glob('compile-previous-*.zip')
             with ZipFile(older) as raw:
                 self.assertEqual(raw.read('changed.gz'), first)
-            self.assertFalse(path.exists())
+            self.assertTrue(path.exists())  # raw files stay beside the archives
         self._history_metadata_order_contract()
 
     def _history_metadata_order_contract(self):

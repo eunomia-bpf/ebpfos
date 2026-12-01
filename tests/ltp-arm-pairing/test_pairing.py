@@ -26,10 +26,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNNERS = {
-    'ltp': ROOT / 'experiments' / 'correctness' / 'ltp' / 'run.py',
-    'kselftest': ROOT / 'experiments' / 'correctness' / 'kselftest' / 'run.py',
+    'ltp': ROOT / 'tools' / 'eval' / 'correctness' / 'ltp.py',
+    'kselftest': ROOT / 'tools' / 'eval' / 'correctness' / 'kselftest.py',
 }
-WIDEN = ROOT / 'experiments' / 'correctness' / 'widen' / 'run.py'
+WIDEN = ROOT / 'tools' / 'eval' / 'correctness' / 'widen.py'
 
 
 def load(kind):
@@ -92,6 +92,9 @@ def run(kind, tmp_path, monkeypatch, outcomes, names=('case_a',), arms='native,a
         (Path(out_dir) / 'run-output.tar.gz').write_bytes(archive_bytes(got, kind))
 
     monkeypatch.setattr(module, 'guest', fake_guest)
+    # The guest payload (Python runtime, probe scripts) is not under test here.
+    from tools.eval.workloads import applications
+    monkeypatch.setattr(applications, 'measurement_files', lambda tree, out: {})
     if kind == 'ltp':
         monkeypatch.setattr(module, 'build', lambda *a, **k: None)
         argv = ['run.py', '--tree', str(tree), '--out', str(out), '--cases', str(cases),
@@ -296,9 +299,11 @@ def test_compare_treats_a_missing_baseline_as_unobserved(tmp_path):
 # The composition runners boot one image each; they must name it, under the
 # same shared lock the boot holds.
 
-@pytest.mark.parametrize('name', ['scoped.py', 'scoped_cases.py'])
-def test_composition_runner_names_its_image_under_the_lock(name):
-    source = (ROOT / 'experiments' / 'usecases' / 'component-composition' / name).read_text()
+@pytest.mark.parametrize('path', [ROOT / 'tools' / 'eval' / 'composition' / 'scoped.py', SCOPED_CASES],
+                         ids=lambda path: path.name)
+def test_composition_runner_names_its_image_under_the_lock(path):
+    name = path.name
+    source = path.read_text()
     assert "images.json" in source, name
     with_block = source[source.index("with file_lock(tree/'.lock', fcntl.LOCK_SH):"):]
     # the identity and the guest call are both inside that block
@@ -310,7 +315,7 @@ def test_composition_release_supplies_all_changed_private_providers(tmp_path, mo
     import csv
     import sys
     from runtime.link import source_proposal
-    folder = ROOT/'experiments/usecases/component-composition'
+    folder = ROOT/'tools/eval/composition'
     monkeypatch.syspath_prepend(str(folder))
     spec = importlib.util.spec_from_file_location('composition_prepare', folder/'prepare.py')
     module = importlib.util.module_from_spec(spec)
@@ -374,7 +379,7 @@ def test_composition_release_supplies_all_changed_private_providers(tmp_path, mo
 # the second open; otherwise take the SH lock.
 
 def test_probe_declares_an_outer_lease(tmp_path):
-    source = (ROOT / 'experiments' / 'usecases' / 'component-composition' / 'rodata_probe.py').read_text()
+    source = (ROOT / 'tools' / 'eval' / 'composition' / 'rodata_probe.py').read_text()
     assert "'--tree-lock-held'" in source
     assert 'nullcontext() if args.tree_lock_held' in source
     # default is False, so a direct caller still takes its own lock
@@ -384,7 +389,7 @@ def test_probe_declares_an_outer_lease(tmp_path):
 def test_probe_skips_only_the_declared_lock(tmp_path):
     import importlib.util
     spec = importlib.util.spec_from_file_location(
-        'probe', ROOT / 'experiments' / 'usecases' / 'component-composition' / 'rodata_probe.py')
+        'probe', ROOT / 'tools' / 'eval' / 'composition' / 'rodata_probe.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     module.guest = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('guest incomplete'))
@@ -544,7 +549,7 @@ def _run_witness_main(module, tree, pair):
 def test_witness_metadata_runs_under_the_same_lease_as_the_guest(tmp_path, monkeypatch):
     import importlib.util, sys, io, contextlib, json, contextlib as ctx
     spec = importlib.util.spec_from_file_location(
-        'sc', ROOT / 'experiments' / 'usecases' / 'component-composition' / 'scoped.py')
+        'sc', ROOT / 'tools' / 'eval' / 'composition' / 'scoped.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
 
