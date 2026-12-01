@@ -1,7 +1,0 @@
-{
-  "review": "approved duplicate implementations",
-  "checkout": "/workspaces/repository",
-  "source_head": "3f69762421707b8d1ba67ee566571e732848058f",
-  "kernel_head": "49ad935fc3ee8dc89a59040159c9799c82024f3d",
-  "method": "static source inspection; ownership handover, not execution evidence"
-}
