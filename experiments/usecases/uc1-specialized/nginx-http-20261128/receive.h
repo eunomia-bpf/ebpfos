@@ -94,8 +94,17 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  reply = alloc_skb_fclone(MAX_TCP_HEADER + cfg->response_len, GFP_ATOMIC);
  if (!reply) goto delegate;
  reply->truesize = SKB_TRUESIZE(skb_end_offset(reply));
- if (!sk->sk_prot || !sk_wmem_schedule(sk, reply->truesize)) {
+ /* Keep sk_wmem_schedule's accounting predicate on the checked protocol
+  * value, rather than loading a new nullable pointer inside its inline. */
+ prot = READ_ONCE(sk->sk_prot);
+ if (!prot) {
   __kfree_skb(reply); goto delegate;
+ }
+ if (prot->memory_allocated) {
+  int delta = (int)reply->truesize - sk->sk_forward_alloc;
+  if (delta > 0 && !__sk_mem_schedule(sk, delta, SK_MEM_SEND)) {
+   __kfree_skb(reply); goto delegate;
+  }
  }
  skb_reserve(reply, MAX_TCP_HEADER);
  reply->ip_summed = CHECKSUM_PARTIAL;
