@@ -1,0 +1,29 @@
+--- image/fs/ext4/page-io.c
++++ /workspaces/store/trees/edit-loop-native/raw/io-end-origin-20261201/page-io.c
+@@ -27,6 +27,7 @@
+ #include <linux/sched/mm.h>
+ 
+ #include "ext4_jbd2.h"
++#include "/workspaces/repository/experiments/obligations/loader-side/callback-release-20261124/io-end-origin-20261201/origin.inc"
+ #include "xattr.h"
+ #include "acl.h"
+ 
+@@ -160,6 +161,7 @@
+ 		bio_put(bio);
+ 	}
+ 	ext4_free_io_end_vec(io_end);
++	io_origin_release(io_end);
+ 	kmem_cache_free(io_end_cachep, io_end);
+ }
+ 
+@@ -314,6 +316,10 @@
+ 		INIT_LIST_HEAD(&io_end->list);
+ 		INIT_LIST_HEAD(&io_end->list_vec);
+ 		refcount_set(&io_end->count, 1);
++	}
++	if (io_end && io_origin_capture(io_end)) {
++		kmem_cache_free(io_end_cachep, io_end);
++		return NULL;
+ 	}
+ 	return io_end;
+ }
