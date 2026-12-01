@@ -1,0 +1,20 @@
+[
+  {
+    "moment": "live",
+    "operations_maps": 36,
+    "selected_ids_equal": true,
+    "operations_in_program_map_ids": 0,
+    "proposed_operations_lookups": 36,
+    "captured_operations_values": 0,
+    "recorded_operations_read_attempts": 0
+  },
+  {
+    "moment": "rollback",
+    "operations_maps": 36,
+    "selected_ids_equal": true,
+    "operations_in_program_map_ids": 0,
+    "proposed_operations_lookups": 36,
+    "captured_operations_values": 0,
+    "recorded_operations_read_attempts": 0
+  }
+]

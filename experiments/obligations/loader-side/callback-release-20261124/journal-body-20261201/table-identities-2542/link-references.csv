@@ -1,0 +1,3 @@
+moment,boundary,link_id,type,detached,operations_count,operations_ids,operations_ids_equal_controller,member_count,member_ids_equal_controller
+live,begin,7,entry,False,36,"[21, 27, 30, 39, 45, 52, 56, 60, 64, 73, 80, 109, 111, 116, 125, 150, 152, 154, 157, 160, 167, 194, 207, 209, 218, 229, 238, 255, 288, 291, 316, 325, 330, 355, 358, 385]",True,614,True
+live,end,7,entry,False,36,"[21, 27, 30, 39, 45, 52, 56, 60, 64, 73, 80, 109, 111, 116, 125, 150, 152, 154, 157, 160, 167, 194, 207, 209, 218, 229, 238, 255, 288, 291, 316, 325, 330, 355, 358, 385]",True,614,True

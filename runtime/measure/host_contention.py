@@ -19,6 +19,22 @@ def trace_lossless(statistics):
     return retained_trace_lossless(statistics)
 
 
+def loader_map_capture_jobs(bpftool, programs, map_inventory):
+    """Read operations' sole key too, including maps absent from prog.map_ids.
+
+    Their value is the kernel's method-program ID representation, not native
+    callback addresses. Use one lookup rather than next-key enumeration.
+    """
+    operations={row['id'] for row in map_inventory if row.get('type')=='operations'}
+    referenced={identity for row in programs for identity in row.get('map_ids',[])}
+    return ([dict(name='maps/'+str(identity)+'.json',
+                  argv=[bpftool,'-j','map','dump','id',identity])
+             for identity in sorted(referenced-operations)]+
+            [dict(name='operations/'+str(identity)+'.json',
+                  argv=[bpftool,'-j','map','lookup','id',identity,'key','hex','00','00','00','00'])
+             for identity in sorted(operations)])
+
+
 def guest_loader_capture(output, moment, bpftool, transaction=None, *,
                          jit_programs=(), release_trace_offset=None, callback_offsets=None,
                          work_functions=()):
@@ -252,10 +268,9 @@ def guest_loader_capture(output, moment, bpftool, transaction=None, *,
         records.append(command('callback-trace.json',value=json.dumps(result).encode()))
         print('LOADER_CALLBACK_TRACE\t'+json.dumps(result),flush=True)
     policies={row.get('prog_id') for row in links if row.get('type')=='kernel_rule'}
-    maps={identity for row in programs for identity in row.get('map_ids',[])}
     batch([dict(name='policy-'+str(identity)+'.json',argv=[bpftool,'-j','prog','dump','xlated','id',identity])
            for identity in policies if identity is not None]+
-          [dict(name='maps/'+str(identity)+'.json',argv=[bpftool,'-j','map','dump','id',identity]) for identity in sorted(maps)])
+          loader_map_capture_jobs(bpftool,programs,parsed('maps.json')))
     jobs=[]
     # A global experiment need not mount cgroupfs. Program-owner inventories
     # still expose independent holders after the original publisher exits.

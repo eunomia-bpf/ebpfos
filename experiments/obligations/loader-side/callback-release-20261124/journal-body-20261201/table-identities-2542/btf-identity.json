@@ -1,0 +1,12 @@
+{
+  "archive_member": "./capture/raw/native/20261201-ext4-native-journal-body/1-1/btf/vmlinux.gz",
+  "running_bytes": 4778162,
+  "running_sha256": "6790c287d0267768d1f4310c15542c55c0dba8d5e26bfe28e9a12f16e0d87110",
+  "image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "section": ".BTF",
+  "image_btf_bytes": 4778162,
+  "image_btf_sha256": "6790c287d0267768d1f4310c15542c55c0dba8d5e26bfe28e9a12f16e0d87110",
+  "bytes_identical": true,
+  "decoder_basis": "Existing Native2540 bpftool JSON for this Native image",
+  "scope": "Raw running-kernel BTF equality, not whole running ELF/body identity"
+}

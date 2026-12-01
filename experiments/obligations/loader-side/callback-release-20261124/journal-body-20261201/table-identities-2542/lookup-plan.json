@@ -1,0 +1,1730 @@
+[
+  {
+    "moment": "live",
+    "map_id": 21,
+    "table": "shmem_vm_ops",
+    "job": {
+      "name": "operations/21.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        21,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 27,
+    "table": "shmem_anon_vm_ops",
+    "job": {
+      "name": "operations/27.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        27,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 30,
+    "table": "ramfs_file_operations",
+    "job": {
+      "name": "operations/30.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        30,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 39,
+    "table": "generic_ro_fops",
+    "job": {
+      "name": "operations/39.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        39,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 45,
+    "table": "generic_file_vm_ops",
+    "job": {
+      "name": "operations/45.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        45,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 52,
+    "table": "ext4_xattr_user_handler",
+    "job": {
+      "name": "operations/52.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        52,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 56,
+    "table": "ext4_xattr_trusted_handler",
+    "job": {
+      "name": "operations/56.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        56,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 60,
+    "table": "ext4_xattr_hurd_handler",
+    "job": {
+      "name": "operations/60.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        60,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 64,
+    "table": "ext4_symlink_inode_operations",
+    "job": {
+      "name": "operations/64.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        64,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 73,
+    "table": "ext4_special_inode_operations",
+    "job": {
+      "name": "operations/73.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        73,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 80,
+    "table": "ext4_sops",
+    "job": {
+      "name": "operations/80.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        80,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 109,
+    "table": "ext4_sb_ktype",
+    "job": {
+      "name": "operations/109.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        109,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 111,
+    "table": "ext4_mb_seq_structs_summary_ops",
+    "job": {
+      "name": "operations/111.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        111,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 116,
+    "table": "ext4_mb_seq_groups_ops",
+    "job": {
+      "name": "operations/116.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        116,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 125,
+    "table": "ext4_journalled_aops",
+    "job": {
+      "name": "operations/125.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        125,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 150,
+    "table": "ext4_iomap_xattr_ops",
+    "job": {
+      "name": "operations/150.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        150,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 152,
+    "table": "ext4_iomap_report_ops",
+    "job": {
+      "name": "operations/152.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        152,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 154,
+    "table": "ext4_iomap_ops",
+    "job": {
+      "name": "operations/154.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        154,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 157,
+    "table": "ext4_fs_type",
+    "job": {
+      "name": "operations/157.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        157,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 160,
+    "table": "ext4_file_vm_ops",
+    "job": {
+      "name": "operations/160.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        160,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 167,
+    "table": "ext4_file_operations",
+    "job": {
+      "name": "operations/167.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        167,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 194,
+    "table": "ext4_file_inode_operations",
+    "job": {
+      "name": "operations/194.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        194,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 207,
+    "table": "ext4_feat_ktype",
+    "job": {
+      "name": "operations/207.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        207,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 209,
+    "table": "ext4_fast_symlink_inode_operations",
+    "job": {
+      "name": "operations/209.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        209,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 218,
+    "table": "ext4_export_ops",
+    "job": {
+      "name": "operations/218.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        218,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 229,
+    "table": "ext4_encrypted_symlink_inode_operations",
+    "job": {
+      "name": "operations/229.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        229,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 238,
+    "table": "ext4_dir_operations",
+    "job": {
+      "name": "operations/238.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        238,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 255,
+    "table": "ext4_dir_inode_operations",
+    "job": {
+      "name": "operations/255.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        255,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 288,
+    "table": "ext4_dio_write_ops",
+    "job": {
+      "name": "operations/288.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        288,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 291,
+    "table": "ext4_da_aops",
+    "job": {
+      "name": "operations/291.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        291,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 316,
+    "table": "ext4_context_ops",
+    "job": {
+      "name": "operations/316.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        316,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 325,
+    "table": "ext4_attr_ops",
+    "job": {
+      "name": "operations/325.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        325,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 330,
+    "table": "ext4_aops",
+    "job": {
+      "name": "operations/330.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        330,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 355,
+    "table": "ext3_fs_type",
+    "job": {
+      "name": "operations/355.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        355,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 358,
+    "table": "def_blk_fops",
+    "job": {
+      "name": "operations/358.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        358,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "live",
+    "map_id": 385,
+    "table": "aio_ring_vm_ops",
+    "job": {
+      "name": "operations/385.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        385,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 21,
+    "table": "shmem_vm_ops",
+    "job": {
+      "name": "operations/21.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        21,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 27,
+    "table": "shmem_anon_vm_ops",
+    "job": {
+      "name": "operations/27.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        27,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 30,
+    "table": "ramfs_file_operations",
+    "job": {
+      "name": "operations/30.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        30,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 39,
+    "table": "generic_ro_fops",
+    "job": {
+      "name": "operations/39.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        39,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 45,
+    "table": "generic_file_vm_ops",
+    "job": {
+      "name": "operations/45.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        45,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 52,
+    "table": "ext4_xattr_user_handler",
+    "job": {
+      "name": "operations/52.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        52,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 56,
+    "table": "ext4_xattr_trusted_handler",
+    "job": {
+      "name": "operations/56.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        56,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 60,
+    "table": "ext4_xattr_hurd_handler",
+    "job": {
+      "name": "operations/60.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        60,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 64,
+    "table": "ext4_symlink_inode_operations",
+    "job": {
+      "name": "operations/64.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        64,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 73,
+    "table": "ext4_special_inode_operations",
+    "job": {
+      "name": "operations/73.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        73,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 80,
+    "table": "ext4_sops",
+    "job": {
+      "name": "operations/80.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        80,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 109,
+    "table": "ext4_sb_ktype",
+    "job": {
+      "name": "operations/109.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        109,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 111,
+    "table": "ext4_mb_seq_structs_summary_ops",
+    "job": {
+      "name": "operations/111.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        111,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 116,
+    "table": "ext4_mb_seq_groups_ops",
+    "job": {
+      "name": "operations/116.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        116,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 125,
+    "table": "ext4_journalled_aops",
+    "job": {
+      "name": "operations/125.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        125,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 150,
+    "table": "ext4_iomap_xattr_ops",
+    "job": {
+      "name": "operations/150.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        150,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 152,
+    "table": "ext4_iomap_report_ops",
+    "job": {
+      "name": "operations/152.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        152,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 154,
+    "table": "ext4_iomap_ops",
+    "job": {
+      "name": "operations/154.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        154,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 157,
+    "table": "ext4_fs_type",
+    "job": {
+      "name": "operations/157.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        157,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 160,
+    "table": "ext4_file_vm_ops",
+    "job": {
+      "name": "operations/160.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        160,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 167,
+    "table": "ext4_file_operations",
+    "job": {
+      "name": "operations/167.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        167,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 194,
+    "table": "ext4_file_inode_operations",
+    "job": {
+      "name": "operations/194.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        194,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 207,
+    "table": "ext4_feat_ktype",
+    "job": {
+      "name": "operations/207.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        207,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 209,
+    "table": "ext4_fast_symlink_inode_operations",
+    "job": {
+      "name": "operations/209.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        209,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 218,
+    "table": "ext4_export_ops",
+    "job": {
+      "name": "operations/218.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        218,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 229,
+    "table": "ext4_encrypted_symlink_inode_operations",
+    "job": {
+      "name": "operations/229.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        229,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 238,
+    "table": "ext4_dir_operations",
+    "job": {
+      "name": "operations/238.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        238,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 255,
+    "table": "ext4_dir_inode_operations",
+    "job": {
+      "name": "operations/255.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        255,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 288,
+    "table": "ext4_dio_write_ops",
+    "job": {
+      "name": "operations/288.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        288,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 291,
+    "table": "ext4_da_aops",
+    "job": {
+      "name": "operations/291.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        291,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 316,
+    "table": "ext4_context_ops",
+    "job": {
+      "name": "operations/316.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        316,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 325,
+    "table": "ext4_attr_ops",
+    "job": {
+      "name": "operations/325.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        325,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 330,
+    "table": "ext4_aops",
+    "job": {
+      "name": "operations/330.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        330,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 355,
+    "table": "ext3_fs_type",
+    "job": {
+      "name": "operations/355.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        355,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 358,
+    "table": "def_blk_fops",
+    "job": {
+      "name": "operations/358.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        358,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  },
+  {
+    "moment": "rollback",
+    "map_id": 385,
+    "table": "aio_ring_vm_ops",
+    "job": {
+      "name": "operations/385.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        385,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    "previously_requested": [],
+    "captured_members": []
+  }
+]

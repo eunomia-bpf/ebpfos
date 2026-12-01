@@ -1,0 +1,73 @@
+moment,map_id,original_variable_btf_id,table,operations_type_id,resolved_var_type,type_matches,bytes_value,btf_struct_size,size_matches,selected_by_controller,payload_captured,read_requested,pids
+live,21,103577,shmem_vm_ops,111908,111908,True,112,112,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,27,103481,shmem_anon_vm_ops,111908,111908,True,112,112,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,30,99218,ramfs_file_operations,83878,83878,True,272,272,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,39,85359,generic_ro_fops,83878,83878,True,272,272,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,45,85327,generic_file_vm_ops,111908,111908,True,112,112,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,52,83409,ext4_xattr_user_handler,112861,112861,True,48,48,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,56,83404,ext4_xattr_trusted_handler,112861,112861,True,48,48,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,60,83376,ext4_xattr_hurd_handler,112861,112861,True,48,48,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,64,83310,ext4_symlink_inode_operations,87125,87125,True,256,256,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,73,83300,ext4_special_inode_operations,87125,87125,True,256,256,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,80,83299,ext4_sops,105117,105117,True,192,192,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,109,83276,ext4_sb_ktype,89209,89209,True,48,48,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,111,83165,ext4_mb_seq_structs_summary_ops,102893,102893,True,32,32,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,116,83160,ext4_mb_seq_groups_ops,102893,102893,True,32,32,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,125,83085,ext4_journalled_aops,61916,61916,True,152,152,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,150,83069,ext4_iomap_xattr_ops,87670,87670,True,16,16,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,152,83066,ext4_iomap_report_ops,87670,87670,True,16,16,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,154,83065,ext4_iomap_ops,87670,87670,True,16,16,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,157,82925,ext4_fs_type,83890,83890,True,64,64,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,160,82887,ext4_file_vm_ops,111908,111908,True,112,112,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,167,82884,ext4_file_operations,83878,83878,True,272,272,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,194,82881,ext4_file_inode_operations,87125,87125,True,256,256,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,207,82874,ext4_feat_ktype,89209,89209,True,48,48,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,209,82827,ext4_fast_symlink_inode_operations,87125,87125,True,256,256,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,218,82789,ext4_export_ops,82563,82563,True,96,96,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,229,82747,ext4_encrypted_symlink_inode_operations,87125,87125,True,256,256,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,238,82728,ext4_dir_operations,83878,83878,True,272,272,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,255,82725,ext4_dir_inode_operations,87125,87125,True,256,256,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,288,82720,ext4_dio_write_ops,87636,87636,True,24,24,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,291,82702,ext4_da_aops,61916,61916,True,152,152,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,316,82689,ext4_context_ops,84875,84875,True,48,48,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,325,82630,ext4_attr_ops,105445,105445,True,16,16,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,330,82583,ext4_aops,61916,61916,True,152,152,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,355,82572,ext3_fs_type,83890,83890,True,64,64,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,358,77874,def_blk_fops,83878,83878,True,272,272,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+live,385,61981,aio_ring_vm_ops,111908,111908,True,112,112,True,True,False,False,"[{""pid"": 376, ""comm"": ""image-link""}]"
+rollback,21,103577,shmem_vm_ops,111908,111908,True,112,112,True,True,False,False,null
+rollback,27,103481,shmem_anon_vm_ops,111908,111908,True,112,112,True,True,False,False,null
+rollback,30,99218,ramfs_file_operations,83878,83878,True,272,272,True,True,False,False,null
+rollback,39,85359,generic_ro_fops,83878,83878,True,272,272,True,True,False,False,null
+rollback,45,85327,generic_file_vm_ops,111908,111908,True,112,112,True,True,False,False,null
+rollback,52,83409,ext4_xattr_user_handler,112861,112861,True,48,48,True,True,False,False,null
+rollback,56,83404,ext4_xattr_trusted_handler,112861,112861,True,48,48,True,True,False,False,null
+rollback,60,83376,ext4_xattr_hurd_handler,112861,112861,True,48,48,True,True,False,False,null
+rollback,64,83310,ext4_symlink_inode_operations,87125,87125,True,256,256,True,True,False,False,null
+rollback,73,83300,ext4_special_inode_operations,87125,87125,True,256,256,True,True,False,False,null
+rollback,80,83299,ext4_sops,105117,105117,True,192,192,True,True,False,False,null
+rollback,109,83276,ext4_sb_ktype,89209,89209,True,48,48,True,True,False,False,null
+rollback,111,83165,ext4_mb_seq_structs_summary_ops,102893,102893,True,32,32,True,True,False,False,null
+rollback,116,83160,ext4_mb_seq_groups_ops,102893,102893,True,32,32,True,True,False,False,null
+rollback,125,83085,ext4_journalled_aops,61916,61916,True,152,152,True,True,False,False,null
+rollback,150,83069,ext4_iomap_xattr_ops,87670,87670,True,16,16,True,True,False,False,null
+rollback,152,83066,ext4_iomap_report_ops,87670,87670,True,16,16,True,True,False,False,null
+rollback,154,83065,ext4_iomap_ops,87670,87670,True,16,16,True,True,False,False,null
+rollback,157,82925,ext4_fs_type,83890,83890,True,64,64,True,True,False,False,null
+rollback,160,82887,ext4_file_vm_ops,111908,111908,True,112,112,True,True,False,False,null
+rollback,167,82884,ext4_file_operations,83878,83878,True,272,272,True,True,False,False,null
+rollback,194,82881,ext4_file_inode_operations,87125,87125,True,256,256,True,True,False,False,null
+rollback,207,82874,ext4_feat_ktype,89209,89209,True,48,48,True,True,False,False,null
+rollback,209,82827,ext4_fast_symlink_inode_operations,87125,87125,True,256,256,True,True,False,False,null
+rollback,218,82789,ext4_export_ops,82563,82563,True,96,96,True,True,False,False,null
+rollback,229,82747,ext4_encrypted_symlink_inode_operations,87125,87125,True,256,256,True,True,False,False,null
+rollback,238,82728,ext4_dir_operations,83878,83878,True,272,272,True,True,False,False,null
+rollback,255,82725,ext4_dir_inode_operations,87125,87125,True,256,256,True,True,False,False,null
+rollback,288,82720,ext4_dio_write_ops,87636,87636,True,24,24,True,True,False,False,null
+rollback,291,82702,ext4_da_aops,61916,61916,True,152,152,True,True,False,False,null
+rollback,316,82689,ext4_context_ops,84875,84875,True,48,48,True,True,False,False,null
+rollback,325,82630,ext4_attr_ops,105445,105445,True,16,16,True,True,False,False,null
+rollback,330,82583,ext4_aops,61916,61916,True,152,152,True,True,False,False,null
+rollback,355,82572,ext3_fs_type,83890,83890,True,64,64,True,True,False,False,null
+rollback,358,77874,def_blk_fops,83878,83878,True,272,272,True,True,False,False,null
+rollback,385,61981,aio_ring_vm_ops,111908,111908,True,112,112,True,True,False,False,null

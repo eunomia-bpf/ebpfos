@@ -1,0 +1,54 @@
+[
+  {
+    "path": "kernel/kernel/ebpfos/operations.c",
+    "sha256": "46601eb2741d5ee69cd1d52cc2a55e2642e26f3e9a2e2a093b2b8c44f5394fd3",
+    "excerpts": [
+      {
+        "first": 28,
+        "last": 49,
+        "text": "struct ebpfos_operations {\n struct bpf_map map;\n struct btf *types;\n struct module *module;\n const void *original;\n void *table, *user;\n struct bpf_prog **programs;\n struct entry_set *code;\n struct operations_field *fields;\n u32 field_count;\n struct mutex lock;\n struct delayed_work release;\n u32 count;\n bool ready;\n};\nstruct bpf_operations_set {\n refcount_t refs;\n struct rcu_head rcu;\n u32 count;\n struct bpf_map *maps[];\n};\nstatic struct bpf_operations_set __rcu *global_operations;"
+      },
+      {
+        "first": 247,
+        "last": 274,
+        "text": "  struct entry_set *code = bpf_entry_code_get(programs, ops->field_count);\n  if (IS_ERR(code)) {error = PTR_ERR(code);goto unlock;}\n  bpf_entry_code_retain(code, ops->code);\n  ops->code = code;\n  for (i = 0; i < ops->field_count; ++i) {\n   u32 at = ops->fields[i].offset;\n   u64 id;\n   swap(ops->programs[i], programs[i]);\n   memcpy(ops->table + at, &addresses[i], sizeof(addresses[i]));\n   id = ops->programs[i] ? ops->programs[i]->aux->id : 0;\n   memcpy(ops->user + at, &id, sizeof(id));\n  }\n  ops->count = count;smp_store_release(&ops->ready, value != NULL);error = 0;\n }\nunlock:\n mutex_unlock(&ops->lock);\nfree:\n if (programs) for (i = 0; i < ops->field_count; ++i) if (programs[i]) bpf_prog_put(programs[i]);\n kvfree(programs);kvfree(addresses);return error;\n}\nstatic void *operations_lookup(struct bpf_map *map, void *key)\n{\n struct ebpfos_operations *ops = container_of(map, struct ebpfos_operations, map);\n if (*(u32 *)key) return ERR_PTR(-ENOENT);\n (void)smp_load_acquire(&ops->ready);\n return ops->user;\n}\nstatic void *operations_program_lookup(struct bpf_map *map, void *key)"
+      },
+      {
+        "first": 319,
+        "last": 350,
+        "text": "struct bpf_operations_set *bpf_operations_prepare(const u32 *fds, u32 count)\n{\n struct bpf_operations_set *set;\n u32 i, j;\n int error;\n if (!count) return NULL;\n set = kvzalloc(struct_size(set, maps, count), GFP_KERNEL);\n if (!set) return ERR_PTR(-ENOMEM);\n refcount_set(&set->refs, 1);set->count = count;\n for (i = 0; i < count; ++i) {\n  struct ebpfos_operations *ops;\n  set->maps[i] = bpf_map_get(fds[i]);\n  if (IS_ERR(set->maps[i])) {error = PTR_ERR(set->maps[i]);set->maps[i] = NULL;goto fail;}\n  \n  ops = container_of(set->maps[i], struct ebpfos_operations, map);\n  \n  \n }\n return set;\nfail:\n bpf_operations_set_put(set);return ERR_PTR(error);\n}\nstruct bpf_operations_set *bpf_operations_set_get(struct bpf_operations_set *set)\n{ if (set) refcount_inc(&set->refs);return set; }\nstatic void operations_set_rcu(struct rcu_head *rcu)\n{\n struct bpf_operations_set *set = container_of(rcu, struct bpf_operations_set, rcu);\n u32 i;\n for (i = 0; i < set->count; ++i) if (set->maps[i]) bpf_map_put(set->maps[i]);\n kvfree(set);\n}\nvoid bpf_operations_set_put(struct bpf_operations_set *set)"
+      }
+    ]
+  },
+  {
+    "path": "runtime/link/btf_slots.h",
+    "sha256": "843264850a0a5cdd2d49a1892da3982736e10e1b1ff7bb49551b2d9df2deb823",
+    "excerpts": [
+      {
+        "first": 276,
+        "last": 298,
+        "text": "static inline int rt_btf_operations_populate(int map, uint32_t size,\n const struct rt_btf_method *methods, size_t count)\n{\n size_t bytes = size;\n for (size_t i = 0; i < count; ++i) {\n  size_t end = (size_t)methods[i].offset + sizeof(uint64_t);\n  if (end > bytes) bytes = end;\n }\n void *value = calloc(1, bytes);uint32_t key = 0;\n if (!value) return -ENOMEM;\n for (size_t i = 0; i < count; ++i) {\n  uint64_t fd = methods[i].fd;\n  memcpy((char *)value + methods[i].offset, &fd, sizeof(fd));\n }\n int error = bpf_map_update_elem(map, &key, value, BPF_ANY);\n /* The syscall wrapper returns -1 and errno; link callers retain -errno. */\n if (error) error = -errno;\n free(value);return error;\n}\n#endif"
+      }
+    ]
+  },
+  {
+    "path": "runtime/measure/host_contention.py",
+    "commit": "8d215d10cb",
+    "sha256": "df63244548002d264b633e4cd4bf64f53184b05997a9295ea1cb02f2cb103f3b",
+    "excerpts": [
+      {
+        "first": 254,
+        "last": 260,
+        "text": "    policies={row.get('prog_id') for row in links if row.get('type')=='kernel_rule'}\n    maps={identity for row in programs for identity in row.get('map_ids',[])}\n    batch([dict(name='policy-'+str(identity)+'.json',argv=[bpftool,'-j','prog','dump','xlated','id',identity])\n           for identity in policies if identity is not None]+\n          [dict(name='maps/'+str(identity)+'.json',argv=[bpftool,'-j','map','dump','id',identity]) for identity in sorted(maps)])\n    jobs=[]\n    # A global experiment need not mount cgroupfs. Program-owner inventories"
+      }
+    ],
+    "basis": "Source at preparation commit; the old coverage follows prog.map_ids"
+  },
+  {
+    "path": "runtime/measure/host_contention.py",
+    "sha256": "b875ff0353fd719b3b4337f36609d0e1918fdfec9cbba9e1b154d1719aff82d6",
+    "function": "loader_map_capture_jobs",
+    "text": "def loader_map_capture_jobs(bpftool, programs, map_inventory):\n    \"\"\"Read operations' sole key too, including maps absent from prog.map_ids.\n\n    Their value is the kernel's method-program ID representation, not native\n    callback addresses. Use one lookup rather than next-key enumeration.\n    \"\"\"\n    operations={row['id'] for row in map_inventory if row.get('type')=='operations'}\n    referenced={identity for row in programs for identity in row.get('map_ids',[])}\n    return ([dict(name='maps/'+str(identity)+'.json',\n                  argv=[bpftool,'-j','map','dump','id',identity])\n             for identity in sorted(referenced-operations)]+\n            [dict(name='operations/'+str(identity)+'.json',\n                  argv=[bpftool,'-j','map','lookup','id',identity,'key','hex','00','00','00','00'])\n             for identity in sorted(operations)])\n",
+    "basis": "Corrected planner, not executed by old guest 2542"
+  }
+]

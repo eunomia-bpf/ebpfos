@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "experiments/obligations/loader-side/callback-release-20261124/journal-body-20261201/table-identities.py",
+    "--out",
+    "experiments/obligations/loader-side/callback-release-20261124/journal-body-20261201/table-identities-2542"
+  ],
+  "dry_run_returncode": 0,
+  "returncode": 0,
+  "host_only": true,
+  "new_job": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "postprocessing": "Link-reference supplement derived from saved JSON after the initial archive read; current reader includes this step for reproduction.",
+  "reader_sha256": "f8afcbe4b9f6065633ada2c18a0d61a762867b653ae22aa00309c5b26459081a",
+  "capture_helper_sha256": "b875ff0353fd719b3b4337f36609d0e1918fdfec9cbba9e1b154d1719aff82d6"
+}

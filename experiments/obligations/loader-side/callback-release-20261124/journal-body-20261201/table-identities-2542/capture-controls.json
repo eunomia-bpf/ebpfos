@@ -1,0 +1,53 @@
+{
+  "synthetic": true,
+  "overlapping_operations_map": [
+    {
+      "name": "maps/7.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "dump",
+        "id",
+        7
+      ]
+    },
+    {
+      "name": "operations/9.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        9,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    },
+    {
+      "name": "operations/10.json",
+      "argv": [
+        "bpftool",
+        "-j",
+        "map",
+        "lookup",
+        "id",
+        10,
+        "key",
+        "hex",
+        "00",
+        "00",
+        "00",
+        "00"
+      ]
+    }
+  ],
+  "empty_input": [],
+  "passed": true,
+  "scope": "Command planning only; no bpftool or guest execution"
+}

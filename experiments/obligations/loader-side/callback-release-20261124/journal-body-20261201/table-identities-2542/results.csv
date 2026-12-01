@@ -1,0 +1,2 @@
+source_job,phases,map_records,distinct_operations_maps,observed_link_map_lists,prepared_method_assignments,distinct_loaded_program_ids,distinct_function_names,type_mismatches,size_mismatches,join_errors,previous_operations_read_requests,previous_operations_value_files,planned_single_key_lookups,running_btf_bytes,running_btf_matches_native,new_guest,CC,LD,AR
+2542,2,72,36,2,186,186,130,0,0,0,0,0,72,4778162,True,False,0,0,0

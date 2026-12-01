@@ -1,0 +1,96 @@
+{
+  "btf_identity": {
+    "archive_member": "./capture/raw/native/20261201-ext4-native-journal-body/1-1/btf/vmlinux.gz",
+    "running_bytes": 4778162,
+    "running_sha256": "6790c287d0267768d1f4310c15542c55c0dba8d5e26bfe28e9a12f16e0d87110",
+    "image": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+    "section": ".BTF",
+    "image_btf_bytes": 4778162,
+    "image_btf_sha256": "6790c287d0267768d1f4310c15542c55c0dba8d5e26bfe28e9a12f16e0d87110",
+    "bytes_identical": true,
+    "decoder_basis": "Existing Native2540 bpftool JSON for this Native image",
+    "scope": "Raw running-kernel BTF equality, not whole running ELF/body identity"
+  },
+  "phases": [
+    {
+      "moment": "live",
+      "operations_maps": 36,
+      "selected_ids_equal": true,
+      "operations_in_program_map_ids": 0,
+      "proposed_operations_lookups": 36,
+      "captured_operations_values": 0,
+      "recorded_operations_read_attempts": 0
+    },
+    {
+      "moment": "rollback",
+      "operations_maps": 36,
+      "selected_ids_equal": true,
+      "operations_in_program_map_ids": 0,
+      "proposed_operations_lookups": 36,
+      "captured_operations_values": 0,
+      "recorded_operations_read_attempts": 0
+    }
+  ],
+  "table_rows": 72,
+  "unique_maps": 36,
+  "type_mismatches": 0,
+  "size_mismatches": 0,
+  "planned_methods": 186,
+  "distinct_load_program_ids": 186,
+  "distinct_function_names": 130,
+  "all_planned_methods_published": true,
+  "non_function_pointer_members": 0,
+  "join_errors": [],
+  "alloc_inode": [
+    {
+      "plan_row": 137,
+      "table": "ext4_sops",
+      "map_id": 80,
+      "field": "alloc_inode",
+      "field_bits_offset": 0,
+      "member_is_function_pointer": true,
+      "object": "object-792.o.gz",
+      "program": "ext4_alloc_inode",
+      "load_program_id": 164,
+      "published": true,
+      "expected_from_plan": true,
+      "observed_lookup_program_id": null,
+      "lookup_value_captured": false
+    }
+  ],
+  "captured_lookup_values": 0,
+  "lookup_values_not_inferred": true,
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Actual map metadata/BTF identities joined to prepared methods and load receipts; not a runtime map payload or entry_set pointer-ownership dump",
+  "link_snapshots": [
+    {
+      "moment": "live",
+      "boundary": "begin",
+      "link_id": 7,
+      "type": "entry",
+      "detached": false,
+      "operations_count": 36,
+      "operations_ids": "[21, 27, 30, 39, 45, 52, 56, 60, 64, 73, 80, 109, 111, 116, 125, 150, 152, 154, 157, 160, 167, 194, 207, 209, 218, 229, 238, 255, 288, 291, 316, 325, 330, 355, 358, 385]",
+      "operations_ids_equal_controller": true,
+      "member_count": 614,
+      "member_ids_equal_controller": true
+    },
+    {
+      "moment": "live",
+      "boundary": "end",
+      "link_id": 7,
+      "type": "entry",
+      "detached": false,
+      "operations_count": 36,
+      "operations_ids": "[21, 27, 30, 39, 45, 52, 56, 60, 64, 73, 80, 109, 111, 116, 125, 150, 152, 154, 157, 160, 167, 194, 207, 209, 218, 229, 238, 255, 288, 291, 316, 325, 330, 355, 358, 385]",
+      "operations_ids_equal_controller": true,
+      "member_count": 614,
+      "member_ids_equal_controller": true
+    }
+  ]
+}
