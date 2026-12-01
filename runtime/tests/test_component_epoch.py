@@ -87,7 +87,7 @@ int main(void) {
     subprocess.run(['clang-18','-O2','-I'+str(root/'runtime/link'),source,'-o',binary],check=True)
     subprocess.run([binary],check=True)
     # Exercise the actual side adapter with a host stand-in for the livepatch
-    # allocation API. Kernel lifetime behavior remains covered by its KVM case.
+    # allocation API (the adapter is the __KERNEL__ half of object_side.h). Kernel lifetime behavior remains covered by its KVM case.
     includes=tmp_path/'linux';includes.mkdir()
     for name in ('errno.h','livepatch.h','slab.h'):
         (includes/name).write_text('')
@@ -137,7 +137,7 @@ int main(void) {
  return 0;
 }
 ''')
-    subprocess.run(['clang-18','-O2','-I'+str(tmp_path),'-I'+str(root/'runtime/link'),source,'-o',binary],check=True)
+    subprocess.run(['clang-18','-O2','-D__KERNEL__','-I'+str(tmp_path),'-I'+str(root/'runtime/link'),source,'-o',binary],check=True)
     subprocess.run([binary],check=True)
     # Compile and execute retained pointer migration in the ordinary mode;
     # the generated C, rather than a preflight type whitelist, decides it.
