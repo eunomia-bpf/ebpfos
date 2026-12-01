@@ -110,3 +110,7 @@ preserve other contributors' edits.
   check per needed function, listed in [docs/testing.md](docs/testing.md).
 - **Safety.** Never print process environments or credentials in diagnostics.
   Raw data is never deleted; move it.
+
+## Recording results
+
+Every measurement, record and report follows [docs/dev/recording-results.md](docs/dev/recording-results.md).
