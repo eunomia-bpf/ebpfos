@@ -175,7 +175,7 @@
   "previous_job": 2547,
   "previous_result_commit": "aa3237637e",
   "cli_dry_run_returncode": 0,
-  "results_pending": true,
+  "results_pending": false,
   "correction": "Zero-length original layout witness; actual payload size and complete BTF pending",
   "previous_log_bytes": {
     "producer/frontend.log": 22770,
@@ -198,7 +198,13 @@
   "selected_lane": "USECASE",
   "selected_group": "kvm",
   "selected_memory_gib": 12.0,
-  "worker_cc_ld_ar_lines": null,
-  "actual_side_payload_bytes": null,
-  "actual_complete_original_types": null
+  "worker_cc_ld_ar_lines": 0,
+  "actual_side_payload_bytes": 16,
+  "actual_complete_original_types": 4,
+  "returncode": 0,
+  "elapsed_ns": 4351389857,
+  "seconds": "4.351389857",
+  "C_frontend_commands": 1,
+  "actual_executable_equal_2547": 4,
+  "actual_executable_relocations_equal_2547": 4
 }

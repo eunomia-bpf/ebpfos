@@ -1,6 +1,7 @@
-"""Retain producer2547 and inspect its four emitted objects without loading."""
+"""Retain a completed producer and inspect its four objects without loading."""
 import argparse
 import csv
+from datetime import datetime, timezone
 import gzip
 import hashlib
 import json
@@ -23,17 +24,19 @@ def save(path, value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--plan', type=Path, required=True)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     tree = Path('/workspaces/store/trees/edit-loop-native')
     raw = tree/'raw/io-end-origin-20261201'
+    plan = json.loads(args.plan.read_text())
     entries = json.loads((raw/'entries.json').read_text())
     if args.dry_run:
         print(json.dumps(dict(entries=len(entries), objects_present=sum(Path(e['object']).is_file() for e in entries),
             out=str(args.out), new_guest=False, compilation=False)))
         return
     args.out.mkdir(parents=True, exist_ok=True)
-    trial = Path('/workspaces/store/queue/job-2547/trials/1796101119486700506')
+    trial = Path('/workspaces/store/queue')/('job-'+str(plan['job']))/'trials'/plan['trial']
     copied = []
     def keep(path, name):
         data = path.read_bytes()
@@ -48,6 +51,15 @@ def main():
                  'producer/frontend.log','producer/lower.log','producer/compiled/compilation.json',
                  'producer/prepared/entries.json','producer/prepared/functions.tsv'):
         keep(raw/name,name)
+    log_slices = {}
+    for name,offset in plan.get('previous_log_bytes',{}).items():
+        data = (raw/name).read_bytes()[offset:]
+        destination = args.out/(name+'.current.gz')
+        destination.write_bytes(gzip.compress(data))
+        log_slices[name] = dict(previous_bytes=offset,current_bytes=len(data),
+            sha256=hashlib.sha256(data).hexdigest(),
+            prior_prefix_matches_2547=(raw/name).read_bytes()[:offset]==gzip.decompress(
+                (BASE/'producer-2547'/(name+'.gz')).read_bytes()))
     rows, details = [], []
     for entry in entries:
         path = Path(entry['object']); elf = ELF(path,machine=None)
@@ -82,20 +94,48 @@ def main():
         original_type = types[types[original['type_id']]['type_id']]
         while original_type['kind'] in ('TYPEDEF','CONST','VOLATILE','RESTRICT'):
             original_type = types[original_type['type_id']]
+        witness = next((m for m in side['members'] if m['name']=='original_layout'),None)
+        array = types[witness['type_id']] if witness else {}
+        element = types[array['type_id']] if array else {}
+        while element.get('kind') in ('TYPEDEF','CONST','VOLATILE','RESTRICT'):
+            element = types[element['type_id']]
+        prior_path = BASE/'producer-2547'/prefix/'program.o.gz'
+        prior = ELF(prior_path,machine=None)
+        executable = {s.name:s.data for s in elf.sections if s.header[2]&4}
+        prior_executable = {s.name:s.data for s in prior.sections if s.header[2]&4}
+        def relocations(obj):
+            return sorted((obj.sections[s.header[7]].name,row[0],row[1]&0xffffffff,
+                obj.symbol_name(obj.symbols[row[1]>>32]),row[2] if len(row)>2 else 0)
+                for i,s in enumerate(obj.sections) if s.header[1] in (4,9)
+                and obj.sections[s.header[7]].header[2]&4 for row in obj.relocation_entries(i))
         row = dict(target=label,bytes=path.stat().st_size,machine=elf.header[2],maps=len(maps),
             map_name=';'.join(maps),lookup_helpers=sum(h['helper']==1 for h in helpers),
             insert_helpers=sum(h['helper']==2 for h in helpers),delete_helpers=sum(h['helper']==3 for h in helpers),
             btf_returncode=dumped.returncode,side_value_bytes=side['size'],
-            original_kind=original_type['kind'],original_bytes=original_type.get('size'))
+            original_kind=original_type['kind'],original_bytes=original_type.get('size'),
+            layout_witness_elements=array.get('nr_elems'),
+            layout_witness_element_matches_original=element.get('id')==original_type['id'],
+            executable_bytes_equal_2547=executable==prior_executable,
+            executable_relocations_equal_2547=relocations(elf)==relocations(prior))
         rows.append(row)
         details.append(dict(**row,helper_sites=helpers,map_descriptor=description,
-            side_value_record=side,original_record=original_type,btf_command=command))
+            side_value_record=side,original_record=original_type,layout_witness=array,
+            layout_witness_element=element,btf_command=command,
+            executable_sha256={name:hashlib.sha256(data).hexdigest() for name,data in executable.items()},
+            prior_object_sha256=hashlib.sha256(gzip.decompress(prior_path.read_bytes())).hexdigest()))
     with (args.out/'objects.csv').open('w',newline='') as stream:
         writer=csv.DictWriter(stream,list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
     save(args.out/'objects.json',details);save(args.out/'inputs.json',copied)
     worker=(trial/'worker.log').read_bytes()
-    summary=dict(job=2547,returncode=0,seconds='4.323591148',entries=len(entries),
-        C_frontends_completed=1,worker_compilation={k:len(re.findall(rb'^\s*'+k.encode()+rb'\s+',worker,re.M)) for k in ('CC','LD','AR')},
+    receipt=json.loads((trial/'receipt.json').read_text());state=receipt['task']['status']['Done']
+    def ns(value):
+        return int(datetime.fromisoformat(value[:19]).replace(tzinfo=timezone.utc).timestamp())*10**9+int(value[20:29])
+    elapsed=ns(state['end'])-ns(state['start'])
+    frontend=(raw/'producer/frontend.log').read_bytes()[plan.get('previous_log_bytes',{}).get('producer/frontend.log',0):]
+    summary=dict(job=plan['job'],returncode=receipt['returncode'],start=state['start'],end=state['end'],
+        elapsed_ns=elapsed,seconds=f'{elapsed//10**9}.{elapsed%10**9:09d}',entries=len(entries),
+        C_frontend_commands=len(re.findall(rb'^cd .* -emit-llvm ',frontend,re.M)),
+        log_slices=log_slices,worker_compilation={k:len(re.findall(rb'^\s*'+k.encode()+rb'\s+',worker,re.M)) for k in ('CC','LD','AR')},
         objects=rows,new_guest=False,image_build=False,tool_build=False,
         scope='One new component version via existing producer; emitted storage helpers and BTF only, not load, callback execution/context or retirement evidence')
     save(args.out/'summary.json',summary);print(json.dumps(summary))
