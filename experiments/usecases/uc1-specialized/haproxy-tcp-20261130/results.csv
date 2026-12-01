@@ -1,6 +1,6 @@
-job,stage,returncode,application,arm,throughput,p99_ms,note
-3116,application-preparation,0,haproxy,,,,seven official packages;5487kB;no guest
-host,version,0,haproxy,,,,2.8.30;not guest execution
-3129,finite-native-control,1,haproxy,control,,,15.940010s;startup libgcc_s.so.1 missing;no metrics/publication;raw preflight-control retained
-3130,finite-native-control,0,haproxy,control,3474.73,76.96,1s diagnostic only;40byte comparisons/41responses/32simultaneous streams;0mismatch/errors;no component
-3130,finite-native-control,0,nginx-peer,control,13313.53,72.56,1s diagnostic only;40byte comparisons/41responses/32simultaneous streams;0mismatch/errors;no component
+job,stage,returncode,application,arm,throughput,p50_ms,p99_ms,failures,note
+3116,application-preparation,0,haproxy,,,,,,seven official packages;5487kB;no guest
+host,version,0,haproxy,,,,,,2.8.30;not guest execution
+3129,finite-native-control,1,haproxy,control,,,,startup_exit=1;query_metrics_unknown,15.940010s;startup libgcc_s.so.1 missing;no metrics/publication;raw preflight-control retained
+3130,finite-native-control,0,haproxy,control,3474.73,6.44,76.96,socket=0;http=0,1s diagnostic only;40byte comparisons/41responses/32simultaneous streams;0mismatch/errors;no component
+3130,finite-native-control,0,nginx-peer,control,13313.53,1.51,72.56,socket=0;http=0,1s diagnostic only;40byte comparisons/41responses/32simultaneous streams;0mismatch/errors;no component

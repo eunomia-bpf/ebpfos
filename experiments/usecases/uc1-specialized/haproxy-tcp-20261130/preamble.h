@@ -16,8 +16,6 @@ PX_MAP(uc_px_sock,BPF_MAP_TYPE_SOCKMAP,u32,u64,2*PX_SLOTS);
 PX_MAP(uc_px_front,BPF_MAP_TYPE_HASH,u64,struct px_front,PX_SLOTS);
 PX_MAP(uc_px_read,BPF_MAP_TYPE_HASH,struct px_key,struct px_read,PX_SLOTS);
 PX_MAP(uc_px_route,BPF_MAP_TYPE_HASH,u64,struct px_route,2*PX_SLOTS);
-struct px_count { u64 packets, bytes, errors; };
-PX_MAP(uc_px_count,BPF_MAP_TYPE_PERCPU_ARRAY,u32,struct px_count,2);
 extern long sock_map_update_elem(struct bpf_map *,void *,void *,u64);
 extern void *sock_map_lookup(struct bpf_map *,void *);
 extern void sk_psock_verdict_data_ready(struct sock *);

@@ -283,18 +283,32 @@ def run_arm(a,arm,out):
    rps=re.search(r'Requests/sec:\s+([\d.]+)',text);tail=re.search(r'^\s*99%\s+([\d.]+)(us|ms|s)',text,re.M)
    if rps:row['http_rps']=float(rps[1])
    if tail:row['http_p99_ms']=float(tail[1])*{'us':.001,'ms':1,'s':1000}[tail[2]]
+   median=re.search(r'^\s*50%\s+([\d.]+)(us|ms|s)',text,re.M)
+   if median:row['http_p50_ms']=float(median[1])*{'us':.001,'ms':1,'s':1000}[median[2]]
+   row['http_failures']={name:int(value)for name,value in re.findall(r'(connect|read|write|timeout) (\d+)',text)}
+   for name in ['connect','read','write','timeout']:row['http_failures'].setdefault(name,0)
+   status=re.search(r'Non-2xx or 3xx responses:\s*(\d+)',text)
+   row['http_failures']['http_status']=int(status[1])if status else 0
    row['socket_errors']=re.findall(r'Socket errors:.*',text);row['http_errors']=re.findall(r'Non-2xx or 3xx responses:.*',text)
   other=read(out,'nginx-other.txt')
   if other:
    rps=re.search(r'Requests/sec:\s+([\d.]+)',other);tail=re.search(r'^\s*99%\s+([\d.]+)(us|ms|s)',other,re.M)
    if rps:row['other_http_rps']=float(rps[1])
    if tail:row['other_http_p99_ms']=float(tail[1])*{'us':.001,'ms':1,'s':1000}[tail[2]]
+   median=re.search(r'^\s*50%\s+([\d.]+)(us|ms|s)',other,re.M)
+   if median:row['other_http_p50_ms']=float(median[1])*{'us':.001,'ms':1,'s':1000}[median[2]]
    row['other_socket_errors']=re.findall(r'Socket errors:.*',other);row['other_http_errors']=re.findall(r'Non-2xx or 3xx responses:.*',other)
   peer=read(out,'nginx-peer.txt')
   if peer:
    rps=re.search(r'Requests/sec:\s+([\d.]+)',peer);tail=re.search(r'^\s*99%\s+([\d.]+)(us|ms|s)',peer,re.M)
    if rps:row['peer_http_rps']=float(rps[1])
    if tail:row['peer_http_p99_ms']=float(tail[1])*{'us':.001,'ms':1,'s':1000}[tail[2]]
+   median=re.search(r'^\s*50%\s+([\d.]+)(us|ms|s)',peer,re.M)
+   if median:row['peer_http_p50_ms']=float(median[1])*{'us':.001,'ms':1,'s':1000}[median[2]]
+   row['peer_http_failures']={name:int(value)for name,value in re.findall(r'(connect|read|write|timeout) (\d+)',peer)}
+   for name in ['connect','read','write','timeout']:row['peer_http_failures'].setdefault(name,0)
+   status=re.search(r'Non-2xx or 3xx responses:\s*(\d+)',peer)
+   row['peer_http_failures']['http_status']=int(status[1])if status else 0
   row['contention']=json.loads((out/'contention.json').read_text()) if (out/'contention.json').exists() else None
   row['shutdown_drain']=json.loads(read(out,'shutdown-drain.json') or 'null')
   row['remaining_socket_entries']=(row.get('result') or {}).get('shutdown_drain',{}).get('socket_entries')

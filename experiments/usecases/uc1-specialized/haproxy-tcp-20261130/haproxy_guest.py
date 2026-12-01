@@ -6,6 +6,12 @@ from redis_bpf import bpf,map_open,map_update,map_lookup
 from guest_http import read_response
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def install():
+ # This ordinary verdict owns its counters; the C roots do not use them.
+ counter=bpf(0,struct.pack('5I',6,4,24,2,0))
+ try:
+  path=ctypes.create_string_buffer(b'/sys/fs/bpf/uc_px_count')
+  bpf(6,struct.pack('QII',ctypes.addressof(path),counter,0))
+ finally:os.close(counter)
  fds=[map_open(n)for n in ('uc_px_route','uc_px_sock','uc_px_count')]
  routes,socks,counts=fds
  def i(code,dst=0,src=0,off=0,imm=0):return struct.pack('<BBhi',code,dst|(src<<4),off,imm)
