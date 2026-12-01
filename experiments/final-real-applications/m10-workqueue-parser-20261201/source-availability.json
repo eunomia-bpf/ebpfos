@@ -1,0 +1,24 @@
+{
+  "native_original_job": 1372,
+  "aot_original_job": 1374,
+  "recorded_archive_sources": [
+    "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-native-switch-r2/run-output.tar.gz",
+    "/workspaces/store/trees/edit-loop-native/raw/usecase-applications/20261124-will-m10-aot-switch-r2/run-output.tar.gz"
+  ],
+  "local_archive_sources_present": [
+    false,
+    false
+  ],
+  "transport_parts_in_git": false,
+  "transport_part_policy_commit": "6972cc3325",
+  "remote_probe": {
+    "host": "will",
+    "operation": "read-only test for original Native archive",
+    "ssh_connect_timeout_seconds": 6,
+    "returncode": 255,
+    "diagnostic": "connect to host will port 22: Connection timed out"
+  },
+  "historical_m10_redecode_completed": false,
+  "new_guest": false,
+  "raw_deletion_performed": false
+}

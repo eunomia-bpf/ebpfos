@@ -1,0 +1,8 @@
+{
+  "invocation": "python3 from stdin",
+  "error": "multiprocessing spawn could not load /workspaces/repository/<stdin>; trace decoder child exited before completion",
+  "correction": "Invoke the existing operation_record_controls function via python3 -c, with importable worker targets",
+  "source_or_test_changes_for_correction": false,
+  "guest": false,
+  "compilation": false
+}

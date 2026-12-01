@@ -53,7 +53,9 @@ def trace_message(base,message):
     else:
         event = next((name for name in ('workqueue_queue_work','workqueue_execute_start','workqueue_execute_end') if name+':' in message),None)
         if event:
-            work = re.search(r'work(?: struct)?[=:]([0-9a-fA-Fx]+)',message)
+            # Queue events print "work struct=ID"; stock execute events
+            # print "work struct ID:" on the same frozen kernel.
+            work = re.search(r'\bwork(?: struct)?(?:[=:]|\s+)([0-9a-fA-Fx]+)(?=\s|:|$)',message)
             if work:
                 yield dict(base,kind={'workqueue_queue_work':'work_queue','workqueue_execute_start':'work_start','workqueue_execute_end':'work_end'}[event],work=work[1])
         else:

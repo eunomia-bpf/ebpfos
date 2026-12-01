@@ -1,0 +1,30 @@
+[
+  {
+    "image": "native",
+    "job": 2528,
+    "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2528/native-guest-serial.log.gz",
+    "bytes": 50095703,
+    "sha256": "b039f0ee725b9078b9961dce0e230fb9bb01844e0fe03333f23cacacd3117ff5"
+  },
+  {
+    "image": "aot",
+    "job": 2530,
+    "path": "experiments/final-real-applications/component-within-boot-20261123/ext4-aot-2530/aot-guest-serial.log.gz",
+    "bytes": 41120163,
+    "sha256": "38866cb04dd4ecab42c621001269be252f0e3e923fccba553a756eedbbb8e39a"
+  },
+  {
+    "image": "native",
+    "job": 1372,
+    "path": "experiments/usecases/component-composition/high-frequency-20261123/will-native-switch-1372/work_completions.jsonl.gz",
+    "bytes": 3983750,
+    "sha256": "c0c41395655bc97f25a8f1ee648fcdce6575dbf64c8be34fe1e614d144556ac7"
+  },
+  {
+    "image": "aot",
+    "job": 1374,
+    "path": "experiments/usecases/component-composition/high-frequency-20261123/will-aot-switch-1374/work_completions.jsonl.gz",
+    "bytes": 4120546,
+    "sha256": "f5084f20d116b629dfbdfbb1d073eb4d8a453f2bdfae6ca03b49c3caed4bd7ad"
+  }
+]
