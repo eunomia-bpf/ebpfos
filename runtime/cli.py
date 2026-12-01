@@ -15,7 +15,7 @@ import tempfile
 import urllib.request
 import uuid
 
-RELEASE = 'https://github.com/eunomia-bpf/ebpfos/releases/latest/download/ebpfos-x86_64.tar.gz'
+RELEASE = 'https://github.com/eunomia-bpf/ebpfos/releases/download/v0.1.0/ebpfos-x86_64.tar.gz'
 DEFAULT_BUNDLE = (Path('/usr/share/ebpfos') if Path('/usr/share/ebpfos/manifest.json').is_file()
                   else Path.home()/'.local/share/ebpfos/bundle')
 

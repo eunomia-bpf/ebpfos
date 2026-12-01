@@ -59,7 +59,7 @@ ebpfos --help
 The packaged archive is 1,592,592,262 bytes with 10 members. The release page
 https://github.com/eunomia-bpf/ebpfos/releases lists three files: `ebpfos-x86_64.tar.gz`
 (this bundle), `ebpfos-image-x86_64.tar.gz` (kernel images only) and `ebpfos-source.tar.gz`.
-`ebpfos fetch` downloads the bundle from the latest release; `--url` selects another copy
+`ebpfos fetch` downloads the bundle of release v0.1.0 (a prerelease, so GitHub's `latest` URL does not serve it); `--url` selects another copy
 (an HTTPS URL or an absolute `file:///.../ebpfos-x86_64.tar.gz`):
 
 ```sh
