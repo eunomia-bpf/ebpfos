@@ -8,6 +8,10 @@
 struct __side_ext4_io_end_origin {
 	ext4_io_end_t *original;
 	struct ebpfos_rule_decision *decision;
+	/* Retain the complete original type for loader sizing even in a root
+	 * which optimizes away every original-field access. No payload bytes.
+	 */
+	ext4_io_end_t original_layout[0];
 };
 
 /* Use the existing side-map loader's RAM/original-size capacity calculation.

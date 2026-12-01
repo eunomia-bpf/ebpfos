@@ -55,3 +55,13 @@ init-sections pass stay requested. No binary, optimization pipeline, verifier
 or toolchain is changed. Two offline command controls compare both declaration
 modes, and the exact dry command now includes the plugin arguments. A corrected
 producer continues this unbuilt version; 2546's failed command and log remain.
+
+Producer2547 emitted all four objects. Its constructor BTF has only a forward
+declaration for the original type, while the three completion roots have its
+full 64-byte layout. The side payload now adds a zero-length array of that
+original type as a layout witness. It requests complete type information for
+the existing loader's sizing path without storing another original object,
+changing request fields or choosing a different map capacity. The intended
+side payload remains 16 bytes; actual resulting BTF and sizes are reported
+after the producer, not inferred from this declaration. The original four
+objects and the failed producer remain preserved as raw results.
