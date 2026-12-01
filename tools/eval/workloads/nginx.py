@@ -316,7 +316,7 @@ def read(out,name):
 def run_arm(a,arm,out):
  files,script=prepare(a,arm,out)
  if a.prepare_only:return dict(arm=arm,status='prepared')
- row=dict(arm=arm,service=a.server,memcached_mix=a.memcached_mix,expected_entries=4 if a.server=='haproxy' else 3 if a.memcached_mix else 2,out=str(out),preflight=a.preflight,package=str(a.package)if arm=='candidate'else None)
+ row=dict(arm=arm,service=a.server,memcached_mix=a.memcached_mix,expected_entries=5 if a.server=='haproxy' else 3 if a.memcached_mix else 2,out=str(out),preflight=a.preflight,package=str(a.package)if arm=='candidate'else None)
  try:
   execute(a.tree,out,'native',dict(host_cpus=[0,1,2,3],threads=4,guest_memory_mib=2048),30,files,script,timeout_seconds=600)
   data=read(out,'http-result.json');row['result']=json.loads(data) if data else None
@@ -325,7 +325,7 @@ def run_arm(a,arm,out):
   if a.server in ('memcached','unbound','bind')and row['result']and not a.preflight:
    row['http_rps']=row['result'].get('service_rps');row['http_p99_ms']=row['result'].get('service_p99_ms')
    row['http_p50_ms']=row['result'].get('service_p50_ms')
-   if a.server=='bind':
+   if a.server in ('bind','unbound'):
     row['latency_percentile_bounds_ms']=row['result'].get('latency_percentile_bounds_ms')
     row['dns_failures']={k:row['result'].get(k)for k in ['queries_lost','queries_interrupted','response_codes','response_code_counts']}
   text=read(out,'nginx.txt')

@@ -1,5 +1,5 @@
 """Populate nginx response template and run the unchanged wrk workload."""
-import hashlib,json,os,re,socket,struct,subprocess,sys,time
+import hashlib,json,os,re,resource,socket,struct,subprocess,sys,time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from guest_http import response,read_response
@@ -67,10 +67,14 @@ def service_measure(result,runner,name):
    return dict(command=command,returncode=subprocess.run(command,stdout=out,stderr=err).returncode)
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')
  started=time.monotonic()
- with ThreadPoolExecutor(max_workers=2)as pool:
-  primary=pool.submit(runner,30,name);neighbour=pool.submit(peer)
-  primary,neighbour=primary.result(),neighbour.result()
- result.update({key:value for key,value in primary.items()if key!='returncode'});result['commands']=[primary,neighbour]
+ if SERVER in ('unbound','bind'):
+  # The DNS window runs alone: a concurrent wrk neighbour starved the 4-vCPU guest's DNSperf client (cohorts 3248/3283).
+  primary=runner(30,name);neighbour=dict(returncode=0)
+ else:
+  with ThreadPoolExecutor(max_workers=2)as pool:
+   primary=pool.submit(runner,30,name);neighbour=pool.submit(peer)
+   primary,neighbour=primary.result(),neighbour.result()
+ result.update({key:value for key,value in primary.items()if key!='returncode'});result['commands']=[primary] if SERVER in ('unbound','bind') else [primary,neighbour]
  result['benchmark_seconds']=time.monotonic()-started
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_END\n')
  return primary['returncode']or neighbour['returncode']
@@ -305,10 +309,17 @@ def dns_response(wire,native=False):
   connection.sendall(wire);return read_dns_response(stream)
 
 
+def guest_cpu():
+ return [int(v)for v in Path('/proc/stat').read_text().splitlines()[0].split()[1:9]]
+
+
 def run_dnsperf(seconds,name):
- command=['dnsperf','-m','tcp','-s','127.0.0.1','-p','5353','-d','/tmp/dns-queries.txt','-l',str(seconds),'-T','4','-c','4','-q','4']
- if SERVER=='bind':command+=['-O','latency-histogram']
+ # 16 connections with one outstanding query each: enough concurrency that the client does not pace a 4-vCPU guest's server, and no pipelining (pipelined input is delegated to the service by the component).
+ command=['dnsperf','-m','tcp','-s','127.0.0.1','-p','5353','-d','/tmp/dns-queries.txt','-l',str(seconds),'-T','4','-c','16','-q','16','-O','latency-histogram']
+ cpu_before,child_before=guest_cpu(),resource.getrusage(resource.RUSAGE_CHILDREN)
  with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:rc=subprocess.run(command,stdout=out,stderr=err).returncode
+ child_after,cpu_after=resource.getrusage(resource.RUSAGE_CHILDREN),guest_cpu()
+ jiffies=dict(zip(['user','nice','system','idle','iowait','irq','softirq','steal'],[b-a for a,b in zip(cpu_before,cpu_after)]))
  text=(OUT/(name+'.txt')).read_text()
  def number(label):
   found=re.search(re.escape(label)+r'\s*:\s*([0-9]+(?:\.[0-9]+)?)',text,re.I)
@@ -320,10 +331,11 @@ def run_dnsperf(seconds,name):
  combined=re.search(r'\(min ([0-9.]+), max ([0-9.]+)\)',text,re.I)
  if combined:latency.update(minimum_seconds=float(combined[1]),maximum_seconds=float(combined[2]))
  result=dict(command=command,returncode=rc,requests=int(completed),service_rps=qps,service_p99_ms=None,
+             client_cpu_seconds=dict(user=child_after.ru_utime-child_before.ru_utime,system=child_after.ru_stime-child_before.ru_stime),guest_cpu_jiffies=jiffies,
              latency=latency,queries_sent=number('Queries sent'),queries_lost=number('Queries lost'),queries_interrupted=number('Queries interrupted'),response_codes=next((line.split(':',1)[1].strip()for line in text.splitlines()if 'Response codes:'in line),None))
 
 
- if SERVER=='bind':
+ if SERVER in ('bind','unbound'):
   result['response_code_counts']={name:int(count)for name,count in re.findall(r'([A-Z]+) (\d+) \(',result['response_codes']or'')}
   block=text.split('Latency bucket (s):   answer count',1)[1].split('\n\n',1)[0]
   buckets=[(float(lo)*1000,float(hi)*1000,int(count))for lo,hi,count in re.findall(r'^\s*([0-9.]+) - ([0-9.]+):\s*(\d+)',block,re.M)]
