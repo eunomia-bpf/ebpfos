@@ -74,11 +74,100 @@ def fetch(args):
     output(dict(bundle=str(destination), files=len(bundle.manifest['files'])))
 
 
+SETUP = ('/bin/busybox --install -s /bin\n'
+    '/bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup\n'
+    '/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
+    '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'
+    'export PATH=/usr/local/bin:/usr/bin:/bin\nexport PYTHONPATH=/usr/lib/ebpfos\n'
+    'cd /workspace\n')
+
+# Every shard is one image-link process: it loads its objects, publishes them through one
+# machine-wide entry link and keeps them published until /tmp/release appears. The shards
+# stay published side by side while the command runs.
+PUBLISH = r'''mark() {
+ echo "$1 $(cut -d' ' -f1 /proc/uptime) $(grep -E '^(MemTotal|MemAvailable|Slab|SUnreclaim|VmallocUsed):' /proc/meminfo | tr -s ' ' | tr '\n' ' ')" | tee -a /output/progress.txt
+}
+mark boot
+for plan in /plan/shard-*.tsv; do
+ name=${plan##*/}; name=${name%.tsv}
+ image-link --result /output/$name.json --load-verified-tiers --keep-native $plan -- /bin/sh -c 'while [ ! -e /tmp/release ]; do sleep 1; done' > /output/$name.out 2>&1 &
+ pid=$!
+ until grep -q '"publication_attempted":true' /output/$name.json 2>/dev/null || ! kill -0 $pid 2>/dev/null; do sleep 1; done
+ mark $name
+done
+mark published
+bpftool prog show > /output/prog-show.txt 2>&1
+mark listed
+/bin/busybox sh -c COMMAND > /output/stdout 2> /output/stderr
+echo $? > /output/command.rc
+mark checked
+: > /tmp/release
+wait
+mark restored
+'''
+
+
+def plan_check(plan):
+    """Host dry run: the plan is whole before a guest boots it."""
+    summary = document(plan/'plan.json')
+    members, size = set(), (plan/'plan.json').stat().st_size
+    for shard in summary['shards']:
+        lines = (plan/shard['plan']).read_text().splitlines()
+        if len(lines) != shard['definitions']:
+            raise ValueError('shard size differs from plan.json: '+shard['plan'])
+        for line in lines:
+            fields = line.split('\t')
+            if len(fields) < 5 or fields[3] not in ('verified', 'trusted'):
+                raise ValueError('bad plan line in '+shard['plan']+': '+line[:80])
+            members.update(name for name in (fields[0], fields[4]) if name != '-')
+        size += (plan/shard['plan']).stat().st_size
+    for name in sorted(members):
+        path = plan/name
+        if not path.is_file():
+            raise ValueError('missing plan member: '+name)
+        size += path.stat().st_size
+        if name.startswith('object-') and path.open('rb').read(2) != b'\x1f\x8b':
+            raise ValueError('object is not packed: '+name)
+    if sum(shard['definitions'] for shard in summary['shards']) != summary['definitions']:
+        raise ValueError('shards do not add up to the plan')
+    return dict(summary, members=len(members), bytes=size)
+
+
+def publish_summary(raw):
+    """What the guest recorded: programs loaded per tier, publication, restoration, time, memory."""
+    def read(name):
+        return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
+    shards, totals = {}, dict(verified=0, trusted=0, linked=0, restored=0, refused=0, pipeline_bugs=0)
+    for path in sorted(raw.glob('shard-*.json.gz')):
+        receipt = json.loads(gzip.decompress(path.read_bytes()))
+        shards[path.name.removesuffix('.json.gz')] = dict(returncode=receipt['returncode'],
+            loaded=receipt['loaded_programs'], linked=receipt['linked_entries'],
+            restored=receipt['restored_entries'], functions=receipt['function_counts'])
+        totals['verified'] += receipt['loaded_programs']['verified']
+        totals['trusted'] += receipt['loaded_programs']['trusted']
+        totals['linked'] += receipt['linked_entries']
+        totals['restored'] += receipt['restored_entries']
+        totals['refused'] += receipt['refused']
+        totals['pipeline_bugs'] += receipt['pipeline_bugs']
+    marks = [line.split() for line in read('progress.txt').splitlines()]
+    return dict(totals=totals, shards=shards, marks=marks, command_rc=int(read('command.rc')))
+
+
 def vm(args):
     from tools.kvm_guest import guest
     bundle = Bundle(args.bundle)
     if bundle.manifest.get('rootfs_format') != 'tar':
         raise ValueError('the bundle must contain a rootfs tar payload')
+    plan = args.publish_image.resolve() if args.publish_image else None
+    if args.dry_run and not plan:
+        raise ValueError('--dry-run needs --publish-image')
+    if plan:
+        summary = plan_check(plan)
+        bundle.path(args.image)
+        bundle.path('rootfs')
+        if args.dry_run:
+            output(summary)
+            return 0
     source, out = Path.cwd().resolve(), args.out.resolve()
     if out == source or source.is_relative_to(out):
         raise ValueError('--out must be outside or below the current folder')
@@ -88,28 +177,30 @@ def vm(args):
         if '.git' in relative.parts or path.is_relative_to(out) or not path.is_file():
             continue
         files['workspace/'+str(relative)] = path
+    for path in (sorted(plan.iterdir()) if plan else []):
+        files['plan/'+path.name] = path
     out.mkdir(parents=True, exist_ok=True)
-    command = args.command if args.command is not None else '/bin/busybox sh'
-    launch = ('/bin/busybox --install -s /bin\n'
-        '/bin/busybox mkdir -p /sys/fs/bpf /sys/fs/cgroup\n'
-        '/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
-        '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup\n'
-        'export PATH=/usr/bin:/bin\nexport PYTHONPATH=/usr/lib/ebpfos\n'
-        'cd /workspace\n' +
-        ('/bin/busybox sh -c '+shlex.quote(command)+' > /output/stdout 2> /output/stderr\n'
-         if args.command is not None else command+'\n') +
-        'status=$?\necho "$status" > /output/command.rc\nexit "$status"\n')
+    command = args.command if args.command is not None else ('true' if plan else '/bin/busybox sh')
+    if plan:
+        launch = SETUP+PUBLISH.replace('COMMAND', shlex.quote(command))+'exit "$(cat /output/command.rc)"\n'
+    else:
+        launch = (SETUP +
+            ('/bin/busybox sh -c '+shlex.quote(command)+' > /output/stdout 2> /output/stderr\n'
+             if args.command is not None else command+'\n') +
+            'status=$?\necho "$status" > /output/command.rc\nexit "$status"\n')
     def console(process, data):
         sys.stdout.write(data.decode(errors='replace'))
         sys.stdout.flush()
     guest(out/'work', out, bundle.path(args.image), files, launch, 'vm',
           memory_mib=args.memory, timeout_seconds=args.idle_timeout,
           rootfs=bundle.path('rootfs'), reserve_mib=0,
-          interactive=args.command is None,
-          on_serial=console if args.command is None else None, export_transport='ram')
-    if args.command is not None:
+          interactive=args.command is None and not plan,
+          on_serial=console if args.command is None or plan else None, export_transport='ram')
+    if args.command is not None or plan:
         for name, stream in [('stdout',sys.stdout),('stderr',sys.stderr)]:
             stream.write(gzip.decompress((out/'vm'/(name+'.gz')).read_bytes()).decode(errors='replace'))
+    if plan:
+        output(publish_summary(out/'vm'))
     print('ebpfos: guest output '+str(out), file=sys.stderr)
     return int(gzip.decompress((out/'vm/command.rc.gz').read_bytes()).strip())
 
@@ -250,6 +341,11 @@ def parser():
     command.add_argument('--out', type=Path, default=Path('output'))
     command.add_argument('--idle-timeout', type=float, default=600)
     command.add_argument('--command', help='run a shell command and power off, returning its guest status')
+    command.add_argument('--publish-image', type=Path, metavar='PLAN',
+                         help='boot the image, load every definition of an eBPF image plan (tools.release.bytecode) '
+                              'and publish it machine-wide while the command runs; use with --image native')
+    command.add_argument('--dry-run', action='store_true',
+                         help='with --publish-image: check the plan on the host and boot nothing')
     command.set_defaults(handler=vm)
     command = commands.add_parser('component').add_subparsers(dest='action', required=True).add_parser('build')
     command.add_argument('target', metavar='file.c:function')

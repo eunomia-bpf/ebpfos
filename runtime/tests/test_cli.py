@@ -49,3 +49,28 @@ def test_catalog_streaming_keeps_whole_components(tmp_path):
     path = tmp_path/'catalog.json.gz'
     path.write_bytes(gzip.compress(json.dumps(dict(image='frozen',components=rows)).encode()))
     assert list(iter_components(path)) == rows
+
+
+def image_plan(tmp_path):
+    plan = tmp_path/'plan'
+    plan.mkdir()
+    (plan/'object-0_0.o').write_bytes(gzip.compress(b'elf'))
+    (plan/'frames-0_0.tsv').write_text('')
+    (plan/'shard-000.tsv').write_text('object-0_0.o\tf\tf\tverified\tframes-0_0.tsv\n')
+    (plan/'plan.json').write_text(json.dumps(dict(definitions=1, shards=[dict(plan='shard-000.tsv', definitions=1)])))
+    bundle = tmp_path/'bundle'
+    bundle.mkdir()
+    for name in ('native.bzImage', 'rootfs.tar.gz'):
+        (bundle/name).write_bytes(b'x')
+    (bundle/'manifest.json').write_text(json.dumps(dict(rootfs_format='tar',
+        paths=dict(native='native.bzImage', rootfs='rootfs.tar.gz'), files={})))
+    return plan, bundle
+
+
+def test_publish_image_dry_run_checks_the_plan_on_the_host(tmp_path, capsys):
+    plan, bundle = image_plan(tmp_path)
+    arguments = ['--bundle', str(bundle), 'vm', '--image', 'native', '--publish-image', str(plan), '--dry-run']
+    assert main(arguments) == 0
+    assert json.loads(capsys.readouterr().out)['members'] == 2
+    (plan/'object-0_0.o').unlink()
+    assert main(arguments) == 1
