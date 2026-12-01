@@ -1,0 +1,238 @@
+Validating inet_accept() func#0...
+0: R1=untrusted_ptr_socket(id=1) R2=untrusted_ptr_socket(id=2) R3=mem(sz=16) R10=fp0 R11=fp-40 R14=fp-56
+;  @ af_inet.c:796
+0: (bf) r7 = r3                       ; R3=mem(sz=16) R7=mem(sz=16)
+1: (bf) r9 = r2                       ; R2=untrusted_ptr_socket(id=2) R9=untrusted_ptr_socket(id=2)
+2: (bf) r8 = r1                       ; R1=untrusted_ptr_socket(id=1) R8=untrusted_ptr_socket(id=1)
+;  @ af_inet.c:799
+3: (79) r1 = *(u64 *)(r8 +24)
+func#0 relies on verifier option A; name='inet_accept'
+4: R1=untrusted_ptr_or_null_sock(id=3) R8=untrusted_ptr_socket(id=1)
+;  @ af_inet.c:803
+4: (62) *(u32 *)(r7 +4) = -22         ; R7=mem(sz=16)
+5: (b4) w6 = -22                      ; R6=0xffffffea
+;  @ af_inet.c:804
+6: (15) if r1 == 0x0 goto pc+284      ; R1=untrusted_ptr_sock()
+;  @ af_inet.c:806
+7: (79) r2 = *(u64 *)(r1 +40)         ; R1=untrusted_ptr_sock() R2=untrusted_ptr_or_null_proto(id=4)
+;  @ af_inet.c:807
+8: (15) if r2 == 0x0 goto pc+282      ; R2=untrusted_ptr_proto()
+;  @ af_inet.c:809
+9: (79) r3 = *(u64 *)(r2 +32)         ; R2=untrusted_ptr_proto() R3=untrusted_btf_func_or_null(id=5)
+10: (bf) r2 = r7                      ; R2=mem(sz=16) R7=mem(sz=16)
+11: (8d) callx r3                     ; R0=untrusted_ptr_or_null_sock(id=6)
+;  @ af_inet.c:810
+12: (55) if r0 != 0x0 goto pc+2 15: R0=untrusted_ptr_sock() R8=untrusted_ptr_socket(id=1) R9=untrusted_ptr_socket(id=2) R10=fp0 R11=fp-40 R14=fp-56
+;  @ af_inet.c:811
+15: (7b) *(u64 *)(r10 -24) = r0       ; R0=untrusted_ptr_sock() R10=fp0 fp-24=untrusted_ptr_sock()
+;  @ af_inet.c:0
+16: (bf) r7 = r0                      ; R0=untrusted_ptr_sock() R7=untrusted_ptr_sock()
+17: (b4) w6 = 0                       ; R6=0
+;  @ sock.h:1713
+18: (bf) r1 = r7                      ; R1=untrusted_ptr_sock() R7=untrusted_ptr_sock()
+19: (b4) w2 = 0                       ; R2=0
+20: (85) call lock_sock_nested#89899
+func#0 relies on verifier option C; name='inet_accept'
+func#0 relies on verifier option D; name='inet_accept'
+21:
+;  @ af_inet.c:814
+21: (bf) r1 = r8                      ; R1=untrusted_ptr_socket(id=1) R8=untrusted_ptr_socket(id=1)
+22: (bf) r2 = r9                      ; R2=untrusted_ptr_socket(id=2) R9=untrusted_ptr_socket(id=2)
+23: (bf) r3 = r7                      ; R3=untrusted_ptr_sock() R7=untrusted_ptr_sock()
+24: (85) call __inet_accept#54157
+func#0 relies on verifier option C; name='inet_accept'
+func#0 relies on verifier option D; name='inet_accept'
+25:
+;  @ af_inet.c:815
+25: (79) r1 = *(u64 *)(r7 +232)       ; R1=untrusted_btf_func_or_null(id=8) R7=untrusted_ptr_sock()
+26: (18) r2 = 0xffffffff8169b440      ; R2=0xffffffff8169b440
+28: (5d) if r1 != r2 goto pc+260      ; R1=untrusted_btf_func_or_null(id=8) R2=0xffffffff8169b440
+29: (7b) *(u64 *)(r10 -32) = r7       ; R7=untrusted_ptr_sock() R10=fp0 fp-32=untrusted_ptr_sock()
+; u64 key = (unsigned long)sk; @ state.h:47
+30: (7b) *(u64 *)(r10 -8) = r7        ; R7=untrusted_ptr_sock() R10=fp0 fp-8=untrusted_ptr_sock()
+; unsigned int zero = 0; @ state.h:48
+31: (62) *(u32 *)(r10 -12) = 0        ; R10=fp0 fp-16=0000????
+32: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+;  @ af_inet.c:0
+33: (07) r2 += -8                     ; R2=fp-8
+; struct rc_connection *c = ((void *(*)(const void *, const void *)) @ state.h:49
+34: (18) r1 = 0xffff888000da5000      ; R1=map_ptr(map=uc1_http_sock,ks=8,vs=528)
+36: (85) call bpf_map_lookup_elem#1   ; R0=map_value_or_null(id=9,map=uc1_http_sock,ks=8,vs=528)
+37: (bf) r9 = r0                      ; R9=map_value_or_null(id=9,map=uc1_http_sock,ks=8,vs=528)
+; if (!c) { @ state.h:51
+38: (15) if r9 == 0x0 goto pc+2       ; R9=map_value(map=uc1_http_sock,ks=8,vs=528)
+39: (79) r7 = *(u64 *)(r10 -32)       ; R7=untrusted_ptr_sock() R10=fp0 fp-32=untrusted_ptr_sock()
+40: (05) goto pc+23
+;  @ af_inet.c:818
+64: (62) *(u32 *)(r9 +4) = 1          ; R9=map_value(map=uc1_http_sock,ks=8,vs=528)
+65: (79) r8 = *(u64 *)(r10 -24)       ; R8=untrusted_ptr_sock() R10=fp0 fp-24=untrusted_ptr_sock()
+;  @ af_inet.c:819
+66: (07) r8 += 552                    ; R8=untrusted_ptr_sock()
+67: (bf) r1 = r8                      ; R1=untrusted_ptr_sock() R8=untrusted_ptr_sock()
+68: (85) call _raw_write_lock_bh#59570
+func#0 relies on verifier option C; name='inet_accept'
+func#0 relies on verifier option D; name='inet_accept'
+69:
+;  @ af_inet.c:820
+69: (18) r1 = 0xdf                    ; R1=func()
+71: (7b) *(u64 *)(r7 +232) = r1       ; R1=func() R7=untrusted_ptr_sock()
+;  @ af_inet.c:821
+72: (bf) r1 = r8                      ; R1=untrusted_ptr_sock() R8=untrusted_ptr_sock()
+73: (85) call _raw_write_unlock_bh#59576
+func#0 relies on verifier option C; name='inet_accept'
+func#0 relies on verifier option D; name='inet_accept'
+74:
+; unsigned int zero = 0; @ receive.h:50
+74: (62) *(u32 *)(r10 -8) = 0         ; R10=fp0 fp-8=mmmm0
+; u32 offset; @ receive.h:58
+75: (62) *(u32 *)(r10 -12) = 0        ; R10=fp0 fp-16=0000????
+; if (c->blocked) return 0; @ receive.h:61
+76: (61) r1 = *(u32 *)(r9 +0)         ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=map_value(map=uc1_http_sock,ks=8,vs=528)
+77: (56) if w1 != 0x0 goto pc+198     ; R1=0
+; if (sk->sk_num != RC_SERVER_PORT || sk->sk_rcv_saddr != htonl(INADDR_LOOPBACK)) goto delegate; @ receive.h:63
+78: (69) r1 = *(u16 *)(r7 +14)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R7=untrusted_ptr_sock()
+79: (56) if w1 != 0x14e9 goto pc+195          ; R1=5353
+80: (61) r1 = *(u32 *)(r7 +4)         ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_sock()
+81: (56) if w1 != 0x100007f goto pc+193       ; R1=0x100007f
+; if (sk->sk_state != TCP_ESTABLISHED || tp->urg_data || @ receive.h:64
+82: (71) r1 = *(u8 *)(r7 +18)         ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=untrusted_ptr_sock()
+83: (56) if w1 != 0x1 goto pc+191     ; R1=1
+84: (69) r1 = *(u16 *)(r7 +1414)
+access beyond struct sock at off 1414 size 2
+relies on verifier option A: probe-safe scalar read outside a BTF field view
+85: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R7=untrusted_ptr_sock()
+85: (56) if w1 != 0x0 goto pc+189     ; R1=0
+; (sk->sk_shutdown & (RCV_SHUTDOWN | SEND_SHUTDOWN)) || sk->sk_err) @ receive.h:65
+86: (71) r1 = *(u8 *)(r7 +535)        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=untrusted_ptr_sock()
+87: (46) if w1 & 0x3 goto pc+187      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=252,var_off=(0x0; 0xfc))
+88: (61) r1 = *(u32 *)(r7 +252)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_sock()
+; if (sk->sk_state != TCP_ESTABLISHED || tp->urg_data || @ receive.h:64
+89: (56) if w1 != 0x0 goto pc+185     ; R1=0
+90: (bf) r2 = r10                     ; R2=fp0 R10=fp0
+; cfg = ((void *(*)(const void *, const void *))(unsigned long)BPF_FUNC_map_lookup_elem) @ receive.h:67
+91: (07) r2 += -8                     ; R2=fp-8
+92: (18) r1 = 0xffff8880031e0000      ; R1=map_ptr(map=uc1_http_config,ks=4,vs=8780)
+94: (85) call bpf_map_lookup_elem#1   ; R0=map_value(map=uc1_http_config,ks=4,vs=8780)
+; if (!cfg || !cfg->request_len) goto delegate; @ receive.h:69
+95: (15) if r0 == 0x0 goto pc+179     ; R0=map_value(map=uc1_http_config,ks=4,vs=8780)
+96: (61) r1 = *(u32 *)(r0 +0)         ; R0=map_value(map=uc1_http_config,ks=4,vs=8780) R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+97: (16) if w1 == 0x0 goto pc+177     ; R1=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; input = tcp_recv_skb(sk, tp->copied_seq, &offset); @ receive.h:73
+98: (61) r2 = *(u32 *)(r7 +1392)
+access beyond struct sock at off 1392 size 4
+relies on verifier option A: probe-safe scalar read outside a BTF field view
+99: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_sock()
+99: (bf) r3 = r10                     ; R3=fp0 R10=fp0
+100: (07) r3 += -12                   ; R3=fp-12
+101: (bf) r1 = r7                     ; R1=untrusted_ptr_sock() R7=untrusted_ptr_sock()
+102: (7b) *(u64 *)(r10 -24) = r0      ; R0=map_value(map=uc1_http_config,ks=4,vs=8780) R10=fp0 fp-24=map_value(map=uc1_http_config,ks=4,vs=8780)
+103: (85) call tcp_recv_skb#106035
+func#0 relies on verifier option C; name='inet_accept'
+func#0 relies on verifier option D; name='inet_accept'
+104: R0=untrusted_ptr_or_null_sk_buff(id=10)
+104: (79) r1 = *(u64 *)(r10 -24)      ; R1=map_value(map=uc1_http_config,ks=4,vs=8780) R10=fp0 fp-24=map_value(map=uc1_http_config,ks=4,vs=8780)
+; if (!input) return 1; @ receive.h:74
+105: (15) if r0 == 0x0 goto pc+183    ; R0=untrusted_ptr_sk_buff()
+; if (offset > input->len || input->len - offset != cfg->request_len || @ receive.h:75
+106: (61) r4 = *(u32 *)(r0 +104)      ; R0=untrusted_ptr_sk_buff() R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+107: (61) r2 = *(u32 *)(r10 -12)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-16=mmmm????
+108: (ae) if w4 < w2 goto pc+166      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+109: (1c) w4 -= w2                    ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+110: (61) r1 = *(u32 *)(r1 +0)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+111: (5e) if w4 != w1 goto pc+163     ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; TCP_SKB_CB(input)->tcp_flags & TCPHDR_FIN) goto delegate; @ receive.h:76
+112: (69) r1 = *(u16 *)(r0 +52)       ; R0=untrusted_ptr_sk_buff() R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+; if (offset > input->len || input->len - offset != cfg->request_len || @ receive.h:75
+113: (46) if w1 & 0x1 goto pc+161     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xfffe,var_off=(0x0; 0xfffe))
+; if (skb_copy_bits(input, offset, c->request, cfg->request_len)) goto delegate; @ receive.h:77
+114: (bf) r3 = r9                     ; R3=map_value(map=uc1_http_sock,ks=8,vs=528) R9=map_value(map=uc1_http_sock,ks=8,vs=528)
+115: (07) r3 += 16                    ; R3=map_value(map=uc1_http_sock,ks=8,vs=528,imm=16)
+116: (bf) r1 = r0                     ; R0=untrusted_ptr_sk_buff() R1=untrusted_ptr_sk_buff()
+117: (85) call skb_copy_bits#104037
+func#0 relies on verifier option C; name='inet_accept'
+func#0 relies on verifier option D; name='inet_accept'
+118: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+118: (79) r1 = *(u64 *)(r10 -24)      ; R1=map_value(map=uc1_http_config,ks=4,vs=8780) R10=fp0 fp-24=map_value(map=uc1_http_config,ks=4,vs=8780)
+119: (56) if w0 != 0x0 goto pc+155    ; R0=0
+; if (cfg->request_len < 4 || memcmp(c->request, cfg->request, 2) || @ receive.h:80
+120: (61) r1 = *(u32 *)(r1 +0)        ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+121: (a6) if w1 < 0x4 goto pc+153     ; R1=scalar(smin=umin=umin32=4,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+122: (b7) r2 = 16                     ; R2=16
+;  @ string.c:694
+123: (bf) r3 = r9                     ; R3=map_value(map=uc1_http_sock,ks=8,vs=528) R9=map_value(map=uc1_http_sock,ks=8,vs=528)
+124: (0f) r3 += r2                    ; R2=16 R3=map_value(map=uc1_http_sock,ks=8,vs=528,imm=16)
+125: (79) r4 = *(u64 *)(r10 -24)      ; R4=map_value(map=uc1_http_config,ks=4,vs=8780) R10=fp0 fp-24=map_value(map=uc1_http_config,ks=4,vs=8780)
+126: (0f) r4 += r2                    ; R2=16 R4=map_value(map=uc1_http_config,ks=4,vs=8780,imm=16)
+127: (71) r4 = *(u8 *)(r4 +0)         ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+128: (71) r3 = *(u8 *)(r3 +0)         ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+129: (1c) w3 -= w4                    ; R3=scalar(smin=0,smax=umax=0xffffffff,smin32=-255,smax32=255,var_off=(0x0; 0xffffffff))
+130: (56) if w3 != 0x0 goto pc+3      ; R3=0
+131: (b4) w3 = 0                      ; R3=0
+;  @ string.c:693
+132: (07) r2 += 1                     ; R2=17
+133: (55) if r2 != 0x12 goto pc-11    ; R2=17
+;  @ string.c:694
+123: (bf) r3 = r9                     ; R3=map_value(map=uc1_http_sock,ks=8,vs=528) R9=map_value(map=uc1_http_sock,ks=8,vs=528)
+124: (0f) r3 += r2                    ; R2=17 R3=map_value(map=uc1_http_sock,ks=8,vs=528,imm=17)
+125: (79) r4 = *(u64 *)(r10 -24)      ; R4=map_value(map=uc1_http_config,ks=4,vs=8780) R10=fp0 fp-24=map_value(map=uc1_http_config,ks=4,vs=8780)
+126: (0f) r4 += r2                    ; R2=17 R4=map_value(map=uc1_http_config,ks=4,vs=8780,imm=17)
+127: (71) r4 = *(u8 *)(r4 +0)         ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+128: (71) r3 = *(u8 *)(r3 +0)         ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+129: (1c) w3 -= w4                    ; R3=scalar(smin=0,smax=umax=0xffffffff,smin32=-255,smax32=255,var_off=(0x0; 0xffffffff))
+130: (56) if w3 != 0x0 goto pc+3      ; R3=0
+131: (b4) w3 = 0                      ; R3=0
+;  @ string.c:693
+132: (07) r2 += 1                     ; R2=18
+133: (55) if r2 != 0x12 goto pc-11    ; R2=18
+134: (79) r7 = *(u64 *)(r10 -32)      ; R7=untrusted_ptr_sock() R10=fp0 fp-32=untrusted_ptr_sock()
+135: (79) r2 = *(u64 *)(r10 -24)      ; R2=map_value(map=uc1_http_config,ks=4,vs=8780) R10=fp0 fp-24=map_value(map=uc1_http_config,ks=4,vs=8780)
+; if (cfg->request_len < 4 || memcmp(c->request, cfg->request, 2) || @ receive.h:80
+136: (56) if w3 != 0x0 goto pc+138    ; R3=0
+; memcmp(c->request + 4, cfg->request + 4, cfg->request_len - 4)) goto delegate; @ receive.h:81
+137: (07) r2 += 20                    ; R2=map_value(map=uc1_http_config,ks=4,vs=8780,imm=20)
+138: (bf) r3 = r9                     ; R3=map_value(map=uc1_http_sock,ks=8,vs=528) R9=map_value(map=uc1_http_sock,ks=8,vs=528)
+139: (07) r3 += 20                    ; R3=map_value(map=uc1_http_sock,ks=8,vs=528,imm=20)
+140: (04) w1 += -4                    ; R1=scalar(smin=0,smax=umax=umax32=0xfffffffb,var_off=(0x0; 0xffffffff))
+;  @ string.c:679
+141: (a6) if w1 < 0x8 goto pc+7       ; R1=scalar(smin=umin=umin32=8,smax=umax=umax32=0xfffffffb,var_off=(0x0; 0xffffffff))
+;  @ string.c:683
+142: (79) r4 = *(u64 *)(r2 +0)        ; R2=map_value(map=uc1_http_config,ks=4,vs=8780,imm=20) R4=scalar()
+143: (79) r5 = *(u64 *)(r3 +0)        ; R3=map_value(map=uc1_http_sock,ks=8,vs=528,imm=20) R5=scalar()
+144: (5d) if r5 != r4 goto pc+6       ; R4=scalar() R5=scalar()
+;  @ string.c:686
+145: (07) r2 += 8                     ; R2=map_value(map=uc1_http_config,ks=4,vs=8780,imm=28)
+;  @ string.c:685
+146: (07) r3 += 8                     ; R3=map_value(map=uc1_http_sock,ks=8,vs=528,imm=28)
+;  @ string.c:687
+147: (07) r1 += -8                    ; R1=scalar(smin=0,smax=umax=umax32=0xfffffff3,var_off=(0x0; 0xffffffff))
+;  @ string.c:688
+148: (25) if r1 > 0x7 goto pc-7       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))
+149: (b4) w4 = 0                      ; R4=0
+;  @ string.c:693
+150: (15) if r1 == 0x0 goto pc+9      ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))
+;  @ string.c:694
+151: (71) r5 = *(u8 *)(r2 +0)         ; R2=map_value(map=uc1_http_config,ks=4,vs=8780,imm=28) R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+152: (71) r4 = *(u8 *)(r3 +0)         ; R3=map_value(map=uc1_http_sock,ks=8,vs=528,imm=28) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+153: (1c) w4 -= w5                    ; R4=scalar(smin=0,smax=umax=0xffffffff,smin32=-255,smax32=255,var_off=(0x0; 0xffffffff))
+154: (56) if w4 != 0x0 goto pc+5      ; R4=0
+155: (b4) w4 = 0                      ; R4=0
+;  @ string.c:693
+156: (07) r2 += 1                     ; R2=map_value(map=uc1_http_config,ks=4,vs=8780,imm=29)
+157: (07) r3 += 1                     ; R3=map_value(map=uc1_http_sock,ks=8,vs=528,imm=29)
+158: (07) r1 += -1                    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=6,var_off=(0x0; 0x7))
+159: (55) if r1 != 0x0 goto pc-9      ; R1=0
+160: (79) r7 = *(u64 *)(r10 -32)      ; R7=untrusted_ptr_sock() R10=fp0 fp-32=untrusted_ptr_sock()
+161: (79) r5 = *(u64 *)(r10 -24)      ; R5=map_value(map=uc1_http_config,ks=4,vs=8780) R10=fp0 fp-24=map_value(map=uc1_http_config,ks=4,vs=8780)
+; if (cfg->request_len < 4 || memcmp(c->request, cfg->request, 2) || @ receive.h:80
+162: (56) if w4 != 0x0 goto pc+112    ; R4=0
+;  @ sock.h:1415
+163: (61) r1 = *(u32 *)(r7 +328)      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_sock()
+164: (61) r2 = *(u32 *)(r7 +528)      ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_sock()
+165: (7e) if w1 s>= w2 goto pc+109    ; R1=scalar(smin=0,smax=umax=0xffffffff,smax32=0x7ffffffe,var_off=(0x0; 0xffffffff)) R2=scalar(smin=0,smax=umax=0xffffffff,smin32=0x80000001,var_off=(0x0; 0xffffffff))
+;  @ sock.h:1418
+166: (79) r1 = *(u64 *)(r7 +40)       ; R1=untrusted_ptr_or_null_proto(id=11) R7=untrusted_ptr_sock()
+167: (79) r3 = *(u64 *)(r1 +216)
+R1 invalid mem access 'untrusted_ptr_or_null_'
+verification time 6840 usec
+stack depth 40+16+0
+processed 154 insns (limit 32000000) max_states_per_insn 1 total_states 15 peak_states 15 mark_read 0
