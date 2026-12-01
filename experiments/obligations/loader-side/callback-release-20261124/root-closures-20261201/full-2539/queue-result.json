@@ -1,0 +1,22 @@
+{
+  "job": 2539,
+  "trial": "1796089971882237616",
+  "returncode": 0,
+  "started": "2026-12-01T01:52:52.501456269Z",
+  "ended": "2026-12-01T01:52:56.248379211Z",
+  "elapsed_seconds": 3.746923,
+  "worker_compilation_lines": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "worker_sha256": "a6d9d3948281b458bced2939cf7fd4381a94950e889b6cc9b313c3153aa8fcab",
+  "reader_source_commit": "464c34c1bb",
+  "reader_source_sha256": "ff798554819529b038787f924c3e3d820516b57db8444c3a0957427d5cf72564",
+  "report_source_sha256": "4362f54ffe5c14e29765d1015a8cf0841ced12672fceb881207f8cd17c5dfc18",
+  "report_dry_run_returncode": 0,
+  "report_actual_returncode": 0,
+  "host_only": true,
+  "new_guest": false,
+  "new_compilation": false
+}

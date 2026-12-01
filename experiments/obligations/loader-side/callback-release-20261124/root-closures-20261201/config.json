@@ -26,6 +26,73 @@
   "new_guest": false,
   "new_compilation": false,
   "out": "/workspaces/store/trees/edit-loop-native/raw/ext4-root-closures-20261201/full",
-  "results_pending": true,
-  "worker_cc_ld_ar_lines": null
+  "results_pending": false,
+  "worker_cc_ld_ar_lines": 0,
+  "actual_result": {
+    "job": 2539,
+    "trial": "1796089971882237616",
+    "returncode": 0,
+    "started": "2026-12-01T01:52:52.501456269Z",
+    "ended": "2026-12-01T01:52:56.248379211Z",
+    "elapsed_seconds": 3.746923,
+    "worker_compilation_lines": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "worker_sha256": "a6d9d3948281b458bced2939cf7fd4381a94950e889b6cc9b313c3153aa8fcab",
+    "reader_source_commit": "464c34c1bb",
+    "reader_source_sha256": "ff798554819529b038787f924c3e3d820516b57db8444c3a0957427d5cf72564",
+    "report_source_sha256": "4362f54ffe5c14e29765d1015a8cf0841ced12672fceb881207f8cd17c5dfc18",
+    "report_dry_run_returncode": 0,
+    "report_actual_returncode": 0,
+    "host_only": true,
+    "new_guest": false,
+    "new_compilation": false
+  },
+  "actual_summary": {
+    "entries": 842,
+    "entries_with_errors": 0,
+    "entries_with_reference_diagnostics": 0,
+    "load_copy_disagreements": 0,
+    "entries_with_stack_depth": 842,
+    "count_agrees_with_stack_depth": 842,
+    "entries_with_missing_type_ids": 0,
+    "actual_captured_snapshots": 4,
+    "actual_captured_type_id_matches": 4,
+    "predicted_function_occurrences": 15986,
+    "transaction_member_occurrences": 119411,
+    "legacy_transaction_function_counts": {
+      "verified": 2300,
+      "trusted": 0,
+      "native": 0
+    },
+    "report_only": true,
+    "new_guest": false,
+    "compilation": {
+      "CC": 0,
+      "LD": 0,
+      "AR": 0
+    },
+    "scope": "ELF local call/address reachability with retained load-count and selected captured type-ID comparisons; predictions are not full runtime inventories, execution, memory-alias, lease or physical reclamation proof"
+  },
+  "source_join_summary": {
+    "source_instruction_sites": 1500,
+    "root_site_pairs": 4705,
+    "containing_function_in_closure": 971,
+    "containing_function_not_in_closure": 3734,
+    "store_pairs_with_containing_function": 570,
+    "stored_source_definitions": 390,
+    "stored_source_declarations": 180,
+    "validation": {
+      "closure_records": 842,
+      "node_count": 15986,
+      "reference_edges": 33132,
+      "stack_count_disagreements": 0,
+      "reference_edges_missing_nodes": 0,
+      "missing_ir_modules": [],
+      "source_defined_callback_absent_with_storer": 0
+    },
+    "interpretation": "Exact source-name membership in predicted per-entry ELF closures. Absence is not execution absence; source declarations are not silently assigned a private code owner. Actual complete type-ID capture remains limited to the two selected roots."
+  }
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/ext4-root-closures-20261201/full/root-closures.jsonl.gz",
+    "bytes": 893688,
+    "sha256": "25bab8cb88f4f9f51ead59d32ada302e9d6099d514472c573f12db2676ff783b"
+  },
+  {
+    "path": "/workspaces/store/trees/edit-loop-native/raw/ext4-root-closures-20261201/full/roots.csv",
+    "bytes": 100544,
+    "sha256": "a8dc415aafc0088cfaf96322595800ca5a561091f0dfa96c7a18c698949491cf"
+  },
+  {
+    "path": "/workspaces/repository/experiments/obligations/loader-side/callback-release-20261124/ir-transport-paths-20261201/full-2538/instruction-terminals.csv",
+    "bytes": 274252,
+    "sha256": "1b63057beaad1986f1d2b25c8b2cd95bc3cc78c3b56ca7d012d10d077128c44b"
+  },
+  {
+    "path": "/workspaces/repository/experiments/obligations/loader-side/callback-release-20261124/ir-transport-paths-20261201/full-2538/ir-modules.csv",
+    "bytes": 200499,
+    "sha256": "687fba161a4c6a19ed5b45fedfb001d4a58871972b51f208ee3d543e754cf3c3"
+  }
+]

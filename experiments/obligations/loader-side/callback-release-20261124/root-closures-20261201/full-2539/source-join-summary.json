@@ -1,0 +1,19 @@
+{
+  "source_instruction_sites": 1500,
+  "root_site_pairs": 4705,
+  "containing_function_in_closure": 971,
+  "containing_function_not_in_closure": 3734,
+  "store_pairs_with_containing_function": 570,
+  "stored_source_definitions": 390,
+  "stored_source_declarations": 180,
+  "validation": {
+    "closure_records": 842,
+    "node_count": 15986,
+    "reference_edges": 33132,
+    "stack_count_disagreements": 0,
+    "reference_edges_missing_nodes": 0,
+    "missing_ir_modules": [],
+    "source_defined_callback_absent_with_storer": 0
+  },
+  "interpretation": "Exact source-name membership in predicted per-entry ELF closures. Absence is not execution absence; source declarations are not silently assigned a private code owner. Actual complete type-ID capture remains limited to the two selected roots."
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "captured-type-id-comparisons.csv",
+    "bytes": 272,
+    "sha256": "0b1a79c5206ddc0a452528705499c179e0502b99fe21975d0677c624e5491a1d",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "load-copy-disagreements.json",
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "results.csv",
+    "bytes": 1067,
+    "sha256": "ddb8de1543b6ca04e19349fc84e6706905e17683e285e34db3b33e086cc93d4c",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "root-closures.jsonl.gz",
+    "bytes": 893688,
+    "sha256": "25bab8cb88f4f9f51ead59d32ada302e9d6099d514472c573f12db2676ff783b",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "roots.csv",
+    "bytes": 100544,
+    "sha256": "a8dc415aafc0088cfaf96322595800ca5a561091f0dfa96c7a18c698949491cf",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "source-join-inputs.json",
+    "bytes": 983,
+    "sha256": "a977cabaff77033084415f15ba3214d6349b82a516fbdb94bc86cf32a0585400",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "source-join-summary.json",
+    "bytes": 803,
+    "sha256": "3e4fe3932db3ae3f0a4e2366399e5a58c6af5ecc3947731ebc2da81a31baff47",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "source-membership-counts.csv",
+    "bytes": 335,
+    "sha256": "8ddcb6aa690b9a3613b0bb22184152a003ec03646600f6825b1b8d36c962068f",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "source-site-membership.csv",
+    "bytes": 603271,
+    "sha256": "7eff13619356f671f293ebbc2e1a1dad55a65cc10fb097f0530ffb7642315ef3",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "stored-callbacks-by-source.csv",
+    "bytes": 1883,
+    "sha256": "dc92fbd1f70697c9e88bebb4c1b4d01a260253b383dd0ecf5f3d0ad86510a7df",
+    "copy_byte_identical": true
+  },
+  {
+    "name": "summary.json",
+    "bytes": 833,
+    "sha256": "04a8435c8297011612a3df7139201cd784faea922053f2f404ecb352b9354a77",
+    "copy_byte_identical": true
+  }
+]

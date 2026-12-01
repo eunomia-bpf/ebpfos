@@ -1,0 +1,26 @@
+{
+  "entries": 842,
+  "entries_with_errors": 0,
+  "entries_with_reference_diagnostics": 0,
+  "load_copy_disagreements": 0,
+  "entries_with_stack_depth": 842,
+  "count_agrees_with_stack_depth": 842,
+  "entries_with_missing_type_ids": 0,
+  "actual_captured_snapshots": 4,
+  "actual_captured_type_id_matches": 4,
+  "predicted_function_occurrences": 15986,
+  "transaction_member_occurrences": 119411,
+  "legacy_transaction_function_counts": {
+    "verified": 2300,
+    "trusted": 0,
+    "native": 0
+  },
+  "report_only": true,
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "ELF local call/address reachability with retained load-count and selected captured type-ID comparisons; predictions are not full runtime inventories, execution, memory-alias, lease or physical reclamation proof"
+}

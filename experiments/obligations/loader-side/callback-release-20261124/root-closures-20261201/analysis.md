@@ -49,16 +49,22 @@ depth strings. It has zero reference diagnostics, missing type IDs or
 disagreeing duplicate load records. Original transaction and capture hashes
 are in inputs.json. No guest or compiler runs; CC/LD/AR steps are zero.
 
-One full host-only read will apply the same method to all 842 retained
+The full host-only read applies the same method to all 842 retained
 Native entries, after its CLI dry run, with four workers and the existing
 12 GiB address-space bound. Compare each root's static count with its
 retained load log's stack-depth entries. Compare type IDs only where the
 original actual function capture exists. Capture coverage remains the
 two selected roots, rather than becoming an 842-root runtime inventory.
+The [completed job 2539 result](full-2539/analysis.md) records all 842
+count comparisons matching, 15,986 predicted function occurrences and
+119,411 prepared member occurrences. It separately joins the source
+transport sites to local per-entry membership, preserving declarations,
+null publication and all limits of static predictions.
 
 This is explicit ELF reference reachability with selected actual metadata
 comparisons. It does not establish executed calls/stores, body-byte
 equivalence, indirect memory targets, API contracts, object leases, callback
 composition inheritance or physical reclamation. Original retention,
 application/OOM/partial-capture results, images, settings and paper remain
-unchanged. No actual full-root results are claimed before that job ends.
+unchanged. The completed full result retains the original four actual
+identity snapshots; it does not create additional runtime captures.

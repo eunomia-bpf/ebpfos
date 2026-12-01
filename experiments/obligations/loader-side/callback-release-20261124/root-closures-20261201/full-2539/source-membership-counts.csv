@@ -1,0 +1,11 @@
+terminal,containing_function_in_elf_closure,published,root_site_pairs
+call_argument,False,True,1281
+call_argument,True,False,4
+call_argument,True,True,350
+call_callee,True,True,4
+other_user,False,True,267
+other_user,True,True,43
+store_value,False,False,4
+store_value,False,True,2182
+store_value,True,False,17
+store_value,True,True,553
