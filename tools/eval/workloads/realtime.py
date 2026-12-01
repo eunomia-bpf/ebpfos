@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.eval.workloads.applications import SETUP, application_files, application_launch, parse, require_static_binary, ros2_runtime_files, runtime_library_path
 from tools.eval.workloads.attribution import record_inputs
+from tools.eval.workloads import realtime_diagnostic as diagnostic
 from tools.kvm_guest import guest
 from tools.kvm_guest.memory import pin_vcpus
 from tools.kvm_guest.rip_sampler import sample_rips, symbolize
@@ -391,7 +392,8 @@ def collect_ros2(tree, applications, output, image, config, interference=False, 
     files['ros2-control.yaml'] = HERE/'ros2-control.yaml'
     manager = '/opt/ros/kilted/lib/controller_manager/ros2_control_node --ros-args --params-file /ros2-control.yaml'
     bind = bind or loop_binding(config)
-    manager='/bin/busybox sh -c '+shlex.quote('echo ready > /output/manager-exec.ready; exec '+manager)
+    launcher=diagnostic.manager_launcher() if config.get('ros2_diagnostic') else ''
+    manager='/bin/busybox sh -c '+shlex.quote(launcher+'echo ready > /output/manager-exec.ready; exec '+manager)
     if bind and bind.get('mode')!='workloads':
         files.update(bind['files'])
         manager = bound_loop_command(manager, bind)
@@ -481,6 +483,9 @@ echo $? > /output/stress.rc
 '''+finish
         script = script.replace(' echo CASE_REALTIME_START', load+'\n echo CASE_REALTIME_START')
         script = script.replace(' echo CASE_REALTIME_END', end+'\n echo CASE_REALTIME_END')
+    if config.get('ros2_diagnostic'):
+        files.update(diagnostic.files(output))
+        script = script.replace(' echo CASE_REALTIME_START', diagnostic.begin()+'\n echo CASE_REALTIME_START', 1)
     script = script.replace('@MANAGER@', manager)
     if config.get('ros2_statistics'):
         script=script.replace('ulimit -l unlimited\n','ulimit -l unlimited\n'+
@@ -489,6 +494,8 @@ echo $? > /output/stress.rc
             'kill -INT "$statistics_pid"\nwait "$statistics_pid"\necho $? > /output/statistics.rc\necho done > /output/done')
         script=script.replace(' echo CASE_REALTIME_START',' kill -USR1 "$statistics_pid"\n echo CASE_REALTIME_START')
         script=script.replace(' echo CASE_REALTIME_END',' kill -USR2 "$statistics_pid"\n echo CASE_REALTIME_END')
+    if config.get('ros2_diagnostic'):
+        script = script.replace(' echo CASE_REALTIME_END', diagnostic.end()+'\n echo CASE_REALTIME_END', 1)
     if config.get('publication_diagnostic') and bind:
         plan=Path(json.loads((Path(config['loop_package'])/'files.json').read_text())['image.tsv'])
         config=dict(config,publication_sample_last=plan.read_text().splitlines()[0].split('\t')[1])
@@ -1095,6 +1102,7 @@ def main():
     parser.add_argument('--compare-loop-scopes',action='store_true',help='alternate common-workload and ROS2 process scopes in one serial cohort')
     parser.add_argument('--publication-diagnostic',action='store_true',help='separate untimed QMP samples at publication')
     parser.add_argument('--ros2-statistics',action='store_true',help='retain the installed controller statistics topics')
+    parser.add_argument('--ros2-diagnostic',action='store_true',help='untimed event trace of the loop thread and a per-call probe inside and outside its scope')
     parser.add_argument('--boot-only',action='store_true',help='diagnose the full ROS2 payload and normal pinning without loading components or running the workload')
     parser.add_argument('--guest-kernel-args',default='',help='explicit untimed boot diagnostics; the default kernel arguments stay unchanged')
     parser.add_argument('--guest-console-seconds',type=int,default=None,
@@ -1138,6 +1146,7 @@ def main():
         config['ros2_statistics']=True
     if args.publication_diagnostic:config['publication_diagnostic']=True
     if args.ros2_statistics:config['ros2_statistics']=True
+    if args.ros2_diagnostic:config['ros2_diagnostic']=True
     if args.boot_only:config['boot_only']=True
     if args.guest_kernel_args:config['kernel_args']=args.guest_kernel_args
     if args.guest_console_seconds:config['timeout_seconds']=args.guest_console_seconds
