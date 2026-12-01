@@ -23,7 +23,6 @@
   "new_compilation": false,
   "modules": 692,
   "targets": 842,
-  "source_commit": "b9d35581af",
   "cli_dry_run": 0,
   "job": 2538,
   "trial": "1796088764209074809",
@@ -31,5 +30,7 @@
   "out": "/workspaces/store/trees/edit-loop-native/raw/ext4-ir-transports-20261201/full",
   "baseline": "experiments/obligations/loader-side/callback-release-20261124/ir-use-census-20261130/full-2519",
   "results_pending": true,
-  "worker_cc_ld_ar_lines": null
+  "worker_cc_ld_ar_lines": null,
+  "original_execution_source_commit": "b9d35581af",
+  "public_source_commit": "c8b07e72b7"
 }
