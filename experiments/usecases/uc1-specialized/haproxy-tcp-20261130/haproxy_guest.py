@@ -7,7 +7,7 @@ from guest_http import read_response
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def install():
  # This ordinary verdict owns its counters; the C roots do not use them.
- counter=bpf(0,struct.pack('5I',6,4,24,2,0))
+ counter=bpf(0,struct.pack('5I',6,4,32,2,0))
  try:
   path=ctypes.create_string_buffer(b'/sys/fs/bpf/uc_px_count')
   bpf(6,struct.pack('QII',ctypes.addressof(path),counter,0))
@@ -16,14 +16,15 @@ def install():
  routes,socks,counts=fds
  def i(code,dst=0,src=0,off=0,imm=0):return struct.pack('<BBhi',code,dst|(src<<4),off,imm)
  def m(dst,fd):return [i(0x18,dst,1,imm=fd),i(0)]
- # Ordinary SK_SKB program, flags0: cookie->route->egress redirect; count
- # attempted skbs/bytes and redirect-helper refusal. Missing route returns DROP.
+ # TCP has already processed FIN/shutdown. A zero-payload skb must be
+ # consumed here: skb_send_sock(...,0) returns0, which the native psock
+ # worker treats as EPIPE and disables TX. HAProxy retains EOF propagation.
  code=[i(0xbf,6,1),i(0x61,7,6),i(0x85,imm=46),i(0x7b,10,0,-8)]
- code+=m(1,routes)+[i(0xbf,2,10),i(0x07,2,imm=-8),i(0x85,imm=1),i(0x15,0,off=24)]
- code+=[i(0x61,8,0),i(0x61,9,0,4),i(0xbf,1,6)]+m(2,socks)
- code+=[i(0xbf,3,8),i(0xb7,4),i(0x85,imm=52),i(0xbf,8,0),i(0x63,10,9,-12)]
- code+=m(1,counts)+[i(0xbf,2,10),i(0x07,2,imm=-12),i(0x85,imm=1),i(0x15,0,off=6)]
- code+=[i(0xb7,1,imm=1),i(0xdb,0,1),i(0xdb,0,7,8),i(0x55,8,off=2),i(0xb7,1,imm=1),i(0xdb,0,1,16),i(0xbf,0,8),i(0x95),i(0xb7,0),i(0x95)]
+ code+=m(1,routes)+[i(0xbf,2,10),i(0x07,2,imm=-8),i(0x85,imm=1),i(0x15,0,off=29)]
+ code+=[i(0x61,8,0),i(0x61,9,0,4),i(0x15,7,off=8),i(0xbf,1,6)]+m(2,socks)
+ code+=[i(0xbf,3,8),i(0xb7,4),i(0x85,imm=52),i(0xbf,8,0),i(0x05,off=1),i(0xb7,8),i(0x63,10,9,-12)]
+ code+=m(1,counts)+[i(0xbf,2,10),i(0x07,2,imm=-12),i(0x85,imm=1),i(0x15,0,off=8)]
+ code+=[i(0xb7,1,imm=1),i(0xdb,0,1),i(0xdb,0,7,8),i(0x55,7,off=2),i(0xdb,0,1,24),i(0x05,off=2),i(0x55,8,off=1),i(0xdb,0,1,16),i(0xbf,0,8),i(0x95),i(0xb7,0),i(0x95)]
  raw=b''.join(code);(OUT/'proxy-verdict-insns.bin').write_bytes(raw)
  insns=ctypes.create_string_buffer(raw);license=ctypes.create_string_buffer(b'GPL\0');log=ctypes.create_string_buffer(1024*1024)
  attr=struct.pack('IIQQIIQII16sII',14,len(code),ctypes.addressof(insns),ctypes.addressof(license),1,len(log),ctypes.addressof(log),0,0,b'proxy_relay',0,38)
@@ -49,8 +50,8 @@ def counters():
  try:
   rows=[]
   for direction in range(2):
-   shards=list(struct.iter_unpack('QQQ',map_lookup(fd,struct.pack('I',direction),24*n)))
-   rows.append(dict(zip(['packets','bytes','helper_errors'],map(sum,zip(*shards)))))
+   shards=list(struct.iter_unpack('QQQQ',map_lookup(fd,struct.pack('I',direction),32*n)))
+   rows.append(dict(zip(['packets','bytes','helper_errors','control_skbs'],map(sum,zip(*shards)))))
  finally:os.close(fd)
  fd=map_open('uc_px_ctrl')
  try:values=struct.unpack('IIQQQ',map_lookup(fd,bytes(4),32))
@@ -90,6 +91,29 @@ def compare(result,wire,label,**options):
   result['integrity_mismatches']+=1;raise RuntimeError(label+' backend/proxy mismatch')
  return dict(bytes=len(actual),sha256=hashlib.sha256(actual).hexdigest())
 
+def keepalive_boundary(index):
+ # Same native nginx limit1000 in both paths; compare every complete reply,
+ # then require clean EOF. Retain the final response of each connection.
+ record=dict(connection=index,responses=0,bytes=0,returncode=1)
+ label='keepalive-'+str(index)
+ try:
+  with socket.create_connection(('127.0.0.1',18080),timeout=5)as backend,socket.create_connection(('127.0.0.1',8080),timeout=5)as proxy,backend.makefile('rb')as native,proxy.makefile('rb')as actual:
+   record['native_local']=backend.getsockname();record['proxy_local']=proxy.getsockname()
+   for request in range(1000):
+    record['request']=request+1;backend.sendall(WIRE);proxy.sendall(WIRE)
+    expected=read_response(native);received=read_response(actual)
+    normalize=lambda raw:re.sub(rb'\r\nDate:[^\r\n]*',b'\r\nDate:<clock>',raw)
+    if request==999 or normalize(expected)!=normalize(received):
+     (OUT/(label+'-backend.bin')).write_bytes(expected);(OUT/(label+'-proxy.bin')).write_bytes(received)
+    if normalize(expected)!=normalize(received):raise RuntimeError('keepalive response mismatch')
+    record['responses']+=1;record['bytes']+=len(received)
+   record['native_eof']=native.read(1)==b'';record['proxy_eof']=actual.read(1)==b''
+   if not(record['native_eof']and record['proxy_eof']):raise RuntimeError('keepalive missing EOF')
+  record['returncode']=0
+ except Exception as error:record['error']=repr(error)
+ (OUT/(label+'.json')).write_text(json.dumps(record)+'\n')
+ return record
+
 def measure(seconds,name):
  command=['wrk','--latency','-t4','-c32','-d'+str(seconds)+'s','http://127.0.0.1:'+('8081'if name=='nginx-peer'else'8080')+'/']
  with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:rc=subprocess.run(command,stdout=out,stderr=err).returncode
@@ -103,6 +127,8 @@ def main(base):
   if candidate:prog=install();control(True)
   result['before']=compare(result,WIRE,'before')
   if preflight:
+   with ThreadPoolExecutor(max_workers=8)as pool:result['keepalive_boundary']=list(pool.map(keepalive_boundary,range(8)))
+   if any(row['returncode']for row in result['keepalive_boundary']):raise RuntimeError('keepalive close-boundary byte/EOF failure')
    result['fragment']=compare(result,WIRE,'fragment',fragment=True)
    result['pipeline']=compare(result,WIRE,'pipeline',pipeline=2)
    half=WIRE[:-2]+b'Connection: close\r\n\r\n'
