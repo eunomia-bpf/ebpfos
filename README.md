@@ -177,6 +177,7 @@ it is not an arbitrary inode or socket selector.
 - [Scopes and rollback](docs/scopes-and-rollback.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [Developer documentation](docs/dev/README.md)
+- [Research paper](paper/) ([separate repository](https://github.com/yunwei37/ebpfos-paper))
 - [Paper, evaluation, and retained data](docs/evaluation/README.md)
 
 ## Community and contributing
@@ -186,10 +187,10 @@ You can ask questions and report problems through
 Include the kernel version, the command you ran, the scope you selected,
 and the output that differs from what you expected.
 
-For a change, describe the behavior you want and provide a focused example
-or test. Start with the [developer guide](docs/dev/README.md) to find the
-shared implementation and existing tests.
-Small changes are easier for other contributors to review and reuse.
+For a change, follow [CONTRIBUTING.md](CONTRIBUTING.md) for build, test,
+and submission instructions. Start with the [developer guide](docs/dev/README.md)
+to find the shared implementation and existing tests.
+Report security issues through the private contact in [SECURITY.md](SECURITY.md).
 
 ## Citation
 
