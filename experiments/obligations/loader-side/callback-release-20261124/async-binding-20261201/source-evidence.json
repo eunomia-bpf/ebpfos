@@ -1,0 +1,1117 @@
+{
+  "kernel_commit": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "records": [
+    {
+      "path": "kernel/include/linux/workqueue_types.h",
+      "sha256": "1355c26bc1c4b351c8bffb42eeb3fca1c6a90e8a2b37b58883da81f2903ea465",
+      "excerpts": [
+        {
+          "first": 12,
+          "last": 25,
+          "lines": [
+            {
+              "line": 12,
+              "text": "struct work_struct;"
+            },
+            {
+              "line": 13,
+              "text": "typedef void (*work_func_t)(struct work_struct *work);"
+            },
+            {
+              "line": 14,
+              "text": "void delayed_work_timer_fn(struct timer_list *t);"
+            },
+            {
+              "line": 15,
+              "text": ""
+            },
+            {
+              "line": 16,
+              "text": "struct work_struct {"
+            },
+            {
+              "line": 17,
+              "text": "\tatomic_long_t data;"
+            },
+            {
+              "line": 18,
+              "text": "\tstruct list_head entry;"
+            },
+            {
+              "line": 19,
+              "text": "\twork_func_t func;"
+            },
+            {
+              "line": 20,
+              "text": "#ifdef CONFIG_LOCKDEP"
+            },
+            {
+              "line": 21,
+              "text": "\tstruct lockdep_map lockdep_map;"
+            },
+            {
+              "line": 22,
+              "text": "#endif"
+            },
+            {
+              "line": 23,
+              "text": "};"
+            },
+            {
+              "line": 24,
+              "text": ""
+            },
+            {
+              "line": 25,
+              "text": "#endif /* _LINUX_WORKQUEUE_TYPES_H */"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "kernel/kernel/workqueue.c",
+      "sha256": "5c81c6f30d77a0b60a66062ab4ea3c82b44fb2f1a0e33fb11452d79405952da6",
+      "excerpts": [
+        {
+          "first": 3236,
+          "last": 3244,
+          "lines": [
+            {
+              "line": 3236,
+              "text": ""
+            },
+            {
+              "line": 3237,
+              "text": "\t/* claim and dequeue */"
+            },
+            {
+              "line": 3238,
+              "text": "\tdebug_work_deactivate(work);"
+            },
+            {
+              "line": 3239,
+              "text": "\thash_add(pool->busy_hash, &worker->hentry, (unsigned long)work);"
+            },
+            {
+              "line": 3240,
+              "text": "\tworker->current_work = work;"
+            },
+            {
+              "line": 3241,
+              "text": "\tworker->current_func = work->func;"
+            },
+            {
+              "line": 3242,
+              "text": "\tworker->current_pwq = pwq;"
+            },
+            {
+              "line": 3243,
+              "text": "\tif (worker->task)"
+            },
+            {
+              "line": 3244,
+              "text": "\t\tworker->current_at = worker->task->se.sum_exec_runtime;"
+            }
+          ]
+        },
+        {
+          "first": 3309,
+          "last": 3320,
+          "lines": [
+            {
+              "line": 3309,
+              "text": "\t * flush_work() and complete() primitives (except for single-threaded"
+            },
+            {
+              "line": 3310,
+              "text": "\t * workqueues), so hiding them isn't a problem."
+            },
+            {
+              "line": 3311,
+              "text": "\t */"
+            },
+            {
+              "line": 3312,
+              "text": "\tlockdep_invariant_state(true);"
+            },
+            {
+              "line": 3313,
+              "text": "\ttrace_workqueue_execute_start(work);"
+            },
+            {
+              "line": 3314,
+              "text": "\tworker->current_func(work);"
+            },
+            {
+              "line": 3315,
+              "text": "\t/*"
+            },
+            {
+              "line": 3316,
+              "text": "\t * While we must be careful to not use \"work\" after this, the trace"
+            },
+            {
+              "line": 3317,
+              "text": "\t * point will only record its address."
+            },
+            {
+              "line": 3318,
+              "text": "\t */"
+            },
+            {
+              "line": 3319,
+              "text": "\ttrace_workqueue_execute_end(work, worker->current_func);"
+            },
+            {
+              "line": 3320,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "kernel/kernel/sched/core.c",
+      "sha256": "6c1102b3af724b3758c361d9ca341fbb41b1dcce10e8c6a864fb289c998edc98",
+      "excerpts": [
+        {
+          "first": 5357,
+          "last": 5369,
+          "lines": [
+            {
+              "line": 5357,
+              "text": "\tif (!next->mm && ebpfos_ptview_mm(prev->active_mm)) {"
+            },
+            {
+              "line": 5358,
+              "text": "\t\t/* Unresolved kernel threads must not borrow a task's private"
+            },
+            {
+              "line": 5359,
+              "text": "\t\t * kernel half. Resolved work explicitly uses kthread_use_mm(). */"
+            },
+            {
+              "line": 5360,
+              "text": "\t\tswitch_mm_irqs_off(prev->active_mm, &init_mm, next);"
+            },
+            {
+              "line": 5361,
+              "text": "\t\tnext->active_mm = &init_mm;"
+            },
+            {
+              "line": 5362,
+              "text": "\t\tmmgrab_lazy_tlb(&init_mm);"
+            },
+            {
+              "line": 5363,
+              "text": "\t\tif (!prev->mm) {"
+            },
+            {
+              "line": 5364,
+              "text": "\t\t\trq->prev_mm = prev->active_mm;"
+            },
+            {
+              "line": 5365,
+              "text": "\t\t\tprev->active_mm = NULL;"
+            },
+            {
+              "line": 5366,
+              "text": "\t\t}"
+            },
+            {
+              "line": 5367,
+              "text": "\t} else if (!next->mm) {\t\t\t// to kernel"
+            },
+            {
+              "line": 5368,
+              "text": "\t\tenter_lazy_tlb(prev->active_mm, next);"
+            },
+            {
+              "line": 5369,
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "kernel/kernel/softirq.c",
+      "sha256": "b4b9866fd32802537cdd1ea1e561210b187f0b4d31dbe669472edea13899c3f3",
+      "excerpts": [
+        {
+          "first": 579,
+          "last": 585,
+          "lines": [
+            {
+              "line": 579,
+              "text": ""
+            },
+            {
+              "line": 580,
+              "text": "static void handle_softirqs(bool ksirqd)"
+            },
+            {
+              "line": 581,
+              "text": "{"
+            },
+            {
+              "line": 582,
+              "text": "\tunsigned long ptview_root = ebpfos_ptview_global_enter();"
+            },
+            {
+              "line": 583,
+              "text": "\tunsigned long end = jiffies + MAX_SOFTIRQ_TIME;"
+            },
+            {
+              "line": 584,
+              "text": "\tunsigned long old_flags = current->flags;"
+            },
+            {
+              "line": 585,
+              "text": "\tint max_restart = MAX_SOFTIRQ_RESTART;"
+            }
+          ]
+        },
+        {
+          "first": 650,
+          "last": 655,
+          "lines": [
+            {
+              "line": 650,
+              "text": "\taccount_softirq_exit(current);"
+            },
+            {
+              "line": 651,
+              "text": "\tlockdep_softirq_end(in_hardirq);"
+            },
+            {
+              "line": 652,
+              "text": "\tsoftirq_handle_end();"
+            },
+            {
+              "line": 653,
+              "text": "\tcurrent_restore_flags(old_flags, PF_MEMALLOC);"
+            },
+            {
+              "line": 654,
+              "text": "\tebpfos_ptview_global_exit(ptview_root);"
+            },
+            {
+              "line": 655,
+              "text": "}"
+            }
+          ]
+        },
+        {
+          "first": 665,
+          "last": 674,
+          "lines": [
+            {
+              "line": 665,
+              "text": "void irq_enter_rcu(void)"
+            },
+            {
+              "line": 666,
+              "text": "{"
+            },
+            {
+              "line": 667,
+              "text": "\t__irq_enter_raw();"
+            },
+            {
+              "line": 668,
+              "text": "\tebpfos_ptview_irq_enter();"
+            },
+            {
+              "line": 669,
+              "text": ""
+            },
+            {
+              "line": 670,
+              "text": "\t/*"
+            },
+            {
+              "line": 671,
+              "text": "\t * If this is a nested interrupt that hits the exit_to_user_mode_loop"
+            },
+            {
+              "line": 672,
+              "text": "\t * where it has enabled interrupts but before it has hit schedule() we"
+            },
+            {
+              "line": 673,
+              "text": "\t * could have hrtimers in an undefined state. Fix it up here."
+            },
+            {
+              "line": 674,
+              "text": "\t */"
+            }
+          ]
+        },
+        {
+          "first": 741,
+          "last": 748,
+          "lines": [
+            {
+              "line": 741,
+              "text": ""
+            },
+            {
+              "line": 742,
+              "text": "\tif (IS_ENABLED(CONFIG_IRQ_FORCED_THREADING) && force_irqthreads() &&"
+            },
+            {
+              "line": 743,
+              "text": "\t    local_timers_pending_force_th() && !(in_nmi() | in_hardirq()))"
+            },
+            {
+              "line": 744,
+              "text": "\t\twake_timersd();"
+            },
+            {
+              "line": 745,
+              "text": ""
+            },
+            {
+              "line": 746,
+              "text": "\ttick_irq_exit();"
+            },
+            {
+              "line": 747,
+              "text": "\tebpfos_ptview_irq_exit();"
+            },
+            {
+              "line": 748,
+              "text": "}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "kernel/kernel/ebpfos/ptview.c",
+      "sha256": "41a0e61d40aa065b2cc6b1b58c9dafbbcc425cc6ba042a383a00bf5507df778d",
+      "excerpts": [
+        {
+          "first": 365,
+          "last": 385,
+          "lines": [
+            {
+              "line": 365,
+              "text": "/* IRQ and softirq work is non-scheduling and cannot access user memory."
+            },
+            {
+              "line": 366,
+              "text": " * Use the architecture's temporary-mm path so Linux's loaded-mm and TLB"
+            },
+            {
+              "line": 367,
+              "text": " * generation bookkeeping continue to agree with the hardware CR3. */"
+            },
+            {
+              "line": 368,
+              "text": "unsigned long ebpfos_ptview_work_enter(struct mm_struct *target)"
+            },
+            {
+              "line": 369,
+              "text": "{"
+            },
+            {
+              "line": 370,
+              "text": " struct mm_struct *loaded = this_cpu_read(cpu_tlbstate.loaded_mm);"
+            },
+            {
+              "line": 371,
+              "text": " struct ptview_mm *a = loaded->context.ptview, *b = target->context.ptview;"
+            },
+            {
+              "line": 372,
+              "text": " if ((a ? a->view : NULL) == (b ? b->view : NULL)) return 0;"
+            },
+            {
+              "line": 373,
+              "text": " return (unsigned long)use_temporary_mm(target);"
+            },
+            {
+              "line": 374,
+              "text": "}"
+            },
+            {
+              "line": 375,
+              "text": "EXPORT_SYMBOL_GPL(ebpfos_ptview_work_enter);"
+            },
+            {
+              "line": 376,
+              "text": "unsigned long notrace ebpfos_ptview_global_enter(void)"
+            },
+            {
+              "line": 377,
+              "text": "{"
+            },
+            {
+              "line": 378,
+              "text": " struct mm_struct *loaded = this_cpu_read(cpu_tlbstate.loaded_mm);"
+            },
+            {
+              "line": 379,
+              "text": " if (!ebpfos_ptview_mm(loaded)) return 0;"
+            },
+            {
+              "line": 380,
+              "text": " return (unsigned long)use_temporary_mm(&init_mm);"
+            },
+            {
+              "line": 381,
+              "text": "}"
+            },
+            {
+              "line": 382,
+              "text": "EXPORT_SYMBOL_GPL(ebpfos_ptview_global_enter);"
+            },
+            {
+              "line": 383,
+              "text": "void notrace ebpfos_ptview_global_exit(unsigned long token)"
+            },
+            {
+              "line": 384,
+              "text": "{ if (token) unuse_temporary_mm((struct mm_struct *)token); }"
+            },
+            {
+              "line": 385,
+              "text": "EXPORT_SYMBOL_GPL(ebpfos_ptview_global_exit);"
+            }
+          ]
+        },
+        {
+          "first": 446,
+          "last": 458,
+          "lines": [
+            {
+              "line": 446,
+              "text": ""
+            },
+            {
+              "line": 447,
+              "text": "struct ptview_irq_stack { unsigned int depth; unsigned long roots[16]; };"
+            },
+            {
+              "line": 448,
+              "text": "static DEFINE_PER_CPU(struct ptview_irq_stack, irq_stack);"
+            },
+            {
+              "line": 449,
+              "text": "void ebpfos_ptview_irq_enter(void)"
+            },
+            {
+              "line": 450,
+              "text": "{"
+            },
+            {
+              "line": 451,
+              "text": " struct ptview_irq_stack *stack = this_cpu_ptr(&irq_stack);"
+            },
+            {
+              "line": 452,
+              "text": " stack->roots[stack->depth++] = ebpfos_ptview_global_enter();"
+            },
+            {
+              "line": 453,
+              "text": "}"
+            },
+            {
+              "line": 454,
+              "text": "void ebpfos_ptview_irq_exit(void)"
+            },
+            {
+              "line": 455,
+              "text": "{"
+            },
+            {
+              "line": 456,
+              "text": " struct ptview_irq_stack *stack = this_cpu_ptr(&irq_stack);"
+            },
+            {
+              "line": 457,
+              "text": " ebpfos_ptview_global_exit(stack->roots[--stack->depth]);"
+            },
+            {
+              "line": 458,
+              "text": "}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "kernel/include/linux/ebpfos_rule_cache.h",
+      "sha256": "5f3c272759489c449eed48c60d7c1bf77010baf51b8baa51a0e8707ff2324f7f",
+      "excerpts": [
+        {
+          "first": 14,
+          "last": 45,
+          "lines": [
+            {
+              "line": 14,
+              "text": " struct ebpfos_operations *operations;"
+            },
+            {
+              "line": 15,
+              "text": " u64 epoch;"
+            },
+            {
+              "line": 16,
+              "text": " u32 type, size, member;"
+            },
+            {
+              "line": 17,
+              "text": " bool inherited;"
+            },
+            {
+              "line": 18,
+              "text": "};"
+            },
+            {
+              "line": 19,
+              "text": ""
+            },
+            {
+              "line": 20,
+              "text": "void ebpfos_rule_cache_init(struct ebpfos_rule_cache *, void **slot,"
+            },
+            {
+              "line": 21,
+              "text": " const void *original, const void *resolver, u32 type, u32 size,"
+            },
+            {
+              "line": 22,
+              "text": " const struct bpf_kernel_rule_ctx *);"
+            },
+            {
+              "line": 23,
+              "text": "/* A generated binding can instead cache one typed function-pointer member"
+            },
+            {
+              "line": 24,
+              "text": " * directly in work->func, timer->function, bi_end_io or another existing slot."
+            },
+            {
+              "line": 25,
+              "text": " * member is the compiler's constant offsetof in the admitted original table."
+            },
+            {
+              "line": 26,
+              "text": " * The owner supplies a resolver with that member's exact C prototype. */"
+            },
+            {
+              "line": 27,
+              "text": "void ebpfos_rule_cache_init_member(struct ebpfos_rule_cache *, void **slot,"
+            },
+            {
+              "line": 28,
+              "text": " const void *original, const void *resolver, u32 type, u32 size, u32 member,"
+            },
+            {
+              "line": 29,
+              "text": " const struct bpf_kernel_rule_ctx *);"
+            },
+            {
+              "line": 30,
+              "text": "/* Only the typed first-use resolver calls this, under the owner's lock."
+            },
+            {
+              "line": 31,
+              "text": " * An inherited decision belongs to the outer operation, even if rules have"
+            },
+            {
+              "line": 32,
+              "text": " * changed since it started. NULL starts an operation from this context. */"
+            },
+            {
+              "line": 33,
+              "text": "int ebpfos_rule_cache_resolve(struct ebpfos_rule_cache *, struct ebpfos_rule_decision *, gfp_t);"
+            },
+            {
+              "line": 34,
+              "text": "/* Call only when the owner has no operation in flight. Queued work retains"
+            },
+            {
+              "line": 35,
+              "text": " * its separate decision until its callback and all work it queues finish. */"
+            },
+            {
+              "line": 36,
+              "text": "void ebpfos_rule_cache_quiescent(struct ebpfos_rule_cache *);"
+            },
+            {
+              "line": 37,
+              "text": "/* An owner which admits different originating operations performs this handoff"
+            },
+            {
+              "line": 38,
+              "text": " * at its existing quiet boundary, under its existing exclusion. It installs"
+            },
+            {
+              "line": 39,
+              "text": " * the inherited configuration without running a rule. No cached call checks"
+            },
+            {
+              "line": 40,
+              "text": " * this state. A NULL origin starts a new object-owned operation. */"
+            },
+            {
+              "line": 41,
+              "text": "void ebpfos_rule_cache_quiescent_inherit(struct ebpfos_rule_cache *, struct ebpfos_rule_decision *);"
+            },
+            {
+              "line": 42,
+              "text": "void ebpfos_rule_cache_destroy(struct ebpfos_rule_cache *);"
+            },
+            {
+              "line": 43,
+              "text": "#endif"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "kernel/kernel/ebpfos/kernel_rule.c",
+      "sha256": "e86b76d9148e112688f330fb4276106a310d5e03be0b61bafe346df74b079ef3",
+      "excerpts": [
+        {
+          "first": 298,
+          "last": 316,
+          "lines": [
+            {
+              "line": 298,
+              "text": "int ebpfos_rule_cache_resolve(struct ebpfos_rule_cache *cache,"
+            },
+            {
+              "line": 299,
+              "text": " struct ebpfos_rule_decision *inherited, gfp_t gfp)"
+            },
+            {
+              "line": 300,
+              "text": "{"
+            },
+            {
+              "line": 301,
+              "text": " struct ebpfos_rule_decision *decision;"
+            },
+            {
+              "line": 302,
+              "text": " struct ebpfos_operations *operations;"
+            },
+            {
+              "line": 303,
+              "text": " const void *table;"
+            },
+            {
+              "line": 304,
+              "text": " void *entry;"
+            },
+            {
+              "line": 305,
+              "text": " decision = inherited ? ebpfos_rule_decision_get(inherited) : ebpfos_rule_resolve(&cache->context, gfp);"
+            },
+            {
+              "line": 306,
+              "text": " if (IS_ERR(decision)) return PTR_ERR(decision);"
+            },
+            {
+              "line": 307,
+              "text": " operations = ebpfos_rule_operations(decision, cache->original, cache->type, cache->size);"
+            },
+            {
+              "line": 308,
+              "text": " table = operations ? ebpfos_operations_table(operations) : cache->original;"
+            },
+            {
+              "line": 309,
+              "text": " if (cache->member == U32_MAX) entry = (void *)table;"
+            },
+            {
+              "line": 310,
+              "text": " else memcpy(&entry, table + cache->member, sizeof(entry));"
+            },
+            {
+              "line": 311,
+              "text": " WRITE_ONCE(*cache->slot, entry);"
+            },
+            {
+              "line": 312,
+              "text": " ebpfos_operations_put(cache->operations);ebpfos_rule_decision_put(cache->decision);"
+            },
+            {
+              "line": 313,
+              "text": " cache->decision = decision;cache->operations = operations;cache->epoch = decision->epoch;"
+            },
+            {
+              "line": 314,
+              "text": " cache->inherited = inherited != NULL;"
+            },
+            {
+              "line": 315,
+              "text": " return 0;"
+            },
+            {
+              "line": 316,
+              "text": "}"
+            }
+          ]
+        },
+        {
+          "first": 345,
+          "last": 354,
+          "lines": [
+            {
+              "line": 345,
+              "text": "void ebpfos_rule_cache_quiescent_inherit(struct ebpfos_rule_cache *cache,"
+            },
+            {
+              "line": 346,
+              "text": " struct ebpfos_rule_decision *inherited)"
+            },
+            {
+              "line": 347,
+              "text": "{"
+            },
+            {
+              "line": 348,
+              "text": " if (!inherited) {ebpfos_rule_cache_quiescent(cache);return;}"
+            },
+            {
+              "line": 349,
+              "text": " if (rule_decision_same(cache->decision, inherited)) {cache->inherited = true;return;}"
+            },
+            {
+              "line": 350,
+              "text": " /* Inheritance only acquires existing leases and copies a prepared address."
+            },
+            {
+              "line": 351,
+              "text": "  * It does not allocate or execute a program, including in interrupt context. */"
+            },
+            {
+              "line": 352,
+              "text": " ebpfos_rule_cache_resolve(cache, inherited, GFP_ATOMIC);"
+            },
+            {
+              "line": 353,
+              "text": "}"
+            },
+            {
+              "line": 354,
+              "text": "EXPORT_SYMBOL_GPL(ebpfos_rule_cache_quiescent_inherit);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "runtime/tests/ptview_fixture.c",
+      "sha256": "b74b85dfab1869e608d7f50a920368299bed6b0df704b8002ea02ad4420ba9df",
+      "excerpts": [
+        {
+          "first": 87,
+          "last": 116,
+          "lines": [
+            {
+              "line": 87,
+              "text": ""
+            },
+            {
+              "line": 88,
+              "text": "static void selected_timer_fn(struct timer_list *timer)"
+            },
+            {
+              "line": 89,
+              "text": "{"
+            },
+            {
+              "line": 90,
+              "text": " unsigned long token;"
+            },
+            {
+              "line": 91,
+              "text": " work_result.timer_global = l8_direct_caller(7);"
+            },
+            {
+              "line": 92,
+              "text": " token = ebpfos_ptview_work_enter(queued_mm);"
+            },
+            {
+              "line": 93,
+              "text": " work_result.timer_selected = l8_direct_caller(7);"
+            },
+            {
+              "line": 94,
+              "text": " ebpfos_ptview_global_exit(token);"
+            },
+            {
+              "line": 95,
+              "text": " work_result.timer_after = l8_direct_caller(7);"
+            },
+            {
+              "line": 96,
+              "text": " complete(&timer_done);"
+            },
+            {
+              "line": 97,
+              "text": "}"
+            },
+            {
+              "line": 98,
+              "text": ""
+            },
+            {
+              "line": 99,
+              "text": "static void selected_work_fn(struct work_struct *work)"
+            },
+            {
+              "line": 100,
+              "text": "{"
+            },
+            {
+              "line": 101,
+              "text": " wait_for_completion(&work_gate);"
+            },
+            {
+              "line": 102,
+              "text": " kthread_use_mm(queued_mm);"
+            },
+            {
+              "line": 103,
+              "text": " work_result.work = l8_direct_caller(7);"
+            },
+            {
+              "line": 104,
+              "text": " reinit_completion(&hardirq_done);"
+            },
+            {
+              "line": 105,
+              "text": " hrtimer_start(&hard_timer, ns_to_ktime(1000000), HRTIMER_MODE_REL_HARD);"
+            },
+            {
+              "line": 106,
+              "text": " wait_for_completion(&hardirq_done);"
+            },
+            {
+              "line": 107,
+              "text": " /* Exercise default softirq, followed by explicitly inherited work. */"
+            },
+            {
+              "line": 108,
+              "text": " reinit_completion(&timer_done);"
+            },
+            {
+              "line": 109,
+              "text": " mod_timer(&selected_timer, jiffies + 1);"
+            },
+            {
+              "line": 110,
+              "text": " wait_for_completion(&timer_done);"
+            },
+            {
+              "line": 111,
+              "text": " kthread_unuse_mm(queued_mm);"
+            },
+            {
+              "line": 112,
+              "text": " work_result.worker_after = l8_direct_caller(7);"
+            },
+            {
+              "line": 113,
+              "text": " mmput(queued_mm);queued_mm = NULL;"
+            },
+            {
+              "line": 114,
+              "text": " ebpfos_rule_decision_put(queued_decision);queued_decision = NULL;"
+            },
+            {
+              "line": 115,
+              "text": " complete(&work_done);"
+            },
+            {
+              "line": 116,
+              "text": "}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "runtime/tests/kernel_rule_fixture.c",
+      "sha256": "0e3544623d4dc4c4ea39d7af36e6bec470908a2a05afe6fd79227f33a3a49c96",
+      "excerpts": [
+        {
+          "first": 145,
+          "last": 174,
+          "lines": [
+            {
+              "line": 145,
+              "text": "static void unresolved_work(struct work_struct *work)"
+            },
+            {
+              "line": 146,
+              "text": "{"
+            },
+            {
+              "line": 147,
+              "text": " struct l6_object *object = container_of(work, struct l6_object, work);"
+            },
+            {
+              "line": 148,
+              "text": " int error = ebpfos_rule_cache_resolve(&object->work_cache, NULL, GFP_KERNEL);"
+            },
+            {
+              "line": 149,
+              "text": " if (error) object->async_result = error;"
+            },
+            {
+              "line": 150,
+              "text": " else work->func(work);"
+            },
+            {
+              "line": 151,
+              "text": "}"
+            },
+            {
+              "line": 152,
+              "text": "static void unresolved_timer(struct timer_list *timer)"
+            },
+            {
+              "line": 153,
+              "text": "{"
+            },
+            {
+              "line": 154,
+              "text": " struct l6_object *object = timer_container_of(object, timer, timer);"
+            },
+            {
+              "line": 155,
+              "text": " int error = ebpfos_rule_cache_resolve(&object->timer_cache, NULL, GFP_ATOMIC);"
+            },
+            {
+              "line": 156,
+              "text": " if (error) {object->async_result = error;complete(&object->done);}"
+            },
+            {
+              "line": 157,
+              "text": " else timer->function(timer);"
+            },
+            {
+              "line": 158,
+              "text": "}"
+            },
+            {
+              "line": 159,
+              "text": "static int capture_callback(struct l6_object *object, bool timer,"
+            },
+            {
+              "line": 160,
+              "text": " struct ebpfos_rule_decision *inherited, gfp_t gfp)"
+            },
+            {
+              "line": 161,
+              "text": "{"
+            },
+            {
+              "line": 162,
+              "text": " struct ebpfos_rule_cache *cache = timer ? &object->timer_cache : &object->work_cache;"
+            },
+            {
+              "line": 163,
+              "text": " struct bpf_kernel_rule_ctx context;"
+            },
+            {
+              "line": 164,
+              "text": " ebpfos_rule_cache_destroy(cache);"
+            },
+            {
+              "line": 165,
+              "text": " ebpfos_rule_context(&context, object->identity, timer ? L6_TIMER_PREPARE : L6_WORK_PREPARE);"
+            },
+            {
+              "line": 166,
+              "text": " ebpfos_rule_cache_init_member(cache,"
+            },
+            {
+              "line": 167,
+              "text": "  timer ? (void **)&object->timer.function : (void **)&object->work.func,"
+            },
+            {
+              "line": 168,
+              "text": "  &l6_callbacks_original, timer ? (void *)unresolved_timer : (void *)unresolved_work,"
+            },
+            {
+              "line": 169,
+              "text": "  callbacks_type, sizeof(l6_callbacks_original),"
+            },
+            {
+              "line": 170,
+              "text": "  timer ? offsetof(struct l6_callbacks, timer) : offsetof(struct l6_callbacks, work), &context);"
+            },
+            {
+              "line": 171,
+              "text": " return ebpfos_rule_cache_resolve(cache, inherited, gfp);"
+            },
+            {
+              "line": 172,
+              "text": "}"
+            },
+            {
+              "line": 173,
+              "text": "static int orphan_poll(struct napi_struct *napi, int budget)"
+            },
+            {
+              "line": 174,
+              "text": "{"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/kernel.config",
+      "sha256": "1e2b9b19c9bb7a6a0a242d5f06b68479d7ef9a1285e023923b217088855118ae",
+      "selected_config_lines": [
+        {
+          "line": 261,
+          "text": "CONFIG_EBPFOS=y"
+        },
+        {
+          "line": 262,
+          "text": "CONFIG_EBPFOS_BUILD=y"
+        },
+        {
+          "line": 263,
+          "text": "CONFIG_EBPFOS_KOPERATION=y"
+        },
+        {
+          "line": 264,
+          "text": "CONFIG_EBPFOS_ENTRY_LINK=y"
+        },
+        {
+          "line": 265,
+          "text": "# CONFIG_EBPFOS_PLT is not set"
+        },
+        {
+          "line": 266,
+          "text": "CONFIG_EBPFOS_PTVIEW=y"
+        },
+        {
+          "line": 267,
+          "text": "CONFIG_EBPFOS_AUTOBIND=y"
+        },
+        {
+          "line": 301,
+          "text": "CONFIG_LOCKDEP_SUPPORT=y"
+        }
+      ]
+    }
+  ],
+  "guest": false,
+  "compilation": false
+}
