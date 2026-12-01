@@ -158,3 +158,74 @@ Next dependency is the3155 guest result: reparse each window's transaction
 logs and CAL/RES endpoints, inspect actual tier/publication/restoration,
 record all numbers and obtain the fresh result review. No second cohort
 or timing claim is made while this job is pending.
+
+## Completed cohort3155
+
+Job3155/trial1796087361266027171 completed0. Reparse of every successful
+transaction log and both four-CPU interrupt snapshots matches the runner.
+The same frozen4vCPU/2048MiB Native guest ran both windows, in the planned
+Native→PostgreSQL-context component order, without RIP sampling or tracefs.
+Both windows retain scale1/seed42/prepared SELECT/c16/j4/TCP and5s warmups.
+
+| Metric | Native | Native + scoped placement |
+|---|---:|---:|
+| TPS | 43285.866225 | 43282.422337 |
+| Completed transactions / latency rows | 1299336 / 1299336 | 1368489 / 1368489 |
+| Failed transactions | 0 | 0 |
+| Mean latency (ms) | 0.370 | 0.370 |
+| p50 latency (ms) | 0.089 | 0.122 |
+| p99 latency (ms) | 4.039 | 3.266 |
+| CAL before / after | 71164 / 178088 | 210428 / 254940 |
+| CAL delta | 106924 | 44512 |
+| RES before / after | 127 / 148 | 175 / 202 |
+| RES delta | 21 | 27 |
+| CAL / transaction | 0.08229126261413522 | 0.03252638493988626 |
+| RES / transaction | 0.000016162101257873253 | 0.000019729789570833232 |
+| CAL+RES delta | 106945 | 44539 |
+| CAL+RES / transaction | 0.0823074247153931 | 0.032546114729457086 |
+| Initial connection (ms) | 19.593 | 51.170 |
+| Warmup transactions / failures | 243004 / 0 | 142438 / 0 |
+| Warmup TPS | 48718.562509 | 28685.177767 |
+| Guest uptime measurement bounds (s) | 8.63..38.69 | 48.17..79.85 |
+| Guest uptime span (s) | 30.06 | 31.68 |
+
+All successful log rows match the completed counts; malformed rows0/0.
+The longer second window is preserved. TPS is pgbench's reported rate
+excluding initial connection time; the interrupt denominator is that
+window's completed transactions, not requested duration times TPS.
+
+Component-minus-Native TPS is−3.443888/s (−0.007956%), p50+0.033ms
+(+37.078652%), p99−0.773ms (−19.138401%). CAL/transaction−60.474072%,
+RES/transaction+22.074409% from a very small count, totalIPI/transaction
+−60.457863%. Thus throughput has no demonstrated gain and latency is mixed,
+despite materially fewer measured IPIs. Do not present this as a TPS gain.
+
+### Actual load, publication and rollback
+
+publication.json and loader stdout agree: one entry linked/restored1/1,
+publication/restoration/load/target-binding errors0, loader/guest returncode0.
+Actual loaded_programs is0verified/1trusted; program5 reports execution_tier
+trusted and10391JIT bytes. Source accounting labels one function verified,
+but its actual load is trusted: the log explicitly says safety proof skipped,
+processed0instructions and stack depth320. Trusted compat provides isolation,
+not verification; no verifier semantics or budgets were changed by this task.
+
+The kernel_rule receipt reports published=true/restored=true.
+Publish53.635584ms, detach0.107762ms. Six retained server cgroup records are
+0::/postgres-point-read. The client controller remains outside by the
+committed launch path. This selects current/waker context, not wakee ownership.
+Rollback here means the entry selection was restored; there is no additional
+post-rollback timing window or claim of pristine private runqueue state.
+No per-body instruction/hit counter was captured; publication and the observed
+IPI difference are not a complete per-call engagement proof.
+
+The PostgreSQL server logs normal fast shutdown and no ERROR/FATAL entries.
+Publication stderr has ELF-section/legacy-frame notices, not a failed load.
+Host load1 maximum14.21; aggregate four-vCPU runqueue wait80145.639379ms over
+the78.189722933s observation window, with all four endpoint reads available.
+Guest steal0 is not absence of host contention. Fixed order, shared database
+state, unequal actual elapsed windows and contention prevent a causal or
+replicated significance claim. All raw output stays in the named cohort
+directory; cohort.csv contains both full metric rows, including negative
+and mixed changes. This is a valid descriptive supporting comparison of this
+policy, not proof that IPI reduction necessarily increases application TPS.

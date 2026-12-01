@@ -1,0 +1,3 @@
+arm,job,tps,transactions,mean_ms,p50_ms,p99_ms,failed_transactions,latency_samples,initial_connection_ms,warmup_transactions,warmup_failed_transactions,warmup_tps,cal_before,cal_after,cal_delta,res_before,res_after,res_delta,ipi_delta,cal_per_transaction,res_per_transaction,ipi_per_transaction,guest_start_seconds,guest_end_seconds,guest_span_seconds
+native,3155,43285.866225,1299336,0.37,0.089,4.039,0,1299336,19.593,243004,0,48718.562509,71164,178088,106924,127,148,21,106945,0.08229126261413522,1.6162101257873253e-05,0.0823074247153931,8.63,38.69,30.06
+component,3155,43282.422337,1368489,0.37,0.122,3.266,0,1368489,51.17,142438,0,28685.177767,210428,254940,44512,175,202,27,44539,0.03252638493988626,1.9729789570833232e-05,0.032546114729457086,48.17,79.85,31.68

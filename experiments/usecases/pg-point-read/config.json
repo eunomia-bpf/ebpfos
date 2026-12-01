@@ -12,7 +12,7 @@
   "kernel_checkout_commit": "c6426300d83284b1a41d6fc039ca20944912e017",
   "image_build": false,
   "component_produced": true,
-  "comparison_cohort_run": false,
+  "comparison_cohort_run": true,
   "postgres_version": "16.4",
   "transport": "127.0.0.1 TCP",
   "scale": 1,
@@ -85,7 +85,14 @@
     },
     "cohort_job": 3155,
     "cohort_trial": "1796087361266027171",
-    "cohort_status": "submitted"
+    "cohort_status": "completed",
+    "cohort_returncode": 0,
+    "actual_loaded_programs": {
+      "trusted": 1,
+      "verified": 0
+    },
+    "published_entries": 1,
+    "restored_entries": 1
   },
   "initial_profile_decision": "No single defensible scoped function selected from this mixed profile"
 }
