@@ -51,7 +51,7 @@ struct ConstantPointerOffsets : PassInfoMixin<ConstantPointerOffsets> {
         analyses.getResult<ScalarEvolutionAnalysis>(function)) != 0;
     SmallVector<Instruction *> instructions;
     for (auto &inst:llvm::instructions(function)) instructions.push_back(&inst);
-    auto canRecover=[&]->std::optional<BaseOffset> {
+    auto canRecover=[&](Operator *op)->std::optional<BaseOffset> {
       if (!op || op->getOpcode()!=Instruction::IntToPtr) return std::nullopt;
       auto *type=cast<PointerType>(op->getType());
       if (layout.isNonIntegralPointerType(type) ||
