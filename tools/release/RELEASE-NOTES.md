@@ -48,8 +48,8 @@ Its build records state:
 | File | Content |
 |---|---|
 | `ebpfos-x86_64.tar.gz` | Full bundle: both kernels, guest userspace, compiler helpers, component catalog. Used by `ebpfos fetch`. |
-| `ebpfos-image-x86_64.tar.gz` | The kernel images only: `aot.bzImage`, `native.bzImage`, `native.btf`, `kernel.config`, `LICENSE`. |
-| `ebpfos-source.tar.gz` | Corresponding source: this repository, the Linux tree at the pinned commit (`kernel/`), and `configs/isolation-kernel.config`, the resolved configuration of `aot.bzImage`. |
+| `ebpfos-image-x86_64.tar.gz` | The kernel images only: `aot.bzImage`, `native.bzImage`, `native.btf`, `kernel.config`, `initramfs.cpio.gz`, `LICENSE`. |
+| `ebpfos-source.tar.gz` | Corresponding source: this repository without `archive/` and `experiments/` (recorded run data, 25 GB, in the git history), the Linux tree at the pinned commit (`kernel/`), and `configs/isolation-kernel.config`, the resolved configuration of `aot.bzImage`. |
 
 ## Boot it
 

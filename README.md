@@ -51,18 +51,15 @@ python3 -m pip install -e .
 ebpfos --help
 ```
 
-The packaged archive is 1,592,592,262 bytes with 10 members. Its local
-example check has run, but publication at the default
-[release download](https://github.com/eunomia-bpf/ebpfos/releases/latest/download/ebpfos-x86_64.tar.gz)
-is still outstanding: the latest-release API returned 404 on 2026-12-01.
-The bundle is attached to each release as `ebpfos-x86_64.tar.gz`
-(`tools/release/publish.sh <tag>` uploads it with `gh release create`).
-For a supplied copy of `ebpfos-x86_64.tar.gz`, set `BUNDLE_URL` to its HTTPS
-URL or an absolute `file:///.../ebpfos-x86_64.tar.gz` URL before running:
+The packaged archive is 1,592,592,262 bytes with 10 members. The release page
+https://github.com/eunomia-bpf/ebpfos/releases lists three files: `ebpfos-x86_64.tar.gz`
+(this bundle), `ebpfos-image-x86_64.tar.gz` (kernel images only) and `ebpfos-source.tar.gz`.
+`ebpfos fetch` downloads the bundle from the latest release; `--url` selects another copy
+(an HTTPS URL or an absolute `file:///.../ebpfos-x86_64.tar.gz`):
 
 ```sh
 export BUNDLE="$HOME/.local/share/ebpfos/bundle"
-ebpfos --bundle "$BUNDLE" fetch --url "$BUNDLE_URL"
+ebpfos --bundle "$BUNDLE" fetch
 cd examples/hello
 ebpfos --bundle "$BUNDLE" component build syscall.c:__x64_sys_getpgid --catalog catalog.json --out syscall.component
 ebpfos --bundle "$BUNDLE" list --catalog catalog.json
@@ -70,9 +67,7 @@ ebpfos --bundle "$BUNDLE" vm --image aot --command 'python3 run.py'
 ```
 
 Use a new `BUNDLE` directory for the first fetch, then reuse it across
-examples. Once the archive is published at the default release URL,
-`ebpfos --bundle "$BUNDLE" fetch` selects that download without `--url`.
-The build expects `syscall.component` not to exist; it preserves any earlier
+examples. The build expects `syscall.component` not to exist; it preserves any earlier
 component rather than overwriting it.
 The VM command prints the JSON observations summarized above and returns
 the guest's exit status. Logs and compressed guest output stay under `output/`.
@@ -106,7 +101,6 @@ Redis and BBR use the existing prepared compat/native packages. These
 isolation results do not establish static verification. The executable
 checks are in [runtime/tests/test_examples.py](runtime/tests/test_examples.py).
 The PostgreSQL numbers come from one functional Native/component pair.
-The public download remains outstanding.
 
 For the broader studies, browse the source recipes, configurations, and
 retained data in these directories:
