@@ -201,9 +201,8 @@ producer session has stopped. No image, kernel or guest setting changed.
 The Redis investigation found the same defect outside the original
 one-session assumption. Cancelled2125/2127-associated Python/QEMU processes
 were reparented and remained visible in2134's timed host snapshots;the queue
-listed2running jobs while4QEMUs competed. The retained first control preceded
-those descendants. Collapsed controls already occurred before the reported
-21:00Windows sleep. The2134 application gain is withheld,all data retained.
+listed2running jobs while4QEMUs ran. The retained first control preceded
+those descendants. All2134 data are retained.
 
 The terminating-signal handler cannot handle default queue SIGKILL;killpg of
 the command also misses descendants which create their own sessions. Real
