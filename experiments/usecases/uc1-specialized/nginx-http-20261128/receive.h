@@ -94,7 +94,7 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  reply = alloc_skb_fclone(MAX_TCP_HEADER + cfg->response_len, GFP_ATOMIC);
  if (!reply) goto delegate;
  reply->truesize = SKB_TRUESIZE(skb_end_offset(reply));
- if (!sk_wmem_schedule(sk, reply->truesize)) {
+ if (!sk->sk_prot || !sk_wmem_schedule(sk, reply->truesize)) {
   __kfree_skb(reply); goto delegate;
  }
  skb_reserve(reply, MAX_TCP_HEADER);

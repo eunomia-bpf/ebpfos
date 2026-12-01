@@ -129,3 +129,20 @@ for the changed component. The previous version has one verified and one
 refused program, so no verified-component cohort is run for this version.
 No new throughput or p99 observation exists.
 Raw: /workspaces/store/trees/edit-loop-native/raw/verifyfast-20261201/pointer-apache-verdicts/verifications.json.
+
+
+## Normal check after receive protocol guard, job 3188
+
+The frozen Native c6426300d8 normal check uses 4 vCPUs and 2048 MiB,
+--verify-only, with no trusted retry. tcp_close is accepted; inet_accept
+is refused at instruction 757, category pointer_provenance. Each component
+therefore has one accepted and one refused program. Complete checker text
+and program summaries are retained in check-3188/. The reported access is
+sk_has_account in kernel/include/net/sock.h:1574, inlined into
+sk_wmem_schedule after reply allocation. The common receive source now
+checks sk->sk_prot in the same expression before calling the unchanged
+allocation-accounting predicate. A null protocol frees the unqueued reply
+and delegates the untouched request. This source adjustment has passed
+the existing producer host dry run; guest acceptance is pending. No kernel,
+checker, image, workload or Native base was changed. No new cohort,
+throughput, p99 or reply-comparison result exists for this version.
