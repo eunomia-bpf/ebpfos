@@ -2,10 +2,10 @@
 import json,time
 from pathlib import Path
 ROOT=Path('/sys/kernel/tracing')
-KPROBES=['tcp_sendmsg sk=%di size=%dx','tcp_recvmsg sk=%di','sock_def_readable sk=%di','tcp_write_xmit sk=%di mss=%si nonagle=%dx',
- 'ip_queue_xmit sk=%di','tcp_rcv_established sk=%di skb=%si','tcp_add_backlog sk=%di skb=%si','release_sock sk=%di','tcp_release_cb sk=%di',
- 'tcp_send_delayed_ack sk=%di','tcp_send_ack sk=%di','tcp_delack_timer_handler sk=%di','tcp_write_timer_handler sk=%di',
- 'inet_csk_accept sk=%di','tcp_v4_connect sk=%di','ep_poll ep=%di','do_sys_poll','do_select','__sys_sendto fd=%di','__sys_recvfrom fd=%di']
+KPROBES=['tcp_sendmsg sk=$arg1:x64 size=$arg3:x64','tcp_recvmsg sk=$arg1:x64','sock_def_readable sk=$arg1:x64','tcp_write_xmit sk=$arg1:x64 mss=$arg2:x64 nonagle=$arg3:x64',
+ 'ip_queue_xmit sk=$arg1:x64','tcp_rcv_established sk=$arg1:x64 skb=$arg2:x64','tcp_add_backlog sk=$arg1:x64 skb=$arg2:x64','release_sock sk=$arg1:x64','tcp_release_cb sk=$arg1:x64',
+ 'tcp_send_delayed_ack sk=$arg1:x64','tcp_send_ack sk=$arg1:x64','tcp_delack_timer_handler sk=$arg1:x64','tcp_write_timer_handler sk=$arg1:x64',
+ 'inet_csk_accept sk=$arg1:x64','tcp_v4_connect sk=$arg1:x64','ep_poll ep=$arg1:x64','do_sys_poll','do_select','__sys_sendto fd=$arg1:x64','__sys_recvfrom fd=$arg1:x64']
 EVENTS=['tcp/tcp_probe','tcp/tcp_retransmit_skb','tcp/tcp_send_reset','tcp/tcp_receive_reset','tcp/tcp_destroy_sock','sock/inet_sock_set_state','sched/sched_wakeup','sched/sched_switch']
 FILTERS={'sched/sched_wakeup':'comm == "dnsperf"','sched/sched_switch':'prev_comm == "dnsperf" || next_comm == "dnsperf"'}
 def write(name,value):
@@ -33,4 +33,7 @@ def window(delay,length,out):
  """Trace `length` seconds starting `delay` seconds from now; write the trace and the probe status under `out`."""
  status=setup();time.sleep(delay);write('tracing_on','1');time.sleep(length);write('tracing_on','0')
  text=(ROOT/'trace').read_text();(out/'stall.trace').write_text(text)
+ status['tracing_on_after']=(ROOT/'tracing_on').read_text().strip()
+ status['error_log']=(ROOT/'error_log').read_text()[-3000:] if (ROOT/'error_log').exists() else None
+ status['enabled']={e:(ROOT/('events/%s/enable'%e)).read_text().strip() for e in EVENTS if (ROOT/('events/%s/enable'%e)).exists()}
  status['lines']=text.count('\n');(out/'stall-trace.json').write_text(json.dumps(status,indent=1)+'\n')
