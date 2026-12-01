@@ -1,0 +1,7 @@
+arm,tps,transactions,failed_transactions,latency_samples,malformed_log_rows,benchmark_rc,launch_rc,done,stderr,p50_ms,p99_ms,clients,host,cal_delta,res_delta,ipi_delta,cal_per_transaction,res_per_transaction,ipi_per_transaction
+native,26878.550559,806362.0,0.0,806362,0,0,0,done,"pgbench: setting random seed to 42
+",0.054,9.497,"{'clients': {'pgbench': ['0::/']}, 'servers': {'postgres-point-read': ['22']}}","{'load1_max': 9.39, 'wait_ms': 60745.875423, 'samples': 25, 'span_s': 28.774485383}",117809,52,117861,0.14609939456472404,6.448716581386524e-05,0.1461638817305379
+component,22540.991475,675118.0,0.0,675118,0,0,0,done,"pgbench: setting random seed to 42
+",0.063,11.267,"{'clients': {'pgbench': ['0::/']}, 'servers': {'postgres-point-read': ['22']}}","{'load1_max': 18.78, 'wait_ms': 63668.938578, 'samples': 21, 'span_s': 27.536926606}",71643,34,71677,0.10611922656483755,5.036156642246244e-05,0.10616958813126001
+native2,21466.630502,642814.0,0.0,642814,0,0,0,done,"pgbench: setting random seed to 42
+",0.061,10.794,"{'clients': {'pgbench': ['0::/']}, 'servers': {'postgres-point-read': ['22']}}","{'load1_max': 24.09, 'wait_ms': 66659.781275, 'samples': 22, 'span_s': 28.358297146}",69713,34,69747,0.10844972262582955,5.289243855920997e-05,0.10850261506438877
