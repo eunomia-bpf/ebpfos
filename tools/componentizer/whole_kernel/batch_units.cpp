@@ -535,10 +535,12 @@ int main(int argc, char **argv) {
     }
   }
   std::string manifestPath = Out + "/functions-" + std::to_string(Shard) + ".tsv";
-  SmallString<256> pendingManifest;
+  // The pending name is fixed so a streaming consumer reads each row as soon
+  // as its body is ready; the final name appears only when all bodies finish.
+  std::string pendingManifest = manifestPath + ".pending";
   int manifestDescriptor;
-  ec = sys::fs::createUniqueFile(Twine(manifestPath) + ".pending-%%%%%%",
-      manifestDescriptor, pendingManifest);
+  ec = sys::fs::openFileForWrite(pendingManifest, manifestDescriptor,
+      sys::fs::CD_CreateAlways, sys::fs::OF_None);
   if (ec) { errs() << ec.message(); return 1; }
   // Make consumes the final TSV as the completed extraction target. Keep
   // interrupted progress beside it until every selected body is written.

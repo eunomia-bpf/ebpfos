@@ -89,8 +89,13 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                                         stream.write(ready)
                                         stream.flush()
                                     if table is None:
-                                        table = csv.DictReader(resources.enter_context(
-                                            (extracted/f'functions-{shard}.tsv').open()), delimiter='\t')
+                                        # The producer renames its pending manifest when it finishes, which can
+                                        # precede this first read.
+                                        try:
+                                            handle = (extracted/f'functions-{shard}.tsv.pending').open()
+                                        except FileNotFoundError:
+                                            handle = (extracted/f'functions-{shard}.tsv').open()
+                                        table = csv.DictReader(resources.enter_context(handle), delimiter='\t')
                                     publish(next(table))
                             code = process.wait()
                             return subprocess.CalledProcessError(code, argv) if code else None
