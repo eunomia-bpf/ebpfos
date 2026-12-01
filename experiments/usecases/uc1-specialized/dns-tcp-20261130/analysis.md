@@ -145,3 +145,27 @@ and delegates the untouched request. This source adjustment has passed
 the existing producer host dry run; guest acceptance is pending. No kernel,
 checker, image, workload or Native base was changed. No new cohort,
 throughput, p99 or reply-comparison result exists for this version.
+
+
+## Verified-tier cohort 3248, 2026-12-01
+
+Job 3248 (Unbound TCP, DNSperf 4 clients/4 outstanding, nginx Native neighbour). Native against Native plus the verified component, five alternating 30 s pairs, same Native kernel c6426300d8, 4 vCPU/2048 MiB guest and workload as the 11-30 cohort; package verified-package-unbound (image.tsv requests verified for inet_accept and tcp_close; census = check 3245). Output T/raw/verifyfast-20261201/cohort-verified-unbound. Returncode 0, complete=True, all five pairs valid=True.
+
+|Arm|primary queries/s|primary p99 ms|neighbour req/s|neighbour p99 ms|requests|host load1 max|
+|---|---:|---:|---:|---:|---:|---:|
+|0 candidate|9471.282424|n/a|30993.61|8.41|284143|19.92|
+|0 control|893.618678|n/a|32622.09|11.25|26809|21.44|
+|1 candidate|8850.584042|n/a|32381.62|10.32|265525|18.81|
+|1 control|764.61689|n/a|33332.52|13.06|22940|19.75|
+|2 candidate|7933.51773|n/a|32154.79|9.34|238027|17.8|
+|2 control|595.158017|n/a|34109.19|10.23|17855|18.82|
+|3 candidate|8883.388111|n/a|31595.67|11.4|266507|17.89|
+|3 control|591.425546|n/a|36483.82|9.26|17743|17.95|
+|4 candidate|9376.732138|n/a|30693.42|12.33|281310|18.76|
+|4 control|1063.899714|n/a|33950.92|8.18|31918|18.19|
+
+Medians: Native 764.62 queries/s, Native plus component 8883.39 queries/s (per-pair ratios 10.60, 11.58, 13.33, 15.02, 8.81, median 11.575); median paired difference 8291.96 queries/s. Neighbour medians 33950.92 / 31595.67 req/s. Tier counts in all five candidate arms: loaded verified 2, trusted 0, native 0 (inet_accept verified, tcp_close verified); publication/restoration 2/2, errors 0/0, refused 0, pipeline bugs 0; integrity mismatches 0 and every before/after Native-versus-actual reply comparison equal; shutdown 0, final socket entries 0. Candidate fast-path share (hits/requests) 1.0000, 1.0000, 1.0000, 1.0000, 1.0000. Host load1 max 17.8 to 21.4 with vCPU run-queue waits of 6 to 62 s per window and no outlier exclusion; the Native and candidate arms alternate under these conditions, and the paired differences carry that spread.
+
+DNSperf: queries lost 0 in every arm, response codes NOERROR 100%; candidate mean latency 0.078 ms against 0.298 ms Native in pair 0 (p99 not provided by this DNSperf build).
+
+Earlier 11-30 cohort: median paired ratio 8.012x, paired increase 7816.24 queries/s (2 trusted, 0 verified). The one cohort stands as recorded; no rerun is queued. Rates cross jobs differ by host conditions, so no change is attributed to verification itself.

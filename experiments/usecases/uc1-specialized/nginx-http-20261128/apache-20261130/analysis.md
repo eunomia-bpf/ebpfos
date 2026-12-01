@@ -146,3 +146,25 @@ and delegates the untouched request. This source adjustment has passed
 the existing producer host dry run; guest acceptance is pending. No kernel,
 checker, image, workload or Native base was changed. No new cohort,
 throughput, p99 or reply-comparison result exists for this version.
+
+
+## Verified-tier cohort 3246, 2026-12-01
+
+Job 3246 (Apache event MPM, wrk 4 threads/32 connections/30 s, nginx Native neighbour on 8081). Native against Native plus the verified component, five alternating 30 s pairs, same Native kernel c6426300d8, 4 vCPU/2048 MiB guest and workload as the 11-30 cohort; package verified-package-apache (image.tsv requests verified for inet_accept and tcp_close; census = check 3243). Output T/raw/verifyfast-20261201/cohort-verified-apache. Returncode 0, complete=True, all five pairs valid=True.
+
+|Arm|primary req/s|primary p99 ms|neighbour req/s|neighbour p99 ms|requests|host load1 max|
+|---|---:|---:|---:|---:|---:|---:|
+|0 candidate|53354.19|28.86|10581.78|56.52|1605810|19.6|
+|0 control|4834.73|76.77|8508.9|59.61|145405|18.42|
+|1 candidate|52479.85|33.36|10582.61|59.81|1579035|21.05|
+|1 control|5487.8|51.58|8595.83|42.98|165005|21.49|
+|2 candidate|59250.28|22.34|12669.13|40.16|1782302|21.12|
+|2 control|5439.67|68.88|9211.82|38.59|163687|20.23|
+|3 candidate|60954.43|28.96|12214.09|50.16|1834710|21.68|
+|3 control|5336.4|53.86|9692.82|37.51|160791|21.89|
+|4 candidate|76924.99|12.71|16575.24|24.0|2315028|21.24|
+|4 control|5638.04|52.38|10550.88|36.65|169614|22.4|
+
+Medians: Native 5439.67 req/s, Native plus component 59250.28 req/s (per-pair ratios 11.04, 9.56, 10.89, 11.42, 13.64, median 11.036); median paired difference 53810.61 req/s, median paired p99 difference -39.67 ms. Neighbour medians 9211.82 / 12214.09 req/s. Tier counts in all five candidate arms: loaded verified 2, trusted 0, native 0 (inet_accept verified, tcp_close verified); publication/restoration 2/2, errors 0/0, refused 0, pipeline bugs 0; integrity mismatches 0 and every before/after Native-versus-actual reply comparison equal; shutdown 0, final socket entries 0. Candidate fast-path share (hits/requests) 1.0000, 0.9952, 1.0000, 0.9947, 1.0000. Host load1 max 18.4 to 22.4 with vCPU run-queue waits of 6 to 62 s per window and no outlier exclusion; the Native and candidate arms alternate under these conditions, and the paired differences carry that spread.
+
+Earlier 11-30 cohort (trusted inet_accept + tcp_close, nginx package): Native pair medians 8.46k to 14.16k req/s, Native plus component 95.9k to 99.6k req/s (p99 2.3 to 3.1 ms); job 3088 single window with verified tcp_close and trusted inet_accept: 55,699.48 req/s, p99 14.91 ms. The one cohort stands as recorded; no rerun is queued. Rates cross jobs differ by host conditions, so no change is attributed to verification itself.
