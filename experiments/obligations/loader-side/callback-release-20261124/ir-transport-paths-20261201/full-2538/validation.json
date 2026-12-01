@@ -1,0 +1,21 @@
+{
+  "graph_files": 692,
+  "copied_graph_hash_disagreements": [],
+  "graph_nodes_equal_reader": true,
+  "graph_edges_equal_reader": true,
+  "terminal_kinds_equal_reader": true,
+  "all_other_user_opcodes": {
+    "42": 175
+  },
+  "callback_count_deltas": [
+    {
+      "module": 598,
+      "callback": "ext4_get_block",
+      "first_uses": 3,
+      "terminals": 2
+    }
+  ],
+  "total_terminal_records": 77566,
+  "path_diagnostics": 0,
+  "scope": "Observation data/hash/count consistency only; no admission or loading"
+}

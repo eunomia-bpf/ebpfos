@@ -35,10 +35,15 @@ runs a guest or changes the original export. No CC/LD/AR steps occur.
 The optional `--ir-follow-transports` report is not a loader decision,
 admission check, ownership classifier or full escape proof.
 
-Next is one host-only full read of the same 692 retained modules used by
+The planned full read uses the same 692 retained modules used by
 2519, with four workers, the existing 12 GiB address-space bound and an
 explicit CLI dry run. Record exact globals and terminal consumers by their
 actual IR; do not treat unnamed or unexpected consumers as compiler
 metadata. All original 77,567 first-use rows and inventory counts will be
-compared separately. Actual full results and ended worker build counts
-await that job. Images, benchmark settings and paper stay unchanged.
+compared separately. The completed result is in
+[full-2538](full-2538/analysis.md): 692 modules, zero reader errors, all
+77,567 original first-use rows byte-identical, and 53/53 original ELF
+store rows with explicit IR paths. All 76,066 global terminals reach
+llvm.compiler.used; 1,500 instruction terminals remain separate. The ended
+worker has zero CC/LD/AR lines. Images, benchmark settings and paper stay
+unchanged; this is not a memory-alias or object-lifetime closure proof.

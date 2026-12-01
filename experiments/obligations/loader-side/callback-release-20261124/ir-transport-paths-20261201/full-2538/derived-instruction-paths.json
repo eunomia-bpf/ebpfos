@@ -1,0 +1,1494 @@
+[
+  {
+    "module": 98,
+    "record": "terminal",
+    "root": 153,
+    "callback": "ext4_get_block",
+    "declaration": true,
+    "terminal": "call_argument",
+    "node": 155,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      153,
+      154,
+      155
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 153,
+        "value_kind": 5,
+        "name": "ext4_get_block",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": true
+      },
+      {
+        "record": "node",
+        "node": 154,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_generic_write_inline_data",
+        "ir": "  %470 = phi ptr [ @ext4_get_block, %468 ], [ @ext4_get_block_unwritten, %460 ]"
+      },
+      {
+        "record": "node",
+        "node": 155,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_generic_write_inline_data",
+        "ir": "  %471 = call i32 @ext4_block_write_begin(ptr noundef %230, ptr noundef %237, i64 noundef 0, i32 noundef %256, ptr noundef nonnull %470) #50, !dbg !43733"
+      }
+    ]
+  },
+  {
+    "module": 98,
+    "record": "terminal",
+    "root": 156,
+    "callback": "ext4_get_block_unwritten",
+    "declaration": true,
+    "terminal": "call_argument",
+    "node": 155,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      156,
+      154,
+      155
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 156,
+        "value_kind": 5,
+        "name": "ext4_get_block_unwritten",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": true
+      },
+      {
+        "record": "node",
+        "node": 154,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_generic_write_inline_data",
+        "ir": "  %470 = phi ptr [ @ext4_get_block, %468 ], [ @ext4_get_block_unwritten, %460 ]"
+      },
+      {
+        "record": "node",
+        "node": 155,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_generic_write_inline_data",
+        "ir": "  %471 = call i32 @ext4_block_write_begin(ptr noundef %230, ptr noundef %237, i64 noundef 0, i32 noundef %256, ptr noundef nonnull %470) #50, !dbg !43733"
+      }
+    ]
+  },
+  {
+    "module": 143,
+    "record": "terminal",
+    "root": 136,
+    "callback": "disable_8259A_irq",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 138,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      136,
+      137,
+      138
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 136,
+        "value_kind": 5,
+        "name": "disable_8259A_irq",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 137,
+        "value_kind": 24,
+        "name": "mask_and_ack_8259A.disable_8259A_irq",
+        "opcode": 44,
+        "containing_function": "init_8259A",
+        "ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !27833"
+      },
+      {
+        "record": "node",
+        "node": 138,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "init_8259A",
+        "ir": "  store ptr %mask_and_ack_8259A.disable_8259A_irq, ptr getelementptr inbounds (%struct.irq_chip, ptr @i8259A_chip, i64 0, i32 7), align 8, !dbg !27868"
+      }
+    ]
+  },
+  {
+    "module": 143,
+    "record": "terminal",
+    "root": 238,
+    "callback": "mask_and_ack_8259A",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 138,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      238,
+      137,
+      138
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 238,
+        "value_kind": 5,
+        "name": "mask_and_ack_8259A",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 137,
+        "value_kind": 24,
+        "name": "mask_and_ack_8259A.disable_8259A_irq",
+        "opcode": 44,
+        "containing_function": "init_8259A",
+        "ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !27833"
+      },
+      {
+        "record": "node",
+        "node": 138,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "init_8259A",
+        "ir": "  store ptr %mask_and_ack_8259A.disable_8259A_irq, ptr getelementptr inbounds (%struct.irq_chip, ptr @i8259A_chip, i64 0, i32 7), align 8, !dbg !27868"
+      }
+    ]
+  },
+  {
+    "module": 143,
+    "record": "terminal",
+    "root": 396,
+    "callback": "start_secondary",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 398,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      396,
+      397,
+      398
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 396,
+        "value_kind": 5,
+        "name": "start_secondary",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 397,
+        "value_kind": 10,
+        "name": "",
+        "opcode": null,
+        "containing_function": "",
+        "ir": "i64 ptrtoint (ptr @start_secondary to i64)"
+      },
+      {
+        "record": "node",
+        "node": 398,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "native_kick_ap",
+        "ir": "  store i64 ptrtoint (ptr @start_secondary to i64), ptr @initial_code, align 8, !dbg !29797"
+      }
+    ]
+  },
+  {
+    "module": 222,
+    "record": "terminal",
+    "root": 330,
+    "callback": "disable_8259A_irq",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 332,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      330,
+      331,
+      332
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 330,
+        "value_kind": 5,
+        "name": "disable_8259A_irq",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 331,
+        "value_kind": 24,
+        "name": "mask_and_ack_8259A.disable_8259A_irq",
+        "opcode": 44,
+        "containing_function": "init_8259A",
+        "ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !82063"
+      },
+      {
+        "record": "node",
+        "node": 332,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "init_8259A",
+        "ir": "  store ptr %mask_and_ack_8259A.disable_8259A_irq, ptr getelementptr inbounds (%struct.irq_chip, ptr @i8259A_chip, i64 0, i32 7), align 8, !dbg !82098"
+      }
+    ]
+  },
+  {
+    "module": 222,
+    "record": "terminal",
+    "root": 620,
+    "callback": "mask_and_ack_8259A",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 332,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      620,
+      331,
+      332
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 620,
+        "value_kind": 5,
+        "name": "mask_and_ack_8259A",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 331,
+        "value_kind": 24,
+        "name": "mask_and_ack_8259A.disable_8259A_irq",
+        "opcode": 44,
+        "containing_function": "init_8259A",
+        "ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !82063"
+      },
+      {
+        "record": "node",
+        "node": 332,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "init_8259A",
+        "ir": "  store ptr %mask_and_ack_8259A.disable_8259A_irq, ptr getelementptr inbounds (%struct.irq_chip, ptr @i8259A_chip, i64 0, i32 7), align 8, !dbg !82098"
+      }
+    ]
+  },
+  {
+    "module": 222,
+    "record": "terminal",
+    "root": 861,
+    "callback": "start_secondary",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 863,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      861,
+      862,
+      863
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 861,
+        "value_kind": 5,
+        "name": "start_secondary",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 862,
+        "value_kind": 10,
+        "name": "",
+        "opcode": null,
+        "containing_function": "",
+        "ir": "i64 ptrtoint (ptr @start_secondary to i64)"
+      },
+      {
+        "record": "node",
+        "node": 863,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "native_kick_ap",
+        "ir": "  store i64 ptrtoint (ptr @start_secondary to i64), ptr @initial_code, align 8, !dbg !84027"
+      }
+    ]
+  },
+  {
+    "module": 251,
+    "record": "terminal",
+    "root": 180,
+    "callback": "disable_8259A_irq",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 182,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      180,
+      181,
+      182
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 180,
+        "value_kind": 5,
+        "name": "disable_8259A_irq",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 181,
+        "value_kind": 24,
+        "name": "mask_and_ack_8259A.disable_8259A_irq",
+        "opcode": 44,
+        "containing_function": "init_8259A",
+        "ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !63456"
+      },
+      {
+        "record": "node",
+        "node": 182,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "init_8259A",
+        "ir": "  store ptr %mask_and_ack_8259A.disable_8259A_irq, ptr getelementptr inbounds (%struct.irq_chip, ptr @i8259A_chip, i64 0, i32 7), align 8, !dbg !63491"
+      }
+    ]
+  },
+  {
+    "module": 251,
+    "record": "terminal",
+    "root": 353,
+    "callback": "mask_and_ack_8259A",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 182,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      353,
+      181,
+      182
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 353,
+        "value_kind": 5,
+        "name": "mask_and_ack_8259A",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 181,
+        "value_kind": 24,
+        "name": "mask_and_ack_8259A.disable_8259A_irq",
+        "opcode": 44,
+        "containing_function": "init_8259A",
+        "ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !63456"
+      },
+      {
+        "record": "node",
+        "node": 182,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "init_8259A",
+        "ir": "  store ptr %mask_and_ack_8259A.disable_8259A_irq, ptr getelementptr inbounds (%struct.irq_chip, ptr @i8259A_chip, i64 0, i32 7), align 8, !dbg !63491"
+      }
+    ]
+  },
+  {
+    "module": 251,
+    "record": "terminal",
+    "root": 534,
+    "callback": "start_secondary",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 536,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      534,
+      535,
+      536
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 534,
+        "value_kind": 5,
+        "name": "start_secondary",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 535,
+        "value_kind": 10,
+        "name": "",
+        "opcode": null,
+        "containing_function": "",
+        "ir": "i64 ptrtoint (ptr @start_secondary to i64)"
+      },
+      {
+        "record": "node",
+        "node": 536,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "native_kick_ap",
+        "ir": "  store i64 ptrtoint (ptr @start_secondary to i64), ptr @initial_code, align 8, !dbg !65420"
+      }
+    ]
+  },
+  {
+    "module": 268,
+    "record": "terminal",
+    "root": 153,
+    "callback": "ext4_get_block",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 155,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      153,
+      154,
+      155
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 153,
+        "value_kind": 5,
+        "name": "ext4_get_block",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 154,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_convert_inline_data_to_extent",
+        "ir": "  %279 = phi ptr [ @ext4_get_block, %277 ], [ @ext4_get_block_unwritten, %269 ]"
+      },
+      {
+        "record": "node",
+        "node": 155,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_convert_inline_data_to_extent",
+        "ir": "  %280 = call i32 @ext4_block_write_begin(ptr noundef %49, ptr noundef %56, i64 noundef 0, i32 noundef %75, ptr noundef nonnull %279) #46, !dbg !44137"
+      }
+    ]
+  },
+  {
+    "module": 268,
+    "record": "terminal",
+    "root": 157,
+    "callback": "ext4_get_block_unwritten",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 155,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      157,
+      154,
+      155
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 157,
+        "value_kind": 5,
+        "name": "ext4_get_block_unwritten",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 154,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_convert_inline_data_to_extent",
+        "ir": "  %279 = phi ptr [ @ext4_get_block, %277 ], [ @ext4_get_block_unwritten, %269 ]"
+      },
+      {
+        "record": "node",
+        "node": 155,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_convert_inline_data_to_extent",
+        "ir": "  %280 = call i32 @ext4_block_write_begin(ptr noundef %49, ptr noundef %56, i64 noundef 0, i32 noundef %75, ptr noundef nonnull %279) #46, !dbg !44137"
+      }
+    ]
+  },
+  {
+    "module": 317,
+    "record": "terminal",
+    "root": 109,
+    "callback": "end_buffer_read_sync",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 111,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      109,
+      110,
+      111
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 109,
+        "value_kind": 5,
+        "name": "end_buffer_read_sync",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 110,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 46,
+        "containing_function": "ext4_read_bh",
+        "ir": "  %31 = select i1 %30, ptr @end_buffer_read_sync, ptr %2, !dbg !28431"
+      },
+      {
+        "record": "node",
+        "node": 111,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "ext4_read_bh",
+        "ir": "  store ptr %31, ptr %32, align 8, !dbg !28434, !ebpfos.btf.access !28435"
+      }
+    ]
+  },
+  {
+    "module": 319,
+    "record": "terminal",
+    "root": 96,
+    "callback": "end_buffer_read_sync",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 98,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      96,
+      97,
+      98
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 96,
+        "value_kind": 5,
+        "name": "end_buffer_read_sync",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 97,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 46,
+        "containing_function": "ext4_read_bh_nowait",
+        "ir": "  %31 = select i1 %30, ptr @end_buffer_read_sync, ptr %2, !dbg !24259"
+      },
+      {
+        "record": "node",
+        "node": 98,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "ext4_read_bh_nowait",
+        "ir": "  store ptr %31, ptr %32, align 8, !dbg !24262, !ebpfos.btf.access !24263"
+      }
+    ]
+  },
+  {
+    "module": 387,
+    "record": "terminal",
+    "root": 92,
+    "callback": "ext4_get_block",
+    "declaration": true,
+    "terminal": "call_argument",
+    "node": 94,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      92,
+      93,
+      94
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 92,
+        "value_kind": 5,
+        "name": "ext4_get_block",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": true
+      },
+      {
+        "record": "node",
+        "node": 93,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_try_to_write_inline_data",
+        "ir": "  %288 = phi ptr [ @ext4_get_block, %286 ], [ @ext4_get_block_unwritten, %278 ]"
+      },
+      {
+        "record": "node",
+        "node": 94,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_try_to_write_inline_data",
+        "ir": "  %289 = call i32 @ext4_block_write_begin(ptr noundef %58, ptr noundef %65, i64 noundef 0, i32 noundef %84, ptr noundef nonnull %288) #41, !dbg !24684"
+      }
+    ]
+  },
+  {
+    "module": 387,
+    "record": "terminal",
+    "root": 95,
+    "callback": "ext4_get_block_unwritten",
+    "declaration": true,
+    "terminal": "call_argument",
+    "node": 94,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      95,
+      93,
+      94
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 95,
+        "value_kind": 5,
+        "name": "ext4_get_block_unwritten",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": true
+      },
+      {
+        "record": "node",
+        "node": 93,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_try_to_write_inline_data",
+        "ir": "  %288 = phi ptr [ @ext4_get_block, %286 ], [ @ext4_get_block_unwritten, %278 ]"
+      },
+      {
+        "record": "node",
+        "node": 94,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_try_to_write_inline_data",
+        "ir": "  %289 = call i32 @ext4_block_write_begin(ptr noundef %58, ptr noundef %65, i64 noundef 0, i32 noundef %84, ptr noundef nonnull %288) #41, !dbg !24684"
+      }
+    ]
+  },
+  {
+    "module": 454,
+    "record": "terminal",
+    "root": 122,
+    "callback": "str2hashbuf_signed",
+    "declaration": false,
+    "terminal": "call_callee",
+    "node": 125,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      122,
+      124,
+      125
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 122,
+        "value_kind": 5,
+        "name": "str2hashbuf_signed",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 124,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4fs_dirhash",
+        "ir": "  %70 = phi ptr [ @str2hashbuf_signed, %.loopexit5 ], [ @str2hashbuf_unsigned, %68 ], !dbg !16212"
+      },
+      {
+        "record": "node",
+        "node": 125,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4fs_dirhash",
+        "ir": "  call void %70(ptr noundef %81, i32 noundef %82, ptr noundef nonnull %5, i32 noundef 8) #39, !dbg !16309, !callees !16311"
+      }
+    ]
+  },
+  {
+    "module": 454,
+    "record": "terminal",
+    "root": 122,
+    "callback": "str2hashbuf_signed",
+    "declaration": false,
+    "terminal": "call_callee",
+    "node": 126,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      122,
+      123,
+      126
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 122,
+        "value_kind": 5,
+        "name": "str2hashbuf_signed",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 123,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4fs_dirhash",
+        "ir": "  %260 = phi ptr [ @str2hashbuf_signed, %.loopexit5 ], [ @str2hashbuf_unsigned, %258 ], !dbg !16212"
+      },
+      {
+        "record": "node",
+        "node": 126,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4fs_dirhash",
+        "ir": "  call void %260(ptr noundef %267, i32 noundef %268, ptr noundef nonnull %5, i32 noundef 4) #39, !dbg !16417, !callees !16311"
+      }
+    ]
+  },
+  {
+    "module": 454,
+    "record": "terminal",
+    "root": 127,
+    "callback": "str2hashbuf_unsigned",
+    "declaration": false,
+    "terminal": "call_callee",
+    "node": 125,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      127,
+      124,
+      125
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 127,
+        "value_kind": 5,
+        "name": "str2hashbuf_unsigned",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 124,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4fs_dirhash",
+        "ir": "  %70 = phi ptr [ @str2hashbuf_signed, %.loopexit5 ], [ @str2hashbuf_unsigned, %68 ], !dbg !16212"
+      },
+      {
+        "record": "node",
+        "node": 125,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4fs_dirhash",
+        "ir": "  call void %70(ptr noundef %81, i32 noundef %82, ptr noundef nonnull %5, i32 noundef 8) #39, !dbg !16309, !callees !16311"
+      }
+    ]
+  },
+  {
+    "module": 454,
+    "record": "terminal",
+    "root": 127,
+    "callback": "str2hashbuf_unsigned",
+    "declaration": false,
+    "terminal": "call_callee",
+    "node": 126,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      127,
+      123,
+      126
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 127,
+        "value_kind": 5,
+        "name": "str2hashbuf_unsigned",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 123,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4fs_dirhash",
+        "ir": "  %260 = phi ptr [ @str2hashbuf_signed, %.loopexit5 ], [ @str2hashbuf_unsigned, %258 ], !dbg !16212"
+      },
+      {
+        "record": "node",
+        "node": 126,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4fs_dirhash",
+        "ir": "  call void %260(ptr noundef %267, i32 noundef %268, ptr noundef nonnull %5, i32 noundef 4) #39, !dbg !16417, !callees !16311"
+      }
+    ]
+  },
+  {
+    "module": 482,
+    "record": "terminal",
+    "root": 124,
+    "callback": "disable_8259A_irq",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 126,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      124,
+      125,
+      126
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 124,
+        "value_kind": 5,
+        "name": "disable_8259A_irq",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 125,
+        "value_kind": 24,
+        "name": "mask_and_ack_8259A.disable_8259A_irq",
+        "opcode": 44,
+        "containing_function": "init_8259A",
+        "ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !33169"
+      },
+      {
+        "record": "node",
+        "node": 126,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "init_8259A",
+        "ir": "  store ptr %mask_and_ack_8259A.disable_8259A_irq, ptr getelementptr inbounds (%struct.irq_chip, ptr @i8259A_chip, i64 0, i32 7), align 8, !dbg !33204"
+      }
+    ]
+  },
+  {
+    "module": 482,
+    "record": "terminal",
+    "root": 224,
+    "callback": "mask_and_ack_8259A",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 126,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      224,
+      125,
+      126
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 224,
+        "value_kind": 5,
+        "name": "mask_and_ack_8259A",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 125,
+        "value_kind": 24,
+        "name": "mask_and_ack_8259A.disable_8259A_irq",
+        "opcode": 44,
+        "containing_function": "init_8259A",
+        "ir": "  %mask_and_ack_8259A.disable_8259A_irq = phi ptr [ @mask_and_ack_8259A, %9 ], [ @disable_8259A_irq, %7 ], !dbg !33169"
+      },
+      {
+        "record": "node",
+        "node": 126,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "init_8259A",
+        "ir": "  store ptr %mask_and_ack_8259A.disable_8259A_irq, ptr getelementptr inbounds (%struct.irq_chip, ptr @i8259A_chip, i64 0, i32 7), align 8, !dbg !33204"
+      }
+    ]
+  },
+  {
+    "module": 482,
+    "record": "terminal",
+    "root": 375,
+    "callback": "start_secondary",
+    "declaration": false,
+    "terminal": "store_value",
+    "node": 377,
+    "operand_indices": [
+      0
+    ],
+    "path": [
+      375,
+      376,
+      377
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 375,
+        "value_kind": 5,
+        "name": "start_secondary",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 376,
+        "value_kind": 10,
+        "name": "",
+        "opcode": null,
+        "containing_function": "",
+        "ir": "i64 ptrtoint (ptr @start_secondary to i64)"
+      },
+      {
+        "record": "node",
+        "node": 377,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 28,
+        "containing_function": "native_kick_ap",
+        "ir": "  store i64 ptrtoint (ptr @start_secondary to i64), ptr @initial_code, align 8, !dbg !35133"
+      }
+    ]
+  },
+  {
+    "module": 582,
+    "record": "terminal",
+    "root": 231,
+    "callback": "ext4_get_block",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 236,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      231,
+      235,
+      236
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 231,
+        "value_kind": 5,
+        "name": "ext4_get_block",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 235,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %215 = phi ptr [ @ext4_get_block, %213 ], [ @ext4_get_block_unwritten, %205 ]"
+      },
+      {
+        "record": "node",
+        "node": 236,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %216 = call i32 @ext4_block_write_begin(ptr noundef %171, ptr noundef %91, i64 noundef %2, i32 noundef %127, ptr noundef nonnull %215) #74, !dbg !60762"
+      }
+    ]
+  },
+  {
+    "module": 582,
+    "record": "terminal",
+    "root": 238,
+    "callback": "ext4_get_block_unwritten",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 236,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      238,
+      235,
+      236
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 238,
+        "value_kind": 5,
+        "name": "ext4_get_block_unwritten",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 235,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %215 = phi ptr [ @ext4_get_block, %213 ], [ @ext4_get_block_unwritten, %205 ]"
+      },
+      {
+        "record": "node",
+        "node": 236,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %216 = call i32 @ext4_block_write_begin(ptr noundef %171, ptr noundef %91, i64 noundef %2, i32 noundef %127, ptr noundef nonnull %215) #74, !dbg !60762"
+      }
+    ]
+  },
+  {
+    "module": 586,
+    "record": "terminal",
+    "root": 267,
+    "callback": "ext4_get_block",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 272,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      267,
+      268,
+      272
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 267,
+        "value_kind": 5,
+        "name": "ext4_get_block",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 268,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %215 = phi ptr [ @ext4_get_block, %213 ], [ @ext4_get_block_unwritten, %205 ]"
+      },
+      {
+        "record": "node",
+        "node": 272,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %216 = call i32 @ext4_block_write_begin(ptr noundef %171, ptr noundef %91, i64 noundef %2, i32 noundef %127, ptr noundef nonnull %215) #76, !dbg !64699"
+      }
+    ]
+  },
+  {
+    "module": 586,
+    "record": "terminal",
+    "root": 274,
+    "callback": "ext4_get_block_unwritten",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 272,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      274,
+      268,
+      272
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 274,
+        "value_kind": 5,
+        "name": "ext4_get_block_unwritten",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 268,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %215 = phi ptr [ @ext4_get_block, %213 ], [ @ext4_get_block_unwritten, %205 ]"
+      },
+      {
+        "record": "node",
+        "node": 272,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %216 = call i32 @ext4_block_write_begin(ptr noundef %171, ptr noundef %91, i64 noundef %2, i32 noundef %127, ptr noundef nonnull %215) #76, !dbg !64699"
+      }
+    ]
+  },
+  {
+    "module": 598,
+    "record": "terminal",
+    "root": 184,
+    "callback": "ext4_get_block",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 187,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      184,
+      186,
+      185,
+      187
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 184,
+        "value_kind": 5,
+        "name": "ext4_get_block",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 186,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 46,
+        "containing_function": "ext4_page_mkwrite",
+        "ir": "  %182 = select i1 %181, ptr @ext4_get_block, ptr @ext4_get_block_unwritten, !dbg !49877"
+      },
+      {
+        "record": "node",
+        "node": 185,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_page_mkwrite",
+        "ir": "  %184 = phi ptr [ %182, %ext4_should_dioread_nolock.exit ], [ @ext4_get_block, %49 ]"
+      },
+      {
+        "record": "node",
+        "node": 187,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_page_mkwrite",
+        "ir": "  %247 = call i32 @ext4_block_write_begin(ptr noundef %213, ptr noundef %13, i64 noundef 0, i32 noundef %246, ptr noundef nonnull %184) #61, !dbg !50034"
+      }
+    ]
+  },
+  {
+    "module": 598,
+    "record": "terminal",
+    "root": 189,
+    "callback": "ext4_get_block_unwritten",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 187,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      189,
+      186,
+      185,
+      187
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 189,
+        "value_kind": 5,
+        "name": "ext4_get_block_unwritten",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 186,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 46,
+        "containing_function": "ext4_page_mkwrite",
+        "ir": "  %182 = select i1 %181, ptr @ext4_get_block, ptr @ext4_get_block_unwritten, !dbg !49877"
+      },
+      {
+        "record": "node",
+        "node": 185,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_page_mkwrite",
+        "ir": "  %184 = phi ptr [ %182, %ext4_should_dioread_nolock.exit ], [ @ext4_get_block, %49 ]"
+      },
+      {
+        "record": "node",
+        "node": 187,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_page_mkwrite",
+        "ir": "  %247 = call i32 @ext4_block_write_begin(ptr noundef %213, ptr noundef %13, i64 noundef 0, i32 noundef %246, ptr noundef nonnull %184) #61, !dbg !50034"
+      }
+    ]
+  },
+  {
+    "module": 604,
+    "record": "terminal",
+    "root": 221,
+    "callback": "ext4_get_block",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 226,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      221,
+      225,
+      226
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 221,
+        "value_kind": 5,
+        "name": "ext4_get_block",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 225,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %215 = phi ptr [ @ext4_get_block, %213 ], [ @ext4_get_block_unwritten, %205 ]"
+      },
+      {
+        "record": "node",
+        "node": 226,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %216 = call i32 @ext4_block_write_begin(ptr noundef %171, ptr noundef %91, i64 noundef %2, i32 noundef %127, ptr noundef nonnull %215) #74, !dbg !63800"
+      }
+    ]
+  },
+  {
+    "module": 604,
+    "record": "terminal",
+    "root": 228,
+    "callback": "ext4_get_block_unwritten",
+    "declaration": false,
+    "terminal": "call_argument",
+    "node": 226,
+    "operand_indices": [
+      4
+    ],
+    "path": [
+      228,
+      225,
+      226
+    ],
+    "path_nodes": [
+      {
+        "record": "node",
+        "node": 228,
+        "value_kind": 5,
+        "name": "ext4_get_block_unwritten",
+        "opcode": null,
+        "containing_function": "",
+        "declaration": false
+      },
+      {
+        "record": "node",
+        "node": 225,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 44,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %215 = phi ptr [ @ext4_get_block, %213 ], [ @ext4_get_block_unwritten, %205 ]"
+      },
+      {
+        "record": "node",
+        "node": 226,
+        "value_kind": 24,
+        "name": "",
+        "opcode": 45,
+        "containing_function": "ext4_write_begin",
+        "ir": "  %216 = call i32 @ext4_block_write_begin(ptr noundef %171, ptr noundef %91, i64 noundef %2, i32 noundef %127, ptr noundef nonnull %215) #74, !dbg !63800"
+      }
+    ]
+  }
+]

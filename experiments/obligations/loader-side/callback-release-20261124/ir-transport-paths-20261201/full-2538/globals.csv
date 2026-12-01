@@ -1,0 +1,3 @@
+global_name,section,callback_declaration,callback_terminal_occurrences
+llvm.compiler.used,llvm.metadata,False,76063
+llvm.compiler.used,llvm.metadata,True,3

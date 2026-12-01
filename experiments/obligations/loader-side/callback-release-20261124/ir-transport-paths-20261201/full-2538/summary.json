@@ -1,0 +1,46 @@
+{
+  "modules": 692,
+  "modules_with_errors": 0,
+  "first_use_rows": 77567,
+  "first_use_modules_byte_identical": 692,
+  "modules_with_changed_inventory": 0,
+  "graph_nodes": 109201,
+  "graph_edges": 78279,
+  "terminal_kinds": {
+    "global_initializer": 76066,
+    "store_value": 888,
+    "other_user": 175,
+    "call_argument": 433,
+    "call_callee": 4
+  },
+  "globals": [
+    {
+      "global_name": "llvm.compiler.used",
+      "section": "llvm.metadata",
+      "callback_declaration": false,
+      "callback_terminal_occurrences": 76063
+    },
+    {
+      "global_name": "llvm.compiler.used",
+      "section": "llvm.metadata",
+      "callback_declaration": true,
+      "callback_terminal_occurrences": 3
+    }
+  ],
+  "instruction_terminals": 1500,
+  "derived_instruction_terminals": 32,
+  "path_diagnostics": 0,
+  "store_name_pairs": 132,
+  "stored_callback_names": 47,
+  "original_elf_sites": 53,
+  "elf_sites_with_explicit_store_path": 53,
+  "compressed_graph_bytes": 3477433,
+  "report_only": true,
+  "new_guest": false,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Retained-module occurrences and explicit use paths; no memory-alias, object-lifetime, executed-store, callback-composition or physical reclamation proof"
+}

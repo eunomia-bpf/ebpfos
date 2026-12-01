@@ -1,0 +1,184 @@
+{
+  "module": 598,
+  "callback": "ext4_get_block",
+  "first_use_count": 3,
+  "terminal_count": 2,
+  "original_first_uses": [
+    {
+      "callback": "ext4_get_block",
+      "declaration": false,
+      "user_value_kind": 24,
+      "operand_indices": [
+        1
+      ],
+      "opcode": 44,
+      "storing_function": "ext4_page_mkwrite",
+      "user_ir": "  %184 = phi ptr [ %182, %ext4_should_dioread_nolock.exit ], [ @ext4_get_block, %49 ]"
+    },
+    {
+      "callback": "ext4_get_block",
+      "declaration": false,
+      "user_value_kind": 24,
+      "operand_indices": [
+        1
+      ],
+      "opcode": 46,
+      "storing_function": "ext4_page_mkwrite",
+      "user_ir": "  %182 = select i1 %181, ptr @ext4_get_block, ptr @ext4_get_block_unwritten, !dbg !49877"
+    },
+    {
+      "callback": "ext4_get_block",
+      "declaration": false,
+      "user_value_kind": 11,
+      "operand_indices": [
+        115
+      ],
+      "opcode": null,
+      "storing_function": "",
+      "user_ir": "[225 x ptr] [ptr @I_BDEV, ptr @___ratelimit, ptr @__alloc_frozen_pages_noprof, ptr @__alloc_pages_noprof, ptr @__const_udelay, ptr @__delay, ptr @__do_trace_contention_begin.5667, ptr @__do_trace_contention_end.5625, ptr @__do_trace_contention_end.5668, ptr @__do_trace_ext4_da_reserve_space, ptr @__down_trylock_console_sem, ptr @__ebpfos_scalar_computation.page_cache_async_ra, ptr @__ebpfos_scalar_computation.variable_ffs, ptr @__file_ref_put, ptr @__file_ref_put_badval, ptr @__filemap_get_folio_mpol, ptr @__folio_alloc_noprof, ptr @__folio_lock, ptr @__folio_lock_killable, ptr @__folio_put, ptr @__free_pages, ptr @__hrtimer_reprogram, ptr @__mark_inode_dirty, ptr @__mmap_lock_do_trace_released, ptr @__mod_zone_page_state, ptr @__next_zones_zonelist, ptr @__percpu_counter_sum, ptr @__percpu_down_read, ptr @__preempt_count_add, ptr @__preempt_count_dec_and_test, ptr @__printk_safe_enter, ptr @__printk_safe_exit, ptr @__probestub_block_bio_complete, ptr @__probestub_block_bio_remap, ptr @__probestub_block_dirty_buffer, ptr @__probestub_contention_begin, ptr @__probestub_contention_end, ptr @__probestub_folio_wait_writeback, ptr @__probestub_hrtimer_rearm, ptr @__probestub_hrtimer_start, ptr @__probestub_mm_filemap_fault, ptr @__probestub_mm_filemap_map_pages, ptr @__probestub_mm_lru_insertion, ptr @__probestub_mm_page_alloc, ptr @__probestub_mmap_lock_released, ptr @__probestub_page_cache_async_ra, ptr @__probestub_rss_stat, ptr @__probestub_writeback_dirty_inode, ptr @__probestub_writeback_dirty_inode_enqueue, ptr @__probestub_writeback_dirty_inode_start, ptr @__probestub_writeback_mark_inode_dirty, ptr @__rq_qos_done_bio, ptr @__traceiter_block_bio_complete, ptr @__traceiter_block_bio_remap, ptr @__traceiter_block_dirty_buffer, ptr @__traceiter_contention_begin, ptr @__traceiter_contention_end, ptr @__traceiter_folio_wait_writeback, ptr @__traceiter_hrtimer_rearm, ptr @__traceiter_hrtimer_start, ptr @__traceiter_mm_filemap_fault, ptr @__traceiter_mm_filemap_map_pages, ptr @__traceiter_mm_lru_insertion, ptr @__traceiter_mm_page_alloc, ptr @__traceiter_mmap_lock_released, ptr @__traceiter_page_cache_async_ra, ptr @__traceiter_rss_stat, ptr @__traceiter_writeback_dirty_inode, ptr @__traceiter_writeback_dirty_inode_enqueue, ptr @__traceiter_writeback_dirty_inode_start, ptr @__traceiter_writeback_mark_inode_dirty, ptr @_printk, ptr @_printk.ebpfos.va.0, ptr @_printk.ebpfos.va.0.87, ptr @_printk.ebpfos.va.1, ptr @_printk_deferred.ebpfos.va.0, ptr @_raw_spin_lock, ptr @_raw_spin_lock_irqsave, ptr @_raw_spin_trylock, ptr @_raw_spin_unlock, ptr @_raw_spin_unlock_irqrestore, ptr @arch_atomic_add, ptr @arch_atomic_dec, ptr @arch_atomic_fetch_add, ptr @arch_atomic_inc, ptr @arch_atomic_xchg, ptr @bio_chain, ptr @bio_chain_and_submit, ptr @bio_chain_endio, ptr @bio_endio, ptr @bio_put, ptr @bio_uninit, ptr @block_commit_write, ptr @block_page_mkwrite, ptr @console_trylock, ptr @console_unlock, ptr @count_memcg_event_mm, ptr @defer_console_output, ptr @delay_loop, ptr @delayed_work_timer_fn, ptr @do_no_restart_syscall, ptr @do_set_pmd, ptr @down_read, ptr @down_trylock, ptr @down_write, ptr @dump_task, ptr @ebpfos_rule_decision_get, ptr @ext4_check_map_extents_env, ptr @ext4_chunk_trans_extent, ptr @ext4_clu_alloc_state, ptr @ext4_da_get_block_prep, ptr @ext4_da_reserve_space, ptr @ext4_es_is_delayed, ptr @ext4_es_is_delayed.19191, ptr @ext4_es_is_delayed.19357, ptr @ext4_get_block, ptr @ext4_get_block_unwritten, ptr @ext4_page_mkwrite, ptr @ext4_walk_page_buffers, ptr @file_update_time, ptr @filemap_add_folio, ptr @filemap_fault, ptr @filemap_map_pages, ptr @first_online_pgdat, ptr @folio_add_lru, ptr @folio_mapping, ptr @folio_mark_accessed, ptr @folio_mark_dirty, ptr @folio_unlock, ptr @folio_wait_bit, ptr @folio_wait_bit_common.31, ptr @folio_wait_stable, ptr @folio_wait_writeback, ptr @folio_wake_bit.32, ptr @folio_wake_bit.33, ptr @follow_pfn_pte, ptr @fput, ptr @free_frozen_pages, ptr @from_kuid, ptr @get_current, ptr @get_task_struct.13517, ptr @hrtimer_cb_get_time, ptr @hrtimer_force_reprogram, ptr @hrtimer_forward, ptr @hrtimer_reprogram, ptr @hrtimer_start_range_ns, ptr @inode_to_bdi, ptr @jbd2_journal_blocks_per_folio, ptr @ktime_add_safe, ptr @lru_add, ptr @lruvec_stat_mod_folio, ptr @map_id_up, ptr @mark_buffer_dirty, ptr @mem_cgroup_from_task, ptr @mm_trace_rss_stat, ptr @mmap_read_unlock, ptr @mmap_read_unlock.15145, ptr @mmap_read_unlock.15259, ptr @mmap_read_unlock.18533, ptr @mmap_read_unlock.33515, ptr @mod_node_page_state, ptr @module_flags, ptr @module_flags_taint, ptr @native_irq_disable, ptr @native_irq_enable, ptr @nbcon_atomic_flush_pending, ptr @next_online_pgdat, ptr @noop_dirty_folio, ptr @page_cache_async_ra, ptr @page_cache_next_miss, ptr @panic_in_progress, ptr @panic_on_other_cpu, ptr @panic_on_this_cpu, ptr @percpu_counter_add_batch, ptr @perf_mux_hrtimer_restart, ptr @perf_output_copy, ptr @pmd_free_pte_page, ptr @prb_read_valid, ptr @queued_spin_lock_slowpath, ptr @rb_erase, ptr @rb_erase_linked, ptr @rb_insert_color, ptr @rcu_read_unlock, ptr @rcuwait_wake_up, ptr @refcount_inc, ptr @refcount_inc.13168, ptr @refcount_inc.29788, ptr @refcount_inc.31540, ptr @refcount_inc.33173, ptr @refcount_inc.33550, ptr @refcount_inc.33653, ptr @refcount_inc.34071, ptr @refcount_inc.34685, ptr @refcount_inc.3830, ptr @refcount_warn_saturate, ptr @remove_hrtimer, ptr @retrigger_next_event, ptr @rwsem_wake, ptr @shmem_mapping, ptr @shmem_writeout, ptr @should_fail_bio, ptr @smp_call_function_single_async, ptr @strcpy, ptr @submit_bio, ptr @submit_bio_noacct, ptr @switch_hrtimer_base, ptr @tick_get_broadcast_device, ptr @tick_get_broadcast_mask, ptr @tick_get_broadcast_oneshot_mask, ptr @timerqueue_linked_add, ptr @up_read, ptr @up_write, ptr @using_native_sched_clock, ptr @variable__ffs, ptr @variable_ffs, ptr @vma_end_read, ptr @vma_end_read.15084, ptr @vma_end_read.15140, ptr @vma_end_read.33516, ptr @vma_refcount_put, ptr @vprintk, ptr @vprintk_default, ptr @vprintk_emit, ptr @wake_up_klogd, ptr @wake_up_process]"
+    }
+  ],
+  "terminals": [
+    {
+      "record": "terminal",
+      "root": 184,
+      "callback": "ext4_get_block",
+      "declaration": false,
+      "terminal": "global_initializer",
+      "node": 2,
+      "operand_indices": [
+        0
+      ],
+      "path": [
+        184,
+        1,
+        2
+      ]
+    },
+    {
+      "record": "terminal",
+      "root": 184,
+      "callback": "ext4_get_block",
+      "declaration": false,
+      "terminal": "call_argument",
+      "node": 187,
+      "operand_indices": [
+        4
+      ],
+      "path": [
+        184,
+        186,
+        185,
+        187
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "record": "node",
+      "node": 1,
+      "value_kind": 11,
+      "name": "",
+      "opcode": null,
+      "containing_function": "",
+      "ir": "[225 x ptr] [ptr @I_BDEV, ptr @___ratelimit, ptr @__alloc_frozen_pages_noprof, ptr @__alloc_pages_noprof, ptr @__const_udelay, ptr @__delay, ptr @__do_trace_contention_begin.5667, ptr @__do_trace_contention_end.5625, ptr @__do_trace_contention_end.5668, ptr @__do_trace_ext4_da_reserve_space, ptr @__down_trylock_console_sem, ptr @__ebpfos_scalar_computation.page_cache_async_ra, ptr @__ebpfos_scalar_computation.variable_ffs, ptr @__file_ref_put, ptr @__file_ref_put_badval, ptr @__filemap_get_folio_mpol, ptr @__folio_alloc_noprof, ptr @__folio_lock, ptr @__folio_lock_killable, ptr @__folio_put, ptr @__free_pages, ptr @__hrtimer_reprogram, ptr @__mark_inode_dirty, ptr @__mmap_lock_do_trace_released, ptr @__mod_zone_page_state, ptr @__next_zones_zonelist, ptr @__percpu_counter_sum, ptr @__percpu_down_read, ptr @__preempt_count_add, ptr @__preempt_count_dec_and_test, ptr @__printk_safe_enter, ptr @__printk_safe_exit, ptr @__probestub_block_bio_complete, ptr @__probestub_block_bio_remap, ptr @__probestub_block_dirty_buffer, ptr @__probestub_contention_begin, ptr @__probestub_contention_end, ptr @__probestub_folio_wait_writeback, ptr @__probestub_hrtimer_rearm, ptr @__probestub_hrtimer_start, ptr @__probestub_mm_filemap_fault, ptr @__probestub_mm_filemap_map_pages, ptr @__probestub_mm_lru_insertion, ptr @__probestub_mm_page_alloc, ptr @__probestub_mmap_lock_released, ptr @__probestub_page_cache_async_ra, ptr @__probestub_rss_stat, ptr @__probestub_writeback_dirty_inode, ptr @__probestub_writeback_dirty_inode_enqueue, ptr @__probestub_writeback_dirty_inode_start, ptr @__probestub_writeback_mark_inode_dirty, ptr @__rq_qos_done_bio, ptr @__traceiter_block_bio_complete, ptr @__traceiter_block_bio_remap, ptr @__traceiter_block_dirty_buffer, ptr @__traceiter_contention_begin, ptr @__traceiter_contention_end, ptr @__traceiter_folio_wait_writeback, ptr @__traceiter_hrtimer_rearm, ptr @__traceiter_hrtimer_start, ptr @__traceiter_mm_filemap_fault, ptr @__traceiter_mm_filemap_map_pages, ptr @__traceiter_mm_lru_insertion, ptr @__traceiter_mm_page_alloc, ptr @__traceiter_mmap_lock_released, ptr @__traceiter_page_cache_async_ra, ptr @__traceiter_rss_stat, ptr @__traceiter_writeback_dirty_inode, ptr @__traceiter_writeback_dirty_inode_enqueue, ptr @__traceiter_writeback_dirty_inode_start, ptr @__traceiter_writeback_mark_inode_dirty, ptr @_printk, ptr @_printk.ebpfos.va.0, ptr @_printk.ebpfos.va.0.87, ptr @_printk.ebpfos.va.1, ptr @_printk_deferred.ebpfos.va.0, ptr @_raw_spin_lock, ptr @_raw_spin_lock_irqsave, ptr @_raw_spin_trylock, ptr @_raw_spin_unlock, ptr @_raw_spin_unlock_irqrestore, ptr @arch_atomic_add, ptr @arch_atomic_dec, ptr @arch_atomic_fetch_add, ptr @arch_atomic_inc, ptr @arch_atomic_xchg, ptr @bio_chain, ptr @bio_chain_and_submit, ptr @bio_chain_endio, ptr @bio_endio, ptr @bio_put, ptr @bio_uninit, ptr @block_commit_write, ptr @block_page_mkwrite, ptr @console_trylock, ptr @console_unlock, ptr @count_memcg_event_mm, ptr @defer_console_output, ptr @delay_loop, ptr @delayed_work_timer_fn, ptr @do_no_restart_syscall, ptr @do_set_pmd, ptr @down_read, ptr @down_trylock, ptr @down_write, ptr @dump_task, ptr @ebpfos_rule_decision_get, ptr @ext4_check_map_extents_env, ptr @ext4_chunk_trans_extent, ptr @ext4_clu_alloc_state, ptr @ext4_da_get_block_prep, ptr @ext4_da_reserve_space, ptr @ext4_es_is_delayed, ptr @ext4_es_is_delayed.19191, ptr @ext4_es_is_delayed.19357, ptr @ext4_get_block, ptr @ext4_get_block_unwritten, ptr @ext4_page_mkwrite, ptr @ext4_walk_page_buffers, ptr @file_update_time, ptr @filemap_add_folio, ptr @filemap_fault, ptr @filemap_map_pages, ptr @first_online_pgdat, ptr @folio_add_lru, ptr @folio_mapping, ptr @folio_mark_accessed, ptr @folio_mark_dirty, ptr @folio_unlock, ptr @folio_wait_bit, ptr @folio_wait_bit_common.31, ptr @folio_wait_stable, ptr @folio_wait_writeback, ptr @folio_wake_bit.32, ptr @folio_wake_bit.33, ptr @follow_pfn_pte, ptr @fput, ptr @free_frozen_pages, ptr @from_kuid, ptr @get_current, ptr @get_task_struct.13517, ptr @hrtimer_cb_get_time, ptr @hrtimer_force_reprogram, ptr @hrtimer_forward, ptr @hrtimer_reprogram, ptr @hrtimer_start_range_ns, ptr @inode_to_bdi, ptr @jbd2_journal_blocks_per_folio, ptr @ktime_add_safe, ptr @lru_add, ptr @lruvec_stat_mod_folio, ptr @map_id_up, ptr @mark_buffer_dirty, ptr @mem_cgroup_from_task, ptr @mm_trace_rss_stat, ptr @mmap_read_unlock, ptr @mmap_read_unlock.15145, ptr @mmap_read_unlock.15259, ptr @mmap_read_unlock.18533, ptr @mmap_read_unlock.33515, ptr @mod_node_page_state, ptr @module_flags, ptr @module_flags_taint, ptr @native_irq_disable, ptr @native_irq_enable, ptr @nbcon_atomic_flush_pending, ptr @next_online_pgdat, ptr @noop_dirty_folio, ptr @page_cache_async_ra, ptr @page_cache_next_miss, ptr @panic_in_progress, ptr @panic_on_other_cpu, ptr @panic_on_this_cpu, ptr @percpu_counter_add_batch, ptr @perf_mux_hrtimer_restart, ptr @perf_output_copy, ptr @pmd_free_pte_page, ptr @prb_read_valid, ptr @queued_spin_lock_slowpath, ptr @rb_erase, ptr @rb_erase_linked, ptr @rb_insert_color, ptr @rcu_read_unlock, ptr @rcuwait_wake_up, ptr @refcount_inc, ptr @refcount_inc.13168, ptr @refcount_inc.29788, ptr @refcount_inc.31540, ptr @refcount_inc.33173, ptr @refcount_inc.33550, ptr @refcount_inc.33653, ptr @refcount_inc.34071, ptr @refcount_inc.34685, ptr @refcount_inc.3830, ptr @refcount_warn_saturate, ptr @remove_hrtimer, ptr @retrigger_next_event, ptr @rwsem_wake, ptr @shmem_mapping, ptr @shmem_writeout, ptr @should_fail_bio, ptr @smp_call_function_single_async, ptr @strcpy, ptr @submit_bio, ptr @submit_bio_noacct, ptr @switch_hrtimer_base, ptr @tick_get_broadcast_device, ptr @tick_get_broadcast_mask, ptr @tick_get_broadcast_oneshot_mask, ptr @timerqueue_linked_add, ptr @up_read, ptr @up_write, ptr @using_native_sched_clock, ptr @variable__ffs, ptr @variable_ffs, ptr @vma_end_read, ptr @vma_end_read.15084, ptr @vma_end_read.15140, ptr @vma_end_read.33516, ptr @vma_refcount_put, ptr @vprintk, ptr @vprintk_default, ptr @vprintk_emit, ptr @wake_up_klogd, ptr @wake_up_process]"
+    },
+    {
+      "record": "node",
+      "node": 2,
+      "value_kind": 8,
+      "name": "llvm.compiler.used",
+      "opcode": null,
+      "containing_function": "",
+      "ir": "@llvm.compiler.used = appending global [225 x ptr] [ptr @I_BDEV, ptr @___ratelimit, ptr @__alloc_frozen_pages_noprof, ptr @__alloc_pages_noprof, ptr @__const_udelay, ptr @__delay, ptr @__do_trace_contention_begin.5667, ptr @__do_trace_contention_end.5625, ptr @__do_trace_contention_end.5668, ptr @__do_trace_ext4_da_reserve_space, ptr @__down_trylock_console_sem, ptr @__ebpfos_scalar_computation.page_cache_async_ra, ptr @__ebpfos_scalar_computation.variable_ffs, ptr @__file_ref_put, ptr @__file_ref_put_badval, ptr @__filemap_get_folio_mpol, ptr @__folio_alloc_noprof, ptr @__folio_lock, ptr @__folio_lock_killable, ptr @__folio_put, ptr @__free_pages, ptr @__hrtimer_reprogram, ptr @__mark_inode_dirty, ptr @__mmap_lock_do_trace_released, ptr @__mod_zone_page_state, ptr @__next_zones_zonelist, ptr @__percpu_counter_sum, ptr @__percpu_down_read, ptr @__preempt_count_add, ptr @__preempt_count_dec_and_test, ptr @__printk_safe_enter, ptr @__printk_safe_exit, ptr @__probestub_block_bio_complete, ptr @__probestub_block_bio_remap, ptr @__probestub_block_dirty_buffer, ptr @__probestub_contention_begin, ptr @__probestub_contention_end, ptr @__probestub_folio_wait_writeback, ptr @__probestub_hrtimer_rearm, ptr @__probestub_hrtimer_start, ptr @__probestub_mm_filemap_fault, ptr @__probestub_mm_filemap_map_pages, ptr @__probestub_mm_lru_insertion, ptr @__probestub_mm_page_alloc, ptr @__probestub_mmap_lock_released, ptr @__probestub_page_cache_async_ra, ptr @__probestub_rss_stat, ptr @__probestub_writeback_dirty_inode, ptr @__probestub_writeback_dirty_inode_enqueue, ptr @__probestub_writeback_dirty_inode_start, ptr @__probestub_writeback_mark_inode_dirty, ptr @__rq_qos_done_bio, ptr @__traceiter_block_bio_complete, ptr @__traceiter_block_bio_remap, ptr @__traceiter_block_dirty_buffer, ptr @__traceiter_contention_begin, ptr @__traceiter_contention_end, ptr @__traceiter_folio_wait_writeback, ptr @__traceiter_hrtimer_rearm, ptr @__traceiter_hrtimer_start, ptr @__traceiter_mm_filemap_fault, ptr @__traceiter_mm_filemap_map_pages, ptr @__traceiter_mm_lru_insertion, ptr @__traceiter_mm_page_alloc, ptr @__traceiter_mmap_lock_released, ptr @__traceiter_page_cache_async_ra, ptr @__traceiter_rss_stat, ptr @__traceiter_writeback_dirty_inode, ptr @__traceiter_writeback_dirty_inode_enqueue, ptr @__traceiter_writeback_dirty_inode_start, ptr @__traceiter_writeback_mark_inode_dirty, ptr @_printk, ptr @_printk.ebpfos.va.0, ptr @_printk.ebpfos.va.0.87, ptr @_printk.ebpfos.va.1, ptr @_printk_deferred.ebpfos.va.0, ptr @_raw_spin_lock, ptr @_raw_spin_lock_irqsave, ptr @_raw_spin_trylock, ptr @_raw_spin_unlock, ptr @_raw_spin_unlock_irqrestore, ptr @arch_atomic_add, ptr @arch_atomic_dec, ptr @arch_atomic_fetch_add, ptr @arch_atomic_inc, ptr @arch_atomic_xchg, ptr @bio_chain, ptr @bio_chain_and_submit, ptr @bio_chain_endio, ptr @bio_endio, ptr @bio_put, ptr @bio_uninit, ptr @block_commit_write, ptr @block_page_mkwrite, ptr @console_trylock, ptr @console_unlock, ptr @count_memcg_event_mm, ptr @defer_console_output, ptr @delay_loop, ptr @delayed_work_timer_fn, ptr @do_no_restart_syscall, ptr @do_set_pmd, ptr @down_read, ptr @down_trylock, ptr @down_write, ptr @dump_task, ptr @ebpfos_rule_decision_get, ptr @ext4_check_map_extents_env, ptr @ext4_chunk_trans_extent, ptr @ext4_clu_alloc_state, ptr @ext4_da_get_block_prep, ptr @ext4_da_reserve_space, ptr @ext4_es_is_delayed, ptr @ext4_es_is_delayed.19191, ptr @ext4_es_is_delayed.19357, ptr @ext4_get_block, ptr @ext4_get_block_unwritten, ptr @ext4_page_mkwrite, ptr @ext4_walk_page_buffers, ptr @file_update_time, ptr @filemap_add_folio, ptr @filemap_fault, ptr @filemap_map_pages, ptr @first_online_pgdat, ptr @folio_add_lru, ptr @folio_mapping, ptr @folio_mark_accessed, ptr @folio_mark_dirty, ptr @folio_unlock, ptr @folio_wait_bit, ptr @folio_wait_bit_common.31, ptr @folio_wait_stable, ptr @folio_wait_writeback, ptr @folio_wake_bit.32, ptr @folio_wake_bit.33, ptr @follow_pfn_pte, ptr @fput, ptr @free_frozen_pages, ptr @from_kuid, ptr @get_current, ptr @get_task_struct.13517, ptr @hrtimer_cb_get_time, ptr @hrtimer_force_reprogram, ptr @hrtimer_forward, ptr @hrtimer_reprogram, ptr @hrtimer_start_range_ns, ptr @inode_to_bdi, ptr @jbd2_journal_blocks_per_folio, ptr @ktime_add_safe, ptr @lru_add, ptr @lruvec_stat_mod_folio, ptr @map_id_up, ptr @mark_buffer_dirty, ptr @mem_cgroup_from_task, ptr @mm_trace_rss_stat, ptr @mmap_read_unlock, ptr @mmap_read_unlock.15145, ptr @mmap_read_unlock.15259, ptr @mmap_read_unlock.18533, ptr @mmap_read_unlock.33515, ptr @mod_node_page_state, ptr @module_flags, ptr @module_flags_taint, ptr @native_irq_disable, ptr @native_irq_enable, ptr @nbcon_atomic_flush_pending, ptr @next_online_pgdat, ptr @noop_dirty_folio, ptr @page_cache_async_ra, ptr @page_cache_next_miss, ptr @panic_in_progress, ptr @panic_on_other_cpu, ptr @panic_on_this_cpu, ptr @percpu_counter_add_batch, ptr @perf_mux_hrtimer_restart, ptr @perf_output_copy, ptr @pmd_free_pte_page, ptr @prb_read_valid, ptr @queued_spin_lock_slowpath, ptr @rb_erase, ptr @rb_erase_linked, ptr @rb_insert_color, ptr @rcu_read_unlock, ptr @rcuwait_wake_up, ptr @refcount_inc, ptr @refcount_inc.13168, ptr @refcount_inc.29788, ptr @refcount_inc.31540, ptr @refcount_inc.33173, ptr @refcount_inc.33550, ptr @refcount_inc.33653, ptr @refcount_inc.34071, ptr @refcount_inc.34685, ptr @refcount_inc.3830, ptr @refcount_warn_saturate, ptr @remove_hrtimer, ptr @retrigger_next_event, ptr @rwsem_wake, ptr @shmem_mapping, ptr @shmem_writeout, ptr @should_fail_bio, ptr @smp_call_function_single_async, ptr @strcpy, ptr @submit_bio, ptr @submit_bio_noacct, ptr @switch_hrtimer_base, ptr @tick_get_broadcast_device, ptr @tick_get_broadcast_mask, ptr @tick_get_broadcast_oneshot_mask, ptr @timerqueue_linked_add, ptr @up_read, ptr @up_write, ptr @using_native_sched_clock, ptr @variable__ffs, ptr @variable_ffs, ptr @vma_end_read, ptr @vma_end_read.15084, ptr @vma_end_read.15140, ptr @vma_end_read.33516, ptr @vma_refcount_put, ptr @vprintk, ptr @vprintk_default, ptr @vprintk_emit, ptr @wake_up_klogd, ptr @wake_up_process], section \"llvm.metadata\"",
+      "section": "llvm.metadata"
+    },
+    {
+      "record": "node",
+      "node": 184,
+      "value_kind": 5,
+      "name": "ext4_get_block",
+      "opcode": null,
+      "containing_function": "",
+      "declaration": false
+    },
+    {
+      "record": "node",
+      "node": 185,
+      "value_kind": 24,
+      "name": "",
+      "opcode": 44,
+      "containing_function": "ext4_page_mkwrite",
+      "ir": "  %184 = phi ptr [ %182, %ext4_should_dioread_nolock.exit ], [ @ext4_get_block, %49 ]"
+    },
+    {
+      "record": "node",
+      "node": 186,
+      "value_kind": 24,
+      "name": "",
+      "opcode": 46,
+      "containing_function": "ext4_page_mkwrite",
+      "ir": "  %182 = select i1 %181, ptr @ext4_get_block, ptr @ext4_get_block_unwritten, !dbg !49877"
+    },
+    {
+      "record": "node",
+      "node": 187,
+      "value_kind": 24,
+      "name": "",
+      "opcode": 45,
+      "containing_function": "ext4_page_mkwrite",
+      "ir": "  %247 = call i32 @ext4_block_write_begin(ptr noundef %213, ptr noundef %13, i64 noundef 0, i32 noundef %246, ptr noundef nonnull %184) #61, !dbg !50034"
+    }
+  ],
+  "edges": [
+    {
+      "record": "edge",
+      "source": 1,
+      "user": 2,
+      "operand_indices": [
+        0
+      ]
+    },
+    {
+      "record": "edge",
+      "source": 184,
+      "user": 185,
+      "operand_indices": [
+        1
+      ]
+    },
+    {
+      "record": "edge",
+      "source": 184,
+      "user": 186,
+      "operand_indices": [
+        1
+      ]
+    },
+    {
+      "record": "edge",
+      "source": 184,
+      "user": 1,
+      "operand_indices": [
+        115
+      ]
+    },
+    {
+      "record": "edge",
+      "source": 186,
+      "user": 185,
+      "operand_indices": [
+        0
+      ]
+    },
+    {
+      "record": "edge",
+      "source": 185,
+      "user": 187,
+      "operand_indices": [
+        4
+      ]
+    }
+  ],
+  "reason": "A direct PHI input and a select input reach the same PHI and call-argument consumer; node visitation retains the consumer once per root. Both input edges are retained."
+}
