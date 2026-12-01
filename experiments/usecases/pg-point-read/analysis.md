@@ -242,3 +242,15 @@ The five-line replacement preserves its exact signature, found once.
 Existing source.py host dry run0 selects core.c/core.o.cmd with image_build,
 guest and publication allfalse. The next queued step is producer preparation;
 actual package/runtime/cohort results remain to be obtained.
+
+## Direct queueing entry retention
+
+Producer3157 returned0 but emitted0entries: bound entries and image.tsv are
+empty. This is retained as a preparation failure, not a runnable component.
+The constant-false static definition did not survive source compilation.
+Keep the same function body and add standard noinline/used attributes so the
+requested out-of-line publication root is retained. No runtime condition,
+kernel/image change, ABI change or verifier change is introduced.
+Preserve3157 output; repaired preparation uses producer-direct-queue-entry.
+The coordinator's direct-queueing cohort will compare this one entry against
+Native with the3155 runner/load. The3155 placement results stay unchanged.
