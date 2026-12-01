@@ -1,0 +1,13 @@
+phase,operation,start,end,seconds,requests,rps,p99_ms,completions_after_end,errors,error_scope
+image,nginx,10562022.667640047,10562025.667640047,3.0,39,13.0,1081.40177,8,0,whole connection lifetime; raw error timestamps retained
+image,redis,10562022.667640047,10562025.667640047,3.0,208,69.33333333333333,229.297451,8,0,whole connection lifetime; raw error timestamps retained
+image,redis-set,10562022.667640047,10562025.667640047,3.0,100,33.333333333333336,228.25178,4,0,whole connection lifetime; raw error timestamps retained
+image,redis-get,10562022.667640047,10562025.667640047,3.0,108,36.0,229.297451,4,0,whole connection lifetime; raw error timestamps retained
+upstream-nginx,nginx,10562048.923026709,10562051.923026709,3.0,46,15.333333333333334,1310.006755,8,0,whole connection lifetime; raw error timestamps retained
+upstream-nginx,redis,10562048.923026709,10562051.923026709,3.0,279,93.0,455.556194,8,0,whole connection lifetime; raw error timestamps retained
+upstream-nginx,redis-set,10562048.923026709,10562051.923026709,3.0,133,44.333333333333336,453.039572,4,0,whole connection lifetime; raw error timestamps retained
+upstream-nginx,redis-get,10562048.923026709,10562051.923026709,3.0,146,48.666666666666664,469.02914,4,0,whole connection lifetime; raw error timestamps retained
+restored-image,nginx,10562059.70630146,10562062.70630146,3.0,56,18.666666666666668,874.124931,8,0,whole connection lifetime; raw error timestamps retained
+restored-image,redis,10562059.70630146,10562062.70630146,3.0,292,97.33333333333333,319.374333,8,0,whole connection lifetime; raw error timestamps retained
+restored-image,redis-set,10562059.70630146,10562062.70630146,3.0,136,45.333333333333336,320.987228,4,0,whole connection lifetime; raw error timestamps retained
+restored-image,redis-get,10562059.70630146,10562062.70630146,3.0,156,52.0,286.211831,4,0,whole connection lifetime; raw error timestamps retained

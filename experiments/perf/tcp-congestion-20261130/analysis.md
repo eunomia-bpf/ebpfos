@@ -691,3 +691,53 @@ embeddedobservercompile,andactualpackagehostdrypasses. The first host-only
 observer-check command omitted __file__ while executing module text;using
 ast literal extraction corrected that check without product changes.
 Actualguestcoverageanderrorswillbereportedwithoutadmissionthresholds.
+
+### Activation preflight3148
+
+Real4-vCPU4096MiBKVMcompleted0in127.276998271s. Final result
+upgrade_executedtrue;transaction0,entrypublished1/1andrestored1/1,
+10actualtrustedprograms/0verified,0refused/pipelinebugs. Inventory
+function_counts.verified18doesnotestablishverification:execution_tieris
+trustedandtheloaderlogsayssafetyproofskipped. All9callbackentriesloaded;
+Sourcepointerinitializationcompletedbeforepublication. Holderretained11
+programFDs,includingcoldSourceallocationprogram50and10componententries.
+Onlytcp_initisattached(targetBTF105922);noNativeCubicoperationstableoverlay.
+
+Endpointjoincovers48/48measuredconnections:eachphase8HTTP+4SET+4GET.
+ImageallCubic;candidate8HTTPBBRand8RedisCubic;restoredallCubic. Perphase
+rawJSON/rcand48CSVrowsarekept. Snapshotsareasync,non-atomicguestobservations;
+monotonic_nsisguestscan-endtime,notthehostwindowclock. Candidatehas1FD
+readlinkENOENTraceatnginxpid97/fd10,butall16measuredendpointsarepresent;
+otherphasesnapshoterrors0. UntimedprobesalsoobserveBBR8080/Cubic6379.
+GDBhitsbbr_mainprogram58atitsJITentryinRXsoftirq,withactualsockport8080
+andopsnamebbr;analternativepointercandidateisundecodableandretained.
+Onecallbackwitnessdoesnotproveallcallbackcoverageorcompleteisolation.
+
+|phase|operation|requests/s|p99ms|errors|
+|---|---|---:|---:|---:|
+|image|nginx|13.0|1081.40177|0|
+|image|redis|69.33333333333333|229.297451|0|
+|image|redis-set|33.333333333333336|228.25178|0|
+|image|redis-get|36.0|229.297451|0|
+|upstream-nginx|nginx|15.333333333333334|1310.006755|0|
+|upstream-nginx|redis|93.0|455.556194|0|
+|upstream-nginx|redis-set|44.333333333333336|453.039572|0|
+|upstream-nginx|redis-get|48.666666666666664|469.02914|0|
+|restored-image|nginx|18.666666666666668|874.124931|0|
+|restored-image|redis|97.33333333333333|319.374333|0|
+|restored-image|redis-set|45.333333333333336|320.987228|0|
+|restored-image|redis-get|52.0|286.211831|0|
+
+392keychecks/0mismatch,0HTTPcontinuityfailures,0requesterrors,0startup/
+probeerrorsand0replicationresyncdelta. Loadercapturelivehas7partial
+interface-readerrors;rawcaptureandloaderwarningsarekept,notinterpreted
+asadmissionoralgorithmfailure. Therawhost-onlysummaryflagsstillshow
+upgrade_executedfalse/baseline_onlytruebecausethatlayerdoesnotreadthe
+transaction;finalresultandactualpublication/socketsaretheactivation
+evidence. NoBBRperformanceclaimisdrawnfromthese3sdiagnosticwindows.
+
+Freshplanfollow-upconfirmstheonce-per-phasebarriernotificationpreserves
+payloads,socketsandduration,withoutwaitingforacknowledgement. Onlyactual
+endpointmatchesestablishcoverage;observationCPUworkcanoverlapwindowstart.
+Nextone3x30sformalcohort,sameNative,component,payloads,4vCPU4GiBandboth
+20000usperiodicNICbuffers. Nootherkernelbaselineorfinishedcohortrepeat.
