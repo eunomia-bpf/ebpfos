@@ -1,0 +1,20 @@
+{
+  "question": "An LLVM build and the npm test run at the same time in separate cgroups under proposal 1875: original everywhere, changed machine-wide, changed for the build's cgroup only, original again.",
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/agent-next10-idmap-count1-20261126/package",
+  "workloads": {
+    "llvm": "/workspaces/store/llvm-build-workload-20261127/workload-data.ext4",
+    "npm": "/workspaces/store/npm-test-workload-20261127/workload-data.ext4"
+  },
+  "build": "llvm",
+  "artifact": "/build/llvm/lib/libLLVMCore.a",
+  "windows": [
+    {"name": "a", "publish": "none"},
+    {"name": "b", "publish": "machine"},
+    {"name": "c", "publish": "cgroup"},
+    {"name": "d", "publish": "none"}
+  ],
+  "guest_memory_mib": 12288,
+  "timeout_seconds": 9000,
+  "commands": "linux-build workload driver: LLVM 23.1.6 Release LLVMCore --parallel 4 after cmake configure; npm 9.2.0 --no-coverage --jobs=4. Fresh writable overlays per window and workload, removed after each window. One cohort."
+}
