@@ -1,26 +1,80 @@
 \section{Background and Goals}
+% 背景与目标
 \label{sec:background}
 
-\paragraph{eBPF.} An eBPF program is loaded into the kernel in bytecode form. The verifier explores its paths and proves memory safety and termination using BTF, the kernel's compact type information. The JIT then translates it one instruction at a time to machine code. Programs reach kernel functions through kfuncs, whose argument contracts the verifier checks, and they call each other through typed subprograms. Links attach programs to hooks and can be updated atomically. All of this was designed for programs beside the kernel; hosting the kernel itself is new. Programs are small, have five argument registers, and use a 512-byte stack, and the verifier models few kernel idioms.
+\paragraph{eBPF.}
+% eBPF。
+An eBPF program is loaded into the kernel as bytecode.
+% eBPF 程序以字节码形式加载进内核。
+The verifier explores its paths and proves memory safety and termination using BTF, the kernel's compact type information.
+% verifier 遍历它的执行路径，借助内核的紧凑类型信息 BTF 证明内存安全和终止性。
+The JIT then translates it, one instruction at a time, to machine code.
+% 随后 JIT 逐条指令把它翻译成机器码。
+Programs reach kernel functions through kfuncs, whose argument contracts the verifier checks, and they call each other through typed subprograms.
+% 程序通过 kfunc 调用内核函数，verifier 检查 kfunc 的参数契约；程序之间通过带类型的子程序互相调用。
+Links attach programs to hooks and can be updated atomically.
+% link 把程序挂到挂钩上，并且可以原子地更新。
+All of this was designed for small programs beside the kernel, with five argument registers and a 512-byte stack; hosting the kernel itself is new.
+% 这一切原本是为内核旁边的小程序设计的，只有五个参数寄存器和 512 字节的栈；用它承载内核本身是新的做法。
 
-\paragraph{What Linux already gives us.} Linux already dispatches much of its work through indirection: the system-call table, operations pointers such as \texttt{file->f\_op}, and static calls. It records patch sites for alternatives, jump labels and exception tables, and its build produces BTF and ORC unwinding data. Livepatch and RCU establish how to retire code once every thread has left it. \sys{} reuses these as they are.
+\paragraph{What Linux already provides.}
+% Linux 已经提供了什么。
+Linux already dispatches much of its work through indirection: the system-call table, operations pointers such as \texttt{file->f\_op}, and static calls.
+% Linux 的很多工作本来就经过间接分派：系统调用表、\texttt{file->f\_op} 这样的操作指针，以及 static call。
+It records patch sites for alternatives, jump labels and exception tables, and its build produces BTF and ORC unwinding data.
+% 它为 alternatives、jump label 和异常表记录了补丁位置，构建时还会产生 BTF 和 ORC 栈回溯数据。
+Livepatch and RCU establish how to retire code once every thread has left it.
+% livepatch 和 RCU 确立了在所有线程都离开一段代码之后如何回收它。
+\sys{} reuses these mechanisms as they are.
+% \sys{} 原样复用这些机制。
 
-\paragraph{Goals.} Five requirements shaped the design.
+\paragraph{Goals.}
+% 目标。
+Five requirements shape the design.
+% 五条要求决定了设计。
 \begin{itemize}
 \setlength{\itemsep}{0pt}
-\item \textbf{Unmodified source.} Function bodies come from the Linux C source, built with the upstream Clang LTO configuration. Every function comes from its source through the compiler alone.
-\item \textbf{Every instance at once.} A mechanism covers all functions, types and binding points, derived from source and BTF. A failure class gets one generic rule, however small the class. Every rule covers all functions alike.
-\item \textbf{The ordinary path as compiled.} A call path runs only what the original function ran. Checks happen at build, load or link time. \S\ref{sec:scope} names the one known exception.
+\item \textbf{Unmodified source.} Function bodies come from the Linux C source, built with the upstream Clang LTO configuration, through the compiler alone.
+% \textbf{源码不改。}函数体来自 Linux 的 C 源码，用上游的 Clang LTO 配置构建，只经过编译器。
+\item \textbf{Every instance at once.} A mechanism covers all functions, types and binding points, derived from source and BTF; a failure class gets one generic rule, however small the class.
+% \textbf{一次覆盖所有实例。}每种机制覆盖全部函数、类型和绑定点，从源码和 BTF 推导；每类失败只对应一条通用规则，无论这一类有多小。
+\item \textbf{The ordinary path as compiled.} A call path runs only what the original function ran; checks happen at build, load or link time.
+% \textbf{普通路径保持编译后的样子。}调用路径只运行原函数运行的内容；检查发生在构建、加载或链接时。
 \item \textbf{Data in place.} Every version operates on the same objects, with the same layouts, in one memory.
-\item \textbf{Decisions by the compiler, verifier and JIT.} A function's outcome is decided by the compiler, verifier or JIT alone. A check that only predicts their decision is deleted when found.
+% \textbf{数据原地不动。}所有版本都在同一块内存中操作同样的对象、同样的布局。
+\item \textbf{Decisions by the compiler, verifier and JIT.} The compiler, the verifier or the JIT alone decides a function's outcome.
+% \textbf{由编译器、verifier 和 JIT 决定。}一个函数的结果只由编译器、verifier 或 JIT 决定。
 \end{itemize}
 
-\paragraph{Tiers.} Each function in an image has one recorded tier.
+\paragraph{Tiers.}
+% 层级。
+Each function in an image has one recorded tier.
+% 镜像中的每个函数都有一个记录在案的层级。
 \tier{Verified} programs pass the verifier under their recorded contracts and scope options (\S\ref{sec:safety}); only this tier carries a verifier safety claim.
-\tier{Trusted} programs compile and fail verification; a privileged load performs the verifier's rewriting and fixups and skips the proof, and the administrator trusts the source, compiler and stack sizes, as with a native kernel module.
-\tier{Native} functions run native code only where the BPF backend or JIT lacks a form for them, and each carries a recorded cause.
-A verifier rejection places a function in the trusted tier; the native tier is reserved for forms the backend or JIT lacks. A function keeps the tier its verdict gives it.
+% \tier{Verified} 程序在其记录的契约和作用域选项下通过 verifier（\S\ref{sec:safety}）；只有这一层级带有 verifier 的安全性结论。
+\tier{Trusted} programs compile and run with the verifier's rewriting and fixups while their proof is skipped, so the administrator trusts their source, compiler and stack sizes, as with a native kernel module.
+% \tier{Trusted} 程序能编译，加载时执行 verifier 的改写和修正但跳过证明，因此管理员要信任它们的源码、编译器和栈大小，就像信任原生内核模块一样。
+\tier{Native} functions keep their original machine code where the BPF backend or JIT lacks a form for them, each with a recorded cause.
+% \tier{Native} 函数在 BPF 后端或 JIT 缺少对应形式的地方保留原有机器码，每个都记录了原因。
 
-\paragraph{Measuring.} Because ``runs as eBPF'' and ``is verified'' are easy to conflate, all coverage comes from one command, which reports six numbers per kernel commit and configuration: \emph{definitions} (C function symbols in the ELF image, excluding assembly-source functions and compiler aliases), \emph{compiled}, \emph{running as eBPF from boot}, \emph{verified}, \emph{live-replaceable} and \emph{native}. A function counts as running only if the image boots in KVM and its outputs match native Linux of the same configuration. Installed and executed are different: the count says a body is in place, and execution is a separate measurement. Four configurations of increasing size, from minimal to the complete isolation image, each report separately.
+\paragraph{Measuring.}
+% 测量。
+Six numbers per kernel configuration describe coverage, all produced by one command: \emph{definitions} (C function symbols in the image), \emph{compiled}, \emph{running as eBPF from boot}, \emph{verified}, \emph{live-replaceable} and \emph{native}.
+% 每个内核配置用六个数描述覆盖情况，全部由同一条命令产生：\emph{定义数}（镜像中的 C 函数符号）、\emph{已编译}、\emph{从启动起以 eBPF 运行}、\emph{已验证}、\emph{可在运行中替换}和\emph{原生}。
+A function counts as running only if the image boots in KVM and its outputs match the native build of the same configuration.
+% 只有镜像能在 KVM 中启动、且输出与同一配置的原生编译版一致，函数才算在运行。
+Execution under applications is measured separately, by observing which definitions run while real workloads execute (\S\ref{sec:eval-coverage}).
+% 应用运行时哪些函数真正被执行另行测量：在真实负载运行期间观察哪些定义被执行（\S\ref{sec:eval-coverage}）。
+Applications are measured on two builds of the same kernel source: the native build, compiled as usual, and the same build with one or more components published.
+% 应用在同一内核源码的两个构建上测量：照常编译的原生编译版，以及在它之上发布了一个或多个组件的版本。
 
-\paragraph{Threat model.} Admission catches bugs; malice lies outside its scope. We assume a privileged, cooperative author who may make mistakes. The verifier catches memory errors in the verified tier. A wrong answer that is memory-safe passes it, as does a locking or lifetime mistake outside the modeled contracts. A malicious author can do harm, and a scope is a selection of versions, separate from a security boundary. The trusted tier, the compiler, the JIT and all native code remain in the trusted computing base.
+\paragraph{Threat model.}
+% 威胁模型。
+Admission catches bugs, and we assume a privileged, cooperative author who may make mistakes.
+% 准入检查针对的是错误；我们假设作者有特权、愿意配合，但可能犯错。
+The verifier catches memory errors in the verified tier, while a memory-safe wrong answer, or a locking or lifetime mistake outside the modeled contracts, passes it.
+% verifier 能在 verified 层级中捕获内存错误；而内存安全但结果错误的代码，以及超出所建模契约的加锁或生命周期错误，都能通过它。
+A scope selects versions; separation between scopes comes from the guarantees of \S\ref{sec:safety}.
+% 作用域负责选择版本；作用域之间的隔离来自 \S\ref{sec:safety} 的保证。
+The trusted tier, the compiler, the JIT and all native code remain in the trusted computing base.
+% trusted 层级、编译器、JIT 以及所有原生代码都留在可信计算基中。
