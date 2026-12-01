@@ -1,0 +1,38 @@
+{
+  "jobs": [
+    {
+      "image": "native",
+      "job": 2536,
+      "trial": "1796088060841460164",
+      "receipt": "/workspaces/store/queue/job-2536/trials/1796088060841460164/receipt.json",
+      "source_commit": "7f5c4d07b6",
+      "host_only": true,
+      "new_guest": false,
+      "compilation": false,
+      "memory_reference_gib": 12,
+      "address_space_limit_bytes": 12884901888,
+      "dry_run_returncode": 0,
+      "expected_existing_crossing_count": 5808,
+      "expected_temporal_operation_subset": 179,
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-callback-context-20261201/native"
+    },
+    {
+      "image": "aot",
+      "job": 2537,
+      "trial": "1796088061731316701",
+      "receipt": "/workspaces/store/queue/job-2537/trials/1796088061731316701/receipt.json",
+      "source_commit": "7f5c4d07b6",
+      "host_only": true,
+      "new_guest": false,
+      "compilation": false,
+      "memory_reference_gib": 12,
+      "address_space_limit_bytes": 12884901888,
+      "dry_run_returncode": 0,
+      "expected_existing_crossing_count": 5981,
+      "expected_temporal_operation_subset": 204,
+      "output": "/workspaces/store/trees/edit-loop-native/raw/m10-callback-context-20261201/aot"
+    }
+  ],
+  "results_pending": true,
+  "worker_cc_ld_ar_lines": null
+}
