@@ -133,3 +133,29 @@ Commands use run.py --service {redis,nginx,pg-neighbour} --package P;
 --prepare-only is the host dry run. Actual tier,publication/restoration,
 scope,metrics and host contention accompany every result. One cohort per
 case supplies descriptive evidence,not a significance or isolation proof.
+
+## Per-service placement versus direct queueing
+
+Coordinator2026-12-01T03:25UTC requests the remaining Redis/nginx placement
+cells and one version table. Reuse the exact select_task_rq_fair package from
+producer3151/PG cohort3155. Run one new Redis cohort and one nginx cohort,
+each Native→service-scoped placement in the same guest/load as3184/3185.
+All client parameters,Redis per-arm synchronous flush/seeded warmup,
+counter windows,4vCPU/2048MiB/host0-3 and error accounting stay unchanged.
+Only --package changes;root clients and current/waker cgroup scope stay.
+Host preparation precedes each guest. Raw:
+T/raw/pg-point-read/redis-placement and nginx-placement.
+
+This completes supporting RQ7 version-selection evidence: does placement
+suit workloads where direct queueing regressed? Each measured policy keeps
+its own same-cohort Native control. Per-service-table.md will list every
+Native/placement/direct row with its job,throughput,p50,p99,errors,CAL/RES
+per request,request population and actual load/publication/restoration.
+Separate Native rows are retained when host conditions differ; no common
+baseline,pooled gain or universal optimum is inferred across jobs.
+
+The throughput-oriented choice uses matched observations with explicit
+latency/error tradeoffs. Mixed SET/GET or latency results stay mixed rather
+than forcing a service-wide winner or inventing a traffic mixture/SLO.
+Prior PG3155/3161 and service3184/3185/3186 values remain unchanged.
+No neighbour repeat,new image,compiler or kernel change is part of this step.

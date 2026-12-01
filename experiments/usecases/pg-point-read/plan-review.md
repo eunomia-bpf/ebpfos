@@ -42,3 +42,16 @@ Allocator history/fixed order remain explicit. No blocking finding remains.
 Approximately175added runner lines serve all3cases through shared
 application/execution/metric APIs; no new tests,fixtures or control framework.
 Host preparations:Redis11files,nginx11files,PG/nginx737files,shell0.
+
+## Redis/nginx placement transfer and per-service table
+
+Fresh read-only review finds no scientific or executability blocker.
+Actual package has one select_task_rq_fair entry; both generated launches
+select only the server cgroup and retain root clients. Workloads,Redis
+flush/seeded warmups,request/error accounting and CAL/RES windows match
+3184/3185. Existing affinity/frozen fallback is retained; no new source,
+image or kernel change. Both host dry runs pass11files/shell0.
+
+Keep distinct matched Native rows and job IDs for every strategy. Mixed
+SET/GET or latency effects require explicit tradeoffs,not invented traffic
+weights or a universal winner. Only plan/data growth is needed.
