@@ -18,9 +18,9 @@ The design is described in [docs/design/README.md](docs/design/README.md), [docs
 | Topic | Where to read it |
 |---|---|
 | Per-function verdicts, verified shares, runtime and live-replacement results | [docs/function-status.md](docs/function-status.md) |
-| Where each result and its raw evidence live | [docs/results-index.md](docs/results-index.md) |
+| Where each result and its raw evidence live | [docs/results-index.md](docs/evaluation/results-index.md) |
 | The six measured numbers and how they are produced | [docs/measurement.md](docs/measurement.md) |
-| Evaluation questions and case studies | [docs/evaluation.md](docs/evaluation.md), [docs/case-studies.md](docs/case-studies.md) |
+| Evaluation questions and case studies | [docs/evaluation.md](docs/evaluation/protocol.md), [docs/case-studies.md](docs/evaluation/case-studies.md) |
 | Experiment reports and retained inputs | [experiments/](experiments/README.md) |
 
 ## Getting started
@@ -182,8 +182,8 @@ Set `PYTHON=/path/to/venv/bin/python` to use a virtual environment. [docs/testin
 - Design: [docs/design/README.md](docs/design/README.md), [docs/design.md](docs/design.md), [formal/design.md](formal/design.md)
 - Implementation map: [docs/implementation.md](docs/implementation.md), [docs/code-map.md](docs/code-map.md)
 - Measurement and testing: [docs/measurement.md](docs/measurement.md), [docs/testing.md](docs/testing.md)
-- Results: [docs/function-status.md](docs/function-status.md), [docs/results-index.md](docs/results-index.md)
-- Background and related work: [docs/background-related-work.md](docs/background-related-work.md)
+- Results: [docs/function-status.md](docs/function-status.md), [docs/results-index.md](docs/evaluation/results-index.md)
+- Background and related work: [docs/background-related-work.md](docs/evaluation/background-related-work.md)
 
 ## Contributing
 

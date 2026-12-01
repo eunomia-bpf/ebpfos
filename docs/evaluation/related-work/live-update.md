@@ -1,7 +1,7 @@
 # Related work: live update and hot-swappable OS components
 
 Sources checked on 2026-10-06–07. This comparison uses the end state in
-[`../design.md`](../design.md): automatic compilation of unmodified Linux into
+[`../design.md`](../../design.md): automatic compilation of unmodified Linux into
 statically verified eBPF; functions and types as safety units; components as
 groups; replacement with state migration, whole-call epochs, restartable
 waits, an effect ledger, and rollback; and application-specific kernel variants

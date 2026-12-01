@@ -109,7 +109,7 @@ because the presentation sounds more dramatic.
 The local baseline is [the design](../../docs/design.md), its
 [index](../../docs/design/README.md), [linking rules](../../docs/design/linking.md),
 [shared-data rules](../../docs/design/shared-data.md),
-[paper milestones](../../docs/paper-milestones.md), and
+[paper milestones](../../docs/evaluation/paper-milestones.md), and
 [formal design](../../formal/design.md). Implementation qualifications come
 from [the formal README](../../formal/README.md) and
 [paper README](../../formal/paper/README.md).
@@ -117,10 +117,10 @@ from [the formal README](../../formal/README.md) and
 Repository discovery searched RELWORK, related work and formal/paper. The
 starting assessments were [RELWORK's positioning](../../docs/related-work/positioning-2026-10-28.md),
 its [source register](../../docs/related-work/literature-2026-10-28.csv),
-[live update](../../docs/related-work/live-update.md),
-[extensibility and specialization](../../docs/related-work/extensibility-and-specialization.md),
-[per-process components](../../docs/related-work/per-process-components-2026-10-17.md),
-[earlier capability proposals](../../docs/related-work/new-capabilities.md),
+[live update](../../docs/evaluation/related-work/live-update.md),
+[extensibility and specialization](../../docs/evaluation/related-work/extensibility-and-specialization.md),
+[per-process components](../../docs/evaluation/related-work/per-process-components-2026-10-17.md),
+[earlier capability proposals](../../docs/evaluation/related-work/new-capabilities.md),
 and the [formal related-work handoff](../../formal/paper/related-work.md).
 Their historical verifier restrictions and proof status are not assumed current.
 

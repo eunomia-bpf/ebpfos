@@ -659,7 +659,7 @@ bringing the catalog to 81. Four strengthen comparisons (contextual-effect
 mechanization, Retcon, shadow-driver updating and Essential Safety); the fifth
 screens the 2026-10-24 AaOS preprint at abstract level. A ring-0 metaphor is not
 evidence of host-kernel updating. This is another nonempty round. The
-[query log](search-rounds-2026-10-28.csv) records representative early searches
+[query log](../evaluation/related-work/search-rounds-2026-10-28.csv) records representative early searches
 and exact later queries; it is not a complete browser transcript.
 
 Round 4: searches for the conjunctions of static admission, direct concurrent

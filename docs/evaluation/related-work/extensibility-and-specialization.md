@@ -7,7 +7,7 @@ Linux mechanisms are described against Linux 6.12 (2024), rather than an
 unspecified moving mainline. Performance figures are the authors' results
 for their stated workloads, not measurements performed by this project.
 
-The reference is the **end state** in [`../design.md`](../design.md): automatic
+The reference is the **end state** in [`../design.md`](../../design.md): automatic
 compilation of unmodified Linux into statically verified eBPF; functions and
 types as safety units; components as groups; replacement of any function or
 type with quiescence, state migration, effect rebinding and rollback; and
@@ -673,7 +673,7 @@ migration and reversible kernel effects.
 ## What none of them can do
 
 The table states what **no individual surveyed system demonstrates as the
-complete combination required by [`design.md`](../design.md)**. It does not
+complete combination required by [`design.md`](../../design.md)**. It does not
 claim that dynamic extensibility, function specialization, application-specific
 kernel views or verified implementations are new individually. Citations
 identify the closest demonstrated pieces and their scopes.

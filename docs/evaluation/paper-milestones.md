@@ -1,6 +1,6 @@
 # Paper milestones
 
-No change goes into docs/paper without the operator's agreement (operator, 2026-11-12: "论文不能改. 除非我同意."). On 2026-11-15 he added "你原话里要你同意的东西（benchmark 设置、论文、故事、设计）保持原样是吧? 确认一下.", "强调一下, 通知其他人" and "所有都不能问我". assistant writes the paper (operator, 2026-11-03: "论文 assistant 负责写."; 2026-11-12 18:57Z: "删除所有的论文叫我来写的话."). Coordinator's decision (2026-11-17 12:5x UTC, replacing the one of 06:42, which left those two sentences out; six-hour audit of 11:52, finding 2): docs/paper stays exactly as it is, and the coordinator writes the 12-01 version in docs/paper-1201/, keeping the story and the approved case-study list. It is delivered as a finished draft on 11-26 and stated in the report, with no question put to him; it replaces docs/paper only when he agrees. The results freeze and publication (2026-11-20 to 11-23, Freeze schedule) feed it.
+No change goes into docs/paper without the operator's agreement (operator, 2026-11-12: "论文不能改. 除非我同意."). On 2026-11-15 he added "你原话里要你同意的东西（benchmark 设置、论文、故事、设计）保持原样是吧? 确认一下.", "强调一下, 通知其他人" and "所有都不能问我". Claude writes the paper (operator, 2026-11-03: "论文 claude 负责写."; 2026-11-12 18:57Z: "删除所有的论文叫我来写的话."). Coordinator's decision (2026-11-17 12:5x UTC, replacing the one of 06:42, which left those two sentences out; six-hour audit of 11:52, finding 2): docs/paper stays exactly as it is, and the coordinator writes the 12-01 version in docs/paper-1201/, keeping the story and the approved case-study list. It is delivered as a finished draft on 11-26 and stated in the report, with no question put to him; it replaces docs/paper only when he agrees. The results freeze and publication (2026-11-20 to 11-23, Freeze schedule) feed it.
 
 ## Target
 
@@ -27,7 +27,7 @@ Superseded: the freeze moved to 2026-11-18 15:05 UTC. The 08:25 reading "no imag
 
 ## Criteria for a paper claim
 
-1. **One source of numbers.** The numbers are the six numbers of [measurement.md](measurement.md), from the one measurement command, for a named kernel commit and configuration rung. No hand-picked subset of functions is used.
+1. **One source of numbers.** The numbers are the six numbers of [measurement.md](../measurement.md), from the one measurement command, for a named kernel commit and configuration rung. No hand-picked subset of functions is used.
 2. **Real runs.** The result comes from a real KVM run in which BusyBox and the evaluation workloads produce the same output as native Linux of the same configuration.
 3. **Reproducible.** The code, configuration and measurement recipe are committed, and the inputs live in persistent directories, not `/var/tmp`. Raw results are retained, with `analysis.md` and a small CSV.
 4. **Tiers kept apart.** Verified, trusted and native are reported separately. A safety claim covers only the verified tier; trusted code is claimed only as running as eBPF.
@@ -49,7 +49,7 @@ M2 retains the coordinator-set target recorded on 2026-11-03: at least 15% of ru
 | M9 | A process, such as an agent, safely changes its own kernel code | A process can change kernel code for its own scope after static admission. Admission catches bugs, and leaves malice out of scope | A real agent with a measured result on a real workload; non-interference run; switch and rollback times; experiments/usecases/uc2-agent-self-change  |
 | M10 | Components are replaced and composed per process | The whole OS is dynamically composable: processes run different compositions and share the rest | The component-level experiment in docs/paper/experiments.md (C1)  |
 
-Current verdicts and measured shares are in the [generated function table](function-status.md); use the named cohort and raw receipt when filling a milestone card. [Implementation work](implementation.md) records the active assignments. The milestone criteria above describe paper goals; added-check integration follows [AGENTS.md](../AGENTS.md) and [the current design state](design.md#verification).
+Current verdicts and measured shares are in the [generated function table](../function-status.md); use the named cohort and raw receipt when filling a milestone card. [Implementation work](../implementation.md) records the active assignments. The milestone criteria above describe paper goals; added-check integration follows [AGENTS.md](../../AGENTS.md) and [the current design state](../design.md#verification).
 
 ## Card template
 
@@ -77,9 +77,9 @@ For each milestone, when reached:
   mmap1.1216, pipe1.0660, read1.0387, socket1.4067, write1.1289,
   file-fault1.0357 and KV1.6475. KV CV0.767 and file-fault CV0.206 remain;
   this job overlapped the injection jobs and is not the idle1877 cohort.
-  [Current phases](../experiments/usecases/component-composition/scoped-20261121.csv),
-  [composed costs](../experiments/usecases/component-composition/composed-pairs-20261121.csv),
-  [analysis](../experiments/usecases/component-composition/analysis.md).
+  [Current phases](../../experiments/usecases/component-composition/scoped-20261121.csv),
+  [composed costs](../../experiments/usecases/component-composition/composed-pairs-20261121.csv),
+  [analysis](../../experiments/usecases/component-composition/analysis.md).
   Raw runs: `raw/components/four-scoped-20261121T074006` and
   `raw/attribution/composed-native-pair-20261121T074006` in the shared tree.
 
@@ -533,10 +533,10 @@ For each milestone, when reached:
   `--verified-only` in the submitted command is not evidence of a normal
   verifier proof. No current pre-execution rejection or ordinary-user safety
   claim follows. The older refused-frame result below is a different image.
-  [Per-job outcomes](../experiments/usecases/component-composition/runs-20261121.csv)
-  and [phases](../experiments/usecases/component-composition/scoped-20261121.csv)
+  [Per-job outcomes](../../experiments/usecases/component-composition/runs-20261121.csv)
+  and [phases](../../experiments/usecases/component-composition/scoped-20261121.csv)
   retain job/kernel/image/raw identities; full limits are in the existing
-  [composition analysis](../experiments/usecases/component-composition/analysis.md).
+  [composition analysis](../../experiments/usecases/component-composition/analysis.md).
 
 
 - **Claim:** On the isolation image a normal-user scope publishes a new body
@@ -675,10 +675,10 @@ Static result, from host table job1852: read/write/fsync/mmap **1217/2010
 absent206, multiple0. The1502 union was1446/2226 (64.96%), a descriptive
 **-3.28pp** across different census corpora, not a causal verifier delta.
 Full path/subsystem counts, both vintages and per-definition evidence:
-[analysis](../experiments/case5-verified-view/census1802-analysis.md),
-[paths](../experiments/case5-verified-view/census1802-paths.csv),
-[subsystems](../experiments/case5-verified-view/census1802-subsystems.csv),
-[comparison](../experiments/case5-verified-view/census1802-vs1502.csv).
+[analysis](../../experiments/case5-verified-view/census1802-analysis.md),
+[paths](../../experiments/case5-verified-view/census1802-paths.csv),
+[subsystems](../../experiments/case5-verified-view/census1802-subsystems.csv),
+[comparison](../../experiments/case5-verified-view/census1802-vs1502.csv).
 The retained graph was not re-extracted from1804; dynamic closure is unmeasured.
 
 Guest status: **not executed**. CORE's1838-1849 all ended DependencyFailed;
@@ -703,9 +703,9 @@ performance/isolation success is claimed by the completed static analysis.
   4.63–7.39, four-vCPU summed runqueue wait4381–4585ms. Zero guest steal
   is no exclusivity proof. No hard RT bound, scoped implementation benefit,
   ROS2 confirmation or causal attribution follows from these observations.
-  [Current arms](../experiments/perf/realtime/arms-20261121.csv),
-  [pairs](../experiments/perf/realtime/pairs-20261121.csv) and
-  [analysis](../experiments/perf/realtime/analysis.md).
+  [Current arms](../../experiments/perf/realtime/arms-20261121.csv),
+  [pairs](../../experiments/perf/realtime/pairs-20261121.csv) and
+  [analysis](../../experiments/perf/realtime/analysis.md).
 
 
 - **Status:** Retained earlier-isolation-image comparisons are complete.
@@ -718,8 +718,8 @@ performance/isolation success is claimed by the completed static analysis.
   individually pinned to host CPUs 0–3. Its Native image is 5,018,624 bytes /
   mtime_ns 1794919156527520609; compiled image 6,550,528 /
   1794929003245344062. All twenty arm receipts retain that pair.
-  [Arm records](../experiments/perf/realtime/arms-restored-full-20261117.csv)
-  and [paired records](../experiments/perf/realtime/pairs-restored-full-20261117.csv)
+  [Arm records](../../experiments/perf/realtime/arms-restored-full-20261117.csv)
+  and [paired records](../../experiments/perf/realtime/pairs-restored-full-20261117.csv)
   give Native/compiled maxima 258,467/295,602 us. Their difference, +37,135 us,
   uses maxima from different pairs. The largest actual within-pair gap is
   +157,396 us (163,065 versus 5,669); the median paired maximum ratio is
@@ -730,14 +730,14 @@ performance/isolation success is claimed by the completed static analysis.
   positions reach 1.0 in only seventeen arms, and all arms report one lost
   state message. Its logged-loop ratio 0.943435 describes that separate metric,
   not cyclictest wakeup latency or proof of completed command application.
-  [ROS 2 pairs](../experiments/perf/realtime/ros2-pairs-restored-full-20261117.csv).
+  [ROS 2 pairs](../../experiments/perf/realtime/ros2-pairs-restored-full-20261117.csv).
 - **Limits and paths:** Every plain arm retains host exposure; alternating
   order, affinity and zero steal do not establish equal or exclusive host
   scheduling. A separate early-stopped trace, job 1155 on kernel `8630c440b1`,
   observes the timer-to-wakeup stack, but its compiled 70,293 us final maximum
   is an unmarked cycle. That stack is not assigned to this or the later plain
   paired maximum. No host-wait sum is subtracted from latency. The complete
-  [analysis](../experiments/perf/realtime/analysis.md) identifies each older
+  [analysis](../../experiments/perf/realtime/analysis.md) identifies each older
   cohort, diagnostic artifact and raw directory, and cites PREEMPT_RT only as
   published context. Frozen-isolation confirmation did not run; it is not
   replaced by the current minimal/network mismatch or another build.
@@ -755,7 +755,7 @@ performance/isolation success is claimed by the completed static analysis.
   follows. Both frozen images stay unchanged: Native5006336B/
   1795211259818360614ns, AOT6685696B/1795245295036380412ns. A source fix
   requires a changed kernel/image cut; no silent image patch is applied.
-  [Failure evidence and source cause](../experiments/usecases/uc1-specialized/analysis.md).
+  [Failure evidence and source cause](../../experiments/usecases/uc1-specialized/analysis.md).
 
 
 - **Current relinked-image attempts:** Jobs1853–1858 at kernel `c6426300d8`
@@ -766,7 +766,7 @@ performance/isolation success is claimed by the completed static analysis.
   pahole now reports176 and both kernel images retain their sizes/mtimes.
   Six corrected attempts1883–1888 ran independently with separate raw
   names; their kernel-dispatch failure is recorded above. No completed current
-  file/request selection, restoration or integrity result is claimed. [Failure records and limits](../experiments/usecases/uc1-specialized/analysis.md).
+  file/request selection, restoration or integrity result is claimed. [Failure records and limits](../../experiments/usecases/uc1-specialized/analysis.md).
 
 
 - **Status:** Earlier-image original-body publication, withdrawal and finite
@@ -791,8 +791,8 @@ performance/isolation success is claimed by the completed static analysis.
   remain active in all four lifecycle snapshots; sampled integrity, workers
   and pg_amcheck pass. The file helper observes original old handles, selected
   new handles, retained choices after withdrawal and original fresh handles.
-  [Mixed-file results](../experiments/usecases/uc1-specialized/switch-owner-fixed-results-20261117.csv),
-  [same-filesystem results](../experiments/usecases/uc1-specialized/switch-same-filesystem-results-20261117.csv).
+  [Mixed-file results](../../experiments/usecases/uc1-specialized/switch-owner-fixed-results-20261117.csv),
+  [same-filesystem results](../../experiments/usecases/uc1-specialized/switch-same-filesystem-results-20261117.csv).
 - **Limits:** A separate helper inside the server cgroup supplies the selected
   file-method engagement; it does not observe nginx's method entry for every
   request. The process-family control has no helper in the selected ancestry.
@@ -800,7 +800,7 @@ performance/isolation success is claimed by the completed static analysis.
   supplies no arbitrary pathname predicate. Finite integrity controls do not
   validate every response or exhaust concurrent lifetime races. These are
   unpaired correctness windows; their rates are not divided into a performance
-  ratio. The [analysis](../experiments/usecases/uc1-specialized/analysis.md)
+  ratio. The [analysis](../../experiments/usecases/uc1-specialized/analysis.md)
   retains actual reader identities, raw paths and detailed limits. All runs
   predate the frozen kernel/image; the stopped restoration supplies no result.
 
@@ -816,7 +816,7 @@ performance/isolation success is claimed by the completed static analysis.
   Connection reset by peer retained.4096-page Native1875/AOT1876 and
   comparison1893 complete:14112/11512 samples,3011/2485 busy, no recorded
   sampler error. All three requested page-count controls are published.
-  [Completed arms](../experiments/perf/attribution/mapped-page-profile-arms-20261121.csv)
+  [Completed arms](../../experiments/perf/attribution/mapped-page-profile-arms-20261121.csv)
   and the existing analysis retain scope and all raw comparisons. This uses
   the mapped-page helper, not the long shell-fork workload or a paired cost.
 
@@ -831,9 +831,9 @@ performance/isolation success is claimed by the completed static analysis.
   Host load1 maxima5.84/5.93 and summed runqueue waits793588/790352ms
   remain part of these overlapping diagnostic arms. These elapsed values
   do not replace the idle ten-pair file-stat cost1.22256332.
-  [Arm/status records](../experiments/perf/attribution/file-stat-profile-arms-20261121.csv),
-  [all symbols](../experiments/perf/attribution/file-stat-profile-paired-20261121.csv),
-  [callers](../experiments/perf/attribution/file-stat-profile-callers-20261121.csv).
+  [Arm/status records](../../experiments/perf/attribution/file-stat-profile-arms-20261121.csv),
+  [all symbols](../../experiments/perf/attribution/file-stat-profile-paired-20261121.csv),
+  [callers](../../experiments/perf/attribution/file-stat-profile-callers-20261121.csv).
   Name-only sample differences are not per-call time or compiler overhead.
   Old compare1870 stays stashed, superseded by1890. Mapped-page controls
   remain pending; the two requested long profiles are now delivered.
@@ -847,9 +847,9 @@ performance/isolation success is claimed by the completed static analysis.
   AOT15900000/2460.00s include paused instrumentation and overlapping arms.
   Host runqueue waits805030/792091ms, maximum load1=9.28; these are not
   another throughput pair. Histogram name differences do not isolate compiler
-  overhead. [Arm/status records](../experiments/perf/attribution/fork-profile-arms-20261121.csv),
-  [all symbols](../experiments/perf/attribution/fork-profile-paired-20261121.csv)
-  and [callers](../experiments/perf/attribution/fork-profile-callers-20261121.csv).
+  overhead. [Arm/status records](../../experiments/perf/attribution/fork-profile-arms-20261121.csv),
+  [all symbols](../../experiments/perf/attribution/fork-profile-paired-20261121.csv)
+  and [callers](../../experiments/perf/attribution/fork-profile-callers-20261121.csv).
   File-stat1868/1869 and mapping controls remain pending; old compare1867
   stays stashed and is superseded by host-only1889.
 
@@ -874,9 +874,9 @@ performance/isolation success is claimed by the completed static analysis.
   Record-only reader1882 on source8985f27923 reads saved data, with no guest.
   All40 host arm records remain (load1 range2.90–5.51); background host work
   and runqueue delay remain part of the observation. No outlier is removed.
-  [Fork pairs](../experiments/perf/attribution/pairs-20261121-idle-fork.csv),
-  [syscall pairs](../experiments/perf/attribution/pairs-20261121-idle-syscalls.csv),
-  [host exposure](../experiments/perf/attribution/host-exposure-20261121-idle.csv).
+  [Fork pairs](../../experiments/perf/attribution/pairs-20261121-idle-fork.csv),
+  [syscall pairs](../../experiments/perf/attribution/pairs-20261121-idle-syscalls.csv),
+  [host exposure](../../experiments/perf/attribution/host-exposure-20261121-idle.csv).
   Current independent profiles are fork1865/1866, file-stat1868/1869 and
   mapped-page controls1871–1876; results remain pending.1864 stays stashed as
   a duplicate; original malformed requests are retained beside corrections.
@@ -895,7 +895,7 @@ performance/isolation success is claimed by the completed static analysis.
   | 1402 / repaired full image | `4e83a3af00` | 5,018,624 / 6,550,528 | 1.129813 / 1.178533 / 1.052593 |
   | 1460 / refreshed full image | `4e83a3af00` | 5,018,624 / 6,554,624 | 1.168875 / 1.063190 / 1.052533 |
 
-  The [pairing analysis](../experiments/perf/attribution/analysis.md) records
+  The [pairing analysis](../../experiments/perf/attribution/analysis.md) records
   each image mtime, actual reader/producer, raw root, full ratio range,
   instrumentation and host limits. Its linked CSVs keep every arm/outlier
   and the distinct ratio-of-arm-medians statistic. Earlier standalone nginx,
@@ -908,7 +908,7 @@ performance/isolation success is claimed by the completed static analysis.
   No cohort is pooled, no outlier dropped, and no compiler change is credited
   from between-cohort differences. Long causal fork/file-stat profiles and
   the exclusive-host frozen-isolation rerun did not execute. The separate
-  [specialization headroom closeout](../experiments/usecases/uc1-specialized/headroom-analysis.md)
+  [specialization headroom closeout](../../experiments/usecases/uc1-specialized/headroom-analysis.md)
   also records that a correct live version beating its matching Native has
   not been shown. No new image, run, paper value or view-switch result is
   supplied by this card.

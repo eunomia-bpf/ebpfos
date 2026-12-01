@@ -39,7 +39,7 @@ Current experiment configurations and retained inputs stay at their recorded pat
 | [wk-module-cut](wk-module-cut/README.md) | Subsystem membership and module cuts |
 | [wk-whole-kernel](wk-whole-kernel/README.md) | Whole-kernel census and closure records |
 
-Historical experiment records are retained in [archive/experiments/](../archive/experiments/) and [archive/history/retired-experiments/](../archive/history/retired-experiments/). Their reports describe the original setup and conclusions. [Current result locations](../docs/results-index.md) link to the reports used by the current work.
+Historical experiment records are retained in [archive/experiments/](../archive/experiments/) and [archive/history/retired-experiments/](../archive/history/retired-experiments/). Their reports describe the original setup and conclusions. [Current result locations](../docs/evaluation/results-index.md) link to the reports used by the current work.
 
 The current source-layout census lists [cross-directory script references](../archive/history/experiment-callers-2026-11-30.csv.gz) and [study materials](../archive/history/experiments-catalog-2026-11-30.csv.gz), with [counts](../archive/history/source-layout-2026-11-30.csv). These are the 2026-11-30 snapshot; literal references and missing local materials remain separate from execution results. Full command output and commit subjects are retained at `/workspaces/store/trees/edit-loop-native/raw/source-layout-20261130/`.
 

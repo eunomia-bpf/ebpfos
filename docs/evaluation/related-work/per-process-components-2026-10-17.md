@@ -218,7 +218,7 @@ replacement timing, not indefinite mixed-version compatibility;
 already exposes this distinction. Thus “arbitrary” must
 mean arbitrary component boundaries subject to compatibility obligations,
 not arbitrary incompatible algorithms. The repository's
-[design](../design.md#per-process-kernels) likewise defaults shared global
+[design](../../design.md#per-process-kernels) likewise defaults shared global
 state to one implementation unless interleaving compatibility is proved.
 Equivalent specializations alone amount chiefly to verified MultiK-style
 execution. Stronger novelty needs demonstrated compatibility of different

@@ -59,7 +59,7 @@ eBPFOS 的做法。分两步。第一步，在 phobos-vt 的 KVM 客体里交替
 
 风险。最大：如果差距主要来自共享锁，就需要第三层证明或缩小范围；论文数字需要专用机器，eBPFOS 镜像要能在那台机器上启动。
 
-实测更新（2026-11-21，job 1851）。在重链接 job 1804 的 04-isolation 镜像、kernel `c6426300d8` 上完成十对交替 cyclictest/stress-ng/PostgreSQL 测量。Native 5,006,336 B（mtime 1795211259818360614 ns），AOT 6,685,696 B（1795245295036380412 ns）；四个 vCPU 分别绑定宿主 CPU 0–3。最坏延迟 Native 12,188 µs、AOT 19,243 µs，配对最大延迟比中位数 1.09013，PostgreSQL 吞吐代价比中位数 1.05747。每臂保留 host exposure：load1 4.63–7.39，四 vCPU 排队等待合计 4,381–4,585 ms；guest steal=0 不代表独占宿主。这是共享 KVM 的方向测量，尚无实时实现收益或硬界限。完整十对、二十臂及原始路径见 [实时实验报告](../experiments/perf/realtime/analysis.md#relinked-04-isolation-2026-11-21-job-1851)。
+实测更新（2026-11-21，job 1851）。在重链接 job 1804 的 04-isolation 镜像、kernel `c6426300d8` 上完成十对交替 cyclictest/stress-ng/PostgreSQL 测量。Native 5,006,336 B（mtime 1795211259818360614 ns），AOT 6,685,696 B（1795245295036380412 ns）；四个 vCPU 分别绑定宿主 CPU 0–3。最坏延迟 Native 12,188 µs、AOT 19,243 µs，配对最大延迟比中位数 1.09013，PostgreSQL 吞吐代价比中位数 1.05747。每臂保留 host exposure：load1 4.63–7.39，四 vCPU 排队等待合计 4,381–4,585 ms；guest steal=0 不代表独占宿主。这是共享 KVM 的方向测量，尚无实时实现收益或硬界限。完整十对、二十臂及原始路径见 [实时实验报告](../../experiments/perf/realtime/analysis.md#relinked-04-isolation-2026-11-21-job-1851)。
 
 ## 4. 大型应用跑到一半时按文件、按请求切换内核实现
 
@@ -77,7 +77,7 @@ eBPFOS 的做法。同一份 Linux 源码按对象的不变量特化出函数体
 
 风险。依赖按对象发布机制；收益可能小于编译代码自身的代价。
 
-实测更新（2026-11-21，jobs 1853–1858）。kernel `c6426300d8`、relink 1804 的 Native 5,006,336 B（mtime1795211259818360614ns）与 AOT 6,685,696 B（1795245295036380412ns）上，四个大应用切换与两个文件 splice 诊断均失败。旧 observer 读取的 file.ebpfos_operations 偏移为160，当前镜像为176，首次观察即在 ebpfos_operations_bound 页故障，发生在发布之前；没有取得文件/请求选择、撤回或数据完整性结果。遵守不编译约束，后续需要兼容的现成 observer；组件亦未验证。失败原始记录与 job 对应见 [应用实验报告](../experiments/usecases/uc1-specialized/analysis.md#relinked-isolation-case4-attempts-2026-11-21-18531858)。
+实测更新（2026-11-21，jobs 1853–1858）。kernel `c6426300d8`、relink 1804 的 Native 5,006,336 B（mtime1795211259818360614ns）与 AOT 6,685,696 B（1795245295036380412ns）上，四个大应用切换与两个文件 splice 诊断均失败。旧 observer 读取的 file.ebpfos_operations 偏移为160，当前镜像为176，首次观察即在 ebpfos_operations_bound 页故障，发生在发布之前；没有取得文件/请求选择、撤回或数据完整性结果。遵守不编译约束，后续需要兼容的现成 observer；组件亦未验证。失败原始记录与 job 对应见 [应用实验报告](../../experiments/usecases/uc1-specialized/analysis.md#relinked-isolation-case4-attempts-2026-11-21-18531858)。
 
 重跑结果（jobs 1883–1888）。observer 1881 已按当前 SDK 修正到偏移176，两个镜像不变；六次运行均在 operations map 创建时返回 EPERM，客体日志为 `unsupported map type 35`。c642 的 `map_create` 权限分派缺少 `BPF_MAP_TYPE_OPERATIONS`，由1627290124删除，故尚未进入程序加载和发布。当前镜像不能据此声称文件/请求选择成功；此内核分派修复需要新的内核/镜像切点，未静默改动冻结镜像。详见上述应用实验报告。
 

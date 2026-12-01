@@ -11,7 +11,7 @@ A positive result supports the conjunction in the operator's original story;
 a failure bounds the implemented mechanism and is reported without changing
 the claim. Catalogs and unit controls are preparation, with no independent
 paper-result claim. The prior-work comparison is
-[the thesis review](../../../docs/related-work/2026-11-09-thesis-and-piecewise-review.md).
+[the thesis review](../../../docs/evaluation/related-work/2026-11-09-thesis-and-piecewise-review.md).
 It identifies DynAMOS, Theseus and MultiK as relevant competing capabilities;
 a repeated hook or singleton demonstration adds little evidence against them.
 
