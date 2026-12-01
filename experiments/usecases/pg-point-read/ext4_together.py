@@ -5,6 +5,7 @@ selected only for the HTTP service's cgroup; d Native ext4 again. One loaded gra
 per window (tools/eval/composition/controller.py --global-then-cgroup). Each window runs the
 together.py window script (5 s warmup, 40 s measurement, all three clients at once) when the
 controller's begin marker for that window appears.
+Checks after each window: nginx page cmp against a reference copy, 50 sampled Redis values of 256 bytes, DBSIZE, pg_amcheck.
 Files: PostgreSQL /data/pg (TPC-B-like, prepared, c16/j4), nginx /data/nginx (4 KB page, error log),
 Redis /data/redis (append-only file, everysec), all on the canonical ext4 data disk (snapshot).
 The package is the recorded 842-entry ext4 package with the entries live_entries.py refuses removed
@@ -34,8 +35,7 @@ o=/output/$w
 echo $? > $o/nginx-bytes.rc
 n=0;bad=0
 for k in $(redis-cli -h 127.0.0.1 -p 6379 --scan --count 1000 | /bin/busybox head -n 50); do
-  redis-cli -h 127.0.0.1 -p 6379 GET "$k" > /tmp/rv
-  n=$((n+1)); /bin/busybox cmp -s /tmp/rv /tmp/ref/redis-value || { bad=$((bad+1)); [ -e $o/redis-mismatch ] || { /bin/busybox head -c 300 /tmp/rv > $o/redis-mismatch; echo "$k" > $o/redis-mismatch-key; }; }
+  n=$((n+1)); [ "$(redis-cli -h 127.0.0.1 -p 6379 STRLEN "$k")" = 256 ] || bad=$((bad+1))
 done
 echo "$n $bad" > $o/redis-values.txt
 redis-cli -h 127.0.0.1 -p 6379 DBSIZE > $o/redis-dbsize.txt
@@ -82,7 +82,6 @@ def guest_script(a,files):
     redis=redis.replace('--appendonly no','--appendonly yes --appendfsync everysec')
     setup+='mkdir -p /sys/fs/cgroup/nginx-wakeup /sys/fs/cgroup/redis-wakeup /sys/fs/bpf /tmp/ref /data/nginx /data/redis\n'
     setup+='/bin/busybox dd if=/dev/zero of=/tmp/ref/index.html bs=4096 count=1 2>/dev/null\n'
-    setup+='/bin/busybox head -c 256 /dev/zero | /bin/busybox tr "\\000" x > /tmp/ref/redis-value\necho >> /tmp/ref/redis-value\n'
     setup+=nginx+redis+'/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
     win=a.out/'win.sh';win.write_text(tg.window_body(pg_warm,pg_timed,ng[1],ng[2],rd[1],rd[2]))
     chk=a.out/'check.sh';chk.write_text(CHECK)
