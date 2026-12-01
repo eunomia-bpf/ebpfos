@@ -1,0 +1,22 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/obligations/loader-side/callback-release-20261124/journal-body-20261201/collect.py",
+    "--out",
+    "experiments/obligations/loader-side/callback-release-20261124/journal-body-20261201/results-2542",
+    "--application-out",
+    "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2542"
+  ],
+  "cwd": "/workspaces/repository",
+  "lane": "USECASE",
+  "group": "kvm",
+  "priority": 0,
+  "memory_gib": 12.0,
+  "task": "2543",
+  "key": "job-2543",
+  "cleanup": true,
+  "scratch": "/var/tmp/ebpfos/job-2543"
+}

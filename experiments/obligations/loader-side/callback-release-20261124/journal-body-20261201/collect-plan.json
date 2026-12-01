@@ -21,5 +21,15 @@
   "memory_reference_gib": 12,
   "address_space_limit_bytes": 12884901888,
   "results_pending": true,
-  "worker_cc_ld_ar_lines": null
+  "worker_cc_ld_ar_lines": null,
+  "job": "2543",
+  "trial": "1796096097529256239",
+  "receipt": "/workspaces/store/queue/job-2543/trials/1796096097529256239/receipt.json",
+  "source_commit": "2032360dc2",
+  "submit_returncode": 0,
+  "request_matches_command": true,
+  "selected_lane": "USECASE",
+  "selected_group": "kvm",
+  "selected_memory_gib": 12.0,
+  "reader_sha256": "e160d76a937ba03d1036c198e6df04042b7a2f410e4645bcc2bf6366c06b6a09"
 }
