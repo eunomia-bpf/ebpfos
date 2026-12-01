@@ -54,8 +54,8 @@
   "new_guest": true,
   "new_compilation": false,
   "candidate_userspace_fd_holder": false,
-  "worker_build_log_count_pending": true,
-  "results_pending": true,
+  "worker_build_log_count_pending": false,
+  "results_pending": false,
   "validation": {
     "cli_dry_run": 0,
     "generated_busybox_shell": 0,
@@ -81,5 +81,15 @@
   },
   "job": "2528",
   "receipt": "/workspaces/store/queue/job-2528/trials/1796082220438557331/receipt.json",
-  "source_commit": "ac64e2c18b34bf602d0d51c8da61560d9814ff06"
+  "source_commit": "ac64e2c18b34bf602d0d51c8da61560d9814ff06",
+  "actual_result": {
+    "job": 2528,
+    "reader_job": 2529,
+    "queue_returncode": 0,
+    "raw_journal_boundaries": 3,
+    "joined_callback_triples": 3,
+    "worker_cc_ld_ar_lines": 0,
+    "report": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2528",
+    "result_commit": "f838c0c6b4"
+  }
 }
