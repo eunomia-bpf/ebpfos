@@ -35,7 +35,9 @@
       },
       "host_only": true,
       "memory_reference_gib": 12,
-      "address_space_limit_bytes": 12884901888
+      "address_space_limit_bytes": 12884901888,
+      "job": "2532",
+      "receipt": "/workspaces/store/queue/job-2532/trials/1796086385954250516/receipt.json"
     },
     {
       "image": "aot",
@@ -72,7 +74,9 @@
       },
       "host_only": true,
       "memory_reference_gib": 12,
-      "address_space_limit_bytes": 12884901888
+      "address_space_limit_bytes": 12884901888,
+      "job": "2533",
+      "receipt": "/workspaces/store/queue/job-2533/trials/1796086386736755093/receipt.json"
     }
   ],
   "source_results_pending": true,
