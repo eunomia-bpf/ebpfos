@@ -607,3 +607,46 @@ preflight command is retained in bbr-port-config.json. This is a finite
 activation diagnostic before the one30s-per-phase cohort;0BBRguest results
 yet. Earlier35dde95dc6 is now an ancestor of origin/main;its push completed
 through the concurrent shared checkout,so no duplicate commit was made.
+
+## BBR port activation preflight3135
+
+Real4-vCPU4096MiBKVM completed in69.827367623s,queue return0 andworkload
+passedtrue, but upgrade_executedfalse. The transaction returned-2 before
+publication:0/1entry linked,0restored,final loaded-program counts0trusted/
+0verified. Loader log identifies the failure as Source initializer unresolved
+symbol bbr_main. A transient tcp_init trusted program53 andcoldSourceinit
+loaded,then closed during failure cleanup;neither was published. The log's
+no-resident-target diagnostic is not the returned failure cause. Callback
+programs required only by deferred native table initializers were not exposed
+as entries:the input catalog lists only tcp_init in entry_points.
+
+The two accepted nginx8080 probes andthreeRedis6379 connections allreport
+CUBIC,snapshot errors0. No bbr_mainwitness orretained-versionhandoff completed.
+Port2-bytearraymapcreation/update/freeze succeeded;this doesnot prove an
+executed predicate. Allthreewindowlabelsbelow are the requested timeline,
+with image CUBIC throughout. None is a measured BBR effect. The report's
+passedtrue covers business integrity only anddoesnot establish publication.
+
+|phase|operation|requests/s|p99ms|errors|
+|---|---|---:|---:|---:|
+|image|nginx|18.666666666666668|857.170402|0|
+|image|redis|95.0|677.103572|0|
+|image|redis-set|45.333333333333336|677.906109|0|
+|image|redis-get|49.666666666666664|525.088532|0|
+|upstream-nginx|nginx|21.333333333333332|442.930747|0|
+|upstream-nginx|redis|112.0|211.011003|0|
+|upstream-nginx|redis-set|53.333333333333336|211.176807|0|
+|upstream-nginx|redis-get|58.666666666666664|90.986676|0|
+|restored-image|nginx|21.333333333333332|437.413353|0|
+|restored-image|redis|116.0|212.319322|0|
+|restored-image|redis-set|56.0|212.874213|0|
+|restored-image|redis-get|60.0|86.074093|0|
+
+All12rows remain in results-3135.csv;requests,actual3sdenominators andlate
+completions remain there. Business checks:424keychecks,0mismatch,0HTTP
+continuityfailures,0requesterrors,0replicationresyncdelta,0probeerrors. Legacy
+late_completions828includeslaterphases;per-windowlatecountsare8aggregate
+and4perSET/GET. This finite activation diagnostic is retained in full.
+Next inspect the existing load-only callable interface for the nine emitted
+Source callback initializers;noimage,verifier,budget orkernelchange. Formal
+30sphases have not run.
