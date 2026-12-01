@@ -1,0 +1,133 @@
+{
+  "function_records": 182,
+  "observed_release_events": {
+    "prog_free": 110,
+    "jit_free": 250,
+    "queue": 1801,
+    "workqueue_queue_work": 1804,
+    "queue_return": 1801,
+    "workqueue_execute_start": 1804,
+    "workqueue_execute_end": 1804,
+    "code_put": 1
+  },
+  "appended_serial_fragments": 1,
+  "address_joins": 0,
+  "probe_errors": 0,
+  "enabled_probes": 10,
+  "scope": "Same-boot address observations; no trace-loss accounting, complete escape coverage or causal release-chain proof",
+  "private_workers": {
+    "functions": [
+      {
+        "function": "retained_entry_release_work",
+        "program_id": 6,
+        "function_address": 18446744072098939484,
+        "kernel_symbol": "bpf_prog_b8630ed9f75459c0_retained_entry_release_work",
+        "completed_triples": 3,
+        "unmatched_trace_events": {},
+        "unpaired_trace_queues": 0,
+        "unfinished_trace_executions": 0
+      },
+      {
+        "function": "retained_entry_retire_work",
+        "program_id": 6,
+        "function_address": 18446744072098943248,
+        "kernel_symbol": "bpf_prog_e1425229c865ac8b_retained_entry_retire_work",
+        "completed_triples": 0,
+        "unmatched_trace_events": {},
+        "unpaired_trace_queues": 0,
+        "unfinished_trace_executions": 0
+      }
+    ],
+    "missing_kernel_symbols": [],
+    "scope": "Same-boot JIT address to kallsyms identity and stock queue/start/end; no instruction-level or physical reclamation proof"
+  },
+  "callback_witness": {
+    "post_loader_barrier_upper_ns": 838920000000,
+    "writes": 100,
+    "ready": {
+      "pid": 22056,
+      "created_ns": 537814009784,
+      "files": [
+        {
+          "path": "/tmp/nginx/html/retirement/kept-0",
+          "fd": 3,
+          "inode": 18,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-1",
+          "fd": 4,
+          "inode": 20,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-2",
+          "fd": 5,
+          "inode": 21,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-3",
+          "fd": 6,
+          "inode": 22,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-4",
+          "fd": 7,
+          "inode": 23,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-5",
+          "fd": 8,
+          "inode": 24,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-6",
+          "fd": 9,
+          "inode": 25,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-7",
+          "fd": 10,
+          "inode": 26,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-8",
+          "fd": 11,
+          "inode": 27,
+          "device": 65024
+        },
+        {
+          "path": "/tmp/nginx/html/retirement/kept-9",
+          "fd": 12,
+          "inode": 28,
+          "device": 65024
+        }
+      ],
+      "lifetime": "FDs remain open through all post-loader writes; no callback execution inferred"
+    },
+    "done": {
+      "pid": 22056,
+      "completed_ns": 839419519979,
+      "writes": 100,
+      "scope": "file writes only; qualifying callback count comes only from trace joins"
+    },
+    "completed_triples": 100,
+    "write_correlated_triples": 4,
+    "inode_joined_triples": 100,
+    "object_write_correlated_triples": 37,
+    "registration_errors": 2,
+    "unmatched_trace_events": {},
+    "unpaired_trace_queues": 0,
+    "unfinished_trace_executions": 0,
+    "queue_call_boundaries": {
+      "object_call_joins": 1801,
+      "unreturned_entries": 0
+    }
+  }
+}

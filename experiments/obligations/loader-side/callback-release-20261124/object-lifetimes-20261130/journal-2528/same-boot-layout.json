@@ -1,0 +1,85 @@
+{
+  "source": "experiments/final-real-applications/component-within-boot-20261123/ext4-native-2528/native-guest-output.tar.gz",
+  "member": "./capture/raw/native/20261130-ext4-native-release-journals/1-1/before/jit/6-btf.json",
+  "layouts": [
+    {
+      "type_id": 92,
+      "name": "work_struct",
+      "size": 32,
+      "members": {
+        "data": 0,
+        "entry": 8,
+        "func": 24
+      }
+    },
+    {
+      "type_id": 231,
+      "name": "work_struct",
+      "size": 32,
+      "members": {
+        "data": 0,
+        "entry": 8,
+        "func": 24
+      }
+    },
+    {
+      "type_id": 276,
+      "name": "delayed_work",
+      "size": 88,
+      "members": {
+        "work": 0,
+        "timer": 32,
+        "wq": 72,
+        "cpu": 80
+      }
+    },
+    {
+      "type_id": 331,
+      "name": "entry_set",
+      "size": 392,
+      "members": {
+        "retained": 0,
+        "generations": 16,
+        "generation_node": 32,
+        "sharing": 48,
+        "release_work": 64,
+        "retire_work": 152,
+        "closing": 240,
+        "epoch_mode": 241,
+        "migration": 248,
+        "reverse": 256,
+        "migration_address": 264,
+        "reverse_address": 272,
+        "generation_id": 280,
+        "next_generation": 284,
+        "retired": 288,
+        "source_module": 296,
+        "source_btf": 304,
+        "programs": 312,
+        "code_programs": 320,
+        "code_count": 328,
+        "tables": 336,
+        "slots": 344,
+        "slot_count": 352,
+        "call_sites": 356,
+        "locations": 360,
+        "addresses": 368,
+        "count": 376,
+        "active": 380,
+        "table_count": 384,
+        "published": 388
+      }
+    },
+    {
+      "type_id": 333,
+      "name": "delayed_work",
+      "size": 88,
+      "members": {
+        "work": 0,
+        "timer": 32,
+        "wq": 72,
+        "cpu": 80
+      }
+    }
+  ]
+}

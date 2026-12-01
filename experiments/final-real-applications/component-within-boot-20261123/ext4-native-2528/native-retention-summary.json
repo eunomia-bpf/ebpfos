@@ -1,0 +1,13 @@
+{
+  "bootstrap_program_ids": [
+    6
+  ],
+  "candidate_programs": 842,
+  "published_present": 800,
+  "published_absent": 0,
+  "unpublished_present": 0,
+  "unpublished_absent": 42,
+  "published_reported_jit_bytes": 24217537,
+  "published_reported_memlock_bytes": 14647296,
+  "scope": "Program inventories and repair link snapshots; conservative guest-lifetime retention, not physical reclamation or private-worker execution proof"
+}
