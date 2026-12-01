@@ -90,6 +90,8 @@ def _library(path=None):
     lib.rt_component_version_link.restype = C.c_int
     lib.rt_component_version_bind_cgroup.argtypes = [pointer, C.c_char_p]
     lib.rt_component_version_bind_cgroup.restype = C.c_int
+    lib.rt_component_version_bind_process.argtypes = [pointer, C.c_uint64]
+    lib.rt_component_version_bind_process.restype = C.c_int
     lib.rt_component_version_update.argtypes = [pointer, C.c_int, pointer]
     lib.rt_component_version_update.restype = C.c_int
     # Existing libraries keep their ordinary operations. Epoch operations
@@ -146,18 +148,19 @@ class ComponentVersion:
     """
 
     @classmethod
-    def build(cls, component, ir, *, work, out, codegen_flags=()):
+    def build(cls, component, ir, *, work, out, codegen_flags=(), packager=None, codegen="llc-18"):
         """Package compiler-produced BPF IR; preserve bodies and argument tags."""
         work, out = Path(work).resolve(), Path(out).resolve()
         work.mkdir(parents=True, exist_ok=True)
         catalog = work/'component.json'
         catalog.write_text(json.dumps(component)+'\n')
-        tool = work/'component-packager'
-        subprocess.run(['python3', ROOT/'tools/compiler.py', 'component-link',
-                        'build-native-component', tool], check=True)
+        tool = Path(packager) if packager else work/'component-packager'
+        if packager is None:
+            subprocess.run(['python3', ROOT/'tools/compiler.py', 'component-link',
+                            'build-native-component', tool], check=True)
         subprocess.run([tool, '--ir', catalog, Path(ir).resolve(), work/'component.bc'], check=True)
         from .pipeline import emit, codegen_flags as target_flags
-        emit(work, work/'component.bc', out, codegen='llc-18',
+        emit(work, work/'component.bc', out, codegen=codegen,
              flags=[*target_flags('v3'), *codegen_flags])
         return out
 
@@ -502,12 +505,18 @@ class ComponentVersion:
                     if epoch else self.lib.rt_component_version_link)
         return ComponentLink(_check(function(self._open(), _text(module))), self.lib)
 
-    def bind(self, *, scope='global', module=None, cgroup=None, epoch=False, state_families=(), context_contract=None):
+    def bind(self, *, scope='global', module=None, cgroup=None, pid=None, epoch=False, state_families=(), context_contract=None):
+        if scope == 'pid':
+            if pid is None or pid <= 0:
+                raise ValueError('a positive pid is required')
+            return ComponentRuleLink(_check(self.lib.rt_component_version_bind_process(self._open(), pid)), self.lib)
         if scope == 'object':
             link_type = ComponentRuleLink if cgroup is not None else ComponentLink
             return link_type(_check(self.lib.rt_component_version_bind_objects(self._open(), _text(cgroup))), self.lib)
         if scope == 'cgroup':
             return ComponentRuleLink(_check(self.lib.rt_component_version_bind_cgroup(self._open(), _text(cgroup))), self.lib)
+        if scope != 'global':
+            raise ValueError('unknown component scope: '+scope)
         return self.link(module=module, epoch=epoch)
 
     @property

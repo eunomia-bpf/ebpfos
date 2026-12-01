@@ -41,6 +41,7 @@ int rt_component_version_member_kind(const struct rt_component_version *, size_t
 int rt_component_version_member_entry(const struct rt_component_version *, size_t index);
 int rt_component_version_link(struct rt_component_version *version, const char *module);
 int rt_component_version_link_epoch(struct rt_component_version *version, const char *module);
+int rt_component_version_bind_process(struct rt_component_version *, uint64_t process);
 int rt_component_version_bind_cgroup(struct rt_component_version *version, const char *directory);
 int rt_component_version_add_table(struct rt_component_version *, const char *name,
                                    const uint32_t *slots, const char *const *members, size_t count);

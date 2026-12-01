@@ -73,7 +73,7 @@ def test_pin_failure_removes_only_the_new_directory(artifacts, tmp_path):
         assert not new.exists()
 
 
-def test_cgroup_targets_keep_each_programs_actual_provider(tmp_path, artifacts):
+def test_scoped_targets_keep_each_programs_actual_provider(tmp_path, artifacts):
     """Loaded and reopened versions must not resolve module IDs in Core BTF."""
     work, _ = artifacts
     source = (ROOT/'runtime/link/component_version.c').read_text()
@@ -104,7 +104,7 @@ static int map_update(int map,const void *key,const void *value,__u64 flags) {
  assert(map==77 && !*(const uint32_t *)key && flags==BPF_ANY);
  uint64_t first,last;memcpy(&first,value,sizeof(first));
  memcpy(&last,(const char *)value+32,sizeof(last));
- assert(first==9 && last==11);return -EPERM;
+ assert(first==9 && last==11);errno=EPERM;return -1;
 }
 struct member {char *name;int fd,entry,table_only,kind;char *target;char **bindings;size_t binding_count;};
 struct operations_table {int fd;};
@@ -173,6 +173,11 @@ static int publish(int cgroup,const struct bpf_kernel_rule_version *versions,
  assert(f[2].btf_obj_fd==302&&f[2].btf_id==f[1].btf_id&&f[2].prog_fd==12);
  ++published;return 99;
 }
+static int process_publish(uint64_t process,const struct bpf_kernel_rule_version *versions,
+ uint32_t count,int cgroup,char *log,uint32_t size) {
+ assert(process==77&&!cgroup);
+ return publish(8,versions,count,log,size);
+}
 static int global_publish(int program,int target,enum bpf_attach_type kind,
  const struct bpf_link_create_opts *options) {
  assert(!program&&!target&&kind==BPF_TRACE_ENTRY&&options->entry.count==1);
@@ -184,6 +189,7 @@ static int global_publish(int program,int target,enum bpf_attach_type kind,
 #define rt_btf_source_open source_open
 #define rt_btf_source_load source_load
 #define rt_cgroup_rule_create publish
+#define rt_process_rule_create process_publish
 #define bpf_link_create global_publish
 #define close release_fd
 '''
@@ -290,15 +296,16 @@ int main(void) {
   {.name="one",.fd=11,.entry=1,.bindings=bindings,.binding_count=1},
   {.name="two",.fd=12,.entry=1,.bindings=bindings,.binding_count=1} };
  struct rt_component_version v={.members=members,.count=3};
- assert(create_link(&v,NULL,8,0,0)==99&&published==1&&opened==closed);
+ assert(create_link(&v,NULL,8,0,0,0)==99&&published==1&&opened==closed);
  members[1].binding_count=members[2].binding_count=0;
- assert(create_link(&v,NULL,8,0,0)==99&&published==2&&opened==closed);
+ assert(create_link(&v,NULL,8,0,0,0)==99&&published==2&&opened==closed);
+ assert(create_link(&v,NULL,-1,0,0,77)==99&&published==3&&opened==closed);
  v.count=1;
- assert(create_link(&v,NULL,-1,0,0)==88&&published==3&&opened==closed);
+ assert(create_link(&v,NULL,-1,0,0,0)==88&&published==4&&opened==closed);
  v.count=3;
  members[1].binding_count=members[2].binding_count=1;
  bindings[0]="missing";
- assert(create_link(&v,NULL,8,0,0)==-ENOENT&&published==3&&opened==closed);
+ assert(create_link(&v,NULL,8,0,0,0)==-ENOENT&&published==4&&opened==closed);
  return 0;
 }
 '''

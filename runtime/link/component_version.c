@@ -188,6 +188,11 @@ int rt_component_version_open(const char *path, const char *const *members, size
   if (native) member->kind = 3;
   if (!native) bpf_program__set_flags(program,bpf_program__flags(program)|BPF_F_EBPFOS_COMPONENT);
  }
+ /* A callable entry needs its own program even when another root retains
+  * its function body as a subprogram. Table-only entries still publish a
+  * program FD through the operations map rather than a text target. */
+ for (size_t i = 0; i < v->count; ++i)
+  if (v->members[i].entry && !v->members[i].program) {error = -ENOENT;goto fail;}
  error = member_types(v,bpf_object__btf(v->object));if (error) goto fail;
  *out = v;return 0;
 fail:
@@ -528,7 +533,7 @@ static int entry_programs(const struct rt_component_version *v, int **out)
   for(size_t b=0;b<(v->members[i].binding_count?v->members[i].binding_count:1);++b)programs[n++]=v->members[i].fd;
  *out = programs;return 0;
 }
-static int create_link(struct rt_component_version *v, const char *module, int cgroup, int objects, unsigned int flags)
+static int create_link(struct rt_component_version *v, const char *module, int cgroup, int objects, unsigned int flags, uint64_t process)
 {
  struct btf *base = btf__load_vmlinux_btf(), *types = NULL;
  uint32_t *targets = NULL;int btffd = 0, *programs = NULL, error;
@@ -543,7 +548,7 @@ static int create_link(struct rt_component_version *v, const char *module, int c
  error = entry_programs(v,&programs);if (error) goto done;
  sources = calloc(v->count ? v->count : 1,sizeof(*sources));
  if (!sources) {error = -ENOMEM;goto done;}
- if (cgroup >= 0) {
+ if (cgroup >= 0 || process) {
   functions = calloc(count ? count : 1,sizeof(*functions));
   if (!functions) {error = -ENOMEM;goto done;}
  }
@@ -552,7 +557,7 @@ static int create_link(struct rt_component_version *v, const char *module, int c
   struct member *member=&v->members[i];
   struct btf *provider = NULL;
   uint32_t default_target = 0;
-  if (cgroup >= 0 || !member->binding_count) {
+  if (cgroup >= 0 || process || !member->binding_count) {
    /* Pins retain the program's actual load provider too. A shared prototype
     * or a same-named Core function cannot supply a module target's identity. */
    struct bpf_prog_info info = {};uint32_t size = sizeof(info);
@@ -566,7 +571,7 @@ static int create_link(struct rt_component_version *v, const char *module, int c
     * names can differ; pins retain the same ID without another name lookup.
     * Explicit bindings still select every requested target in this scope. */
    int target;
-   if (!member->binding_count && cgroup >= 0) target = default_target;
+   if (!member->binding_count && (cgroup >= 0 || process)) target = default_target;
    else {
     const char *name;
     if (member->binding_count) name = member->bindings[b];
@@ -576,7 +581,7 @@ static int create_link(struct rt_component_version *v, const char *module, int c
      if (!function || !btf_is_func(function)) {error = -EINVAL;btf__free(provider);goto done;}
      name = btf__name_by_offset(native,function->name_off);
     }
-    target = btf__find_by_name_kind(cgroup >= 0 ? (provider ? provider : base) : (types ? types : base),name,BTF_KIND_FUNC);
+    target = btf__find_by_name_kind((cgroup >= 0 || process) ? (provider ? provider : base) : (types ? types : base),name,BTF_KIND_FUNC);
    }
    if (target < 0) {error = target;btf__free(provider);goto done;}
    targets[n] = target;
@@ -594,11 +599,12 @@ static int create_link(struct rt_component_version *v, const char *module, int c
  LIBBPF_OPTS(bpf_link_create_opts, options, .flags = flags,
   .entry.count = count,.entry.target_btf_ids = targets,.entry.prog_fds = programs,
   .entry.operations_count = v->table_count,.entry.operations_fds = tables);
- if (cgroup >= 0) {
+ if (cgroup >= 0 || process) {
   struct bpf_kernel_rule_version version = {.function_count=count,
    .function_btf_ids=(uintptr_t)functions,
    .operations_count=v->table_count,.operations_fds=(uintptr_t)tables};
-  error = rt_cgroup_rule_create(cgroup, &version, 1, NULL, 0);
+  error = process ? rt_process_rule_create(process, &version, 1, 0, NULL, 0)
+                  : rt_cgroup_rule_create(cgroup, &version, 1, NULL, 0);
   if (error < 0) error = -errno;
  } else error = bpf_link_create(0,btffd,BPF_TRACE_ENTRY,&options);
  free(tables);
@@ -608,21 +614,26 @@ done:
  if (btffd > 0) close(btffd);btf__free(types);btf__free(base);free(targets);free(programs);return error;
 }
 int rt_component_version_link(struct rt_component_version *v, const char *module)
-{ return create_link(v,module,-1,0,0); }
+{ return create_link(v,module,-1,0,0,0); }
 int rt_component_version_link_epoch(struct rt_component_version *v, const char *module)
-{ return create_link(v,module,-1,0,BPF_F_ENTRY_EPOCH); }
+{ return create_link(v,module,-1,0,BPF_F_ENTRY_EPOCH,0); }
 int rt_component_version_bind_cgroup(struct rt_component_version *v, const char *directory)
 {
  int fd = open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);
  if (fd < 0) return -errno;
- int result = create_link(v,NULL,fd,0,0);close(fd);return result;
+ int result = create_link(v,NULL,fd,0,0,0);close(fd);return result;
 }
 int rt_component_version_bind_objects(struct rt_component_version *v, const char *directory)
 {
  
  int fd = -1;
  if (directory) {fd = open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);if (fd < 0) return -errno;}
- int result = create_link(v,NULL,fd,1,0);if (fd >= 0) close(fd);return result;
+ int result = create_link(v,NULL,fd,1,0,0);if (fd >= 0) close(fd);return result;
+}
+int rt_component_version_bind_process(struct rt_component_version *v, uint64_t process)
+{
+ if (!process) return -EINVAL;
+ return create_link(v,NULL,-1,0,0,process);
 }
 static int update_link(struct rt_component_version *v, int link,
  const struct rt_component_version *expected, int migration, int reverse)

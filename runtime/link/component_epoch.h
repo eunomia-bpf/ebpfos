@@ -51,7 +51,7 @@ done:
 int rt_component_versions_link_epoch(struct rt_component_version *const *versions,size_t count,const char *module)
 {
  struct rt_component_version view={};int error=epoch_components(versions,count,&view);
- if(!error)error=create_link(&view,module,-1,0,BPF_F_ENTRY_EPOCH);
+ if(!error)error=create_link(&view,module,-1,0,BPF_F_ENTRY_EPOCH,0);
  free(view.members);return error;
 }
 int rt_component_versions_update_epoch(struct rt_component_version *const *versions,size_t count,int link,
