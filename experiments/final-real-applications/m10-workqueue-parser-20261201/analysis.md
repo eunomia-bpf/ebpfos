@@ -8,6 +8,12 @@ forms at lines 46, 100 and 126. This is a host decoder correction; guest
 instrumentation, components, images and measurement settings stay unchanged.
 No admission or publication path calls this reader.
 
+The completed original-trace redecoding is recorded in
+[redecode-2532-2533](redecode-2532-2533/analysis.md): selected-origin
+unfinished counts become 0/0 after recognizing 96/118 workqueue completions.
+Original operation streams are byte-identical, all old timer fields match,
+and the remaining global peer/unknown timers are retained as 4/5.
+
 The correction accepts the space-delimited execute token as well as the
 existing equals/colon forms. It changes no operation-version pairing,
 scope rule, timer format or runtime acceptance condition.
@@ -52,10 +58,10 @@ crossed_cycles. The rows have these observed kinds:
 
 Thus the published crossing-completion values in those exports describe
 hrtimer rows. Zero exported ordinary-workqueue rows does not establish
-zero ordinary work execution. This recount does not identify how many of
+zero ordinary work execution. This initial exported-row recount did not identify how many of
 the recorded 96/118 unfinished selected items the format correction would
-resolve. It also does not establish the exact historical decoder version
-or re-decode the original high-frequency captures.
+resolve. It did not re-decode the original high-frequency captures;
+the subsequent original-trace results are linked above.
 
 The original M10 operation denominators, zero observed mixed-operation
 counts, completion rows, unfinished counts and source analyses remain
@@ -82,9 +88,10 @@ wrapping, then invoke the existing corrected reader with its original
 inputs. The original current-tree paths and old reports stay unchanged.
 The reader now additionally exports unfinished rows with their queued/running
 state and source location, supplying the identities behind any remaining
-count. This adds report data rather than an acceptance condition. The
-actual corrected historical counts await those jobs; the effect on 96/118
-remains unmeasured until completion. No new guest is needed. The current host
+count. This adds report data rather than an acceptance condition. Both
+original-trace jobs now return 0, with 96/118 ordinary workqueue completions
+and zero selected-origin unfinished items. Historical reports remain
+unchanged beside the corrected outputs. No new guest runs. The current host
 read has zero CC/LD/AR steps; paper and published numbers stay unchanged.
 
 Reproduce with `PYTHONPATH=. python3` followed by this directory's read.py

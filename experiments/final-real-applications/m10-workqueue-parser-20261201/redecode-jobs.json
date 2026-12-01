@@ -93,5 +93,14 @@
   ],
   "source_results_pending": false,
   "new_guest": false,
-  "new_compilation": false
+  "new_compilation": false,
+  "comparison": {
+    "initial_host_report_job": 2534,
+    "initial_returncode": 1,
+    "error": "ModuleNotFoundError: No module named 'runtime'",
+    "corrected_host_report_job": 2535,
+    "corrected_returncode": 0,
+    "receipt": "/workspaces/store/queue/job-2535/trials/1796087127872309910/receipt.json",
+    "new_guest": false
+  }
 }
