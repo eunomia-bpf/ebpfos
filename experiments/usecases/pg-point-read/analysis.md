@@ -150,3 +150,11 @@ Actual-package cohort host preparation passes734files and shell0; both
 per-arm scripts and outer script parse successfully. Formal cohort uses
 one boot and two30s windows, without sampling/tracing. Actual runtime loading
 and application results remain pending.
+
+The single formal cohort is submitted as3155/trial1796087361266027171.
+Implementation is published in1d091d3aa2; trace preparation in f1904eca6e,
+placement/source review in e6e6bf7ae1. Host dry run preceded submission.
+Next dependency is the3155 guest result: reparse each window's transaction
+logs and CAL/RES endpoints, inspect actual tier/publication/restoration,
+record all numbers and obtain the fresh result review. No second cohort
+or timing claim is made while this job is pending.

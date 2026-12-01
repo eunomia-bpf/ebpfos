@@ -82,7 +82,10 @@
       "files": 734,
       "shell_rc": 0,
       "guest": false
-    }
+    },
+    "cohort_job": 3155,
+    "cohort_trial": "1796087361266027171",
+    "cohort_status": "submitted"
   },
   "initial_profile_decision": "No single defensible scoped function selected from this mixed profile"
 }
