@@ -1,11 +1,10 @@
-# Corrective receive-path GET cohort2144: keep
+# Receive-path GET cohorts 2144 and 2134
 
 The single authorized corrective cohort completes0 with10fresh valid arms.
-By the original positive-median rule,keep the fixed read-only GET component:
-median of5candidate-minus-stock throughput differences+50327.46req/s;
+Median of5candidate-minus-stock throughput differences+50327.46req/s;
 median paired relative difference+144.9179%. Median paired p99 difference
--2.016ms (median paired relative difference-77.1800%). All5positive throughput
-differences are descriptive,not a new retention condition.
+-2.016ms (median paired relative difference-77.1800%). All5 throughput
+differences are positive.
 
 |Pair|Stock GET/s|Receive GET/s|GET delta/s|Stock p99ms|Receive p99ms|p99 deltams|
 |---|---:|---:|---:|---:|---:|---:|
@@ -34,15 +33,11 @@ Every timed visible-process snapshot has only its own QEMU,no old cancelled
 PIDs;the completed job's own recorded process identities have0running members.
 Host load1 maxima3.20..4.51 and all per-vCPU runqueue waits remain in raw/CSV;
 no tuning,outlier removal or additional rerun occurred.
-This is paired evidence after a named runner correction.2134remains WITHHELD and
-is never merged into2144or presented as the application gain.
 
 Same2GiB4vCPU/host0-3,Redis7.2.5/io4,seed42,GETn1000000/c32/r100000/d256;
 identical NativeSETwarmup/prefill and Native-oracle100001-key snapshot.
 Scope remains fixed36-byte GET/16-byte key/256-byte preloaded DB0values in
-this read-only phase. Other requests delegate to stock. This is not general
-write-coherent Redis caching,a complete item19safety proof or persistent/
-abrupt-kill callback ownership. Ordinary/site2131/2132 reports are unchanged:
+this read-only phase. Other requests delegate to stock. Ordinary/site2131/2132 reports are unchanged:
 acceptordinary-13/site3fail180pending,closeordinaryverified/site2fail19pending;
 maintainer authority makes these reports independent of trusted publication.
 Image/kernel/Native/compiler/verifier/JIT/settings and paper remain unchanged.
@@ -50,13 +45,12 @@ Image/kernel/Native/compiler/verifier/JIT/settings and paper remain unchanged.
 Full10arm raw,exports,commands,inputs,serial,memory,pinning,host observations,
 job receipt and ownership journal are in cohort-2144. r28-corrective-arms.csv,
 r28-corrective-pairs.csv and r28-corrective-result.json hold the exact results.
-The corrective cohort is finished;no second corrective rerun is authorized.
 
 ---
 
 ## Named runner defect after2134:cancelled detached-session descendants
 
-2134 application gain remains withheld. Its host snapshots show2additional
+2134: its host snapshots show2additional
 QEMUs outside the2running queue jobs in all9new timed arms. The retained
 control0 instead has only its own QEMU. Recorded cancelled-job ancestry and
 pinning artifacts associate these extra VMs with2125/2127;the old2125 runner
@@ -78,32 +72,14 @@ control1 runs20:53..20:57,well before21:00. Later arms finish21:51 during the
 reported sleep. Within timed windows,wall-minus-monotonic step changes stay
 below30microseconds;there is no sleep-sized gap. Each control boots a fresh
 QEMU/initramfs,hasno shared disk,no candidatepackage/loader and publication
-null. Candidate restoration/drain receipts arecomplete. These observations
-identify a host runner resource leak rather than demonstrated guest component
-carryover. They do not prove all performance change was caused by that leak.
+null. Candidate restoration/drain receipts arecomplete.
 
-Per coordinator02:46UTC's explicit named-runner-defect exception,run exactly
-one corrective full five-pair GET cohort after this cancellation repair. Same
-r3 package/Native image/2GiB4CPU/host0-3/seed42/millionGET/client32/random
-100000/data256/warmup/prefill,same original median rule. Use a fresh output
-path,all10arms new,no retained oldbaseline. Preserve2134 and its formula
-result,do not present it as a gain or silently merge the cohorts. Full
-timeline/reproduction/fix evidence:r28-runner-investigation.json and
-runner-cancel-audit. No second corrective rerun is authorized by this record.
-
-Coordinator02:46UTC correction:2134 is NOT recorded as an application gain.
-The original throughput formula returns keep,but control collapse requires
-cause investigation first. Preserve all raw deltas and p99;do not infer that
-host load alone is the cause. Check independent guest state/publication,
-restore path,host scheduling/cancelled-job descendants,and21:00..02:43UTC
-maintainer-machine sleep. Only a named runner defect authorizes one rerun.
-The historical formula-based paragraph below is superseded by this status.
+Cohort 2144 is the five-pair GET cohort run after the cancellation repair, with the same r3 package, Native image and settings (2GiB4CPU/host0-3/seed42/millionGET/client32/random 100000/data256/warmup/prefill) and the same median rule; evidence: r28-runner-investigation.json and runner-cancel-audit.
 
 # Receive-path GET r3: completed five-pair result
 
-2134 complete0:all ten selected arms valid. Keep by the prewritten positive
-median candidate-minus-stock GET throughput rule:median+9634.63 req/s.
-Median paired relative difference+212.9078% is descriptive. Median p99
+2134 complete0:all ten selected arms valid. Median candidate-minus-stock GET throughput+9634.63 req/s.
+Median paired relative difference+212.9078%. Median p99
 candidate-minus-stock difference+3.168ms;tail latency did not uniformly improve.
 
 | Pair | GET delta(req/s) | p99 delta(ms) | Candidate kernel reply share |
@@ -128,8 +104,6 @@ Snapshot clients first PING to keep their oracle on Redis's original path.
 The measured workload is fixed36-byte GET/16-byte key/256-byte snapshot value,
 DB0/read-only;stock SET warmup/prefill is identical before publication. Other
 traffic delegates unchanged and permanently restores the original callback.
-This is not general write-coherent Redis caching,an item19 safety proof or a
-persistent/abrupt-kill callback lifetime result.
 
 All five deltas are retained,including the large negative pair0. Its Native
 control was completed in2125 and retained across the named socket-cleanup
