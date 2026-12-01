@@ -200,3 +200,31 @@ Conclusion: this stronger finite EOF oracle now passes completely and the parser
 The attempted --cohort --prepare-only diagnostic generates all10scripts (each sh -n succeeds),then the existing controller returns1 because prepared rows contain no measured metrics. It runs no guest. These dry-run artifacts stay under cohort-parser; the actual cohort uses fresh cohort-parser-measured output. The supported per-arm --prepare-only form is used for successful Native and candidate host preparation before submission; no workload parameter changes.
 
 Formal cohort3230/trial1796096939949628522 submitted once: --server haproxy --cohort,unchanged3220 component-eof/package,fresh T/raw/haproxy-tcp-20261201-fin/cohort-parser-measured,Native versus Native+component,five alternating pairs30s with Native neighbour. Both supported per-arm host --prepare-only commands passed0. Request verified against the returned trial; no formal result yet.
+
+
+## Formal cohort 3230: Native against Native plus component after the EOF repair
+
+Job 3230/trial1796096939949628522 ran once (`--server haproxy --cohort`, component-eof/package from build 3220, preflight 3226 passed 32,000/32,000 responses and 32/32 closes). Five alternating pairs of 30 s, 4 wrk threads, 32 connections, same Native kernel c6426300d8, image, HAProxy 2.8.30 and Native nginx neighbour. Returncode 0 for all ten arms; cohort-result.json: complete=true, all five pairs valid=true, integrity mismatches 0. Raw output: T/raw/haproxy-tcp-20261201-fin/cohort-parser-measured; all 20 rows are in results.csv (stage cohort-parser).
+
+|Arm (pair order)|Primary req/s|p50 ms|p99 ms|Completed|Read/other error events|Neighbour req/s|Neighbour p50 ms|Neighbour p99 ms|Host load1 max|
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|
+|0 control|4082.02|6.40|371.14|122,696|0|7811.52|3.26|348.08|26.67|
+|0 candidate|7484.96|3.35|123.64|225,067|0|8934.26|2.91|117.71|27.14|
+|1 candidate|7376.16|3.43|118.60|221,906|0|9817.33|2.71|115.35|27.27|
+|1 control|4359.58|5.95|251.11|131,517|0|8110.23|2.89|258.76|28.80|
+|2 control|4635.88|5.44|683.33|139,413|0|8036.17|3.16|469.70|30.35|
+|2 candidate|6696.65|3.71|141.45|201,525|0|10380.78|2.36|142.31|24.41|
+|3 candidate|6610.58|3.86|99.85|198,748|0|10159.31|2.49|99.90|26.51|
+|3 control|6028.75|4.35|150.13|181,437|0|10494.31|2.22|128.65|27.57|
+|4 control|5493.15|4.70|184.18|165,275|0|8924.96|2.72|155.31|30.15|
+|4 candidate|6255.70|3.92|142.00|188,263|0|8890.80|2.80|130.79|33.50|
+
+Medians over five arms: primary Native 4635.88 req/s (p50 5.44 ms, p99 251.11 ms), Native plus component 6696.65 req/s (p50 3.71 ms, p99 123.64 ms); neighbour 8110.23 / 9817.33 req/s (p50 2.89 / 2.71 ms, p99 258.76 / 117.71 ms). Per-pair primary ratios candidate/control 1.8336, 1.6919, 1.4445, 1.0965, 1.1388 (median 1.4445); paired deltas +3402.94, +3016.58, +2060.77, +581.83, +762.55 req/s, median +2060.77 req/s; p99 deltas -247.50, -132.51, -541.88, -50.28, -42.18 ms, median -132.51 ms. Neighbour ratios 1.1437, 1.2105, 1.2918, 0.9681, 0.9962 (median 1.1437). Totals over five arms: primary completed 740,338 (control) / 1,035,509 (candidate); neighbour 1,304,903 / 1,449,854. Read events 0 in all arms, against 607 (3145) and 776 (3170) for the candidate arms of the earlier cohorts. Connect, write, timeout and status events 0 in all arms, primary and neighbour.
+
+Earlier cohorts for comparison (Native / Native plus component, primary req/s): 3145 15682.84 / 9750.27 (ratio 0.6113); 3170 16235.32 / 10393.50 (ratio 0.6431); 3230 4635.88 / 6696.65 (ratio 1.4445).
+
+Publication and rollback (candidate arms): every arm publishes and restores 4/4 entries (tcp_sendmsg, tcp_recvmsg, tcp_close, tcp_bpf_recvmsg_parser), publication/restoration errors 0/0, refused 0, pipeline bugs 0. Tier counts: loaded programs trusted 4, verified 0 in all five arms; the functions list requests label verified, the loaded tier is trusted. Hold and active maps 0/0 and service PIDs/sockets 0 after shutdown in every arm; drain 12.7, 5.7, 6.6, 70.1 and 75.2 ms for pairs 0 to 4. Final EOF helper counters [receive EOF, drained] per arm: [226,226], [219,219], [190,190], [195,194], [180,180]; pending_eof second counter 70, 84, 73, 63, 59; residual_eof [0,0] in all five arms (the 4 s smoke of 3226 had 5); helper errors 0/0; captured/promoted/refused 243/243/0, 242/242/0, 217/217/0, 214/214/0, 207/207/0.
+
+Conditions: the host was shared with other queued work during the cohort. Guest marker windows record host load1 maxima 24.41 to 33.50 and summed vCPU run-queue wait 36 to 70 s per 30 s window (control arms 51 to 70 s, candidate arms 36 to 51 s), no outlier exclusion. Native primary throughput is therefore 3.4x lower than in 3145/3170 (15.7k to 16.2k req/s), the Native neighbour runs 8.1k against 16.7k, and p99 values of 100 to 683 ms replace the 7 to 22 ms of the earlier cohorts. The candidate arms ran with lower run-queue wait than the control arms; this cohort records a Native plus component throughput above Native under these conditions and carries no isolated speedup claim. The five-pair medians, the pair ratios (1.10 to 1.83) and the neighbour ratios (0.97 to 1.29) show the spread of host conditions. The one cohort stands as recorded; no rerun is queued.
+
+Result summary: the EOF repair (parser root, commit b4d9ef0837 and followers) removes the 607/776 candidate read events (0 in 3230) and keeps all 32,000 preflight comparisons and 32/32 closes; residual_eof stays 0. Throughput and latency relative to Native are recorded above under a contended host.
