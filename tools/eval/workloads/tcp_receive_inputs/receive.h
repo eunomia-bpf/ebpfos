@@ -25,6 +25,7 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  struct tcp_sock *tp = tcp_sk(sk);
  struct sk_buff *input, *reply;
  struct rc_key key;
+ struct proto *prot;
  struct rc_entry *entry;
  u32 offset;
  u64 prefix0, prefix1;
@@ -50,12 +51,26 @@ static __always_inline int rc_receive(struct sock *sk, struct rc_connection *c)
  if (!entry) goto delegate;
  /* Linear atomic skb uses the stock TCP headroom,checksum,queue and memory
   * accounting APIs. Nothing is consumed on allocation/memory refusal. */
- if (!sk_stream_memory_free(sk)) goto delegate;
+ if (READ_ONCE(sk->sk_wmem_queued) >= READ_ONCE(sk->sk_sndbuf)) goto delegate;
+ prot = READ_ONCE(sk->sk_prot);
+ if (!prot) goto delegate;
+ if (prot->stream_memory_free &&
+     !INDIRECT_CALL_INET_1(prot->stream_memory_free, tcp_stream_memory_free, sk, 0))
+  goto delegate;
  reply = alloc_skb_fclone(MAX_TCP_HEADER + RC_REPLY_BYTES, GFP_ATOMIC);
  if (!reply) goto delegate;
  reply->truesize = SKB_TRUESIZE(skb_end_offset(reply));
- if (!sk_wmem_schedule(sk, reply->truesize)) {
+ /* Keep sk_wmem_schedule's accounting predicate on the checked protocol
+  * value, rather than loading a new nullable pointer inside its inline. */
+ prot = READ_ONCE(sk->sk_prot);
+ if (!prot) {
   __kfree_skb(reply); goto delegate;
+ }
+ if (prot->memory_allocated) {
+  int delta = (int)reply->truesize - sk->sk_forward_alloc;
+  if (delta > 0 && !__sk_mem_schedule(sk, delta, SK_MEM_SEND)) {
+   __kfree_skb(reply); goto delegate;
+  }
  }
  skb_reserve(reply, MAX_TCP_HEADER);
  reply->ip_summed = CHECKSUM_PARTIAL;
