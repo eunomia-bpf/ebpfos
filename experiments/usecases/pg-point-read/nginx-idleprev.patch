@@ -1,0 +1,17 @@
+--- a/fair.c
++++ b/fair.c
+@@ -8850,6 +8850,14 @@
+ 		    cpumask_test_cpu(cpu, p->cpus_ptr))
+ 			return cpu;
+ 
++		/* Service-context policy: idle previous CPU first; waker CPU only when the waker runs alone. */
++		if (available_idle_cpu(prev_cpu) &&
++		    cpumask_test_cpu(prev_cpu, p->cpus_ptr))
++			return prev_cpu;
++		if (sync && cpumask_test_cpu(cpu, p->cpus_ptr) &&
++		    this_rq()->nr_running == 1)
++			return cpu;
++
+ 		if (!is_rd_overutilized(this_rq()->rd)) {
+ 			new_cpu = find_energy_efficient_cpu(p, prev_cpu);
+ 			if (new_cpu >= 0)

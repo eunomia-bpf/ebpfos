@@ -1,0 +1,16 @@
+--- a/fair.c
++++ b/fair.c
+@@ -8867,8 +8867,12 @@
+ 		 */
+ 		if (want_affine && (tmp->flags & SD_WAKE_AFFINE) &&
+ 		    cpumask_test_cpu(prev_cpu, sched_domain_span(tmp))) {
+-			if (cpu != prev_cpu)
++			if (cpu != prev_cpu) {
+ 				new_cpu = wake_affine(tmp, p, cpu, prev_cpu, sync);
++				/* Service-context policy: the waker CPU is chosen only when the waker runs alone. */
++				if (new_cpu == cpu && this_rq()->nr_running > 1)
++					new_cpu = prev_cpu;
++			}
+ 
+ 			sd = NULL; /* Prefer wake_affine over balance flags */
+ 			break;

@@ -1,0 +1,23 @@
+--- a/fair.c
++++ b/fair.c
+@@ -8890,8 +8890,18 @@
+ 		return sched_balance_find_dst_cpu(sd, p, cpu, prev_cpu, sd_flag);
+ 
+ 	/* Fast path */
+-	if (wake_flags & WF_TTWU)
+-		return select_idle_sibling(p, prev_cpu, new_cpu);
++	if (wake_flags & WF_TTWU) {
++		int i;
++
++		new_cpu = select_idle_sibling(p, prev_cpu, new_cpu);
++		/* Service-context policy: take any idle allowed CPU when the frozen search found none. */
++		if (available_idle_cpu(new_cpu))
++			return new_cpu;
++		for_each_cpu_wrap(i, p->cpus_ptr, new_cpu + 1)
++			if (available_idle_cpu(i))
++				return i;
++		return new_cpu;
++	}
+ 
+ 	return new_cpu;
+ }
