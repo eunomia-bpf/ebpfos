@@ -23,3 +23,7 @@ __pycache__/
 /docs/coordinator-todo.md
 /docs/questions-for-author.md
 /docs/history/server-manager-decisions/
+
+# Python distribution build products.
+/build/
+/ebpfos.egg-info/
