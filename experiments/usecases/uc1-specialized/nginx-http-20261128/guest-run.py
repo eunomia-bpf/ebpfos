@@ -10,7 +10,7 @@ MIX=next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith('memcached-mi
 def option(name,default):
  return next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith(name+'=')),default)
 # Client concurrency and the peer wrk neighbour are explicit: the corrected protocol is a saturating client with the measured service alone in its window.
-CONNECTIONS=int(option('connections','32'));PEER=option('peer','0')=='1';SECONDS=int(option('seconds','30'));TRACE=option('trace','0')=='1'
+CONNECTIONS=int(option('connections','32'));PEER=option('peer','0')=='1';SECONDS=int(option('seconds','30'));INTERVAL=option('interval','0');TRACE=option('trace','0')=='1'
 JIFFIES=['user','nice','system','idle','iowait','irq','softirq','steal']
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def read_memcached_response(stream,head=False):
@@ -341,7 +341,7 @@ def guest_cpu():
 
 def run_dnsperf(seconds,name):
  # 16 connections with one outstanding query each: enough concurrency that the client does not pace a 4-vCPU guest's server, and no pipelining (pipelined input is delegated to the service by the component).
- command=['dnsperf','-m','tcp','-s','127.0.0.1','-p','5353','-d','/tmp/dns-queries.txt','-l',str(seconds),'-T','4','-c','16','-q','16','-O','latency-histogram']
+ command=['dnsperf','-m','tcp','-s','127.0.0.1','-p','5353','-d','/tmp/dns-queries.txt','-l',str(seconds),'-T','4','-c','16','-q','16','-O','latency-histogram']+(['-S',INTERVAL]if INTERVAL!='0'else[])
  client=run_client(command,name);rc=client['returncode']
  text=(OUT/(name+'.txt')).read_text()
  def number(label):
