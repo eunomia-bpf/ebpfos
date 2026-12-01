@@ -12,6 +12,16 @@ ebpfos --bundle "$BUNDLE" vm --image native --command 'python3 run.py'
 
 Expected: the first two GETs reach Redis twice before publication, zero times with the cached callback, and twice after rollback. The peer still receives two GETs. Binary bytes match; PING and fragmented-request fallback remain exercised. Two entries publish and restore.
 
+Recorded output, job 3219 (2026-12-01), Native bundle kernel, four vCPUs: guest command exit 0; `result.json` reported:
+
+| Phase | `first_two_get_redis_calls` | `after_fallback_get_redis_calls` |
+|---|---:|---:|
+| original | 2 | 4 |
+| published | 0 | 2 |
+| rollback | 2 | 4 |
+
+The published window recorded `peer_get_calls=2` and two cache hits. `binary_integrity`, `unsupported_fallback` and `fragment_fallback` were true in all three phases; short sends were not forced. The reply was 264 bytes for the 16-byte key and 256-byte value. Publication restored both of its two entries, with publication/restoration errors 0. Actual loaded programs: verified 0, trusted 2. This example ran once; these observations establish the tested behavior and isolation, without a static-verification claim.
+
 The bundle includes the original prepared component package matching the source in this folder. The VM runs its existing image-link harness. These compat/native components provide isolation, not verification; loader identities and counts remain in the result.
 
 See the [Redis TCP experiment](../../experiments/usecases/uc1-specialized/redis-tcp-20261127/analysis.md) for the original measurements and limitations. This example checks functionality once, without repeating the performance cohort. Guest output and verifier/loader logs are returned under host `output/vm/` (compressed); `result.json.gz` contains the observations.

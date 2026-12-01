@@ -13,4 +13,6 @@ ebpfos --bundle "$BUNDLE" vm --image native --command 'sh run.sh'
 
 Expected: native and component windows each complete transactions with zero failed transactions; one publication and one rollback. Each window includes five seconds warmup and 30 seconds measurement. Throughput is recorded, not a fixed pass threshold.
 
+The first attempt, job 3219 (2026-12-01), exited 255 during setup: `mountpoint: applet not found`, followed by `mount: mounting none on /sys/fs/cgroup failed: Device or resource busy`. Neither measurement window nor publication ran. The script now uses the cgroup and BPF mounts already supplied by `ebpfos vm`.
+
 See the [PostgreSQL point-read experiment](../../experiments/usecases/pg-point-read/analysis.md) for the original measurements and limitations. This example checks functionality once, without repeating the performance cohort. Guest output and verifier/loader logs are returned under host `output/vm/` (compressed); `result.json.gz` contains the observations.

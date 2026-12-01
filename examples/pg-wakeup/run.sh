@@ -33,8 +33,6 @@ mkdir -p /etc
 [ -f /etc/group ] || echo 'root:x:0:' > /etc/group
 /bin/busybox ip link set lo up
 
-/bin/busybox mkdir -p /sys/fs/cgroup
-/bin/busybox mountpoint -q /sys/fs/cgroup || /bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir -p /sys/fs/cgroup/postgres-point-read
 echo 0 > /sys/fs/cgroup/postgres-point-read/cgroup.procs
 for app in initdb pg_ctl pgbench; do command -v "$app"; done > /output/database.paths
@@ -52,8 +50,7 @@ su -s /bin/sh -c 'pg_ctl -D /tmp/pg/data -l /tmp/pg/server.log -o "-k /tmp/pg/so
 echo 0 > /sys/fs/cgroup/cgroup.procs
 pgbench -i -s1 -h 127.0.0.1 -U postgres postgres > /output/database-prepare.txt 2>&1
 
-mkdir -p /sys/fs/bpf /output/native /output/component
-/bin/busybox mountpoint -q /sys/fs/bpf || /bin/busybox mount -t bpf bpf /sys/fs/bpf
+mkdir -p /output/native /output/component
 cat /sys/fs/cgroup/postgres-point-read/cgroup.procs > /output/postgres-server-pids
 for pid in $(cat /output/postgres-server-pids); do cat /proc/$pid/cgroup; done > /output/postgres-server-cgroups
 echo CASE_REALTIME_START > /dev/console

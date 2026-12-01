@@ -13,4 +13,14 @@ ebpfos --bundle "$BUNDLE" vm --image aot --command 'python3 run.py'
 
 Expected: `0/0`, `63001/0`, `0/0` in this guest, one publication and one rollback. The original process-group value can vary.
 
+Recorded output, job 3219 (2026-12-01), AOT bundle kernel, four vCPUs: guest command exit 0; `scopes.json` reported:
+
+| Phase | `inside` | `outside` |
+|---|---:|---:|
+| original | 0 | 0 |
+| published | 63001 | 0 |
+| rollback | 0 | 0 |
+
+`publications=1`, `rollbacks=1`. The selected cgroup changed and its peer stayed at 0; rollback restored the original answer. This example ran once.
+
 See the [installed-command integration check](../../runtime/tests/test_cli_kvm.py) for the original measurements and limitations. This example checks functionality once, without repeating the performance cohort. Guest output and verifier/loader logs are returned under host `output/vm/` (compressed); `scopes.json.gz` contains the observations.

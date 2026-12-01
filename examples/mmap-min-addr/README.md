@@ -13,4 +13,14 @@ ebpfos --bundle "$BUNDLE" vm --image native --command 'python3 run.py'
 
 Expected: both workers initially fail a page-zero mapping with EPERM. Only the selected PID succeeds after publication. Both fail after rollback. The machine mmap_min_addr stays 4096.
 
+Recorded output, job 3219 (2026-12-01), Native bundle kernel, four vCPUs: guest command exit 0; `result.json` reported:
+
+| Phase | Selected `mapped` / `errno` | Peer `mapped` / `errno` |
+|---|---:|---:|
+| original | 0 / 1 | 0 / 1 |
+| published | 1 / 0 | 0 / 1 |
+| rollback | 0 / 1 | 0 / 1 |
+
+`machine_value=4096`, `publications=1`, `rollbacks=1`. Only the selected process mapped page zero while the component was active. This example ran once.
+
 See the [case-1 experiment](../../experiments/case1-per-process-config/analysis.md) for the original measurements and limitations. This example checks functionality once, without repeating the performance cohort. Guest output and verifier/loader logs are returned under host `output/vm/` (compressed); `result.json.gz` contains the observations.
