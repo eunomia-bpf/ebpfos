@@ -1,3 +1,4 @@
 job,stage,returncode,application,arm,throughput,p50_ms,p99_ms,failures,note
 3131,application-preparation,0,bind,,,,,,14official packages;16.1MB;no guest
 host,version,0,bind,,,,,,named9.18.39;not guest
+3149,finite-candidate,0,bind,candidate,5631.139381,"[0.088, 0.089]","[0.244, 0.247]",lost=0;NOERROR=5634;interrupted_line_omitted,1s diagnostic;5634completed;10wirecomparisons0mismatch;twofast/100B;not speedup
