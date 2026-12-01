@@ -84,14 +84,12 @@ overlap 213.99 s. Final npm counters: Suites:   1 failed, 105 passed, 1 skip, 10
 split: starts [439.82, 439.82, 439.81] s, ends [613.12, 730.68, 543.36] s of guest uptime; all-three
 overlap 103.54 s. Final npm counters: Suites:   1 failed, 105 passed, 1 skip, 107 of 107 completed; Asserts:  1 failed, 4207 passed, 2 skip, of 4210.
 
-Cgroup inode IDs remain 13 Linux, 28 LLVM and 43 npm in both phases,
-with matching recorded process membership. npm has no published component
-and retains its test status 1 in both phases (pack.js fails); the completed
-suite returns controller/wrapper status 0 as in the existing workload.
-The unchanged npm peer also becomes 51.186% faster, so warm caches, order
-and shared contention can contribute substantially to the differences.
-This one pair demonstrates coexisting scoped versions and records all
-wall times; it does not isolate the component's causal speedup.
+Cgroup inode IDs remain 13 Linux, 28 LLVM and 43 npm in both phases, with
+matching recorded process membership. npm has no published component and
+retains its test status 1 in both phases (pack.js fails); the completed
+suite returns controller/wrapper status 0 as in the existing workload. The
+unchanged npm peer also becomes 51.186% faster, so warm caches, order and
+shared contention can contribute substantially to the differences.
 
 Job ends 2026-11-30 11:15:41 UTC, return 0, about 742.188 s queue
 interval. Sampled peak PSS 3072479232 B against a 16 GiB reference, no

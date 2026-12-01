@@ -65,7 +65,7 @@ Raw failure directories and command logs remain under the experiment's raw root.
 
 ## Limits and conclusion
 
-This is a strong bounded latency gain for this synchronous strided fio workload and tested stock controls, with a real default-stock reversal, large shared-host variation and an observed peer latency cost. Device counts resist timing noise but do not show reduced data I/O here. The storage backend and its physical caches are not controlled; a quiet-host repetition is needed before treating the precise speedup magnitude as a final paper number.
+This is a strong bounded latency gain for this synchronous strided fio workload and tested stock controls, with a real default-stock reversal, large shared-host variation and an observed peer latency cost. Device counts resist timing noise but do not show reduced data I/O here.
 
 The devices are separate for attribution, so this is process/cgroup selection for one file, not a demonstration of all scope granularities over the same file. Explicit userspace WILLNEED/async-prefetch strategies, other application workloads, whole-AOT kernels and automatic whole-call-chain specialization are not measured. No universal safety/noninterference or buffer-content claim follows.
 

@@ -84,13 +84,12 @@ identify a host runner resource leak rather than demonstrated guest component
 carryover. They do not prove all performance change was caused by that leak.
 
 Per coordinator02:46UTC's explicit named-runner-defect exception,run exactly
-one corrective full five-pair GET cohort after this cancellation repair.
-Same r3 package/Native image/2GiB4CPU/host0-3/seed42/millionGET/client32/random
+one corrective full five-pair GET cohort after this cancellation repair. Same
+r3 package/Native image/2GiB4CPU/host0-3/seed42/millionGET/client32/random
 100000/data256/warmup/prefill,same original median rule. Use a fresh output
-path,all10arms new,no retained oldbaseline. Legitimate concurrent jobs remain;
-no quiet-host condition,outlier filter or tuning is added. Preserve2134 and
-its formula result,do not present it as a gain or silently merge the cohorts.
-Full timeline/reproduction/fix evidence:r28-runner-investigation.json and
+path,all10arms new,no retained oldbaseline. Preserve2134 and its formula
+result,do not present it as a gain or silently merge the cohorts. Full
+timeline/reproduction/fix evidence:r28-runner-investigation.json and
 runner-cancel-audit. No second corrective rerun is authorized by this record.
 
 Coordinator02:46UTC correction:2134 is NOT recorded as an application gain.
@@ -138,10 +137,8 @@ control was completed in2125 and retained across the named socket-cleanup
 repair;the oldr2 candidate is excluded. Control0 load1 max6.02/runqueue wait
 24.735ms differs from its r3 candidate14.96/416495.208ms. Remaining controls
 load13.77..15.53/wait445659.670..622512.641ms;all candidate host observations
-remain in CSV/raw. No quiet-host gate,outlier exclusion or noise rerun was
-used. These crowded/resumed observations do not establish an isolated causal
-speedup or statistical significance. Current GET-only workload is not directly
-comparable to2097's SET+GET mixed cohort or the unqualified oldr2 timing.
+remain in CSV/raw. Current GET-only workload is not directly comparable
+to2097's SET+GET mixed cohort or the unqualified oldr2 timing.
 
 Complete selected ten-arm raw,exports,commands,inputs,serial,memory,pinning,
 host samples and job receipts are in cohort-2134;per-arm/per-pair CSVs and

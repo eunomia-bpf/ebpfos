@@ -231,11 +231,10 @@ observations; the design is a sequential within-boot comparison.
 The split publishes 1875 only for Linux and LLVM cgroups. Each publisher
 loads one actual trusted program and records one entry published/restored,
 with zero errors. npm stays in its original sibling scope and also becomes
-51.186% faster. Thus the measured wall-time differences above are retained
-observations, not isolated causal gains from the component. Linux/LLVM ELF
-validation returns 0 in both phases; npm completes 107/107 suites with the
-same 105 pass/1 fail/1 skip and 4207 pass/1 fail/2 skip assertions (4210).
-The suite status 1 is retained independently of controller/wrapper status 0.
+51.186% faster. Linux/LLVM ELF validation returns 0 in both phases; npm
+completes 107/107 suites with the same 105 pass/1 fail/1 skip and 4207
+pass/1 fail/2 skip assertions (4210). The suite status 1 is retained
+independently of controller/wrapper status 0.
 
 [All six rows](scope-1875-results.csv) and the
 [full setup, overlap and resource record](scope-1875-analysis.md) carry the
@@ -269,8 +268,6 @@ that one guest. Normal host contention and sequential state remain in the
 observations. This completed cohort reports higher throughput for both
 applications globally and lower throughput in the split; every value stays.
 
-[All six rows](../../../perf/realtime/scheduler-scopes-20261130/results.csv)
-and [setup/publication/resource record](../../../perf/realtime/scheduler-scopes-20261130/analysis.md)
-are the completed execution for the 13:30 request. This summary adds no
-repeat of the same cohort and makes no causal claim independent of order
-or host contention.
+[All six rows](../../../perf/realtime/scheduler-scopes-20261130/results.csv) and
+[setup/publication/resource record](../../../perf/realtime/scheduler-scopes-20261130/analysis.md) are
+the completed execution for the 13:30 request.

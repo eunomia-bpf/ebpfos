@@ -147,8 +147,6 @@ def main():
     parser.add_argument('--arms', default='native,aot',
                         help='arms to boot; a run of one arm reports its return codes and '
                              'writes no differences, because agreement needs both')
-    parser.add_argument('--package',type=Path,
-                        help='package (files.json) built for the aot image, published globally before the aot arm runs')
     parser.add_argument('--dry-run', action='store_true', help='list retained test inputs; no build or guest')
     args = parser.parse_args()
     if args.dry_run:
@@ -235,10 +233,7 @@ def main():
                 if args.sample:
                     from tools.kvm_guest.rip_sampler import sampled_guest
                     launcher, sampling = sampled_guest, dict(tree=tree, arm=arm, interval=args.sample_interval)
-                from tools.eval.workloads.applications import PACKAGE_LAUNCH, package_files
-                arm_files, arm_script = ((dict(files, **package_files(args.package.resolve(), work, script)), PACKAGE_LAUNCH)
-                                         if args.package and arm == 'aot' else (files, script))
-                launcher(work, out / arm, tree / 'inputs' / (arm + '.bzImage'), arm_files, arm_script, 'run',
+                launcher(work, out / arm, tree / 'inputs' / (arm + '.bzImage'), files, script, 'run',
                       memory_mib=2048, timeout_seconds=max(1800, len(names) * args.timeout),
                       retire_staging=True, **sampling)
             except RuntimeError as error:

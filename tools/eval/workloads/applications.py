@@ -367,29 +367,6 @@ def measurement_files(tree, out):
         'definition-programs.json':definitions})
 
 
-# The aot arm of a run with --package: the whole measured launch runs as the published child of one
-# global image-link of the package (component versions of the running image).
-PACKAGE_LAUNCH = '''exec 2>/output/launcher.stderr
-ulimit -Hn 65535 || :
-ulimit -Sn 65535 || :
-ulimit -Hn 65535 || :
-export PATH=/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin
-/usr/local/bin/image-link --result /output/publication.json --jit-metadata --load-verified-tiers /switch/image.tsv -- /bin/busybox sh /workload.sh > /output/publication.stdout 2> /output/publication.stderr
-echo $? > /output/publication.rc
-'''
-
-
-def package_files(package, raw, launch):
-    """Guest files of the arm that publishes PACKAGE and then runs LAUNCH as /workload.sh."""
-    from tools.toolchain import HOME
-    supplied = json.loads((package/'files.json').read_text())
-    files = {'switch/'+name: Path(source).resolve() for name, source in supplied.items()}
-    (raw/'workload.sh').write_text(launch)
-    files['workload.sh'] = raw/'workload.sh'
-    files['usr/local/bin/image-link'] = HOME/'llvm-bpf/bin/image-link'
-    return files
-
-
 def loader_capture_files(tree, package, output, scope='global'):
     """Stage the retained bpftool and metadata, with no tool build."""
     binary=tree/'build/tools/bpf/bpftool/bpftool'
@@ -617,8 +594,6 @@ def main():
     parser.add_argument('--redis-requests',type=int,default=1000000)
     parser.add_argument('--applications',type=Path,help='CORE once-built static binary bundle (including pg-share for PostgreSQL)')
     parser.add_argument('--base-receipt',type=Path,help='CORE guest-userspace build receipt to retain with inputs')
-    parser.add_argument('--package',type=Path,
-                        help='package (files.json) built for the aot image, published globally before the aot arm runs; the native arm is unchanged')
     parser.add_argument('--summarize-only',action='store_true')
     parser.add_argument('--resume',action='store_true',help='reuse complete exports and collect only missing arms')
     parser.add_argument('--sample', action='store_true',
@@ -678,8 +653,7 @@ def main():
             if not args.resume:
                 sql.write_text(sqlite_work())
             files['sqlite-work.sql']=sql
-        arm_package = package_files(args.package.resolve(),raw,launch) if args.package else {}
-        extra=[Path(__file__),raw/'launch.sh',*files.values(),*arm_package.values()]
+        extra=[Path(__file__),raw/'launch.sh',*files.values()]
         if args.stock_kernel:extra.append(args.stock_kernel)
         if args.base_receipt:
             extra.append(args.base_receipt)
@@ -713,7 +687,7 @@ def main():
                                    if r['path']==str(path.resolve())) for image,path in kernels.items()}
     source_states={}
     if not args.summarize_only:
-        for path in (*files.values(),*arm_package.values()):
+        for path in files.values():
             stat=path.stat();source_states[path]=(stat.st_size,stat.st_mtime_ns)
     def unchanged_sources():
         for path,expected in source_states.items():
@@ -776,7 +750,7 @@ def main():
                     observer.start()
                     if sampler_thread: sampler_thread.start()
                     try:
-                        guest(out,out,kernel,*((dict(files,**arm_package),PACKAGE_LAUNCH) if args.package and image=='aot' else (files,launch)),image,
+                        guest(out,out,kernel,files,launch,image,
                               memory_mib=2048,timeout_seconds=max(900,args.duration*len(args.apps)+600),
                               staging_root=raw/'staging',**placement)
                     finally:

@@ -18,8 +18,6 @@ def main():
     parser.add_argument('--tree',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--dry-run',action='store_true')
-    parser.add_argument('--image',choices=('native','aot'),default='native',
-        help='image whose symbols and BTF the entries are bound to and packaged against')
     parser.add_argument('--function',default='kernel_init_pages')
     parser.add_argument('--source',default='mm/page_alloc.c')
     parser.add_argument('--recipe',type=Path,default=Path('mm/.page_alloc.o.cmd'))
@@ -104,7 +102,7 @@ def main():
     entries=prepare(args.tree,recipe,list(dict.fromkeys([*functions,*entries_requested,*args.support_function])),args.out/'component',source=source,
         overlay=overlay,targets=entries_requested,original=True,native_entry_abi=True)
     compiler=args.tree/'compiler'
-    image=args.tree/'inputs'/(args.image+'.vmlinux')
+    image=args.tree/'inputs/native.vmlinux'
     resolver=TargetBindings(image,census=compiler/'census-unit',ids=compiler/'koperation-ids')
     bound=args.out/'bound'
     original_entries=json.loads((args.out/'component/original/prepared/entries.json').read_text())
