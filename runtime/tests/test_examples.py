@@ -7,7 +7,6 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
-import sys
 
 import pytest
 from runtime.cli import parser
@@ -52,15 +51,16 @@ def test_documented_commands_and_inputs(name):
 def test_release_example(request, name):
     inputs = case_option(request, "--inputs", type=Path)
     bundle = case_option(request, "--bundle", type=Path)
-    if inputs is None or bundle is None:
-        pytest.skip("provide prepared example inputs and release bundle in --guest-config")
+    console = case_option(request, "--console", type=Path)
+    if inputs is None or bundle is None or console is None:
+        pytest.skip("provide prepared example inputs, installed command and release bundle in --guest-config")
     output = request.config.getoption("--guest-results") / name
     output.mkdir(parents=True, exist_ok=True)
     shell = "sh run.sh" if name in ("bbr-local-port", "pg-wakeup") else "python3 run.py"
     environment = dict(os.environ, PYTHONPATH=str(ROOT))
     with (output / "console.log").open("w") as log:
         result = subprocess.run(
-            [sys.executable, "-m", "runtime.cli", "--bundle", str(bundle), "vm",
+            [str(console), "--bundle", str(bundle), "vm",
              "--image", "aot" if name == "hello" else "native", "--out", str(output),
              "--idle-timeout", "180", "--command", shell],
             cwd=inputs / name, env=environment, stdout=log, stderr=subprocess.STDOUT)

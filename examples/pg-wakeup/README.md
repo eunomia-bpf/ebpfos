@@ -2,10 +2,10 @@
 
 Return false from `ttwu_queue_wakelist` to select the existing direct activation and on_cpu wait paths when the current waker belongs to the PostgreSQL cgroup. This reuses the point-read workload: scale 1, seed 42, 16 clients, four threads, prepared SELECT over TCP.
 
-Set `BUNDLE="$HOME/.local/share/ebpfos/examples"` to a new directory and `EXAMPLES_BUNDLE_URL` to the examples release bundle URL supplied by the release. Install the `ebpfos` command, Python 3.12, LLVM 18 and QEMU with KVM on the host. Run these commands from this folder. The bundle contains the frozen kernels and application dependencies; no kernel build is needed.
+Set `BUNDLE="$HOME/.local/share/ebpfos/bundle"` to a new directory for the first download, then reuse it across examples. Install the `ebpfos` command, Python 3.12, LLVM 18 and QEMU with KVM on the host. Run these commands from this folder. The bundle contains the frozen kernels and application dependencies; no kernel build is needed.
 
 ```sh
-ebpfos --bundle "$BUNDLE" fetch --url "$EXAMPLES_BUNDLE_URL"
+ebpfos --bundle "$BUNDLE" fetch
 ebpfos --bundle "$BUNDLE" component build component.c:ttwu_queue_wakelist --catalog catalog.json --out component
 ebpfos --bundle "$BUNDLE" list --catalog catalog.json
 ebpfos --bundle "$BUNDLE" vm --image native --command 'sh run.sh'
