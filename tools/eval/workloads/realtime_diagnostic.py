@@ -24,7 +24,8 @@ FILTERS = {'sched/sched_wakeup': '@WK@', 'sched/sched_migrate_task': '@WK@',
 # loop's wakeup and timer paths.
 PROBED_FUNCTIONS = ('try_to_wake_up', 'ttwu_do_activate', 'wakeup_preempt', 'enqueue_task_fair',
                     'pick_next_task_fair', '__schedule', 'do_nanosleep', 'hrtimer_nanosleep',
-                    'update_curr')
+                    'update_curr', 'activate_task', 'dequeue_task', 'resched_curr', 'put_prev_set_next_task',
+                    'hrtimer_cancel')
 
 
 def files(output):
