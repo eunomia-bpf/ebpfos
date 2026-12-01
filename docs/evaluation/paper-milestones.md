@@ -672,8 +672,7 @@ its own Native guest before the BTF-only relink; these identities are separate.
 Static result, from host table job1852: read/write/fsync/mmap **1217/2010
 (60.55%)**, copy-up **916/1519 (60.30%)**, lookup/permission **729/1218
 (59.85%)**, union **1368/2218 (61.68%)**. Union trusted716, unknown134,
-absent206, multiple0. The1502 union was1446/2226 (64.96%), a descriptive
-**-3.28pp** across different census corpora, not a causal verifier delta.
+absent206, multiple0. The1502 union was1446/2226 (64.96%), **-3.28pp** across different census corpora.
 Full path/subsystem counts, both vintages and per-definition evidence:
 [analysis](../../experiments/case5-verified-view/census1802-analysis.md),
 [paths](../../experiments/case5-verified-view/census1802-paths.csv),

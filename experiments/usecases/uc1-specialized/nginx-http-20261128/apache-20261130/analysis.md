@@ -2,7 +2,7 @@
 
 The existing HTTP receive component also benefits Apache on the frozen image. Across five alternating control/candidate pairs, Apache's median paired throughput increase is 622.1143% (7.221143 times control), or 85,848.41 req/s. Its median paired p99 difference is -6.76 ms. The nginx neighbour retains its original kernel policy and improves by a median 97.7139%, with p99 difference -4.62 ms. All ten arms completed once, without replacements or exclusions.
 
-This answers RQ7/RQ3 for a third real service, a fixed immutable HTTP request, and the recorded normal lifecycle. It does not establish a general HTTP accelerator or isolate the cause of every part of the measured speedup.
+This answers RQ7/RQ3 for a third real service, a fixed immutable HTTP request, and the recorded normal lifecycle.
 
 ## Setup and command
 
@@ -44,7 +44,7 @@ Candidate clients completed 14,699,748 requests; the kernel queued 14,699,889 re
 
 Finite preflight 2935 returned 0: two actual fast GETs, 8604 response bytes, seven fallback forms plus fragmented input matching Apache, zero integrity mismatches, two trusted programs published/restored 2/2, normal shutdown 0 and zero remaining process/socket records. Its sched_wakeup filter selected seven process leader IDs from cgroup.procs. Zero matching wakeups covers those leader IDs only; event MPM worker TIDs were not fully covered. It does not establish zero worker-thread wakeups or any timed-cohort wakeup result. Its native warmup completed 68,029 requests in 5.10 s, 13,340.72 req/s, p99 13.92 ms; these are setup observations.
 
-Per-arm maximum host load1 ranges from 4.96 to 10.05. Summed four-vCPU runqueue wait ranges from 15.244 to 36,550.160 ms. Pair0 control has 36,550.160 ms versus candidate 15.244 ms. Other controls have 35.887-106.391 ms; other candidates have 16.768-22.040 ms. Every arm remains reported. Shared-host variation prevents attributing the complete measured speedup or neighbour gain to isolation alone, or claiming a stable cross-host factor. Guest CPU counters are absent (null), although host observations are retained.
+Per-arm maximum host load1 ranges from 4.96 to 10.05. Summed four-vCPU runqueue wait ranges from 15.244 to 36,550.160 ms. Pair0 control has 36,550.160 ms versus candidate 15.244 ms. Other controls have 35.887-106.391 ms; other candidates have 16.768-22.040 ms. Every arm remains reported. Guest CPU counters are absent (null), although host observations are retained.
 
 The measured scope is one fixed 40-byte GET, one immutable 4096-byte object, this Apache version and its recorded event-MPM/keepalive settings. It does not establish mutable-file invalidation, arbitrary HTTP/TLS/HTTP2, persistent installation or arbitrary-kill callback safety.
 

@@ -77,7 +77,7 @@ VERIFY stock preflight3080 and later matrix3081 overlap parts of the cohort, inc
 
 Fresh independent RESULT REVIEW recomputes all10DNSperf/wrk texts and every5pair ratio/delta, with no discrepancy. QEMU/actual versions/cgroups/tiers/restore/drain and sampled bytes match the plan. -c4 is concurrent clients; actual connection attempts(control each4;candidate6/8/4/8/4) all succeed.337program observations include145each root/scope-query; root runstats0,145positive queries andobserver errors0. These are distinct from actual reply counters matched to independent client completions.19missing finalvCPU samples are pair1control4,pair3candidateCPUs1–3,pair3control4,pair4both4;guest CPU counters unknown. Kernel BUG/Oops/WARNING/OOM/panic0;70libbpf-skipping and10legacy-stack notices remain. Pair0candidate's one timeout remains in the result and no rows are removed.
 
-Review judgments: valid for this finite comparison; fixed-local-record hypothesis supported with neighbour tradeoffs; supporting research value/additional RQ evidence/workload boundary. No rerun. The coordinator's19:05 cancellation of new stock/profile/repeated-preemption tasks does not remove any of this Native-versus-Native-plus-component evidence.
+No rerun. The coordinator's19:05 cancellation of new stock/profile/repeated-preemption tasks does not remove any of this Native-versus-Native-plus-component evidence.
 
 ## Normal-check source preparation, 2026-12-01
 

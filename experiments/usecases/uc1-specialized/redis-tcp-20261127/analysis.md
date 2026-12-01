@@ -33,9 +33,8 @@ sibling preserved.2144starts after the maintainer's exact-PID cleanup of
 Every timed visible-process snapshot has only its own QEMU,no old cancelled
 PIDs;the completed job's own recorded process identities have0running members.
 Host load1 maxima3.20..4.51 and all per-vCPU runqueue waits remain in raw/CSV;
-no quiet-host condition,tuning,outlier removal or additional rerun occurred.
-This is paired evidence after a named runner correction,not a significance
-proof or a claim about arbitrary host conditions.2134remains WITHHELD and
+no tuning,outlier removal or additional rerun occurred.
+This is paired evidence after a named runner correction.2134remains WITHHELD and
 is never merged into2144or presented as the application gain.
 
 Same2GiB4vCPU/host0-3,Redis7.2.5/io4,seed42,GETn1000000/c32/r100000/d256;

@@ -121,4 +121,4 @@ command/QEMU descendants after wrapper death (real probes2142/2143). After
 the identity-journal/durable-callback fix,one full corrective5pair cohort
 uses unchanged r3component and original GET settings/median rule,all10arms
 fresh at T/raw/redis-tcp-receive-cohort-cancel-fix-20261128. No oldbaseline
-reuse,no quiet-host exclusion/no further rerun.2134 remains withheld/raw kept.
+reuse,no further rerun.2134 remains withheld/raw kept.
