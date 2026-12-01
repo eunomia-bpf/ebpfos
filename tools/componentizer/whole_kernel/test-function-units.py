@@ -444,15 +444,17 @@ def main():
         product = manifest.parent/helper['id']/'lowered.bc'
         text = run(['llvm-dis', product, '-o', '-'], record=args.out / 'commands.log').stdout
         assert 'name: "opaque"' in text
-        # Equal spellings do not establish one retained opaque declaration.
+        # The linker no longer refuses on source debug types (bf1173bab1): two
+        # distinct opaque declarations with one LLVM ABI link, and LLVM's own
+        # ABI comparison stays the only gate.
         (opaque/'wrong.ll').write_text(text.replace(
             '!DICompositeType(tag: DW_TAG_structure_type, name: "opaque"',
             'distinct !DICompositeType(tag: DW_TAG_structure_type, name: "opaque"'))
         run(['llvm-as', opaque / 'wrong.ll', '-o', product.resolve()], record=args.out / 'commands.log').stdout
         refused = subprocess.run(list(map(str,invocation)),capture_output=True,text=True)
-        (args.out/'opaque-refusal.log').write_text(refused.stdout+refused.stderr)
-        assert refused.returncode and 'component unit ABI mismatch' in refused.stderr, refused.stderr
-    print('FUNCTION_UNITS_HOST_PASS alias canonicalization, one body/unit, full closure, three compiled calls, BPF codegen, opaque identity and narrow-input normalization; 201 inputs per form; KVM unmeasured')
+        (args.out/'opaque-distinct-link.log').write_text(refused.stdout+refused.stderr)
+        assert refused.returncode == 0, refused.stderr
+    print('FUNCTION_UNITS_HOST_PASS alias canonicalization, one body/unit, full closure, three compiled calls, BPF codegen, distinct opaque declarations linking and narrow-input normalization; 201 inputs per form; KVM unmeasured')
 
 
 if __name__ == '__main__':

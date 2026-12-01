@@ -77,7 +77,8 @@ def main():
   classified=json.loads(report.read_text())['types']
   assert len(classified)==1 and classified[0]['type']=='shape'
   assert classified[0]['old_bytes']==16 and classified[0]['new_bytes']==40
-  assert classified[0]['strategy']=='epoch'  # Anonymous members keep their policy.
+  # Retained members plus an added field take the side route (5d10a910ad).
+  assert classified[0]['strategy']=='side'
   named=root/'named.c'
   named.write_text('struct plain { unsigned long value; };\nunsigned long read(struct plain *p){return p->value;}\n')
   named_old=root/'named-old.bc';named_new=root/'named-new.bc'
