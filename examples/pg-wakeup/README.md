@@ -15,4 +15,6 @@ Expected: native and component windows each complete transactions with zero fail
 
 The first attempt, job 3219 (2026-12-01), exited 255 during setup: `mountpoint: applet not found`, followed by `mount: mounting none on /sys/fs/cgroup failed: Device or resource busy`. Neither measurement window nor publication ran. The script now uses the cgroup and BPF mounts already supplied by `ebpfos vm`.
 
+Job 3228 initialized and started PostgreSQL, then exited 1 before either measurement window: a task from the cgroup task listing exited before its `/proc/PID/cgroup` diagnostic was read. The script now reads the running server's PID from `postmaster.pid` for that diagnostic.
+
 See the [PostgreSQL point-read experiment](../../experiments/usecases/pg-point-read/analysis.md) for the original measurements and limitations. This example checks functionality once, without repeating the performance cohort. Guest output and verifier/loader logs are returned under host `output/vm/` (compressed); `result.json.gz` contains the observations.

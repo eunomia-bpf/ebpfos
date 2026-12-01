@@ -51,8 +51,9 @@ echo 0 > /sys/fs/cgroup/cgroup.procs
 pgbench -i -s1 -h 127.0.0.1 -U postgres postgres > /output/database-prepare.txt 2>&1
 
 mkdir -p /output/native /output/component
-cat /sys/fs/cgroup/postgres-point-read/cgroup.procs > /output/postgres-server-pids
-for pid in $(cat /output/postgres-server-pids); do cat /proc/$pid/cgroup; done > /output/postgres-server-cgroups
+read -r postgres_pid < /tmp/pg/data/postmaster.pid
+echo "$postgres_pid" > /output/postgres-server-pids
+cat "/proc/$postgres_pid/cgroup" > /output/postgres-server-cgroups
 echo CASE_REALTIME_START > /dev/console
 set +e
 /bin/sh /workspace/native.sh
