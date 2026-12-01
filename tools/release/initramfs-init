@@ -1,0 +1,20 @@
+#!/bin/busybox sh
+# /init of the eBPFOS boot initramfs (tools/release/publish.sh packs it with the busybox of the bundle's root file system).
+/bin/busybox --install -s /bin
+export PATH=/bin:/sbin
+mount -t devtmpfs devtmpfs /dev
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t bpf bpf /sys/fs/bpf
+mkdir -p /sys/fs/cgroup
+mount -t cgroup2 none /sys/fs/cgroup
+dmesg -n 1
+exec </dev/console >/dev/console 2>&1
+state() { grep -q " $1 " /proc/mounts && echo mounted || echo missing; }
+echo
+echo "eBPFOS: $(cut -d' ' -f1-3 /proc/version)"
+echo "eBPFOS: JIT-compiled bpf_prog symbols in kallsyms: $(grep -c ' bpf_prog_' /proc/kallsyms); bpffs $(state /sys/fs/bpf); cgroup2 $(state /sys/fs/cgroup)"
+echo "eBPFOS: shell below; poweroff -f stops the machine (QEMU: Ctrl-a x)"
+echo
+setsid cttyhack sh
+poweroff -f
