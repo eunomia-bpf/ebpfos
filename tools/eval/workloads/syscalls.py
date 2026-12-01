@@ -169,6 +169,8 @@ def main():
                              'alternates the order so host drift hits both arms')
     parser.add_argument('--summarize-only', action='store_true',
                         help='read retained cycle outputs without compiling or booting')
+    parser.add_argument('--package', type=Path,
+                        help='package (files.json) built for the aot image, published globally before the aot arm runs')
     parser.add_argument('--prepared-tools', action='store_true',
                         help='consume existing shared helpers without invoking their build')
     args = parser.parse_args()
@@ -240,10 +242,16 @@ def main():
                   observer = threading.Thread(target=observe_host, args=(out, pinned, started, stop))
                   observer.start()
                   try:
+                      arm_files = {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
+                                   'low-level': tree/'inputs/workloads/low-level',
+                                   'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}
+                      arm_launch = launch
+                      if args.package and image == 'aot':
+                          from tools.eval.workloads.applications import PACKAGE_LAUNCH, package_files
+                          arm_files.update(package_files(args.package.resolve(), out, launch))
+                          arm_launch = PACKAGE_LAUNCH
                       guest(out, out, tree/'inputs'/('native.bzImage' if image == 'native' else 'aot.bzImage'),
-                            {'syscall-bench': bench, 'bench-body': body, 'kv-server': kv,
-                             'low-level': tree/'inputs/workloads/low-level',
-                             'fio': tree/'inputs/workloads/e4/fio', 'fio.job': raw/'fio.job'}, launch, image,
+                            arm_files, arm_launch, image,
                             memory_mib=2048, staging_root=raw/'staging', **placement)
                   finally:
                       stop.set()
