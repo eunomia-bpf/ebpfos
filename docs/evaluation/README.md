@@ -11,6 +11,7 @@ You can use eBPFOS without reproducing its research evaluation. Start with
 | Definitions of the six coverage numbers | [Measurement](../measurement.md) |
 | Configuration and per-function results | [Function status](../function-status.md) |
 | Locations of retained results | [Results index](results-index.md) |
+| Every paper number with its record and command | [Paper numbers](paper-numbers.md) |
 | Application case studies | [Case studies](case-studies.md) |
 | Individual study configurations, data and analyses | [Study records](../../experiments/README.md) |
 | Manuscript sources | [December manuscript](../paper-1201/README.md), [earlier manuscript](../paper/README.md) |
