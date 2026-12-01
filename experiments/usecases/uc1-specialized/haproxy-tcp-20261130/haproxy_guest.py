@@ -41,7 +41,7 @@ def install():
 def control(enabled):
  fd=map_open('uc_px_ctrl')
  try:
-  values=bytearray(map_lookup(fd,bytes(4),32));struct.pack_into('I',values,0,int(enabled));map_update(fd,bytes(4),bytes(values))
+  values=bytearray(map_lookup(fd,bytes(4),112));struct.pack_into('I',values,0,int(enabled));map_update(fd,bytes(4),bytes(values))
  finally:os.close(fd)
 def counters():
  fd=map_open('uc_px_count');n=0
@@ -54,12 +54,12 @@ def counters():
    rows.append(dict(zip(['packets','bytes','helper_errors','control_skbs'],map(sum,zip(*shards)))))
  finally:os.close(fd)
  fd=map_open('uc_px_ctrl')
- try:values=struct.unpack('IIQQQ',map_lookup(fd,bytes(4),32))
+ try:values=struct.unpack('II13Q',map_lookup(fd,bytes(4),112))
  finally:os.close(fd)
- return dict(directions=rows,**dict(zip(['enabled','slots','captured','promoted','refused'],values)))
+ return dict(directions=rows,eof=list(values[5:7]),pending_eof=list(values[7:9]),residual_eof=list(values[9:11]),first_cookie=list(values[11:13]),first_pending=list(values[13:15]),**dict(zip(['enabled','slots','captured','promoted','refused'],values[:5])))
 def socket_count():
  fd=map_open('uc_px_ctrl')
- try:slots=struct.unpack_from('II',map_lookup(fd,bytes(4),32))[1]
+ try:slots=struct.unpack_from('II',map_lookup(fd,bytes(4),112))[1]
  finally:os.close(fd)
  result={}
  for name,total in [('uc_px_hold',min(slots,4096)),('uc_px_sock',min(2*slots,8192))]:
@@ -91,23 +91,28 @@ def compare(result,wire,label,**options):
   result['integrity_mismatches']+=1;raise RuntimeError(label+' backend/proxy mismatch')
  return dict(bytes=len(actual),sha256=hashlib.sha256(actual).hexdigest())
 
-def keepalive_boundary(index):
- # Same native nginx limit1000 in both paths; compare every complete reply,
- # then require clean EOF. Retain the final response of each connection.
+def keepalive_boundary(index,barrier):
+ # Collect Native replies first. Proxy reads have no oracle IO delay that
+ # could accidentally let a pending asynchronous tail drain before EOF.
  record=dict(connection=index,responses=0,bytes=0,returncode=1)
  label='keepalive-'+str(index)
  try:
-  with socket.create_connection(('127.0.0.1',18080),timeout=5)as backend,socket.create_connection(('127.0.0.1',8080),timeout=5)as proxy,backend.makefile('rb')as native,proxy.makefile('rb')as actual:
-   record['native_local']=backend.getsockname();record['proxy_local']=proxy.getsockname()
+  expected=[]
+  with socket.create_connection(('127.0.0.1',18080),timeout=5)as backend,backend.makefile('rb')as native:
+   record['native_local']=backend.getsockname()
+   for request in range(1000):backend.sendall(WIRE);expected.append(read_response(native))
+   record['native_eof']=native.read(1)==b''
+  barrier.wait(timeout=15)
+  with socket.create_connection(('127.0.0.1',8080),timeout=5)as proxy,proxy.makefile('rb')as actual:
+   record['proxy_local']=proxy.getsockname()
    for request in range(1000):
-    record['request']=request+1;backend.sendall(WIRE);proxy.sendall(WIRE)
-    expected=read_response(native);received=read_response(actual)
+    record['request']=request+1;proxy.sendall(WIRE);received=read_response(actual)
     normalize=lambda raw:re.sub(rb'\r\nDate:[^\r\n]*',b'\r\nDate:<clock>',raw)
-    if request==999 or normalize(expected)!=normalize(received):
-     (OUT/(label+'-backend.bin')).write_bytes(expected);(OUT/(label+'-proxy.bin')).write_bytes(received)
-    if normalize(expected)!=normalize(received):raise RuntimeError('keepalive response mismatch')
+    if request==999 or normalize(expected[request])!=normalize(received):
+     (OUT/(label+'-backend.bin')).write_bytes(expected[request]);(OUT/(label+'-proxy.bin')).write_bytes(received)
+    if normalize(expected[request])!=normalize(received):raise RuntimeError('keepalive response mismatch')
     record['responses']+=1;record['bytes']+=len(received)
-   record['native_eof']=native.read(1)==b'';record['proxy_eof']=actual.read(1)==b''
+   record['proxy_eof']=actual.read(1)==b''
    if not(record['native_eof']and record['proxy_eof']):raise RuntimeError('keepalive missing EOF')
   record['returncode']=0
  except Exception as error:record['error']=repr(error)
@@ -127,7 +132,8 @@ def main(base):
   if candidate:prog=install();control(True)
   result['before']=compare(result,WIRE,'before')
   if preflight:
-   with ThreadPoolExecutor(max_workers=8)as pool:result['keepalive_boundary']=list(pool.map(keepalive_boundary,range(8)))
+   boundary=threading.Barrier(32)
+   with ThreadPoolExecutor(max_workers=32)as pool:result['keepalive_boundary']=list(pool.map(lambda index:keepalive_boundary(index,boundary),range(32)))
    if any(row['returncode']for row in result['keepalive_boundary']):raise RuntimeError('keepalive close-boundary byte/EOF failure')
    result['fragment']=compare(result,WIRE,'fragment',fragment=True)
    result['pipeline']=compare(result,WIRE,'pipeline',pipeline=2)
@@ -144,7 +150,7 @@ def main(base):
     Path('/tmp/backend-nginx/html/stream-'+str(index)).write_bytes(bytes([index])*4096)
     return compare(result,WIRE.replace(b'GET / ',('GET /stream-'+str(index)+' ').encode()),'stream-'+str(index),barrier=barrier)
    with ThreadPoolExecutor(max_workers=32)as pool:result['distinct_connections']=list(pool.map(distinct,range(32)))
-   seconds=1
+   seconds=4
   else:seconds=30
   before=counters()if candidate else None
   with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')

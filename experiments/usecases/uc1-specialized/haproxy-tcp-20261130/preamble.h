@@ -1,8 +1,11 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include <net/tcp.h>
 #include <linux/bpf.h>
+#include <linux/skmsg.h>
+#include <linux/workqueue.h>
 #define PX_SLOTS 4096
-struct px_control { u32 enabled, next_slot; u64 captured, promoted, refused; };
+struct px_control { u32 enabled, next_slot; u64 captured, promoted, refused;
+ u64 eof[2], pending_eof[2], residual_eof[2], first_cookie[2], first_pending[2]; };
 struct px_front { u32 slot, active; };
 struct px_key { u64 process, address; };
 struct px_read { u64 cookie; u32 slot, bytes, end_seq, pad; };
@@ -130,4 +133,44 @@ static __always_inline void px_close(struct sock *sk)
  rcu_read_lock();front=px_lookup(uc_px_front,&cookie);
  if(front){u32 slot=front->slot;px_delete(uc_px_hold,&slot);px_delete(uc_px_front,&cookie);}
  px_delete(uc_px_route,&cookie);rcu_read_unlock();
+}
+
+/* Complete already-accepted relay payload before exposing EOF to HAProxy.
+ * tcp_close is too late: sock_map_close stops/cancels the psock first. */
+static __always_inline void px_eof(struct sock *sk)
+{
+ u32 zero=0,slot,direction,pending;u64 cookie=__sock_gen_cookie(sk);
+ struct px_route *route;struct px_control *ctrl;struct sock *target;
+ struct sk_psock *psock;
+ rcu_read_lock();route=px_lookup(uc_px_route,&cookie);
+ if(!route){rcu_read_unlock();return;}
+ slot=route->slot;direction=route->direction;
+ target=sock_map_lookup((void *)&uc_px_sock,&slot);
+ if(!target){rcu_read_unlock();return;}
+ psock=sk_psock_get(target);
+ ctrl=px_lookup(uc_px_ctrl,&zero);
+ if(ctrl){
+  __sync_fetch_and_add(&ctrl->eof[direction],1);
+  pending=psock?skb_queue_len(&psock->ingress_skb):0;
+  if(pending){
+   __sync_fetch_and_add(&ctrl->pending_eof[direction],1);
+   if(!__sync_val_compare_and_swap(&ctrl->first_cookie[direction],0,cookie))
+    WRITE_ONCE(ctrl->first_pending[direction],pending);
+  }
+ }
+ rcu_read_unlock();
+ if(psock){
+  /* No socket/process lock or RCU read section spans this native wait. */
+  while(!skb_queue_empty(&psock->ingress_skb) &&
+        sk_psock_test_state(psock,SK_PSOCK_TX_ENABLED) &&
+        !sock_flag(target,SOCK_DEAD) && !signal_pending(current)){
+   flush_delayed_work(&psock->work);
+   if(!skb_queue_empty(&psock->ingress_skb))schedule_timeout_interruptible(1);
+  }
+  rcu_read_lock();ctrl=px_lookup(uc_px_ctrl,&zero);
+  if(ctrl && !skb_queue_empty(&psock->ingress_skb))
+   __sync_fetch_and_add(&ctrl->residual_eof[direction],1);
+  rcu_read_unlock();sk_psock_put(target,psock);
+ }
+ sock_put(target);
 }
