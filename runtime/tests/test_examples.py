@@ -14,7 +14,7 @@ from tools.kvm_guest import case_option
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLES = ROOT / "examples"
-NAMES = ["hello", "mmap-min-addr", "redis-get", "bbr-local-port", "pg-wakeup"]
+NAMES = ["hello", "mmap-min-addr", "redis-get", "bbr-local-port", "pg-wakeup", "apache-fastpath", "unbound-fastpath"]
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -56,7 +56,7 @@ def test_release_example(request, name):
         pytest.skip("provide prepared example inputs, installed command and release bundle in --guest-config")
     output = request.config.getoption("--guest-results") / name
     output.mkdir(parents=True, exist_ok=True)
-    shell = "sh run.sh" if name in ("bbr-local-port", "pg-wakeup") else "python3 run.py"
+    shell = "sh run.sh" if name in ("bbr-local-port", "pg-wakeup", "apache-fastpath", "unbound-fastpath") else "python3 run.py"
     environment = dict(os.environ, PYTHONPATH=str(ROOT))
     with (output / "console.log").open("w") as log:
         result = subprocess.run(
@@ -68,4 +68,4 @@ def test_release_example(request, name):
     filename = "scopes.json" if name == "hello" else "result.json"
     data = json.loads(gzip.decompress((output / "vm" / (filename + ".gz")).read_bytes()))
     (output / "readback.json").write_text(json.dumps(data, indent=2) + "\n")
-    assert len(data["observations"]) == (2 if name == "pg-wakeup" else 3)
+    assert len(data["observations"]) == (2 if name in ("pg-wakeup", "apache-fastpath", "unbound-fastpath") else 3)

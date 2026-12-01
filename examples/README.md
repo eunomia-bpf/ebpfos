@@ -13,6 +13,8 @@ userspace, including Redis and PostgreSQL. No kernel build is needed.
 | [redis-get](redis-get/README.md) | Answer a fixed read-only GET in one server's receive callback. |
 | [bbr-local-port](bbr-local-port/README.md) | Select BBR for connections accepted on local port 8080. |
 | [pg-wakeup](pg-wakeup/README.md) | Compare PostgreSQL on Native with Native plus a wakeup component. |
+| [apache-fastpath](apache-fastpath/README.md) | Serve a fixed GET from Apache's receive callback with the verified fast path, scoped to Apache's cgroup. |
+| [unbound-fastpath](unbound-fastpath/README.md) | The same verified fast path for Unbound DNS over TCP, scoped to Unbound's cgroup. |
 
 Fetch the release once and reuse `BUNDLE` for subsequent examples. The member
 manifest records file names and sizes; release transport uses HTTPS and GitHub
@@ -24,3 +26,5 @@ The 2026-12-01 bundle checks passed all five examples: four in job 3219 and
 PostgreSQL in job 3229 after two setup repairs. Each example's README contains
 its actual output and numbers. The [run record](../experiments/release-examples-20261201/analysis.md)
 retains the setup, result table, failed attempts and raw-output locations.
+
+Apache and Unbound are not in the bundle's rootfs: each of those two examples has a `stage.sh` that downloads the Ubuntu packages (and builds wrk 4.2.0 for Apache) into `payload/` before the `vm` command. Their component is the producer's verified package under `package/`. The 2026-12-01 guest runs (jobs 3295 and 3297) are recorded in the [run record](../experiments/release-examples-fastpath-20261201/analysis.md).

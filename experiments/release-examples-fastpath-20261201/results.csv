@@ -1,0 +1,5 @@
+example,job,window,rate_per_second,count,p99_or_mean_latency_ms,errors,verified_programs,trusted_programs,linked,restored
+apache-fastpath,3295,native,18538.73,556619,7.75 p99,0,,,,
+apache-fastpath,3295,component,249368.77,7506084,0.163 p99,0,2,0,2,2
+unbound-fastpath,3297,native,7795.788189,233876,0.116 mean,0,,,,
+unbound-fastpath,3297,component,4665.055918,139960,0.040 mean,0,2,0,2,2
