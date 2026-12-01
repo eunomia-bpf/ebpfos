@@ -4,8 +4,8 @@ from pathlib import Path
 ROOT=Path('/sys/kernel/tracing')
 # DNSperf names its threads perf-send-N and perf-recv-N. Kprobe events are rejected by this guest (EINVAL), so the window uses tracepoints only.
 EVENTS=['tcp/tcp_probe','tcp/tcp_retransmit_skb','tcp/tcp_send_reset','tcp/tcp_receive_reset','tcp/tcp_destroy_sock','tcp/tcp_cong_state_set','sock/inet_sock_set_state',
- 'sock/sock_rcvqueue_full','sock/sock_exceed_buf_limit','net/net_dev_xmit','skb/kfree_skb','timer/timer_expire_entry','sched/sched_wakeup','sched/sched_switch']
-FILTERS={'sched/sched_wakeup':'comm ~ "perf-*"','sched/sched_switch':'prev_comm ~ "perf-*" || next_comm ~ "perf-*"'}
+ 'sock/sock_rcvqueue_full','sock/sock_exceed_buf_limit','net/net_dev_xmit','skb/kfree_skb','timer/timer_expire_entry','sched/sched_wakeup','sched/sched_switch','raw_syscalls/sys_enter','raw_syscalls/sys_exit']
+FILTERS={'raw_syscalls/sys_enter':'COMM ~ "perf-*"','raw_syscalls/sys_exit':'COMM ~ "perf-*"','sched/sched_wakeup':'comm ~ "perf-*"','sched/sched_switch':'prev_comm ~ "perf-*" || next_comm ~ "perf-*"'}
 def write(name,value):
  (ROOT/name).write_text(value)
 def setup():
@@ -22,7 +22,7 @@ def setup():
   except OSError as error:status['events'][event]=repr(error)
  return status
 def window(delay,length,out):
- """Trace `length` seconds starting `delay` seconds from now; write the trace and the event status under `out`."""
- status=setup();time.sleep(delay);write('tracing_on','1');time.sleep(length);write('tracing_on','0')
+ """Trace `length` seconds starting `delay` seconds after the event setup finished; write the trace and the event status under `out`."""
+ t0=time.monotonic();status=setup();status['setup_seconds']=time.monotonic()-t0;time.sleep(delay);write('tracing_on','1');time.sleep(length);write('tracing_on','0')
  text=(ROOT/'trace').read_text();(out/'stall.trace').write_text(text)
  status['lines']=text.count('\n');(out/'stall-trace.json').write_text(json.dumps(status,indent=1)+'\n')

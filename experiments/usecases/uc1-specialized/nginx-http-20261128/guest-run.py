@@ -58,10 +58,12 @@ def memtier_metrics(path):
  return result
 
 
-def run_client(command,name):
+BATCH_EXEC='import os,sys;os.sched_setscheduler(0,os.SCHED_BATCH,os.sched_param(0));os.execvp(sys.argv[1],sys.argv[1:])'
+def run_client(command,name,batch=False):
  # wait4 reports the child's own CPU even while a peer client runs beside it.
+ # batch: the client and all its threads run SCHED_BATCH (inherited), so a woken thread never preempts the running one at wakeup.
  with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:
-  child=subprocess.Popen(command,stdout=out,stderr=err);_,status,usage=os.wait4(child.pid,0)
+  child=subprocess.Popen((['/usr/bin/python3.12','-c',BATCH_EXEC]if batch else[])+command,stdout=out,stderr=err);_,status,usage=os.wait4(child.pid,0)
  child.returncode=os.waitstatus_to_exitcode(status)
  return dict(command=command,returncode=child.returncode,client_cpu_seconds=dict(user=usage.ru_utime,system=usage.ru_stime))
 
@@ -89,7 +91,7 @@ def service_measure(result,runner,name,seconds=SECONDS):
  before=guest_cpu();net_before=net_counters();tracer=None
  if TRACE:
   import stall_trace,threading
-  tracer=threading.Thread(target=stall_trace.window,args=(3.0,1.0,OUT));tracer.start()
+  tracer=threading.Thread(target=stall_trace.window,args=(1.0,1.0,OUT));tracer.start()
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')
  started=time.monotonic()
  if PEER:
@@ -342,7 +344,7 @@ def guest_cpu():
 def run_dnsperf(seconds,name):
  # 16 connections with one outstanding query each: enough concurrency that the client does not pace a 4-vCPU guest's server, and no pipelining (pipelined input is delegated to the service by the component).
  command=['dnsperf','-m','tcp','-s','127.0.0.1','-p','5353','-d','/tmp/dns-queries.txt','-l',str(seconds),'-T','4','-c','16','-q','16','-O','latency-histogram']+(['-S',INTERVAL]if INTERVAL!='0'else[])
- client=run_client(command,name);rc=client['returncode']
+ client=run_client(command,name,batch=True);rc=client['returncode']
  text=(OUT/(name+'.txt')).read_text()
  def number(label):
   found=re.search(re.escape(label)+r'\s*:\s*([0-9]+(?:\.[0-9]+)?)',text,re.I)
