@@ -25,6 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--plan', type=Path, required=True)
+    parser.add_argument('--baseline-report', type=Path, default=BASE/'producer-2547')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     tree = Path('/workspaces/store/trees/edit-loop-native')
@@ -58,8 +59,9 @@ def main():
         destination.write_bytes(gzip.compress(data))
         log_slices[name] = dict(previous_bytes=offset,current_bytes=len(data),
             sha256=hashlib.sha256(data).hexdigest(),
-            prior_prefix_matches_2547=(raw/name).read_bytes()[:offset]==gzip.decompress(
-                (BASE/'producer-2547'/(name+'.gz')).read_bytes()))
+            prior_prefix_matches_baseline=(raw/name).read_bytes()[:offset]==gzip.decompress(
+                (args.baseline_report/(name+'.gz')).read_bytes()))
+    frozen = json.loads(gzip.decompress((BASE.parent/'async-binding-20261201/results-2540-2541/native/image-btf.json.gz').read_bytes()))['types']
     rows, details = [], []
     for entry in entries:
         path = Path(entry['object']); elf = ELF(path,machine=None)
@@ -99,7 +101,7 @@ def main():
         element = types[array['type_id']] if array else {}
         while element.get('kind') in ('TYPEDEF','CONST','VOLATILE','RESTRICT'):
             element = types[element['type_id']]
-        prior_path = BASE/'producer-2547'/prefix/'program.o.gz'
+        prior_path = args.baseline_report/prefix/'program.o.gz'
         prior = ELF(prior_path,machine=None)
         executable = {s.name:s.data for s in elf.sections if s.header[2]&4}
         prior_executable = {s.name:s.data for s in prior.sections if s.header[2]&4}
@@ -115,12 +117,24 @@ def main():
             original_kind=original_type['kind'],original_bytes=original_type.get('size'),
             layout_witness_elements=array.get('nr_elems'),
             layout_witness_element_matches_original=element.get('id')==original_type['id'],
-            executable_bytes_equal_2547=executable==prior_executable,
-            executable_relocations_equal_2547=relocations(elf)==relocations(prior))
+            executable_bytes_equal_baseline=executable==prior_executable,
+            executable_relocations_equal_baseline=relocations(elf)==relocations(prior))
+        layouts = []
+        for name in ('ptview_mm','ebpfos_task_rule'):
+            original_records = [t for t in frozen if t.get('kind')=='STRUCT' and t.get('name')==name]
+            actual_records = [t for t in types.values() if t.get('kind')=='STRUCT' and t.get('name')==name]
+            def shape(t):
+                return dict(size=t['size'],members=[(m['name'],m['bits_offset']) for m in t.get('members',[])])
+            for record in actual_records:
+                layouts.append(dict(name=name,actual=record,frozen=original_records,
+                    top_level_size_offsets_match=any(shape(record)==shape(t) for t in original_records)))
         rows.append(row)
         details.append(dict(**row,helper_sites=helpers,map_descriptor=description,
             side_value_record=side,original_record=original_type,layout_witness=array,
             layout_witness_element=element,btf_command=command,
+            private_layouts=layouts,
+            undefined_symbols=[elf.symbol_name(s) for i,s in enumerate(elf.symbols)
+                if elf.symbol_sections[i]==0 and elf.symbol_name(s)],
             executable_sha256={name:hashlib.sha256(data).hexdigest() for name,data in executable.items()},
             prior_object_sha256=hashlib.sha256(gzip.decompress(prior_path.read_bytes())).hexdigest()))
     with (args.out/'objects.csv').open('w',newline='') as stream:
@@ -137,6 +151,7 @@ def main():
         C_frontend_commands=len(re.findall(rb'^cd .* -emit-llvm ',frontend,re.M)),
         log_slices=log_slices,worker_compilation={k:len(re.findall(rb'^\s*'+k.encode()+rb'\s+',worker,re.M)) for k in ('CC','LD','AR')},
         objects=rows,new_guest=False,image_build=False,tool_build=False,
+        baseline_report=str(args.baseline_report),
         scope='One new component version via existing producer; emitted storage helpers and BTF only, not load, callback execution/context or retirement evidence')
     save(args.out/'summary.json',summary);print(json.dumps(summary))
 

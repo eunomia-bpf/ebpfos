@@ -180,7 +180,7 @@
   "previous_job": 2548,
   "previous_result_commit": "0260d92d2d",
   "cli_dry_run_returncode": 0,
-  "results_pending": true,
+  "results_pending": false,
   "expected_payload_bytes": 24,
   "previous_log_bytes": {
     "producer/frontend.log": 34622,
@@ -204,6 +204,14 @@
   "selected_lane": "USECASE",
   "selected_group": "kvm",
   "selected_memory_gib": 12.0,
-  "worker_cc_ld_ar_lines": null,
-  "actual_component_entries": null
+  "worker_cc_ld_ar_lines": 0,
+  "actual_component_entries": 4,
+  "returncode": 0,
+  "elapsed_ns": 4621048871,
+  "seconds": "4.621048871",
+  "C_frontend_commands": 1,
+  "actual_payload_bytes": 24,
+  "actual_original_bytes": 64,
+  "source_layout_records": 2,
+  "source_layout_matches": 2
 }

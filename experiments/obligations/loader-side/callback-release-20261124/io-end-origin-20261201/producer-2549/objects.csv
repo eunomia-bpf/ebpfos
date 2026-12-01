@@ -1,0 +1,5 @@
+target,bytes,machine,maps,map_name,lookup_helpers,insert_helpers,delete_helpers,btf_returncode,side_value_bytes,original_kind,original_bytes,layout_witness_elements,layout_witness_element_matches_original,executable_bytes_equal_baseline,executable_relocations_equal_baseline
+ext4_end_io_rsv_work,95536,247,1,__side_objects_ext4_io_end_origin,2,0,1,0,24,STRUCT,64,0,True,False,False
+ext4_init_io_end,33432,247,1,__side_objects_ext4_io_end_origin,0,1,0,0,24,STRUCT,64,0,True,False,False
+ext4_put_io_end_defer,63808,247,1,__side_objects_ext4_io_end_origin,1,0,1,0,24,STRUCT,64,0,True,False,False
+ext4_put_io_end,77912,247,1,__side_objects_ext4_io_end_origin,1,0,1,0,24,STRUCT,64,0,True,False,False
