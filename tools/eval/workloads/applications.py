@@ -386,7 +386,10 @@ def package_files(package, raw, launch):
     files = {'switch/'+name: Path(source).resolve() for name, source in supplied.items()}
     (raw/'workload.sh').write_text(launch)
     files['workload.sh'] = raw/'workload.sh'
-    files['usr/local/bin/image-link'] = HOME/'llvm-bpf/bin/image-link'
+    # a copy: the toolchain's loader can be replaced while a cohort runs (job 3384)
+    import shutil
+    shutil.copy2(HOME/'llvm-bpf/bin/image-link', raw/'image-link')
+    files['usr/local/bin/image-link'] = raw/'image-link'
     return files
 
 
