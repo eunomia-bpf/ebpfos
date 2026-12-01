@@ -1,12 +1,46 @@
 \section{Implementation}
+% 实现
 \label{sec:impl}
 
 \sys{} targets Linux 7.1.8 on x86-64 with Clang, LLVM and LLD 18.1.3.
+% \sys{} 面向 x86-64 上的 Linux 7.1.8，使用 Clang、LLVM 和 LLD 18.1.3。
 
-\paragraph{The kernel.} Over the v7.1.8 release tag the kernel tree at the final commit changes 250 files, 128 of them new. Most of it is new code: 94 files under \texttt{kernel/ebpfos} hold the entry-replacement link, binding rules and kernel views, the quiescent text transaction and the KOperation semantics; 23 files in \texttt{kernel/bpf} extend the verifier, the JIT and the system-call interface for the calling convention, frame budgets and relocatable output; 17 files in \texttt{arch/x86} cover the JIT and text patching; and 33 files in \texttt{tools} adapt libbpf, \texttt{resolve\_btfids} and objtool to the compiled image. Of the modified files, 60 change the body of a C function Linux already has, 329 functions in all: 194 in the BPF subsystem and 35 in x86 code (the verifier, the JIT, text patching and system-call entry), 39 in user-space tools, and 61 elsewhere in the kernel, mostly at object creation and release (files, inodes, sockets), task creation and entry points.
+\paragraph{The kernel.}
+% 内核。
+Over the v7.1.8 release tag, the kernel tree changes 250 files, 128 of them new.
+% 相对 v7.1.8 发布标签，内核树改动了 250 个文件，其中 128 个是新文件。
+Most of it is new code: 94 files under \texttt{kernel/ebpfos} hold the entry-replacement link, binding rules and kernel views, the quiescent text transaction and the KOperation semantics; 23 files in \texttt{kernel/bpf} extend the verifier, the JIT and the system-call interface for the calling convention, frame budgets and relocatable output; 17 files in \texttt{arch/x86} cover the JIT and text patching; and 33 files in \texttt{tools} adapt libbpf, \texttt{resolve\_btfids} and objtool to the compiled image.
+% 其中大部分是新代码：\texttt{kernel/ebpfos} 下的 94 个文件实现入口替换 link、绑定规则和内核视图、静止点代码事务以及 KOperation 语义；\texttt{kernel/bpf} 中的 23 个文件为调用约定、栈帧预算和可重定位输出扩展 verifier、JIT 和系统调用接口；\texttt{arch/x86} 中的 17 个文件涉及 JIT 和代码补丁；\texttt{tools} 中的 33 个文件让 libbpf、\texttt{resolve\_btfids} 和 objtool 适配编译后的镜像。
+Of the modified files, 60 change the body of a C function Linux already has, 329 functions in all, mostly in the BPF subsystem and x86 code (the verifier, the JIT, text patching and system-call entry), and the rest at object creation and release, task creation and entry points.
+% 在被修改的文件中，有 60 个改动了 Linux 已有 C 函数的函数体，共 329 个函数，主要在 BPF 子系统和 x86 代码中（verifier、JIT、代码补丁和系统调用入口），其余在对象的创建与释放、任务创建和各入口点。
 
-\paragraph{The toolchain.} The compiler is a set of LLVM passes and drivers (151K lines of C++ and Python) that split the full-LTO IR per function, lower kernel idioms and package units for the BPF backend. The AOT builder (17K lines) drives one persistent build tree per configuration through a single make entry: it builds the native kernel, compiles and packages every unit, loads and exports the corpus in KVM guests, links the image and boots it. The runtime (50K lines) holds the loader, the binding and publication tools and the guest-side workloads. The measurement code (26K lines) produces the six numbers of every configuration from one command, and only that command publishes them. A standalone verifier prototype (16K lines) and the Lean development (16K lines) live beside the pipeline as separate tools.
+\paragraph{The toolchain.}
+% 工具链。
+The compiler is a set of LLVM passes and drivers (151K lines of C++ and Python) that split the full-LTO IR per function, lower kernel idioms and package units for the BPF backend.
+% 编译器是一组 LLVM pass 和驱动程序（15.1 万行 C++ 和 Python），负责按函数拆分 full-LTO IR、降级内核惯用写法，并为 BPF 后端打包各单元。
+The image builder (17K lines) drives one persistent build tree per configuration through a single make entry: it builds the native kernel, compiles and packages every unit, loads and exports the corpus in KVM guests, links the image and boots it.
+% 镜像构建器（1.7 万行）通过单一的 make 入口驱动每个配置的一棵持久构建树：构建原生内核、编译并打包每个单元、在 KVM 客体中加载并导出语料、链接镜像并启动它。
+The runtime (50K lines) holds the loader, the binding and publication tools, the \texttt{ebpfos} command and the guest-side workloads.
+% 运行时（5 万行）包含加载器、绑定与发布工具、\texttt{ebpfos} 命令以及客体侧的负载。
+The measurement code (26K lines) produces the six numbers of every configuration from one command.
+% 测量代码（2.6 万行）用一条命令产生每个配置的六个数。
+A standalone verifier prototype (16K lines) and the Lean development (16K lines) live beside the pipeline as separate tools.
+% 一个独立的 verifier 原型（1.6 万行）和 Lean 形式化开发（1.6 万行）作为单独的工具与流水线并列。
 
-\paragraph{Running it at whole-kernel scale.} Each configuration takes about an hour to build, two hours for a whole-corpus verify-only census and several hours for a whole-image live-replacement measurement, so every long step runs as a queued job on one shared persistent tree, with memory budgets per job group and parallel guests sized to the host. Every stage runs on all cores. Failures are fixed by class in the shared tools, one mechanism per class, and a fix is proved first on the subset it touches and then once on the whole corpus. Each configuration's built set, its census and its live run are kept, so a number in this paper can be traced to the run that produced it and the image that run read.
+\paragraph{Whole-kernel scale.}
+% 全内核规模。
+Each configuration takes about an hour to build, two hours for a whole-corpus verify-only census and several hours for a whole-image live-replacement measurement, so every long step runs as a queued job on one shared persistent tree, with every stage using all cores.
+% 每个配置构建约需一小时，全语料只验证普查约需两小时，整镜像在线替换测量需要数小时，所以每个长步骤都作为排队任务运行在同一棵共享持久树上，每个阶段都用满所有核。
+Each configuration's built set, its census and its live run are kept, so every number in this paper traces to the run that produced it and the image that run read.
+% 每个配置的构建产物、普查结果和在线运行记录都被保留，所以本文的每个数字都能追溯到产生它的那次运行，以及那次运行读取的镜像。
 
-\paragraph{What the design rests on.} A tier separates running from proving, so the whole kernel can run before much of it verifies. The JIT's output can be ordinary link input, so the image is built by the normal Kbuild link. A scope reuses the dispatch Linux already has, its function entries and operations tables. And at this scale generic rules are the only way forward: every construct the compiler meets appears thousands of times, so each failure class gets one rule that covers all its instances.
+\paragraph{What the design rests on.}
+% 设计依赖什么。
+A tier separates running from proving, so the whole kernel runs before much of it verifies.
+% 层级把"运行"和"证明"分开，所以在大部分代码通过验证之前，整个内核就已经能运行。
+The JIT's output can be ordinary link input, so the image is built by the normal Kbuild link.
+% JIT 的输出可以是普通的链接输入，所以镜像由正常的 Kbuild 链接构建。
+A scope reuses the dispatch Linux already has, its function entries and operations tables.
+% 作用域复用 Linux 已有的分派机制，即它的函数入口和操作表。
+At this scale, every construct the compiler meets appears thousands of times, so each failure class gets one generic rule that covers all its instances.
+% 在这个规模下，编译器遇到的每种结构都会出现成千上万次，所以每一类失败都对应一条覆盖全部实例的通用规则。

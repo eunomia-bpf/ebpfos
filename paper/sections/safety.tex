@@ -1,25 +1,78 @@
 \section{Safety and Formal Correspondence}
+% 安全性与形式化对应
 \label{sec:safety}
 
-\paragraph{What the verifier claims here.} We use the stock verifier and JIT. Every verifier change we keep relaxes a stock rule for an idiom of compiled kernel code, and the relaxed rule states the assumption it rests on. Project-specific refusals are absent: two removal passes deleted every check, gate and refusal that the project itself had added to the verifier, the loader and the compiler, 341 sites in the kernel and 841 in the toolchain in the final pass. What remains beyond stock eBPF is the semantics of single-instruction kernel operations (\S\ref{sec:compile}): for each supported native instruction the verifier matches the exact decoded bytes, operands and exception recovery against a fixed description of its effect, and it refuses an operation that lacks such a description. A verified definition therefore carries the stock verifier's guarantees under the recorded assumptions, and admission comes only from static proof and leaves the code exactly as compiled.
+\paragraph{What the verifier claims.}
+% verifier 给出的结论。
+\sys{} uses the stock verifier and JIT.
+% \sys{} 使用标准的 verifier 和 JIT。
+Every verifier change relaxes a stock rule for an idiom of compiled kernel code, and the relaxed rule states the assumption it rests on.
+% 每一处 verifier 改动都是针对编译后内核代码中的某种惯用写法放宽一条标准规则，被放宽的规则写明了它依赖的假设。
+The verifier, the loader and the compiler carry no refusals of their own beyond the stock ones.
+% 除标准拒绝之外，verifier、加载器和编译器都没有额外的拒绝规则。
+What remains beyond stock eBPF is the semantics of single-instruction kernel operations (\S\ref{sec:compile}): for each supported native instruction, the verifier matches the exact decoded bytes, operands and exception recovery against a fixed description of its effect.
+% 在标准 eBPF 之外新增的只有单指令内核操作的语义（\S\ref{sec:compile}）：对每条受支持的原生指令，verifier 把解码后的确切字节、操作数和异常恢复与一份固定的效果描述相匹配。
+A verified definition therefore carries the stock verifier's guarantees under the recorded assumptions, and admission comes from static proof alone, leaving the code exactly as compiled.
+% 因此，一个通过验证的定义在记录的假设下具有标准 verifier 的保证，准入只来自静态证明，代码保持编译后的原样。
 
-``Verified'' is still weaker than unconditional memory safety. The verifier log names, for each verified function, which of six options it relies on:
+\emph{Verified} is weaker than unconditional memory safety.
+% \emph{Verified} 比无条件的内存安全要弱。
+The verifier log names, for each verified function, which of six options it relies on:
+% verifier 日志为每个通过验证的函数写明它依赖以下六个选项中的哪些：
 \begin{itemize}
 \setlength{\itemsep}{0pt}
 \item[A.] Reads through kernel-typed pointers stay plain loads, as in the native build, so whether a read hits a live object follows the source.
+% A. 通过内核类型指针的读取仍是普通的 load，和原生编译版一样，所以读到的对象是否有效取决于源码。
 \item[B.] A pointer that the source dereferences directly is treated as valid and trusted, under the source's own invariant.
+% B. 源码直接解引用的指针被视为有效且可信，依据的是源码自身的不变式。
 \item[C.] Indirect calls whose target set stays open keep the original call, and their targets stay outside the proof.
-\item[D.] Per-CPU accesses are typed, but the current CPU and preemption state follow the source's discipline.
+% C. 目标集合开放的间接调用保留原来的调用，其目标不在证明范围内。
+\item[D.] Per-CPU accesses are typed, while the current CPU and preemption state follow the source's discipline.
+% D. per-CPU 访问带类型，而当前 CPU 和抢占状态遵循源码的规约。
 \item[E.] Loops bounded by a kernel protocol (lock retry, sequence retry, list walk) are accepted on the strength of their protocol; such a loop terminates whenever the native one does.
+% E. 由内核协议约束的循环（锁重试、序列重试、链表遍历）凭其协议被接受；只要原生循环终止，这样的循环就终止。
 \item[F.] Write authority widens from the fields the function's source writes to the fields of the types it writes.
+% F. 写权限从函数源码实际写的字段，放宽到它所写类型的全部字段。
 \end{itemize}
-Object lifetime is checked only where the verifier models it. Elsewhere it follows the source's locking and reference-count discipline, which compilation preserves and the proofs take as an assumption. Functional correctness lies outside what the verifier says. Our evidence that compiled code behaves like its source is differential testing against the native build of the same configuration.
+Object lifetime is checked where the verifier models it, and elsewhere it follows the source's locking and reference-count discipline, which compilation preserves and the proofs take as an assumption.
+% 对象生命周期在 verifier 建模到的地方受检查，其他地方遵循源码的加锁和引用计数规约；编译保持了这些规约，证明把它们当作假设。
+Functional correctness is checked by testing: compiled code is compared against the native build of the same configuration.
+% 功能正确性靠测试检查：把编译后的代码与同一配置的原生编译版对比。
 
-\paragraph{What the tiers mean at load time.} A verdict is a label. The image loads every definition, verified or trusted, through the trusted path, and the verifier's result decides which tier a definition is counted in and which versions qualify for a scope that asks for verified code. The evaluated loader publishes every version through the trusted path, so keeping such a scope to verified versions is the publisher's policy. The safety claim therefore covers what the verifier proved about a definition's code; who may load code lies outside it. Admission catches bugs, and malice lies outside its scope. Case study~2 (\S\ref{sec:eval-usecases}) measures this limit directly on the final image: it publishes changed versions of a verified function carrying memory and logic errors, records what each does when run in the trusted tier, and asks the verifier for its verdict on each before it runs on both Native and AOT. It accepts the memory-error, scalar-as-pointer, uninitialized-slot and logic-error versions, and refuses the frame-overrun version at a combined stack size of \CaseOverrunCombined{} bytes. The scalar version's accepted verdict, beside its separate crashing trusted execution, leaves its executable-safety obligation open.
+\paragraph{What the tiers mean at load time.}
+% 层级在加载时意味着什么。
+A verdict is a label.
+% 判定是一个标签。
+The image loads every definition, verified or trusted, through the trusted path, and the verifier's result decides which tier a definition is counted in and which versions qualify for a scope that asks for verified code.
+% 镜像通过 trusted 路径加载每个定义，无论它是 verified 还是 trusted；verifier 的结果决定一个定义计入哪个层级，以及哪些版本有资格进入要求 verified 代码的作用域。
+The safety claim covers what the verifier proved about a definition's code, and who may load code is a policy of the publisher.
+% 安全性结论覆盖的是 verifier 对定义代码所证明的内容；谁可以加载代码则是发布者的策略。
+On \FixDecided{} decided pairs of real upstream fixes, the verifier gives both versions the same verdict (\FixBothRefused{} refused on both sides, \FixBothAccepted{} accepted on both sides): it checks memory and type safety, and a functional fix is checked by its tests.
+% 在 \FixDecided{} 对已判定的真实上游修复中，verifier 对修复前后两个版本给出相同的判定（\FixBothRefused{} 对两边都拒绝，\FixBothAccepted{} 对两边都接受）：它检查的是内存和类型安全，功能修复要靠测试检查。
 
-\paragraph{Changed versions.} A new version of a component passes exactly the verifier that the image's own definitions pass. For composition and lifecycle, a standalone checker reads a component package and the image's binding state. It reports \LoaderObligations{} obligations: dependencies, shared effects and invariants, type layouts, scope tier policy, operation-boundary publication, retirement, provider order, rollback and entry availability. A new component is compared with the image's declared contracts; a replacement is also compared with its predecessors. Source-effect comparisons reuse the differential IR checker. Each result names its model premise or component contract and reports discharged or open, with explicit code-verdict failures as supporting evidence. The checker runs as a manual reporting step. Host controls pass \LoaderPackageControls{} small-package cases and \LoaderEffectsControls{} source-effects cases; the module's full host-control set is \LoaderAllControls{} cases, the original \LoaderPackageControls{} plus the later site, stack, escaped-address, operation and boundary families. A separate site policy compares a changed program's relaxation sites with its original using the observed normalized instruction listing, source locations, BTF paths and guards, and checks stack-byte initialization. Its combined \SiteControls{} host controls pass, including the small-package cases. An external source-derived \texttt{filemap\_get\_entry} table states lookup-return tags, reference order, retry and field-write premises. Across \SiteImages{} images the retained \SiteChangedPackages{} changed packages yield \SiteChangedRejected{} rejected comparisons: \SiteContractRejected{} have source-contract findings and \SiteStockRejected{} retain ordinary verifier refusals. The memory and scalar packages violate returned-entry conditions; the logic package adds relaxed lookup sites and compares a lookup before attempting reference acquisition. The retained uninitialized-slot package contains initialized stack reads and receives its finding for the agent base's shared reload-before-reference order. Both original self-comparisons are accepted. The unchanged-artifact cohort accepts \SiteSelfControls{} original self-comparisons. Including the original self-pairs, the legitimate site corpus reports \SiteLegitimateAccepted{} accepted, \SiteLegitimateRejected{} rejected and \SiteLegitimateOpen{} open across \SiteLegitimateComparisons{} comparisons. The rejections comprise \SiteLegitimateStockRefusals{} ordinary verifier refusals and \SiteLegitimateProtocolFindings{} M10 reference-order findings. Each \texttt{cap\_mmap\_addr} replacement accepts; \texttt{alloc\_pid}, \texttt{loop\_add}, \texttt{map\_create} and Native \texttt{sk\_alloc} retain ordinary refusals. Inlined-callee correspondence for \texttt{inet\_hash\_connect} and incomplete original or AOT \texttt{sk\_alloc} diagnostics retain open rows. The \SiteFixedVariants{} post-fix translation-unit variants report \SiteFixedAccepted{} accepted, \SiteFixedContractFindings{} field-authority finding and \SiteFixedOpen{} open. The finding identifies the added \texttt{sched\_entity.rel\_deadline} write. The real-fix guest records \SiteRealOOMKills{} OOM kills and \SiteNormalCompletionReceipts{} ordinary completion receipts among \SiteRealVariants{} planned variants. Actual visited instructions and unique BTF field assignments establish fixed-line correspondence for \SiteFixCompared{} of \SiteFixPairs{} pairs; its changed assignment has \SiteFixNoteChanges{} emitted-note additions or removals. The remaining \SiteFixOpen{} pairs retain explicit input, reachability or alignment gaps. These observations separate source-premise changes from functional bug attribution. Complete reference pairing, alias and retry obligations retain explicit open reasons. Historical receipts are assessed for their actual package, image and scope, under the recorded binding protocol and a well-formed original image. For case study~2, ordinary verifier acceptance discharges the code-tier condition for the memory-error, scalar-as-pointer, uninitialized-slot and logic-error packages on Native and AOT, yielding \LoaderCaseTwoDischargedRows{} discharged and \LoaderCaseTwoOpenRows{} open obligations across \LoaderCaseTwoReports{} reports. The frame-overrun packages have \LoaderCodeVerdictFailures{} failed code verdicts; their target scope policy remains open. For M10's \texttt{alloc\_pid}, \texttt{filemap\_get\_entry}, \texttt{inet\_hash\_connect} and \texttt{loop\_add}, each AOT-left candidate report discharges the trusted-permitted tier condition and availability of its declared entry across publication and restoration. The Native and right-side descriptions require matching candidate transactions; the retained right phases publish the image baseline. M10 totals are \LoaderMtenDischargedRows{} discharged and \LoaderMtenOpenRows{} open obligations across \LoaderMtenReports{} reports. The repaired \texttt{map\_create} discharges the same conditions on each arm: \LoaderMapCreateDischargedRows{} discharged and \LoaderMapCreateOpenRows{} open across \LoaderMapCreateReports{} reports. The whole ext4 and virtio-net upstream candidates report \LoaderWholeDischargedRows{} discharged and \LoaderWholeOpenRows{} open obligations across \LoaderWholeReports{} reports, on both images and for both publication and unlink; each open row names its missing record. The retained review therefore reports \LoaderRetainedDischargedRows{} discharged and \LoaderRetainedOpenRows{} open obligations across \LoaderRetainedReports{} reports, and the four real-version cohorts together reach \LoaderAllDischargedRows{} discharged and \LoaderAllOpenRows{} open across \LoaderAllReports{} reports. Its \LoaderProtocolPartsDischarged{} discharged subpremises separately record task-boundary selection, quiescent text publication, provider leases, saved inverse bindings, restoration and code-verdict facts. Complete deferred-work decisions, retirement references, dependent-provider order, shared-type layouts and old-version acceptance of new shared writes remain required for the corresponding full obligations.
+\paragraph{Changed versions.}
+% 改动后的版本。
+A new version of a component passes exactly the verifier that the image's own definitions pass.
+% 组件的新版本通过的是与镜像自身定义完全相同的 verifier。
+For composition and lifecycle, a standalone checker reads a component package and the image's binding state and reports \LoaderObligations{} obligations: dependencies, shared effects and invariants, type layouts, scope tier policy, operation-boundary publication, retirement, provider order, rollback and entry availability.
+% 对于组合与生命周期，一个独立的检查器读取组件包和镜像的绑定状态，报告 \LoaderObligations{} 项义务：依赖、共享效果与不变式、类型布局、作用域层级策略、在操作边界发布、回收、提供者顺序、回滚以及入口可用性。
+Each result names its model premise or component contract and reports it as discharged or open.
+% 每个结果都写明它对应的模型前提或组件契约，并报告为已满足或待定。
+Across the four cohorts of real versions, including the whole upstream ext4 and virtio-net components, the checker reports \LoaderAllDischargedRows{} discharged and \LoaderAllOpenRows{} open obligations in \LoaderAllReports{} reports, and each open row names the record it needs.
+% 在四组真实版本（包括整个上游 ext4 和 virtio-net 组件）中，检查器在 \LoaderAllReports{} 份报告里给出 \LoaderAllDischargedRows{} 项已满足、\LoaderAllOpenRows{} 项待定的义务，每个待定行都写明了它所需要的记录。
 
-\paragraph{A mechanized model of switching.} Shared memory and true concurrency remove the usual sources of separation between versions: versions share one address space and one runtime, and every access goes directly to memory, so every guarantee must be established before the code runs. We model this in Lean~4: components, versions, binding rules, link transactions with inverses, logical operations with the deferred work they queue, direct loads and stores on an x86-TSO memory with per-CPU store buffers, and threads that interleave and migrate between CPUs. The development has 164 files and about 30K lines, with 1,704 theorems and lemmas, free of \texttt{sorry} and of project axioms, and it builds on Lean's core library alone. Table~\ref{tab:formal} lists the four theorems behind the four guarantees of \S\ref{sec:intro}, all on this one concurrent model. Each states its premises by name: a well-formed initial state, a rule linked to the bindings it dispatches, the concurrent history, and, for scopes, the footprint of each version on private and declared shared data.
+\paragraph{A mechanized model of switching.}
+% 切换的机械化模型。
+Shared memory and true concurrency remove the usual sources of separation between versions: versions share one address space and one runtime, and every access goes directly to memory, so every guarantee must be established before the code runs.
+% 共享内存和真正的并发去掉了版本之间通常的隔离来源：各版本共享同一个地址空间和同一个运行时，每次访问都直接访问内存，所以每条保证都必须在代码运行之前确立。
+We model this in Lean~4: components, versions, binding rules, link transactions with inverses, logical operations with the deferred work they queue, direct loads and stores on an x86-TSO memory with per-CPU store buffers, and threads that interleave and migrate between CPUs.
+% 我们在 Lean~4 中对此建模：组件、版本、绑定规则、带逆操作的 link 事务、逻辑操作及其排队的延迟工作、在带每 CPU 存储缓冲的 x86-TSO 内存上的直接读写，以及在 CPU 之间交错和迁移的线程。
+The development has 164 files and about 30K lines, with 1,704 theorems and lemmas, free of \texttt{sorry} and of project axioms, and it builds on Lean's core library alone.
+% 这一形式化开发有 164 个文件、约 3 万行，包含 1,704 个定理和引理，没有 \texttt{sorry}，也没有项目自定义的公理，只依赖 Lean 的核心库。
+Table~\ref{tab:formal} lists the four theorems behind the four guarantees of \S\ref{sec:intro}, all on this one concurrent model.
+% 表~\ref{tab:formal} 列出了支撑 \S\ref{sec:intro} 中四条保证的四个定理，全部基于同一个并发模型。
+Each states its premises by name: a well-formed initial state, a rule linked to the bindings it dispatches, the concurrent history, and, for scopes, the footprint of each version on private and declared shared data.
+% 每个定理都逐一写明其前提：良构的初始状态、与其分派的绑定相关联的规则、并发历史，以及（对作用域而言）每个版本在私有数据和已声明共享数据上的足迹。
 
 \begin{table}[t]
 \centering
@@ -34,8 +87,20 @@ Other scopes only through declared data (\texttt{claim\_3\_}\allowbreak\texttt{s
 One instant, and undone (\texttt{claim\_4\_}\allowbreak\texttt{atomic\_rollback}) & \texttt{text-poke-epoch.c} publication and \texttt{component\_version.c} update and return; disjoint journals, the saved inverse and retained providers.\\
 \bottomrule
 \end{tabular}
-\caption{The four guarantees and their theorems, on one concurrent model with TSO memory, migrating threads and deferred work. The common premises are a well-formed initial state, a linked rule and the concurrent history; the mapping document gives each theorem's code, check and premises.}
+\caption{The four guarantees and their theorems, on one concurrent model with TSO memory, migrating threads and deferred work. The common premises are a well-formed initial state, a linked rule and the concurrent history.}
+% 表注：四条保证及其定理，全部基于同一个含 TSO 内存、可迁移线程和延迟工作的并发模型。共同前提是良构的初始状态、已关联的规则和并发历史。
 \label{tab:formal}
 \end{table}
 
-\paragraph{What the theorems assume.} These are theorems about a model whose rules are mapped to the code in Table~\ref{tab:formal}. Three kinds of assumptions remain. The first is the trusted base: the stock verifier, the JIT and the compiler are correct, the hardware keeps x86-TSO memory order and instruction synchronization, and native components such as context switch, locks and RCU keep their contracts. The second is each version's footprint: for the image's own definitions it is the source's footprint, for trusted and native components it is their stated contract, and for a changed version the obligation checker reports it. The third concerns rollback, which restores code and bindings while history stays: I/O that has happened remains, and current data must remain acceptable to the old version. On the evaluated images, the static check that runs is the verifier's verdict on every definition; the binding protocol and the publication transaction implement the model's rules, and ordinary calls stay direct calls with zero run-time checks.
+\paragraph{What the theorems assume.}
+% 定理的假设。
+These are theorems about a model whose rules are mapped to the code in Table~\ref{tab:formal}, and three kinds of assumptions remain.
+% 这些是关于一个模型的定理，模型的规则与表~\ref{tab:formal} 中的代码相对应；还有三类假设。
+The first is the trusted base: the stock verifier, the JIT and the compiler are correct, the hardware keeps x86-TSO memory order and instruction synchronization, and native components such as context switch, locks and RCU keep their contracts.
+% 第一类是可信基础：标准 verifier、JIT 和编译器正确，硬件遵守 x86-TSO 内存序和指令同步，上下文切换、锁和 RCU 等原生组件遵守它们的契约。
+The second is each version's footprint: for the image's own definitions it is the source's footprint, for trusted and native components it is their stated contract, and for a changed version the obligation checker reports it.
+% 第二类是每个版本的足迹：镜像自身定义的足迹就是源码的足迹，trusted 和原生组件的足迹是其声明的契约，改动后的版本的足迹由义务检查器报告。
+The third concerns rollback, which restores code and bindings while history stays: I/O that has happened remains, and current data must remain acceptable to the old version.
+% 第三类与回滚有关：回滚恢复代码和绑定，而历史保留不变——已经发生的 I/O 依然存在，当前数据必须仍能被旧版本接受。
+On the evaluated images, the binding protocol and the publication transaction implement the model's rules, and ordinary calls stay direct calls with zero run-time checks.
+% 在评估的镜像上，绑定协议和发布事务实现了模型的规则，普通调用仍是直接调用，运行时检查为零。

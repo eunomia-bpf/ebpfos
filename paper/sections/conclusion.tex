@@ -1,4 +1,14 @@
 \section{Conclusion}
+% 结论
 \label{sec:conclusion}
 
-A real Linux boots with all of its C functions but one compiled to eBPF, because the verifier's verdict decides a function's tier while the compiler and JIT decide that it runs. A new version of any kernel function is then an ordinary program that runs beside the old one over the same objects. On the isolation configuration, \RfourVerifiedShare{} of \RfourDefinitions{} functions verify within the verifier's per-function budget and \RfourLiveShare{} can each be replaced and restored in the running kernel; \LtpIdentical{} LTP and \KselftestIdentical{} kselftest outcomes match native Linux, and nginx, PostgreSQL and Redis run at median throughput costs from \RealRedisGetCost{} to \RealNginxCost{}. Two applications run different compositions of file, network, process and block components on one kernel. A mechanized model states the four guarantees of such a mixed-version system, and the loader checks the composition and lifecycle obligations that each publication adds. Specialization that beats native code remains open. The functions outside the verified share stop on conjunctions of generic mechanisms, and they name the mechanisms to build next. \todo{whole-component replacement by an upstream release, and the case-study results}
+A real Linux boots with all of its C functions but one compiled to eBPF, because the verifier's verdict decides a function's tier while the compiler and JIT decide that it runs.
+% 一个真实的 Linux 在除一个之外的全部 C 函数都编译成 eBPF 的情况下启动，因为 verifier 的判定决定函数的层级，而编译器和 JIT 决定它能否运行。
+A new version of any kernel function is then an ordinary program that runs beside the old one, over the same objects, for the scope that chose it.
+% 于是任何内核函数的新版本都是一个普通程序，在同样的对象上、为选择它的作用域，与旧版本并行运行。
+On the isolation configuration, \RfourVerifiedShare{} of \RfourDefinitions{} functions verify and \RfourLiveShare{} can each be replaced and restored in the running kernel, and applications run at \RealRedisGetCost{}--\RealNginxCost{} times the native build's cost.
+% 在隔离配置上，\RfourDefinitions{} 个函数中有 \RfourVerifiedShare{} 通过验证，\RfourLiveShare{} 可以在运行中的内核里逐个替换并恢复，应用的开销是原生编译版的 \RealRedisGetCost{}--\RealNginxCost{} 倍。
+Whole upstream components replace their running counterparts under live applications, and components scoped to one service give it the kernel it needs while its neighbours keep theirs.
+% 整个上游组件在应用运行时替换正在运行的对应部分；只作用于一个服务的组件给了它所需的内核，而它的邻居保留各自的内核。
+A kernel decision that helps one workload and costs another no longer has to be made for the whole machine.
+% 一项帮助了一个负载、又让另一个负载付出代价的内核决策，不必再为整台机器统一做出。
