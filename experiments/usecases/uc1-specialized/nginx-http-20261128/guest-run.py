@@ -4,8 +4,8 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from guest_http import response,read_response
 from redis_bpf import map_open,map_update,map_lookup,bpf
-SERVER='haproxy'if'haproxy'in sys.argv[3:]else'unbound'if'unbound'in sys.argv[3:]else'memcached'if'memcached'in sys.argv[3:]else'apache'if'apache'in sys.argv[3:]else'nginx'
-PORT=5353 if SERVER=='unbound'else 11211 if SERVER=='memcached'else 8080
+SERVER='bind'if'bind'in sys.argv[3:]else'haproxy'if'haproxy'in sys.argv[3:]else'unbound'if'unbound'in sys.argv[3:]else'memcached'if'memcached'in sys.argv[3:]else'apache'if'apache'in sys.argv[3:]else'nginx'
+PORT=5353 if SERVER in ('unbound','bind')else 11211 if SERVER=='memcached'else 8080
 MIX=next((arg.split('=',1)[1]for arg in sys.argv if arg.startswith('memcached-mix=')),None)
 OUT=Path('/output');WIRE=b'GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\n\r\n'
 def read_memcached_response(stream,head=False):
@@ -181,7 +181,7 @@ def live_pids():
 
 def shutdown(result,candidate):
   command=['/usr/sbin/apache2','-f','/tmp/apache.conf','-k','graceful-stop']if SERVER=='apache'else['nginx','-p','/tmp/nginx/','-c','/tmp/nginx/nginx.conf','-s','quit']
-  if SERVER in ('memcached','unbound','haproxy'):command=['/bin/busybox','kill','-TERM',Path('/tmp/'+SERVER+'.pid').read_text().strip()]
+  if SERVER in ('memcached','unbound','haproxy','bind'):command=['/bin/busybox','kill','-TERM',Path('/tmp/'+SERVER+'.pid').read_text().strip()]
   shutdown=subprocess.run(command,capture_output=True,text=True)
   result['shutdown_returncode']=shutdown.returncode;drain=[];start=time.monotonic()
   while True:
@@ -307,6 +307,7 @@ def dns_response(wire,native=False):
 
 def run_dnsperf(seconds,name):
  command=['dnsperf','-m','tcp','-s','127.0.0.1','-p','5353','-d','/tmp/dns-queries.txt','-l',str(seconds),'-T','4','-c','4','-q','4']
+ if SERVER=='bind':command+=['-O','latency-histogram']
  with (OUT/(name+'.txt')).open('w')as out,(OUT/(name+'.stderr')).open('w')as err:rc=subprocess.run(command,stdout=out,stderr=err).returncode
  text=(OUT/(name+'.txt')).read_text()
  def number(label):
@@ -318,8 +319,26 @@ def run_dnsperf(seconds,name):
  # Vendor versions combine minimum/maximum on one line; retain the raw text.
  combined=re.search(r'\(min ([0-9.]+), max ([0-9.]+)\)',text,re.I)
  if combined:latency.update(minimum_seconds=float(combined[1]),maximum_seconds=float(combined[2]))
- return dict(command=command,returncode=rc,requests=int(completed),service_rps=qps,service_p99_ms=None,
+ result=dict(command=command,returncode=rc,requests=int(completed),service_rps=qps,service_p99_ms=None,
              latency=latency,queries_sent=number('Queries sent'),queries_lost=number('Queries lost'),queries_interrupted=number('Queries interrupted'),response_codes=next((line.split(':',1)[1].strip()for line in text.splitlines()if 'Response codes:'in line),None))
+
+
+ if SERVER=='bind':
+  result['response_code_counts']={name:int(count)for name,count in re.findall(r'([A-Z]+) (\d+) \(',result['response_codes']or'')}
+  block=text.split('Latency bucket (s):   answer count',1)[1].split('\n\n',1)[0]
+  buckets=[(float(lo)*1000,float(hi)*1000,int(count))for lo,hi,count in re.findall(r'^\s*([0-9.]+) - ([0-9.]+):\s*(\d+)',block,re.M)]
+  population=sum(row[2]for row in buckets)
+  if population!=int(completed):raise RuntimeError('DNSperf answer histogram/completed mismatch')
+  bounds={}
+  for percent in [50,99]:
+   rank=(population*percent+99)//100;total=0
+   for lo,hi,count in buckets:
+    total+=count
+    if total>=rank:bounds['p'+str(percent)]=[lo,hi];break
+  result.update(service_p50_ms=bounds['p50'][1],service_p99_ms=bounds['p99'][1],
+   latency_percentile_bounds_ms=bounds,latency_percentile_population=population,
+   latency_percentile_scope='official answer histogram intervals; scalar fields are upper bounds')
+ return result
 
 
 def dns_compare(wire,label,fragment=False,pipeline=False):
@@ -343,6 +362,12 @@ def dns_main():
  try:
   raw=dns_response(WIRE,native=True);(OUT/'dns-template.bin').write_bytes(raw)
   if len(raw)>8192 or raw[2:4]!=WIRE[2:4]or len(raw)<14:raise RuntimeError('unexpected Native DNS template')
+  if SERVER=='bind':
+   ident,flags,questions,answers,authority,additional=struct.unpack('!6H',raw[2:14])
+   record=struct.pack('!HHIH',1,1,3600,4)+socket.inet_aton('192.0.2.7')
+   if flags&15 or not(flags&0x8000) or questions!=1 or answers!=1 or record not in raw:
+    raise RuntimeError('Native BIND fixture is not the expected positive A answer')
+   result['native_zone_oracle']=dict(rcode=flags&15,answers=answers,expected_a='192.0.2.7',ttl=3600)
   if candidate:configure_response(raw)
   result['before_bytes']=dns_compare(WIRE,'dns-before')
   if preflight:
@@ -379,7 +404,7 @@ def main():
  if SERVER=='haproxy':
   import haproxy_guest
   return haproxy_guest.main(sys.modules[__name__])
- if SERVER=='unbound':return dns_main()
+ if SERVER in ('unbound','bind'):return dns_main()
  if MIX:return mutable_main()
  candidate=sys.argv[1]=='candidate';preflight=sys.argv[2]=='preflight';classes=len(sys.argv)>3 and sys.argv[3]=='request-classes';result=dict(candidate=candidate,service=SERVER,preflight=preflight,returncode=1)
  try:
@@ -469,6 +494,6 @@ def main():
   else:shutdown(result,candidate)
 if __name__=='__main__':
  if sys.argv[1]=='seed':seed_memcached()
- elif sys.argv[1]=='warm':raise SystemExit(run_dnsperf(5,'dns-warm')['returncode']if SERVER=='unbound'else subprocess.run(memtier_command(5,OUT/'memcached-warm.json')).returncode)
+ elif sys.argv[1]=='warm':raise SystemExit(run_dnsperf(5,'dns-warm')['returncode']if SERVER in ('unbound','bind')else subprocess.run(memtier_command(5,OUT/'memcached-warm.json')).returncode)
  elif sys.argv[1]=='after-restore':after_restore()
  else:main()

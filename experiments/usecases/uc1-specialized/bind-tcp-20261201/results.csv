@@ -1,0 +1,3 @@
+job,stage,returncode,application,arm,throughput,p50_ms,p99_ms,failures,note
+3131,application-preparation,0,bind,,,,,,14official packages;16.1MB;no guest
+host,version,0,bind,,,,,,named9.18.39;not guest
