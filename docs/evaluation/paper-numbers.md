@@ -434,3 +434,24 @@ To rerun one experiment, boot the frozen images with the `ebpfos` command (`ebpf
 | safety | 87 decided pairs: 86 same verdict (69 refused + 17 accepted), 1 flipped | 87 / 86 / 69 / 17 / 1 | replay 7 | usecases/uc2-agent-self-change/real-bugs/ ; archive/reports/weekly/2026-W48.md (item 12) |  | W (69 + 17 + 1 = 87 holds; digest item 12 cites the replays) |
 | compile | Sixth argument register (R12 -> R9), 16-byte records, 8 KiB default frame budget, 512-byte BPF stack | 6 / 16 / 8 KiB / 512 |  | kernel/bpf (design constants) | git -C kernel grep -n -E "BPF_REG_12\|MAX_BPF_STACK" -- kernel/bpf include/linux | S (design constants, not measurements) |
 | scope | ext4_file_write_iter has 24 direct calls and tcp_sendmsg 3 in the final isolation image | 24 / 3 | 1961 | measure/paper-host-analyses-20261122/ |  | S (Disasm* macros) |
+
+## Second trace of the untraced numbers
+
+Records for numbers first listed as untraced. Paths are under the repository.
+
+| number | value | record |
+|---|---|---|
+| Wakeup, PostgreSQL direct queueing, CAL+RES IPIs per transaction | 70.060412% fewer (0.112246 to 0.033606), TPS +15.559240% | job 3161, experiments/usecases/pg-point-read/analysis.md (lines 274-310), cohort.csv, receipt-3161.json; raw /workspaces/store/trees/edit-loop-native/raw/pg-point-read/cohort-direct-queue |
+| HAProxy trusted fast path after the zero-length control fix | paired median 1.4445x; p99 251.11 to 123.64 ms; read events 0; 32,000/32,000 comparisons and 32/32 closes | preflight 3226, cohort 3230: experiments/usecases/uc1-specialized/haproxy-tcp-20261130/analysis.md, results.csv, receipt-3226.json, receipt-3230.json, cohort-result-3230.json |
+| Redis GET trusted fast path, 1.08x | job 2097: median paired ratio 1.0843, median delta over median control +8.57%; mixed SET/GET benchmark, kernel hit share 61.9-65.0%, trusted 2 / verified 0 | experiments/usecases/uc1-specialized/redis-tcp-20261127/cohort-2097, cohort-pairs.csv, analysis.md line 193 |
+| Redis GET, later trusted cohort | job 2144: median paired ratio 2.449 (+144.9179%), p99 delta -2.016 ms; GET-only, receive-path version, trusted 2 / verified 0 | same directory, cohort-2144, analysis.md lines 1-12 |
+| Redis GET verified tier (table 2.5x) | job 3294: pair ratios 2.66, 2.42, 2.47, 2.47, 2.45, median 2.47 | same directory, verified-cohort.csv |
+| BBR by port, selected HTTP p99 | first image window 10,841.626847 ms; component window 1,219.98826 ms (-88.7472%) | job 3153, experiments/perf/tcp-congestion-20261130/analysis.md (formal cohort 3153), connections-3153.csv |
+| Deferred completions crossing a switch | 104 completed, 104 crossed the switch | job 2285, experiments/final-real-applications/upstream-live-20261128/m10-marked-2285/analysis.md line 20 |
+| Switch gap median | 26.4463795 ms (min 10.934954, max 51.932598 ms) | job 2273, upstream-live-20261128/virtio-high-frequency-2273/interpretation.md line 24, client-switch-gaps.csv; the weekly and daily reports round it to 26.5 |
+| ExecutedDefinitions | 1,165 of 31,692 (3.68% of the 31,691 that run) | experiments/obligations/loader-side/callback-release-20261124/retirement-20261125.md lines 222-223 |
+| UpdPgTransactions | 200,179 | job 2317, experiments/usecases/update-stream-20261124/continuous-20261128/ext4-2317/summary.json (pg_transaction_rows) |
+| RtControlMiss, RtGlobalMiss, RtPreemptMiss | 0.759% (143 of 18,849), 0.130% (20 of 15,394), 0.108% (20 of 18,555) | jobs 1725, 1704, 2009: experiments/perf/realtime/will-20261127/preempt-rt.md |
+| FixDecided and the split | VERDICT_PAIRS 87; the verdict table of the last replay gives rejected/rejected 67, rejected/verified 1, verified/verified 17, fully decided 85, load-undecided 18 | experiments/usecases/uc2-agent-self-change/defect-pairs-20261128/analysis.md; the 87 = 69 + 17 + 1 split of the weekly report counts pairs 64 and 94 as refused (decided before the instruction check) |
+
+No record found: `\RtScopedMissMin` 0.35% and `\RtScopedMissMax` 0.59% (jobs 2492 and 2508 hold no miss percentage in the repository), `\CaseOverrunCombined` 8,808 (not used in the text; the case operation numbers beside it come from experiments/usecases/uc1-specialized/map-create-20261122/operations-update-20261123/final-results/applications.csv, which has no overrun metric), the 26K lines of measurement code (the closure of tools/eval/measure.py is 17,171 lines; tools/eval/whole_image 17,732 + runtime/measure 6,098 + tools/eval/measure.py 1,487 = 25,317), and the 60 files / 329 functions figure.

@@ -1,0 +1,49 @@
+{
+  "pairs": [
+    {
+      "pair": 0,
+      "valid": true,
+      "throughput_delta": 3402.94,
+      "p99_delta_ms": -247.5,
+      "other_throughput_delta": null,
+      "other_p99_delta_ms": null
+    },
+    {
+      "pair": 1,
+      "valid": true,
+      "throughput_delta": 3016.58,
+      "p99_delta_ms": -132.51000000000002,
+      "other_throughput_delta": null,
+      "other_p99_delta_ms": null
+    },
+    {
+      "pair": 2,
+      "valid": true,
+      "throughput_delta": 2060.7699999999995,
+      "p99_delta_ms": -541.8800000000001,
+      "other_throughput_delta": null,
+      "other_p99_delta_ms": null
+    },
+    {
+      "pair": 3,
+      "valid": true,
+      "throughput_delta": 581.8299999999999,
+      "p99_delta_ms": -50.28,
+      "other_throughput_delta": null,
+      "other_p99_delta_ms": null
+    },
+    {
+      "pair": 4,
+      "valid": true,
+      "throughput_delta": 762.5500000000002,
+      "p99_delta_ms": -42.18000000000001,
+      "other_throughput_delta": null,
+      "other_p99_delta_ms": null
+    }
+  ],
+  "complete": true,
+  "median_throughput_delta": 2060.7699999999995,
+  "median_p99_delta_ms": -132.51000000000002,
+  "service": "haproxy",
+  "memcached_mix": null
+}
