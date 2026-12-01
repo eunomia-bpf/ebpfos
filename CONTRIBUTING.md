@@ -32,21 +32,23 @@ compiler, runtime, and test entry points.
 
 ## Test your change
 
-The [host CI workflow](.github/workflows/components.yml) runs this focused
-suite on Linux with Python 3.12 or newer, without KVM, a kernel build, or
-retained experiment data:
+The [host CI workflow](.github/workflows/components.yml) runs the whole host
+suite on Linux with Python 3.12 or newer, without KVM. It needs the pinned
+kernel source (`git submodule update --init --depth 1 kernel`), LLVM/Clang 18
+with its development headers, FileCheck 18, CMake, libelf, libbpf and pahole
+(the [test guide](docs/testing.md) lists them):
 
 ```sh
-make test PYTEST_ARGS='-p no:tools.eval.function_receipts runtime/tests/test_cli.py runtime/tests/test_kvm_guest.py::GuestLifecycle::test_controller_sigkill runtime/tests/test_kvm_guest.py::GuestLifecycle::test_shell_controller_sigkill tools/eval/whole_image/test_cache.py'
+make test PYTEST_ARGS='-p no:tools.eval.function_receipts -m "not guest and not function_check"'
 ```
 
-This checks bundle validation, catalog streaming, process cleanup, and build
-input selection. The observer disabled by `-p no:tools.eval.function_receipts`
-aggregates local kernel-run records; these host tests do not produce them.
+The suite covers bundle validation, catalog streaming, process cleanup, build
+input selection, the build scripts and the compiler tests. The observer
+disabled by `-p no:tools.eval.function_receipts` aggregates local kernel-run
+records; these host tests do not produce them.
 Use `PYTHON=/path/to/venv/bin/python` if Make should use another environment.
 Choose additional tests for the behavior you change using the
-[test guide](docs/testing.md). Compiler tests can need LLVM, headers, and
-matching prepared inputs beyond the lightweight CI checkout.
+[test guide](docs/testing.md).
 
 For a kernel behavior change, use the existing guest tests with a matching
 image and inputs. Record the command, kernel revision, output, and failures.

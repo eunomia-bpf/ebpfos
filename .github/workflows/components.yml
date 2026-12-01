@@ -6,7 +6,8 @@ on:
       - 'runtime/**'
       - 'tools/**'
       - 'examples/**'
-      - 'tests/compiler/cases.json'
+      - 'tests/**'
+      - 'verifier/**'
       - 'conftest.py'
       - 'pytest.ini'
       - 'Makefile'
@@ -18,7 +19,8 @@ on:
       - 'runtime/**'
       - 'tools/**'
       - 'examples/**'
-      - 'tests/compiler/cases.json'
+      - 'tests/**'
+      - 'verifier/**'
       - 'conftest.py'
       - 'pytest.ini'
       - 'Makefile'
@@ -36,22 +38,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            runtime
-            tools
-            examples
-            tests/compiler
-            .github
+          submodules: false
+      - name: Fetch the pinned kernel source
+        run: git submodule update --init --depth 1 kernel
+      - name: Install toolchain packages
+        run: >-
+          sudo apt-get update && sudo apt-get install -y
+          clang-18 llvm-18-dev llvm-18-tools libclang-18-dev lld-18 cmake ninja-build
+          libedit-dev libelf-dev libzstd-dev zlib1g-dev libbpf-dev pahole xz-utils busybox-static
       - name: Install command and test dependencies
         run: |
           python3 -m venv .venv
           .venv/bin/python -m pip install -e . -r requirements-test.txt
           .venv/bin/ebpfos --help
-      - name: Run host tests without KVM
+      - name: Run the host suite (no KVM guest)
         run: >-
           make test PYTHON=.venv/bin/python
-          PYTEST_ARGS='-p no:tools.eval.function_receipts runtime/tests/test_cli.py
-          runtime/tests/test_examples.py
-          runtime/tests/test_kvm_guest.py::GuestLifecycle::test_controller_sigkill
-          runtime/tests/test_kvm_guest.py::GuestLifecycle::test_shell_controller_sigkill
-          tools/eval/whole_image/test_cache.py'
+          PYTEST_ARGS='-p no:tools.eval.function_receipts -m "not guest and not function_check"'
