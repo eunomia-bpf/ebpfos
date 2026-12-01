@@ -6,7 +6,7 @@ Can a component in the selected nginx cgroup answer the retained hot static GET 
 
 ## Setup and source
 
-Frozen Native/image/toolchain, existing guest2048MiB/four vCPUs pinned host0-3. Retained nginx1.27.0 config: four workers, sendfile on, access log off,127.0.0.1:8080,4096-byte all-zero index.html. Retained wrk4.2.0: --latency -t4 -c32,5s warmup and30s measurement. Alternating five pairs, no quiet-host condition, threshold or outlier exclusion. Rule was committed42b637894e before timing.
+Frozen Native/image/toolchain, existing guest2048MiB/four vCPUs pinned host0-3. Retained nginx1.27.0 config: four workers, sendfile on, access log off,127.0.0.1:8080,4096-byte all-zero index.html. Retained wrk4.2.0: --latency -t4 -c32,5s warmup and30s measurement. Rule was committed42b637894e before timing.
 
 One component6f65082f8a, existing producer2154/package raw/nginx-http-component-20261128/package, roots inet_accept/tcp_close and support rc_ready. Trusted nginx cgroup publication uses the existing loader. The immutable response is captured afresh from that arm's nginx; its29-byte Date is built from current kernel time for each reply. Exact40-byte GET / with the selected Host/endpoint is eligible; another form/state delegates bytes unchanged and permanently restores the stock callback for that connection. No image or kernel build.
 

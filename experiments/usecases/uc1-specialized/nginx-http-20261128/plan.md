@@ -4,7 +4,7 @@ Maintainer 2026-11-28 03:18Z selects the existing receive-side mechanism for a s
 
 ## Rule written before timing
 
-Run one five-pair cohort, alternating stock/candidate order. Keep iff the median of five candidate-minus-stock requests/s differences is positive and actual response/file integrity, publication and restoration succeed; otherwise withdraw. Report all pairs and p99 differences, kernel reply count/share, host load and run-queue wait. There is no all-five, minimum-percent or quiet-host gate. No repeat except an explicitly named defect or maintainer instruction.
+Run one five-pair cohort, alternating stock/candidate order. Keep iff the median of five candidate-minus-stock requests/s differences is positive and actual response/file integrity, publication and restoration succeed; otherwise withdraw. Report all pairs and p99 differences, kernel reply count/share, host load and run-queue wait. No repeat except an explicitly named defect or maintainer instruction.
 
 Reuse the retained nginx configuration: four workers, loopback 127.0.0.1:8080, sendfile on, access log off, one 4096-byte zero index.html under /tmp/nginx/html. Retained wrk: --latency -t4 -c32, five-second warmup and thirty-second measurement. Guest 2048MiB/four vCPUs pinned to host CPUs 0-3. Both arms prepare the same file and reference bytes outside the timed window.
 

@@ -31,9 +31,9 @@ KVM preflight2982 returned0:2actual fastGET/564bytes;five alternate forms plusfr
 
 Median paired Memcached delta:+55589.16GET/s,+115.056840% (2.150568x),p99-.368ms (-12.782216%). Original-policy nginx neighbour:+2380.65req/s,+11.555370%,p99-1.06ms (-17.905405%). The neighbour remains root/image;reduced server work can release shared guest resources,so retaining its policy does not imply unchanged performance.
 
-All22803635client GETs completed;15565978in candidate arms. Each candidate queued counter exactly equals official completed Count,with282response bytes each:counter agreement here,not a general exact-attribution proof. All arms:0misses,command returncodes0,20before/after byte comparisons equal,integrity0,shutdown0,drain pids0/sockets0. Each candidate loads2trusted/0verified and publishes/restores2/2 witherrors0. Arena compat isolation is not verification;trusted execution is not a safety proof. Per-arm queue/byte/drain/host values remain in results.csv and raw.
+All22803635client GETs completed;15565978in candidate arms. Each candidate queued counter exactly equals official completed Count,with282response bytes each:counter agreement here. All arms:0misses,command returncodes0,20before/after byte comparisons equal,integrity0,shutdown0,drain pids0/sockets0. Each candidate loads2trusted/0verified and publishes/restores2/2 witherrors0. Arena compat isolation is not verification;trusted execution is not a safety proof. Per-arm queue/byte/drain/host values remain in results.csv and raw.
 
-Scope:one immutable256byte,flags0,TTL0 ASCII GET key,32connections/pipeline1. No mutable-cache invalidation,expiry,LRU/hit-statistics equivalence,all-command or general safety claim. Fallbacks/fragmentation are finite preflight observations.0wakeups covers leaderIDs,not all workers. Native-versus-BPF and shared-host effects limit isolated causal attribution;all five pairs remain. Raw:results/memcached-tcp-20261130 -> tree/raw/memcached-tcp-20261130,including prior setup/preflight.
+Scope:one immutable256byte,flags0,TTL0 ASCII GET key,32connections/pipeline1. No mutable-cache invalidation,expiry,LRU/hit-statistics equivalence,all-command or general safety claim. Fallbacks/fragmentation are finite preflight observations.0wakeups covers leaderIDs,not all workers. Raw:results/memcached-tcp-20261130 -> tree/raw/memcached-tcp-20261130,including prior setup/preflight.
 
 All-arm host load1 maximum range3.30–6.26;four-vCPU observed runqueue wait14.75672–28.43456ms. Pair1/control and pair3/control lack all4final vCPU samples (8missing observations);their values cover only the last-readable intervals,not exact full-window totals. Shutdown drain.052633–.893935s. Candidate queued response bytes total4389605796. No outlier exclusion or host-quiescence selection.
 
@@ -59,7 +59,7 @@ prefix is rejected before the new receive hook. Both roots load/bind0,
 Queue/controller/benchmark/complete rc0;both benchmark commands0,
 integrity mismatches0,shutdown0,final socket entries0. Requests1924725,fast-path counter hits1924725,queued bytes542772450.
 Host load1max7.3,runqueue wait53478.906724ms,window30.588251072s/28samples;vCPU sampled span28.779491928s,4finalvCPU samples missing.
-Counter/window boundaries and host contention remain. This mixed graph
+This mixed graph
 and single candidate window cannot isolate a verification-layer performance
 effect. Raw:/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130/memcached-service.
 

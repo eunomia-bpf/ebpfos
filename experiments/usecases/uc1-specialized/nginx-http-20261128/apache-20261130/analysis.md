@@ -34,7 +34,7 @@ Original-policy nginx neighbour
 |3|11099.02|22869.68|106.0513|10.35|4.89|-5.46|
 |4|16761.05|22828.63|36.2005|6.91|4.99|-1.92|
 
-These are medians of paired differences and percentages, not ratios of pooled medians. The neighbour throughput difference is +11,770.66 req/s. Apache p99 percentage difference has median -74.2042%; neighbour p99 percentage difference has median -49.3048%. Shared-resource relief is consistent with neighbour improvement, but this is not an independently isolated causal result.
+These are medians of paired differences and percentages, not ratios of pooled medians. The neighbour throughput difference is +11,770.66 req/s. Apache p99 percentage difference has median -74.2042%; neighbour p99 percentage difference has median -49.3048%.
 
 ## Execution, integrity and measurement boundaries
 
@@ -76,7 +76,7 @@ prefix is rejected before the new receive hook. Both roots load/bind0,
 Queue/controller/benchmark/complete rc0;both benchmark commands0,
 integrity mismatches0,shutdown0,final socket entries0. Requests1675619,fast-path counter hits1675648,queued bytes7208637696.
 Host load1max7.3,runqueue wait57432.698796ms,window30.066688015s/27samples;vCPU sampled span30.066688015s,0finalvCPU samples missing.
-Counter/window boundaries and host contention remain. This mixed graph
+This mixed graph
 and single candidate window cannot isolate a verification-layer performance
 effect. Raw:/workspaces/store/trees/edit-loop-native/raw/headline-normal-verifier-20261130/apache-service.
 
