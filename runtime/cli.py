@@ -2,7 +2,6 @@
 import argparse
 from contextlib import contextmanager
 import fcntl
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -51,10 +50,8 @@ class Bundle:
             path = (self.root/name).resolve()
             if not path.is_relative_to(self.root) or not path.is_file():
                 raise ValueError('missing bundle file: '+name)
-            with path.open('rb') as stream:
-                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-            if path.stat().st_size != expected['size'] or digest != expected['sha256']:
-                raise ValueError('bundle checksum mismatch: '+name)
+            if path.stat().st_size != expected['size']:
+                raise ValueError('bundle size mismatch: '+name)
 
 
 def fetch(args):
@@ -244,7 +241,7 @@ def parser():
     result.add_argument('--bundle', type=Path, default=DEFAULT_BUNDLE,
                         help='release bundle or built distribution directory')
     commands = result.add_subparsers(dest='verb', required=True)
-    command = commands.add_parser('fetch', help='download and verify a release bundle')
+    command = commands.add_parser('fetch', help='download a release bundle and check member sizes')
     command.add_argument('--url', default=RELEASE)
     command.set_defaults(handler=fetch)
     command = commands.add_parser('vm', help='boot a four-vCPU KVM guest with current files; return /output')

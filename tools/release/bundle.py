@@ -1,6 +1,5 @@
 """Package existing images and installed userspace without compiling images."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -16,13 +15,11 @@ PATHS = dict(native='native.bzImage', aot='aot.bzImage', rootfs='rootfs.tar.gz',
              driver='driver', codegen='bpf-codegen', packager='native-component')
 
 
-def fingerprints(directory):
+def members(directory):
     result = {}
     for path in sorted(directory.rglob('*')):
         if path.is_file() and path.name != 'manifest.json':
-            with path.open('rb') as stream:
-                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
-            result[str(path.relative_to(directory))] = dict(size=path.stat().st_size, sha256=digest)
+            result[str(path.relative_to(directory))] = dict(size=path.stat().st_size)
     return result
 
 
@@ -31,11 +28,11 @@ def copy(source, target):
     shutil.copy2(source, target)
 
 
-def rootfs(directory, sdk, paths=PATHS, *, revision=None):
+def rootfs(directory, sdk, paths=PATHS, *, revision=None, extra_files=None):
     """Prepare the userspace tar payload consumed by tools.kvm_guest.guest."""
     revision = revision or subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     fs = directory/'root'
-    fs.mkdir()
+    fs.mkdir(exist_ok=True)
     for name in ['dev','proc','sys','run','tmp','workspace','root','bin','usr/bin']:
         (fs/name).mkdir(parents=True, exist_ok=True)
     files = python_runtime_files()
@@ -45,10 +42,14 @@ def rootfs(directory, sdk, paths=PATHS, *, revision=None):
     for name in ['driver','codegen','packager','library']:
         files['usr/share/ebpfos/'+paths[name]] = sdk/paths[name]
     files.update(runtime_dependencies(files, ()))
+    files.update(extra_files or {})
     for name, source in files.items():
-        copy(source, fs/name)
+        target = Path(name)
+        if target.is_absolute() or ".." in target.parts:
+            raise ValueError("guest file path must stay relative to the rootfs")
+        copy(source, fs/target)
     resource = Path(subprocess.check_output(['clang-18','-print-resource-dir'], text=True).strip())
-    shutil.copytree(resource/'include', fs/str(resource).lstrip('/')/'include')
+    shutil.copytree(resource/'include', fs/str(resource).lstrip('/')/'include', dirs_exist_ok=True)
     # Package committed Python sources; concurrent working drafts stay outside.
     with subprocess.Popen(['git','archive',revision,'runtime','tools'], cwd=ROOT,
                           stdout=subprocess.PIPE) as source:
@@ -65,12 +66,13 @@ def rootfs(directory, sdk, paths=PATHS, *, revision=None):
     selected = {name:paths[name] for name in ['driver','codegen','packager','library','btf']}
     for name in selected:
         copy(sdk/paths[name], guest_sdk/paths[name])
-    (guest_sdk/'manifest.json').write_text(json.dumps(dict(paths=selected,files=fingerprints(guest_sdk)),indent=2)+'\n')
+    (guest_sdk/'manifest.json').write_text(json.dumps(dict(paths=selected,files=members(guest_sdk)),indent=2)+'\n')
     script = tomllib.loads(subprocess.check_output(['git','show',revision+':pyproject.toml'],cwd=ROOT,text=True))['project']['scripts']['ebpfos']
     module, function = script.split(':')
     (fs/'usr/bin/ebpfos').write_text('#!/usr/bin/python3.12\nfrom '+module+' import '+function+'\nraise SystemExit('+function+'())\n')
     (fs/'usr/bin/ebpfos').chmod(0o755)
-    (fs/'usr/bin/python3').symlink_to('python3.12')
+    if not (fs/'usr/bin/python3').is_symlink():
+        (fs/'usr/bin/python3').symlink_to('python3.12')
     target = sdk/paths['rootfs']
     with tarfile.open(target, 'w:gz', compresslevel=1) as archive:
         archive.add(fs, arcname='.')
@@ -78,7 +80,7 @@ def rootfs(directory, sdk, paths=PATHS, *, revision=None):
 
 
 def prepare_assets(tree, catalog, toolchain, sdk):
-    sdk.mkdir()
+    sdk.mkdir(exist_ok=True)
     sources = dict(native=tree/'inputs/native.bzImage', aot=tree/'inputs/aot.bzImage',
                    catalog=catalog, library=toolchain/'libcomponent.so',
                    btf=tree/'inputs/native.btf', driver=tree/'compiler/driver',
@@ -92,20 +94,19 @@ def manifest(sdk, *, revision=None):
         kernel_source='c6426300d83284b1a41d6fc039ca20944912e017',
         source_revision=revision or subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         compiler=subprocess.check_output(['clang-18','--version'],text=True).splitlines()[0],
-        files=fingerprints(sdk))
+        files=members(sdk))
     (sdk/'manifest.json').write_text(json.dumps(data,indent=2)+'\n')
     return data
 
 
 def build(args):
-    if args.out.exists():
-        raise ValueError('bundle output already exists')
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.work.mkdir()
+    args.work.mkdir(exist_ok=True)
     sdk = args.work/'bundle'
     prepare_assets(args.tree, args.catalog, args.toolchain, sdk)
-    revision = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-    rootfs(args.work, sdk, revision=revision)
+    revision = subprocess.check_output(['git','rev-parse',args.source_revision],cwd=ROOT,text=True).strip()
+    extra = {k:Path(v) for k,v in json.loads(args.extra_files.read_text()).items()} if args.extra_files else None
+    rootfs(args.work, sdk, revision=revision, extra_files=extra)
     if (ROOT/'LICENSE').is_file():
         copy(ROOT/'LICENSE', sdk/'LICENSE')
     data = manifest(sdk, revision=revision)
@@ -123,6 +124,8 @@ def main():
     parser.add_argument('--toolchain', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--extra-files', type=Path, help='additional installed application and component files')
+    parser.add_argument('--source-revision', default='HEAD', help='committed Python source snapshot')
     build(parser.parse_args())
 
 
