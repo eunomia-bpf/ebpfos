@@ -102,5 +102,7 @@
       "old_indirect": 6,
       "extent_indirect": 10
     }
-  ]
+  ],
+  "delivered_result_commit": "0aec0cfb2c",
+  "capture_correction_commit": "0aec0cfb2c"
 }
