@@ -1,6 +1,6 @@
 # m2-selected-provider-full-load-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/m2-selected-provider-full-load-20261004.tar.gz`. Run date 2026-10-04 (name); lane M2; stored allocation 379,899,904 bytes.
+Recorded 2026-10-10 from `results/m2-selected-provider-full-load-20261004.tar.gz`. Run date 2026-10-04 (name); workstream M2; stored allocation 379,899,904 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

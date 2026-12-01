@@ -82,7 +82,7 @@ Evidence: the prototype's 19 adjacent CSVs total 917,006 bytes, with all
 1,010 warmup/timed permutations. Seven executed sources, complete KVM
 serial/archive, verifier/code output and separately saved post-run inspection
 remain compressed under `results/proto-bpf-dispatch-warmup-20261010/`.
-[AGENTS.md](../../AGENTS.md) and [design P4/P6](../../docs/design.md) retain the
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design P4/P6](../../docs/design.md) retain the
 execution and semantic rules; this adds no product rule.
 
 ## Notice it early

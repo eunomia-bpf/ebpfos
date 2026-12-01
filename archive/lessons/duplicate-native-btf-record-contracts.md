@@ -12,7 +12,7 @@ Equal layout grants no unique native identity. The kernel's
 `btf_get_ptr_to_btf_id()` also requires one CO-RE candidate; no new KVM check
 of that hypothetical ambiguous contract was executed. Preserve the refusal
 until a source-bound interface establishes the actual type. Existing safety
-rules remain in [AGENTS.md](../../AGENTS.md).
+rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 The [user-address caller repair/CSV](../../experiments/v-verifier/USER-ADDRESS-CALLERS-20261013.md)
 finds the related capability-query trap: two retained `bpf_subprog_arg_info`

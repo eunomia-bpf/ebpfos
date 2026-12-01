@@ -66,7 +66,7 @@ reference lifetime and complete F8 remain open. Added read duties do not prove
 atomicity, memory ranges, resource ownership or lifetime. No verifier, kernel,
 runtime checker, tier or ordinary call path changes. Whole-image admission
 and gain are unmeasured; MEASURE owns coverage and program-context parity.
-The coordinator owns the full suite.
+The maintainer owns the full suite.
 
 Conclusion: one source update rule now preserves read/write duties and typed
 compound results. Supported bitwise updates retain saved-flag relations;

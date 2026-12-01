@@ -67,4 +67,4 @@ execution_scope,differential_cases,,0,No candidate is delivered; no native execu
 remaining_compiler_work,nullable_inputs,,open,Object requirements need valid source NULL permissions; preserve the existing late-observation and early-guard controls.,
 remaining_compiler_work,callable_results,,open,Propagate the logical and physical result conventions through function tables and their resolved callers; do not restore native implementations.,
 verifier_scope,configured_image,,Linux 7.1.8 #10,Canonical coverage retains legacy MAX_SUBPROGS=2048 versus upstream 256. Images and verifier budgets are unchanged; upstream-stock admission remains open.,
-publication,commit and push,,blocked,Existing .git/index.lock; AGENTS.md requires waiting and retrying. No lock removed.,results/p-unused-result-inputs-20261022/publication-final.log
+publication,commit and push,,blocked,Existing .git/index.lock; CONTRIBUTING.md requires waiting and retrying. No lock removed.,results/p-unused-result-inputs-20261022/publication-final.log

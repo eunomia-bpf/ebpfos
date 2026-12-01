@@ -36,7 +36,7 @@ The later chosen serializer sums 18.325138 seconds for the selected shards versu
 
 ## Decision and rule location
 
-[Design P9](../../docs/design.md) owns content-addressed compilation and unchanged-result reuse. [AGENTS.md](../../AGENTS.md) owns honest execution claims and verifier invariants. This finding changes no verifier rule or budget and supplies no new admission or completed changed-rule timing.
+[Design P9](../../docs/design.md) owns content-addressed compilation and unchanged-result reuse. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution claims and verifier invariants. This finding changes no verifier rule or budget and supplies no new admission or completed changed-rule timing.
 
 The later actual serializer is [writeUnit in batch_units.cpp](../../tools/componentizer/whole_kernel/batch_units.cpp), with `--unit-context=false` retaining the prior comparison. The active full run keeps its frozen compiler. After publication, [eb2175b0](https://github.com/eunomia-bpf/ebpfos/commit/eb2175b0c04781805ef902b367f5b7cc71760cd0) retired generated control units/cache/build files only; source, scripts, measured tool, tables and original audits remain. [Retained cleanup scope](../history/wk-runs/wk-20261010T110731Z-unit-context.md).
 

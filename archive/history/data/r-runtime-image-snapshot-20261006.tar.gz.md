@@ -1,6 +1,6 @@
 # r-runtime-image-snapshot-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/r-runtime-image-snapshot-20261006.tar.gz`. Run date 2026-10-06 (name); lane R; stored allocation 1,150,976 bytes.
+Recorded 2026-10-10 from `results/r-runtime-image-snapshot-20261006.tar.gz`. Run date 2026-10-06 (name); workstream R; stored allocation 1,150,976 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

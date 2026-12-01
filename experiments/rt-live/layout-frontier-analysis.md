@@ -13,7 +13,7 @@ RT takes the complete three-function logical_argument_layout class from its
 preceding13-function ABI cut,with cpu_idle_poll as the unchanged result-ABI
 refusal control. The latest completed WK022753 census's11 newly own-admitted
 unlinked offers still have recorded real-callee or absent-symbol obligations;
-this step does not count those as executable graphs or wait for another lane.
+this step does not count those as executable graphs or wait for another workstream.
 
 The three sources already represent their unused pointers as64-bit scalar
 words. The retained C debug declarations name an incomplete task_group record,

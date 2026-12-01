@@ -1,6 +1,6 @@
 # u-global-data-probe-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/u-global-data-probe-20261004.tar.gz`. Run date 2026-10-04 (name); lane U; stored allocation 159,928,320 bytes.
+Recorded 2026-10-10 from `results/u-global-data-probe-20261004.tar.gz`. Run date 2026-10-04 (name); workstream U; stored allocation 159,928,320 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

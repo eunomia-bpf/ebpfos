@@ -39,6 +39,6 @@ across a layout change remains unanswered. Switching obligations remain frozen.
 
 [Raw console/build logs, identities, commands and analysis](../../../../../results/px1-queued-layout-20261010a).
 The existing kernel image was read in place; temporary module/initramfs files
-were removed. [Full record, mismatched values and command](../../../../../archive/history/2026-10-10-proto-queued-work-layout-rounds.md).
+were removed. Full record, mismatched values and command.
 [Queued-state lesson](../../../../../archive/lessons/px1-queued-callback-state.md).
 [Preservation evidence](../../../../../results/docs-cleanup-queued-work-layout-20261010.tar.gz).

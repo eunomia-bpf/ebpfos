@@ -16,7 +16,7 @@ Validate the mode-independent malformed input once before branching: small effor
 
 ## Decision and rule location
 
-The historical resolver and cold/warm oracle were repaired. [Design Verification and Measurement](../../docs/design.md) owns source-faithful failure semantics under stock admission; [AGENTS.md](../../AGENTS.md) prohibits verifier weakening.
+The historical resolver and cold/warm oracle were repaired. [Design Verification and Measurement](../../docs/design.md) owns source-faithful failure semantics under stock admission; [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits verifier weakening.
 
 ## Notice it early
 

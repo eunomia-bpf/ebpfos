@@ -1,6 +1,6 @@
 # u-imports-auto-frontier-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/u-imports-auto-frontier-20261001.tar.gz`. Run date 2026-10-01 (name); lane U; stored allocation 12,288 bytes.
+Recorded 2026-10-10 from `results/u-imports-auto-frontier-20261001.tar.gz`. Run date 2026-10-01 (name); workstream U; stored allocation 12,288 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

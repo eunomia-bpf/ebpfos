@@ -1,6 +1,6 @@
 # e1-persistent-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/e1-persistent-20261001.tar.gz`. Run date 2026-10-01 (name); lane E1; stored allocation 929,792 bytes.
+Recorded 2026-10-10 from `results/e1-persistent-20261001.tar.gz`. Run date 2026-10-01 (name); workstream E1; stored allocation 929,792 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

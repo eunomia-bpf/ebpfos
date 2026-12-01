@@ -16,7 +16,7 @@ Adding another exact assembly string is cheap but repeats a narrow pattern. Bind
 
 ## Decision and rule location
 
-The lifter used the real full-width MC names and retained operand checks. [Design Compilation and KOperations](../../docs/design.md) owns faithful machine semantics; [AGENTS.md](../../AGENTS.md) requires honest failures and stock admission. General source machine coverage remains open.
+The lifter used the real full-width MC names and retained operand checks. [Design Compilation and KOperations](../../docs/design.md) owns faithful machine semantics; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest failures and stock admission. General source machine coverage remains open.
 
 ## Notice it early
 

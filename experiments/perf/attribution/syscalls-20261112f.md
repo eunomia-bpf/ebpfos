@@ -85,7 +85,7 @@ shapes and returned:
 3,644 µs per iteration against 165 µs on Native while its `kv` runs are
 1,399 ms against Native's 1,400 — one mode catastrophic, its neighbours
 normal. No oops appears in that boot's kernel log. The run therefore carries
-host contention (a killed job's four QEMU processes and another lane's work)
+host contention (a killed job's four QEMU processes and another workstream's work)
 and is **recorded, not quoted**.
 
 The three low-level shapes it did add are consistent with the syscall loops

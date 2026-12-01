@@ -31,4 +31,4 @@ upstream-budget admission claim.
 Next experiment: extend removable observation to the rest of the installed
 set as RT grows it, retain unobserved functions explicitly, and separate
 workload phase hits from publication-induced calls. WK continues to own
-source compilation/admission denominators; this lane runs no whole-image batch.
+source compilation/admission denominators; this workstream runs no whole-image batch.

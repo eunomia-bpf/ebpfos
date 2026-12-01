@@ -4,7 +4,7 @@
 
 Can the approved entry padding, early screens, extra worker settings, loop guards and retired publication paths be removed while preserving source behavior and exact native bindings?
 
-The standard is the current design and AGENTS.md. This work follows the coordinator's candidate/approval/done records. The implementation changes use the existing compiler and runtime modules. No design document was edited, no second pipeline was added, and no coverage measurement was run.
+The standard is the current design and CONTRIBUTING.md. This work follows the maintainer's candidate/approval/done records. The implementation changes use the existing compiler and runtime modules. No design document was edited, no second pipeline was added, and no coverage measurement was run.
 
 ## Setup
 
@@ -21,7 +21,7 @@ Operations controls use the prepared images and modules under `/workspaces/v-inp
 | Approved items | Resulting behavior | Focused evidence |
 |---|---|---|
 | CONFORM-042 | Archive parsing no longer waits for guest-sized memory or writes its associated memory snapshot. Parsing, recipe recovery and failure records remain. | Existing archive-source unit controls pass: `results/conform-archive-wait/focused-final.log`. This is a host reader change. |
-| CONFORM-031–035 | Remove forced LLD workers, pahole build jobs and closure-reader workers. Caller settings remain. Pahole encoding retains `-j1`, as the coordinator required. | Shell syntax and Python parsing pass: `results/conform-worker-limits/focused-final.log`. No throughput or new full-build reproducibility claim. |
+| CONFORM-031–035 | Remove forced LLD workers, pahole build jobs and closure-reader workers. Caller settings remain. Pahole encoding retains `-j1`, as the maintainer required. | Shell syntax and Python parsing pass: `results/conform-worker-limits/focused-final.log`. No throughput or new full-build reproducibility claim. |
 | CONFORM-027/038 | AOT preparation adds no universal entry NOP. The identity link preserves original function bytes and adds no synthetic kprobe exclusion. Original source padding and original blacklist records remain inputs. | Section/link controls pass. Actual output from the changed section pass executes successfully in KVM: `results/conform-entry-cleanup/kvm-final/`. Before/after ELF evidence is in `results/conform-reservation-diagnostics/`. |
 | CONFORM-001/004/011 | Native source preparation retains source addresses and real ABIs without creating padding or reservation tables. Unreserved functions can produce native versions. Retire `native_epoch --reserve` and the unused reservation archive wrapper. | Native-entry, version, alias and source-build controls pass in `results/conform-native-padding/focused-final.log`; convention/IPO controls pass in `convention-final.log`. Original and prepared returns and object state match in `kvm-post-restart/`. |
 | CONFORM-028/039 | Retire preflight consumers and the loop-budget/continuation/iterator passes, their registrations and obsolete tests. Current command controls use the existing ABI audit command. | Driver and copied-source controls pass in `results/conform-obsolete-routes/focused-final.log`. The retained loop pipeline also passes the source-loop KVM comparison below. |
@@ -33,7 +33,7 @@ The exact-binding guest uses the real `__fentry__` symbol. It checks a call and 
 
 Retained historical entry-site tests now supply their original padding and reservation data explicitly. They test consumption of an existing site; production preparation no longer manufactures one. Actual ABI mismatches and payload-preservation checks remain.
 
-CONFORM-043 was rejected. The coordinator confirmed that AGENTS.md still requires available memory for kernel links, full compilation, census and KVM guests. The shared guest wait was not changed.
+CONFORM-043 was rejected. The maintainer confirmed that CONTRIBUTING.md still requires available memory for kernel links, full compilation, census and KVM guests. The shared guest wait was not changed.
 
 ## Publication and coordination
 
@@ -51,9 +51,9 @@ CONFORM-043 was rejected. The coordinator confirmed that AGENTS.md still require
 
 The kernel commit was pushed before the parent gitlink. Native binding builds on the shared collision-name work already present in the tree. Existing section placement/capture work was preserved.
 
-The preflight producers were already retired by the compiler lane in `4f533ca2b4`; CONFORM completed their remaining consumers. The final tracked AOT link was already being cleaned by SECTION; CONFORM removed the padding assignment and retired the untracked blanket-reservation draft. ONECODE updated the shared map for the removed modules. Those contributions were not recreated as parallel tools.
+The preflight producers were already retired by the compiler workstream in `4f533ca2b4`; CONFORM completed their remaining consumers. The final tracked AOT link was already being cleaned by SECTION; CONFORM removed the padding assignment and retired the untracked blanket-reservation draft. ONECODE updated the shared map for the removed modules. Those contributions were not recreated as parallel tools.
 
-CLEANUP owns the delegated admission/pipeline consolidation. Its published changes are recorded in `items.csv` and the shared done record; see [its report](../cleanup/analysis.md). The missing-input and unwritable-output backend diagnostics in this experiment were findings supplied to that lane, not a second decision chain. Duplicate-module work remained with ONECODE.
+CLEANUP owns the delegated admission/pipeline consolidation. Its published changes are recorded in `items.csv` and the shared done record; see [its report](../cleanup/analysis.md). The missing-input and unwritable-output backend diagnostics in this experiment were findings supplied to that workstream, not a second decision chain. Duplicate-module work remained with ONECODE.
 
 ## Limits
 
@@ -61,8 +61,8 @@ These are focused compiler, linker, ABI and execution controls. They are not a p
 
 Raw setup failures are kept. These include a helper invocation that ran no controls, an unsuitable retained baseline, and an initial relocation fixture whose root lacked a loadable program section. Only the completed checks listed above support the results.
 
-The storage fault and later loss of scratch state interrupted queued/full test attempts. Missing pytest and Clang development headers were restored for recovery. Those attempts are not reported as passes. Under the operator's final rule, CONFORM cancelled its queued full run, used focused unit and applicable KVM tests before publication, and left the hourly full suite to the coordinator.
+The storage fault and later loss of scratch state interrupted queued/full test attempts. Missing pytest and Clang development headers were restored for recovery. Those attempts are not reported as passes. Under the maintainer's final rule, CONFORM cancelled its queued full run, used focused unit and applicable KVM tests before publication, and left the hourly full suite to the maintainer.
 
 ## Conclusion
 
-The approved CONFORM changes are published and their focused checks pass. They remove the identified padding, policy waits/caps, extra loop checks and superseded publisher/compiler paths while preserving the tested source behavior and native bindings. The exact-name mechanism runs during compilation and loading, with no new ordinary-call check or wrapper. Rejected and delegated work is recorded separately. Central integration testing remains with the coordinator.
+The approved CONFORM changes are published and their focused checks pass. They remove the identified padding, policy waits/caps, extra loop checks and superseded publisher/compiler paths while preserving the tested source behavior and native bindings. The exact-name mechanism runs during compilation and loading, with no new ordinary-call check or wrapper. Rejected and delegated work is recorded separately. Central integration testing remains with the maintainer.

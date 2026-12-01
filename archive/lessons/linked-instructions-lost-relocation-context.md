@@ -56,7 +56,7 @@ performance result follows from this preparation repair.
 retained `source-objects/*.o`; C++
 [rebind-objects.cpp](../../experiments/p-asm-files/rebind-objects.cpp) compares
 their instruction extents to the original image. WK watches preparation source
-and the active object archive. [AGENTS.md](../../AGENTS.md) owns shared-disk and
+and the active object archive. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns shared-disk and
 evidence rules; this archive is now a compiler input, not disposable old raw.
 
 ## Notice it early

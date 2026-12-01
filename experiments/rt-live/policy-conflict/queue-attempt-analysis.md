@@ -25,7 +25,7 @@ is established. General PoCs5/6 remain unaccepted;the earlier closed general
 acceptance timebox is unchanged. Existing task-view control and compiled policy
 sources are restored to their pushed versions;the unaccepted controller stays
 only in the replay archive. No kernel configuration,substrate,compiler,verifier,
-JIT,budget or KOperation change occurs. No lane/operator is awaited. Work moves
+JIT,budget or KOperation change occurs. No workstream/operator is awaited. Work moves
 to the independent bounded14-offer arrival cut (10 emitted,four host refusals),
 whose runtime result is reported separately.
 [Disposition](../../../archive/experiments/rt-live/policy-conflict/queue-attempt-data/disposition.csv).

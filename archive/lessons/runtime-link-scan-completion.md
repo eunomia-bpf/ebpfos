@@ -37,4 +37,4 @@ shared source bug; a separately stated expected error exposed it.
 
 The complete-update and verified-preparation requirements remain in
 [component-switching.md](../history/idioms/component-switching.md), and architecture
-rules remain in [AGENTS.md](../../AGENTS.md). This lesson adds no rule.
+rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). This lesson adds no rule.

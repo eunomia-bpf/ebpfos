@@ -27,7 +27,7 @@ Restricting names and requiring uniqueness is inexpensive and avoids both observ
 
 ## Decision and rule location
 
-September 25 adopted restricted unique IDs and line-separated emission in the historical runner. The recorded shapes were repaired; no general arbitrary-path safety claim follows. Today's [AGENTS.md Execution evidence](../../AGENTS.md) owns attributable run output and useful checks. This validation addresses a concrete record/path bug and does not add a product identity gate or resolve the open compiled BusyBox milestone. [Historical implementation](https://github.com/eunomia-bpf/ebpfos/blob/3360cf4e853982374a9ab48ac09b240668447d7a/scripts/run-kvm-test-busybox.sh).
+September 25 adopted restricted unique IDs and line-separated emission in the historical runner. The recorded shapes were repaired; no general arbitrary-path safety claim follows. Today's [CONTRIBUTING.md](../../CONTRIBUTING.md) owns attributable run output and useful checks. This validation addresses a concrete record/path bug and does not add a product identity gate or resolve the open compiled BusyBox milestone. [Historical implementation](https://github.com/eunomia-bpf/ebpfos/blob/3360cf4e853982374a9ab48ac09b240668447d7a/scripts/run-kvm-test-busybox.sh).
 
 ## Notice it early
 
@@ -92,7 +92,7 @@ The same October27 publication catches a basename collision in its owned
 patch dictionary: runtime/README.md and tests/inode-views/README.md both map
 to README.md.pidfs.patch. The latter overwrites the former, so the first
 commit includes the test README but leaves the runtime paragraph uncommitted.
-A post-commit path check finds it before this lane pushes. Key patches by
+A post-commit path check finds it before this workstream pushes. Key patches by
 their complete relative paths; publish the missing paragraph and this record
 in a following commit without rewriting shared history. Original scripts,
 the missing-file diff and corrected producer remain in the experiment's

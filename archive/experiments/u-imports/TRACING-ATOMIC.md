@@ -19,7 +19,7 @@ nonzero FENTRY value, so the final zero-return probe is the admission check.
 
 Raw output: `results/u-tracing-atomic-20261005/guest/{baseline,after-final}.log`,
 `kernel-build.log`, image hashes, and the compiled BPF object. The full image
-build initially stopped on another lane's uncommitted `typed_entry.c`; after
+build initially stopped on another workstream's uncommitted `typed_entry.c`; after
 that file was corrected, the same U kernel build linked and booted. The
 image includes concurrent shared-checkout work, while the atomic registration
 itself is committed separately in the kernel branch.

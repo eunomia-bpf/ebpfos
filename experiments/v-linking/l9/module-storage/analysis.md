@@ -33,7 +33,7 @@ The change strengthens the existing unit and KVM checks and corrects preparation
 
 The guest is retained #62, not a clean build of current kernel HEAD. It uses the already-retained context-entry producer. The previous current direct-entry producer’s trusted load and `EPROTOTYPE` publication failure remain recorded in the Native result-copy report. This experiment does not establish current direct-entry compatibility or the final whole-system instruction condition.
 
-This is a focused module and holder test. Complete automatic binding, mutable-holder coherence, reused-work enqueue inheritance and precise graph release remain open; L5 remains second in the lane’s order. No coverage command or full test suite was run.
+This is a focused module and holder test. Complete automatic binding, mutable-holder coherence, reused-work enqueue inheritance and precise graph release remain open; L5 remains second in the workstream’s order. No coverage command or full test suite was run.
 
 ## Conclusion
 

@@ -16,7 +16,7 @@ Enabling the actual firmware-discovery path adds kernel code and build/compilati
 
 ## Decision and rule location
 
-The historical minimal fragment enabled ACPI. [Design Bootstrap, P7 and P8](../../docs/design.md) now owns complete compiled hardware discovery and context initialization; [AGENTS.md Execution evidence](../../AGENTS.md) requires actual guest observations for execution claims. The recorded configuration omission was repaired. Complete compiled multi-CPU bootstrap remains open; this source change alone is not its demonstration. [Whole corrected minimal configuration](https://github.com/eunomia-bpf/ebpfos/blob/1a959c1c10392892e87d7a395235889b4b8f4c9d/configs/busybox-minimal.config) and [the recorded change](https://github.com/eunomia-bpf/ebpfos/commit/1a959c1c10392892e87d7a395235889b4b8f4c9d).
+The historical minimal fragment enabled ACPI. [Design Bootstrap, P7 and P8](../../docs/design.md) now owns complete compiled hardware discovery and context initialization; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires actual guest observations for execution claims. The recorded configuration omission was repaired. Complete compiled multi-CPU bootstrap remains open; this source change alone is not its demonstration. [Whole corrected minimal configuration](https://github.com/eunomia-bpf/ebpfos/blob/1a959c1c10392892e87d7a395235889b4b8f4c9d/configs/busybox-minimal.config) and [the recorded change](https://github.com/eunomia-bpf/ebpfos/commit/1a959c1c10392892e87d7a395235889b4b8f4c9d).
 
 ## Notice it early
 

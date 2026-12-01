@@ -26,7 +26,7 @@ An AST check is cheap and distinguishes code from comments; a targeted test of t
 
 ## Decision and rule location
 
-[AGENTS.md execution and check hygiene](../../AGENTS.md) requires honest executed claims and checks tied to real bugs. The collection and comment-matching defects were repaired historically.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest executed claims and checks tied to real bugs. The collection and comment-matching defects were repaired historically.
 
 ## Notice it early
 

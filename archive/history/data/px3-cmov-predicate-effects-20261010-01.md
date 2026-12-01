@@ -1,8 +1,8 @@
 # px3-cmov-predicate-effects-20261010-01
 
-Recorded 2026-10-10 from `results/px3-cmov-predicate-effects-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/px3-cmov-predicate-effects-20261010-01`. Run date 2026-10-10 (name); workstream PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-This native conditional-move predicate-control snapshot preserves the selected commands, guest diagnostics and available outcomes in its linked CSV. Interpretation remains limited to the captured instruction/input forms; it supplies no BPF compiler lowering, admission or general fault/predicate proof. The growing run stays held for complete experiment-result review before retirement. This lane reads saved output only.
+This native conditional-move predicate-control snapshot preserves the selected commands, guest diagnostics and available outcomes in its linked CSV. Interpretation remains limited to the captured instruction/input forms; it supplies no BPF compiler lowering, admission or general fault/predicate proof. The growing run stays held for complete experiment-result review before retirement. This workstream reads saved output only.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 cmov predicate effects 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
 

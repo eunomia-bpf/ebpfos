@@ -16,7 +16,7 @@ Using the actual supported recorded mode preserves a comparable stock-load diagn
 
 ## Decision and rule location
 
-The erroneous trial remained raw evidence; only the corrected ordinary loads supplied the nine-admission replay. [Design Verification and Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) require actual identities and unchanged checks. The measurement configuration was repaired. [Whole global-import report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-GLOBAL-IMPORTS.md), [LK old-image diagnostics](../history/toolchain-before-end-state/lk-native-routes/STATUS.md).
+The erroneous trial remained raw evidence; only the corrected ordinary loads supplied the nine-admission replay. [Design Verification and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) require actual identities and unchanged checks. The measurement configuration was repaired. [Whole global-import report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-GLOBAL-IMPORTS.md), [LK old-image diagnostics](../history/toolchain-before-end-state/lk-native-routes/STATUS.md).
 
 ## Notice it early
 

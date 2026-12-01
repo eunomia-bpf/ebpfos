@@ -6,7 +6,7 @@ observed host (`uname -r`: 6.8.0-124-generic) has `veth`, `overlay`, `bridge`,
 build deliberately omits many desktop devices. A more typical desktop may
 also load storage, audio, Wi-Fi, and GPU modules according to its hardware.
 
-## Block lane M1
+## Block workstream M1
 
 | Candidate | Registration boundary | Relative difficulty | Reason |
 |---|---|---|---|
@@ -23,7 +23,7 @@ xarray, page, bio, gendisk, locking, and module/runtime imports. Its source is
 data, 40 bytes of BSS, and a 448,424-byte ELF including debug/BTF. Raw symbol
 and size output is under `results/m1-20261001/`.
 
-## Network lane M2
+## Network workstream M2
 
 | Candidate | Registration boundary | Relative difficulty | Reason |
 |---|---|---|---|

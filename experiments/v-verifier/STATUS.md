@@ -1,4 +1,4 @@
-# Verifier lane status
+# Verifier workstream status
 
 Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `025513Z` has 3,202 own-body admissions and 2,876 closed originals, across changed compiler/image context. [Named readback/CSV](WK-TYPE-READBACK-20261013.md) retains seven admitted regression/control bodies; the newer V rules await a containing run.
 
@@ -29,4 +29,4 @@ Admission and closure come from [WK](../wk-whole-kernel/STATUS.md). Completed `0
 
 [Largest core ABI check/CSV](CORE-ABI-CHECK-20261013.md): existing preparation, reader and packet rules emit `__next_mem_range` in the two-definition source graph; its 13,379 saved blocked dependencies await WK. No new rule or execution.
 
-Priority: the largest whole-image type causes, beginning with 355 `mem_or_null` failures. Required memory contracts extend U's shared nullability code at the coordinator's direction; original gains await WK. Container/xattr containing-run gains are zero; newer buffer and object rules remain pending. Native get-user interfaces belong to P/SC. Per-CPU remains U's; no new KOperations.
+Priority: the largest whole-image type causes, beginning with 355 `mem_or_null` failures. Required memory contracts extend U's shared nullability code at the maintainer's direction; original gains await WK. Container/xattr containing-run gains are zero; newer buffer and object rules remain pending. Native get-user interfaces belong to P/SC. Per-CPU remains U's; no new KOperations.

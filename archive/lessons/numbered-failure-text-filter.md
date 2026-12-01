@@ -18,7 +18,7 @@ Keeping every trace line preserves details but had already produced oversized ex
 
 ## Decision and rule location
 
-[The result reader](../../scripts/results-records.py) owns extraction and [the batch reader](../../scripts/result-record-batches.py) refreshes retained records. [AGENTS.md Execution evidence](../../AGENTS.md) owns small key data and publication before raw deletion. No product gate or duplicate provenance rule is added.
+[The result reader](../../scripts/results-records.py) owns extraction and [the batch reader](../../scripts/result-record-batches.py) refreshes retained records. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns small key data and publication before raw deletion. No product gate or duplicate provenance rule is added.
 
 ## Notice it early
 

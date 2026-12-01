@@ -72,7 +72,7 @@ The runtime countdown emits smaller code and fewer states here, but processes 62
 
 ## Decision and rule location
 
-This remains a prototype, with no product loop rule selected. Current requirements remain in [AGENTS.md](../../AGENTS.md) and [design P3/P4/P6](../../docs/design.md); [implementation.md](../../docs/implementation.md) requires WK's changed-rule admissions and a representative differential test.
+This remains a prototype, with no product loop rule selected. Current requirements remain in [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design P3/P4/P6](../../docs/design.md); [implementation.md](../../docs/implementation.md) requires WK's changed-rule admissions and a representative differential test.
 
 ## Notice it early
 

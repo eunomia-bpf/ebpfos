@@ -1,8 +1,8 @@
 # Link the complete-load offers in scoped arrival batches
 
 **Completed frozen offer intake: whole-image linked-name union3,035; RT adds394.**
-The starting2,626-name ledger becomes3,020 from this lane's additions;15 other
-lane additions make the current3,035. These are names with checked scoped
+The starting2,626-name ledger becomes3,020 from this workstream's additions;15 other
+workstream additions make the current3,035. These are names with checked scoped
 activation/rollback receipts, not3,035 jointly resident or witnessed functions.
 The largest common RT cohort stays2,518; the largest new cut activates108
 together. Current scheduler289, VFS186, BusyBox-path154 retain their existing
@@ -60,13 +60,13 @@ and restore in separate normal and injected-failure KVM boots; the separate
 native boot supplies the workload oracle. This is a union of scoped cohorts,
 not2,631 simultaneously active functions. RT's largest common cohort stays2,518.
 [Batch headline](../../archive/experiments/rt-live/link-gap-data/batch-01/headline.csv),
-The current ledger readback is2,633 after concurrent lane additions;
+The current ledger readback is2,633 after concurrent workstream additions;
 the five names above remain this batch's contribution.
 [Current scoped totals](../../archive/experiments/rt-live/link-gap-data/batch-01/headline-current.csv),
 [actual functions](../../archive/experiments/rt-live/link-gap-data/batch-01/functions.csv),
 [arms](../../archive/experiments/rt-live/link-gap-data/batch-01/arms.csv).
 
-The frozen coordinator-stage input contains4,206 complete-load offers, rather
+The frozen maintainer-stage input contains4,206 complete-load offers, rather
 than all4,273 own-body admissions. A helper can fail after the original body
 passes. Of the4,206 names,2,471 overlap the2,626 linked-name ledger and1,735 do
 not. Thus simple subtraction of the two headline totals does not describe the
@@ -158,7 +158,7 @@ excluded. Every arm reports errors0 and completes the workload process drain.
 [workload](../../archive/experiments/rt-live/link-gap-data/batch-02/workload.csv).
 
 The frozen-stage cumulative union is2,645 (+19 across the first two batches).
-The current ledger readback is2,647, including concurrent lane names.
+The current ledger readback is2,647, including concurrent workstream names.
 These are distinct scoped cohorts of5 and14, not19 jointly active new entries
 or a larger common RT cohort. Scheduler/BusyBox intersections gain zero from
 these19 names. [Stage counts](../../archive/experiments/rt-live/link-gap-data/batch-02/headline.csv),
@@ -193,7 +193,7 @@ BusyBox bodies match native:2 native,16 normal
 [workload](../../archive/experiments/rt-live/link-gap-data/batch-03/workload.csv).
 
 Frozen-stage cumulative union:2660;current named ledger:2,662,
-including concurrent lane additions. This is a distinct scoped cohort;the
+including concurrent workstream additions. This is a distinct scoped cohort;the
 common RT2,518 cohort remains unchanged. Automatic sampling:2 native spans,
 zero compiled spans;all new costs and individual differentials remain unmeasured. Instrumented spans include callees and
 observer work;they do not isolate binding overhead.
@@ -224,7 +224,7 @@ BusyBox bodies match native:2 native,18 normal
 [workload](../../archive/experiments/rt-live/link-gap-data/batch-04/workload.csv).
 
 Frozen-stage cumulative union:2671;current named ledger:2,673,
-including concurrent lane additions. This is a distinct scoped cohort;the
+including concurrent workstream additions. This is a distinct scoped cohort;the
 common RT2,518 cohort remains unchanged. Automatic sampling:53 native spans,
 2 compiled instrumented spans across1 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
 observer work;they do not isolate binding overhead.
@@ -255,7 +255,7 @@ BusyBox bodies match native:2 native,15 normal
 [workload](../../archive/experiments/rt-live/link-gap-data/batch-05/workload.csv).
 
 Frozen-stage cumulative union:2695;current named ledger:2,697,
-including concurrent lane additions. This is a distinct scoped cohort;the
+including concurrent workstream additions. This is a distinct scoped cohort;the
 common RT2,518 cohort remains unchanged. Automatic sampling:27 native spans,
 2 compiled instrumented spans across1 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
 observer work;they do not isolate binding overhead.
@@ -286,7 +286,7 @@ BusyBox bodies match native:2 native,17 normal
 [workload](../../archive/experiments/rt-live/link-gap-data/batch-03-cost/workload.csv).
 
 Frozen-stage cumulative union:2671;current named ledger:2,697,
-including concurrent lane additions. This is a distinct scoped cohort;the
+including concurrent workstream additions. This is a distinct scoped cohort;the
 common RT2,518 cohort remains unchanged. Automatic sampling:52 native spans,
 78 compiled instrumented spans across1 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
 observer work;they do not isolate binding overhead.
@@ -330,7 +330,7 @@ BusyBox bodies match native:2 native,13 normal
 [workload](../../archive/experiments/rt-live/link-gap-data/batch-06/workload.csv).
 
 Frozen-stage cumulative union:2801;current named ledger:2,803,
-including concurrent lane additions. This is a distinct scoped cohort;the
+including concurrent workstream additions. This is a distinct scoped cohort;the
 common RT2,518 cohort remains unchanged. Automatic sampling:14 native spans,
 14 compiled instrumented spans across2 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
 observer work;they do not isolate binding overhead.
@@ -381,7 +381,7 @@ BusyBox bodies match native:2 native,62 normal
 [workload](../../archive/experiments/rt-live/link-gap-data/reserved-01/workload.csv).
 
 Frozen-stage cumulative union:2785;current named ledger:2,909,
-including concurrent lane additions. This is a distinct scoped cohort;the
+including concurrent workstream additions. This is a distinct scoped cohort;the
 common RT2,518 cohort remains unchanged. Automatic sampling:0 native spans,
 7007 compiled instrumented spans across4 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
 observer work;they do not isolate binding overhead.
@@ -441,7 +441,7 @@ BusyBox bodies match native:2 native,73 normal
 [workload](../../archive/experiments/rt-live/link-gap-data/reserved-03/workload.csv).
 
 Frozen-stage cumulative union:2894;current named ledger:2,927,
-including concurrent lane additions. This is a distinct scoped cohort;the
+including concurrent workstream additions. This is a distinct scoped cohort;the
 common RT2,518 cohort remains unchanged. Automatic sampling:0 native spans,
 20271 compiled instrumented spans across2 sampled functions; median/p99 distributions retained. Instrumented spans include callees and
 observer work;they do not isolate binding overhead.
@@ -472,7 +472,7 @@ BusyBox bodies match native:2 native,15 normal
 [workload](../../archive/experiments/rt-live/link-gap-data/reserved-05/workload.csv).
 
 Frozen-stage cumulative union:2912;current named ledger:3,035,
-including concurrent lane additions. This is a distinct scoped cohort;the
+including concurrent workstream additions. This is a distinct scoped cohort;the
 common RT2,518 cohort remains unchanged. Automatic sampling:0 native spans,
 zero compiled spans;all new costs and individual differentials remain unmeasured. Instrumented spans include callees and
 observer work;they do not isolate binding overhead.
@@ -527,7 +527,7 @@ BusyBox bodies match native:2 native,15 normal
 [workload](../../archive/experiments/rt-live/link-gap-data/reserved-02/workload.csv).
 
 Frozen-stage cumulative union:3020;current named ledger:3,035,
-including concurrent lane additions. This is a distinct scoped cohort;the
+including concurrent workstream additions. This is a distinct scoped cohort;the
 common RT2,518 cohort remains unchanged. Automatic sampling:0 native spans,
 zero compiled spans;all new costs and individual differentials remain unmeasured. Instrumented spans include callees and
 observer work;they do not isolate binding overhead.

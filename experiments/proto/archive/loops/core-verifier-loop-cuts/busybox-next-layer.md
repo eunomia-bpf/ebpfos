@@ -50,7 +50,7 @@ bitmap's own measured [boundary extract](../bitmap-last-verified-steps/boundarie
 records its actual cut labels.
 
 The separate [timer execution follow-up](../../native-abi/hrtimer-active-jit/README.md)
-closes the coordinator's earlier `hrtimer_active` gap: 80 actual JIT
+closes the maintainer's earlier `hrtimer_active` gap: 80 actual JIT
 comparisons, 3,136 reads, both retry paths and a permanently odd pending
 control. It is not one of these six next-layer entries.
 

@@ -10,7 +10,7 @@ Result: **450 native originals / 900 compiled comparisons, zero errors**. Both c
 
 Uncut admission rejects at `infinite loop detected at insn 18`, after 92 processed instructions. Step/group independently verify at **221/284 processed instructions**, unchanged limit **1,000,000**; 191/254 BPF slots and 1,063/1,348 JIT bytes. One cut gives **10 words / 80 bytes**, four conservative spills, no remaining source loop. The 14,368-byte diagnostic map also includes oversized frame/input/trace capacity. Single-step pending totals **4,350**, exactly the native back-edge count; group pending totals 150, maxima 31/1.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Outline only the contended region. In the original numbered IR, the loop is blocks **36/41**, result exit **43**, final return **46**. Normalized labels are `read_hpet.bb.10/.11/.12/.13`. Pass the already computed high half of the parent's old word unchanged. Recreate its private four-byte local lock object; select the final return PHI's incoming value from the contended exit, retaining its original i32 truncation and i64 zero extension. A production compiler must preserve the parent's other branches and invoke this region only on its actual contended edges; this experiment gives them no replacement bodies.
 2. At `bb.10`, repeat the original pause/barrier, then **one volatile 64-bit read** of the shared word. Copy its low 32 bits into the original private i32 temporary. Extract the high 32 bits and compare them with the saved original high value. If changed, go directly to `bb.12`: **skip the volatile local lock read**, preserve short-circuit order, and return the sampled new value. Do not reload either half from live shared memory.

@@ -39,4 +39,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/m2-range-dynptr-round-20261007.tar.gz](../../results/m2-range-dynptr-round-20261007.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#range-dynptr).
+Full technical record and rounds.

@@ -158,7 +158,7 @@ and host controls. Maximum file size is 616717 bytes. Raw roots are:
 
 Raw outputs are compressed. Work archives retain the actual executed binaries;
 the 34-file transitive tool-source archive is contemporaneous and does not
-supersede those binaries when other lanes edit shared sources. The executed
+supersede those binaries when other workstreams edit shared sources. The executed
 flat source snapshots are retained as well. Expanded failed/selection work is
 retired only after analysis and extracts are pushed and archives byte-checked.
 No fresh preceding-component KVM regression is claimed: the unchanged manager

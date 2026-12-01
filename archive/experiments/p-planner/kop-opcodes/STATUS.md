@@ -13,4 +13,4 @@ Open: catalog/fixture admission does not establish source closure admission. Bou
 
 Raw: `results/q-kop-explicit-reloc-20261005/`, `results/q-kop-section-encoding-20261005/`, `results/q-kop-stale-report-20261005/`, `results/q-kop-report-fields-20261005/`. All identities, previous opcode cases, failures and restrictions are retained in history.
 
-[Full technical record and rounds](../../../history/2026-10-10-p-planner-kop-opcodes-rounds.md#status).
+Full technical record and rounds.

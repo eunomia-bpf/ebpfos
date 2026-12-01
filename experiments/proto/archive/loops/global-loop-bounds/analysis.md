@@ -47,5 +47,5 @@ bounded global callee?
 exact sources, optimized IR, objects/symbols/disassembly, loader builds, both
 KVM serial/archive sets, original/statistics verifier logs, every native comparison,
 summaries. Canonical image/library read in place; no IR/BTF/image copy or batch.
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-global-loop-bounds-rounds.md).
+Full report/reproduction.
 [Preservation audit](../../../../../results/docs-cleanup-global-loop-bounds-20261010.tar.gz).

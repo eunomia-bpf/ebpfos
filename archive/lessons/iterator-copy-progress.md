@@ -16,7 +16,7 @@ Updating the complete iterator state preserves the evidenced progress contract w
 
 ## Decision and rule location
 
-The historical adapter corrected count progress. [Design Compilation and source fidelity](../../docs/design.md), [user-copy idiom](../history/idioms/user-copies.md) and [AGENTS.md](../../AGENTS.md) require actual source operations; the five-byte result supplies no end-state credit. Complete compiled iterator/copy behavior remains **open**. [Whole E1 execution record](../history/toolchain-before-end-state/retired-takeover/experiments/e1-carrier/README.md), [era status commit](https://github.com/eunomia-bpf/ebpfos/commit/1109882e).
+The historical adapter corrected count progress. [Design Compilation and source fidelity](../../docs/design.md), [user-copy idiom](../history/idioms/user-copies.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) require actual source operations; the five-byte result supplies no end-state credit. Complete compiled iterator/copy behavior remains **open**. [Whole E1 execution record](../history/toolchain-before-end-state/retired-takeover/experiments/e1-carrier/README.md), [era status commit](https://github.com/eunomia-bpf/ebpfos/commit/1109882e).
 
 ## Notice it early
 

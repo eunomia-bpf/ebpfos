@@ -46,6 +46,6 @@ are untested. Closing all aliases is not valid removal for a shared object.
 
 [Raw compressed console/build/identity logs, commands and analysis](../../../../../results/px1-epoll-timer-alias-20261010a).
 Image read in place; temporary executable/initramfs removed; no whole-image batch.
-[Full record, command and one-shot follow-up](../../../../../archive/history/2026-10-10-proto-epoll-timer-alias-rounds.md).
+Full record, command and one-shot follow-up.
 [Alias/watch lesson](../../../../../archive/lessons/px1-epoll-alias-watch-lifetime.md).
 [Preservation audit](../../../../../results/docs-cleanup-epoll-timer-alias-20261010.tar.gz).

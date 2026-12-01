@@ -52,9 +52,9 @@ Using the already generated C++ identity table costs small orchestration work an
 
 ## Decision and rule location
 
-The historical resolver refused ambiguous origins and used relative source paths across snapshots. Its native binding is retired. Today's [design Compilation](../../docs/design.md) requires complete source closure and typed mutable bindings; [AGENTS.md](../../AGENTS.md) requires real compiler/image identities and honest failures. General callback closure remains open.
+The historical resolver refused ambiguous origins and used relative source paths across snapshots. Its native binding is retired. Today's [design Compilation](../../docs/design.md) requires complete source closure and typed mutable bindings; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires real compiler/image identities and honest failures. General callback closure remains open.
 
-U excluded the raw-name trial and used the existing identity table for the comparison. [Design Compilation and Loading and linking](../../docs/design.md) owns actual compiled symbols and source closures; [AGENTS.md](../../AGENTS.md) owns raw failures and the current verifier rules. The wrong-input invocation was fixed; general compiled callback closure remains open. [Whole 6531 provider report](https://github.com/eunomia-bpf/ebpfos/blob/3dce8ccc/archive/experiments/u-imports/PROVIDERS-6531.md), [3dce8ccc](https://github.com/eunomia-bpf/ebpfos/commit/3dce8ccc).
+U excluded the raw-name trial and used the existing identity table for the comparison. [Design Compilation and Loading and linking](../../docs/design.md) owns actual compiled symbols and source closures; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns raw failures and the current verifier rules. The wrong-input invocation was fixed; general compiled callback closure remains open. [Whole 6531 provider report](https://github.com/eunomia-bpf/ebpfos/blob/3dce8ccc/archive/experiments/u-imports/PROVIDERS-6531.md), [3dce8ccc](https://github.com/eunomia-bpf/ebpfos/commit/3dce8ccc).
 
 ## Notice it early
 

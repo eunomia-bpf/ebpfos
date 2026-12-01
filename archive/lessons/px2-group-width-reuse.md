@@ -75,7 +75,7 @@ sharing, compare inline/shared forms at the same width before measuring
 reuse across callers. Inspect complete loaded closures, proof work and
 timing separately. These choices fit [Design P2–P4/P6/P9](../../docs/design.md),
 with compiler-placement effort and no general width policy selected.
-[AGENTS.md](../../AGENTS.md) owns unchanged verification and real evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verification and real evidence.
 No product rule, Linux-function speed or cross-entry text sharing follows.
 
 Faithful Linux lowering also needs dynamic store, fault and ordering effects,
@@ -88,7 +88,7 @@ in this experiment. [Prototype scope](../../experiments/proto/archive/loops/loop
 
 Separate width from sharing and inspect the complete loaded call tree under
 [design Compilation/P2–P4/P6/P9](../../docs/design.md). The analysis leaves general
-placement open; [AGENTS.md](../../AGENTS.md) requires real stock/execution
+placement open; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires real stock/execution
 evidence before a performance or admission claim.
 
 ## Notice it early

@@ -52,7 +52,7 @@ Comparing at a common bound with both backward jumps retained costs another KVM 
 Cycles and verification time were not
 measured. This pure scalar fixture establishes no generic transformation
 of stores, faults, callbacks, exits or ordering in Linux loops and no WK
-gain. [AGENTS.md](../../AGENTS.md) and
+gain. [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P2–P4 and Measurement](../../docs/design.md) own semantic preservation,
 unchanged stock limits and evidence scope; the control implements no product rule.
 
@@ -130,7 +130,7 @@ verification-time result is established. Final-value equality and emitted
 store presence do not count dynamic events or establish complete store
 ordering; see [the final-value trap](store-event-versus-final-value.md).
 Faults, concurrent observers and device writes remain unmeasured. No product
-rule or WK gain follows. [AGENTS.md](../../AGENTS.md) and
+rule or WK gain follows. [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P2–P4 and Measurement](../../docs/design.md) own semantic preservation,
 unchanged stock limits and evidence scope; the prototype adds no product lowering.
 

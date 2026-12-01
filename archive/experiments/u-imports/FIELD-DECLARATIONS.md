@@ -35,4 +35,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-owned-fields-20261004/`, `results/u-field-hook-20261005/verifier-build.log`, `results/u-program-fields-20261005/`, `results/u-global-data-probe-20261004/full891/`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#field-declarations).
+Full technical record and rounds.

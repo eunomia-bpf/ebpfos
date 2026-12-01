@@ -22,7 +22,7 @@ Treating every address-contributing load as a pointer is simple but does not pre
 
 ## Decision and rule location
 
-The historical candidate filter was repaired; that Python bytecode packaging route is retired. The lasting requirement is to preserve source values and distinguish integer offsets, pointer bases and loaded pointees in generic compiler rules. [Design verification and semantic equality](../../docs/design.md) governs the current LLVM compiler; [AGENTS.md](../../AGENTS.md) forbids bytecode repairs that hide structure from the verifier. General loaded-pointer authority remains a separate open problem in [Memory bytes did not retain pointer provenance](loaded-pointer-is-scalar.md).
+The historical candidate filter was repaired; that Python bytecode packaging route is retired. The lasting requirement is to preserve source values and distinguish integer offsets, pointer bases and loaded pointees in generic compiler rules. [Design verification and semantic equality](../../docs/design.md) governs the current LLVM compiler; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids bytecode repairs that hide structure from the verifier. General loaded-pointer authority remains a separate open problem in [Memory bytes did not retain pointer provenance](loaded-pointer-is-scalar.md).
 
 ## Notice it early
 

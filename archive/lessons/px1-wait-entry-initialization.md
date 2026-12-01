@@ -16,7 +16,7 @@ Using `init_wait_func`, which initializes the list too, or explicitly initializi
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns faithful failed-run reporting. Construction is corrected in the [probe](../../experiments/proto/archive/runtime/wait-entry-rebind/probe.c); this is a diagnostic setup fact, not a new product policy.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns faithful failed-run reporting. Construction is corrected in the [probe](../../experiments/proto/archive/runtime/wait-entry-rebind/probe.c); this is a diagnostic setup fact, not a new product policy.
 
 ## Notice it early
 

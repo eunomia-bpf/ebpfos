@@ -1,12 +1,12 @@
 # m2-unified-removal-followup-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/m2-unified-removal-followup-20261005.tar.gz`. Run date 2026-10-05 (name); lane M2; stored allocation 57,344 bytes.
+Recorded 2026-10-10 from `results/m2-unified-removal-followup-20261005.tar.gz`. Run date 2026-10-05 (name); workstream M2; stored allocation 57,344 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/history/2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md):
 
-> After the coordinator removed the restored files again, the snapshot at
+> After the maintainer removed the restored files again, the snapshot at
 > `ef1885b8` finds **0/82** cleanup paths present. Raw:
 > `results/m2-unified-removal-followup-20261005/python/`. M2 comparisons consume
 > recorded result tables; no deleted generator is restored, copied or called.

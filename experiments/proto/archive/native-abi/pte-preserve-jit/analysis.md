@@ -91,7 +91,7 @@ live permitted mapping. The [existing PTE lesson](../../../../../archive/lessons
 retains that distinction. Compiled stack transfer and typed per-CPU producers
 also remain open; this result supplies neither contract.
 
-Publication audit: `deb34ca88` also captured a concurrent V-lane status-row
+Publication audit: `deb34ca88` also captured a concurrent V-workstream status-row
 edit in `docs/implementation.md`, between the initial diff inspection and
 explicit-path staging. Both that row and the intended PX2 row are preserved.
 The V results are not measurements of this prototype. The post-commit shared

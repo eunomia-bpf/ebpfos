@@ -48,6 +48,6 @@ migration, code unloading, general wait-queue correctness or eBPF admission.
 
 [Raw console/build/identity logs, commands and analysis](../../../../../results/px1-exclusive-wait-flags-20261010a).
 Image read in place; temporary module/initramfs removed; no whole-image batch.
-[Full record, command and follow-up](../../../../../archive/history/2026-10-10-proto-exclusive-wait-flags-rounds.md).
+Full record, command and follow-up.
 [Flags lesson](../../../../../archive/lessons/px1-exclusive-wait-flags.md).
 [Preservation audit](../../../../../results/docs-cleanup-exclusive-wait-flags-20261010.tar.gz).

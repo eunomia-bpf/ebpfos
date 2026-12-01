@@ -16,7 +16,7 @@ Entry counts cheaply expose frequently crossed call edges and can guide componen
 
 ## Decision and rule location
 
-[Design Components and Performance](../../docs/design.md) own measured call grouping and cycle comparisons. The existing [execution-evidence rule](../../AGENTS.md) owns the claim’s scope.
+[Design Components and Performance](../../docs/design.md) own measured call grouping and cycle comparisons. The existing [execution-evidence rule](../../CONTRIBUTING.md) owns the claim’s scope.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ A global disabled branch is cheap when no policy exists, but an enabled system n
 
 ## Decision and rule location
 
-The old hook was retired; the July 16 record left the bystander experiment unfinished. [Design Performance/Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own actual comparisons and scope. The magnitude of this historical bystander effect remains **open**, with no current compiler overhead claim.
+The old hook was retired; the July 16 record left the bystander experiment unfinished. [Design Performance/Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own actual comparisons and scope. The magnitude of this historical bystander effect remains **open**, with no current compiler overhead claim.
 
 ## Notice it early
 

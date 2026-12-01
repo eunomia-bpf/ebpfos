@@ -1,6 +1,6 @@
 # p-combined-cr3-20261010.tar.gz
 
-Raw: `results/p-combined-cr3-20261010.tar.gz`. Date 2026-10-10; lane P. Storage, age and availability are in the [inventory](INDEX.md).
+Raw: `results/p-combined-cr3-20261010.tar.gz`. Date 2026-10-10; workstream P. Storage, age and availability are in the [inventory](INDEX.md).
 
 The completed archive extends the [earlier candidate snapshot](p-combined-cr3-20261010.md). [The assembly report](../../../experiments/p-asm-files/BATCH.md) and [experiment CSV](../../../experiments/p-asm-files/combined-cr3-20261010.csv) describe a generic combined `MOV64rc; MOV64cr` source-site rule for current CR3 using the same declared GP clobber. Frozen WK `073245` stages and LLVM 18.1.3 are used for a scoped original-body comparison. The baseline refuses unlowered assembly; the candidate compiles `bpf_ebpfos_x86_reload_cr3`, and its saved canonical KVM verdict independently validates the named global body. This is load-only evidence for that original, without executing it or claiming a whole-image delta.
 

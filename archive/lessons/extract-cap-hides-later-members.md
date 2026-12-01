@@ -12,11 +12,11 @@ The source record identifies the cap and absent later logs. Inference: spending 
 
 ## Options and trade-offs
 
-Keeping an explicit capped result is honest but leaves retained evidence unread. Increasing every extract without bound consumes disk and violates the small-key-data requirement. Compact per-member diagnostic counts could reserve room for other observations, but must retain repetition counts and source coordinates; this commit does not implement that general policy. Rereading the retained small members repairs this record at modest orchestration effort while raw remains available. No Linux, stock-verifier or runtime behavior changes. This fits [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md); a recorded summary retains its original evidentiary scope.
+Keeping an explicit capped result is honest but leaves retained evidence unread. Increasing every extract without bound consumes disk and violates the small-key-data requirement. Compact per-member diagnostic counts could reserve room for other observations, but must retain repetition counts and source coordinates; this commit does not implement that general policy. Rereading the retained small members repairs this record at modest orchestration effort while raw remains available. No Linux, stock-verifier or runtime behavior changes. This fits [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md); a recorded summary retains its original evidentiary scope.
 
 ## Decision and rule location
 
-The linked data analysis owns the reread and its remaining limit. [AGENTS.md](../../AGENTS.md) owns analysis/CSV publication before raw deletion. The generic [result reader](../../scripts/results-records.py) owns selection limits; no new product gate or blanket success inference follows.
+The linked data analysis owns the reread and its remaining limit. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns analysis/CSV publication before raw deletion. The generic [result reader](../../scripts/results-records.py) owns selection limits; no new product gate or blanket success inference follows.
 
 ## Notice it early
 

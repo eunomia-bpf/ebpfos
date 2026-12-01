@@ -1,6 +1,6 @@
 # Retire published RT raw outputs during disk pressure
 
-The coordinator's disk-emergency instruction asks lanes to delete raw outputs
+The maintainer's disk-emergency instruction asks workstreams to delete raw outputs
 once their analysis and CSVs are pushed, and to create no new output larger
 than 1 GB until the hourly check reports more than 30 GB free. This step
 removes only RT's untracked result paths. It changes no compiler, library,
@@ -22,11 +22,11 @@ Reusable catalogs from component runs are copied before deletion into
 `/workspaces/rt-inputs/retained-component-catalogs-20261028/`. Their 659,113,830
 bytes, original paths and hashes are recorded in `retained-inputs.csv`. Every
 individual copied file is below 1 GB. Existing prepared inputs stay in
-`/workspaces/rt-inputs`; other lanes' outputs are untouched.
+`/workspaces/rt-inputs`; other workstreams' outputs are untouched.
 
 The initial `df -h /workspaces` observation reports 31G available; the final
 observation reports 45G (47,581,003,776 available bytes at extraction). Other
-lanes are cleaning the same filesystem, so this change in shared free space
+workstreams are cleaning the same filesystem, so this change in shared free space
 is not attributed solely to RT. Deleted logical bytes likewise are not a
 measurement of physical blocks reclaimed. The hourly report has not been
 observed here; the restriction on new outputs above 1 GB remains in force.

@@ -64,7 +64,7 @@ instruction cost or end-state performance follows from those guest timings.
 
 ## Decision and rule location
 
-[Design hardware entry and KOperations](../../docs/design.md) owns preservation of live entry state and saved return state; [AGENTS.md](../../AGENTS.md) owns bounded native versus compiled evidence. The [prototype analysis](../../experiments/proto/archive/native-abi/interrupt-smap-access-flag/analysis.md) retains the observation without adding a verifier rule or adopting a compiler lowering.
+[Design hardware entry and KOperations](../../docs/design.md) owns preservation of live entry state and saved return state; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded native versus compiled evidence. The [prototype analysis](../../experiments/proto/archive/native-abi/interrupt-smap-access-flag/analysis.md) retains the observation without adding a verifier rule or adopting a compiler lowering.
 
 ## Notice it early
 

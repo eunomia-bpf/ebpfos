@@ -1,6 +1,6 @@
 # rt-busybox-timestamp-20261015-03
 
-Recorded 2026-10-10 from `results/rt-busybox-timestamp-20261015-03`. Run date 2026-10-15 (name); lane RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/rt-busybox-timestamp-20261015-03`. Run date 2026-10-15 (name); workstream RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

@@ -20,7 +20,7 @@ Bounded sampling and per-cell engagement reduce attribution noise but do not pro
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) require the claimed operation to be observed. The historical namei route was retired; its diagnostic is not stock compilation or general replacement evidence. The strict-KCSAN result remains negative and its cause was not fully resolved; no clean matrix is claimed.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) require the claimed operation to be observed. The historical namei route was retired; its diagnostic is not stock compilation or general replacement evidence. The strict-KCSAN result remains negative and its cause was not fully resolved; no clean matrix is claimed.
 
 ## Notice it early
 

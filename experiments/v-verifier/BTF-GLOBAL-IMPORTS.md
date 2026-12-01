@@ -39,4 +39,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-btf-parameter-20261005.tar.xz](../../results/v-btf-parameter-20261005.tar.xz), [results/v-btf-global-imports-20261005.tar.gz](../../results/v-btf-global-imports-20261005.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#btf-global-imports).
+Full technical record and rounds.

@@ -4,7 +4,7 @@ A diagnostic focused on memory stores still needs to satisfy the entry’s retur
 
 ## What happened
 
-On 2026-09-19 [4ec6c54c](https://github.com/eunomia-bpf/ebpfos/commit/4ec6c54c) records P2 exiting without setting R0 and rejecting as `R0 !read_ok`. This appeared after the first arena-echo case was repaired. Setting a defined return value let the probe judge the actual store through its shared-memory word. `results/arena-echo-corrected-kvm-20260919/` preserves the intermediate rejection and `...-v2/` the passing historical KVM run. This lane did not rerun it.
+On 2026-09-19 [4ec6c54c](https://github.com/eunomia-bpf/ebpfos/commit/4ec6c54c) records P2 exiting without setting R0 and rejecting as `R0 !read_ok`. This appeared after the first arena-echo case was repaired. Setting a defined return value let the probe judge the actual store through its shared-memory word. `results/arena-echo-corrected-kvm-20260919/` preserves the intermediate rejection and `...-v2/` the passing historical KVM run. This workstream did not rerun it.
 
 The complete [intermediate serial](https://github.com/eunomia-bpf/ebpfos/blob/4ec6c54ca5ca9c9af12057423c6a6a1a8191a0ce/results/arena-echo-corrected-kvm-20260919/stdout.txt) localizes this failure after the input/oracle repairs: P1 echoes `1111111111111111` through memory and returns low word `11111111`. P2's actual bytecode stores its sentinel at instruction 7 and reaches EXIT at instruction 8 with no r0 definition. `BPF_PROG_LOAD` returns errno 13 with `R0 !read_ok`, followed by `ARENA_ECHO_PROBE_FAIL: P2 rejected` and `probe_exit=1`. That store is present in the checked program; rejection means this P2 program was never test-run, not that its store executed and failed to reach userspace.
 
@@ -31,7 +31,7 @@ A memory-only oracle is appropriate for a store but does not remove the entry AB
 
 ## Decision and rule location
 
-The probe owns its entry return definition; [AGENTS.md](../../AGENTS.md) keeps verifier semantics unchanged and retains raw failures. [Design P4](../../docs/design.md) requires defined source outputs.
+The probe owns its entry return definition; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps verifier semantics unchanged and retains raw failures. [Design P4](../../docs/design.md) requires defined source outputs.
 
 ## Notice it early
 

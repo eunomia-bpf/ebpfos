@@ -18,7 +18,7 @@ Failing unsupported operations visibly preserves safety but limits Linux workloa
 
 ## Decision and rule location
 
-Final-directory behavior was repaired in the old prototype, whose architecture was later retired. [AGENTS.md Product architecture](../../AGENTS.md) and [design Execution](../../docs/design.md) own the present complete-source requirement.
+Final-directory behavior was repaired in the old prototype, whose architecture was later retired. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Execution](../../docs/design.md) own the present complete-source requirement.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Derive paths from one run root or pass a short guest script, reducing argument s
 
 ## Decision and rule location
 
-The historical guest command was shortened. [AGENTS.md Execution evidence](../../AGENTS.md) and [design Bootstrap and Measurement](../../docs/design.md) require actual boot/workload scope; a root-mount failure is infrastructure evidence.
+The historical guest command was shortened. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Bootstrap and Measurement](../../docs/design.md) require actual boot/workload scope; a root-mount failure is infrastructure evidence.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Bigger buffers postpone loss at memory/disk cost. Bounded full histories retain 
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) require the claimed operation to be observed. The historical namei route was retired; its diagnostic is not stock compilation or general replacement evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) require the claimed operation to be observed. The historical namei route was retired; its diagnostic is not stock compilation or general replacement evidence.
 
 ## Notice it early
 

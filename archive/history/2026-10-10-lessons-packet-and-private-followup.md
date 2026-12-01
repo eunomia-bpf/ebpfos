@@ -10,13 +10,13 @@ the new traps; six remaining omissions are found in publication snapshot
 `a2b6c83e221a5cf958b71362b52bfe8531fb689b`. Two of those six are later producer
 publications read solely for accurate index summaries.
 
-This lane runs no compiler, host fixture, verifier or guest. Its documentation
+This workstream runs no compiler, host fixture, verifier or guest. Its documentation
 collection and checks remain compressed under
 `results/lessons-packet-and-private-review-20261010/`.
 The adjacent [key CSV](2026-10-10-lessons-packet-and-private-followup.csv)
 records actual inventory, reading and checks. This analysis and extract are
 pushed before any future raw retirement. No canonical IR/BTF/image is copied;
-no raw from this or another lane is deleted.
+no raw from this or another workstream is deleted.
 
 ## Fixed source and inherited whole-history review
 
@@ -31,7 +31,7 @@ This continuation reads all 66 full delta commit bodies, complete prose of
 24 changed data analyses comprising 252 paragraphs, and all three chunks of
 the era-owner/idiom patch. It inventories 125 changed history/idiom paths.
 No design or idiom revision occurs in the delta. AGENTS and the complete
-current design are read; lane status and index locators are scoped reads.
+current design are read; workstream status and index locators are scoped reads.
 Complete relevant private-continuation, word-swap, MOVBE, sleeping-pipe and
 packet-rollback reports and the completed WK result/named delta/replay-start
 analyses are read. The shuffle report is scoped to its current trial section,
@@ -113,7 +113,7 @@ rereading of every historical source/guest. H1 retains 369 targets and all
 [H1 reading](before-2026-10-reading.md), [H2 reading](2026-10-01-to-06-reading.md).
 
 Data analyses that predate producer publication remain preparation snapshots,
-not proof that the later work never completed. In particular, this lane's
+not proof that the later work never completed. In particular, this workstream's
 previous collection now has its [pushed reading assessment and CSV](2026-10-10-lessons-continuation-and-results-followup.md);
 SRet preparation and later actual returned-record comparisons stay separate.
 The writer-span source/schema remains unresolved after raw retirement;
@@ -131,7 +131,7 @@ Two later records are read solely for indexing:
 [early completion](../lessons/px2-early-completion-does-not-uniformly-reduce-work.md)
 and [old pipe-buffer modes](../lessons/px1-packet-mode-existing-buffer.md).
 Their experiments and later compiler/WK changes are outside the 66-commit
-source review. Other lanes' index entries are preserved; no Markdown/index
+source review. Other workstreams' index entries are preserved; no Markdown/index
 generator is used and the old writer helper remains absent.
 
 Checks cover required lesson sections/date/evidence, unique grouped index
@@ -151,4 +151,4 @@ use historical paths; one document target is unavailable live and two historical
 raw paths are missing without being asserted present. All nine retained gzip
 files decode successfully. Later index additions and foreign dirty prose retain
 their separate publication scope; exact counts are in the adjacent CSV.
-[AGENTS.md](../../AGENTS.md) owns shared-checkout and evidence rules.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns shared-checkout and evidence rules.

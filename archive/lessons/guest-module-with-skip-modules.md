@@ -16,7 +16,7 @@ Building the needed diagnostic filesystem into a native-oracle guest is straight
 
 ## Decision and rule location
 
-The historical diagnostic kernel enabled built-in FUSE and represented config changes in its build graph. [Design P4/Measurement](../../docs/design.md) owns the separate native oracle and matching experiments; [AGENTS.md Product architecture](../../AGENTS.md) owns the compiled product boundary.
+The historical diagnostic kernel enabled built-in FUSE and represented config changes in its build graph. [Design P4/Measurement](../../docs/design.md) owns the separate native oracle and matching experiments; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the compiled product boundary.
 
 ## Notice it early
 

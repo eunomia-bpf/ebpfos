@@ -107,7 +107,7 @@ worker and make-n has CC/LD/AR0/0/0. build-evidence.json identifies actual
 tested commits, jobs and raw paths. The original captures and intermediate
 reports stay intact. The outstanding source/provider/self records are named
 in ../review-next-handoff.md. Paper counts wait for that final correspondence
-step as requested by the coordinator; todo19 remains open.
+step as requested by the maintainer; todo19 remains open.
 
 Follow-up source anchoring establishes one fixed-line pair. A generic narrow
 matcher uses the BTF parameter name, complete field chain and literal store
@@ -154,4 +154,4 @@ observed-zero/102open pair totals. Both workers/make-n haveCC/LD/AR0/0/0.
 Their source is committed; the paper text was still pending at submission
 and was committed before further work. No execution evidence uses that
 paper draft. The authorized paper slots now report the finite results and
-their open scope through numbers.tex; the coordinator compiles LaTeX.
+their open scope through numbers.tex; the maintainer compiles LaTeX.

@@ -64,7 +64,7 @@ repeat lowering remain in the full suite.
 The first bootstrap capture omitted the field-authority header outside the
 runtime directories and failed before any guest. Capture the complete
 committed relative source/header tree for the rebuilt controller;another
-lane's pending task-service edits are not consumed. The first native workload
+workstream's pending task-service edits are not consumed. The first native workload
 in each pair then failed before publication:BusyBox printf returns0 after
 writing to/dev/full on this build. An exact host control reproduces it,while
 BusyBox dd returns1 and reports the write failure. Change this fixture to dd,
@@ -84,7 +84,7 @@ or different shared-state per-process algorithms. PoCs5/6 stay unaccepted.
 The [largest-first published-raw retirement](../../archive/experiments/rt-live/raw-retirement-20261018/analysis.md)
 was pushed as `1a1911ba7`;its historical raw archives are no longer available.
 This active step retained its exact112 inputs before retirement. Under the
-operator's keep-only-active-inputs instruction,its own build and expanded raw
+maintainer's keep-only-active-inputs instruction,its own build and expanded raw
 will also retire after this analysis and all key tables are pushed. No large
 new replay archive is retained in place of deletion.
 

@@ -186,6 +186,6 @@ No WK compilation/closure gain or run-time speed is inferred.
 compressed raw `results/proto-keyboard-select-20261014-preflight/`,
 `results/proto-keyboard-select-20261014-01/` (incomplete transfer) and
 `results/proto-keyboard-select-20261014-02/` (complete pair).
-Both selected workspaces are removed by the runner; no lane `.build` tree is
+Both selected workspaces are removed by the runner; no workstream `.build` tree is
 created. Reproduce with `python3 experiments/proto/archive/loops/keyboard-selective-loop-cut/run.py --out results/<fresh-run>`,
 then `python3 experiments/proto/archive/loops/keyboard-selective-loop-cut/extract.py --raw results/<fresh-run>`.

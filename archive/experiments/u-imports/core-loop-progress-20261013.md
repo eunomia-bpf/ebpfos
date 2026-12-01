@@ -3,7 +3,7 @@
 `_find_next_bit` and its actual `find_next_clump8` caller now admit in one
 scoped KVM group. **2,048 complete pairs / 4,096 original source calls** match
 separate native Linux. No whole-image batch was run; WK's containing admission
-and BusyBox closure credit are pending. The coordinator's two-core priority
+and BusyBox closure credit are pending. The maintainer's two-core priority
 remains active until the allocator and its callers admit too.
 
 | Original body | Before / after slots | Before / after processed | Result |

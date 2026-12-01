@@ -48,7 +48,7 @@ This is not complete link admission or a whole-image safety proof. The existing
 Lean resource theorem still assumes faithful source action transfer; no new
 formal theorem is claimed. No source instruction, verifier rule or ordinary
 call path changes. MEASURE owns matched program-context parity and coverage;
-the coordinator owns the hourly full suite. This lane ran focused tests only.
+the maintainer owns the hourly full suite. This workstream ran focused tests only.
 
 Conclusion: visible bodies now retain declared context duties and must
 establish promised acquire/release effects. Focused host and KVM controls

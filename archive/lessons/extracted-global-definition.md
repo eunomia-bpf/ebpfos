@@ -31,7 +31,7 @@ Keeping only declarations makes a small object but requires a real external bind
 
 ## Decision and rule location
 
-The control retains the actual global definition. [Design Compilation and Data stays where it is](../../docs/design.md) owns source storage identity; [AGENTS.md](../../AGENTS.md) owns honest setup and execution reporting. General component storage linking remains a separate obligation.
+The control retains the actual global definition. [Design Compilation and Data stays where it is](../../docs/design.md) owns source storage identity; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest setup and execution reporting. General component storage linking remains a separate obligation.
 
 ## Notice it early
 

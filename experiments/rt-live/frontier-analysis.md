@@ -190,7 +190,7 @@ stays separate. The latest native arm also completes on actual TSC with no
 kernel fault. This loading repair does not establish a quiescent publication,
 a drained old call graph, or a zero-overhead route for the new cohort.
 
-Disk retention follows the operator's later urgent cleanup instruction:
+Disk retention follows the maintainer's later urgent cleanup instruction:
 analysis and CSVs are committed before deleting cited, pushed raw results.
 The active build retains only inputs used by the next context-eligibility run;
 no additional compressed build archive is created for this step.

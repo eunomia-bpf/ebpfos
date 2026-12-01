@@ -751,7 +751,7 @@
     "mechanism": "Reuse component_link::describePrivateSubprogram for every definition lacking source DI, then normalize its original linkage. Original physical prototype and instructions remain unchanged.",
     "central_triage": "/workspaces/.agent-state/full-test/20261031T0538Z.triage.md",
     "before": "results/section/central-source-imports-regression-before.log",
-    "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tools/aot/test_source_imports.py",
+    "unit_command": "python3 -m pytest -q tools/aot/test_source_imports.py",
     "unit": "results/section/central-source-imports-regression-unit.log",
     "kvm": "results/section/no-source-di-kvm-layout",
     "fixture_input_failure": "results/section/no-source-di-kvm.log",

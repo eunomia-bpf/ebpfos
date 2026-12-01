@@ -18,7 +18,7 @@ Rejecting every overlap avoids choosing between histories but blocks identical o
 
 ## Decision and rule location
 
-The historical builder accepted identical and append-only versions, rejected divergent histories and retained sanitized originals. Today's shared-state care and single current TODO live in [AGENTS.md](../../AGENTS.md#git-workflow-and-roles) and [implementation.md](../../docs/implementation.md); this lesson adds no new authorization or identity gate. The compiler remains generic C++ LLVM/libbpf work under [Design Compilation](../../docs/design.md). The source-visible merge defect was repaired in its recorded scope; this evidence does not establish present image availability or a current recurrence.
+The historical builder accepted identical and append-only versions, rejected divergent histories and retained sanitized originals. Today's shared-state care and single current TODO live in [CONTRIBUTING.md](../../CONTRIBUTING.md) and [implementation.md](../../docs/implementation.md); this lesson adds no new authorization or identity gate. The compiler remains generic C++ LLVM/libbpf work under [Design Compilation](../../docs/design.md). The source-visible merge defect was repaired in its recorded scope; this evidence does not establish present image availability or a current recurrence.
 
 ## Notice it early
 

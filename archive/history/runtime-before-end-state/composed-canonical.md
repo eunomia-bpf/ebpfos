@@ -493,7 +493,7 @@ Composed admission moved **24 to 25 of 101** and live exercise **22 to 23**.
 The 682-call total is workload and scheduling dependent and is not a
 controlled delta from the previous 893-call failed trial. The latest complete
 standard-driver census remains **260/999 compiled and 101/999 verified**
-(**+0/+0** from this route-only change); lane I's separate compiler
+(**+0/+0** from this route-only change); workstream I's separate compiler
 configuration reports **276/999 and 109/999** and has not been composed with
 these stubs. This image is non-LTO with provider IR from an earlier LTO image,
 so it is not a strict matching-image LTO result. The remaining 76 verified

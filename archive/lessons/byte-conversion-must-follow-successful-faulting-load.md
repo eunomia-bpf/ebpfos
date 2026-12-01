@@ -44,7 +44,7 @@ admission or a compiled replacement. The
 documents conversion and page faults; retention was measured on this AMD
 guest. Other processors, stores and the 16-bit form remain untested.
 
-[Design P4](../../docs/design.md) owns source behavior and [AGENTS.md](../../AGENTS.md) owns honest KVM evidence. The producer publishes a semantic control, not a shipped replacement rule, whole-image gain or new verifier exception. Its guarded expansion matches every tested input, without proving other fixup classes or arbitrary hardware.
+[Design P4](../../docs/design.md) owns source behavior and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest KVM evidence. The producer publishes a semantic control, not a shipped replacement rule, whole-image gain or new verifier exception. Its guarded expansion matches every tested input, without proving other fixup classes or arbitrary hardware.
 
 ## Notice it early
 

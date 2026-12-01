@@ -129,7 +129,7 @@ counts predict neither cycles nor a legal re-entry boundary.
 The useful next questions are source-valid numeric bounds for allocation
 and bitmap loops, structural progress for tree/list walks, and preservation
 of retry state and lock/IRQ/RCU context for external retries. No measured
-transformation here solves those obligations. The coordinator's canonical
+transformation here solves those obligations. The maintainer's canonical
 list/tree writer study comes next and leaves the strict-store decision to U.
 Small CSVs total 35,941 bytes; raw compiler stages, derived units, objects,
 source snippets, full KVM logs and work archives remain compressed under

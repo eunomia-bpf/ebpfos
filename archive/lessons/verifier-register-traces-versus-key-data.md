@@ -22,7 +22,7 @@ admission. Diagnostic register states are useful while fixing a rejection;
 the committed historical extract needs the observed reason and outcome,
 with the original experiment's scope. The implementation is
 [results-records.py](../../scripts/results-records.py). The evidence/storage
-rule remains in [AGENTS.md](../../AGENTS.md); LS owns the lesson index.
+rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md); LS owns the lesson index.
 
 The separate [numbered-failure lesson](numbered-failure-text-filter.md) records the later [1afb136f](https://github.com/eunomia-bpf/ebpfos/commit/1afb136f) correction: an overbroad numeric-prefix exclusion then removed real rejection text. This file covers oversized key-data selection; both corrections preserve the original execution scopes and claim no new KVM run.
 
@@ -36,7 +36,7 @@ Keeping all logs preserves diagnostic detail at large disk/review cost. Splittin
 
 ## Decision and rule location
 
-[The result reader](../../scripts/results-records.py) owns selection; [AGENTS.md Execution evidence](../../AGENTS.md) owns analysis, small extracts and deletion ordering. Previously removed raw is not represented as freshly reread; retained source coordinates can support reduction of an existing extract.
+[The result reader](../../scripts/results-records.py) owns selection; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns analysis, small extracts and deletion ordering. Previously removed raw is not represented as freshly reread; retained source coordinates can support reduction of an existing extract.
 
 ## Notice it early
 

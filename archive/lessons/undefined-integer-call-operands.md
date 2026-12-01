@@ -4,9 +4,9 @@ LLVM may eliminate the useful value of an unused integer formal while retaining 
 
 ## What happened
 
-On 2026-10-09 [a03e02b1](https://github.com/eunomia-bpf/ebpfos/commit/a03e02b1) initialized literal undefined/poison integer call operands up to 64 bits after optimization, only on the BPF path. [Focused controls](../../tools/componentizer/tests/test_undefined_scalar_calls.py) preserve defined integers, pointer arguments, wider integers, intrinsics and host-target operands. [The V record](../history/2026-10-10-v-verifier-rounds.md#status) reports `free_area_init_core` restored in WK `181325`: three zone calls emitted `r3 = 0`, while a real separate callee still rejected at a memory store. The output control’s old ABI pass rejected `R3 is not a scalar`; the repaired separate-KVM control accepted with matching results.
+On 2026-10-09 [a03e02b1](https://github.com/eunomia-bpf/ebpfos/commit/a03e02b1) initialized literal undefined/poison integer call operands up to 64 bits after optimization, only on the BPF path. [Focused controls](../../tools/componentizer/tests/test_undefined_scalar_calls.py) preserve defined integers, pointer arguments, wider integers, intrinsics and host-target operands. The V record reports `free_area_init_core` restored in WK `181325`: three zone calls emitted `r3 = 0`, while a real separate callee still rejected at a memory store. The output control’s old ABI pass rejected `R3 is not a scalar`; the repaired separate-KVM control accepted with matching results.
 
-The mixed full-run +75 is not this rule’s isolated gain. This lane inspected the records and ran no compiler or KVM experiment.
+The mixed full-run +75 is not this rule’s isolated gain. This workstream inspected the records and ran no compiler or KVM experiment.
 
 On 2026-10-11 the [five-register constant control](../../experiments/v-verifier/FIVE-REGISTER-CONSTANTS-20261011.md) repeats the
 physical-slot trap: its first stock KVM load rejects `R1 is not a scalar`
@@ -29,7 +29,7 @@ Retaining an arbitrary leftover register is cheap but can pass the wrong verifie
 
 ## Decision and rule location
 
-The existing BPF ABI finalization pass owns literal integer refinement; [design Compilation/P4](../../docs/design.md) preserves source values, and [AGENTS.md](../../AGENTS.md) excludes disguising real bytecode structure or verifier rejection.
+The existing BPF ABI finalization pass owns literal integer refinement; [design Compilation/P4](../../docs/design.md) preserves source values, and [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes disguising real bytecode structure or verifier rejection.
 
 ## Notice it early
 

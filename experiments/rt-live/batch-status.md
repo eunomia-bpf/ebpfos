@@ -1,6 +1,6 @@
 # Unfinished independent-binding batch journal
 
-Committed at the operator's request before the route change. Host compilation
+Committed at the maintainer's request before the route change. Host compilation
 succeeds for one compiled C owner of79 independent bindings and a C++ request
 transport. **No KVM run, BPF admission, differential or simultaneous activation
 is claimed.** This code does not satisfy the new single-object scheduler route.

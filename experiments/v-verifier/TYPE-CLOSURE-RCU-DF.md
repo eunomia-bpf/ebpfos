@@ -13,7 +13,7 @@ register. The previous direction-flag failure is removed for these callers.
 
 The compiler fixture passes stock admission and **2,048 paired four-vCPU
 KVM comparisons**, with zero return or forty-word state differences.
-It adds no Linux function coverage. Confirmed lane totals remain **25
+It adds no Linux function coverage. Confirmed workstream totals remain **25
 accepted/running functions, eight traced, 44,096 paired cases**. The
 adjusted-view offset fix is complete. Neither the requested read-side nor
 user-memory transfer pilot has whole-closure admission or execution.
@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-rcu-df-20261007/verified-cfg-controls`, `results/v-df-calls-kvm-verified-20261007`, `results/v-rcu-df-source-verified-20261007`, [results/v-rcu-df-archive-readback-20261007.json (record)](../../archive/history/data/v-rcu-df-archive-readback-20261007.json.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-df).
+Full technical record and rounds.

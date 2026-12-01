@@ -16,7 +16,7 @@ Independent read checks are cheap and useful for object identity but cannot esta
 
 ## Decision and rule location
 
-The historical checker was repaired; the selected-target mechanism was retired. [Design P4/P5 and Measurement](../../docs/design.md) owns faithful effects and switching obligations; [AGENTS.md Execution evidence](../../AGENTS.md) forbids converting bounded checks into proofs. Complete compiled switching remains open.
+The historical checker was repaired; the selected-target mechanism was retired. [Design P4/P5 and Measurement](../../docs/design.md) owns faithful effects and switching obligations; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids converting bounded checks into proofs. Complete compiled switching remains open.
 
 ## Notice it early
 

@@ -6,7 +6,7 @@ A selected replacement branch can leave .altinstr_replacement and enter .text. E
 
 On 2026-10-10 [37b6cc4d](https://github.com/eunomia-bpf/ebpfos/commit/37b6cc4d) repaired linked-ELF branch decoding. The first native-register control failed; after virtual-PC evaluation and mapping the target executable section into the logical CFG, eleven host controls passed. The KVM family lifted selected cross-section JMPs from linked ELF extents and reported 1,024 separate native/eBPF pairs with zero differences. Raw controls are in `results/p-inert-ex-20261010.tar.gz`; [the configured test](../../tools/componentizer/plan/test_asm_configured_cfg.py) and [P batch](../../experiments/p-asm-files/BATCH.md) retain scope.
 
-All 120 image rows kept their prior body status and new admission was zero. This lane inspected records without repeating the compiler or KVM experiment.
+All 120 image rows kept their prior body status and new admission was zero. This workstream inspected records without repeating the compiler or KVM experiment.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Keeping section-relative PCs is appropriate for relocatable objects with their r
 
 ## Decision and rule location
 
-[Design Compilation/P1/P4](../../docs/design.md) owns ELF section conventions and source-faithful lifting. The decoder distinguishes linked ELF from ET_REL; [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and honest zero gain.
+[Design Compilation/P1/P4](../../docs/design.md) owns ELF section conventions and source-faithful lifting. The decoder distinguishes linked ELF from ET_REL; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics and honest zero gain.
 
 ## Notice it early
 

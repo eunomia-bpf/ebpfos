@@ -135,7 +135,7 @@ the passing check also retains the mandatory separate zero-opcode row.
 Compare raw normalized keys with the raw schema, and displayed labels with
 the page; a reporting spelling cannot establish a compiler or verifier gain.
 
-[45aaf968](https://github.com/eunomia-bpf/ebpfos/commit/45aaf968) fixes cause-first ranking; the starting lessons records roughly 4,800 unlifted-inline-assembly functions obscured by crossed sets. The [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) preserves normalized causes, raw diagnostic breakdowns and candidate idioms separately. [Idiom census history](../history/m2-busybox-native-route-measurements.md) documents candidate/first-failure disagreements.
+[45aaf968](https://github.com/eunomia-bpf/ebpfos/commit/45aaf968) fixes cause-first ranking; the starting lessons records roughly 4,800 unlifted-inline-assembly functions obscured by crossed sets. The WK archive preserves normalized causes, raw diagnostic breakdowns and candidate idioms separately. [Idiom census history](../history/m2-busybox-native-route-measurements.md) documents candidate/first-failure disagreements.
 
 The distinct October 10 [raw-row enrichment failure](report-enrichment-after-load.md) stopped checkpoint reporting after guest loads; recovery retained those load verdicts without repeating KVM.
 
@@ -252,7 +252,7 @@ Fifty-eight host controls pass. Raw
 no new compiler/verifier round or admission gain occurred. Stage evidence
 also prevents a lifting message mentioning its caller ABI from being assigned
 as an ABI-stage failure. Keep the missing dependency and its own recorded
-failure together before assigning a lane.
+failure together before assigning a workstream.
 
 The October 11 [completed L1 delta and CSV](../history/wk-runs/wk-l1-delta-20261011T003008Z.md)
 exposes a display recurrence: the full `222602` failure partition contains no
@@ -298,7 +298,7 @@ Crossed sets support exploratory breakdowns but explode category count and obscu
 
 ## Decision and rule location
 
-[Implementation Current phase](../history/2026-10-25-implementation-before-organization.md) ranks largest clusters; [WK report protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) defines normalized causes.
+[Implementation Current phase](../history/2026-10-25-implementation-before-organization.md) ranks largest clusters; WK report protocol defines normalized causes.
 
 ## Notice it early
 
@@ -307,7 +307,7 @@ Compare the count of a normalized error with its split rows. If one cause domina
 The [October 13 loss-routing readback/CSV](../history/wk-runs/wk-20261013T140427Z-loss-routing.md)
 finds that `dependency not compiled` fell through the owner formatter to V,
 misrouting 18 losses whose callers had no own-body verdict. Route this cause
-to the callee lanes, retaining a concrete observed extern and its compiler
+to the callee workstreams, retaining a concrete observed extern and its compiler
 failure separately when available. Nineteen reporting controls pass; all
 36 own-body and 23 closure loss flags stay unchanged. This corrects triage,
 not admission or causal commit attribution.
@@ -410,7 +410,7 @@ The [October17 whole-image boundary-stop readback](../../experiments/wk-whole-ke
 The [October17 admitted-to-runtime routing readback/CSVs](../experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler/runtime-routing/analysis.md) separates86 WK-admitted scheduler bodies from replacement preparation and load failures. Six `emit: 1` refusals hide four entry-ABI cases and two `undefined_executable_operand/poison_control` cases. The latter metadata says `missing_compiled_dependency`, but its inner dependency is the root itself, not an uncompiled callee. Preserve the nested cause and source recipe before labeling dependencies. Two actual tracing attachment refusals process0 instructions;eleven emitted preparations andeleven absent preparations carry no completed load/link evidence. Forty unavailable entry-argument contracts include38 trace-forwarders/2 logic. The selected157 preparation records and exact kernel logs remain compressed/cited;this host join changes0 body verdicts and adds0 KVM calls or links.
 
 
-The [canonical scheduler link join](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md) finds a stale denominator after the headline moved to a lane union: the old gap still subtracted RT-only links and counted P's three already-linked scheduler originals as unlinked. Joining the same frozen827 verdicts to the actual union changes390→387 compiled/unlinked and86→83 admitted/unlinked;229 rejects and75 unchecked bodies are unchanged. All three removed gap names are scheduler logic,not trace wrappers. Of271 linked scheduler names,259 compile in this stricter frozen context and12 use separately verified older artifacts. The publisher now refreshes gap names,counts,cause-only ranking and STATUS from that same union;this is no compiler/verifier gain or new execution. [Every name](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler/link-join.csv), [RT-only/union controls](../../experiments/wk-whole-kernel/linked-coverage/scheduler-controls.csv). Four host test methods pass,including withdrawing those extra lane receipts to restore390/86 without changing verdicts;raw:`results/wk-open-image-20261017T055349Z/scheduler-link-gap-tests.json.gz`.
+The [canonical scheduler link join](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler/analysis.md) finds a stale denominator after the headline moved to a workstream union: the old gap still subtracted RT-only links and counted P's three already-linked scheduler originals as unlinked. Joining the same frozen827 verdicts to the actual union changes390→387 compiled/unlinked and86→83 admitted/unlinked;229 rejects and75 unchecked bodies are unchanged. All three removed gap names are scheduler logic,not trace wrappers. Of271 linked scheduler names,259 compile in this stricter frozen context and12 use separately verified older artifacts. The publisher now refreshes gap names,counts,cause-only ranking and STATUS from that same union;this is no compiler/verifier gain or new execution. [Every name](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler/link-join.csv), [RT-only/union controls](../../experiments/wk-whole-kernel/linked-coverage/scheduler-controls.csv). Four host test methods pass,including withdrawing those extra workstream receipts to restore390/86 without changing verdicts;raw:`results/wk-open-image-20261017T055349Z/scheduler-link-gap-tests.json.gz`.
 
 
 The [October17 runtime class readback](../experiments/wk-whole-kernel/ready-scheduler/tied-class-controls.csv) has three distinct8-function causes:caller argument mismatch,scalar-return ABI rejection and unsupported native pointer results. A fixed first8-rows display hides the latter only because its normalized spelling sorts later,although both have the same rank. The canonical summary now includes every cause tied at the cutoff;zero-count assembly/opcode/dependency rows remain explicit. All function counts stay unchanged. Six host union tests retain this actual regression;raw:`results/wk-ready-scheduler-20261017T153719Z/tied-class-tests.json.gz`.
@@ -418,7 +418,7 @@ The [October17 runtime class readback](../experiments/wk-whole-kernel/ready-sche
 
 The [October17 callee-closure chronology control](../../experiments/wk-whole-kernel/callee-closure/chronology-controls.csv) finds alphabetical study-directory order masking three newer measured causes:ordinary-imports(16:07)sorts after callee-closure(16:26). The former native credential-trust stop was therefore selected over the latter compiled-global lifetime refusal at the same PCs121/111. Runtime cause selection now follows the actual source run timestamp,with reversed-path-order controls;both source observations and frozen own admissions remain. Cause change at an unchanged instruction is not instruction progress or an isolated compiler improvement. Six host union methods pass;raw:`results/wk-callee-closure-20261017T162604Z/chronology-tests.json.gz`.
 
-The [October17 hint-triage normalization readback](../history/wk-runs/wk-open-image-hint-triage-20261017/semantic-normalization-readback.csv) finds old parser categories influenced by a native symbol or record name containing lock/RCU. On the same4676 batch221 compiled/unverified originals,normalizing the actual native-argument or pointer-offset/member operation before ranking changes316 labels and0 lane assignments,with0 hint-group/verdict changes. Native symbols are replaced before diagnostic truncation,and argument positions remain breakdowns of one NULL cause. Four host regression methods cover cross-category symbol spelling and an RCU-named record's actual pointer-member operation. Earlier tables/reader remain compressed under the active census's hint-triage directory;no compiler/KVM run or verifier change.
+The [October17 hint-triage normalization readback](../history/wk-runs/wk-open-image-hint-triage-20261017/semantic-normalization-readback.csv) finds old parser categories influenced by a native symbol or record name containing lock/RCU. On the same4676 batch221 compiled/unverified originals,normalizing the actual native-argument or pointer-offset/member operation before ranking changes316 labels and0 workstream assignments,with0 hint-group/verdict changes. Native symbols are replaced before diagnostic truncation,and argument positions remain breakdowns of one NULL cause. Four host regression methods cover cross-category symbol spelling and an RCU-named record's actual pointer-member operation. Earlier tables/reader remain compressed under the active census's hint-triage directory;no compiler/KVM run or verifier change.
 
 The [October17 strict scheduler publication readback](../../experiments/wk-whole-kernel/scheduler-bulk-bindings/publication-recovery.csv) stops on two normalized display labels clipped immediately after a space(`sched_init`,`set_load_weight`). This is a CSV publication failure,not a verifier failure. The generic module-input reader strips trailing display whitespace while retaining raw stops;all827 original IDs,flags and body hashes,and exact result/audit/per-function bytes remain unchanged. Four additional existing dependency enrichments previously reached source retention only on a second report pass;the parent now passes the same inventory-enriched rows on the first pass. Four existing source-retention controls pass. Raw refusal and readback remain beside the real812-load scheduler result;no KVM rerun is needed. A retry replaces its result section rather than appending the same outcome twice.
 

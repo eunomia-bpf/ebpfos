@@ -25,7 +25,7 @@ exact-binding-full-rerun,make test,queued under the required shared lock; no pas
 persistent-full-rerun,make test,previous tool session ended before running; replacement detached and queued,results/storage-symbols/make-test-exact-binding-persistent.log
 crash-damaged-csv,infrastructure,an uncommitted record was zero-filled; no outcome recovered from it,results/storage-symbols/damaged-csv-post-crash.bin
 anonymous-pool-initial,native oracle,fixture expected value omitted the new string read; corrected,results/storage-symbols/kvm-anonymous-pool.log
-workspace-restart,infrastructure,storage fault killed running tests; no result inferred from empty logs,/workspaces/.agent-state/ebpfos-lanes/STORAGE/cont.md
+workspace-restart,infrastructure,storage fault killed running tests; no result inferred from empty logs,/workspaces/.state/notes/STORAGE/notes.md
 post-crash-test-setup,test dependencies,node disk lost pytest; declared dependencies restored in a scratch venv,results/storage-symbols/test-dependencies-post-crash.log
 post-crash-full-test,make test,running with declared dependencies restored; no pass claimed,results/storage-symbols/make-test-post-crash-venv.log
 anonymous-pool-post-crash,KVM runtime and AOT,pass; original anonymous .str retained by native producer and linked symbolically,results/storage-symbols/kvm-anonymous-pool-post-crash/

@@ -45,4 +45,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-busybox-cmpxchg8-20261003/trace/executed-functions.tsv`, `results/s-busybox-sparse-layout-20261003/optimized/full/`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#sparse-stack-mirrors).
+Full technical record and rounds.

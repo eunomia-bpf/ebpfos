@@ -16,7 +16,7 @@ Smaller arrays reduce coverage. Enlarging the native stack can make a diagnostic
 
 ## Decision and rule location
 
-The historical repair used storage outside the stack with explicit zeroing. [AGENTS.md](../../AGENTS.md) owns honest execution claims and unchanged verifier semantics; [design Measurement](../../docs/design.md) keeps native execution separate as an oracle. These workload arrays are retired, not a current runtime storage design.
+The historical repair used storage outside the stack with explicit zeroing. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution claims and unchanged verifier semantics; [design Measurement](../../docs/design.md) keeps native execution separate as an oracle. These workload arrays are retired, not a current runtime storage design.
 
 ## Notice it early
 

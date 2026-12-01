@@ -1,6 +1,6 @@
 # sc-protected-coverage-20261012T094459Z.publication.json
 
-Recorded 2026-10-10 from `results/sc-protected-coverage-20261012T094459Z.publication.json`. Run date 2026-10-12T09:44:59Z (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-protected-coverage-20261012T094459Z.publication.json`. Run date 2026-10-12T09:44:59Z (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc protected coverage 20261012T094459Z.publication.json. The commands, tables and diagnostics below define the recoverable scope.
 

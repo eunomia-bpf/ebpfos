@@ -1,6 +1,6 @@
 # m3-current-task-helper-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/m3-current-task-helper-20261003.tar.gz`. Run date 2026-10-03 (name); lane M3; stored allocation 5,783,552 bytes.
+Recorded 2026-10-10 from `results/m3-current-task-helper-20261003.tar.gz`. Run date 2026-10-03 (name); workstream M3; stored allocation 5,783,552 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

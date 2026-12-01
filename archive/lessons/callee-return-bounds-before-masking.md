@@ -33,7 +33,7 @@ A mask or clamp without a range proof is inexpensive and can replace valid sourc
 
 ## Decision and rule location
 
-The review narrowed the acceptable proposal to a source-proven, verifier-visible bound on the actual address operand. It was a design handoff, not a successful implementation. The successor pass and packer were retired on October 1. [Design Compilation and Verification](../../docs/design.md) and [AGENTS.md Safety invariant](../../AGENTS.md) now own faithful C++ lowering under stock rules. General interprocedural range preservation remains open. [Array member versus allocation bounds](array-member-bounds-versus-allocation.md) describes the separate subobject-extent obligation. [Whole September 6 semantic review, preserved before October 1 deletion](https://github.com/eunomia-bpf/ebpfos/blob/2c22453f63897fbbb1d607c30f1ec3fa21e32bfe/docs/tmp/20260906-verifier-semantics-review.md).
+The review narrowed the acceptable proposal to a source-proven, verifier-visible bound on the actual address operand. It was a design handoff, not a successful implementation. The successor pass and packer were retired on October 1. [Design Compilation and Verification](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) now own faithful C++ lowering under stock rules. General interprocedural range preservation remains open. [Array member versus allocation bounds](array-member-bounds-versus-allocation.md) describes the separate subobject-extent obligation. [Whole September 6 semantic review, preserved before October 1 deletion](https://github.com/eunomia-bpf/ebpfos/blob/2c22453f63897fbbb1d607c30f1ec3fa21e32bfe/docs/tmp/20260906-verifier-semantics-review.md).
 
 ## Notice it early
 

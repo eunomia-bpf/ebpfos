@@ -128,8 +128,8 @@ An omitted prepared case is reported as skipped. These cases neither replace
 nor rebuild the kernel image automatically.
 
 Host tests and mocks are diagnostics. Kernel execution evidence comes from
-real KVM tests, with each run appended to the lane CSV and a milestone analysis when the
-milestone finishes, as required by [AGENTS.md](../AGENTS.md).
+real KVM tests, with each run appended to the workstream CSV and a milestone analysis when the
+milestone finishes, as required by [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 The existing measurement I/O host item also compares the three retained baseline
 reporters with the original archived report functions. Synthetic compressed
@@ -204,13 +204,13 @@ The retained argument/result and callback fixture interfaces are in
 [runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)
 and [runtime/tests/test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py).
 Their paired backend and matching-BTF environment variables select the supplied
-fixture inputs. Current additional-check integration follows [AGENTS.md](../AGENTS.md)
+fixture inputs. Current additional-check integration follows [CONTRIBUTING.md](../CONTRIBUTING.md)
 and [verifier/README.md](../verifier/README.md); old fixture refusal counts do not
 describe the current production pipeline.
 
 ## Function checks
 
-Current operator priority is compiled-body loading and AOT boot matching, rung 1
+Current maintainer priority is compiled-body loading and AOT boot matching, rung 1
 first, then rung 2 and upward. Reuse the active owner run for each rung. TEST also
 keeps runtime, replacement and scoped-version checks current when their code
 changes; TESTCUT owns host-unit cleanup. Check A ends after the
@@ -300,7 +300,7 @@ the requested function check; a fixture or a saved receipt cannot replace them.
 
 Run them with `-m function_check` in the guest-mode `PYTEST_ARGS`. Images and their inputs come only from the one
 persistent tree (`/workspaces/store/trees/edit-loop-native`) and the repository; the retired
-`/workspaces/*-inputs` folders are gone (AGENTS.md).
+`/workspaces/*-inputs` folders are gone (CONTRIBUTING.md).
 
 The guest configuration maps `tools/aot` to
 `["--config", "/workspaces/repository/experiments/testclean/config.json"]`.
@@ -326,7 +326,7 @@ do not replace a missing rung with another configuration.
 | Performance baseline | `tools/aot/test_rung.py::test_native_aot_performance_baseline` | Times the same syscall workload on the matched native/AOT images, retains both times in `timings.csv`, and compares functional output. There is no performance threshold. The existing check honors declared `cycles` and named `aot_images` arms; the default remains one cycle. Recipes may rotate workloads and compare captured console bytes through the same runner. |
 
 Full-rung A preparation/export and B build recipe stages apply the
-[repository resource policy](../AGENTS.md) through the existing stage runner's
+[repository resource policy](../CONTRIBUTING.md) through the existing stage runner's
 explicit `minimum_memory=12` option. Completed command receipts are reused
 before waiting; actual new heavy stages use the shared memory helper. Other
 stage callers retain their existing default behavior.
@@ -358,19 +358,19 @@ Split BTF rebasing does not repair a different `struct module` C layout. Rebuilt
 
 
 
-Host pytest and lit cases follow the shared item budget in [AGENTS.md](../AGENTS.md).
+Host pytest and lit cases follow the shared item budget in [CONTRIBUTING.md](../CONTRIBUTING.md).
 The current discovery rules are in `pytest.ini` and `tests/compiler/cases.json`;
 [the cleanup report](../experiments/testclean/applied/analysis.md) retains the old
 keep-set counts and deletion history.
 
 
-TEST records each run in `/workspaces/.agent-state/full-test/<UTC timestamp>.log`
+Each run is recorded in `the test log directory`
 and its exit status in `<UTC timestamp>.rc`. The latest result of each function
 is generated in [function-status.md](function-status.md) from its marked test
 receipt, including the tested commit, time, failing case and raw path.
 Receipts are under `results/function-checks/`; `measure` outputs supply the
 verified shares. Missing receipts and unrecorded metadata remain explicit.
-The old agent-state table is a pointer to this page. Focused host checks do not
+The old state table is a pointer to this page. Focused host checks do not
 replace a function's last KVM result. The single `make test` entry acquires
 the shared Makefile lock in both host and guest modes. The retired separate
 targets are preserved in [archive/tests/legacy-test-targets.mk](../archive/tests/legacy-test-targets.mk).
@@ -628,7 +628,7 @@ execution mocked. They build no image and start no guest. Legacy test guides
 now use the shared entry; old dual-image instructions and the frame oracle
 whose runner was removed remain with their source in `archive/tests/`.
 
-Under the coordinator's November 19 08:28 no-rebuild instruction, image,
+Under the maintainer's November 19 08:28 no-rebuild instruction, image,
 export, config, Native and boot builds and rung switches do not execute.
 Image-building guest cases remain historical test definitions, not scheduled
 work. The isolation image has departed; restoration and its nineteen reader
@@ -665,7 +665,7 @@ items collected from `verifier/`. The seven format controls whose payload
 lives under `verifier/` count in the 300 integration items. Earlier notes
 subtracting all 38 verifier-payload controls understated that budget count.
 This correction changes no collection, test body, result, exception or
-operator limit; later controls extend existing items rather than add nodes.
+maintainer limit; later controls extend existing items rather than add nodes.
 
 The subsequent result-I/O batch passes its affected 30-item host subset in
 1.76 seconds. It covers the 27 measurement items and three component host

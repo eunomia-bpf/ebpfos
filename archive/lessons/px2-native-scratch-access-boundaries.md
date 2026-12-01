@@ -40,7 +40,7 @@ actual address geometry and same-pointer controls when narrowing a measured
 code-quality gap. This adds no layout rewrite, admission rule or verifier/JIT
 change. Source equality and performance obligations remain in
 [design.md](../../docs/design.md) (P4/P6), and real execution evidence in
-[AGENTS.md](../../AGENTS.md). Raw:
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Raw:
 `results/proto-native-scratch-placement-20261010/`, compressed.
 
 ## Notice it early

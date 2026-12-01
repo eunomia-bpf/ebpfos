@@ -40,4 +40,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-list-predicates-2d3e88d-20261006.tar.gz](../../results/v-list-predicates-2d3e88d-20261006.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#list-predicate-pilots).
+Full technical record and rounds.

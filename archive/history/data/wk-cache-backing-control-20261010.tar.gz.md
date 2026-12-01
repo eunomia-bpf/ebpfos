@@ -1,12 +1,12 @@
 # wk-cache-backing-control-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/wk-cache-backing-control-20261010.tar.gz`. Run date 2026-10-10 (name); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/wk-cache-backing-control-20261010.tar.gz`. Run date 2026-10-10 (name); workstream WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is wk cache backing control 20261010. The commands, tables and diagnostics below define the recoverable scope.
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

@@ -1,6 +1,6 @@
 # Component linking
 
-Rules: [AGENTS.md](../../../AGENTS.md). Integration and measured limits:
+Rules: [CONTRIBUTING.md](../../../../CONTRIBUTING.md). Integration and measured limits:
 [LK](../../../experiments/lk-component-linker/STATUS.md).
 
 The product toolchain is LLVM C++ ([design](../../../docs/design.md#kernel-versus-toolchain)).

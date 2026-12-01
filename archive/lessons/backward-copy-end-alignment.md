@@ -26,7 +26,7 @@ Inventing align 8 to reduce instruction count changes the source contract. Today
 
 ## Decision and rule location
 
-The historical word path was removed, so this specific implementation defect is closed by removal. General faithful copy lowering remains open under [design Compilation and P2/P3/P4](../../docs/design.md), including real extents, alignment, overlap, faults and ordering. [AGENTS.md Product architecture and Safety invariant](../../AGENTS.md) place product compilation in C++ and prohibit verifier weakening or bytecode repairs. The separate [backend alignment limit](bpf-memcpy-access-alignment.md) and [lost source alignment](source-load-width-and-alignment.md) lessons concern different failures; neither licenses stronger alignment than the actual address supports.
+The historical word path was removed, so this specific implementation defect is closed by removal. General faithful copy lowering remains open under [design Compilation and P2/P3/P4](../../docs/design.md), including real extents, alignment, overlap, faults and ordering. [CONTRIBUTING.md](../../CONTRIBUTING.md) place product compilation in C++ and prohibit verifier weakening or bytecode repairs. The separate [backend alignment limit](bpf-memcpy-access-alignment.md) and [lost source alignment](source-load-width-and-alignment.md) lessons concern different failures; neither licenses stronger alignment than the actual address supports.
 
 ## Notice it early
 

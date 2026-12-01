@@ -14,7 +14,7 @@ whose arguments are all used, this step takes WK's next SCH-owned class:
 functions without a fresh entry verdict. All24 are prepared in scheduler file
 order. Their older retained source and WK121809 admitted source each emit13
 objects, with all13 object/table pairs byte-identical. The typed-source
-BTF-bearing ELF is captured before depending on another lane's scratch and
+BTF-bearing ELF is captured before depending on another workstream's scratch and
 matches WK's actual ELF checksum. These are separate source histories; WK's
 own-body admission is not reused as a replacement-entry verdict.
 [Caller rows](arrivals.csv), [object comparisons](objects.csv).

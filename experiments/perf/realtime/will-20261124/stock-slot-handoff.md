@@ -7,7 +7,7 @@ below is historical scheduling preparation, superseded by this actual run.
 
 # Single-base stock transition handoff (RQ6)
 
-Use the existing coordinator transport that restored the c642 inputs at09:22.
+Use the existing maintainer transport that restored the c642 inputs at09:22.
 The exact c642 Native slot to restore after the stock cohort is
 um760:/srv/archive/ebpfos-images/phobos-vt/04-isolation/inputs/native.bzImage ->
 will:/workspaces/store/trees/edit-loop-native/inputs/native.bzImage.
@@ -22,4 +22,4 @@ recorded empty dependency list. commands.json table_commands retains the
 four dry-run0 exact per-app/libbpf cohort commands. Run those in stock mode
 alone, capture actual uname/boot path/config/modules and host scheduling,
 then restore the exact archived Native slot before quiet Native/AOT pairs.
-This is a concrete transfer/run handoff, not an operator approval request.
+This is a concrete transfer/run handoff, not an maintainer approval request.

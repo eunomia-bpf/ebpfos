@@ -16,7 +16,7 @@ Leaf selection with a stable root preserves the tested openat behavior at more m
 
 ## Decision and rule location
 
-The historical policy moved to stable directories and leaf payload decisions. [Design Execution, Components and Measurement](../../docs/design.md) owns retained state and source behavior; [AGENTS.md Execution evidence](../../AGENTS.md) owns the narrow result.
+The historical policy moved to stable directories and leaf payload decisions. [Design Execution, Components and Measurement](../../docs/design.md) owns retained state and source behavior; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the narrow result.
 
 ## Notice it early
 

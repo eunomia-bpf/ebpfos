@@ -72,7 +72,7 @@ it does not contain 128 independently loaded source functions. Original
 raw availability for the earlier core measurements is recorded by the
 readback and is distinct from their already published analyses.
 
-Publication `45cd387e2` contains only the sixteen prototype files and the lane
+Publication `45cd387e2` contains only the sixteen prototype files and the workstream
 update. The temporary index created from HEAD lacks cached file information;
 Git therefore refreshes unrelated tracked reports before finishing. The
 attempted process stop finds it already complete and sends no signal. A host

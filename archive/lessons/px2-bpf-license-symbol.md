@@ -30,7 +30,7 @@ before KVM. Removing that duplicate fixture declaration lets the existing
 component pass supply the GPL section. The initial log remains under
 `initial-license-collision/` in `results/v-koperation-readers-20261011.tar.gz`.
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 the prototype/archive workstream recorded the following evidence. These are its reported observations; this lessons workstream did not rerun the experiment.
 
 LLVM 18 rejected a variable named `license` placed in section `license` as an
 already-defined symbol. Renaming the variable `_license` left the GPL section
@@ -50,7 +50,7 @@ Renaming the fixture symbol preserves the license section and semantics with neg
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+The existing rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
 
 Prototype work is listed in [implementation.md](../../docs/implementation.md); native/host controls do not establish compiled component execution.
 
@@ -142,4 +142,4 @@ The [October20 live catalogue control](../experiments/rt-live/live-catalog-batch
 
 The October24 [checked-compile controls](../experiments/p-asm-files/checked-compile-20261024/analysis.md) hit the same collision before a guest ran. Use `_license` for the C symbol and `license` for the section; retain the failed code-generation log under `results/p-checked-compile-20261024/scope-license-failure/`. The corrected fixture then reached the independently reported terminal-operation execution refusal.
 
-The entry-object annotation control repeats the lowercase `license`/section collision; naming the fixture symbol `LICENSE` fixes it. The [RT lane CSV](../archive/experiments/rt-linking/results.csv) records the failed fixture and corrected controls.
+The entry-object annotation control repeats the lowercase `license`/section collision; naming the fixture symbol `LICENSE` fixes it. The [RT workstream CSV](../archive/experiments/rt-linking/results.csv) records the failed fixture and corrected controls.

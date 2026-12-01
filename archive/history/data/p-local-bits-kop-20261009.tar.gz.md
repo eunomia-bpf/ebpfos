@@ -1,6 +1,6 @@
 # Unlocked BTS/BTR64: saved host comparison
 
-Raw run: `results/p-local-bits-kop-20261009.tar.gz` (2026-10-09, lane P).
+Raw run: `results/p-local-bits-kop-20261009.tar.gz` (2026-10-09, workstream P).
 CSV pages preserve frozen source keys, build/lift/codegen commands, versions,
 machine-operation comparisons, deltas, failures and WK handoff:
 [1](p-local-bits-kop-20261009.tar.gz.001.csv),

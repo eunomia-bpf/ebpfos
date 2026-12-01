@@ -74,7 +74,7 @@ The report retains `WQ_FLAG_WOKEN` as observable pending state in this native
 one-event sequence. Its field is consumed by the actual Linux `wait_woken`
 source linked above. No generic copy-all-flags rule or product switch protocol
 is installed. [Design](../../docs/design.md) owns faithful waits, restart points and
-migration; [AGENTS.md](../../AGENTS.md) owns the distinct failed/corrected evidence.
+migration; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the distinct failed/corrected evidence.
 
 ## Notice it early
 

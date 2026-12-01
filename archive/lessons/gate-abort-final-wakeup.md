@@ -16,7 +16,7 @@ Unconditional wake-queue inspection is straightforward but costs locking on empt
 
 ## Decision and rule location
 
-The final historical gate retained the final-reader wake after abort. [Design Switching and Safety](../../docs/design.md) owns drain, recovery and source behavior; [AGENTS.md](../../AGENTS.md) requires honest scope. The native gate is retired; complete compiled switching and its liveness remain open.
+The final historical gate retained the final-reader wake after abort. [Design Switching and Safety](../../docs/design.md) owns drain, recovery and source behavior; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest scope. The native gate is retired; complete compiled switching and its liveness remain open.
 
 ## Notice it early
 

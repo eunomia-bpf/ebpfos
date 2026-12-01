@@ -106,7 +106,7 @@ The [CSV](scalar-loop-steps-20261013.csv) extracts verdicts, identities and ever
 paired record. The [runner](scalar-loop-steps-20261013.py) restores/reuses only
 scoped tools and inputs. Headers freeze`c6925b715` plus this rule's changed files;
 34 retired compiler tools are recovered from their compressed WK snapshots,
-not rebuilt from other lanes' live changes. An SDK retirement required linking
+not rebuilt from other workstreams' live changes. An SDK retirement required linking
 the loop executor against the retained canonical libbpf archive; source ABI
 and actual tests remain unchanged. Final re-preparation reproduces every one
 of the six actually measured objects byte for byte. A wired-recipe control

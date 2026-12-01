@@ -1,4 +1,4 @@
-# Lane A layer-4 assembly inventory: full catalogue
+# Workstream A layer-4 assembly inventory: full catalogue
 
 Moved off `archive/history/retired-experiments/a-asm/STATUS.md` on 2026-10-11 to keep that page to
 one page. This is the class-rule catalogue and the notes/limits list; the
@@ -217,7 +217,7 @@ is each scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
   too, so counting them changes no class total by more than a `misc` site.
   The scan is textual and does not run the C preprocessor.
 - Relation to P's planner table: `archive/experiments/p-planner/x86-asm-table.tsv`
-  holds the live KOperation inline-asm *forms* and their lowering.  This lane
+  holds the live KOperation inline-asm *forms* and their lowering.  This workstream
   is the inventory those forms are drawn from, split by `.S` vs inline.
   `form-coverage.py` regenerates `form-coverage.tsv` /
   `SUMMARY-form-coverage.md`, the mnemonic-level cross-reference: of the 481

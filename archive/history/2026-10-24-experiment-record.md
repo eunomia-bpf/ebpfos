@@ -22,14 +22,14 @@ The analysis, CSV, config and patch files stay in place. The catalog marks these
 | `eval` | 263 | 10-17 to 10-24 | The research questions: per-call cost of witnessed functions, robustness (RQ4), usefulness, OpenSSL dense callers, a TTY stable fix compared with livepatch. | vm_stat_account costs 17.7–18.4 ns per call (1.83–1.98× native). RQ4 is done. Accounting changes gained 20–32% and CRC reuse 21–23%. The TTY fix removed 4,112 encoding errors. | WK |
 | `p-asm-files` | 253 | 10-16 to 10-24 | Compiler lowering: assembly, native-entry ABI, pointer and scalar argument packets, loop exits. | Small whole-image steps, for example +3 bodies to 3,405 admitted. 15,341 of 20,965 compiled. | P |
 | `u-imports` | 217 | 10-14 to 10-24 | Effects and field analysis: typed globals, field-writer census, field candidates behind loop and pointer stops. | 11,376 stack writes in 2,886 functions; 105 loop stops and 177 pointer-origin stops attributed. Hint admissions are still small. | U, merging into `tools/componentizer/effects` |
-| `pp-process-versions` | 50 | 10-16 to 10-17 | The earlier PP lane's per-process component versions, including field-admission and effect reports. | Merged into RT on 10-17. Its field analysis is one of the four duplicate analyses. | Closed |
+| `pp-process-versions` | 50 | 10-16 to 10-17 | The earlier PP workstream's per-process component versions, including field-admission and effect reports. | Merged into RT on 10-17. Its field analysis is one of the four duplicate analyses. | Closed |
 | `wk-whole-kernel` | 37 | 10-13 to 10-24 | Whole-image census, STATUS, cache and disk incidents. | The census pipeline. Disk-full and table-serialization recoveries are recorded. | WK |
 | `sch-file-link` | 34 | 10-16 to 10-17 | Linking the scheduler file by file. | 239, then 240, of 827 scheduler functions linked. | Closed when on-demand whole-image linking replaced the whole-module target |
 | `v-verifier` | 23 | 10-07 to 10-24 | Verifier types, numeric regressions, link refusals. | 10 refused functions linked through RT batches (3,707 to 3,717). | V |
 | `p-planner` | 19 | 10-02 to 10-12 | Compiler planner rules and KOperation opcodes. | Folded into `tools/componentizer`. | Closed |
 | `rt-linking` | 7 | 10-24 | Private text pages (retired), source compatibility and source protocols. | 131,080 private seek calls in two co-running process groups. | RT |
 | `v-linking` | 4 | 10-24 | Native source builds, native transactions, source link units. | 1,024 native functions switched together over four rounds while a worker kept calling them. | V |
-| Older families (`a-asm`, `arena-*`, `kfifo-*`, `m2-*`, `m3-*`, `sc-static-calls`, `wk-busybox-*` and others) | small | before 10-14 | See [README.md](README.md) and the catalog. | | Closed |
+| Older families (`a-asm`, `arena-*`, `kfifo-*`, `m2-*`, `m3-*`, `sc-static-calls`, `wk-busybox-*` and others) | small | before 10-14 | See README.md and the catalog. | | Closed |
 
 ## Shared code that replaces per-study scripts
 

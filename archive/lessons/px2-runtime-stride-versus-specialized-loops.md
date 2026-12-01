@@ -51,7 +51,7 @@ processed work alone would hide the larger explored-state population. This
 does not establish a general kernel lowering or WK admission gain, and no
 kernel, budget or bytecode rewrite is involved. The record helper changed
 from the preceding prototype; cross-prototype counters cannot isolate stride
-alone. [AGENTS.md](../../AGENTS.md) and [design P3/P4/P6](../../docs/design.md) own the
+alone. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design P3/P4/P6](../../docs/design.md) own the
 current requirements.
 
 The analysis cites raw `results/proto-bpf-loop-runtime-stride-20261010/`,
@@ -64,11 +64,11 @@ All seven executed sources match the published snapshots.
 
 - **One captured runtime-stride loop:** both source visits and bounded termination are retained; this stock-admitted fixture saves 35 slots, 145 JIT bytes and 1,234 total states versus splitting, while processing 480 more instructions. It is the simpler representation here, not a measured speed winner. [Paired code and proof data](../../experiments/proto/archive/loops/bpf-loop-runtime-stride/proof-delta.csv).
 - **Separate constant-stride loops:** preserves this finite source operation and changes pointer arithmetic, but duplicates dispatch and increases peak states. Generic application to Linux would require actual invariant stride and source bounds; compiler effort and text growth must earn a measured benefit. The [README](../../experiments/proto/archive/loops/bpf-loop-runtime-stride/analysis.md) measures no timing or WK gain.
-- **Add a cap or raise a verifier limit:** neither is tested or needed. A cap could truncate source work, and budget increases violate [AGENTS.md](../../AGENTS.md). Preserving captured source values and stock limits fits [design P3/P4/P6](../../docs/design.md#required-properties).
+- **Add a cap or raise a verifier limit:** neither is tested or needed. A cap could truncate source work, and budget increases violate [CONTRIBUTING.md](../../CONTRIBUTING.md). Preserving captured source values and stock limits fits [design P3/P4/P6](../../docs/design.md#required-properties).
 
 ## Decision and rule location
 
-This is a prototype observation, not a landed generic lowering. [Design compilation and measurement](../../docs/design.md#measurement-and-testing) require faithful compiler rules and WK attribution; [AGENTS.md](../../AGENTS.md) owns the unchanged-budget requirement. The paired [README](../../experiments/proto/archive/loops/bpf-loop-runtime-stride/analysis.md) remains the evidence owner.
+This is a prototype observation, not a landed generic lowering. [Design compilation and measurement](../../docs/design.md#measurement-and-testing) require faithful compiler rules and WK attribution; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the unchanged-budget requirement. The paired [README](../../experiments/proto/archive/loops/bpf-loop-runtime-stride/analysis.md) remains the evidence owner.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # m2-u-provider-tail-pinned-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/m2-u-provider-tail-pinned-20261004.tar.gz`. Run date 2026-10-04 (name); lane M2; stored allocation 11,644,928 bytes.
+Recorded 2026-10-10 from `results/m2-u-provider-tail-pinned-20261004.tar.gz`. Run date 2026-10-04 (name); workstream M2; stored allocation 11,644,928 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

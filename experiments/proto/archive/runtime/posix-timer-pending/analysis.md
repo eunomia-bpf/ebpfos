@@ -57,5 +57,5 @@ all records/terminal counts checked, raw unchanged.
 LF export changed no CSV values; failed CRLF check retained as
 `csv-crlf-check.log.gz`. [Export lesson](../../../../../archive/lessons/csv-writer-git-whitespace.md).
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-posix-timer-pending-rounds.md).
+Full report/reproduction.
 [Cleanup audit](../../../../../results/docs-cleanup-posix-timer-pending-20261010.tar.gz); [CSV](cleanup-posix-timer-pending.csv).

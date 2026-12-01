@@ -45,4 +45,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-coupled-bounds-20261007.tar.gz (record)](../../archive/history/data/u-coupled-bounds-20261007.tar.gz.md), [results/m2-coupled-shift-round-20261007.tar.gz](../../results/m2-coupled-shift-round-20261007.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#coupled-shifts).
+Full technical record and rounds.

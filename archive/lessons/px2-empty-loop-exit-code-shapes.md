@@ -100,7 +100,7 @@ The prototype analysis cites raw `results/proto-bpf-loop-empty-exit-20261010/`,
 retaining compressed compiler output/IR, KVM output, verifier logs and
 public bytecode/JIT dumps. Its adjacent 16 CSVs total 510,106 bytes and
 retain every verdict, comparison, bounded match and input order. Sources
-match executed snapshots. [AGENTS.md](../../AGENTS.md) and
+match executed snapshots. [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P3/P4/P6](../../docs/design.md) own the current requirements.
 
 ## Notice it early

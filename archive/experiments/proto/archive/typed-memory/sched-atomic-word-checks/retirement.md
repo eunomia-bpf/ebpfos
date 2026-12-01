@@ -10,9 +10,9 @@ pre-removal filesystem counts, not a disk-wide before/after estimate.
 
 All analyses,827-function tables, instruction sites, guard code, timings and
 failure extracts remain committed. Complete verifier logs, generated source
-units, private tool builds and guest outputs were retired at the coordinator's
+units, private tool builds and guest outputs were retired at the maintainer's
 request. No own .build tree existed. No WK/canonical IR, BTF, image, shared
-SDK or other lane's results were removed; the kernel directory symlink was
+SDK or other workstream's results were removed; the kernel directory symlink was
 not followed. The raw path was confirmed absent after removal.
 
 Reproduction now requires regenerating this run from the retained WK inputs

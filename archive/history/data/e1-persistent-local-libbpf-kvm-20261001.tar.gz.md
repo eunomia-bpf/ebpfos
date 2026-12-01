@@ -2,7 +2,7 @@
 
 Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
 
-Recorded 2026-10-10 from `results/e1-persistent-local-libbpf-kvm-20261001.tar.gz`. Run date 2026-10-01 (name); lane E1; stored allocation 8,916,992 bytes.
+Recorded 2026-10-10 from `results/e1-persistent-local-libbpf-kvm-20261001.tar.gz`. Run date 2026-10-01 (name); workstream E1; stored allocation 8,916,992 bytes.
 
 This attempted to load the persistent E1 pipe component using the local libbpf build in a Linux guest. The kernel reported 7.1.8-00120-g3edb90a787f8-dirty and Clang was Ubuntu 18.1.3. PROGRAM e1_pipe_component FAIL fd=-2 and LOAD_RESULT -22 show that this attempt stopped at loading; POLICY_ACTIVATE_PASS is a separate setup result. QEMU exit 1 does not turn this failed component load into a successful pipe workload. No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is e1 persistent local libbpf kvm 20261001. The commands, tables and diagnostics below define the recoverable scope.
 

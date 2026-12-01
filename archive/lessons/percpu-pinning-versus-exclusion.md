@@ -67,6 +67,6 @@ and adjacent [325-row CSV](../../experiments/proto/archive/native-abi/percpu-con
 retain all cases, the watchdog notice, zero guest exit and the original host
 archive failure. Exact shutdown-notice removal recovered a separately saved,
 checksum-valid archive of the same run. No raw was deleted and no guest was
-rerun. [AGENTS.md](../../AGENTS.md) owns evidence; no product path changed.
+rerun. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence; no product path changed.
 
 [Bottom-half masking versus entry](bottom-half-disable-versus-softirq-entry.md), [actual CPU instance arrays](percpu-instance-arrays.md), [inherited protection and local unlock](inherited-protection-and-local-unlock.md).

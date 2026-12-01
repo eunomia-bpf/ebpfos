@@ -30,12 +30,12 @@ match. loop-provider-readset.csv preserves the alternative producer readset.
 Prefer the approximately64MB existing runtime package to restoring1702 more
 unit directories on the current37GB free volume. No bulk request or new
 component build is issued while that original runtime recovery is available
-through the coordinator's restore transport. The exact source producer route
+through the maintainer's restore transport. The exact source producer route
 remains recorded in the earlier component-preparation plan if recovery proves
 unavailable.
 
 will's direct SSH test of um760's archived Native slot returns255/TCP22 timeout
-with a10-second limit. The coordinator's restoration path previously supplied
+with a10-second limit. The maintainer's restoration path previously supplied
 all image inputs and units. This is an explicit payload handoff, no operator
 question or approval request. Keep the output directory and raw evidence;
 when these bytes arrive, run both original Native/AOT qualification arms,

@@ -58,4 +58,4 @@ native-value and compiled-count/value records; [load-modes.csv](load-modes.csv)
 extracts object/exported field opcodes and relocated offsets. Single run; passed without retry.
 
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-narrow-signed-faults-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-narrow-signed-faults-20261010.tar.gz); [CSV](cleanup-narrow-signed-faults.csv).
+Full report/reproduction. [Cleanup audit](../../../../../results/docs-cleanup-narrow-signed-faults-20261010.tar.gz); [CSV](cleanup-narrow-signed-faults.csv).

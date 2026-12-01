@@ -54,5 +54,5 @@ machine bytes and JIT disassembly. The committed
 [CSV extract](measurements.csv) retains admission, sizes and every native
 and compiled count/value/status record. Measured negative controls had zero unexpected errors.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-fault-conditional-store-rounds.md).
+Full report/reproduction.
 [Cleanup audit](../../../../../results/docs-cleanup-fault-conditional-store-20261010.tar.gz); [CSV](cleanup-fault-conditional-store.csv).

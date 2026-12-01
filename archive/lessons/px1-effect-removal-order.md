@@ -4,7 +4,7 @@ Cancelling a work item while its timer could still queue it allowed a callback t
 
 ## What happened
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 the prototype/archive workstream recorded the following evidence. These are its reported observations; this lessons workstream did not rerun the experiment.
 
 Cancelling a work item did not prevent its timer from queuing it afterwards
 (one deterministic callback). Timer shutdown, work cancellation, wait
@@ -26,7 +26,7 @@ Cancelling only the consumer is cheap but leaves late effects. Stopping producer
 
 ## Decision and rule location
 
-[Design Safety](../../docs/design.md) owns the requirement to retire callback holders and account for their source effects; [AGENTS.md](../../AGENTS.md) owns honest execution evidence. Producer-first shutdown repairs this bounded diagnostic; automatic compiled discovery of all producers remains a separate obligation.
+[Design Safety](../../docs/design.md) owns the requirement to retire callback holders and account for their source effects; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution evidence. Producer-first shutdown repairs this bounded diagnostic; automatic compiled discovery of all producers remains a separate obligation.
 
 Prototype work is listed in [implementation.md](../../docs/implementation.md); native/host controls do not establish compiled component execution.
 

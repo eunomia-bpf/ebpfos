@@ -29,7 +29,7 @@ Waiting for the direct child and separately checking live executables preserved 
 
 ## Decision and rule location
 
-The historical runner separates child status from live-process cleanup. [AGENTS.md](../../AGENTS.md) owns honest evidence and its limits.
+The historical runner separates child status from live-process cleanup. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence and its limits.
 
 ## Notice it early
 

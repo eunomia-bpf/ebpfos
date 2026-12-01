@@ -16,7 +16,7 @@ A small PASS/REDIRECT surface reduces implementation and verifier-interface effo
 
 ## Decision and rule location
 
-The old hook regained HIDE for the scoped workload and was later retired. [Design P2/P4](../../docs/design.md) owns source fidelity; [AGENTS.md Product architecture](../../AGENTS.md) excludes transitional native/eBPF coexistence. [Directory hiding versus authorization](directory-hiding-versus-access-control.md) records the separate security distinction. Full compiled namespace behavior remains open.
+The old hook regained HIDE for the scoped workload and was later retired. [Design P2/P4](../../docs/design.md) owns source fidelity; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes transitional native/eBPF coexistence. [Directory hiding versus authorization](directory-hiding-versus-access-control.md) records the separate security distinction. Full compiled namespace behavior remains open.
 
 ## Notice it early
 

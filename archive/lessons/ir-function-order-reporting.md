@@ -16,7 +16,7 @@ Selecting the first function is cheap but unstable under extraction and linkage 
 
 ## Decision and rule location
 
-The diagnostic [audit](../../experiments/proto/archive/loops/loop-counter-width/audit.py) selects the recurrence explicitly. The general evidence obligation remains in [AGENTS.md](../../AGENTS.md#execution-evidence); this is report repair, not a compiler admission rule. The original erroneous report remains evidence under `b83df693`.
+The diagnostic [audit](../../experiments/proto/archive/loops/loop-counter-width/audit.py) selects the recurrence explicitly. The general evidence obligation remains in [CONTRIBUTING.md](../../CONTRIBUTING.md); this is report repair, not a compiler admission rule. The original erroneous report remains evidence under `b83df693`.
 
 ## Notice it early
 

@@ -65,7 +65,7 @@ Inlining retains fewer call boundaries and repeats source text. Sharing one scal
 ## Decision and rule location
 
 [Design](../../docs/design.md) owns component compilation and performance;
-[AGENTS.md](../../AGENTS.md) owns unchanged verification and real evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verification and real evidence.
 No new product rule, compiler implementation or kernel-wide speed claim
 follows. This is explicit prototype C and a small measured stock control.
 

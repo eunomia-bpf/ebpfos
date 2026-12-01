@@ -352,7 +352,7 @@ The active todo rules45--57 explicitly allow correcting experiment tools
 for observed failures while freezing image/kernel/Native and settings.
 Updating only the existing host units target to its already committed
 correctness fix is therefore planned through the existing toolchain command,
-with no new compiler-source edit or performance tuning. The prior lane note
+with no new compiler-source edit or performance tuning. The prior workstream note
 calling every producer tool frozen was too broad. Existing Ninja dry-run
 shows one host CXX object/link and the existing libbpf make check, with no
 image/kernel/Native target. Exact command: units-refresh.json.
@@ -373,7 +373,7 @@ about10GiB it is waiting in the existing memory_workers12288MiB reserve
 loop before starting a fresh frontend. Its empty worker log and the old
 23:43 frontend logs are not evidence of a repeated extractor failure.
 The reserve and worker policy are unchanged; no atime guest is started
-while this memory condition remains. The lane stops until the actual retry
+while this memory condition remains. The workstream stops until the actual retry
 can run, rather than changing settings or polling the wait.
 
 The next uncompiled source step carries explicit writeback-work urgency
@@ -1339,7 +1339,7 @@ for the same 6144 MiB guest, and 1660 at 12 GiB for two arms.
 Separately, the job spends its first minutes in `tools/kvm_guest`'s admission
 loop, which waits for `available - 12 GiB >= guest + 1 GiB` (19.4 GiB for a
 6144 MiB guest) in 10 s steps. That loop is why a job can show 0% CPU with no
-QEMU child and still be healthy; other lanes' guests are what hold it back.
+QEMU child and still be healthy; other workstreams' guests are what hold it back.
 
 Neither point changes what the verdicts mean; both change how the job's resource
 record must be read.
@@ -1453,7 +1453,7 @@ is not evidence about lease behaviour either way.
 
 ## Job 1654 as submitted cannot measure the lease: candidate arms hang (USECASE, 2026-11-25)
 
-Named bug, so the operator's rule allows a re-run. The 5-pair lease arm
+Named bug, so the maintainer's rule allows a re-run. The 5-pair lease arm
 (`--build-lease-ms 300000`, package `w2-package-20261125/package`, 2,048 MiB
 guest) fails in every **candidate** arm and succeeds in every **control** arm:
 
@@ -2649,7 +2649,7 @@ Redis fixed GET2097 and per-task syscall2107 are now complete,not pending
 admission. GET2097 is kept by its median rule;2107 is GET keep/SET withdraw,
 component mixed. Their exact results remain in their own experiment paths.
 
-Latest operator authority supersedes the older publication-prerequisite
+Latest maintainer authority supersedes the older publication-prerequisite
 wording above:ordinary verifier/item19 outcomes are report-only and cannot
 block trusted publication. We retain2025/2027's actual failures without
 rewriting them into runtime outcomes or repeating their requests.
@@ -2664,4 +2664,4 @@ No claim is made that all possible component implementations are impossible.
 No new storage mechanism,Native helper,config/check or image is introduced.
 W3's requested tenant NUMA placement remains unmeasurable in this frozen UMA
 kernel. Case5 completed inside/outside data and unavailable phobos raw keep
-their prior status. Coordinator owns the kernel-build cohorts/disks.
+their prior status. Maintainer owns the kernel-build cohorts/disks.

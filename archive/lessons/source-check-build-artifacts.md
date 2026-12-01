@@ -16,7 +16,7 @@ Committing or copying the archive hides the dependency error, increases storage 
 
 ## Decision and rule location
 
-The historical check stopped requiring `.a` files as source. [AGENTS.md](../../AGENTS.md) owns useful checks for observed bugs and the shared checkout workflow; [Implementation](../../docs/implementation.md) owns actual build/admission progress. The source-check defect was fixed in its recorded scope; the old differential route is retired.
+The historical check stopped requiring `.a` files as source. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns useful checks for observed bugs and the shared checkout workflow; [Implementation](../../docs/implementation.md) owns actual build/admission progress. The source-check defect was fixed in its recorded scope; the old differential route is retired.
 
 ## Notice it early
 

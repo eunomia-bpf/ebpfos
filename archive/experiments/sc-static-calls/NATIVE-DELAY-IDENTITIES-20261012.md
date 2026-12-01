@@ -26,4 +26,4 @@ The proposed delay entries remain unregistered; this step adds no registrations.
 Latest completed WK `163930` has no new SC-owned loss. The four historical
 losses and APIC's key-domain/write-coverage obligations remain open.
 WK's native wave and whole-image acceptance remain pending; no full run,
-canonical asset copy, kernel change or new KOperation was made by this lane.
+canonical asset copy, kernel change or new KOperation was made by this workstream.

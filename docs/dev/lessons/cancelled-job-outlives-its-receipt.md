@@ -9,7 +9,7 @@ kept running as orphans, still holding whatever lock the job had taken.
 
 Measured 2026-11-13: CORE cancelled an export job at 06:00. The receipt said
 `Killed`, and the job's root plus 51 descendants ran on, holding
-`TREE/.lock` and blocking two other lanes' jobs — which had been waiting on that
+`TREE/.lock` and blocking two other workstreams' jobs — which had been waiting on that
 lock since 05:56 and 06:00 with zero output — until KOPS enumerated the exact
 PIDs and stopped them by hand at 06:09.
 
@@ -173,7 +173,7 @@ against a 4.6 h projection and would have expired ~1.2 h early, and
 ## Removed queue entry still has a marker waiter
 
 2026-11-22: while preparing the01-to04 handoff, an owned orphan from the
-coordinator-canceled generic1904 was still alive. Session/group495439 held
+maintainer-canceled generic1904 was still alive. Session/group495439 held
 the recorder495439, make495447 and marker waiter495448, all for
 `raw/steps-20261121-restored-case1-legacy-pairs`. Its queue entry had already
 been removed, but the04 marker would have resumed the unwanted duplicate
@@ -186,7 +186,7 @@ alone does not stop those descendants.
 2026-11-22 08:23 UTC recurrence: cancelling marker-waiting component preparation1948 left its Python608881 reparented toPID1 with PGID608881 even though the trial receipt returned1/Killed. It had not seen04 restored or compiled anything. SentTERM to that own group, preserving raw, before independently submitting corrected1953. Replacement avoids the already-imported toolchain.path call; queued1949 loads the corrected source. The same day, cancelling marker-only disassembly1960 left Python/PGID644881 alive after its Killed receipt; TERM ended that own group before corrected1961 was submitted. No disassembly had started; wait metadata and trial logs were retained. A completed cancellation receipt alone still does not establish that its Python or make descendants ended.
 
 On November24, will item21 jobs1439–1446 repeated the SIGSTOP boundary.
-The coordinator paused the queue wrappers near20:45 during disk pressure;
+The maintainer paused the queue wrappers near20:45 during disk pressure;
 the commands had their own sessions and wrote final producer results through
 20:49:21. Resuming1439/1440 at20:55:54 completed their wrappers immediately.
 The remaining six wrappers also finalized in pairs without rerunning Source.

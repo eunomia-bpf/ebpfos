@@ -18,7 +18,7 @@ Keeping a giant closure preserves direct source calls but couples every rejectio
 
 ## Decision and rule location
 
-[AGENTS.md safety invariant](../../../AGENTS.md) prohibits verifier weakening, budget raises, private execution engines and structure-hiding repairs. [Design Compilation and Measurement](../../../docs/design.md) specify per-function units and whole-image admission.
+[CONTRIBUTING.md](../../../CONTRIBUTING.md) prohibits verifier weakening, budget raises, private execution engines and structure-hiding repairs. [Design Compilation and Measurement](../../../docs/design.md) specify per-function units and whole-image admission.
 
 ## Notice it early
 

@@ -8,7 +8,7 @@ Result: **162 native originals / 324 compiled comparisons, zero errors**, preser
 
 The first KVM pair is retained: all 162 originals passed, but an overly broad spill selection produced a 136-byte record and made the prefix countdown lose its verifier bound. The step rejected at `infinite loop detected at insn 53`, after 74 processed instructions; zero BPF cases executed. Narrowing spills to values actually used after resumption restored the three bounded loops. Both pairs have identical native cases and complete observed traces. [Analysis](analysis.md) and [attempts.csv](attempts.csv) retain that rejection and the initial host/report corrections.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Inline the actual helpers, retain source early exits and ask ScalarEvolution for each loop's maximum trip count. Preserve the three bounded loops below in ordinary SSA form. Do not spill their countdowns or index merely because their blocks dominate the later resumable scan. For this shape, select outside-loop definitions that dominate the resume header **and have a use reachable from it**, treating a PHI use on its incoming edge. Demote the selected scan's cursor PHI and the original query pointer that its exit still needs. A general compiler implementation must use proper liveness for its supported CFGs; this prototype measures this single selected loop.
 

@@ -45,7 +45,7 @@ assembly controls, or a BPF body. IRQ-enabled task variants are selected to
 isolate these obligations. Faithful source facts and primitive declarations
 remain producer/trust premises. Automatic IRQ-save, reference and lifetime
 derivation and MEASURE's matched program-context parity remain open. The
-coordinator owns the hourly full suite; this lane ran focused tests only.
+maintainer owns the hourly full suite; this workstream ran focused tests only.
 
 Conclusion: empty compiler barriers now retain resource facts, and assembly
 terminators no longer disappear from the context summary. Focused host and

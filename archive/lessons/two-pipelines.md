@@ -4,7 +4,7 @@ A synthetic-entry census and a separately rebuilt native-entry runtime can repor
 
 ## What happened
 
-The [retired two-pipeline report](../history/m2-busybox-two-pipeline-20261005.md) records its retirement on 2026-10-05 and distinguishes 115 source-bearing admissions, 107 probe-only admissions and 28 composed functions. Its route image differs from the census image. [Unified rounds](../history/m2-busybox-unified-rounds.md) and [native cohort history](../history/runtime-before-end-state/NATIVE-COHORT.md) retain the convergence attempts and their limits. The [2026-10-06 removal](../history/2026-10-06-transitional-removal.md) later removed the unified native route itself.
+The [retired two-pipeline report](../history/m2-busybox-two-pipeline-20261005.md) records its retirement on 2026-10-05 and distinguishes 115 source-bearing admissions, 107 probe-only admissions and 28 composed functions. Its route image differs from the census image. Unified rounds and [native cohort history](../history/runtime-before-end-state/NATIVE-COHORT.md) retain the convergence attempts and their limits. The [2026-10-06 removal](../history/2026-10-06-transitional-removal.md) later removed the unified native route itself.
 
 ## Root cause
 

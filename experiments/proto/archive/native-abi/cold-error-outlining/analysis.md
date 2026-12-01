@@ -47,6 +47,6 @@ universal call/spill prices nor verifier gains for large Linux functions.
 [4,096-input raw logs/diagnostics/samples](../../../../../results/proto-cold-error-outlining-long-20261010);
 [512-input raw records](../../../../../results/proto-cold-error-outlining-20261010)
 (compressed, about 3.6 MiB together). Image/library stay in place.
-[Full record and command](../../../../../archive/history/2026-10-10-proto-cold-error-outlining-rounds.md).
+Full record and command.
 [Proof-work lesson](../../../../../archive/lessons/px2-cold-outlining-proof-work.md).
 [Preservation audit](../../../../../results/docs-cleanup-cold-error-outlining-20261010.tar.gz).

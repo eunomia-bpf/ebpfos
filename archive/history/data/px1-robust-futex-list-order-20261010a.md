@@ -1,6 +1,6 @@
 # px1-robust-futex-list-order-20261010a
 
-Recorded 2026-10-10 from `results/px1-robust-futex-list-order-20261010a`. Run date 2026-10-10 (name); lane PX1; stored allocation 49,152 bytes.
+Recorded 2026-10-10 from `results/px1-robust-futex-list-order-20261010a`. Run date 2026-10-10 (name); workstream PX1; stored allocation 49,152 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 robust futex list order 20261010a. The commands, tables and diagnostics below define the recoverable scope.
 

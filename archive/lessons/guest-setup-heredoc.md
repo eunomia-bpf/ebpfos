@@ -16,7 +16,7 @@ Unquoting the entire here-document would expand the setting but also prematurely
 
 ## Decision and rule location
 
-The historical runner sourced the setup file. [AGENTS.md](../../AGENTS.md) owns honest KVM evidence, and [design Verification](../../docs/design.md) owns the separate native Linux oracle. This shell repair is an experiment-initialization fact, not product code or an additional admission policy.
+The historical runner sourced the setup file. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest KVM evidence, and [design Verification](../../docs/design.md) owns the separate native Linux oracle. This shell repair is an experiment-initialization fact, not product code or an additional admission policy.
 
 ## Notice it early
 

@@ -22,4 +22,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/sc-object-effects-20261007/discovery-final.json`, `results/sc-object-effects-20261007/lower.so`.
 
-[Full technical record and rounds](../../history/2026-10-10-sc-static-calls-rounds.md#indirect).
+Full technical record and rounds.

@@ -1,6 +1,6 @@
 # sc-array-index-effects-20261010-commit.json
 
-Recorded 2026-10-10 from `results/sc-array-index-effects-20261010-commit.json`. Run date 2026-10-10 (name); lane SC; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/sc-array-index-effects-20261010-commit.json`. Run date 2026-10-10 (name); workstream SC; stored allocation 4,096 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc array index effects 20261010 commit.json. The commands, tables and diagnostics below define the recoverable scope.
 

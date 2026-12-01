@@ -18,7 +18,7 @@ Setup: x86-64 real KVM through the existing guest runner, 2048 MiB guest, LLVM/C
 | Final section/callback unit | Pass, 0.43 s | `unit-final.log` |
 | Final focused KVM | Pass, 9.70 s | `kvm-final.log`, `kvm-final/` |
 
-Raw output is under `results/verifier-context-domains`. Reusable final objects, plans, controller, exporter and source copies are under `/workspaces/VERIFIER-inputs/build/context-domain-inputs/final`, with baseline inputs and source/configuration alongside. One lane build directory is retained and the candidate image is rebuilt in place; the preceding image remains as the named baseline. No superseded extra build directory or raw result was deleted.
+Raw output is under `results/verifier-context-domains`. Reusable final objects, plans, controller, exporter and source copies are under `/workspaces/VERIFIER-inputs/build/context-domain-inputs/final`, with baseline inputs and source/configuration alongside. One workstream build directory is retained and the candidate image is rebuilt in place; the preceding image remains as the named baseline. No superseded extra build directory or raw result was deleted.
 
 The first host unit assumed source declaration order matched libbpf program iteration. Adding more functions in the existing syscall ELF section groups them together before other sections. The unit now matches explicit fixture contracts by program identity and checks each expected contract, instead of tying type/attach expectations to ELF iteration order. This changes only the fixture; the product loader still applies generically to every program.
 

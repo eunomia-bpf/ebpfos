@@ -1,6 +1,6 @@
 # u-imports-state-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/u-imports-state-20261001.tar.gz`. Run date 2026-10-01 (name); lane U; stored allocation 909,312 bytes.
+Recorded 2026-10-10 from `results/u-imports-state-20261001.tar.gz`. Run date 2026-10-01 (name); workstream U; stored allocation 909,312 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

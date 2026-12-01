@@ -1,6 +1,6 @@
 # v-fixed-array-outputs-20261008.tar.gz
 
-Recorded 2026-10-10 from `results/v-fixed-array-outputs-20261008.tar.gz`. Run date 2026-10-08 (name); lane V; stored allocation 499,712 bytes.
+Recorded 2026-10-10 from `results/v-fixed-array-outputs-20261008.tar.gz`. Run date 2026-10-08 (name); workstream V; stored allocation 499,712 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

@@ -10,7 +10,7 @@ defined and external offsets and both lowering routes. Both generated machine
 bodies use GS and contain no calls. The full `make test` run passes 1,553 host
 tests and 345 compiler tests; five host tests skip prepared inputs and 201
 compiler cases are unsupported. Raw output is in `results/p-c1/`; commands and
-inputs are described by [config.json](config.json), and the lane appends results
+inputs are described by [config.json](config.json), and the workstream appends results
 to [results.csv](../results.csv). These focused entry programs establish no new
 Linux-function total or whole-image count of static member verification; WK
 owns the next milestone census.

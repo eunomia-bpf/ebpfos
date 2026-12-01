@@ -54,7 +54,7 @@ Inspect optimized definitions, call operands, executable relocations and BTF
 separately before claiming equivalent callable interfaces. Constant-input
 specialization can change the interface and move address calculation, even
 with noinline source attributes. Source equality and compiler/linker type
-obligations remain in [design](../../docs/design.md) and [AGENTS.md](../../AGENTS.md).
+obligations remain in [design](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Related lessons
 

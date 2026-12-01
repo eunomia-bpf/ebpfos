@@ -6,4 +6,4 @@ The reporter now accepts that measured result without inventing a bootstrap coun
 
 The existing same-cohort reporting regression exposed eight artificial changed-cause labels: the previous side was normalized with the current normalizer but the replayed current side retained historical type/opcode spelling. Normalizing both sides restores827 unchanged first stops without changing a verdict or instruction. All11 reporting tests and2 kind-publication tests pass. Comparison across real runs retains changes after the same normalization on both sides.
 
-The scheduler follow-up watcher was stopped after this completed measurement, so publication cannot immediately create a third lane build tree. The sole whole-image open-body census and the already active BusyBox refresh continue; no dependency on another lane is introduced.
+The scheduler follow-up watcher was stopped after this completed measurement, so publication cannot immediately create a third workstream build tree. The sole whole-image open-body census and the already active BusyBox refresh continue; no dependency on another workstream is introduced.

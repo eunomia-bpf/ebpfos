@@ -112,7 +112,7 @@ Clang/LLD 18.1.3, image SHA256
 `533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784`.
 Runtime C is lowered by the retained project LLVM pipeline. The C++ boundary
 uses libbpf's C API for bootstrap, transport and observation. Image, canonical
-IR/BTF and library are read in place; this lane runs no whole-image batch.
+IR/BTF and library are read in place; this workstream runs no whole-image batch.
 
 The primary compiled manager processes **10,759 instructions**; replacement
 manager variants process **11,746/11,747**, and the unchanged independent owner

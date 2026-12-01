@@ -20,7 +20,7 @@ Checking observed positions adds small analysis effort and preserves the intende
 
 ## Decision and rule location
 
-The historical S16 finalizer uses explicit ordering, and v2 separately retains object identity and no-policy deltas. Current [design P4/P5](../../docs/design.md) requires faithful source references and compiled switching; the old native VFS hook remains retired. [AGENTS.md](../../AGENTS.md) owns the distinction between review, bounded tests and proof.
+The historical S16 finalizer uses explicit ordering, and v2 separately retains object identity and no-policy deltas. Current [design P4/P5](../../docs/design.md) requires faithful source references and compiled switching; the old native VFS hook remains retired. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the distinction between review, bounded tests and proof.
 
 ## Notice it early
 

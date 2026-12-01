@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz (record)](../../archive/history/data/v-tree-next-library-inline-2d3e88d-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-private-parents).
+Full technical record and rounds.

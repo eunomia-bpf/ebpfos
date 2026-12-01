@@ -18,7 +18,7 @@ Module counts are cheap for finding candidates, but weak for estimating a stock 
 
 ## Decision and rule location
 
-[Implementation lane rules](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster) require expected gain from WK rows and honest negative results. The [scalar-packet pass](../../tools/componentizer/idioms/scalar_arg_packets.cpp) owns eligible call lifetimes; this failed replay adds no new product rule or stack-budget exception.
+[Implementation workstream rules](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster) require expected gain from WK rows and honest negative results. The [scalar-packet pass](../../tools/componentizer/idioms/scalar_arg_packets.cpp) owns eligible call lifetimes; this failed replay adds no new product rule or stack-budget exception.
 
 ## Notice it early
 

@@ -6,7 +6,7 @@ Reviewed 2026-10-10 from `results/sc-asm-call-effects-20261009-archive-audit.jso
 
 [Saved fields](sc-asm-call-effects-20261009-archive-audit.json.001.csv) retains every original JSON field: the referenced archive, storage/read measurements, claimed archive hash and recorded completion/CRC observations. Synthetic artifact-count fields are labelled separately. The preceding record used reader inspection version 9.
 
-These are the original lane's archive-audit statements, not an independent revalidation of that archive. No audit invocation or compiler/verifier/guest identity was recovered. No compilation, admission, Linux equivalence, switching or BusyBox result follows from these metadata fields. Comparing saved JSON fields with the published extract checked reporting completeness only; no new audit or execution was run.
+These are the original workstream's archive-audit statements, not an independent revalidation of that archive. No audit invocation or compiler/verifier/guest identity was recovered. No compilation, admission, Linux equivalence, switching or BusyBox result follows from these metadata fields. Comparing saved JSON fields with the published extract checked reporting completeness only; no new audit or execution was run.
 
 ## Retention
 

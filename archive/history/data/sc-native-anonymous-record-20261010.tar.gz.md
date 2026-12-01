@@ -1,6 +1,6 @@
 # sc-native-anonymous-record-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/sc-native-anonymous-record-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-native-anonymous-record-20261010.tar.gz`. Run date 2026-10-10 (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This archive preserves the completed host source-analysis snapshot formerly under the matching directory. Unique offset-zero native-record projection recovers folio load types and the dirty_folio field, but the target set remains open; the clock controls are unchanged. The linked experiment CSV names check, function, instruction, before, after and verdict columns and retains host controls and explicitly pending WK/KVM work. It matches archived key.csv exactly. This resolves the explicit-heading reader hold without converting host controls into admission or execution. The earlier positional interpretation remains in the original CSV. Published [experiment analysis](../../archive/experiments/sc-static-calls/native-anonymous-record.md) and [experiment CSV](../../archive/experiments/sc-static-calls/native-anonymous-record-20261010.csv).
 

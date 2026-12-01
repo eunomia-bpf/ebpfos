@@ -16,7 +16,7 @@ Global text substitution is cheap but crosses identifier boundaries. Editing the
 
 ## Decision and rule location
 
-Keep the failed build and successful retry distinct, using the actual restored library identifier. The [analysis and attempt extract](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/analysis.md) record that repair; [AGENTS.md Execution evidence](../../AGENTS.md) owns truthful run accounting. No new product check or architecture rule is needed.
+Keep the failed build and successful retry distinct, using the actual restored library identifier. The [analysis and attempt extract](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/analysis.md) record that repair; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful run accounting. No new product check or architecture rule is needed.
 
 ## Notice it early
 

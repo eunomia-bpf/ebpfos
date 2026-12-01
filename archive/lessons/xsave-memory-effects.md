@@ -1,6 +1,6 @@
 # Xsave memory effects
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="xsave-zero-mask-still-needs-header-memory"></a>
 <a id="xsave-zero-mask-still-needs-header-memory--a-zero-xsave-mask-still-needs-aligned-header-memory"></a>
@@ -140,7 +140,7 @@ setup/save/restore window, not an isolated opcode cost. The earlier
 concerns alignment and faults; [XRSTOR header selection](xrstor-selection-keeps-header-and-mxcsr-obligations.md)
 concerns restore semantics. This finding concerns destination initialization.
 Architecture and safety rules remain in [design.md](../../docs/design.md) and
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 Treating the instruction as complete destination initialization is simple but
 contradicts the observed retained payload and reserved bytes. Preserving the
@@ -158,7 +158,7 @@ operation. Its full-window timing cannot price either design option.
 
 The native control records conditional memory effects, without adding a product
 rule. [Design Compilation and KOperations](../../docs/design.md#architecture) owns
-instruction fidelity; [AGENTS.md](../../AGENTS.md) owns execution-evidence scope.
+instruction fidelity; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution-evidence scope.
 An eventual lowering must preserve which bytes the source initializes before
 ordinary reads or publication; successful saving alone supplies no such fact.
 This requirement follows the retained-byte observations above, rather than a
@@ -248,7 +248,7 @@ history and preserved destination contents. Native task-side FPU ownership
 was used; there is no interrupt-side ownership, BPF admission, fault-atomicity
 or boot claim. Timing covers the entire paired window, including setup and
 snapshot copy. Architecture and safety rules remain in [design.md](../../docs/design.md)
-and [AGENTS.md](../../AGENTS.md).
+and [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 
 <a id="xsaveopt-destination-depends-on-restore-history--independent-data-review"></a>
@@ -315,7 +315,7 @@ still needs its verifier and context obligations.
 Preserve the source save/restore operation and its memory history; record this
 as a compiler/OS obligation, with no product rewrite or extra gate. Instruction
 fidelity lives in [design Compilation/KOperations](../../docs/design.md#architecture),
-and native-evidence scope in [AGENTS.md](../../AGENTS.md). The format follow-up
+and native-evidence scope in [CONTRIBUTING.md](../../CONTRIBUTING.md). The format follow-up
 extends this same problem: equal measured YMM0/MXCSR did not determine payload
 updates, and XSAVEOPT did not replace XCOMP_BV. The one-extended-component
 layout does not establish conversion of arbitrary compacted images.

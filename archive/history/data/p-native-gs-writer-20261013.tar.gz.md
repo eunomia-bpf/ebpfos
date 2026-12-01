@@ -1,6 +1,6 @@
 # p-native-gs-writer-20261013.tar.gz
 
-Recorded 2026-10-10 from `results/p-native-gs-writer-20261013.tar.gz`. Run date 2026-10-13 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/p-native-gs-writer-20261013.tar.gz`. Run date 2026-10-13 (name); workstream P. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

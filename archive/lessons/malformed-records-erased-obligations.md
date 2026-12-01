@@ -26,9 +26,9 @@ Skipping records is convenient but invents completeness. Rejecting malformed rec
 
 ## Decision and rule location
 
-The strict classifier repair is recorded as complete in its own scope. The era-end producer's filtering remains an inferred, historically **open** gap in this retired route; [Design Compilation/Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) require complete dependencies and honest observations today. [Remaining source filter](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/scripts/derive-successor-role-requests.py).
+The strict classifier repair is recorded as complete in its own scope. The era-end producer's filtering remains an inferred, historically **open** gap in this retired route; [Design Compilation/Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) require complete dependencies and honest observations today. [Remaining source filter](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/scripts/derive-successor-role-requests.py).
 
-[AGENTS.md check hygiene and execution evidence](../../AGENTS.md), [design Measurement](../../docs/design.md). The parser defect was repaired; retired reports do not establish current closure.
+[CONTRIBUTING.md](../../CONTRIBUTING.md), [design Measurement](../../docs/design.md). The parser defect was repaired; retired reports do not establish current closure.
 
 ## Notice it early
 

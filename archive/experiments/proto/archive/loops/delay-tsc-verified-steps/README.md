@@ -10,7 +10,7 @@ Result: **48 original native captures**, all completing through the tick conditi
 
 The uncut replay rejects at `infinite loop detected at insn 18`, after **30 processed instructions**. The step and 16-call group verify independently at **143 / 198 processed instructions**, unchanged limit **1,000,000**. They contain 98/161 BPF instruction slots and 586/871 JIT bytes. The step has one cut, two spills and an **eight-word / 64-byte record**; the larger 13,344-byte map holds diagnostic samples and traces. Pending totals are 9,164/316, maximum 31/1. [measurements.csv](measurements.csv), [native.csv](native.csv), [cases.csv](cases.csv) and [coverage.csv](coverage.csv) contain the extracts.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Keep the entry prefix `delay.bb.0` (canonical original block 0) outside the retry. Read volatile 64-bit `jiffies` once, add four **modulo 2^64**, and save that deadline. Execute the original initial RDTSC once and combine its low/high 32-bit halves into the saved 64-bit starting counter. Do not attach signed/unsigned no-overflow flags to either source arithmetic operation.
 2. At `delay.bb.1` (original block **8**), execute PAUSE, obtain a fresh current counter, combine its two halves, then compute **unsigned 64-bit wrapping subtraction** `now - start`. Continue to the tick test only if that result is **less than 160000000**. Equality, a larger forward difference, and a backwards sample whose wrapping difference is large all complete here. They must perform **no current tick read**.

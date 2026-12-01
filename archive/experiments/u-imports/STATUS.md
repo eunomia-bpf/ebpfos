@@ -264,4 +264,4 @@ historical offset regression is credited as recovered.
 
 [Whole-image verdicts](../../../experiments/wk-whole-kernel/STATUS.md),
 [strict memory matrix](typed-store-landing-20261010.md),
-[earlier lane history](../../history/2026-10-11-u-imports-status-detail.md).
+[earlier workstream history](../../history/2026-10-11-u-imports-status-detail.md).

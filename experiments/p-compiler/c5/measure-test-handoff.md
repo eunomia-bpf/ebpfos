@@ -6,7 +6,7 @@ read_native prepared without a refusal. All compiler tests passed. This is a
 host fixture diagnostic, not a Linux function census or KVM execution result.
 
 The test and kernel_global_storage_pass.cpp are being changed by the storage
-lane in this shared checkout. A current focused replay passes (raw:
+workstream in this shared checkout. A current focused replay passes (raw:
 results/measure-development/native-storage-recheck.log). The retained
 storage.log records both ambiguous static allocation and native symbol
 relocation; the final native.json now has no refusal. The first failure alone

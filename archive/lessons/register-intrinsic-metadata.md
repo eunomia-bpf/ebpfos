@@ -16,7 +16,7 @@ Using the proper intrinsic structure costs little and preserves the native compa
 
 ## Decision and rule location
 
-The historical fixture adopted the node form. Today's [compiler architecture and Verification](../../docs/design.md) require LLVM passes and faithful source behavior; [AGENTS.md](../../AGENTS.md) distinguishes host diagnostics from execution evidence. The retired import recognizer is not a current product route.
+The historical fixture adopted the node form. Today's [compiler architecture and Verification](../../docs/design.md) require LLVM passes and faithful source behavior; [CONTRIBUTING.md](../../CONTRIBUTING.md) distinguishes host diagnostics from execution evidence. The retired import recognizer is not a current product route.
 
 ## Notice it early
 

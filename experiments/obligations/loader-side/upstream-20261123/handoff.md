@@ -62,5 +62,5 @@ through Git. Paper and numbers.tex remain unchanged under operator11:24.
 
 VERIFY's local checkout does not hold these phobos package maps, so only
 the JSON/CLI dry-run can be executed there. USECASE runs the actual read at
-the package paths, as in the existing lane arrangement. This host read can
+the package paths, as in the existing workstream arrangement. This host read can
 run beside the higher-priority runtime diagnosis; it consumes no guest slot.

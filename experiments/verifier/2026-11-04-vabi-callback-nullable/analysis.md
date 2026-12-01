@@ -161,7 +161,7 @@ At turn start no owned scratch or running VABI job remained. After all jobs
 end, remove only completed owned rebuildable scratch after checking process
 paths and open files. Retain named inputs, frontends, compressed source,
 plans and receipts. Reclaimed this turn: 29634560 allocated
-bytes. No earlier deletion or other lane's storage is counted.
+bytes. No earlier deletion or other workstream's storage is counted.
 
 Next: retain the repair for composition if its target count falls. Continue
 C's direct callback/binding protocols, including erased slots and the

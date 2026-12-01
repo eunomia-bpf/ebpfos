@@ -6,7 +6,7 @@ Compiler references into an LLVM parser context or parsed JSON object cannot out
 
 The same ownership mistake appeared in another LLVM API on 2026-10-05. The [M3 C++ migration port](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md#llvm-migration-emission-and-kvm) records a dangling JSON string for the manifest component ID after the parsed manifest was released. Owning the ID before releasing that object fixed the observed defect; host diagnostics are in `results/m3-cpp-port-20261005/migration-tests.log`. The associated four-vCPU migration fixture is recorded separately at `results/m3-cpp-migration-20261005/kvm/`; it kept original pipe methods native and supplied no composed BusyBox gain. The record does not isolate a runtime performance effect of the string-lifetime repair.
 
-The 2026-10-06 [P PARSER-LIFETIME archive](../history/2026-10-10-p-planner-rounds.md#parser-lifetime-compiler-defect-and-correction) records ASan heap-use-after-free in `liftUserRead` at `MCExpr::getKind()`. The fix copies the call target while the parser observer is live. Eight accepted and twenty excluded forms, plus 400,000 native host comparisons, passed after repair. The report explicitly credits no new admission or matching-cohort KVM execution.
+The 2026-10-06 P PARSER-LIFETIME archive records ASan heap-use-after-free in `liftUserRead` at `MCExpr::getKind()`. The fix copies the call target while the parser observer is live. Eight accepted and twenty excluded forms, plus 400,000 native host comparisons, passed after repair. The report explicitly credits no new admission or matching-cohort KVM execution.
 
 ## Root cause
 

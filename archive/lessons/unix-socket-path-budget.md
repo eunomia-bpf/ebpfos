@@ -16,7 +16,7 @@ A short task-owned socket/build directory preserves the tested pathname operatio
 
 ## Decision and rule location
 
-The historical diagnostic shortened the target path and kept the five deny failures explicit. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest scope; [design P4](../../docs/design.md) requires preserving source semantics.
+The historical diagnostic shortened the target path and kept the five deny failures explicit. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest scope; [design P4](../../docs/design.md) requires preserving source semantics.
 
 ## Notice it early
 

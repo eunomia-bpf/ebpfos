@@ -16,7 +16,7 @@ Match the lower permission contract in both arms, with small configuration effor
 
 ## Decision and rule location
 
-The historical mapping contract was corrected before execution. [Design P4 and Measurement](../../docs/design.md) and [AGENTS.md Safety invariant](../../AGENTS.md) own source fidelity and matching baselines.
+The historical mapping contract was corrected before execution. [Design P4 and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own source fidelity and matching baselines.
 
 ## Notice it early
 

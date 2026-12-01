@@ -16,7 +16,7 @@ Reading the actual writer/report shape and using its field is a small orchestrat
 
 ## Decision and rule location
 
-The corrected extract is published beside its analysis. [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns the small-data requirement; this records the observed bug without adding a product schema gate.
+The corrected extract is published beside its analysis. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the small-data requirement; this records the observed bug without adding a product schema gate.
 
 ## Notice it early
 

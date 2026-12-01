@@ -54,7 +54,7 @@ U's typed storage representation from `02e3cac51` is enabled. U's
 used by the `55500676d` results, supplies source write destinations through
 real global and CPU storage. The exporter is built from a committed
 `c80835910` source/header snapshot, with the small nominal-ID fix below;
-other lanes' uncommitted headers are excluded. The storage lowering plugin
+other workstreams' uncommitted headers are excluded. The storage lowering plugin
 is frozen with the original `024730ba1` source cohort. This round does not
 recompile new Linux originals or replace source code with test bodies.
 

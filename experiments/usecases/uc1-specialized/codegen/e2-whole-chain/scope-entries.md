@@ -1,6 +1,6 @@
 # The scope replaces one entry, not many
 
-## A correction to what this lane assumed
+## A correction to what this workstream assumed
 
 The notes to a successor said a lower ratio would need "fewer replaced
 entries". That assumed the package replaces a set of functions. It does not:

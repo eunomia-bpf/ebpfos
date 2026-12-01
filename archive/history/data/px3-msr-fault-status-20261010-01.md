@@ -1,12 +1,12 @@
 # px3-msr-fault-status-20261010-01
 
-Recorded 2026-10-10 from `results/px3-msr-fault-status-20261010-01`. Run date 2026-10-10 (name); lane PX3; stored allocation 12,288 bytes.
+Recorded 2026-10-10 from `results/px3-msr-fault-status-20261010-01`. Run date 2026-10-10 (name); workstream PX3; stored allocation 12,288 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/lessons/msr-safe-helper-name.md](../../../docs/lessons/msr-safe-helper-name.md):
 
-> On 2026-10-10 the safe-MSR prototype first tried `rdmsrl_safe`, while the configured header exposed `rdmsrq_safe`. The first build failure is retained in `results/px3-msr-fault-status-20261010-01/`; the corrected comparison is reported in the prototype README and `results/px3-msr-fault-status-20261010-02/`. This lessons lane did not rerun it.
+> On 2026-10-10 the safe-MSR prototype first tried `rdmsrl_safe`, while the configured header exposed `rdmsrq_safe`. The first build failure is retained in `results/px3-msr-fault-status-20261010-01/`; the corrected comparison is reported in the prototype README and `results/px3-msr-fault-status-20261010-02/`. This lessons workstream did not rerun it.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

@@ -36,5 +36,5 @@ arithmetic reaches the verifier. The rule has no function or opcode cases.
 
 Host tests compare 1,024 wrapped-tail loop results and narrowing boundaries
 around `2^32`, and retain unknown bounds, different addends and frozen forms.
-These are bounded compiler diagnostics; the assembly lane records actual
+These are bounded compiler diagnostics; the assembly workstream records actual
 stock admission and separate native/eBPF KVM execution.

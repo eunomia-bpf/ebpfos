@@ -16,7 +16,7 @@ Restoring the normal bibliography commands costs little and preserves references
 
 ## Decision and rule location
 
-The draft’s bibliography integration was repaired; source verification remained a distinct task. [AGENTS.md Rule hygiene](../../AGENTS.md) keeps history separate from current rules, and [design What is proven](../../docs/design.md) owns evidence limits.
+The draft’s bibliography integration was repaired; source verification remained a distinct task. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps history separate from current rules, and [design What is proven](../../docs/design.md) owns evidence limits.
 
 ## Notice it early
 

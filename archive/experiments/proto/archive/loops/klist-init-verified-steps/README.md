@@ -12,7 +12,7 @@ Result: **504 native originals / 1,008 compiled comparisons, zero errors**. All 
 
 The uncut control rejects at `infinite loop detected at insn 40`, after 64 processed instructions. Step / 16-call group independently verify at **600 / 654 processed instructions**, unchanged limit **1,000,000**; 388/451 BPF instruction slots and 2,044/2,329 JIT bytes. One cut produces **16 words / 128 bytes**, ten conservative spills, and no source loop in the step. The 14,368-byte diagnostic map includes oversized frame/input/trace capacity, not just saved state. Single-step pending totals **4,056**, exactly the original back-edge count; grouped pending totals 144, with maximum pending counts 31/1.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Capture list, iterator and node arguments. In `klist_iter_init_node.bb.0`, perform the original eight-byte pointer store `i->i_klist = k`, derive `&i->i_cur`, then perform its eight-byte NULL store. Keep these stores before the node NULL test and initial volatile four-byte reference read. A NULL node completes immediately **after both initialization stores**. Initial zero also completes with the initialized list field and NULL current node.
 2. At `bb.2`, use the saved i32 expected count, form `old + 1` with the original 32-bit arithmetic, and attempt the same four-byte exchange. Preserve its returned old value and equality result. Success enters `bb.4` with the **winning expected count**. Failure enters `bb.3`; if the returned count is zero, take the original exit without another exchange or current-node publication.

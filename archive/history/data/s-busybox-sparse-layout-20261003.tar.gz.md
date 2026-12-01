@@ -1,6 +1,6 @@
 # s-busybox-sparse-layout-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/s-busybox-sparse-layout-20261003.tar.gz`. Run date 2026-10-03 (name); lane S; stored allocation 172,077,056 bytes.
+Recorded 2026-10-10 from `results/s-busybox-sparse-layout-20261003.tar.gz`. Run date 2026-10-03 (name); workstream S; stored allocation 172,077,056 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

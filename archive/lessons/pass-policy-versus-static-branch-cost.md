@@ -16,7 +16,7 @@ Reporting full-path overhead is inexpensive and honest. Matched ablations and ob
 
 ## Decision and rule location
 
-The historical analysis treated PASS as a composite path and retained unsupported mechanism claims. [Design Performance/Measurement](../../docs/design.md) owns comparable source and honest costs; [AGENTS.md](../../AGENTS.md) owns faithful architecture.
+The historical analysis treated PASS as a composite path and retained unsupported mechanism claims. [Design Performance/Measurement](../../docs/design.md) owns comparable source and honest costs; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns faithful architecture.
 
 ## Notice it early
 

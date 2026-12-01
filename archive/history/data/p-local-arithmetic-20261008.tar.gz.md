@@ -8,7 +8,7 @@ Raw: `results/p-local-arithmetic-20261008.tar.gz`. [Original key extract](p-loca
 
 ## Current result and open problems
 
-The saved canonical-source comparison changes bound-operation counts while its native inline-site count and owner set remain unchanged. It does not measure stock admission. The original selected compiler set records 120 selected, 21 lifted and 52 unavailable; it is not the full WK cohort. Linked scalar-call ABI, exception recovery and caller proof obligations remain open in the recorded failures. [P history](../2026-10-10-p-inline-asm-rounds.md) retains the original instruction-family account; this review does not run its controls or substitute today's compiler/guest identities. Actual invocation and frozen input/plugin identities are retained where present in CSV, with no invented missing identity. An exit status or empty log is not workload evidence.
+The saved canonical-source comparison changes bound-operation counts while its native inline-site count and owner set remain unchanged. It does not measure stock admission. The original selected compiler set records 120 selected, 21 lifted and 52 unavailable; it is not the full WK cohort. Linked scalar-call ABI, exception recovery and caller proof obligations remain open in the recorded failures. P history retains the original instruction-family account; this review does not run its controls or substitute today's compiler/guest identities. Actual invocation and frozen input/plugin identities are retained where present in CSV, with no invented missing identity. An exit status or empty log is not workload evidence.
 
 ## Table meaning and retention
 

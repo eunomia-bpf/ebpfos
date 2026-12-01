@@ -54,7 +54,7 @@ load and verifier decisions; it does not execute the Linux root functions.
 This is a bounded G regression result, not the 250-function E9 sample or a
 whole-class verified-share estimate. E9 and the stopped VERIFY ablation were
 not run, extended or repeated. The remaining slow G evidence gaps are deferred
-to prioritize the coordinator's 49 parameter-contract origins. The focused test passed in 118.09 seconds with the existing pytest marker
+to prioritize the maintainer's 49 parameter-contract origins. The focused test passed in 118.09 seconds with the existing pytest marker
 warning; the map-backed differential control made 4096 comparisons with zero
 errors. Cleanup reclaimed 49426432 allocated bytes; config.json records the
 exact paths and receipts.

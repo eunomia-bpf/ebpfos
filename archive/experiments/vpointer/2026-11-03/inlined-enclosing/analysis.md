@@ -24,7 +24,7 @@ Native49 source-derived-storage BTF/kernel, backend, original-priority driver
 and prepared cohort. The before arm runs through the current main load path;
 its captured main revision and exact inputs are in
 [whole-class-config.json](whole-class-config.json). This is a retained-unit
-repair comparison, not a new whole-source composition of all later lane
+repair comparison, not a new whole-source composition of all later workstream
 changes, whole-image pass, or six-number measurement.
 
 | Metric | Before | After |
@@ -49,7 +49,7 @@ That root still fails at instruction 7: before, �math between untrusted_ptr_
 pointer and register with unbounded min value is not allowed�; after, the
 same rejection names `trusted_ptr_`. The enclosing precondition is consumed,
 but the unbounded index remains the first barrier. It stays trusted. This is
-not a cleared first rejection or an admission gain. Per the coordinator's
+not a cleared first rejection or an admission gain. Per the maintainer's
 correction, the next mechanism is E's bounded offsets rather than continuing
 this observer merely because it emits a contract.
 
@@ -72,7 +72,7 @@ identical for all 3,471 roots. Two focused KVM loads and all 110 whole-class
 batches complete. Their raw paths and commands are retained in the config and
 [checks.json](checks.json). No runtime workload parity claim is needed or made.
 
-The shared worktree still contains another lane's pending removal of an
+The shared worktree still contains another workstream's pending removal of an
 unrelated `graph_cache_pairs` assertion. HEAD contains that assertion but its
 reader has no graph-cache mode. The focused host tests ran with that pending
 removal; this commit preserves the foreign hunk and does not claim that clean
@@ -81,7 +81,7 @@ ran directly against the frozen before/after helpers.
 
 A brief node `will` NotReady interval interrupted command streams; actual
 Workspace access subsequently returned with a fresh Lease. No node/Pod
-restart, power action, credential change or other-lane interruption was issued.
+restart, power action, credential change or other-workstream interruption was issued.
 A superseded repeated-BTF preparation was stopped after replacing its work
 with the complete production-predicate census. Interrupted/failed diagnostic
 attempts receive no verifier outcome credit. The final complete receipts own
@@ -94,7 +94,7 @@ owned trial outputs and 30,392,320 from finished owned build/test scratch.
 [cleanup.json](cleanup.json) records each path and the inode accounting.
 Own `/var/tmp` build/test scratch was removed after its jobs completed; the
 retained inputs, receipts and SDK remain under `/workspaces/vpointer-inputs`.
-Other lanes' scratch and queued inputs were untouched.
+Other workstreams' scratch and queued inputs were untouched.
 
 Next inspect the generic rejection of variable BTF offsets when the complete
 possible read span is bounded numeric storage. Reuse ordinary bounds and

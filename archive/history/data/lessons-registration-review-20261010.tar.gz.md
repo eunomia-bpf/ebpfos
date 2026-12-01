@@ -1,12 +1,12 @@
 # lessons-registration-review-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/lessons-registration-review-20261010.tar.gz`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/lessons-registration-review-20261010.tar.gz`. Run date 2026-10-10 (name); workstream LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
 From [docs/history/2026-10-10-lessons-registration-and-storage-followup.md](../../../docs/history/2026-10-10-lessons-registration-and-storage-followup.md):
 
-> The small CSV extract records retained check counts from `results/lessons-registration-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
+> The small CSV extract records retained check counts from `results/lessons-registration-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by CONTRIBUTING.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

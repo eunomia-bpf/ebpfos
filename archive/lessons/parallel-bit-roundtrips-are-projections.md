@@ -70,7 +70,7 @@ implementation or runtime performance winner.
 [Design Compilation](../../docs/design.md) owns faithful MC semantics and source
 transformations. These are requirements for future lowering, not an observed
 product defect or implemented PEXT/PDEP rule. No verifier budget or memory
-authority changes under [AGENTS.md](../../AGENTS.md).
+authority changes under [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Notice it early
 

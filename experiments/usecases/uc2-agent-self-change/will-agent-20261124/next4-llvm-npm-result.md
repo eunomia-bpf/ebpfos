@@ -65,7 +65,7 @@ Two further defects in this run, both named, neither a reason to repeat:
    cycles 0–2: the first three boots sat in a 590–605 s host window with
    290–297 s of summed vCPU runqueue wait per vCPU, the last two in a 91–93 s
    window with 20 ms. The two host windows are not comparable, and the first
-   three boots ran while another lane's guests shared the host. Recorded as
+   three boots ran while another workstream's guests shared the host. Recorded as
    observed; the rerun's arms are read only against each other.
 
 ## Run 20261126-verify-linux-ra-async-r2 (job 1741)

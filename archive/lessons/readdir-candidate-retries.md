@@ -16,7 +16,7 @@ Equating names and invocations is cheap and wrong here. Counting fixed-4-KiB non
 
 ## Decision and rule location
 
-The historical runner/analyzer use the scoped retry equation. [AGENTS.md](../../AGENTS.md) owns the bounds of execution evidence.
+The historical runner/analyzer use the scoped retry equation. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the bounds of execution evidence.
 
 ## Notice it early
 

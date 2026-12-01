@@ -22,7 +22,7 @@ Propagating actual type descriptions prevents this equal-extent conflation at mo
 
 ## Decision and rule location
 
-[Design type versions and one live shared layout](../../docs/design.md) owns compatibility. [AGENTS.md](../../AGENTS.md) permits checks that catch observed bugs, including this mismatch.
+[Design type versions and one live shared layout](../../docs/design.md) owns compatibility. [CONTRIBUTING.md](../../CONTRIBUTING.md) permits checks that catch observed bugs, including this mismatch.
 
 ## Notice it early
 

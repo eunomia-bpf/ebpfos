@@ -22,10 +22,10 @@
   "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
   "retained_compiler_convention": "/workspaces/link-inputs/reader-inputs",
   "unit_commands": [
-    "WK_NATIVE_PAHOLE=/workspaces/link-inputs/build/native-encoder/pahole /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q tools/componentizer/whole_kernel/test_native_encoder.py",
-    "WK_NATIVE_PAHOLE=/workspaces/link-inputs/build/native-encoder/pahole WK_NATIVE_RESOLVE_BTFIDS=/workspaces/link-inputs/build/tools/bpf/resolve_btfids/resolve_btfids /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q tools/componentizer/native_set/test_kernel_flexible_storage.py"
+    "WK_NATIVE_PAHOLE=/workspaces/link-inputs/build/native-encoder/pahole python3 -m pytest --noconftest -q tools/componentizer/whole_kernel/test_native_encoder.py",
+    "WK_NATIVE_PAHOLE=/workspaces/link-inputs/build/native-encoder/pahole WK_NATIVE_RESOLVE_BTFIDS=/workspaces/link-inputs/build/tools/bpf/resolve_btfids/resolve_btfids python3 -m pytest --noconftest -q tools/componentizer/native_set/test_kernel_flexible_storage.py"
   ],
-  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/variable-linkage /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/native-flexible-initializers/bzImage --guest-results results/autobind-l9/variable-linkage/image-kvm",
+  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/variable-linkage python3 -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/native-flexible-initializers/bzImage --guest-results results/autobind-l9/variable-linkage/image-kvm",
   "status": "focused unit and real KVM pass",
   "limits": [
     "Static class-member specification form unresolved",

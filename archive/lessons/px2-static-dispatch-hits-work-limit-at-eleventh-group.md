@@ -75,7 +75,7 @@ fixture, not a proposed Linux bound or repair.
 ## Decision and rule location
 
 Keep this as a measured prototype fact. [Design](../../docs/design.md) owns faithful
-compilation and unchanged limits; [AGENTS.md](../../AGENTS.md) owns execution
+compilation and unchanged limits; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution
 evidence. [The preceding linkage lesson](px2-static-record-dispatch-admits-with-more-work.md)
 records the completed-work gap at 40. No generic lowering or WK fix follows.
 
@@ -168,14 +168,14 @@ exceed stock work. A natural pointer interface admitted the same measured
 [preceding scalar-index fixture](px2-static-dispatch-hits-work-limit-at-eleventh-group.md);
 it did not remove this full-group boundary. Bounded-step execution and its
 cost remain to be measured. No cycles, intermediate-write/fault/concurrency
-proof, Linux lowering, lane-U decision or WK admission gain follows.
+proof, Linux lowering, workstream-U decision or WK admission gain follows.
 
 <a id="px2-static-pointer-dispatch-eleventh-group-limit-decision-and-rule-location"></a>
 
 ## Decision and rule location
 
 Faithful compilation, termination and unchanged stock budgets remain in
-[design](../../docs/design.md) and [AGENTS.md](../../AGENTS.md).
+[design](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).
 The [prototype and CSVs](../experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/README.md)
 own this adjacent-bound evidence; no Linux compiler rule was chosen by it.
 

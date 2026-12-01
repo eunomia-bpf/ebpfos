@@ -20,7 +20,7 @@ Rejecting all tags conservatively blocks legitimate complete descriptions. Ignor
 
 ## Decision and rule location
 
-The historical recipe completed BTF after dispatch without changing instructions or granting pointer capability. Native imports are retired. Today's [design](../../docs/design.md) still requires accurate source types, real contracts and stock admission of complete compiled closure. [AGENTS.md](../../AGENTS.md) prohibits weakening verification. Complete pointee access and call-graph admission remain open.
+The historical recipe completed BTF after dispatch without changing instructions or granting pointer capability. Native imports are retired. Today's [design](../../docs/design.md) still requires accurate source types, real contracts and stock admission of complete compiled closure. [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits weakening verification. Complete pointee access and call-graph admission remain open.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # Named runner-defect rerun authorized 2026-11-28
 
-Coordinator note10:20 UTC selects case4 after upstream ext4. Retain all ten original attempted rows and the two completed pairs unchanged. One new five-pair cohort uses r4 trusted and the original prewritten scan/TPS rules.
+Maintainer note10:20 UTC selects case4 after upstream ext4. Retain all ten original attempted rows and the two completed pairs unchanged. One new five-pair cohort uses r4 trusted and the original prewritten scan/TPS rules.
 
 ## Evidence and two repairs
 

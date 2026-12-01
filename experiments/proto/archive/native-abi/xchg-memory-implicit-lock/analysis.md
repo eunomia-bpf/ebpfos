@@ -9,7 +9,7 @@ trial starts with the same aligned, ordinary RAM word. Workers exchange
 distinct incoming values `0xdecafbad00000001` through `...04`. The module
 runs 128 trials per control at 32 and 64 bits. A start rendezvous admits
 all four workers before measured operations. Workers publish observations
-with release stores; the coordinator acquires all four before resetting
+with release stores; the maintainer acquires all four before resetting
 state. Threads are joined before module removal.
 
 | Control | Worker operation |

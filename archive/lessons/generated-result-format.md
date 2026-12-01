@@ -24,7 +24,7 @@ Restoring the missing tuple element and appending fields preserves the old consu
 
 ## Decision and rule location
 
-[AGENTS.md execution evidence/check hygiene](../../AGENTS.md) and [design Measurement](../../docs/design.md) own actual observations and useful checks. The historical formatting defects were repaired.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own actual observations and useful checks. The historical formatting defects were repaired.
 
 ## Notice it early
 

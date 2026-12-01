@@ -9,7 +9,7 @@ pinned kernel threads start each trial together. CPU 0 writes eight 64-bit
 words in distinct 64-byte lines of one allocated, normally cached page, then
 release-publishes a separate flag. CPU 1 acquire-loads the flag and reads all
 eight words before acknowledging consumption. CPUs 2 and 3 each perform
-32 background atomic increments. The native coordinator resets state between
+32 background atomic increments. The native maintainer resets state between
 trials, outside the store/publication sequence. Three batches run 10,000
 trials per variant. No call, clock read or locked operation intervenes between
 the tested stores and completion publication.

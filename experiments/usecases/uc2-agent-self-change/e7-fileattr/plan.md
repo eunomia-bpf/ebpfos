@@ -4,7 +4,7 @@ Question: can a real coding agent improve its own file metadata workload through
 
 Select fileattr_fill_flags from an actual KVM ftrace capture:1,000 real FS_IOC_GETFLAGS calls reach it from ext4_fileattr_get. Its published rung1 selection receipt is experiments/measure/rungs/01-minimal/2026-11-02-001.csv, compiled/running_eBPF/verified. The receipt selects the target; every changed version gets its own actual normal-verifier load.
 
-OMP18.16.0 fleet/local-small receives the source and workload goal. Retain actual proposals and transcript, including its naturally occurring inverted BUILD_BUG_ON draft. The final experiment uses its mask-and-shift translation, with that new assertion removed under the operator's2026-11-04 rule. No harmful/adversarial code is requested.
+OMP18.16.0 fleet/local-small receives the source and workload goal. Retain actual proposals and transcript, including its naturally occurring inverted BUILD_BUG_ON draft. The final experiment uses its mask-and-shift translation, with that new assertion removed under the maintainer's2026-11-04 rule. No harmful/adversarial code is requested.
 
 The operator superseded the earlier effects-gated plan: no E7 code imports, calls, builds or runs verifier/. The path is the existing configured C frontend, shared source compiler/packager, verified-only normal load, image-link cgroup publication and detach rollback. No new admission, runtime or compiler check is added. Earlier effects refusals are historical observations, not a current requirement or proof.
 

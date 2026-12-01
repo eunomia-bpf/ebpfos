@@ -16,7 +16,7 @@ Use one explicit boot set for counts and per-boot checks, with small orchestrati
 
 ## Decision and rule location
 
-The historical shared boot boundary and negative fixtures were repaired. [AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own accurate matrix scope.
+The historical shared boot boundary and negative fixtures were repaired. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own accurate matrix scope.
 
 ## Notice it early
 
@@ -29,4 +29,4 @@ Moving the same complete receipt family to the framework’s `live/` namespace
 makes scoped discovery and validation agree: 20 names, 100 entry-byte checks,
 including both newly linked reciprocal-value functions. No new KVM, execution
 witness or timing claim follows from this table move. Check the shared
-discovery path as well as the collector; avoid a lane-specific table namespace.
+discovery path as well as the collector; avoid a workstream-specific table namespace.

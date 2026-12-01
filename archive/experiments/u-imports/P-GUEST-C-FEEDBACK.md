@@ -1,6 +1,6 @@
 # U: guest-guided C compile-in, 2026-10-02
 
-Lane U now reads each submitted object's first libbpf missing-external-BTF
+Workstream U now reads each submitted object's first libbpf missing-external-BTF
 symbol, matches the exact guest ELF to its prior component, and resolves the
 symbol against linked C definitions in the same Clang 18.1.3 Kbuild. Only
 that component gets the provider's C source added to its compile-in cut.

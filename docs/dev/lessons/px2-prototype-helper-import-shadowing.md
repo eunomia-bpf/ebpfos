@@ -11,7 +11,7 @@ loaded graph. [Setup refusals](../../../archive/experiments/eval/git-mmap-agent-
 retain both this post-KVM host error and earlier backend CLI output-option
 refusals;those host failures are not verifier rejections oradditional boots.
 
-An orchestration import can select another lane's module without a syntax error. The resulting host-report failure must remain separate from already completed guest loads. Explicit helper loading protects the observed report-layout mismatch without changing compiler or verifier behavior. [Control](../../../experiments/proto/archive/loops/loop-counter-direction/analysis.md).
+An orchestration import can select another workstream's module without a syntax error. The resulting host-report failure must remain separate from already completed guest loads. Explicit helper loading protects the observed report-layout mismatch without changing compiler or verifier behavior. [Control](../../../experiments/proto/archive/loops/loop-counter-direction/analysis.md).
 
 ## What happened
 
@@ -167,7 +167,7 @@ The [V scalar-result check/CSV](../../../experiments/v-verifier/NATIVE-SCALAR-RE
 
 WK's [module checkpoint replay](../../../archive/history/wk-runs/wk-sched-compiler-refresh-20261015T074803Z/checkpoint-reporting.md) repeats report-name shadowing: the scoped helper directory took precedence over the whole-image directory, so `report.enrich_compiler_failures` imported the wrong `run.py` and could not find `message`. Keeping the whole-image helper directory first repairs the real saved827-function replay and the final-result path. Nine host controls pass, including refusal of an826-function prefix; before/after logs and the report-only reload receipt are retained. The active compiler child and verifier inputs are unchanged.
 
-The [October15 nested BusyBox build launch/controls](../../../archive/history/wk-runs/wk-busybox-open-scope-20261015T085237Z.md) exposes a related path assumption: a frozen controller inferred repository root with `parents[2]`, but moving the compiler build one level deeper made that root `.build`; `hub_sources` then failed to import before any compiler or guest. Keep the frozen controller at its established lane-root depth while nesting generated compiler artifacts. The same source passes a real `--help` import/argument-parser control; nine serialized-launch controls pass. Failed startup and corrected command/PID remain under the cited run. Controller placement changes no compiler input, verifier rule or admission.
+The [October15 nested BusyBox build launch/controls](../../../archive/history/wk-runs/wk-busybox-open-scope-20261015T085237Z.md) exposes a related path assumption: a frozen controller inferred repository root with `parents[2]`, but moving the compiler build one level deeper made that root `.build`; `hub_sources` then failed to import before any compiler or guest. Keep the frozen controller at its established workstream-root depth while nesting generated compiler artifacts. The same source passes a real `--help` import/argument-parser control; nine serialized-launch controls pass. Failed startup and corrected command/PID remain under the cited run. Controller placement changes no compiler input, verifier rule or admission.
 
 The [October15 constant/packet check](../../../experiments/p-asm-files/constant-packets-20261015.md) repeats the private publisher collision with LLVM types.so. The import fails before staging; python3 -P publishes the same verified products. Raw: results/p-constant-packet-20261015/publication-shadowing.log.gz.
 

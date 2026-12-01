@@ -24,9 +24,9 @@ Decoding the actual two forms costs a small version-sensitive adapter and retain
 
 ## Decision and rule location
 
-The September repair closed its operand-decoding failure only. Faithful callback dispatch and its complete stock-admitted closure remained **open in that record**; the retirement of the packager does not turn its placeholder into execution. [Design Calls through function pointers](../../docs/design.md) and [AGENTS.md Safety invariant](../../AGENTS.md) own the current rule; no additional identity or admission gate is introduced here. [whole September 8 review](https://github.com/eunomia-bpf/ebpfos/blob/f9d6b52c91f099440cb123865f333d99aaabc6bf/results/successor-bpf-backend-20260908/review.md).
+The September repair closed its operand-decoding failure only. Faithful callback dispatch and its complete stock-admitted closure remained **open in that record**; the retirement of the packager does not turn its placeholder into execution. [Design Calls through function pointers](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own the current rule; no additional identity or admission gate is introduced here. [whole September 8 review](https://github.com/eunomia-bpf/ebpfos/blob/f9d6b52c91f099440cb123865f333d99aaabc6bf/results/successor-bpf-backend-20260908/review.md).
 
-The retired packager understood both real encodings. [Design Calls through function pointers/P3](../../docs/design.md) owns complete target sets and verified calls; [AGENTS.md Safety invariant](../../AGENTS.md) excludes bytecode repairs.
+The retired packager understood both real encodings. [Design Calls through function pointers/P3](../../docs/design.md) owns complete target sets and verified calls; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes bytecode repairs.
 
 ## Notice it early
 

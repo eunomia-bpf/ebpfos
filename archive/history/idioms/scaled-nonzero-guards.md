@@ -22,4 +22,4 @@ their common scalar expression for BPF code generation.
 Host tests compare 1,024 complete guarded countdown executions and guard bytes,
 including all possible zero/seven quotient values. Unknown discarded bits and
 shifts that precede the guard remain unchanged. Admission still depends on
-the stock verifier and is reported separately by the assembly lane.
+the stock verifier and is reported separately by the assembly workstream.

@@ -60,7 +60,7 @@ No compiler rule, BPF admission condition or verifier extension was added.
 
 ## Decision and rule location
 
-The permission obligation remains in [Design memory safety](../../docs/design.md) and the [memory-model idiom](../history/idioms/memory-model.md). This native result does not adopt a lowering, verifier extension or typed-store rollout. The prototype README owns the bounded evidence; [AGENTS.md](../../AGENTS.md) owns execution scope and publication before retirement.
+The permission obligation remains in [Design memory safety](../../docs/design.md) and the [memory-model idiom](../history/idioms/memory-model.md). This native result does not adopt a lowering, verifier extension or typed-store rollout. The prototype README owns the bounded evidence; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution scope and publication before retirement.
 
 These mapped permission faults recover with IRQs disabled in the hard
 callbacks and `pagefault_disabled()` zero. CPU, preemption/hardirq counts

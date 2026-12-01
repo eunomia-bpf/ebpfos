@@ -1,6 +1,6 @@
 # p-configured-cfg-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/p-configured-cfg-20261010.tar.gz`. Run date 2026-10-10 (name); lane P; stored allocation 937,984 bytes.
+Recorded 2026-10-10 from `results/p-configured-cfg-20261010.tar.gz`. Run date 2026-10-10 (name); workstream P; stored allocation 937,984 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p configured cfg 20261010. The commands, tables and diagnostics below define the recoverable scope.
 

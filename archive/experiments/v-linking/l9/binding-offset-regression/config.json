@@ -2,10 +2,10 @@
   "question": "Keep concrete field offsets in the minimal-component binding assertion",
   "test": "runtime/tests/test_minimal_components.py::test_minimal_partition_and_single_component_object",
   "prior_identity_projection_commit": "ef22577cfa7",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_minimal_components.py::test_minimal_partition_and_single_component_object'",
-  "focused_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-scoped-callers /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q 'runtime/tests/test_minimal_components.py::test_minimal_partition_and_single_component_object'",
+  "unit_command": "python3 -m pytest -q 'runtime/tests/test_minimal_components.py::test_minimal_partition_and_single_component_object'",
+  "focused_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-scoped-callers python3 -m pytest --noconftest -q 'runtime/tests/test_minimal_components.py::test_minimal_partition_and_single_component_object'",
   "kernel": "/workspaces/link-inputs/linux-dispatch/bzImage",
   "inputs": "/workspaces/link-inputs/scoped-callers/dispatch-view",
-  "kvm_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/scoped-callers/dispatch-view /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_autobind_kvm.py -k source_dispatch --guest --kernel-image /workspaces/link-inputs/linux-dispatch/bzImage --guest-results results/autobind-l9/central-binding-offset/dispatch-kvm",
+  "kvm_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/scoped-callers/dispatch-view python3 -m pytest -q runtime/tests/test_autobind_kvm.py -k source_dispatch --guest --kernel-image /workspaces/link-inputs/linux-dispatch/bzImage --guest-results results/autobind-l9/central-binding-offset/dispatch-kvm",
   "scope": "Test assertion only; existing metadata and retained Source image; no product change"
 }

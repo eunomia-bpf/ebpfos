@@ -44,7 +44,7 @@ pass across 288 calls / 144 hard timers. This is native AMD execution;
 no BPF compilation/admission, compiled replacement or other processor was
 measured. Timing outlier causes remain untraced.
 
-The producer retains exchange as a passing native control and rotate as a deliberate defined-carry mismatch. [Design Compilation/P4](../../docs/design.md) owns faithful lifting; [AGENTS.md](../../AGENTS.md) owns execution limits. No MC lowering, BPF admission, whole-image gain or memory-atomic exchange is claimed. [Recovered analysis](../history/data/px3-word-byte-swap-carry-20261010-01.md).
+The producer retains exchange as a passing native control and rotate as a deliberate defined-carry mismatch. [Design Compilation/P4](../../docs/design.md) owns faithful lifting; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution limits. No MC lowering, BPF admission, whole-image gain or memory-atomic exchange is claimed. [Recovered analysis](../history/data/px3-word-byte-swap-carry-20261010-01.md).
 
 ## Notice it early
 

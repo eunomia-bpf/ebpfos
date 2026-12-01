@@ -1,6 +1,6 @@
 # p-register-alignment-20261011
 
-Recorded 2026-10-10 from `results/p-register-alignment-20261011`. Run date 2026-10-11 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/p-register-alignment-20261011`. Run date 2026-10-11 (name); workstream P. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p register alignment 20261011. The commands, tables and diagnostics below define the recoverable scope.
 

@@ -42,7 +42,7 @@ T/raw/pg-point-read/{wakeup-trace,cohort}; producer in T/raw/pg-point-read/produ
 
 ## Next decision after3155: direct wakeup queueing
 
-The coordinator authorizes another gain-oriented step after recording3155.
+The maintainer authorizes another gain-oriented step after recording3155.
 IPI/transaction fell60.457863%, but TPS did not improve and p50 worsened.
 Next test the second queueing decision, rather than assume more IPI reduction
 guarantees throughput. Frozen try_to_wake_up can call ttwu_queue_wakelist
@@ -62,7 +62,7 @@ Client-origin wakeups retain Native selection.
 Prepare this second source unit through the existing producer, with frozen
 kernel/sched/core.c and kernel/sched/.core.o.cmd. Host dry run passes and the
 replacement signature matches one frozen definition. Queue producer output
-at T/raw/pg-point-read/producer-direct-queue. The current coordinator requests the direct-queueing component against
+at T/raw/pg-point-read/producer-direct-queue. The current maintainer requests the direct-queueing component against
 Native using the existing runner and the same application load/CAL/RES
 metrics. This cohort publishes only ttwu_queue_wakelist; the3155 placement
 comparison and its measured mixed results remain separate.

@@ -58,7 +58,7 @@ intervals. [Measured scope](../../experiments/proto/archive/process-versions/scm
 
 Keep readiness, queued owners and receive status separate under [design
 faithful source semantics and waits](../design.md). The prototype chooses no
-new product API or verifier policy. [AGENTS.md](../../AGENTS.md) requires
+new product API or verifier policy. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires
 faithful Linux behavior and actual execution evidence; compiled socket/wait
 closure remains open in [implementation.md](../../docs/implementation.md).
 

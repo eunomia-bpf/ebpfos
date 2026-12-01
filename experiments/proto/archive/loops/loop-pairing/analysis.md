@@ -52,4 +52,4 @@ Canonical image/library read in place; no whole-image compilation or load.
 
 
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-loop-pairing-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-loop-pairing-20261010.tar.gz); [CSV](cleanup-loop-pairing.csv).
+Full report/reproduction. [Cleanup audit](../../../../../results/docs-cleanup-loop-pairing-20261010.tar.gz); [CSV](cleanup-loop-pairing.csv).

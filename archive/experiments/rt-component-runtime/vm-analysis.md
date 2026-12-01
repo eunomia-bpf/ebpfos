@@ -18,7 +18,7 @@ That makes it a useful first BusyBox-path state component after min/max.
 The last completed table had no current-stage native lowering; its counts
 are not a result for the expanded declared-native population.
 
-The operator's [native-set and assembly-stage decisions](../../docs/native-set.md)
+The maintainer's [native-set and assembly-stage decisions](../../docs/native-set.md)
 apply. This work adds no KOperation, native registration or kernel change.
 The pre-existing documents keep their wording. WK alone owns the full batch;
 RT reads the saved table and extracts only the selected original IR with the

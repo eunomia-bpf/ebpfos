@@ -28,9 +28,9 @@ A copied flag set is inexpensive for isolation but can omit sources, generated c
 
 ## Decision and rule location
 
-The compiler service includes `<sys/ioctl.h>` explicitly; both historical build checks are reported repaired. No guest result follows from that source include. [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) and [Design Compilation/Bootstrap](../../docs/design.md) own current build-versus-execution scope, without creating another header inventory gate. [September 20 compiler-service include repair](https://github.com/eunomia-bpf/ebpfos/commit/23a11d5d13c6a603eca94b0cbe8a534b2d54f435).
+The compiler service includes `<sys/ioctl.h>` explicitly; both historical build checks are reported repaired. No guest result follows from that source include. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Compilation/Bootstrap](../../docs/design.md) own current build-versus-execution scope, without creating another header inventory gate. [September 20 compiler-service include repair](https://github.com/eunomia-bpf/ebpfos/commit/23a11d5d13c6a603eca94b0cbe8a534b2d54f435).
 
-[Design Bootstrap/P8](../../docs/design.md) owns compiled loader dependencies; [AGENTS.md](../../AGENTS.md) requires real execution evidence. The historical nolibc link defect was repaired; full compiled loader closure remains open.
+[Design Bootstrap/P8](../../docs/design.md) owns compiled loader dependencies; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires real execution evidence. The historical nolibc link defect was repaired; full compiled loader closure remains open.
 
 ## Notice it early
 

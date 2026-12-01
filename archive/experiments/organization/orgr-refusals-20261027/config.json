@@ -1,8 +1,8 @@
 {
   "source_checkpoint": "results/wk-20261027T160117Z/compilation-only.jsonl.gz",
   "raw": "results/orgr-nonnull-20261027",
-  "inputs": "/workspaces/.agent-state/ebpfos-lanes/ORGR/inputs/nonnull",
-  "inventory_source": "/workspaces/.agent-state/ebpfos-lanes/ORGR/inputs/nonnull/before",
+  "inputs": "/workspaces/.state/notes/ORGR/inputs/nonnull",
+  "inventory_source": "/workspaces/.state/notes/ORGR/inputs/nonnull/before",
   "frozen": "results/wk-20261027T160117Z/reused-inputs/frozen-names.json",
   "originals": 20965,
   "helpers": 629,

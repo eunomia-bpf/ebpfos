@@ -40,7 +40,7 @@ Native effect summary or ordinary-path instruction is introduced.
 Typed stores, field authority, reference/RCU checks and publication remain.
 This is one generic compiler rule over all qualifying formals and binding
 points, with no production function/type-name rule or manual annotation.
-The Native-effect and general pointer/global lanes are unchanged.
+The Native-effect and general pointer/global workstreams are unchanged.
 
 ## E9 first and the whole callback cohort
 
@@ -185,7 +185,7 @@ contract, general pointer rule, frozen sample, tier decision or design
 file, and runs no whole-kernel build or tools.eval measure.
 
 At turn start no owned scratch remained; current durable inputs and
-other lanes' running/queued inputs were preserved. After every owned job
+other workstreams' running/queued inputs were preserved. After every owned job
 ends, remove only completed rebuildable scratch after checking process
 references. Reclaimed this turn: **76808192 allocated
 bytes**. Earlier-turn and automatic eviction deletions are not counted.
@@ -195,4 +195,4 @@ admissions. Stay on C for direct calls only. Next investigate exact
 cross-namespace callback data-type matching while preserving nominal
 layout, lifetime, argument and effect contracts. The exposed global/
 interior wait-queue producer and field-authority obligations remain with
-their owning lanes. T is finished; variadic work remains stopped.
+their owning workstreams. T is finished; variadic work remains stopped.

@@ -18,7 +18,7 @@ Naming each property makes a comparison reviewable at small documentation cost, 
 
 ## Decision and rule location
 
-The historical claim was narrowed; the native delegation architecture is retired. [Design Safety, Verification and P4/P5](../../docs/design.md) owns today’s actual obligations and [AGENTS.md Safety invariant](../../AGENTS.md) forbids weakened verification and exaggerated proof claims. Complete compiled-kernel safety and behavior remain open.
+The historical claim was narrowed; the native delegation architecture is retired. [Design Safety, Verification and P4/P5](../../docs/design.md) owns today’s actual obligations and [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids weakened verification and exaggerated proof claims. Complete compiled-kernel safety and behavior remain open.
 
 ## Notice it early
 

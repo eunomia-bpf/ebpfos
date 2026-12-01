@@ -20,7 +20,7 @@ An unmodified upstream workload offers greater application fidelity but can rema
 
 ## Decision and rule location
 
-Keep the executed stage and unresolved external outcomes explicit; these retired workloads are not current compiler prerequisites. The historical long-path defect, distributed progress, failed denial and live-network/reference cases remain historically unresolved where the mapping says so. This is an inference about present scope from [design.md](../../docs/design.md), not a repair claim. [AGENTS.md](../../AGENTS.md#execution-evidence) owns current execution evidence.
+Keep the executed stage and unresolved external outcomes explicit; these retired workloads are not current compiler prerequisites. The historical long-path defect, distributed progress, failed denial and live-network/reference cases remain historically unresolved where the mapping says so. This is an inference about present scope from [design.md](../../docs/design.md), not a repair claim. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns current execution evidence.
 
 ## Notice it early
 

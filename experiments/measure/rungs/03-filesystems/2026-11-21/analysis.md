@@ -119,12 +119,12 @@ rebuild. Its own image-inputs.json records AOT6484992B/mtime_ns
 timestamp changed because census1899 rebuilt/relinked Native, after the earlier
 boot comparison. Its worker.log has 2 CC, 8 LD and 0 AR lines (first tokens),
 including `CC arch/x86/boot/compressed/misc.o`, `LD vmlinux.o` and compressed
-kernel/setup links, followed by `BUILD arch/x86/boot/bzImage`; the coordinator
+kernel/setup links, followed by `BUILD arch/x86/boot/bzImage`; the maintainer
 places the relink at 2026-11-21 21:46 UTC. The raw evidence is
 `/workspaces/store/queue/job-1899/trials/1795297331204181211/worker.log`
 (CC/LD lines242–17476, bzImage BUILD at17478). The PHONY `verified-inputs:
 native ...` dependency reached the Native producer during what was intended
-as a retained census. This was a rebuild contrary to the operator's
+as a retained census. This was a rebuild contrary to the maintainer's
 no-rebuilding instruction, not merely an observation timestamp refresh.
 The archived03 set therefore contains the relinked Native. The original
 boot's input observations remain historical and are not replaced; unchanged

@@ -30,7 +30,7 @@ No scheduler component or guest has been launched from this investigation. The f
 
 ## Additional scheduler-source screening after19:05
 
-The stock/profile and repeat-preemption requests were cancelled by the coordinator at19:05; their existing raw records remain. The third scheduler fix remains unfinished, and no scheduler comparison is fabricated from the DNS result.
+The stock/profile and repeat-preemption requests were cancelled by the maintainer at19:05; their existing raw records remain. The third scheduler fix remains unfinished, and no scheduler comparison is fabricated from the DNS result.
 
 A full named-workload scan of the312 retained path records identifies106non-merge sched/core/fair/other sched commits outside sched_ext. Two messages name the tested workload vocabulary:68e37487810a names cyclictest;ee92b7ef4c1e names Clang. The former fixes the later flat-hierarchy update_curr/h_curr path; frozen fair.c and sched.h have0h_curr occurrences and retain find_matching_se. The latter requires absent cache-aware placement and hybrid topology. Neither fixed body repairs the corresponding active frozen implementation. Broader primary searches return PostgreSQL7(including perf-export tooling and non-scheduler memory fixes),schbench0,tbench0,newidle+latency0. These counts describe searches, not scientific coverage or a claim that no qualifying fix exists anywhere.
 

@@ -47,7 +47,7 @@ A typed interface can remain compatible while the old body's nonnull, dereferenc
 
 ## Decision and rule location
 
-[Design P2/P4](../../docs/design.md) requires generic faithful compilation; [AGENTS.md](../../AGENTS.md) forbids bytecode/stub repairs hiding source structure.
+[Design P2/P4](../../docs/design.md) requires generic faithful compilation; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids bytecode/stub repairs hiding source structure.
 
 ## Notice it early
 

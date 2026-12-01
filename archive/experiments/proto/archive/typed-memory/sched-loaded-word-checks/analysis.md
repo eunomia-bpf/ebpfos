@@ -94,7 +94,7 @@ differences are 0–0.078125ns with address work also changing. The earlier
 13.4–24.5ns iteration-budget result covers 16–128 iterations on another image.
 These are window averages, not individual-call tails, additive prices for
 every inserted check, or full scheduler/native body timings. This prototype
-adds no timing study, following the coordinator's code-inspection direction.
+adds no timing study, following the maintainer's code-inspection direction.
 
 ## Handoff to WK
 

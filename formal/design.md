@@ -110,7 +110,7 @@ Where the kernel departs from Cordis's assumptions, and how each departure is ha
 
 ## Paper
 
-The paper is a LaTeX document in [paper/](paper/), aimed at a PL venue. Every theorem in it names its Lean theorem, and nothing is claimed without a checked proof. Lane FORMAL writes it together with the proofs.
+The paper is a LaTeX document in [paper/](paper/), aimed at a PL venue. Every theorem in it names its Lean theorem, and nothing is claimed without a checked proof. Workstream FORMAL writes it together with the proofs.
 
 Sections:
 1. Problem and motivation: the guarantees, and their cost, which is zero run-time overhead.

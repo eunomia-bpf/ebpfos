@@ -20,7 +20,7 @@ Recovering the exact task, base revision, test patch and environment offers high
 
 ## Decision and rule location
 
-Keep adapted smokes, patched-state tests and actual before/after oracles distinct; preserve launcher and semantic failures. Missing official environments and patches remain historically unclosed, rather than today's compiler blockers. [AGENTS.md](../../AGENTS.md#execution-evidence) owns honest execution scope. The published detail remains available through the mapping, without retaining one lesson file for every old replay fixture.
+Keep adapted smokes, patched-state tests and actual before/after oracles distinct; preserve launcher and semantic failures. Missing official environments and patches remain historically unclosed, rather than today's compiler blockers. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution scope. The published detail remains available through the mapping, without retaining one lesson file for every old replay fixture.
 
 ## Notice it early
 

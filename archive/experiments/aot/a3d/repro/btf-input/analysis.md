@@ -26,7 +26,7 @@ branch `ebpfos/v7.1.8` was retained and pushed before the parent updates its git
 ## Real-command validation
 
 The input is the actual failed rebuild's88MB
-`/workspaces/repro-inputs/build/.tmp_vmlinux1`, copied to the lane's owned validation
+`/workspaces/repro-inputs/build/.tmp_vmlinux1`, copied to the workstream's owned validation
 directory. Kbuild's actual expanded variables were obtained from the same
 configured build and Native KCFLAGS using a transient Makefile evaluation target;
 its argv and selected variables are archived. The replay uses the rebuild's own

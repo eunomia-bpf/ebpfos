@@ -4,7 +4,7 @@ Registration count and active invocation count are different lifetime facts. A p
 
 ## What happened
 
-On 2026-10-10 [eaf442fc](https://github.com/eunomia-bpf/ebpfos/commit/eaf442fc) recorded the periodic overlap and staged-release control below. This lane did not rerun it.
+On 2026-10-10 [eaf442fc](https://github.com/eunomia-bpf/ebpfos/commit/eaf442fc) recorded the periodic overlap and staged-release control below. This workstream did not rerun it.
 
 The [native KVM prototype](../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/README.md)
 and [analysis](../../experiments/proto/archive/runtime/posix-timer-periodic-callbacks/analysis.md)

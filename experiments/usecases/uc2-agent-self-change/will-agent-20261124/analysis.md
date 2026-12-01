@@ -167,7 +167,7 @@ guest and 1 GiB overhead, so it needs 19 GiB available. The later observed
 launcher rule was changed. Case5's smaller outside guest may proceed while
 the source review awaits memory; its results cannot establish a candidate gain.
 
-## Further host-prepared versions, coordinator task at 21:00 UTC
+## Further host-prepared versions, maintainer task at 21:00 UTC
 
 The retained profiles supplied three more hypotheses in next-versions.json.
 All samples cover the concurrent guest, so an appearance does not establish
@@ -341,12 +341,12 @@ the missing site correspondence, alongside the outstanding W2/W3 source
 boundaries; this is not a wait for 1465, which has finished.
 
 The earlier decision to require an accepted item19 result before any execution
-was this lane's added restriction. Todo item19 explicitly specifies an
+was this workstream's added restriction. Todo item19 explicitly specifies an
 independent report-only step, without pipeline integration. The ordinary
 verifier has admitted all four r3 versions. The item19 open/rejected findings
 remain reported as such; no checker result, grant or kernel policy is changed.
 
-For the first scoped measurement, the lane selects atime-filter-order-r3
+For the first scoped measurement, the workstream selects atime-filter-order-r3
 after reviewing its retained C against c642: it combines/reorders the same
 flag predicates, adds no shared write, lock, callback or deferred state, and
 preserves current_time, relatime and atime-read order. Concurrent flag changes
@@ -803,7 +803,7 @@ end to end; only the gain is absent.
 
 ## The third cohort, prepared under the item 26 quiet window
 
-While the coordinator's item 26 table holds the host (quiet.lock, from 04:25
+While the maintainer's item 26 table holds the host (quiet.lock, from 04:25
 UTC), no guest job was submitted here. The written work is the next cohort:
 three candidates on the allocator's fast paths, taken from the two retained
 guest profiles (1448 Linux, 1449 libbpf) and stated with their decision rule
@@ -968,7 +968,7 @@ codegen and two functions are refused by the ordinary verifier in both arms.
 
 ## The free_to_pcs cohort runs beside item 26's arm
 
-Job 1638 was force-started at 05:06:30, twenty seconds after the coordinator's
+Job 1638 was force-started at 05:06:30, twenty seconds after the maintainer's
 item 26 arm 1628 started its own guest (05:06:20), because quiet.lock was
 absent at the moment of the check and reappeared immediately afterwards. So for
 this cohort two guests share the host: the item 26 Redis arm and mine, with
@@ -991,10 +991,10 @@ Both facts belong with any number this cohort produces.
 ## Excluded attempt: free_to_pcs cohort job 1638
 
 Job 1638 (`20261125-will-agent-freetopcs-five`) is **excluded**. It was
-force-started at 05:06:30 while the coordinator's quiet.lock was held for the
+force-started at 05:06:30 while the maintainer's quiet.lock was held for the
 item 26 table, twenty seconds after item 26's own arm 1628 started, so its two
 timed guests co-ran and pushed the host to load ~10; item 26's Redis cohort
-was contaminated and VERIFY reruns it as 1646. The coordinator killed 1638 and
+was contaminated and VERIFY reruns it as 1646. The maintainer killed 1638 and
 the runner processes outside the queue (1706331, 1742321, 1743183, 1743184,
 1743202). It reached two arms (pair-00 image and upstream, pair-01 upstream)
 before being killed, so it has no complete pair and no usable measurement.
@@ -1225,7 +1225,7 @@ passes; actual preparation/guest behavior is untested. Apply after the running
 consumers finish, then verify focused preparations. No new readahead run is
 requested: the workload's independent reach limit is unchanged.
 
-Coordinator stopped1742/1743 by job ID and exact runner/guest PIDs at06:41
+Maintainer stopped1742/1743 by job ID and exact runner/guest PIDs at06:41
 (reported06:42; queue end06:40:42). Final stopped records are
 next4-stopped-1742 and next4-stopped-1743. A's two completed candidates have
 zero target counter despite22723/22223 resolver calls; B has no complete
@@ -1362,7 +1362,7 @@ Normal outer restoration is evidenced separately by the loader receipt.
 
 ## Operator median-rule correction (2026-11-27)
 
-The lane-added agreement,magnitude and confirmation gates were never
+The workstream-added agreement,magnitude and confirmation gates were never
 approved. Operator record9b2312e512 and the01:25 instruction replace them
 with the cohort own metric's favourable median paired difference and passing
 integrity/publication/restoration checks. All30 build submissions were

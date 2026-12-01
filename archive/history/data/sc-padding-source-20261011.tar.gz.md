@@ -1,6 +1,6 @@
 # sc-padding-source-20261011.tar.gz
 
-Recorded 2026-10-10 from `results/sc-padding-source-20261011.tar.gz`. Run date 2026-10-11 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-padding-source-20261011.tar.gz`. Run date 2026-10-11 (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -15,7 +15,7 @@ From [archive/experiments/sc-static-calls/PADDING-INPUTS-20261011.md](../../arch
 >
 > Key CSV. Raw query, frozen committed headers,
 > outputs and interrupted log: `results/sc-padding-source-20261011.tar.gz`.
-> Next priority is APIC read/write driver registration, per the coordinator.
+> Next priority is APIC read/write driver registration, per the maintainer.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

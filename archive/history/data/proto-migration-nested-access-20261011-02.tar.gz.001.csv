@@ -67,7 +67,7 @@ migration ownership and readiness to the old accessors that must quiesce.
 The reservation adds atomic reserve/release operations and serializes one
 accessor in this fixture; it establishes no general multi-reader/writer
 protocol, ordinary-call cost, source-lock lowering or code retirement.
-Design replacement safety and AGENTS.md retain the requirements; no new
+Design replacement safety and CONTRIBUTING.md retain the requirements; no new
 product or verifier rule is added.
 
 ## A successful access retry retained an earlier field selection
@@ -97,7 +97,7 @@ owned version protects the demonstrated boundary without extra shared bytes.
 It adds selection work on the retry path; no relative performance is measured.
 Multiple readers/writers, repeated failures, version reuse, source locks/RCU,
 automatic lowering and general retirement remain open. This extends the
-existing migration lesson; design replacement safety and AGENTS.md retain
+existing migration lesson; design replacement safety and CONTRIBUTING.md retain
 the requirements, with no new product or verifier rule.
 
 ## Releasing one writer erased another active reservation
@@ -128,7 +128,7 @@ admitted accesses. Subtracting one reservation protects the measured boundary
 with the same shared record. Only two writers and one migration are measured;
 count overflow, owner death, arbitrary readers/writers, source locks/RCU,
 automatic lowering, relative performance, general access quiescence and code
-retirement remain open. Design replacement safety and AGENTS.md retain the
+retirement remain open. Design replacement safety and CONTRIBUTING.md retain the
 requirements; no new product or verifier rule is added.
 
 ## Releasing a read between field loads changed its result
@@ -158,7 +158,7 @@ against ordinary concurrent writers; none runs between the held pair's loads.
 Only one reader and one migration are measured. Arbitrary readers/writers,
 count overflow, owner death, source locks/RCU, automatic lowering, relative
 performance, general quiescence and code retirement remain open. Design
-replacement safety and AGENTS.md retain the requirements; no new product or
+replacement safety and CONTRIBUTING.md retain the requirements; no new product or
 verifier rule is added.
 "
 proto-migration-nested-access-20261011-02/publication-bases.json.gz,0,json,bases.docs/lessons/masked-pointer-narrow-stack-spill.md,"# Masked pointer words retained a pointer kind before narrow spills
@@ -185,7 +185,7 @@ The earlier cast changed the register kind, while the source's masked numeric ob
 
 ## Options and trade-offs
 
-Widening the store would retain pointer spill form but overwrite bytes the Linux source did not write. Removing the earlier cast may restore an integer kind while making the earlier pointer operation inadmissible. A true source integer extraction can preserve the exact low bits and storage width, provided all later observations and real pointer uses stay intact; generic LLVM value/use analysis costs compiler effort. The historical 32-bit move adds an instruction and truncates upper bits, so its safety depends on the claimed use scope, with no measured runtime benefit. A post-codegen scanner is cheaper than full IR reasoning but its declared proof must not exceed the operations it models. Today [design P2–P4](../design.md) and [AGENTS.md](../../AGENTS.md) require C++ source-faithful lowering and unchanged stock semantics; they exclude the retired arena tier and structure-hiding bytecode repairs. [Historical alternative](https://github.com/eunomia-bpf/ebpfos/commit/d9da97ad80ee1657cde9dde202a7df7e07d1ab9c).
+Widening the store would retain pointer spill form but overwrite bytes the Linux source did not write. Removing the earlier cast may restore an integer kind while making the earlier pointer operation inadmissible. A true source integer extraction can preserve the exact low bits and storage width, provided all later observations and real pointer uses stay intact; generic LLVM value/use analysis costs compiler effort. The historical 32-bit move adds an instruction and truncates upper bits, so its safety depends on the claimed use scope, with no measured runtime benefit. A post-codegen scanner is cheaper than full IR reasoning but its declared proof must not exceed the operations it models. Today [design P2–P4](../design.md) and [CONTRIBUTING.md](../../../CONTRIBUTING.md) require C++ source-faithful lowering and unchanged stock semantics; they exclude the retired arena tier and structure-hiding bytecode repairs. [Historical alternative](https://github.com/eunomia-bpf/ebpfos/commit/d9da97ad80ee1657cde9dde202a7df7e07d1ab9c).
 
 Keeping the exact load permission and every source read/write in the analysis costs more compiler work than classifying a few instruction families, but preserves the true admission and value-use conditions. Treating a bytecode index as the whole operation is cheaper and loses its register operand; preserving the exact value/operand pair prevents scalarizing unrelated live storage. These are source-analysis requirements for today's [C++ Compilation and P3/P4](../design.md), not new signatures, permissions or product checks. The historical interface supplied no performance comparison or complete stock result. For full-width arithmetic, the separate [address-representation lesson](address-representation-substitution.md) owns the kernel fixup's width change; fixing spill kind cannot establish that arithmetic argument.
 
@@ -253,7 +253,7 @@ address protects this measured boundary without another reservation, but
 establishes no transferable permit or general lifetime proof. Only one nested
 call, object and closure are measured. Recursion, exported references, source
 locks/RCU, automatic lowering, relative performance, general quiescence and
-retirement remain open. Design replacement safety and AGENTS.md retain the
+retirement remain open. Design replacement safety and CONTRIBUTING.md retain the
 requirements; no product or verifier rule is added.
 "
 proto-migration-nested-access-20261011-02/publication-bases.json.gz,0,json,appends.docs/lessons/masked-pointer-narrow-stack-spill.md,"
@@ -9641,7 +9641,7 @@ migration ownership and readiness to the old accessors that must quiesce.
 The reservation adds atomic reserve/release operations and serializes one
 accessor in this fixture; it establishes no general multi-reader/writer
 protocol, ordinary-call cost, source-lock lowering or code retirement.
-Design replacement safety and AGENTS.md retain the requirements; no new
+Design replacement safety and CONTRIBUTING.md retain the requirements; no new
 product or verifier rule is added.
 
 ## A successful access retry retained an earlier field selection
@@ -9671,7 +9671,7 @@ owned version protects the demonstrated boundary without extra shared bytes.
 It adds selection work on the retry path; no relative performance is measured.
 Multiple readers/writers, repeated failures, version reuse, source locks/RCU,
 automatic lowering and general retirement remain open. This extends the
-existing migration lesson; design replacement safety and AGENTS.md retain
+existing migration lesson; design replacement safety and CONTRIBUTING.md retain
 the requirements, with no new product or verifier rule.
 
 ## Releasing one writer erased another active reservation
@@ -9702,7 +9702,7 @@ admitted accesses. Subtracting one reservation protects the measured boundary
 with the same shared record. Only two writers and one migration are measured;
 count overflow, owner death, arbitrary readers/writers, source locks/RCU,
 automatic lowering, relative performance, general access quiescence and code
-retirement remain open. Design replacement safety and AGENTS.md retain the
+retirement remain open. Design replacement safety and CONTRIBUTING.md retain the
 requirements; no new product or verifier rule is added.
 
 ## Releasing a read between field loads changed its result
@@ -9732,7 +9732,7 @@ against ordinary concurrent writers; none runs between the held pair's loads.
 Only one reader and one migration are measured. Arbitrary readers/writers,
 count overflow, owner death, source locks/RCU, automatic lowering, relative
 performance, general quiescence and code retirement remain open. Design
-replacement safety and AGENTS.md retain the requirements; no new product or
+replacement safety and CONTRIBUTING.md retain the requirements; no new product or
 verifier rule is added.
 
 ## Nested access during closure changed an admitted outer call
@@ -9768,7 +9768,7 @@ address protects this measured boundary without another reservation, but
 establishes no transferable permit or general lifetime proof. Only one nested
 call, object and closure are measured. Recursion, exported references, source
 locks/RCU, automatic lowering, relative performance, general quiescence and
-retirement remain open. Design replacement safety and AGENTS.md retain the
+retirement remain open. Design replacement safety and CONTRIBUTING.md retain the
 requirements; no product or verifier rule is added.
 "
 proto-migration-nested-access-20261011-02/publication-expected.json.gz,0,json,docs/lessons/masked-pointer-narrow-stack-spill.md,"# Masked pointer words retained a pointer kind before narrow spills
@@ -9795,7 +9795,7 @@ The earlier cast changed the register kind, while the source's masked numeric ob
 
 ## Options and trade-offs
 
-Widening the store would retain pointer spill form but overwrite bytes the Linux source did not write. Removing the earlier cast may restore an integer kind while making the earlier pointer operation inadmissible. A true source integer extraction can preserve the exact low bits and storage width, provided all later observations and real pointer uses stay intact; generic LLVM value/use analysis costs compiler effort. The historical 32-bit move adds an instruction and truncates upper bits, so its safety depends on the claimed use scope, with no measured runtime benefit. A post-codegen scanner is cheaper than full IR reasoning but its declared proof must not exceed the operations it models. Today [design P2–P4](../design.md) and [AGENTS.md](../../AGENTS.md) require C++ source-faithful lowering and unchanged stock semantics; they exclude the retired arena tier and structure-hiding bytecode repairs. [Historical alternative](https://github.com/eunomia-bpf/ebpfos/commit/d9da97ad80ee1657cde9dde202a7df7e07d1ab9c).
+Widening the store would retain pointer spill form but overwrite bytes the Linux source did not write. Removing the earlier cast may restore an integer kind while making the earlier pointer operation inadmissible. A true source integer extraction can preserve the exact low bits and storage width, provided all later observations and real pointer uses stay intact; generic LLVM value/use analysis costs compiler effort. The historical 32-bit move adds an instruction and truncates upper bits, so its safety depends on the claimed use scope, with no measured runtime benefit. A post-codegen scanner is cheaper than full IR reasoning but its declared proof must not exceed the operations it models. Today [design P2–P4](../design.md) and [CONTRIBUTING.md](../../../CONTRIBUTING.md) require C++ source-faithful lowering and unchanged stock semantics; they exclude the retired arena tier and structure-hiding bytecode repairs. [Historical alternative](https://github.com/eunomia-bpf/ebpfos/commit/d9da97ad80ee1657cde9dde202a7df7e07d1ab9c).
 
 Keeping the exact load permission and every source read/write in the analysis costs more compiler work than classifying a few instruction families, but preserves the true admission and value-use conditions. Treating a bytecode index as the whole operation is cheaper and loses its register operand; preserving the exact value/operand pair prevents scalarizing unrelated live storage. These are source-analysis requirements for today's [C++ Compilation and P3/P4](../design.md), not new signatures, permissions or product checks. The historical interface supplied no performance comparison or complete stock result. For full-width arithmetic, the separate [address-representation lesson](address-representation-substitution.md) owns the kernel fixup's width change; fixing spill kind cannot establish that arithmetic argument.
 

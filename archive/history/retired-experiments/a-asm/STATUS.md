@@ -1,4 +1,4 @@
-# Lane A — layer-4 assembly inventory (`archive/history/retired-experiments/a-asm`)
+# Workstream A — layer-4 assembly inventory (`archive/history/retired-experiments/a-asm`)
 
 Outcome: a reproducible inventory of the x86 assembly surface that layer 4
 (machine primitives from `docs/design.md`) has to cover, split by source form
@@ -76,6 +76,6 @@ file. reproduce with
 `python3 archive/history/retired-experiments/a-asm/scan-inline-asm.py [--whole-tree]`, and
 `archive/history/retired-experiments/a-asm/check.sh`.
 
-- [Full method, class rules and limits](../../2026-10-11-lane-a-layer4-assembly-catalog.md)
+- [Full method, class rules and limits](../../2026-10-11-workstream-a-layer4-assembly-catalog.md)
 - `SUMMARY-S.md`, `SUMMARY-C.md`, `SUMMARY-nonarch.md`, `SUMMARY-nonarch-C.md`
 - `SUMMARY-cross-surface.md`, `SUMMARY-form-coverage.md`

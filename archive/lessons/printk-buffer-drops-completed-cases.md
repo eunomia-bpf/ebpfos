@@ -80,7 +80,7 @@ product compiler rule follows.
 The prototype's [runner and extract-only procedure](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/analysis.md)
 use `log_buf_len=1M` and compare retained cases with reported totals. This
 addresses the observed evidence loss rather than adding a product gate.
-[AGENTS.md Execution evidence](../../AGENTS.md) owns honest outcomes,
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest outcomes,
 analysis/CSV publication and raw retention; both original attempts remain.
 
 ## Notice it early

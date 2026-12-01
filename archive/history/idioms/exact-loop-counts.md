@@ -43,7 +43,7 @@ Host tests compare 1,024 variable pointer-loop return values, output buffers
 and guard bytes, including empty and nonempty cases. Data-dependent stops and
 early exits remain unmodified and are also compared. The existing fixed-count
 diagnostic still passes. These bounded host checks do not establish KVM eBPF
-execution or whole-kernel termination; those require the assembly lane's
+execution or whole-kernel termination; those require the assembly workstream's
 separate admission and differential evidence.
 
 The decoded copy's original remaining-count test carries bounds used by

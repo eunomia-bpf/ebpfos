@@ -22,10 +22,13 @@ PX_MAP(uc_px_read,BPF_MAP_TYPE_HASH,struct px_key,struct px_read,PX_SLOTS);
 PX_MAP(uc_px_route,BPF_MAP_TYPE_HASH,u64,struct px_route,2*PX_SLOTS);
 extern long sock_map_update_elem(struct bpf_map *,void *,void *,u64);
 extern void *sock_map_lookup(struct bpf_map *,void *);
+extern long sock_map_delete_elem(struct bpf_map *,void *);
 extern void sk_psock_verdict_data_ready(struct sock *);
 #define px_lookup(map,key) ((void *(*)(const void *,const void *))(unsigned long)BPF_FUNC_map_lookup_elem)(&(map),(key))
 #define px_update(map,key,value,flags) ((long (*)(const void *,const void *,const void *,u64))(unsigned long)BPF_FUNC_map_update_elem)(&(map),(key),(value),(flags))
 #define px_delete(map,key) ((long (*)(const void *,const void *))(unsigned long)BPF_FUNC_map_delete_elem)(&(map),(key))
+/* The map-delete helper is refused on sockmaps in this program type; call the map's own delete. */
+#define px_sock_delete(map,key) sock_map_delete_elem((struct bpf_map *)&(map),(key))
 static __always_inline struct px_key px_key(void *address)
 {
  struct px_key key={.process=task_tgid_nr(current),.address=(unsigned long)address};return key;
@@ -65,7 +68,7 @@ static __always_inline void px_record(struct sock *sk,void *address,int bytes,in
  if(created.slot>=PX_SLOTS)goto refused;
  if(sock_map_update_elem((void *)&uc_px_hold,&created.slot,sk,BPF_NOEXIST))goto refused;
  if(px_update(uc_px_front,&cookie,&created,BPF_NOEXIST)){
-  px_delete(uc_px_hold,&created.slot);goto refused;
+  px_sock_delete(uc_px_hold,&created.slot);goto refused;
  }
  __sync_fetch_and_add(&ctrl->captured,1);
  read.cookie=cookie;read.slot=created.slot;read.bytes=bytes;read.end_seq=tcp_sk(sk)->copied_seq;
@@ -114,7 +117,7 @@ static __always_inline void px_sent(struct sock *back,void *address,size_t size,
  if(!error)error=sock_map_update_elem((void *)&uc_px_sock,&right,back,BPF_NOEXIST);
  if(!error)error=sock_map_update_elem((void *)&uc_px_sock,&left,front,BPF_NOEXIST);
  if(error){
-  px_delete(uc_px_sock,&left);px_delete(uc_px_sock,&right);
+  px_sock_delete(uc_px_sock,&left);px_sock_delete(uc_px_sock,&right);
   px_delete(uc_px_route,&read.cookie);px_delete(uc_px_route,&back_cookie);
   __sync_fetch_and_add(&ctrl->refused,1);
  }else{
@@ -132,7 +135,7 @@ static __always_inline void px_close(struct sock *sk)
 {
  u64 cookie=__sock_gen_cookie(sk);struct px_front *front;
  rcu_read_lock();front=px_lookup(uc_px_front,&cookie);
- if(front){u32 slot=front->slot;px_delete(uc_px_hold,&slot);px_delete(uc_px_front,&cookie);}
+ if(front){u32 slot=front->slot;px_sock_delete(uc_px_hold,&slot);px_delete(uc_px_front,&cookie);}
  px_delete(uc_px_route,&cookie);rcu_read_unlock();
 }
 
@@ -145,7 +148,7 @@ static __always_inline void px_eof(struct sock *sk)
  struct sk_psock *psock;
  rcu_read_lock();route=px_lookup(uc_px_route,&cookie);
  if(!route){rcu_read_unlock();return;}
- slot=route->slot;direction=route->direction;
+ slot=route->slot;direction=route->direction&1;
  target=sock_map_lookup((void *)&uc_px_sock,&slot);
  if(!target){rcu_read_unlock();return;}
  psock=sk_psock_get(target);
@@ -174,4 +177,42 @@ static __always_inline void px_eof(struct sock *sk)
   rcu_read_unlock();sk_psock_put(target,psock);
  }
  sock_put(target);
+}
+
+/* The kernel's is_next_msg_fin assumes the ingress queue is non-empty; the check keeps that
+ * assumption explicit so the queue head and its element index are bounded where they are read. */
+static __always_inline bool px_next_msg_fin(struct sk_psock *psock)
+{
+ struct sk_msg *rx=sk_psock_peek_msg(psock);
+ struct scatterlist *sge;int i;
+ if(!rx)return false;
+ i=rx->sg.start;
+ if(i<0 || i>=NR_MSG_FRAG_IDS)return false;
+ sge=sk_msg_elem(rx,i);
+ if(!sge->length){struct sk_buff *skb=rx->skb;
+  if(skb && TCP_SKB_CB(skb)->tcp_flags & TCPHDR_FIN)return true;}
+ return false;
+}
+
+/* tcp_msg_wait_data with the wait-queue flag updates guarded: sk_wq_raw is non-NULL while a socket
+ * is attached, and the check states that where the pointer is read. */
+static __always_inline void px_wq_bit(struct sock *sk,int nr,bool set)
+{
+ struct socket_wq *wq;
+ if(!sock_flag(sk,SOCK_FASYNC))return;
+ wq=sk->sk_wq_raw;if(!wq)return;
+ if(set)set_bit(nr,&wq->flags);else clear_bit(nr,&wq->flags);
+}
+static __always_inline int px_msg_wait_data(struct sock *sk,struct sk_psock *psock,long timeo)
+{
+ DEFINE_WAIT_FUNC(wait,woken_wake_function);
+ int ret=0;
+ if(sk->sk_shutdown & RCV_SHUTDOWN)return 1;
+ if(!timeo)return ret;
+ add_wait_queue(sk_sleep(sk),&wait);
+ px_wq_bit(sk,SOCKWQ_ASYNC_WAITDATA,true);
+ ret=sk_wait_event(sk,&timeo,!list_empty(&psock->ingress_msg)||!skb_queue_empty_lockless(&sk->sk_receive_queue),&wait);
+ px_wq_bit(sk,SOCKWQ_ASYNC_WAITDATA,false);
+ remove_wait_queue(sk_sleep(sk),&wait);
+ return ret;
 }

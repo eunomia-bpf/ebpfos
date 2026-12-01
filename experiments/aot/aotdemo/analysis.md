@@ -79,7 +79,7 @@ requires `ovl_fsync` itself in the linked AOT entry records.
 These are elapsed intervals from this run, not bare mapping-update latency.
 Selection includes guest verification, JIT, loading, publication and owner
 readiness; rollback includes owner shutdown and detach. Exact nanoseconds
-are retained in `results/aotdemo/final/scope-aot/switches.csv.gz` and the lane CSV.
+are retained in `results/aotdemo/final/scope-aot/switches.csv.gz` and the workstream CSV.
 
 | Check | Result |
 |---|---|
@@ -92,7 +92,7 @@ are retained in `results/aotdemo/final/scope-aot/switches.csv.gz` and the lane C
 
 TEST received the strengthened “per-scope versions on the AOT image”
 function check and exact immutable inputs in
-`/workspaces/.agent-state/ebpfos-lanes/TEST/resume-msg.md`. The test is listed
+`/workspaces/.state/notes/TEST/handoff-note.md`. The test is listed
 in `docs/testing.md`; its code is pushed in `e4de73f54b`.
 
 **Limits.** This is a finite read/fsync workload with unchanged layouts and

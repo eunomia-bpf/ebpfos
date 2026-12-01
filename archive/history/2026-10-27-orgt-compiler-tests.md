@@ -1,6 +1,6 @@
 # Compiler test framework, 2026-10-27
 
-ORGT started edits in componentizer and eval only after both lane STOP files
+ORGT started edits in componentizer and eval only after both workstream STOP files
 were present. Python host tests use the root pytest configuration. Compiler
 regression helpers have no per-file runners or import-time test execution;
 they are registered under LLVM lit and FileCheck. Ownership IR controls use
@@ -108,7 +108,7 @@ classifier test; it is deleted with its reason recorded in the compiler CSV.
 After adding the two prepared-input guest directories, the final shared target
 runs again with `RUN_ID=orgt-final-target-kvm-20261027`: seven real KVM cases
 pass in 79.91 seconds, and seventeen prepared-input cases are skipped. One
-additional missing-input case was added by another lane during this work.
+additional missing-input case was added by another workstream during this work.
 Raw output remains in `results/orgt-final-target-kvm-20261027/`; the
 [final guest CSV](2026-10-27-orgt-final-kvm.csv) records all seven results.
 The fully corrected compiler-root suite is rerun and passes all 38 cases;

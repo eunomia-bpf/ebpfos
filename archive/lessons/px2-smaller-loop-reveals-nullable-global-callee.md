@@ -45,7 +45,7 @@ Linux use of that contract still requires source behavior and every call to
 justify it; this fixture adds no annotation rule or product change.
 The admitted tagged form still costs much more work than scalar addressing.
 No cycles, pointer chains, field authority, object lifetime, Linux lowering,
-lane-U decision or WK gain was measured. Bounded final snapshots establish no
+workstream-U decision or WK gain was measured. Bounded final snapshots establish no
 intermediate-write, fault or concurrent equivalence proof.
 
 Keeping the ordinary global interface preserves its nullable contract but
@@ -60,7 +60,7 @@ trade-offs remain subject to P2–P4/P6 in [design](../../docs/design.md).
 ## Decision and rule location
 
 Faithful compilation and stock semantics stay in [design](../../docs/design.md) and
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 The prototype keeps the ordinary rejection and explicit tagged control separate;
 it adds no compiler annotation rule or product memory-model decision.
 

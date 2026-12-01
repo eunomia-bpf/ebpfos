@@ -21,7 +21,7 @@ Completed L1 WK `222602` joins **1,926 measured members: 795 compiled, 73 admitt
 
 Both L1 cohorts use image `2c01257669ea` / descriptor BTF `e13e42b7c001`, with unchanged limits. Historical stock `162136` records 782 compiled / 73 admitted / 59 closed on image `b068d04e3e74`; it is not a matched compiler/image arm. Frozen membership is never reranked as graphs or verifier inputs change. [STATUS](STATUS.md) and [current counts](STATUS-222602-counts.csv) retain the cohort distinction; [WK analysis/CSV](../../archive/history/wk-runs/wk-20261010T222602Z.md) supplies the completed result.
 
-[Previous CORE/STATUS](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-222602-join) preserve older graph, prior-plugin, stock-selected and driver-repair claims. The original SCC bitsets agreed with independent traversal of 31 image roots; this was report validation, not execution or semantic equivalence.
+Previous CORE/STATUS preserve older graph, prior-plugin, stock-selected and driver-repair claims. The original SCC bitsets agreed with independent traversal of 31 image roots; this was report validation, not execution or semantic equivalence.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | ---: | --- |

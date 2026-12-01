@@ -23,7 +23,7 @@ Optimization removed the ordinary formal's executable use without removing its p
 
 ## Decision and rule location
 
-The recovery is in [value_debug.h](https://github.com/eunomia-bpf/ebpfos/blob/f8027272/tools/componentizer/component_link/value_debug.h), declaration preservation in [batch_units.cpp](https://github.com/eunomia-bpf/ebpfos/blob/f8027272/tools/componentizer/whole_kernel/batch_units.cpp), and the contract in [unions-bitfields.md](../history/idioms/unions-bitfields.md). [Design.md](../../docs/design.md#verification) and [AGENTS.md](../../AGENTS.md) retain static checking and faithful source compilation. WK gain remains pending; pointer-provenance work remains held in the cited report.
+The recovery is in [value_debug.h](https://github.com/eunomia-bpf/ebpfos/blob/f8027272/tools/componentizer/component_link/value_debug.h), declaration preservation in [batch_units.cpp](https://github.com/eunomia-bpf/ebpfos/blob/f8027272/tools/componentizer/whole_kernel/batch_units.cpp), and the contract in [unions-bitfields.md](../history/idioms/unions-bitfields.md). [Design.md](../../docs/design.md#verification) and [CONTRIBUTING.md](../../CONTRIBUTING.md) retain static checking and faithful source compilation. WK gain remains pending; pointer-provenance work remains held in the cited report.
 
 ## Notice it early
 

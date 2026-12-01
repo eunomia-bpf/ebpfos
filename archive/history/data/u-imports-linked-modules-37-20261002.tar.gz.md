@@ -1,6 +1,6 @@
 # u-imports-linked-modules-37-20261002.tar.gz
 
-Recorded 2026-10-10 from `results/u-imports-linked-modules-37-20261002.tar.gz`. Run date 2026-10-02 (name); lane U; stored allocation 790,528 bytes.
+Recorded 2026-10-10 from `results/u-imports-linked-modules-37-20261002.tar.gz`. Run date 2026-10-02 (name); workstream U; stored allocation 790,528 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

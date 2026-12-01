@@ -1,6 +1,6 @@
 # sch-compiler-tools-20261017-13
 
-Recorded 2026-10-10 from `results/sch-compiler-tools-20261017-13`. Run date 2026-10-17 (name); lane SCH. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sch-compiler-tools-20261017-13`. Run date 2026-10-17 (name); workstream SCH. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

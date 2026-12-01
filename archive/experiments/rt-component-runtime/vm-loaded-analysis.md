@@ -50,7 +50,7 @@ The two registrations describe mapping-add and mapping-remove source call sites.
 This Linux function registers no callbacks, timers or work. Complete source
 registration/producer discovery, all real process objects and live caller/context
 closure remain open. The project adds no KOperation, native-set entry, kernel
-change or whole-image batch. The operator's native-set stage is unchanged.
+change or whole-image batch. The maintainer's native-set stage is unchanged.
 
 ## KVM execution
 

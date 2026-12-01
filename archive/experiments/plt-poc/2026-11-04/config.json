@@ -34,7 +34,7 @@
   ],
   "commands": {
     "objects": "make -C kernel O=/workspaces/plt-inputs/build LLVM=-18 -j2 kernel/ebpfos/function_entries.o kernel/ebpfos/rule_tasks.o kernel/ebpfos/views.o kernel/ebpfos/kernel_rule.o arch/x86/entry/syscall_64.o kernel/fork.o",
-    "function_check": "EBPFOS_AOTDEMO_LINKER=/workspaces/plt-inputs/image-link EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs EBPFOS_AOTDEMO_BTF=/workspaces/plt-inputs/aot.vmlinux /workspaces/.agent-state/full-test/venv/bin/python -m pytest --guest --kernel-image=/workspaces/plt-inputs/aot.bzImage --guest-results=results/plt-poc-2026-11-04/containers -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image"
+    "function_check": "EBPFOS_AOTDEMO_LINKER=/workspaces/plt-inputs/image-link EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs EBPFOS_AOTDEMO_BTF=/workspaces/plt-inputs/aot.vmlinux python3 -m pytest --guest --kernel-image=/workspaces/plt-inputs/aot.bzImage --guest-results=results/plt-poc-2026-11-04/containers -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image"
   },
   "paired_boots_minimum": 5,
   "iterations_per_case_minimum": 1000000,

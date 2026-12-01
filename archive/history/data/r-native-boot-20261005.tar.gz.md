@@ -1,6 +1,6 @@
 # r-native-boot-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/r-native-boot-20261005.tar.gz`. Run date 2026-10-05 (name); lane R; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/r-native-boot-20261005.tar.gz`. Run date 2026-10-05 (name); workstream R; stored allocation 4,096 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

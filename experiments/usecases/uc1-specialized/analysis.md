@@ -8,7 +8,7 @@ that image, arbitrary pathname/request selection or a Native-beating gain.
 See the current-minimal section and
 [its handle rows](minimal-file-switch-results-20261119.csv).
 
-The current coordinator order is network, complete isolation, then file systems,
+The current maintainer order is network, complete isolation, then file systems,
 with each configuration measured and retained before the next build. Full
 application controls are prepared for isolation with separate Native/AOT
 packages and a staged observer; these consumers finish before isolation is
@@ -22,7 +22,7 @@ benchmark settings stay unchanged.
 
 ## Case study 4 retained evidence closeout at 08:28, November 19
 
-The November 19 08:28 coordinator order then stopped rebuilding and rung
+The November 19 08:28 maintainer order then stopped rebuilding and rung
 switches. Isolation readers 1572–1574 and their preceding recovery chain
 never executed and are closed. The current minimal compiled image and
 network Native cannot supply the missing isolation confirmation. This
@@ -312,11 +312,11 @@ The continuation in plan.md compiled the identical ten retained inputs using `/w
 
 All ten compile, package, load at the trusted tier and pass the existing scoped functional/restoration checks in one completed guest. [admission-retry.csv](admission-retry.csv) retains each normal rejection and terminal status. Read/write still reject native sequences; their retained lowered IR identifies the runtime_ptr_USER_PTR_MAX captured-value obligation. RPC and sync now clear their earlier native-sequence barrier and reject incomplete native memory contracts, first put_pid and ovl_path_type respectively. Metadata still first rejects do_getname's incomplete memory contract. Thus the generic typed-current-task repair makes source progress but no UC1 body becomes verified. This is dependency-only follow-up, not a new performance result or replacement for the independently reviewed latency cohort. Raw output is results/uc1-specialized/admission-20261103; exact inputs, compiled/prepared artifacts and launch remain under /workspaces/uc1-inputs/admission-20261103. No latency sample was changed or rerun.
 
-The operator subsequently redirected this lane to generic AOT/compiler cost repair (commit prefix CODEGEN). Stop fixed-argument cases; return to specialization only after a measured real-workload gain and normal verifier admission.
+The operator subsequently redirected this workstream to generic AOT/compiler cost repair (commit prefix CODEGEN). Stop fixed-argument cases; return to specialization only after a measured real-workload gain and normal verifier admission.
 ## Whole private chain, measured 2026-11-10
 
 The five fixed-argument cases above answer a narrower question than the
-operator's use case: they freeze a scalar on one function, and an AOT cost of
+maintainer's use case: they freeze a scalar on one function, and an AOT cost of
 the whole path swamps the saving. A whole private call chain is a different
 test, and it is now measured end to end on real KVM boots.
 
@@ -772,7 +772,7 @@ retains helper diagnostics on the existing guest console; bounded control
 1285 is the next diagnostic. Current application publication remains proven
 separately from that unfinished file-choice assertion.
 
-The coordinator's November 20 12:00 UTC kernel/compiler freeze is observed.
+The maintainer's November 20 12:00 UTC kernel/compiler freeze is observed.
 The previously failed dependency chain was replaced by producer 1256 and
 real image controls 1271; old failed/stashed IDs are not revived. Per-request
 handoff, actual file-choice proof and a positive specialized-body comparison
@@ -1360,7 +1360,7 @@ prepare calls rt_operations_map_create, and kernel/kernel/bpf/syscall.c's
 map_create permission switch has no BPF_MAP_TYPE_OPERATIONS case. Its
 default warns and retains err=-EPERM before ops->map_alloc. Kernel commit
 1627290124 removed that case with the capability gate; old7538567c23 has
-it. The November22 operator instruction now requests a map_create component version with that one case restored, published through the existing global live entry mechanism while the image stays frozen. No new admission gate or image/Native rebuild is needed for that experiment. Its host evidence and pending preparation are in [map-create-20261122/analysis.md](map-create-20261122/analysis.md); actual publication remains to be measured. The older failed operations-map runs above remain unchanged.
+it. The November22 maintainer instruction now requests a map_create component version with that one case restored, published through the existing global live entry mechanism while the image stays frozen. No new admission gate or image/Native rebuild is needed for that experiment. Its host evidence and pending preparation are in [map-create-20261122/analysis.md](map-create-20261122/analysis.md); actual publication remains to be measured. The older failed operations-map runs above remain unchanged.
 
 All six attempts used the same retained relink1804 images: Native5006336B/
 mtime1795211259818360614ns, AOT6685696B/1795245295036380412ns. The new

@@ -52,7 +52,7 @@ and added remainder control flow. Execution cycles and verification time
 were not measured. The native comparisons cover this pure scalar fixture,
 not preservation of intermediate stores, faults, callbacks, early exits
 or ordering in real Linux loops. No product rule or WK gain follows.
-[AGENTS.md](../../AGENTS.md) and [design P2–P4 and Measurement](../../docs/design.md)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design P2–P4 and Measurement](../../docs/design.md)
 own semantic preservation, unchanged stock limits and evidence scope;
 the prototype implements no product rule.
 
@@ -132,7 +132,7 @@ decision nor the relative cost of sixteen/thirty-two groups at a common
 wider bound. Cycles and verification time were not measured. Pure scalar
 comparisons do not justify transformations of intermediate stores, faults,
 callbacks, exits or ordering in Linux loops. No product rule or WK gain
-follows. [AGENTS.md](../../AGENTS.md) and
+follows. [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P2–P4 and Measurement](../../docs/design.md) own semantic preservation,
 unchanged stock limits and evidence scope. The prototype supplies no product lowering.
 

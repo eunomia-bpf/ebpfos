@@ -1,6 +1,6 @@
 # Ops-table packages
 
-`generate.py` joins an ops table in lane P's `p-plan-1` contract to the pinned
+`generate.py` joins an ops table in workstream P's `p-plan-1` contract to the pinned
 kernel's raw BTF. BTF supplies member offsets and callable prototypes; the
 planner supplies the exact table initializer targets; the generated route
 header supplies runtime method numbers. The result records the BTF member

@@ -25,7 +25,7 @@ Pruning unused accessors has low effort but cannot remove all linear growth. Sha
 
 ## Decision and rule location
 
-The historical route shared typed accessors and kept failed complete selections visible. That native interface was retired in the [removal record](../history/2026-10-06-transitional-removal.md). [Design component calls](../../docs/design.md) owns compiled typed exports; [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and budgets. The native registration mechanism is **retired**; full compiled composition remains **open**, inferred from today's plan.
+The historical route shared typed accessors and kept failed complete selections visible. That native interface was retired in the [removal record](../history/2026-10-06-transitional-removal.md). [Design component calls](../../docs/design.md) owns compiled typed exports; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics and budgets. The native registration mechanism is **retired**; full compiled composition remains **open**, inferred from today's plan.
 
 ## Notice it early
 
@@ -91,7 +91,7 @@ The initial XADD image returned `xadd_register=-7` (E2BIG): duplicate syscall/ra
 
 ## Open-boundary bulk registration, 2026-10-14
 
-The operator's later [open BusyBox boundary](../history/2026-10-28-native-set.md#open-boundary-for-busybox-operator-decision-2026-10-14)
+The maintainer's later [open BusyBox boundary](../history/2026-10-28-native-set.md#open-boundary-for-busybox-operator-decision-2026-10-14)
 authorizes a generic allocation-sized ordinary kfunc registry. This supersedes
 the historical fixed-table decision above for ordinary registrations; it does
 not change verifier budgets, per-program kfunc descriptors, KOperation bounds,

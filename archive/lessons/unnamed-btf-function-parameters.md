@@ -17,7 +17,7 @@ retains named parameter variables and debug values for its export and context
 root. Debug values belong before block terminators; LLVM module verification
 caught an after-terminator insertion during this repair, before any guest.
 The failed runs remain in `results/v-l5-group/guest02/` and `prepare05.log`;
-the lane CSV records the corrected KVM result. This repairs the generated interface and
+the workstream CSV records the corrected KVM result. This repairs the generated interface and
 supplies no general population ownership or layout-safety proof.
 
 ## Joined source callbacks, 2026-10-17

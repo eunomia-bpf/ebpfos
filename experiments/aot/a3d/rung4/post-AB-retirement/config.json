@@ -4,7 +4,7 @@
   "reason": "Canonical A and complete production B already terminal/pass",
   "acceptance": "results/rung4-isolation/full-source/rung4-acceptance.json",
   "pause_attribution": "results/rung4-isolation/full-source/external-pause-observation-20261104T1238.json",
-  "coordinator_guard_log": "/workspaces/.agent-state/claude/vol-throttle.log",
+  "coordinator_guard_log": "/workspaces/.state/work/vol-throttle.log",
   "retirements": [
     "results/rung4-isolation/full-source/post-AB-kbuild-retirement.json",
     "results/rung4-isolation/full-source/prepared-load-ir-retirement.json"

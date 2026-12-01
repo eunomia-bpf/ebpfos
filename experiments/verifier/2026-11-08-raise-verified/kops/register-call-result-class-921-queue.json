@@ -15,7 +15,7 @@
       "RUNG=04-isolation",
       "REV=33789b22de5334550001f28eca4fec1fce2a607b",
       "JOBS=16",
-      "PYTHON=/workspaces/.agent-state/full-test/venv/bin/python",
+      "PYTHON=python3",
       "MAKEFILES=/workspaces/repository/verifier/tools/componentizer/effects/kops.mk",
       "KOPS_RUN=register-call-result-c-descriptions-20261117",
       "KOPS_OPERATION_INPUTS=/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-layout-annotated-fields-20261117/verification",

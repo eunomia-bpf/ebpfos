@@ -204,7 +204,7 @@ An interrupt after the first checkpoint retains entries.csv and progress.json
 without a final measurement receipt; superseded rows remain as raw evidence
 instead of becoming a new guest's cached verdicts. The batch receipt records
 the kernel image's file identity, and a census keeps that one Native input
-throughout: the coordinator's November 16 instruction queues subsequent
+throughout: the maintainer's November 16 instruction queues subsequent
 Native rebuilds after the census job.
 
 `verified-census` depends on `verified-package`, and a package run writes

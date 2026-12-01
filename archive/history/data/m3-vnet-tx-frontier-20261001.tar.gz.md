@@ -1,6 +1,6 @@
 # m3-vnet-tx-frontier-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/m3-vnet-tx-frontier-20261001.tar.gz`. Run date 2026-10-01 (name); lane M3; stored allocation 552,960 bytes.
+Recorded 2026-10-10 from `results/m3-vnet-tx-frontier-20261001.tar.gz`. Run date 2026-10-01 (name); workstream M3; stored allocation 552,960 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

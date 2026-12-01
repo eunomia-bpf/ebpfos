@@ -50,7 +50,7 @@ Unrelated high flag bits are present on alternating entries. All links and
 non-NULL object pointers are valid; the native controller never calls an
 empty-list iterator with NULL `v`.
 
-## Exact transformation for lane U
+## Exact transformation for workstream U
 
 Blocks below are numbered in source order by `shape.cpp`; their names do not
 select a product rule. The loop header is **`t_next.8193.bb.1`** and its latch

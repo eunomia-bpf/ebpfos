@@ -18,7 +18,7 @@ Binding every recorded map address is conservative but can demand irrelevant sta
 
 ## Decision and rule location
 
-The [archived placer](https://github.com/eunomia-bpf/ebpfos/blob/ee666414d4283a216fdb50a1c636c683caccdfbd/tools/component-gen/upstream_jit_segment.py) adopted the restricted unobservable classification and kept native bytes unchanged on that branch. [Design P2/P3/P4](../../docs/design.md) and [AGENTS.md Safety invariant](../../AGENTS.md) own current semantic fidelity and admission. The archive's synthetic fixture is closed as a local control; complete compiler/native effect reasoning and actual current admission remain open. This does not authorize post-codegen rewriting or weakened verifier semantics.
+The [archived placer](https://github.com/eunomia-bpf/ebpfos/blob/ee666414d4283a216fdb50a1c636c683caccdfbd/tools/component-gen/upstream_jit_segment.py) adopted the restricted unobservable classification and kept native bytes unchanged on that branch. [Design P2/P3/P4](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own current semantic fidelity and admission. The archive's synthetic fixture is closed as a local control; complete compiler/native effect reasoning and actual current admission remain open. This does not authorize post-codegen rewriting or weakened verifier semantics.
 
 ## Notice it early
 

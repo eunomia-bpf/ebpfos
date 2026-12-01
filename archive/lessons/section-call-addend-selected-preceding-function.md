@@ -20,7 +20,7 @@ Selecting the containing function is inexpensive but changes Linux's call target
 
 ## Decision and rule location
 
-The historical relocation decoder was repaired, and the v50 source-loop diagnosis was superseded. [Design Compilation and typed calls](../../docs/design.md) requires faithful compiler-produced call edges; [AGENTS.md](../../AGENTS.md) excludes bytecode rewrites hiding source structure. The rule is to preserve the actual source callee and relocation meaning, not add a function-specific exception. Complete faithful call/loop admission remains **open**, as distinct from this recorded decoder fix. [Contemporary outcome](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c0f330eed51a8807a3f99d/docs/implementation.md).
+The historical relocation decoder was repaired, and the v50 source-loop diagnosis was superseded. [Design Compilation and typed calls](../../docs/design.md) requires faithful compiler-produced call edges; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes bytecode rewrites hiding source structure. The rule is to preserve the actual source callee and relocation meaning, not add a function-specific exception. Complete faithful call/loop admission remains **open**, as distinct from this recorded decoder fix. [Contemporary outcome](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c0f330eed51a8807a3f99d/docs/implementation.md).
 
 ## Notice it early
 

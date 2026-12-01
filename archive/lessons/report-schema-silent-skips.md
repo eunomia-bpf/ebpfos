@@ -28,7 +28,7 @@ Accepting every unknown table hides malformed or stale inputs. Hard-coding one n
 
 ## Decision and rule location
 
-The historical report reader retained both formats and explicit parse failures. Its native-package evidence bindings were later removed as [the archived STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) explains. [AGENTS.md](../../AGENTS.md) owns honest failures and C++ product compilation; [Design measurement](../../docs/design.md) owns actual comparable counts. Current report failures should remain unknown rather than silently reducing the claim.
+The historical report reader retained both formats and explicit parse failures. Its native-package evidence bindings were later removed as [the archived STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) explains. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures and C++ product compilation; [Design measurement](../../docs/design.md) owns actual comparable counts. Current report failures should remain unknown rather than silently reducing the claim.
 
 ## Notice it early
 

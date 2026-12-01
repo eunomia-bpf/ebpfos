@@ -177,4 +177,4 @@ python3 experiments/proto/archive/loops/strnchr-local-spill-values/extract.py --
 Compressed raw: `results/proto-strnchr-local-values-20261014-preflight/` and
 `-01/`. Both preparations and the first KVM pair pass. `--source` can reuse
 the small compressed selected module. Canonical IR/BTF/images stay in place.
-Temporary work directories are removed; no lane build tree is created.
+Temporary work directories are removed; no workstream build tree is created.

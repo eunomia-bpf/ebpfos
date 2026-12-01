@@ -56,7 +56,7 @@ Using the existing named-body fields is a small reporting correction and preserv
 
 ## Decision and rule location
 
-The corrected saved-record audit and its failed first attempt remain with the primary analysis. [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns honest claims and retained extracts; WK's existing verdict parser owns the named-body fields. This adds no product gate or parallel verifier.
+The corrected saved-record audit and its failed first attempt remain with the primary analysis. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest claims and retained extracts; WK's existing verdict parser owns the named-body fields. This adds no product gate or parallel verifier.
 
 ## Notice it early
 

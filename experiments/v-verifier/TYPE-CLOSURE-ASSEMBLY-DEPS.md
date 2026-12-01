@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-assembly-closure-20261007/final-unit`, `results/v-rcu-ordered-count-machinedeps-20261007`, [results/v-assembly-deps-archives-20261007.json (record)](../../archive/history/data/v-assembly-deps-archives-20261007.json.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-assembly-deps).
+Full technical record and rounds.

@@ -29,7 +29,7 @@ implementation, consistent with [design native oracle](../../docs/design.md).
 ## Decision and rule location
 
 The native fixture uses the current file-operation API.
-[AGENTS.md](../../AGENTS.md) owns evidence scope: the failed host build remains
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope: the failed host build remains
 diagnostic, never a KVM result. [Actual source and repair](https://github.com/eunomia-bpf/ebpfos/commit/efc6267c).
 
 ## Notice it early

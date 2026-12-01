@@ -1,6 +1,6 @@
 # sc-assembly-callers-20261012T020615Z.tar.gz
 
-Recorded 2026-10-10 from `results/sc-assembly-callers-20261012T020615Z.tar.gz`. Run date 2026-10-12T02:06:15Z (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-assembly-callers-20261012T020615Z.tar.gz`. Run date 2026-10-12T02:06:15Z (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

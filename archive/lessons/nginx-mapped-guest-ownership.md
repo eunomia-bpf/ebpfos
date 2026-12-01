@@ -20,7 +20,7 @@ Using `user root;` made this narrow pathname/reload fixture executable at little
 
 ## Decision and rule location
 
-The historical configuration sets its fixture UID explicitly. Current execution-claim scope lives in [AGENTS.md](../../AGENTS.md).
+The historical configuration sets its fixture UID explicitly. Current execution-claim scope lives in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Notice it early
 

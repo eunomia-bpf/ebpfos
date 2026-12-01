@@ -15,5 +15,5 @@
   "prepare_config": "results/autobind-l9/holder-pipeline/final-compile-config.json",
   "selection": "compile_components changed_members=[v_ops_constant_result], all discovered holders",
   "unit_commands": "results/autobind-l9/holder-pipeline/unit-commands.json",
-  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/holder-pipeline flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/holder-pipeline/kvm"
+  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/holder-pipeline flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/holder-pipeline/kvm"
 }

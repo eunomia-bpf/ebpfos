@@ -65,7 +65,7 @@ Odd-first saves code and stack here but spends more stock-verifier work; odd-fin
 
 ## Decision and rule location
 
-This remains a bounded prototype under its [README](../experiments/proto/archive/loops/bpf-loop-paired-odd-placement/README.md), rather than a product preference for either placement. [Design](../../docs/design.md) owns faithful compilation and stock admission; [AGENTS.md](../../AGENTS.md) owns honest measurement. Whole-image WK attribution remains separate.
+This remains a bounded prototype under its [README](../experiments/proto/archive/loops/bpf-loop-paired-odd-placement/README.md), rather than a product preference for either placement. [Design](../../docs/design.md) owns faithful compilation and stock admission; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest measurement. Whole-image WK attribution remains separate.
 
 ## Notice it early
 

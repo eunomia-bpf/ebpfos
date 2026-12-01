@@ -24,7 +24,7 @@ layout and offset; no source expression supplies those capabilities by itself.
 Typed stores, field/write authority, lifetime and tier rules are unchanged.
 Rejected functions remain trusted. VERIFY's active reader/import work was
 checked before this E repair; provider/callback propagation sites are left to
-that lane. No P repair was taken.
+that workstream. No P repair was taken.
 
 ## Controlled replay and validation
 
@@ -56,7 +56,7 @@ records the commands and retained logs.
 The Workspace connection subsequently dropped. The retained preparation and
 all 55 replay receipts were already complete. A replacement Workspace Pod on
 `will` started at 2026-11-03 21:26:44 UTC; the matching persistent volume and
-checkout survived. This lane performed no restart or runtime configuration
+checkout survived. This workstream performed no restart or runtime configuration
 change. Only completed receipts count; no interrupted attempt receives credit.
 
 ## Successors and next work
@@ -80,6 +80,6 @@ elsewhere. The reachability estimate's forbidden shortcuts remain forbidden.
 
 Cleanup reclaimed **32,104,448 allocated bytes** this step from owned superseded
 trial outputs after live-owner checks. Current replay inputs, final tests,
-raw receipts and other lanes' files remain. The owned input tree was
+raw receipts and other workstreams' files remain. The owned input tree was
 10,550,513,664 allocated bytes during the replay, below the 15 GB allowance.
 See [cleanup.json](cleanup.json). Prior turns' reclaimed bytes are not counted.

@@ -28,7 +28,7 @@ the common named service in this compiled guest. Both mmap versions retain
 compiled original `ksys_mmap_pgoff`; munmap still uses checked native
 `__vm_munmap`. This step builds the controller and workload, not new original
 Linux bodies. Frozen control-plane base is `39c8e7b8403c34e77044cc455d093f748ae50ccc`
-plus the five owned code overlays retained in the input archive. Other lanes'
+plus the five owned code overlays retained in the input archive. Other workstreams'
 uncommitted files are excluded. Actual object hashes and build commands are
 retained. [Bodies](../../archive/experiments/rt-live/memory-retirement-20261019-01-data/body-artifacts.csv),
 [build results](../../archive/experiments/rt-live/memory-retirement-20261019-01-data/builds.csv).

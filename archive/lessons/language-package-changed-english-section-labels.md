@@ -16,7 +16,7 @@ Remove an unused language package or explicitly configure the intended labels, w
 
 ## Decision and rule location
 
-The historical English build removed ctex. [AGENTS.md Rule hygiene](../../AGENTS.md) keeps retrospective failures in lessons and current product work in [implementation.md](../../docs/implementation.md); this creates no product gate.
+The historical English build removed ctex. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps retrospective failures in lessons and current product work in [implementation.md](../../docs/implementation.md); this creates no product gate.
 
 ## Notice it early
 

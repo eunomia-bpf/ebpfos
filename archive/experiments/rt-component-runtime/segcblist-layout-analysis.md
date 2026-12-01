@@ -157,7 +157,7 @@ failure and retry. The broad closed interval also includes cancellation,
 reference/default refusals, test observation and resumed old work, while
 excluding preparation. Ordinary request timing includes test-run transport,
 entry observations, clocks and scheduling. These concurrently loaded guests
-and other lanes share the host; no speed ranking or isolated switching-cost
+and other workstreams share the host; no speed ranking or isolated switching-cost
 claim follows. The unchanged regression eBPF publication/ordinary medians are
 6.650/3.750 µs, demonstrating why timings must retain their execution context.
 Source members have no runtime lookup or switching counter on their call path;
@@ -169,5 +169,5 @@ Those calls are not redirected by this private test. Live caller binding,
 RCU callback producer/effect closure, general heap/reference/type-user discovery,
 full-context quiescence and physical reclamation remain open. Only the owned
 container layout changes here; original Linux types and bodies remain intact.
-The operator's 80% BusyBox-path execution metric receives no additional credit
+The maintainer's 80% BusyBox-path execution metric receives no additional credit
 from this contained-layout step.

@@ -16,7 +16,7 @@ Direct calls keep small shared code but retain the actual JIT boundary. Inlining
 
 ## Decision and rule location
 
-[Design Performance](../../docs/design.md) owns direct calls, inlining and measured cost; [AGENTS.md](../../AGENTS.md) forbids a project JIT and owns honest scope.
+[Design Performance](../../docs/design.md) owns direct calls, inlining and measured cost; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids a project JIT and owns honest scope.
 
 ## Notice it early
 

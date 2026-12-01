@@ -20,7 +20,7 @@ instruction counts or a speedup. [Actual loaded bodies](../safety/linked-coverag
 RT's [pcpu instruction readback](../../rt-live/log-retry8459-analysis.md)
 retains97 JIT versus 64 native static root instructions and their complete
 attribution; none is removed by this evaluation. Full caller-path costs
-remain open under the operator's timing-study stop.
+remain open under the maintainer's timing-study stop.
 
 Raw: `results/ev-eval-20261017-38/`. [Runner](../linked_coverage_run.py),
 [reader](../linked_coverage_report.py). Two real four-vCPU/2-GiB KVM boots,

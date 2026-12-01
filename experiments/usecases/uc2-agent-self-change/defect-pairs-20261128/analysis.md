@@ -56,7 +56,7 @@ Every open pair, its before/after verdict and its named cause: [open-corresponde
 
 ## Limits
 
-26 pairs: older verdict log unavailable (raw path absent). Step 2 is closed as unavailable on the coordinator instruction of 2026-11-29 12:40 UTC. Retrieved logs remain `0/26`; admission records are retained separately and do not replace the original census logs.
+26 pairs: older verdict log unavailable (raw path absent). Step 2 is closed as unavailable on the maintainer instruction of 2026-11-29 12:40 UTC. Retrieved logs remain `0/26`; admission records are retained separately and do not replace the original census logs.
 
 18 pairs retain named load causes. The 54 open correspondences comprise 36 refused-before locations without a completed mapping and 18 undetermined before verdicts. They are not counted as confirmed matches or as confirmed nonmatches.
 

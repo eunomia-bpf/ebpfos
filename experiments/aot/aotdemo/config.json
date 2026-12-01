@@ -49,7 +49,7 @@
   "final_pytest": "results/aotdemo/final.log",
   "host_checks": "results/aotdemo/repaired-focused-unit.log",
   "report": "experiments/aot/aotdemo/analysis.md",
-  "test_handoff": "/workspaces/.agent-state/ebpfos-lanes/TEST/resume-msg.md",
+  "test_handoff": "/workspaces/.state/notes/TEST/handoff-note.md",
   "image_scope": "SECTION configuration extended for containers; startup class and original overlay fsync in AOT eBPF; not a repeat of the full SECTION AOT cohort",
   "partial_source_status": "Extra full-source extraction and suffix attempt interrupted; retained only as incomplete diagnostic inputs; no compiler memory fix landed",
   "current_control": {

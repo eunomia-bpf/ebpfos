@@ -31,7 +31,7 @@ Explicit entry-name or identifier-prefix edits cost little orchestration work an
 
 ## Decision and rule location
 
-The corrected fixture source and [prototype runner](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/run.py) retain the intended names and `uint32_t`. [AGENTS.md](../../AGENTS.md) owns truthful build/execution scope. No compiler rule or new gate follows from a harness rename.
+The corrected fixture source and [prototype runner](../../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/run.py) retain the intended names and `uint32_t`. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful build/execution scope. No compiler rule or new gate follows from a harness rename.
 
 ## Notice it early
 

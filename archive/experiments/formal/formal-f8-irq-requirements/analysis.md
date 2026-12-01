@@ -72,7 +72,7 @@ complete lifetime derivation remain open. A complete summary still needs
 faithful source capture and complete opaque Native effects. No verifier,
 program tier or ordinary call-path instruction changes. This is focused F8
 mechanism evidence, with no whole-image gain or coverage claim. MEASURE owns
-program-context parity and failure ranking; the coordinator owns the full
+program-context parity and failure ranking; the maintainer owns the full
 hourly suite.
 
 Conclusion: both source IRQ-state assertions now become ordered, checked

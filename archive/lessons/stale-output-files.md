@@ -14,11 +14,11 @@ The C++ pass emitted candidate output only when input existed, without removing 
 
 ## Options and trade-offs
 
-Always creating new directories reduces stale risk but adds disk/output overhead. Reuse is efficient if optional outputs are explicitly removed when not produced. Broad deletion risks unrelated or other-lane files. Removing only owned stale output costs small reporting work and preserves Linux behavior, unchanged stock-verifier outcomes and truthful measurement without adding an admission gate. No runtime performance improvement was measured. [Repair and retained-file control](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89), [Design Measurement](../../docs/design.md).
+Always creating new directories reduces stale risk but adds disk/output overhead. Reuse is efficient if optional outputs are explicitly removed when not produced. Broad deletion risks unrelated or other-workstream files. Removing only owned stale output costs small reporting work and preserves Linux behavior, unchanged stock-verifier outcomes and truthful measurement without adding an admission gate. No runtime performance improvement was measured. [Repair and retained-file control](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89), [Design Measurement](../../docs/design.md).
 
 ## Decision and rule location
 
-The observed defect was fixed in the C++ data-pass output lifecycle. [AGENTS.md Execution evidence and Git workflow](../../AGENTS.md) own truthful evidence and protection of others' files; current raw-run deletion also requires pushed analysis and CSV. That current requirement is distinct from retiring an obsolete generated optional report. [Historical scoped deletion](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89).
+The observed defect was fixed in the C++ data-pass output lifecycle. [CONTRIBUTING.md](../../CONTRIBUTING.md) own truthful evidence and protection of others' files; current raw-run deletion also requires pushed analysis and CSV. That current requirement is distinct from retiring an obsolete generated optional report. [Historical scoped deletion](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89).
 
 ## Notice it early
 
@@ -51,7 +51,7 @@ records that gap; current files describe the final controls, and the refined
 global-pointer counterexample has a separately retained earlier-compiler
 acceptance. Initial fixture success is not treated as independently replayable
 evidence. The final image, KVM and source/control outputs remain separate raw
-roots. The raw-retention requirement remains in AGENTS.md.
+roots. The raw-retention requirement remains in CONTRIBUTING.md.
 
 ## FORMAL paper output, 2026-10-28
 

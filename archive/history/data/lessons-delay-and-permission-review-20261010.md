@@ -1,12 +1,12 @@
 # lessons-delay-and-permission-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-delay-and-permission-review-20261010`. Run date 2026-10-10 (name); lane LESSONS; stored allocation 413,696 bytes.
+Recorded 2026-10-10 from `results/lessons-delay-and-permission-review-20261010`. Run date 2026-10-10 (name); workstream LESSONS; stored allocation 413,696 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/history/2026-10-10-lessons-delay-and-permission-followup.md](../../../docs/history/2026-10-10-lessons-delay-and-permission-followup.md):
 
-> `results/lessons-delay-and-permission-review-20261010/` holds compressed source inventory/chronology and documentation-check output. The adjacent small CSV, below 1 MB, records scope, counts and verdict. These are documentation diagnostics only; this lane ran no compiler, verifier or guest experiment. Raw remains retained, and this analysis and CSV are committed and pushed together.
+> `results/lessons-delay-and-permission-review-20261010/` holds compressed source inventory/chronology and documentation-check output. The adjacent small CSV, below 1 MB, records scope, counts and verdict. These are documentation diagnostics only; this workstream ran no compiler, verifier or guest experiment. Raw remains retained, and this analysis and CSV are committed and pushed together.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

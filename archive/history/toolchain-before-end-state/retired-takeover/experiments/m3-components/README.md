@@ -37,7 +37,7 @@ python3 archive/experiments/m3-components/rerun.py \
 The runner builds and invokes the C++ tools, snapshots the measured function
 list beside the captured `canonical.json` in the run directory, and refreshes
 the generated manifest, field table and reports. The captured pin resolves its
-own list after the coordinator changes the canonical set. Pass it with
+own list after the maintainer changes the canonical set. Pass it with
 `--canonical` and a fresh `--run` directory to replay that cohort; `--out` can
 place replay reports in a build directory. The runner reuses
 `.build/m3-cpp-port` and `.build/m3-discovery-inputs`, removing prior M3 TSV
@@ -199,7 +199,7 @@ unchanged. The existing G publication/rollback guest is rerun against the
 new manifest in `results/m3-bulk-ownership-20261004/kvm/`. These new
 assignments are static candidates, not compiled or composed kernel functions.
 
-## Field ownership interface for lane U
+## Field ownership interface for workstream U
 
 `field-ownership.tsv` is generated from the manifest and the pinned BTF,
 keyed by `(object_type, type_version, field)`. It includes `owning_component`,

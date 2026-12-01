@@ -11,12 +11,12 @@ Each was confirmed as an ancestor of origin/main before deletion. A process
 file-descriptor/mapping scan found no reader of the owned trees, and all KVM
 runs had completed. All three paths were confirmed absent after removal.
 No own .build tree existed. No canonical IR, BTF, image, WK checkpoint,
-other lane's result or borrowed SDK was removed; directory symlink targets
+other workstream's result or borrowed SDK was removed; directory symlink targets
 were not followed.
 
 The committed source and small data remain. Complete verifier logs, loaded
 machine-code bytes, exclusions, generated units, private compiler builds and
-guest outputs in those trees have been retired at the coordinator's request.
+guest outputs in those trees have been retired at the maintainer's request.
 The original commands now need the earlier runs regenerated in dependency
 order before the later incremental prototypes can run. Counts and timings in
 this retirement step are unchanged; it makes no new execution claim.

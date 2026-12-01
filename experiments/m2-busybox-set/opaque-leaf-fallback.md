@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/s-busybox-opaque-leaves-20261003/`, `results/u-busybox-cmpxchg8-20261003/trace/executed-functions.tsv`, `results/s-busybox-partial-context-20261003/`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#opaque-leaf-fallback).
+Full technical record and rounds.

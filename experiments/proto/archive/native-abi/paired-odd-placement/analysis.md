@@ -49,5 +49,5 @@ JIT sizes, coverage and IR constants, 1,808 bytes. `head` means before,
 serial/archive, full verifier logs, translated BPF, comparisons and audit.
 Compressed evidence retained; canonical image/library read in place. No whole-image run.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-paired-odd-placement-rounds.md).
+Full report/reproduction.
 [Cleanup audit](../../../../../results/docs-cleanup-paired-odd-placement-20261010.tar.gz); [CSV](cleanup-paired-odd-placement.csv).

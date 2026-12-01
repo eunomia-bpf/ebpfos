@@ -66,7 +66,7 @@ Current canonical source: 1,012 functions, Linux **7.1.8**, kernel
 `/workspaces/canonical/20261006-2d3e88d9f/`. Compiler base:
 `3206638dcbc0d9df33a1fd5560e020b30b8b494e`.
 At measurement U's one-line opt-in policy was a shared uncommitted edit;
-this lane freezes its exact C++ source and diff in the raw archive and does
+this workstream freezes its exact C++ source and diff in the raw archive and does
 not stage U's file. The native image stays at the canonical source pin with
 ordinary C++ native-entry instrumentation and generic cohort bindings.
 

@@ -12,7 +12,7 @@ the source boundary.
 
 ## Scope and evidence
 
-Rechecked Git status first and reread AGENTS.md, design.md, implementation.md
+Rechecked Git status first and reread CONTRIBUTING.md, design.md, implementation.md
 and lessons.md. Reviewed the parent chronology from the first commit through
 the boundary: **4,686 commits**, including **55** after the preceding source
 boundary `bce656d7`. Scanned every tracked history and idiom blob at the new
@@ -41,11 +41,11 @@ spills, global-map layout and zero-stack JIT frames. Their records have now
 been expanded and indexed. The libbpf C++ setup trap and the shared-index
 rewrite failure add **two further complete lessons**, for **233 reviewed
 records**. This is a fixed review count, not the live index's size while other
-lanes add later findings. All 34 actual starting entries remain represented;
+workstreams add later findings. All 34 actual starting entries remain represented;
 the first review explains why that source file contained more than the
-operator's initial count of 28.
+maintainer's initial count of 28.
 
-This lane executed documentation checks only. It ran no compiler, verifier,
+This workstream executed documentation checks only. It ran no compiler, verifier,
 KVM or application experiment and copied no canonical IR, BTF or image.
 Recorded host controls, stock loads, modified-kernel diagnostics and actual
 native/eBPF execution are distinguished in the lesson files. Raw paths name
@@ -91,7 +91,7 @@ native/eBPF coexistence or claiming switching correctness in general.
 
 ## Further findings in the retired compiler routes
 
-The concurrent historical lanes supplied records that bear directly on the
+The concurrent historical workstreams supplied records that bear directly on the
 current compiler obligations. Their dated evidence and explicit limits were
 reviewed, and the missing related-lesson sections were completed:
 
@@ -125,15 +125,15 @@ The two large idiom narratives moved to
 [kernel-write history](2026-10-10-kernel-writes-before-typed-control.md) and
 [per-CPU history](2026-10-10-per-cpu-pointers-before-typed-control.md); current
 idiom files retain their end-state arguments. The new detailed records for
-[bootstrap](2026-10-10-proto-bootstrap-loader-stages-rounds.md),
-[call-live values](2026-10-10-proto-call-live-values-rounds.md),
-[callee visibility](2026-10-10-proto-callee-visibility-rounds.md),
-[wait flags](2026-10-10-proto-exclusive-wait-flags-rounds.md),
-[wait ordering](2026-10-10-proto-exclusive-wait-order-rounds.md),
-[periodic counts](2026-10-10-proto-periodic-timer-count-rounds.md),
-[timer rollback](2026-10-10-proto-periodic-timer-rollback-rounds.md),
-[user memory](2026-10-10-proto-syscall-user-memory-rounds.md) and
-[deadline migration](2026-10-10-proto-timer-deadline-migration-rounds.md)
+bootstrap,
+call-live values,
+callee visibility,
+wait flags,
+wait ordering,
+periodic counts,
+timer rollback,
+user memory and
+deadline migration
 retain the commands and limits behind shortened current reports.
 WK's unchanged preparation-cache check at
 [27285ce0](https://github.com/eunomia-bpf/ebpfos/commit/27285ce0) is reuse
@@ -142,7 +142,7 @@ evidence, not a new admitted-count increase.
 Two additional traps found during this review have separate files:
 [strict C++ libbpf options initialization](../lessons/libbpf-options-cxx-initialization.md)
 and [shared-index regeneration](../lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries).
-The first is a host build failure; the second was this lane's own mistake.
+The first is a host build failure; the second was this workstream's own mistake.
 The index was restored with individual line edits and its scratch writer
 deleted. No generated index replaces the hand-maintained document.
 

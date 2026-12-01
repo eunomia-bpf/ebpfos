@@ -186,6 +186,6 @@ speed claim.
 [accesses](record-accesses.csv), [records](record-audit.csv) and
 [attempts](attempts.csv) accompany compressed raw
 `results/proto-keyboard-guard-20261014-preflight/` and `-01/`. Selected
-workspaces are removed by the runner; no lane `.build` tree is created.
+workspaces are removed by the runner; no workstream `.build` tree is created.
 Reproduce with `python3 experiments/proto/archive/native-abi/keyboard-word-index-guard/run.py --out results/<fresh-run>`,
 then `python3 experiments/proto/archive/native-abi/keyboard-word-index-guard/extract.py --raw results/<fresh-run>`.

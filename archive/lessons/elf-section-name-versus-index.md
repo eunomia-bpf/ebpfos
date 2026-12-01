@@ -16,7 +16,7 @@ Rejecting all duplicate names costs little implementation effort but excludes ot
 
 ## Decision and rule location
 
-The old reader retained indexed relocation targets and stopped requiring unique names. [Design Compilation and loading/linking](../../docs/design.md) own faithful source section and call binding; [AGENTS.md](../../AGENTS.md) owns honest compiler identities and failures. The historical parser defect was repaired; a duplicate-section execution control remains unrecorded in this evidence.
+The old reader retained indexed relocation targets and stopped requiring unique names. [Design Compilation and loading/linking](../../docs/design.md) own faithful source section and call binding; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest compiler identities and failures. The historical parser defect was repaired; a duplicate-section execution control remains unrecorded in this evidence.
 
 ## Notice it early
 

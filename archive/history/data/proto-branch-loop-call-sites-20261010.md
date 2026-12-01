@@ -1,6 +1,6 @@
 # proto-branch-loop-call-sites-20261010
 
-Recorded 2026-10-10 from `results/proto-branch-loop-call-sites-20261010`. Run date 2026-10-10 (name); lane PROTO; stored allocation 7,385,088 bytes.
+Recorded 2026-10-10 from `results/proto-branch-loop-call-sites-20261010`. Run date 2026-10-10 (name); workstream PROTO; stored allocation 7,385,088 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

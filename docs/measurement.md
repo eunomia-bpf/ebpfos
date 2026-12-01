@@ -1,6 +1,6 @@
 # Measurement
 
-All coverage numbers come from one framework, one command and one measurement agent (operator, 2026-10-29).
+All coverage numbers come from one framework, one command and one measurement agent (maintainer, 2026-10-29).
 
 ## The six numbers
 
@@ -17,15 +17,15 @@ The trusted count is number 3 minus its verified part. The per-definition rows, 
 
 ## Stages
 
-Each number is reported as soon as its stage finishes for a configuration (operator, 2026-10-30). After compilation and build-time verification: definitions, compiled, accepted by the upstream verifier, and native with causes. After the image boots and matches native: running and live-replaceable, for the AOT path, and for the runtime path (operator, 2026-10-30: "运行时路径 也可以做"). All ladder rungs run compilation and build-time verification now; boot comparisons proceed rung by rung.
+Each number is reported as soon as its stage finishes for a configuration (maintainer, 2026-10-30). After compilation and build-time verification: definitions, compiled, accepted by the upstream verifier, and native with causes. After the image boots and matches native: running and live-replaceable, for the AOT path, and for the runtime path (maintainer decision (2026-10-30)). All ladder rungs run compilation and build-time verification now; boot comparisons proceed rung by rung.
 
 ## Who runs it and when
 
 - **The command** is `python3 -m tools.eval measure`. It builds the AOT image, boots it, runs the runtime path on the booted native kernel, compares the outputs and writes `experiments/measure/<YYYY-MM-DD>.csv` with the six numbers and the per-definition rows.
-- **The MEASURE agent runs it**, whenever a stage finishes for any rung. MEASURE builds none of the image, compiler, verifier or linking mechanisms it measures. The only code it owns is the measurement command, and it hands every cause it finds to the owning lane.
-- **Mechanism lanes and agents** do not run measurements and do not report coverage numbers. Their reports state what changed and which focused unit and KVM tests pass.
+- **The MEASURE agent runs it**, whenever a stage finishes for any rung. MEASURE builds none of the image, compiler, verifier or linking mechanisms it measures. The only code it owns is the measurement command, and it hands every cause it finds to the owning workstream.
+- **Mechanism workstreams and agents** do not run measurements and do not report coverage numbers. Their reports state what changed and which focused unit and KVM tests pass.
 - **No task asks an agent for counts.** Component census and per-function verifier runs are diagnostics inside the framework, not reported numbers. The W2 transaction is the runtime path's running stage and is reported only through the measurement command.
 
 ## Changes
 
-The six numbers, the denominator, the tier rules, the cause list and the command change only with the operator's approval and a dated entry in [design/changes.md](design/changes.md).
+The six numbers, the denominator, the tier rules, the cause list and the command change only with the maintainer's approval and a dated entry in [design/changes.md](design/changes.md).

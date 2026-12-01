@@ -14,7 +14,7 @@ No gain or a reversal is valid evidence. No new runtime/compiler/verifier check 
 ## Current continuation review, 2026-11-09
 
 Fresh read-only reviewer special_plan_review admits generation and real-loader
-preflight under the operator's actual-tier instruction. Trusted execution may
+preflight under the maintainer's actual-tier instruction. Trusted execution may
 be measured with its normal rejection explicit. Before timing, confirm that
 the private hot shmem chain survives packaging/publication, prepare a freshly
 matched stock image, and consistently use stock elapsed / specialized elapsed.

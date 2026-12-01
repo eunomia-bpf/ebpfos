@@ -78,5 +78,5 @@ partition of executable code. Moving every entry into its own function can
 repeat the same subsequent work in several verifier bodies. This negative
 result leaves selective outlining of another large region unmeasured.
 All code remains under this prototype. No new operation, native declaration,
-whole-image batch or lane build tree is created. Temporary work directories
+whole-image batch or workstream build tree is created. Temporary work directories
 are removed by the runner; compressed evidence and consumed source survive.

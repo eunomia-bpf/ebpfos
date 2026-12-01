@@ -16,7 +16,7 @@ Observe restart through the external launcher and the mechanism’s restart stat
 
 ## Decision and rule location
 
-The historical plan’s instance oracle was corrected; successful general checkpoint/replacement execution was not established by that repair. [Design Execution and Measurement](../../docs/design.md), [switching proof scope](switching-proof-scope.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own continuation and bounded claims.
+The historical plan’s instance oracle was corrected; successful general checkpoint/replacement execution was not established by that repair. [Design Execution and Measurement](../../docs/design.md), [switching proof scope](switching-proof-scope.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own continuation and bounded claims.
 
 ## Notice it early
 

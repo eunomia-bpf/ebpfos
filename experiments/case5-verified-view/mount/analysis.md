@@ -162,7 +162,7 @@ function-type witness, then the ordinary units/lowering stages retain the
 private calling conventions described above. The relevant shared paths
 are runtime/native/native_entries.py, runtime/link/source_proposal.py and
 tools/componentizer/whole_kernel/batch_units.cpp. Changes outside VIEW's
-owned paths go through the coordinator. This observation identifies the
+owned paths go through the maintainer. This observation identifies the
 call-boundary difference; it does not establish that preserving a different
 boundary would make the new body pass verification. The newly compiled
 original body has not been submitted to the guest verifier.

@@ -18,11 +18,11 @@ Reusing the exact recorded CLI representation avoids this observed miss with lit
 
 ## Decision and rule location
 
-The retained control uses the active batch's actual recipe. [WK orchestration](../../tools/eval/whole_image/run.py) owns options/cache operations; [Design Measurement](../../docs/design.md) owns phase scope. [AGENTS.md](../../AGENTS.md) still forbids a private runtime code cache; this is offline experiment reuse without a new product provenance gate.
+The retained control uses the active batch's actual recipe. [WK orchestration](../../tools/eval/whole_image/run.py) owns options/cache operations; [Design Measurement](../../docs/design.md) owns phase scope. [CONTRIBUTING.md](../../CONTRIBUTING.md) still forbids a private runtime code cache; this is offline experiment reuse without a new product provenance gate.
 
 ## Notice it early
 
-Compare the recorded CLI arguments with the values passed by a direct Python caller before starting the timer. Inspect cache operation counts and retain preflight failures separately; a no-compiler control must stop on a miss rather than silently warming a variant. Clean or intentionally reuse its own diagnostic directory without touching another lane's output.
+Compare the recorded CLI arguments with the values passed by a direct Python caller before starting the timer. Inspect cache operation counts and retain preflight failures separately; a no-compiler control must stop on a miss rather than silently warming a variant. Clean or intentionally reuse its own diagnostic directory without touching another workstream's output.
 
 ## Related lessons
 

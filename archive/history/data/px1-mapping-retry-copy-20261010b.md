@@ -1,6 +1,6 @@
 # px1-mapping-retry-copy-20261010b
 
-Recorded 2026-10-10 from `results/px1-mapping-retry-copy-20261010b`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/px1-mapping-retry-copy-20261010b`. Run date 2026-10-10 (name); workstream PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 mapping retry copy 20261010b. The commands, tables and diagnostics below define the recoverable scope.
 

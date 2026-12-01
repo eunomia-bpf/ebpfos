@@ -26,7 +26,7 @@ admitted with `BPF_F_EBPFOS_COMPONENT` (`0`). The guest rebooted with QEMU
 exit 0. This verifies registration and the component filter, not execution of
 the imported call. Raw link and console: `results/u-import-audit-20261005/`
 (`kernel-variant-link.log`, `tracing-guest-final.log`). The variant image was
-built from the shared kernel checkout while other lanes' edits were present;
+built from the shared kernel checkout while other workstreams' edits were present;
 the result is a focused admission probe, not a canonical BusyBox round.
 
 The current 992-function canonical report still has 756 emitted and seven

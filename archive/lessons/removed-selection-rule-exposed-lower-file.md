@@ -20,7 +20,7 @@ An explicit HIDE state gives the intended visibility at a map entry and policy-d
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) owns honest observed operations; [design Verification and Measurement](../../docs/design.md) separates safety, Linux behavior and performance. The historical policy used an explicit absent-name action. Complete compiled component retirement must preserve the intended object/effect semantics rather than infer them from missing registrations.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest observed operations; [design Verification and Measurement](../../docs/design.md) separates safety, Linux behavior and performance. The historical policy used an explicit absent-name action. Complete compiled component retirement must preserve the intended object/effect semantics rather than infer them from missing registrations.
 
 ## Notice it early
 

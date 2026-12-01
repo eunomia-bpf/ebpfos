@@ -58,7 +58,7 @@ are zero or nonzero counters/shift bits, so repeating the clear loses real
 accumulated effects and is observable. Native original results and observed
 clone results match an independent fixture model on all input bytes.
 
-## Exact transformation for lane U
+## Exact transformation for workstream U
 
 Blocks are numbered in source order before inlining; their names describe
 these measured edges, not a product rule.
@@ -177,7 +177,7 @@ These are private-storage admission and execution results. Scalar fixture
 addresses and checked observation adapters do not establish live typed-object
 admission or locking. Original/closure/BusyBox boot gains are **zero measured**.
 No product path, native-set entry, verifier check or limit changes. WK remains
-the only full-run lane; no KOperation is added.
+the only full-run workstream; no KOperation is added.
 
 ## Reproduce
 

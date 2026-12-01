@@ -18,7 +18,7 @@ Ignoring resume failure makes the control result convenient but conceals livenes
 
 ## Decision and rule location
 
-The historical runtime retained the new registry epoch and surfaced resume failure. [Design switching, retirement and rollback](../../docs/design.md) owns the current safety obligation; [AGENTS.md](../../AGENTS.md) owns honest failures. No native takeover API is restored.
+The historical runtime retained the new registry epoch and surfaced resume failure. [Design switching, retirement and rollback](../../docs/design.md) owns the current safety obligation; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures. No native takeover API is restored.
 
 ## Notice it early
 

@@ -10,7 +10,7 @@ whole scalar class. [Groups](groups.csv), [verdicts](verdicts.csv),
 
 This lands V's previously withheld
 [early requirement pass](../../../../experiments/v-verifier/NATIVE-CONTRACTS-BEFORE-READS-20261015.md)
-under the coordinator's progress criterion. The C++ pass composes the existing
+under the maintainer's progress criterion. The C++ pass composes the existing
 checked native argument contracts immediately after memory lowering, before
 read outlining and loop captures hide source accesses establishing them.
 Every real caller must satisfy the resulting prototype. It adds no trusted
@@ -76,7 +76,7 @@ After source/evidence commit **b7db031ba** was pushed, all34 archived ELF and
 writer tables and three source files matched. The sole owned build was
 deleted (**275748193 bytes**); raw evidence remains. See [retirement](retirement.csv).
 
-The coordinator's newer plan now supersedes ownership-first work: U's next
+The maintainer's newer plan now supersedes ownership-first work: U's next
 proof of concept covers5–10 functions using **real typed Linux globals**, then
 the complete map-value/pointee-scalar/scalar class with V. Loop budgets follow
 with an explicit exhaustion error/trap and real-workload exhaustion counts.

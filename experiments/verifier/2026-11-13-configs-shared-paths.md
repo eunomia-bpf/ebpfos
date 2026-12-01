@@ -1,7 +1,7 @@
 # CONFIGS to VERIFIED: three shared-path defects found and fixed before the split
 
-Coordinator, 2026-11-13 02:10 UTC: VERIFIED owns `tools/aot`,
-`tools/componentizer` and `kernel/bpf`, and other lanes send changes as a
+Maintainer, 2026-11-13 02:10 UTC: VERIFIED owns `tools/aot`,
+`tools/componentizer` and `kernel/bpf`, and other workstreams send changes as a
 sentence here instead of editing those paths. These three fixes are already
 committed and pushed by CONFIGS on 2026-11-12/13, while it still owned them.
 They are recorded here so VERIFIED knows what is in the tree, why, and what to

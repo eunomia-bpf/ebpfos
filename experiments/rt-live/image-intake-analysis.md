@@ -45,7 +45,7 @@ Batch 06 is complete in all three guests: **whole image linked in place 2,140 to
 
 There are 227 normal / 237 failure complete native-equal BusyBox blocks, with two normal final-cohort blocks; the 294-byte forced-failure tail is uncredited. [All 84 load refusals](../../archive/experiments/rt-live/image-intake-data/batch-06/load-refusals.csv) stay explicit. [Sampled costs](../../archive/experiments/rt-live/image-intake-data/batch-06/sampled-costs.csv) contain 363,935 spans across the three guests (normal compiled 168,627; failure compiled 141,188), covering 15 functions. Normal median deltas run 0 to +890 ns, including state-dependent callees and removable observer costs; no binding-overhead equivalence is claimed. The normal arms compare 260 common scalar input observations without mismatches; they are bounded observations, not a general differential of all 2,140 bodies. The one earlier actual JIT fault remains excluded.
 
-The [earlier actual refusal classes](../../archive/experiments/rt-live/image-intake-data/batch-05/refusal-classes.csv) identify the next framework/compiler limits without waiting for another lane: 78 result-interface refusals (P/RT), 40 unavailable existing instruction registrations (P), 30 trusted/reference argument failures (U/V), 14 pointer-store failures (U/V), and 12 pointer-arithmetic bound failures (U/V), plus individually retained diagnoses. These counts concern 284 runtime loads in batch 05, not the scheduler's entire compiled-but-unlinked list. They are not all verifier instruction stops, and none is converted into admission by relaxing a check.
+The [earlier actual refusal classes](../../archive/experiments/rt-live/image-intake-data/batch-05/refusal-classes.csv) identify the next framework/compiler limits without waiting for another workstream: 78 result-interface refusals (P/RT), 40 unavailable existing instruction registrations (P), 30 trusted/reference argument failures (U/V), 14 pointer-store failures (U/V), and 12 pointer-arithmetic bound failures (U/V), plus individually retained diagnoses. These counts concern 284 runtime loads in batch 05, not the scheduler's entire compiled-but-unlinked list. They are not all verifier instruction stops, and none is converted into admission by relaxing a check.
 
 The archived [legacy build leaves](../../archive/experiments/rt-live/image-intake-data/legacy-builds.csv), separate from the active image-intake directory, contain 1,414 files / 544,567,296 allocated bytes. Their [exact ZIP](../../archive/experiments/rt-live/image-intake-data/legacy-archive.csv) has passed readback before retirement. They are rebuildable, completed RT staging and do not contain current guest inputs; both retained RT roots and the SDK stay. Batch 07 is now checking the seven newly prepared scheduler bodies together with the 2,140 residents, using automatic guest-staging retirement; no new result is yet credited for it.
 
@@ -152,7 +152,7 @@ byte-identical**, and their full result JSON agrees. No timing speedup is
 inferred. [Paired extract hashes](../../archive/experiments/rt-live/image-intake-data/batch-11/collector-equivalence.csv),
 [before/after source replay](../../archive/experiments/rt-live/image-intake-data/batch-11/collector-archive.csv).
 This minimal shared-code piece is built directly in RT; it does not wait on
-another lane.
+another workstream.
 
 The current manifest is
 `results/rt-image-intake-20261017-01/batch-11/current-functions.json.gz`.
@@ -1217,8 +1217,8 @@ artifact,not a whole-image compiler/admission batch.
 [modules](../../archive/experiments/rt-live/image-intake-data/batch-23/modules.csv),
 [every preparation](../../archive/experiments/rt-live/image-intake-data/batch-23/preparation.csv).
 
-Do not add this gain to the named-lane union:36 arrivals already had separate
-lane receipts. Relative to the committed2,377-name union snapshot,only
+Do not add this gain to the named-workstream union:36 arrivals already had separate
+workstream receipts. Relative to the committed2,377-name union snapshot,only
 `bpf_cpumask_any_distribute` adds a distinct name,giving2,378 across historical
 cohorts. That union is not jointly active. The measured common cohort is2,375;
 its scheduler count is271 rather than the historical union274.
@@ -1230,7 +1230,7 @@ introduced.
 
 The generic [source-cohort intake](ondemand_intake.py) now accepts existing
 retained-unit ZIP manifests plus their producer field authorities. This lets
-completed lane rules reach RT without waiting for WK to recensus those bodies.
+completed workstream rules reach RT without waiting for WK to recensus those bodies.
 It copies exact source units and permissions,infers no new authority or
 admission,and retains ordinary preparation,verification and cold entry checks.
 Local unit indices from separate cohorts are not joined as diagnostic identities.
@@ -1355,7 +1355,7 @@ This is a bounded nine-source preparation, followed by linking in the common
 runtime. No whole-image compiler or admission batch was run. The existing
 feeder publishes the new snapshot after the resident offers are processed;
 new eligible bindings join at the next switch point without waiting for a
-module or another lane.
+module or another workstream.
 
 Both remaining preparations retain their actual refusal:
 `ebpfos_step_calls_native` lacks its source/native entry ABI, and
@@ -1633,7 +1633,7 @@ an eight-argument register ABI the emitter cannot lower; `ct_idle_enter` has
 no entry trace site; `mempool_free_pages` retains its argument0 native-contract
 refusal. Exact nested diagnostics are retained; these are not executed
 source/effect differential failures. No per-function routing, new authority,
-guessed ABI, KOperation or other lane wait is introduced.
+guessed ABI, KOperation or other workstream wait is introduced.
 [Preparation](../../archive/experiments/rt-live/image-intake-data/batch-26/preparation.csv),
 [barriers and owners](../../archive/experiments/rt-live/image-intake-data/batch-26/blocked-classes.csv),
 [runtime outcomes](../../archive/experiments/rt-live/image-intake-data/batch-26/candidates.csv).
@@ -1766,7 +1766,7 @@ rows,157 machine-body records and4 aligned native caller
 edges. No hot instruction is changed or removed. All7,197 prior canonical
 object/authority/final-IR references retain hashes. The frozen named historical
 union moves2411→2415 (+4);it is distinct
-from this jointly resident cohort and overlapping lane receipts are not counted
+from this jointly resident cohort and overlapping workstream receipts are not counted
 as newly unique names again.
 [Code](../../archive/experiments/rt-live/image-intake-data/batch-27/code-counts.csv),
 [instructions](../../archive/experiments/rt-live/image-intake-data/batch-27/instructions.csv),
@@ -1875,7 +1875,7 @@ near-native cost or algorithmic improvement follows.
 [differential scope](../../archive/experiments/rt-live/image-intake-data/batch-28/sampled-differentials.csv).
 
 The frozen named historical union moves 2415→2418
-(+3), distinct from this common active cohort. Previous lane
+(+3), distinct from this common active cohort. Previous workstream
 receipts receive no duplicate unique-function credit. Static dumps retain
 4 newly linked roots, 3,457 instruction rows,
 61 body records and 4 aligned native caller edges.
@@ -2395,7 +2395,7 @@ build roots stay. No whole-image compiler/admission batch ran.
 
 After `4b6af6b90` was pushed, [retirement](../../archive/experiments/rt-live/image-intake-data/batch-33/retirement.csv) removed 40,915 completed files/256,114,688 allocated bytes across 10 owned preparation,raw,dump and build paths. Inventory was persisted before deletion and each completion retained. Raw directory citations above are now historical. All 7,448 canonical cohort-plus-one-repair-plus-task-version object/authority/final-IR references,current/previous/ready manifests,runtime quarantine,all four execution-image pairs,source/executable/refusal/rollback and new task/native replay archives and per-process replays remain hash-identical. [Readback checks](../../archive/experiments/rt-live/image-intake-data/batch-33/retirement-checks.csv). All retained ZIPs passed full CRC before retirement;no live reader or foreign path was removed. Two reusable RT roots remain below3GiB.
 
-The [canonical readback](../../archive/experiments/rt-live/image-intake-data/batch-33/canonical-readback.csv) at2026-10-17T21:01:30Z records **2,538 named linked functions across checked lane cohorts**,of which2,462 are the common RT cohort. Concurrent scoped lane gains account for the additional44 names beyond the isolated2,482+12 comparison above. Scheduler286/827 and BusyBox151/1,012 are union counts;the common cohort remains272/149. No new compiler or KVM run was needed for this committed-table readback.
+The [canonical readback](../../archive/experiments/rt-live/image-intake-data/batch-33/canonical-readback.csv) at2026-10-17T21:01:30Z records **2,538 named linked functions across checked workstream cohorts**,of which2,462 are the common RT cohort. Concurrent scoped workstream gains account for the additional44 names beyond the isolated2,482+12 comparison above. Scheduler286/827 and BusyBox151/1,012 are union counts;the common cohort remains272/149. No new compiler or KVM run was needed for this committed-table readback.
 
 ### Batch34: apply the next fifteen admitted entries; close the incomplete acceptance attempt
 
@@ -2444,8 +2444,8 @@ post-normal comparison;no separate retained pre-run capture is claimed. Exact in
 binary/header closure remains retained;no compiler rule,kernel,verifier,JIT,
 budget or KOperation changes. Frozen prior named union2538 plus this
 cut becomes2544(+6 new names);9 of the new
-common arrivals were already named in separate lane cohorts. This is separate
-from2,477 active together and from concurrent other-lane additions.
+common arrivals were already named in separate workstream cohorts. This is separate
+from2,477 active together and from concurrent other-workstream additions.
 [Reference checks](../../archive/experiments/rt-live/image-intake-data/batch-34/baseline-readback.csv),
 [scopes](../../archive/experiments/rt-live/image-intake-data/batch-34/coverage-scopes.csv),
 [compiler source](../../archive/experiments/rt-live/image-intake-data/batch-34/compiler-source-reference.csv),
@@ -2465,7 +2465,7 @@ found no new race to claim or repair. No acceptance criterion is weakened.
 [Timebox disposition](../../archive/experiments/rt-live/image-intake-data/batch-34/acceptance-timebox.csv).
 This bounded arrival application moves the common headline by15;that gain
 belongs to already verified functions,not to an unaccepted compatibility rule.
-No whole-image compiler/admission batch ran and no other lane was awaited.
+No whole-image compiler/admission batch ran and no other workstream was awaited.
 
 Two host attempts failed before KVM:the first referenced the retired Batch33
 workload binary;the retry encountered the first attempt's existing staging path.
@@ -2564,7 +2564,7 @@ PoCs5/6 remain **unaccepted**:queued two-layout inverse-effect closure,two
 stateful implementations and worker/IRQ/common-writer obligations are still
 open. Their prior closed timebox is not restarted. This headline gain belongs
 to previously verified arrivals,not to an accepted new compatibility rule.
-No whole-image compiler/admission batch ran and no lane was awaited.
+No whole-image compiler/admission batch ran and no workstream was awaited.
 
 Raw:`results/rt-image-intake-20261017-01/batch-35/` and sibling
 `open-next39-prepare/`. [Replay archives](../../archive/experiments/rt-live/image-intake-data/batch-35/input-archives.csv)
@@ -2643,7 +2643,7 @@ SCM_RIGHTS graph lifetime is claimed. Its source was restored to the preceding
 pushed runtime,and exact failed source/binary/raw remain archived. Repeating
 already accepted pipe/pidfd/shared-file-table alternatives would not fill that
 queued-message gap. Work moved directly to this independent 14-offer application;
-no operator or lane was awaited.
+no operator or workstream was awaited.
 
 Per-process usefulness2 remains 5.58%/6.35% over the best tested global policy.
 The [close-recovery fix](policy-conflict/close-analysis.md) remains 384 checks,
@@ -2726,7 +2726,7 @@ The initial receipt is preserved separately. Compiler binaries match the
 preceding replay;kernel,verifier,JIT,budgets,KOperations and ordinary call paths
 are unchanged. Frozen historical named union2593 becomes
 2616(+23);it combines distinct checked cohorts and is
-not2,517 joint residency or a readback of later concurrent lane publications.
+not2,517 joint residency or a readback of later concurrent workstream publications.
 [Readbacks](../../archive/experiments/rt-live/image-intake-data/batch-37/baseline-readback.csv),
 [scopes](../../archive/experiments/rt-live/image-intake-data/batch-37/coverage-scopes.csv),
 [compiler references](../../archive/experiments/rt-live/image-intake-data/batch-37/compiler-source-reference.csv).
@@ -2740,7 +2740,7 @@ not infer arbitrary stateful compatibility. General PoCs5/6 remain unaccepted,
 with their previous closed timebox unchanged. Usefulness2 retains its earlier
 5.58%/6.35% scope;existing task-table dispatch remains. This intake gain is
 previously verified original functions,not acceptance of a new compatibility
-rule. No whole-image compiler/admission batch ran or lane was awaited.
+rule. No whole-image compiler/admission batch ran or workstream was awaited.
 
 Raw:`results/rt-image-intake-20261017-01/batch-37/` and sibling
 `open-next41-prepare/`. Declared runtime UTC is2026-10-18 despite the retained

@@ -28,7 +28,7 @@ extend that count to every timed request.
 
 The runner fix3e35bd24a8 addresses cancelled separately-sessioned descendants;
 real queue probes2142/2143 reproduce3survivors then verify0with an unrelated
-sibling preserved.2144starts after the coordinator's exact-PID cleanup of
+sibling preserved.2144starts after the maintainer's exact-PID cleanup of
 2125/2127 and is the one02:46/02:50authorized rerun for that named defect.
 Every timed visible-process snapshot has only its own QEMU,no old cancelled
 PIDs;the completed job's own recorded process identities have0running members.
@@ -45,7 +45,7 @@ this read-only phase. Other requests delegate to stock. This is not general
 write-coherent Redis caching,a complete item19safety proof or persistent/
 abrupt-kill callback ownership. Ordinary/site2131/2132 reports are unchanged:
 acceptordinary-13/site3fail180pending,closeordinaryverified/site2fail19pending;
-operator authority makes these reports independent of trusted publication.
+maintainer authority makes these reports independent of trusted publication.
 Image/kernel/Native/compiler/verifier/JIT/settings and paper remain unchanged.
 
 Full10arm raw,exports,commands,inputs,serial,memory,pinning,host observations,
@@ -98,7 +98,7 @@ The original throughput formula returns keep,but control collapse requires
 cause investigation first. Preserve all raw deltas and p99;do not infer that
 host load alone is the cause. Check independent guest state/publication,
 restore path,host scheduling/cancelled-job descendants,and21:00..02:43UTC
-coordinator-machine sleep. Only a named runner defect authorizes one rerun.
+maintainer-machine sleep. Only a named runner defect authorizes one rerun.
 The historical formula-based paragraph below is superseded by this status.
 
 # Receive-path GET r3: completed five-pair result
@@ -148,7 +148,7 @@ host samples and job receipts are in cohort-2134;per-arm/per-pair CSVs and
 r28-cohort-result.json retain all numbers. interrupted-2125 preserves failed
 and oldr2 attempts;stopped-2127 remains explicitly incomplete. Ordinary2131
 and site2132 reports remain unchanged:accept-13/site3fail180pending,close
-ordinaryverified/site2fail19pending. Operator authority makes them reports,
+ordinaryverified/site2fail19pending. Maintainer authority makes them reports,
 not publication gates. Image/kernel/Native/compiler/verifier/JIT/settings and
 paper are unchanged. This cohort is complete and is not to be repeated.
 

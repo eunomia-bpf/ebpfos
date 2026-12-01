@@ -1,6 +1,6 @@
 # u-imports-rootdir-staticcall-37-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/u-imports-rootdir-staticcall-37-20261001.tar.gz`. Run date 2026-10-01 (name); lane U; stored allocation 856,064 bytes.
+Recorded 2026-10-10 from `results/u-imports-rootdir-staticcall-37-20261001.tar.gz`. Run date 2026-10-01 (name); workstream U; stored allocation 856,064 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

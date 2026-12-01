@@ -91,7 +91,7 @@ is rewritten and no relocated/JIT byte equality is claimed. [BTF](btf-functions.
 and [optimized signatures](optimized-signature.csv) retain one 4-byte integer
 index or one 8-byte pointer to const/volatile 24-byte `Input`; both helpers are
 global and return 8-byte integers. Only the pointer has `arg:nonnull`.
-No native typed-pointer chains, field authority or lane-U decision is tested.
+No native typed-pointer chains, field authority or workstream-U decision is tested.
 
 **What it teaches:** The nonnull record interface completes at eight full groups
 but loses admission at nine in this measured configuration. Scalar addressing

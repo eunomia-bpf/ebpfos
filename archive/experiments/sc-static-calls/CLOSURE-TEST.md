@@ -39,4 +39,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/sc-static-fields-kvm-20261007`, `results/sc-static-fields-kvm-20261007/`, `results/sc-static-fields-20261007/controls/`.
 
-[Full technical record and rounds](../../history/2026-10-10-sc-static-calls-rounds.md#closure-test).
+Full technical record and rounds.

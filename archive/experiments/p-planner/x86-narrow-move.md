@@ -37,4 +37,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/p-narrow-mov-20261005.tar.gz](../../results/p-narrow-mov-20261005.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#x86-narrow-move).
+Full technical record and rounds.

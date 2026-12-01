@@ -16,7 +16,7 @@ Shape-specific exceptions are easy to add but fail on the next aggregate. A comm
 
 ## Decision and rule location
 
-[Design Compilation and loading/linking](../../docs/design.md) require real typed interfaces, source behavior and matching physical ABIs. [AGENTS.md](../../AGENTS.md) forbids relaxing verifier semantics. Preserve parameter identity in compiler lowering; the retired native mask interface is not a current requirement.
+[Design Compilation and loading/linking](../../docs/design.md) require real typed interfaces, source behavior and matching physical ABIs. [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids relaxing verifier semantics. Preserve parameter identity in compiler lowering; the retired native mask interface is not a current requirement.
 
 ## Notice it early
 

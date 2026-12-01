@@ -3,9 +3,9 @@
 ## Question and setup
 
 Apply the October 31 TESTCLEAN-KEEP approval without weakening retained tests,
-while preserving real KVM function checks and concurrent lanes' drafts. The
+while preserving real KVM function checks and concurrent workstreams' drafts. The
 operator explicitly resumed this cleanup on November 3. Work runs in the shared
-`main` checkout, using `/workspaces/.agent-state/full-test/venv/bin/python`.
+`main` checkout, using `python3`.
 No compiler, verifier, JIT, kernel image or runtime mechanism is changed.
 
 ## Selection and deletion
@@ -26,7 +26,7 @@ were removed. Seven ambiguous source producers used for externally prepared KVM
 inputs remain. Independent review caught and corrected a helper-class pruning
 mistake and the seven duplicate lit entrypoints before publication.
 
-Thirty host tests containing other lanes' existing uncommitted edits or new
+Thirty host tests containing other workstreams' existing uncommitted edits or new
 files remain in place, unchanged. A further concurrently added non-keep census
 case was removed only after its exact function was committed by its owner.
 The final shared-tree budget is therefore 243 pytest items plus 57 lit cases,
@@ -60,7 +60,7 @@ under `results/testcut-applied/diagnostic/` and is superseded by the final run.
 
 The approved selection is applied physically, the shared host budget reaches
 300, and KVM checks and their prepared-input dependencies are preserved. Future
-lane tests must replace an existing host behavior under the repository rule;
+workstream tests must replace an existing host behavior under the repository rule;
 the remaining 30 drafts stay with their owners. Real functional progress remains
 the existing rung and runtime/live checks, with their current incomplete/failing
 results unchanged by this cleanup.
@@ -108,12 +108,12 @@ those acceptance results. Rebuildable extraction/build scratch is retired after
 publication; the small reusable host bundle remains.
 
 
-The final default collection initially encountered another lane's uncommitted
+The final default collection initially encountered another workstream's uncommitted
 `minimal_components.h` edit using `llvm::json::Array::erase`, unavailable in
 LLVM 18. Its existing owner corrected that implementation; TESTCUT changed no
 compiler/runtime file. The failed collection and successful retry are retained.
 
-Meanwhile three new syscall host tests remained another lane's drafts. Seventeen
+Meanwhile three new syscall host tests remained another workstream's drafts. Seventeen
 previously protected unselected host items had now been committed unchanged in
 six modules (`test_layout_populations`, `test_static_roots`, `test_bisect_imports`,
 `test_bisect_inputs`, `test_entry_instruction_formats`, `test_scope_results`).
@@ -127,7 +127,7 @@ rerun as part of this follow-up. No kept test body or assertion changed.
 ## Recount after concurrent additions, November 3
 
 The reported 244-host snapshot was superseded by the subsequent cleanup and
-other lanes' changes. This follow-up's initial default collection at
+other workstreams' changes. This follow-up's initial default collection at
 `59c731ccd6` succeeds with **228 host pytest items + 57 lit = 285**. Every
 approved keep entry remains. Relative to the earlier 243-host record, the added
 nodes are `tools/aot/test_rung.py::test_source_rebuild_keeps_one_cohort_and_valid_tool_cache`
@@ -145,7 +145,7 @@ Current host execution uses the recovered real epoch input bundle and the native
 compiler/encoder paths from the existing call-boundary configuration. Execution and the pre-publication count extracts are in `results.csv`.
 A fresh post-publication collection is retained under `results/testcut-recount/`
 before this follow-up ends.
-Other lanes' pending tests and implementation edits are preserved.
+Other workstreams' pending tests and implementation edits are preserved.
 
 This full host run passes all 228 items with zero skips and four passing
 subtests; all 57 lit cases also pass. The run uses the documented real inputs
@@ -530,7 +530,7 @@ ZIP members and preceding changed attempts, using synthetic temporary logs.
 The existing bundler retains preceding archive versions and all merged log
 bytes before retiring their directory representation; this batch changes
 its import dependency and compact decoder, not that archival behavior. No
-project raw directory was bundled, moved or removed by this lane. The final
+project raw directory was bundled, moved or removed by this workstream. The final
 module run and archive control add zero collected items, leave the full-root
 confirmation with its owner, and establish no kernel execution result.
 
@@ -670,7 +670,7 @@ temporary-file replacement and numeric calculations stay in place.
 | New public test nodes | 0 |
 
 These are this batch's call sites and source deltas, not a repository-wide
-duplicate percentage, remaining inventory or coverage count. The operator's
+duplicate percentage, remaining inventory or coverage count. The maintainer's
 seventy-percent duplicated-framework reduction target remains open.
 `serialization-source-delta.json` retains per-commit/per-file values; its
 27 added CSV calls include one test fixture. The explicit production-only
@@ -892,7 +892,7 @@ proof. Frozen inputs, measurement definitions/settings, paper/story/design
 and all raw stay. The wider cleanup and final image-dependent work remain
 open with their existing owners; green controls need no report-only replay.
 
-Shared build-entry cleanup (2026-11-19, coordinator reassignment at 17:38).
+Shared build-entry cleanup (2026-11-19, maintainer reassignment at 17:38).
 The active pipeline previously started a make for each requested stage, and
 retained readers recursively started the same make graph. The canonical
 pipeline now invokes one orchestration make for the requested goals, using
@@ -942,7 +942,7 @@ target remains open. units.mk's bounded parallel dispatch and registered shell
 contracts stay. Exact per-file counts, commands, retained failures, intentional
 diffs and limits are in build-entry-cleanup-20261119.json and the shared tree's
 raw/build-entry-cleanup-20261119. Current graph/control work is complete;
-configuration producers and final measurements remain with their named lanes.
+configuration producers and final measurements remain with their named workstreams.
 
 Mixed retained-reader follow-up (November 19). The entry's retained-input
 selection required every requested goal to be a retained alias. Combining

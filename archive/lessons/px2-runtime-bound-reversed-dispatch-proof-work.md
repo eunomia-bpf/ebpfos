@@ -63,7 +63,7 @@ executed sources, complete KVM serial/archive, verifier/code output and
 separately saved post-run inspection remain compressed under
 `results/proto-bpf-dispatch-batch-size-20261010/`. This records a source-shape
 and measurement fact, adding no product rule. Current requirements remain
-in [AGENTS.md](../../AGENTS.md) and [design P3/P4/P6/P9](../../docs/design.md).
+in [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design P3/P4/P6/P9](../../docs/design.md).
 
 ## Notice it early
 

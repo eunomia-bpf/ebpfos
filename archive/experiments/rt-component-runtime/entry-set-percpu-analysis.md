@@ -98,7 +98,7 @@ Eight trials alternate the complete source entry set and layout:
 The generated C transfers eight corresponding integers per record, initializes
 the added eight-byte prefix to zero, and requires its current default value
 for reverse migration. The original named-field correspondence and source
-relayout were established in earlier lane evidence; BTF offsets alone do not
+relayout were established in earlier workstream evidence; BTF offsets alone do not
 prove semantic identity for arbitrary edits. Both typed allocations remain
 resident; only one layout's source graph is callable in an epoch. There are no
 escaping/interior pointers to rebase in this fixture.

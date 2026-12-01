@@ -1,6 +1,6 @@
 # sc-core-prototype-20261010
 
-Recorded from `results/sc-core-prototype-20261010`; date 2026-10-10; lane SC. Storage, age and current raw availability are in the [inventory](INDEX.md).
+Recorded from `results/sc-core-prototype-20261010`; date 2026-10-10; workstream SC. Storage, age and current raw availability are in the [inventory](INDEX.md).
 
 This host-only BTF comparison tests whether removing completed type pairs from the active recursion set changes selected core callback prototype matches. Inputs are ranked field/target pairs saved from WK `110731` and the canonical BTF read in place; it does not inspect active WK raw or scan linked IR. The archived C++ reader defines record BTF ID, zero-based member index, expected prototype ID and target name. Its output adds the actual prototype ID and baseline/candidate match flags.
 

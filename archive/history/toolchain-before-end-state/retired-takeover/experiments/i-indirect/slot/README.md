@@ -34,7 +34,7 @@ make -C OWNED_SOURCE O=REUSED_OUTPUT LLVM=1 \
   KCFLAGS='-fpass-plugin=/absolute/path/route_entry.so -fpass-plugin=/absolute/path/route_slot.so' bzImage
 ```
 
-The experiment's current helper uses the lane's matching BTF/dictionary and
+The experiment's current helper uses the workstream's matching BTF/dictionary and
 one reused kernel variant. The program/native JSON is compiler output from
 `ebpfos-route-entry,ebpfos-route-slot-native`; Python in the shell helper only
 reads those data to configure the fixed fixture and Kbuild flags. It does not

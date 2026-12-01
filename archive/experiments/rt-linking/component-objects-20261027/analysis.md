@@ -18,7 +18,7 @@ Both `kvm01/objects` and `kvm02/objects` passed the same 93 checks and observed 
 
 ## Identities and whole-image scope
 
-[Configuration](config.json) and [input hashes](inputs.csv) distinguish the Linux 7.1.8+ runtime image built from `7cb2ec7ef4ec1b27262c8c5bcf77ee768fc89e28` from the client SDK at `0c22eaa5c537fcd7f02548e9c27b3c49866fefa6`. The latter includes the newer cgroup UAPI but the final replay uses only the older global interface. No kernel link was started. Clang/LLVM 18.1.3 builds the fixture and BPF objects; Python 3.12 runs the command. Each KVM start records `free -g` with at least six GB available. The final library and diagnostic observer are rebuilt from a committed SDK snapshot, avoiding other lanes' uncommitted kernel edits. The first guest's exact inputs are archived separately.
+[Configuration](config.json) and [input hashes](inputs.csv) distinguish the Linux 7.1.8+ runtime image built from `7cb2ec7ef4ec1b27262c8c5bcf77ee768fc89e28` from the client SDK at `0c22eaa5c537fcd7f02548e9c27b3c49866fefa6`. The latter includes the newer cgroup UAPI but the final replay uses only the older global interface. No kernel link was started. Clang/LLVM 18.1.3 builds the fixture and BPF objects; Python 3.12 runs the command. Each KVM start records `free -g` with at least six GB available. The final library and diagnostic observer are rebuilt from a committed SDK snapshot, avoiding other workstreams' uncommitted kernel edits. The first guest's exact inputs are archived separately.
 
 Fresh canonical whole-image discovery preserves the component functions and all catalog arrays from the configured Kbuild step. Both frozen lists retain all 3,707 and 1,997 source names, with zero losses ([frozen names](frozen-names.csv)); `frozen.log` and `frozen-catalog/` hold the raw comparison. This is discovery/name preservation, not a complete live replacement or new program admission for either list. No compiler or verifier rule changes in this step.
 
@@ -31,7 +31,7 @@ The 2026-10-28 entry-object milestone fixes the earlier member/program
 assumption. `rt components load --ir` now packages one program per entry,
 retaining members as global subprograms and preserving argument annotations.
 Native source packaging emits entry descriptors only; internal native members
-remain counted exceptions. The [RT lane CSV](../results.csv) records all
+remain counted exceptions. The [RT workstream CSV](../results.csv) records all
 results and failures from `results/rt-component-entries-20261028-01/`.
 Final KVM on the preceding inode/open image passes 67 checks, 35 observations
 and 20 JIT calls: two entry programs, three global members, zero static members
@@ -51,7 +51,7 @@ BPF objects match the final packager output byte for byte. No kernel link or
 Linux-source BPF admission is added, and zero Linux components become newly
 replaceable. The prepared SDK and inputs remain under
 `/workspaces/rt-inputs/component-entries-20261028/`; raw output retires after
-this milestone and its lane CSV are pushed under the disk instruction.
+this milestone and its workstream CSV are pushed under the disk instruction.
 
 Global verification is independent within each entry-program load, not cached
 across the object: the helper is verified twice across its two entry loads,
@@ -66,7 +66,7 @@ The separate-callback component milestone (2026-10-28) adds
 `components update --migration-component NAME --migration-version-pin PIN`.
 The ordinary code version and callback version now reopen against their own
 catalog entries, with one program per entry in each object. Results are
-appended to the [RT lane CSV](../results.csv); raw execution was written to
+appended to the [RT workstream CSV](../results.csv); raw execution was written to
 `results/rt-component-callbacks-20261028-01/`. Five host controls and five KVM
 boots pass: a seven-check native oracle, initial API/CLI runs, and final
 isolated-source replays with 57 API/76 CLI checks. Each final run checks nine

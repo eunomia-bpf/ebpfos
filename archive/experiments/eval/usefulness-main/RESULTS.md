@@ -53,7 +53,7 @@ Costs use their actual scopes. The memory round decision charges proposal compil
 
 U's [published broad cost study](../../../../experiments/eval/overhead/scale-analysis.md) answers a wider part of RQ2: **196/266 functions have common observed body classes without suspension**, with 200 functions sampled and 207 active bindings across separate images/sets. 2 additional functions have matched suspended wall spans, kept separate. Its 208 primary/diagnostic KVM boots pass 4576 workload windows; these are U's executions, not additional WK runs or new linked names. The retained arrivals-cohort probe-free workload ratios are files 1.038–1.392×, pipes 1.102–1.243×, process creation 1.138–1.237× and BusyBox 1.004–1.053× native. [Intake of coverage and each ordinary workload/copy](overhead-intake.csv).
 
-The published current cohort has **219/279 body comparisons**, 223 sampled and 229 active bindings; 2 suspended-only comparisons stay separate. This intake reads one committed tree `ec07af8a4ae6`, not the live lane's drafts.
+The published current cohort has **219/279 body comparisons**, 223 sampled and 229 active bindings; 2 suspended-only comparisons stay separate. This intake reads one committed tree `ec07af8a4ae6`, not the live workstream's drafts.
 
 The published [shared-memory file-creation price](../overhead/scale-shmem/analysis.md) adds the219th body comparison: dedicated mode0600 file classes read 310→320ns/320→320ns, and exclusive classes 300→320ns/310→435ns. The equally weighted class statistic, which also includes sparse controller-log creates, instead reads1980→3465ns and2040→2610ns. Both weightings, actual samples andall probe-free workload reversals remain in the intake; no causal compiler/binding cost is assigned to the larger aggregate.
 

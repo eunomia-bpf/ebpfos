@@ -1,6 +1,6 @@
 # Verifier guarantee scope
 
-The operator approved all six options below on 2026-10-25, with no inserted checks. Each function records which of them it relies on. [measurement.md](../measurement.md) reports verified, trusted and native separately.
+The maintainer approved all six options below on 2026-10-25, with no inserted checks. Each function records which of them it relies on. [measurement.md](../measurement.md) reports verified, trusted and native separately.
 
 - **A. Reads through kernel-typed pointers.** These use the stock fault-handled BTF pointer loads, which add nothing on the normal path; a faulting read yields zero. A read is no longer proven to hit a live object.
 - **B. The source's own invariants.** A pointer that the Linux source dereferences without a check is non-NULL and trusted in the version too, through stock argument annotations inferred from the source. Memory safety then holds under those invariants.
@@ -17,7 +17,7 @@ The operator approved all six options below on 2026-10-25, with no inserted chec
 
 ## Pending rules
 
-The code for the rules in this section was deleted on 2026-11-04, and none is connected ([design.md](../design.md), Current state). They wait for the operator. The text says what the design would add back; its present tense and evidence links describe the state before the deletion.
+The code for the rules in this section was deleted on 2026-11-04, and none is connected ([design.md](../design.md), Current state). They wait for the maintainer. The text says what the design would add back; its present tense and evidence links describe the state before the deletion.
 
 Option E's `loop:kernel_protocol` contract uses stock SCC state coverage while
 retaining memory and resource checks. Native progress remains

@@ -28,7 +28,7 @@ permission to raise verifier budgets.
 
 Inspect frame diagnostics when adding snapshots to native probes. Native
 kernel frame limits, [native process stack exhaustion](native-benchmark-stack-exhaustion.md)
-and BPF stack rules are different failure domains. [AGENTS.md](../../AGENTS.md)
+and BPF stack rules are different failure domains. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns honest build/execution scope; [design measurement](../../docs/design.md) keeps
 native diagnostics separate from compiled admission and runtime results.
 

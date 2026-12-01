@@ -49,7 +49,7 @@ emitted, and the PMU functions' execution remained unmeasured.
 
 [The scalar diagnostic driver](../../tools/componentizer/whole_kernel/scalar_test_driver.cpp)
 already removes native entry attributes explicitly; this run uses it.
-[Design Compilation](../../docs/design.md) owns retargeting and [AGENTS.md](../../AGENTS.md)
+[Design Compilation](../../docs/design.md) owns retargeting and [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns honest compiler failures. No new product attribute rule was added.
 
 ## Notice it early

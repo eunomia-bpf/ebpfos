@@ -20,10 +20,10 @@ status projections, not a fresh reading of the whole retained-data ledger.
 The first projection assumed a `name` column and failed; inspecting the
 actual `run` schema repaired this read-only audit. No data was modified.
 
-[AGENTS.md](../../AGENTS.md), the 28-entry [Must read list](../../docs/dev/lessons.md#must-read),
-[design](../../docs/design.md) and the current implementation phase/lane table were
+[CONTRIBUTING.md](../../CONTRIBUTING.md), the 28-entry [Must read list](../../docs/dev/lessons.md#must-read),
+[design](../../docs/design.md) and the current implementation phase/workstream table were
 read before editing. No `docs/design.md` revision occurs in this interval.
-Earlier full histories, design pivots, stopped lanes and idiom coverage stay
+Earlier full histories, design pivots, stopped workstreams and idiom coverage stay
 inherited through the [October 6–10 coverage record](2026-10-06-to-now-problems.md),
 [H1](before-2026-10-reading.md) and [H2](2026-10-01-to-06-reading.md).
 This continuation does not claim to reread those earlier histories.
@@ -95,6 +95,6 @@ Documentation checks retain every original non-heading line in order in the
 four edited lessons and verify all six required sections, local links/anchors
 and whitespace. The index is edited by hand, preserving existing entries
 and the 28-entry Must read limit. The key CSV uses LF and stays below 1 MB.
-This lane creates no lesson file or results directory, reruns no compiler,
+This workstream creates no lesson file or results directory, reruns no compiler,
 verifier or guest, copies no canonical IR/BTF/image, and deletes no raw output.
 These checks validate the documents, not compiler soundness or OS safety.

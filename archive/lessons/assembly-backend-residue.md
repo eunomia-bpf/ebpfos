@@ -4,7 +4,7 @@ Leaving source assembly on the BPF path produces target-selection and register-a
 
 ## What happened
 
-[02a00b9](https://github.com/eunomia-bpf/ebpfos/commit/02a00b9), recorded in [abandoned paths](../history/2026-10-01-abandoned-paths.md), showed direct x86 Kbuild IR codegen was insufficient. The [P planner archive](../history/2026-10-10-p-planner-rounds.md) and [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) retain `invalid register/token name` and unallocatable `{@cc..}`, `{ax}`, `{cx}` constraints across October runs. These are compiler-stage failures, before stock load.
+[02a00b9](https://github.com/eunomia-bpf/ebpfos/commit/02a00b9), recorded in [abandoned paths](../history/2026-10-01-abandoned-paths.md), showed direct x86 Kbuild IR codegen was insufficient. The P planner archive and WK archive retain `invalid register/token name` and unallocatable `{@cc..}`, `{ax}`, `{cx}` constraints across October runs. These are compiler-stage failures, before stock load.
 
 The 2026-10-10 [895fe045](https://github.com/eunomia-bpf/ebpfos/commit/895fe045)
 control exposed separate traps now recorded in their own files:
@@ -36,7 +36,7 @@ Dropping constraints or treating the operation as a no-op is easy and changes Li
 
 ## Decision and rule location
 
-[Design Compilation](../../docs/design.md) assigns assembly to LLVM MC. [AGENTS.md](../../AGENTS.md) forbids bytecode structure hiding or verifier weakening.
+[Design Compilation](../../docs/design.md) assigns assembly to LLVM MC. [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids bytecode structure hiding or verifier weakening.
 
 ## Notice it early
 

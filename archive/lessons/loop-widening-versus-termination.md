@@ -18,7 +18,7 @@ Preserving a visible stock refusal gives honest feedback but leaves compilation 
 
 ## Decision and rule location
 
-September 27 adopted the modified-kernel pin; that fork is retired. Current [AGENTS.md Safety invariant](../../AGENTS.md) excludes project-specific verifier analyses and budget changes. Its specifically approved typed-pointer-store rule does not authorize this convergence arm. Faithful loop compilation and stock closure admission remain **open** under [the design](../../docs/design.md); this archival lesson adopts no new widening rule.
+September 27 adopted the modified-kernel pin; that fork is retired. Current [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes project-specific verifier analyses and budget changes. Its specifically approved typed-pointer-store rule does not authorize this convergence arm. Faithful loop compilation and stock closure admission remain **open** under [the design](../../docs/design.md); this archival lesson adopts no new widening rule.
 
 ## Notice it early
 

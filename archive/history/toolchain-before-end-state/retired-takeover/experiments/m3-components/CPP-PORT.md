@@ -229,7 +229,7 @@ rollback. Arena compatibility provides isolation, not graph verification.
 
 ## Field consumer version binding (2026-10-05)
 
-Lane U's C++ field-declaration consumer checked struct/member BTF IDs, names
+Workstream U's C++ field-declaration consumer checked struct/member BTF IDs, names
 and scalar spans but copied M3's `type_version` without validating it.
 The real Clang BTF regression reproduced stale ownership metadata producing
 a declaration with an invalid version. The consumer now uses the shared
@@ -265,7 +265,7 @@ isolation, not verification of the migrated graph.
 
 ## Canonical census 6506 (2026-10-05)
 
-The C++ port is complete. The coordinator repinned the measured image and
+The C++ port is complete. The maintainer repinned the measured image and
 BusyBox set to `20261005-6506dee40` (990 functions). The new orchestration
 runner reads `experiments/m2-busybox-set/canonical.json`, snapshots the function
 list, rebuilds and invokes the E2/P LLVM passes and C++ discovery/field tools,
@@ -315,7 +315,7 @@ Arena compatibility provides isolation, not verification of the migrated graph.
 
 ## Retaining census input across repins (2026-10-05)
 
-The coordinator repinned the canonical image/set to `20261005-d93da09c4`,
+The maintainer repinned the canonical image/set to `20261005-d93da09c4`,
 with 1,028 measured functions. The runner previously saved canonical.json
 but placed the measured list in the reused build directory: the captured pin
 referenced a missing file in its raw directory, and a later run overwrote the

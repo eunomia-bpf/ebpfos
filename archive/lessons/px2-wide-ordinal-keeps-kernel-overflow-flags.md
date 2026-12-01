@@ -59,7 +59,7 @@ Retaining source widths and wrap behavior is low effort and preserves semantics;
 ## Decision and rule location
 
 The observation stays under its prototype README. [Design](../../docs/design.md) owns
-faithful source arithmetic and stock admission; [AGENTS.md](../../AGENTS.md) owns
+faithful source arithmetic and stock admission; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns
 real execution evidence. Final snapshots do not prove all intermediate writes,
 faults or concurrency.
 

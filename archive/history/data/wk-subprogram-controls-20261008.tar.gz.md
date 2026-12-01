@@ -1,6 +1,6 @@
 # wk-subprogram-controls-20261008.tar.gz
 
-Recorded 2026-10-10 from `results/wk-subprogram-controls-20261008.tar.gz`. Run date 2026-10-08 (name); lane WK; stored allocation 16,384 bytes.
+Recorded 2026-10-10 from `results/wk-subprogram-controls-20261008.tar.gz`. Run date 2026-10-08 (name); workstream WK; stored allocation 16,384 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -14,7 +14,7 @@ From [experiments/wk-whole-kernel/README.md](../../../experiments/wk-whole-kerne
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

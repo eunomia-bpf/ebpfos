@@ -44,7 +44,7 @@ kernel callers (`tools/aot/tree.py`, `prepare.py`, `recover.py`) run only
 `rev-parse`/`checkout`, which read no absent object, and
 `four_family.py`'s `show c6426300d8:<path>` reads the checked-out commit.
 
-Location of the current rule: this lesson plus the coordinator's 2026-11-29
+Location of the current rule: this lesson plus the maintainer's 2026-11-29
 03:00 UTC note; no tool enforces it, so each caller sets the variable.
 
 The digest's own token check is

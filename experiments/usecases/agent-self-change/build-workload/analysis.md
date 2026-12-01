@@ -159,7 +159,7 @@ python3 experiments/usecases/agent-self-change/build-workload/run.py \
 ```
 
 As a queued job:
-`python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 16 -- env RUNG=04-isolation sh -c 'cd /workspaces/repository && python3 experiments/usecases/agent-self-change/build-workload/run.py --tree /workspaces/store/trees/edit-loop-native --run <name> --seconds 3000'`.
+`python3 -m tools.jobs submit --kvm --workstream CORE --memory-gib 16 -- env RUNG=04-isolation sh -c 'cd /workspaces/repository && python3 experiments/usecases/agent-self-change/build-workload/run.py --tree /workspaces/store/trees/edit-loop-native --run <name> --seconds 3000'`.
 
 Output: `<tree>/raw/components/<run>/tasks.csv` (one row per phase),
 `summary.json`, and the launcher's own per-member export under
@@ -322,7 +322,7 @@ So the three named outcomes now have a measurement each:
 
 ### The refusal measurement: three injected memory errors, all admitted
 
-The coordinator's split — the classes the verifier states it checks versus the
+The maintainer's split — the classes the verifier states it checks versus the
 value-level confusion it cannot see — measured on the same holder and image.
 All three bodies compile to real BPF, publish in both scopes, and run.
 

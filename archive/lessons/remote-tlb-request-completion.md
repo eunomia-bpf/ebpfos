@@ -61,7 +61,7 @@ old mapping can remain in the old physical page before remote dispatch; that
 page cannot be treated as untouched merely because the current PTE names B.
 Neither a cleared queue flag nor one fresh access substitutes for the source's
 completion protocol. No additional product gate or verifier rule follows from
-this native control. [AGENTS.md](../../AGENTS.md) owns the safety/evidence rules.
+this native control. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the safety/evidence rules.
 
 Both pages remain allocated throughout; no reuse or reclamation race is run.
 This bounded result is not a reclamation proof, a measurement of hardware

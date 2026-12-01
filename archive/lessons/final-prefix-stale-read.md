@@ -16,7 +16,7 @@ A final-prefix checker is cheap but admits stale results. Interval/frontier chec
 
 ## Decision and rule location
 
-[Design P4/P5 and Measurement](../../docs/design.md) owns faithful Linux behavior and differential evidence; [AGENTS.md](../../AGENTS.md) forbids promoting bounded checks to proofs. The native/BPF file slice was retired; complete compiled switching remains open.
+[Design P4/P5 and Measurement](../../docs/design.md) owns faithful Linux behavior and differential evidence; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids promoting bounded checks to proofs. The native/BPF file slice was retired; complete compiled switching remains open.
 
 ## Notice it early
 

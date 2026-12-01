@@ -8,7 +8,7 @@ On October 1 at 09:40:47 UTC, [a1afd7ce](https://github.com/eunomia-bpf/ebpfos/c
 
 ## Root cause
 
-The first proposal separated boundary discovery, execution-environment changes and memory-ownership changes by making native rebinding the initial componentization step. Inference: moving verifier work into per-component source rewriting would also move semantic responsibility from a reusable compiler lowering to each newly written implementation. That violated the operator's unmodified-source requirement rather than demonstrating a verifier impossibility. [Withdrawn whole design](https://github.com/eunomia-bpf/ebpfos/blob/a1afd7ce876532bd680c457f32a37cad46530c26/docs/design.md#revised-algorithm-rebind-dont-relocate-2026-10-01), [corrected whole design](https://github.com/eunomia-bpf/ebpfos/blob/10322c0ba88804b0d1a52c74a54bc75cb3584da7/docs/design.md#non-negotiable-direction).
+The first proposal separated boundary discovery, execution-environment changes and memory-ownership changes by making native rebinding the initial componentization step. Inference: moving verifier work into per-component source rewriting would also move semantic responsibility from a reusable compiler lowering to each newly written implementation. That violated the maintainer's unmodified-source requirement rather than demonstrating a verifier impossibility. [Withdrawn whole design](https://github.com/eunomia-bpf/ebpfos/blob/a1afd7ce876532bd680c457f32a37cad46530c26/docs/design.md#revised-algorithm-rebind-dont-relocate-2026-10-01), [corrected whole design](https://github.com/eunomia-bpf/ebpfos/blob/10322c0ba88804b0d1a52c74a54bc75cb3584da7/docs/design.md#non-negotiable-direction).
 
 ## Options and trade-offs
 
@@ -16,7 +16,7 @@ Native rebinding leaves Linux memory and behavior intact while retaining a runni
 
 ## Decision and rule location
 
-The project withdrew the agent rewrite path before recording execution. [Design P1–P4 and Compilation](../../docs/design.md) requires automatic compilation of unmodified Linux, generic lowering and native Linux run separately as the differential oracle. [AGENTS.md Product architecture](../../AGENTS.md) owns that current rule. Faithful compilation of all required kernel idioms remains **open**; rejection of rewriting does not itself solve it. [Withdrawn whole design](https://github.com/eunomia-bpf/ebpfos/blob/a1afd7ce876532bd680c457f32a37cad46530c26/docs/design.md#revised-algorithm-rebind-dont-relocate-2026-10-01), [corrected whole design](https://github.com/eunomia-bpf/ebpfos/blob/10322c0ba88804b0d1a52c74a54bc75cb3584da7/docs/design.md#non-negotiable-direction).
+The project withdrew the agent rewrite path before recording execution. [Design P1–P4 and Compilation](../../docs/design.md) requires automatic compilation of unmodified Linux, generic lowering and native Linux run separately as the differential oracle. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns that current rule. Faithful compilation of all required kernel idioms remains **open**; rejection of rewriting does not itself solve it. [Withdrawn whole design](https://github.com/eunomia-bpf/ebpfos/blob/a1afd7ce876532bd680c457f32a37cad46530c26/docs/design.md#revised-algorithm-rebind-dont-relocate-2026-10-01), [corrected whole design](https://github.com/eunomia-bpf/ebpfos/blob/10322c0ba88804b0d1a52c74a54bc75cb3584da7/docs/design.md#non-negotiable-direction).
 
 ## Notice it early
 

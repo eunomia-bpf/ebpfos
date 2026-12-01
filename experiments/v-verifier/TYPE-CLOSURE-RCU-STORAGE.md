@@ -14,7 +14,7 @@ object whose initializer is still absent from LLVM.
 
 **The RCU read-side pilot is incomplete.** No Linux function is newly admitted
 or executed. The storage compiler fixture passes **2,048 paired four-vCPU
-KVM cases**, with zero return or forty-word state differences. Confirmed lane
+KVM cases**, with zero return or forty-word state differences. Confirmed workstream
 totals remain **25 accepted/running functions, eight traced, 44,096 paired
 cases**. The adjusted-view bound fix is complete; user-memory transfers still
 follow the unfinished read-side pilot.
@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-linker-storage-20261007/verified-final-unit`, `results/v-linker-storage-kvm-verified-20261007`, `results/v-rcu-df-20261007/compiler-final`, `results/v-rcu-linker-storage-verified-20261007`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-storage).
+Full technical record and rounds.

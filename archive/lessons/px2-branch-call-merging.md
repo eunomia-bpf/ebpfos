@@ -31,7 +31,7 @@ counts/selectors and unsigned wraparound seeds.
 
 Raw `results/proto-branch-loop-call-sites-20261010/` (~6.7 MiB compressed)
 retains executed sources, optimized IR, exact objects, logs and comparisons;
-the [history report](../history/2026-10-10-proto-branch-loop-call-sites-rounds.md)
+the history report
 retains reproduction. Logs are complete, budgets unchanged and rejected
 source-placement hypotheses remain unmeasured rather than called failures
 of the stock verifier.
@@ -63,7 +63,7 @@ and bounded oracle matches supply no runtime speed or whole-image gain.
 No compiler pass, verifier rule, budget or product behavior changed. The
 callee's mask is an explicit toy operation, not a permissible cap on Linux
 work. Existing source-equality and evidence requirements remain in
-[AGENTS.md](../../AGENTS.md), with function/global verification boundaries in
+[CONTRIBUTING.md](../../CONTRIBUTING.md), with function/global verification boundaries in
 [design.md](../../docs/design.md). The intended comparison of distinct emitted sites
 against a shared site remains unestablished; the optimized control is retained.
 

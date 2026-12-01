@@ -35,7 +35,7 @@ No bytecode rewrite, scratch map, native replacement or larger stack is used.
 Host tests cover nested read-only constants, aligned OR, positive and negative
 offsets, modular wraparound, PHI uses and the rejected pointer forms. Kernel
 execution and the unavailable AVX512 native oracle are recorded separately
-in the assembly lane's [status](../../../experiments/p-asm-files/STATUS.md).
+in the assembly workstream's [status](../../../experiments/p-asm-files/STATUS.md).
 
 The same pass bounds direct complete scalar-field accesses in an actual fixed global
 array of records. All member indices are constant, and the complete field

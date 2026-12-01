@@ -4,7 +4,7 @@ The recorded failure or scope limit shows why closing entries excludes new reade
 
 ## What happened
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 the prototype/archive workstream recorded the following evidence. These are its reported observations; this lessons workstream did not rerun the experiment.
 
 Sixteen closed-entry drains over four native workers saw no mixed generation
 or completion while closed (127,151 batches). Normal drain reached 10.02 ms;
@@ -46,7 +46,7 @@ Entry gates cheaply stop new-reader extension but add per-batch accounting in th
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+The existing rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
 
 Prototype work is listed in [implementation.md](../../docs/implementation.md); native/host controls do not establish compiled component execution.
 

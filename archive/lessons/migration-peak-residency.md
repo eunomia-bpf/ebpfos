@@ -16,7 +16,7 @@ More guest memory supports the declared workload without changing verifier seman
 
 ## Decision and rule location
 
-[Design replacement/field ownership](../../docs/design.md), [AGENTS.md shared execution workflow](../../AGENTS.md) and the operator’s shared-disk constraint govern resource use. The historical guest-memory failure was repaired; complete compiled replacement remains open.
+[Design replacement/field ownership](../../docs/design.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) and the maintainer’s shared-disk constraint govern resource use. The historical guest-memory failure was repaired; complete compiled replacement remains open.
 
 ## Notice it early
 

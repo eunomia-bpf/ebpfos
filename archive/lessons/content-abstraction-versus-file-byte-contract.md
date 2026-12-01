@@ -16,7 +16,7 @@ Expose reduced content through an explicit application/tool interface, at integr
 
 ## Decision and rule location
 
-The candidate was rejected in the historical review and was not an implemented product feature. [Design P4 and differential testing](../../docs/design.md) owns Linux equality; [AGENTS.md Product architecture](../../AGENTS.md) owns compiling unmodified source. Application summarization is a separate opt-in contract, not a compiler shortcut.
+The candidate was rejected in the historical review and was not an implemented product feature. [Design P4 and differential testing](../../docs/design.md) owns Linux equality; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns compiling unmodified source. Application summarization is a separate opt-in contract, not a compiler shortcut.
 
 ## Notice it early
 

@@ -6,7 +6,7 @@ A filesystem benchmark can measure host-sharing or memory-backed overlay behavio
 
 On 2026-08-08 [0b2f127a](https://github.com/eunomia-bpf/ebpfos/commit/0b2f127a) retained a ConfigMap preflight with passing correctness but timed sample trees under a host-shared result root, traversing 9p. A proposed ext4 loop image under virtme /tmp was also rejected because its overlay upper was memory-backed. [The protocol-repair record](https://github.com/eunomia-bpf/ebpfos/blob/0b2f127a/docs/tmp/2026-08-08-kubernetes-configmap-quantitative-protocol-repair.md) distinguished ordinary ConfigMap’s non-memory EmptyDir from projected-volume storage and changed the diagnostic to an explicitly host-disk-backed virtio block device. Host checks/dry-run passed; a fresh KVM preflight was still pending there.
 
-The record retains correctness credit separately from inadmissible local-filesystem timing. This lane ran no benchmark and created no disk image.
+The record retains correctness credit separately from inadmissible local-filesystem timing. This workstream ran no benchmark and created no disk image.
 
 The August 8 [formal ConfigMap review](https://github.com/eunomia-bpf/ebpfos/blob/94f21a66/docs/tmp/2026-08-08-kubernetes-configmap-quantitative-formal01-result-review.md) subsequently validates the repaired raw-virtio/ext4 substrate across 20 modified-kernel KVM boots, with successful guest unmount and host image removal. Raw: results/experiments/kubernetes-configmap-quantitative/20260808T142207Z-w4-quantitative-formal01/. The reported crossover remains scoped to that backing, known-generation payload and preloaded policy; successful substrate repair does not validate the earlier 9p timing.
 
@@ -20,7 +20,7 @@ Writing samples in the result root simplifies collection but includes shared-hos
 
 ## Decision and rule location
 
-[Design Measurement and P4/P6](../../docs/design.md) own matched native workload/performance observations; [AGENTS.md](../../AGENTS.md) owns honest results and disk discipline. The historical protocol records the actual backing chain.
+[Design Measurement and P4/P6](../../docs/design.md) own matched native workload/performance observations; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest results and disk discipline. The historical protocol records the actual backing chain.
 
 ## Notice it early
 

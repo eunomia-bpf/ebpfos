@@ -16,7 +16,7 @@ One load carries actual callee bodies and normal calls but can duplicate members
 
 ## Decision and rule location
 
-The historical design labeled aggregate linking unproved and used package dispatch. [Design Compilation, Loading and linking and compiled runtime](../../docs/design.md) owns actual compiled calls; [AGENTS.md](../../AGENTS.md) forbids a project JIT/code cache. Complete compiled cross-component calling remains **open**. [Whole pinned core study](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/docs/core-design.md), [whole execution-model study](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/docs/execution-model.md).
+The historical design labeled aggregate linking unproved and used package dispatch. [Design Compilation, Loading and linking and compiled runtime](../../docs/design.md) owns actual compiled calls; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids a project JIT/code cache. Complete compiled cross-component calling remains **open**. [Whole pinned core study](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/docs/core-design.md), [whole execution-model study](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/docs/execution-model.md).
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # proto-bpf-loop-paired-command-visits-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-paired-command-visits-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-bpf-loop-paired-command-visits-20261010`. Run date 2026-10-10 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The completed KVM fixture compares one and two command visits per countdown iteration, with wide captured counts, inline branch dispatch and guarded bounds 31/32/33. Both forms admit at 31/32; the paired form also admits at 33 where single visits exhaust the unchanged verifier instruction limit. Pairing is not uniformly cheaper: its processed-instruction count is higher at bound 31 and lower at 32. The CSV preserves parameters, load statistics, failed tails and admitted native/BPF oracle observations. Counters from rejected loads measure the analysis stop, not completed verification cost. This result concerns bounded circular-traversal fixtures, with no Linux whole-image gain or general loop-transformation proof. The earlier record captured preparation; this refresh reads the completed saved outputs and runs no compiler or guest.
 

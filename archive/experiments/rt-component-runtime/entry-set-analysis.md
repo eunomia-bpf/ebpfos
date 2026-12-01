@@ -114,7 +114,7 @@ measurements include entry reservation, transition and completion commands,
 test-run/map transport and both source calls. They are not the cost of a bare
 cross-component call. Ordinary Linux bodies contain no switching lookup,
 counter or copy. This fixture makes no zero-overhead or causal speed claim;
-other lanes run on the shared host.
+other workstreams run on the shared host.
 
 [results/rt-entry-set-data-regression-20261013-01](../../results/rt-entry-set-data-regression-20261013-01/)
 passes the preceding accepted-input/data-lifetime differential: 145 completed

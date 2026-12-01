@@ -5,7 +5,7 @@
 rewrites `tools/objtool/objtool` or `libsubcmd` while the other's recipe is
 still reading them, or one deletes a `.o` that the other just produced.
 
-Seen on 2026-11-17 (VERIFIED lane). A Native rebuild (`job 936`, 23:47:37 →
+Seen on 2026-11-17 (VERIFIED workstream). A Native rebuild (`job 936`, 23:47:37 →
 23:57:32) failed with
 
 ```
@@ -17,7 +17,7 @@ make[4]: *** Deleting file '.vmlinux.export.o'
 
 `.vmlinux.export.o` did not exist at all afterwards — only its `-save-temps`
 siblings (`.bc`, `.i`, 23:57:30) did, so objtool was handed a missing file.
-The other writer was the lane's own `make -j16 kernel/bpf/verifier.o`, run at
+The other writer was the workstream's own `make -j16 kernel/bpf/verifier.o`, run at
 23:22, 23:30 and **23:57** to check a `verifier.c` edit. That last one's
 output shows `DESCEND objtool` / `DESCEND bpf/resolve_btfids` / `INSTALL
 libsubcmd_headers`: it rebuilt the **build tools**, which is exactly the

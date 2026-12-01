@@ -34,7 +34,7 @@ Five-level testing is skipped because the host does not support it.
 
 The image has four vCPUs and 2 GiB RAM. It is the retained L6 source snapshot
 plus the L8 overlays and the small L8b PTI change. Concurrent kernel work from
-other lanes is excluded. Clang/LLVM/LLD 18.1.3 build Native code with LTO off;
+other workstreams is excluded. Clang/LLVM/LLD 18.1.3 build Native code with LTO off;
 kernel BTF uses pahole 1.25, and the module uses the retained pahole 1.31 with
 L6's variable/global-variable flags. Only the L6 selection rule is verified
 eBPF. The ext4 wrapper and direct-call test body remain Native staged code.
@@ -157,7 +157,7 @@ Rollback restores the original mappings and dispatch; page splits and global
 bit changes from preparation remain for that boot. The separate Native boots
 avoid charging that persistent preparation to the baseline.
 
-This shared node runs other lanes concurrently. Guest pinning is not host CPU
+This shared node runs other workstreams concurrently. Guest pinning is not host CPU
 isolation. Scheduling, PMU virtualization and cache interference limit causal
 claims about small differences. TSC ticks are constant-rate timestamp ticks,
 not actual core cycles. Generic TLB counters use the family-17h events
@@ -185,7 +185,7 @@ the parent gitlink. `make test LIT_JOBS=4` exits zero: 1,739 host tests pass,
 20 skip, and 135 guest cases are deselected; 359 compiler cases pass and
 198 are unsupported. The full log is
 `results/ptview-l8-pcid/make-test-retry.log`. An initial full run failed six
-assertions in other-lane test files being changed during that run; those
+assertions in other-workstream test files being changed during that run; those
 failures remain in the initial log. A focused retry passes 27 tests before
 the fresh full run above. The separate final KVM cohorts pass all 24 guest
 tests. These results provide scoped execution and regression evidence, not

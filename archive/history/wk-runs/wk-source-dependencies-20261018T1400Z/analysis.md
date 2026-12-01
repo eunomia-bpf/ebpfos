@@ -13,7 +13,7 @@ The input is the canonical20,965-original inventory with45,353 distinct internal
 | get_symbol_pos |4086|710|456|
 | kallsyms_expand_symbol |4086|710|456|
 
-Counts overlap heavily;repairing one callee does not admit this many callers. In particular,the broad logging/formatting dependency component does not justify moving system logic wholesale into the native set. The operator's smallest hardware-facing out-of-line boundary criterion still applies. No native declaration orregistration isadded here,andno native boundary is treated as an eBPF body.
+Counts overlap heavily;repairing one callee does not admit this many callers. In particular,the broad logging/formatting dependency component does not justify moving system logic wholesale into the native set. The maintainer's smallest hardware-facing out-of-line boundary criterion still applies. No native declaration orregistration isadded here,andno native boundary is treated as an eBPF body.
 
 This diagnostic deliberately applies **no native exemptions**. It answers which original source bodies remain compilation obligations in a native-free plan. It does not replace the declared-set cuts oropen-boundary stage. The graph precedes inlining,lowering andcurrent compiler-generated helpers;some source calls disappear orchange representation. Its indirect sites have no target expansion here,andexternal/native imports are not internal edges. Source assembly anddirect external-call counts remain per-root columns. Consequently a source dependency is **not** an observed loaded-object blocker,andabsence of an uncompiled internal callee is **not** proof of closure. A real closure verdict still requires the actual compiled callees as global subprograms,checked imports andper-subprogram attribution in KVM.
 

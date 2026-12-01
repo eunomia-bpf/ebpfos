@@ -1,6 +1,6 @@
 # Superseded scheduler experiment
 
-The coordinator directed usefulness to ordinary code without an existing
+The maintainer directed usefulness to ordinary code without an existing
 extension hook, explicitly excluding the scheduler. The current target is
 `is_mergeable_anon_vma`, an already linked memory-management function. The
 scheduler experiment below is historical diagnostic evidence, not an answer
@@ -19,7 +19,7 @@ The proposed change reduced the initial virtual-deadline increment in
 recorded the expected old/new increments. The workload measured 256 forks
 with three background CPU workers. These data do not establish a benefit
 for ordinary kernel code without hooks, and no scheduler experiment is
-continued after the coordinator's instruction. Existing accounting and
+continued after the maintainer's instruction. Existing accounting and
 compiler results remain separately reported in their original analyses.
 
 The initial source-location transformation attempt found no matching
@@ -36,4 +36,4 @@ After analysis commit `4f687258e` was pushed, the owned build tree was
 removed. [Cleanup extract](superseded-cleanup.csv). Executed tools, source IR,
 variant and manifests remain in raw `executed-tools.tar.gz`; all archived
 members were byte-checked. Completed guest logs and source archives remain.
-No borrowed input or other lane’s build was removed.
+No borrowed input or other workstream’s build was removed.

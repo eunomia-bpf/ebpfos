@@ -39,7 +39,7 @@ Raw results: `results/u-x3-defaults/kvm-caller-profile` and
 KVM source/config/images are in `/workspaces/u-inputs/x3-defaults`. The KVM
 kernel extends the retained X2 source with the recorded X3 patches. The
 landed upstream change is `62a79a703fc0dcc4dafaceacfbfab51a7bdcb9f7`; this does not claim execution of
-all concurrent lanes' additional kernel changes. The compiler uses LLVM and
+all concurrent workstreams' additional kernel changes. The compiler uses LLVM and
 Clang 18.
 
 The first fixture used the wrong mmap length and data offset; its guest

@@ -4,7 +4,7 @@ The recorded failure or scope limit shows why partial migrations require unpubli
 
 ## What happened
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 the prototype/archive workstream recorded the following evidence. These are its reported observations; this lessons workstream did not rerun the experiment.
 
 Four injected failures after 0, 1, 33,333 and 99,999 staged objects preserved
 all bytes of 100,000 old objects and the old call binding; 17,689,313 old
@@ -27,7 +27,7 @@ Shadow/unpublished storage consumes memory and copying but leaves old state inta
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+The existing rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
 
 Prototype work is listed in [implementation.md](../../docs/implementation.md); native/host controls do not establish compiled component execution.
 
@@ -52,7 +52,7 @@ separate, so an early prepare failure never restores an unvisited population.
 Private Native control storage, lifetimes, valid allocation extents, complete
 populations, converted-output separation and distinct virtual aliases remain
 contracts.
-`results/v-l5-population-spans/` and the [lane CSV](../experiments/v-linking/l5/results.csv)
+`results/v-l5-population-spans/` and the [workstream CSV](../experiments/v-linking/l5/results.csv)
 retain the actual host failure and KVM outcomes; this is not a general alias or
 ownership proof.
 

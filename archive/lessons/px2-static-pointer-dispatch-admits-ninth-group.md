@@ -42,7 +42,7 @@ verify than a static caller-context boundary, even with matching instructions.
 Inspect the stage reached, call arguments and all resource counters before
 selecting a boundary. The compiler still needs faithful source contracts;
 this fixture adds no generic lowering or BTF promotion rule. No cycles,
-re-entry costs, pointer chains, field authority, lane-U decision or WK gain
+re-entry costs, pointer chains, field authority, workstream-U decision or WK gain
 were measured. Bounded final snapshots establish no intermediate-write,
 fault or concurrent equivalence proof.
 
@@ -59,7 +59,7 @@ general boundary policy or unmeasured performance claim.
 ## Decision and rule location
 
 Faithful compilation and stock semantics stay in [design](../../docs/design.md) and
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 The measured boundary remains diagnostic. No BTF promotion, compiler rewrite
 or memory-model rule follows; the static first failing bound remains unknown.
 

@@ -13,7 +13,7 @@ Change: **+0 compiled, +0 admitted**. Raw object, coverage and guest logs: `resu
 
 The pinned-revision plugin builder now snapshots `asm_lifter.h` beside its P source and links LLVM MC/MCParser; an isolated pinned plugin build passed. This keeps the committed revision buildable by the canonical runner.
 
-The raw reachable non-section MC inventory in `results/p-asm-lifter-20261003/residue/residue.tsv` is **before** existing exact rules and lane U lowering, so its counts are ranking hints, not remaining first failures. Top parseable opcodes are:
+The raw reachable non-section MC inventory in `results/p-asm-lifter-20261003/residue/residue.tsv` is **before** existing exact rules and workstream U lowering, so its counts are ranking hints, not remaining first failures. Top parseable opcodes are:
 
 | Opcode | Sites | BusyBox roots whose direct-call closure reaches it |
 | --- | ---: | ---: |
@@ -24,4 +24,4 @@ The raw reachable non-section MC inventory in `results/p-asm-lifter-20261003/res
 | INC32m | 437 | 777 |
 | INC64m | 390 | 796 |
 
-Next: classify forms through the same MC lifter before preflight, then extend constraint binding and IR effects to memory and `%gs`/per-CPU operands. Keep exact rules as fixtures until equivalent forms pass differential checks; section directives remain with lane U.
+Next: classify forms through the same MC lifter before preflight, then extend constraint binding and IR effects to memory and `%gs`/per-CPU operands. Keep exact rules as fixtures until equivalent forms pass differential checks; section directives remain with workstream U.

@@ -82,7 +82,7 @@ archive unless an explicit object build or linked-only diagnostic is chosen.
 [Host controls](../../experiments/p-asm-files/test_prepare_batch.py) retain
 the prior catalog on the two observed preparation errors. [Design Compilation
 and Measurement](../design.md) own real inputs and comparable batches;
-[AGENTS.md](../../AGENTS.md) owns disk and execution evidence. This orchestration
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns disk and execution evidence. This orchestration
 repair supplies inputs to the C++ lifter, not generated product semantics.
 
 ## Notice it early

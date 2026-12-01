@@ -59,7 +59,7 @@ and violates the existing repository rule.
 ## Decision and rule location
 
 The existing source-equality and honest-evidence requirements are in
-[AGENTS.md](../../AGENTS.md); the compilation architecture is in
+[CONTRIBUTING.md](../../CONTRIBUTING.md); the compilation architecture is in
 [design.md](../../docs/design.md). Neither experiment supplies a product lowering
 or WK admission credit. Linkage is a proof-boundary choice whose caller facts
 and independent callee obligations both matter; no verifier rule changed.

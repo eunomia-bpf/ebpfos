@@ -7,7 +7,7 @@ completed BusyBox intake. No scheduler name is added by this runtime repair.
 [Modules](../../archive/experiments/rt-live/log-retry8459-data/modules.csv), [intake](../../archive/experiments/rt-live/log-retry8459-data/intake.csv),
 [all functions and per-call cost cells](../../archive/experiments/rt-live/log-retry8459-data/functions.csv).
 Per-call median/tail, individual execution hits and per-function differential
-counts remain unmeasured; new timing samples:0 under the operator's stop.
+counts remain unmeasured; new timing samples:0 under the maintainer's stop.
 
 The generic cold loader preserves a failed program log before reopening the
 same object and field authority. Initial program logging stays level2/16MiB.

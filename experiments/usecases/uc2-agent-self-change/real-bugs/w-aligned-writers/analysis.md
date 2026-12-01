@@ -58,7 +58,7 @@ The first controller import error offered no loads. The next matched class compi
 
 The first ten actual class loads all met Native strlen/strncmp contract barriers because the fresh setup omitted the existing reader-body input used by this cohort. That uncomposed control remains in uncomposed-class-records.json with its per-row diagnostics and receives zero W credit. Both corrected class arms use the same original Native49 reader input and rerun all five roots. No importer eligibility or provider rule changes. Earlier controller statuses and compiler-fault logs are retained; the final class guest transcript is the composed run. The plan reviewer accepted the correction. E6 retains its separately matched Native48 recipe.
 
-Own original compilation was paused/resumed to release its working memory and serialize setup; no other lane was stopped. Every heavy launch checks at least 12GiB available. No performance/timing comparison is claimed from this shared machine.
+Own original compilation was paused/resumed to release its working memory and serialize setup; no other workstream was stopped. Every heavy launch checks at least 12GiB available. No performance/timing comparison is claimed from this shared machine.
 
 ## Limits and conclusion
 
@@ -70,5 +70,5 @@ Logic errors may remain admitted, and so may locking or lifetime errors beyond t
 
 Reclaimed **6,468,509,696 allocated bytes** of rebuildable experimental outputs: **1,220,849,664 Workspace bytes** and **5,247,660,032 node-scratch bytes**. The Workspace total is 610,836,480 from superseded w-scope-04-e6 builds plus 610,013,184 from superseded w-copy-05-e6 builds. The private SDK/profile/cache/guest root accounts for 5,247,660,032 bytes and is now absent. No prior-step cleanup is counted again. Receipts are cleanup-first.json, cleanup-previous.json and cleanup-final.json in the raw directory.
 
-All scientific jobs finished before final scratch deletion. The final active-reference and retained-input-link checks were empty. C/IR/frontends, extracted roots, current input/context/image paths, small actual class objects and raw admission evidence remain. No other lane's scratch or shared source cache was removed. The final private root occupied 5,247,660,032 allocated bytes, below 15GB. Retained UC2 inputs have a conservative 11,494,117,376-byte upper bound: the measured pre-run total plus both entire new replay directories/context, without subtracting later Workspace cleanup. This remains below 20GB.
+All scientific jobs finished before final scratch deletion. The final active-reference and retained-input-link checks were empty. C/IR/frontends, extracted roots, current input/context/image paths, small actual class objects and raw admission evidence remain. No other workstream's scratch or shared source cache was removed. The final private root occupied 5,247,660,032 allocated bytes, below 15GB. Retained UC2 inputs have a conservative 11,494,117,376-byte upper bound: the measured pre-run total plus both entire new replay directories/context, without subtracting later Workspace cleanup. This remains below 20GB.
 

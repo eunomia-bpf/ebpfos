@@ -1,6 +1,6 @@
 # sc-cpu-read-effects-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/sc-cpu-read-effects-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-cpu-read-effects-20261010.tar.gz`. Run date 2026-10-10 (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This completed host source-effect archive preserves paired canonical queries for CPU register reads and descriptor-table loads. The C++ rule removes false memory-writer summaries from control-register reads while retaining descriptor source reads, CPU table-address publication obligations, adjacent writes and unresolved changed-address forms. Other assembly/call observations remain unchanged. WK admission and a KVM differential remain pending; no callback target set is closed. The published [analysis](../../archive/experiments/sc-static-calls/cpu-read-effects.md) and [CSV](../../archive/experiments/sc-static-calls/cpu-read-effects-20261010.csv) name the explicit key-table fields and agree with archived key.csv. That resolves the earlier heading-recognition hold; positional observations and the failed initial include-path build remain intact.
 

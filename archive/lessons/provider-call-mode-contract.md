@@ -16,7 +16,7 @@ Using registered native effects can unblock a historical bounded provider with m
 
 ## Decision and rule location
 
-The record kept the initial rejection and identified the later image. [Design Not part of the design](../../docs/design.md) retires native provider routes and service imports; [AGENTS.md](../../AGENTS.md) requires real compiler/verifier identities and unchanged verifier semantics. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [later status](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/STATUS.md), [actual loader](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/provider-load.c).
+The record kept the initial rejection and identified the later image. [Design Not part of the design](../../docs/design.md) retires native provider routes and service imports; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires real compiler/verifier identities and unchanged verifier semantics. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [later status](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/STATUS.md), [actual loader](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/provider-load.c).
 
 ## Notice it early
 

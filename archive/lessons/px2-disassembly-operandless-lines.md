@@ -44,7 +44,7 @@ contains only the post-run parser repair. The prototype README and its
 
 This repair changes no compiler/verifier semantics, load verdict or the
 12,288 BPF/2,048 native final-value checks. It adds no product gate or
-provenance machinery. [AGENTS.md](../../AGENTS.md) owns honest execution
+provenance machinery. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution
 reporting; [design Measurement](../../docs/design.md) owns measured scope.
 
 ## Options and trade-offs

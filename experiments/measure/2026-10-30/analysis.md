@@ -19,11 +19,11 @@ Result: failed. link exited -15; see /workspaces/repository/results/measure-2026
 
 Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
 
-Conclusion: This attempt does not establish running-image coverage; the failed stage remains with its owning lane.
+Conclusion: This attempt does not establish running-image coverage; the failed stage remains with its owning workstream.
 
 The first process stopped without a final receipt; no cause or exit code is
 inferred for that interruption. The resumed process was explicitly stopped
-with SIGTERM when the operator replaced boot-only waiting with preparation
+with SIGTERM when the maintainer replaced boot-only waiting with preparation
 of every A3d rung. Thus link exit -15 is an intentional interruption, not a
 compiler, verifier or JIT failure class. The saved CSV leaves execution
 measures unknown. No KVM comparison was launched by this broad attempt.

@@ -55,4 +55,4 @@ native comparisons, byte comparisons and audit. Canonical image/library
 read in place; no whole-image compilation or load.
 
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-loop-branch-likelihood-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-loop-branch-likelihood-20261010.tar.gz); [CSV](cleanup-loop-branch-likelihood.csv).
+Full report/reproduction. [Cleanup audit](../../../../../results/docs-cleanup-loop-branch-likelihood-20261010.tar.gz); [CSV](cleanup-loop-branch-likelihood.csv).

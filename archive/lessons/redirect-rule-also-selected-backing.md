@@ -16,7 +16,7 @@ Excluding the declared backing namespace is a small repair for this suffix fixtu
 
 ## Decision and rule location
 
-The historical suffix policy passed backing names through and retained narrow workload scope. [Design P4/Measurement](../../docs/design.md) owns faithful observations; [AGENTS.md](../../AGENTS.md) owns the compiled architecture.
+The historical suffix policy passed backing names through and retained narrow workload scope. [Design P4/Measurement](../../docs/design.md) owns faithful observations; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the compiled architecture.
 
 ## Notice it early
 

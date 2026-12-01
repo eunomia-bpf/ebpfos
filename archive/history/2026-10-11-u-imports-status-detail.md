@@ -35,7 +35,7 @@ Packet integration: WK trial `033216` retained old packet SHA `c9720afb`; it doe
 
 Parser omitted !read_ok; fix: 49 host tests, no admission change. CSV retains empty/recovered messages. Of 106 opcode failures, 104 RETURNADDR (`opcode: 22`) lack descriptors; two also fail ABI. WK needs its own fresh current-pin image; U's rejected diagnostic #34 must not be used. Frozen passes/BTF emit `stop_one_cpu`, `__kmalloc_cache_noprof`, `__kmalloc_cache_node_noprof`. No representation/native substitute/full run.
 
-[Control extract](control-results-20261010.csv), [priority extract](current-task-priority-20261010.csv), each <18 KB: canonical -524 test-run failure/later five valid-task outputs retained. Raw archives/control recipes, initial BTF/serial failures and incomplete init_rt_rq execution remain in [full history](2026-10-10-u-imports-rounds.md#completed-loss-scope-report-before-condensation). Those prior raw summaries remain retained. The rejected typed-store build is removed after its evidence is pushed.
+[Control extract](control-results-20261010.csv), [priority extract](current-task-priority-20261010.csv), each <18 KB: canonical -524 test-run failure/later five valid-task outputs retained. Raw archives/control recipes, initial BTF/serial failures and incomplete init_rt_rq execution remain in full history. Those prior raw summaries remain retained. The rejected typed-store build is removed after its evidence is pushed.
 
 [Cleanup audit](../../results/docs-cleanup-u-completed-loss-scope-report-20261010.tar.gz); [CSV](cleanup-u-completed-loss-scope-report.csv).
 
@@ -65,7 +65,7 @@ remain as recorded below.
 1,753 scoped storage-use records expose separate publication of unit offsets,
 base and relocation table; mask escapes and allocation lifetime remain open.
 No product change, new annotation, KVM run or admission gain in this step.
-Coordinator priority: `__mod_zone_page_state` and `_prb_read_valid`, then the
+Maintainer priority: `__mod_zone_page_state` and `_prb_read_valid`, then the
 remaining CPU-storage cluster. [Bitmap regression repair/CSV](bitmap-scan-regression-20261011.md)
 recovers `llc_count_cores` in paired focused KVM loads; 2,048 separate-native
 results match, next containing WK run pending. [Typed template stores/CSV](cpu-pointer-stores-20261011.md)
@@ -404,7 +404,7 @@ The latest completed [WK212637 readback/CSV](wk-212637-readback-20261013.md)
 has197 loop bounds and184 jump-limit failures; BusyBox closure55/1,012.
 hrtimer_bases_first now admits and closes in changed compiler/image context.
 The two priority roots each block848 overlapping paths. Compact saved flags
-omit loss causes, so the28 admission losses have no new lane attribution here. Original-source producers,
+omit loss causes, so the28 admission losses have no new workstream attribution here. Original-source producers,
 field construction/publication and the priority zone/ring states remain open.
 Historical `235356Z` and earlier results retain their original contexts in
 their linked reports; the scoped CPU-mask pair remains a separate same-image

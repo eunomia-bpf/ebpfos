@@ -69,7 +69,7 @@ fit [Design P2–P4/P6 and Measurement](../../docs/design.md).
 
 No product rule, WK admission gain or near-native kernel performance claim
 follows. [Design](../../docs/design.md) owns faithful compilation and performance;
-[AGENTS.md](../../AGENTS.md) owns unchanged verification and real evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verification and real evidence.
 Every raw sample remains, including ten negative values after baseline
 subtraction. No perf multiplexing was observed. Clocksource was unobserved;
 the reported cycle counter is hardware perf, with TSC ticks separate.
@@ -169,7 +169,7 @@ Preserving each source volatile update keeps the tested final-value contract but
 ## Decision and rule location
 
 [Design](../../docs/design.md) owns faithful compilation and native comparison;
-[AGENTS.md](../../AGENTS.md) owns unchanged verification and real evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verification and real evidence.
 No new rule or product change follows. All samples, including eight negative
 baseline-adjusted cycle samples, remain. No perf multiplexing was observed;
 hardware cycles and TSC ticks remain separate. Clocksource was unobserved.

@@ -24,7 +24,7 @@ The actual configuration repair keeps compiler emission and kernel admission as 
 
 ## Decision and rule location
 
-The historical source image selected BPF v3 and recorded the actual target. [Design P2/P4](../../docs/design.md) owns complete atomic effects; [AGENTS.md Safety invariant](../../AGENTS.md) keeps stock rules unchanged.
+The historical source image selected BPF v3 and recorded the actual target. [Design P2/P4](../../docs/design.md) owns complete atomic effects; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps stock rules unchanged.
 
 ## Notice it early
 

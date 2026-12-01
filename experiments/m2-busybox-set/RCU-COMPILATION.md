@@ -44,4 +44,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-rcu-read-side-closure-20261007.tar.gz (record)](../../archive/history/data/v-rcu-read-side-closure-20261007.tar.gz.md), [results/m2-rcu-stage-review-20261007.tar.gz (record)](../../archive/history/data/m2-rcu-stage-review-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#rcu-compilation).
+Full technical record and rounds.

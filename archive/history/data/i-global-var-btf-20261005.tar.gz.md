@@ -1,16 +1,16 @@
 # i-global-var-btf-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/i-global-var-btf-20261005.tar.gz`. Run date 2026-10-05 (name); lane I; stored allocation 10,534,912 bytes.
+Recorded 2026-10-10 from `results/i-global-var-btf-20261005.tar.gz`. Run date 2026-10-05 (name); workstream I; stored allocation 10,534,912 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/history/toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md](../../../docs/history/toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md):
 
-> Completed lane evidence is now archived losslessly in
+> Completed workstream evidence is now archived losslessly in
 > `results/i-global-var-btf-20261005.tar.gz` (69 files, about 11 MiB).
 > The `results/i-global-var-btf-20261005/...` paths below identify members of
 > that archive; extracted copies and obsolete owned builds have been removed.
-> R's stock and composed evidence is maintained separately by lane R.
+> R's stock and composed evidence is maintained separately by workstream R.
 
 Recorded command/input/tool observations:
 

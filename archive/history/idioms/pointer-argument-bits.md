@@ -63,7 +63,7 @@ pointer capabilities through the ensuing machine-register loops.
 Host tests compare 1,024 write sequences with distinct real aligned allocations
 and multiple callers/masks. They also check that one unknown caller blocks
 specialization, and that public, escaped and full-register signatures stay
-unchanged. The assembly lane records real KVM outcomes separately.
+unchanged. The assembly workstream records real KVM outcomes separately.
 Another 1,024 comparisons exercise two byte-address projections, all 256 low
 byte values, signed byte differences and both memory loads. Insufficient
 alignment for a wider projection remains excluded.
@@ -75,4 +75,4 @@ locally proved projections remapped during cloning. One unknown boundary
 caller, a full intermediate signature and a forwarding cycle stay unchanged.
 The initial assembly-chain rejection is retained in
 `results/p-asm-copy-entry-20261007/bpf-verifier.log`; execution results require
-the lane's separate completed KVM batch.
+the workstream's separate completed KVM batch.

@@ -16,7 +16,7 @@ Retrying the same protected inputs can finish the authorized comparison with lim
 
 ## Decision and rule location
 
-The report retained the failure and excluded it from terminal outcomes. [AGENTS.md](../../AGENTS.md) owns honest raw failures and [design measurement](../../docs/design.md) owns actual experiment scope. The subsequent comparison completed; the historical preparation cause remains open/undiagnosed, without an inferred current product blocker. [whole void-pointer comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-VOID-POINTER-FACTS.md).
+The report retained the failure and excluded it from terminal outcomes. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw failures and [design measurement](../../docs/design.md) owns actual experiment scope. The subsequent comparison completed; the historical preparation cause remains open/undiagnosed, without an inferred current product blocker. [whole void-pointer comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-VOID-POINTER-FACTS.md).
 
 ## Notice it early
 

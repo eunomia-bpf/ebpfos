@@ -107,7 +107,7 @@ result and surrounding record/input bytes. The earlier19-level numeric pilot
 also loads and completes2,048 records, but receives no original or causal
 compiler credit.
 
-Another lane concurrently extended callback integer storage. Those live edits
+Another workstream concurrently extended callback integer storage. Those live edits
 were preserved. The final compiler snapshot isolates this rule against HEAD;
 regression controls were rerun with the isolated plugin. Every measured core
 object/authority table and both normal fixture objects remain byte-identical

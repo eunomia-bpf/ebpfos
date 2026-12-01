@@ -18,7 +18,7 @@ Updating the exact expectation with the producer is cheap and was the recorded r
 
 ## Decision and rule location
 
-The historical wrapper was updated and its full suite passed. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest execution claims and retained failures. The defect is **fixed in the cited harness**; general compiled replacement remains open under [the current implementation plan](../../docs/implementation.md). The retired native publication protocol is not a current runtime requirement.
+The historical wrapper was updated and its full suite passed. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution claims and retained failures. The defect is **fixed in the cited harness**; general compiled replacement remains open under [the current implementation plan](../../docs/implementation.md). The retired native publication protocol is not a current runtime requirement.
 
 ## Notice it early
 

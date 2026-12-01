@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-cpp-import-cut-20261005/`, `results/u-cpp-import-cut-20261005/cut-report/`, `results/u-authority-closure-20261005/`, `results/u-field-decls-cpp-20261005/`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#cut-authority-cpp).
+Full technical record and rounds.

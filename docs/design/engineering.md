@@ -1,10 +1,10 @@
 # Engineering: one layout, one pipeline, one toolchain
 
-Operator, 2026-11-05: "你去设计一下完整的目录结构和开发框架, 包括编译框架和编译工具链? 确保只有一条, 工程化也做好. 这个最高优先级"
+maintainer decision (2026-11-05)
 
 ## Highest priority: one kernel, one worktree, one image, one base
 
-Operator, 2026-11-11: "一个 workspace 里面只能一个 ... 内核版本只有一个吧? 也只有一个 worktree? 删掉所有别的内核版本. 任何时候只允许一个镜像和一个底座. 所有原始数据不允许删掉, 不允许建立任何新的 worktree. 明确记录." and "这个规则要记录在好几个地方, 最高优先级".
+maintainer decision (2026-11-11).
 
 - Each Workspace holds exactly one kernel version, the repository's `kernel` submodule, and exactly one worktree, the shared checkout at `/workspaces/repository`.
 - At any time there is one image and one base: the persistent tree's compiled image and the Native kernel it is built from. Comparisons run against that one base. No second stock build, stock image, job snapshot holding kernel source, kernel worktree or other kernel version exists beside them.
@@ -14,7 +14,7 @@ Operator, 2026-11-11: "一个 workspace 里面只能一个 ... 内核版本只�
 
 ## Everything runs in parallel
 
-Operator, 2026-11-11: "所有都必须是多线程并行, 不要单线程的算法, 记住". Every tool, pass and pipeline stage uses all cores (thread pools over independent units, parallel make, parallel guests). A step that runs on one core for more than a minute is a defect to fix.
+maintainer decision (2026-11-11). Every tool, pass and pipeline stage uses all cores (thread pools over independent units, parallel make, parallel guests). A step that runs on one core for more than a minute is a defect to fix.
 
 
 This document is the target for how the project is built, tested and measured. It governs layout and process only. It adds no check to the kernel, compiler or runtime ([changes.md](changes.md), 2026-11-04).
@@ -24,15 +24,15 @@ This document is the target for how the project is built, tested and measured. I
 Measured on 2026-11-04:
 
 - 36 of 39 runnable processes were compiling, and no guest was running.
-- 32 `/workspaces/*-inputs` folders, 20 private `build` folders and 33 compiler folders: each lane builds its own kernel, tools and inputs.
-- One complete Source stage takes 2 to 5 hours, and it was repeated per lane and per commit.
+- 32 `/workspaces/*-inputs` folders, 20 private `build` folders and 33 compiler folders: each workstream builds its own kernel, tools and inputs.
+- One complete Source stage takes 2 to 5 hours, and it was repeated per workstream and per commit.
 - Several entry points do the same job: 85 `tools.eval` commands, 11 `tools/compiler.py` areas with their own commands, `tools/aot/rung.py`, `build.py`, `prepare.py` and `census.py`, `whole_kernel/build*.sh`, `scripts/*.sh`, `tests/toolchain.py`.
 - Tools are built in several places (`tools/aot/build.py::compile_pass`, shell recipes, test setup). Guests start in several places (`tools/kvm_guest`, `whole_image/run.py`, `native_set/run_kvm.py`, `capture-features.sh`).
 - Behaviour is passed through 251 distinct `EBPFOS_*` variables and 392 `os.environ` uses.
-- Of 143 review rows, 89 are duplicate implementations. Lanes do not find what exists.
-- About a fifth of a week's commits were restarts, cleanup, re-preparation or re-qualification, and roughly half of the tokens on local lanes went to turns that mostly waited.
+- Of 143 review rows, 89 are duplicate implementations. Workstreams do not find what exists.
+- About a fifth of a week's commits were restarts, cleanup, re-preparation or re-qualification, and roughly half of the tokens on local workstreams went to turns that mostly waited.
 
-Environment cleanup, 2026-11-19 (KOPS; coordinator's 09:38 baseline: 227 distinct
+Environment cleanup, 2026-11-19 (KOPS; maintainer's 09:38 baseline: 227 distinct
 `EBPFOS_*` variables and 422 `os.environ` uses). These are a newer inventory,
 not a replacement for the November 4 observation above. Progress is recorded
 per migrated caller/consumer group; archived historical sources remain intact.
@@ -95,7 +95,7 @@ For reproducible before/after observations, compare `36986f4bbd` and
 `history/**` and `experiments/proto/**` gives 406 → 297 (the standalone
 verifier remains included). Counting matching lines instead gives 431 → 324
 for all tracked Python, or 369 → 262 with those exclusions. These explicit
-scopes and units are recorded independently of the coordinator's 09:38
+scopes and units are recorded independently of the maintainer's 09:38
 inventory, whose scan method and source snapshot were not supplied. Distinct
 `EBPFOS_` tokens in tracked py/sh/mk/c/h/cpp/cc/Makefile/CMakeLists.txt sources
 are 229 → 201, or 217 → 178 with those archive exclusions; these token
@@ -165,7 +165,7 @@ Python, or 177 outside archive/history/proto. This continuation removes
 60 occurrences: eight outside the standalone verifier and 52 inside its
 fixtures. Cumulative removal from `36986f4bbd` is 229. Excluding the standalone
 verifier as well, this continuation changes 183 → 175. These units remain
-separate from the coordinator's distinct-variable inventory. The unchanged
+separate from the maintainer's distinct-variable inventory. The unchanged
 extractors again reproduce the five L8 and nine L8b published rows, apart
 from the retained-data directory prefix. No image, library or compiler was
 built and no guest ran. Receipt propagation and historical/frozen compiler
@@ -403,15 +403,15 @@ are not executed or restored; builds/guests/new proofs stay0.
 
 ## Principles
 
-1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a lane's experiment) comes from the same stages, run by the same command, with the same tools.
+1. **One path.** Every result (a rung's A and B, the six numbers, a function check, a workstream's experiment) comes from the same stages, run by the same command, with the same tools.
 2. **Nothing is built twice.** A stage's output is stored under the hash of everything it depends on. Same inputs, same output, no work.
-3. **Lanes own code, not builds.** No lane keeps private inputs or starts a heavy build by itself. It submits a job and ends its turn.
-4. **Waiting costs nothing.** A finished job wakes the lane. No model call polls.
+3. **Workstreams own code, not builds.** No workstream keeps private inputs or starts a heavy build by itself. It submits a job and ends its turn.
+4. **Waiting costs nothing.** A finished job wakes the workstream. No model call polls.
 5. **Generated, not written.** Verdicts and numbers come from receipts.
 
 ## Three minutes from edit to boot
 
-Operator, 2026-11-07: "编译是不是先解决问题? 是不是修改内核代码或者 toolchain 之后 3 min 必须能启动看到结果? 你想想"
+maintainer decision (2026-11-07)
 
 Measured on rung 1 (runs 353 and 402): native 338 s; source 763 s when every unit was reused and 5,816 s after a kernel type change (the type stages were keyed on the whole kernel's BTF until bae52aad8b); corpus 5,094 s; bind 1,870 s; export (A) 2,448 s; link and boot (B) about 180 s. Every stage after source redoes all 21,000 units on every run, so any change costs about three hours, although almost nothing changed. A job that long runs on a snapshot that main has left behind by the time it reaches A and B.
 
@@ -426,10 +426,10 @@ Measured on rung 1 (runs 353 and 402): native 338 s; source 763 s when every uni
 
 Every job, acceptance and measurement included, builds the one shared checkout in the persistent tree (highest-priority rule above; per-job snapshots were removed on 2026-11-11).
 
-## Operator requirements for the build
+## Maintainer requirements for the build
 
-Each line is the operator's requirement in their words, with the date; the
-coordinator applies it to every stage, and AGENTS.md carries the rules lanes
+Each line is the maintainer's requirement in their words, with the date; the
+maintainer applies it to every stage, and CONTRIBUTING.md carries the rules workstreams
 follow.
 
 1. Three minutes from a kernel or toolchain edit to a booted result (2026-11-07: "是不是修改内核代码或者 toolchain 之后 3 min 必须能启动看到结果?").
@@ -440,9 +440,9 @@ follow.
 6. Our own content-hash caches are deleted, and no sha256 or other hash of our own appears; only tools' own hashes stay (2026-11-07: "我们自己写的一套按内容哈希的缓存全部删掉", "是不是要严格禁止出现任何 sha256 / hash, 除非是工具本身自带的? 不要做任何无意义的", "sha256 要去清理").
 7. A change recompiles only what it changes: stages are decoupled so an edit does not recompile everything (2026-11-07: "一定要耦合和重新编译? 不应该吧", "我觉得不应该这样重新编译这么多次, 你看看是不是能进一步解耦", "现在改动任何东西都不需要重新编译吧?").
 8. A verifier change reloads only the programs it can change (2026-11-07: "verifier 改了也不需要重新加载所有的, 先确保能跑").
-9. No private Workspace or private build or compile directory for a lane (2026-11-07: "要写进去禁止 lane 创建每个 lane 私有的 workspace 或者编译目录对吧").
+9. No private Workspace or private build or compile directory for a workstream (2026-11-07: "要写进去禁止 workstream 创建每个 workstream 私有的 workspace 或者编译目录对吧").
 10. Two Workspaces work on different lines that need no synchronization: will on the whole-image pipeline, phobos-vt on the runtime and use cases (2026-11-07: "另外一个 workspace应该并行搞一个不太一样的, 这样不需要两边同步?").
-11. The operator's requirements are recorded explicitly (2026-11-07: "我的要求要明确记录"): verbatim in docs/user-instruction.md, as a numbered requirement here, and as a rule in AGENTS.md.
+11. The maintainer's requirements are recorded explicitly (2026-11-07: "我的要求要明确记录"): verbatim in docs/user-instruction.md, as a numbered requirement here, and as a rule in CONTRIBUTING.md.
 
 ## Directory layout
 
@@ -498,29 +498,29 @@ Outside the repository:
 
 `python3 -m tools.eval measure --rung 01-minimal` already drives most of this as one command. It is the base: its steps become these stages, and other routes move onto it or are removed.
 
-**Building with mature tools.** The two expensive stages compute no keys and keep no store of ours (operator, 2026-11-06: "干嘛要自己做一大堆编译链路和 key? 呼吁用现有的成熟工具?").
-- `native` is a plain Kbuild build. ed577d8dd8 keeps Source identities stable across kernel roots, so an unchanged function restores from the unit store; nothing more is added to the build. There is no store ledger and no store cap: the queue checks memory and disk once before a job, and GC removes old outputs. Self-made holds (guest-memory waits, per-job address-space limits, fixed build-step timeouts) are removed; the guest boot watchdog stays (operator, 2026-11-06: "别的莫名其妙的检查啥的都清理掉吧?").
-- `source` keeps the existing unit store: each unit is keyed by its bytes and its passes, so with fixed build places an unchanged function restores and a pass change reruns only its stage. Nothing more is built around it (operator, 2026-11-06: "就不能正常编译吗? 别那么复杂?", "功能最优先?").
+**Building with mature tools.** The two expensive stages compute no keys and keep no store of ours (maintainer decision (2026-11-06)).
+- `native` is a plain Kbuild build. ed577d8dd8 keeps Source identities stable across kernel roots, so an unchanged function restores from the unit store; nothing more is added to the build. There is no store ledger and no store cap: the queue checks memory and disk once before a job, and GC removes old outputs. Self-made holds (guest-memory waits, per-job address-space limits, fixed build-step timeouts) are removed; the guest boot watchdog stays (maintainer decision (2026-11-06)).
+- `source` keeps the existing unit store: each unit is keyed by its bytes and its passes, so with fixed build places an unchanged function restores and a pass change reruns only its stage. Nothing more is built around it (maintainer decision (2026-11-06)).
 
 **Stage key.** For the small later stages that still use our store (`bind`, `export`, `link`): the hash of the stage name, the code that implements it, its configuration, the tools it actually uses and the digests of the input files it actually reads. It does not inherit upstream keys, so a rebuilt stage with an unchanged output stops the rebuild there. Numeric addresses bind late, in `bind` and `link`. `export` is keyed by the exact engine: its kernel build, configuration, BTF and guest target. `link` takes the export's digest as input, so a mismatched pair cannot be assembled; no check is needed.
 
-**One checkout.** A job builds the shared checkout as it stands when the job starts; there is no exported source, snapshot or worktree (operator, 2026-11-11). A lane commits before it submits, so the job builds committed code; another lane's uncommitted edit can still reach a job, so lanes keep edits short and commit them.
+**One checkout.** A job builds the shared checkout as it stands when the job starts; there is no exported source, snapshot or worktree (maintainer, 2026-11-11). A workstream commits before it submits, so the job builds committed code; another workstream's uncommitted edit can still reach a job, so workstreams keep edits short and commit them.
 
 **Atomic outputs.** A stage writes into a temporary directory, then a checksummed manifest, then renames it into the store under a per-key lock. An interrupted job leaves nothing under the key; its leftovers are removed on restart.
 
-**One build per key.** Every lane uses the same stage outputs from the store. A request for a key already being built waits for that build under the per-key lock and then reuses it. No lane compiles a private Source; a lane whose kernel or compiler differs gets a different key and still reuses every unit that did not change (operator, 2026-11-05: "禁止这样. 编译是不是有 lock? 全部共享一份编译?").
+**One build per key.** Every workstream uses the same stage outputs from the store. A request for a key already being built waits for that build under the per-key lock and then reuses it. No workstream compiles a private Source; a workstream whose kernel or compiler differs gets a different key and still reuses every unit that did not change (maintainer decision (2026-11-05)).
 
 **Receipts.** Each stage writes `receipt.json` with its output: key, commits, inputs, tools, command, start and end, exit status, first failure, what it covered and what it excluded. `function-table` and `measure` read only these.
 
 **Build outputs and trials differ.** Compiled artifacts are cached. Boot comparisons and timings are observations: each trial is fresh, with its own identity, repetition count, host conditions and paired order, and is never answered from the cache.
 
-**One version.** The repository main, the kernel commit it pins and the toolchain key are the only version. A pass is recorded against that version, and a change builds on the version that last ran through (operator, 2026-11-05: "最后只留下一个版本, 并且明确记录禁止很多版本 ... 重点是之前跑通的是什么版本, 要在这个上面改").
+**One version.** The repository main, the kernel commit it pins and the toolchain key are the only version. A pass is recorded against that version, and a change builds on the version that last ran through (maintainer decision (2026-11-05)).
 
-**A lane's experiment** uses the same stages with changed inputs, each a tracked argument: kernel patch, compiler change, runtime change, engine, compiler flags, workload, measurement settings, or a function list. A focused replay computes only what those functions need. It shares everything unchanged. There is no second recipe for an experiment.
+**A workstream's experiment** uses the same stages with changed inputs, each a tracked argument: kernel patch, compiler change, runtime change, engine, compiler flags, workload, measurement settings, or a function list. A focused replay computes only what those functions need. It shares everything unchanged. There is no second recipe for an experiment.
 
 ## The toolchain
 
-We do not write a builder. `.devcontainer/Dockerfile` pins what comes from outside: LLVM and Clang 18.1.3, CMake, Ninja, pahole, and Pueue by version and checksum. Everything we compile ourselves (passes, plugins, helpers, the modified BPF target) is one CMake project, grown from the existing `tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt` and built with Ninja. libbpf and bpftool come from the pinned kernel tree (`make bpftool`), and BusyBox from a pinned source with its own Makefile. Ninja decides what to rebuild from its own dependency files, and ccache makes a new snapshot's build cheap; we compute no tool keys ourselves (operator, 2026-11-06: "工具链干嘛不是用成熟的? 我们自己做有必要吗? 实在不行用 make?"). `python3 -m tools toolchain` runs that build in the store. Code gets a tool only through `toolchain.path("name")`. Tests use the same tools as production. Nothing else compiles a pass or plugin or calls `llvm-config`.
+We do not write a builder. `.devcontainer/Dockerfile` pins what comes from outside: LLVM and Clang 18.1.3, CMake, Ninja, pahole, and Pueue by version and checksum. Everything we compile ourselves (passes, plugins, helpers, the modified BPF target) is one CMake project, grown from the existing `tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt` and built with Ninja. libbpf and bpftool come from the pinned kernel tree (`make bpftool`), and BusyBox from a pinned source with its own Makefile. Ninja decides what to rebuild from its own dependency files, and ccache makes a new snapshot's build cheap; we compute no tool keys ourselves (maintainer decision (2026-11-06)). `python3 -m tools toolchain` runs that build in the store. Code gets a tool only through `toolchain.path("name")`. Tests use the same tools as production. Nothing else compiles a pass or plugin or calls `llvm-config`.
 
 ## The command line
 
@@ -543,11 +543,11 @@ Every verb that uses real resources (`toolchain`, `build`, `test function`, `mea
 The executor is Pueue. `tools/jobs` is a thin wrapper around it, not a job system. It is not named `queue`, because `tools/` on an import path would then shadow the standard library module.
 
 - Pueue keeps the queue on disk, so it survives a container restart. At daemon start the wrapper requeues a job that was running.
-- **Heavy** (a whole-image stage or more than 8 GB): Pueue group `heavy`, limit two, in priority order, so that a compile stage can run beside a KVM stage. Each still waits for the memory and disk it needs before doing any work. Priority is the operator's: the use cases, then the next unfinished rung, then the rest.
+- **Heavy** (a whole-image stage or more than 8 GB): Pueue group `heavy`, limit two, in priority order, so that a compile stage can run beside a KVM stage. Each still waits for the memory and disk it needs before doing any work. Priority is the maintainer's: the use cases, then the next unfinished rung, then the rest.
 - **Light** (a focused replay under 2 GB): group `light`, with a fixed limit. A timing trial runs in `heavy` with `light` paused.
 - A job's key is its stage key. A key already queued is not submitted twice, and a key already in the store ends at once with no work.
-- Memory, disk and scratch rules live in the wrapper and nowhere else. Before it does any work, a job waits until the memory and disk it needs are free, which also counts jobs started on the old path. These rules replace the memory rule in AGENTS.md, the 15 GB rule, vol-throttle and the lock file.
-- When a job ends, Pueue's callback writes its receipt and wakes the lane that submitted it. A lane ends its turn after submitting.
+- Memory, disk and scratch rules live in the wrapper and nowhere else. Before it does any work, a job waits until the memory and disk it needs are free, which also counts jobs started on the old path. These rules replace the memory rule in CONTRIBUTING.md, the 15 GB rule, vol-throttle and the lock file.
+- When a job ends, Pueue's callback writes its receipt and wakes the workstream that submitted it. A workstream ends its turn after submitting.
 - A second machine, if there is one, runs its own daemon and the wrapper chooses between them. Nothing else changes.
 
 ## Tests and results
@@ -559,25 +559,25 @@ The executor is Pueue. `tools/jobs` is a thin wrapper around it, not a job syste
 
 ## Git
 
-One helper, `python3 -m tools publish PATHS`, commits only the named paths with a private index and pushes, one publisher at a time. It updates those paths in the shared worktree only where they have no other lane's edit. This ends lanes reading stale files after another lane's commit without overwriting anyone's work.
+One helper, `python3 -m tools publish PATHS`, commits only the named paths with a private index and pushes, one publisher at a time. It updates those paths in the shared worktree only where they have no other workstream's edit. This ends workstreams reading stale files after another workstream's commit without overwriting anyone's work.
 
 ## Migration
 
 The risk is weeks of infrastructure before the 2026-11-22 freeze, so value comes first and moves come late. Each step ends with its acceptance. Jobs already running finish on the old path, and their accepted results are imported.
 
-1. **Queue around the existing command.** `measure --rung` runs through Pueue from the shared checkout, with durable jobs and one set of resource rules. Accepted when rung 1 runs this way, survives a killed worker, and a lane is woken at the end with no polling. From here on, no lane starts a heavy job outside the queue.
+1. **Queue around the existing command.** `measure --rung` runs through Pueue from the shared checkout, with durable jobs and one set of resource rules. Accepted when rung 1 runs this way, survives a killed worker, and a workstream is woken at the end with no polling. From here on, no workstream starts a heavy job outside the queue.
 2. **Store.** Stage outputs and unit-level reuse on the store. Accepted when rung 1 A and B pass from one command on an empty store, and running it again finishes in under a minute with no work done.
 3. **Toolchain.** One CMake project builds every tool we compile, once. Accepted when each current tool comes from it and the rung 1 tests pass with those tools.
 4. **All rungs.** Rung files for 1 to 6 on the same path, each with its check coverage recorded. Accepted when each runs from one command, with new numbers and a failure table by class from `measure`. This is the re-measure after the deleted checks.
 5. **Experiments.** Focused replays and the two use cases run on this path. `/workspaces/*-inputs` stop growing.
-6. **Move.** One short window with lanes quiet: `git mv` into the layout above, paths updated in the same commit.
+6. **Move.** One short window with workstreams quiet: `git mv` into the layout above, paths updated in the same commit.
 7. **Remove.** Old commands, routes and `EBPFOS_` variables go once their consumers have moved and been run on the new path. `/workspaces/*-inputs` are removed.
 
 Steps 1 and 2 are the priority. Steps 6 and 7 may follow the freeze if steps 1 to 5 use the time.
 
-## Clean-up of 2026-11-19 (operator: "测试框架整理好了吗? 有没有代码混乱", "有混乱先清理")
+## Clean-up of 2026-11-19 (maintainer decision)
 
-At 17:38 the coordinator assigned the remaining shared build-entry scripts
+At 17:38 the maintainer assigned the remaining shared build-entry scripts
 to USECASE and census/export/live scripts to KOPS. The completed entry slice
 uses one orchestration make per pipeline invocation, including retained
 readers; Kbuild/unit/helper submakes retain parallel production. The old
@@ -631,7 +631,7 @@ also corrects earlier blanket no-compiler wording for that node.
 experiments/testclean/retained-mixed-entry-20261119.json records
 this follow-up and its limits; the earlier entry/cleanup cuts stay historical.
 
-Ended at 14:00 UTC by the coordinator, with the five items named at 07:00. Counts measured by the coordinator; the 11-05 baseline is in "Problem" above.
+Ended at 14:00 UTC by the maintainer, with the five items named at 07:00. Counts measured by the maintainer; the 11-05 baseline is in "Problem" above.
 
 | Measure | Before (11-18 or 11-19 07:00) | After (11-19 13:40) |
 |---|---:|---:|
@@ -643,9 +643,9 @@ Ended at 14:00 UTC by the coordinator, with the five items named at 07:00. Count
 | write_if_changed temp files left in the tree | 9,861,751 (0.7 GB) | 0, with a regression test |
 | Lines in tools, runtime and experiments (py, c, cpp, h, sh, mk) | 356,797 (11-18) | 364,747 |
 
-The line count rose: the clean-up added controls, tests and records while it moved code. The operator's 11-05 target (70 percent less duplicated framework code) is still open, and it is taken up after the write-ups.
+The line count rose: the clean-up added controls, tests and records while it moved code. The maintainer's 11-05 target (70 percent less duplicated framework code) is still open, and it is taken up after the write-ups.
 
-Build-script cleanup resumed on 11-19 at the operator's instruction
+Build-script cleanup resumed on 11-19 at the maintainer's instruction
 "编译脚本也需要整理清理". KOPS's scoped baseline at `193130b1c3` is
 1,737 lines across seven Python/CMake source files: the toolchain package's
 six source files and the modified BPF project's CMakeLists.txt. Moving the

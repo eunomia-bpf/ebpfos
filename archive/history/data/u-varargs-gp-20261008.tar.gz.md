@@ -1,6 +1,6 @@
 # u-varargs-gp-20261008.tar.gz
 
-Recorded 2026-10-10 from `results/u-varargs-gp-20261008.tar.gz`. Run date 2026-10-08 (name); lane U; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/u-varargs-gp-20261008.tar.gz`. Run date 2026-10-08 (name); workstream U; stored allocation 4,096 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is u varargs gp 20261008. The commands, tables and diagnostics below define the recoverable scope.
 

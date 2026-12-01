@@ -70,7 +70,7 @@ The [function emitter](../../tools/componentizer/plan/asm_function_lifter.h),
 own refusal metadata and its interpretation. The
 [file batch](../../tools/componentizer/plan/asm_file_batch.h) carries the same
 facts into WK's assembly report. [Implementation](../../docs/implementation.md)
-owns first-failure ranking and expected gain; [AGENTS.md](../../AGENTS.md)
+owns first-failure ranking and expected gain; [CONTRIBUTING.md](../../CONTRIBUTING.md)
 keeps diagnostic corrections separate from real compiler/verifier outcomes.
 
 ## Notice it early

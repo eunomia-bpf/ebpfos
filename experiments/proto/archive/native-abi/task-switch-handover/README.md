@@ -30,7 +30,7 @@ The source stack's lifetime, initialized suspended frame, saved-register types,
 return point and exclusive task ownership must survive suspension. An ordinary
 BPF call and its fixed frame do not yet represent that transfer. The approved
 typed-store rule adds memory checks, not permission to change continuation state.
-The next coordinator questions are page-table updates, NMI context and typed
+The next maintainer questions are page-table updates, NMI context and typed
 per-CPU base; the remaining XSAVE/XRSTOR series is left unrun.
 
 [Analysis](analysis.md), [CSV](measurements.csv) (34 rows, 4,226 bytes) and

@@ -1,6 +1,6 @@
 # Redis per-process read/write syscall shortcut
 
-Coordinator selection19:24UTC,2026-11-27:implement candidate3 in the existing
+Maintainer selection19:24UTC,2026-11-27:implement candidate3 in the existing
 single-component producer,publish trusted only to the Redis task/cgroup,
 compare one five-pair cohort of unchanged Redis GET/SET throughput and p99,
 record an unchanged peer service. SMC1/4 are excluded by frozen configuration.
@@ -13,9 +13,9 @@ kept gain. Keep p99 deltas,each pair,integrity and publication/restoration
 beside it. Integrity/publication/restoration must pass for a valid kept gain.
 Do not add all-five,percentage,zero-noise,quiet-host or a both-workloads-must-win
 gate. If the two directions differ,report mixed and hand the component-level
-retention choice to the coordinator rather than invent a conjunction.
+retention choice to the maintainer rather than invent a conjunction.
 Exactly five pairs,alternating order,ten arms once. No repeat without a named
-execution bug or operator authorization. Existing GET-cache cohort2097 is a
+execution bug or maintainer authorization. Existing GET-cache cohort2097 is a
 different completed-or-running component;do not repeat or combine its cache.
 
 The frozen x86 entry uses current->ebpfos_syscalls[nr]. Publish actual

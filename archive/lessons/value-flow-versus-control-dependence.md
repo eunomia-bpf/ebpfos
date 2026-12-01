@@ -4,7 +4,7 @@ Following every operand of an LLVM instruction is not a sound value-origin analy
 
 ## What happened
 
-On 2026-10-06 [12f25e9d](https://github.com/eunomia-bpf/ebpfos/commit/12f25e9d) corrected the [M2 census's value-flow record](../history/m2-busybox-unified-rounds.md). Ptrtoint ancestry had followed select conditions; allocation-result tracing had followed both select conditions and GEP indexes. Five fixtures include three reproduced false positives: pointer-derived conditions choosing integer flags, allocation-derived conditions choosing existing pointers, and an allocation address used only as an unrelated GEP index. Following select value arms and the GEP base fixed these labels; positive value stores remained detected. The 1,012-root census and existing projected KVM outcomes had no count movement. Raw: `results/m2-idiom-value-flow-20261006.tar.gz`. This was read-only measurement analysis, with no new KVM execution or admission.
+On 2026-10-06 [12f25e9d](https://github.com/eunomia-bpf/ebpfos/commit/12f25e9d) corrected the M2 census's value-flow record. Ptrtoint ancestry had followed select conditions; allocation-result tracing had followed both select conditions and GEP indexes. Five fixtures include three reproduced false positives: pointer-derived conditions choosing integer flags, allocation-derived conditions choosing existing pointers, and an allocation address used only as an unrelated GEP index. Following select value arms and the GEP base fixed these labels; positive value stores remained detected. The 1,012-root census and existing projected KVM outcomes had no count movement. Raw: `results/m2-idiom-value-flow-20261006.tar.gz`. This was read-only measurement analysis, with no new KVM execution or admission.
 
 ## Root cause
 

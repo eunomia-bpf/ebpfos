@@ -61,7 +61,7 @@ existing inherited-token check is unchanged. Some balanced scope replacements
 can still fail its continuous-protection contract. KVM runs the C metadata
 checker, not source functions or BPF bodies. No kernel/verifier rule, ordinary
 call-path instruction or program tier changes. MEASURE owns program-context
-parity and coverage; the coordinator owns the hourly full suite. This lane
+parity and coverage; the maintainer owns the hourly full suite. This workstream
 ran focused tests only.
 
 Conclusion: call summaries now retain the resource permissions needed at

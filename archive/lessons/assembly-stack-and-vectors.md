@@ -54,7 +54,7 @@ keep those outcomes distinct.
 
 ## What happened
 
-The [file-assembly history](../history/2026-10-10-p-asm-files-rounds.md) and [inline archive](../history/2026-10-10-p-inline-asm-rounds.md) record SHA-256 RORX gaining IR then hitting stack limits, and constant-table/frame work progressing independently of admission. The [inner-iterator history](../history/2026-10-10-p-planner-rounds.md) records `__zap_vma_range` exceeding the stack limit before mutually exclusive iterator resources shared storage. These are separate observed frame-pressure cases.
+The file-assembly history and inline archive record SHA-256 RORX gaining IR then hitting stack limits, and constant-table/frame work progressing independently of admission. The inner-iterator history records `__zap_vma_range` exceeding the stack limit before mutually exclusive iterator resources shared storage. These are separate observed frame-pressure cases.
 
 On October 4 [0b21cf16](https://github.com/eunomia-bpf/ebpfos/commit/0b21cf16) hit the same backend limit in integer arithmetic: an initially unrolled unsigned DIV64 lift failed BPF code generation at 512 bytes of stack. A private 64-iteration subprogram of 64-bit limb operations bounded the frame; native/lifted arithmetic matched 100,000 seeded inputs in the defined domain (nonzero divisor, high dividend word below divisor). Divide traps were explicitly outside that comparison. The [whole DIV64 report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/p-planner/DIV64.md) records a complete cut moving 886 to 887 objects, admission unchanged at 159: `cputime_adjust` stopped at native lock permission before the new loop was analyzed. Raw `results/p-asm-div64-20261004/{canonical-cut,target-loop}/`. Unrolling trades loop structure for duplicated live temporary storage; keeping the loop preserved tested arithmetic and reduced frame demand but can increase verifier work. No general trap equivalence or workload speed follows. Check final frames and the actual first load failure before crediting arithmetic admission.
 
@@ -114,7 +114,7 @@ in the adjacent pressure CSV remain independent; more spill probes do not
 supply their missing source contracts or a memory-model permission.
 
 These historical trials used their then-current budgets. Current budget approvals
-are recorded in [AGENTS.md](../../AGENTS.md).
+are recorded in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 The [private-frame column trial/CSV](../../experiments/p-asm-files/private-frame-columns-20261010.csv),
 raw `results/p-private-frame-columns-20261010.tar.gz`, partitions the same

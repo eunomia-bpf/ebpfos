@@ -59,5 +59,5 @@ The program_context problem remains open: only MEASURE may compare all
 accepted individual functions with their resident component copies on matched
 current inputs.
 The incompatible historical populations are not a completion oracle. No
-whole-image parity or coverage gain is claimed. The standing VERIFIER lane
+whole-image parity or coverage gain is claimed. The standing VERIFIER workstream
 continues this problem. [Handoff](handoff.md) records that comparison.

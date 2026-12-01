@@ -14,4 +14,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [switching-operation data record](../../archive/history/data/m2-switching-operation-closures-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#switching-closures).
+Full technical record and rounds.

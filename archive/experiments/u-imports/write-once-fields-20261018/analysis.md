@@ -10,7 +10,7 @@ that repair as field-hint acceptance.
 Raw inputs, compiler diagnostics and actual KVM receipts:
 `results/u-write-once-fields-20261018/`. Small complete extracts are adjacent.
 No whole-image compilation/admission batch ran. The only whole-image work in
-this lane was a C++ read-only source/effect analysis of the borrowed canonical
+this workstream was a C++ read-only source/effect analysis of the borrowed canonical
 IR; original bodies were extracted only for the scoped checks below.
 
 ## Checked regression repair

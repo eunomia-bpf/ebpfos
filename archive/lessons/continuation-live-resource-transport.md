@@ -36,7 +36,7 @@ Keeping the repaired one-root classification as a diagnostic is inexpensive and 
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) prohibits private verifier/execution engines and structure-hiding repairs. [Design P2–P4](../../docs/design.md) requires complete, faithful compiled dependencies under stock verification; general compilation remains open. The September one-root attribution repair is recorded as repaired, while extent, conversion and complete continuation obligations remain open in that evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits private verifier/execution engines and structure-hiding repairs. [Design P2–P4](../../docs/design.md) requires complete, faithful compiled dependencies under stock verification; general compilation remains open. The September one-root attribution repair is recorded as repaired, while extent, conversion and complete continuation obligations remain open in that evidence.
 
 ## Notice it early
 

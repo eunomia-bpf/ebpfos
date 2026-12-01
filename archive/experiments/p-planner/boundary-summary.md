@@ -1,4 +1,4 @@
-# Lane P boundary planner, 2026-10-02
+# Workstream P boundary planner, 2026-10-02
 
 This is a retained report snapshot. Current whole-image admission is tracked by [WK](../../../experiments/wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
 
@@ -19,4 +19,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/p-service-20261002/plan/`, `results/p-planner-cross-tu-20261002/combined-plan/`, `results/p-planner-20261001/`.
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#boundary-summary).
+Full technical record and rounds.

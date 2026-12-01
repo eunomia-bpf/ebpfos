@@ -679,7 +679,7 @@ including inline gaps and native-range limits. Sampled RSS9228091392B/PSS
 
 The reused Source/provider index has577 missing files among selected members;
 absent-inputs.csv separates proposed roots from unchanged provider files.
-Exact original unit directories are sent to the coordinator's existing
+Exact original unit directories are sent to the maintainer's existing
 units-request.txt service and retained in this result directory. This input
 inventory is a report,not a pre-compiler refusal or replacement with old
 proposed bodies. The committed composition plan invokes the same producer

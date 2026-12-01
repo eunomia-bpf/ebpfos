@@ -137,6 +137,6 @@ layouts remain unchanged. Complete source effects, all-user/alias ownership,
 wait/interrupt handover, one-epoch layout migration and rollback, complete
 runtime preparation and physical code/storage reclamation remain open.
 The selected source bodies have no calls into native dependencies; surrounding
-execution remains within the coordinator's open-boundary stage. No whole-image
+execution remains within the maintainer's open-boundary stage. No whole-image
 batch or new KOperation runs. Raw output is compressed; canonical IR/BTF/images
 remain in place, with no raw retirement before the analysis and CSVs push.

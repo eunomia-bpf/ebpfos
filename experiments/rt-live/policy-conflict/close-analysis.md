@@ -83,7 +83,7 @@ established. Existing task-table load/indirect dispatch remains; total per-call
 cost is unisolated. Earlier usefulness gains 5.58%/6.35% retain their separate
 scope. General PoCs #5/#6 remain unaccepted and their closed timebox is unchanged.
 This fix adds zero linked names; the [frozen headline readback](../../../archive/experiments/rt-live/policy-conflict/close-data/linked-headline.csv)
-is not one jointly resident image. No whole-image batch ran and no lane was
+is not one jointly resident image. No whole-image batch ran and no workstream was
 awaited.
 
 The initial invocation failed before KVM because reconstruction omitted the

@@ -40,7 +40,7 @@ Zero-extending every i32 input is easy and changes Linux's original assembly beh
 
 Intersecting all proved native callers recovers full-register facts through C wrappers without adding runtime work. Unknown callers, recursive proof cycles and address escapes retain unknown bits, at lost coverage and additional analysis effort. Source signatures alone remain insufficient; the successful family neither closes the kernel caller index nor measures image gain.
 
-The compiler retained live narrow inputs and checked the supported zero case against native code. [Design Compilation](../../docs/design.md) owns complete instruction semantics; [AGENTS.md](../../AGENTS.md) requires real failures and bounded claims. Native MC definitions now bind proved zero high halves at fixed-register CALL sites, including calls replaced by configured alternatives. Other live narrow/wide register state remains **open**.
+The compiler retained live narrow inputs and checked the supported zero case against native code. [Design Compilation](../../docs/design.md) owns complete instruction semantics; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires real failures and bounded claims. Native MC definitions now bind proved zero high halves at fixed-register CALL sites, including calls replaced by configured alternatives. Other live narrow/wide register state remains **open**.
 
 ## Notice it early
 

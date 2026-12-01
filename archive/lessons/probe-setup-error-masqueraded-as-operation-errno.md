@@ -24,9 +24,9 @@ Reporting the unsupported pair as inconclusive preserves the actual observed fai
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) owns honest observed operations; [design Verification and Measurement](../../docs/design.md) separates safety, Linux behavior and performance. The historical child protocol separated setup from operation. [Child failure attribution](historical-evaluation-harnesses.md) records the related loss of diagnostic stage.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest observed operations; [design Verification and Measurement](../../docs/design.md) separates safety, Linux behavior and performance. The historical child protocol separated setup from operation. [Child failure attribution](historical-evaluation-harnesses.md) records the related loss of diagnostic stage.
 
-The battery reported this subclaim as inconclusive while retaining supported flag controls. [AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) now excludes custom analyses and requires bounded honest outcomes; [Design Verification](../../docs/design.md) keeps stock context rules unchanged. The historical unsupported-type case supplies no proof of the intended gate. [Historical decision](https://github.com/eunomia-bpf/ebpfos/commit/53bcae4d).
+The battery reported this subclaim as inconclusive while retaining supported flag controls. [CONTRIBUTING.md](../../CONTRIBUTING.md) now excludes custom analyses and requires bounded honest outcomes; [Design Verification](../../docs/design.md) keeps stock context rules unchanged. The historical unsupported-type case supplies no proof of the intended gate. [Historical decision](https://github.com/eunomia-bpf/ebpfos/commit/53bcae4d).
 
 ## Notice it early
 

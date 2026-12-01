@@ -5,7 +5,7 @@ You can use eBPFOS without reproducing its research evaluation. Start with
 
 | Material | Entry point |
 |---|---|
-| Application results, failures and source references | [Evidence digest](../paper-1201/evidence-digest.md) |
+| Application results, failures and source references | Evidence digest |
 | Plot-ready data and the shared plotting command | [Figures and CSV files](../paper-1201/figures/) |
 | Evaluation questions and protocol | [Evaluation plan](protocol.md) |
 | Definitions of the six coverage numbers | [Measurement](../measurement.md) |

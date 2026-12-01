@@ -1,6 +1,6 @@
 # Timer lifetime and deadlines
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="px1-timer-deadline-state"></a>
 <a id="px1-timer-deadline-state--a-recreated-timer-timeout-did-not-retain-its-original-expiry"></a>
@@ -173,7 +173,7 @@ Disarming alone preserves Linux timer reuse but cannot close this future produce
 <a id="px1-timer-rearm-after-disarm--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Design Safety/P5](../../docs/design.md) owns effect reversal, whole-call versions and quiescence; [AGENTS.md](../../AGENTS.md) owns bounded execution claims. The prototype keeps native disarm, drain and serialized orders separate. A compiled runtime must preserve the source timer API and close producers under its switching protocol; no product mechanism was installed by this control.
+[Design Safety/P5](../../docs/design.md) owns effect reversal, whole-call versions and quiescence; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded execution claims. The prototype keeps native disarm, drain and serialized orders separate. A compiled runtime must preserve the source timer API and close producers under its switching protocol; no product mechanism was installed by this control.
 
 <a id="px1-timer-rearm-after-disarm--notice-it-early"></a>
 ## Notice it early
@@ -195,7 +195,7 @@ A switching test’s release mechanism depended on another timer wakeup.
 <a id="px1-timer-release-progress--what-happened"></a>
 ## What happened
 
-On 2026-10-10 the prototype lane recorded:
+On 2026-10-10 the prototype workstream recorded:
 
 The timer-rebinding prototype held a callback until another CPU released it
 after `msleep(10)`. That helper sometimes did not release before the callback's
@@ -215,7 +215,7 @@ with `kthread_stop_put` (documented in `kernel/kernel/kthread.c`). No task
 use-after-free was observed. `docs/design.md` Safety owns independent progress
 of the switching machinery and lifetime of its holders.
 
-This lessons lane did not rerun its reported KVM experiment.
+This lessons workstream did not rerun its reported KVM experiment.
 
 <a id="px1-timer-release-progress--root-cause"></a>
 ## Root cause
@@ -230,7 +230,7 @@ Sleeping helpers are easy to implement but can depend on the subsystem whose pro
 <a id="px1-timer-release-progress--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Design Safety and P4/P7](../../docs/design.md) owns the context, whole-call and independent-progress requirements; [AGENTS.md](../../AGENTS.md) owns honest bounded evidence. This native diagnostic adds no product path or verifier rule.
+[Design Safety and P4/P7](../../docs/design.md) owns the context, whole-call and independent-progress requirements; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest bounded evidence. This native diagnostic adds no product path or verifier rule.
 
 <a id="px1-timer-release-progress--notice-it-early"></a>
 ## Notice it early
@@ -252,7 +252,7 @@ Successful removal of a Linux timer registration need not immediately erase queu
 <a id="px1-posix-timer-pending-invalidation--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [47979988](https://github.com/eunomia-bpf/ebpfos/commit/47979988) recorded this completed control; this lane did not rerun it.
+On 2026-10-10 [47979988](https://github.com/eunomia-bpf/ebpfos/commit/47979988) recorded this completed control; this workstream did not rerun it.
 
 The [native KVM analysis](../../experiments/proto/archive/runtime/posix-timer-pending/analysis.md)
 and adjacent [36-row CSV](../../experiments/proto/archive/runtime/posix-timer-pending/measurements.csv)
@@ -471,7 +471,7 @@ was changed. Code and state remained valid until final synchronous cleanup.
 <a id="px1-kernel-timer-drain-and-shutdown--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Linux timer.c](../../kernel/kernel/time/timer.c) owns the distinct deletion/shutdown APIs. [Design Safety/P5](../../docs/design.md) owns producer closure and code retirement; [AGENTS.md](../../AGENTS.md) owns honest native/compiled scope. The effect ledger must retain the source inverse's meaning and account for other active producers.
+[Linux timer.c](../../kernel/kernel/time/timer.c) owns the distinct deletion/shutdown APIs. [Design Safety/P5](../../docs/design.md) owns producer closure and code retirement; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest native/compiled scope. The effect ledger must retain the source inverse's meaning and account for other active producers.
 
 <a id="px1-kernel-timer-drain-and-shutdown--notice-it-early"></a>
 ## Notice it early

@@ -45,7 +45,7 @@ real KVM regression exercises the existing exclusive entry journal and retained
 constructor graph; that constructor remains trusted after its normal verifier
 rejection. Native diagnostic functions are not claimed as eBPF admissions.
 
-The image uses the retained prepared source and the lane's single build directory.
+The image uses the retained prepared source and the workstream's single build directory.
 Changed shared headers contain declarations only; the changed implementations
 and their callers were rebuilt while unrelated prepared objects were retained.
 This is not a clean-current-HEAD kernel build. The retained compatible

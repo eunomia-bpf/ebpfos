@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/r-unified-array-20261005.tar.gz](../../results/r-unified-array-20261005.tar.gz), [results/p-loop-next-20261005.tar.gz](../../results/p-loop-next-20261005.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#x86-bit-test).
+Full technical record and rounds.

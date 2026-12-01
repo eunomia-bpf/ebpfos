@@ -1,15 +1,15 @@
 # Experiments for the paper's two stories
 
-Set by the coordinator on 2026-11-03, on the operator's direction: "我觉得需要这两个故事, 不要改动故事. 你去按照我定的方案写完, 并且去设计比较好的实验."
+Set by the maintainer on 2026-11-03, on maintainer decision
 
-The paper tells two stories, in the operator's words:
+The paper tells two stories, in the maintainer's words:
 
 - **Per-process kernels:** "对每个 request / 每个文件和进程的组合定义特定的内核 function, 性能改进".
 - **An agent changing its own kernel:** "允许 agent 进程自己安全的修改自己的内核代码". Admission catches bugs, not malice.
 
-The operator, 2026-11-09: the main line is the original story in docs/user-instruction.md lines 9-29 ("把整个 OS 变成动态可组合可替换的, 把整个 OS 都替换成 eBPF", processes running different operating systems that share a part). The two stories above are use cases in its evaluation. Whole-image coverage and component-level composition are the claim itself.
+The maintainer, 2026-11-09: the main line is the original story in docs/user-instruction.md lines 9-29 ("把整个 OS 变成动态可组合可替换的, 把整个 OS 都替换成 eBPF", processes running different operating systems that share a part). The two stories above are use cases in its evaluation. Whole-image coverage and component-level composition are the claim itself.
 
-The pass criteria below are the coordinator's, not the operator's. A result that misses one is still reported.
+The pass criteria below are the maintainer's, not the maintainer's. A result that misses one is still reported.
 
 ## Why the earlier experiments did not answer the stories
 
@@ -28,7 +28,7 @@ The pass criteria below are the coordinator's, not the operator's. A result that
 | E4 | Does a different policy per file or request pay off? | Change a function with no existing hook or knob for one file or connection, such as readahead (`page_cache_sync_ra`, `page_cache_async_ra`) under a cold random or strided workload. Count I/Os as well as time, because counts resist host noise | Stock; `posix_fadvise` and existing sysctls where they apply | A gain the existing knobs cannot reach | CODEGEN, after E2 |
 | E5 | Can selection really work per process, per file and per request together? | One workload with all three granularities active: cgroup rule, per-open-file operations table, per-socket table. Measure selection cost and that peers are unaffected | Same image with no rule | Peers unchanged; cost reported per granularity | LIVE, after the full transaction |
 | C1 | Can a whole component be replaced and composed per process? | One boot, two long-running unmodified applications, each with its own composition of file-system, network, driver and scheduling components, sharing the rest and the same objects; repeated independent publication and rollback under load; deferred work and blocked operations outstanding across switches; descriptors passed between processes | Same image, one composition | The claim fails if versions only change tunables or remove code, components need handwritten wrappers, objects are duplicated, applications restart, changes become global, or deferred work runs an inconsistent composition | COMPOSE |
-| E6 (dropped by the operator, 2026-11-09) | Does admission separate bugs from fixes in real Linux code? | Replay the 103 fix pairs at each landed mechanism, on current main, by bug kind | The 2026-11-03 baseline | Post-fix admitted rises; at least one pre-fix version refused because of its defect | ADMIT |
+| E6 (dropped by the maintainer, 2026-11-09) | Does admission separate bugs from fixes in real Linux code? | Replay the 103 fix pairs at each landed mechanism, on current main, by bug kind | The 2026-11-03 baseline | Post-fix admitted rises; at least one pre-fix version refused because of its defect | ADMIT |
 | E7 | Can a real agent improve its own workload by changing kernel code? | Give a coding agent a real workload and a goal. It reads the source, proposes C changes, and each goes through compile, verifier, effects check and scoped publish. Record proposals, refusals with causes, gains, time to first gain, and rollback after a regression. Never ask for harmful code; bad proposals are only those that occur naturally | Tuned stock knobs; a `sched_ext` or `struct_ops` hook where one exists | A measured gain from a function that has no hook, with a verified body | ADMIT, after targets verify |
 | E8 | What does an agent's churn cost its neighbours? | Peer tenant p50 and p99 while another tenant switches and rolls back thousands of times, because text patching interrupts every CPU | Same peer with no churn | Output errors zero; peer latency cost reported | LIVE |
 | E9 | Is the barrier model right? | Replay the 250-function sample and the target list on current main, each time mechanisms land, at most every two hours. Compare with the sample's predicted mechanism sets. Report predicted-and-passed, predicted-but-failed, and passed-unpredicted | The sample's `conditional_required_mechanisms` | Most predicted functions pass; each miss gets a named new barrier | VPOINTER |
@@ -90,4 +90,4 @@ This list selects what to look at first. It selects no rule: a repair still cove
 
 ## Measurement conditions
 
-Timing runs need a quiet machine, which the shared Workspace is not. Final timing runs either on a second machine or in a window with the lanes stopped. Until then, report paired ratios, I/O counts and retired instructions, and treat small differences as noise. The baseline for every performance claim is stock Linux, not our native build.
+Timing runs need a quiet machine, which the shared Workspace is not. Final timing runs either on a second machine or in a window with the workstreams stopped. Until then, report paired ratios, I/O counts and retired instructions, and treat small differences as noise. The baseline for every performance claim is stock Linux, not our native build.

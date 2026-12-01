@@ -18,7 +18,7 @@ Keeping workflow beside every feature makes reproduction commands easy to find b
 
 ## Decision and rule location
 
-The historical paper moved procedures to evaluation and restored mechanism descriptions. [Design](../../docs/design.md) owns product architecture and [implementation](../../docs/implementation.md) current work; [AGENTS.md Rule hygiene and Execution evidence](../../AGENTS.md) owns distinct records and real execution claims. The communication defect was corrected; product completeness must still be demonstrated.
+The historical paper moved procedures to evaluation and restored mechanism descriptions. [Design](../../docs/design.md) owns product architecture and [implementation](../../docs/implementation.md) current work; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns distinct records and real execution claims. The communication defect was corrected; product completeness must still be demonstrated.
 
 ## Notice it early
 

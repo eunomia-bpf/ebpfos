@@ -16,7 +16,7 @@ Selecting every retry risks regressions: the wide-ABI round lost compilation in 
 
 ## Decision and rule location
 
-The selector repair is fixed in the historical recipe. [Design measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own truthful evidence; no new product admission policy follows from this report correction. [provider propagation](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/PROVIDER-PROPAGATION.md), [wide ABI retry](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/WIDE-ABI-RETRY.md), [a9d4fad2](https://github.com/eunomia-bpf/ebpfos/commit/a9d4fad2).
+The selector repair is fixed in the historical recipe. [Design measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own truthful evidence; no new product admission policy follows from this report correction. [provider propagation](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/PROVIDER-PROPAGATION.md), [wide ABI retry](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/WIDE-ABI-RETRY.md), [a9d4fad2](https://github.com/eunomia-bpf/ebpfos/commit/a9d4fad2).
 
 ## Notice it early
 

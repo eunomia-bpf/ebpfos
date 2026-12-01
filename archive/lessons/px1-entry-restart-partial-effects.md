@@ -4,7 +4,7 @@ The recorded failure or scope limit shows why entry replay duplicates effects of
 
 ## What happened
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 the prototype/archive workstream recorded the following evidence. These are its reported observations; this lessons workstream did not rerun the experiment.
 
 A native Linux 8,192-byte write to a 4,096-byte pipe published half its bytes
 before sleeping. SIGUSR1 made it return 4,096; replaying the full entry with
@@ -28,7 +28,7 @@ Blind replay is simple and duplicates output. Saving actual partial progress cos
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+The existing rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
 
 Prototype work is listed in [implementation.md](../../docs/implementation.md); native/host controls do not establish compiled component execution.
 

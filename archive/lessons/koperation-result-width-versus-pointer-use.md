@@ -18,7 +18,7 @@ Classifying only by downstream dereference is simple but can invent source resul
 
 ## Decision and rule location
 
-The old packer excluded the enumerated void/narrow result shapes. Today's [Design KOperations, Compilation and Verification](../../docs/design.md) owns exact operation semantics, source values and stock pointer proofs; [AGENTS.md](../../AGENTS.md) excludes restoring the post-codegen substitution route. The local classification was repaired in its historical scope. Complete faithful machine-result and pointer-flow admission remains **open**; this source patch supplied no closure-complete execution evidence. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/86e274856d7ae6a9e36276154e5f0df01d6f7e8f).
+The old packer excluded the enumerated void/narrow result shapes. Today's [Design KOperations, Compilation and Verification](../../docs/design.md) owns exact operation semantics, source values and stock pointer proofs; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes restoring the post-codegen substitution route. The local classification was repaired in its historical scope. Complete faithful machine-result and pointer-flow admission remains **open**; this source patch supplied no closure-complete execution evidence. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/86e274856d7ae6a9e36276154e5f0df01d6f7e8f).
 
 ## Notice it early
 

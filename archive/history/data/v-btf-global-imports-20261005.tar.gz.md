@@ -1,6 +1,6 @@
 # v-btf-global-imports-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/v-btf-global-imports-20261005.tar.gz`. Run date 2026-10-05 (name); lane V; stored allocation 297,971,712 bytes.
+Recorded 2026-10-10 from `results/v-btf-global-imports-20261005.tar.gz`. Run date 2026-10-05 (name); workstream V; stored allocation 297,971,712 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -17,7 +17,7 @@ From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-1
 > directories and duplicate archives were removed before builds; one directory
 > per active variant was reused. Final compression is integrity/hash checked
 > before expanded evidence and owned intermediates are removed. The final
-> shared-disk reading is 77% used; no other lane's files were removed.
+> shared-disk reading is 77% used; no other workstream's files were removed.
 
 Recorded command/input/tool observations:
 

@@ -2,7 +2,7 @@
 
 ## Question and the answer
 
-The operator's use case is a kernel function per file and process
+The maintainer's use case is a kernel function per file and process
 combination. The previous report measured per process with both handles on one
 tmpfs, so the recorded file-operations assumption held for both and per file
 was not separated. This puts a second handle in the same process on an ext4

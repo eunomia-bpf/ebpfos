@@ -31,7 +31,7 @@ Manifest-only checks are cheap but cannot detect stale caller objects. Checking 
 
 ## Decision and rule location
 
-The C++ planner checked actual caller BTF before scheduling. [Design Loading and linking and Types and layouts](../../docs/design.md) own callable compatibility, while [AGENTS.md](../../AGENTS.md) requires stock admission and honest execution scope. The historical native/thunk transport is retired; checking the actual compiled boundary remains necessary.
+The C++ planner checked actual caller BTF before scheduling. [Design Loading and linking and Types and layouts](../../docs/design.md) own callable compatibility, while [CONTRIBUTING.md](../../CONTRIBUTING.md) requires stock admission and honest execution scope. The historical native/thunk transport is retired; checking the actual compiled boundary remains necessary.
 
 ## Notice it early
 

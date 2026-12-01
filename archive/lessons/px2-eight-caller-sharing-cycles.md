@@ -77,7 +77,7 @@ all raw samples, inspect both target compilers, and measure distributions
 before choosing placement. Changing caller order is a separate locality
 control. These options fit [Design P2–P4/P6/P9](../../docs/design.md), with
 measurement/compiler-placement effort and no general policy selected.
-[AGENTS.md](../../AGENTS.md) owns unchanged stock verification and real
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock verification and real
 evidence. No Linux-function speed or WK gain follows. Aggregate checks do
 not prove every input, dynamic update, fault or concurrent observation.
 
@@ -94,7 +94,7 @@ shapes and scope](../../experiments/proto/archive/loops/loop-eight-step-sharing-
 
 Keep text, proof work and execution distributions separate under [design
 Performance and Measurement](../design.md). The control chooses no product
-placement policy or Linux-function speed claim. [AGENTS.md](../../AGENTS.md)
+placement policy or Linux-function speed claim. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 requires real execution evidence and honest limitations.
 
 ## Notice it early

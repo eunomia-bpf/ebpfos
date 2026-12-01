@@ -56,7 +56,7 @@ concurrent mapping changes or frame quiescence was tested. LS owns the index.
 
 ## Decision and rule location
 
-[Design Safety and object-selected views](../../docs/design.md) owns preservation of original holders/methods until actual release; [AGENTS.md](../../AGENTS.md) owns honest native-only evidence. The prototype establishes this owner-count counterexample, not an implemented ledger or source-independent retirement test. Twelve repeated unload-summary CSV fields represent one run and must not be summed. [Analysis/CSV](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/analysis.md).
+[Design Safety and object-selected views](../../docs/design.md) owns preservation of original holders/methods until actual release; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest native-only evidence. The prototype establishes this owner-count counterexample, not an implemented ledger or source-independent retirement test. Twelve repeated unload-summary CSV fields represent one run and must not be summed. [Analysis/CSV](../../experiments/proto/archive/process-versions/mapping-dontunmap-partial/analysis.md).
 
 ## Notice it early
 

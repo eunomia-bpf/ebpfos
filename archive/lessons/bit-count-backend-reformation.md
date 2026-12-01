@@ -45,7 +45,7 @@ A native bit-count KOperation is compact but requires matching source zero seman
 
 ## Decision and rule location
 
-The BSR rule used portable arithmetic; the historical TZCNT row selected its reviewed operation. [Design Compilation and KOperations](../../docs/design.md) owns instruction semantics and configured input; [AGENTS.md](../../AGENTS.md) requires unchanged stock verification and honest evidence. General bit-count/source closure remains **open**.
+The BSR rule used portable arithmetic; the historical TZCNT row selected its reviewed operation. [Design Compilation and KOperations](../../docs/design.md) owns instruction semantics and configured input; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires unchanged stock verification and honest evidence. General bit-count/source closure remains **open**.
 
 ## Notice it early
 

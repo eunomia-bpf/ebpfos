@@ -53,7 +53,7 @@ include the host archive failure and exact shutdown-notice recovery, alongside
 all batches and initial stale samples. The original console remains unchanged
 and the reconstructed gzip checksum passes. The guest finished successfully;
 recovery is analysis of that run, not a new execution. Linux was existing
-native #63, module GCC 13.3.0. [AGENTS.md](../../AGENTS.md) owns execution evidence.
+native #63, module GCC 13.3.0. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence.
 
 ## Notice it early
 

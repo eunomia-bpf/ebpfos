@@ -45,7 +45,7 @@ equivalence proof or permission to truncate Linux iterations is established.
 
 ## Decision and rule location
 
-No product rule resulted. The [prototype](../../experiments/proto/archive/loops/loop-counter-direction/analysis.md) retains the controls; [AGENTS.md execution evidence](../../AGENTS.md#execution-evidence) and the [design](../../docs/design.md) own the semantic and measurement obligations. The precise internal verifier explanation remains unestablished by whole-program statistics.
+No product rule resulted. The [prototype](../../experiments/proto/archive/loops/loop-counter-direction/analysis.md) retains the controls; [CONTRIBUTING.md](../../CONTRIBUTING.md) and the [design](../../docs/design.md) own the semantic and measurement obligations. The precise internal verifier explanation remains unestablished by whole-program statistics.
 
 ## Notice it early
 

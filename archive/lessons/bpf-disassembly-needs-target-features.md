@@ -38,7 +38,7 @@ reporting with admission. This repair adds no decoder or product check.
 
 The prototype's [extractor](../../experiments/proto/archive/loops/kobject-get-verified-steps/extract.py)
 selects `--mcpu=v3` and checks the 32-bit atomic mnemonic.
-[AGENTS.md](../../AGENTS.md) owns honest identities and execution reporting.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest identities and execution reporting.
 
 ## Notice it early
 

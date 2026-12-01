@@ -1,6 +1,6 @@
 # Typed indirect dispatch
 
-Repository rules and architecture: [AGENTS.md](../../../AGENTS.md),
+Repository rules and architecture: [CONTRIBUTING.md](../../../../CONTRIBUTING.md),
 [design.md](../../../docs/design.md). This is an opt-in compiler experiment.
 
 `ebpfos-indirect-candidates` runs on the whole native LTO module, before

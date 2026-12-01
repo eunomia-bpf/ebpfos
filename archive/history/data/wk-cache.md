@@ -1,6 +1,6 @@
 # wk-cache
 
-Recorded 2026-10-10 from `results/wk-cache`. Run date 2026-10-10T00:47:23.657248+00:00 (raw mtime (run date unknown)); lane WK; stored allocation 745,914,368 bytes.
+Recorded 2026-10-10 from `results/wk-cache`. Run date 2026-10-10T00:47:23.657248+00:00 (raw mtime (run date unknown)); workstream WK; stored allocation 745,914,368 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -15,7 +15,7 @@ From [experiments/wk-whole-kernel/README.md](../../../experiments/wk-whole-kerne
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

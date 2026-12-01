@@ -32,7 +32,7 @@ LLVM's `-strip-debug` transforms valid bitcode and preserves unrelated metadata 
 
 The archived fixture writer and current [test](../../tools/componentizer/idioms/test_integer_sret_abi.py) instead use `opt-18 -strip-debug` on bitcode to construct valid no-debug input. Its completed summary lists the no-debug exclusion. Preserve a syntax failure as a failed fixture attempt; it cannot count as successful rejection of the intended source shape. Use LLVM transformations to remove metadata while retaining valid IR syntax. This is host test construction evidence, not another guest execution or admission result. LS owns the lesson index.
 
-The source fixture owns the repair and [AGENTS.md](../../AGENTS.md) owns honest test scope. Raw `results/v-sret-results-20261010.tar.gz` retains the earlier failure and completed host controls; the separate guest compares actual returned records and must not be credited to this fixture repair. [Completed analysis and outcome extract](../history/data/v-sret-results-20261010.tar.gz.md).
+The source fixture owns the repair and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest test scope. Raw `results/v-sret-results-20261010.tar.gz` retains the earlier failure and completed host controls; the separate guest compares actual returned records and must not be credited to this fixture repair. [Completed analysis and outcome extract](../history/data/v-sret-results-20261010.tar.gz.md).
 
 ## Notice it early
 

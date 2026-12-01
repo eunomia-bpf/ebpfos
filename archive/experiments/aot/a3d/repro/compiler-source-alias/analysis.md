@@ -39,5 +39,5 @@ completion are retained under `results/repro-rung1/compiler-dependency-failure`.
 This proves actual tool bootstrap from its real sources, beyond checking that
 a symlink exists. It does not establish completed Source or A/B. Native/feature
 outputs and valid incremental inputs remain; the ordinary command continues
-through its existing path without borrowing another lane's inputs or relying on
+through its existing path without borrowing another workstream's inputs or relying on
 a stale success receipt.

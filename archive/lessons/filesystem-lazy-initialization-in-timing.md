@@ -16,7 +16,7 @@ Finish required initialization before the shared timing boundary, at pre-run set
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own matched work and raw failure scope. The historical metadata protocol completed initialization before the timed matrix. This is a measurement choice, not a new compiler admission gate.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own matched work and raw failure scope. The historical metadata protocol completed initialization before the timed matrix. This is a measurement choice, not a new compiler admission gate.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # Unlocked BTS/BTR64: saved guest differential
 
-Raw run: `results/p-local-bits-kop-kvm-20261009.tar.gz` (2026-10-09, lane P).
+Raw run: `results/p-local-bits-kop-kvm-20261009.tar.gz` (2026-10-09, workstream P).
 [CSV](p-local-bits-kop-kvm-20261009.tar.gz.001.csv) preserves `commands.json`,
 `summary.json` and stock/verifier diagnostics, including separate native/eBPF
 KVM boots, canonical admission and the out-of-bounds control.

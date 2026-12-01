@@ -1,6 +1,6 @@
 # rt-live-entry-paired-20261015-02
 
-Recorded 2026-10-10 from `results/rt-live-entry-paired-20261015-02`. Run date 2026-10-15 (name); lane RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/rt-live-entry-paired-20261015-02`. Run date 2026-10-15 (name); workstream RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is rt live entry paired 20261015 02. The commands, tables and diagnostics below define the recoverable scope.
 

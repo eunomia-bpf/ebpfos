@@ -4,7 +4,7 @@ Changing a module's target back to x86 after BPF-specific lowering does not reco
 
 ## What happened
 
-The 2026-10-10 [3c3b569c regression record](https://github.com/eunomia-bpf/ebpfos/commit/3c3b569c) retains `host/native-lowered-object.log` in `results/v-wk-regressions-20261010.tar.gz`: the host retargeting diagnostic failed on `llvm.bpf.passthrough`. It executed no native case. The actual [differential control](../../experiments/v-verifier/REGRESSIONS-20261010.md), with [key CSV](../../experiments/v-verifier/REGRESSIONS-20261010.csv), instead compiles saved unmodified C control bitcode and boots native Linux separately. Its combined ABI/read repair matches 4,096 KVM pairs; no Linux closure execution is claimed. This lane did not rerun the diagnostic or control.
+The 2026-10-10 [3c3b569c regression record](https://github.com/eunomia-bpf/ebpfos/commit/3c3b569c) retains `host/native-lowered-object.log` in `results/v-wk-regressions-20261010.tar.gz`: the host retargeting diagnostic failed on `llvm.bpf.passthrough`. It executed no native case. The actual [differential control](../../experiments/v-verifier/REGRESSIONS-20261010.md), with [key CSV](../../experiments/v-verifier/REGRESSIONS-20261010.csv), instead compiles saved unmodified C control bitcode and boots native Linux separately. Its combined ABI/read repair matches 4,096 KVM pairs; no Linux closure execution is claimed. This workstream did not rerun the diagnostic or control.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Teaching x86 to interpret project-lowered BPF operations adds substantial effort
 
 ## Decision and rule location
 
-[The V regression procedure](../../experiments/v-verifier/REGRESSIONS-20261010.md) uses unmodified native control input. [Design P4](../../docs/design.md) requires native Linux run separately; [AGENTS.md Execution evidence](../../AGENTS.md) prevents a failed host build from becoming execution evidence.
+[The V regression procedure](../../experiments/v-verifier/REGRESSIONS-20261010.md) uses unmodified native control input. [Design P4](../../docs/design.md) requires native Linux run separately; [CONTRIBUTING.md](../../CONTRIBUTING.md) prevents a failed host build from becoming execution evidence.
 
 ## Notice it early
 

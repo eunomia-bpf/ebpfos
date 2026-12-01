@@ -30,7 +30,7 @@ The MC instruction's prefix flag is not part of its opcode name. Reporting only 
 
 Opcode-only ranking is simple and compact but misroutes this measured cluster. Retaining prefixes, memory effects and required results costs modest compiler/reporting work and preserves the actual Linux operation; it does not itself lower that operation or grant verifier authority. Implementing unlocked XOR is valid work for an applicable source site, but this control supplied zero expected gain in the selected cluster. Treating locked XOR as ordinary load/XOR/store would lose atomicity and ordering. [Source distinction and withheld candidate](../../experiments/p-asm-files/BATCH.md), [design P2–P4](../../docs/design.md).
 
-The actual atomic-storage/result contract requires more compiler and substrate work and remains unresolved; a matching scalar output does not close it. No original execution cost or whole-image gain was measured. A richer cluster should retain facts that determine semantics and applicability, rather than an unrelated identity checklist. [Implementation's cluster discipline](../../docs/implementation.md), [AGENTS.md](../../AGENTS.md).
+The actual atomic-storage/result contract requires more compiler and substrate work and remains unresolved; a matching scalar output does not close it. No original execution cost or whole-image gain was measured. A richer cluster should retain facts that determine semantics and applicability, rather than an unrelated identity checklist. [Implementation's cluster discipline](../../docs/implementation.md), [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Decision and rule location
 

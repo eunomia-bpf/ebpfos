@@ -4,12 +4,12 @@
 # Compiling Linux into eBPF components: algorithm and evidence
 
 This document records the algorithm as of 2026-10-01. The objective is the
-operator's [zero-native-C end state](../../docs/user-instruction.md): Linux boots and
+maintainer's [zero-native-C end state](../../docs/user-instruction.md): Linux boots and
 acts as a temporary donor; running OS implementations ultimately belong to
 canonical eBPF components, with KOperations only as execution caches of
 verifier-visible eBPF semantics. The present acceptance bar is smaller:
 automatically compile existing Linux C, take over live objects, and compare
-their behavior with Linux ([design](../../docs/design.md), [current lanes](../../docs/implementation.md)).
+their behavior with Linux ([design](../../docs/design.md), [current workstreams](../../docs/implementation.md)).
 The metrics are per-function compile/verifier/differential coverage, complete
 package takeover, and calls to retired Linux providers per operation `D_L`.
 Classification, BPF ELF emission, verifier load, KVM execution, and semantic
@@ -61,7 +61,7 @@ whole-OS closure or zero donor dependence.
 | Choice | Evidence and failure mode | Judgment |
 |---|---|---|
 | One whole reachable Linux closure in one BPF program | The abandoned successor built a 1,375-subprogram, 137,569-instruction diagnostic image. It hit pointer type erasure, nine call frames against the upstream eight-frame bound, loop/path complexity and verifier state explosion; the old path raised the complexity limit and added verifier/bytecode workarounds. About 1,200 commits and 0/5 BusyBox `echo` oracles resulted ([retrospective](successor-retrospective.md), [history](2026-06-to-09-phases.md)). These numbers describe the old pipeline, not a controlled granularity comparison. | Reject as the product load/publication unit. Retain only its blocker taxonomy. |
-| One package per object class/module, one verifier program per method entry | Unchanged-source `dummy` methods ran in KVM: six post-init methods, 22 component entries and 20 TX packets with fault fallback and native return ([M2](../history/retired-archive/history/retired-experiments/modules/net/clean-kvm-summary.md), `a5f6480`). Unchanged `mem.c` methods served `/dev/null`, `/dev/zero`, `/dev/full` on live FDs ([M3](../history/retired-archive/history/retired-experiments/modules/char/STATUS.md), `bc78be7`). The wider source-derived batch had 6/19 candidate takeovers, including `null_blk`; generated-only packaging retained 5/19 and added zero ([batch](../history/retired-archive/history/retired-experiments/modules/batch/STATUS.md), `477b97d`; [generator](../../tools/componentizer/package/STATUS.md), `f54133c`). The five and six counts use different packaging and cannot be read as a regression in verification. Wrappers, path selection and some effect lowerings have still required lane code; not all methods or state are owned. | Preferred replacement and publication unit. Require all package entries and state obligations to pass before claiming class ownership. |
+| One package per object class/module, one verifier program per method entry | Unchanged-source `dummy` methods ran in KVM: six post-init methods, 22 component entries and 20 TX packets with fault fallback and native return ([M2](../history/retired-archive/history/retired-experiments/modules/net/clean-kvm-summary.md), `a5f6480`). Unchanged `mem.c` methods served `/dev/null`, `/dev/zero`, `/dev/full` on live FDs ([M3](../history/retired-archive/history/retired-experiments/modules/char/STATUS.md), `bc78be7`). The wider source-derived batch had 6/19 candidate takeovers, including `null_blk`; generated-only packaging retained 5/19 and added zero ([batch](../history/retired-archive/history/retired-experiments/modules/batch/STATUS.md), `477b97d`; [generator](../../tools/componentizer/package/STATUS.md), `f54133c`). The five and six counts use different packaging and cannot be read as a regression in verification. Wrappers, path selection and some effect lowerings have still required workstream code; not all methods or state are owned. | Preferred replacement and publication unit. Require all package entries and state obligations to pass before claiming class ownership. |
 | One verifier program per arbitrary C function | F built paired closure/function objects for 64 materialized functions (eventfd 14, pipe 42, brd 8) using Clang 18.1.3 and a four-vCPU Linux 7.1.8+ KVM guest. Both modes verified 4/64. In the final paired route run each had 7 verifier rejections and 53 pre-verifier open failures; the seven were pointer/argument types. Twenty-seven closures grew, at most 1,621 versus 433 BPF instructions, but none reached the verifier ([F README](../experiments/f-per-function/README.md), `21dc55c`). Synthetic zero arguments and no execution limit the result. | Use for global compiler coverage and failure clustering. Do not equate a function pass with a runnable component. The data do not establish closure size as the present bottleneck. |
 
 The old whole closure and the F experiment have different source scopes and
@@ -197,4 +197,4 @@ route until that like-for-like oracle succeeds.
 - **Whole-OS end state:** No experiment has shown complete ownership of
   scheduler, MM, verifier/JIT, IRQ/device roots, or donor reclamation.
   Global function coverage, zero unknowns, zero native fallback and actual
-  KVM execution must all hold before the operator's MVP or zero-donor claim.
+  KVM execution must all hold before the maintainer's MVP or zero-donor claim.

@@ -25,9 +25,9 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [Saved FIFO analysis and CSV](../../archive/history/data/m2-fifo-record-round-20261007.tar.gz.md), [results/m2-closure-census-20261006.tar.gz](../../results/m2-closure-census-20261006.tar.gz), [results/m2-switching-design-20261006.tar.gz](../../results/m2-switching-design-20261006.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#milestone).
+Full technical record and rounds.
 
 <a id="per-process-part-of-the-first-milestone"></a>
 <a id="smallest-entry-envelopes"></a>
 
-[Referenced historical sections](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#milestone).
+Referenced historical sections.

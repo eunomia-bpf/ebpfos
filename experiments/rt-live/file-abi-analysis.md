@@ -57,7 +57,7 @@ instruction/subprogram limits stay unchanged. File state, layouts and locking
 stay in place; the existing independent entry journals do not prove a
 module-wide atomic switch or arbitrary in-flight retirement. Joint effect
 rollback, different compatible per-process algorithms and PoCs5/6 remain
-unaccepted. Their closed timebox is not reopened. The coordinator's next
+unaccepted. Their closed timebox is not reopened. The maintainer's next
 priority supersedes further six-entry runs: process the entire admitted but
 unlinked gap in large framework batches and classify every refusal.
 

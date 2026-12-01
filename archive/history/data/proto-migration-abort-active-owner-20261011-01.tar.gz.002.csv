@@ -127,7 +127,7 @@ unpublished shadow storage is another trade-off, measured by the earlier
 native rollback prototype; no relative performance was measured here.
 
 [Design replacement safety](../design.md) owns abstract-state preservation and
-rollback, and [AGENTS.md execution evidence](../../AGENTS.md) owns measured
+rollback, and [CONTRIBUTING.md](../../../CONTRIBUTING.md) owns measured
 scope. This finding adds no product rule or verifier check. Notice it by
 injecting errors on both sides of journal initialization and checking old
 results and state after reopening access, rather than checking only that the
@@ -158,7 +158,7 @@ account of remaining writes before reopening access. The return-first
 control waits for the actual invocation and retains exclusion until recovery
 finishes. It establishes no cancellation generation protocol, recovery after
 owner death, repeated aborts or general latency bound. Design replacement
-safety and AGENTS.md remain the rule locations; no product rule is added.
+safety and CONTRIBUTING.md remain the rule locations; no product rule is added.
 "
 proto-migration-abort-active-owner-20261011-01/publication-expected.json.gz,0,json,experiments/proto/migration-abort-active-owner/README.md,"# Aborting a migration while its owner is still running
 

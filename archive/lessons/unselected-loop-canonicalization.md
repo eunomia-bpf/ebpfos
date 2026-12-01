@@ -4,9 +4,9 @@ A valid LLVM normalization can regress later source-field analysis if that analy
 
 ## What happened
 
-On 2026-10-09 [5fc3112f](https://github.com/eunomia-bpf/ebpfos/commit/5fc3112f) moved LoopSimplify/LCSSA from the unconditional pass pipeline to exact selected effect loops, and ran cleanup only after actual unrolling. The [U record](../history/2026-10-10-u-imports-rounds.md#status) traces `rcu_segcblist_advance` to pointer PHIs introduced without unrolling. A paired frozen-type-pass stock KVM control restored named admission; separate native/eBPF KVM reported 4,096 pairs with zero differences, 14 observations and three windows. Raw: `results/u-loop-normalization-20261009.tar.gz`.
+On 2026-10-09 [5fc3112f](https://github.com/eunomia-bpf/ebpfos/commit/5fc3112f) moved LoopSimplify/LCSSA from the unconditional pass pipeline to exact selected effect loops, and ran cleanup only after actual unrolling. The U record traces `rcu_segcblist_advance` to pointer PHIs introduced without unrolling. A paired frozen-type-pass stock KVM control restored named admission; separate native/eBPF KVM reported 4,096 pairs with zero differences, 14 observations and three windows. Raw: `results/u-loop-normalization-20261009.tar.gz`.
 
-Current WK type recovery could also admit the old loop variant, so the record claims no exclusive whole-image gain. The unrelated pointer-loop host control remains identical under LLVM diff. This lane did not repeat those checks.
+Current WK type recovery could also admit the old loop variant, so the record claims no exclusive whole-image gain. The unrelated pointer-loop host control remains identical under LLVM diff. This workstream did not repeat those checks.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Normalizing all loops simplifies upstream pass assumptions but can disturb downs
 
 ## Decision and rule location
 
-The finite-effect pass owns selective canonicalization; [design Compilation](../../docs/design.md) requires faithful generic lowering and [implementation lane rules](../history/2026-10-25-implementation-before-organization.md) require regression repair before new rules.
+The finite-effect pass owns selective canonicalization; [design Compilation](../../docs/design.md) requires faithful generic lowering and [implementation workstream rules](../history/2026-10-25-implementation-before-organization.md) require regression repair before new rules.
 
 ## Notice it early
 

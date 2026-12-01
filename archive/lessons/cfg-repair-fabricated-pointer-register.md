@@ -28,7 +28,7 @@ A self-move is cheap to emit but can expose instructions unreachable from that s
 
 ## Decision and rule location
 
-The invented-register repair was deleted in its historical scope; the projection route was later retired. [AGENTS.md Safety invariant](../../AGENTS.md) and [Design Compilation/Verification](../../docs/design.md) own faithful source lowering and unchanged checks. Full traversal values, effects and typed continuation transport remain **open**; v48 supplied a later rejection, not completion. [Historical scope](https://github.com/eunomia-bpf/ebpfos/blob/9e72395d2270c41795358acf410047bedecfbf5a/docs/implementation.md).
+The invented-register repair was deleted in its historical scope; the projection route was later retired. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Compilation/Verification](../../docs/design.md) own faithful source lowering and unchanged checks. Full traversal values, effects and typed continuation transport remain **open**; v48 supplied a later rejection, not completion. [Historical scope](https://github.com/eunomia-bpf/ebpfos/blob/9e72395d2270c41795358acf410047bedecfbf5a/docs/implementation.md).
 
 ## Notice it early
 

@@ -1,8 +1,8 @@
 # proto-bpf-loop-paired-ordinal-width-20261010-2
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-paired-ordinal-width-20261010-2`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-bpf-loop-paired-ordinal-width-20261010-2`. Run date 2026-10-10 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-This circular-traversal KVM fixture compares command-ordinal widths in a two-visit countdown loop. The CSV preserves the captured parameters, load verdicts, verifier work, code/stack facts and bounded native/BPF observations. Each run remains a separate attempt. Its results concern these fixture inputs and compiled source forms; they give no Linux work bound, whole-image gain or general correctness proof. This lane only reads saved outputs.
+This circular-traversal KVM fixture compares command-ordinal widths in a two-visit countdown loop. The CSV preserves the captured parameters, load verdicts, verifier work, code/stack facts and bounded native/BPF observations. Each run remains a separate attempt. Its results concern these fixture inputs and compiled source forms; they give no Linux work bound, whole-image gain or general correctness proof. This workstream only reads saved outputs.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop paired ordinal width 20261010 2. The commands, tables and diagnostics below define the recoverable scope.
 

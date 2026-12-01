@@ -14,7 +14,7 @@ compressed. Actual image hash is `2ffcf02c2e54`, Linux 7.1.8 #6,
 Clang/LLD 18.1.3, four vCPUs and 1 GiB per guest. The image includes approved
 generic typed-store/global-call contracts; all verifier checks and limits stay.
 Canonical inputs and the image are read in place. Temporary work is removed;
-no lane `.build` tree exists to retain after publication.
+no workstream `.build` tree exists to retain after publication.
 
 All 3,270 original native calls match the independent selection/cache model and
 observed original clone. All 6,540 compiled comparisons match those results,

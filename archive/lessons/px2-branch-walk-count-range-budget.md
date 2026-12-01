@@ -96,14 +96,14 @@ post-run inspection script have matching raw snapshots.
   effort and possible dispatch cost. It is an unimplemented option, with no
   stock result or Linux equivalence claim here.
 - Raise the budget or patch bytecode to hide structure. This violates
-  [AGENTS.md](../../AGENTS.md); [P3/P4/P6](../../docs/design.md) requires faithful
+  [CONTRIBUTING.md](../../CONTRIBUTING.md); [P3/P4/P6](../../docs/design.md) requires faithful
   compilation and the approved verifier model.
 
 ## Decision and rule location
 
 Keep the masks as separate diagnostic source ranges, not caps on Linux work.
 The [prototype analysis](../experiments/proto/archive/loops/bpf-loop-branch-count-range/README.md)
-owns the six observations; [AGENTS.md](../../AGENTS.md) and
+owns the six observations; [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P3/P4/P6](../../docs/design.md) own unchanged verifier semantics and fidelity.
 No product lowering, WK gain, exact threshold or pruning mechanism follows.
 

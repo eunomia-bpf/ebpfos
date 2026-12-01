@@ -1,6 +1,6 @@
 # REVIEW-061: use the existing bpftool build target for feature capture
 
-The approved row in `/workspaces/.agent-state/ebpfos-lanes/OM1/review/candidates.csv`
+The approved row in `/workspaces/.state/notes/OM1/review/candidates.csv`
 identifies a duplicate bpftool/libbpf build recipe in
 `tools/componentizer/sections/capture-features.sh`. The script now calls the
 existing root target:

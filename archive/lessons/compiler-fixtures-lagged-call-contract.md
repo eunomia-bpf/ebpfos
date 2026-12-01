@@ -18,7 +18,7 @@ Updating actual test callers with an interface change costs small coordination e
 
 ## Decision and rule location
 
-The historical fixtures gained the missing argument and typed keys; their reported host suites passed. [AGENTS.md](../../AGENTS.md) owns honest stage/failure reporting and preservation of other lanes' work; [design Compilation and Measurement](../../docs/design.md) separate host compiler diagnostics from real stock/KVM outcomes. This adds no fixture-schema admission gate to the product.
+The historical fixtures gained the missing argument and typed keys; their reported host suites passed. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest stage/failure reporting and preservation of other workstreams' work; [design Compilation and Measurement](../../docs/design.md) separate host compiler diagnostics from real stock/KVM outcomes. This adds no fixture-schema admission gate to the product.
 
 ## Notice it early
 

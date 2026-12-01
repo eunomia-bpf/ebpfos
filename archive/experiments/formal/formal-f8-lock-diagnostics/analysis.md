@@ -60,7 +60,7 @@ complete CFG/call coverage, Native effects and code-generation correspondence
 remain premises. Unsupported pointer expressions remain unresolved. This does
 not establish physical IRQ transitions, reference lifetime, complete F8 or
 whole-image admission. No verifier rule, tier or ordinary call path changes.
-MEASURE owns program-context parity and coverage; the coordinator owns the
+MEASURE owns program-context parity and coverage; the maintainer owns the
 full suite.
 
 Conclusion: named lock diagnostics now retain their typed presence/absence

@@ -182,7 +182,7 @@ providers directly with this C++ linker.
 Historical native substitution reports are in
 [history](../../../archive/history/toolchain-before-end-state/component_link/README.md).
 
-For the operator's [current native-set stage](../../../docs/native-set.md),
+For the maintainer's [current native-set stage](../../../docs/native-set.md),
 `elf-link` retains external BTF functions declared in `.ksyms` for libbpf's
 kernel-symbol resolution and the kernel's registered kfunc contracts. Ordinary
 component imports still require one compatible compiled definition. A kernel

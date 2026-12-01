@@ -1,6 +1,6 @@
 # Retired experiments
 
-These directories preserve stopped-lane work and removed-route records. They are historical evidence, not current build or runtime instructions. Active lanes and prototypes are listed in [the implementation plan](../../../docs/implementation.md). Old experiment paths remain compatibility links for retained readers and fixtures.
+These directories preserve stopped-workstream work and removed-route records. They are historical evidence, not current build or runtime instructions. Active workstreams and prototypes are listed in [the implementation plan](../../../docs/implementation.md). Old experiment paths remain compatibility links for retained readers and fixtures.
 
 | Historical group | Directory |
 |---|---|
@@ -31,6 +31,6 @@ These directories preserve stopped-lane work and removed-route records. They are
 | y-core-design | [Archive](y-core-design/) |
 | z-componentizer | [Archive](z-componentizer/README.md) |
 
-[Complete report narratives](../README.md) and [compressed move/reference checks](../../../results/docs-cleanup-20261010.tar.gz).
+Complete report narratives and [compressed move/reference checks](../../../results/docs-cleanup-20261010.tar.gz).
 
 Additional retained trials: [Round 12 frontier](p-planner/closure-frontier-round12/summary.md), [native import layouts](p-planner/import-layout/summary.md), [bounded copy](p-planner/bounded-memcpy/summary.md), [per-CPU reads](p-planner/percpu-typed/STATUS.md) and [jiffies effects](p-planner/jiffies-effect/STATUS.md). Their original reader paths still resolve. [Follow-up move checks](../../../results/docs-cleanup-followup-20261010.tar.gz).

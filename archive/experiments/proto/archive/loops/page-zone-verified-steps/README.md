@@ -8,7 +8,7 @@ Separate KVM guests run original native Linux instructions and compiled BPF. The
 
 Result: **648 native originals / 1,296 compiled comparisons, zero errors**. All **6,912 original atomic attempts** pass both publication checks. The uncut BPF control rejects at `infinite loop detected at insn 56`, after 128 processed instructions. Single-step / 16-step group forms admit at **739 / 822 processed instructions**, unchanged limit **1,000,000**. The step, atomic accessor, actor-store accessor and group are independently checked global functions. One cut saves **14 words / 112 bytes**, including eight spills. Both compiled forms match 1,296 one-time private stores, 1,296 volatile head reads, 13,824 atomic attempts, 12,528 external writes, 16,416 total source writes and every pending/final input byte. Single-step pending returns equal all 5,724 original back edges; groups return pending 216 times. Maximum pending counts are 30 / 1.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Capture both object arguments and the 32-bit order once. Phase 0 zero-extends `order` to 64 bits and performs the original eight-byte store to `page + 40`. Preserve this store **before** the volatile head read and every successor store or publication attempt. It happens exactly once per source call, even if later steps return pending.
 2. Compute `new = page + 8` and `head = zone + 1000`. Read `*head` once with the source's volatility, store it into `new->next`, then attempt the peeled first compare-exchange, expected=sampled head and desired=new. Success completes. Failure enters the original retry header on its forward edge, using the exchange's returned old pointer. This forward edge is not cut: the first step can execute two atomic attempts.

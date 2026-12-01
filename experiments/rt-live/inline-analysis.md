@@ -5,7 +5,7 @@ including four scheduler functions**, up from 14 in the previous round.
 23 entries verify; 22 publish and switch; five published entries are unreached.
 Zero bounded BusyBox output/status differentials fail. These are isolated
 replacements, one active at a time. This does not replace the scheduler as a
-whole and does not meet the operator's direct-call or full-coverage targets.
+whole and does not meet the maintainer's direct-call or full-coverage targets.
 
 [Per-function records](../../archive/experiments/rt-live/inline-data/functions.csv), [counts](../../archive/experiments/rt-live/inline-data/counts.csv),
 [first stops](../../archive/experiments/rt-live/inline-data/first-stops.csv), [per-call comparisons](../../archive/experiments/rt-live/inline-data/costs.csv),

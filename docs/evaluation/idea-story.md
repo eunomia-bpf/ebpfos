@@ -26,7 +26,7 @@
 
 ## Current frontier
 
-The paper (docs/paper/) carries the current story; changes to the story need the operator's word.
+The paper (docs/paper/) carries the current story; changes to the story need the maintainer's word.
 
 ## Change index
 

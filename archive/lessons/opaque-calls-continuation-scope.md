@@ -16,7 +16,7 @@ Always retaining a scope is conservative and adds setup/cleanup cost even to ent
 
 ## Decision and rule location
 
-The transitional selector kept continuation scopes for unresolved or opaque calls, and that native mechanism was subsequently removed. [Design Execution, Compilation and Safety](../../docs/design.md) now owns complete compiled dependencies and faithful continuation state; [AGENTS.md](../../AGENTS.md) owns unchanged stock verification and honest bounded claims. General compiled continuation/context preservation remains open. [Live-resource transport](continuation-live-resource-transport.md) describes the separate obligation to preserve the resources inside that scope. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#select-continuation-support-at-publication-2026-10-05).
+The transitional selector kept continuation scopes for unresolved or opaque calls, and that native mechanism was subsequently removed. [Design Execution, Compilation and Safety](../../docs/design.md) now owns complete compiled dependencies and faithful continuation state; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock verification and honest bounded claims. General compiled continuation/context preservation remains open. [Live-resource transport](continuation-live-resource-transport.md) describes the separate obligation to preserve the resources inside that scope. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#select-continuation-support-at-publication-2026-10-05).
 
 ## Notice it early
 

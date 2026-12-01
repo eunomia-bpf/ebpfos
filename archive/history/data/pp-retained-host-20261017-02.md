@@ -1,6 +1,6 @@
 # pp-retained-host-20261017-02
 
-Recorded 2026-10-10 from `results/pp-retained-host-20261017-02`. Run date 2026-10-17 (name); lane PP. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/pp-retained-host-20261017-02`. Run date 2026-10-17 (name); workstream PP. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

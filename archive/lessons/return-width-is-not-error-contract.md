@@ -20,7 +20,7 @@ Today's [Compilation and Verification design](../../docs/design.md) requires fai
 
 ## Decision and rule location
 
-The historical fallback and its descriptive tags were removed; the arena architecture was subsequently retired. [Design P4](../../docs/design.md) owns source behavior and [AGENTS.md](../../AGENTS.md) forbids hiding verifier limitations. **Open:** faithful compiled error and cleanup paths throughout the actual kernel closure; recognizing an existing failure effect alone did not close that obligation.
+The historical fallback and its descriptive tags were removed; the arena architecture was subsequently retired. [Design P4](../../docs/design.md) owns source behavior and [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids hiding verifier limitations. **Open:** faithful compiled error and cleanup paths throughout the actual kernel closure; recognizing an existing failure effect alone did not close that obligation.
 
 ## Notice it early
 

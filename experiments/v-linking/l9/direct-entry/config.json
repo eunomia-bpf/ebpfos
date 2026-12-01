@@ -12,7 +12,7 @@
   "compile_config": "results/autobind-l9/direct-entry/default-compile-config.json",
   "compile_invocation": "runtime.link.image_source.compile_components; codegen omitted; configured PATH contains the existing modified bpf-codegen",
   "negative_compiler": "llc-18, explicitly supplied; same driver, packager, source, module, loader and guest",
-  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-indirect-results RT_NATIVE_OBJTOOL=/workspaces/link-inputs/build/tools/objtool/objtool flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_image_source.py runtime/tests/test_native_storage_image.py runtime/tests/test_minimal_components.py::test_dynamic_callback_stores_keep_the_private_holder_closure runtime/tests/test_minimal_components.py::test_same_named_native_tables_keep_their_storage_coordinates",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-indirect-results RT_NATIVE_OBJTOOL=/workspaces/link-inputs/build/tools/objtool/objtool flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q runtime/tests/test_image_source.py runtime/tests/test_native_storage_image.py runtime/tests/test_minimal_components.py::test_dynamic_callback_stores_keep_the_private_holder_closure runtime/tests/test_minimal_components.py::test_same_named_native_tables_keep_their_storage_coordinates",
   "kvm_commands": "results/autobind-l9/direct-entry/kvm-commands.json",
   "raw": "results/autobind-l9/direct-entry"
 }

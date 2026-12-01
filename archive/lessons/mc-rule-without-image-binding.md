@@ -21,7 +21,7 @@ repair were identical. Two pointer-valued exchanges still required source
 alignment and typed pointer storage. Ten host controls and 48 report tests
 passed. Raw: `results/p-core-rmw-20261010.tar.gz`, with paired objects,
 compiler identities, selected units and stock load logs; the
-[preserved report](../history/2026-10-10-p-asm-files-rounds.md)
+preserved report
 keeps the scoped evidence.
 
 Stock KVM admitted none of the four: two pointer rejections, one unresolved
@@ -69,7 +69,7 @@ This experiment measures no runtime speed or full-image gain.
 
 [The assembly requirements pass](../../tools/componentizer/plan/asm_inline_requirements.h)
 uses the actual lowering queries; [Design Compilation](../../docs/design.md) and
-[AGENTS.md](../../AGENTS.md) own the architecture and unchanged verifier.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) own the architecture and unchanged verifier.
 Pointer-valued exchange remains blocked rather than acquiring scalar
 authority. This improves diagnosis, not admission policy.
 

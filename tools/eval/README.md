@@ -35,7 +35,7 @@ images; later receipts without input-build evidence say `rules unrecorded`.
 Accepted cohort references and scoped historical sources are declared in
 `experiments/measure/function-table/config.json`, without verdict values.
 An explicitly cancelled replay has its own lifecycle row; an exit code never
-implies coordinator cancellation. Selected canonical A/B receipts cannot be
+implies maintainer cancellation. Selected canonical A/B receipts cannot be
 replaced by a newer different-cohort diagnostic. The command imports only
 requested JSON members from retained raw archives into a small data cache;
 automatic test hooks reuse that cache. Finite runtime controls and retained

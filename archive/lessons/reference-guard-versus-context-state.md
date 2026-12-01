@@ -24,7 +24,7 @@ Keeping the full plain-spin primitive preserved its built-in preemption changes 
 
 ## Decision and rule location
 
-[Design Verification and Safety](../../docs/design.md), [locking idiom](../history/idioms/locking.md) and [AGENTS.md](../../AGENTS.md) own source synchronization and unchanged stock semantics. The historical guard API is retired; reference accounting remains insufficient evidence of context validity.
+[Design Verification and Safety](../../docs/design.md), [locking idiom](../history/idioms/locking.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own source synchronization and unchanged stock semantics. The historical guard API is retired; reference accounting remains insufficient evidence of context validity.
 
 ## Notice it early
 

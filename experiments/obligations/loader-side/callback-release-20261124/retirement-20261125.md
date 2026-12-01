@@ -98,7 +98,7 @@ from the published graph set, not from the holder's 15 MB.
 
 `20261125-will-ext4-native-held-stored-03` (job 1728) was started and
 stopped at 22:12 UTC under the measurement rule that one boot is run once
-(operator: "跑完一遍不允许跑第二遍, 除非我同意或者有 bug"). 1721 is this
+(maintainer decision). 1721 is this
 arm's single result; its failure stays recorded above and its raw output
 stays. The partial raw directory
 `raw/driver-upgrade/20261125-will-ext4-native-held-stored-03` remains where

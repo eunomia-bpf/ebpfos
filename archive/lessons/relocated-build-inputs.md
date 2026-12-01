@@ -1,6 +1,6 @@
 # Relocated build inputs
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="dependency-files-old-workspace"></a>
 <a id="dependency-files-old-workspace--generated-dependency-files-retained-the-old-workspace-path"></a>
@@ -30,7 +30,7 @@ Full clean rebuilds work but cost time and disk. Invalidating the affected gener
 <a id="dependency-files-old-workspace--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns shared checkout and execution evidence; the operator’s no-copy constraint is retained in [user instructions](../../docs/user-instruction.md). The old-path failure was repaired. The historical source/output refusal is described as an observed old workflow, not a requirement to restore that guard. Current [design](../../docs/design.md) requires compiling the runtime and preserving stock verifier behavior; neither cache cleanup nor a clean source label establishes those properties.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns shared checkout and execution evidence; the maintainer’s no-copy constraint is retained in [user instructions](../../docs/user-instruction.md). The old-path failure was repaired. The historical source/output refusal is described as an observed old workflow, not a requirement to restore that guard. Current [design](../../docs/design.md) requires compiling the runtime and preserving stock verifier behavior; neither cache cleanup nor a clean source label establishes those properties.
 
 <a id="dependency-files-old-workspace--notice-it-early"></a>
 ## Notice it early
@@ -82,7 +82,7 @@ allowed the one-unit compiler diagnostic to proceed.
 decoded logs and corrected invocation. This preparation failure precedes
 source lowering; no BPF load or KVM execution ran.
 
-The record-only reread recovers omitted fields; it does not change the generic reader or fix the compiler. Check decoded content and command-record format before calling target-named compressed payloads binaries or interpreting an empty extract as an empty run. [Missed summaries](host-test-summary-extraction.md) concerns result selection; [nested compressed tables](nested-compressed-table-extraction.md) concerns table routing. [AGENTS.md Execution evidence](../../AGENTS.md) owns publication and honest scope; no new gate or rule is added.
+The record-only reread recovers omitted fields; it does not change the generic reader or fix the compiler. Check decoded content and command-record format before calling target-named compressed payloads binaries or interpreting an empty extract as an empty run. [Missed summaries](host-test-summary-extraction.md) concerns result selection; [nested compressed tables](nested-compressed-table-extraction.md) concerns table routing. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns publication and honest scope; no new gate or rule is added.
 
 The [typed-target readback/CSV](../archive/experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md)
 initially applies `json.load` to WK's `native-set.gz`, raising `Extra data`:

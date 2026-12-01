@@ -16,7 +16,7 @@ Reading actual ELF/BTF symbol offsets preserves independent source globals with 
 
 ## Decision and rule location
 
-The prototype uses a shared header. [Design Compilation](../../docs/design.md) owns actual source layouts and [AGENTS.md](../../AGENTS.md) owns honest failed setup.
+The prototype uses a shared header. [Design Compilation](../../docs/design.md) owns actual source layouts and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failed setup.
 
 ## Notice it early
 

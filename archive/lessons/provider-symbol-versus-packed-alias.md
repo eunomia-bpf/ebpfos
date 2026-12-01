@@ -18,7 +18,7 @@ Searching only the representative symbol is cheap but can miss Linux aliases. Us
 
 ## Decision and rule location
 
-The historical reachability claim was corrected in the TODO. The donor-assisted Python projection is retired; today's C++ compiler must preserve source function identity and effects through LLVM lowering and meet stock admission independently, under [design P1–P4 and Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md). The name-lookup defect is resolved in its recorded scope. Faithful traversal compilation remains open; the correction's proposed `mustprogress` driver was subsequently withdrawn as a termination argument. [Correction](https://github.com/eunomia-bpf/ebpfos/commit/394cd2c0472870782d7c5ffb00bbce0c314b34b6), [later withdrawal](https://github.com/eunomia-bpf/ebpfos/commit/5bd7f588a14eb3f5f6b01177649f78ef15c5d3d9).
+The historical reachability claim was corrected in the TODO. The donor-assisted Python projection is retired; today's C++ compiler must preserve source function identity and effects through LLVM lowering and meet stock admission independently, under [design P1–P4 and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md). The name-lookup defect is resolved in its recorded scope. Faithful traversal compilation remains open; the correction's proposed `mustprogress` driver was subsequently withdrawn as a termination argument. [Correction](https://github.com/eunomia-bpf/ebpfos/commit/394cd2c0472870782d7c5ffb00bbce0c314b34b6), [later withdrawal](https://github.com/eunomia-bpf/ebpfos/commit/5bd7f588a14eb3f5f6b01177649f78ef15c5d3d9).
 
 ## Notice it early
 

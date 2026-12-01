@@ -24,7 +24,7 @@ Preserving real caller-proven nonnull facts at a private callee can retain more 
 
 ## Decision and rule location
 
-The linker adopted referenced-record checks without deleting or renaming BTF records. [Design Types and layouts and Loading and linking](../../docs/design.md) own actual callable/type contracts; [AGENTS.md](../../AGENTS.md) forbids hiding raw failures. The historical native image check is evidence of this compiler distinction, not current native-call support. The host false refusal is repaired; the retained global-pointer fixture remains rejected, and complete compiled Linux closure and eBPF BusyBox boot remain open. [Recovered scope](../history/data/lk-export-layout-20261005.tar.gz.md).
+The linker adopted referenced-record checks without deleting or renaming BTF records. [Design Types and layouts and Loading and linking](../../docs/design.md) own actual callable/type contracts; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids hiding raw failures. The historical native image check is evidence of this compiler distinction, not current native-call support. The host false refusal is repaired; the retained global-pointer fixture remains rejected, and complete compiled Linux closure and eBPF BusyBox boot remain open. [Recovered scope](../history/data/lk-export-layout-20261005.tar.gz.md).
 
 ## Notice it early
 

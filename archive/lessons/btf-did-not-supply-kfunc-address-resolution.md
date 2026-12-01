@@ -22,7 +22,7 @@ Today's [Design Bootstrap/Verification/Loading and linking](../../docs/design.md
 
 ## Decision and rule location
 
-The diagnostic fragment and builder gained the missing KALLSYMS requirement. The recorded configuration omission is repaired in that source scope; no new KVM success is asserted. Current rules live in [Design Bootstrap and Verification](../../docs/design.md), with honest execution evidence and no private verifier in [AGENTS.md](../../AGENTS.md). Complete compiled bootstrap/admission closure remains **open**; BTF generation alone does not close it. [Historical decision](https://github.com/eunomia-bpf/ebpfos/commit/bac33d725d86d069fc33c5337675967e08f198ff).
+The diagnostic fragment and builder gained the missing KALLSYMS requirement. The recorded configuration omission is repaired in that source scope; no new KVM success is asserted. Current rules live in [Design Bootstrap and Verification](../../docs/design.md), with honest execution evidence and no private verifier in [CONTRIBUTING.md](../../CONTRIBUTING.md). Complete compiled bootstrap/admission closure remains **open**; BTF generation alone does not close it. [Historical decision](https://github.com/eunomia-bpf/ebpfos/commit/bac33d725d86d069fc33c5337675967e08f198ff).
 
 ## Notice it early
 

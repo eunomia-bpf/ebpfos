@@ -59,7 +59,7 @@ are2.451/2.441ns compiled versus3.369/3.369ns native; shared cells are
 2.441/2.744ns versus3.037/3.057ns. Each cell has96 windows of1,024 calls
 through one loaded copy per version. Selection, descriptor copying, exec and
 mm locking precede the timer. These are window averages, not syscall costs,
-individual-call tails or causal speedups. Other lanes share the host.
+individual-call tails or causal speedups. Other workstreams share the host.
 Helper-mode native/compiled maxima are234.400/27.286ns per call; all windows
 and control-mode tails remain in [samples](launch-data/launch-samples.csv) and
 [costs](launch-data/launch-costs.csv).

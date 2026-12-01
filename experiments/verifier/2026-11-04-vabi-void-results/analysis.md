@@ -15,7 +15,7 @@ The fixed six roots are the publication successors named by the completed nullab
 | Native publication refusals | 6 | 2 |
 | Verified | 0 | 4 |
 
-New admissions: tty_ldiscs_seq_next, tty_ldiscs_seq_start, devinfo_start, devinfo_next. The remaining bpf_iter_num_next and next_zone still fail publication with -EPROTOTYPE (-91). Their typed union/member and extent obligations are not erased by the void rule. All 12 root attempts have deciding load receipts in results.csv. This is a focused six-root result, not a whole-66 or whole-image increase. T work stops here under the coordinator's order.
+New admissions: tty_ldiscs_seq_next, tty_ldiscs_seq_start, devinfo_start, devinfo_next. The remaining bpf_iter_num_next and next_zone still fail publication with -EPROTOTYPE (-91). Their typed union/member and extent obligations are not erased by the void rule. All 12 root attempts have deciding load receipts in results.csv. This is a focused six-root result, not a whole-66 or whole-image increase. T work stops here under the maintainer's order.
 
 ## Validation
 
@@ -33,4 +33,4 @@ Direct callx target refusals in that control: 7. Names: __traceiter_block_rq_mer
 
 ## Cleanup
 
-Reclaimed 782856192 allocated bytes of completed owned build, guest and cache scratch. Live process references were checked; reusable kernels, compiler binaries, prepared inputs, recipes, raw receipts and extracts remain. No other lane's files were removed and no prior-turn deletion is counted again.
+Reclaimed 782856192 allocated bytes of completed owned build, guest and cache scratch. Live process references were checked; reusable kernels, compiler binaries, prepared inputs, recipes, raw receipts and extracts remain. No other workstream's files were removed and no prior-turn deletion is counted again.

@@ -16,7 +16,7 @@ Deriving counts from raw completed events costs small analysis work and permits 
 
 ## Decision and rule location
 
-The source-task constants were deleted; failed service evidence remained failed. [AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own honest completion scope.
+The source-task constants were deleted; failed service evidence remained failed. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own honest completion scope.
 
 ## Notice it early
 

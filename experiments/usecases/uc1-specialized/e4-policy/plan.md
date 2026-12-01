@@ -19,9 +19,9 @@ The preflight boots both stock and the compiled image outside the timed matrix. 
 Reproduction uses the existing queued pipeline targets special-policy-prepare, special-policy-stock, special-policy-witness, then special-policy-measure and special-policy-summary, with one POLICY_RUN name. Inspect stock configuration/flags and the live preflight outcome before the full run. Current raw outputs are TREE/raw/e4/RUN; assets and policy products are TREE/inputs/workloads/e4 and TREE/inputs/usecases/e4. All timed boots read a byte copy of the same allocated filesystem fixture on node-local scratch, with QEMU cache=none. This replaces the earlier PVC-backed data path for every arm, to reduce distributed-storage timing variance; historical ratios are not pooled with this cohort. Scripts are committed before execution. The plan-review file retains setup failures, the baseline correction and the generic non-syscall lookup repair context.
 
 
-## Operator direction, 2026-11-09
+## Maintainer direction, 2026-11-09
 
-The main result is the operator's per-file/per-process policy use case, not an
+The main result is the maintainer's per-file/per-process policy use case, not an
 automatic-generation requirement. Retain the separate private-chain result.
 Use stock default and stock readahead-zero as the two stock controls. On the
 compiled image, record default, readahead-zero and the scoped policy. Five

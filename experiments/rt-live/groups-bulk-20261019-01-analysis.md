@@ -60,7 +60,7 @@ omitted uniform-policy contrasts for the second client.
 Execution uses the retained matching **ed435a749** L1 image, configured source
 SDK and its existing 34-entry native boundary. Native and compiled workloads
 boot separately on that same image. At publication `de2ce1aa0`, the shared
-checkout already points to **7bd44b7b** through other lanes’ work; this run
+checkout already points to **7bd44b7b** through other workstreams’ work; this run
 does not measure that newer image. RT changes no kernel gitlink.
 Compilation uses frozen **0d3c5f9ab + NULL64391e131** tools with the source-unit
 and import-localization additions from **60dbe85f4**, Clang/LLVM18, and the

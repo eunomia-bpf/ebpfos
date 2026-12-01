@@ -1,6 +1,6 @@
 # Narrowed write-once field checkpoint
 
-PoC1 is active on the resumed coordinator instruction and **unaccepted**. The earlier10:52–16:52 UTC attempt remains failed; this checkpoint does not rewrite its timing or claim a new completed six-hour window. Preceding verified U work was already pushed through151f95265; status update98a2145fe is pushed.
+PoC1 is active on the resumed maintainer instruction and **unaccepted**. The earlier10:52–16:52 UTC attempt remains failed; this checkpoint does not rewrite its timing or claim a new completed six-hour window. Preceding verified U work was already pushed through151f95265; status update98a2145fe is pushed.
 
 The read-only query examines all11,053 private, mutable, definitively initialized LLVM allocations in both canonical original IR and the WK prepared IR. The fixed-address diagnostic closes850 IR use graphs; following variable addresses closes887; following direct, noninterposable, defined callees closes952. All missing bodies, indirect/weak calls, aliases/global constant escapes, pointer-to-integer and other unresolved address effects exclude the object. Exact store, atomic RMW and compare-exchange spans exclude overlapping reads; an unresolved write offset excludes every field. Analysis limits leave a graph open. No initialization section supplies a publication phase. [Counts](counts.csv), [exclusions](exclusions.csv), [query](closed-fields.cpp).
 

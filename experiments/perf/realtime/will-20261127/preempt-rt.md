@@ -1,6 +1,6 @@
 # Case 3: the ROS 2 control loop on an official PREEMPT_RT kernel (RQ7)
 
-Coordinator, 2026-11-27. The PREEMPT_RT comparison row of case 3: the unchanged ROS 2 arm of the pair control (1725: ros2_control at 1000 Hz with simulated hardware, pgbench and stress-ng as interfering load, 4 GiB guest, 4 vCPUs pinned to host CPUs 0–3, 10 s window) booted on Debian's PREEMPT_RT build of the same release instead of our Native image.
+Maintainer, 2026-11-27. The PREEMPT_RT comparison row of case 3: the unchanged ROS 2 arm of the pair control (1725: ros2_control at 1000 Hz with simulated hardware, pgbench and stress-ng as interfering load, 4 GiB guest, 4 vCPUs pinned to host CPUs 0–3, 10 s window) booted on Debian's PREEMPT_RT build of the same release instead of our Native image.
 
 ## Inputs
 

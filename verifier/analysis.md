@@ -5,7 +5,7 @@ A row identifies one compiled definition by (unit, function); inline/static defi
 
 ## Reproduce
 
-All heavy commands below run via python3 -m tools.jobs submit --heavy --lane SAFETY -- followed by the command:
+All heavy commands below run via python3 -m tools.jobs submit --heavy --workstream SAFETY -- followed by the command:
 
     make -C verifier test
     make -C formal check LAKE=/workspaces/store/elan/bin/lake ELAN_HOME=/workspaces/store/elan
@@ -142,13 +142,13 @@ The new DataKOperations results cover the mathematical data effects. RMW is an i
 
 ## Recovery evidence and limits
 
-The first full scan (queue 187) was interrupted by the Workspace container's OOMKilled restart at 2026-11-09 13:28:47 UTC. The source reader had been invoked in full reachable-type mode. Queue 189 traced a generic store analysis expanding the Linux pointer graph; its exact offline PID 32751 grew from 18,103,472 KiB RSS to 36,068,976 KiB and was listed then terminated with SIGTERM. No other PID was deliberately terminated by this lane.
-Commit 81078ad1ed selects the existing shared-state summary mode, retaining nominal pointer targets rather than expanding the reachable graph. The original Workspace/container recovered through its existing startup, the committed tree remained intact, and the previously failing entire module completed in queue 195. No memory quota, timeout, service, controller, credential change or alternate development environment was added. Attribution of any concurrent job's termination remains outside this lane's evidence.
+The first full scan (queue 187) was interrupted by the Workspace container's OOMKilled restart at 2026-11-09 13:28:47 UTC. The source reader had been invoked in full reachable-type mode. Queue 189 traced a generic store analysis expanding the Linux pointer graph; its exact offline PID 32751 grew from 18,103,472 KiB RSS to 36,068,976 KiB and was listed then terminated with SIGTERM. No other PID was deliberately terminated by this workstream.
+Commit 81078ad1ed selects the existing shared-state summary mode, retaining nominal pointer targets rather than expanding the reachable graph. The original Workspace/container recovered through its existing startup, the committed tree remained intact, and the previously failing entire module completed in queue 195. No memory quota, timeout, service, controller, credential change or alternate development environment was added. Attribution of any concurrent job's termination remains outside this workstream's evidence.
 Queue 200's initial version comparison included cross-file combinations in multi-file changes and is excluded from the final pair results. Commit d6c357b2f0 replaces this with source/target/layout metadata matching; its focused control and queue 205 provide the corrected evidence. Raw queue logs and result directories are retained. The current functions.jsonl and summary.json identify the final subjects; older per-unit files can remain historical diagnostics. Earlier failed Lean attempts (191/194), encoding correction and the compare-exchange proof correction remain in history. Final Lean validation is the log named above.
 
-## Coordinator wording
+## Maintainer wording
 
 Exact sentence for the affected active-check claims: "Typed-store authority, global-function contracts and differential-effects checks are developed only in the disconnected top-level verifier; current pipeline admission does not discharge their obligations."
 Exact sentence for formal/design.md: "Each guarantee is proved for the stated operational model under its explicit premises; general Linux implementation correspondence and automatic discharge of all premises remain open."
 
-Design authorities were left to the coordinator. All checks/tests remain under verifier; mathematical proofs remain under formal. No root build/test or current pipeline imports this tool.
+Design authorities were left to the maintainer. All checks/tests remain under verifier; mathematical proofs remain under formal. No root build/test or current pipeline imports this tool.

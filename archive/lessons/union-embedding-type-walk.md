@@ -20,7 +20,7 @@ Keeping unions unsupported is safe but incomplete. Accepting all alternatives by
 
 ## Decision and rule location
 
-[Design memory and Verification](../../docs/design.md), the [union idiom](../history/idioms/unions-bitfields.md) and [AGENTS.md](../../AGENTS.md) require actual layout and authority. The historic opt-in consumer did not justify general union permission or restoration of native pointer bridges.
+[Design memory and Verification](../../docs/design.md), the [union idiom](../history/idioms/unions-bitfields.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) require actual layout and authority. The historic opt-in consumer did not justify general union permission or restoration of native pointer bridges.
 
 ## Notice it early
 

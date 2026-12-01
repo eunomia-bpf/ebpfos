@@ -53,7 +53,7 @@ own-body admission and closure completion from dependency priority.
 
 ## Decision and rule location
 
-Report the actual selected measurement under [AGENTS.md](../../AGENTS.md)'s safety invariant and
+Report the actual selected measurement under [CONTRIBUTING.md](../../CONTRIBUTING.md)'s safety invariant and
 execution-evidence rule. Dependency ranking grants no admission or execution
 claim.
 

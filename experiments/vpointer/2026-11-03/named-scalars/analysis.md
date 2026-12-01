@@ -23,7 +23,7 @@ while the target count falls.
 Other first-rejection counts are unchanged. These are controlled class results
 on the retained Native49 image and preceding G/E compiler artifacts. They do
 not update the passing whole-image share or NUMS's six numbers. The next turn
-replays composed current main, following the coordinator's correction.
+replays composed current main, following the maintainer's correction.
 
 ## Mechanism and safety
 
@@ -90,7 +90,7 @@ A low-memory wait was killed with exit 137 before any whole-class guest began;
 the Workspace container restarted. Persistent compiler profiles, focused
 results and source inputs survived. After recovery, memory was available and
 the final whole-class run completed all 55 batches. No restart, credential,
-placement or runtime configuration change was performed by this lane.
+placement or runtime configuration change was performed by this workstream.
 
 
 An extra isolated invocation of the committed `graph-cache` assertion's mode
@@ -111,7 +111,7 @@ zero-admission stop rule. Land this repair so mechanisms can compose, then
 replay current main before selecting the next G/E repair.
 
 Removed **12,939,264 allocated bytes** of owned superseded trial and diagnostic
-outputs, after live-owner and current-input checks. Other lanes' scratch is
+outputs, after live-owner and current-input checks. Other workstreams' scratch is
 untouched. Active owned guest scratch was observed at **29,413,376 bytes**,
 below the new 15 GB limit. That directory is gone after normal runner cleanup;
 per-guest automatic cleanup is not added to the manual reclaimed-byte total.

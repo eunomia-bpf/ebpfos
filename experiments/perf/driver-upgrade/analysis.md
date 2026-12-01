@@ -89,7 +89,7 @@ It does not isolate the compiler repair's performance effect or replace the
 ten alternating application pairs.
 
 CORE owns the transaction interface; its agreement was requested in
-`/workspaces/.agent-state/ebpfos-lanes/coordination.md` before implementation.
+`/workspaces/.state/notes/coordination.md` before implementation.
 The current driver has several stored entry families: net_device.netdev_ops,
 RX and TX napi.poll, virtqueue callbacks, and work callbacks. The block driver
 has tag_set.ops, a copied request_queue.mq_ops, virtqueue callbacks and config

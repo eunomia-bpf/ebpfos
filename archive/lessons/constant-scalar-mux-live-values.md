@@ -38,12 +38,12 @@ Ordinary CFGs preserve the same defined integer choices but add lowering/code-si
 
 ## Decision and rule location
 
-[The scalar-switch pass](../../tools/componentizer/idioms/constant_scalar_switches.cpp) exposes ordinary integer control flow after table lowering. [Design Measurement](../../docs/design.md) and [Implementation lane rules](../history/2026-10-25-implementation-before-organization.md) require actual whole-image admission movement and representative differential evidence. This control repairs emission; it supplies no completed image gain or SHA speed result.
+[The scalar-switch pass](../../tools/componentizer/idioms/constant_scalar_switches.cpp) exposes ordinary integer control flow after table lowering. [Design Measurement](../../docs/design.md) and [Implementation workstream rules](../history/2026-10-25-implementation-before-organization.md) require actual whole-image admission movement and representative differential evidence. This control repairs emission; it supplies no completed image gain or SHA speed result.
 
 ## Notice it early
 
 Compare pass artifacts and prepared source hashes before assigning a later
-stack failure to the preceding lane's repair. Inspect the emitted frame and
+stack failure to the preceding workstream's repair. Inspect the emitted frame and
 code size; shorter expressions or branch-free IR need not use fewer registers.
 
 ## Related lessons

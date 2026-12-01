@@ -39,7 +39,7 @@ The BPF v3 narrow signed form uses a load plus two shifts; v4 uses one signed lo
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/archive/native-abi/narrow-signed-faults/analysis.md) and [dump implementation](../../kernel/kernel/bpf/syscall.c) distinguish the representations. [Design P4](../../docs/design.md) owns source exception fidelity, and [AGENTS.md](../../AGENTS.md) owns actual execution claims. This bounded observation adds no product lowering rule or lifetime authority.
+The [prototype](../../experiments/proto/archive/native-abi/narrow-signed-faults/analysis.md) and [dump implementation](../../kernel/kernel/bpf/syscall.c) distinguish the representations. [Design P4](../../docs/design.md) owns source exception fidelity, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual execution claims. This bounded observation adds no product lowering rule or lifetime authority.
 
 ## Notice it early
 

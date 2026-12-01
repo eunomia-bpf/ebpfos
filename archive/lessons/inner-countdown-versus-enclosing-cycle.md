@@ -28,7 +28,7 @@ Removing inner and outer edges cheaply reduces proof work but omits repeated eff
 
 ## Decision and rule location
 
-The old bytecode projection route is retired. [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and the ban on structure-hiding rewrites; [design.md](../../docs/design.md) owns faithful C++ LLVM lowering and bounded steps that resume until completion. General nested-loop compilation and legal continuation remain open; the host matcher repairs do not close them. [Recorded divergence and retirement](verified-executed-program-divergence.md).
+The old bytecode projection route is retired. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics and the ban on structure-hiding rewrites; [design.md](../../docs/design.md) owns faithful C++ LLVM lowering and bounded steps that resume until completion. General nested-loop compilation and legal continuation remain open; the host matcher repairs do not close them. [Recorded divergence and retirement](verified-executed-program-divergence.md).
 
 ## Notice it early
 

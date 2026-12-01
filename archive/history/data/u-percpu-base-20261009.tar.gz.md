@@ -1,6 +1,6 @@
 # u-percpu-base-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/u-percpu-base-20261009.tar.gz`. Run date 2026-10-09 (name); lane U; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/u-percpu-base-20261009.tar.gz`. Run date 2026-10-09 (name); workstream U; stored allocation 4,096 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

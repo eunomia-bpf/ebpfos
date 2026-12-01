@@ -3,7 +3,7 @@ The original entry and historical links remain compatibility aliases.
 
 # Component linking diagnostics
 
-Rules: [AGENTS.md](../../../AGENTS.md), [design](../../../docs/design.md).
+Rules: [CONTRIBUTING.md](../../../CONTRIBUTING.md), [design](../../../docs/design.md).
 Native caller entries, function routes, native bridges and their build/run
 drivers have been removed. Their documentation and measurements are
 [history](../../history/toolchain-before-end-state/lk-native-routes/README.md).

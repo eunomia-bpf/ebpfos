@@ -104,7 +104,7 @@ makes the deduplicated evidence union **3,296**, RT gain3. This is not3,296
 simultaneous activations. Two newly linked functions have positive execution
 witnesses; one is unobserved. The shared checked-cohort reader accepts the
 same CSV schema and WK's collector now discovers RT named source cohorts at
-`*-data/live`, so publication does not wait on another lane's run.
+`*-data/live`, so publication does not wait on another workstream's run.
 [Headline](../../archive/experiments/rt-live/file-arrivals-data/headline.csv).
 
 Linux pipe/page-cache layouts, ownership and locking stay in place. This step
@@ -124,7 +124,7 @@ After verified step `0698c9d66` was pushed, the one RT build and seven expanded
 raw directories were removed:3,985 files and231,989,248 summed allocated path
 bytes (not a measurement of net freed space). No RT build trees remain. The
 two checked archives stay under the raw run root; borrowed execution images
-and other lanes' files remain in place.
+and other workstreams' files remain in place.
 
 Post-deletion readback reproduces every evidence CSV from `outputs.zip`,
 recovers the actual workload binaries and original source-image input, and

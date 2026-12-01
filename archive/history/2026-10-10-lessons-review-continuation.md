@@ -10,10 +10,10 @@ publish this review; concurrent source findings after it belong to later updates
 
 ## Review performed
 
-Rechecked shared Git status and reread AGENTS.md, design.md, implementation.md
+Rechecked shared Git status and reread CONTRIBUTING.md, design.md, implementation.md
 and the lesson index. Read the complete intervening chronological log (44
 commits) and inspected corrective source/test diffs, prototype reports and the
-newly moved stopped-lane records. Re-scanned every tracked history/idiom blob
+newly moved stopped-workstream records. Re-scanned every tracked history/idiom blob
 at the cutoff: **781 history files**, including
 **389 Markdown records**, and
 **30 idiom files**. The original design-history review remains in the
@@ -32,7 +32,7 @@ census totals: [the device ABI repair](https://github.com/eunomia-bpf/ebpfos/com
 [warning metadata](https://github.com/eunomia-bpf/ebpfos/commit/f28a2289).
 These supply further traps missed as individual entries in the first index.
 
-No canonical IR, BTF or image was copied, rebuilt or executed. This lane ran
+No canonical IR, BTF or image was copied, rebuilt or executed. This workstream ran
 no compiler, stock-verifier or KVM experiment. Historical/prototype observations
 are attributed to their commits/reports; host checks, load-only probes, native
 execution and pending work remain distinct. The corpus scan is a review aid,
@@ -91,7 +91,7 @@ in the existing [rollback lesson](../lessons/switching-rollback-state.md).
 | [8a1a0058](https://github.com/eunomia-bpf/ebpfos/commit/8a1a0058) | 2026-10-10 | docs: publish the lesson index and complete historical review |
 | [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) | 2026-10-10 | PX2: test stock loop bounds and measure bounded-step re-entry in KVM |
 | [42585ad4](https://github.com/eunomia-bpf/ebpfos/commit/42585ad4) | 2026-10-10 | docs: condense typed-memory diagnostic and preserve its complete record |
-| [e4060bc3](https://github.com/eunomia-bpf/ebpfos/commit/e4060bc3) | 2026-10-10 | docs: record delivery of the historical lessons lane |
+| [e4060bc3](https://github.com/eunomia-bpf/ebpfos/commit/e4060bc3) | 2026-10-10 | docs: record delivery of the historical lessons workstream |
 | [d441662f](https://github.com/eunomia-bpf/ebpfos/commit/d441662f) | 2026-10-10 | WK: fit incremental timing into the cause-ranked one-page report |
 | [c981adb4](https://github.com/eunomia-bpf/ebpfos/commit/c981adb4) | 2026-10-10 | SC: retain code-storage erasure through indexed pointer origins |
 | [92d811e2](https://github.com/eunomia-bpf/ebpfos/commit/92d811e2) | 2026-10-10 | proto: measure GS base state independently of kernel privilege |
@@ -127,7 +127,7 @@ in the existing [rollback lesson](../lessons/switching-rollback-state.md).
 | [9298cac7](https://github.com/eunomia-bpf/ebpfos/commit/9298cac7) | 2026-10-10 | docs: explain suppressed progress on abort and retain rollback negative control |
 | [57e9ce99](https://github.com/eunomia-bpf/ebpfos/commit/57e9ce99) | 2026-10-10 | docs: separate cause-table truncation from cause clustering |
 | [145c193a](https://github.com/eunomia-bpf/ebpfos/commit/145c193a) | 2026-10-10 | PX2: distinguish private-stack admission from combined call-chain limits |
-| [01b39592](https://github.com/eunomia-bpf/ebpfos/commit/01b39592) | 2026-10-10 | docs: extract warning semantics and skipped state setup from stopped lanes |
+| [01b39592](https://github.com/eunomia-bpf/ebpfos/commit/01b39592) | 2026-10-10 | docs: extract warning semantics and skipped state setup from stopped workstreams |
 | [d8e8334f](https://github.com/eunomia-bpf/ebpfos/commit/d8e8334f) | 2026-10-10 | proto: measure request retention across coalesced work enqueues |
 | [220aef4f](https://github.com/eunomia-bpf/ebpfos/commit/220aef4f) | 2026-10-10 | docs: explain stock private-stack eligibility and metadata tool options |
 
@@ -141,13 +141,13 @@ does not restore its abandoned compiler recipe or native runtime route.
 | Changed source | Coverage themes |
 | --- | --- |
 | [archive/history/2026-10-10-lessons-review.md](2026-10-10-lessons-review.md) | [whole-image-course-correction](../lessons/whole-image-course-correction.md), [transitional-removal](../lessons/transitional-removal.md) |
-| [archive/history/2026-10-10-proto-loop-shapes-rounds.md](2026-10-10-proto-loop-shapes-rounds.md) | [px2-loop-proof-work](../lessons/px2-loop-proof-work.md), [bounded-step-context-and-cost](../lessons/bounded-step-context-and-cost.md) |
-| [archive/history/2026-10-10-proto-queued-work-layout-rounds.md](2026-10-10-proto-queued-work-layout-rounds.md) | [px1-queued-callback-state](../lessons/px1-queued-callback-state.md) |
-| [archive/history/2026-10-10-proto-rearming-work-migration-rounds.md](2026-10-10-proto-rearming-work-migration-rounds.md) | [px1-work-flush-generations](../lessons/px1-work-flush-generations.md) |
-| [archive/history/2026-10-10-proto-rearming-work-rollback-rounds.md](2026-10-10-proto-rearming-work-rollback-rounds.md) | [px1-rollback-pending-work](../lessons/px1-rollback-pending-work.md), [switching-rollback-state](../lessons/switching-rollback-state.md) |
-| [archive/history/2026-10-10-proto-typed-memory-gap-rounds.md](2026-10-10-proto-typed-memory-gap-rounds.md) | [px2-field-authority-value-type](../lessons/px2-field-authority-value-type.md), [px2-optional-program-btf](../lessons/px2-optional-program-btf.md) |
-| [archive/history/2026-10-10-v-verifier-rounds.md](2026-10-10-v-verifier-rounds.md) | [whole-image-course-correction](../lessons/whole-image-course-correction.md), [transitional-removal](../lessons/transitional-removal.md) |
-| [archive/history/README.md](README.md) | [whole-image-course-correction](../lessons/whole-image-course-correction.md), [transitional-removal](../lessons/transitional-removal.md) |
+| archive/history/2026-10-10-proto-loop-shapes-rounds.md | [px2-loop-proof-work](../lessons/px2-loop-proof-work.md), [bounded-step-context-and-cost](../lessons/bounded-step-context-and-cost.md) |
+| archive/history/2026-10-10-proto-queued-work-layout-rounds.md | [px1-queued-callback-state](../lessons/px1-queued-callback-state.md) |
+| archive/history/2026-10-10-proto-rearming-work-migration-rounds.md | [px1-work-flush-generations](../lessons/px1-work-flush-generations.md) |
+| archive/history/2026-10-10-proto-rearming-work-rollback-rounds.md | [px1-rollback-pending-work](../lessons/px1-rollback-pending-work.md), [switching-rollback-state](../lessons/switching-rollback-state.md) |
+| archive/history/2026-10-10-proto-typed-memory-gap-rounds.md | [px2-field-authority-value-type](../lessons/px2-field-authority-value-type.md), [px2-optional-program-btf](../lessons/px2-optional-program-btf.md) |
+| archive/history/2026-10-10-v-verifier-rounds.md | [whole-image-course-correction](../lessons/whole-image-course-correction.md), [transitional-removal](../lessons/transitional-removal.md) |
+| archive/history/README.md | [whole-image-course-correction](../lessons/whole-image-course-correction.md), [transitional-removal](../lessons/transitional-removal.md) |
 | [archive/history/retired-experiments/README.md](retired-experiments/README.md) | [whole-image-course-correction](../lessons/whole-image-course-correction.md), [transitional-removal](../lessons/transitional-removal.md) |
 | [archive/history/retired-archive/experiments/p-planner/bounded-memcpy/summary.md](retired-archive/history/retired-experiments/p-planner/bounded-memcpy/summary.md) | [loop-caps-short-io](../lessons/loop-caps-short-io.md), [source-less-admissions](../lessons/source-less-admissions.md) |
 | [archive/history/retired-archive/experiments/p-planner/closure-frontier-round12/summary.md](retired-archive/history/retired-experiments/p-planner/closure-frontier-round12/summary.md) | [warning-versus-terminal-traps](../lessons/warning-versus-terminal-traps.md), [zero-gain-probes](../lessons/zero-gain-probes.md) |
@@ -180,6 +180,6 @@ historical evidence; their present existence is not assumed. Experimental
 images stay labelled as such, and load-only observations earn no execution
 credit. Neither the corpus review nor a prototype supplies a whole-image gain.
 
-Other lanes' uncommitted lesson additions remain untouched. No product rules
-were added: decisions point to AGENTS.md, design.md, implementation.md or the
+Other workstreams' uncommitted lesson additions remain untouched. No product rules
+were added: decisions point to CONTRIBUTING.md, design.md, implementation.md or the
 existing idiom arguments. This continuation changes documentation only.

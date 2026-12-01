@@ -38,4 +38,4 @@ guard or verifier rule is required for this subset.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-bitfield-updates).
+Full technical record and rounds.

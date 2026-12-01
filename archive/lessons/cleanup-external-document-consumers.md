@@ -18,7 +18,7 @@ Keeping an old document wholesale avoids a missing path but preserves obsolete r
 
 ## Decision and rule location
 
-[AGENTS.md Rule hygiene](../../AGENTS.md) owns current instructions/TODO/history and [transitional removal](transitional-removal.md) records the same consumer-removal principle. The old evaluation dependency was repaired; it is not a current canonical-rule requirement.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns current instructions/TODO/history and [transitional removal](transitional-removal.md) records the same consumer-removal principle. The old evaluation dependency was repaired; it is not a current canonical-rule requirement.
 
 ## Notice it early
 

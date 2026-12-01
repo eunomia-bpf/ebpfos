@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-timespec-arithmetic-closures-20261007.tar.gz](../../results/u-timespec-arithmetic-closures-20261007.tar.gz), `results/u-timespec-arithmetic-closures-20261007`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#timespec-arithmetic-closures).
+Full technical record and rounds.

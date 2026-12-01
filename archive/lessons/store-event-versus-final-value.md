@@ -18,7 +18,7 @@ Final-word comparison is cheap and useful for data, but incomplete for this vola
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/archive/native-abi/fault-conditional-store/analysis.md) retains store multiplicity and final values as separate observations. [Design P4](../../docs/design.md) owns source effects; [AGENTS.md](../../AGENTS.md) owns executed scope. No product instrumentation or compiler rule was added.
+The [prototype](../../experiments/proto/archive/native-abi/fault-conditional-store/analysis.md) retains store multiplicity and final values as separate observations. [Design P4](../../docs/design.md) owns source effects; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns executed scope. No product instrumentation or compiler rule was added.
 
 ## Notice it early
 

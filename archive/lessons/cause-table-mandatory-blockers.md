@@ -6,7 +6,7 @@ A compact cause table can omit important compiler, opcode or dependency blockers
 
 On 2026-10-10 [7bc762ed](https://github.com/eunomia-bpf/ebpfos/commit/7bc762ed) added `test_page_preserves_required_low_frequency_causes_in_rank_order`. Its report control placed inline assembly, unimplemented opcode and dependency-not-compiled below twenty other causes. Page selection retained those rows in original rank order, while the compressed summary retained every cause and idiom/diagnostic breakdown. [The committed diff](https://github.com/eunomia-bpf/ebpfos/commit/7bc762ed) and WK’s retained report/test source record the change.
 
-This is a reporting control, not a new compiler/verifier outcome. This lane inspected it without rerunning the suite.
+This is a reporting control, not a new compiler/verifier outcome. This workstream inspected it without rerunning the suite.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Publishing every detail would defeat the existing compact-report convention. Pur
 
 ## Decision and rule location
 
-[Implementation Reports and Headline](../../docs/implementation.md) own compact whole-image reporting; [AGENTS.md](../../AGENTS.md) owns honest failures. The WK page-selection control addresses a concrete omission without adding a compiler admission gate.
+[Implementation Reports and Headline](../../docs/implementation.md) own compact whole-image reporting; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures. The WK page-selection control addresses a concrete omission without adding a compiler admission gate.
 
 ## Notice it early
 

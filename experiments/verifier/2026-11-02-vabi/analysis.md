@@ -91,7 +91,7 @@ arms, with no native transfer or missing load. Their actual terminal causes
 are native-call-contract **11**, pointer-provenance **3**, and native-sequence
 **2**. This change gives no causal variadic gain. The existing current-kernel
 Native ABI path already passes the old tracing-only variadic refusal for
-these roots; missing provider effects remain VERIFY's lane, and pointer or
+these roots; missing provider effects remain VERIFY's workstream, and pointer or
 native-sequence failures remain with their owners. VABI does not weaken or
 implement those other classes.
 

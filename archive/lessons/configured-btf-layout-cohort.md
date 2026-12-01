@@ -37,7 +37,7 @@ Reuse saves build effort and disk but is valid only for compatible source/layout
 
 ## Decision and rule location
 
-[Design Compilation](../../docs/design.md) owns exact configured LTO layouts; [AGENTS.md](../../AGENTS.md) owns actual compiler/image identities. The control corrected its cohort rather than adding a product identity gate.
+[Design Compilation](../../docs/design.md) owns exact configured LTO layouts; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual compiler/image identities. The control corrected its cohort rather than adding a product identity gate.
 
 ## Notice it early
 

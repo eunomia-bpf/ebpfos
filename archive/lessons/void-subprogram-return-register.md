@@ -40,7 +40,7 @@ Deleting the pointer check or changing verifier semantics is not a solution.
 ## Decision and rule location
 
 [Design Compilation](../../docs/design.md) requires compiler output accepted by stock
-verification; [AGENTS.md](../../AGENTS.md#safety-invariant) preserves its checks.
+verification; [CONTRIBUTING.md](../../CONTRIBUTING.md) preserves its checks.
 The change stays in the prototype. No product lowering rule was added.
 
 ## Notice it early

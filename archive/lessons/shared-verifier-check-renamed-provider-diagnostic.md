@@ -18,7 +18,7 @@ Keeping mode-specific text preserves the existing oracle with a small logging br
 
 ## Decision and rule location
 
-The historical implementation restored provider-specific wording while preserving component wording. [AGENTS.md](../../AGENTS.md) owns honest raw failures; [Design Verification/Measurement](../../docs/design.md) requires actual stock outcomes and discriminating tests. This does not create a current product dependency on August's private provider flags or exact diagnostic strings. [Repair](https://github.com/eunomia-bpf/ebpfos-linux/commit/ab780f88400048b15f3154a22efb184c12e8f615).
+The historical implementation restored provider-specific wording while preserving component wording. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw failures; [Design Verification/Measurement](../../docs/design.md) requires actual stock outcomes and discriminating tests. This does not create a current product dependency on August's private provider flags or exact diagnostic strings. [Repair](https://github.com/eunomia-bpf/ebpfos-linux/commit/ab780f88400048b15f3154a22efb184c12e8f615).
 
 ## Notice it early
 

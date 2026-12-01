@@ -61,7 +61,7 @@ converge before stock verification, and equal state counts need not imply
 equal text or processed work. This extends the
 [explicit-zero measurement](px2-explicit-zero-loop-precheck.md); it is a
 compiler fact, not a generic lowering rule or WK admission gain.
-[AGENTS.md](../../AGENTS.md) and [design P3/P4/P6](../../docs/design.md) own the
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design P3/P4/P6](../../docs/design.md) own the
 current requirements.
 
 ## Options and trade-offs
@@ -80,7 +80,7 @@ requires source behavior and stock checks intact; no timing was measured.
 
 Keep identical unlinked bytes distinct from loaded map identities and JIT
 size counters. The primary analysis owns the bounded conditions;
-[Design Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own
+[Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own
 execution and stock claims. No product loop rewrite or WK gain followed.
 
 The prototype analysis cites raw `results/proto-bpf-loop-captured-bound-20261010/`,

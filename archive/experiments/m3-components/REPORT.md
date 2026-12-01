@@ -104,7 +104,7 @@ cross-component import edge and BusyBox assignment. `components.tsv`,
 `callback-registrations.tsv`, `shared-types.tsv` and `busybox.tsv`
 are generated views.
 `field-ownership.tsv` and `FIELD-OWNERSHIP.md` publish field owner candidates
-and ambiguity separately for lane U's version-bound field write declarations.
+and ambiguity separately for workstream U's version-bound field write declarations.
 `registration-stores.tsv` and `initializer-stores.tsv` record IR targets
 and resolved BTF fields.
 `table-evidence.tsv` separates direct stores and static bindings from

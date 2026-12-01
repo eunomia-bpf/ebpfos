@@ -9,7 +9,7 @@ or describe a scalar register as an aggregate.
 
 On 2026-10-10 [3c3b569c](https://github.com/eunomia-bpf/ebpfos/commit/3c3b569c) repaired `map_lsapic_id`, whose optimized LLVM body returns void but whose source debug signature returns int. Stock rejected `R0 !read_ok` on the nullable argument-packet exit. The [regression report](../../experiments/v-verifier/REGRESSIONS-20261010.md) and [key CSV](../../experiments/v-verifier/REGRESSIONS-20261010.csv) retain an isolated old-metadata rejection at 44 processed instructions. Correct physical metadata restores the original Linux body's independent admission and complete load at 100 instructions.
 
-The combined retained-comparison/seven-argument discarded-result control admits at 516 instructions and matches 4,096 native/eBPF KVM pairs across six output words. These comparisons cover both repairs, not an isolated void-only execution gain. Binary BTF, idempotence and unchanged native ABI checks accompany the report. LLVM 18.1.3 uses separate native canonical and BPF #108 guests; raw is `results/v-wk-regressions-20261010.tar.gz`. WK's next full-run delta was still pending. This lane did not rerun those controls.
+The combined retained-comparison/seven-argument discarded-result control admits at 516 instructions and matches 4,096 native/eBPF KVM pairs across six output words. These comparisons cover both repairs, not an isolated void-only execution gain. Binary BTF, idempotence and unchanged native ABI checks accompany the report. LLVM 18.1.3 uses separate native canonical and BPF #108 guests; raw is `results/v-wk-regressions-20261010.tar.gz`. WK's next full-run delta was still pending. This workstream did not rerun those controls.
 
 The October 13 [cached-tree removal prototype](../experiments/proto/archive/loops/rb-erase-cached-verified-steps/analysis.md)
 first expects the current header's pointer result. Canonical
@@ -57,7 +57,7 @@ caller masks; neither repair measures an isolated runtime cost.
 
 ## Decision and rule location
 
-[`normalizeVoidResultABI` and `normalizePrunedIntegerResultABI`](../../tools/componentizer/component_link/value_debug.h) own BPF-only physical-result normalization for definitions and declarations; [the ABI debug pass](../../tools/componentizer/abi/abi_debug_pass.cpp) invokes them. The latter uses the optimizer's noncallable source-prototype marker and integer-only source eligibility, without reconstructing eliminated fields or granting pointer authority. [Design Compilation](../../docs/design.md) owns faithful source/physical contracts, and [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and honest measured scope.
+[`normalizeVoidResultABI` and `normalizePrunedIntegerResultABI`](../../tools/componentizer/component_link/value_debug.h) own BPF-only physical-result normalization for definitions and declarations; [the ABI debug pass](../../tools/componentizer/abi/abi_debug_pass.cpp) invokes them. The latter uses the optimizer's noncallable source-prototype marker and integer-only source eligibility, without reconstructing eliminated fields or granting pointer authority. [Design Compilation](../../docs/design.md) owns faithful source/physical contracts, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics and honest measured scope.
 
 ## Notice it early
 

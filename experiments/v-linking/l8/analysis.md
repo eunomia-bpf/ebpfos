@@ -141,7 +141,7 @@ variable-enabled BTF recipe. The controller is Clang 18.1.3, static, at `-O2`
 with warnings treated as errors. The source is the retained L6 snapshot plus
 only the L8 overlays listed in config. Kernel change `765d0570f91d` is pushed
 to the kernel repository before the parent gitlink. This does not claim execution of other
-lanes' concurrent kernel changes. Reusable image, vmlinux, config, module and
+workstreams' concurrent kernel changes. Reusable image, vmlinux, config, module and
 controller inputs remain in `/workspaces/ptview-inputs`; regenerable source
 and build scratch remain in `/var/tmp/ptview-l8`.
 

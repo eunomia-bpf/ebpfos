@@ -1,6 +1,6 @@
 # proto-bpf-dispatch-warmup-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-dispatch-warmup-20261010`. Run date 2026-10-10 (name); lane PROTO; stored allocation 10,330,112 bytes.
+Recorded 2026-10-10 from `results/proto-bpf-dispatch-warmup-20261010`. Run date 2026-10-10 (name); workstream PROTO; stored allocation 10,330,112 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf dispatch warmup 20261010. The commands, tables and diagnostics below define the recoverable scope.
 

@@ -9,12 +9,12 @@ source checks. The interval changes 107 paths; that count is an inventory,
 not a claim that every source or CSV was independently audited. No new
 kernel pin, design change or idiom change occurs in this interval.
 
-Earlier coverage of the first commit onward, stopped lanes, design pivots and
+Earlier coverage of the first commit onward, stopped workstreams, design pivots and
 idioms remains in the [preceding review](2026-10-10-lessons-checked-stores-and-core-cuts-followup.md),
 its predecessors and the [H1](before-2026-10-reading.md)/
 [H2](2026-10-01-to-06-reading.md) records. This continuation reads the new
 era records; it does not repeat those earlier full readings or claim to have
-reread the entire catalog. Current design and lane instructions were checked.
+reread the entire catalog. Current design and workstream instructions were checked.
 
 Four existing lessons gain trade-offs or early detection guidance:
 
@@ -64,13 +64,13 @@ admitted / 2,699 closed. Selected stock feedback remains outside those totals.
 M2 history, CORE/STATUS, implementation and retirement prose were read as
 chronological deltas. The data index was inspected as changed name, size and
 status projections, not a fresh reading of every ledger row. Historical hub
-raw retirement and U's byte-verified archive are producer/data-lane actions;
-this lane takes no deletion or execution credit. Data analyses can retain an
+raw retirement and U's byte-verified archive are producer/data-workstream actions;
+this workstream takes no deletion or execution credit. Data analyses can retain an
 earlier observation window than their linked producer; these states are not
 silently promoted to the newer result.
 
-The index is edited by individual lines, preserving other lanes' entries and
+The index is edited by individual lines, preserving other workstreams' entries and
 the 28-entry Must read section. Later concurrent publications are outside
 the fixed source review and remain eligible for the next continuation.
-This lane ran documentation checks only: no new lesson, results directory,
+This workstream ran documentation checks only: no new lesson, results directory,
 compiler/verifier/KVM run, canonical copy or raw deletion.

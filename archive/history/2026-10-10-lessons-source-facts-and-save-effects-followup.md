@@ -125,5 +125,5 @@ At separate catalog publication `8c849488c88c9f0caa26e94af683b98278fb7db3`, all
 the lesson count. Must read remains 28. Eight touched lessons pass the six-section
 and original-text checks; 177 local document targets/anchors pass. Four historical
 raw links retain past coordinates without assuming that retired raw still exists.
-The CSV records the four explicit-path lesson commits and the other lane's
+The CSV records the four explicit-path lesson commits and the other workstream's
 content-preserving merge. Shared uncommitted code/kernel work is left intact.

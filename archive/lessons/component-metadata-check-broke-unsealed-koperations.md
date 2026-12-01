@@ -18,7 +18,7 @@ Backfilling every ordinary descriptor's component metadata imposes migration eff
 
 ## Decision and rule location
 
-The August implementation kept the nonzero metadata requirement only for its sealed component mode. Today's [Design Verification and KOperations](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own static safety and the permitted substrate; they do not retain the old signing/admission control plane. The historical [zero-C document](https://github.com/eunomia-bpf/ebpfos/blob/75ca5307a3d8286ff2e2c1c603a55c45dda1b14b/docs/zero-c-architecture.md) describes a different migration architecture and is evidence of that time's intent, not current permission to restore it.
+The August implementation kept the nonzero metadata requirement only for its sealed component mode. Today's [Design Verification and KOperations](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own static safety and the permitted substrate; they do not retain the old signing/admission control plane. The historical [zero-C document](https://github.com/eunomia-bpf/ebpfos/blob/75ca5307a3d8286ff2e2c1c603a55c45dda1b14b/docs/zero-c-architecture.md) describes a different migration architecture and is evidence of that time's intent, not current permission to restore it.
 
 ## Notice it early
 

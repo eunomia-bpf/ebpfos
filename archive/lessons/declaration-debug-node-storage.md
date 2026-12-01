@@ -31,7 +31,7 @@ Constructing the proper uniqued declaration preserves source information with sm
 
 ## Decision and rule location
 
-The C++ pass constructed a new uniqued declaration and kept matching parameter nodes. [Design Compilation](../../docs/design.md) owns ordinary LLVM metadata and actual typed exports; [AGENTS.md](../../AGENTS.md) owns honest compiler failures. The construction defect was fixed, while complete type/call admission remains **open**. [Whole registered-import report](https://github.com/eunomia-bpf/ebpfos/blob/97dd32bf/experiments/v-verifier/BTF-REGISTERED-IMPORTS.md), [source repair](https://github.com/eunomia-bpf/ebpfos/commit/7be0c44c).
+The C++ pass constructed a new uniqued declaration and kept matching parameter nodes. [Design Compilation](../../docs/design.md) owns ordinary LLVM metadata and actual typed exports; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest compiler failures. The construction defect was fixed, while complete type/call admission remains **open**. [Whole registered-import report](https://github.com/eunomia-bpf/ebpfos/blob/97dd32bf/experiments/v-verifier/BTF-REGISTERED-IMPORTS.md), [source repair](https://github.com/eunomia-bpf/ebpfos/commit/7be0c44c).
 
 ## Notice it early
 

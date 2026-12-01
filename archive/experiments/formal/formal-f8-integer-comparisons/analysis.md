@@ -19,7 +19,7 @@ Setup: LLVM/Clang 18, the existing production effects build command and retained
 | Final focused source/context units | Pass, 25.24 s | `unit.log` |
 | Final real KVM IRQ/resource metadata checks | Pass, 22.04 s | `kvm.log`, `kvm/` |
 
-Raw output remains under `results/verifier-f8-integer-comparisons`. Baseline/final source, facts, types, derived certificates and ordinary/observed LLVM, plus altered signedness facts and guest checker sources/binaries, remain under `/workspaces/VERIFIER-inputs/build/f8-comparison-inputs`. Ordinary/observed LLVM equality passes. There were no superseded extra lane build directories to remove and no raw results were deleted. Final focused units and KVM checks completed before commit.
+Raw output remains under `results/verifier-f8-integer-comparisons`. Baseline/final source, facts, types, derived certificates and ordinary/observed LLVM, plus altered signedness facts and guest checker sources/binaries, remain under `/workspaces/VERIFIER-inputs/build/f8-comparison-inputs`. Ordinary/observed LLVM equality passes. There were no superseded extra workstream build directories to remove and no raw results were deleted. Final focused units and KVM checks completed before commit.
 
 KVM executes the unchanged C metadata checker only. No source/native/BPF comparison or IRQ/lock body, physical flags instruction, privileged CLI/STI, AOT execution or new eBPF verifier endpoint executes here. There is no kernel/gitlink, runtime checker, verifier/JIT, tier, budget, source producer or compiler-lowering change.
 

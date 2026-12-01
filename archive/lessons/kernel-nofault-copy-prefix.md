@@ -44,7 +44,7 @@ A bulk probe helper is convenient, stock-admitted and has an explicit status, bu
 
 ## Decision and rule location
 
-[Linux maccess](../../kernel/mm/maccess.c) and [the BPF helper](../../kernel/include/linux/bpf.h) define the observed difference. [Design P4](../../docs/design.md) owns source memory effects and [AGENTS.md](../../AGENTS.md) owns evidence scope. The prototype records complete buffers and completed prefixes, leaving the product translation open.
+[Linux maccess](../../kernel/mm/maccess.c) and [the BPF helper](../../kernel/include/linux/bpf.h) define the observed difference. [Design P4](../../docs/design.md) owns source memory effects and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. The prototype records complete buffers and completed prefixes, leaving the product translation open.
 
 ## Notice it early
 

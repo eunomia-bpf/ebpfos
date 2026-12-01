@@ -1,6 +1,6 @@
 # Case 3 on the frozen image: the global arm, and the view defect as its limit
 
-Coordinator 2026-11-25 17:50: case 3 (RQ7, the real-time case study) moves to
+Maintainer 2026-11-25 17:50: case 3 (RQ7, the real-time case study) moves to
 USECASE, and this file records its result on the frozen image. This is not a
 rebuild: the image, kernel, Native base and every measured setting are
 unchanged.
@@ -154,7 +154,7 @@ ROS 2 controllers execute the image's own compiled scheduling/timer code.
 
 The difference between the two rows is therefore exactly "this version
 published and running" vs "the image's own code running", which is what the
-case-3 claim needs. 1704 is **not** re-run (operator: a cohort that ran once
+case-3 claim needs. 1704 is **not** re-run (maintainer: a cohort that ran once
 is not repeated).
 
 ## Result: control, nothing published (job 1722)
@@ -247,11 +247,11 @@ has two parts, both fixed:
    registered).
 
 The fix's own effect is therefore **unmeasured**: 1725 ran before it was
-committed and, under the operator's one-run rule, neither arm is run again.
+committed and, under the maintainer's one-run rule, neither arm is run again.
 
-Job 1725's window: Per the operator's rule (one run, a second only
+Job 1725's window: Per the maintainer's rule (one run, a second only
 for a named bug), 1704 is not re-run and 1725 is the single permitted control
-rerun. Job 1726, a second candidate boot, was stopped by the coordinator for
+rerun. Job 1726, a second candidate boot, was stopped by the maintainer for
 the same rule and is not used.
 
 ### The pair: 1704 (candidate) against 1725 (control)
@@ -358,7 +358,7 @@ result, not as a working arm.
 
 ## The scoped form on this image: blocked, with the reason named
 
-The coordinator's second question was whether the number can be had in the
+The maintainer's second question was whether the number can be had in the
 scoped form (`--loop-mode process`, the pilot's own node tree under the
 published rule; or `--loop-mode workloads`, one cgroup). Both publish in a
 shape that creates a per-task view:

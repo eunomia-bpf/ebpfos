@@ -58,13 +58,13 @@ compressed files were left accessible. The selected5,740 files retain
 No raw bytes were discarded. The existing focused node1466 passes1 in2.86s,
 covering xz decoding,hard-link preservation and explicit restoration.
 
-The final volume observation is44,357,746,688B free. The coordinator was
+The final volume observation is44,357,746,688B free. The maintainer was
 also compressing frozen inputs,so the whole-volume increase is not attributed
 entirely to these stages. Retention-summary.json records this observation.
 
 ## Pause boundary and resumption
 
-The coordinator paused1439–1446 during disk pressure. tools.jobs starts
+The maintainer paused1439–1446 during disk pressure. tools.jobs starts
 commands with start_new_session=True; uncatchable SIGSTOP on the wrapper
 does not forward to that session. The eight producer result files were
 written20:44:24–20:49:21; queue-wrapper completions came after resumption.

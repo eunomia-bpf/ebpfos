@@ -1,6 +1,6 @@
 # sc-integer-address-erasure-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/sc-integer-address-erasure-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC; stored allocation 4,358,144 bytes.
+Recorded 2026-10-10 from `results/sc-integer-address-erasure-20261010.tar.gz`. Run date 2026-10-10 (name); workstream SC; stored allocation 4,358,144 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

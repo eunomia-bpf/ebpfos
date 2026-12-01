@@ -92,7 +92,7 @@ member offset. All qualifier-tagged BTF copies must agree on parent size
 and that offset's raw-spinlock member. The C++ emitter rechecks the projection
 and emits wrapper definitions and one kfunc ID include; the existing L1
 generated-set mechanism consumes them. Actual-image BTF is checked again.
-Lane I's native dispatch metadata counts the new transitions; no counter
+Workstream I's native dispatch metadata counts the new transitions; no counter
 or native-call reduction is claimed without execution.
 
 This is an opt-in pilot pass, absent from the canonical cohort recipe.

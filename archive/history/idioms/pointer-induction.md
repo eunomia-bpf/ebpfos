@@ -41,5 +41,5 @@ unchanged negative control is retained in
 Host diagnostics compare full buffers and guard bytes before and after the
 pass for 1,024 lengths and values, with both forward and backward recurrence
 steps and the empty cases. They also exercise excluded forms. These are
-bounded compiler diagnostics; the assembly lane records real stock admission
+bounded compiler diagnostics; the assembly workstream records real stock admission
 and separate native Linux versus lifted eBPF KVM execution.

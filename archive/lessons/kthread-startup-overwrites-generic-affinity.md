@@ -51,7 +51,7 @@ Preserving Linux's actual wrapper/startup policy matters under [Design P4/P7](..
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) owns the distinction between
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns the distinction between
 observed CPUs and intended setup. The prototype's final carrier uses the
 kernel's pre-wake binding API. No general scheduling rule, compiler fix or
 verifier extension is introduced. Earlier controls that recorded CPU 1

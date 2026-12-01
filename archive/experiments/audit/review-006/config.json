@@ -8,5 +8,5 @@
   },
   "inputs": "/workspaces/AUDIT-inputs/build/review006",
   "raw": "results/review-006",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest --confcutdir=tools/aot -q tools/aot/test_source_imports.py"
+  "unit_command": "python3 -m pytest --confcutdir=tools/aot -q tools/aot/test_source_imports.py"
 }

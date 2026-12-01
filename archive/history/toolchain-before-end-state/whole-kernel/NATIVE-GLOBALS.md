@@ -1,6 +1,6 @@
 # Native global bindings
 
-Repository rules: [AGENTS.md](../../../AGENTS.md). Architecture:
+Repository rules: [CONTRIBUTING.md](../../../../CONTRIBUTING.md). Architecture:
 [design.md](../../../docs/design.md).
 
 `ebpfos-native-globals` binds initialized globals in native linker sections
@@ -143,4 +143,4 @@ object against independently updated native state and checks 257 updates;
 that is a compiler diagnostic. The two-object KVM fixture demonstrates stock
 verifier admission of the typed import, not execution of a global read or
 composed BusyBox coverage. Full measured results are recorded in
-[the lane status](../../../experiments/i-indirect/STATUS.md).
+[the workstream status](../../../experiments/i-indirect/STATUS.md).

@@ -22,7 +22,7 @@ Shared loader/compiler functions remain in their existing owning modules.
 
 For a later accepted move, use `git mv` in the same main checkout, update
 imports, build recipes, fixture links and the module map together, and verify
-the affected existing build/KVM checks through their owning lanes. Paths
+the affected existing build/KVM checks through their owning workstreams. Paths
 embedded in a currently running command or frozen input are a reason to
 retain that directory until its owner finishes. No symlink wrapper, parallel
 implementation or new dispatcher is proposed.
@@ -103,10 +103,10 @@ was launched. Collection passes: 230/519 collected, 289 deselected.
 
 The original 33-file inventory now has 9 moved, 2 deliberate root entry
 points and 22 deferred. The CSV records the current reason for each deferred
-file. In particular, `binding_domains.cpp` acquired another lane's edit
+file. In particular, `binding_domains.cpp` acquired another workstream's edit
 during review, so its interface stays; `operations_tables.cpp` and
 `linker_data_aliases.h` are source coordinates in the dirty current refusal
-inventory. Those moves would require edits to another lane's work.
+inventory. Those moves would require edits to another workstream's work.
 `btf_type_pass.cpp` and `btf_image_types.h` again have active drafts.
 The source-return translation unit stays at the root because its whole-image
 PASS recipe is a foreign draft; only its clean interface moved.

@@ -613,7 +613,7 @@ published-context-only observations remain as recorded. This continuation
 adds 0 guest runs, 0 component builds and 0 runtime outcomes. The completed
 inventory step does not turn the 6 remaining rows into executed tests.
 
-### Functional source-file batch, coordinator 16:30
+### Functional source-file batch, maintainer 16:30
 
 The new instruction expands the functional batch to actual changed
 functions in the ten source/selftest coincidences, including functions

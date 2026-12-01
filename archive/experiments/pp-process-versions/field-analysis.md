@@ -53,7 +53,7 @@ The third policy's callback-plus-loop medians are:
 
 Each cell uses256 windows of1,024 calls, one resident copy per version.
 These are window averages, including the loop, not syscall latency,
-individual-call tails or a causal speedup. Other lanes can run guests on
+individual-call tails or a causal speedup. Other workstreams can run guests on
 the shared host. Full window tails remain in the CSV; the largest third-policy
 compiled window average is52.130ns/call. Selection, publication and locking
 precede the measured loop. The60-byte ordinary caller prefix through its

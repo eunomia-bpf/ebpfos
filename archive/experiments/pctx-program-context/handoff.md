@@ -8,7 +8,7 @@ MEASURE owns the completion comparison: use the same current compiler inputs and
 contracts for individual and component loads. Compare the individual accepted
 set against every resident component copy, retaining real rejected contexts.
 Do not reuse the incompatible historical populations as an acceptance oracle.
-This lane has run only focused unit and KVM controls and has no coverage result.
+This workstream has run only focused unit and KVM controls and has no coverage result.
 
 The current AOT fixture `native_result_control.bpf.c` now declares `syscall`
 explicitly. `native_result_control.c` and the shared pending `run_control.c`

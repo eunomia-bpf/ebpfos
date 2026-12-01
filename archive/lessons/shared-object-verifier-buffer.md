@@ -39,7 +39,7 @@ neither program semantics nor verifier budgets.
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) requires
+[CONTRIBUTING.md](../../CONTRIBUTING.md) requires
 honest measured scope. The fix stays in this prototype controller and parser;
 no product gate, verifier rule or extra provenance requirement is added.
 

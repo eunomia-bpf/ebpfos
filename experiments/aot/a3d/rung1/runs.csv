@@ -12,7 +12,7 @@ rung1-intermediate-retention,unit,pass,results/rung1-minimal/focused-retention-t
 image-rung1-native,KVM,pass: BusyBox and virtio controls,results/rung1-minimal/native-control
 image-step-push,publication,blocked: GitHub credentials unavailable,results/rung1-minimal/push-image-step.log
 image-full-test-repairs,unit,pass: cached failure and source/collector controls,results/rung1-minimal/full-test-failures-repaired.log
-image-workspace-restart,infrastructure,"interrupted: running source extraction, native rebuild and tests killed by storage restart",/workspaces/.agent-state/ebpfos-lanes/RUNG1/cont.md
+image-workspace-restart,infrastructure,"interrupted: running source extraction, native rebuild and tests killed by storage restart",/workspaces/.state/notes/RUNG1/notes.md
 image-native-source-namespace,compiler,pass: non-LTO startup source compiled and packaged,results/rung1-minimal/native-source-compile.log
 image-native-source-export-before-btf,KVM,fail: native BTF lacked objcopy-renamed startup target before verifier,results/rung1-minimal/native-source-export
 image-native-name-controls,unit,"pass: renamed functions, aliases and relocatable object controls",results/rung1-minimal/renamed-function-controls-restart.log

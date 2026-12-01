@@ -15,7 +15,7 @@ are completed with separate problem, dated evidence, root cause, inferred
 trade-offs, current rule, early detection and related lessons. Two existing
 lessons are updated. No further distinct trap is invented where another
 lesson already records it. Six missing index lines are added individually
-by hand; three later publications are read only for indexing. Other lanes'
+by hand; three later publications are read only for indexing. Other workstreams'
 entries remain. No Markdown/index helper is introduced or regenerated.
 
 ## Findings and limits
@@ -120,7 +120,7 @@ October 6 onward. The 45 design revisions and idioms have no delta change.
 These are inventory counts, not claims that this continuation read every
 historical byte. Complete project coverage follows the earlier review chain,
 [H1](before-2026-10-reading.md) and [H2](2026-10-01-to-06-reading.md), including
-the stopped lanes and earlier unrelated-workload mappings. Their detailed
+the stopped workstreams and earlier unrelated-workload mappings. Their detailed
 evidence and existing short summaries are preserved; no era is reassigned.
 
 Publication membership is frozen separately at
@@ -144,6 +144,6 @@ gates, semantic proofs, compiler tests or guest execution.
 Compressed raw retains source membership, full delta bodies, selected data
 analyses, primary reading/patch scope, later index-only reading and actual
 checks. Its small adjacent CSV is published with this analysis before any
-possible retirement; this lane deletes no raw. [AGENTS.md Execution evidence](../../AGENTS.md)
+possible retirement; this workstream deletes no raw. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns that rule. Typed-store rollout remains held; no boot/BusyBox or
 replacement progress follows from this documentation work.

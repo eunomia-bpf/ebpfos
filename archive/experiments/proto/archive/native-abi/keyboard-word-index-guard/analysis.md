@@ -66,7 +66,7 @@ private-record alias/effect inference and compiled runtime resumption remain
 open. No new machine rule, KOperation, native registration, product change
 or whole-image batch is added. Raw is compressed, including large payloads
 before serial transfer; `.gz.gz` needs two decompressions. No canonical
-IR/BTF/image is copied, both temporary workspaces are removed and no lane
+IR/BTF/image is copied, both temporary workspaces are removed and no workstream
 `.build` tree is created. [Measurements](measurements.csv),
 [guard proof](guard-proof.csv), [records](record-audit.csv),
 [boundaries](boundaries.csv) and [attempts](attempts.csv) are produced by

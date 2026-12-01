@@ -2,7 +2,7 @@
 
 Question: can the existing discovery reader use the subsystem's inventory roots directly and run its expensive scan in parallel, while producing the same component records as the retained full catalog?
 
-The coordinator's November23 05:15-labelled instruction requests this discovery repair and keeps2025 running until the replacement matches. Kernel c6426300d8 and the restored isolation Native/AOT inputs remain fixed. The small real subsystem is virtio-net:115 inventory functions, whose retained full-catalog selection has53 function components and6 operations components. This is a host catalog comparison, not an application execution or verifier result.
+The maintainer's November23 05:15-labelled instruction requests this discovery repair and keeps2025 running until the replacement matches. Kernel c6426300d8 and the restored isolation Native/AOT inputs remain fixed. The small real subsystem is virtio-net:115 inventory functions, whose retained full-catalog selection has53 function components and6 operations components. This is a host catalog comparison, not an application execution or verifier result.
 
 |Reader/run|Remark scan, s|Discovery wall, s|Peak RSS, KiB|Average busy cores|Exact component match|
 |---|---:|---:|---:|---:|---|

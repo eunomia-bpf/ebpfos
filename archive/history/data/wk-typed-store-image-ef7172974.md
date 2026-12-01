@@ -1,6 +1,6 @@
 # wk-typed-store-image-ef7172974
 
-Recorded 2026-10-10 from `results/wk-typed-store-image-ef7172974`. Run date 2026-10-11T10:53:56.742543+00:00 (raw mtime (run date unknown)); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/wk-typed-store-image-ef7172974`. Run date 2026-10-11T10:53:56.742543+00:00 (raw mtime (run date unknown)); workstream WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -10,7 +10,7 @@ From [docs/history/wk-runs/wk-typed-store-image-ef7172974-start.md](../../../doc
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

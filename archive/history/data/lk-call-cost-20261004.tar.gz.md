@@ -1,6 +1,6 @@
 # lk-call-cost-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/lk-call-cost-20261004.tar.gz`. Run date 2026-10-04 (name); lane LK; stored allocation 7,897,088 bytes.
+Recorded 2026-10-10 from `results/lk-call-cost-20261004.tar.gz`. Run date 2026-10-04 (name); workstream LK; stored allocation 7,897,088 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

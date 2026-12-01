@@ -138,7 +138,7 @@ without another data copy on the same filesystem, with copying retained as the
 cross-filesystem fallback. Replacing a producer or repeating packaging preserves
 the earlier input inode and bytes. Focused controls exercise both properties;
 the retained-input startup image still matches native in KVM. Superseded link
-products and old compiler binaries were also removed from this lane's inputs.
+products and old compiler binaries were also removed from this workstream's inputs.
 The active full source run and every raw result were retained.
 
 The source compiler also puts its regenerable extracted copies under `TMPDIR`

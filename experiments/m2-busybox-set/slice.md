@@ -27,4 +27,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/m2-busybox-slice-20261002/`, `results/m2-busybox-percpu16-20261002/full-local/coverage.tsv`, `results/m2-busybox-constant-callbacks-20261002/full/coverage.tsv`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#slice).
+Full technical record and rounds.

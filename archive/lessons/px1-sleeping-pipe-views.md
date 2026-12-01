@@ -36,7 +36,7 @@ Selecting operations from the current task's creation label would be cheap but a
 
 ## Decision and rule location
 
-[Design Per-process kernels and Safety](../../docs/design.md) separates future-object selection from live shared type/object invariants. The prototype's [object-bound implementation](../../experiments/proto/archive/process-versions/sleeping-pipe-views/probe.c) retains native references and operations; it creates no compiled migration or retirement rule. [AGENTS.md](../../AGENTS.md) owns evidence scope.
+[Design Per-process kernels and Safety](../../docs/design.md) separates future-object selection from live shared type/object invariants. The prototype's [object-bound implementation](../../experiments/proto/archive/process-versions/sleeping-pipe-views/probe.c) retains native references and operations; it creates no compiled migration or retirement rule. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope.
 
 ## Observer-reference recurrence, 2026-10-10
 
@@ -56,7 +56,7 @@ retaining the unchanged compressed console and all timing outliers.
 
 [Analysis and retained raw path](../../experiments/proto/archive/process-versions/sleeping-pipe-views/analysis.md)
 and [12-row CSV](../../experiments/proto/archive/process-versions/sleeping-pipe-views/measurements.csv)
-provide the evidence. Lane LS maintains the lesson index.
+provide the evidence. Workstream LS maintains the lesson index.
 
 ## Related lessons
 

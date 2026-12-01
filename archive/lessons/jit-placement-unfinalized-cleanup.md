@@ -22,7 +22,7 @@ Today's [Design L1/Compilation](../../docs/design.md) leaves final native code a
 
 ## Decision and rule location
 
-The historical cleanup repair remains unresolved in the inspected era; the private mover is retired. [Design Safety](../../docs/design.md) owns safe resource lifetime and [AGENTS.md](../../AGENTS.md) owns honest raw failures and the ban on private JIT/cache machinery. The September refusal decision remains valid for its unsupported class, but does not close the separate warning. [Era-end source](https://github.com/eunomia-bpf/ebpfos-linux/blob/ab7bbbc2b7b5517663302d9c42119c93e1439293/kernel/ebpfos/jit_place.c), [retained serial](https://github.com/eunomia-bpf/ebpfos/blob/30eeb62167573d8e457dd243cd466e992035f431/results/jit-place-tailcall-kvm-20260920/stdout.txt).
+The historical cleanup repair remains unresolved in the inspected era; the private mover is retired. [Design Safety](../../docs/design.md) owns safe resource lifetime and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw failures and the ban on private JIT/cache machinery. The September refusal decision remains valid for its unsupported class, but does not close the separate warning. [Era-end source](https://github.com/eunomia-bpf/ebpfos-linux/blob/ab7bbbc2b7b5517663302d9c42119c93e1439293/kernel/ebpfos/jit_place.c), [retained serial](https://github.com/eunomia-bpf/ebpfos/blob/30eeb62167573d8e457dd243cd466e992035f431/results/jit-place-tailcall-kvm-20260920/stdout.txt).
 
 ## Notice it early
 

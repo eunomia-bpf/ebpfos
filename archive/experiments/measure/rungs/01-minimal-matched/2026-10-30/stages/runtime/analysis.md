@@ -23,4 +23,4 @@ Result: failed. runtime exited 1; see results/measure-staged-runtime-matched-202
 
 Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
 
-Conclusion: This attempt does not establish running-image coverage; the failed stage remains with its owning lane.
+Conclusion: This attempt does not establish running-image coverage; the failed stage remains with its owning workstream.

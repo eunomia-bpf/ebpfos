@@ -14,9 +14,9 @@
   "fixture": "runtime/tests/operations_entry_fixture.c with V_OPS_SHARED_TEXT_TEST and V_OPS_TEXT_UPDATE_TEST; cold module-init controls",
   "fixture_flags": "/workspaces/link-inputs/text-updates/Makefile",
   "source_command": "results/autobind-l9/text-updates/module-source-commands.json",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_entry_link_kvm.py::test_view_text_updates runtime/tests/test_entry_link_kvm.py::test_shared_cold_text_ownership",
-  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/text-updates /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/text-updates/bzImage --guest-results results/autobind-l9/text-updates/image-kvm-set-lock",
-  "legacy_kvm_command": "RT_DYNAMIC_OPERATIONS_INPUTS=/workspaces/link-inputs/dynamic-holders /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[dynamic]' --guest --kernel-image /workspaces/link-inputs/text-updates/bzImage --guest-results results/autobind-l9/text-updates/legacy-entry-kvm-complete",
+  "unit_command": "python3 -m pytest -q runtime/tests/test_entry_link_kvm.py::test_view_text_updates runtime/tests/test_entry_link_kvm.py::test_shared_cold_text_ownership",
+  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/text-updates python3 -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/text-updates/bzImage --guest-results results/autobind-l9/text-updates/image-kvm-set-lock",
+  "legacy_kvm_command": "RT_DYNAMIC_OPERATIONS_INPUTS=/workspaces/link-inputs/dynamic-holders python3 -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[dynamic]' --guest --kernel-image /workspaces/link-inputs/text-updates/bzImage --guest-results results/autobind-l9/text-updates/legacy-entry-kvm-complete",
   "compiler_convention": "/workspaces/link-inputs/reader-inputs; retained compatible loader/driver",
   "status": "Focused unit and real KVM controls pass",
   "limits": [

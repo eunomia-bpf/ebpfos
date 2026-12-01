@@ -185,7 +185,7 @@ Raw: `TREE/raw/attribution/20261114-address-shapes/address-candidates/address-fo
 receipt `/workspaces/store/queue/job-834/trials/1794648226723642294/receipt.json`.
 The receipt's elapsed interval includes waiting for the previous tree writer.
 
-The operator's subsequent image/label separation also changes what should be
+The maintainer's subsequent image/label separation also changes what should be
 optimized next: CORE's image will export each definition through the trusted
 load, independently of verification labels. The old397 verifier-created probe
 loads may therefore disappear without another JIT change. That is a prediction

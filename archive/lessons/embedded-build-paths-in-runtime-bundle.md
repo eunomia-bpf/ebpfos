@@ -18,7 +18,7 @@ Preserve the tested tree at its compiled path through an isolated guest mount, a
 
 ## Decision and rule location
 
-The historical package declared its nonrelocatable build/prefix contract. [Design Loading and linking and Measurement](../../docs/design.md), [workload path bases](workload-artifact-path-bases.md) and [AGENTS.md Git workflow](../../AGENTS.md) own actual dependencies and shared-state care.
+The historical package declared its nonrelocatable build/prefix contract. [Design Loading and linking and Measurement](../../docs/design.md), [workload path bases](workload-artifact-path-bases.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own actual dependencies and shared-state care.
 
 ## Notice it early
 

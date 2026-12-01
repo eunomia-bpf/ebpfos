@@ -29,6 +29,6 @@ um760:/srv/archive/ebpfos-images/phobos-vt/04-isolation/inputs/native.bzImage,
 as recorded by the09:22 restore marker. Single-slot stock installation and
 that exact archive restoration must occur between cohorts; never keep a
 second base on will. The bounded direct SSH test currently returns255/TCP22
-timeout. The coordinator's working restore transport is requested in the
-handoff, with no operator approval question. All current image consumers
+timeout. The maintainer's working restore transport is requested in the
+handoff, with no maintainer approval question. All current image consumers
 must finish before a base replacement or quiet timing starts.

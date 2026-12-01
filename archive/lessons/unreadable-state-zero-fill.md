@@ -22,7 +22,7 @@ A targeted fake-monitor control could drive wrong geometry and a short response 
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own raw observation and bounded claims; the monitor fix was closed historically.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own raw observation and bounded claims; the monitor fix was closed historically.
 
 ## Notice it early
 

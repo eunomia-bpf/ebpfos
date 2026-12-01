@@ -4,7 +4,7 @@ The recorded failure or scope limit shows why private ioctl numbers must not col
 
 ## What happened
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 the prototype/archive workstream recorded the following evidence. These are its reported observations; this lessons workstream did not rerun the experiment.
 
 On 2026-10-10, literal ioctl command 2 collided with Linux FIGETBSZ before reaching the module and returned EFAULT for the scalar request. Private _IO(0xf5, ...) commands reached the test handler. Evidence: `results/px3-syscall-20261010-01/`, `-02/`, `-04/`, corrected KVM `-07/`; [syscall prototype](../experiments/proto/archive/native-abi/syscall-component/README.md). The same setup also hit module-toolchain and license-symbol failures, now recorded separately in the related lessons. The earlier combined note remains in Git history.
 
@@ -18,7 +18,7 @@ Literal small numbers are convenient but can select existing Linux behavior. A p
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+The existing rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
 
 Prototype work is listed in [implementation.md](../../docs/implementation.md); native/host controls do not establish compiled component execution.
 

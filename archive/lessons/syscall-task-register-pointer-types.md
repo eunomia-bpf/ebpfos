@@ -73,7 +73,7 @@ handoff; stock field-read admission supplies no permission to mutate registers.
 Keep pointer bits, readable type, trust and field-write authority separate
 under [design Verification and execution contexts](../../docs/design.md). The two
 prototype interfaces are observations of the stock contract, not a chosen
-product entry policy or new native bridge. [AGENTS.md](../../AGENTS.md) keeps
+product entry policy or new native bridge. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps
 stock checks unchanged and requires actual execution for execution claims.
 
 ## Notice it early

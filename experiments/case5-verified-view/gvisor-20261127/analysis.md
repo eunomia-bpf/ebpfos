@@ -1,6 +1,6 @@
 # Case 5: the untrusted container under gVisor (RQ7)
 
-Coordinator, 2026-11-27. The case 5 comparison row: the same untrusted nginx container, the same trusted peers (nginx and PostgreSQL), rootfs, service-data disk, guest size (4 GiB, 4 vCPUs) and commands as the native-out arm (1618) and the verified-view arm (1622), with the container run under gVisor instead.
+Maintainer, 2026-11-27. The case 5 comparison row: the same untrusted nginx container, the same trusted peers (nginx and PostgreSQL), rootfs, service-data disk, guest size (4 GiB, 4 vCPUs) and commands as the native-out arm (1618) and the verified-view arm (1622), with the container run under gVisor instead.
 
 ## Relation to the 11-24 comparison
 

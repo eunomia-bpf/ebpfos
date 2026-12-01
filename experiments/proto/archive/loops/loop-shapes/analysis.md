@@ -45,6 +45,6 @@ kernel-effect preservation remain unproved; no whole-image gain is inferred.
 | Fixture loop bounds and bounded steps | 0 source functions | Native recurrence matches; prototype only |
 
 [Raw shapes, compressed KVM logs and timing samples](../../../../../results/proto-loop-shapes-20261010).
-[Full record and command](../../../../../archive/history/2026-10-10-proto-loop-shapes-rounds.md).
+Full record and command.
 [Loop proof-work lesson](../../../../../archive/lessons/px2-loop-proof-work.md).
 [Preservation evidence](../../../../../results/docs-cleanup-loop-shapes-20261010.tar.gz).

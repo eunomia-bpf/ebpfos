@@ -16,7 +16,7 @@ Using the existing string marker with the matching indexed query costs a small C
 
 ## Decision and rule location
 
-Use the parameter attribute-list query for this string marker, as the committed [scalar packet pass](../../tools/componentizer/idioms/scalar_arg_packets.cpp) does. [The scalar-entry idiom](../history/idioms/scalar-entry-extension.md) owns its ABI meaning; [AGENTS.md](../../AGENTS.md) owns truthful host-versus-KVM evidence. No new product check or verifier exception follows.
+Use the parameter attribute-list query for this string marker, as the committed [scalar packet pass](../../tools/componentizer/idioms/scalar_arg_packets.cpp) does. [The scalar-entry idiom](../history/idioms/scalar-entry-extension.md) owns its ABI meaning; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful host-versus-KVM evidence. No new product check or verifier exception follows.
 
 ## Notice it early
 

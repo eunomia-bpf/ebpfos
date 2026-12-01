@@ -1,6 +1,6 @@
 # q-kop-pointer-ids-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/q-kop-pointer-ids-20261005.tar.gz`. Run date 2026-10-05 (name); lane Q; stored allocation 3,031,040 bytes.
+Recorded 2026-10-10 from `results/q-kop-pointer-ids-20261005.tar.gz`. Run date 2026-10-05 (name); workstream Q; stored allocation 3,031,040 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

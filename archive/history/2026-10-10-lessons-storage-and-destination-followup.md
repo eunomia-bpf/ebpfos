@@ -105,7 +105,7 @@ membership counts, not fresh readings of every file. Older whole-history
 coverage remains with [H1](before-2026-10-reading.md),
 [H2](2026-10-01-to-06-reading.md) and the predecessor LS chain. A combined
 display of H1/H2 register deltas was clipped and is not counted as a complete
-reading; those lanes' final reviews remain their own evidence. Later live
+reading; those workstreams' final reviews remain their own evidence. Later live
 additions in touched lessons are preserved, without extending this fixed
 source audit to their entire producer histories.
 
@@ -116,7 +116,7 @@ in touched lessons are checked separately from the catalog. No new lesson or
 index generator was created.
 
 One audit bookkeeping race is retained with the
-[shared-checkout lesson](../../docs/dev/lessons/shared-checkout-commits.md): a post-helper
+shared-checkout lesson: a post-helper
 `rev-parse HEAD` captured concurrent data commit `4c9ce0b13` instead of LS's
 actual `e56eec92f`. The former is the latter's direct child. The uncommitted
 audit label was corrected before report publication; no foreign file was

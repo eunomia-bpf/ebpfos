@@ -22,7 +22,7 @@ Reducing loader concurrency preserves source semantics and stock checks but can 
 
 ## Decision and rule location
 
-[Design Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own honest admission evidence. Inspect guest serial and completion independently of host counters; keep interrupted loads unmeasured until complete records exist.
+[Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own honest admission evidence. Inspect guest serial and completion independently of host counters; keep interrupted loads unmeasured until complete records exist.
 
 ## Notice it early
 

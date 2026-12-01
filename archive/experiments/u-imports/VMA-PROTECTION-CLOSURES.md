@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-vma-protection-closures-20261007.tar.gz (record)](../../history/data/u-vma-protection-closures-20261007.tar.gz.md), `results/u-vma-protection-closures-20261007`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#vma-protection-closures).
+Full technical record and rounds.

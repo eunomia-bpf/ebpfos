@@ -117,7 +117,7 @@ The framework step landed in `688198a72`. After its analysis and CSVs reached
 inventory counts, not a measurement of physical disk space freed. No RT build
 tree remains. Exact source/SDK, candidate objects, authority tables, cold
 binaries and plans remain in the input ZIP; all four boot exports remain in
-the output ZIP. Shared images and other lanes' work were untouched.
+the output ZIP. Shared images and other workstreams' work were untouched.
 
 Both ZIPs passed CRC and unchanged-SHA checks after deletion. Reading them
 back into temporary scratch reran the actual shared task and batch readers,

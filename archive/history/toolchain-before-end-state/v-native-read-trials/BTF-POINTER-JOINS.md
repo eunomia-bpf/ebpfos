@@ -46,7 +46,7 @@ python3 experiments/v-verifier/test_native_pointer_reads.py \
 
 The target is all **84 scalar first failures** remaining after the enclosing
 read trial, in the completed **1,006-root 6531 cohort**. It differs from the
-coordinator's earlier 110 container / 67 scalar snapshot. The previous
+maintainer's earlier 110 container / 67 scalar snapshot. The previous
 container work is reported in [enclosing reads](BTF-ENCLOSING-READS.md);
 the current container first-failure count remains 37.
 

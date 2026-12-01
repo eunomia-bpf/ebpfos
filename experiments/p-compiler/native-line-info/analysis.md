@@ -42,7 +42,7 @@ inlined memory assembly and a strictly increasing BTF-line-offset assertion.
 It reuses the existing BTF extension reader and retains alignments 2/8/32.
 No unit item or parallel metadata parser is added. The small C fixture fails on
 v5. An automatic reduction of the actual input also retained the failure; the
-unit uses the simpler C reproducer. Both diagnostic inputs stay in the lane's
+unit uses the simpler C reproducer. Both diagnostic inputs stay in the workstream's
 sole build directory.
 
 The actual original body is re-emitted with v6 using the same options as TEST's

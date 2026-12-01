@@ -2,7 +2,7 @@
 
 Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
 
-Recorded 2026-10-10 from `results/u-imports-auto-kvm-20261001.tar.gz`. Run date 2026-10-01 (name); lane U; stored allocation 7,122,944 bytes.
+Recorded 2026-10-10 from `results/u-imports-auto-kvm-20261001.tar.gz`. Run date 2026-10-01 (name); workstream U; stored allocation 7,122,944 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

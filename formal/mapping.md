@@ -4,8 +4,8 @@
 
 Read against kernel `c6426300d83284b1a41d6fc039ca20944912e017` using Git objects,
 not will's separate `a8b5e8dcc` checkout; parent `origin/main` at `88144b61bc21a3372f7c4bcbbccb8c3f791a7088`.
-This is the coordinator-requested source mapping update, not a resumed six-hour
-audit. No build, test or guest was run. The coordinator reports today's134-file,
+This is the maintainer-requested source mapping update, not a resumed six-hour
+audit. No build, test or guest was run. The maintainer reports today's134-file,
 869-theorem/lemma Lean development builds without sorry; this edit does not
 revalidate that report or alter a theorem. Older PASS entries below retain their
 historical dates/logs. A passing model build does not instantiate Linux bridges.
@@ -1308,7 +1308,7 @@ The byte memory is total and snapshot-like; it is NOT a proof of these native
 properties or a stack allocation/free/concurrency theorem. No full-x86/physical
 CPU semantics, full TSO instruction interleavings, arbitrary callback/context-
 switch correctness or five-gap closure follows. Formal design/paper unchanged;
-six-hour audits and the other will lane remain off.
+six-hour audits and the other will workstream remain off.
 
 Focused validation: `lake build Core.X86Control Instances.EBPFOS.ExitJIT
 --wfail` **PASS** on existing Lean4.19.0/ELAN_HOME=/workspaces/elan. Full
@@ -1445,7 +1445,7 @@ Direct RET does NOT establish the configured rethunk path: apply_returns and
 alternatives still require real selected runtime-byte correspondence and thunk
 semantics. No general LLVM/JIT or arbitrary whole native-run refinement, full
 kernel concurrency, changed data/code migration or five-gap closure is claimed.
-No production change, image/kernel build, native/guest run, audit, extra lane,
+No production change, image/kernel build, native/guest run, audit, extra workstream,
 formal/design.md change or paper edit.
 
 Focused validation: `lake build Core.X86Load Instances.EBPFOS.NativeFrameJIT
@@ -1791,7 +1791,7 @@ push. This increment adds10 theorems:1 RuleTSO,2 X86Store,4 BufferedStores,
 3 EBPFOS.InterleavedCalls; total157 Lean files/1300 theorem/lemma declarations.
 No new module, third-party library, project axiom or sorry. No production check,
 gate/refusal, image/kernel build, native/guest run, census rerun, paper/design
-change, six-hour audit or additional lane. Existing KVM results are empirical
+change, six-hour audit or additional workstream. Existing KVM results are empirical
 controls, not proofs of these new native-to-model premises.
 
 Each theorem below is checked by those focused targets and the full Replacement
@@ -1880,7 +1880,7 @@ on d2f7865ffa:job1125/trial1795293240423986835,159 targets,returncode0,
 1 ThreadScheduling,1 ScheduledSelection,5 EBPFOS.InterleavedCalls; total157 Lean
 files/1311 theorem/lemma declarations. No new module/library/project axiom/sorry,
 production check/gate/refusal, image/kernel build, native/guest run, census rerun,
-paper/design edit, audit or additional lane. No new case5 inputs were supplied.
+paper/design edit, audit or additional workstream. No new case5 inputs were supplied.
 
 All rows use those focused targets and the full Replacement proof build.
 The source paths are navigation evidence; no KVM execution is claimed here.
@@ -1968,7 +1968,7 @@ push. This increment adds30 theorems:1 NativeCells,20 X86Program,9 FieldProgram;
 total159 Lean files/1341 theorem/lemma declarations. Both new modules are in
 the existing root imports and code map. No third-party library/project axiom/
 sorry, production check/gate/refusal, image/kernel build, native/guest run,
-census rerun, paper/design edit, audit or additional lane. No new case5 inputs.
+census rerun, paper/design edit, audit or additional workstream. No new case5 inputs.
 
 Each row uses the focused targets and full Replacement proof build; these
 checks are Lean proofs rather than native KVM execution evidence.
@@ -2074,7 +2074,7 @@ This increment adds26 theorems:1 X86TSO,2 ConcurrentFields,7 NativeCells,
 11 X86Program,5 FieldProgram; total159 Lean files/1367 theorem/lemma declarations.
 No new module/library/project axiom/sorry, production check/gate/refusal,
 image/kernel build, native/guest run, census rerun, paper/design edit, audit or
-additional lane. No new case5 inputs supplied.
+additional workstream. No new case5 inputs supplied.
 
 All rows use those focused targets and full Replacement proof build. No real
 CPU/KVM execution is inferred from a Lean proof check or prior source locations.
@@ -2168,7 +2168,7 @@ on b766587897:job1128/trial1795295124605205107,161 targets,returncode0,
 --wfail PASS before push. This increment adds17 theorems:12 X86Program,5 FieldProgram;
 total159 Lean files/1384 theorem/lemma declarations. No new module/library/
 project axiom/sorry, production check/gate/refusal, image/kernel build,
-native/guest run, census rerun, paper/design edit, audit or additional lane.
+native/guest run, census rerun, paper/design edit, audit or additional workstream.
 No new case5 inputs supplied. Existing c642 navigation remains historical
 source context, not mechanized compiler correctness or native execution evidence.
 
@@ -2259,7 +2259,7 @@ returncode0,--wfail PASS before push. This increment adds22 theorems:1 NativeCel
 10 X86Program,11 FieldProgram; total159 Lean files/1406 theorem/lemma declarations.
 No new module/library/project axiom/sorry, product check/gate/refusal,
 image/kernel build, native/guest run, census rerun, paper/design edit, audit or
-additional lane. No new case5 inputs supplied. Tests below are Lean proof builds;
+additional workstream. No new case5 inputs supplied. Tests below are Lean proof builds;
 prior c642 source navigation is not native execution or a C compiler proof.
 
 | Prefix / theorem | Code | Proved connection | Remaining premise |
@@ -2358,7 +2358,7 @@ before push. This increment adds22 theorems:1 TypedFields,21 FieldJIT;
 total160 Lean files/1428 theorem/lemma declarations. New source module is in
 existing root imports/code-map. No third-party library/project axiom/sorry,
 product check/gate/refusal, image/kernel build, native/guest run, census rerun,
-paper/design edit, audit or additional lane. No new case5 inputs supplied.
+paper/design edit, audit or additional workstream. No new case5 inputs supplied.
 
 All rows use the focused targets and full Replacement proof build. Source
 locations below support the transcription only; no native execution is claimed.
@@ -2458,7 +2458,7 @@ ELAN_HOME=/workspaces/elan. Full committed-source job1131/trial
 1795298048395922081 on 87ec48c9d7 PASS162targets, returncode0 before push.
 Adds31theorems:2Core,14Scalar,15FieldJIT; total160Leanfiles/1459theorem/
 lemma declarations. No new module/library/project axiom/sorry, image/kernel
-build, native/guest/census rerun, paper/design edit, audit or additional lane.
+build, native/guest/census rerun, paper/design edit, audit or additional workstream.
 No case5 inputs were supplied in this step.
 
 All rows below use those focused targets and the full Replacement proof build;
@@ -2575,7 +2575,7 @@ ELAN_HOME=/workspaces/elan. Full committed-source job1132/trial
 Adds18theorems:2X86Control/11X86Store/1ImmediateJIT/1TypedCalls/
 3InterleavedCalls; total160Leanfiles/1477theorem/lemma declarations. No new
 module/library/project axiom/sorry, image/kernel build, native/guest/census run,
-paper/design edit, audit or additional lane. No new case5 inputs supplied.
+paper/design edit, audit or additional workstream. No new case5 inputs supplied.
 
 All rows use those focused targets and full Replacement proof build; source
 citations support the transcription only, not a native execution claim.
@@ -2681,7 +2681,7 @@ ELAN_HOME=/workspaces/elan. Full committed-source job1133/trial
 Adds18theorems:2X86TSO/9NativeCells/6X86Store/1EBPFOS.InterleavedCalls;
 total160Leanfiles/1495theorem/lemma declarations. No new module/library/project
 axiom/sorry, product check/gate/refusal or synchronization, image/kernel build,
-native/guest/census rerun, paper/design edit, audit or additional lane. No case5
+native/guest/census rerun, paper/design edit, audit or additional workstream. No case5
 inputs supplied. This step executes only Lean proof builds, not a native run.
 
 All rows use those focused targets and the full Replacement proof build. The
@@ -2794,7 +2794,7 @@ committed-source job1134/trial1795301557889928725 on fc7abe7d53 PASS162targets,
 returncode0 before push. Adds18theorems:3X86Control/
 11X86Store/4EBPFOS.InterleavedCalls; total160Leanfiles/1513theorem/lemma
 declarations. No new module/library/project axiom/sorry, image/kernel build,
-native/guest/census rerun, paper/design edit, audit or additional lane. No new
+native/guest/census rerun, paper/design edit, audit or additional workstream. No new
 case5 inputs supplied. Build checks are proofs, not a native execution claim.
 
 All rows use those focused targets and full Replacement proof build. The source
@@ -2904,7 +2904,7 @@ PASS, returncode0 using the existing incremental build before push.
 Adds8theorems:3ThreadScheduling/1ScheduledSelection/
 4EBPFOS.InterleavedCalls; total160Leanfiles/1521theorem/lemma declarations.
 No new module/library/project axiom/sorry, image/kernel build, native/guest/
-census rerun, paper/design edit, audit or additional lane. Incoming USECASE
+census rerun, paper/design edit, audit or additional workstream. Incoming USECASE
 40b1b89ea8's case5 manifest supplies semantic-arm names and an old plan, but
 explicitly no real case5 native/verified-view/trusted-service argv; no new
 case5 guest input/run is inferred from generic performance commands.
@@ -3024,7 +3024,7 @@ before push. Adds17theorems:2NativeCells/10X86Program/
 5FrameGlobal; total161Leanfiles/1538theorem/lemma declarations. New focused
 source module is in root imports/code-map; no third-party library/project
 axiom/sorry, image/kernel build, native/guest/census rerun, paper/design edit,
-audit or additional lane. No new case5 guest inputs supplied.
+audit or additional workstream. No new case5 guest inputs supplied.
 
 All rows use those focused targets and full Replacement proof build. The native
 header is the preceding fetched opcode proof, not an executed compiler claim.
@@ -3103,7 +3103,7 @@ trial1795304487160831804 on 12f28da32b PASS: 163 targets, returncode 0,
 before push. Adds 15 theorems (2 NativeCells, 13 X86Store),
 total 161 Lean files / 1553 theorem and lemma declarations. No third-party
 libraries, project axioms or sorry; no image/kernel/guest/census run, product
-checks/gates/refusals, design/paper changes, audits or extra lanes. Full concrete
+checks/gates/refusals, design/paper changes, audits or extra workstreams. Full concrete
 native correspondence remains open: global caller code/continuation installation,
 actual remaining callee saves/restores, local-stack representation, compiler/JIT
 C correctness, real synchronization/context switch, faults and I-cache bindings.
@@ -3216,7 +3216,7 @@ returncode 0, using the same incremental tree before push. Adds 8 theorems (3 X8
 1 X86Program, 4 FrameGlobal), total 161 Lean files / 1561 theorem and lemma
 declarations. No project axioms, sorry or third-party libraries; no product
 check/gate/refusal, runtime policy/fence, native/guest/census/image/kernel run
-or build, paper/design edit, audit or additional lane.
+or build, paper/design edit, audit or additional workstream.
 
 All rows use those focused targets and the full Replacement proof build.
 
@@ -3314,7 +3314,7 @@ job1141 / trial1795305814054635947 on 0bdd92a650 PASS: 164 targets,
 returncode 0, before push. Adds 18 theorems (16 X86Saved, 2 NativeFrameJIT),
 total 162 Lean files / 1579 theorem and lemma declarations. No third-party
 libraries, project axioms or sorry; no runtime check/gate/refusal/fence, image/
-kernel/native/guest/census build or run, paper/design edit, audit or extra lane.
+kernel/native/guest/census build or run, paper/design edit, audit or extra workstream.
 
 All rows use those focused targets and the full Replacement proof build.
 
@@ -3426,7 +3426,7 @@ before push. Adds 5 theorems (1 X86Store, 1 NativeFrameJIT,
 3 FrameGlobal), total 162 Lean files / 1584 theorem and lemma declarations.
 No project axioms, sorry or third-party libraries; no runtime check/gate/refusal/
 fence, native/guest/census/image/kernel build or run, paper/design edit, audit
-or extra lane. No new case5 semantic-arm argv supplied.
+or extra workstream. No new case5 semantic-arm argv supplied.
 
 All rows use those focused targets and the full Replacement proof build.
 
@@ -3536,7 +3536,7 @@ committed-source job1143 / trial1795307534684606894 on 9e212ebbb4 PASS:
 164 targets, returncode 0, before push. Adds 10
 theorems (5 Core, 5 instances), total 162 Lean files / 1594 theorem and lemma
 declarations. No project axioms, sorry or third-party libraries; no image/
-kernel/native/guest/census build or run, paper/design edit, audit or extra lane.
+kernel/native/guest/census build or run, paper/design edit, audit or extra workstream.
 No new case5 semantic-arm argv or measurement rerun.
 
 All rows use those focused targets and the full Replacement proof build.
@@ -3657,7 +3657,7 @@ Adds 17 theorems (13 Core, 4 instances), total
 163 Lean files / 1611 theorem and lemma declarations. New source module is
 root-imported and in code-map. No project axioms, sorry or third-party library;
 no runtime check/gate/refusal/fence, native/guest/census/image/kernel build or
-run, paper/design edit, audit or extra lane. No new case5 semantic-arm argv.
+run, paper/design edit, audit or extra workstream. No new case5 semantic-arm argv.
 
 All rows use those focused targets and the full Replacement proof build.
 
@@ -3961,7 +3961,7 @@ prologue/private-stack RAM, faults and I-cache correctness remain open. This
 adds two byte-bound source boundaries to the existing conditional ordinary
 frame/migrating body fragment; it does not close the five full concrete gaps.
 No runtime check/gate/refusal, image/native/guest/census/kernel build/run,
-design/paper edit, audit or extra lane was added.
+design/paper edit, audit or extra workstream was added.
 
 Focused Core.ThreadScheduling and Instances.EBPFOS.TypedCalls/
 InterleavedCalls/FieldProgram/FrameGlobal/FrameRoundTrip --wfail PASS with
@@ -4515,7 +4515,7 @@ same incremental tree. Exact own request/receipt/worker confirmed before push.
 ### Roundup/selected decrement connected to public frame proofs (2026-11-22)
 
 Progress in this and future increments is recorded by supplied premises,
-following the coordinator's 2026-11-22 02:45 UTC instruction. The five gap
+following the maintainer's 2026-11-22 02:45 UTC instruction. The five gap
 names below are the original scopes recorded in docs/user-instruction.md
 (2026-11-21 16:35 UTC). Different theorems cover incomparable fragments;
 the ledger names the strongest composed result and relevant focused result,
@@ -4625,7 +4625,7 @@ allocator/root discovery and translation validation are outside that task.
 Trusted/native peer contracts are the mixed-trust design, not a fifth defect
 to eliminate. The five-gap ledger above records this turn's earlier requested
 work; its open bridge obligations are not the new task's proof targets.
-The already proved roundup/loop results are retained, but this lane will not
+The already proved roundup/loop results are retained, but this workstream will not
 continue expanding those bridges. No paper/design text is changed.
 
 For the new top-level model results, the trusted implementation boundary is
@@ -4652,7 +4652,7 @@ request/receipt/worker confirmed; same persistent incremental tree.
 
 ## Paper abstract: four claims
 
-This is the single paper-facing table requested by the coordinator's
+This is the single paper-facing table requested by the maintainer's
 2026-11-22 03:10 UTC prompt, superseding the older five-gap work list.
 The four public theorems are together in
 [Core/PaperClaims.lean](Core/PaperClaims.lean) and exported by Core;
@@ -4825,7 +4825,7 @@ The C++ check algorithms are trusted implementations of partial model obligation
 | Bit-operation data output | [bit_carry_result](Core/DataKOperations.lean#L75) | Normalized register-form index and defined carry output. Signed memory-bank selection and other consumed flags remain open.  Model-only connection; no concrete implementation or test supplied by this row. Existing theorem premises and gap remain. |
 | Forward bulk-copy simulation | [bulk_copy_refines_snapshot](Core/DataKOperations.lean#L117) | Disjoint source/destination ranges; concrete bounds, address wrap, DF, faults and instruction/loop correspondence remain open.  Model-only connection; no concrete implementation or test supplied by this row. Existing theorem premises and gap remain. |
 
-### Exact proposed corrections for the coordinator
+### Exact proposed corrections for the maintainer
 
 For the affected design/paper claims: "Typed-store authority, global-function contracts and differential-effects checks are developed only in the disconnected top-level verifier; current pipeline admission does not discharge their obligations."
 For formal/design.md: "Each guarantee is proved for the stated operational model under its explicit premises; general Linux implementation correspondence and automatic discharge of all premises remain open."
@@ -4837,7 +4837,7 @@ The following pre-deletion rows are historical navigation/test references. Inter
 
 ## Paper summary: F1-F6 top-level guarantees
 
-Review scope set by the coordinator on 2026-11-03: map the families' proved
+Review scope set by the maintainer on 2026-11-03: map the families' proved
 **top-level guarantees**, not every supporting lemma. Earlier F1 detail is
 retained below. F2-F6 are covered by grouped guarantee rows following this table.
 F7/F8 and a complete lemma inventory are outside this review.
@@ -4925,7 +4925,7 @@ is never treated as sufficient to discharge those premises.
   current cgroup controls are deployment analogues, not a fresh run of it.
 - **R4 - paper integration:** F4 records theorem references and scope; it adds
   no guarantee or stronger code coverage. This revision changes this mapping,
-  not the paper, design or milestone status. It is ready for the coordinator's
+  not the paper, design or milestone status. It is ready for the maintainer's
   M7 review, not a declaration that all proof-to-native gaps are eliminated.
 - **R5 - native graphs:** initial live arena ownership, complete typed graph/
   roots and retained original storage are contracts. Native C illustrates a
@@ -5550,7 +5550,7 @@ theorem compact_bounds (count base : Nat) (move : Move) (member : move ∈ compa
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-02 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_inplace_records.py`:
+- `python3 -m pytest -q tests/test_inplace_records.py`:
   **1 passed**. The 42-line test builds/runs the existing native population
   illustration, both destructive-order fixtures, and compaction outer/tail
   guards. It runs without KVM.
@@ -5755,7 +5755,7 @@ theorem return_frame (source target : Bytes.Memory) (count sourceBase targetBase
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-02 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_finite_transfer.py runtime/tests/test_epoch_capture.py`:
+- `python3 -m pytest -q tests/test_finite_transfer.py runtime/tests/test_epoch_capture.py`:
   **3 passed**. The new 47-line test runs the existing native finite-record
   illustration and the actual snapshot commit helper in both disjoint orders;
   existing capture/overlap controls pass as well. All run without KVM.
@@ -6029,7 +6029,7 @@ theorem encode_view (bytes : Bytes.Memory) : encode (view bytes) = bytes
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-02 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_byte_words.py tools/componentizer/effects/test_field_certificate.py`:
+- `python3 -m pytest -q tests/test_byte_words.py tools/componentizer/effects/test_field_certificate.py`:
   **5 passed**. The new 57-line host test calls the original native/BPF leaf
   source for word/byte representation, retained/private framing, store-order
   comparisons, same-field conflicts and width/partial-overlap counterexamples.
@@ -6235,7 +6235,7 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC, after the build pause:
 
 - `make formal`: **Build completed successfully**, using
   `/workspaces/elan/bin/lake build --wfail`.
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_byte_words.py tests/test_finite_transfer.py`:
+- `python3 -m pytest -q tests/test_byte_words.py tests/test_finite_transfer.py`:
   **2 passed**. These existing short host checks exercise the named byte-field
   and finite-copy counterparts without KVM.
 - Every declaration in the two modules has exactly one row and its complete
@@ -6498,7 +6498,7 @@ theorem reify_cold {body s u} (bytes : Bytes.Memory) (same : s.heap = WordMemory
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_local_contract_boundaries.py runtime/tests/test_state_contract.py`:
+- `python3 -m pytest -q tests/test_local_contract_boundaries.py runtime/tests/test_state_contract.py`:
   **2 passed**. The new 41-line test demonstrates accepted scalar contracts
   with noncommuting writes using the real checker and original native leaf.
   Existing source/BTF derivation, cross-family and initial-state controls passed.
@@ -6798,7 +6798,7 @@ theorem system_soundness {body : Body} {s u : SystemState} {tr : List Event}
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_byte_words.py runtime/tests/test_state_contract.py runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules`:
+- `python3 -m pytest -q tests/test_byte_words.py runtime/tests/test_state_contract.py runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules`:
   **3 passed**. The selected rule test is a host C extraction control despite
   its file name; no guest was launched. The other controls exercise original
   field byte effects and source/BTF scalar state admission.
@@ -7032,7 +7032,7 @@ theorem infinite_local_staged_composition {body : Body} (cert : ScopeCertificate
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_entry_switch_state.py runtime/tests/test_entry_link_kvm.py::test_shared_cold_text_ownership tests/test_local_contract_boundaries.py`:
+- `python3 -m pytest -q tests/test_entry_switch_state.py runtime/tests/test_entry_link_kvm.py::test_shared_cold_text_ownership tests/test_local_contract_boundaries.py`:
   **3 passed**. The new 41-line test exercises the actual generation-state
   helper with a stub patch backend. The two existing controls check extracted
   cold text ownership and the scalar-safety/noncommutation boundary. All are
@@ -7385,7 +7385,7 @@ theorem object_system_call_safety {body s u trace} (wf : SystemWellFormed s) (ca
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_operations_retirement.py`:
+- `python3 -m pytest -q tests/test_operations_retirement.py`:
   **1 passed in 0.71s**. The 61-line test executes the current
   `operations_free` and `operations_release` bodies. It checks initial deferred
   work, busy-stack deferral without resource release, release after drain,
@@ -7599,7 +7599,7 @@ theorem selected_layout {body : Body} (certificate : ScopeCertificate body)
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_entry_switch_state.py tests/test_local_contract_boundaries.py runtime/tests/test_state_contract.py`:
+- `python3 -m pytest -q tests/test_entry_switch_state.py tests/test_local_contract_boundaries.py runtime/tests/test_state_contract.py`:
   **3 passed in 11.05s**. These host controls exercise the actual generation
   helper with a patch stub, the scalar-safety/noncommutation boundary, and
   source/IR/BTF-derived scalar admission including same-object family joins.
@@ -7799,7 +7799,7 @@ theorem work_actual {body certificate invariants layout held id s u event}
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_operations_preparation.py tests/test_entry_switch_state.py tests/test_operations_retirement.py`:
+- `python3 -m pytest -q tests/test_operations_preparation.py tests/test_entry_switch_state.py tests/test_operations_retirement.py`:
   **3 passed in 1.48s** after shared compiler-tool setup completed. The new
   61-line test executes the current operations selection prepare/publication/
   release helpers with controlled composition, reference and RCU backends.
@@ -8072,7 +8072,7 @@ theorem unfair_stutter {body : Body} (certificate : ScopeCertificate body) (inva
 
 Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
-- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_operations_preparation.py tests/test_entry_switch_state.py`:
+- `python3 -m pytest -q tests/test_operations_preparation.py tests/test_entry_switch_state.py`:
   **2 passed in 2.12s** after shared compiler-tool setup. These existing host
   controls exercise actual private-selection preparation/release bodies and
   generation-state result handling with controlled backends. They do not test

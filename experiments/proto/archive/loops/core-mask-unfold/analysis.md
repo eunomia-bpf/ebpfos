@@ -10,7 +10,7 @@ stock verifier, with a separate bounded execution comparison.
 ## Selection and frozen input
 
 WK's completed `222602Z` report has 222 jump-complexity and 193 infinite-loop
-messages, rather than the coordinator's historical 215/187 cohort. Its CORE
+messages, rather than the maintainer's historical 215/187 cohort. Its CORE
 row for `hrtimer_bases_first` still has 139 slots and an infinite-loop failure.
 This timer function is small, but directly represents a source shape in the
 critical core-loop cluster. The earlier U experiment had already tried exact

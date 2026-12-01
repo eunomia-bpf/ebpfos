@@ -80,6 +80,6 @@ failed with `EXDEV` because the temporary file was under `/tmp`. The canonical
 index remained unchanged. A same-filesystem retry installed only the owned
 paths and document hunks and verified all foreign entries unchanged before
 push. `publication.json.gz` retains the failure and correction; the existing
-[shared-checkout lesson](../../../docs/dev/lessons/shared-checkout-commits.md)
+shared-checkout lesson
 records this recurrence. No experiment was rerun and no duplicate prototype
 commit was created during the repair.

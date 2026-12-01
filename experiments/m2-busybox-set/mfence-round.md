@@ -6,4 +6,4 @@ The generator now maps only the exact side-effecting `mfence` form (`void ()`, m
 
 On the saved matching-image form inventory, the candidate table changes one form row. Eight executed functions in the `mmap` closure each have one fewer unmapped form, but all eight retain at least 76 other unmapped forms. The x86-preflight blocked count remains **726/990**; none becomes newly compilable. **Compiled delta: +0; verified delta: +0** against the cited complete census. No new guest load or execution is claimed. Raw comparison and the small probe were disposable `/tmp/m2-mfence-*` files; the retained full census and KVM logs are under `results/p-identity-20261003/full/`.
 
-Next: a typed per-CPU byte-atomic or IRQ-state operation would clear a single-form closure; those require native semantics that this lane cannot add to the pinned kernel.
+Next: a typed per-CPU byte-atomic or IRQ-state operation would clear a single-form closure; those require native semantics that this workstream cannot add to the pinned kernel.

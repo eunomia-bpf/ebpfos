@@ -4,7 +4,7 @@ A default shared mount namespace does not establish that two threads can never o
 
 ## What happened
 
-The June 26 [technical introduction](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/01-namei_ext-技术系统介绍与背景.md) repeatedly said mount-based per-thread views were structurally impossible. The [July 8 explanation and July 10 correction](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/20-通俗解释-FaaS与三重点与BranchFS与agent定位.md) explicitly withdrew that statement after a reported Linux 5.15 probe: a privileged thread obtained a private mount view; an unprivileged setup prepared before multithreading also succeeded. The [July 11 concern record](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/25-给合作者-当前仓库方向技术担忧清单-2026-07-11.md), section on thread views, repeated the correction and separated mount-table copying, global locking and loss of shared filesystem state from impossibility. These are historical author-reported host probes; the retained review supplies no raw result path or complete reproduction source for them, and this lane ran no new probe. [3022791a](https://github.com/eunomia-bpf/ebpfos/commit/3022791a) committed the review package on July 18.
+The June 26 [technical introduction](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/01-namei_ext-技术系统介绍与背景.md) repeatedly said mount-based per-thread views were structurally impossible. The [July 8 explanation and July 10 correction](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/20-通俗解释-FaaS与三重点与BranchFS与agent定位.md) explicitly withdrew that statement after a reported Linux 5.15 probe: a privileged thread obtained a private mount view; an unprivileged setup prepared before multithreading also succeeded. The [July 11 concern record](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/25-给合作者-当前仓库方向技术担忧清单-2026-07-11.md), section on thread views, repeated the correction and separated mount-table copying, global locking and loss of shared filesystem state from impossibility. These are historical author-reported host probes; the retained review supplies no raw result path or complete reproduction source for them, and this workstream ran no new probe. [3022791a](https://github.com/eunomia-bpf/ebpfos/commit/3022791a) committed the review package on July 18.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Keeping a shared namespace is simple and preserves shared cwd/root behavior. A p
 
 ## Decision and rule location
 
-The historical capability claim was withdrawn; its proposed cost advantage remained a measurement question. [Design P4/P7/P10](../../docs/design.md) owns faithful task/namespace behavior and context-specific views; [AGENTS.md Execution evidence](../../AGENTS.md) owns the host/KVM distinction. The old pathname hook is retired.
+The historical capability claim was withdrawn; its proposed cost advantage remained a measurement question. [Design P4/P7/P10](../../docs/design.md) owns faithful task/namespace behavior and context-specific views; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the host/KVM distinction. The old pathname hook is retired.
 
 ## Notice it early
 

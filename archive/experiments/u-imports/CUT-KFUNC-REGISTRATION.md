@@ -38,4 +38,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-cut-register-20261004/`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#cut-kfunc-registration).
+Full technical record and rounds.

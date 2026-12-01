@@ -69,7 +69,7 @@ General compiler alias/effect inference, live source memory authority and
 compiled runtime resumption remain open. No product code, native
 registration, KOperation or whole-image batch is added. Canonical IR/BTF
 and images stay in place; the selected source module is a few compressed
-kilobytes. Both temporary workspaces are removed, and no lane `.build`
+kilobytes. Both temporary workspaces are removed, and no workstream `.build`
 tree is created. [Measurements](measurements.csv), [record audit](record-audit.csv),
 [copied blocks](duplicated-blocks.csv), [boundaries](boundaries.csv),
 [code controls](code-control.csv) and [attempts](attempts.csv) are small CSVs;

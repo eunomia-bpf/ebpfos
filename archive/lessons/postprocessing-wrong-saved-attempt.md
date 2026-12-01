@@ -12,11 +12,11 @@ The report explicitly identifies selection of the earlier archive. Inference: ad
 
 ## Options and trade-offs
 
-Overwriting the old archive would simplify selection but discard real failed evidence. Repeating completed guests costs time without repairing the reporting cause. Passing the intended saved attempt to postprocessing and keeping failed/current records distinct repairs the report with small orchestration effort. Matching recorded program, logging recipe and actual syscall outcome catches this observed selection error; a new product gate or redundant provenance scheme is unnecessary. Linux fidelity, unchanged verifier semantics and runtime cost are unaffected. Honest attempt selection fits [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md).
+Overwriting the old archive would simplify selection but discard real failed evidence. Repeating completed guests costs time without repairing the reporting cause. Passing the intended saved attempt to postprocessing and keeping failed/current records distinct repairs the report with small orchestration effort. Matching recorded program, logging recipe and actual syscall outcome catches this observed selection error; a new product gate or redundant provenance scheme is unnecessary. Linux fidelity, unchanged verifier semantics and runtime cost are unaffected. Honest attempt selection fits [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Decision and rule location
 
-[The subtraction-loop runner](../../tests/subtraction-loops/run.py) and the linked analysis own saved-attempt processing. [AGENTS.md](../../AGENTS.md) owns raw failure preservation and analysis/CSV publication before cleanup. Log-capacity handling stays in its existing diagnostic lesson.
+[The subtraction-loop runner](../../tests/subtraction-loops/run.py) and the linked analysis own saved-attempt processing. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns raw failure preservation and analysis/CSV publication before cleanup. Log-capacity handling stays in its existing diagnostic lesson.
 
 ## Notice it early
 

@@ -20,7 +20,7 @@ Today's [P4/P7/P8 design](../../docs/design.md) requires compiled runtime state 
 
 ## Decision and rule location
 
-The historical bridge retained the signed returned status instead of -1. [Design Compilation, Execution and Bootstrap](../../docs/design.md) owns current compiled entry behavior; [AGENTS.md](../../AGENTS.md) owns honest failures. **Open:** actual compiled CPU bootstrap and failure handling; this source regression establishes no completed handoff.
+The historical bridge retained the signed returned status instead of -1. [Design Compilation, Execution and Bootstrap](../../docs/design.md) owns current compiled entry behavior; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures. **Open:** actual compiled CPU bootstrap and failure handling; this source regression establishes no completed handoff.
 
 ## Notice it early
 

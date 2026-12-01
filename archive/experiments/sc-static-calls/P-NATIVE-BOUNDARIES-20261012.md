@@ -33,7 +33,7 @@ across four CPU affinities and full-width caller arithmetic. This is boundary
 execution evidence, not a new original-body admission or CR4-write test. Both
 guests are reclaimed; the shared family transport now requests power-off and
 cleans up in `finally`. The prior audit still identifies 91 prototype launcher
-gaps for the coordinator, with no new orphan incident observed here.
+gaps for the maintainer, with no new orphan incident observed here.
 
 [Early source-boundary plugin/CSV](../../../experiments/p-asm-files/native-source-20261012.md)
 uses the shared native list to retain original calls before source optimization.

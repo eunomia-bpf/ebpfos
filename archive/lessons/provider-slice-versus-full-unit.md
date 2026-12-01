@@ -16,7 +16,7 @@ One small slice per discovered helper saves work but can erase other required fu
 
 ## Decision and rule location
 
-The trial retained full IR for in-cut translation units and bundled the selected out-of-cut roots together. [Design Compilation and Loading and linking](../../docs/design.md) owns complete source bodies; [AGENTS.md](../../AGENTS.md) requires honest result scope. General closure-complete compilation remains open.
+The trial retained full IR for in-cut translation units and bundled the selected out-of-cut roots together. [Design Compilation and Loading and linking](../../docs/design.md) owns complete source bodies; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest result scope. General closure-complete compilation remains open.
 
 ## Notice it early
 

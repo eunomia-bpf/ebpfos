@@ -18,7 +18,7 @@ Canonicalizing executable/configuration/manifest paths before changing the base 
 
 ## Decision and rule location
 
-Historical runners use absolute paths at these boundaries. [AGENTS.md](../../AGENTS.md) owns honest execution claims; no new identity gate is needed.
+Historical runners use absolute paths at these boundaries. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution claims; no new identity gate is needed.
 
 ## Notice it early
 

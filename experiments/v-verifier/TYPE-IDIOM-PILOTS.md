@@ -29,4 +29,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-type-idiom-pilots-2d3e88d-20261006.tar.gz](../../results/v-type-idiom-pilots-2d3e88d-20261006.tar.gz), [results/v-aborted-union-scalar-design-switch-20261006.tar.gz](../../results/v-aborted-union-scalar-design-switch-20261006.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-idiom-pilots).
+Full technical record and rounds.

@@ -1,6 +1,6 @@
 # A process matcher selected its own shell command
 
-A process's argument text can contain the very search strings used to stop another process. Matching those strings alone can terminate the orchestration shell instead of the intended VM, losing the diagnostic's completion. Shared-lane cleanup must identify the actual executable before selecting a task's guest. [Control](../../tests/record-copy-regression/README.md).
+A process's argument text can contain the very search strings used to stop another process. Matching those strings alone can terminate the orchestration shell instead of the intended VM, losing the diagnostic's completion. Shared-workstream cleanup must identify the actual executable before selecting a task's guest. [Control](../../tests/record-copy-regression/README.md).
 
 ## What happened
 
@@ -12,11 +12,11 @@ Command text includes scripts and their match expressions, so string coincidence
 
 ## Options and trade-offs
 
-Argument-only matching is short but selected the wrong process here. Filtering the actual executable first requires a little more orchestration and avoids this observed self-match. A broad QEMU kill would risk other lanes' guests and evidence. Retaining a launched process handle can avoid a later text search when available, but that is an alternative rather than the recorded fix. These choices leave Linux source, stock verification and runtime performance unchanged; they protect the design's execution evidence. [Design](../../docs/design.md), [shared-work rules](../../AGENTS.md#git-workflow-and-roles).
+Argument-only matching is short but selected the wrong process here. Filtering the actual executable first requires a little more orchestration and avoids this observed self-match. A broad QEMU kill would risk other workstreams' guests and evidence. Retaining a launched process handle can avoid a later text search when available, but that is an alternative rather than the recorded fix. These choices leave Linux source, stock verification and runtime performance unchanged; they protect the design's execution evidence. [Design](../../docs/design.md), [shared-work rules](../../CONTRIBUTING.md#git-workflow-and-roles).
 
 ## Decision and rule location
 
-The U diagnostic uses the executable filter before the initrd match, recorded in `9d4e5e8a`. [AGENTS.md](../../AGENTS.md) already owns shared work and raw evidence requirements; no product process-selection rule was added.
+The U diagnostic uses the executable filter before the initrd match, recorded in `9d4e5e8a`. [CONTRIBUTING.md](../../CONTRIBUTING.md) already owns shared work and raw evidence requirements; no product process-selection rule was added.
 
 ## Notice it early
 

@@ -31,7 +31,7 @@ The existing mandatory callback-input rule remains in both compiler arms.
 There is no new target enumeration, field-nonnull invariant, provider effect,
 lifetime or Native-publication grant. No kernel draft, ordinary instruction,
 typed-store rule or fallback policy changes. Native effect and general
-pointer/bounds work remain with their existing lanes. This repair uses only
+pointer/bounds work remain with their existing workstreams. This repair uses only
 own-body indirect calls, not callbacks deeper in callee chains.
 
 ## E9 before the class replay
@@ -159,8 +159,8 @@ receipts persisted on /workspaces. E9 resumed with its two completed
 candidate batch. The corrected class replay started only after E9 finished.
 All final receipts are complete; the interruption supplies no admission
 credit. Memory was checked before each guest and jobs waited below 12 GB;
-no kernel build, configuration change or interruption of another lane was
-used for recovery. The OOM cause is not attributed to a particular lane.
+no kernel build, configuration change or interruption of another workstream was
+used for recovery. The OOM cause is not attributed to a particular workstream.
 
 ## Limits, correction and cleanup
 
@@ -187,7 +187,7 @@ reference check. Retain the current compiler snapshots, lowered inputs,
 compressed source and receipts. Reclaimed this turn:
 643072 allocated bytes; previous-turn deletion
 is excluded. Scratch removed by the container restart receives zero
-reclamation credit. No other lane's scratch or source is removed.
+reclamation credit. No other workstream's scratch or source is removed.
 
 Next: retain the C repair for composition when its target count falls.
 Continue direct callback target/registration protocols and the E9 erased-slot

@@ -116,7 +116,7 @@ cleanup under forced faults, exhaustion, suspension and nesting. The saved
 allocator/zone/printk executable stops were not rerun: the scan last has own
 admission with incomplete callee closure; refresh retains an unbounded pointer
 offset. No stale first stop is credited as a new gain. WK's next containing
-measurement remains pending; no other lane or operator is being waited on.
+measurement remains pending; no other workstream or operator is being waited on.
 
 Raw evidence is `results/u-construction-effects-20261017/`: compressed source
 metadata, actual commands, paired counterexamples (including failed assertions),

@@ -54,7 +54,7 @@ Waiting for the source lock holder retains the original fault, layout and reader
 
 ## Decision and rule location
 
-[Design Safety](../../docs/design.md) owns whole-call versions, quiescence and defined restart points; [AGENTS.md](../../AGENTS.md) requires honest execution scope. This fixture retains the source lock and native ownership through cleanup. It implements no restart, migration or old-code retirement rule. [Actual path](../../experiments/proto/archive/process-versions/mapping-sleeping-fault/analysis.md).
+[Design Safety](../../docs/design.md) owns whole-call versions, quiescence and defined restart points; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest execution scope. This fixture retains the source lock and native ownership through cleanup. It implements no restart, migration or old-code retirement rule. [Actual path](../../experiments/proto/archive/process-versions/mapping-sleeping-fault/analysis.md).
 
 ## Notice it early
 

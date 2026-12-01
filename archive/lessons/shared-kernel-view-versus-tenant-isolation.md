@@ -4,7 +4,7 @@ Giving a task a different pathname view does not isolate its kernel or mediate e
 
 ## What happened
 
-The [July 8 FaaS explanation](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/20-通俗解释-FaaS与三重点与BranchFS与agent定位.md) preserves the operator’s question about replacing microVMs without losing safety, and answers that the shared-kernel pathname proposal does not supply that isolation boundary. It lists descriptor transfer and other routes outside ordinary lookup, and narrows the candidate workload to an existing trust domain. The [July 16 review](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/技术担忧清单-2026-07-16.md), FaaS scene, likewise separates guest-kernel and language-runtime workloads from the host pathname hook. These are historical scope arguments, not an executed escape, a complete security proof or a freshly verified survey of cloud products. The [June 26 introduction](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/01-namei_ext-技术系统介绍与背景.md) already declared security isolation outside the mechanism’s scope.
+The [July 8 FaaS explanation](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/20-通俗解释-FaaS与三重点与BranchFS与agent定位.md) preserves the maintainer’s question about replacing microVMs without losing safety, and answers that the shared-kernel pathname proposal does not supply that isolation boundary. It lists descriptor transfer and other routes outside ordinary lookup, and narrows the candidate workload to an existing trust domain. The [July 16 review](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/技术担忧清单-2026-07-16.md), FaaS scene, likewise separates guest-kernel and language-runtime workloads from the host pathname hook. These are historical scope arguments, not an executed escape, a complete security proof or a freshly verified survey of cloud products. The [June 26 introduction](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/详细讨论/01-namei_ext-技术系统介绍与背景.md) already declared security isolation outside the mechanism’s scope.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Keep the existing isolation boundary and use a view mechanism inside it, at inte
 
 ## Decision and rule location
 
-The historical proposal declined replacement of an untrusted-tenant microVM boundary; the hook was later retired. [Design P3/P4/P7 and What is proven](../../docs/design.md) owns the current proof scopes, and [AGENTS.md Safety invariant](../../AGENTS.md) owns honest bounded claims. Any new tenant-isolation proposal needs its own evidence; it is not a current completion claim.
+The historical proposal declined replacement of an untrusted-tenant microVM boundary; the hook was later retired. [Design P3/P4/P7 and What is proven](../../docs/design.md) owns the current proof scopes, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest bounded claims. Any new tenant-isolation proposal needs its own evidence; it is not a current completion claim.
 
 ## Notice it early
 

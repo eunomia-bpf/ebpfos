@@ -92,4 +92,4 @@ unit outputs are named in config.json and results/vpointer-2026-11-02/.
 The class remains open. Next is proving the source-derived non-null condition
 for the remaining typed pointer, while preserving its untrusted provenance and
 all typed-store checks. The field/write/native-call successors remain with
-their owning lanes. No protected design file or kernel code was edited.
+their owning workstreams. No protected design file or kernel code was edited.

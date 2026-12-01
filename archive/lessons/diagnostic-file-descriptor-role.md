@@ -12,7 +12,7 @@ The driver confused the operation supported by a handle with its being a valid i
 
 ## Options and trade-offs
 
-Retrying or bypassing the query hides a broken observation. Using the existing correct control descriptor costs a small harness repair and preserves the original assertions. Distinguishing handle roles in local variable names and API boundaries can catch the mistake without adding a product admission policy. No extra verifier authority, Linux source change or runtime speedup follows. Today's compiled runtime has different interfaces, but [AGENTS.md](../../AGENTS.md) still requires actual execution evidence: failed observation must not become a passing result.
+Retrying or bypassing the query hides a broken observation. Using the existing correct control descriptor costs a small harness repair and preserves the original assertions. Distinguishing handle roles in local variable names and API boundaries can catch the mistake without adding a product admission policy. No extra verifier authority, Linux source change or runtime speedup follows. Today's compiled runtime has different interfaces, but [CONTRIBUTING.md](../../CONTRIBUTING.md) still requires actual execution evidence: failed observation must not become a passing result.
 
 ## Decision and rule location
 

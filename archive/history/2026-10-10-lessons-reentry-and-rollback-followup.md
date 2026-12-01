@@ -9,14 +9,14 @@ two distinct traps separated into new files. A duplicate CMPXCHG lesson is
 consolidated into its already indexed record and its data-analysis link repaired.
 Seven index omissions are added by hand; two later producer publications are
 read only for indexing at `23b75dd7f93001e388a7b72373367d1f8abd3043`.
-This documentation lane runs no compiler, verifier or guest.
+This documentation workstream runs no compiler, verifier or guest.
 
 Raw documentation output is compressed and retained under
 `results/lessons-reentry-and-rollback-review-20261010/`.
 The adjacent [key CSV](2026-10-10-lessons-reentry-and-rollback-followup.csv)
 records inventory, reading, publication and documentation-check counts.
 This analysis and extract are pushed before any future raw retirement.
-Other lanes' raw availability follows their published records; this review
+Other workstreams' raw availability follows their published records; this review
 deletes none of it and copies no canonical IR, BTF or image.
 
 ## Fixed-source reading and full-history coverage
@@ -33,7 +33,7 @@ This continuation reads all 49 delta commit bodies, the complete prose of
 21 changed data analyses comprising 159 paragraphs, and the complete era-owner,
 M2-history and idiom delta patch. It inventories 79 changed history/idiom
 paths. No design revision appears in the delta. It reads the complete current
-design, repository rules, current lane status and index introduction, the
+design, repository rules, current workstream status and index introduction, the
 relevant prototype reports and lessons, the full fixed ready-stock report,
 the complete six-row SC dispatch CSV and the corrected metadata/counting
 control's relevant function block. Data INDEX/RETIREMENT membership and
@@ -94,13 +94,13 @@ rollout remains held after the admitted nullable-destination counterexample;
 this review changes no memory rule, stock budget, kernel gitlink or gain.
 [Iterator arithmetic](../lessons/copied-iterator-no-wrap-assumptions.md),
 [barrier representation](../lessons/compiler-barrier-runtime-call.md),
-[M2 history](2026-10-10-m2-busybox-set-rounds.md),
+M2 history,
 [nullable destination](../lessons/nullable-reload-is-not-a-valid-write-destination.md).
 
 ## Separate publication scope and documentation checks
 
 The publication snapshot has 1,206 lesson files and 1,199 index lines before
-seven manual additions. Five additions are fixed-source or this lane's new
+seven manual additions. Five additions are fixed-source or this workstream's new
 records: native continuation, consumed-output rollback, reader bounds, debug
 intrinsic counting and gzip streaming. Two later records are read solely for
 their index summaries: [XADD output order](../lessons/xadd-sum-write-wins-over-old-value-output.md)
@@ -115,7 +115,7 @@ availability checks, rather than a claim of live presence. Foreign dirty
 documents are checked at the publication revision when needed. The adjacent
 CSV records exact counts; these are documentation checks, not product or
 guest tests. Compressed review files are decoded for integrity and the CSV
-remains below 1 MB. [AGENTS.md](../../AGENTS.md) owns the existing publication
+remains below 1 MB. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the existing publication
 and shared-checkout rules; the removed index-writing helper stays absent.
 
 Validation covers 744 complete structures and all 1,206 publication targets;

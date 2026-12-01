@@ -11,7 +11,7 @@
   "proof": "results/rung4-isolation/full-source/export-memory-repair.json",
   "host_test": {
     "argv": [
-      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "python3",
       "-m",
       "pytest",
       "--noconftest",

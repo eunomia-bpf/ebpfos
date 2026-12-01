@@ -16,7 +16,7 @@ Qualifying current coverage is small documentation effort and preserves useful d
 
 ## Decision and rule location
 
-The retired hook documents were corrected. [Design Goal, Compilation and Measurement](../../docs/design.md) owns today’s full Linux compilation target and observed coverage; [AGENTS.md Safety invariant](../../AGENTS.md) owns honest limitations. The old hook ABI is retired; closure-complete compiled behavior remains open.
+The retired hook documents were corrected. [Design Goal, Compilation and Measurement](../../docs/design.md) owns today’s full Linux compilation target and observed coverage; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest limitations. The old hook ABI is retired; closure-complete compiled behavior remains open.
 
 ## Notice it early
 

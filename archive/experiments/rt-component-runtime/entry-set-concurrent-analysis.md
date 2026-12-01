@@ -14,7 +14,7 @@ exported test entries per object and the previously compiled 32/40-byte owned
 record layouts. Real Linux allocator callers reach this helper on BusyBox paths;
 their source context and live entry binding are still open. WK's completed
 BusyBox table at this step's start remains 55/1,012, while the next whole-image
-admission run is pending. This lane runs no whole-image batch.
+admission run is pending. This workstream runs no whole-image batch.
 
 The [previous step](entry-set-percpu-analysis.md) migrated four actual CPU-local
 records but retained only one executing source pointer at a time. The new C

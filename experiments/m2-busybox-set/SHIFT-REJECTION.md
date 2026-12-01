@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/m2-shift-rejection-round-20261007.tar.gz (record)](../../archive/history/data/m2-shift-rejection-round-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#shift-rejection).
+Full technical record and rounds.

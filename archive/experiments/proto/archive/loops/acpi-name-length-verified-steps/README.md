@@ -24,7 +24,7 @@ C++ performs every LLVM transformation and uses libbpf's C API. The original nat
 
 Native and compiled code run in **separate real four-vCPU KVM guests** using the existing image `.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage`, SHA-256 `2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd`. Guest Linux 7.1.8 #6 and LLVM/LLD 18.1.3 are recorded in raw. This is WK `093522Z`'s typed-pointer checker image, not the historical full-run image. Existing approved generic extensions remain; no verifier/JIT/kernel change or budget increase occurs. Ordinary sleepable syscall programs use the normal kernel verifier/JIT.
 
-## Exact transformation for lane U
+## Exact transformation for workstream U
 
 The canonical 15 blocks are renamed `name.bb.0` through `.14`; raw `scope.ll.gz` preserves their original bodies. There are three loops and three cut edges, enumerated below. Phase 0 executes the original bookkeeping once, captures the external pointer, clears segment count/parent count/qualified byte once and reads the initial name byte. Root-prefixed and parent-prefixed paths are mutually exclusive; either can then enter segment counting.
 

@@ -1,6 +1,6 @@
 # Futex address and wait state
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="px1-futex-address-reuse"></a>
 <a id="px1-futex-address-reuse--reusing-an-address-let-an-old-waker-reach-a-new-objects-waiter"></a>
@@ -196,7 +196,7 @@ registrations. Forward moves took 1.63–4.33 us and reverse moves 0.41–0.93 u
 including clocks; scheduling outliers stay in the report and none is a bound.
 One exact input notice interrupted a serial record; analysis repairs only
 the parsing view and retains its text and compressed raw output. The
-[history report](../history/2026-10-10-proto-futex-partial-requeue-rollback-rounds.md)
+history report
 retains the full policy matrix and recipe.
 
 <a id="px1-futex-requeue-not-inverse--root-cause"></a>
@@ -366,7 +366,7 @@ no registrations. Candidate/reference duration differences retain a +601.87 us
 retained-case outlier; none is a general timing bound. One exact stack-depth
 notice split the final serial record. Analysis reconstructs only its parsing
 view and retains the notice text; raw output stays unchanged. The
-[history report](../history/2026-10-10-proto-futex-unmap-restart-rounds.md)
+history report
 retains reproduction and scope.
 
 <a id="px1-futex-restart-mapping-state--root-cause"></a>
@@ -553,7 +553,7 @@ checks took 123.46–5878.65 us. Timings include clocks/scheduling and retain
 outliers; none is a switching bound. The selected kvm-clock's watchdog
 timeout and three exact notices splitting two serial records remain in raw
 output. Analysis removes only those notices from its parsing view. The
-[history report](../history/2026-10-10-proto-futex-requeue-bitset-rounds.md)
+history report
 retains reproduction and the checked scope.
 
 <a id="px1-futex-wake-bitset-state--root-cause"></a>
@@ -699,7 +699,7 @@ Equal futex word values at different addresses do not identify the same private 
 <a id="futex-word-copy-registration--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd) observed a native KVM task sleeping in `FUTEX_WAIT_PRIVATE` on a word containing 7. Copying to a distinct address, then publishing 8 and waking there, woke zero tasks in all eight copy-only controls. The original wait remained asleep after a deliberate 10 ms hold; a wake at the old address repaired it. Storage remained live. Evidence: [futex report](../../experiments/proto/archive/process-versions/futex-word-migration/analysis.md), [retained rounds](../history/2026-10-10-proto-futex-word-migration-rounds.md), `results/px1-futex-word-migration-20261010a/console.log.gz`. This was a native process diagnostic, with no code replacement, generated migration or eBPF admission.
+On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd) observed a native KVM task sleeping in `FUTEX_WAIT_PRIVATE` on a word containing 7. Copying to a distinct address, then publishing 8 and waking there, woke zero tasks in all eight copy-only controls. The original wait remained asleep after a deliberate 10 ms hold; a wake at the old address repaired it. Storage remained live. Evidence: [futex report](../../experiments/proto/archive/process-versions/futex-word-migration/analysis.md), retained rounds, `results/px1-futex-word-migration-20261010a/console.log.gz`. This was a native process diagnostic, with no code replacement, generated migration or eBPF admission.
 
 <a id="futex-word-copy-registration--root-cause"></a>
 ## Root cause

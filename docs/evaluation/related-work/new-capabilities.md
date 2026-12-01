@@ -2094,7 +2094,7 @@ resources and disallows calls from callbacks
 Negative selftests cover throwing with a spin lock, an RCU read section or an
 unreleased subprogram reference, and throwing from a timer callback
 ([Linux 6.12 negative test definitions](https://github.com/torvalds/linux/blob/v6.12/tools/testing/selftests/bpf/progs/exceptions_fail.c)).
-These are source-level admission expectations, not tests executed by this lane.
+These are source-level admission expectations, not tests executed by this workstream.
 The implementation walks BPF frames to the program boundary and invokes the
 exception callback; it does not roll back earlier stores
 ([Linux 6.12 implementation](https://github.com/torvalds/linux/blob/v6.12/kernel/bpf/helpers.c)).
@@ -2515,9 +2515,9 @@ lemmas do not establish abstract-state preservation or concurrent switching
 
 Execution claims require real KVM output under `results/<run>/`, honest compiler/verifier
 identities and raw failures. Separate steady-state cost from collection, compilation,
-admission, migration, publication and retirement. **This research lane ran no KVM experiment.**
+admission, migration, publication and retirement. **This research workstream ran no KVM experiment.**
 For future evidence, reference canonical IR/BTF/images by their `/workspaces/canonical/`
 paths rather than copying them into results or build directories. After committing a
 verified step, retain the report-cited files, compress its raw run directory to
-`.tar.gz`, and remove this lane's unused build directories. Reports should identify
+`.tar.gz`, and remove this workstream's unused build directories. Reports should identify
 the archive and cited members so compression preserves reviewable raw evidence.

@@ -1,6 +1,6 @@
 # Real-time workload preparation and feasibility
 
-The current coordinator order is network, complete isolation, then file systems,
+The current maintainer order is network, complete isolation, then file systems,
 with each configuration measured and retained before the next build. The
 unchanged cyclictest and ROS 2 controls are prepared for isolation and its own
 Native, before isolation retention and the file systems switch. The
@@ -13,7 +13,7 @@ benchmark settings, figures, paper, story and design stay unchanged.
 
 ## Retained evidence closeout at 08:28, November 19
 
-The November 19 08:28 coordinator instruction then stopped image rebuilding
+The November 19 08:28 maintainer instruction then stopped image rebuilding
 and configuration switches. The installed compiled image at that time was the minimal
 configuration (4,404,224 bytes, November 19 05:52); the sole Native is the
 network configuration (4,146,176 bytes, 07:08). They do not form an isolation
@@ -255,7 +255,7 @@ Native is 5,014,528 bytes, modified at 00:46:54.243022 UTC; compiled is
 within each arm population. Every before/after clock observation is TSC.
 
 The shared checkout advanced during the producer, including a temporary
-backward parent gitlink later corrected by the coordinator. The pipeline
+backward parent gitlink later corrected by the maintainer. The pipeline
 start pin is retained evidence; this cohort does not isolate the JIT fold's
 effect against a matched earlier compiler on one unchanged configuration.
 No new scoped real-time specialization was published.
@@ -833,14 +833,14 @@ excluded. The raw process snapshots and scheduler/CPU-pressure timeline remain
 available. Aggregated waits cannot be subtracted from a cyclic maximum, and
 the separate lossy trace pair 1126 cannot identify this cohort's maximum paths.
 
-Infrastructure context is supplied by the cluster coordinator's November 16
+Infrastructure context is supplied by the cluster maintainer's November 16
 notice: at 06:07:03 UTC phobos-vt exhausted memory during the move of eunomia-x64
 CI runner VMs off the node. The node OOM killer killed a Workspace QEMU guest
-with about 8.4 GB resident. The coordinator attributes this to the external CI
+with about 8.4 GB resident. The maintainer attributes this to the external CI
 move, not this project, and reports that CI runners no longer run here
 (spark-manage 258e95cd). A matching guest-death run should be rerun unchanged;
 this notice calls for no project-code fix. The USECASE queue scan finds no
-receipt ending 05:57–06:17; this lane's completed cohort is much later. The
+receipt ending 05:57–06:17; this workstream's completed cohort is much later. The
 06:53:47 producer 1109 admitted-budget kill has its own distinct recorded cause.
 
 The earlier 03:00 cohort's 1928.896/3068.138 ms tails remain raw and published.

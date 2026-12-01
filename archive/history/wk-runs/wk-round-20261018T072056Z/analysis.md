@@ -1,6 +1,6 @@
 # Whole-image round: apply admitted code and retain every first stop
 
-**Linked union3,282→3,286(+4);231 witnessed.** The cost study adds0 names;every checked new lane binding isreconciled by source run. Every name retains its checked source run. This union is across scoped contexts;largest common cohort remains2,518. [Names/sources](linked-delta.csv),[fixed endpoints](context.csv).
+**Linked union3,282→3,286(+4);231 witnessed.** The cost study adds0 names;every checked new workstream binding isreconciled by source run. Every name retains its checked source run. This union is across scoped contexts;largest common cohort remains2,518. [Names/sources](linked-delta.csv),[fixed endpoints](context.csv).
 
 Through published batch150,**9,664 matched originals:compiled5383→5476;own2536→2652;131 gains/15 losses**. [All first causes/own and load PCs](matched-functions-01.csv),[counts](matched-counts.csv),[every change](admission-changes.csv). Numbered matched parts≤1MB retain allrows. Canonical inputs,image/configuration/limits agree,but historical d3897 prediction interfaces and current e98bb published interfaces differ;this is not isolated compiler-rule credit. All-eBPF closure is unmeasured in the open-boundary census. The sole batch continues beyond this checkpoint.
 

@@ -16,7 +16,7 @@ Recognizing actual failure records and retaining the full raw log repairs the ob
 
 ## Decision and rule location
 
-The historical matcher was repaired. [AGENTS.md Execution evidence](../../AGENTS.md) owns real failures and checks that catch observed bugs; [design Measurement](../../docs/design.md) owns bounded execution evidence.
+The historical matcher was repaired. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real failures and checks that catch observed bugs; [design Measurement](../../docs/design.md) owns bounded execution evidence.
 
 ## Notice it early
 

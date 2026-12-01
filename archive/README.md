@@ -1,6 +1,6 @@
 # Retained records
 
-- [history/](history/README.md): earlier reasoning, detailed runs and retired implementation material.
+- history/: earlier reasoning, detailed runs and retired implementation material.
 - [lessons/](lessons/): retained lessons, reached from the living [lesson index](../docs/dev/lessons.md).
 - [experiments/](experiments/): the previous experiment archive and inactive subfolders, preserving their original family names.
 

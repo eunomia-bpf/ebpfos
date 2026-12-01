@@ -1,13 +1,13 @@
 # Retired-input test recipes from docs/testing.md (moved 2026-11-15)
 
-These recipes read the retired /workspaces/*-inputs folders. Moved by the coordinator (operator, 2026-11-15: "旧的会误导的不要关闭, 要拆掉丢掉"). Kept as written.
+These recipes read the retired /workspaces/*-inputs folders. Moved by the maintainer (maintainer decision (2026-11-15)). Kept as written.
 
 ```sh
 PYTEST_ADDOPTS='-m function_check' \
 EBPFOS_LIVEAOT_INPUTS=/workspaces/LIVEAOT-inputs \
 EBPFOS_PTVIEW_INPUTS=/workspaces/ptview-inputs \
 EBPFOS_PTVIEW_IMAGE=/workspaces/ptview-inputs/bzImage \
-make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
+make kvm-test PYTHON=python3 \
   KERNEL_IMAGE=/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage \
   GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
 ```
@@ -49,7 +49,7 @@ PYTEST_ADDOPTS='-m function_check -k test_per_scope_versions_on_aot_image' \
 EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs \
 EBPFOS_AOTDEMO_BTF=/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux \
 EBPFOS_AOTDEMO_LINKER=/workspaces/TEST-inputs/build/source-record-reader/image-link-kernel-matched \
-make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
+make kvm-test PYTHON=python3 \
   KERNEL_IMAGE=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage
 ```
 

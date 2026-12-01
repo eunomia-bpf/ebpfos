@@ -57,7 +57,7 @@ retain every case/context, successful guest exit and a clock-watchdog timeout.
 The original archive checksum passes and all raw is retained. This native
 diagnostic invokes no BPF compiler/verifier/JIT and establishes no general
 softirq latency, PREEMPT_RT result or component retirement proof. The paced
-hold durations are fixture timing. [AGENTS.md](../../AGENTS.md) owns evidence.
+hold durations are fixture timing. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence.
 
 ## Notice it early
 

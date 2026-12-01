@@ -89,7 +89,7 @@ Uniform workloads are cheap and cover every target but give all paths equal weig
 ## Decision and rule location
 
 Report the frequency-dependent comparisons and defer a general dispatch policy. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-skew/analysis.md) owns this control's scope; [Design P2–P4/P6/P9](../../docs/design.md) owns compiler semantics
-and performance; [AGENTS.md](../../AGENTS.md) owns evidence scope. No product
+and performance; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. No product
 or kernel change and no new product check.
 
 ## Notice it early

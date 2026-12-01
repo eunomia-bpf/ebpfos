@@ -27,7 +27,7 @@ or restored bindings with successful rollback. The control here withheld
 entries in a test schedule; it neither implements nor proves a concurrent
 compiled gate. No new verifier or product rule follows. The obligation remains
 in [Design Safety](../../docs/design.md), and prototype scope remains in
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 Related: [mutable binding during a live call](px1-rcu-publication-retirement.md),
 [native compensation limits](px1-notifier-robust-rollback.md).

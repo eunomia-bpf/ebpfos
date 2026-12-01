@@ -10,4 +10,4 @@ Use `/workspaces/canonical/20261006-2d3e88d9f/` directly. The historical trace c
 
 Raw: [results/m2-repin-2d3e88d-20261006.tar.gz](../../results/m2-repin-2d3e88d-20261006.tar.gz) (86 files). It includes the initial `SameFileError`: the report orchestrator now skips copying an already-retained library onto itself. The full handoff record preserves all prior pins, identities, failed attempts and corrected measurements.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#repin).
+Full technical record and rounds.

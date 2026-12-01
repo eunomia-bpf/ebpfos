@@ -74,7 +74,7 @@ Repeating samples of one load can understate the uncertainty relevant to
 component loading/replacement. Retaining actual JIT placement and sampling
 resident copies is a small diagnostic; it grants no admission or performance
 claim for real Linux functions. Current obligations stay in
-[design.md](../../docs/design.md) (P3/P6) and [AGENTS.md](../../AGENTS.md) (execution
+[design.md](../../docs/design.md) (P3/P6) and [CONTRIBUTING.md](../../CONTRIBUTING.md) (execution
 evidence); see also [performance attribution](performance-attribution.md).
 Raw: `results/proto-jit-load-placement-20261010/`, compressed.
 
@@ -382,7 +382,7 @@ inside costs; this is neither an isolated call price nor a kernel-wide ratio.
 The [repeated-load report and 23 CSVs](../experiments/proto/archive/loops/bpf-private-continuation-repeated-loads/README.md)
 retain all forty admissions, actual code addresses and each group/order sample.
 The existing [performance design](../../docs/design.md) owns measured cost; no compiler
-rule follows. The data-lane record's earlier pending assessment is superseded
+rule follows. The data-workstream record's earlier pending assessment is superseded
 by this completed producer, not another KVM run.
 
 #### Notice it early
@@ -823,7 +823,7 @@ Two lengths do not establish convergence, a preferred argument order or an
 isolated CPU cause. Rotations, history, placement and host scheduling/frequency
 remain uncontrolled. More repetitions can narrow a spread while changing its
 point ranking. This extends the same timing-attribution problem recorded above;
-no new product rule is introduced. The coordinator ends this measurement-method
+no new product rule is introduced. The maintainer ends this measurement-method
 series here; next prototypes address WK core verifier limits and list/tree
 writer construction facts rather than another timing refinement.
 

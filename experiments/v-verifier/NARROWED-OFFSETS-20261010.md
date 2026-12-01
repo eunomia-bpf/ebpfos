@@ -20,7 +20,7 @@ relative offsets through a numeric export. Native Linux boots separately on
 the canonical image; eBPF execution uses image #108 (`48cdc9785170`), with
 stock verifier limits unchanged. LLVM is 18.1.3.
 
-WK `035509` now reports 2,840 admitted bodies (+27 across all lanes), without
+WK `035509` now reports 2,840 admitted bodies (+27 across all workstreams), without
 attribution to this uncommitted rule. It also confirms the new
 `inat_get_avx_attribute` bounds regression; that repair takes priority next.
 The other three earlier V losses stop before their bodies at budgets;

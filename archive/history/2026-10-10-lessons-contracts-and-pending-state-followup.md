@@ -13,7 +13,7 @@ Raw: `results/lessons-contracts-and-pending-state-review-20261010/`. Compressed
 inventory, full delta bodies, changed-analysis reading scope, era-owner patches,
 publication membership and checks remain untracked and retained. The adjacent
 [CSV extract](2026-10-10-lessons-contracts-and-pending-state-followup.csv) records
-small audit counts. This lane ran no compiler or KVM guest, copied no canonical
+small audit counts. This workstream ran no compiler or KVM guest, copied no canonical
 IR/BTF/image, changed no product code and deleted no raw. Execution statements
 below cite each experiment owner's existing evidence.
 
@@ -131,8 +131,8 @@ Four related updates link the split obligations or retain scope:
 [retired-object recovery](../lessons/retired-assembly-object-image-recovery.md),
 [actual signature records](../lessons/signature-btf-records.md),
 [selected checkpoint limits](../lessons/partial-stock-cohort-scope.md), and
-[shared-checkout commits](../../docs/dev/lessons/shared-checkout-commits.md).
-The first lesson batch also captured another lane's index line before its
+shared-checkout commits.
+The first lesson batch also captured another workstream's index line before its
 `native-record-padding-and-debug-slices.md` target was committed. LS preserved
 the line, checked the owner's later
 [2f4a6c4d publication](https://github.com/eunomia-bpf/ebpfos/commit/2f4a6c4d94ccb9ac95eb5d0cc478c9c3b55b5d21)

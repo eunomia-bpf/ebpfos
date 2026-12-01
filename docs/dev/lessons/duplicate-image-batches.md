@@ -1,14 +1,14 @@
 # Competing whole-image batches caused memory pressure
 
-Owner lanes running their own image-wide batches multiply the memory and disk cost of the same canonical input and compete with the authoritative measurement.
+Owner workstreams running their own image-wide batches multiply the memory and disk cost of the same canonical input and compete with the authoritative measurement.
 
 ## What happened
 
-The starting lessons name V/P [574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) and U [92b72088](https://github.com/eunomia-bpf/ebpfos/commit/92b72088) as competing full-run evidence associated with OOM kills. [Implementation lane rules](../../../archive/history/2026-10-25-implementation-before-organization.md) now reserve full runs to WK. The [WK archive](../../../archive/history/2026-10-10-wk-whole-kernel-rounds.md) describes bounded LLVM readers, four-vCPU/4-GiB guests and sequential watcher benchmarks. The OOM attribution is inherited from the original index; this lane has not reproduced the kill.
+The starting lessons name V/P [574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) and U [92b72088](https://github.com/eunomia-bpf/ebpfos/commit/92b72088) as competing full-run evidence associated with OOM kills. [Implementation workstream rules](../../../archive/history/2026-10-25-implementation-before-organization.md) now reserve full runs to WK. The WK archive describes bounded LLVM readers, four-vCPU/4-GiB guests and sequential watcher benchmarks. The OOM attribution is inherited from the original index; this workstream has not reproduced the kill.
 
 ## Root cause
 
-Inference: each lane optimized its local confidence while paying the global parse/load cost again. Shared host resources made these runs interfere, even when the files were separate.
+Inference: each workstream optimized its local confidence while paying the global parse/load cost again. Shared host resources made these runs interfere, even when the files were separate.
 
 ## Options and trade-offs
 
@@ -32,7 +32,7 @@ match from the sole real watcher, PID 4042110. The correction changes no
 compiler/KVM result and starts no second whole-image run.
 
 TEST repeated the process-inventory trap on November3 while following the
-shared rung3 export. A different lane's QEMU exit was mistaken for the
+shared rung3 export. A different workstream's QEMU exit was mistaken for the
 rung3 guest reaching host finalization. A/B remained pending throughout; no
 passing execution was inferred. The recorded owner and exact `-kernel` argv
 identify the continuing guest correctly. The raw observation is
@@ -116,9 +116,9 @@ interruption separately from compiler, verifier and execution outcomes.
 A later Workspace start also removed the user-installed test dependencies.
 The source-module intake keeps the declared test requirements in the reusable
 `/workspaces/measure-inputs/test-python` environment, and focused controls pass
-there. Its updated native image passes KVM as well. The remaining lane full
-test was cancelled when the operator assigned full-suite runs to the
-coordinator; it supplies no completed full-suite verdict.
+there. Its updated native image passes KVM as well. The remaining workstream full
+test was cancelled when the maintainer assigned full-suite runs to the
+maintainer; it supplies no completed full-suite verdict.
 
 
 The completed October 30 startup PIC milestone exposed the opposite cadence

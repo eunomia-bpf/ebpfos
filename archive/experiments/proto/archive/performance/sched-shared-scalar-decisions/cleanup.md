@@ -9,5 +9,5 @@ region under this exact raw directory, removed only
 
 This retires the compressed derived work archive and completed raw outputs
 cited by the analysis, including the availability audit. No canonical IR,
-BTF, image, retained RT input or other lane output was removed. Active readers0;
+BTF, image, retained RT input or other workstream output was removed. Active readers0;
 owned `.build` trees0. The committed recipe reads retained inputs in place.

@@ -4,7 +4,7 @@ Completed WK `163930`: **18,309 compiled / 3,184 admitted / 2,872 closed**
 of 20,965 originals. Its sole admission/closure loss is U's `tk_xtime_add`;
 there is no new SC-owned loss. [Completed named delta/CSV](../../history/wk-runs/wk-20261012T163930Z-completed-name-delta.md).
 WK's sole native wave uses eleven imports; its admission/closure results remain
-pending. This lane runs only scoped checks.
+pending. This workstream runs only scoped checks.
 
 Regressions first: `use_tsc_delay`, `use_tpause_delay`, `use_mwaitx_delay`,
 `read_current_timer` still need their callback storage closed before encoding.
@@ -18,7 +18,7 @@ skipped native function data relocations. The provisional prototype repair
 reaches map ownership for one caller; no body admits. Materialize the stored
 identities before adding delay registrations or restoring encoding.
 
-After those regressions, APIC read/write retain the coordinator's priority,
+After those regressions, APIC read/write retain the maintainer's priority,
 then clock read. Counts overlap; they cannot be summed or treated as gains.
 
 | Barrier or nominal ops family | CORE roots | Original roots | WK compiled closures blocked |

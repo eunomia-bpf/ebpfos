@@ -33,7 +33,7 @@ and `tracefs_d_revalidate` also remain uncalled.
 The permission total is unchanged because newly compiled `current_time`
 stops at `ktime_get_coarse_real_ts64_mg`, and `proc_pid_lookup` now stops at
 `find_task_by_pid_ns` after its previous argument diagnostic. The splitter
-also includes concurrent lane I native ABI fallback changes (02945347 and
+also includes concurrent workstream I native ABI fallback changes (02945347 and
 6e83f223); the compiled gain is not attributed to the alias rule alone.
 
 ## Open problems and evidence
@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-providers-6531-20261006.tar.gz](../../results/u-providers-6531-20261006.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#providers-6531).
+Full technical record and rounds.

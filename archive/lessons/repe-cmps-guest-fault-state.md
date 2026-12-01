@@ -63,7 +63,7 @@ No product implementation or performance gain was measured.
 ## Decision and rule location
 
 The experiment remains outside product code. [Design P4 and KOperations](../../docs/design.md)
-own source fidelity; [AGENTS.md](../../AGENTS.md) owns truthful failures and
+own source fidelity; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful failures and
 execution evidence. The final diagnostic's passing checks do not turn the
 initial assertion into a pass or prove behavior on another platform.
 

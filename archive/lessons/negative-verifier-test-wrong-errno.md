@@ -40,7 +40,7 @@ Today's [design Verification, P3/P4 and Measurement](../../docs/design.md) requi
 
 ## Decision and rule location
 
-The historical plan and fixtures adopted the actual EACCES/EINVAL relation, with preflight evidence reported separately. [AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) owns real verifier identities and raw failures; [design Verification](../../docs/design.md) owns current admission. These codes remain scoped to the named old type/kernel, and today's source-faithful stock closure remains open. No new provenance registry or product gate is added.
+The historical plan and fixtures adopted the actual EACCES/EINVAL relation, with preflight evidence reported separately. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real verifier identities and raw failures; [design Verification](../../docs/design.md) owns current admission. These codes remain scoped to the named old type/kernel, and today's source-faithful stock closure remains open. No new provenance registry or product gate is added.
 
 ## Notice it early
 

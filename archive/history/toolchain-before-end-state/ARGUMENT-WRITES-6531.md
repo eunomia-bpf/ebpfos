@@ -44,7 +44,7 @@ admissions are substituted together for BusyBox. Guests use four vCPUs and
 The three observed denied callees (`avg_vruntime`, `d_flags_for_inode`,
 `set_tracefs_inode_owner`) now pass permission resolution. Their callers
 `place_entity`, `__d_instantiate` and `tracefs_permission` all then fail with
-**R1 must be referenced or trusted**. This is pointer-trust work for lane V;
+**R1 must be referenced or trusted**. This is pointer-trust work for workstream V;
 the upstream check is preserved. **Zero functions newly move past load**.
 No existing admission is lost. Eleven additional permission first failures
 are exposed elsewhere, giving the net increase of eight.

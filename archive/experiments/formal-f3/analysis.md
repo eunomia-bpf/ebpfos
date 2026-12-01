@@ -1,7 +1,7 @@
 # F3: three running-system instances
 
 One-buffer instances are merged in
-`f1b173a7cbbe0e04f28d850a9d884315f3100f23`, integrated with coordinator
+`f1b173a7cbbe0e04f28d850a9d884315f3100f23`, integrated with maintainer
 instructions by `ce720b79bed9e0be6c17f9057b554cefd3a1407d` before push.
 The host's `InPlaceHost.growth_epoch/return_epoch` prove actual joined
 transitions on the same heap. Source support, concrete format/defaults,
@@ -35,8 +35,8 @@ pass. Final frozen proofs and native conversion pass together in real KVM
 under `results/formal-inplace-instances/instances/`: formal=0
 inplace_records=0. The recovered F1 full repository suite is reused; only
 the movable formal project and example changed. Old fixtures were not
-replayed. The push race integrated coordinator commits without replacing
-pending W4 text or other lanes' index entries. F4 next names these checked
+replayed. The push race integrated maintainer commits without replacing
+pending W4 text or other workstreams' index entries. F4 next names these checked
 results, exactness conditions and remaining interfaces in the paper and
 supplied related-work positioning.
 
@@ -110,7 +110,7 @@ Test anchors/controls add no checks inside original leaves or Linux call paths.
 failed `test_native_kfunc_proto`: the isolated fixture lacked the hook enum
 and lookup stub now used by its extracted current kernel helper. The existing
 shared fixture correction passed its targeted retry and was landed separately
-as prerequisite `6a19fd489ff0dff7502bd71b2dac3c74f072155f`; other lanes' working
+as prerequisite `6a19fd489ff0dff7502bd71b2dac3c74f072155f`; other workstreams' working
 changes were preserved. Resuming `make test --old-file=host-test LIT_JOBS=8`
 passed all 346 supported compiler tests, with 201 unsupported. Initial host
 failure, successful retry and compiler completion are retained respectively in
@@ -616,4 +616,4 @@ It is not a formalization of every Linux instruction or arbitrary changed
 body. The general source map names each rule's counterpart and remaining
 obligations. Whole-kernel execution and arbitrary layout/weak-memory/compiler
 proofs are not silently credited to this instance. These are stated scope
-limits, not a reason to leave this lane's implementation undone.
+limits, not a reason to leave this workstream's implementation undone.

@@ -57,7 +57,7 @@ and give no general lifetime bound. [Execution limits](../../experiments/proto/a
 The [extractor](../../experiments/proto/archive/process-versions/tee-pipe-buffer-lifetime/extract.py)
 checks baseline changes and retains the initial failed source/traceback
 compressed under `results/px1-tee-pipe-buffer-lifetime-20261010a/`.
-The guest was not rerun. AGENTS.md owns honest execution reporting and
+The guest was not rerun. CONTRIBUTING.md owns honest execution reporting and
 preserving failed evidence; the design owns source lifetimes and safe
 switching. The duplicate short `px1-page-reference-count-is-not-queue-owner-count.md`
 record is consolidated here with its evidence retained, rather than giving

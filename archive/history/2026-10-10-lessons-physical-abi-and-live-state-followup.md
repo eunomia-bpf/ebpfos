@@ -5,7 +5,7 @@ from source `2288f209dbe7deb251c71462190a3d8d1bf27020` through
 [60ba6245403cd2a1b9049c9210621e55051517f6](https://github.com/eunomia-bpf/ebpfos/commit/60ba6245403cd2a1b9049c9210621e55051517f6).
 The [adjacent key CSV](2026-10-10-lessons-physical-abi-and-live-state-followup.csv)
 records scope and documentation checks. Review observations remain compressed
-in `results/lessons-physical-abi-and-live-state-review-20261010/`. This lane
+in `results/lessons-physical-abi-and-live-state-review-20261010/`. This workstream
 launched no compiler, verifier or guest. Producer executions cited below are
 existing evidence, not additional runs performed by the review.
 
@@ -104,9 +104,9 @@ files; parent history has 8,114 commits, including 5,056 dated October 6 onward,
 and 45 design revisions. These are membership counts. AGENTS, design and idioms
 have no delta changes. Current AGENTS and design were reread. Complete historical
 coverage follows the predecessor chain, [H1's register](before-2026-10-reading.md)
-and [H2's register](2026-10-01-to-06-reading.md), including stopped lanes and
+and [H2's register](2026-10-01-to-06-reading.md), including stopped workstreams and
 short earlier-workload files. Their later reporting qualifications and saved
-availability corrections add no executions. [M2's record](2026-10-10-m2-busybox-set-rounds.md)
+availability corrections add no executions. M2's record
 preserves evidence retirement without reconstructing absent raw. Static-call
 archive/registration assessments still distinguish timed-out partial output,
 missing pairing and pending field closure from successful compilation. The
@@ -139,5 +139,5 @@ checks establish no compiler semantics, stock admission or switching proof.
 Compressed raw retains membership, complete delta bodies, changed analyses,
 primary/patch scope, later index-only readings and actual checks. This analysis
 and its small CSV are pushed before any possible retirement. LS deletes no raw
-and copies no canonical IR, BTF or image. [AGENTS.md Execution evidence](../../AGENTS.md)
+and copies no canonical IR, BTF or image. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns retention and honest execution attribution.

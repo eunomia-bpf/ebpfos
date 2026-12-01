@@ -1,4 +1,4 @@
-# Indirect-call lane
+# Indirect-call workstream
 
 **Latest full matching oracle (2026-10-06): 839 compiled /26 admitted
 /26 substituted /23 running**, R compiler **5bc8fbae**, Linux **e8e943776**,
@@ -140,7 +140,7 @@ guest `7.1.8-00253-ge2aef8187f19-dirty`, GCC 13.3.0 / GNU ld 2.42,
 `#85` (2026-10-03 20:06:34 UTC). It uses that image's real native address table.
 The canonical Clang 18.1.3 image admits the fixture but syscall test-run returns
 `-524` (`ENOTSUPP`); raw `fixture-kvm-status-live/guest.log` records this.
-No kernel source, configuration or verifier limits were changed by lane I.
+No kernel source, configuration or verifier limits were changed by workstream I.
 
 
 The full paired 999-function census now reports **267 compiled / 96 stock-verifier
@@ -359,7 +359,7 @@ restart removed `/tmp/p-atomicxor8-20261003/`, including both original pinned
 image and LTO IR. Raw error:
 `results/i-indirect-20261004/canonical-rerun-attempt.log`. Available workspace
 images do not match the canonical image hash. The prior image and IR must be
-restored, or the measurement lane must establish a new matching-image cohort,
+restored, or the measurement workstream must establish a new matching-image cohort,
 before a valid full-set delta can be reported.
 
 Measured movement this run: **no new canonical measurement; last completed
@@ -502,7 +502,7 @@ diagnostics.
 The exact canonical image has been recovered at
 `.build/m2-busybox-canonical/image.bzImage`, SHA-256
 `65dcb7cd92d23fc92fd259ba1cb888f390c5dded187fde2adc1e973afc388d80`.
-The lane's rerun helper now uses M2's shared hash-checked cache. The canonical
+The workstream's rerun helper now uses M2's shared hash-checked cache. The canonical
 retry stops before compilation because the matching linked IR is still absent
 from both its original location and `linked-ir.bc` in the cache. Raw:
 `results/i-indirect-20261004/step9/canonical-rerun-attempt.log`.
@@ -587,7 +587,7 @@ composed-function gain is claimed yet**. The historical 999-cohort result was
 The interrupted Step 10 new-cohort whole-closure census never reached its KVM
 batches. It is excluded from totals; its retained diagnostics are compressed
 under `results/i-indirect-20261004/step10/current-canonical/`. There was no
-in-progress source edit when the coordinator reassigned this lane.
+in-progress source edit when the maintainer reassigned this workstream.
 
 The pinned cut control has 855 compiled / 140 admitted of 1,031. Its 178
 libbpf-open failures comprise 126 static `i_native_calls` descriptors, 51
@@ -737,7 +737,7 @@ gain is not selected.
 
 Measured movement: isolated data rule **+0 compiled / +0 admitted / +0
 composed gain** versus Step 11, and it was reverted. Tested-object selection
-**+0 compiled / +1 admitted / +0 composed gain** versus the coordinator's
+**+0 compiled / +1 admitted / +0 composed gain** versus the maintainer's
 868/198 selection. Composed BusyBox was not rerun; no new composed
 participation is claimed. Arena compatibility isolates; it does not verify.
 
@@ -772,7 +772,7 @@ or an exact-original-image claim. Source IR remains pinned `f696333e3`.
 
 Result: **867 compiled / 174 admitted**, with exactly the same admitted
 functions as V's updated selection. V independently added one admission
-after the coordinator's 867/173 table; lane I adds zero. Static-map first
+after the maintainer's 867/173 table; workstream I adds zero. Static-map first
 failures move **119 → 0**. Bad native-data relocation first failures move
 **53 → 68** because 15 were hidden behind the map error; missing extern
 BTF remains **29**. Of the former 119 rows, the next barriers are 52 emitted
@@ -1051,7 +1051,7 @@ compatibility provides isolation, not verification.
 Commit attribution: `6154c7b9` also captured P's concurrently staged XADD16
 emission fix and its report/test (five P paths). That shared-index contribution
 is documented in [`XADD16.md`](../p-planner/XADD16.md); it is not attributed to
-the native-global pass or this paired census. Subsequent lane commits explicitly
+the native-global pass or this paired census. Subsequent workstream commits explicitly
 limit committed paths. The encoder patch uses zero-context hunks to avoid
 whitespace diagnostics on embedded upstream context; its C changes are identical.
 
@@ -1217,7 +1217,7 @@ execution fixture. Per-case logs and emitted objects are in the archive.
 
 ## Step 20 — C++ typed-entry compiler (2026-10-05)
 
-The coordinator's `bf36c005` removed the product-path Python generators;
+The maintainer's `bf36c005` removed the product-path Python generators;
 `c2f61029` retires their frame/copy-in/writeback architecture. I reverted the
 unfinished native-object edit before switching tasks. The new
 `function_route/route_entry.cpp` emits a C-convention entry **in the source
@@ -1261,7 +1261,7 @@ oracles; no product caller imports them.
 
 Removal accounting: the six requested route modules had **1,700 committed
 Python lines** at `bf36c005^` (529 generate, 632 entry, 213 output, 178 field,
-93 refinement, 55 identity); the coordinator removed them, not this commit.
+93 refinement, 55 identity); the maintainer removed them, not this commit.
 Their former product generation now has **zero Python lines and zero regex
 uses** in this compiler. Legacy tests may still use their regex oracle. The
 new design retires the per-shape native stubs and copy-in/writeback behavior,
@@ -1363,7 +1363,7 @@ per-function logs and paired transitions are retained. No post-codegen repair
 is used.
 
 The deleted six-module product path had **1,700 Python lines / 119 regex call
-sites**. The coordinator removed those files in bf36c005; this continuation
+sites**. The maintainer removed those files in bf36c005; this continuation
 removes no additional Python. Replacement compiler product code has **0 Python
 lines / 0 regex uses**. S's current slot API still takes one verified context
 and a u32 result; arbitrary native argument/result entry invocation and the
@@ -1391,7 +1391,7 @@ decision tables, paired transitions, host diagnostics and successful objects
 remain in the compact directory. Unmeasured alternate-cut bitcode (2.4 GiB)
 was deleted; each measured variant retains one small build directory.
 
-At final status, removed legacy route Python names had reappeared as other-lane
+At final status, removed legacy route Python names had reappeared as other-workstream
 untracked files. Presence is not evidence of use: both frozen measured configs
 invoke C++ passes only, and neither imports those generators. I did not delete
 or stage shared untracked work. The raw observation is
@@ -1518,7 +1518,7 @@ separate dispatch fault service remain explicit L1 integration work.
 
 ### 2026-10-05: all typed-export objects open through libbpf
 
-Coordinator priority: R's 784 compiled typed-export objects all stopped at
+Maintainer priority: R's 784 compiled typed-export objects all stopped at
 host open (681 typed-export section, 68 native-global section relocation,
 35 missing extern BTF declarations). The previous unfinished native-lease
 prototype was reverted without changing S's work. No deleted Python
@@ -1600,7 +1600,7 @@ changes. All **784/784** rebuilt objects open with libbpf v1.8 and one
 TRACING/FENTRY root. Raw comparison/audit/configuration are under
 `results/i-typed-slot-20261005/cohort/`; the same objects are ready for R in
 the reused `.build/i-indirect/entry-preserved-cohort/objects/` directory.
-Full-cohort admission/running remain unmeasured by this lane; the focused
+Full-cohort admission/running remain unmeasured by this workstream; the focused
 native typed-entry running count is **one**. Indirect/static dispatch
 is unchanged; the 218-site candidate inventory remains median 16, max 1,370.
 No product-path Python generators or regex were restored, invoked or added.
@@ -1608,8 +1608,8 @@ No product-path Python generators or regex were restored, invoked or added.
 Owned obsolete object/IR copies were pruned from five archived host/previous-
 cohort results, retaining raw logs, reports and execution output; unused
 kernel link intermediates were removed. Roughly 1.1 GB was reclaimed. Other
-lanes continue building on the shared volume, which remains above the 80%
-target; no other lane files were removed. Product-path Python and regex
+workstreams continue building on the shared volume, which remains above the 80%
+target; no other workstream files were removed. Product-path Python and regex
 removed in this step: **0 / 0**, added/restored/invoked: **0 / 0 / 0**.
 
 ## Step 30 — resolve callback identities in the instrumented runtime
@@ -1714,9 +1714,9 @@ M2 recovers two serial-interleaved compressed load frames with verified gzip
 CRCs before R completes composition. I independently recaptures the two
 exact objects in KVM, confirming both rejections. R's original wire/decoded
 stock and composed logs remain under `results/r-unified-a306-20261005/`;
-lane summary, candidate inventory, 44-address comparison and independent
+workstream summary, candidate inventory, 44-address comparison and independent
 recaptures are under `results/i-global-var-btf-20261005/`. Obsolete owned source
-and build copies are deleted, reclaiming about **3 GB**; no other lane output
+and build copies are deleted, reclaiming about **3 GB**; no other workstream output
 is removed. No product-path Python/regex added, restored or invoked.
 
 Completed-round movement: **compiled +28 / admitted +5 / substituted +5 /
@@ -1734,7 +1734,7 @@ Removed the obsolete `.build/i-indirect/` fixture/cohort copies, the previous
 unpatched pahole diagnostic build, completed guest roots and unused copied
 images. No active process referenced those owned build paths. The production
 encoder remains in `.build/pahole-globals/`; one small BTF diagnostic directory
-is retained in `.build/i-native-btf/`. No other lane output or edit is touched.
+is retained in `.build/i-native-btf/`. No other workstream output or edit is touched.
 This step reclaims roughly **0.85 GiB** of owned builds and result copies.
 
 All **69 files** in the completed global-BTF result directory are preserved in
@@ -1742,7 +1742,7 @@ All **69 files** in the completed global-BTF result directory are preserved in
 extracted. Every archived regular file was compared byte-for-byte by SHA256
 before deleting the extracted directory. Historical result paths in Step 31
 and [GLOBAL-VAR-BTF.md](GLOBAL-VAR-BTF.md) now name archive members. Shared disk
-usage is approximately **80%** after concurrent lane cleanup.
+usage is approximately **80%** after concurrent workstream cleanup.
 
 A libbpf binary-BTF read of M2's newer `26081f95a` image confirms **8,815 VARs**.
 Its unchanged-object control still reports 43 missing-variable rows and 44 old
@@ -2461,7 +2461,7 @@ No kernel, verifier or limit changes; product-path Python/regex added zero.
 A paired full 990-root compile/load/compose round follows with the original
 matching 636 image and frozen recipe, changing only this compiler pass. The
 current a402/1,017 cohort is separate and R/M2 are rebuilding it. Latest
-completed lane counts remain **763 compiled /21 admitted /21 bound /20 clean
+completed workstream counts remain **763 compiled /21 admitted /21 bound /20 clean
 running**. Measured movement so far: **0 /0 /0 /0**; no inference from the
 host or focused fixture is credited to the main metric.
 
@@ -2579,7 +2579,7 @@ matching 992-source build/load/composition remains M2/R's ongoing round;
 no full-cohort extrapolation is made from these ten cases.
 
 Measured movement this test-only step: **compiled +0 /admitted +0 /clean
-running +0**. Latest completed lane full result remains **764 /21 /19**;
+running +0**. Latest completed workstream full result remains **764 /21 /19**;
 the ten-case admission diagnostic is **10 built /0 admitted /uncomposed**.
 
 ## Step 46 — current-image variable and address handoff
@@ -2619,7 +2619,7 @@ one reused active build variant remains. No large IR or image was copied into
 results. Product-path Python/regex added or restored: **zero**.
 
 Measured movement for this diagnostic-only step: **compiled +0 /admitted
-+0 /bound +0 /clean running +0**. Latest completed lane full count remains
++0 /bound +0 /clean running +0**. Latest completed workstream full count remains
 **764 /21 /21 /19**; matching 992-source admission and running counts are
 unmeasured until M2/R completes that round.
 
@@ -2838,7 +2838,7 @@ A paired **38-root** trial uses the frozen **db39** C++ recipe and its exact
 matching generated native image. Whole-program extraction is queued under
 the shared `kernel-build.lock` behind active M2/S builds. Raw ongoing
 diagnostics are `results/i-codegen-20261006/`; the single owned active variant
-is `.build/i-codegen`. No kernel build or KVM duplicates those lanes. The
+is `.build/i-codegen`. No kernel build or KVM duplicates those workstreams. The
 full unified compile/load measurement follows the trial; no result is claimed
 before it completes. Current measured totals stay **790 compiled /22 admitted
 /21 running**, movement so far **+0 /+0 /+0**.

@@ -12,7 +12,7 @@ so a later 04-isolation image holds both and this fragment is a route selector,
 not a precondition.
 
 Built in place by the one build path; no candidate stage and no second image
-(operator, 2026-11-15: one image at any time). Boot log and receipt:
+(maintainer, 2026-11-15: one image at any time). Boot log and receipt:
 `raw/aot-candidate-boot/candidate-boot.json`, run log
 `raw/steps-per-object-20261115/config.log`.
 

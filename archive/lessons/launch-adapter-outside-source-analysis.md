@@ -26,7 +26,7 @@ The [source repair and fixture](https://github.com/eunomia-bpf/ebpfos/commit/84e
 
 ## Decision and rule location
 
-The historical source pipeline integrated the adapter before analysis and retained the remaining rejection. [Design Compilation, compiled runtime and Bootstrap](../../docs/design.md) owns complete compiled source; [AGENTS.md Safety invariant](../../AGENTS.md) owns unchanged stock semantics. Complete bootstrap/root pointer contracts remain open; the retired merged private executor is not a product path.
+The historical source pipeline integrated the adapter before analysis and retained the remaining rejection. [Design Compilation, compiled runtime and Bootstrap](../../docs/design.md) owns complete compiled source; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock semantics. Complete bootstrap/root pointer contracts remain open; the retired merged private executor is not a product path.
 
 ## Notice it early
 

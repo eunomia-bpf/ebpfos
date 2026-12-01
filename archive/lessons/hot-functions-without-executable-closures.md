@@ -16,7 +16,7 @@ Counting emitted instructions is a useful structural diagnostic but cannot measu
 
 ## Decision and rule location
 
-[Design Measurement and Performance](../../docs/design.md) separate compilation, named admission, closure completion and execution. [AGENTS.md](../../AGENTS.md) owns honest raw failures; the [whole-image plan](../../docs/implementation.md) supplies the order of work.
+[Design Measurement and Performance](../../docs/design.md) separate compilation, named admission, closure completion and execution. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw failures; the [whole-image plan](../../docs/implementation.md) supplies the order of work.
 
 ## Notice it early
 

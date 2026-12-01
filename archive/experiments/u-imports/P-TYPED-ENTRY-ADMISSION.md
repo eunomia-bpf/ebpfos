@@ -1,6 +1,6 @@
 # Typed entry admission from P's x86 IR (2026-10-02)
 
-P's 37-object cut leaves three Lane U ELFs after transitive C compile-in.
+P's 37-object cut leaves three Workstream U ELFs after transitive C compile-in.
 The prior guest run loaded no BPF program: `bad_file_open` was an untyped
 `.text` entry, while `debugfs_noop_file_operations` and
 `tracefs_file_operations` were map-only objects. Raw baseline:

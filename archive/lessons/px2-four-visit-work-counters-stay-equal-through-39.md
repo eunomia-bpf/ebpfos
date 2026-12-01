@@ -65,7 +65,7 @@ unchanged. No bound is imposed on Linux.
 ## Decision and rule location
 
 Keep this as a prototype fact. [Design](../../docs/design.md) owns faithful compilation
-and the current verifier rules; [AGENTS.md](../../AGENTS.md) owns real execution
+and the current verifier rules; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real execution
 evidence. [The placement lesson](px2-four-remainder-last-admits-with-more-stack.md)
 records the preceding source-shape comparison. No generic lowering or WK fix follows.
 

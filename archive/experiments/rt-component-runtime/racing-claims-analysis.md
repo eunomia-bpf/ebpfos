@@ -116,7 +116,7 @@ with Clang/LLD 18.1.3, image SHA256
 `1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08`.
 Runtime C and original source use the retained project LLVM compiler; the C++
 bootstrap uses libbpf's C API. Canonical IR, BTF and images are read in place.
-No whole-image batch runs in this lane.
+No whole-image batch runs in this workstream.
 
 Workload traces record 8,958/11,140 native/compiled Linux allocator calls,
 including 5,366/7,491 BusyBox calls, with no recorded `LOST`. Those workload

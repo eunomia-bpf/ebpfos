@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-time-write-closures-20261007.tar.gz (record)](../../history/data/u-time-write-closures-20261007.tar.gz.md), `results/u-time-write-closures-20261007`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#time-write-closures).
+Full technical record and rounds.

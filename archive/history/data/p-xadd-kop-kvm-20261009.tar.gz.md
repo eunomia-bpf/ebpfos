@@ -1,6 +1,6 @@
 # p-xadd-kop-kvm-20261009.tar.gz
 
-Original raw: `results/p-xadd-kop-kvm-20261009.tar.gz` (2026-10-09, lane P). No new execution.
+Original raw: `results/p-xadd-kop-kvm-20261009.tar.gz` (2026-10-09, workstream P). No new execution.
 
 Historical XADD32/64 control: the saved summary reports 1,024 separate native/eBPF paired cases, zero differences and successful stock/canonical stock loads. Observables are old words, wrapping sums and unchanged neighboring fields, for LOCK accesses with and without compiler memory clobbers. The qword descriptor mode omits IR alignment facts. A deliberately misaligned word was rejected; its admission log retains `write_closure_driver` load failure `-EACCES`.
 

@@ -67,7 +67,7 @@ has not been measured here. No source bound is imposed on Linux.
 ## Decision and rule location
 
 Keep this as a fixture/compiler/verifier fact. [Design](../../docs/design.md) owns
-faithful compilation and the current verifier rules; [AGENTS.md](../../AGENTS.md)
+faithful compilation and the current verifier rules; [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns real execution evidence. [The preceding lesson](px2-four-visit-work-counters-stay-equal-through-39.md)
 records equal work counters through 39. No generic lowering or WK fix follows.
 

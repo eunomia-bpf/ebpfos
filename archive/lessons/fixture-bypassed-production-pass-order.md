@@ -43,7 +43,7 @@ Direct helper fixtures are inexpensive and isolate a compiler rule, but need a s
 
 ## Decision and rule location
 
-The historical stack route was repaired; allocation authority and BusyBox admission were still open. [Design P2/P4 and Measurement](../../docs/design.md) owns the real compiler route; [AGENTS.md Execution evidence](../../AGENTS.md) keeps diagnostics bounded. The v70 helper selection is the historical decision; complete-pass interactions, source pointer authority and the compiled BusyBox kernel remain open. Reusing this one unchanged operation must retain the original guest context and its bounded claim. [Recorded repair and limits](https://github.com/eunomia-bpf/ebpfos/blob/871b83bc5aba8468eb7fd3400a8869c3b6fc7b28/results/llvm-stack-copy-preservation-20260908-v70/review.md).
+The historical stack route was repaired; allocation authority and BusyBox admission were still open. [Design P2/P4 and Measurement](../../docs/design.md) owns the real compiler route; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps diagnostics bounded. The v70 helper selection is the historical decision; complete-pass interactions, source pointer authority and the compiled BusyBox kernel remain open. Reusing this one unchanged operation must retain the original guest context and its bounded claim. [Recorded repair and limits](https://github.com/eunomia-bpf/ebpfos/blob/871b83bc5aba8468eb7fd3400a8869c3b6fc7b28/results/llvm-stack-copy-preservation-20260908-v70/review.md).
 
 ## Notice it early
 

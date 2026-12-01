@@ -45,7 +45,7 @@ The existing borrowed-result and Boolean KVM items also passed on the candidate 
 
 ## Cleanup and next step
 
-All owned builds, replays and tests finished. Memory was checked before the heavy kernel build (25 GiB available); only one owned kernel build ran. Preparation uses two workers and class guests use 2048 MiB with the existing shared guard. Composing regressions waited until 12 GiB was available. No other lane's jobs or scratch were stopped or removed.
+All owned builds, replays and tests finished. Memory was checked before the heavy kernel build (25 GiB available); only one owned kernel build ran. Preparation uses two workers and class guests use 2048 MiB with the existing shared guard. Composing regressions waited until 12 GiB was available. No other workstream's jobs or scratch were stopped or removed.
 
 The previous VABI scratch was already absent when this turn began. After completion, no process FD/cwd/executable or prepared payload depended on /var/tmp/vabi-nullable; the completed directory was removed. **Reclaimed this turn: 801161216 allocated bytes.** Earlier-turn deletion and eviction losses are excluded. Reusable VABI inputs are 9.3 GiB, below 15 GiB; named images, binaries, prepared inputs, archived sources and deciding receipts remain.
 

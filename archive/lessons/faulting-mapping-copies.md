@@ -1,6 +1,6 @@
 # Faulting mapping copies
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="px1-mapping-copy-alignment"></a>
 <a id="px1-mapping-copy-alignment--destination-alignment-changes-bytes-retained-after-native-copy-retry"></a>
@@ -69,7 +69,7 @@ separate semantics argument, not a universal byte-boundary assumption.
 Native writers independently retained code/data here; code retirement and
 entry-level replay were not tested.
 
-[Design.md](../../docs/design.md#what-is-proven-and-how) owns faithful lowering and the distinction between preserved Linux lifetime discipline and proven memory properties. [AGENTS.md](../../AGENTS.md) owns execution-evidence scope. The [prototype analysis](../../experiments/proto/archive/process-versions/mapping-copy-alignment/analysis.md) is the observation record; no product compiler rule changed.
+[Design.md](../../docs/design.md#what-is-proven-and-how) owns faithful lowering and the distinction between preserved Linux lifetime discipline and proven memory properties. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution-evidence scope. The [prototype analysis](../../experiments/proto/archive/process-versions/mapping-copy-alignment/analysis.md) is the observation record; no product compiler rule changed.
 
 <a id="px1-mapping-copy-alignment--notice-it-early"></a>
 ## Notice it early
@@ -512,7 +512,7 @@ parsing view. LS maintains the lesson index.
 The native setup is Linux #63, GCC 13.3.0 and QEMU 8.2.2 in four-vCPU KVM.
 Its adjacent CSV has 64 rows, 314 columns and 101,246 bytes. The report
 separates original console evidence, host disassembly and recovered parsing
-view; this lane ran no guest or instruction-level experiment.
+view; this workstream ran no guest or instruction-level experiment.
 
 <a id="px1-mapping-copy-prefix-refault--notice-it-early"></a>
 ## Notice it early
@@ -716,7 +716,7 @@ short. File pins kept the entered callback available but did not preserve
 its mapping. Native writers independently retained code/data; actual code
 retirement and entry-level replay were not tested.
 
-The source padding policies remain in Linux's uaccess implementation, inspected by the [analysis](../../experiments/proto/archive/process-versions/mapping-copy-short/analysis.md); [design.md](../../docs/design.md#what-is-proven-and-how) owns faithful lowering, and [AGENTS.md](../../AGENTS.md) owns honest execution evidence. No product rewrite or universal API correction follows from this bounded discrepancy.
+The source padding policies remain in Linux's uaccess implementation, inspected by the [analysis](../../experiments/proto/archive/process-versions/mapping-copy-short/analysis.md); [design.md](../../docs/design.md#what-is-proven-and-how) owns faithful lowering, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution evidence. No product rewrite or universal API correction follows from this bounded discrepancy.
 
 <a id="px1-mapping-copy-short--notice-it-early"></a>
 ## Notice it early

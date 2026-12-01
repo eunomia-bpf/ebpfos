@@ -7,24 +7,24 @@
 
 # Declared native set
 
-Operator decision, 2026-10-12:
+Maintainer decision, 2026-10-12:
 
 > “按我说的做” — “先不要上限” — “也不需要报两套数字, 最好这个 声明过的原生集合 不超过 200 个函数” — “不要改原文”
 
-This is the plan for the current stage (operator: “补充说明这是目前的阶段性方案,
+This is the plan for the current stage (maintainer: “补充说明这是目前的阶段性方案,
 后面在思考如何进一步做”); how to go further from here will be decided later.
 
 This page records the decision on its own; the existing documents keep their
 wording. Where they say that native code and eBPF do not coexist, this page
-is the operator's later decision for the functions listed below.
+is the maintainer's later decision for the functions listed below.
 
-Operator, 2026-10-13: register the remaining declarations in one generic
+Maintainer, 2026-10-13: register the remaining declarations in one generic
 BTF-driven step and one image, list failed entries, then repair the largest
 caller failure class. Entries need no separate study or family differential.
 
-## Open boundary for BusyBox (operator decision, 2026-10-14)
+## Open boundary for BusyBox (maintainer decision, 2026-10-14)
 
-Operator: “进展? 解释一下?” — “为啥还差这么多?? 是不是路径不对?” — chose “放开，先测再推”
+Maintainer: “进展? 解释一下?” — “为啥还差这么多?? 是不是路径不对?” — chose “放开，先测再推”
 (open the native boundary; measure first, then push).
 
 Why. WK's worklist (`archive/history/wk-runs/wk-20261013T184705Z-busybox-worklist/`)
@@ -45,14 +45,14 @@ Decision for this stage:
   form is admitted. The 200-function target does not apply to these entries.
 - BusyBox metric: the number of the 1,012 BusyBox-executed functions that run
   as verified eBPF, where every call goes either to admitted eBPF or to a
-  registered native function. Indirect calls use the checked L1 dispatch described below (operator, 2026-10-15).
+  registered native function. Indirect calls use the checked L1 dispatch described below (maintainer, 2026-10-15).
 - Measure first: run one scoped check of the 1,012 functions with the open
   boundary. WK's whole-image run adopts the boundary only after that result
   is published.
 - Native bodies keep Linux's own safety. The boundary checks types,
   nullability, trusted pointers, references and sizes at every call.
 
-Lanes. P generates the registration from BTF in one image, with no
+Workstreams. P generates the registration from BTF in one image, with no
 per-entry tests, and scales it past any registration capacity limit. WK
 generates the boundary list and runs and publishes the scoped measurement,
 including the causes for the functions that still fail. U, V and SC take the
@@ -60,7 +60,7 @@ largest failure groups among the 1,012 functions. RT switches admitted
 BusyBox functions.
 
 
-## Whole-image own-body measurement (operator, 2026-10-17)
+## Whole-image own-body measurement (maintainer, 2026-10-17)
 
 Measure all 20,965 canonical original bodies independently with the latest
 compiler and the content-addressed caches. Every callee outside the measured
@@ -73,7 +73,7 @@ its real KVM receipt is available and refresh after compiler rules land.
 This own-body measurement does not establish compiled closure or execution at
 the original entry; keep those results separate.
 
-## Whole-subsystem cuts (operator, 2026-10-15)
+## Whole-subsystem cuts (maintainer, 2026-10-15)
 
 The target is the entire scheduler, `kernel/sched` (827 original functions).
 The optional next scope is VFS core, `fs/*.c` (1,684). Every inside original
@@ -213,7 +213,7 @@ SC keeps indirect/code-value closure.
 
 ## Assembly in this stage
 
-Operator, 2026-10-12: “kprog / koperation 的要不先不急着做, 这些涉及底层汇编的先用
+Maintainer, 2026-10-12: “kprog / koperation 的要不先不急着做, 这些涉及底层汇编的先用
 kfunc 替代? 顶部的系统逻辑用 ebpf”. In this stage no new KOperations are
 built: functions whose bodies are low-level assembly (inline or in .S files)
 are provided as kfuncs from the declared set, and the system logic above
@@ -221,7 +221,7 @@ them is compiled to eBPF. KOperations already landed stay as they are.
 
 ## How entries are chosen
 
-- Primary candidates (operator, 2026-10-12: “有些底层的函数可以用 kfunc 代替” —
+- Primary candidates (maintainer, 2026-10-12: “有些底层的函数可以用 kfunc 代替” —
   “就是和硬件打交道的汇编的那些”): functions whose bodies talk to hardware
   through assembly: interrupt-flag changes, control and descriptor-table
   registers, MSRs, port I/O, the user-access window, trap instructions,
@@ -231,7 +231,7 @@ them is compiled to eBPF. KOperations already landed stay as they are.
   small native function and registered, without rewriting it.
 - From WK's blocking-callee ranking: functions that block the most
   compiled functions and whose eBPF form is not admitted yet.
-- Each entry records the function, the current blocking cause, and the lane
+- Each entry records the function, the current blocking cause, and the workstream
   that owns its eBPF form. An entry leaves the set when its eBPF form is
   admitted.
 
@@ -418,7 +418,7 @@ Saved canonical sysinfo still requires the early boundary; WK next image `1cebc9
 | APIC mask-all-but-self binding (`__SCT__apic_call_send_IPI_mask_allbutself`) | 12,862 compiled roots blocked in WK `212637`; original selected-driver mask dispatch excluding this CPU | SC |
 | `native_save_fl` | IRQ flags read: original existing .S body; registered-image differential passes, WK callers pending | P (SC prototype/dispatch) |
 | `iret_to_self` | Original self-IRET serialization sequence; seven PUSH callers in WK `084455Z`, exact inline-frame import | P (SC prototype/dispatch) |
-| `__default_send_IPI_dest_field` | Original xAPIC ICR destination/vector writes and completion wait; WK BusyBox next-layer scalar-access blocker (coordinator: 845 paths; saved 084455Z: 840) | P / V / SC |
+| `__default_send_IPI_dest_field` | Original xAPIC ICR destination/vector writes and completion wait; WK BusyBox next-layer scalar-access blocker (maintainer: 845 paths; saved 084455Z: 840) | P / V / SC |
 | `__default_send_IPI_shortcut` | Original xAPIC shorthand IPI write and NMI wait selection; 838 saved WK BusyBox paths | P / V / SC |
 | `apic_mem_wait_icr_idle` | Original xAPIC ICR completion polling; 838 saved WK BusyBox paths | P / V / SC |
 | `apic_mem_wait_icr_idle_timeout` | Original xAPIC bounded NMI ICR completion polling with retry accounting; 840 saved WK source paths | P / V / SC |
@@ -828,7 +828,7 @@ adds the original single-CPU trampoline to the shared list. A generic count
 contract carries the actual C configuration into BTF; two unchanged original
 callers load, eleven controls pass, and WK whole-image acceptance is pending.
 
-## Checked indirect calls (operator, 2026-10-15; PoC)
+## Checked indirect calls (maintainer, 2026-10-15; PoC)
 
 The current class mechanism uses a typed L1 entry, checking a kernel function's
 BTF prototype and its native C ABI catalog before the call. The first eight entries below are the original PoC exports (unregistered

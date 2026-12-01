@@ -17,7 +17,7 @@ Setup: LLVM/Clang 18 with the existing production effects build command, retaine
 | Final focused source/context units | Pass, 22.10 s | `unit.log` |
 | Final real KVM IRQ/resource metadata checks | Pass, 14.79 s | `kvm.log`, `kvm/` |
 
-Raw output remains under `results/verifier-f8-ternary-values`. Baseline/final source, facts, types, derived certificates and ordinary/observed LLVM, together with guest checker source/binaries, remain under `/workspaces/VERIFIER-inputs/build/f8-ternary-value-inputs`. Existing ordinary/observed LLVM equality passes. Tools were replaced in place; there were no superseded extra lane build directories to remove and no raw results were deleted. Final focused unit and KVM checks completed before commit.
+Raw output remains under `results/verifier-f8-ternary-values`. Baseline/final source, facts, types, derived certificates and ordinary/observed LLVM, together with guest checker source/binaries, remain under `/workspaces/VERIFIER-inputs/build/f8-ternary-value-inputs`. Existing ordinary/observed LLVM equality passes. Tools were replaced in place; there were no superseded extra workstream build directories to remove and no raw results were deleted. Final focused unit and KVM checks completed before commit.
 
 KVM executes the unchanged C metadata checker only. No source/native/BPF IRQ or lock body, physical flags instruction, privileged CLI/STI, AOT execution or new eBPF verifier endpoint executes in this experiment. Rejection and absence-of-certificate controls are source assertions or metadata checker results, not unsafe body execution. There is no kernel/gitlink, verifier/JIT, runtime checker, tier, budget or compiler-lowering change.
 

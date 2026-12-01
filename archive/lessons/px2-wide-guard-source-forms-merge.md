@@ -93,7 +93,7 @@ This answers a compiler fact about these exact forms and toolchain;
 it is not a generic lowering, WK gain or proof of a global admission
 threshold. A next control can study countdown progress while retaining
 the full visit count, command order and circular cursor semantics.
-[AGENTS.md](../../AGENTS.md) and [design](../../docs/design.md) own current rules.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design](../../docs/design.md) own current rules.
 
 The README analyzes raw `results/proto-bpf-loop-wide-guard-form-20261010/`,
 retaining 115 gzip files (4,157,402 bytes), including seven executed source

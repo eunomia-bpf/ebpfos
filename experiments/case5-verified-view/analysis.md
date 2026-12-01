@@ -297,7 +297,7 @@ every arm queued through it after the file was removed was dead on arrival. The
 default now resolves the prepared disk and raises if none is found, so a missing
 disk names itself instead of costing three boots.
 
-Named bug, so the operator's rule allows the re-run. The matched three-arm set
+Named bug, so the maintainer's rule allows the re-run. The matched three-arm set
 has to be re-queued; all previous inside/outside numbers stand only as the
 8-program, unmatched-memory observations already recorded above.
 

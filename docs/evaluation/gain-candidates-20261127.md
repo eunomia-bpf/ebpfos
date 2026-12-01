@@ -1,6 +1,6 @@
 # 真实应用收益候选：非 eBPF 的内核改动
 
-2026-11-27，USECASE。依据协调者18:58/18:59 UTC转达的 operator 原话，所有以 eBPF 实现的工作均为反例，不作为候选来源。调度、页缓存、预读和 fault 策略不在此次范围。这里只检索论文、补丁和当前源码；没有为这些候选编译、启动或测量。协调者先选，再实施。已经获准的 Redis GET 五对2097独立继续，不从文献最大倍数推导其收益。
+2026-11-27，USECASE。依据协调者18:58/18:59 UTC转达的 maintainer 原话，所有以 eBPF 实现的工作均为反例，不作为候选来源。调度、页缓存、预读和 fault 策略不在此次范围。这里只检索论文、补丁和当前源码；没有为这些候选编译、启动或测量。协调者先选，再实施。已经获准的 Redis GET 五对2097独立继续，不从文献最大倍数推导其收益。
 
 ## 排序及可以承诺的证据
 
@@ -78,13 +78,13 @@
 
 建议协调者优先选1的完整native buffer/协议机制或2的内核copy子集；4作为1的后续小组件，不独立叠乘收益。3和5需先明确可由现有单组件覆盖的范围。不得据本文件直接改应用/基准/镜像、切新内核、增加helper/运行时或启动候选测量。已有Redis2097的结果只由其原五对实际数据和预写中位规则决定。
 
-## Coordinator selection (2026-11-27 ~19:25 UTC)
+## Maintainer selection (2026-11-27 ~19:25 UTC)
 
 - Selected first: candidate 3, the UKL-style syscall shortcut for the Redis process. The image already dispatches system calls through a per-task table (item 12 disassembly check, f66439a2ea), so a specialised read/write path for Redis's TCP sockets can be published to the Redis task or cgroup alone while every other process keeps the stock path; replacing the syscall dispatch itself is outside any eBPF hook. Source gain: Redis/memtier throughput +26%, p99 −22% (EuroSys 2023), of which the syscall shortcut is one part.
 - Not possible on the frozen image: candidates 1 and 4 (SMC): the configuration has no CONFIG_SMC, so the subsystem is absent; kept as references.
 - Candidate 2 (Copier kernel subset) next if 3 gives its number; 5 does not match the local workloads.
 
-## Coordinator selection 2026-11-28 03:18Z: static HTTP receive path
+## Maintainer selection 2026-11-28 03:18Z: static HTTP receive path
 
 The next selected application is nginx hot static GET, following the non-eBPF in-kernel HTTP lineage. Linux 2.5.30's [official changelog](https://www.kernel.org/pub/linux/kernel/v2.5/ChangeLog-2.5.30) records removal of kHTTPD. TUX must be distinguished: its author explicitly described it as [out of tree by choice in January 2005](https://lkml.iu.edu/0501.0/1738.html), rather than a second mainline removal. The author also [described TUX as a kernel networking testbed in 2001](https://lkml.iu.edu/0104.3/0814.html); this history is no prediction of our speedup. Implement only one existing-producer component and measure the retained nginx/wrk workload. Protocol scope and the prewritten five-pair median rule are in experiments/usecases/uc1-specialized/nginx-http-20261128/plan.md. Redis's exact fixed read-only scope is recorded in its scope.md.
 
@@ -96,7 +96,7 @@ Concrete app boundary: the artifact's [GET build script](https://raw.githubuserc
 
 The inspected [kernel-send TCP implementation](https://raw.githubusercontent.com/SJTU-IPADS/copier/kernel-send/net/ipv4/tcp.c) still reaches skb_copy_to_page_nocache in tcp_sendmsg_locked; its [socket helper](https://raw.githubusercontent.com/SJTU-IPADS/copier/kernel-send/include/net/sock.h) still invokes copy_from_iter_full in the ordinary route. Therefore replacing the ordinary TCP body alone is not evidence that the artifact's asynchronous GET service has been ported. The custom service's exact kernel syscall/worker/queue/cancellation closure still needs to be traced before naming an executable subset. This is an inspection limit, not proof that every transparent kernel implementation is impossible.
 
-Selection question: under unchanged Redis7.2.5/256-byte workload and frozen image, consider only a transparent kernel-copy subset that retains ordinary write buffer lifetime, fault/partial-copy results, ordering and completion semantics. It must identify how work is submitted/completed and how queued callbacks are drained before withdrawal, without requiring the application's custom syscall606 or its synchronization calls. The original modified-app/large-value gains do not establish a benefit for that subset. No new gain percentage is assigned, no source component is proposed as already runnable, and no measurement starts before coordinator selection. Current live-switch and simultaneous-scope observations remain the priority.
+Selection question: under unchanged Redis7.2.5/256-byte workload and frozen image, consider only a transparent kernel-copy subset that retains ordinary write buffer lifetime, fault/partial-copy results, ordering and completion semantics. It must identify how work is submitted/completed and how queued callbacks are drained before withdrawal, without requiring the application's custom syscall606 or its synchronization calls. The original modified-app/large-value gains do not establish a benefit for that subset. No new gain percentage is assigned, no source component is proposed as already runnable, and no measurement starts before maintainer selection. Current live-switch and simultaneous-scope observations remain the priority.
 
 ## Copier 发送闭包定位（2026-11-28，供协调选择）
 

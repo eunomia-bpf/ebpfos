@@ -18,7 +18,7 @@ Removing all stack intrinsics would be easy and wrong for dynamic or escaping so
 
 ## Decision and rule location
 
-The compiler removed the proven redundant pair before code generation and retained unsupported cases. [Design Compilation](../../docs/design.md) owns faithful LLVM-to-BPF lowering; [AGENTS.md Safety invariant](../../AGENTS.md) excludes verifier weakening and structural bytecode concealment. General dynamic source storage remains open.
+The compiler removed the proven redundant pair before code generation and retained unsupported cases. [Design Compilation](../../docs/design.md) owns faithful LLVM-to-BPF lowering; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes verifier weakening and structural bytecode concealment. General dynamic source storage remains open.
 
 ## Notice it early
 

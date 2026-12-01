@@ -1,6 +1,6 @@
 # Lessons review of merged records and notification ownership
 
-Recorded from `results/lessons-merges-and-delivery-review-20261010/`. The retained source inventory compares repository revisions `e12f6f9a` and `f9201706`; publication membership is a later snapshot at `0a2a2bb1`. Compressed changed-document readings, commit subjects/bodies and a patch collect historical evidence for the LS lane. This is source review preparation, with no compiler invocation or guest execution.
+Recorded from `results/lessons-merges-and-delivery-review-20261010/`. The retained source inventory compares repository revisions `e12f6f9a` and `f9201706`; publication membership is a later snapshot at `0a2a2bb1`. Compressed changed-document readings, commit subjects/bodies and a patch collect historical evidence for the LS workstream. This is source review preparation, with no compiler invocation or guest execution.
 
 The [review scope](lessons-merges-and-delivery-review-20261010.review-scope.csv) records the historical/delta coverage and lesson files absent from that snapshot's index. The [changed analyses](lessons-merges-and-delivery-review-20261010.changed-analysis.csv) identifies the selected documents and paragraph observations. Their reading text spans merged callback contracts, source ownership, assembly lowering and notification/result-owner controls; selected original observations remain linked through the [index](INDEX.md).
 

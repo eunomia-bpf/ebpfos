@@ -16,7 +16,7 @@ Disabling all optimization can hide the symptom with unnecessary performance cos
 
 ## Decision and rule location
 
-The historical binding pass copied target constraints rather than source purity claims. [Design compilation and execution context](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own faithful machine behavior and honest evidence. The native bridge mechanism remains historical.
+The historical binding pass copied target constraints rather than source purity claims. [Design compilation and execution context](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own faithful machine behavior and honest evidence. The native bridge mechanism remains historical.
 
 ## Notice it early
 

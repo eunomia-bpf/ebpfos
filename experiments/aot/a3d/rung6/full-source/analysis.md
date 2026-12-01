@@ -85,7 +85,7 @@ filter, initializer copy, fallback or new check was added.
 
 The earlier Native50 owner disappeared without a terminal receipt. Its cause is
 unestablished; the resumed check recollected its completed guests and finished
-the remaining work. Coordinator pauses at 12:41:31–12:47:01 and
+the remaining work. Maintainer pauses at 12:41:31–12:47:01 and
 13:22:01–13:29:31 are disk throttling, not compiler/verifier failures. Their raw
 journals remain separate. The operator-confirmed 07:13 container OOM killed a
 queued encoder-installation attempt; it happened after the original Native48 A
@@ -101,7 +101,7 @@ The first B invocation uses the complete manifest but stops while configuring
 the decoder toolchain: the host-code snapshot omitted test and experiment assets
 referenced by CMake. This is an IMAGE input-capture failure before linking or
 booting. The replacement capture includes the committed supporting source trees
-as a class. Its host tools are committed `29818ac126`, excluding other lanes'
+as a class. Its host tools are committed `29818ac126`, excluding other workstreams'
 working edits. It passes the normal Kbuild, objtool, BTF and boot-compression
 path, producing AOT51. The actual paired KVM boots pass every supplied workload:
 BusyBox pipeline/sort, captured virtio console, read-only block checksum/size,
@@ -118,7 +118,7 @@ and complete catalog. It derives A and B verdicts from execution receipts.
 
 Successful preparation and individual export guests did not establish the first A. The
 incomplete guest receipts do not identify a compiler or verifier refusal, an
-OOM, or a particular body responsible for the deadline. No coordinator pause
+OOM, or a particular body responsible for the deadline. No maintainer pause
 was recorded for those original guests. The corrected Native50 invocation now
 establishes complete load/JIT export A. The complete-manifest AOT51 link and
 paired boots establish B for the saved workload configuration. They do not

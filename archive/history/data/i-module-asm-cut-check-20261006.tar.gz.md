@@ -1,6 +1,6 @@
 # i-module-asm-cut-check-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/i-module-asm-cut-check-20261006.tar.gz`. Run date 2026-10-06 (name); lane I; stored allocation 2,293,760 bytes.
+Recorded 2026-10-10 from `results/i-module-asm-cut-check-20261006.tar.gz`. Run date 2026-10-06 (name); workstream I; stored allocation 2,293,760 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

@@ -12,4 +12,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/m2-busybox-r16-20261002/frontier`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#round16-frontier).
+Full technical record and rounds.

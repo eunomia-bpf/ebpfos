@@ -18,7 +18,7 @@ Guessing the host width would conceal mismatched input ABIs. Providing a faithfu
 
 ## Decision and rule location
 
-The SC fixture metadata was corrected; the product comparison was unchanged. [Design Compilation](../../docs/design.md) owns matching input layouts and [AGENTS.md](../../AGENTS.md) owns real producer identities.
+The SC fixture metadata was corrected; the product comparison was unchanged. [Design Compilation](../../docs/design.md) owns matching input layouts and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real producer identities.
 
 ## Notice it early
 

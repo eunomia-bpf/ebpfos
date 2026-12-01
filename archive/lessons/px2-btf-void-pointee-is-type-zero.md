@@ -47,7 +47,7 @@ no product compiler rule or verifier contract.
 
 Handle BTF's void sentinel before using APIs that require a concrete type.
 Keep reader failures separate from kernel load failures and retain both outputs.
-Evidence rules remain in [AGENTS.md](../../AGENTS.md).
+Evidence rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Void-return recurrence
 

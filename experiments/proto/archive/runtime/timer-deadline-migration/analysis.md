@@ -43,6 +43,6 @@ general migration, code unloading and eBPF admission remain untested.
 
 [Raw console/build/identity logs, commands and analysis](../../../../../results/px1-timer-deadline-20261010a).
 Image read in place; temporary module/initramfs removed; no whole-image batch.
-[Full record and command](../../../../../archive/history/2026-10-10-proto-timer-deadline-migration-rounds.md).
+Full record and command.
 [Deadline-state lesson](../../../../../archive/lessons/timer-lifetime-and-deadlines.md#px1-timer-deadline-state).
 [Preservation audit](../../../../../results/docs-cleanup-timer-deadline-migration-20261010.tar.gz).

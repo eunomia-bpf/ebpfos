@@ -95,7 +95,7 @@ A JSON configuration supplies:
   `sh runtime/build_unified_lowering.sh .build/r-unified/lowering`.
 - `steps`: ordered LLVM invocations, each with `stage` (`lower` or `link`),
   `plugins`, `passes`, and optional `args` and per-invocation `env`. These run
-  after `lowering`. Lane-owned C++ passes handle native
+  after `lowering`. Workstream-owned C++ passes handle native
   imports, machine operations, types, authority and ABI lowering. `env` supplies
   their documented compiler inputs; Python does not analyze signatures.
 - `entry_steps`: LLVM invocations immediately after native entry emission,
@@ -687,7 +687,7 @@ not stock-verifier admission or KVM execution.
 Raw `results/r-unified-export-text-20261005/` contains complete compiler
 outcomes, paired comparison, effective recipe/revision, program-entry JSON,
 host-open table/summary and original diagnostics. Finished large logs are
-`.log.gz`. Shared cut inputs stay in place because another lane reads them.
+`.log.gz`. Shared cut inputs stay in place because another workstream reads them.
 The 784 exact ELF outputs are retained as a 217 MiB build archive; `tar -d`
 compared it with the loose outputs before they were removed for disk space.
 Restore them before any subsequent object audit or guest launch:
@@ -832,7 +832,7 @@ retiring the source variant preserves the new guest's initramfs and files.
 The KVM runner holds `/workspaces/.agent-state/locks/kvm.lock` through
 `flock(2)` during each four-vCPU, 2 GiB guest. The native builder holds
 `kernel-build.lock` across its normal Kbuild commands. These locks interoperate
-with the coordinator's `flock` commands; the guest timeout starts after acquiring
+with the maintainer's `flock` commands; the guest timeout starts after acquiring
 the lock. The BPF recipe uses at most four compile workers.
 
 The parent orchestration waits for the guest driver without a separate deadline.

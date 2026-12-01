@@ -4,7 +4,7 @@ RCU protected both versions while repeated loads still selected a mixed callback
 
 ## What happened
 
-On 2026-10-10 the prototype lane recorded:
+On 2026-10-10 the prototype workstream recorded:
 
 A real native timer callback ran old phase `1` and new phase `2` when it
 reloaded a rebound operations bundle midway, even inside one RCU section.
@@ -18,7 +18,7 @@ test; both bundles remain allocated. Publication was 30–150 ns; retirement
 wait was 14.14–28.79 ms. This is bounded evidence, not a switching proof.
 `docs/design.md` Safety owns whole-call epochs and effect rebinding.
 
-This lessons lane did not rerun its reported KVM experiment.
+This lessons workstream did not rerun its reported KVM experiment.
 
 ## Root cause
 
@@ -30,7 +30,7 @@ Reloading a binding is simple and can mix source phases. Retaining an entry snap
 
 ## Decision and rule location
 
-[Design Safety and P4/P7](../../docs/design.md) owns the context, whole-call and independent-progress requirements; [AGENTS.md](../../AGENTS.md) owns honest bounded evidence. This native diagnostic adds no product path or verifier rule.
+[Design Safety and P4/P7](../../docs/design.md) owns the context, whole-call and independent-progress requirements; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest bounded evidence. This native diagnostic adds no product path or verifier rule.
 
 ## Notice it early
 

@@ -18,7 +18,7 @@ Passing the actual input context into the recorder adds a small orchestration de
 
 ## Decision and rule location
 
-The corrected comparison source is retained in the report's raw control path and documented in [its analysis](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md). This fixes the observed recorder, adds no product identity gate and leaves production verdicts unchanged. [AGENTS.md](../../AGENTS.md) owns reporting of failed and successful attempts.
+The corrected comparison source is retained in the report's raw control path and documented in [its analysis](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md). This fixes the observed recorder, adds no product identity gate and leaves production verdicts unchanged. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns reporting of failed and successful attempts.
 
 ## Notice it early
 

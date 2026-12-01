@@ -67,7 +67,7 @@ Fully inline code removes helper calls but repeats the main body when more calle
 ## Decision and rule location
 
 [Design](../../docs/design.md) owns faithful compilation and native comparison;
-[AGENTS.md](../../AGENTS.md) owns unchanged verification and real evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verification and real evidence.
 No product rule, WK gain or whole-kernel performance claim follows. All
 samples remain, with no filtering, perf scaling or multiplexing observed.
 Hardware cycles and TSC ticks stay separate; clocksource was unobserved.

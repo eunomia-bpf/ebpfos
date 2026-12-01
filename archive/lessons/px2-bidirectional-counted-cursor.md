@@ -59,7 +59,7 @@ change proof work differently from state population. This is no general
 Linux lowering, speed result or WK gain; starts and stride semantics differ
 from the preceding prototype, so cross-prototype counters cannot isolate
 direction alone. No kernel, budget or bytecode rewrite is involved.
-[AGENTS.md](../../AGENTS.md) and [design P3/P4/P6](../../docs/design.md) own current
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design P3/P4/P6](../../docs/design.md) own current
 requirements.
 
 The analysis cites raw `results/proto-bpf-loop-bidirectional-cursor-20261010/`,
@@ -76,7 +76,7 @@ All seven executed sources match the published snapshots.
 
 ## Decision and rule location
 
-This remains a stock-verifier/code-generation prototype, not a generic kernel rewrite or WK gain. [Design.md](../../docs/design.md#measurement-and-testing) owns admission and fidelity evidence, [AGENTS.md](../../AGENTS.md) owns unchanged budgets, and the [prototype README](../../experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/analysis.md) owns the finite control. No individual pruning explanation is established by aggregate counters.
+This remains a stock-verifier/code-generation prototype, not a generic kernel rewrite or WK gain. [Design.md](../../docs/design.md#measurement-and-testing) owns admission and fidelity evidence, [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged budgets, and the [prototype README](../../experiments/proto/archive/loops/bpf-loop-bidirectional-cursor/analysis.md) owns the finite control. No individual pruning explanation is established by aggregate counters.
 
 ## Notice it early
 

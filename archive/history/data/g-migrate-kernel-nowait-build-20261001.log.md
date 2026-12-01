@@ -1,6 +1,6 @@
 # g-migrate-kernel-nowait-build-20261001.log
 
-Recorded 2026-10-10 from `results/g-migrate-kernel-nowait-build-20261001.log`. Run date 2026-10-01 (name); lane G; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/g-migrate-kernel-nowait-build-20261001.log`. Run date 2026-10-01 (name); workstream G; stored allocation 4,096 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

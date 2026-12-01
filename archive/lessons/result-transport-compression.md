@@ -11,7 +11,7 @@ file or directory` and returns no result archive. The existing serial channel
 then returns complete BusyBox and virtio outputs matching native. The
 measurement recipe selects that channel for its boot child without changing
 the parent environment or adding kernel features. Both attempts remain in
-the [lane CSV](../../experiments/measure/ladder/runs.csv); this is result
+the [workstream CSV](../../experiments/measure/ladder/runs.csv); this is result
 transport evidence, with no compiled-body or coverage claim.
 
 The IMAGE startup control repeats that missing-pagemap failure. The shared
@@ -45,7 +45,7 @@ Keeping gzip avoids another helper and retains older frozen snapshots, with the 
 
 ## Decision and rule location
 
-The [C++ codec](../../tools/componentizer/whole_kernel/result_codec.cpp), [runner](../../tools/eval/whole_image/run.py) and [host controls](../../tools/eval/whole_image/test_result_codec.py) own completed-record transport. The active run remains frozen; the next ordinary snapshot adopts the helper, whose production build matches the measured bytes. [Design P9](../../docs/design.md) owns feedback latency; [AGENTS.md](../../AGENTS.md) owns execution claims and evidence retention. This codec changes neither compiler IR, BPF bodies nor verifier semantics/limits.
+The [C++ codec](../../tools/componentizer/whole_kernel/result_codec.cpp), [runner](../../tools/eval/whole_image/run.py) and [host controls](../../tools/eval/whole_image/test_result_codec.py) own completed-record transport. The active run remains frozen; the next ordinary snapshot adopts the helper, whose production build matches the measured bytes. [Design P9](../../docs/design.md) owns feedback latency; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution claims and evidence retention. This codec changes neither compiler IR, BPF bodies nor verifier semantics/limits.
 
 ## Notice it early
 

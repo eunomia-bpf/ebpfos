@@ -6,7 +6,7 @@ A generic backend stack-limit diagnostic is not an exact count of frames larger 
 
 On 2026-10-10 [6a74792f](https://github.com/eunomia-bpf/ebpfos/commit/6a74792f) measured seventeen stack-diagnostic candidates from WK `212020`: fourteen exceeded 512 bytes and three equalled 512. LLVM 18.1.3’s emission-only `-bpf-stack-size=65536` exposed stack-size metadata without changing source accesses or verifier limits. Ordinary LLVM rejected a tiny 512-byte fixture; unchanged stock `2d3e88d9f` in KVM admitted its visible -512 access and rejected -520/-1,024. These fixtures were load-only. [The report](../experiments/proto/archive/performance/stack-frames/README.md) and `results/proto-stack-frames-20261010/` retain sizes and logs.
 
-The seventeen candidates are no full-image count: failures before stack layout can hide other frames, and the measurements exclude accumulated call-chain stack. This lane reran none.
+The seventeen candidates are no full-image count: failures before stack layout can hide other frames, and the measurements exclude accumulated call-chain stack. This workstream reran none.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Treating every diagnostic as oversize is simple but overcounts and can induce se
 
 ## Decision and rule location
 
-[Design Compilation and P3/P4](../../docs/design.md) own faithful lowering and stock verification; [AGENTS.md](../../AGENTS.md) owns real identities. The emission setting remains a host diagnostic only.
+[Design Compilation and P3/P4](../../docs/design.md) own faithful lowering and stock verification; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real identities. The emission setting remains a host diagnostic only.
 
 ## Notice it early
 

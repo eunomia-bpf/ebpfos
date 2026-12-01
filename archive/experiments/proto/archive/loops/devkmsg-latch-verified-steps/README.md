@@ -8,7 +8,7 @@ The actual file layout is 168 bytes, with `private_data` at byte 24. The source 
 
 Result: **330 native originals / 660 compiled comparisons, zero errors**. All **2,880 original validation attempts** leave the user sequence unchanged before validation. Both compiled forms match **17,940 ordered source reads, 540 source stores, 15,660 staged external writes** and every pending/final input byte. The uncut control rejects at `infinite loop detected at insn 31`, after 54 processed instructions. Step / group independently admit at **491 / 547 processed instructions**, unchanged limit **1,000,000**. One cut produces **11 words / 88 bytes**, including five spills; no source loop remains in the step. Single-step pending equals 2,610 original back edges; group pending totals 90. Maximum pending counts are 31 / 1.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Preserve the source call context and field layout. Whence is constant 3 in this experiment; it is not a newly accepted value for other calls. Phase 0 captures file/offset and loads `file->private_data` once, before the source offset test. Nonzero offset returns the original i64 `-ESPIPE` (-29), without a counter read or source store. Preserve the captured user pointer across retries rather than reloading the file field.
 2. In the retry header, perform a fresh **volatile i32** counter read. Select the copy by `counter & 1`, zero-extend that index and read its i64 value. Preserve the compiler barrier, then perform the second **volatile i32** counter read. Compare the **complete 32-bit values**, not just their low bits. An odd counter is valid and selects copy 1; it does not by itself mean pending.

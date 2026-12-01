@@ -72,5 +72,5 @@ The README records every moved store and the unchanged cut/resume layout.
 [attempts](attempts.csv) accompany [extract.py](extract.py). Each CSV is below
 1 MB. Python is orchestration/reporting only. No product code, native
 registration, KOperation or whole-image batch is added. No canonical IR/BTF
-or image is copied; the runner removes both selected workspaces. No lane
+or image is copied; the runner removes both selected workspaces. No workstream
 `.build` tree exists to retain.

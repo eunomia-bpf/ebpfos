@@ -18,7 +18,7 @@ Absolute adjusted per-record costs are useful for their whole timed window but r
 
 ## Decision and rule location
 
-The [prototype extractor/tables](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/analysis.md) own the explicitly paired quantities; [AGENTS.md](../../AGENTS.md) owns truthful measurements. This is a measurement lesson, not a new runtime rule or WK gain. The [runtime-bound proof-work lesson](px2-runtime-bound-reversed-dispatch-proof-work.md) separately owns the verifier result from the same control.
+The [prototype extractor/tables](../../experiments/proto/archive/dispatch/bpf-dispatch-batch-size/analysis.md) own the explicitly paired quantities; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful measurements. This is a measurement lesson, not a new runtime rule or WK gain. The [runtime-bound proof-work lesson](px2-runtime-bound-reversed-dispatch-proof-work.md) separately owns the verifier result from the same control.
 
 ## Notice it early
 

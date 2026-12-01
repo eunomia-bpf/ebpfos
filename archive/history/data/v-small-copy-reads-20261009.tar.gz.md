@@ -1,6 +1,6 @@
 # v-small-copy-reads-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/v-small-copy-reads-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 14,192,640 bytes.
+Recorded 2026-10-10 from `results/v-small-copy-reads-20261009.tar.gz`. Run date 2026-10-09 (name); workstream V; stored allocation 14,192,640 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -11,7 +11,7 @@ From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-1
 > separate native/eBPF KVM logs, baseline codegen failure, initial driver diagnostic,
 > commands and tested binaries). Other stages frozen from WK `212020`; type binary
 > from the reader-register repair. Native image #10, eBPF image #108. Core admission
-> awaits WK; canonical IR/BTF/images referenced only. Completed lane build removed.
+> awaits WK; canonical IR/BTF/images referenced only. Completed workstream build removed.
 
 Recorded command/input/tool observations:
 

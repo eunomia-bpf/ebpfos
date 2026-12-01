@@ -24,7 +24,7 @@ Checking emitted casts is a fast diagnostic. A matched native/eBPF KVM control m
 
 ## Decision and rule location
 
-September 25 adopted ZERO and the byte-level fixtures; the PLAIN/ZERO join remains at era end and is historically **open**, as is the attributed fault-equivalence claim. The packer route is retired. Current obligations live in [Design Compilation and Verification, Memory and Measurement](../../docs/design.md) and [AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md): typed memory, original observable behavior and honest stock/KVM evidence, with no new verifier exception from this lesson.
+September 25 adopted ZERO and the byte-level fixtures; the PLAIN/ZERO join remains at era end and is historically **open**, as is the attributed fault-equivalence claim. The packer route is retired. Current obligations live in [Design Compilation and Verification, Memory and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md): typed memory, original observable behavior and honest stock/KVM evidence, with no new verifier exception from this lesson.
 
 ## Notice it early
 

@@ -28,7 +28,7 @@ cover the failure boundary; they establish no new-image admission or speedup.
 ## Decision and rule location
 
 [run.py](../../tools/eval/whole_image/run.py) selects the image before
-hashing. [AGENTS.md](../../AGENTS.md) owns honest execution evidence and
+hashing. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution evidence and
 [Design P9](../../docs/design.md) owns input-addressed incremental reuse.
 
 ## Notice it early

@@ -15,7 +15,7 @@
   "unit": "results/verifier-f8-barriers/unit-final.log",
   "KVM": "results/verifier-f8-barriers/kvm-final.log",
   "scope": "Source metadata plus the existing C context checker in KVM. Known IRQ-enabled task certificates; no unsafe source function or BPF body executes. Primitive lock-effect declarations are Native trust premises. No verifier or coverage claim.",
-  "full_suite": "Coordinator-owned hourly main run under current AGENTS.md",
+  "full_suite": "Coordinator-owned hourly main run under current CONTRIBUTING.md",
   "production_builds": [
     "results/verifier-f8-barriers/build-contexts-terminators.log",
     "results/verifier-f8-barriers/build-derived.log"

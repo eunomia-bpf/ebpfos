@@ -1,4 +1,4 @@
-# Existing hardware-service registration — paused by coordinator
+# Existing hardware-service registration — paused by maintainer
 
 [Later buffer/common-hook check](buffer-registration-20261013.md): kernel
 f99b9b3df reuses the same syscall-only registration rule for the existing
@@ -22,7 +22,7 @@ argument/lifetime checks and every table/verifier limit remain unchanged.
 Three changed kernel C files compile successfully with retained configured
 Linux build commands. **Repaired registration and original caller admission
 have not been measured.** A diagnostic relink failed on a retired command
-file; its corrected successor was interrupted by the coordinator's priority
+file; its corrected successor was interrupted by the maintainer's priority
 change. This change is committed as requested; it is not an accepted rule.
 
 Raw: `results/u-hardware-registration-20261013/`; [six key records](hardware-registration-20261013.csv).

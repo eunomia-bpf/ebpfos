@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/s-busybox-pointer-graph-20261003/`, `results/u-busybox-cmpxchg8-20261003/trace/executed-functions.tsv`, `results/s-busybox-pointer-graph-context-20261003/`, `results/s-busybox-pointer-graph-context-20261003/paired-shared.py`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#pointer-graph-roots).
+Full technical record and rounds.

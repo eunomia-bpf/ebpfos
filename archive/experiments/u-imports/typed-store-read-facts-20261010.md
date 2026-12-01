@@ -33,4 +33,4 @@ negative controls alone cannot accept the memory model or enable rollout.
 files byte-verified in the 6,640,040-byte archive; raw directory removed only
 after analysis and both key extracts were pushed in `27bc0e186`. Both completed
 U diagnostic build directories are removed. No canonical inputs were copied
-or another lane's files retired.
+or another workstream's files retired.

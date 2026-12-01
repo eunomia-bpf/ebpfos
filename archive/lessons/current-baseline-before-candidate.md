@@ -18,7 +18,7 @@ Working directly from old rows is cheap but can spend compiler effort on resolve
 
 ## Decision and rule location
 
-[Implementation lane rules](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster) own expected gain from WK rows and the measured whole-image working loop. V withheld this compiler candidate and committed the harness repair. The rule is not another mandatory provenance or admission gate.
+[Implementation workstream rules](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster) own expected gain from WK rows and the measured whole-image working loop. V withheld this compiler candidate and committed the harness repair. The rule is not another mandatory provenance or admission gate.
 
 ## Notice it early
 

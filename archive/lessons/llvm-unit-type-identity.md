@@ -24,7 +24,7 @@ Rejecting every distinct instance prevents mismerging but blocks legitimate sour
 
 ## Decision and rule location
 
-The linker used structural checks and ordinary LLVM remapping rather than textual or ELF repairs. [Design Types and layouts and Loading and linking](../../docs/design.md) own type compatibility and source data identity; [AGENTS.md](../../AGENTS.md) owns the C++ compiler architecture.
+The linker used structural checks and ordinary LLVM remapping rather than textual or ELF repairs. [Design Types and layouts and Loading and linking](../../docs/design.md) own type compatibility and source data identity; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the C++ compiler architecture.
 
 ## Notice it early
 

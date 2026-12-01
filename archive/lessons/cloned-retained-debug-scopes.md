@@ -140,7 +140,7 @@ Remapping retained nodes at the LLVM clone preserves source and type information
 
 ## Decision and rule location
 
-The entry-inline/ABI scope repairs kept source descriptions with their cloned owner. [Design Compilation](../../docs/design.md) assigns emission to LLVM; [AGENTS.md](../../AGENTS.md) requires honest build failures and measured scope. The crash was repaired; full faithful source admission remains **open**. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/archive/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+The entry-inline/ABI scope repairs kept source descriptions with their cloned owner. [Design Compilation](../../docs/design.md) assigns emission to LLVM; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest build failures and measured scope. The crash was repaired; full faithful source admission remains **open**. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/archive/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
 
 ## Notice it early
 

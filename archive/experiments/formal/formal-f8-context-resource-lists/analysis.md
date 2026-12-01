@@ -47,7 +47,7 @@ source functions or BPF bodies. No kernel code, verifier rule or ordinary
 execution path changes. Existing Lean results assume faithful source transfer;
 no new formal theorem is claimed. Physical IRQ, reference and complete
 lifetime derivation and MEASURE's matched program-context parity remain open.
-The coordinator owns the hourly full suite; this lane ran focused tests only.
+The maintainer owns the hourly full suite; this workstream ran focused tests only.
 
 Conclusion: variadic identifier contracts now retain each source duty, with
 no silent loss of malformed elements. Focused controls retain balanced

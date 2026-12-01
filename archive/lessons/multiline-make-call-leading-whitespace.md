@@ -16,7 +16,7 @@ Normalize interface-format indentation once at the helper boundary, with little 
 
 ## Decision and rule location
 
-The historical helper normalized its documented arguments. [AGENTS.md Rule hygiene and Execution evidence](../../AGENTS.md) owns one definition and honest diagnostic scope; [design Measurement](../../docs/design.md) owns actual command identity.
+The historical helper normalized its documented arguments. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns one definition and honest diagnostic scope; [design Measurement](../../docs/design.md) owns actual command identity.
 
 ## Notice it early
 

@@ -86,4 +86,4 @@ The one build directory is removed; [retirement counters](retirement.csv) use
 lstat file blocks, not net filesystem reclamation. All343 earlier runtime
 source/object/authority triples remain. Raw KVM/replay evidence and borrowed
 images/builds remain untouched. Remaining SCH builds:0. U takes over;
-SCH is stopped under the five-lane limit.
+SCH is stopped under the five-workstream limit.

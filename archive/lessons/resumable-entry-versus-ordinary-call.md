@@ -22,7 +22,7 @@ Keeping the ordinary-caller refusal preserves Linux results until suspension pro
 
 ## Decision and rule location
 
-Historical LK accepted the explicit entry-only handoff, folded only private owned implementations and refused incompatible ordinary callers. That scoped host integration was repaired. The current rule lives in [design Compilation and Execution](../../docs/design.md): compile the actual closure and preserve the source operation across bounded steps. [AGENTS.md](../../AGENTS.md) owns honest execution scope and unchanged admission. General compiled suspension propagation, intermediate-effect equivalence and safe replacement remain **open** in this evidence; no native carrier is restored. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/8accc2a8f2ba793aa481375d3ef64cd3176c8b5d), [recovery assessment](../history/data/lk-cpp-resumable-20261005.tar.gz.md).
+Historical LK accepted the explicit entry-only handoff, folded only private owned implementations and refused incompatible ordinary callers. That scoped host integration was repaired. The current rule lives in [design Compilation and Execution](../../docs/design.md): compile the actual closure and preserve the source operation across bounded steps. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution scope and unchanged admission. General compiled suspension propagation, intermediate-effect equivalence and safe replacement remain **open** in this evidence; no native carrier is restored. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/8accc2a8f2ba793aa481375d3ef64cd3176c8b5d), [recovery assessment](../history/data/lk-cpp-resumable-20261005.tar.gz.md).
 
 ## Notice it early
 

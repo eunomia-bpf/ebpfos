@@ -1,6 +1,6 @@
 # sc-cpu-read-effects-20261010
 
-Recorded 2026-10-10 from `results/sc-cpu-read-effects-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-cpu-read-effects-20261010`. Run date 2026-10-10 (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This host-only paired C++ source-effect query reads canonical IR/BTF in place for setup_arch, scheduler/switch paths, clock readers/watchdog/setup and folio_mark_dirty. Its controls check CPU-instruction memory footprints and per-CPU operands while refusing changed/indexed forms; existing callback discovery/lowering controls also pass. The first baseline build failed because orchestration rewrote an LLVM include path; corrected paired outputs and the original failure remain in the CSV. No discover(), full image compiler batch, stock verifier run or KVM execution is claimed, so these source-effect results establish no admission gain.
 

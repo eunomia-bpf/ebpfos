@@ -46,7 +46,7 @@ The 2026-10-04 [e2812a88 atomic-gate comparison](https://github.com/eunomia-bpf/
 
 The July 28 [service V2 attempt 3](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-service-config-rotation-v2-preflight-attempt-3.md) also records an empty generated vmlinux.unstripped before the counted guest attempt. An owned generated-output cleanup/rebuild repaired that host build boundary; it produced no guest root and supplies no service evidence. The report does not establish why this file was empty, so an interrupted or overlapping build is not a proved cause in this case.
 
-On 2026-10-05 the [M2 6dff refresh](../history/m2-busybox-unified-rounds.md) fixed an unpatched encoder but initially deleted only stripped `vmlinux`; Kbuild recopied cached BTF from `vmlinux.unstripped`. Removing the owned unstripped intermediate regenerated native BTF. The corrected guest loaded all 143 retained objects; the failed image/BTF remained quarantined and was not published. Raw: `results/m2-repin-6dff-20261005.tar.gz`. The later dc7d refresh also invalidated the cached full-LTO object when selecting a changed native metadata plugin: deleting final BTF could not regenerate metadata absent from that object. Raw: `results/m2-repin-dc7d-20261005.tar.gz`. These are observed dependency/invalidation failures, distinct from [the skipped source patch](patch-ignored-source-snapshot.md); an incremental build needs the earliest affected producer rebuilt, rather than only its final output deleted.
+On 2026-10-05 the M2 6dff refresh fixed an unpatched encoder but initially deleted only stripped `vmlinux`; Kbuild recopied cached BTF from `vmlinux.unstripped`. Removing the owned unstripped intermediate regenerated native BTF. The corrected guest loaded all 143 retained objects; the failed image/BTF remained quarantined and was not published. Raw: `results/m2-repin-6dff-20261005.tar.gz`. The later dc7d refresh also invalidated the cached full-LTO object when selecting a changed native metadata plugin: deleting final BTF could not regenerate metadata absent from that object. Raw: `results/m2-repin-dc7d-20261005.tar.gz`. These are observed dependency/invalidation failures, distinct from [the skipped source patch](patch-ignored-source-snapshot.md); an incremental build needs the earliest affected producer rebuilt, rather than only its final output deleted.
 
 On 2026-10-06 [e7a2882a](https://github.com/eunomia-bpf/ebpfos/commit/e7a2882a) recorded a second stale producer: the native-entry LLVM passes read cohort/ABI inputs from the environment, while Kbuild's unchanged command tracked neither their contents nor the changed pass inputs. `git archive` retained old source timestamps. The [whole pilot report](https://github.com/eunomia-bpf/ebpfos/blob/e7a2882a/experiments/v-verifier/LIST-PREDICATE-PILOTS.md) records **3 stock-admitted / 0 bound / 0 running**, with `ENOENT` and the previous two per-CPU binding records still in the image. The builder included the cohort, source BTF, ABI, pass binaries and supplied authority/context inputs in a content key in `KCFLAGS`, so Kbuild's existing command-change rule rebuilt the objects. Python computed configuration; C++ emitted code. The rebuilt image contained exactly three records; fresh loads and focused composition ran all three with 4,227 compiled calls, zero fallbacks and native-equal output. Raw: `results/v-list-predicates-2d3e88d-20261006.tar.gz`. This repaired the measured native-route build, not whole-kernel compilation; native coexistence is retired today. The key was a build dependency repair, not a runtime admission condition.
 
@@ -82,7 +82,7 @@ delta and 17 passing load-only controls. Raw:
 `results/p-l1-image-852c2c8c4-20261012/{source-delta.json,configuration-delta.json,call-controls}/`.
 The generated output is moved to a stable WK path; prior image hashes remain
 recorded and no canonical input is copied. A private family pass alone did
-not establish that every other lane's committed descriptor was in its image.
+not establish that every other workstream's committed descriptor was in its image.
 
 The 2026-10-12 [protected-CALL check/CSV](../../experiments/p-asm-files/protected-call-20261012.md)
 retains an incomplete launch whose background process produced only make's
@@ -95,7 +95,7 @@ The June report identifies an incomplete intermediate and missing source depende
 
 ## Options and trade-offs
 
-Incremental reuse saves considerable time and disk when outputs are complete. Rebuilding only the affected owned products costs work but repairs the actual artifact; blanket cleanup of shared outputs can destroy another lane’s work. Tracking real prerequisites is inexpensive prevention. Build completion still supplies no independent Linux equivalence, stock admission or speed claim.
+Incremental reuse saves considerable time and disk when outputs are complete. Rebuilding only the affected owned products costs work but repairs the actual artifact; blanket cleanup of shared outputs can destroy another workstream’s work. Tracking real prerequisites is inexpensive prevention. Build completion still supplies no independent Linux equivalence, stock admission or speed claim.
 
 The 2026-10-10 [e155f9f0 recovery](https://github.com/eunomia-bpf/ebpfos/commit/e155f9f0a011561b62ff64093470e6dbc8451b98)
 chooses to preserve the unfinished attempt and reuse completed Kbuild objects
@@ -104,7 +104,7 @@ shared disk versus starting another image build. A detached process with
 explicit input/output survives tool-session separation, but a later live PID
 proves launch rather than image completion. Deleting only owned corrupt
 products can repair a specific stage; blanket deletion would discard useful
-work and could affect other lanes. Retaining the exact interrupted log/state
+work and could affect other workstreams. Retaining the exact interrupted log/state
 costs small compressed storage and keeps the unknown termination cause honest.
 No before/after OOM counter or exit record identifies this loss as a memory
 kill. A completed host image would still need KVM evidence under
@@ -113,7 +113,7 @@ kill. A completed host image would still need KVM evidence under
 
 ## Decision and rule location
 
-[AGENTS.md Git workflow](../../AGENTS.md) protects shared work; [design P9 and Measurement](../../docs/design.md) owns actual compiler inputs and results. The historical output was repaired without defining a new identity gate.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) protects shared work; [design P9 and Measurement](../../docs/design.md) owns actual compiler inputs and results. The historical output was repaired without defining a new identity gate.
 
 ## Notice it early
 

@@ -53,4 +53,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-bitmap-array-closures-20261007.tar.gz (record)](../../archive/history/data/u-bitmap-array-closures-20261007.tar.gz.md), [results/m2-bitmap-arrays-round-20261007.tar.gz](../../results/m2-bitmap-arrays-round-20261007.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#bitmap-arrays).
+Full technical record and rounds.

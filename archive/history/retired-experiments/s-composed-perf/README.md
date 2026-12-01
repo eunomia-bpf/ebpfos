@@ -1,6 +1,6 @@
 # Compiled-call performance diagnostics
 
-Repository rules: [AGENTS.md](../../../../AGENTS.md). End-state architecture:
+Repository rules: [CONTRIBUTING.md](../../../../CONTRIBUTING.md). End-state architecture:
 [design.md](../../../../docs/design.md).
 
 Native function substitution, caller slots, argument/result bridges, takeover,

@@ -12,6 +12,6 @@
   "source_commands": "source-commands.json",
   "module_command": "module-command.json",
   "loader_command": "loader-command.json",
-  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/native-dependencies /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/native-dependencies/final-kvm",
+  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/native-dependencies python3 -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/native-dependencies/final-kvm",
   "status": "focused copied-result holder mechanism; L9 open"
 }

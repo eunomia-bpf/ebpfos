@@ -1,6 +1,6 @@
 # Superseded scoped coverage refresh
 
-The coordinator's fixed north star on2026-10-17 moves WK to the five research questions and the chosen-process agent-evolution loop, with coverage twice daily. WK stopped its own redundant BusyBox scoped compiler and idle publisher before the KVM phase, retaining the active initial whole-image census. This frees the second WK build slot for evaluation. [All1,012 selected roots](functions.csv), [observed preparation counts](counts.csv).
+The maintainer's fixed north star on2026-10-17 moves WK to the five research questions and the chosen-process agent-evolution loop, with coverage twice daily. WK stopped its own redundant BusyBox scoped compiler and idle publisher before the KVM phase, retaining the active initial whole-image census. This frees the second WK build slot for evaluation. [All1,012 selected roots](functions.csv), [observed preparation counts](counts.csv).
 
 The interrupted refresh has 467 real emitted ELF objects and 519 attempt directories in its saved inputs. These observations are not a completed compiler census: no joined per-function verdict table exists, no KVM phase ran and no own-body/closure admission delta is claimed. Compiler a2515f8f2 and the actual aa83 image/BTF remain in the launch/identity receipts. The last completed BusyBox result remains931 compiled/185 own/19 closed.
 

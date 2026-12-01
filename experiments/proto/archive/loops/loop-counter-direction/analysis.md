@@ -51,4 +51,4 @@ width prototype's same import was repaired too;
 Canonical image/library used in place; no whole-image compilation or load.
 
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-loop-counter-direction-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-loop-counter-direction-20261010.tar.gz); [CSV](cleanup-loop-counter-direction.csv).
+Full report/reproduction. [Cleanup audit](../../../../../results/docs-cleanup-loop-counter-direction-20261010.tar.gz); [CSV](cleanup-loop-counter-direction.csv).

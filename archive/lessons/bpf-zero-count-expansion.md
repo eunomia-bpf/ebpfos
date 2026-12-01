@@ -6,7 +6,7 @@ operations and unselected 32-bit count nodes. LLVM BPF 18.1.3 marks the
 counts directly to generic expansion exposes a second failure: the generic
 trailing-zero expansion selects a De Bruijn constant-pool table when population
 count is also marked for expansion. BPF cannot materialize that constant-pool
-address. The failed attempts remain in the [lane CSV](../../experiments/p-compiler/results.csv)
+address. The failed attempts remain in the [workstream CSV](../../experiments/p-compiler/results.csv)
 and `results/p-c5/bit-count-host-v1.log`.
 
 The target now expands leading and trailing zero counts at both legal integer

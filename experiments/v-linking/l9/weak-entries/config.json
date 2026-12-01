@@ -25,8 +25,8 @@
   "controller_command": "results/autobind-l9/function-views/controller-command.json",
   "controller_runtime": "/var/tmp/link-native-flexible-initializers/frozen/runtime/link/component_version.c",
   "compiler_convention": "/workspaces/link-inputs/reader-inputs/image.py; compatible retained loader envelope",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_entry_link_kvm.py::test_module_function_lookup_keeps_weak_definitions runtime/tests/test_generated_operations_kvm.py::test_syscall_views_keep_callback_code_independent_of_rule_storage",
-  "kvm_command": "RT_FUNCTION_VIEW_INPUTS=/workspaces/link-inputs/weak-entries /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[function_views]' --guest --kernel-image /workspaces/link-inputs/weak-entries/bzImage --guest-results results/autobind-l9/weak-entries/kvm",
+  "unit_command": "python3 -m pytest -q runtime/tests/test_entry_link_kvm.py::test_module_function_lookup_keeps_weak_definitions runtime/tests/test_generated_operations_kvm.py::test_syscall_views_keep_callback_code_independent_of_rule_storage",
+  "kvm_command": "RT_FUNCTION_VIEW_INPUTS=/workspaces/link-inputs/weak-entries python3 -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[function_views]' --guest --kernel-image /workspaces/link-inputs/weak-entries/bzImage --guest-results results/autobind-l9/weak-entries/kvm",
   "status": "Focused unit and real KVM controls pass",
   "limits": [
     "Public-ABI weak definitions; module private/ambiguous symbol lookup remains unchanged",
@@ -36,7 +36,7 @@
   ],
   "before_kernel_image": "/workspaces/link-inputs/function-views/bzImage",
   "before_kernel_identity": "Linux 7.1.8 #58",
-  "before_kvm_command": "RT_FUNCTION_VIEW_INPUTS=/workspaces/link-inputs/weak-entries /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[function_views]' --guest --kernel-image /workspaces/link-inputs/function-views/bzImage --guest-results results/autobind-l9/weak-entries/before-kvm",
+  "before_kvm_command": "RT_FUNCTION_VIEW_INPUTS=/workspaces/link-inputs/weak-entries python3 -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[function_views]' --guest --kernel-image /workspaces/link-inputs/function-views/bzImage --guest-results results/autobind-l9/weak-entries/before-kvm",
   "private_abi_diagnostic": {
     "source": "/workspaces/link-inputs/private-entries/native-abi.c",
     "commands": [

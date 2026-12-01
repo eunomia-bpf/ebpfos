@@ -49,7 +49,7 @@ nor a verifier defect.
 ## Decision and rule location
 
 The prototype's independent attempt accounting corrected the report while
-preserving run `-03`. [AGENTS.md](../../AGENTS.md) owns honest raw failures;
+preserving run `-03`. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw failures;
 [Design Measurement](../../docs/design.md) owns performance scope. This is a fix
 for a demonstrated diagnostic error, not a new generic provenance gate.
 

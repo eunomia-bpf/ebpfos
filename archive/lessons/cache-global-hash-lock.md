@@ -20,7 +20,7 @@ Keeping I/O inside the lock is simple and avoids duplicate first reads, but seri
 
 ## Decision and rule location
 
-[Design P9/Measurement](../../docs/design.md) owns actual rerun time and safe content reuse; [AGENTS.md](../../AGENTS.md) owns stock semantics and honest measured scope. The compiler still uses frozen artifacts and checks its actual input dependencies; this change adds no runtime cache or verifier policy.
+[Design P9/Measurement](../../docs/design.md) owns actual rerun time and safe content reuse; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns stock semantics and honest measured scope. The compiler still uses frozen artifacts and checks its actual input dependencies; this change adds no runtime cache or verifier policy.
 
 ## Notice it early
 

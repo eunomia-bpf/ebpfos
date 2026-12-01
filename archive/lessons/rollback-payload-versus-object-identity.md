@@ -18,7 +18,7 @@ Compare the actual common contract and separately observe mechanism-specific obj
 
 ## Decision and rule location
 
-The plan separated payload rollback from allocation and retained-descriptor behavior. [Design P4/P5 and Measurement](../../docs/design.md) owns full state fidelity and bounded common oracles; [AGENTS.md](../../AGENTS.md) prevents subset evidence from becoming a proof.
+The plan separated payload rollback from allocation and retained-descriptor behavior. [Design P4/P5 and Measurement](../../docs/design.md) owns full state fidelity and bounded common oracles; [CONTRIBUTING.md](../../CONTRIBUTING.md) prevents subset evidence from becoming a proof.
 
 ## Notice it early
 

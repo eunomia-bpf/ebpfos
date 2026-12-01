@@ -6,7 +6,7 @@ from fixed source `03b7c8ff521fbe8e8f3faa9808b8a4728e6e8fbd` through
 The [adjacent CSV](2026-10-10-lessons-completion-and-inputs-followup.csv) records
 source, reading, publication and documentation-check counts. Raw collection
 and checks remain compressed under
-`results/lessons-completion-and-inputs-review-20261010/`. This lane ran no
+`results/lessons-completion-and-inputs-review-20261010/`. This workstream ran no
 compiler, verifier or guest, copied no canonical IR/BTF/image and deleted no raw.
 
 Current compiler/runtime findings came first. One trap formerly appended to
@@ -73,7 +73,7 @@ The fixed-source inventory covers 7,799 parent commits from the first commit,
 files and all 45 design revisions; the delta has no design revision. The
 inventory reads 6,370,624,400 expanded bytes including design versions. These
 are membership/size counts, not a claim that all data cells or six gigabytes
-were freshly read by eye. Complete earlier history/design/stopped-lane
+were freshly read by eye. Complete earlier history/design/stopped-workstream
 reading remains in the linked predecessor chain and H1/H2 reading reports.
 This continuation reads the new bodies and specified prose/patches and
 retains the boundary of every earlier assessment.
@@ -92,7 +92,7 @@ their own source, execution and data analyses.
 Concurrent working changes are preserved. Shared Markdown uses single-line
 edits and owned staging hunks; exclusive lesson/report files use explicit
 paths in small commits. The removed Markdown/index helper stays absent.
-Execution evidence remains with each producing lane; this review creates
+Execution evidence remains with each producing workstream; this review creates
 only its own compressed documentation collection and small key-data CSV.
 
 Checks pass for 767 detailed lesson structures and all 1,233 frozen publication

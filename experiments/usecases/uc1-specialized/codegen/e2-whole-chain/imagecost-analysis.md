@@ -4,7 +4,7 @@
 
 The audit of 2026-11-09 reported the compiled image at 1.18 times Native for
 a read and 2.11 for fork, from a cohort two days old. Every later result in
-this lane is measured against that image, so the figure needs to be current.
+this workstream is measured against that image, so the figure needs to be current.
 This re-measures the same three workload cases on the images the tree holds
 now, with no policy attached.
 
@@ -49,7 +49,7 @@ the numbers to quote.
 Three different comparisons are in play in this experiment directory and they
 must not be mixed:
 
-1. **1.0512** is this lane's target: the *private pread chain published over
+1. **1.0512** is this workstream's target: the *private pread chain published over
    the Native image*, against matched stock. Its baseline image is Native.
 2. **1.1169 / 1.1798 / 1.9257** are the *whole compiled image* against
    Native, measured here with no policy.

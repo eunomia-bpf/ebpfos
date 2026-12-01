@@ -54,7 +54,7 @@ premises, not a new verified compiler theorem. The guest executes the C
 metadata checker, not source functions or BPF bodies. No kernel/verifier rule,
 ordinary call-path instruction or program tier changes. Physical IRQ,
 reference and complete lifetime derivation and MEASURE's program-context
-parity remain open. The coordinator owns the hourly full suite; this lane
+parity remain open. The maintainer owns the hourly full suite; this workstream
 ran focused tests only.
 
 Conclusion: proved read-only aliases now retain their source resource,

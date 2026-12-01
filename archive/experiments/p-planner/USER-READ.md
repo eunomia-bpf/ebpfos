@@ -34,4 +34,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/p-asm-lifter-20261004/user-read/`, `results/p-asm-lifter-20261004/user-read/preflight-trial.tsv`.
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#user-read).
+Full technical record and rounds.

@@ -1,6 +1,6 @@
 # r-entry-inline-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/r-entry-inline-20261004.tar.gz`. Run date 2026-10-04 (name); lane R; stored allocation 24,576 bytes.
+Recorded 2026-10-10 from `results/r-entry-inline-20261004.tar.gz`. Run date 2026-10-04 (name); workstream R; stored allocation 24,576 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

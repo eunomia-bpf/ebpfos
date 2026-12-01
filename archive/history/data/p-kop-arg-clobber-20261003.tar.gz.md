@@ -1,6 +1,6 @@
 # p-kop-arg-clobber-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/p-kop-arg-clobber-20261003.tar.gz`. Run date 2026-10-03 (name); lane P; stored allocation 58,896,384 bytes.
+Recorded 2026-10-10 from `results/p-kop-arg-clobber-20261003.tar.gz`. Run date 2026-10-03 (name); workstream P; stored allocation 58,896,384 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

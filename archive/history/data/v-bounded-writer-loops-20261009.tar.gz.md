@@ -4,7 +4,7 @@ Raw: `results/v-bounded-writer-loops-20261009.tar.gz`. Original CSV pages: [v-bo
 [Source/schema evidence](v-bounded-writer-loops-20261009.tar.gz.schema.csv) preserves the actual writers,
 commands, saved delta and previous analysis's technical observations.
 [Named contract tables](v-bounded-writer-loops-20261009.tar.gz.contracts.csv) preserve every before/after entry.
-[Lane round history](../2026-10-10-v-verifier-rounds.md) retains the sequence.
+Workstream round history retains the sequence.
 This review ran no compiler, verifier or guest.
 
 | Rule | Functions newly admitted | Differential test / saved result |

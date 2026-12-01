@@ -16,7 +16,7 @@ Allocate sufficient map capacity and test the real maximum population at added m
 
 ## Decision and rule location
 
-The historical plan added a maximum-population capacity probe. [Design Components and Measurement](../../docs/design.md) owns data and full-scale observation; [AGENTS.md](../../AGENTS.md) prohibits weakening semantics to fit an experiment.
+The historical plan added a maximum-population capacity probe. [Design Components and Measurement](../../docs/design.md) owns data and full-scale observation; [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits weakening semantics to fit an experiment.
 
 ## Notice it early
 

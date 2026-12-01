@@ -49,7 +49,7 @@ cancellation API, freed-buffer experiment or BPF admission was supplied.
 Keep Linux's device ownership and IRQ-handler synchronization conditions
 distinct when preserving its source effects. [Design P4/P7/P8 and Safety](../../docs/design.md)
 owns faithful effects, entry contexts and retirement; no product rule or
-kernel path changed. [AGENTS.md](../../AGENTS.md) owns execution evidence.
+kernel path changed. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence.
 
 Raw `results/px3-device-irq-dma-quiescence-20261010-01/` remains compressed.
 The linked README and adjacent

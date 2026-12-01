@@ -44,7 +44,7 @@ python3 tools/eval/workloads/application_cases.py
  --build-workload linux-kernel
  --build-data-disk /workspaces/store/linux-build-workload-20261127/workload-data.ext4
  --profile-kernel --duration 3600 --switch-diagnostic switch-run
-Use tools.jobs --kvm --lane VERIFY,8GiB memory reference,12GiB inherited AS.
+Use tools.jobs --kvm --workstream VERIFY,8GiB memory reference,12GiB inherited AS.
 Raw: tree/raw/usecase-applications/20261127-verify-linux-kernel-agent-profile.
 
 ## Versions and decision rule before any candidate timing
@@ -162,7 +162,7 @@ existing integrity/publication/restoration pass. Preserve all failures,
 service tails and host contention. No timing if code is identical or refused;
 no repeated cohort, trusted fallback, image build, new check or paper edit.
 
-Command from repository root (queue --heavy --lane VERIFY,8GiB reference,
+Command from repository root (queue --heavy --workstream VERIFY,8GiB reference,
 12GiB AS) after fresh plan review:
 python3 tools/eval/composition/source.py
  --tree /workspaces/store/trees/edit-loop-native
@@ -289,11 +289,11 @@ old compilation workload disk; both children ended incomplete after console
 silence. Its publication observation was verified1/trusted0/linked1, but it
 has no complete build/service/integrity result or target-hit witness. This
 proposal does not rerun1533 or claim to repair its unnamed failure. The
-operator's12:41 full-Linux task explicitly uses a different real application:
+maintainer's12:41 full-Linux task explicitly uses a different real application:
 linux-7.1.8 tinyconfig+make-j4 vmlinux on the full Linux workload disk, with
 the current matched nested build cgroup. No full-Linux cohort for this
 version exists. This is one new workload comparison, not a new C proposal,
-repeat of an existing full-Linux cohort, or repeat of coordinator idmap groups.
+repeat of an existing full-Linux cohort, or repeat of maintainer idmap groups.
 
 Hypothesis: the retained behaviour-preserving timer fallback version reduces
 full Linux build wall time when published in the build's own scope. A

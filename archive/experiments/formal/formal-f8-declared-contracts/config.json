@@ -14,7 +14,7 @@
   "unit": "results/verifier-f8-declared/unit.log",
   "KVM": "results/verifier-f8-declared/kvm.log",
   "scope": "Actual kernel context annotation header, production source metadata and summary, existing C checker in KVM. Primitive external effects remain Native trust premises. No source body or BPF body executes in this KVM control. No verifier change or coverage claim.",
-  "full_suite": "Coordinator-owned hourly main run under current AGENTS.md",
+  "full_suite": "Coordinator-owned hourly main run under current CONTRIBUTING.md",
   "production_builds": [
     "results/verifier-f8-declared/build-derived.log"
   ],

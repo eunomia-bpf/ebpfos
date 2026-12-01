@@ -21,4 +21,4 @@ Inputs: all branches, counts 0–63/large counts with matching low bits, four se
 
 **Evidence:** [compressed sources, IR/objects, byte comparisons, builds, KVM/verifier logs and native results](../../../../../results/proto-call-bound-mask-placement-20261010) (~2.7 MiB). Canonical image/library read in place; no canonical copies or whole-image batch.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-call-bound-mask-placement-rounds.md). [Preservation audit](../../../../../results/docs-cleanup-call-bound-mask-placement-20261010.tar.gz).
+Full report/reproduction. [Preservation audit](../../../../../results/docs-cleanup-call-bound-mask-placement-20261010.tar.gz).

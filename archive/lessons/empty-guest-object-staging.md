@@ -16,7 +16,7 @@ Checking that expected selected objects are staged catches this observed orchest
 
 ## Decision and rule location
 
-The empty launches remain diagnostics; only actual complete loads enter the measured table. [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own executed evidence. The staging defect was repaired; the tested graph candidates remained unadopted with zero gain. [Complete incomplete-graph record](https://github.com/eunomia-bpf/ebpfos/blob/d7925cea/experiments/v-verifier/BTF-INCOMPLETE-GRAPHS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/d7925cea).
+The empty launches remain diagnostics; only actual complete loads enter the measured table. [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own executed evidence. The staging defect was repaired; the tested graph candidates remained unadopted with zero gain. [Complete incomplete-graph record](https://github.com/eunomia-bpf/ebpfos/blob/d7925cea/experiments/v-verifier/BTF-INCOMPLETE-GRAPHS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/d7925cea).
 
 ## Notice it early
 

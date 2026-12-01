@@ -14,7 +14,7 @@
   "unit": "results/verifier-f8-resource-lists/unit.log",
   "KVM": "results/verifier-f8-resource-lists/kvm.log",
   "scope": "Production source parser, actual kernel annotation header and existing C metadata checker. Identifier lists retained in both annotation modes; compound forms unresolved. KVM executes generated-certificate checks, not source functions or BPF bodies. No verifier change or coverage claim.",
-  "full_suite": "Coordinator-owned hourly main run under current AGENTS.md",
+  "full_suite": "Coordinator-owned hourly main run under current CONTRIBUTING.md",
   "production_builds": [
     "results/verifier-f8-resource-lists/build-contexts.log"
   ],

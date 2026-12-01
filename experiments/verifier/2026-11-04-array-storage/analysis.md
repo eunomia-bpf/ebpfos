@@ -30,7 +30,7 @@ Newly verified **0**. All 21 prior trusted outcomes retain their tiers and decid
 | `trace_raw_output_pstate_sample` | native_call_contract: native function trace_raw_output_prep requires a complete memory contract |
 | `trace_raw_output_percpu_alloc_percpu` | native_call_contract: native function trace_raw_output_prep requires a complete memory contract |
 
-The three `trace_raw_output_prep` contract failures remain owned by VERIFY/the Native-contract lane. No contract is declared complete here. The pointer-provenance failure remains visible rather than gaining an unchecked pointer capability.
+The three `trace_raw_output_prep` contract failures remain owned by VERIFY/the Native-contract workstream. No contract is declared complete here. The pointer-provenance failure remains visible rather than gaining an unchecked pointer capability.
 
 Remaining G roots:
 

@@ -1,6 +1,6 @@
 # px3-cmpxchg16b-alignment-faults-20261010-01
 
-Recorded 2026-10-10 from `results/px3-cmpxchg16b-alignment-faults-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/px3-cmpxchg16b-alignment-faults-20261010-01`. Run date 2026-10-10 (name); workstream PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This native KVM control compares locked 16-byte exchanges in task and actual hard-timer contexts on live, writable aligned/misaligned buffers. Its printk buffer overwrote the setup and task-context aligned-match records before dmesg was saved; the remaining records support only their named cases, while the aggregate result reports completed work. Missing cases were not reconstructed. Aligned mismatches return old memory words; misaligned faults retain input expected-register words even on mismatches. Fault-path success is assigned by exception fixup, not observed architectural ZF. This supplies no BPF admission, concurrent atomicity or general exception proof.
 

@@ -73,7 +73,7 @@ resolve every alias or different spelling of subobject access. Overlap and
 ambiguous-root restrictions remain. Graph cost and whole-image gain are
 unmeasured. No compiler lowering, verifier, JIT, runtime checker, kernel,
 tier, budget or ordinary call-path change is made. MEASURE owns coverage and
-program-context parity; the coordinator owns the full suite.
+program-context parity; the maintainer owns the full suite.
 
 Conclusion: one shared identity rule composes typed object and address forms
 for the same capability while preserving missing ownership, pointer-slot and

@@ -1,6 +1,6 @@
 # proto-frequency-retry-20261014-02
 
-Recorded 2026-10-10 from `results/proto-frequency-retry-20261014-02`. Run date 2026-10-14 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-frequency-retry-20261014-02`. Run date 2026-10-14 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -13,7 +13,7 @@ From [experiments/proto/archive/loops/frequency-retry-source-bound/analysis.md](
 > Clang/LLD 18.1.3, four vCPUs and 1 GiB per guest. The image includes approved
 > generic typed-store/global-call contracts; all verifier checks and limits stay.
 > Canonical inputs and the image are read in place. Temporary work is removed;
-> no lane `.build` tree exists to retain after publication.
+> no workstream `.build` tree exists to retain after publication.
 
 Recorded command/input/tool observations:
 

@@ -44,4 +44,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/p-x86-registers-20261005/`, `results/m2-repin-`.
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#x86-tied-move).
+Full technical record and rounds.

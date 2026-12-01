@@ -82,7 +82,7 @@ guard or changing the population count. Native and verified KVM runs then
 passed, including empty populations and a failed reverse conversion in the
 last nested array element. This is callback evidence, not a Linux whole-image
 gain or a performance claim. Raw: `results/v-l5-nested/{guest,guest02}/`;
-[lane CSV](../experiments/v-linking/l5/results.csv),
+[workstream CSV](../experiments/v-linking/l5/results.csv),
 [builder](../../runtime/link/component_version.py).
 
 ## Options and trade-offs
@@ -92,7 +92,7 @@ Keeping `>=` retains an explicit constant-bound test and larger code, but proces
 ## Decision and rule location
 
 The PX2 prototype selected no product predicate rewrite. Current requirements
-are in [AGENTS.md](../../AGENTS.md); faithful source behavior remains mandatory.
+are in [CONTRIBUTING.md](../../CONTRIBUTING.md); faithful source behavior remains mandatory.
 The migration builder preserves the original index using an upstream codegen
 option, rather than replacing a source predicate or imposing an iteration cap.
 

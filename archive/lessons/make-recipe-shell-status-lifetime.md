@@ -20,7 +20,7 @@ Keeping dependent operations in one shell is concise but requires careful failur
 
 ## Decision and rule location
 
-The historical recipe persisted the runner status explicitly. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest raw outcomes; [design Measurement](../../docs/design.md) owns bounded execution claims.
+The historical recipe persisted the runner status explicitly. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw outcomes; [design Measurement](../../docs/design.md) owns bounded execution claims.
 
 ## Notice it early
 

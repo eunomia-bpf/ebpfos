@@ -16,7 +16,7 @@ Following the actual freeze-before-load ordering costs a small setup change and 
 
 ## Decision and rule location
 
-The old loader ordered update, freeze and load explicitly. Its provider mode was retired in [design](../../docs/design.md); this lesson preserves its failure rather than introducing a freeze gate into the current product. [AGENTS.md](../../AGENTS.md) requires checks to protect an actual safety property or observed bug. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [corrected loader](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/provider-load.c).
+The old loader ordered update, freeze and load explicitly. Its provider mode was retired in [design](../../docs/design.md); this lesson preserves its failure rather than introducing a freeze gate into the current product. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires checks to protect an actual safety property or observed bug. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [corrected loader](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/provider-load.c).
 
 ## Notice it early
 

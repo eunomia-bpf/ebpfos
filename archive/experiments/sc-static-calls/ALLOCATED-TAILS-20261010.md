@@ -27,4 +27,4 @@ failures and minimal API reproductions are retained with the
 [dead-arm](../../lessons/negative-control-used-a-proven-dead-arm.md),
 [LLVM enum](../../lessons/llvm-overflow-result-is-a-scoped-enum.md) and
 [BTF union](../../lessons/btf-union-members-start-at-zero.md) lessons.
-Publication also retains the recovered [shared-index collision](../../../docs/dev/lessons/shared-checkout-commits.md) in `staging-collision.json`.
+Publication also retains the recovered shared-index collision in `staging-collision.json`.

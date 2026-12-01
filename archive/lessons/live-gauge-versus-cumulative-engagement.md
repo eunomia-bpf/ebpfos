@@ -16,7 +16,7 @@ A cumulative activity counter answers the engagement question cheaply when its s
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own honest bounded observations. Historical validation separated gauge and cumulative meanings. Current compiler safety cannot be inferred from an instrument being enabled.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own honest bounded observations. Historical validation separated gauge and cumulative meanings. Current compiler safety cannot be inferred from an instrument being enabled.
 
 ## Notice it early
 

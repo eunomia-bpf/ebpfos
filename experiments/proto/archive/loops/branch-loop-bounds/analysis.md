@@ -52,5 +52,5 @@ executed sources/runner, optimized IR, exact objects/symbols/disassembly,
 pair byte comparisons/summary, loader builds, KVM serial/archive, full verifier
 logs, every native comparison/result. Canonical image/library read in place;
 no IR/BTF/image copy or whole-image batch.
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-branch-loop-bounds-rounds.md).
+Full report/reproduction.
 [Preservation audit](../../../../../results/docs-cleanup-branch-loop-bounds-20261010.tar.gz).

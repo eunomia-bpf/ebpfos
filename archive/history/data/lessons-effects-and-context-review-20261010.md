@@ -1,12 +1,12 @@
 # lessons-effects-and-context-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-effects-and-context-review-20261010`. Run date 2026-10-10 (name); lane LESSONS; stored allocation 442,368 bytes.
+Recorded 2026-10-10 from `results/lessons-effects-and-context-review-20261010`. Run date 2026-10-10 (name); workstream LESSONS; stored allocation 442,368 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/history/2026-10-10-lessons-effects-and-context-followup.md](../../../docs/history/2026-10-10-lessons-effects-and-context-followup.md):
 
-> `results/lessons-effects-and-context-review-20261010/` retains compressed source inventory/chronology, documentation-check output and `historical-availability.json.gz`'s exact unavailable-path lists. The adjacent small CSV, 33 rows/1,963 bytes, records the fixed source and captured check counts, including unavailable historical paths separately. This lane ran no compiler, verifier or guest experiment. Raw remains retained; analysis and extract are committed and pushed together.
+> `results/lessons-effects-and-context-review-20261010/` retains compressed source inventory/chronology, documentation-check output and `historical-availability.json.gz`'s exact unavailable-path lists. The adjacent small CSV, 33 rows/1,963 bytes, records the fixed source and captured check counts, including unavailable historical paths separately. This workstream ran no compiler, verifier or guest experiment. Raw remains retained; analysis and extract are committed and pushed together.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

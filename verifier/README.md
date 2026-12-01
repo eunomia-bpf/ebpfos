@@ -52,11 +52,11 @@ rollback-residency premise.
 
 A separate verifier, not connected to anything.
 
-Operator, 2026-11-04: "验证器可以单独做一个, 但是先不接入. 额外的 check 是不是有一个单独的顶层 verifier 文件夹? 有多少顶层文件夹? verifier 文件夹里面可以用 POC, 测试, 可以加上我们 design 需要的 check, 但是不能接入我们现在的链路. 以及任何 check 都必须放在这个新的文件夹里面"
+maintainer decision (2026-11-04)
 
 - Every check lives here: verifier, runtime and compiler checks, including the ones the design describes (docs/design.md, "Current state").
 - Proofs of concept and tests are allowed here.
-- It is disconnected from kernel/, tools/, runtime/, scripts/ and the rung and measurement pipeline. The shared pytest discovery may collect its standalone tests under the coordinator's 2026-11-19 cleanup instruction; that exception connects no check to a product pipeline.
+- It is disconnected from kernel/, tools/, runtime/, scripts/ and the rung and measurement pipeline. The shared pytest discovery may collect its standalone tests under the maintainer's 2026-11-19 cleanup instruction; that exception connects no check to a product pipeline.
 - Nothing here changes what the kernel accepts or how an image is built.
 - Its standalone tests are collected by the shared pytest configuration and reported separately; their existing exclusion from the product host-test limit is unchanged.
 
@@ -68,7 +68,7 @@ Build and run explicitly, only from this directory's entry points:
     make test PYTEST_ARGS=verifier
     python3 verifier/offline.py --corpus /workspaces/store/trees/edit-loop-native/inputs --out results/safety/offline
 
-Heavy builds/tests/corpus runs use the existing queue with lane SAFETY. The
+Heavy builds/tests/corpus runs use the existing queue with workstream SAFETY. The
 input tree is read without its lock and is never an output destination.
 
 CLI controls also have specifications in `tests/compiler/cases/` and use the

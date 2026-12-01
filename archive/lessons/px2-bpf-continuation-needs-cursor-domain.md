@@ -54,7 +54,7 @@ proof, lock/IRQ/RCU safety, source-function admission credit or WK gain.
 ## Decision and rule location
 
 [Design Execution and Verification](../../docs/design.md) own faithful bounded steps
-and unchanged stock semantics; [AGENTS.md](../../AGENTS.md) owns evidence.
+and unchanged stock semantics; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence.
 The [prototype entries](../experiments/proto/archive/loops/bpf-record-loop-continuation/README.md) own their explicit saved-state contract. No generic product lowering is implemented, and no source-function or whole-image gain is claimed.
 
 ## Related lessons

@@ -33,7 +33,7 @@ retired generator route or introduce an artifact-identity gate.
 
 ## Decision and rule location
 
-The [repository evidence rule](../../AGENTS.md) separates host preparation from guest execution. Read the saved source entry point and first opt diagnostic before interpreting family output: this failure precedes BPF emission and supplies no admission or differential result. Keep the [PIC linkage trap](pic-libbpf-shared-llvm-plugin.md) separate. The generator role is understood; complete Linux compilation, stock admission and timing effects remain outside this host repair.
+The [repository evidence rule](../../CONTRIBUTING.md) separates host preparation from guest execution. Read the saved source entry point and first opt diagnostic before interpreting family output: this failure precedes BPF emission and supplies no admission or differential result. Keep the [PIC linkage trap](pic-libbpf-shared-llvm-plugin.md) separate. The generator role is understood; complete Linux compilation, stock admission and timing effects remain outside this host repair.
 
 ## Notice it early
 

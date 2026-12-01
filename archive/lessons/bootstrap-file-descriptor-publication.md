@@ -16,7 +16,7 @@ Direct core APIs avoid the descriptor dependency but require explicit program se
 
 ## Decision and rule location
 
-[Design Bootstrap/P1/P8](../../docs/design.md) owns handoff and compiled loader dependencies. [AGENTS.md](../../AGENTS.md) owns bounded execution and unchanged verifier semantics.
+[Design Bootstrap/P1/P8](../../docs/design.md) owns handoff and compiled loader dependencies. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded execution and unchanged verifier semantics.
 
 ## Notice it early
 

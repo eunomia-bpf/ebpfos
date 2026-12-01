@@ -24,4 +24,4 @@ The runner's shared-helper import was subsequently repaired with the
 WK's audit module instead of the local audit. Original sources remain in
 the raw directory; the repaired import was checked against this saved run.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-loop-counter-width-rounds.md). [Preservation audit](../../../../../results/docs-cleanup-loop-counter-width-20261010.tar.gz).
+Full report/reproduction. [Preservation audit](../../../../../results/docs-cleanup-loop-counter-width-20261010.tar.gz).

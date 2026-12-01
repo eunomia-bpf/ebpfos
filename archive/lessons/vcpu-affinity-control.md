@@ -16,7 +16,7 @@ Retries/delays cost time without fixing framing or permissions. A working contro
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) require actual observed runs. Historical attempt caps are not current authorization gates; the old QMP server-close cause remains open historically, while the replacement controller’s ordered singleton read-back was observed separately.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) require actual observed runs. Historical attempt caps are not current authorization gates; the old QMP server-close cause remains open historically, while the replacement controller’s ordered singleton read-back was observed separately.
 
 ## Notice it early
 

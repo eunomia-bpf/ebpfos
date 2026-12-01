@@ -143,7 +143,7 @@ All three run on one loader build, one boot each, and all three complete:
 | process-on | `cap_mmap_addr`, value 0, by process tree | all 0 | both active | 1.0 | 893.6, 585.6 | 4.61 |
 | process-on-cgroup | `cap_mmap_addr`, value 0, by cgroup | all 0 | both active | 0.0 | 773.7, 772.1, 780.7 | 7.73 |
 
-Coordinator's six columns come from this stage: every startup status 0, both
+Maintainer's six columns come from this stage: every startup status 0, both
 controllers active, and each run observing the position it commanded. The rule
 receipts are in the bound boots (`linked_entries 1`, `restored_entries 1`,
 `publication_error 0`, `restoration_error 0`, `published: true,
@@ -400,7 +400,7 @@ forwards it (`e45efacd66`), and the bound arm completes in 49 s.
 Reported, open, not claimed: an intermittent kernel fault in the operations
 owner path, one of three bound boots before the shutdown fix, with the trace,
 the faulting instruction and the register state in
-`/workspaces/.agent-state/ebpfos-lanes/CONFIGS/inbox-core-ops-owner-oops.md`.
+`/workspaces/.state/notes/CONFIGS/inbox-core-ops-owner-oops.md`.
 The `process-touch` arm shows a process in the tree creating 4,000 files from
 eight threads is not sufficient, so the report states that rather than
 guessing a cause.

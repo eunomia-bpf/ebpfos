@@ -5,7 +5,7 @@
 Can the existing rung and measurement commands rebuild the configured Linux
 source, compiler tools, complete export and linked image, then reproduce A
 (complete compiled-body load/export) and B (native/AOT workload comparison),
-without another lane's retained build inputs?
+without another workstream's retained build inputs?
 
 Audit observation: 2026-11-03 08:05 UTC. The published rung-1 Native49/AOT51
 and rung-2 Native42/AOT45 comparisons passed. Neither passing cohort was a
@@ -89,7 +89,7 @@ historical sequence was:
    followed by zeros; its guest workload checks the first sector and size.
 8. Preserve and explicitly retry failed transactions; restore archived source
    and prepared scratch after cleanup; retry unfinished transport guests after
-   the coordinator pause. Remove only ended lane-owned boots scratch after
+   the maintainer pause. Remove only ended workstream-owned boots scratch after
    AOT44's link succeeded but guest setup failed. No incomplete guest receipt
    supplied a compiler/verifier verdict.
 
@@ -194,7 +194,7 @@ The appended transitive private-ABI `root -> middle -> leaf` regression fails
 against the prior census implementation and passes with the change. Four
 focused closure/reuse/in-place refresh checks pass (24.84 s); the full existing
 `tools/aot/test_census.py` module passes 20/20 (20.21 s). These are host
-compiler/package checks, not a whole-rung execution result. Only this lane's
+compiler/package checks, not a whole-rung execution result. Only this workstream's
 production edit and appended regression were committed; foreign test drafts
 were preserved. The remaining acceptance work is completion of the fresh
 rung-1 source build, complete A export, production link and real B comparison,
@@ -258,7 +258,7 @@ shared environment still pointed at the old canonical cohort. This is an invalid
 independence cohort, not a whole-source, A or B result. Its actual Source exit
 is -15 after 3533.105157 s; `attempt-005-interruption.json` and
 `attempt-005-source-partial.jsonl` preserve the reason and completed work.
-Only this lane's Source subtree was terminated. No complete A or B has run in
+Only this workstream's Source subtree was terminated. No complete A or B has run in
 this cohort yet.
 
 Memory waits are retained in `launch-memory.log`, `memory-wait.json`,
@@ -295,7 +295,7 @@ commit-plus-patch snapshot. Historical Native49 linker/task-entry drafts and
 Native42 indexed libbpf lookup are committed in the new kernel baseline.
 Clean-commit acceptance remains for the freeze.
 
-Commit `55bf013458` accidentally captured another lane's optional
+Commit `55bf013458` accidentally captured another workstream's optional
 `work/fragments` API and test. Forward correction `59c731ccd6` removes only
 those foreign hunks from the committed snapshot while preserving their exact
 working-tree bytes for their owner. SDK and retirement fixes remain committed.
@@ -440,7 +440,7 @@ The complete source-to-A/B proof continues independently: at
 
 At 2026-11-03T17:07:45.294520Z, REPRO used the existing cache collector on
 `/workspaces/repro-inputs/cache`, with active journals and linked-input
-discovery, under the operator's instruction to delete rebuildable outputs.
+discovery, under the maintainer's instruction to delete rebuildable outputs.
 It retired 6,189 unprotected cache blobs (1,576,804,352 allocated bytes) and
 retained all cache records/raw logs and 27,189 protected blobs. The zero target
 belongs only to this single collection call; no ongoing cache setting was
@@ -485,6 +485,6 @@ For the next fresh public invocation, `--jobs 8` is a test-local resource
 choice, not a changed default or a new quota. Eight observed 720 MiB workers
 plus the entire previous 2.776 GiB tree peak give an intentionally conservative
 8.40 GiB estimate that double-counts the old workers. It is not a bound for
-the remaining corpus. The operator's 12 GiB available-memory preflight remains
+the remaining corpus. The maintainer's 12 GiB available-memory preflight remains
 the launch condition for a potentially larger-than-8-GB job; measured whole-job
 RSS and real outcomes, rather than a new memory policy, will remain evidence.

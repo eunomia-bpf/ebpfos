@@ -32,7 +32,7 @@ Today's [compiled-runtime and bootstrap design](../../docs/design.md) must prese
 
 ## Decision and rule location
 
-The historical check moved before started-state mutation. That executor is retired; [Design P4/P8 and runtime switching](../../docs/design.md) owns current failure and progress semantics, while [AGENTS.md](../../AGENTS.md) requires honest execution claims. **Open:** actual compiled bootstrap and its failure paths; no successful launch follows from this patch.
+The historical check moved before started-state mutation. That executor is retired; [Design P4/P8 and runtime switching](../../docs/design.md) owns current failure and progress semantics, while [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest execution claims. **Open:** actual compiled bootstrap and its failure paths; no successful launch follows from this patch.
 
 ## Notice it early
 

@@ -15,7 +15,7 @@ The compiler fixture passes **100,000 native host comparisons** and
 oracle executes the original assembly and C in a separate native guest;
 the eBPF guest executes their compiler output. This fixture is not Linux
 RCU code and adds no configured Linux function or pilot coverage. Confirmed
-lane totals remain **25 accepted/running functions, eight traced, 44,096
+workstream totals remain **25 accepted/running functions, eight traced, 44,096
 paired cases**. The offset-bound fix is complete; the requested RCU
 read-side and user-memory transfer pilots remain unfinished.
 
@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-asm-calls-20261007/final-unit`, `results/v-asm-calls-kvm-20261007`, [results/v-asm-calls-archive-readback-20261007.json (record)](../../archive/history/data/v-asm-calls-archive-readback-20261007.json.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-calls).
+Full technical record and rounds.

@@ -25,7 +25,7 @@ A local frame guard stops the observed crash but retains a separate verifier ana
 
 ## Decision and rule location
 
-[AGENTS.md safety invariant](../../AGENTS.md) forbids verifier forks and budget increases; [design P2/P3](../../docs/design.md) owns static safety. The fork is retired; general stock admission remains open. The sole approved typed-pointer-store extension in [the current memory-model decision](../history/idioms/memory-model.md) adds generic checks without changing budgets; it does not revive this convergence fork.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) forbids verifier forks and budget increases; [design P2/P3](../../docs/design.md) owns static safety. The fork is retired; general stock admission remains open. The sole approved typed-pointer-store extension in [the current memory-model decision](../history/idioms/memory-model.md) adds generic checks without changing budgets; it does not revive this convergence fork.
 
 ## Notice it early
 

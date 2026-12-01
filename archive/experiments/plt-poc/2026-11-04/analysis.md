@@ -4,7 +4,7 @@ The initial accepted cohort is retained below. The completed continuation at the
 
 Per-task versions work in the tested entry, thread and overlayfs cases. They do **not** meet the combined cost, memory and compatibility requirements. **Recommendation: do not replace the current routes with this PoC.** Keep the default-off option for this experiment.
 
-This report applies the coordinator's replacement criteria. “Pass” means the stated finite check passed; it does not prove behavior for every Linux entry or workload. Final CSV criterion rows use conditions starting with `final_`; earlier rows retain individual measurements and diagnostics.
+This report applies the maintainer's replacement criteria. “Pass” means the stated finite check passed; it does not prove behavior for every Linux entry or workload. Final CSV criterion rows use conditions starting with `final_`; earlier rows retain individual measurements and diagnostics.
 
 **Mechanism and corrections.** Kernel commit `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9` adds one default-off `CONFIG_EBPFOS_PLT` option, extending existing entry links, text transactions, binding decisions, code packs and retirement. No second loader or rule engine was added. Only entries with live nondefault bindings get selectors. Stubs preserve ENDBR, use only r10/r11, make no frame, check interrupt/softirq and PF_KTHREAD context, then compare version tokens and use rel32 jumps. The original implementation is the fallback. Production emission has no function-name cases.
 
@@ -20,7 +20,7 @@ The shared host reports AMD EPYC 7R12, x86-64 and 16 available CPUs. Matched cos
 
 Each matched matrix boots stock/current/PLT five times in alternating orders. No-rule qualification has 330 samples and dispatch qualification3,280 samples, each with1,000,000 iterations. Fork samples include fork, child's first getpid/exit and parent's wait4. Updates have 32 switch and 32 rollback operations per version count per boot, plus held stress. **A million update operations per case was not measured.** Stock native calls provide a lower-bound control; stock has no version selection.
 
-F1's five-pair functional matrix uses earlier Os images, separately from O2 costs. O2 current and PLT also pass the original container control. Workspace OOM at 08:13 UTC interrupted preparation; frozen inputs survived, and matched timing ran after recovery. This lane did not restart the Workspace.
+F1's five-pair functional matrix uses earlier Os images, separately from O2 costs. O2 current and PLT also pass the original container control. Workspace OOM at 08:13 UTC interrupted preparation; frozen inputs survived, and matched timing ran after recovery. This workstream did not restart the Workspace.
 
 **Final numbered verdicts.**
 
@@ -162,7 +162,7 @@ The existing shared task-view request still embeds an NR_syscalls table (about 3
 | init/init_task.c | 1 | 1 |
 | kernel/fork.c | 3 | 0 |
 
-The option-off code keeps the existing conditional backend, task table, initializer and syscall route. Focused off-mode O2 container and matched current checks pass. This preserves other lanes' route rather than removing its code. Headers and the new started hook are conditional. No design/paper document was changed.
+The option-off code keeps the existing conditional backend, task table, initializer and syscall route. Focused off-mode O2 container and matched current checks pass. This preserves other workstreams' route rather than removing its code. Headers and the new started hook are conditional. No design/paper document was changed.
 
 Conservative potential removal counts are in [removable-hooks.csv](removable-hooks.csv): alternative.c 15, nmi.c 7, pgtable.c 2, kthread.c 9, sched/core.c 12, softirq.c 5, syscall_64.c 5, sched.h 1, init_task.c 3, mmu.h 3 and mmu_context.h 3 =65 outside-core lines; two original upstream lines would be restored. Inside excluded core, legacy rule_tasks.c backend 118 and ptview.c477 bring this minimum to 660 current lines. The generated472 resolver stubs originate in the old rule_tasks.c backend. Common patching, object/file handoff and shared lifecycle infrastructure remain. **Nothing was removed.**
 
@@ -248,12 +248,12 @@ Production code stayed behind the one option. This step only adds/extends existi
 
 The misses are **C1**, literal **C2**, **C3**, **C5**, **M1**, **ftrace coexistence**, and the general **queued-work-default guarantee**. Unmeasured items include active IBT, kprobes, full page-table-page totals/dump, million-update stress/update instructions, precise allocator-free time, total selected metadata, open-time rule cost and dynamic queued-context frequencies.
 
-Before replacement, the operator would need to choose acceptable branch/binding semantics, reduce task/transient/global state, define request and file ownership across queued work/FD transfer, restore tracing compatibility, and qualify that design on the missing configurations with aligned cost accounting. None of those decisions is inferred or implemented here.
+Before replacement, the maintainer would need to choose acceptable branch/binding semantics, reduce task/transient/global state, define request and file ownership across queued work/FD transfer, restore tracing compatibility, and qualify that design on the missing configurations with aligned cost accounting. None of those decisions is inferred or implemented here.
 
 
 ## Completed continuation, 2026-11-05
 
-The question remains whether task-selected direct entry stubs can replace the current routes while reducing Linux changes, dispatch cost and memory. This continuation keeps one default-off option, extends the existing links/rules, and leaves the current routes and design documents unchanged by this lane. No production verifier/compiler validation, refusal, context filter or assertion was added. Existing NORULE removals were not restored.
+The question remains whether task-selected direct entry stubs can replace the current routes while reducing Linux changes, dispatch cost and memory. This continuation keeps one default-off option, extends the existing links/rules, and leaves the current routes and design documents unchanged by this workstream. No production verifier/compiler validation, refusal, context filter or assertion was added. Existing NORULE removals were not restored.
 
 These are the latest five numbered requirements. A narrow working mechanism is not graded as success for the full paper story or unrestricted data-only rebinding.
 
@@ -267,7 +267,7 @@ These are the latest five numbered requirements. A narrow working mechanism is n
 
 **Setup and provenance.** Production steps are kernel commits `f488032d3`, `030a7f912`, `cac0f6b11` and `c1314b2ec`. The final small AOTDEMO-derived image is AOT build #28/native #27, retained under `/workspaces/plt-inputs/continuation`; the balanced PLT reference is frozen image #24 under `data-reference`, with the updated measurement controller/probe. New cost comparisons are balanced PLT versus data-map PLT, not a new stock/current-route cohort. The earlier accepted stock/current/PLT rows remain historical.
 
-The final image enables IO_URING, KPROBES, KPROBE_EVENTS and KPROBES_ON_FTRACE. TASKS_RCU is already enabled in both paired images. PLT now selects TASKS_RCU for map lifetime; configurations that previously lacked it may gain ordinary Tasks RCU task fields, an unmeasured cost. The host boot ID remains `c0563a71-0de8-48b4-ac17-c576bc815757`. Shared-source builds preserve other lanes' edits; no clean-source byte-identity claim is made.
+The final image enables IO_URING, KPROBES, KPROBE_EVENTS and KPROBES_ON_FTRACE. TASKS_RCU is already enabled in both paired images. PLT now selects TASKS_RCU for map lifetime; configurations that previously lacked it may gain ordinary Tasks RCU task fields, an unmeasured cost. The host boot ID remains `c0563a71-0de8-48b4-ac17-c576bc815757`. Shared-source builds preserve other workstreams' edits; no clean-source byte-identity claim is made.
 
 **1. Worker contexts.** The rule implemented by existing dispatch is unchanged: interrupt/softirq and PF_KTHREAD entries default. Other callers use the task token; covered native io_uring boundaries temporarily borrow the captured request decision. There is no PF_IO_WORKER or PF_USER_WORKER exclusion, and generic user task_work is not a default-only context.
 
@@ -375,7 +375,7 @@ An existing output resumes recorded successful boots; a fresh cohort uses a new 
 
 The first tracing setup attempt lacked a scratch parent and started no guest. The combined held/probe diagnostic (`tracing/kvm-2`) recorded the real tracing collision but then failed releasing a caller that had exited; its upstream MAY_GOTO hold is bounded to250ms. It is excluded from retirement qualification. The separate tracing protocol avoids that hold window and retains positive controls; the ftrace bug remains a reported miss.
 
-Workspace container OOM at07:13:14 UTC, November5, interrupted tracing boot3. Kubernetes restarted the existing container at07:13:19. Startup later failed on a disappearing transient snapshot file (restart at07:24:02), then missing dpkg temporary archives (restart at07:29:00). This lane did not restart the Workspace or remove foreign scratch. Existing apt/envbuilder startup recovered. Successful boots1 and2, inputs and source commits survived on the original PVC; boot3 partial output is preserved at `tracing/interrupted-boot-3`. The committed runner skips recorded successes and completed boots3-5 after recovery, on the same physical host.
+Workspace container OOM at07:13:14 UTC, November5, interrupted tracing boot3. Kubernetes restarted the existing container at07:13:19. Startup later failed on a disappearing transient snapshot file (restart at07:24:02), then missing dpkg temporary archives (restart at07:29:00). This workstream did not restart the Workspace or remove foreign scratch. Existing apt/envbuilder startup recovered. Successful boots1 and2, inputs and source commits survived on the original PVC; boot3 partial output is preserved at `tracing/interrupted-boot-3`. The committed runner skips recorded successes and completed boots3-5 after recovery, on the same physical host.
 
 The interrupted/resumed editor commands also registered one worker metric twice. Commit `92af49dd11` removes that duplicate; re-extraction is idempotent and agrees with the raw40M default-expectation mismatches. No doubled80M value is used. Build/result-lock delays are not call latency. Completed scratch is removed after publication; frozen inputs remain for reproduction.
 

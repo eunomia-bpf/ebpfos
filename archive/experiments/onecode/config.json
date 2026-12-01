@@ -22,7 +22,7 @@
   ],
   "callers": "Static imports, quoted relative source paths, C includes and compiler/evaluation registries; external experiment/script references included where resolved. Dynamic references may be unresolved.",
   "code_map": "docs/code-map.md",
-  "review": "/workspaces/.agent-state/ebpfos-lanes/ONECODE/review",
+  "review": "/workspaces/.state/notes/ONECODE/review",
   "reserved_path": "General compile, package, verifier, JIT and image-link consolidation stays with CLEANUP. Specifically approved entry-transaction and saved-command helper merges are listed in analysis.md. Shared includes are reuse.",
   "build": "/workspaces/onecode-inputs/build",
   "raw": "results/onecode-20261030/",

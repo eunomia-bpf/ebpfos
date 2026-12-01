@@ -1,6 +1,6 @@
 # p-service-contract-20261002.tar.gz
 
-Recorded 2026-10-10 from `results/p-service-contract-20261002.tar.gz`. Run date 2026-10-02 (name); lane P; stored allocation 667,648 bytes.
+Recorded 2026-10-10 from `results/p-service-contract-20261002.tar.gz`. Run date 2026-10-02 (name); workstream P; stored allocation 667,648 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

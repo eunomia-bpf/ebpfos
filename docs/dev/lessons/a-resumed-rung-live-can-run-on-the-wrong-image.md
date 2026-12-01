@@ -1,7 +1,7 @@
 # A resumed rung live can run on the wrong image
 
 A configuration's live transaction is one image's observation, and a rung is one
-image at a time (operator, 2026-11-11). At discovery on November 19, the
+image at a time (maintainer, 2026-11-11). At discovery on November 19, the
 measurement join compared the Native command's image path but did not retain
 observations of both input images before resuming.
 

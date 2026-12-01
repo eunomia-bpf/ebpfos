@@ -71,7 +71,7 @@ the faithful alternative, whose performance was not measured.
 
 [Design P3/P4/P7](../../docs/design.md) and [user-copy idiom](../history/idioms/user-copies.md)
 own authority, faithful effects and context. This is a prototype observation,
-not a product helper substitution or new verifier policy. [AGENTS.md](../../AGENTS.md)
+not a product helper substitution or new verifier policy. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 requires unchanged stock admission and faithful source behavior; the full
 compiled copy/entry closure remains open.
 

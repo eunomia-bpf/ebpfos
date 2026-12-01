@@ -17,10 +17,10 @@ SIGKILL control observes both owned descendants die. Existing shared-helper
 [KVM transport evidence](guest-consumers-20261012.md) remains diagnostic;
 none of these compiler workloads was rerun and no verifier gain is claimed.
 
-Coordinator handoff: the source scan covers 289 QEMU-reference files.
+Maintainer handoff: the source scan covers 289 QEMU-reference files.
 After these sixteen repairs, **91 `experiments/proto/*/run.py` files still have
 raw `Popen` sites alongside KVM launch arguments**; all are named in the CSV.
 They remain source findings, not newly observed orphan processes. WK's protocol
-test is a command-reference mock and is excluded. No other lane's guest was
+test is a command-reference mock and is excluded. No other workstream's guest was
 started, stopped or killed. The first edit stopped on U atomic's different
 init-loop spelling before writing it; its explicit correction is retained.

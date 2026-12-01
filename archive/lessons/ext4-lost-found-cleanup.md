@@ -16,7 +16,7 @@ Requiring only an empty `lost+found` and rejecting every other root entry preser
 
 ## Decision and rule location
 
-The historical finalizer was corrected; [AGENTS.md](../../AGENTS.md) owns honest failed-run reporting.
+The historical finalizer was corrected; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failed-run reporting.
 
 ## Notice it early
 

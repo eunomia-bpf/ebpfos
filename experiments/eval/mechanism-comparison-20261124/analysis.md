@@ -11,7 +11,7 @@ Image CC/LD/AR are0/0/0; new queue jobs and new guest runs are0.
 
 The comparison uses cached source at kernel c6426300d8, the retained
 namei_ext parent tree623fcce634, existing experiment CSVs and primary
-documentation. The local source checkout has another lane's modified
+documentation. The local source checkout has another workstream's modified
 gitlink; source observations below explicitly use the cached frozen commit,
 without checking out or creating another source tree. The existing will
 kernel.config is recorded separately as a pre-restore observation. Its

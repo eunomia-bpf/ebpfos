@@ -70,7 +70,7 @@ Source/output aliasing, typed live objects/lifetime and compiled runtime
 resumption remain open. No native registration, KOperation, product/kernel
 change or whole-image batch. Python orchestrates/reports; C++ transforms LLVM
 and controls libbpf. Canonical IR, BTF and images are not copied. All selected
-workspaces are removed; no lane build tree exists. [Measurements](measurements.csv),
+workspaces are removed; no workstream build tree exists. [Measurements](measurements.csv),
 [exact inputs](outline-inputs.csv), [operations](outline-operations.csv),
 [boundaries](boundaries.csv), [record audit](record-audit.csv),
 [priority](priority.csv) and [attempts](attempts.csv) accompany [extract.py](extract.py);

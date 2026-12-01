@@ -1,6 +1,6 @@
 # Assembly batch history through 2026-10-08
 
-Historical lane record. The current handoff is
+Historical workstream record. The current handoff is
 [`experiments/p-asm-files/BATCH.md`](../../experiments/p-asm-files/BATCH.md).
 
 # Assembly batch handoff
@@ -43,7 +43,7 @@ Current complete assembly batch: **28 lifted, 47 weak C-body alias obligations,
 prototypes stop before their own-body checks; three bodies fail nullable-pointer
 access, three exceed the BPF stack limit, and two need compiled C callees.
 Whole-image admission and closure-complete deltas await WK's full run.
-`__SCT__*` remains SC's lane.
+`__SCT__*` remains SC's workstream.
 
 Remaining lift failures: exception recovery 24; caller state/ABI 10; indexed
 computational body 1; bootstrap stack context 1; typed data relocation 5;

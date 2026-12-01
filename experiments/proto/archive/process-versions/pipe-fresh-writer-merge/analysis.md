@@ -149,10 +149,10 @@ or commit followed the failure. Its exact diagnostic and metadata are retained
 under b, with a separate CSV failure row. Final link validation covers this
 prototype and its owned lesson additions. The concurrent edit is preserved;
 its missing-target state at that check supplies no guest failure or authority
-to overwrite the other lane's work. Before this prototype's publication,
+to overwrite the other workstream's work. Before this prototype's publication,
 concurrent `d3c254802` published the other lesson edits and our initial
 fresh-call paragraph; `4b0ef4b94` published our later two-line CSV-count/failure
-wording. Those changes remain in HEAD. This lane validates its own paragraph,
+wording. Those changes remain in HEAD. This workstream validates its own paragraph,
 not the concurrent editor's other claims. Its explicit commit adds the seven
 prototype files, the input/snapshot recurrence and the runtime paragraph's
 final CSV-count/failure wording; it captures no remaining foreign worktree edits.
@@ -163,7 +163,7 @@ created during concurrent report reads. The script, diagnostic and metadata
 remain under b, with a separate CSV row. That unnecessary check is removed;
 explicit file staging already excludes such generated files. The directory
 is left untouched. The failed assertion prevented dependent staging/commit
-calls; the corrected ownership check still requires only this lane's changed
+calls; the corrected ownership check still requires only this workstream's changed
 lesson text before committing explicit paths.
 
 Four serial insertions are retained as full JSON-encoded fragments, including

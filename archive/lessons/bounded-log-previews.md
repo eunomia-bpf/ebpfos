@@ -8,7 +8,7 @@ The oldest retained [October 1 planner record](../history/data/p-planner-2026100
 
 On 2026-10-10 [cd117a69](https://github.com/eunomia-bpf/ebpfos/commit/cd117a69) changed the data extractor's log handling. Its prior implementation read selected text up to 2 MB, then reduced nonstructured text above 12,000 characters to the first and last 6,000 with an omission marker. The repair retains selected `.log`/`.txt` contents in full within that existing size bound and marks inspection version 2. New analyses identify source-line coordinates; older extracts explicitly retain preview coordinates. Evidence is the [exact script revision](https://github.com/eunomia-bpf/ebpfos/blob/cd117a69/scripts/results-records.py) and [retained data index](../history/data/INDEX.md).
 
-The omitted region follows directly from the recorded slicing code. Inference: any failure occurring only there could disappear from the key-data extract. This lesson does not claim a named run's verdict changed or that all old previews have been re-extracted; no archive control was rerun by this lane.
+The omitted region follows directly from the recorded slicing code. Inference: any failure occurring only there could disappear from the key-data extract. This lesson does not claim a named run's verdict changed or that all old previews have been re-extracted; no archive control was rerun by this workstream.
 
 ## Root cause
 
@@ -20,7 +20,7 @@ Head/tail previews are cheap and useful for browsing but require explicit incomp
 
 ## Decision and rule location
 
-[The extractor](../../scripts/results-records.py) owns supported member sizes and coordinate descriptions. [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns committed analysis/extracts and raw retention. Complete logs within a bound are not a claim of complete archive coverage or a new execution result.
+[The extractor](../../scripts/results-records.py) owns supported member sizes and coordinate descriptions. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns committed analysis/extracts and raw retention. Complete logs within a bound are not a claim of complete archive coverage or a new execution result.
 
 ## Notice it early
 

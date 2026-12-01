@@ -160,7 +160,7 @@ Checked against the image, this arm cannot run on the current build:
   `kernel/sched/core.c:9156`, is gated by `CONFIG_DEBUG_ATOMIC_SLEEP`).
 
 What the arm needs, then, is a *body* that carries a check, not a different
-whole image. Coordinator, 2026-11-17 04:39 UTC, corrected an earlier claim of
+whole image. Maintainer, 2026-11-17 04:39 UTC, corrected an earlier claim of
 mine that the freeze forbids this: the freeze starts 2026-11-20 12:00 UTC
 (`bc0cc42150`) and case-study runs continue until then; the whole image stays
 04-isolation, and the debug checks arrive as **version bodies for the

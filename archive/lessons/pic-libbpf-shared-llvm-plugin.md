@@ -48,7 +48,7 @@ For the October 5 controlled native oracle, `-Bsymbolic` retained the already co
 
 ## Decision and rule location
 
-The [diagnostic README](../../tests/typed-pointer-stores/README.md) owns its PIC recipe; [AGENTS.md](../../AGENTS.md) owns preparation/execution evidence and disk use. The later candidate is still stopped on a wrong-value admission. A working plugin link did not validate it. [Outcome](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
+The [diagnostic README](../../tests/typed-pointer-stores/README.md) owns its PIC recipe; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns preparation/execution evidence and disk use. The later candidate is still stopped on a wrong-value admission. A working plugin link did not validate it. [Outcome](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 The October 5 host failure was repaired in the archived controlled oracle by local binding; the [current fixture](../../tools/componentizer/component_link/test-caller-context.py) requests PIC during bitcode production. That preparation problem is closed for the fixture. Complete compiled Linux closure and runtime performance remain separate open obligations in [the design](../../docs/design.md); the bounded native oracle does not establish them. [Recovered scope](../history/data/lk-caller-context-cpp-20261005.tar.gz.md).
 

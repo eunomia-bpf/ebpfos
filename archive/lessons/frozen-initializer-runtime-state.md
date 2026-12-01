@@ -34,7 +34,7 @@ Selecting fields at initialization avoids guessing pointers from scalar bit patt
 
 ## Decision and rule location
 
-[Design Bootstrap and component field ownership](../../docs/design.md) owns initialization and state; [AGENTS.md](../../AGENTS.md) retires the old private engine. Faithful bootstrap closure remains open.
+[Design Bootstrap and component field ownership](../../docs/design.md) owns initialization and state; [CONTRIBUTING.md](../../CONTRIBUTING.md) retires the old private engine. Faithful bootstrap closure remains open.
 
 ## Notice it early
 

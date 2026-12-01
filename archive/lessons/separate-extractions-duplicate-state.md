@@ -6,7 +6,7 @@ Independently extracting two functions with their globals can produce two defini
 
 On 2026-10-10 [f187c14e](https://github.com/eunomia-bpf/ebpfos/commit/f187c14e) retained a per-CPU retirement host control whose separately extracted functions duplicated `__per_cpu_offset`. Linking reported `symbol multiply defined!`. Selecting `arch_asym_cpu_priority` and `sched_set_itmt_core_prio` together from one source module retained one definition; the corrected host control checked unchanged CPU arguments and selections.
 
-Failed and corrected commands are in `results/u-percpu-retirement-20261010.tar.gz`; [the frozen U report](https://github.com/eunomia-bpf/ebpfos/blob/f187c14e/archive/experiments/u-imports/STATUS.md) records seven host controls/1,436 checks and builds of both compiler consumers for the overall retirement step. Those totals do not establish stock admission, per-CPU section-base production or execution of these extracted functions. This lane did not rerun the control.
+Failed and corrected commands are in `results/u-percpu-retirement-20261010.tar.gz`; [the frozen U report](https://github.com/eunomia-bpf/ebpfos/blob/f187c14e/archive/experiments/u-imports/STATUS.md) records seven host controls/1,436 checks and builds of both compiler consumers for the overall retirement step. Those totals do not establish stock admission, per-CPU section-base production or execution of these extracted functions. This workstream did not rerun the control.
 
 The same extraction problem had appeared on 2026-10-02. [41c4a403](https://github.com/eunomia-bpf/ebpfos/commit/41c4a403) and [the recursive file-method record](../history/toolchain-before-end-state/retired-takeover/experiments/modules/batch/recursive-file-closure.md) retain independent per-method probes but lower the union of final package callbacks once and link one extracted source module. This avoids duplicate shared definitions without treating equal writable initializers as interchangeable objects. Previously reported unresolved `seq_read_iter`, `init_sync_kiocb` and `traverse` were also definitions omitted from extraction; including them exposed the actual allocation, locking and iterator imports. `port_debugfs_fops` still had no verifier or execution result. The `mem.c` package separately passed its bounded stock-load and live-device tests on the coherent `f22125085` image, after an older image failed before provider load. Raw: `results/m3-recursive-file-20261002/char-f221-kvm/guest.log`. This historical package success supplies no current all-eBPF closure credit.
 
@@ -22,7 +22,7 @@ Selecting both roots together is a small diagnostic repair that preserves one so
 
 ## Decision and rule location
 
-The recorded control selects both canonical functions in one extraction. [Design Compilation](../../docs/design.md) owns source units and data identity; [AGENTS.md](../../AGENTS.md) distinguishes host diagnostics from execution. The [per-CPU idiom](../history/idioms/per-cpu-pointers.md) retains the unresolved stock producer obligation.
+The recorded control selects both canonical functions in one extraction. [Design Compilation](../../docs/design.md) owns source units and data identity; [CONTRIBUTING.md](../../CONTRIBUTING.md) distinguishes host diagnostics from execution. The [per-CPU idiom](../history/idioms/per-cpu-pointers.md) retains the unresolved stock producer obligation.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # sc-native-clock-20261012
 
-Recorded 2026-10-10 from `results/sc-native-clock-20261012`. Run date 2026-10-12 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-native-clock-20261012`. Run date 2026-10-12 (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc native clock 20261012. The commands, tables and diagnostics below define the recoverable scope.
 

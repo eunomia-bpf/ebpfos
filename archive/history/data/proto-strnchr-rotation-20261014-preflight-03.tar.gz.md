@@ -1,6 +1,6 @@
 # proto-strnchr-rotation-20261014-preflight-03.tar.gz
 
-Recorded 2026-10-10 from `results/proto-strnchr-rotation-20261014-preflight-03.tar.gz`. Run date 2026-10-14 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-strnchr-rotation-20261014-preflight-03.tar.gz`. Run date 2026-10-14 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -10,7 +10,7 @@ From [experiments/proto/archive/loops/strnchr-exhaustion-before-cut/README.md](.
 > `-preflight-02/`, `-preflight-03/`, and `-01/`, all compressed.
 > `--source results/proto-strnchr-rotation-20261014-preflight-03/source.bc.gz`
 > reuses the small selected module. Canonical IR/BTF/images stay in place.
-> Temporary work directories are removed; no lane build tree is created.
+> Temporary work directories are removed; no workstream build tree is created.
 
 Recorded command/input/tool observations:
 

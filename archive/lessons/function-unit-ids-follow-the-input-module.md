@@ -96,7 +96,7 @@ bodies and honest scoped outcomes, with no stock or runtime performance claim.
 
 Use the extractor's named inventory for the module actually being extracted.
 This catches an observed wrong-body check; it adds no product identity gate or
-admission claim. [AGENTS.md](../../AGENTS.md) owns honest execution evidence;
+admission claim. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution evidence;
 [design measurement](../../docs/design.md#measurement-and-testing) requires actual
 compiler and stock-verifier outcomes.
 

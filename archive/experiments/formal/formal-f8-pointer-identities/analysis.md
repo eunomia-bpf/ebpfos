@@ -49,7 +49,7 @@ metadata; it does not execute the source functions or BPF bodies. No verifier
 rule, code tier or ordinary call-path instruction changes. This supplies no
 new formal theorem or whole-image gain. Physical IRQ, reference and complete
 lifetime derivation remain open, as does MEASURE's matched program-context
-comparison. The coordinator owns the hourly full suite.
+comparison. The maintainer owns the hourly full suite.
 
 Conclusion: builtin address/dereference round trips now retain the original
 resource identity, while their final use still determines whether pointer

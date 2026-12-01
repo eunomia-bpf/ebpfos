@@ -11,12 +11,12 @@
   "input": "Existing section_register_caller and RCX-count assembly copy; lengths 0..31",
   "unit_items": "Existing AssemblyBatch, AssemblyFiles and AOT packaging methods; no added item",
   "kvm_item": "runtime/tests/test_section_metadata_kvm.py::test_register_call_views_do_not_replace_native_assembly_entries",
-  "kvm_command": "SECTION_SYMBOL_EXPORT_DRIVER=/workspaces/SECTION-inputs/build/section-export/image_export SECTION_SOURCE_COMPILER=/workspaces/UNITS-inputs/compiler WK_NATIVE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest --kernel-image=/workspaces/SECTION-inputs/native.bzImage --guest-results=results/asm/register-entry-native-boundary-kvm --basetemp=/workspaces/asm-inputs/build/register-entry/native-boundary/kvm runtime/tests/test_section_metadata_kvm.py::test_register_call_views_do_not_replace_native_assembly_entries",
+  "kvm_command": "SECTION_SYMBOL_EXPORT_DRIVER=/workspaces/SECTION-inputs/build/section-export/image_export SECTION_SOURCE_COMPILER=/workspaces/UNITS-inputs/compiler WK_NATIVE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q --guest --kernel-image=/workspaces/SECTION-inputs/native.bzImage --guest-results=results/asm/register-entry-native-boundary-kvm --basetemp=/workspaces/asm-inputs/build/register-entry/native-boundary/kvm runtime/tests/test_section_metadata_kvm.py::test_register_call_views_do_not_replace_native_assembly_entries",
   "limits": "Finite production-batch C-view/native-boundary control; no original register-entry translation or coverage claim",
   "unit_reproduce": [
     "ASM_FILE_BATCH_BUILD=/workspaces/asm-inputs/build/register-entry/native-boundary python3 -m unittest tools.componentizer.plan.test_asm_file_batch",
     "ASM_FILE_LIFTER=/workspaces/asm-inputs/build/register-entry/native-boundary/lift python3 -m unittest tools.componentizer.plan.test_asm_files",
-    "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_census.py::test_register_entry_and_callable_view_keep_distinct_contracts"
+    "python3 -m pytest -q --noconftest tools/aot/test_census.py::test_register_entry_and_callable_view_keep_distinct_contracts"
   ],
   "historical_preservation_step": {
     "commit": "2ceb0948a24923983c2befd7057aea5aa155a8d2",

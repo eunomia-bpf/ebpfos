@@ -46,6 +46,6 @@ retained-call timing differences establish no gain.
 
 [Raw commands, remarks, IR/stack/BPF/JIT diagnostics, KVM logs and samples](../../../../../results/proto-callee-visibility-20261010)
 (about 1.8 MiB). Image/library read in place; canonical IR/BTF unused.
-[Full record and command](../../../../../archive/history/2026-10-10-proto-callee-visibility-rounds.md).
+Full record and command.
 [Call-boundary lesson](../../../../../archive/lessons/px2-visible-callee-call-boundary.md).
 [Preservation audit](../../../../../results/docs-cleanup-callee-visibility-20261010.tar.gz).

@@ -1719,6 +1719,6 @@ Conclusion: The completed stages are published; unavailable later stages remain 
 
 Census evidence (VERIFIED, 2026-11-18): `verified` 20,463 is census 934
 (`raw/verified-census-20261117T200619Z`), the 64.6 % point between census 917
-(62.4 %) and census 950 (67.4 %), published on the coordinator's 06:36 request
+(62.4 %) and census 950 (67.4 %), published on the maintainer's 06:36 request
 after the six-hour audit. The run's own record is
 `experiments/verifier/2026-11-08-raise-verified/census-934-final-20261117.md`.

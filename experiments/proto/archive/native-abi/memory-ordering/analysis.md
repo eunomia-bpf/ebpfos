@@ -6,7 +6,7 @@ the native x86 ordering behavior under concurrent load?
 Setup: separate native and BPF Linux KVM guests, each with four vCPUs. Four
 pinned kernel threads start together. Each increments shared state 50,000
 times. Then two threads run store buffering (`x=1; r0=y` / `y=1; r1=x`) while
-two add background atomic traffic. A native coordinator resets state between
+two add background atomic traffic. A native maintainer resets state between
 trials, publishes a generation, and waits for completion; its synchronization
 is outside the store/read pair. Cells occupy separate 64-byte regions.
 Native uses `READ_ONCE`/`WRITE_ONCE`, `atomic64_inc` and `smp_mb`. The compiled
@@ -14,7 +14,7 @@ Clang 18 component uses volatile accesses, atomic add and atomic add-zero as
 a barrier. LLVM converts the latter to atomic OR-zero; the BPF disassembly
 retains its locked operation. The test image's Linux verifier admits the
 67-instruction component (343 JIT bytes). Only the worker operation is BPF;
-the coordinator and entry carrier are native and test-only.
+the maintainer and entry carrier are native and test-only.
 
 Result (`20261010-02`):
 

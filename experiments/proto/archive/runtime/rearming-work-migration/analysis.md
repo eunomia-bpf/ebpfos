@@ -49,6 +49,6 @@ Switching obligations remain frozen.
 
 [Raw console/build logs, identities, commands and analysis](../../../../../results/px1-rearming-work-20261010a).
 The existing kernel image was read in place; temporary module/initramfs files
-were removed. [Full original and command](../../../../../archive/history/2026-10-10-proto-rearming-work-migration-rounds.md).
+were removed. Full original and command.
 [Workqueue-generation lesson](../../../../../archive/lessons/px1-work-flush-generations.md).
 [Preservation evidence](../../../../../results/docs-cleanup-rearming-work-migration-20261010.tar.gz).

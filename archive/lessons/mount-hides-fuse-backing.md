@@ -16,7 +16,7 @@ A separate backing directory is simple and keeps updates independent of the read
 
 ## Decision and rule location
 
-The historical baseline separated mountpoint and backing. [Design P4 and Measurement](../../docs/design.md) owns faithful Linux observations; [AGENTS.md](../../AGENTS.md) owns honest diagnostic scope. The old baseline is retired, with no additional product gate.
+The historical baseline separated mountpoint and backing. [Design P4 and Measurement](../../docs/design.md) owns faithful Linux observations; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest diagnostic scope. The old baseline is retired, with no additional product gate.
 
 ## Notice it early
 

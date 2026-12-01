@@ -70,7 +70,7 @@ smaller text nor fewer static call sites establishes lower cycle cost.
 
 Keep this as a prototype result. [Design](../../docs/design.md) owns faithful automatic
 compilation, global versus caller-context subprograms and unchanged limits;
-[AGENTS.md](../../AGENTS.md) owns execution evidence. No generic lowering or WK
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence. No generic lowering or WK
 fix follows. [The preceding lesson](px2-four-last-hits-work-limit-at-40.md)
 records the original observed work boundary.
 

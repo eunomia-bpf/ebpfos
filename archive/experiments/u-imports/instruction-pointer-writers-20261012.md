@@ -11,7 +11,7 @@ gains; the containing WK check is pending.**
 The input failure is WK's [candidate two-hub check and CSV](../../history/wk-runs/wk-hubs-20261012T084209029686Z.md):
 `pointer store: field authority missing for func#1 type=45190 off=2028 size=4`.
 That earlier run used image `8d816ff92c1c8ea12dde7fe1a0289eddcc2b34734b5a0fea92ad353683c4a87f`.
-This lane's later scoped pair uses the refreshed V candidate described below;
+This workstream's later scoped pair uses the refreshed V candidate described below;
 it does not attribute a whole-image delta across those contexts.
 
 The generic C++ rule follows only a lossless address-space-zero integer-to-pointer

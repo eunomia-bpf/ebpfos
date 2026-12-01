@@ -40,7 +40,7 @@ Using host defaults reduces setup effort but loses the actual API identity. Sele
 
 ## Decision and rule location
 
-The historical build script selected pinned tool UAPI headers. [AGENTS.md](../../AGENTS.md) owns honest tool identities; [design compilation](../../docs/design.md) requires actual compiled closure, rather than native permission expansion. The build defect is fixed in its historical scope. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+The historical build script selected pinned tool UAPI headers. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest tool identities; [design compilation](../../docs/design.md) requires actual compiled closure, rather than native permission expansion. The build defect is fixed in its historical scope. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
 
 ## Notice it early
 

@@ -18,7 +18,7 @@ Giving every method a separate component avoids the collision cheaply but change
 
 ## Decision and rule location
 
-The [historical reader](https://github.com/eunomia-bpf/ebpfos/blob/55181b287b650821189584d464a61a010bfec6c2/tools/component-gen/target_successor_runtime.py) adopted pair keys for uniqueness, edge selection and reached-entry accounting. That local defect is repaired in the archive. [Design Components, data and versions](../../../docs/design.md) owns today's typed entries and component grouping; [AGENTS.md](../../../AGENTS.md) requires honest admission and execution claims. Complete compiled linking and replacement remain open, with no new admission inferred from these metadata assertions.
+The [historical reader](https://github.com/eunomia-bpf/ebpfos/blob/55181b287b650821189584d464a61a010bfec6c2/tools/component-gen/target_successor_runtime.py) adopted pair keys for uniqueness, edge selection and reached-entry accounting. That local defect is repaired in the archive. [Design Components, data and versions](../../../docs/design.md) owns today's typed entries and component grouping; [CONTRIBUTING.md](../../../CONTRIBUTING.md) requires honest admission and execution claims. Complete compiled linking and replacement remain open, with no new admission inferred from these metadata assertions.
 
 ## Notice it early
 

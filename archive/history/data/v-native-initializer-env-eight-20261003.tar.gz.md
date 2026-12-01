@@ -1,6 +1,6 @@
 # v-native-initializer-env-eight-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/v-native-initializer-env-eight-20261003.tar.gz`. Run date 2026-10-03 (name); lane V; stored allocation 4,337,664 bytes.
+Recorded 2026-10-10 from `results/v-native-initializer-env-eight-20261003.tar.gz`. Run date 2026-10-03 (name); workstream V; stored allocation 4,337,664 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -13,7 +13,7 @@ From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-1
 > and `inode_init_always_gfp` reached scalar dereferences; `set_task_cpu`,
 > `__resched_curr`, `kick_process`, and `call_timer_fn` reached unsupported
 > native-global sections at libbpf open; `memory_open` reached an indirect-call
-> opcode owned by lane I. `vdso_fault` still first fails on mutable `phys_base`,
+> opcode owned by workstream I. `vdso_fault` still first fails on mutable `phys_base`,
 > which has no VAR BTF entry and is a scalar load, not a callback initializer.
 > Raw guest output and the per-function first failures are in that run's
 > `guests/` and `audit/` directories. **Measured verifier gain: zero; composed

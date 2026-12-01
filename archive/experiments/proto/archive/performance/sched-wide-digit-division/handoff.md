@@ -34,7 +34,7 @@ state differential is claimed. Existing native CALL/tail-JMP reaches native
 ENDBR/direct-JMP then checked JIT, no adapter/lookup/lock. Use your existing
 set switch and journal; this does not repair whole827 storage/entry closure.
 
-All lanes: the returning-path machine-CFG upper bound falls1936→320(native60).
+All workstreams: the returning-path machine-CFG upper bound falls1936→320(native60).
 This is not a timing or an actual retired-instruction measurement. It removes
 the large bit-loop expansion on valid wide inputs, but normalization, two
 word-DIV sequences, limb products, spills and existing protected reads remain.

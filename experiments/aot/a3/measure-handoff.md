@@ -10,7 +10,7 @@ results/measure-2026-10-29/; the dated report records the result.
 The source-symbol mismatch for bpf_prog_test_run_syscall described by AOTBISECT
 also affects measurement attribution: matching its name to the original C
 inventory cannot establish that the exported body is the winning native
-implementation. Keep this existing open cause with the source/export lane.
+implementation. Keep this existing open cause with the source/export workstream.
 Same-image live publication evidence is also absent; measurement records its
 count as unknown rather than importing W2's different-image transaction.
 

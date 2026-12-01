@@ -51,7 +51,7 @@ performance claim and does not change what the verifier accepts.
 ## Decision and rule location
 
 The prototype's native call and attach string use the generated `_tp`
-names; no product matcher or kernel source changed. [AGENTS.md](../../AGENTS.md)
+names; no product matcher or kernel source changed. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns honest execution attribution, and [Design Compilation and context
 typing](../design.md) owns source-derived entries. This is a fact about
 these configured headers, not a naming promise for every Linux version.

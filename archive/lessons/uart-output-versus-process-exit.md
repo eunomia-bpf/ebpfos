@@ -22,7 +22,7 @@ An output-only marker is inexpensive and useful for a deliberately long-running 
 
 ## Decision and rule location
 
-The retired monitor required an observed ordinary status alongside UART output; its source decoder limitation and missing real exit witness remain historically **open**. The September 19 [fixture correction](https://github.com/eunomia-bpf/ebpfos/commit/f81a91497bc84d11a0e6ca48c6bc8f6aac1e2db1) gave every declared workload an exit expectation, but did not execute them in a compiled kernel. Current authority is [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) and [Design Measurement](../../docs/design.md#measurement-and-testing), rather than this old donor-based observation mechanism. Complete compiled BusyBox boot/execution remains **open** in [implementation.md](../../docs/implementation.md).
+The retired monitor required an observed ordinary status alongside UART output; its source decoder limitation and missing real exit witness remain historically **open**. The September 19 [fixture correction](https://github.com/eunomia-bpf/ebpfos/commit/f81a91497bc84d11a0e6ca48c6bc8f6aac1e2db1) gave every declared workload an exit expectation, but did not execute them in a compiled kernel. Current authority is [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Measurement](../../docs/design.md#measurement-and-testing), rather than this old donor-based observation mechanism. Complete compiled BusyBox boot/execution remains **open** in [implementation.md](../../docs/implementation.md).
 
 ## Notice it early
 

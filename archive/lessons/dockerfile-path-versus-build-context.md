@@ -16,7 +16,7 @@ Selecting the Dockerfile explicitly while keeping the original root context is a
 
 ## Decision and rule location
 
-The historical Docker invocation was repaired, with broader backend scope retained. [AGENTS.md Execution evidence](../../AGENTS.md) owns executed evidence and [design Measurement](../../docs/design.md) owns matching inputs.
+The historical Docker invocation was repaired, with broader backend scope retained. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns executed evidence and [design Measurement](../../docs/design.md) owns matching inputs.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # u-busybox-inc32-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/u-busybox-inc32-20261003.tar.gz`. Run date 2026-10-03 (name); lane U; stored allocation 155,463,680 bytes.
+Recorded 2026-10-10 from `results/u-busybox-inc32-20261003.tar.gz`. Run date 2026-10-03 (name); workstream U; stored allocation 155,463,680 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

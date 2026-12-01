@@ -69,7 +69,7 @@ Within-program grouping preserves one reachable helper copy here, at the cost of
 ## Decision and rule location
 
 [Design](../../docs/design.md) owns compilation units, component entries and linking;
-[AGENTS.md](../../AGENTS.md) owns stock verification and real evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns stock verification and real evidence.
 No new rule, WK gain, faithful split transformation or kernel-wide speed
 claim follows. Aggregate checks do not prove individual input behavior,
 store order, faults or concurrent observers.

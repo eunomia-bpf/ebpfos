@@ -33,7 +33,7 @@ not a layout-only comparison of semantically identical programs.
 Raw `results/proto-branch-loop-bounds-20261010/` (~2.7 MiB compressed)
 retains full IR, objects, pair-byte comparisons, verifier logs, native results
 and summary. All logs are complete; execution cycles and load wall time are
-unmeasured. The [history report](../history/2026-10-10-proto-branch-loop-bounds-rounds.md)
+unmeasured. The history report
 retains the recipe.
 
 ## Root cause
@@ -66,7 +66,7 @@ The global's own count mask supplied its independent termination bound;
 [caller bounds alone](px2-global-loop-caller-bounds.md) would not do so.
 No verifier rule/budget, product compiler rule or WK admission changed.
 Existing semantic-equality and honest-evidence requirements remain in
-[AGENTS.md](../../AGENTS.md), with proof boundaries in
+[CONTRIBUTING.md](../../CONTRIBUTING.md), with proof boundaries in
 [design.md](../../docs/design.md). The measured range/context effect remains a
 diagnostic, with its causal interpretation explicitly inferred rather
 than a direct count of repeated callee analyses.

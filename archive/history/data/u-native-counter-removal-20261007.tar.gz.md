@@ -11,7 +11,7 @@ Recorded invocation/tool observation (`results/u-native-counter-removal-20261007
 
 Ubuntu clang version 18.1.3 (1ubuntu1)
 
-Removal audit: six source bodies admitted before and after, 573 analyzed instructions, zero gain and explicitly no execution this run. Repeated lane totals are historical, not new admission.
+Removal audit: six source bodies admitted before and after, 573 analyzed instructions, zero gain and explicitly no execution this run. Repeated workstream totals are historical, not new admission.
 
 ## Observations
 

@@ -16,7 +16,7 @@ Updating both positional unpackings is a small repair, but positional tuples mak
 
 ## Decision and rule location
 
-Both migration calls accepted the producer's new result shape, and the bounded trial was rerun. [Design Compilation and P2](../../docs/design.md) owns product implementation in C++; [AGENTS.md](../../AGENTS.md) owns honest separation of setup failure, verifier rejection and execution. The old interface defect was repaired; complete compiled provider migration remains open. [Consumer repair](https://github.com/eunomia-bpf/ebpfos/commit/eb56869e), [whole corrected trial](https://github.com/eunomia-bpf/ebpfos/blob/eb56869e/experiments/m3-components/VERSIONED-UPGRADE.md).
+Both migration calls accepted the producer's new result shape, and the bounded trial was rerun. [Design Compilation and P2](../../docs/design.md) owns product implementation in C++; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest separation of setup failure, verifier rejection and execution. The old interface defect was repaired; complete compiled provider migration remains open. [Consumer repair](https://github.com/eunomia-bpf/ebpfos/commit/eb56869e), [whole corrected trial](https://github.com/eunomia-bpf/ebpfos/blob/eb56869e/experiments/m3-components/VERSIONED-UPGRADE.md).
 
 ## Notice it early
 

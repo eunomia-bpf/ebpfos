@@ -64,7 +64,7 @@ The early source check affects ordinary compilation
 asymmetrically; equality absorbed it, inequality improved but retained its
 different induction variable. It is a measured compiler fact, not a new
 product lowering rule or WK gain. A direct captured-length loop bound is
-still a follow-up. [AGENTS.md](../../AGENTS.md) and
+still a follow-up. [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P3/P4/P6](../../docs/design.md) own the current requirements.
 
 ## Options and trade-offs
@@ -83,7 +83,7 @@ All choices must preserve source effects and stock checks under
 
 Retain a scoped measurement and identify the prior baseline as saved output,
 not a rerun. The primary analysis owns its source-equivalence conditions;
-[Design Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own current
+[Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own current
 admission/execution claims. No general precheck lowering landed.
 
 The prototype analysis cites raw `results/proto-bpf-loop-zero-precheck-20261010/`

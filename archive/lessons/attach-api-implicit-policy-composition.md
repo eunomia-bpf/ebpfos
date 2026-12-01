@@ -26,8 +26,8 @@ Today [typed exports and coherent publication](../../docs/design.md) must define
 
 ## Decision and rule location
 
-The historical ABI was narrowed and the route retired. [Design typed components and replacement](../../docs/design.md) owns real call/publication contracts; [AGENTS.md Product architecture](../../AGENTS.md) excludes per-subsystem takeover mechanisms.
+The historical ABI was narrowed and the route retired. [Design typed components and replacement](../../docs/design.md) owns real call/publication contracts; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes per-subsystem takeover mechanisms.
 
 ## Notice it early
 
-Inspect the actual load flags, attach flags, inheritance and update path before choosing an API. Test conflicting decisions and attachment lifetime explicitly where composition is actually intended. Separate program load, runtime attachment and teardown evidence; the historical good-load probe alone did not exercise policy dispatch. These are proposed early checks, not controls executed by this lane.
+Inspect the actual load flags, attach flags, inheritance and update path before choosing an API. Test conflicting decisions and attachment lifetime explicitly where composition is actually intended. Separate program load, runtime attachment and teardown evidence; the historical good-load probe alone did not exercise policy dispatch. These are proposed early checks, not controls executed by this workstream.

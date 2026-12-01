@@ -32,7 +32,7 @@ in that passing image; none moves to verified. Both compilers already emit
 and load the bodies as trusted: this is a semantic compiler repair, not a
 new verifier admission. `functions.csv` retains every normal rejection and
 trusted load. Broader coverage and the six-number report remain MEASURE's
-job; this lane ran no whole-image census.
+job; this workstream ran no whole-image census.
 
 The native oracle and fixed image agree on the stable outputs: BusyBox prints
 EBPFOS and sorted 1/2/3; syscall checks yield 32771/32769, page-fault checks

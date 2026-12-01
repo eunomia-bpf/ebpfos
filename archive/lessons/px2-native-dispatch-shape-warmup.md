@@ -91,7 +91,7 @@ Recompiling the complete caller and callee is inexpensive but mixes dispatch wit
 ## Decision and rule location
 
 Keep the result as a native control, report complete entry differences and both histories, and defer a product dispatch choice. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-warmup/analysis.md) records the scope. [Design P2–P4/P6/P9](../../docs/design.md) owns semantics/performance;
-[AGENTS.md](../../AGENTS.md) owns evidence scope. No product or kernel change.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. No product or kernel change.
 
 ## Notice it early
 

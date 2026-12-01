@@ -16,7 +16,7 @@
   },
   "selection": "changed_members=[v_ops_constant_result,fixture_open]; shared discovery selects all of their holders",
   "backend": "modified upstream LLVM 18.1.3 BPF target; /workspaces/link-inputs/tools/bpf-codegen",
-  "unit_command": "flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_image_source.py runtime/tests/test_image_native_retention.py::test_failed_component_and_receipt",
-  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/direct-holders flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results] --kernel-image=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage --guest-results=results/autobind-l9/direct-holders/final-verified-kvm --basetemp=/var/tmp/link-final-inline-holders-kvm",
+  "unit_command": "flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q runtime/tests/test_image_source.py runtime/tests/test_image_native_retention.py::test_failed_component_and_receipt",
+  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/direct-holders flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q --guest runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results] --kernel-image=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage --guest-results=results/autobind-l9/direct-holders/final-verified-kvm --basetemp=/var/tmp/link-final-inline-holders-kvm",
   "raw": "results/autobind-l9/direct-holders"
 }

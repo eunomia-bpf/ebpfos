@@ -5,7 +5,7 @@ This is a retained report snapshot. Retained whole-image admission is recorded i
 ## Recorded result
 
 Architecture: [`docs/design.md`](../../docs/design.md); repository workflow:
-[`AGENTS.md`](../../AGENTS.md). Current census: [CENSUS.md](CENSUS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Current census: [CENSUS.md](CENSUS.md).
 
 The C++ tools read assembled x86-64 ELF functions, with LLVM MC decoding and
 ELF relocations. `asm_file_lift.cpp` injects LLVM definitions into its input
@@ -50,7 +50,7 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/p-asm-module-store-20261007/`, `results/p-asm-page-20261007`, `results/p-asm-page-20261007/canonical-source-graph.tsv`, `results/p-asm-page-20261007/m2-outcomes-snapshot.json`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-p-asm-files-rounds.md#readme).
+Full technical record and rounds.
 
 
 ## Reproduce a retained-object control

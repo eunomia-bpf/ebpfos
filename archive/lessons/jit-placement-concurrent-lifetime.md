@@ -24,11 +24,11 @@ Keeping one symbol owner per copied function costs temporary metadata and alloca
 
 ## Decision and rule location
 
-[Design Safety](../../docs/design.md) owns whole-call epochs and retirement after quiescence; [AGENTS.md](../../AGENTS.md) excludes a private code cache and requires honest raw failures. [Publication versus retirement](px1-rcu-publication-retirement.md) covers the general protocol distinction.
+[Design Safety](../../docs/design.md) owns whole-call epochs and retirement after quiescence; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes a private code cache and requires honest raw failures. [Publication versus retirement](px1-rcu-publication-retirement.md) covers the general protocol distinction.
 
 ## Notice it early
 
-Keep callers active during replacement and exercise fault lookup during drain. Record their actual calls and outcomes before claiming worker coverage. The [runner repair](https://github.com/eunomia-bpf/ebpfos/blob/564dda327fc48bbc0f87c4e99d29538baaa690b1/tests/jit-placement-execution/run-kvm.sh) requires exit zero and scans for Oops, BUG and general protection faults; it does not require the probe's PASS token. Inspect the whole guest log alongside the probe result and retain the failing run, as required by [AGENTS.md](../../AGENTS.md).
+Keep callers active during replacement and exercise fault lookup during drain. Record their actual calls and outcomes before claiming worker coverage. The [runner repair](https://github.com/eunomia-bpf/ebpfos/blob/564dda327fc48bbc0f87c4e99d29538baaa690b1/tests/jit-placement-execution/run-kvm.sh) requires exit zero and scans for Oops, BUG and general protection faults; it does not require the probe's PASS token. Inspect the whole guest log alongside the probe result and retain the failing run, as required by [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Related lessons
 

@@ -1,6 +1,6 @@
 {
   "question": "Can the existing LLVM BTF emitter own constant-pool allocation descriptions and bindings, replacing Python BTF synthesis (approved AUDIT-002)?",
-  "approval": "AUDIT-002 in /workspaces/.agent-state/ebpfos-lanes/AUDIT/review/approved.txt",
+  "approval": "AUDIT-002 in /workspaces/.state/notes/AUDIT/review/approved.txt",
   "compiler": "/workspaces/asm-inputs/build/bpf-codegen",
   "compiler_identity": "Modified upstream LLVM 18.1.3 BPF target, rebuilt from the saved patch pipeline with current shared headers; not a clean compiler snapshot.",
   "kernel_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",

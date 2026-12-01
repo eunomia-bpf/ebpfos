@@ -6,7 +6,7 @@ After source, analysis and CSVs were pushed in `95b214dfb`, removed only
 argument scans found zero active readers and zero inaccessible processes.
 There were zero external hardlinks; symlinks were not followed.
 This work created zero own `.build` trees. Canonical IR/BTF/images, shared
-compiler caches, borrowed builds and other lanes' outputs remain in place.
+compiler caches, borrowed builds and other workstreams' outputs remain in place.
 [Exact extract](retirement.csv).
 
 Committed files preserve all827 statuses,70 matched KVM load attempts,

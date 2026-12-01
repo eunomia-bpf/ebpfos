@@ -1,6 +1,6 @@
 # proto-debug-list-tree-field-identity-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/proto-debug-list-tree-field-identity-20261010.tar.gz`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-debug-list-tree-field-identity-20261010.tar.gz`. Run date 2026-10-10 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -11,7 +11,7 @@ From [experiments/proto/archive/typed-memory/debug-list-tree-field-identity/READ
 > exit record, with their partial outputs. This is host compiler
 > evidence, not KVM execution or stock admission.
 > The recurring field identity lesson
-> records the new coverage and limitations; lane U owns the product decision.
+> records the new coverage and limitations; workstream U owns the product decision.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

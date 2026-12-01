@@ -76,7 +76,7 @@ the measured inner work at extra text/storage and compiler-placement effort.
 Changing the guard or verifier would violate the safety invariant. None of
 these measurements prices latency or establishes a general entry policy.
 [Design P3/P4/P7](../../docs/design.md) requires faithful calls and interrupt context;
-[AGENTS.md](../../AGENTS.md) keeps stock admission unchanged.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) keeps stock admission unchanged.
 
 ## Decision and rule location
 

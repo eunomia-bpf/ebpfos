@@ -23,7 +23,7 @@ SHA-256 is `0bca95de4dd6877923b6d3f1956565f65db5cd13c91ff94a4b154555f6f24d11`.
 Both filtered runs used the same source cohort and C++ compiler recipe. The
 admitted function set is identical. `kernfs_active` was bound but uncalled in
 the first run and exercised in the second; the extra running function is an
-observed workload difference, not a registration gain. Lane I's native VAR
+observed workload difference, not a registration gain. Workstream I's native VAR
 metadata linker change also entered the new image, moving four missing-VAR
 ELF failures to later diagnostics without admitting them. The broad cut and
 filtered cut compile different units: 824 filtered roots stop at unavailable
@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-c775-final-round-20261005.tar.gz](../../results/u-c775-final-round-20261005.tar.gz), [results/u-c775-retain-round-20261005.tar.gz](../../results/u-c775-retain-round-20261005.tar.gz), [results/u-provider-c775-20261005.tar.gz](../../results/u-provider-c775-20261005.tar.gz), [results/u-inline-trial-20261005.tar.gz](../../results/u-inline-trial-20261005.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#final-cut-authority).
+Full technical record and rounds.

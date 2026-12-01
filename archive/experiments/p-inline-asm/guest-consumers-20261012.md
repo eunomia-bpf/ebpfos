@@ -19,7 +19,7 @@ The three KVM controls use the existing canonical Linux 7.1.8 #10 image in
 place, sequentially, with one CPU and 512 MB. This image halts at its power-off
 request; the host reclaims it. No QEMU remained in the final process inventory.
 
-Coordinator: the named U/V/SC gaps and three typed-memory/store launchers are
+Maintainer: the named U/V/SC gaps and three typed-memory/store launchers are
 fixed; the CSV lists every consumer. Their compiler workloads were not rerun,
 and the historical broad launcher inventory still needs review beyond these
 ten paths. No lifting, KOperation, original admission or whole-image run.

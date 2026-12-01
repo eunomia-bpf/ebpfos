@@ -68,7 +68,7 @@ caller reuse. Smaller groups and shared bodies are distinct choices, with
 different text and call costs. Inspect the complete loaded closure and
 measure timing separately before selecting placement. These options fit
 [Design P2–P4/P6/P9](../../docs/design.md), with compiler-placement effort and no
-general policy chosen. [AGENTS.md](../../AGENTS.md) owns unchanged stock
+general policy chosen. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock
 admission and real execution evidence.
 
 Inlining avoids a call but repeats machine text; sharing adds helper text
@@ -84,7 +84,7 @@ were measured here, so a text break-even does not choose the fastest form.
 
 Use equal-width comparisons to attribute sharing, then measure reuse and
 timing separately. [Design Compilation/P2–P4/P6/P9](../../docs/design.md) owns faithful
-compiler placement; [AGENTS.md](../../AGENTS.md) owns stock admission and
+compiler placement; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns stock admission and
 execution evidence. The prototype chooses no universal width, Linux-function
 rule or complete-image admission gain.
 

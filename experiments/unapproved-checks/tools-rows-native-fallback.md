@@ -1,11 +1,11 @@
 # The 70 tools.csv rows marked "remaining in final image": which removals fall to the native fallback
 
-CORE, 2026-11-20. Task (coordinator 09:51, item 2): "delete each whose removal leaves the construct to the existing
+CORE, 2026-11-20. Task (maintainer 09:51, item 2): "delete each whose removal leaves the construct to the existing
 whole-function native fallback ... with the focused unit test it touches and no image build; leave the rows that
 would need a new lowering, and say which they are."
 
 Basis: every row read **at its recorded revision** `51a54a96bb` (all 70 rows carry that `source_revision`), not at
-HEAD, because both lines and bodies have moved since. The rule applied is AGENTS.md's: "a function the backend or
+HEAD, because both lines and bodies have moved since. The rule applied is CONTRIBUTING.md's: "a function the backend or
 the JIT cannot emit stays native as a whole, in place, called across the native boundary and counted in the declared
 native set".
 
@@ -94,7 +94,7 @@ target at all.
 | `native_sequence_probe.py:242` | `if checks != b'1023': raise RuntimeError('AOT differential comparison failed')` | nothing — it is the **test's verdict**, computed in the guest from expected vs actual, EFLAGS and the r12 clobber (`runtime/tests/native_sequence_aot_control.c:44-54`) | **deletable, and it should be**: deleting the comparison cannot route anything to native; the AOT path it guards is a differential test, not a lowering decision. This is the one row in the whole set whose removal changes no image at all. |
 | `native_sequence_probe.py:352` | `if status != b'0': raise RuntimeError('AOT boot differential comparison failed')` | same, for the boot probe | **deletable** for the same reason |
 
-**Verdict for B: delete the two `native_sequence_probe` assertions only if the coordinator wants a test that cannot
+**Verdict for B: delete the two `native_sequence_probe` assertions only if the maintainer wants a test that cannot
 fail; they are verdicts, not gates.** They are not "checks that refuse a construct", so removing them is cosmetic
 with respect to the image and removes the test's ability to report a mismatch. I recommend **keeping** them and
 recording that reason, because a differential test that cannot fail is worse than one that can.
@@ -137,7 +137,7 @@ fallback" has no meaning for them: nothing here decides a tier. Each guards a st
 `hub_sources.py` and `scope_affected.py` have **no** importer outside tests and `archive/`. So five of the seven
 files are unused code today; their refusals still cannot reach the native fallback, because none of them selects an
 execution tier -- they classify a census after the fact. That is a different cleanup candidate from the migrate
-family: **remove the unused modules** (not their checks), if the coordinator wants deletions.
+family: **remove the unused modules** (not their checks), if the maintainer wants deletions.
 
 ---
 
@@ -175,7 +175,7 @@ The one qualifying row is deleted, per the rule that the construct then falls to
 The two `native_sequence_probe` assertions are the only other rows removable without touching an image, and deleting
 them makes a differential test unfalsifiable, so they stay with that reason recorded.
 
-If the coordinator wants more deletions, the honest candidates are the **unconnected** `append_layout.cpp` and
+If the maintainer wants more deletions, the honest candidates are the **unconnected** `append_layout.cpp` and
 `value_relayout.cpp` (15 rows between them): they have no production `tool()` target and no Python test reference, so
 deleting the *files* would remove 15 refusals and no behaviour. That is removing dead code, not relaxing a check, and
 needs `docs/code-map.md` updated in the same commit. Not done here.

@@ -18,7 +18,7 @@ Rejecting every branch in a proof simplifies correspondence but excludes useful 
 
 ## Decision and rule location
 
-The historical code chose bounded internal proof branches and one pair entry. Today's [Design P1/P3/P4](../../docs/design.md) requires single-instruction KOperations with a per-operation correspondence argument and stock admission; [AGENTS.md](../../AGENTS.md) prohibits private verifier machinery or hiding program structure. The August [design](https://github.com/eunomia-bpf/ebpfos/blob/3b28f2608401027d0b965970961722a625d0e40c/docs/design.md) allowed self-eliminating native migration scaffolding; that retired architecture is not reinstated by documenting its validator repair.
+The historical code chose bounded internal proof branches and one pair entry. Today's [Design P1/P3/P4](../../docs/design.md) requires single-instruction KOperations with a per-operation correspondence argument and stock admission; [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits private verifier machinery or hiding program structure. The August [design](https://github.com/eunomia-bpf/ebpfos/blob/3b28f2608401027d0b965970961722a625d0e40c/docs/design.md) allowed self-eliminating native migration scaffolding; that retired architecture is not reinstated by documenting its validator repair.
 
 ## Notice it early
 

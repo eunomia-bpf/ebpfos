@@ -180,12 +180,12 @@ completed matching rung 1 A pass and actual KVM B failure unchanged.
 
 **Question.** Do the eight requested design functions work on real images and
 workloads, and which host tests are needed to guard their mechanisms within
-the operator's limit of 300 pytest items plus lit cases?
+the maintainer's limit of 300 pytest items plus lit cases?
 
 **State.** TEST is now the standing test agent; it continues without a STOP
 file. The initial function checks and current priority results are below.
 `TESTCLEAN-KEEP` is approved for the 270 entries in
-`/workspaces/.agent-state/ebpfos-lanes/TEST/review/keep.csv`, together with KVM
+`/workspaces/.state/notes/TEST/review/keep.csv`, together with KVM
 checks and their helpers. Deletion remains paused for the A/B priority. No
 unit-test reduction or speedup is claimed.
 
@@ -332,7 +332,7 @@ expecting a refusal for non-overlapping dirty histories. The pre-`258f63913f`
 implementation already fails that assertion; loading the pre-`ea3520f674`
 implementation makes it pass. The intervening AUDIT integration change
 permits this merge while preserving drafts. This is a stale expectation,
-without evidence of an unsafe merge. The active COMPILER/ASM lane received
+without evidence of an unsafe merge. The active COMPILER/ASM workstream received
 the failure, attribution and rerun command; TEST did not change its code.
 Raw focused and attribution logs are retained under
 `results/test-standing-setup/` and the central timestamp log directory.
@@ -637,7 +637,7 @@ proposal by the existing native metadata encoder test, which catches the
 observed omitted packed-argument FUNC, and the existing native entry-context
 checker test, which keeps checked indirect-call facts and helper restrictions.
 This changes only the proposed KEEP set. Actual host tests remain intact
-pending coordinator approval.
+pending maintainer approval.
 
 
 The refined KEEP set validates as `20261031T222731Z`: its native-context and
@@ -710,7 +710,7 @@ scope check.
 **Limits.** These are the retained prepared Linux-source components and image
 interfaces. This is not full-source completion of a rung or a stress/lifetime
 proof for every workload. Unit-test deletion and its after-cleanup timing still
-require coordinator approval; the 269-test proposal is unchanged.
+require maintainer approval; the 269-test proposal is unchanged.
 
 **Conclusion.** The selected component now stays under a continuing workload
 that demonstrably sees publication and rollback on both image paths. The old
@@ -890,7 +890,7 @@ its later finite AOT5 control passed. LINK's latest full matching Native1 runtim
 composition failed before its workload transaction, and its generic selected-member
 repair passed the focused Native1 KVM export/execution control. These distinct
 receipts are retained in `adopted-receipts.json` and the central function table;
-the owner lanes continue their full attempts.
+the owner workstreams continue their full attempts.
 
 Conclusion: scoped version selection, shared-page execution and rollback still
 pass on the retained component AOT image. Full-rung runtime and replacement
@@ -1156,7 +1156,7 @@ AOT47 remains the last full B failure; no new B pass is inferred from A.
 
 Conclusion: complete matched-JIT rung3 A now passes with a fully captured
 export and final manifest. RUNG2's existing B command is next after the
-operator's12GiB available-memory preflight. TEST follows that owner and
+maintainer's12GiB available-memory preflight. TEST follows that owner and
 keeps the function table current without a second link or guest.
 
 ## Completed rung3 A/B and canonical TEST recipe, November 3
@@ -1352,7 +1352,7 @@ TEST retains the complete host failure and the actual successful guest
 receipts at `results/test-20261103T233842Z/`, with central
 `20261103T233842Z.{log,rc}` terminal1. The exact rerun command is retained in
 `rerun.txt` and `native-oracle-command.json` there. The failure is handed to
-IMAGE through its lane record; no foreign workload-runner draft is changed
+IMAGE through its workstream record; no foreign workload-runner draft is changed
 and no duplicate native guest or Source is launched by TEST.
 
 On November4, IMAGE `02dc7045e0` lands the qualified read-only cache
@@ -1557,7 +1557,7 @@ printed module are no longer comparisons of executable code alone. The
 matched diagnostic changes only that shared header in its before arm and
 retains the failing fixture bitcode. The current production source is left
 untouched. The failure and exact focused rerun are handed to LIVE through the
-commit/lane record so its fix can preserve both provenance and the executable
+commit/workstream record so its fix can preserve both provenance and the executable
 invariant.
 
 The separately completed lit phase finds a related production preparation
@@ -1568,7 +1568,7 @@ only `debug_linkage.h` to its version before LIVE `bb86fb9528`: initial and
 repeated preparation then succeed. The current retained tool/input replay
 rejects3. This is not merely a harness assertion: source-origin metadata now
 changes the complete-module native-progress comparison. LIVE receives the
-exact failure and focused lit rerun through this commit and its lane record.
+exact failure and focused lit rerun through this commit and its workstream record.
 Any repair must preserve source ownership and native-progress binding. TEST
 changes neither production code nor the unit assertion.
 
@@ -1582,7 +1582,7 @@ claimed, and no foreign source or test draft is overwritten.
 
 Conclusion: the missing epoch preparation is recovered and its focused cases
 pass. The remaining host assertion failures are attributed to source-origin
-metadata retention in LIVE's shared helper and remain assigned to that lane.
+metadata retention in LIVE's shared helper and remain assigned to that workstream.
 
 ## Full Native2/AOT5 live transaction lost before result export, November 4
 
@@ -1613,7 +1613,7 @@ TEST retains the small terminal records and exact focused rerun command at
 `20261104T014020Z.{log,rc}` records this failed owner-check adoption with rc1.
 The native oracle remains in the owner's original directory. This failure is
 handed to LIVE as the full-transaction input owner through the commit and
-preserved lane message. No production code is changed by TEST.
+preserved workstream message. No production code is changed by TEST.
 
 Limits: the node log matches the current Workspace container, and the VM
 supervisor independently records SIGKILL in the same interval. The original
@@ -1673,7 +1673,7 @@ native/JIT output agreement); this does not qualify TypeRecovery reuse.
 
 ## Existing large-guest launch rule, November 4
 
-Question: does the existing QEMU launch path recheck the operator's memory
+Question: does the existing QEMU launch path recheck the maintainer's memory
 minimum after staging, while preserving smaller guest behavior?
 
 Setup: LIVE published853d085bc9 in the existing `tools/kvm_guest` module.
@@ -1751,8 +1751,8 @@ Native2/AOT5 live acceptance still await their existing owners' terminal
 receipts. Per-scope and baseline controls keep their earlier passing scope.
 
 Conclusion: current production protocol and nullable capability behavior pass
-on the qualified image. No new failing test needs a lane handoff, and no
-full job, producer policy or another lane's inputs are changed.
+on the qualified image. No new failing test needs a workstream handoff, and no
+full job, producer policy or another workstream's inputs are changed.
 
 ## Shared packager input refresh, November 4
 
@@ -1948,7 +1948,7 @@ jobs remain with their existing owners and retain their pending/failed scope.
 
 Conclusion: current production compile/load/run integration passes; the
 owner's refusal controls remain distinct bounded evidence. No new failure
-needs a lane handoff from this run.
+needs a workstream handoff from this run.
 
 ## Default per-scope workload after probe iteration controls, November 4
 
@@ -1975,7 +1975,7 @@ The owner's paired stress controls remain separately recorded in the PLT
 experiment. Own completed scratch is cleaned; raw outputs remain retained.
 
 Conclusion: the parameterized probe preserves the existing default real
-per-scope function check. No new failure requires a lane handoff.
+per-scope function check. No new failure requires a workstream handoff.
 
 ## Current paired workload and production preparation qualification, November 4
 
@@ -1990,7 +1990,7 @@ uses the retained Native49/AOT51 images, block-backed workload inputs and
 virtio console. Both named AOT labels intentionally use the same AOT51 image.
 Current callback integration uses the retained cd2c6ce33 kernel; shared pool
 preparation uses the qualified shared census executable and declared global-
-type backend on Native49. Fresh preflights satisfy the operator memory rule.
+type backend on Native49. Fresh preflights satisfy the maintainer memory rule.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -2030,7 +2030,7 @@ existing failures and retained passes remain separate in the function table.
 
 Conclusion: the changed shared paths pass their real KVM controls. The existing
 baseline check now exercises configured repeated/named arms without adding a
-host test item or a second runner. No new product failure needs a lane handoff.
+host test item or a second runner. No new product failure needs a workstream handoff.
 All completed TEST scratch is retired; deciding inputs and raw output remain
 under the run directories. TESTCUT retains ownership of unit cleanup.
 
@@ -2048,7 +2048,7 @@ or kernel link is repeated. Actual guest versions are retained in the receipts.
 PLT3454f2f9e5 supplies the existing experimental task-entry check, matching PLT
 AOT image, controller, fixture module and verified BPF bodies under
 /workspaces/plt-inputs/thread-control. Fresh memory preflights satisfy the
-operator rule; own scratch stays under the lane allowance.
+operator rule; own scratch stays under the workstream allowance.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -2141,7 +2141,7 @@ identical to the tested staged snapshot. The existing source/image member-
 layout diagnostic tests the layout-neutral KOperation option in both directions
 and retains refusal for a real layout change. Current protocol integration
 also runs on the owner's KOperation-enabled E9 kernel. Fresh memory preflights
-satisfy the operator rule and the shared Makefile lock serializes checks.
+satisfy the maintainer rule and the shared Makefile lock serializes checks.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -2316,7 +2316,7 @@ behavior after ADMIT927c92925a extends the original GS write-footprint query?
 Setup: TEST reuses the existing finite protocol function check through make
 kvm-test and the explicit stage memory option. The guest uses the declared
 retained KOPS-enabled E9 image and current producer/extractor. No new full
-Source cohort, A recovery or B job starts. Fresh memory satisfies the operator
+Source cohort, A recovery or B job starts. Fresh memory satisfies the maintainer
 prerequisite. The query records a GS template tag; its consumer must prove the
 original source CPU template and destination binding. It grants no selected-
 instance capability by the tag alone and changes no emitted instruction here.
@@ -2336,7 +2336,7 @@ owners. IMAGE owns B after MEASURE's per-definition comparison.
 
 Conclusion: the current production integration passes and the owner's
 refusal controls remain separately recorded. No new product failure needs a
-lane handoff. Deciding compiled controls and guest output remain retained;
+workstream handoff. Deciding compiled controls and guest output remain retained;
 completed TEST node scratch is cleaned. TEST's durable inputs are retained
 because they remain reusable; no foreign or queued input is retired.
 
@@ -2353,7 +2353,7 @@ links a data-only unit with a function declaration into the same capture path.
 It checks the capture is unchanged, lowers the retained source, and uses the
 existing exporter/backend and matching retained guest image. Fixture outputs
 stay under TEST's existing build directory; no full kernel link, Source cohort,
-A recovery or B boot is started. Fresh memory meets the operator prerequisite.
+A recovery or B boot is started. Fresh memory meets the maintainer prerequisite.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -2373,7 +2373,7 @@ The active rung3/rung4 A recoveries remain with their sole owners. IMAGE owns B
 after MEASURE's required per-definition comparison.
 
 Conclusion: the capture fix passes the relevant actual KVM check. No new
-failure needs a lane handoff. Deciding source IR, native/BPF objects and raw
+failure needs a workstream handoff. Deciding source IR, native/BPF objects and raw
 execution remain retained; completed TEST node scratch is cleaned. No foreign
 scratch or queued input is removed.
 
@@ -2412,7 +2412,7 @@ Conclusion: both relevant execution checks pass. The existing callback test
 now requires actual execution for its positive case without executing refused
 objects or adding a test item. The function table and central terminal logs
 are current. Deciding small compiled inputs and guest outputs are retained;
-completed TEST scratch is cleaned. No new failure needs a lane handoff.
+completed TEST scratch is cleaned. No new failure needs a workstream handoff.
 
 ## Packed runtime payload transaction controls, November 4
 
@@ -2472,7 +2472,7 @@ compiler is unchanged. Rung3/rung4 A recoveries remain active with sole owners.
 
 Conclusion: the generic facts reuse has the relevant actual KVM qualification.
 The function table records the result and its limits; no new failure needs a
-lane handoff. Original owner raw output remains retained.
+workstream handoff. Original owner raw output remains retained.
 
 ## Current component-AOT container versions, November 4
 
@@ -2485,7 +2485,7 @@ matching retained component-AOT image, Native BTF and prepared compiler/loader
 inputs. The host uses current shared preparation and libbpf. The pre-existing
 foreign fixture draft observes actual BPF retirement rather than assuming a
 fixed delay; its exact diff is retained without editing or committing it.
-The 2 GiB guest starts after fresh memory checks meet the operator prerequisite.
+The 2 GiB guest starts after fresh memory checks meet the maintainer prerequisite.
 No full Source, kernel link or duplicate A/B producer is launched.
 
 | Check | Result | Evidence |
@@ -2501,7 +2501,7 @@ or experimental task-cost result. Full rung3/rung4 A remain with their existing
 sole owners; IMAGE owns rung4 B after MEASURE's required comparison.
 
 Conclusion: the needed container-scope function passes on its current declared
-inputs. No new failure requires a lane handoff. The function table and central
+inputs. No new failure requires a workstream handoff. The function table and central
 terminal log are updated. Small deciding compiled controls and all guest output
 remain retained; completed TEST scratch is cleaned without touching peer files.
 
@@ -2516,7 +2516,7 @@ compilers and matching retained custom-BTF kernel/Native ELF, plus the current
 shared packager. Only the accepted literal-NULL compiled caller is executed;
 its volatile selector distinguishes the original guarded path from the early
 return. Refused scalar-address and explicit-role controls remain load-only.
-The 2 GiB guest starts after fresh memory checks meet the operator prerequisite.
+The 2 GiB guest starts after fresh memory checks meet the maintainer prerequisite.
 Exact commands and declared input paths are retained in raw command.json.
 
 | Check | Result | Evidence |
@@ -2535,7 +2535,7 @@ rung3/rung4 A remain incomplete with sole owners. IMAGE owns rung4 B after
 MEASURE's required comparison.
 
 Conclusion: the new optional-owner rule passes its relevant actual execution
-check with distinct source-path results. No new failure needs a lane handoff.
+check with distinct source-path results. No new failure needs a workstream handoff.
 The function table and central terminal logs are updated. Small deciding
 compiled controls and guest output remain retained; completed TEST node scratch
 is cleaned without touching peer or queued files.
@@ -2550,7 +2550,7 @@ Setup: TEST runs the existing import-closure KVM fixture through make kvm-test.
 It uses the matching retained Native1 image/exporter and qualified production
 backend, builds the current shared host tools in TEST-owned node scratch, and
 executes the original native and linked JIT versions in a real 2 GiB guest.
-Fresh available memory meets the operator prerequisite. No complete runtime
+Fresh available memory meets the maintainer prerequisite. No complete runtime
 composition, full kernel link or duplicate rung producer is started.
 
 | Check | Result | Evidence |
@@ -2644,7 +2644,7 @@ Conclusion: normal production execution passes on the diagnostic-capable
 candidate, and the existing function check now catches accidentally enabled
 diagnostic arms. Small deciding compiled controls and guest output remain
 retained; completed TEST scratch is cleaned. No new product failure requires a
-lane handoff.
+workstream handoff.
 
 ## Current experimental task version protocol, November 4
 
@@ -2711,7 +2711,7 @@ regeneration instructions use existing configure/build/compiler entry points.
 Never reuse old success receipts for missing outputs, deleted provider files
 or retired reuse-prepared paths. This retirement is not a compiler refusal.
 
-Corrected rung3 is separately coordinator-paused for disk space, with rung4
+Corrected rung3 is separately maintainer-paused for disk space, with rung4
 first; TEST sends no resume signal. Rung4's completed-IR archival is also
 separate: before any full census stage1 retry after failure/restart, restore
 all of IMAGE's completed durable archives under its exact receipt commands,
@@ -2720,7 +2720,7 @@ and export retain their required load IR and objects. No full producer,
 configuration, foreign job or queued input is changed by TEST.
 
 Conclusion: compact packed replacement has real-image finite KVM qualification.
-The function table and owned coordinator row now distinguish retained finite
+The function table and owned maintainer row now distinguish retained finite
 inputs, retired full inputs, regeneration requirements and the separate rung4
 restore prerequisite. Full runtime/live work remains held and full A3/A4
 acceptance remains pending.
@@ -2930,19 +2930,19 @@ results/test-20261104T132112Z/owner-receipts.json.
 
 Question: did the observed rung3/rung4 stops establish a compiler or verifier
 failure? Setup: inspect existing controller states and terminal receipt
-presence only; reuse the coordinator's dated signal-owner relay. No guest,
+presence only; reuse the maintainer's dated signal-owner relay. No guest,
 compiler, kernel link, Source replay or replacement job is started.
 
 | Observation | Result |
 |---|---|
-| Rung4 earlier stop/resume | Coordinator attributes12:36:53 stop and12:39:53 resume to its volume/node guard; prior IMAGE observations alone could not identify the sender |
-| Rung3 earlier relay | Coordinator relay called12:47:31 a pause; direct guard log later confirms it was resumption; TEST sends no signals |
+| Rung4 earlier stop/resume | Maintainer attributes12:36:53 stop and12:39:53 resume to its volume/node guard; prior IMAGE observations alone could not identify the sender |
+| Rung3 earlier relay | Maintainer relay called12:47:31 a pause; direct guard log later confirms it was resumption; TEST sends no signals |
 | Current controller state | Both existing controller/census pairs present; no corrected terminal A/B receipt |
 | New heavy stage | Not started: Workspace volume remains below40GiB; available memory was10GiB initially and14GiB at receipt sampling |
 
 Evidence: results/test-20261104T132436Z/infrastructure-observation.json and
 central log/.rc0 retain the timestamped resource and process observation.
-Limits: coordinator attribution is a supplied relay, not a TEST observation
+Limits: maintainer attribution is a supplied relay, not a TEST observation
 of the signal syscall. Process presence and completed Source receipts do not
 establish full admission or boot acceptance. Existing source-archive restore
 requirements still apply before any full rung4 stage1 retry.
@@ -2989,7 +2989,7 @@ its earlier memory diagnostic. Full runtime recipe remains unchanged.
 
 LINK intentionally deleted complete runtime-compiled, runtime-components
 and runtime-catalog products for disk recovery. After corrected A3/A4 or a
-coordinator instruction releases the full-run hold, reconstruct matching
+maintainer instruction releases the full-run hold, reconstruct matching
 Source/UNITS, catalog and composition using the retained rebuild commands.
 Passed historical stage receipts cannot substitute for deliberately absent
 outputs. Finite inputs remain independently retained and valid.
@@ -3043,10 +3043,10 @@ was made. Exact receipt references are in results/test-20261104T133855Z/owner-re
 Conclusion: decoded target-body retention has a real matching-execution
 control; actual fault delivery and complete corrected A/B remain open.
 
-## Coordinator disk-pause log correction, November 4
+## Maintainer disk-pause log correction, November 4
 
 Question: does the stopped corrected rung3 represent a failed compiler, and
-which event does the existing coordinator log actually record?
+which event does the existing maintainer log actually record?
 
 Setup: read the existing volume/node guard log and current process states;
 make no signal, configuration or product changes. Pushed product main is
@@ -3054,7 +3054,7 @@ unchanged. No existing KVM result needs replay for an infrastructure pause.
 
 | Event | Direct log observation |
 |---|---|
-|12:47:31 rung3 | Resumed; corrects the13:20 coordinator relay's pause label |
+|12:47:31 rung3 | Resumed; corrects the13:20 maintainer relay's pause label |
 |13:54:01 rung3 | Paused for disk pressure at volume19.8GB/node92.7GB |
 | Current corrected acceptance | Both A/B terminal receipts absent; rung3 owner/census stopped and rung4 present |
 
@@ -3063,7 +3063,7 @@ its affected report sentence is corrected, rather than treating the copied
 relay as a direct signal observation. results/test-20261104T135845Z/infrastructure-observation.json retains the new process,
 resource and terminal-receipt observation beside a copy of the guard log.
 
-Limits: this reads the coordinator's own action log, not a kernel audit of
+Limits: this reads the maintainer's own action log, not a kernel audit of
 signal syscalls. A paused process has no new compiler/verifier failure or
 execution verdict. Existing archive restoration and full-run resource rules
 remain in force. TEST does not change the guard, resume a peer, start another
@@ -3179,7 +3179,7 @@ separate Native9 private-holder report also records that name. Those other
 cohorts do not isolate the exact cause in the present guest. The existing
 binding/component closure must establish the real target and ABI. TEST does
 not invent a public prototype, rename metadata, remove the observer, skip a
-failed row or change another lane's code.
+failed row or change another workstream's code.
 
 The repair leaves supported address-only source operands to the existing
 kernel verifier/JIT lookup, preserving source/weak roles. Existing real
@@ -3240,7 +3240,7 @@ The same IMAGE rung4 A owner retains completed Source0/corpus preparation;
 no terminal binding/export/full A receipt exists at this check. IMAGE owns
 the sole continuation and pre-B MEASURE handoff. TEST starts no duplicate
 full job, restores no archive during live binding, and leaves peer scratch
-and the coordinator's rung3 disk pause intact.
+and the maintainer's rung3 disk pause intact.
 
 Conclusion: guarded callback boundaries and the original accepted execution
 remain correct with current shared cold resolution. Raw commands, compiled
@@ -3447,7 +3447,7 @@ memory authority do not change. The original failure log remains under
 kops-call-exception-20261104/e9/metadata-compile-macro-collision.log. This is a
 closed compile-only integration failure, not a new verifier/KVM admission.
 
-Infrastructure: the existing coordinator guard directly records rung3
+Infrastructure: the existing maintainer guard directly records rung3
 resumption15:40:01; TEST sends no signals. That replaces its pause status,
 not its pending A/B. LINK9806e57ab9 archives the historical expanded
 link-inputs/autobind root while retaining current NUMS runtime/finite inputs
@@ -3798,7 +3798,7 @@ whole-design proof or boot. No definition counts are reported. MEASURE must
 compare its actual per-definition results with published rung2 before IMAGE
 starts B. The manifest, actual command chain, stage receipts and load-log
 scope are retained in results/test-20261104T181313Z/rung4-A-receipt.json.
-Corrected rung3 remains a separate coordinator-paused continuation.
+Corrected rung3 remains a separate maintainer-paused continuation.
 
 The global runtime failure is after successful retained body loads and
 target resolution. Global entry_link publication is attempted and returns
@@ -4188,7 +4188,7 @@ attribution.
 
 ## 2026-11-19: uncited experiment folder review
 
-The coordinator assigned22 candidate experiment paths for cleanup. A tracked
+The maintainer assigned22 candidate experiment paths for cleanup. A tracked
 reference search covered current docs, tools/runtime entry points, analyses
 and runs.csv records, followed by the archived raw-result references.
 experiment-folder-review-20261119.json retains the per-folder decision.
@@ -4231,10 +4231,10 @@ compared directly with the pre-move Git contents. All rebased Markdown link
 targets retain their original lexical destinations. There is no new test
 node or behaviour test, and no queue/build/guest job ran.
 
-These are scoped figures, not the coordinator's global295-test or97-QEMU
+These are scoped figures, not the maintainer's global295-test or97-QEMU
 counts. Compatibility links still appear as directories to a scanner that
 follows symlinks; such a scan must distinguish aliases from active canonical
-folders. The coordinator records the full before/after figures and final
+folders. The maintainer records the full before/after figures and final
 image-equivalence confirmation in docs/design/engineering.md; KOPS does not
 edit that protected design file.
 
@@ -4242,7 +4242,7 @@ edit that protected design file.
 
 The question is whether the existing checks can receive their selected inputs
 and modes explicitly, while preserving the frozen compiler, kernel and
-measurement calculations. The coordinator's 09:38 assignment explicitly asks
+measurement calculations. The maintainer's 09:38 assignment explicitly asks
 KOPS to record these before/after counts in `docs/design/engineering.md`;
 the earlier archive paragraph describes the preceding assignment.
 
@@ -4265,7 +4265,7 @@ BTF, feature table, cache arguments and compiled controller interfaces stay.
 
 The 15-group engineering table accounts for 118 selectors and 109 removed
 `os.environ` occurrences. These observations use identical pathspecs at both
-revisions. The coordinator's 09:38 baseline (227 variables /422 uses) is kept
+revisions. The maintainer's 09:38 baseline (227 variables /422 uses) is kept
 separately because its original scan method and source snapshot were not
 supplied. Matching-line counts are also retained:431 →324 for all tracked
 Python, or369 →262 outside archive/history/proto. These differ from literal
@@ -4754,7 +4754,7 @@ It adds no new command, test, admission decision or build requirement.
 
 The last source observation remains468→231literal Python `os.environ`
 occurrences, or406→169outside archive/history/proto, at the recorded source
-revision. The coordinator's227distinct-variable/422-use baseline retains its
+revision. The maintainer's227distinct-variable/422-use baseline retains its
 original attribution and unknown scan scope. Neither metric establishes that
 231project selectors remain, nor that every retained C++/guest protocol has
 been migrated. The per-batch records distinguish removed writers, consolidated

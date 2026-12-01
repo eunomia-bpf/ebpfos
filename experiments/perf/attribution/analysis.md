@@ -1,6 +1,6 @@
 # Q5: steady-state application cost
 
-Status, November 19 16:26 UTC: the operator's later plan authorizes one build
+Status, November 19 16:26 UTC: the maintainer's later plan authorizes one build
 and complete measurement of each remaining configuration at the frozen source,
 with the complete isolation configuration last. The owners clean build scripts
 first and retain each configuration's image set. The 08:28 closeout below is
@@ -637,7 +637,7 @@ The observed candidate was built on kernel 0c66f6c822; the protocol commits
 and later source controls used main's new pin 3c5d10e7f4. Their distinction is
 retained in [feature-controls.csv](feature-controls.csv). Controls ran at
 e562fb09ae, before shared history rebased the source/test commits; the repaired
-source was pushed by this lane after the fixed sample passed. Peer integration
+source was pushed by this workstream after the fixed sample passed. Peer integration
 had already published the committed chain while that sample was running.
 
 Raw CPU/serial records and small before/Native disassemblies stay at
@@ -710,7 +710,7 @@ objects remain under `raw/attribution/20261115-kernel-address-{current,function}
 The kernel push first encountered KOPS' new published 9fef5c8596. Its disjoint
 verifier changes were merged in place as eb9a14fb73, preserving both histories;
 the JIT and packaging paths are unchanged from the focused controls. The kernel
-was then pushed before this lane's parent update. The sample above establishes
+was then pushed before this workstream's parent update. The sample above establishes
 297ba11e35, not a rerun of KOPS' later verifier change. Normal post-build
 controls and another export were queued as 983 after CORE's retry 982.
 974 failed in source extraction; 982 then failed compiling KOPS' new
@@ -932,7 +932,7 @@ per-request error counter for those applications.
 
 The node's 06:07:03 UTC OOM during the external CI runner move precedes this
 entire cohort; its failed guest, if identified, must be rerun unchanged.
-The cluster coordinator says CI runners had left phobos-vt. This collection
+The cluster maintainer says CI runners had left phobos-vt. This collection
 does not establish exclusive host CPU access and has no application-arm host
 contention observer. Individual pinning and changed host exposure distinguish
 it from the November 14/15 shared-affinity cohorts. Their numerical difference
@@ -1401,7 +1401,7 @@ folders under TREE/raw; failed 1163 evidence remains alongside 1164.
 
 ### Priority change: M10 trusted causes
 
-The coordinator's 12:49 audit instruction, read during this turn, pauses
+The maintainer's 12:49 audit instruction, read during this turn, pauses
 single-load/store optimization and assigns variadic call, static-call
 trampoline, then nullable dereference as generic classes. No further such
 micro-optimization is started. Timing-resource decision for this work period:
@@ -1742,7 +1742,7 @@ the actual composed transaction and all paired workload ratios are unchanged.
 
 Question: can the existing component memory model retain Native x86 atomic
 alignment and source stack indexing without introducing a numeric heap-field
-invariant or changing executed instructions? The coordinator's 17:38 UTC
+invariant or changing executed instructions? The maintainer's 17:38 UTC
 directive assigns these verifier relaxations directly to USECASE. It
 supersedes the earlier ownership deferral recorded above. The six measurement
 definitions, benchmark setup and frozen design are unchanged.
@@ -1827,7 +1827,7 @@ positive specialization threshold are unchanged.
 
 ### Dependency recovery at 18:39 UTC
 
-The coordinator stopped 1222 to run census-only 1242 first. Both 1240 and
+The maintainer stopped 1222 to run census-only 1242 first. Both 1240 and
 1241 failed their dependencies without executing. CORE's replacement 1243
 started without a dependency while 1242 read the installed pair. USECASE
 listed its exact process tree, then sent SIGTERM only to supervisor PID
@@ -1967,7 +1967,7 @@ establishes no process-component admission or function execution. A real
 three-application process-family publication control on AOT also passes;
 its sampled integrity and scope limits are in the use-case analysis.
 
-The coordinator's retained census request exposed an independent summary
+The maintainer's retained census request exposed an independent summary
 bug: completed verifier acceptances were hidden whenever another definition
 had a blank verified cell. Source c09c702cb1 retains the existing normal
 status mapping and unknown per-definition cells, counts observed acceptances
@@ -1977,7 +1977,7 @@ and all six measurement definitions stay unchanged. Existing focused nodes
 in queued job 1273 pass in six seconds, including an actually absent
 definition beside accepted, rejected, incomplete and transport outcomes.
 No host test node was added. CONFIGS owns publication through the measurement
-command and the already untracked retained measurement outputs; this lane
+command and the already untracked retained measurement outputs; this workstream
 does not turn these diagnostics into coverage counts.
 
 Read-only performance job 1272 is queued after 1271 and now runs the existing
@@ -2025,7 +2025,7 @@ are not recomputed from unrelated syscall modes or unpaired co-run rates.
 Raw roots are attribution/20261117-isolation-pinned-{fork,syscalls};
 fork-pairs-20261117.csv, syscall-pairs-20261117.csv and
 syscall-summary-20261117.csv retain all measured values. These are development
-results. The coordinator's updated schedule freezes kernel/compiler paths
+results. The maintainer's updated schedule freezes kernel/compiler paths
 on November 20 at 12:00 UTC, then runs the final cohorts before publication
 on November 23; these results do not replace that final confirmation.
 
@@ -2355,7 +2355,7 @@ written.
 
 ### M10 relaxation checks on the restored current image, November 17
 
-The coordinator's audit requested a fresh normal-only check on image 1300
+The maintainer's audit requested a fresh normal-only check on image 1300
 after earlier dependent jobs died before execution. Job 1326 is submitted
 without a producer dependency and finishes all three existing targets in
 78 seconds. It records parent 7580fe2b85 / kernel c6acd9425e and uses the
@@ -2494,7 +2494,7 @@ pass, per-unit target-operation binding, backend and packager. No kernel,
 verifier, runtime check or additional compilation pipeline is introduced.
 
 Initial job 1332 stops after 42 seconds while importing the shared ELF module:
-another lane's in-progress edit temporarily has inconsistent indentation at
+another workstream's in-progress edit temporarily has inconsistent indentation at
 line 212. It reaches no guest, load or image writer. The file parses at the
 next inspection; its foreign edits are preserved and its owner is notified.
 Dependent 1333 never starts. These setup outcomes remain in the CSV and raw
@@ -3133,7 +3133,7 @@ historical to producer1300 and its Native base, not measurements of the new
 pair. A failed dependency means new proof/ratios are unobserved. Raw starts
 under attribution/20261117-cpu-producer-subset-boot and
 20261117-owner-producer-isolation-pairs-{fork,syscalls}. Readers/writers are
-coordinated through actual queue IDs and lane inboxes. No second image/base,
+coordinated through actual queue IDs and workstream inboxes. No second image/base,
 private source copy, paper/design/story/benchmark or coverage change.
 
 ### November 17: subset passes; full restoration exposes a stale manifest
@@ -3710,7 +3710,7 @@ Job 1457 /1794938627772088327 passes the focused node at actual
 seconds. Its small compiler/link fixtures are host controls, not a real
 kernel build, KVM execution or a changed Native/image result. Raw output
 stays in steps-20261117-native-products-retained. This closes the observed
-fixture regression while preserving the operator's retained-output rule;
+fixture regression while preserving the maintainer's retained-output rule;
 it establishes no compiler performance improvement.
 
 ### Preserve signed i32 constants before the shared backend
@@ -4023,7 +4023,7 @@ retained separately. Benchmark, paper and design definitions stay unchanged.
 
 Question: can the existing sampling path resolve symbols and ordinary callers
 over longer fork/file-stat diagnostics, and vary mapped memory without another
-kernel build? The coordinator stopped static-count work on November 18 and
+kernel build? The maintainer stopped static-count work on November 18 and
 ordered exclusive ten-pair measurements followed by at least 30,000 samples
 on the frozen isolation image. Kernel/compiler remain frozen at a9fb3c7c94 /
 kernel 7538567c23; this work changes runtime and measurement tools only.
@@ -4174,10 +4174,10 @@ and reductions; 1569–1571 are real-time cases and separate sampled attribution
 1572–1574 prepare and run the large-application lifetime controls. All exact
 invocations pass the current-revision MAKEFLAGS=n preflight, with 53 GiB
 available before submission and a 12 GiB hard budget per serial reader.
-Queue command paths, dependencies, lane and budgets match all 19 retained
+Queue command paths, dependencies, workstream and budgets match all 19 retained
 requests. This is execution scheduling evidence, not completed measurements.
 
-The coordinator's 06:39 recovery-identity instruction requires image size and
+The maintainer's 06:39 recovery-identity instruction requires image size and
 the vmlinux symbol table to match the original frozen build before treating
 the two builds as one frozen image. Original job 1495 ran pipeline 7a0b9ce85b
 with kernel 7538567c23. Its retained case2-v-uninit-byte-20261119/images.json
@@ -4230,7 +4230,7 @@ establish host exclusivity. Raw inputs/serial/QMP/callers/contention remain in
 `raw/attribution/20261119-minimal-compiled-fork-pilot/aot` under the shared tree.
 The input receipt records paths, sizes and timestamps, not a recovered image
 producer commit. Its network Native and build/.config entries describe other
-current tree products, not the minimal image configuration. The coordinator
+current tree products, not the minimal image configuration. The maintainer
 identifies the image producer as frozen a9fb3c7c94; that is separate from this
 observer checkout and from the receipt's file observations.
 
@@ -4330,10 +4330,10 @@ or environment capture. The current stat process already loaded the prior
 observer; its old process format will remain unmodified. Existing host controls
 for this and staged-controller interfaces pass two nodes in 4.14 seconds.
 
-The operator's new final-build sequence supersedes the earlier no-further-image
+The maintainer's new final-build sequence supersedes the earlier no-further-image
 interpretation: the configuration owners clean build scripts, build and fully
 measure each remaining configuration once at the frozen source, and keep the
-complete isolation configuration last. The coordinator owns retaining the
+complete isolation configuration last. The maintainer owns retaining the
 configuration image sets. USECASE creates no source/tree copy and does not
 start a configuration build. Current minimal stat 1580 finishes before replacing
 its image; report 1593 is queued after it and reads only captured raw. The
@@ -4409,7 +4409,7 @@ profile/caller/host CSVs are committed as minimal-stat-*-20261119.csv.
 
 Host observations total 2,213, maximum load1 15.25, summed vCPU runqueue wait
 53,602.178862 ms over a 2,399.732161732-second host marker window. Guest steal
-deltas are zero. Other lane host work and shared helper preparation are part
+deltas are zero. Other workstream host work and shared helper preparation are part
 of this exposure; queue/process snapshots are retained in the host CSV/raw,
 with no exclusions or missing-value-to-zero substitution. It is not a clean-host
 claim, an isolation-configuration result or a Native gap decomposition.
@@ -4537,9 +4537,9 @@ Independent job1877/trial1795274753512451222 now runs the original ten-pair
 fork/syscall cohort after other guests ended, with individual vCPU pinning,
 PERF_PREPARED_TOOLS=1 and image/host records. Dry-run returns0. No aggregate
 performance result is yet published for1877. Source/live record identities
-are distinct: coordinator reports1832's relinked-image live succeeded, while
+are distinct: maintainer reports1832's relinked-image live succeeded, while
 its report-only1859 returned1. No published live-column number is inferred.
-Malformed/duplicate coordinator jobs1864–1876 are stashed; proper fork and
+Malformed/duplicate maintainer jobs1864–1876 are stashed; proper fork and
 file-stat profiles have four successful make previews in the existing reader
 manifest and will be independently submitted after1877's idle window ends.
 

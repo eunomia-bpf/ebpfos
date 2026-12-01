@@ -6,6 +6,6 @@
   "inputs": "/workspaces/link-inputs/map-link-integration",
   "build": "/workspaces/link-inputs/build",
   "raw": "results/autobind-l9/map-link-integration",
-  "unit_command": "flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_image_native_retention.py tools/eval/whole_image/test_component_census.py::test_production_loader_builds_without_the_publication_entry_point",
-  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/map-link-integration flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/map-link-integration/kvm-rerun"
+  "unit_command": "flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q runtime/tests/test_image_native_retention.py tools/eval/whole_image/test_component_census.py::test_production_loader_builds_without_the_publication_entry_point",
+  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/map-link-integration flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/map-link-integration/kvm-rerun"
 }

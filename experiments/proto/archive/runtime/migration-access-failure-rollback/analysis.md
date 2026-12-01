@@ -100,6 +100,6 @@ real workqueue drain, whole-call quiescence and code retirement remain open.
 Counts remain a diagnostic, not a product per-call charge. No compiler, kernel
 or verifier rule changes.
 
-Publication first stopped before staging because another lane had uncommitted
+Publication first stopped before staging because another workstream had uncommitted
 edits in the shared TODO. Those edits were preserved; this host publication
 check did not change the executed prototype or its measurement.

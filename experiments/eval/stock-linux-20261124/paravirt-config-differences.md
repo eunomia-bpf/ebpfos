@@ -1,6 +1,6 @@
 # Stock, Native and AOT configuration differences for RQ6
 
-Question (coordinator 2026-11-25 00:30, item22/26): record the exact
+Question (maintainer 2026-11-25 00:30, item22/26): record the exact
 stock-versus-Native/AOT configuration differences for paravirtual KVM guest
 support, the timer tick, preemption and the neighbouring performance options,
 so the quiet stock/Native/AOT triples can be read with those differences in

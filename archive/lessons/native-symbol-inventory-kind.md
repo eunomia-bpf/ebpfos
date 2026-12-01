@@ -16,7 +16,7 @@ Selecting actual symbol kinds and retaining ambiguous names as unresolved costs 
 
 ## Decision and rule location
 
-The historical consumers used the C++ filtered inventory and preserved the raw diagnostic table. [Design Loading and linking](../../docs/design.md) owns actual compiled symbols and types; [AGENTS.md](../../AGENTS.md) owns real identities and failures. Native-address import mechanisms remain retired. [Whole canonical symbol-table handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [C++ inventory producer](https://github.com/eunomia-bpf/ebpfos/commit/b4dfa949).
+The historical consumers used the C++ filtered inventory and preserved the raw diagnostic table. [Design Loading and linking](../../docs/design.md) owns actual compiled symbols and types; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real identities and failures. Native-address import mechanisms remain retired. [Whole canonical symbol-table handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [C++ inventory producer](https://github.com/eunomia-bpf/ebpfos/commit/b4dfa949).
 
 ## Notice it early
 

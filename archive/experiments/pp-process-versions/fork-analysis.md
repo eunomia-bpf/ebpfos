@@ -61,7 +61,7 @@ Each cell contains128 windows of1,024 calls, combining both process roles
 and groups using one loaded copy per version. All versions' compiled median
 window averages range2.139–3.037ns/call. Publication, descriptor selection
 and mm locking precede the loop. These include loop cost and are not syscall
-latencies, individual-call tails or causal speedups. Other lanes share the
+latencies, individual-call tails or causal speedups. Other workstreams share the
 host. The largest native/compiled window averages are103.567/49.415ns/call;
 all windows remain in [samples](fork-data/fork-samples.csv) and
 [costs](fork-data/fork-costs.csv). The reused image preserves the60-byte

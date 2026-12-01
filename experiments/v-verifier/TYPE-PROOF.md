@@ -33,4 +33,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-closure-20261004/selected-round5/coverage.tsv`, `results/v-type-proof-20261004/rejected-raw.tsv`, `results/v-type-proof-20261004/fentry-ten/type-audit.tsv`, `results/v-type-proof-20261004/fentry-ten/`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-proof).
+Full technical record and rounds.

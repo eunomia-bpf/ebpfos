@@ -76,11 +76,11 @@ could reduce name collisions at additional reporting effort. These choices
 change neither Linux behavior nor verifier semantics. The executed native
 controls establish no compiled migration or switching result.
 
-[AGENTS.md](../../AGENTS.md) owns honest failures and execution evidence;
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures and execution evidence;
 the [prototype analysis and CSV](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/analysis.md)
 retain the 96 cases, exact label normalization and original failure separately.
 
-The data-lane reader encountered the overwrite in its first published named extract of the original run: its dictionary retained warmed snapshot bytes but omitted a separate input-length column. Generic log extracts and compressed raw retained both original occurrences. The [corrected cases](../history/data/px1-pipe-ring-shrink-rejection-20261010a.cases.csv) name the first value `input_bytes_per_buffer` and retain `seed_bytes` for the warmed snapshot, while the producer's extractor uses `queued_chunk_bytes`. The [field schema](../history/data/px1-pipe-ring-shrink-rejection-20261010a.field-schema.csv) preserves both occurrences and meanings from the original writer. Independent queued-byte/warmed-page relationships confirm the recovered labels; no guest or numeric observation was changed. A unique final CSV header alone cannot detect input values already overwritten. [Original-run analysis](../history/data/px1-pipe-ring-shrink-rejection-20261010a.md), [related duplicated inferred headers](headerless-result-tables.md).
+The data-workstream reader encountered the overwrite in its first published named extract of the original run: its dictionary retained warmed snapshot bytes but omitted a separate input-length column. Generic log extracts and compressed raw retained both original occurrences. The [corrected cases](../history/data/px1-pipe-ring-shrink-rejection-20261010a.cases.csv) name the first value `input_bytes_per_buffer` and retain `seed_bytes` for the warmed snapshot, while the producer's extractor uses `queued_chunk_bytes`. The [field schema](../history/data/px1-pipe-ring-shrink-rejection-20261010a.field-schema.csv) preserves both occurrences and meanings from the original writer. Independent queued-byte/warmed-page relationships confirm the recovered labels; no guest or numeric observation was changed. A unique final CSV header alone cannot detect input values already overwritten. [Original-run analysis](../history/data/px1-pipe-ring-shrink-rejection-20261010a.md), [related duplicated inferred headers](headerless-result-tables.md).
 
 ## Options and trade-offs
 
@@ -101,7 +101,7 @@ retaining the stated test inputs and real failure rather than inventing data.
 The [producer extractor](../../experiments/proto/archive/process-versions/pipe-ring-shrink-rejection/extract.py)
 and adjacent CSV retain literal first-label normalization and the failed
 diagnostic; the data assessment and field-schema CSV retain its own names.
-[AGENTS.md Execution evidence](../../AGENTS.md) owns honest evidence and
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence and
 publication before deletion. No duplicate lesson is restored and no new
 compiler admission or repository-wide identity gate is introduced.
 
@@ -158,7 +158,7 @@ verifier behavior and supply no performance gain, consistent with
 #### Decision and rule location
 
 The correction lives in the source-specific extractor and client output.
-[AGENTS.md Execution evidence](../../AGENTS.md) owns original raw retention
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns original raw retention
 and truthful analysis; no product identity gate is introduced.
 
 #### Notice it early

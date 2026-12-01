@@ -22,7 +22,7 @@ maximum and mark. Descent/ascent can keep the index unchanged, and multi-index
 entries can move it backward. A tree-height cap or an index-only ranking
 relation does not describe this loop. Pending must remain distinct from a
 completed NULL, including a free slot with a valid cursor. U and the compiler
-lanes own typed-node lifetime and admission; this measures the native gap.
+workstreams own typed-node lifetime and admission; this measures the native gap.
 
 [Analysis](analysis.md), [cases](cases.csv), [matrix](matrix.csv),
 [summary](summary.csv), [guest](guest.csv),

@@ -4,7 +4,7 @@ An entry wrapper can be admitted after optimization removed the source work. Its
 
 ## What happened
 
-The [2026-10-05 two-pipeline archive](../history/m2-busybox-two-pipeline-20261005.md) separates 115 source-bearing and 107 probe-only admissions and excludes empty `alloc_vfsmnt`. The [M2 closure history](../history/m2-closure-measurement-rounds.md) separates inline-only diagnostics from standalone original bodies. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) uses unknown scalar slots and disabled builtin folding at the root call; compact-DCE controls reject out-of-bounds and missing real callees.
+The [2026-10-05 two-pipeline archive](../history/m2-busybox-two-pipeline-20261005.md) separates 115 source-bearing and 107 probe-only admissions and excludes empty `alloc_vfsmnt`. The M2 closure history separates inline-only diagnostics from standalone original bodies. WK history uses unknown scalar slots and disabled builtin folding at the root call; compact-DCE controls reject out-of-bounds and missing real callees.
 
 On 2026-09-20 [d32bca94](https://github.com/eunomia-bpf/ebpfos/commit/d32bca94) placed a synthetic 1,345-function forest with 5,377 fault fixups (`results/jit-publish-canonical-fixups-kvm-20260920`). [464ef723](https://github.com/eunomia-bpf/ebpfos/commit/464ef723) corrected its scope: it matched canonical size, not canonical content, and added a bounded-memset KOperation. [b3648e07](https://github.com/eunomia-bpf/ebpfos/commit/b3648e07) then distinguished KOP_CALL_PIC from KOP_CALL and explicitly stated that terminal-pair behavior was read from source rather than exercised as such. These placement results establish the tested forests, not compilation or execution of the Linux closure.
 
@@ -54,11 +54,11 @@ Choosing solely by loader success is cheap but can replace Linux work with a spe
 
 ## Decision and rule location
 
-[Design Measurement](../../docs/design.md) uses original image functions and separate own-body/closure counts; [AGENTS.md](../../AGENTS.md) forbids unexecuted or exaggerated claims.
+[Design Measurement](../../docs/design.md) uses original image functions and separate own-body/closure counts; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids unexecuted or exaggerated claims.
 
 The October 4 status replaced the source headline with 115 source-bearing and 106 probe-only admissions, kept the old 222 loader verdicts for comparison, and explicitly excluded the empty object. The October 5 archive retains the same distinction with a later probe total. [Design Measurement](../../docs/design.md) is the current rule for original-function, own-body, closure and execution counts; the historical DWARF audit supplies a bounded diagnostic within that rule.
 
-September 25 withdrew this specific demonstration, not a proven Linux component admission. Today's rule remains original source and closure evidence in [Design Measurement](../../docs/design.md), with retained real-run output governed by [AGENTS.md](../../AGENTS.md). Before treating source-derived data as source code, inspect the generated provider and distinguish original initializers from newly invented access methods. [Provider source](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tools/component-gen/source_state_component.py).
+September 25 withdrew this specific demonstration, not a proven Linux component admission. Today's rule remains original source and closure evidence in [Design Measurement](../../docs/design.md), with retained real-run output governed by [CONTRIBUTING.md](../../CONTRIBUTING.md). Before treating source-derived data as source code, inspect the generated provider and distinguish original initializers from newly invented access methods. [Provider source](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tools/component-gen/source_state_component.py).
 ## Notice it early
 
 Inspect emitted BTF and actual call/body instructions after O2. Distinguish wrapper, inline copy, static helper, original global and empty program.

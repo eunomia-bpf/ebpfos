@@ -38,4 +38,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-closure-20261004/canonical-cut/`, `results/v-cut-pointer-audit-20261004/pointer-failures.tsv`, `results/v-cut-denied-fallback-20261004/pilot322.tar.gz`, `results/v-cut-denied-fallback-20261004/safe322/`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#cut-pointer).
+Full technical record and rounds.

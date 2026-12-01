@@ -22,7 +22,7 @@ An explicitly single-CPU diagnostic costs less guest work but cannot substantiat
 
 ## Decision and rule location
 
-The historical runner accepts a sufficient configured maximum and keeps the four-CPU boot condition. Its exact-capacity preflight defect is repaired in source, without a dedicated execution witness. [AGENTS.md Execution evidence](../../AGENTS.md) owns actual guest evidence; [Design Bootstrap, contexts and Measurement](../../docs/design.md) owns complete compiled CPU discovery/initialization and honest scope. No new CPU gate is added by this lesson, and complete compiled SMP/bootstrap remains open. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/cc91692f35db9f113c774951a52fbf6280e26185).
+The historical runner accepts a sufficient configured maximum and keeps the four-CPU boot condition. Its exact-capacity preflight defect is repaired in source, without a dedicated execution witness. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual guest evidence; [Design Bootstrap, contexts and Measurement](../../docs/design.md) owns complete compiled CPU discovery/initialization and honest scope. No new CPU gate is added by this lesson, and complete compiled SMP/bootstrap remains open. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/cc91692f35db9f113c774951a52fbf6280e26185).
 
 ## Notice it early
 

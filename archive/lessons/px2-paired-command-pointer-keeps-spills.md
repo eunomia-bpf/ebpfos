@@ -53,7 +53,7 @@ Masked ordinals preserve circular indexing over a wider domain; explicit pointer
 
 ## Decision and rule location
 
-The comparison remains under its [prototype README](../experiments/proto/archive/loops/bpf-loop-paired-command-pointer/README.md). [Design](../../docs/design.md) owns source bounds and faithful compilation; [AGENTS.md](../../AGENTS.md) owns actual KVM/measurement scope. No verifier limit or product lowering changed.
+The comparison remains under its [prototype README](../experiments/proto/archive/loops/bpf-loop-paired-command-pointer/README.md). [Design](../../docs/design.md) owns source bounds and faithful compilation; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual KVM/measurement scope. No verifier limit or product lowering changed.
 
 ## Notice it early
 

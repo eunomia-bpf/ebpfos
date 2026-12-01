@@ -6,7 +6,7 @@ A report update can preserve every individual number yet fail publication if it 
 
 On 2026-10-10 [d441662f](https://github.com/eunomia-bpf/ebpfos/commit/d441662f) records a saved-full-report layout control: appending timing produced 804 words and 42 lines, exceeding the publication helper’s page limit. The repair puts timing in the existing cache paragraph, keeps cause ranks and named blockers on the page, and leaves examples and idiom/diagnostic breakdowns in the compressed summary. `results/wk-20261010T001808Z/report-layout-control.json.gz` contains explicitly synthetic timing inputs; [the layout test](../../tools/eval/whole_image/test_cache.py) asserts that the populated cause table remains.
 
-The control anticipates a publication failure; it is not evidence that the queued replay finished. This lane did not rerun it.
+The control anticipates a publication failure; it is not evidence that the queued replay finished. This workstream did not rerun it.
 
 The October 11 [saved-page control/CSV](../history/wk-runs/wk-20261011T111520Z-timing-page.md)
 recurs after a manual report rewrite: the 39-line page's cold-context paragraph
@@ -33,7 +33,7 @@ Expanding the page is easy but conflicts with the existing short-report requirem
 
 ## Decision and rule location
 
-[Implementation Reports](../../docs/implementation.md) owns the one-page reporting convention; [AGENTS.md](../../AGENTS.md) owns honest measured versus synthetic evidence. This records an observed layout problem rather than adding a new publication gate.
+[Implementation Reports](../../docs/implementation.md) owns the one-page reporting convention; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest measured versus synthetic evidence. This records an observed layout problem rather than adding a new publication gate.
 
 ## Notice it early
 

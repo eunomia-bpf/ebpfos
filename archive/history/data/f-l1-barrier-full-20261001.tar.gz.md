@@ -1,6 +1,6 @@
 # f-l1-barrier-full-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/f-l1-barrier-full-20261001.tar.gz`. Run date 2026-10-01 (name); lane F; stored allocation 50,647,040 bytes.
+Recorded 2026-10-10 from `results/f-l1-barrier-full-20261001.tar.gz`. Run date 2026-10-01 (name); workstream F; stored allocation 50,647,040 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

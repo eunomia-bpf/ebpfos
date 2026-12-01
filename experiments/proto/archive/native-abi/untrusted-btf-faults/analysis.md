@@ -49,4 +49,4 @@ verdicts, component sizes, final native and compiled values, and completion
 counts; run 01 is explicitly marked as an incomplete native oops.
 
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-untrusted-btf-faults-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-untrusted-btf-faults-20261010.tar.gz); [CSV](cleanup-untrusted-btf-faults.csv).
+Full report/reproduction. [Cleanup audit](../../../../../results/docs-cleanup-untrusted-btf-faults-20261010.tar.gz); [CSV](cleanup-untrusted-btf-faults.csv).

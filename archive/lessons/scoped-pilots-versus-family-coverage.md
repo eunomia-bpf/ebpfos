@@ -20,7 +20,7 @@ Marking a whole family handled is cheap but grants untested operations apparent 
 
 ## Decision and rule location
 
-The reporter subtracted coverage only for the named tested functions and their covered idioms. At 23:36 UTC ea693a21 replaced the native-route census headline with zero confirmed end-state closure admissions: none of these scoped pilots supplied a complete qualifying component graph. That means no established admission, not a measured rejection of every image function. [Whole final census](https://github.com/eunomia-bpf/ebpfos/blob/ea693a213fa0c19a4c1c7db1033622471f062ac4/experiments/m2-busybox-set/IDIOMS.md). [Design Compilation, Measurement and Progress](../../docs/design.md) owns generic source compilation and complete dependencies; [AGENTS.md Execution evidence](../../AGENTS.md) owns bounded guest claims. Complete compiled-kernel progress remains tracked in [implementation.md](../../docs/implementation.md).
+The reporter subtracted coverage only for the named tested functions and their covered idioms. At 23:36 UTC ea693a21 replaced the native-route census headline with zero confirmed end-state closure admissions: none of these scoped pilots supplied a complete qualifying component graph. That means no established admission, not a measured rejection of every image function. [Whole final census](https://github.com/eunomia-bpf/ebpfos/blob/ea693a213fa0c19a4c1c7db1033622471f062ac4/experiments/m2-busybox-set/IDIOMS.md). [Design Compilation, Measurement and Progress](../../docs/design.md) owns generic source compilation and complete dependencies; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded guest claims. Complete compiled-kernel progress remains tracked in [implementation.md](../../docs/implementation.md).
 
 ## Notice it early
 

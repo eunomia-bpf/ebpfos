@@ -4,7 +4,7 @@ A path named canonical can be overwritten. Using its changed vmlinux for symbol 
 
 ## What happened
 
-The [M2 2026-10-10 archive](../history/2026-10-10-m2-busybox-set-rounds.md) repeatedly records a persistent ELF/hash discrepancy and refuses to recount its denominator. Its file-assembly review extracts the original ELF from the pinned image and uses saved linker-map extents. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) explicitly avoids the changed vmlinux while retaining saved IR/BTF/image `20261006-2d3e88d9f`. The source reports the discrepancy; this lane has not established who overwrote it.
+The M2 2026-10-10 archive repeatedly records a persistent ELF/hash discrepancy and refuses to recount its denominator. Its file-assembly review extracts the original ELF from the pinned image and uses saved linker-map extents. WK history explicitly avoids the changed vmlinux while retaining saved IR/BTF/image `20261006-2d3e88d9f`. The source reports the discrepancy; this workstream has not established who overwrote it.
 
 The October 1 [whole tmpfs record](https://github.com/eunomia-bpf/ebpfos/blob/f85cc0c8/components/clean/tmpfs-file/README.md) identifies `results/tmpfs-clean-kvm-20261001T091934Z/` as a pre-boot failure: a concurrent kernel build replaced vmlinux during BTF extraction. The next run, `...T092049Z/`, used a complete image and retained provider-load and routed Linux-mode read/append observations. This earlier record attributes its own race to concurrent construction; it does not identify the cause of the separate October 10 discrepancy.
 
@@ -18,7 +18,7 @@ ELF result supplies a compiler delta or new denominator.
 
 ## Root cause
 
-Inference: a stable path was confused with immutable bytes. The cause of the October 10 discrepancy is unknown; do not assign it to a lane.
+Inference: a stable path was confused with immutable bytes. The cause of the October 10 discrepancy is unknown; do not assign it to a workstream.
 
 ## Options and trade-offs
 
@@ -28,7 +28,7 @@ Waiting for the actual image producer to finish and using its matching ELF/BTF a
 
 ## Decision and rule location
 
-[WK input protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) and [design Measurement](../../docs/design.md) keep matching canonical inputs and require full reruns on changes.
+WK input protocol and [design Measurement](../../docs/design.md) keep matching canonical inputs and require full reruns on changes.
 
 ## Notice it early
 

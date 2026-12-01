@@ -32,7 +32,7 @@ Replaying the actual shell decision block against retained serial cheaply isolat
 
 Retaining the failed guest alongside final controls costs a small analysis/extract and makes the registration result reviewable. Accepting zero as the workload verdict is simpler but would misclassify this observed case; rerunning on another image costs build time and creates separately scoped evidence. These reporting choices preserve Linux behavior and stock checks and supply no runtime speedup. The original report chose load/emission scope and retained the failure, consistent with [Design Measurement](../../docs/design.md); its native registration route remains historical. [Original report](../archive/experiments/p-planner/PUSHF-COMPONENT.md), [recovery analysis](../history/data/p-pushf-component-20261006.tar.gz.md).
 
-The historical runner was corrected. [AGENTS.md Execution evidence](../../AGENTS.md) and [Design Measurement](../../docs/design.md) own real KVM observations and honest stage limits. The reporting defect is repaired; compiled BusyBox execution remains open.
+The historical runner was corrected. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Measurement](../../docs/design.md) own real KVM observations and honest stage limits. The reporting defect is repaired; compiled BusyBox execution remains open.
 
 ## Notice it early
 

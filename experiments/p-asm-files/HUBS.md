@@ -22,4 +22,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/p-prefetch-20261009.tar.gz](../../results/p-prefetch-20261009.tar.gz), [results/p-prefetch-kvm-20261009.tar.gz](../../results/p-prefetch-kvm-20261009.tar.gz), [results/p-stream-20261009.tar.gz](../../results/p-stream-20261009.tar.gz), [results/p-stores-20261009.tar.gz](../../results/p-stores-20261009.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-p-asm-files-rounds.md#hubs).
+Full technical record and rounds.

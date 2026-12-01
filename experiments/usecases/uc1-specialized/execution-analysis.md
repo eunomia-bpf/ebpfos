@@ -140,5 +140,5 @@ context, corrected operation binding table, publication, registers,
 application output and witness. The queue workers name kernel checkout
 0c04c3de0d; the boot-image identities are separately retained in inputs.json.
 Fixed source-controls job 1016 is queued behind the existing shared Source
-writer 1012 before this lane pushes the tools/aot change. The whole-image
+writer 1012 before this workstream pushes the tools/aot change. The whole-image
 nginx cost reference and the 14.067% saving threshold remain unchanged.

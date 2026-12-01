@@ -1,6 +1,6 @@
 # v-nullable-read-offsets-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/v-nullable-read-offsets-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 13,570,048 bytes.
+Recorded 2026-10-10 from `results/v-nullable-read-offsets-20261009.tar.gz`. Run date 2026-10-09 (name); workstream V; stored allocation 13,570,048 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -12,7 +12,7 @@ From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-1
 > input diagnostic, commands and tested binaries). Other stages frozen from WK
 > `212020`; type binary from the reader-register repair. Native image #10, eBPF
 > image #108. Core admission awaits WK. Canonical assets referenced only; completed
-> lane build removed.
+> workstream build removed.
 
 Recorded command/input/tool observations:
 

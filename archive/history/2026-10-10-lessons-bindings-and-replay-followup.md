@@ -104,7 +104,7 @@ files and all 45 design revisions; the delta has no design revision. Its
 127 changed history/idiom paths and 6,405,353,254 expanded bytes including
 design versions are membership/size counts, not a claim that every cell or
 six gigabytes were freshly read by eye. Complete earlier history/design/
-stopped-lane reading remains in the predecessor chain and H1/H2 reading
+stopped-workstream reading remains in the predecessor chain and H1/H2 reading
 reports. Historical LK and fetched-atomic/alignment recovery prose was read
 without duplicating already covered source/admission/identity traps. P's
 sparse caller-range attempt still refuses the unproved indexed assembly
@@ -119,7 +119,7 @@ The later [PTE-bit](../lessons/cleared-pte-bits-do-not-reset-cached-translation.
 [byte-progress](../lessons/px2-byte-progress-does-not-restore-admission.md)
 and [caller-index](../lessons/px2-caller-index-preserves-cursor-return-admission.md)
 lesson bodies were read completely only to add their missing index entries.
-Their producing lanes retain prototype/execution/data responsibility. Later
+Their producing workstreams retain prototype/execution/data responsibility. Later
 drafts/publications remain outside this fixed-source completion scope.
 
 All commits restrict explicit paths and use checked subprocess results.

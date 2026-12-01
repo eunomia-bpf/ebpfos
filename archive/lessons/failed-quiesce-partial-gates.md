@@ -16,7 +16,7 @@ Assuming an all-or-nothing callback is simple but requires every implementation 
 
 ## Decision and rule location
 
-The historical runtime used resume on failed quiesce and retained original failures. [Design component switching and safety](../../docs/design.md) owns atomic replacement, quiescence and rollback; [AGENTS.md](../../AGENTS.md) separates scoped KVM checks from proof. Current compiled runtime must preserve the same cleanup obligation without native/eBPF coexistence gates.
+The historical runtime used resume on failed quiesce and retained original failures. [Design component switching and safety](../../docs/design.md) owns atomic replacement, quiescence and rollback; [CONTRIBUTING.md](../../CONTRIBUTING.md) separates scoped KVM checks from proof. Current compiled runtime must preserve the same cleanup obligation without native/eBPF coexistence gates.
 
 ## Notice it early
 

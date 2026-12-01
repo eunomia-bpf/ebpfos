@@ -6,7 +6,7 @@ on CPU0, actual `tsc` before and after. Both boot image SHA256
 `619859bda69675d78991fa022c0634104d9592728974b0642097617aaa5a0d30`.
 Clang/LLVM/LLD 18.1.3; native Linux 7.1.8 #6; unchanged U-image verifier/JIT and
 1,000,000 processed-instruction limit. Native/compiled TSC calibrations are
-2,199,944 / 2,199,950 kHz. Other lanes share the host; no host isolation claim.
+2,199,944 / 2,199,950 kHz. Other workstreams share the host; no host isolation claim.
 
 ## Source and valid caller
 

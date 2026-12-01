@@ -125,7 +125,7 @@ product generators are never restored or called.
 Archive SHA-256:
 `cbc7d133a1f224e2278ffc7c2cb45ed93000ec507f5325b785e547ab6e7ba970`.
 All 31,128 archived files match their recorded hashes; gzip integrity passes.
-The archive is 185,976,507 bytes. Expanded evidence and this lane's completed
+The archive is 185,976,507 bytes. Expanded evidence and this workstream's completed
 `.build/v-btf-storage-reads` directory are removed.
 
 **End counts: original reload 784 / 9 accepted, (a)/(b)/(c) 24/17/734;

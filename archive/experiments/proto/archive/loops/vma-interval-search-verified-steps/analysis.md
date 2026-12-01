@@ -54,7 +54,7 @@ identifies the single unbounded loop. The highest twenty-root returning-step
 questions were already measured, so this is the next distinct interval-tree
 question from that core inventory. The last completed WK report at selection
 still lists 190 loop and 179 branch-complexity failures. The
-[operator's native-set plan](../../../../../docs/native-set.md) is current, but no
+[maintainer's native-set plan](../../../../../docs/native-set.md) is current, but no
 completed post-set ranking exists yet. This result predicts neither which
 new first failure those dependencies expose nor an isolated WK gain.
 

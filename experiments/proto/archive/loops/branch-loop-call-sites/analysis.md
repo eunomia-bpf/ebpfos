@@ -23,5 +23,5 @@ Native inputs cross every selected branch with counts 0–63 and large raw count
 
 Next: with branch-selected loop bounds instead of branch-selected seeds, does one shared static call still avoid repeated loop analysis?
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-branch-loop-call-sites-rounds.md).
+Full report/reproduction.
 [Preservation audit](../../../../../results/docs-cleanup-branch-loop-call-sites-20261010.tar.gz).

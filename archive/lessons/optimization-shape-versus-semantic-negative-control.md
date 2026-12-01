@@ -18,7 +18,7 @@ Pinning a particular IR shape is easy but brittle under legitimate optimization.
 
 ## Decision and rule location
 
-The September 19 record diagnosed the shape assertion; the [September 20 patch](https://github.com/eunomia-bpf/ebpfos/commit/ed7c089825131cf07eaf6994c245b5f789d2d8c2) repaired that assertion while retaining the negative effect and positive counterpart. [Design Compilation and P3/P4](../../docs/design.md) owns faithful lowering and safe actual effects; [AGENTS.md Safety invariant](../../AGENTS.md) owns honest failures. Separate suite errors and actual compiled-pointer admission do not become successes from this repair.
+The September 19 record diagnosed the shape assertion; the [September 20 patch](https://github.com/eunomia-bpf/ebpfos/commit/ed7c089825131cf07eaf6994c245b5f789d2d8c2) repaired that assertion while retaining the negative effect and positive counterpart. [Design Compilation and P3/P4](../../docs/design.md) owns faithful lowering and safe actual effects; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures. Separate suite errors and actual compiled-pointer admission do not become successes from this repair.
 
 ## Notice it early
 

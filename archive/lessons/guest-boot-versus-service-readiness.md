@@ -16,7 +16,7 @@ Probe the actual command and shared-input path needed by the workload. Increasin
 
 ## Decision and rule location
 
-The later compat workload ran; the earlier connection-reset diagnosis remains open historically. [AGENTS.md Execution evidence](../../AGENTS.md) owns the execution boundary and [design Measurement](../../docs/design.md) owns the oracle.
+The later compat workload ran; the earlier connection-reset diagnosis remains open historically. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the execution boundary and [design Measurement](../../docs/design.md) owns the oracle.
 
 ## Notice it early
 

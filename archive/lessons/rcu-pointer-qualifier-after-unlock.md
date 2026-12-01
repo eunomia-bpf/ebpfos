@@ -52,7 +52,7 @@ and context preserved; the control establishes no timing benefit. [Design](../..
 The [prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/analysis.md)
 retains both admitted and rejected uses; no reload rule was added to the
 product. The [design](../../docs/design.md) owns typed memory and context fidelity,
-while [AGENTS.md](../../AGENTS.md#safety-invariant) preserves stock semantics.
+while [CONTRIBUTING.md](../../CONTRIBUTING.md) preserves stock semantics.
 
 ## Notice it early
 

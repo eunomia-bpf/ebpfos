@@ -42,7 +42,7 @@ failed prefixes and completed verification are different work measurements.
 
 ## Decision and rule location
 
-[Design compilation and verification](../../docs/design.md) and [AGENTS.md](../../AGENTS.md)
+[Design compilation and verification](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md)
 own unchanged stock checking and faithful source lowering.
 The prototype retains the rejected global forms and admits only the measured
 static program. No larger budget, invented loop summary or WK compiler rule is

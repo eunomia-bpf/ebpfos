@@ -43,7 +43,7 @@ data. Its `compilation.json` records feed the measurement reader directly;
 failures before backend emission leave compilation unknown. Earlier
 `*-compile.json` files retain the original frozen-WK preparation recipe and
 are superseded by the commands in the current ladder config.
-New failures go to the owning lane. No verifier load or boot occurs during
+New failures go to the owning workstream. No verifier load or boot occurs during
 preparation. Rung execution measures follow separately after the AOT image
 boots and matches native. Full measurement and preparation remain in progress;
 no denominator or compile count is claimed before its build completes.
@@ -128,7 +128,7 @@ the matching full-source compiler/image handoff remains pending. The existing
 startup measurement recipe is retained until that handoff supplies its actual
 compiler and load records. See the current intake result in [analysis.md](analysis.md).
 
-The operator's stage/runtime update is implemented by the same command.
+The maintainer's stage/runtime update is implemented by the same command.
 `staged` recipes publish definition and compilation snapshots before a boot is
 available; `verification_records` supplies actual upstream load tiers for the
 build-time snapshot. A failed boot keeps those snapshots under `stages/`.
@@ -207,7 +207,7 @@ affinity, and the source command's default shared cache at
 `/var/tmp/ebpfos-source-cache`. Each command still consumes its own native
 ELF and every configured LTO and startup module. Completed raw reports keep
 their original compiler identities. At the handoff the network command had roughly
-94% of extracted work items recorded, so it was retained under the operator's
+94% of extracted work items recorded, so it was retained under the maintainer's
 near-completion exception. Its controller cached the old recipe; the updated
 remaining-rung recipe requires replacing that controller at the network
 boundary before proceeding, rather than claiming the active process loaded it.

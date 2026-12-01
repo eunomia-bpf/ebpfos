@@ -1,6 +1,6 @@
 # u-kfifo-final-host-tests-20261007.tar.gz
 
-Recorded 2026-10-10 from `results/u-kfifo-final-host-tests-20261007.tar.gz`. Run date 2026-10-07 (name); lane U; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/u-kfifo-final-host-tests-20261007.tar.gz`. Run date 2026-10-07 (name); workstream U; stored allocation 4,096 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

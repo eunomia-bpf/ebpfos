@@ -12,11 +12,11 @@ The retained author identifies a mismatch between the object being evaluated and
 
 ## Options and trade-offs
 
-Assess the declared interface, implemented operations and proof scope directly, at careful review effort. End-to-end timing is essential for an end-to-end performance claim but need not be substituted for an interface capability test. Conversely, renaming a goal does not repair missing code, poor costs or source-semantic gaps. Rejecting or narrowing a goal is a legitimate operator decision when explicit; silently imposing a different one loses fidelity to the task. Today P1–P9 form a conjunction: local compiler or stock-admission success cannot replace complete Linux behavior, runtime replacement or measured performance. The historical review supplied no evidence of that conjunction.
+Assess the declared interface, implemented operations and proof scope directly, at careful review effort. End-to-end timing is essential for an end-to-end performance claim but need not be substituted for an interface capability test. Conversely, renaming a goal does not repair missing code, poor costs or source-semantic gaps. Rejecting or narrowing a goal is a legitimate maintainer decision when explicit; silently imposing a different one loses fidelity to the task. Today P1–P9 form a conjunction: local compiler or stock-admission success cannot replace complete Linux behavior, runtime replacement or measured performance. The historical review supplied no evidence of that conjunction.
 
 ## Decision and rule location
 
-The reviewer withdrew the mismatched judgments and retained the execution debts. [Design Goal and requirement table](../../docs/design.md) owns today’s objective; [implementation.md](../../docs/implementation.md) owns remaining work; [AGENTS.md Rule hygiene](../../AGENTS.md) owns their single authoritative placement. Earlier review verdicts are history, not current release gates.
+The reviewer withdrew the mismatched judgments and retained the execution debts. [Design Goal and requirement table](../../docs/design.md) owns today’s objective; [implementation.md](../../docs/implementation.md) owns remaining work; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns their single authoritative placement. Earlier review verdicts are history, not current release gates.
 
 ## Notice it early
 

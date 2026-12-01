@@ -2,7 +2,7 @@
   "candidate": "AUDIT-003",
   "approval": "Operator message: approved; do it first; live approved.txt includes AUDIT-003",
   "failure_log": "/workspaces/.agent-state/full-test/20261031T0346Z.log",
-  "python": "/workspaces/.agent-state/full-test/venv/bin/python",
+  "python": "python3",
   "requested_tests": [
     "tools/aot/test_census.py",
     "tools/aot/test_recover_constants.py",

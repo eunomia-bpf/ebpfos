@@ -91,7 +91,7 @@ The native/replacement guest stage takes32.361s,about779 unique new links/hour
 within that stage only. Recorded host-controls start through checked report
 extraction takes1,157.749s(19.30min),21.77 new links/hour,including image build,
 tool setup,source/admission,the SDK repair and runtime pair;preceding diagnosis
-and implementation are excluded. Neither rate is sustained lane throughput or
+and implementation are excluded. Neither rate is sustained workstream throughput or
 per-call timing.
 [Guest rate](../../archive/experiments/rt-live/instruction-context-20261018-01-data/throughput.csv),
 [integration rate](../../archive/experiments/rt-live/instruction-context-20261018-01-data/integration-throughput.csv).

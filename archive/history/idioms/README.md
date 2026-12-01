@@ -61,7 +61,7 @@ valid lowerings.
 
 ## Effect designs and current pilots
 
-Lane U owns [locking](locking.md), [allocation/ownership](allocation.md),
+Workstream U owns [locking](locking.md), [allocation/ownership](allocation.md),
 [reference counts](reference-counts.md) and [field writes](kernel-writes.md).
 The optional scope candidates have conditional safety arguments for
 [protocol loops](protocol-loops.md) and
@@ -155,7 +155,7 @@ Report selected functions, closure members, admitted, running, cases,
 differences and raw failures. Empty objects, uncalled members, truncated
 loops and unresolved callees prove nothing. Historical substitution
 experiments are not closure proofs. Current evidence and unproven subsets:
-[lane V status](../../../experiments/v-verifier/STATUS.md).
+[workstream V status](../../../experiments/v-verifier/STATUS.md).
 
 ## Current closure evidence
 

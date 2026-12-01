@@ -304,7 +304,7 @@ was imported. Its linker builds in the isolation tree's existing build directory
 
 What is borrowed is the complete tool, unchanged, rather than ported instruction
 handlers. The old x86 model and the intermediate compiler-proof-body proposal
-are left behind by the operator's replacement task. Integration must retain
+are left behind by the maintainer's replacement task. Integration must retain
 kprog's actual diagnostics: its
 [trusted generation adapter](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/1c76020b9c6a12b4fd6a5e4fa75ef23ebf34d722/kprog/x86/trusted_specializer.py)
 takes native ELF and entry/context metadata; its
@@ -553,7 +553,7 @@ can overlap other source families; totals are not additive. The same built
 kernel contains the pending scalar arithmetic/bit-update and port rules;
 their own focused verdicts are reported only after their separate jobs finish.
 
-The coordinator's November 13 audit replaces the earlier marker-ceiling forecast
+The maintainer's November 13 audit replaces the earlier marker-ceiling forecast
 with an observed conversion: 539 verified functions among 3,580 distinct cohort
 functions, about 15%, before this literal repair. Its 380 first diagnostics naming
 `.str.` identify private binding failures; its 640 unfinished diagnostics are not
@@ -978,7 +978,7 @@ forty-three trusted forms give 88,064. Partial stores compare the surrounding
 input bytes as well as the full returned word. Borrowed from kprog's
 [x86_sim_local_bpf.h](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/x86_sim_local_bpf.h)
 and [simulator-spec.md](https://raw.githubusercontent.com/eunomia-bpf/bpf-benchmark/master/kprog/x86/simulator-spec.md)
-are exact memory lanes and provenance from actual stored values. Its simulator
+are exact memory workstreams and provenance from actual stored values. Its simulator
 and generated Lean contracts stay outside this implementation; these bounded
 processor observations do not prove refinement. Raw evidence is
 `raw/kops-{store-controls,store-subset,fidelity}-20261113-store/`.
@@ -988,9 +988,9 @@ confirmation after the family batch.
 
 Jobs 711/712 extend the existing memory-load decoder to ordinary typed
 addresses and GS byte/halfword MOV, including zero-extending forms. A narrow
-MOV preserves upper register lanes: the proof forgets the ordinary load's
+MOV preserves upper register workstreams: the proof forgets the ordinary load's
 false zero-extension and requires either an initialized old scalar or an
-immediate actual AND/shift which discards those lanes. Width metadata alone
+immediate actual AND/shift which discards those workstreams. Width metadata alone
 supplies no initialization fact. Plain native loads do not borrow the JIT's
 probe-load fault fixup or context-layout conversion. Absolute GS reads now
 reuse the existing native CALL/store symbol-identity resolver so a different
@@ -1073,7 +1073,7 @@ it already equals that word, and on failure hardware loads it. That observation
 permits one generic typed transfer, without joining an invented pointer from
 the condition flag. This is a proposed transfer, not a completed proof or a
 claim that all 272 entries share the same remaining operand failure. The
-readonly-LEA identity/extent design is recorded in the lane coordination file
+readonly-LEA identity/extent design is recorded in the workstream coordination file
 for the following batch. The complete-corpus count remains 10,308 / 29,422.
 
 
@@ -1081,7 +1081,7 @@ The next batch uses Native `1daf7a4ba8`: KOPS `42b186273d` supplies typed
 exchange and halfword operations, while VERIFIED's following shared-file
 commit also captured the readonly-LEA implementation and its own address-word
 relaxation. This actual combined kernel is the tested identity. History is
-preserved, and the results below include both lanes' intervening changes.
+preserved, and the results below include both workstreams' intervening changes.
 
 The existing RMW path now passes the actual replacement into the ordinary
 store path. A full-word XCHG/CMPXCHG result retains the pre-memory type and
@@ -1154,7 +1154,7 @@ in thirty-four seconds. All nine added forms and the previously trusted
 indexed readonly literal form now execute normally verified programs.
 Forty-two verified forms give **86,016 comparisons**; forty-two trusted forms
 give 86,016. Observations include pointer exchange, successful and failed
-pointer/scalar comparison-exchange, retained high halfword lanes, condition
+pointer/scalar comparison-exchange, retained high halfword workstreams, condition
 results and readonly address/indexed reads. These are return/memory/callee-save/
 interrupt observations under the harness context, not all architectural state
 or a full safety proof. Raw evidence is `raw/kops-fidelity-20261113-exchange-policy/`.
@@ -1577,7 +1577,7 @@ Kernel `d33dba43bd` was pushed after the actual gates, before parent pin
 `raw/verified-source-controls-20261113T225926Z/`,
 `raw/kops-string-controls-20261113-rep-movsq-retry/`, and
 `raw/kops-fidelity-20261113-rep-movsq-retry/`. A separate same-family Source
-subset follows this successful gate. The coordinator's newly assigned AOT
+subset follows this successful gate. The maintainer's newly assigned AOT
 boot repair uses this current Native and the shared pipeline; the old AOT
 artifact's trace evidence remains scoped to its unchanged 15:13 build until
 that pipeline replaces it.
@@ -1595,7 +1595,7 @@ or scalar addresses; canonical prepared objects and ordinary verifier rules
 changed since the earlier baseline. Infrastructure recovery is not added
 to verified admissions.
 
-The coordinator's 23:00 AOT boot-repair assignment now has separate queued
+The maintainer's 23:00 AOT boot-repair assignment now has separate queued
 writer stages for units, export, and link followed by one protected boot.
 The boot reuses the existing component-composition probe with explicit
 `loglevel=8`, leaving kernel-data write protection enabled. The export is
@@ -2156,7 +2156,7 @@ Thirty constrained forms contain all 61,440 observed returns. The other
 58 admitted forms, including these three, are unconstrained and receive no
 precision credit. There are zero excluded returns, invocation failures or
 Native mismatches. These new CPU cases cover normal comparison success,
-mismatch and preservation of the error register's high lane, not an actual
+mismatch and preservation of the error register's high workstream, not an actual
 fault or all intermediate states. The generated bounded-return table is
 `recovery-exchange-claims-20261115.csv`.
 
@@ -2259,7 +2259,7 @@ All three runs use kernel `9cda4f0bf` and retain raw data under
 `raw/kops-fidelity-will-native-constants-20261115/`,
 `raw/kops-will-native-constants-soundness-20261115/`, and
 `raw/kops-msr-constants-subset-will-native-constants-20261115/`.
-The shared checkout's other lane published the parent pointer while the kernel
+The shared checkout's other workstream published the parent pointer while the kernel
 commit was still pending these controls; canonical publication of `9cda4f0bf`
 is now complete after the fixed sample passed. No AOT workload boot follows
 from these Native verifier/CPU controls.
@@ -2267,14 +2267,14 @@ from these Native verifier/CPU controls.
 The next actual native-record partition contains RDPMC (three definitions),
 XGETBV (one), and XSETBV (two). The existing architectural matcher now models
 RDPMC and XGETBV as consuming ECX and supplying zero-extended 32-bit EDX:EAX;
-XSETBV consumes those three 32-bit lanes and preserves GPRs. Existing source
+XSETBV consumes those three 32-bit workstreams and preserves GPRs. Existing source
 CPU-context obligations remain conditional under option D. Original bytes
 execute unchanged. Six additions to the existing architectural control family
 exercise the three positive contracts, two incorrect register declarations,
 and an extra-instruction suffix. No ordinary verifier check is added.
 
 Three shared processor forms distinguish executed arms (return one after
-lane-width or restored-XCR0 checks) from unavailable hardware (return three).
+workstream-width or restored-XCR0 checks) from unavailable hardware (return three).
 The RDPMC form checks the existing virtual PMU declaration; XCR forms check
 OSXSAVE and restore exactly the XCR0 value read from this CPU. CPU settings
 stay unchanged. A return three is a skipped instruction, not hardware evidence.
@@ -2577,7 +2577,7 @@ All raw data and partial build outputs remain. The replacement KOPS proof
 will depend on reader706, followed by the same unchanged controls and
 processor/source checks. No proof is inferred from either interrupted chain.
 
-The coordinator's07:40 priority instruction is adopted: future families are
+The maintainer's07:40 priority instruction is adopted: future families are
 selected by definitions recoverable from VERIFIED's current isolation
 verify-only refusal histogram, largest first. The retained252 rows are focused
 regression evidence, not the ranking universe for future work. The published
@@ -2639,7 +2639,7 @@ This closes the already-committed FSGSBASE regression step. Further CPU
 families follow the current isolation verify-only histogram from VERIFIED,
 ordered by affected definitions. The image's unrecorded-cause table and
 historical November12 normal census remain unsuitable substitutes for that
-current ranking. No AOT image or workload boot was performed by this lane.
+current ranking. No AOT image or workload boot was performed by this workstream.
 
 The next step repairs a concrete input-selection bug in the existing refusal
 report command, without running a new census. `--tree T --census C` previously
@@ -2694,7 +2694,7 @@ C++ fixture producer. No additional unit test is introduced. Focused proof is
 queued before retrying the complete census. VERIFIED's uncommitted exporter
 label work is preserved; the focused binding test will reuse the existing
 exporter binary through `KOPS_BINDING_REUSE_DRIVER=1`, so that test does
-not build another lane's draft. This tests binding and execution against the
+not build another workstream's draft. This tests binding and execution against the
 one existing Native base and does not assert the newer export labels.
 
 Job721 passed the existing binding guest control in32.26 seconds (35-second
@@ -3038,7 +3038,7 @@ The full matched census and its verified count remain pending that package.
 
 ## Source 740 instruction families and the kprog GS address input, 2026-11-15
 
-The coordinator withdrew the full-census and fixed-control-sample waiting
+The maintainer withdrew the full-census and fixed-control-sample waiting
 conditions at 23:23 UTC. KOPS resumed family work beside packaging, reading
 740's committed producer outputs without writing `inputs/prepared/`.
 
@@ -3556,7 +3556,7 @@ not a new whole-definition count. The older RIP instruction table's second
 page is moved to the standard `...-20261116-001.csv` name so the shared paged
 reader discovers it; its contents are retained.
 
-Coordinator commit 43176632f8 advances main's kernel gitlink to 8630c440b
+Maintainer commit 43176632f8 advances main's kernel gitlink to 8630c440b
 again. These proofs and guest controls still state their actual Source 740 /
 Native c8d24aad1 cohort. KOPS leaves that single in-use tree and image with
 VERIFIED while its census reads them, and claims no experiment on the newer
@@ -3718,7 +3718,7 @@ unchanged.
 
 ### Whole-definition census correction: current-task proof-call clobbers
 
-The coordinator's 03:53 direction identifies the missing outcome: accepting
+The maintainer's 03:53 direction identifies the missing outcome: accepting
 small models had not turned whole compiled definitions verified through the
 census load path. Work now starts from the actual census's terminating
 failure. The retained 730 census has 205 UD2-family definitions stopping at
@@ -3873,7 +3873,7 @@ or repair increment is inferred from partial progress.
 
 ### Census scheduling budget and durable batch rows
 
-The coordinator's November 16 07:39 task prioritizes a complete, affordable
+The maintainer's November 16 07:39 task prioritizes a complete, affordable
 census on one unchanged Native base. Native remains fa4c32bac for this work.
 Future KOPS Native rebuilds are queued after VERIFIED's census job. The six
 measurement definitions are unchanged.
@@ -4136,7 +4136,7 @@ The next question is whether the actual surrounding C adapter, including SP
 materialization and re-encoding, produces the same observations as hardware.
 The existing operation observer now generates register MOV forms across all
 scalar widths and GPRs, both same-register and distinct-register inputs,
-plus the encodable legacy high-byte and mixed-lane cases. It calls the pinned
+plus the encodable legacy high-byte and mixed-workstream cases. It calls the pinned
 C read/write macros directly. Native observations retain all GPRs, flags,
 modeled XMM0 and the observer's separate caller stack. SP uses the native
 wrapper's actual base; the wrapper restores the host stack before C resumes.
@@ -4314,7 +4314,7 @@ peak sampled PSS under the actual 8 GiB. The assertion stays intact; the
 diagnosis is handed to VERIFIED for shared tool refresh. The complete error
 and memory records are committed, and all remaining raw files stay.
 
-The coordinator's 17:37 direction prioritizes the existing concrete 190-UD2
+The maintainer's 17:37 direction prioritizes the existing concrete 190-UD2
 cohort next. 845 selects that same baseline cohort, including all previously
 accepted members, with 190 selected and 190 prepared entries. It uses the
 existing batched census path, a 32-unit-number range per batch, 6144 MiB guests,
@@ -4389,7 +4389,7 @@ No recovery count is claimed for this new source until those loads finish.
 
 ### Full historical register-initialization cohort on the current base
 
-The coordinator's 18:40 request selects all 1,770 definitions classified
+The maintainer's 18:40 request selects all 1,770 definitions classified
 register_initialization by the completed November 15 census, across every
 instruction family. Of those historical refusals, 1,668 named R12 and the
 other 102 named other registers. This is a historical cohort identity;
@@ -4773,7 +4773,7 @@ Question: can the full C dispatcher cover the same operand matrix with one
 compiled adapter body, eliminating the repeated expansion seen in 867?
 Setup: source38ac8d03bc, same Native035a7 image and observed-SP STACK-alias
 inputs, existing four-process/two-GiB-guest observation control. A shared
-noinline function takes destination, source, width and lane operands; 144
+noinline function takes destination, source, width and workstream operands; 144
 small wrappers select the same processor encodings. Flags and XMM0 remain
 seeded and observed. Product code and the kernel are untouched.
 
@@ -4848,7 +4848,7 @@ This dynamic operand model is not admitted; preserve its refusal separately.
 Next bounded fixture uses the identical 144 operand tuples as the existing
 CPU/C matrix, supplied as compile-time arguments to the same inline C adapter
 in the BPF source. This does not establish admission for arbitrary map-supplied
-operand indices, widths or lane shifts. Sixteen generated source shards compile
+operand indices, widths or workstream shifts. Sixteen generated source shards compile
 in parallel into the existing shared build. Each BPF program is normally loaded
 once, and the objects reuse one observation map; four forked workers select
 the program for their matrix tuple and retain distinct map keys. Host adapter
@@ -4974,7 +4974,7 @@ encoding domain. No decoder implementation, ISA rule, runtime/verifier check,
 input restriction or semantic-label change is introduced. Module parallelism
 and conservative Lean scheduling are retained for the focused check.
 
-2026-11-17 coordinator steering: MOV proof work is shelved. Its realized
+2026-11-17 maintainer steering: MOV proof work is shelved. Its realized
 definition-level increment is0, with no supported nonzero increment or
 delivery date before November20 12:00 UTC. No further MOV check is queued.
 884, already submitted before this steering, is the final check:255s,

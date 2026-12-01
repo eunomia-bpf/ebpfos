@@ -6,7 +6,7 @@ Source-equivalent arithmetic can reach the BPF verifier in a shape that loses th
 
 On 2026-10-10 [2e0fe919](https://github.com/eunomia-bpf/ebpfos/commit/2e0fe919) retains a first generic scalar-entry KVM control whose byte reader independently admitted, followed by rejection of a signed-index table address. LLVM folded the positive bias into the load displacement and stock reasoning lost bounds across the negative shift/add. The attempt executed zero eBPF cases. Revised controls test signed value extension separately; both attempts remain in `results/v-table-fields-20261010.tar.gz`. See [the scalar-entry idiom](../history/idioms/scalar-entry-extension.md).
 
-This lane inspected the report and did not rerun the control. No full-image gain or generic repair of this address form is claimed.
+This workstream inspected the report and did not rerun the control. No full-image gain or generic repair of this address form is claimed.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Combining value and address tests is compact but confounds their failures. Separ
 
 ## Decision and rule location
 
-[The scalar-entry idiom](../history/idioms/scalar-entry-extension.md) owns that normalization; [design P3/P4](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) require unchanged stock reasoning and accurate failure attribution. The unresolved address calculation is recorded separately, not hidden by the revised value test.
+[The scalar-entry idiom](../history/idioms/scalar-entry-extension.md) owns that normalization; [design P3/P4](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) require unchanged stock reasoning and accurate failure attribution. The unresolved address calculation is recorded separately, not hidden by the revised value test.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Separate function-wide slots simplify lowering but waste stock stack capacity. M
 
 ## Decision and rule location
 
-[Design Compilation and Loading and linking](../../docs/design.md) require faithful typed calls. [AGENTS.md](../../AGENTS.md) keeps verifier budgets unchanged and requires honest execution scope. The temporary-lifetime repair belongs to compiler lowering, not a new runtime allocator or permission rule.
+[Design Compilation and Loading and linking](../../docs/design.md) require faithful typed calls. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps verifier budgets unchanged and requires honest execution scope. The temporary-lifetime repair belongs to compiler lowering, not a new runtime allocator or permission rule.
 
 ## Notice it early
 

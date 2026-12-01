@@ -179,4 +179,4 @@ python3 experiments/proto/archive/loops/strnchr-return-spill-stores/extract.py -
 [store counts](store-counts.csv) and [attempts](attempts.csv) accompany
 compressed raw `results/proto-strnchr-return-stores-20261014-preflight/`
 and `-01/`. No canonical IR, BTF or image is copied. Temporary selected
-workspaces are removed, and no lane `.build` tree is created.
+workspaces are removed, and no workstream `.build` tree is created.

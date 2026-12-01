@@ -18,7 +18,7 @@ Keeping every sentence avoids accidental omission but duplicates and obscures th
 
 ## Decision and rule location
 
-The paper restored the lost details. [Design Measurement and correctness targets](../../docs/design.md) owns present behavior and measurements; [AGENTS.md Rule hygiene](../../AGENTS.md) requires one owner for each rule. The historical losses were corrected; the retired paper’s evidence program is not today’s product completion.
+The paper restored the lost details. [Design Measurement and correctness targets](../../docs/design.md) owns present behavior and measurements; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires one owner for each rule. The historical losses were corrected; the retired paper’s evidence program is not today’s product completion.
 
 ## Notice it early
 

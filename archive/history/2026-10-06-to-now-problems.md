@@ -14,13 +14,13 @@ The [checked stores and core-cut review](2026-10-10-lessons-checked-stores-and-c
 
 The [callback and wait-boundary review](2026-10-10-lessons-callbacks-and-wait-boundaries-followup.md) continues through fixed source `4f47def8`: 45 full parent bodies, 17 changed data analyses and 14 whole primary documents, with M2/P/implementation deltas kept separate from full readings. Five existing lessons retain dated evidence and trade-offs; producer state-save follow-ups remain in their existing file. Its adjacent CSV separates source reach, selected stock admission, native readiness and user/kernel exit boundaries. Original prose and the 28-entry Must read list remain; no new lesson, results directory, compiler/guest run or raw deletion. Earlier H1/H2/LS coverage remains inherited.
 
-The [source facts and save effects review](2026-10-10-lessons-source-facts-and-save-effects-followup.md) continues through fixed source `5f221e8d`: 82 full parent bodies, 28 changed data analyses, four idioms, 19 experiment documents and four WK/memory-model history bodies. Eight existing lessons gain trade-offs or complete sections; no new lesson. Its adjacent CSV keeps all-writer candidates, original pointer storage, DF source contracts, completed clocks, host audit memory and native save effects separate. Original text and the other lane's duplicate merge are preserved; the 28-entry Must read list and inherited H1/H2/LS scope remain. No results directory, compiler/guest run or raw deletion.
+The [source facts and save effects review](2026-10-10-lessons-source-facts-and-save-effects-followup.md) continues through fixed source `5f221e8d`: 82 full parent bodies, 28 changed data analyses, four idioms, 19 experiment documents and four WK/memory-model history bodies. Eight existing lessons gain trade-offs or complete sections; no new lesson. Its adjacent CSV keeps all-writer candidates, original pointer storage, DF source contracts, completed clocks, host audit memory and native save effects separate. Original text and the other workstream's duplicate merge are preserved; the 28-entry Must read list and inherited H1/H2/LS scope remain. No results directory, compiler/guest run or raw deletion.
 
 The [physical storage and destination follow-up](2026-10-10-lessons-storage-and-destination-followup.md) continues through fixed source `abdcca4ad`: 182 full parent bodies, 55 changed data analyses, 32 whole experiment documents, seven WK history reports and the memory-model idiom, with P's batch read as a chronological delta. Existing compiler/verifier traps are extended, six native-control records completed and duplicate register-layout records merged without loss. Its adjacent CSV preserves scope, publication checks and the corrected shared-HEAD audit label. No new lesson, results directory, compiler/guest run or raw deletion; older H1/H2/LS coverage remains inherited.
 
-The [extraction, registration and control-state follow-up](2026-10-10-lessons-extraction-and-state-followup.md) continues through source `5130ffb45`: one new registration-pair lesson, seven completed lessons and six related updates, with the later occupied-pipe producer read separately. Eight surviving hand-edited index additions include four later publications read only for indexing; one duplicate insertion is removed after the failed check. Its adjacent CSV and compressed checks keep withdrawn scalar-index admission, native machine/pipe effects, retained-load cycles, host extraction clocks and selected stock verdicts within their actual scopes; the surviving case-input/snapshot lesson retains another lane's consolidation.
+The [extraction, registration and control-state follow-up](2026-10-10-lessons-extraction-and-state-followup.md) continues through source `5130ffb45`: one new registration-pair lesson, seven completed lessons and six related updates, with the later occupied-pipe producer read separately. Eight surviving hand-edited index additions include four later publications read only for indexing; one duplicate insertion is removed after the failed check. Its adjacent CSV and compressed checks keep withdrawn scalar-index admission, native machine/pipe effects, retained-load cycles, host extraction clocks and selected stock verdicts within their actual scopes; the surviving case-input/snapshot lesson retains another workstream's consolidation.
 
-The [physical ABI and live-state follow-up](2026-10-10-lessons-physical-abi-and-live-state-followup.md) continues through source `60ba62454`: one input-reporting lesson, six completed lessons and three related updates. Eight hand-edited index additions and one title/summary correction preserve other lanes' entries; four later publications are read only for indexing. Its adjacent CSV and compressed checks distinguish physical returns and effective inputs, configured machine state, shared or cached page ownership and repeated-load cycle observations, with withheld spill trials and pending containing-image admission kept explicit.
+The [physical ABI and live-state follow-up](2026-10-10-lessons-physical-abi-and-live-state-followup.md) continues through source `60ba62454`: one input-reporting lesson, six completed lessons and three related updates. Eight hand-edited index additions and one title/summary correction preserve other workstreams' entries; four later publications are read only for indexing. Its adjacent CSV and compressed checks distinguish physical returns and effective inputs, configured machine state, shared or cached page ownership and repeated-load cycle observations, with withheld spill trials and pending containing-image admission kept explicit.
 
 The [frame bounds and segment-state follow-up](2026-10-10-lessons-frames-and-segment-state-followup.md) continues through source `2288f209d`: one separate assembly-frame lesson, seven completed lessons and three related updates, including a publication recurrence. Seven hand-edited index additions include three later publications read only for indexing. Its adjacent CSV and retained compressed checks preserve caller/phase correlations, native hidden-state and transferred-target effects, cycle limitations and compilation-only counts.
 
@@ -73,7 +73,7 @@ The [bootstrap, dispatch and mapping-owner follow-up](2026-10-10-lessons-bootstr
 The [memory and mappings follow-up](2026-10-10-lessons-memory-and-mappings-followup.md)
 continues through source `83dbaf1f`, preserving the [ports/entered-calls review](2026-10-10-lessons-ports-and-entered-calls-followup.md)'s earlier `fb0a629d` scope and recording later publication membership separately.
 
-The [small CSV extract](2026-10-06-to-now-problems.csv) records retained check counts from `results/lessons-era-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log remains retained.
+The [small CSV extract](2026-10-06-to-now-problems.csv) records retained check counts from `results/lessons-era-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by CONTRIBUTING.md; it changes no earlier scope or execution claim. The compressed raw log remains retained.
 
 This is LS's end-state-era review, through
 [d3f05b5f898a6dd308a0f7dd39a1e250f93e0f74](https://github.com/eunomia-bpf/ebpfos/commit/d3f05b5f898a6dd308a0f7dd39a1e250f93e0f74).
@@ -100,7 +100,7 @@ continues through source `926ae33a`, completing optional-loop, mapped-store, del
 The [effects/context follow-up](2026-10-10-lessons-effects-and-context-followup.md)
 continues through source `83659f1e`, completing scalar choices, loop effects, work successors, mappings and SMP contexts; poison, missing producer input, diagnostic recipe and manual index traps have separate files with an adjacent check-data CSV.
 The [bindings/joins follow-up](2026-10-10-lessons-bindings-and-joins-followup.md)
-continues through source `09e303f2`, adding five distinct compiler/reporting traps, completing four current runtime records and updating eleven related records; all have individual files and the review has an adjacent check-data CSV. Earlier report scopes and other lanes' consolidation remain unchanged.
+continues through source `09e303f2`, adding five distinct compiler/reporting traps, completing four current runtime records and updating eleven related records; all have individual files and the review has an adjacent check-data CSV. Earlier report scopes and other workstreams' consolidation remain unchanged.
 The [entry/transport follow-up](2026-10-10-lessons-entry-and-transport-followup.md)
 continues through source `fad15c6a`, adding four distinct prototype/effect/transport traps, completing five current runtime records and updating nine related records, with an adjacent CSV and compressed source/check data. Later concurrent source work remains outside this boundary.
 The [entry-lifetimes follow-up](2026-10-10-lessons-entry-lifetimes-followup.md)
@@ -134,7 +134,7 @@ and earlier corrective-diff reviews remain in the
 [continuation](2026-10-10-lessons-review-continuation.md),
 [ordered end-state review](2026-10-10-lessons-end-state-review.md) and
 [current continuation](2026-10-10-lessons-current-continuation.md).
-Stopped-lane source and results descriptions in `archive/history/` were included;
+Stopped-workstream source and results descriptions in `archive/history/` were included;
 moving their paths does not reactivate their architecture.
 
 Inspected all **44 changes to docs/design.md**, including its deleted prior
@@ -303,9 +303,9 @@ inconsistency remains visible rather than silently reinterpreting evidence.
 | October 10 | [Native oracle stack alignment](../lessons/native-oracle-module-stack-alignment.md) | Kernel module stack flags were incompatible with the separate libc oracle. |
 | October 10 | [Strict C++ libbpf options](../lessons/libbpf-options-cxx-initialization.md) | Partial C-style initialization failed before KVM. |
 | October 10 | [Dominance control self-use](../lessons/dominance-self-use-control.md) | A value declared at the checked use was unavailable there and hid the intended omission. |
-| October 10 | [Shared index regeneration](../lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries) | This lane's stale helper erased concurrent lines; restore by hand and delete the writer. |
+| October 10 | [Shared index regeneration](../lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries) | This workstream's stale helper erased concurrent lines; restore by hand and delete the writer. |
 | October 10 | [Archive relocation](../lessons/retained-archive-layout.md#archive-relocation) | Moving stopped runners changed repository-root lookup. |
-| October 10 | [Shared checkout commits](../../docs/dev/lessons/shared-checkout-commits.md) | Explicit paths and bounded retries preserved other lanes through index/ref races. |
+| October 10 | Shared checkout commits | Explicit paths and bounded retries preserved other workstreams through index/ref races. |
 
 ## Delivery and open questions
 
@@ -322,14 +322,14 @@ The last completed image result at this boundary is WK `212020`:
 **2,829 own-body / 2,602 closure-complete**, with a +20 delta, 21 gains and
 one unmeasured loss; no per-rule attribution. Evidence is the
 [frozen V report](https://github.com/eunomia-bpf/ebpfos/blob/779078b2/experiments/v-verifier/WHOLE-IMAGE.md)
-and [WK history](2026-10-10-wk-whole-kernel-rounds.md).
+and WK history.
 New compilation, selected stock feedback, repaired fixtures and native
 switching controls do not replace that completed result. The full typed-memory
 contract, section-base producer, canonical typed global, unresolved selected
 table addresses, complete runtime switching and boot remain open within the
 limits recorded in their individual lessons.
 
-This lane ran documentation checks only. No compiler, stock-verifier, KVM or
+This workstream ran documentation checks only. No compiler, stock-verifier, KVM or
 application experiment was rerun and no canonical IR, BTF or image was copied.
 Required sections, dates and evidence references are checked for the reviewed
 records (**263**, including the prior review and this report's linked lessons);

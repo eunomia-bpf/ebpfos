@@ -22,7 +22,7 @@ These orchestration choices neither lower Linux source nor alter what the stock 
 
 ## Decision and rule location
 
-The historical backend mismatch was bypassed with system QEMU; main-checkout readiness remains unresolved in the cited retry, while the later compat suite reports success after additional repairs. [AGENTS.md Execution evidence](../../AGENTS.md) owns real execution claims and raw failures; [design Measurement](../../docs/design.md) owns matched compiled/native execution. No new prerequisite registry or product admission gate follows from this launcher failure.
+The historical backend mismatch was bypassed with system QEMU; main-checkout readiness remains unresolved in the cited retry, while the later compat suite reports success after additional repairs. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real execution claims and raw failures; [design Measurement](../../docs/design.md) owns matched compiled/native execution. No new prerequisite registry or product admission gate follows from this launcher failure.
 
 ## Notice it early
 

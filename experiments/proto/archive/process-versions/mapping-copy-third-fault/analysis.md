@@ -186,7 +186,7 @@ QEMU is `8.2.2` (Debian `1:8.2.2+ds-0ubuntu1.18`). The unchanged
 [small runner](../../runtime/rcu-function-switch/run.py) uses KVM, host CPU, four CPUs
 and 512 MiB; the static C++17 client uses O2, pthread and Wall/Wextra/Werror.
 Every measured row reports ERMS/FSRM absent. Existing image/object files were
-read in place; no canonical IR, BTF or image was copied. This lane changed no
+read in place; no canonical IR, BTF or image was copied. This workstream changed no
 kernel or product file.
 
 The console switched to kvm-clock at 0.634547 s and reported a watchdog read

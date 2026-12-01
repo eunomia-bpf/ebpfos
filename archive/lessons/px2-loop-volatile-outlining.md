@@ -57,7 +57,7 @@ source behavior. These choices fit [Design P2–P4/P6](../../docs/design.md).
 
 No generic outlining rule, speed benefit or WK gain follows from this
 toy control. [Design](../../docs/design.md) owns faithful compilation and component
-inlining; [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics
+inlining; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics
 and execution evidence. Final field values do not count dynamic store
 events or prove their complete ordering, faults or concurrent effects.
 
@@ -152,7 +152,7 @@ would change source effects. These choices fit [Design P2–P4/P6](../../docs/de
 
 The prototype adds no outlining rule, WK gain or claimed performance
 improvement. [Design](../../docs/design.md) owns faithful compilation and component
-inlining; [AGENTS.md](../../AGENTS.md) owns unchanged stock verification
+inlining; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock verification
 and execution evidence. Final-value checks and static store sites do not
 establish complete event sequences, faults or concurrent effects.
 

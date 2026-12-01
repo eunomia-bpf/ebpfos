@@ -28,18 +28,18 @@ This repairs evidence navigation, not compiler semantics or admission.
 
 ## Options and trade-offs
 
-A manual selected-line edit keeps other lanes' rows intact but still needs
+A manual selected-line edit keeps other workstreams' rows intact but still needs
 correct field coordinates. Splitting with implicit boundary delimiters makes
 negative positions easy to confuse; explicit normalized columns expose the
 actual link and retention fields. Regenerating the shared index would risk
-discarding other lanes' rows, as the [earlier index loss](shared-index-maintenance.md#shared-document-rewrite-lost-entries)
+discarding other workstreams' rows, as the [earlier index loss](shared-index-maintenance.md#shared-document-rewrite-lost-entries)
 shows. A selected manual line repair costs review effort but preserves them.
 No runtime performance or verifier effect was measured; this is evidence
 navigation supporting [Design Measurement](../../docs/design.md).
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns explicit
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns explicit
 path commits and analysis/extract publication before raw deletion. This adds
 no product check or new provenance requirement.
 

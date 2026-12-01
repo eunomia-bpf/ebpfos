@@ -1,6 +1,6 @@
 # sc-descriptor-write-effects-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/sc-descriptor-write-effects-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-descriptor-write-effects-20261010.tar.gz`. Run date 2026-10-10 (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This completed archive contains paired C++ source-effect queries over the requested canonical Linux functions and host controls. Decoded SIDT/SGDT retain their complete destination write spans; only complete data-only storage can exclude callback-field effects. Short, overlapping and unclassified destinations stay unresolved. The selected summaries change while assembly memory attributes remain unchanged. Initial snapshot/control build failures precede corrected passing outputs. The CSV preserves these observations and the explicit kvm_executed=false check. This attribution prerequisite closes neither the leading APIC/clock bindings nor a containing WK admission delta.
 

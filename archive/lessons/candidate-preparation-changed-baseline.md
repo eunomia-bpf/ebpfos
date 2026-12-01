@@ -51,7 +51,7 @@ semantics or measures product performance. They fit
 
 The [published comparison](../../experiments/v-verifier/CODE-FORWARDING-20261010.md)
 retains each version's actual preparation and the earlier misleading attempt.
-[Design Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own honest
+[Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own honest
 compiler inputs and results. No new identity gate is needed: the observed
 bug concerns the actual generated declarations. WK still supplies admission
 credit for a containing run.

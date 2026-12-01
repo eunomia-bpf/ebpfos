@@ -1,6 +1,6 @@
 # p-trap-records-20261012.tar.gz
 
-Recorded 2026-10-10 from `results/p-trap-records-20261012.tar.gz`. Run date 2026-10-12 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/p-trap-records-20261012.tar.gz`. Run date 2026-10-12 (name); workstream P. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -10,7 +10,7 @@ From [experiments/p-asm-files/trap-record-transport-20261012.md](../../../experi
 > `results/p-trap-records-20261012.tar.gz`. No canonical assets copied; no owned
 > guest survives. A current source recheck confirms six U/V/SC controllers still
 > use raw `Popen` and leave guest init idling; the CSV names their committed
-> sources. These remain the other lanes' launcher gaps identified by the
+> sources. These remain the other workstreams' launcher gaps identified by the
 > shared guest audit.
 
 Recorded command/input/tool observations:

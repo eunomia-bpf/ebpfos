@@ -37,7 +37,7 @@ performance; the diagnostic measures result transfer, a P9 feedback cost.
 
 ## Decision and rule location
 
-[Design P9/Measurement](../../docs/design.md) owns whole-image timing; [AGENTS.md](../../AGENTS.md) owns honest execution and immutable verifier semantics. Keep transport microcontrols distinct from admission deltas and completed rerun time.
+[Design P9/Measurement](../../docs/design.md) owns whole-image timing; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution and immutable verifier semantics. Keep transport microcontrols distinct from admission deltas and completed rerun time.
 
 ## Notice it early
 

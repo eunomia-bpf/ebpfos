@@ -16,7 +16,7 @@ A baseline-only process cheaply removes the collector’s own attachment history
 
 ## Decision and rule location
 
-Historical diagnostics selected baseline-only explicitly and retained scope limits. [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own the actual experiment subject.
+Historical diagnostics selected baseline-only explicitly and retained scope limits. [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own the actual experiment subject.
 
 ## Notice it early
 

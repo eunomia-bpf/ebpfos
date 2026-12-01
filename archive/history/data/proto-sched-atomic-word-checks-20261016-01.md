@@ -1,6 +1,6 @@
 # proto-sched-atomic-word-checks-20261016-01
 
-Recorded 2026-10-10 from `results/proto-sched-atomic-word-checks-20261016-01`. Run date 2026-10-16 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-sched-atomic-word-checks-20261016-01`. Run date 2026-10-16 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

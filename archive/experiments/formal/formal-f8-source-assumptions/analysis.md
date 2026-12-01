@@ -65,7 +65,7 @@ exclusive write authority. This adds no verifier rule, code tier change or
 formal theorem; it reuses the existing required-resource rule and context
 checker. Physical IRQ save/restore, broad RCU diagnostics, references and
 complete lifetime derivation remain open. MEASURE owns program-context
-parity, failure ranking and coverage; the coordinator owns the full suite.
+parity, failure ranking and coverage; the maintainer owns the full suite.
 
 Conclusion: source assumptions now require an already established caller
 capability. They cannot fabricate ownership, and missing scopes retain their

@@ -27,7 +27,7 @@
     "test_static_table_bindings_follow_native_source_storage"
   ],
   "unit_file": "runtime/tests/test_minimal_components.py",
-  "kvm_command": "RT_AMBIGUOUS_HOLDER_INPUTS=/workspaces/link-inputs/promoted-holders /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[ambiguous_holders]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/promoted-holders/kvm-storage",
+  "kvm_command": "RT_AMBIGUOUS_HOLDER_INPUTS=/workspaces/link-inputs/promoted-holders python3 -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[ambiguous_holders]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/promoted-holders/kvm-storage",
   "status": "Focused units and corrected-image KVM pass; initial missing-table-coordinates KVM fails before publication",
   "limits": [
     "Requires retained source-local debug identity",

@@ -4,7 +4,7 @@ An overhead percentage without its statistic can make a workload average look li
 
 ## What happened
 
-On 2026-10-06, 29122172 described KASR's Xen 4.8.2/Linux 4.4.0-87 evaluation as reporting under 1% overhead on SPECINT, httperf and bonnie++, without naming the aggregation. At 23:52 UTC, 5fe6b430 qualified the capability comparison: its cited SPECint and httperf averages were 0.23% and 0.90%, whereas the respective maxima were 1.47% and 1.94%. It explicitly excluded interpreting under 1% as a worst-case bound or transferring those counts to verified BusyBox. These are the historical review's reported literature values, not measurements executed or independently reproduced by this lane. The earlier survey shorthand remained in the last era revision ae6717ef; the correction landed in the capability document. [Whole original survey](https://github.com/eunomia-bpf/ebpfos/blob/29122172643577ff66ebe8e70fd0d599791f6b53/docs/related-work/extensibility-and-specialization.md), [correction commit](https://github.com/eunomia-bpf/ebpfos/commit/5fe6b43044e9d593692cc4c1949b99aa462fa433), [whole final survey](https://github.com/eunomia-bpf/ebpfos/blob/ae6717ef8543d00dea9f0e4fe1589138b0904737/docs/related-work/extensibility-and-specialization.md).
+On 2026-10-06, 29122172 described KASR's Xen 4.8.2/Linux 4.4.0-87 evaluation as reporting under 1% overhead on SPECINT, httperf and bonnie++, without naming the aggregation. At 23:52 UTC, 5fe6b430 qualified the capability comparison: its cited SPECint and httperf averages were 0.23% and 0.90%, whereas the respective maxima were 1.47% and 1.94%. It explicitly excluded interpreting under 1% as a worst-case bound or transferring those counts to verified BusyBox. These are the historical review's reported literature values, not measurements executed or independently reproduced by this workstream. The earlier survey shorthand remained in the last era revision ae6717ef; the correction landed in the capability document. [Whole original survey](https://github.com/eunomia-bpf/ebpfos/blob/29122172643577ff66ebe8e70fd0d599791f6b53/docs/related-work/extensibility-and-specialization.md), [correction commit](https://github.com/eunomia-bpf/ebpfos/commit/5fe6b43044e9d593692cc4c1949b99aa462fa433), [whole final survey](https://github.com/eunomia-bpf/ebpfos/blob/ae6717ef8543d00dea9f0e4fe1589138b0904737/docs/related-work/extensibility-and-specialization.md).
 
 ## Root cause
 
@@ -16,7 +16,7 @@ A short average helps compare typical evaluated costs, but needs the workload, b
 
 ## Decision and rule location
 
-The October comparison was clarified, with the surviving survey shorthand documented above. [Design Performance](../../docs/design.md) owns the present comparison target; [AGENTS.md Execution evidence](../../AGENTS.md) owns honest execution evidence. Present compiled-kernel performance remains open under [the implementation plan](../../docs/implementation.md); that status is an inference from the current milestone, not a new timing result.
+The October comparison was clarified, with the surviving survey shorthand documented above. [Design Performance](../../docs/design.md) owns the present comparison target; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution evidence. Present compiled-kernel performance remains open under [the implementation plan](../../docs/implementation.md); that status is an inference from the current milestone, not a new timing result.
 
 ## Notice it early
 

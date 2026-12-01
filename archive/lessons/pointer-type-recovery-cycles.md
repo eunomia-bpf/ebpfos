@@ -18,7 +18,7 @@ Leaving the cycle unknown is safe but misses valid source descriptions. Assuming
 
 ## Decision and rule location
 
-[Design memory and Compilation](../../docs/design.md) separate compiler descriptions from verifier-checked capabilities; [AGENTS.md](../../AGENTS.md) forbids a project verifier. Validate every incoming edge before publishing a type fact, retaining unknown when analysis cannot finish.
+[Design memory and Compilation](../../docs/design.md) separate compiler descriptions from verifier-checked capabilities; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids a project verifier. Validate every incoming edge before publishing a type fact, retaining unknown when analysis cannot finish.
 
 ## Notice it early
 

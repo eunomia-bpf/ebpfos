@@ -174,7 +174,7 @@ After the KVM analysis andextracts land,5,630 completed build files totaling
 652,264,456 logical path bytes are removed. The new actual boot image,BTF,
 native_inline.o,compiler tools andsource SDK remain as next-step inputs;the
 older image/SDK still serves shared consumers. Two RT roots remain:287MiB and
-698MiB,both below3GiB. No canonical input or other lane's tree is removed.
+698MiB,both below3GiB. No canonical input or other workstream's tree is removed.
 [Build retirement](../../archive/experiments/rt-live/signature-20261019-01-data/retired-builds.csv).
 
 The completed raw directory is packed into results/rt-signature-20261019-01/

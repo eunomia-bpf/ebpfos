@@ -39,7 +39,7 @@ Repairing the local name is small orchestration work and restores generation wit
 
 ## Decision and rule location
 
-The historical local defect was repaired; the frozen allocator route was retired. [AGENTS.md Product architecture and Execution evidence](../../AGENTS.md) and [Design Bootstrap/P4](../../docs/design.md) own compiled initialization and accurate failure scope. The exact failed local binding remains undocumented.
+The historical local defect was repaired; the frozen allocator route was retired. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Bootstrap/P4](../../docs/design.md) own compiled initialization and accurate failure scope. The exact failed local binding remains undocumented.
 
 ## Notice it early
 

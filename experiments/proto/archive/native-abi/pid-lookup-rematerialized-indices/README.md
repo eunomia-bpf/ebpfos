@@ -158,4 +158,4 @@ Compressed raw: `results/proto-pid-rematerialize-20261014-{preflight,preflight-0
 The first KVM pair and source-state report pass. Final eligibility is narrowed
 to deterministic operations; a final host preparation emits byte-identical
 native/BPF executable sections to the KVM inputs. Canonical IR, BTF and images
-remain in place. Selected workspaces are removed; no lane build tree is created.
+remain in place. Selected workspaces are removed; no workstream build tree is created.

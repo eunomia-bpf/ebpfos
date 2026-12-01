@@ -56,7 +56,7 @@ the measured permission and destination effects.
 
 ## Decision and rule location
 
-[Design P4/P8 and KOperations](../../docs/design.md) owns distinct source memory-order and translation effects; [AGENTS.md](../../AGENTS.md) owns evidence limits. This native result neither supplies a new product lowering nor proves concurrent shootdown completion or lifetime safety.
+[Design P4/P8 and KOperations](../../docs/design.md) owns distinct source memory-order and translation effects; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence limits. This native result neither supplies a new product lowering nor proves concurrent shootdown completion or lifetime safety.
 
 ## Notice it early
 

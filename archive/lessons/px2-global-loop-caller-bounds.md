@@ -28,7 +28,7 @@ the two rejected objects returned E2BIG with the same proof counts. Both
 rounds are retained under `results/proto-global-loop-bounds-20261010/`,
 compressed; see the existing [log-capacity lesson](px2-verifier-log-capacity.md).
 This changed diagnostics only, not verifier rules or limits. The
-[history report](../history/2026-10-10-proto-global-loop-bounds-rounds.md)
+history report
 retains the recipe and scope.
 
 ## Root cause
@@ -58,7 +58,7 @@ the experiment measures proof work and correctness only.
 
 No product rule or Linux function admission is claimed. Function/global
 verification boundaries remain in [Design Compilation and Components](../../docs/design.md);
-stock budgets and semantic equality remain in [AGENTS.md](../../AGENTS.md).
+stock budgets and semantic equality remain in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 Use static caller context where independent verification lacks the source
 facts; this diagnostic does not authorize a synthetic bound or verifier change.
 

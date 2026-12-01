@@ -40,4 +40,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-permission-5ed-20261005/`, `results/u-permission-4bce-20261005/`, `results/u-tracing-nonsleep-20261005/`, `results/u-tracing-generated-20261005/`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#tracing-cut-authority).
+Full technical record and rounds.

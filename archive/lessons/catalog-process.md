@@ -16,7 +16,7 @@
 - [Writing refinement silently narrowed the research goal](silent-goal-narrowing.md) — A milestone can become a replacement objective when cautious wording and review edits reduce the intended system to the subset already implemented.
 - [The parent branch name was not the kernel submodule's ref](submodule-upstream-ref.md) — Publishing the pinned kernel required its existing upstream rather than the parent's branch name.
 - [Existing component interfaces were mistaken for the research gap](novelty-from-interface-or-execution-format.md) — A typed component interface or a change of execution format does not establish a new live operating-system replacement result.
-- [Project prompts stopped already-authorized implementation](artificial-authorization-stops.md) — A prompt or skill can impose coordinator-only roles, repeated preflights or blanket dirty-tree stops after the operator has authorized useful work.
+- [Project prompts stopped already-authorized implementation](artificial-authorization-stops.md) — A prompt or skill can impose maintainer-only roles, repeated preflights or blanket dirty-tree stops after the maintainer has authorized useful work.
 - [Supervisor activity and retry timing did not track real work](automation-activity-and-retry.md) — Stale process evidence, threshold equality and an observation-based retry clock could obstruct authorized continuation.
 - [Archiving a document removed a live orchestration input](cleanup-external-document-consumers.md) — Document cleanup can break a tool that still expects a canonical path.
 - [Shared index edits lost or duplicated lesson entries](shared-index-maintenance.md#shared-document-rewrite-lost-entries) — Hand-edit the live index, search the exact target first and check both missing entries and duplicate occurrences.
@@ -28,7 +28,7 @@
 - [A successful retry inherited the failed base verdict](retry-selection-coverage-consistency.md) — Select and describe the actual admitted retry, including when the original root failed compilation.
 - [Removing an architecture required removing its consumers](transitional-removal.md) — Retired recipes and adapters could restore deleted transitional mechanisms.
 - [Checks without a safety property obstructed delivery](unnecessary-admission-gates.md) — Retired claim gates, signatures and byte-distinct role checks exceeded their properties; dry-run cleanup was not a guest result.
-- [Concurrent Git operations needed explicit-path commits and retries](../../docs/dev/lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
+- Concurrent Git operations needed explicit-path commits and retries — Index locks and remote ref races occurred during this documentation workstream.
 - [Adding timing overflowed the compact cause-ranked report](report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.
 - [A repeated report appended an inherited timing as another current result](repeated-report-inherited-timing.md) — Repeated formatting must replace the generated annotation while preserving prior raw timing and distinguishing a queued replay from a measurement.
 - [Native asm-goto flag outputs need a working oracle](asm-goto-native-flag-output.md) — The saved initial native flag-output mismatch remains distinct from the later explicit SETC comparison.

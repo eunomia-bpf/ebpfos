@@ -1,14 +1,14 @@
 # docs-archive-root-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/docs-archive-root-20261010.tar.gz`. Run date 2026-10-10 (name); lane DOCS; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/docs-archive-root-20261010.tar.gz`. Run date 2026-10-10 (name); workstream DOCS; stored allocation 4,096 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/lessons/archive-relocation.md](../../lessons/retained-archive-layout.md#archive-relocation):
 
 > Fixed-depth parent lookups point into `docs/history/` after relocation; aliases do not help when a runner resolves its path or changes to its physical directory.
-> Retained runners now locate the repository by `AGENTS.md` / git; canonical inputs and original commands remain at their existing paths.
-> Evidence: `results/docs-archive-root-20261010.tar.gz` (six old/new-path controls; no census or KVM run); relocation rule: `AGENTS.md`, Git workflow.
+> Retained runners now locate the repository by `CONTRIBUTING.md` / git; canonical inputs and original commands remain at their existing paths.
+> Evidence: `results/docs-archive-root-20261010.tar.gz` (six old/new-path controls; no census or KVM run); relocation rule: `CONTRIBUTING.md`, Git workflow.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

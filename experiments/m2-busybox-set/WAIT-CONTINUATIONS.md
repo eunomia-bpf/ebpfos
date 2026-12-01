@@ -20,4 +20,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/m2-wait-liveness-20261007`, [results/m2-bitmap-write-round-20261007.tar.gz](../../results/m2-bitmap-write-round-20261007.tar.gz), [results/m2-wait-liveness-20261007.tar.gz](../../results/m2-wait-liveness-20261007.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#wait-continuations).
+Full technical record and rounds.

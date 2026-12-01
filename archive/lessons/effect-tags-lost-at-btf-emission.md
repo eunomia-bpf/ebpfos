@@ -16,7 +16,7 @@ Using source tags only after checking the real runtime shape recovers descriptiv
 
 ## Decision and rule location
 
-The historical generator checked actual runtime compatibility before carrying source tags. [Design Compilation and locking effects](../../docs/design.md), [global scope effects](global-scope-effects.md) and [AGENTS.md](../../AGENTS.md) own faithful source scopes and unchanged verification. General compiled scope closure remains **open**. [Whole effect reconciliation report](https://github.com/eunomia-bpf/ebpfos/blob/2588850f/archive/experiments/u-imports/EFFECT-BTF-RECONCILIATION.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/2588850f).
+The historical generator checked actual runtime compatibility before carrying source tags. [Design Compilation and locking effects](../../docs/design.md), [global scope effects](global-scope-effects.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own faithful source scopes and unchanged verification. General compiled scope closure remains **open**. [Whole effect reconciliation report](https://github.com/eunomia-bpf/ebpfos/blob/2588850f/archive/experiments/u-imports/EFFECT-BTF-RECONCILIATION.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/2588850f).
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Close each unused pipe end immediately in parent and children, with small lifecy
 
 ## Decision and rule location
 
-The historical controller closed unused ends. [AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own actual synchronization and bounded concurrency claims.
+The historical controller closed unused ends. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own actual synchronization and bounded concurrency claims.
 
 ## Notice it early
 

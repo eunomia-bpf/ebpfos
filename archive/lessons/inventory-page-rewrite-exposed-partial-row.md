@@ -30,7 +30,7 @@ stock admission or runtime performance, fitting [design Measurement](../../docs/
 
 Pages now write to uniquely named temporary files in the same directory, flush, preserve the existing mode and replace the live path atomically. Interrupted publication leaves the prior page intact; temporary files are removed. The host check interleaves repeated actual page publications with an independent CSV reader and separately injects a publication failure. Readers observed complete pages, and the failed replacement retained prior bytes.
 
-This repairs individual-page visibility. It does not create a transaction across inventory pages, prevent stale concurrent updates or establish crash durability. Retrying an incomplete inventory is preferable to treating missing cells as absent runs. Raw cleanup still compares every selected analysis and CSV with the pushed commit under [AGENTS.md Execution evidence](../../AGENTS.md). The repair changes no compiler input, verifier rule, runtime behavior or admission count.
+This repairs individual-page visibility. It does not create a transaction across inventory pages, prevent stale concurrent updates or establish crash durability. Retrying an incomplete inventory is preferable to treating missing cells as absent runs. Raw cleanup still compares every selected analysis and CSV with the pushed commit under [CONTRIBUTING.md](../../CONTRIBUTING.md). The repair changes no compiler input, verifier rule, runtime behavior or admission count.
 
 ## Notice it early
 

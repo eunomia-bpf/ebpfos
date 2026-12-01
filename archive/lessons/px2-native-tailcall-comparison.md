@@ -4,7 +4,7 @@ Native and BPF compilers can emit different call structures for the same dispatc
 
 ## What happened
 
-On 2026-10-10 [de8cd38e](https://github.com/eunomia-bpf/ebpfos/commit/de8cd38e) published the paired native control described below. This lessons lane inspected its records without rerunning it.
+On 2026-10-10 [de8cd38e](https://github.com/eunomia-bpf/ebpfos/commit/de8cd38e) published the paired native control described below. This lessons workstream inspected its records without rerunning it.
 
 In the closed-dispatch KVM prototype, native Clang emitted tail jumps for both
 direct dispatch and function-pointer dispatch; BPF kept the dispatcher's
@@ -37,7 +37,7 @@ Native tail jumps are legitimate optimization and should remain in a faithful ba
 
 ## Decision and rule location
 
-[Design Performance](../../docs/design.md) owns comparison with the faithful native source build; [AGENTS.md](../../AGENTS.md) owns real execution and honest scope. The paired control explains emitted call structure. It adds no BPF optimization or admission policy.
+[Design Performance](../../docs/design.md) owns comparison with the faithful native source build; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real execution and honest scope. The paired control explains emitted call structure. It adds no BPF optimization or admission policy.
 
 ## Notice it early
 

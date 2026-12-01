@@ -47,7 +47,7 @@ cycles remain separate costs; cycles and verification time were not
 measured. Real Linux loops additionally require preservation of intermediate
 stores, faults, callbacks, exits and ordering. This pure scalar control
 adopts no product rule or WK admission gain.
-[AGENTS.md](../../AGENTS.md) and [design P2–P4 and Measurement](../../docs/design.md)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design P2–P4 and Measurement](../../docs/design.md)
 own semantic preservation, unchanged stock limits and evidence scope;
 LS owns the lesson index.
 
@@ -55,7 +55,7 @@ Four steps retain smaller remainder code; eight save additional proof work here 
 
 ## Decision and rule location
 
-The prototype retains processed work, state counters, final bytecode and JIT size separately. [Design Verification/Performance/Measurement](../../docs/design.md) owns those distinct objectives; [AGENTS.md](../../AGENTS.md) owns unchanged stock checks and measured scope.
+The prototype retains processed work, state counters, final bytecode and JIT size separately. [Design Verification/Performance/Measurement](../../docs/design.md) owns those distinct objectives; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock checks and measured scope.
 
 ## Notice it early
 

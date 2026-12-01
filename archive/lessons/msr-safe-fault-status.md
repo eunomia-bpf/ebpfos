@@ -4,7 +4,7 @@ Safe RDMSR lifting must reproduce the data result and error status selected by L
 
 ## What happened
 
-On 2026-10-10 the prototype lane recorded the following evidence. This lessons lane did not rerun it.
+On 2026-10-10 the prototype workstream recorded the following evidence. This lessons workstream did not rerun it.
 
 A native KVM test compared the safe RDMSR instruction/exception sequence with
 Linux's helper on four CPUs. All eight comparisons matched: GS_BASE succeeded;
@@ -28,7 +28,7 @@ A generic fault-zero rule is simple but discards the error output and conflates 
 
 ## Decision and rule location
 
-[Design P4](../../docs/design.md) and [the exception-table lesson](exception-table-types.md) own instruction and exception semantics; [AGENTS.md](../../AGENTS.md) owns execution evidence.
+[Design P4](../../docs/design.md) and [the exception-table lesson](exception-table-types.md) own instruction and exception semantics; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence.
 
 ## Notice it early
 

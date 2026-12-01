@@ -4,7 +4,7 @@ Linux barriers are observable ordering constraints even when they do not compute
 
 ## What happened
 
-[349334ab](https://github.com/eunomia-bpf/ebpfos/commit/349334ab) records LLVM 18’s BPF plain-fence failure, preserved in the original index. The [locking design](../history/idioms/locking.md), [RCU design](../history/idioms/rcu-protected-pointers.md) and [KOperation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md) state source ordering and machine-operation obligations. This is a backend fact for the recorded compiler, not a claim about every later LLVM.
+[349334ab](https://github.com/eunomia-bpf/ebpfos/commit/349334ab) records LLVM 18’s BPF plain-fence failure, preserved in the original index. The [locking design](../history/idioms/locking.md), [RCU design](../history/idioms/rcu-protected-pointers.md) and KOperation archive state source ordering and machine-operation obligations. This is a backend fact for the recorded compiler, not a claim about every later LLVM.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Erasing a fence reduces instructions but violates P4. Strengthening it indiscrim
 
 ## Decision and rule location
 
-[Design P4 and KOperations](../../docs/design.md) preserves atomics, barriers and RCU ordering; [AGENTS.md](../../AGENTS.md) prohibits verifier changes as a shortcut.
+[Design P4 and KOperations](../../docs/design.md) preserves atomics, barriers and RCU ordering; [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits verifier changes as a shortcut.
 
 ## Notice it early
 

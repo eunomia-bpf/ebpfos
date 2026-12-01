@@ -60,7 +60,7 @@ Pre-admitting self-contained bootstrap code avoids this particular loader depend
 ## Decision and rule location
 
 [Design Bootstrap/P1/P8](../../docs/design.md) owns the eventual compiled loader and
-single handoff. [AGENTS.md](../../AGENTS.md) owns execution evidence and
+single handoff. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence and
 the permitted verifier changes. The fixture waits until the measured working boundary and defers its reference puts; it supplies no new product rule or claim of synchronous reclamation. [Recorded decision](../../experiments/proto/archive/native-abi/bootstrap-before-scheduler/analysis.md).
 
 ## Notice it early

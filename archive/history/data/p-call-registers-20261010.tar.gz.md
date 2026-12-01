@@ -1,6 +1,6 @@
 # p-call-registers-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/p-call-registers-20261010.tar.gz`. Run date 2026-10-10 (name); lane P; stored allocation 1,970,176 bytes.
+Recorded 2026-10-10 from `results/p-call-registers-20261010.tar.gz`. Run date 2026-10-10 (name); workstream P; stored allocation 1,970,176 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

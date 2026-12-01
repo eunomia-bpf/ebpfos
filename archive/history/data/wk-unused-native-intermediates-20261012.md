@@ -1,6 +1,6 @@
 # wk-unused-native-intermediates-20261012
 
-Recorded 2026-10-10 from `results/wk-unused-native-intermediates-20261012`. Run date 2026-10-12 (name); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/wk-unused-native-intermediates-20261012`. Run date 2026-10-12 (name); workstream WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -14,7 +14,7 @@ From [docs/history/wk-runs/wk-unused-native-intermediates-20261012.md](../../../
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

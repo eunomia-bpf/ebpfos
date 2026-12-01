@@ -14,7 +14,7 @@ The [address-conversion follow-up](../archive/experiments/u-imports/address-conv
 
 The [integer byte-offset follow-up](../archive/experiments/u-imports/byte-views-20261025/analysis.md) retains the declared integer behind a byte stride and compares the exact offset expression. It supplies no pointer-cell identity, allocation extent or loop bound. Pointer, aggregate and floating-point representations still need their own source views; casting a word read back to a pointer cannot manufacture a source pointer cell.
 
-The [flexible-field follow-up](../archive/experiments/u-imports/flexible-fields-20261025/analysis.md) retains source-declared trailing array elements without an allocation length or index/loop bound. Keep explicit record views over byte tails and raw intrinsic operands for source lookup; LLVM convenience accessors can strip a zero-offset element view. Integer writes overlapping declared pointer storage must compare exactly: a narrower byte range can still retarget a reference. Compare migrations against the current committed reader when another lane changes entry-result handling.
+The [flexible-field follow-up](../archive/experiments/u-imports/flexible-fields-20261025/analysis.md) retains source-declared trailing array elements without an allocation length or index/loop bound. Keep explicit record views over byte tails and raw intrinsic operands for source lookup; LLVM convenience accessors can strip a zero-offset element view. Integer writes overlapping declared pointer storage must compare exactly: a narrower byte range can still retarget a reference. Compare migrations against the current committed reader when another workstream changes entry-result handling.
 
 The [pointer-cell follow-up](../archive/experiments/u-imports/memory-origins-20261024/analysis.md) separates a complete pointer cell from its forward-declared target: reading the cell needs its declared pointer type, while dereferencing the result still needs a complete target layout. Carry source array dimensions through split address calculations, preserve genuine local views of flexible-array elements and retain every prior binding. A full-width atomic or decoded machine read can recover only an actual source pointer cell; an integer cell or adjusted/partial read cannot supply one. Diagnostic traversal must not mutate source bindings or refusals.
 
@@ -239,7 +239,7 @@ Following exact direct-call SSA flow recovers a real Linux store at modest C++ a
 
 ## Decision and rule location
 
-[Design function/type safety](../../docs/design.md) computes source writes and layout users; idiom candidate inventories remain observations under [WK protocol](../history/2026-10-10-wk-whole-kernel-rounds.md).
+[Design function/type safety](../../docs/design.md) computes source writes and layout users; idiom candidate inventories remain observations under WK protocol.
 
 The [historical join](https://github.com/eunomia-bpf/ebpfos/commit/a2709c0a) recovered fixed array boundaries but kept competing names ambiguous and full array types in field rows. [Design Components, data and versions](../../docs/design.md) owns actual source writes and shared layout use. The Python analysis is historical evidence; current implementation belongs in the C++ compiler.
 

@@ -1,16 +1,16 @@
 # wk-typed-store-image-e87ba7d05.tar.gz
 
-Recorded 2026-10-10 from `results/wk-typed-store-image-e87ba7d05.tar.gz`. Run date 2026-10-12T04:36:47.852297+00:00 (raw mtime (run date unknown)); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/wk-typed-store-image-e87ba7d05.tar.gz`. Run date 2026-10-12T04:36:47.852297+00:00 (raw mtime (run date unknown)); workstream WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
 From [docs/history/wk-runs/wk-typed-store-image-e87ba7d05.md](../../../docs/history/wk-runs/wk-typed-store-image-e87ba7d05.md):
 
-> Raw: `results/wk-typed-store-image-e87ba7d05/`; host build/configuration/queue CSV. Generic kernel pin `e87ba7d05ee5abef69ca792f3fc2f0c737dc11ec` is built from its committed archive into `.build/wk-typed-store-e87ba7d05/image`. The committed archive excludes any uncommitted checkout changes without overwriting another lane. Canonical IR/BTF/images are referenced in place and never copied. Only canonical configuration is copied. LLVM 18 and the existing upstream-global-function pahole build use the usual Kbuild recipes, with 4 jobs. This is a host build, not execution evidence.
+> Raw: `results/wk-typed-store-image-e87ba7d05/`; host build/configuration/queue CSV. Generic kernel pin `e87ba7d05ee5abef69ca792f3fc2f0c737dc11ec` is built from its committed archive into `.build/wk-typed-store-e87ba7d05/image`. The committed archive excludes any uncommitted checkout changes without overwriting another workstream. Canonical IR/BTF/images are referenced in place and never copied. Only canonical configuration is copied. LLVM 18 and the existing upstream-global-function pahole build use the usual Kbuild recipes, with 4 jobs. This is a host build, not execution evidence.
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

@@ -157,4 +157,4 @@ Raw outputs are compressed under
 `results/proto-strnchr-tail-duplication-20261014-preflight/` and `-01/`.
 `--source` can reuse a small compressed selected module. Canonical IR, BTF
 and images remain in place; selected workspaces are removed after each run.
-No lane `.build` tree is created.
+No workstream `.build` tree is created.

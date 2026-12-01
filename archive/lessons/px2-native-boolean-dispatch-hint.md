@@ -105,7 +105,7 @@ The separately published [BPF control](px2-bpf-boolean-dispatch-proof-work.md) n
 hint/dispatch policy, Linux-function speed or WK gain follows. Workload
 selector/permutation changes do not license kernel effect reordering.
 [Design P2–P4/P6/P9](../../docs/design.md) owns semantics and performance;
-[AGENTS.md](../../AGENTS.md) owns evidence scope. No product/kernel change or
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. No product/kernel change or
 new product gate.
 
 ## Notice it early

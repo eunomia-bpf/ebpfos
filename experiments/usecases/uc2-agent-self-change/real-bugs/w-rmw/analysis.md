@@ -20,7 +20,7 @@ Commands and inputs are in `config.json` and `results/uc2/w-scope-02/`. From the
 python3 -c 'import json,subprocess; subprocess.run(json.load(open("results/uc2/w-scope-02/class-after-command.json")),check=True)'
 ```
 
-Observe the operator's memory threshold before replaying. The original source tables and actual compiled tools remain under `/workspaces/uc2-inputs/w-scope-02/`.
+Observe the maintainer's memory threshold before replaying. The original source tables and actual compiled tools remain under `/workspaces/uc2-inputs/w-scope-02/`.
 
 ## Results
 
@@ -62,7 +62,7 @@ These are projected function versions under retained current configurations, not
 
 The broad Native48 reader was stopped at 2 GiB shared availability and is excluded. The Workspace container subsequently restarted at 22:21:53 UTC with Error 1; its previous log ends in a WireGuard watchdog timeout, not an established OOM verdict. Completed tables, tools and source edits survived on the persistent volume. Two local guest-setup errors launched no guest and are excluded. A repeated same-input before export/collection through the HA exec helper yields no additional scientific or timing credit; the preserved complete raw rows agree. The after run used one explicit control-plane host. Its output stream timed out, so the existing job was watched without redispatch until rc 0. No timing comparison is claimed.
 
-KVM starts observed 26, 24 and 12 GiB available. Own ended scratch was deleted; no other lane's scratch was removed. Recorded manual deletion reclaimed at least 75,431,936 allocated bytes, excluding automatic restart/staging removal. Receipts are `cleanup.json`, `cleanup-trials.json` and `cleanup-ended-scratch.json` in the raw directory. The conservative entire-UC2 input bound is 15,031,308,288 bytes, below 20 GB; current W inputs occupy 235,671,552 bytes. No kernel link or `tools.eval measure` was run.
+KVM starts observed 26, 24 and 12 GiB available. Own ended scratch was deleted; no other workstream's scratch was removed. Recorded manual deletion reclaimed at least 75,431,936 allocated bytes, excluding automatic restart/staging removal. Receipts are `cleanup.json`, `cleanup-trials.json` and `cleanup-ended-scratch.json` in the raw directory. The conservative entire-UC2 input bound is 15,031,308,288 bytes, below 20 GB; current W inputs occupy 235,671,552 bytes. No kernel link or `tools.eval measure` was run.
 
 ## Conclusion
 

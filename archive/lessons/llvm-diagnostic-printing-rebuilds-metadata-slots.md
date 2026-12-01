@@ -36,7 +36,7 @@ manage the tracker's lifetime around those changes.
 ## Decision and rule location
 
 Only the prototype analyzer and inspector share a tracker; no product rule or
-verification check is added. [AGENTS.md](../../AGENTS.md) owns honest execution
+verification check is added. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution
 scope and raw retention. [The field-identity lesson](llvm-gep-layout-is-not-source-field-identity.md)
 owns the independent restriction on turning record layouts into permissions.
 

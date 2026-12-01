@@ -35,7 +35,7 @@ admission credit or reason to loosen stock semantics.
 [Raw final run](../../../../../results/proto-typed-memory-gap-sysfs-20261010): compressed
 serial, all calibration logs in `guest-output.tar.gz`, WK baseline, rows, sources
 and experimental image SHA in `command.json.gz`.
-[Full record and command](../../../../../archive/history/2026-10-10-proto-typed-memory-gap-rounds.md)
+Full record and command
 retain stale-image/rebuild/sysfs attempts, context extents and BTF IDs.
 [Condensation evidence](../../../../../results/docs-cleanup-typed-memory-gap-20261010.tar.gz)
 retains the original snapshot. The

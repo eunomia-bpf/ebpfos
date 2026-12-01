@@ -28,7 +28,7 @@
 - [Claiming an I/O resource did not reserve boot RAM](io-resource-claim-versus-boot-ram-reservation.md) — Early allocator reservation and later staging ownership are separate; old memmap control already excluded the RAM.
 - [Build-wiring text extraction omitted repeated Make declarations](make-target-text-extraction.md) — Historical parser repaired for adjacent declarations; active commands and execution were not established.
 - [A final index check crossed the review's publication snapshot](shared-index-maintenance.md#index-check-crossed-publication-snapshot) — Later pending entries enlarged a fixed review's link scope; explicit publication membership preserved both the evidence boundary and concurrent lines.
-- [A raw archive disappeared between enumeration and inspection](concurrent-raw-removal-during-inventory.md) — Concurrent published retirement made a directory observation stale; the inventory retained prior evidence and continued without claiming another lane's freed space.
+- [A raw archive disappeared between enumeration and inspection](concurrent-raw-removal-during-inventory.md) — Concurrent published retirement made a directory observation stale; the inventory retained prior evidence and continued without claiming another workstream's freed space.
 
 - [Guest power-off cut off a completed export](serial-poweroff-tail-loss.md) — A zero exit lacked the archive tail; a separately rerun delayed shutdown supplied the complete checksummed export.
 - [Assembly examples added tabs to an unquoted table](unescaped-tabs-in-assembly-tables.md) — Reading the writer's fixed leading fields preserved trailing assembly text instead of dropping extra cells.
@@ -216,7 +216,7 @@
 - [Canonical inputs disappeared from /tmp](canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
 - [Concurrent builds changed the artifacts a round was using](shared-build-output-races.md) — Overlapping builders corrupted final exception tables; later review left unprotected readers and a schedule-dependent fixture explicit.
 - [Another round’s cleanup deleted reused guest scratch](experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.
-- [A shared cleanup removed another lane’s route source](shared-source-cleanup-removal.md) — Shared source cleanup must preserve code another active lane still needs.
+- [A shared cleanup removed another workstream’s route source](shared-source-cleanup-removal.md) — Shared source cleanup must preserve code another active workstream still needs.
 - [Kernel callback signature propagation](kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
 - [Incomplete compiler snapshots broke header dependencies](../../docs/dev/lessons/frozen-compiler-header-layout.md) — Missing, flattened or live-tree headers broke frozen comparisons; capture the selected relative dependency graph and retain preparation failures separately from admission.
 - [A retained encoder loaded an older shared library](frozen-tool-shared-library-drift.md) — The executable alone did not retain the patched BTF encoder implementation.

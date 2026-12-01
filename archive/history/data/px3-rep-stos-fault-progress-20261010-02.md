@@ -1,6 +1,6 @@
 # px3-rep-stos-fault-progress-20261010-02
 
-Raw: `results/px3-rep-stos-fault-progress-20261010-02`. Date 2026-10-10; lane PX3. Storage, age and availability are in the [inventory](INDEX.md).
+Raw: `results/px3-rep-stos-fault-progress-20261010-02`. Date 2026-10-10; workstream PX3. Storage, age and availability are in the [inventory](INDEX.md).
 
 The later native REP STOSQ control runs forward/backward stores in preemption-disabled task scopes and actual pinned hard timers. The fixture has a mapped page with absent upper/lower neighbors and normal, partial-fault and zero-count input families. The guest is native Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0 / GNU ld 2.42; frozen module headers and QEMU/KVM commands are retained. The worker binds to CPU 1 before waking.
 

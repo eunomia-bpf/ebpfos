@@ -41,7 +41,7 @@ individual pruning decision or isolate grouping from folded arithmetic
 and remainder control flow. Cycles and verification time were not measured.
 Real Linux loops additionally require preservation of intermediate stores,
 faults, callbacks, exits and ordering. This control adopts no product rule
-or WK gain. [AGENTS.md](../../AGENTS.md) and
+or WK gain. [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P2–P4 and Measurement](../../docs/design.md) own semantic preservation,
 unchanged stock limits and evidence scope; LS owns the lesson index.
 
@@ -51,7 +51,7 @@ Eight-step grouping is smaller and cheaper for the reversed static arrangement; 
 
 ## Decision and rule location
 
-The prototype records the reversal without claiming a general grouping rule. [Design Verification/Measurement](../../docs/design.md) owns actual stock results and measured gain; [AGENTS.md](../../AGENTS.md) owns honest limitations. The aggregate data do not establish an individual pruning cause.
+The prototype records the reversal without claiming a general grouping rule. [Design Verification/Measurement](../../docs/design.md) owns actual stock results and measured gain; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest limitations. The aggregate data do not establish an individual pruning cause.
 
 ## Notice it early
 

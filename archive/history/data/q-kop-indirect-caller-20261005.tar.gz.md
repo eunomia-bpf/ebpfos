@@ -1,6 +1,6 @@
 # q-kop-indirect-caller-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/q-kop-indirect-caller-20261005.tar.gz`. Run date 2026-10-05 (name); lane Q; stored allocation 36,864 bytes.
+Recorded 2026-10-10 from `results/q-kop-indirect-caller-20261005.tar.gz`. Run date 2026-10-05 (name); workstream Q; stored allocation 36,864 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -8,7 +8,7 @@ From [docs/history/2026-10-10-p-planner-kop-opcodes-rounds.md](../../../docs/his
 
 > Raw caller/tests, C++ data, canonical data comparison and remaining caller
 > references: `results/q-kop-indirect-caller-20261005/`. The only remaining
-> non-documentation reference found by the audit is the other lane's dirty
+> non-documentation reference found by the audit is the other workstream's dirty
 > `experiments/m2-busybox-set/rerun.py`; that wrapper was not invoked. Canonical
 > IR input: `/workspaces/canonical/20261004-f696333e3/linked-ir.bc`.
 

@@ -49,5 +49,5 @@ narrow timing spread establishes neither stable outlining gain nor product perfo
 [Raw compressed KVM/verifier logs, samples, IR/stack/object/JIT/address diagnostics](../../../../../results/proto-jit-load-placement-20261010)
 (about 2 MiB); `results.json.gz` includes paired spreads/backedges/shapes.
 Canonical inputs stay in place.
-[Full record, command and alignment follow-up](../../../../../archive/history/2026-10-10-proto-jit-load-placement-rounds.md).
+Full record, command and alignment follow-up.
 [Preservation audit](../../../../../results/docs-cleanup-jit-load-placement-20261010.tar.gz).

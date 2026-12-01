@@ -39,4 +39,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-inline-containers-6531-20261006.tar.gz](../../results/v-inline-containers-6531-20261006.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#btf-inlined-containers).
+Full technical record and rounds.

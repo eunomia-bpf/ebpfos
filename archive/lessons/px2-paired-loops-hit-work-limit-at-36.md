@@ -67,7 +67,7 @@ evidence; no runtime speedup is established. This fits [design P2/P4/P9](../../d
 ## Decision and rule location
 
 This remains a bounded prototype fact. [Design](../../docs/design.md) owns faithful
-source semantics and the current verifier rules; [AGENTS.md](../../AGENTS.md) owns
+source semantics and the current verifier rules; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns
 real execution evidence. Smaller code and finite scalar ranges alone do not
 establish stock admission, CPU speed or Linux equivalence.
 Related: [pointer progress under the kernel flag](px2-explicit-pointer-keeps-kernel-overflow-flags.md).

@@ -16,7 +16,7 @@ Keep the same lineage and report repairs/retries explicitly, at modest record-ke
 
 ## Decision and rule location
 
-The historical proposal was rejected and its focal execution remained unproved. [AGENTS.md Precedence and Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own current authorization and honest lineage; [operator words](../../docs/user-instruction.md) retain the historical context.
+The historical proposal was rejected and its focal execution remained unproved. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own current authorization and honest lineage; [maintainer words](../../docs/user-instruction.md) retain the historical context.
 
 ## Notice it early
 

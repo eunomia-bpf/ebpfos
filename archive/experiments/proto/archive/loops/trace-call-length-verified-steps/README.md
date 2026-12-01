@@ -6,7 +6,7 @@ Setup: extract the canonical Linux `get_call_len` and `strlen`, then inline both
 
 Result: **368 native originals / 736 compiled comparisons, zero errors**. All **102,752 ordered source reads**, 200,904 read/edge events and every pending/final input byte agree. The uncut control rejects with **“The sequence of 8193 jumps is too complex.”**, after 98,326 processed instructions. The independently checked step / 16-step group admit at **363 / 426 processed instructions**, unchanged limit 1,000,000. Two cuts produce **21 words / 168 bytes**, including 15 spills, with no loop in the step. Single-step pending returns equal 25,756 system-scan plus 23,320 event-scan back edges; groups return pending 2,812 times. Maximum pending counts are 2,078 / 129.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Capture the call pointer once. Load `call->class` and its system pointer, then scan that string to its NUL. Preserve the original field-read order: flags and the event-name selector are read only after this first scan finishes.
 2. Cut **`strlen.bb.1.i1` → itself** only when the system byte is nonzero (`source.edge.1`, phase 1). The source has already advanced its cursor by one byte. Copy word 8 to the system-cursor PHI word 14 before setting phase 1 and returning pending (0). Resume at the same header and read the next byte, retaining the original system base in word 7. Do not reload the class or restart the scan. A NUL takes the original forward exit with no pending return.

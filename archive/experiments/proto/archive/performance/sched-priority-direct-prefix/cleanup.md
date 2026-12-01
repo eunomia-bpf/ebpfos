@@ -15,8 +15,8 @@ allocated bytes (6.63 GiB). No owned `.build` trees remain.
 [Retirement list](retirement.csv) gives each removed path, its already-pushed
 analysis and CSV, and the pushed commit checked before deletion. Open file
 readers and working directories were checked before removal. No uncited run,
-other lane's output, canonical IR, BTF or original image was removed. The
-shared disk's larger overall reduction includes other lanes' cleanup.
+other workstream's output, canonical IR, BTF or original image was removed. The
+shared disk's larger overall reduction includes other workstreams' cleanup.
 
 Committed sources, analyses and CSVs remain. Earlier archive-retention text
 is historical: all listed raw directories/archives, including this run and

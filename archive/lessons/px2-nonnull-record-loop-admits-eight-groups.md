@@ -56,7 +56,7 @@ lowering, unchanged stock limits and measured code quality.
 ## Decision and rule location
 
 Faithful compilation and stock semantics remain in [design](../../docs/design.md) and
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 This fixture selects no Linux transformation and changes no product rule.
 
 ## Notice it early

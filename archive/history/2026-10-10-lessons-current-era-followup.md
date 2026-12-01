@@ -1,6 +1,6 @@
 # Current-era lessons follow-up, 2026-10-10
 
-The [small CSV extract](2026-10-10-lessons-current-era-followup.csv) records retained check counts from `results/lessons-era-followup-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
+The [small CSV extract](2026-10-10-lessons-current-era-followup.csv) records retained check counts from `results/lessons-era-followup-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by CONTRIBUTING.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
 
 This extends [LS's October 6–10 collection](2026-10-06-to-now-problems.md)
 from `d3f05b5f` through
@@ -13,7 +13,7 @@ review rather than silently included in its evidence claims.
 
 ## Review performed
 
-Rechecked shared Git status first and reread AGENTS.md, design.md,
+Rechecked shared Git status first and reread CONTRIBUTING.md, design.md,
 implementation.md and the index. Read the **44 intervening commits** and
 their corrective reports/diffs, with particular attention to stock load
 scope, assembly result contracts, packet-frame measurements and retirement
@@ -28,10 +28,10 @@ changes**; none occurs between these boundaries. The earlier
 [second pass](2026-10-10-lessons-review-continuation.md),
 [ordered review](2026-10-10-lessons-end-state-review.md) and
 [prior continuation](2026-10-10-lessons-current-continuation.md)
-retain the older phase and stopped-lane reviews. Counts establish review
+retain the older phase and stopped-workstream reviews. Counts establish review
 scope; the individual conclusions below rely on their linked evidence.
 
-No canonical IR, BTF or image was copied. This lane ran documentation checks
+No canonical IR, BTF or image was copied. This workstream ran documentation checks
 only; it reran no compiler, verifier, KVM or application control. Historical
 raw paths identify the artifacts without assuming their continued presence.
 Host-only corrections, stock rejection, actual native/eBPF execution and
@@ -122,7 +122,7 @@ The index was edited only with individual literal patches. H1/H2 and later
 prototype entries remain; concurrent additions received summaries and their
 proper groups without claiming their source experiments within this review.
 The index writer remains deleted. Each verified step stages explicit paths,
-commits on main and pushes normally; other lanes' product changes remain
+commits on main and pushes normally; other workstreams' product changes remain
 untouched.
 
 Checks passed for required sections, dates and evidence in **278 reviewed

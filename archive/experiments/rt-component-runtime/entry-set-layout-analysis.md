@@ -10,7 +10,7 @@ zero; source caller/context closure and live binding remain open.
 
 ## Target and product change
 
-The lane's admitted `pcpu_block_update` component supplies a small pointer-free
+The workstream's admitted `pcpu_block_update` component supplies a small pointer-free
 owned type with an existing measured 32→40-byte layout transformation. It is
 reached by real Linux per-CPU allocator callers on BusyBox paths. This step
 connects that previously admitted source/layout pair to the
@@ -155,7 +155,7 @@ copying and full observations. Retirement includes repeat-inverse and bootstrap
 close controls. Ordinary time includes reservation/transition/completion,
 diagnostic target and result checks, map/test-run transport and both Linux calls.
 It measures the full fixture boundary, with a compiled range up to 11.891 ms,
-rather than the cost of a bare compiler call. Other lanes share the host; no
+rather than the cost of a bare compiler call. Other workstreams share the host; no
 causal speed advantage or zero added ordinary-call cost is established.
 
 [results/rt-entry-set-layout-regression-20261013-01](../../results/rt-entry-set-layout-regression-20261013-01/)

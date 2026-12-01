@@ -1,7 +1,7 @@
 # BusyBox executed-set compile-in boundary (2026-10-02)
 
 After the workspace restart removed the prior `/tmp` LTO and guest artifacts,
-Lane U used the rebuilt ACPI-enabled matching-image LTO input at pinned kernel
+Workstream U used the rebuilt ACPI-enabled matching-image LTO input at pinned kernel
 `860ca4a0`, with Clang/LLVM 18.1.3. The saved 1,077-name BusyBox execution
 set from `results/m2-busybox-frontier-20261001/executed-frontier.tsv` has
 1,071 unique definitions in this image; six names are absent. Compiler pass

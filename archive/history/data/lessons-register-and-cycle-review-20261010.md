@@ -1,6 +1,6 @@
 # lessons-register-and-cycle-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-register-and-cycle-review-20261010`. Run date 2026-10-10 (name); lane LESSONS; stored allocation 811,008 bytes.
+Recorded 2026-10-10 from `results/lessons-register-and-cycle-review-20261010`. Run date 2026-10-10 (name); workstream LESSONS; stored allocation 811,008 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

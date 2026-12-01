@@ -4,7 +4,7 @@ A function that returns a pointer cannot simply be promoted to a BTF-global unit
 
 ## What happened
 
-The original index cites the first `memcpy_orig` and `memset_orig` loads. The [assembly batch archive](../history/2026-10-08-assembly-batch-before-short-report.md) and [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) distinguish global checks from static caller-context helpers; [BPF ABI history](../history/2026-10-10-v-verifier-rounds.md) records pointer-result barriers. These are historical verifier facts, not execution by this documentation lane.
+The original index cites the first `memcpy_orig` and `memset_orig` loads. The [assembly batch archive](../history/2026-10-08-assembly-batch-before-short-report.md) and WK history distinguish global checks from static caller-context helpers; BPF ABI history records pointer-result barriers. These are historical verifier facts, not execution by this documentation workstream.
 
 The 2026-10-10 [scalar-record ABI control](../../experiments/v-verifier/ALLOCATION-ABI-20261010.md)
 exposed a separate static-helper limitation. At a source-valid caller's stack
@@ -28,7 +28,7 @@ Keeping the function static preserves caller-derived pointer provenance but coup
 
 ## Decision and rule location
 
-[Design Loading and linking](../../docs/design.md) uses global members where independently verifiable and static members otherwise. [WK protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) excludes static checks from claimed global admission.
+[Design Loading and linking](../../docs/design.md) uses global members where independently verifiable and static members otherwise. WK protocol excludes static checks from claimed global admission.
 
 ## Notice it early
 

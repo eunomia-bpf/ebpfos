@@ -1,6 +1,6 @@
 # m3-char-difftest-seed99.tar.gz
 
-Recorded 2026-10-10 from `results/m3-char-difftest-seed99.tar.gz`. Run date 2026-10-03T07:20:25.552331+00:00 (raw mtime (run date unknown)); lane M3; stored allocation 9,625,600 bytes.
+Recorded 2026-10-10 from `results/m3-char-difftest-seed99.tar.gz`. Run date 2026-10-03T07:20:25.552331+00:00 (raw mtime (run date unknown)); workstream M3; stored allocation 9,625,600 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -13,7 +13,7 @@ From [docs/history/toolchain-before-end-state/difftest/README.md](../../../docs/
 > - `results/d-difftest-20261001/kvm-block/console.log` — real KVM guest with
 >   `brd.ko` on `/dev/ram0`, 0 divergences.
 > - `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
->   kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
+>   kind, workstream M3's source-derived provider vs native `mem.c`: 0 divergences.
 >   `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
 > - `results/omp-package-differentials-48cdc978-20261005/{char,dummy,veth}-s{7,99,1234}/`
 >   — the current generator's packages (char mask `0xce`, dummy `0x7e`, veth

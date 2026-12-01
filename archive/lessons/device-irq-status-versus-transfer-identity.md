@@ -49,7 +49,7 @@ stock verification rather than assigning extra meaning to an IRQ scalar.
 Preserve Linux's actual device completion and buffer-lifetime protocol.
 [Design P4/P7/P8 and Safety](../../docs/design.md) owns faithful effects, entry
 contexts and retirement; no product rule or kernel path changed.
-[AGENTS.md](../../AGENTS.md) owns execution evidence. Native Linux #63,
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence. Native Linux #63,
 GCC 13.3.0, QEMU 8.2.2 / AMD EPYC 7R12; no BPF compiler/verifier/JIT ran.
 
 Raw `results/px3-device-irq-completion-identity-20261010-01/` remains

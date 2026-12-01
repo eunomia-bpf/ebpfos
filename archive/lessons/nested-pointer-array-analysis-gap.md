@@ -26,7 +26,7 @@ Leaving arrays unsupported simplifies a conservative analysis but loses valid pr
 
 ## Decision and rule location
 
-The historical analysis supported exact nested pointer slots; dynamic kmalloc_caches authority remained open. [Design P3/P4 and Verification](../../docs/design.md) owns actual typed access and complete lifetime; [AGENTS.md Safety invariant](../../AGENTS.md) excludes scalar retagging.
+The historical analysis supported exact nested pointer slots; dynamic kmalloc_caches authority remained open. [Design P3/P4 and Verification](../../docs/design.md) owns actual typed access and complete lifetime; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes scalar retagging.
 
 ## Notice it early
 

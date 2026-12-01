@@ -10,7 +10,7 @@ The existing KnownBits transfer derives only its supported arithmetic. An unsign
 
 Changing counters require a scalar fixed point. The earlier certificate traversal keyed separate states by the entire fact environment; arithmetic can therefore enumerate changing concrete counter values. This is a consequence of the old algorithm, not a claimed old timeout experiment. The same traversal now joins facts at each source-block/IRQ-state point, retaining only Zero/One bits known on every incoming path. Losing facts requeues that point's transfer. All newly uncertain edges remain. Constant counters in otherwise unknown loops close without a loop bound or value enumeration. The join can lose correlations and withhold otherwise valid certificates; it does not strengthen source permissions. The old environment serialization helper is removed.
 
-Setup: LLVM/Clang 18, existing source/effects production build commands, the extended existing saved-flag fixture and existing KVM metadata serializer. Inputs are retained under `/workspaces/VERIFIER-inputs/build/f8-increment-value-inputs`, including baseline/final source, facts, types, LLVM, derived certificates and guest checker. There is one lane build directory and no superseded extra build directory to remove.
+Setup: LLVM/Clang 18, existing source/effects production build commands, the extended existing saved-flag fixture and existing KVM metadata serializer. Inputs are retained under `/workspaces/VERIFIER-inputs/build/f8-increment-value-inputs`, including baseline/final source, facts, types, LLVM, derived certificates and guest checker. There is one workstream build directory and no superseded extra build directory to remove.
 
 | Focused check | Result | Raw evidence |
 | --- | --- | --- |

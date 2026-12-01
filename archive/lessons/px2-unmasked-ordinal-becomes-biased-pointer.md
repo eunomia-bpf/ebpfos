@@ -54,7 +54,7 @@ Explicit current-command pointers use offsets zero/one and smaller BPF/JIT text 
 
 ## Decision and rule location
 
-No generic mask removal or source preference was adopted. The [prototype README](../experiments/proto/archive/loops/bpf-loop-paired-unmasked-ordinal/README.md) owns this bounded comparison; [Design](../../docs/design.md) owns source fidelity and stock admission, and [AGENTS.md](../../AGENTS.md) owns honest execution claims.
+No generic mask removal or source preference was adopted. The [prototype README](../experiments/proto/archive/loops/bpf-loop-paired-unmasked-ordinal/README.md) owns this bounded comparison; [Design](../../docs/design.md) owns source fidelity and stock admission, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution claims.
 
 ## Notice it early
 

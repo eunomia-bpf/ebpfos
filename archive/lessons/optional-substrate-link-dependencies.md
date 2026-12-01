@@ -24,7 +24,7 @@ For the August case, compiling the release call only when its service is built c
 
 ## Decision and rule location
 
-E2 used a clearly identified native diagnostic configuration. [Design](../../docs/design.md) requires native Linux separately as oracle and only policy-free single-instruction substrate for the compiled kernel. [AGENTS.md](../../AGENTS.md) owns honest build/execution scope; current complete boot closure remains open. [E2 whole era report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/e2-ownership/README.md), [E2 status](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/e2-ownership/STATUS.md).
+E2 used a clearly identified native diagnostic configuration. [Design](../../docs/design.md) requires native Linux separately as oracle and only policy-free single-instruction substrate for the compiled kernel. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest build/execution scope; current complete boot closure remains open. [E2 whole era report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/e2-ownership/README.md), [E2 status](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/e2-ownership/STATUS.md).
 
 ## Notice it early
 

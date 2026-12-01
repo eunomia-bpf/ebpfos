@@ -37,7 +37,7 @@ exception taken inside NMI, an exception's own return, faulting IRETQ,
 arbitrary instruction boundaries or private BPF stacks. A follow-up should
 measure exception-return unblocking while an outer NMI's stack is still
 live. [Design P4/P7/P8](../../docs/design.md) owns faithful entry and context
-semantics; [AGENTS.md](../../AGENTS.md) owns the safety and evidence rules.
+semantics; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the safety and evidence rules.
 No product rule, gate or verifier change follows from this native control.
 
 Evidence: `results/px3-nmi-queued-ist-20261010-01/`, analyzed by the prototype
@@ -53,7 +53,7 @@ Reusing the same IST storage after a complete nonfaulting return is compact and 
 
 ## Decision and rule location
 
-The native prototype owns its finite work and explicit queue/tail/main-loop observations. [Design Execution](../../docs/design.md) owns context and entry lifetimes; [AGENTS.md](../../AGENTS.md) owns evidence scope. The recorded maximum C++ depth one is not a proof of all entry paths, nor does counter zero release the still-live assembly frame.
+The native prototype owns its finite work and explicit queue/tail/main-loop observations. [Design Execution](../../docs/design.md) owns context and entry lifetimes; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. The recorded maximum C++ depth one is not a proof of all entry paths, nor does counter zero release the still-live assembly frame.
 
 ## Notice it early
 

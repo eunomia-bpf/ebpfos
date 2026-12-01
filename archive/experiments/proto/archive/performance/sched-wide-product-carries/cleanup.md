@@ -9,5 +9,5 @@ region under this exact raw directory, removed only
 
 This includes the compressed derived work archive and all completed raw
 outputs cited by the analysis. No canonical IR, BTF, image, retained RT input
-or other lane output was removed. Active readers0; owned `.build` trees0.
+or other workstream output was removed. Active readers0; owned `.build` trees0.
 The committed reproduction reads retained inputs in place.

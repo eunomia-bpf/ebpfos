@@ -1,6 +1,6 @@
 # Reproduce LK probes
 
-Rules: [AGENTS.md](../../AGENTS.md). Results and limitations:
+Rules: [CONTRIBUTING.md](../../../../CONTRIBUTING.md). Results and limitations:
 [STATUS.md](STATUS.md).
 
 Current product integration is the [C++ linker](../../tools/componentizer/component_link/README.md).
@@ -467,7 +467,7 @@ linked component even if libbpf's optional-BTF ordinary load succeeds.
 `run-bundle-kvm.sh` freezes the image under its reusable-build lock before
 hashing and booting it. Native addresses and KOperation IDs used for compilation
 must still match that image. Snapshot those inputs before compiling a package
-collection; another lane can replace the shared route image. Archived older
+collection; another workstream can replace the shared route image. Archived older
 result inputs can be recovered selectively rather than unpacking full trees.
 
 `cohort.py` now only orchestrates the C++ planner. For an execution-set table

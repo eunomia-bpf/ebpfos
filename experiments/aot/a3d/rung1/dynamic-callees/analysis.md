@@ -33,7 +33,7 @@ Both arms of the last comparison are native images. The common comparison runner
 
 The single KBuild directory is reused. Superseded working link products and the discarded diagnostic guest's native object/BTF were retired; raw results stay intact. Duplicate expanded old `source.bc` files were compared byte for byte with the original lowered inputs and replaced by links to those existing node copies. Old prepared `load.bc` and constants remain available for the earlier emitted packages.
 
-The old capture's closed reusable archive `/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz` restores its node inputs with `tar -xzf ARCHIVE -C /var/tmp`. Old node compiler/extraction caches are retired before the new complete compilation, keeping the lane under its scratch allowance. The original compilation receipt is retained beside the old native inputs and at its earlier node receipt path. The complete archive retains its original source, lowering inputs and backend logs. Cleanup receipts remain under `results/rung1-minimal/`; no raw result directory is deleted.
+The old capture's closed reusable archive `/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz` restores its node inputs with `tar -xzf ARCHIVE -C /var/tmp`. Old node compiler/extraction caches are retired before the new complete compilation, keeping the workstream under its scratch allowance. The original compilation receipt is retained beside the old native inputs and at its earlier node receipt path. The complete archive retains its original source, lowering inputs and backend logs. Cleanup receipts remain under `results/rung1-minimal/`; no raw result directory is deleted.
 
 ## Limits
 

@@ -15,7 +15,7 @@
   "unit": "results/verifier-f8-shared/unit.log",
   "KVM": "results/verifier-f8-shared/kvm.log",
   "scope": "Host compiles current kernel context header in BTF-tag and semantic-capability modes. KVM runs actual C checker on generated certificates; source functions and BPF bodies do not execute. External primitive effects remain Native trust premises. No verifier change or coverage claim.",
-  "full_suite": "Coordinator-owned hourly main run under current AGENTS.md",
+  "full_suite": "Coordinator-owned hourly main run under current CONTRIBUTING.md",
   "production_builds": [
     "results/verifier-f8-shared/build-contexts.log"
   ],

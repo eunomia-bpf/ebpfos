@@ -40,7 +40,7 @@ Using a legitimate BTF-global prototype can make a callee independently checkabl
 
 ## Decision and rule location
 
-The September generator reported its local depth blocker resolved, with KVM admission still pending. That bytecode route is retired: [AGENTS.md Safety invariant](../../AGENTS.md) forbids structure-hiding rewrites and budget increases; [design Compilation/P2–P4](../../docs/design.md) requires faithful compiled closure and stock admission. General source-call closure within stock limits remains open.
+The September generator reported its local depth blocker resolved, with KVM admission still pending. That bytecode route is retired: [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids structure-hiding rewrites and budget increases; [design Compilation/P2–P4](../../docs/design.md) requires faithful compiled closure and stock admission. General source-call closure within stock limits remains open.
 
 ## Notice it early
 

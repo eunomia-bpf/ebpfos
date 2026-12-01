@@ -54,7 +54,7 @@ The narrow form saves 32 native text bytes but adds four BPF slots, eighteen JIT
 
 ## Decision and rule location
 
-This remains a control under its [prototype README](../experiments/proto/archive/loops/bpf-loop-paired-unmasked-width/README.md). [Design](../../docs/design.md) owns faithful source arithmetic and stock admission; [AGENTS.md](../../AGENTS.md) owns real execution scope. Removing masks does not by itself establish pointer progress or permission to change width.
+This remains a control under its [prototype README](../experiments/proto/archive/loops/bpf-loop-paired-unmasked-width/README.md). [Design](../../docs/design.md) owns faithful source arithmetic and stock admission; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real execution scope. Removing masks does not by itself establish pointer progress or permission to change width.
 
 ## Notice it early
 

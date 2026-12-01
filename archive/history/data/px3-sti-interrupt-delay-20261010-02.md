@@ -1,6 +1,6 @@
 # px3-sti-interrupt-delay-20261010-02
 
-Recorded 2026-10-10 from `results/px3-sti-interrupt-delay-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/px3-sti-interrupt-delay-20261010-02`. Run date 2026-10-10 (name); workstream PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This second native KVM pending-timer control uses kthread_bind before the worker first wakes and checks CPU 1 in each trial, fixing the first run's affinity setup. It repeats STI/CLI, STI/store/CLI, POPF/store/CLI and repeated-STI windows. The captured rows stay on CPU 1 and retain the earlier marker/delivery outcomes: STI/CLI defers to the labelled join window, STI/store delivers after the store, and POPF/repeated-STI deliver before it. Recorded context checks pass and the guest exits zero. Timings include timer preparation and scheduling. This is native instruction-order evidence, with no compiler lowering, BPF admission or general interrupt-order proof.
 

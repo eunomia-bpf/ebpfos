@@ -14,7 +14,7 @@ The whole original return_abi cohort contains 66 canonical roots from passing Na
 
 [config.json](config.json) records the exact retained binaries, source inputs, common kernel/config, preparation recipe, load receipts and shared-tree limits. Main at compiler baseline capture was 01ca3d76ee. Both frontends link the existing modified LLVM BPF target archive with LLVM 18.1.3. Main continued advancing while the experiment ran. This is a selected class replay, not a new rung or six-number measurement, and tools.eval measure was not run.
 
-The tested shared frontend also contains the other lane's musttail repair in native_scalar_results.h and its associated existing control changes. Those foreign hunks are excluded from this commit. Kernel verifier.c and entry-slot drafts are preserved; this step makes no kernel source or gitlink change. The common retained image and its exact build qualifications are recorded in the preceding subobject report.
+The tested shared frontend also contains the other workstream's musttail repair in native_scalar_results.h and its associated existing control changes. Those foreign hunks are excluded from this commit. Kernel verifier.c and entry-slot drafts are preserved; this step makes no kernel source or gitlink change. The common retained image and its exact build qualifications are recorded in the preceding subobject report.
 
 Executable-section comparison finds four changed objects and 62 unchanged objects. The four are btf_is_kernel, ring_buffer_time_stamp_abs, get_cache_aps_delayed_init and pci_msi_enabled. The latter two still encounter their existing source-extern refusal; changing an object is not verification credit.
 
@@ -50,6 +50,6 @@ The narrow caller-prefix issue remains an explicit T composition limit to coordi
 
 All owned builds, tests and replay jobs completed. Selected preparation and KVM were small bounded jobs; guests ran one at a time with 2048 MiB and the shared launcher guard. No job expected above 8 GiB or second kernel build was started.
 
-Removed completed /var/tmp/vabi-boolean scratch, the unused pre-placement candidate preparation/compiler, and superseded orchestration. Process references and final prepared-input scratch dependencies were empty. **Manually reclaimed this turn: 227737600 allocated bytes.** Earlier-turn reclamation is excluded. Reusable VABI inputs are 8.8 GiB, below 15 GiB; the deciding binary pair, final prepared inputs, receipts and named kernel remain. No other lane's scratch or work was removed.
+Removed completed /var/tmp/vabi-boolean scratch, the unused pre-placement candidate preparation/compiler, and superseded orchestration. Process references and final prepared-input scratch dependencies were empty. **Manually reclaimed this turn: 227737600 allocated bytes.** Earlier-turn reclamation is excluded. Reusable VABI inputs are 8.8 GiB, below 15 GiB; the deciding binary pair, final prepared inputs, receipts and named kernel remain. No other workstream's scratch or work was removed.
 
 This is one composing T step: Boolean refusals 2 -> 0 and verified 6 -> 8 / 66. It does not complete C/T, establish the conditional freeze estimate or publish a whole-image M2 share. Next are remaining return protocols, including the separate call-side ABI evidence, coordinated with the pointer, scope and scalar-result owners.

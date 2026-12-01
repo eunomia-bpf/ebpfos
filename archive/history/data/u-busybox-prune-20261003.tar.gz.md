@@ -1,6 +1,6 @@
 # u-busybox-prune-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/u-busybox-prune-20261003.tar.gz`. Run date 2026-10-03 (name); lane U; stored allocation 47,190,016 bytes.
+Recorded 2026-10-10 from `results/u-busybox-prune-20261003.tar.gz`. Run date 2026-10-03 (name); workstream U; stored allocation 47,190,016 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -8,7 +8,7 @@ From [archive/experiments/u-imports/BUSYBOX-PRUNE-DEFAULT.md](../../archive/expe
 
 > Raw coverage, source snapshots, BPF objects, and guest logs:
 > `results/u-busybox-prune-20261003/full/`; saved control:
-> `results/u-busybox-getuser-20261003/full/`. A separate newer P-lane
+> `results/u-busybox-getuser-20261003/full/`. A separate newer P-workstream
 > pass stack reached 163 compiled and 23 admitted; that is not this paired
 > control.
 

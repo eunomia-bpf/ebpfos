@@ -7,7 +7,7 @@ A fresh /proc file-descriptor and mapping scan found zero readers.
 The accounting tree contains source extracts only; its timing study was
 cancelled before compiler changes or execution.
 
-No canonical IR, BTF, image, other lane result or build input was removed.
+No canonical IR, BTF, image, other workstream result or build input was removed.
 PX2 has zero .build trees. The native/provider inputs remain in RT's retained
 build; source, instruction bytes, small tables, identities and reproduction
 instructions remain committed. Historical raw paths in the analyses now

@@ -36,7 +36,7 @@ The actual KVM feature-capture result for REVIEW-061 is recorded separately in
 `../review-061/analysis.md`; it is not a KVM proof of feature-table selection.
 The earlier attempt-8 process is no longer present and its parent log ends at
 native build; no completed A/B result is claimed. The shared source tree still
-contains other lanes' drafts. This fix uses only the owned context/override
+contains other workstreams' drafts. This fix uses only the owned context/override
 hunks and expanded existing cache test; unrelated shared edits are preserved.
 
 ## Identity closure after independent review

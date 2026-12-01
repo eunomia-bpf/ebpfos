@@ -1,6 +1,6 @@
 # u-provider-bind-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/u-provider-bind-20261006.tar.gz`. Run date 2026-10-06 (name); lane U; stored allocation 5,353,472 bytes.
+Recorded 2026-10-10 from `results/u-provider-bind-20261006.tar.gz`. Run date 2026-10-06 (name); workstream U; stored allocation 5,353,472 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

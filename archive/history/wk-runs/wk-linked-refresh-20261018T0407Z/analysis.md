@@ -1,4 +1,4 @@
-# Checked-lane receipt refresh
+# Checked-workstream receipt refresh
 
 **Whole-image linked union2,803→2,927 (+124);witnessed names210→213 (+3).** Fixed comparison:`eaa405b93`→`0762a716f`. [Every changed name and its source run](delta.csv),[context](context.csv),[secondary intersections](scopes.csv). The named ledger's checked RT reserved-entry cohorts and P bulk cohort supply these additions; overlaps are counted once. This is receipt bookkeeping,not another coverage epoch or a new KVM run. The [published-contract control](../../../../experiments/wk-whole-kernel/published-contract-replay/analysis.md) supplies0 new linked names.
 

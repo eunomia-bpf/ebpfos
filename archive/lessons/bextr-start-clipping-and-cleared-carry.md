@@ -64,7 +64,7 @@ BPF code cost or admission here.
 
 [Design Compilation](../../docs/design.md) owns exact instruction semantics; the
 prototype records requirements rather than implementing a BEXTR compiler rule.
-[AGENTS.md](../../AGENTS.md) retains stock semantics and honest execution scope.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) retains stock semantics and honest execution scope.
 The first truncated capture remains distinct from the later complete run.
 
 ## Notice it early

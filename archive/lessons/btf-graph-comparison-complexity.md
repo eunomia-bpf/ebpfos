@@ -18,7 +18,7 @@ A depth cutoff bounds work cheaply but can refuse faithful deep types or accept 
 
 ## Decision and rule location
 
-The historical comparison shared visited pairs and checked the final pass for repeat stability. [Design types/layouts and Compilation](../../docs/design.md) own faithful recursive graphs; [AGENTS.md](../../AGENTS.md) prohibits promoting a bounded check to proof. The observed traversal failure was repaired; no general complexity proof is claimed.
+The historical comparison shared visited pairs and checked the final pass for repeat stability. [Design types/layouts and Compilation](../../docs/design.md) own faithful recursive graphs; [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits promoting a bounded check to proof. The observed traversal failure was repaired; no general complexity proof is claimed.
 
 ## Notice it early
 

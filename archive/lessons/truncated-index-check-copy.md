@@ -4,7 +4,7 @@ A source check can constrain a copy of an index while the emitted address calcul
 
 ## What happened
 
-On 2026-10-10 [a87ae26c](https://github.com/eunomia-bpf/ebpfos/commit/a87ae26c) retained the initial rejection and completed fixture control below. Their [CSV](../../experiments/proto/archive/native-abi/hard-interrupt-faults/measurements.csv) distinguishes both load outcomes; this lane did not rerun either.
+On 2026-10-10 [a87ae26c](https://github.com/eunomia-bpf/ebpfos/commit/a87ae26c) retained the initial rejection and completed fixture control below. Their [CSV](../../experiments/proto/archive/native-abi/hard-interrupt-faults/measurements.csv) distinguishes both load outcomes; this workstream did not rerun either.
 
 The first [hard-interrupt fault fixture](../../experiments/proto/archive/native-abi/hard-interrupt-faults/analysis.md)
 rejected before test execution. Clang 18.1.3/BPF v3 emitted a 64-bit context

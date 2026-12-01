@@ -51,7 +51,7 @@ retains both failed initializer sequences rather than inferring native failure.
 ## Decision and rule location
 
 The [native fixture](../../experiments/proto/archive/runtime/notifier-sleeping-unregister/probe.c)
-records early wait success and still calls `kthread_stop_put`. [AGENTS.md](../../AGENTS.md)
+records early wait success and still calls `kthread_stop_put`. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns honest reporting of incomplete matrices; no product rule was added.
 
 ## Notice it early

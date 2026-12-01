@@ -68,7 +68,7 @@ constructed interval ends do not overflow.
 The [core failure inventory](../../../../../../experiments/proto/archive/loops/core-verifier-loop-cuts/wk-core-failures.csv)
 records this source function's loop rejection; the previous
 [first-search prototype](../vma-interval-search-verified-steps/README.md) lists
-this parent climb as its next distinct question. The operator's current
+this parent climb as its next distinct question. The maintainer's current
 [native-set decision](../../../../../docs/native-set.md) is accepted, with one WK
 headline counting its checked calls as satisfied dependencies. No completed
 post-set failure ranking was available at selection time. This prototype

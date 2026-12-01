@@ -172,7 +172,7 @@ callback ownership: program158/ext4_alloc_inode, BTF134/type16677, private
 ext4_end_io_rsv_work at the same numerical address, still resident at its
 rollback observation. That is a different boot, not a historical address
 join. Its five release probes all failed to register, so it has no last-put
-trace. The coordinator reports2498 passed too; this checkout contains its
+trace. The maintainer reports2498 passed too; this checkout contains its
 configured mounted-trace diagnostic but no full exported2498 result/trace.
 Neither non-reproduction establishes that every inode callback was retired.
 
@@ -232,7 +232,7 @@ the same-boot last-release trace remain named missing evidence.
 
 ## 04:05 decision: experiment-side version references
 
-The coordinator selected existing program references as the fix under the
+The maintainer selected existing program references as the fix under the
 freeze. The segment controller now has an explicit optional
 --retain-stored-addresses mode: acquire all programs owned by this version's
 loader, fork an independent FD holder before bootstrap detach, verify FD

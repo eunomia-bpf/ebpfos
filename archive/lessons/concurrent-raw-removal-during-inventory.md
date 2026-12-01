@@ -3,13 +3,13 @@
 An inventory of a shared results directory can observe a file before its owner
 retires it and then fail while inspecting that same name. The 2026-10-10 repair
 preserves published records without treating a disappearing file as new disk
-space reclaimed by the inventory lane. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/2178a97065af2320b96460a027d73840c774d72c).
+space reclaimed by the inventory workstream. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/2178a97065af2320b96460a027d73840c774d72c).
 
 ## What happened
 
 The data inventory enumerates the shared `results/` directory, reads allocated
 storage, then observes each entry. During the October 10 continuation, another
-lane retired `p-byte-regions-20261009.tar.gz` after enumeration. The later
+workstream retired `p-byte-regions-20261009.tar.gz` after enumeration. The later
 `Path.lstat()` raised `FileNotFoundError` and aborted the scan. That archive's
 analysis and retirement were already published by its owner; this was a
 concurrent filesystem change, not missing compiler output.
@@ -24,21 +24,21 @@ temporary. No archive was recreated or deleted by this repair.
 Treat directory enumeration as an observation that can become stale. Preserve
 published data references and prior retirement credit rather than reconstruct
 raw or count someone else's deletion as newly freed space. Other filesystem
-errors remain visible. [Execution evidence rules](../../AGENTS.md) and the
+errors remain visible. [Execution evidence rules](../../CONTRIBUTING.md) and the
 [retirement index](../history/data/INDEX.md) retain publication-before-deletion
 and protected-input requirements; this repair adds no cleanup permission.
 
 ## Root cause
 
 Enumeration and `lstat()` are separate filesystem observations, with no lock
-covering another lane's authorized retirement. The failing call assumed stable
+covering another workstream's authorized retirement. The failing call assumed stable
 membership. This follows directly from the exception boundary added in the
 [inventory repair](https://github.com/eunomia-bpf/ebpfos/commit/2178a97065af2320b96460a027d73840c774d72c).
 
 ## Options and trade-offs
 
 - Stop all retirement while scanning: stable membership, but coordination and
-  waiting would delay independent lanes; this is unnecessary for a data report.
+  waiting would delay independent workstreams; this is unnecessary for a data report.
 - Restart every scan: small implementation effort and the observed retry
   succeeded, but repeated removals could prevent completion and lose prior
   publication information.
@@ -51,7 +51,7 @@ membership. This follows directly from the exception boundary added in the
 ## Decision and rule location
 
 The repair is in [results-records.py](../../scripts/results-records.py).
-[AGENTS.md](../../AGENTS.md) owns publication before deletion; the
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns publication before deletion; the
 [data index](../history/data/INDEX.md) owns the retirement record. Catching a
 concurrent disappearance supplies neither a deletion permission nor a new
 freed-space claim.

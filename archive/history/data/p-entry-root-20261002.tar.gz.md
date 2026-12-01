@@ -1,6 +1,6 @@
 # p-entry-root-20261002.tar.gz
 
-Recorded 2026-10-10 from `results/p-entry-root-20261002.tar.gz`. Run date 2026-10-02 (name); lane P; stored allocation 19,333,120 bytes.
+Recorded 2026-10-10 from `results/p-entry-root-20261002.tar.gz`. Run date 2026-10-02 (name); workstream P; stored allocation 19,333,120 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

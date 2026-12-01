@@ -28,11 +28,11 @@ The source adds a local scalar but the two reports retain no paired disassembly,
 
 ## Decision and rule location
 
-The historical policy uses the local key. Current stock-verifier semantics remain in [AGENTS.md](../../AGENTS.md) and [design Verification](../../docs/design.md).
+The historical policy uses the local key. Current stock-verifier semantics remain in [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Verification](../../docs/design.md).
 
 ## Notice it early
 
-Check the helper’s accepted pointer class, not only whether the source field can be read. Preserve the failing argument register, offset, declared key size and initialization path; then distinguish a successful load from later attachment or workload readiness. Comparing a readable field with its initialized local-key copy is a proposed early diagnostic, not a new control run by this lane.
+Check the helper’s accepted pointer class, not only whether the source field can be read. Preserve the failing argument register, offset, declared key size and initialization path; then distinguish a successful load from later attachment or workload readiness. Comparing a readable field with its initialized local-key copy is a proposed early diagnostic, not a new control run by this workstream.
 
 ## Related lessons
 

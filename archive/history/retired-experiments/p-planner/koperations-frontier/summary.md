@@ -1,6 +1,6 @@
 # Transitive compile-in KOperation frontier
 
-Lane U's same-build snapshot has 60 compiled provider IR units. The generic
+Workstream U's same-build snapshot has 60 compiled provider IR units. The generic
 `koperation_frontier.py` inventory pass found 11,965 inline-asm/intrinsic
 callsites in those units, represented by 979 distinct forms. Of these, 199
 forms (10,407 provider callsites) already occur in P's 139-candidate table;

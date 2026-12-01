@@ -50,7 +50,7 @@ Keeping the guard preserves stock storage safety but drops all nested compiled w
 
 ## Decision and rule location
 
-The [prototype README](../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md) and CSV retain the observed suppression and separate-instance control. [Design execution/context](../../docs/design.md) owns faithful compiled entry; [AGENTS.md](../../AGENTS.md) owns unchanged stock safety and honest evidence. No runtime implementation or product policy is selected. The [implementation's PX3 questions](../history/2026-10-25-implementation-before-organization.md#px3-prototypes) retain deeper nesting and subprogram storage as open work.
+The [prototype README](../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md) and CSV retain the observed suppression and separate-instance control. [Design execution/context](../../docs/design.md) owns faithful compiled entry; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock safety and honest evidence. No runtime implementation or product policy is selected. The [implementation's PX3 questions](../history/2026-10-25-implementation-before-organization.md#px3-prototypes) retain deeper nesting and subprogram storage as open work.
 
 ## Notice it early
 

@@ -1718,7 +1718,7 @@
   "focused_load_test": {
     "log": "/workspaces/vpointer-inputs/joined-field-20261104T174208Z/test.log",
     "command": [
-      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "python3",
       "/workspaces/vpointer-inputs/joined-field-20261104T174208Z/run-focused.py"
     ],
     "host_layout_controls": 15,

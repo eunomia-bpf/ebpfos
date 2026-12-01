@@ -1,12 +1,12 @@
 # wk-cache-recovery-import-212020.tar.gz
 
-Recorded 2026-10-10 from `results/wk-cache-recovery-import-212020.tar.gz`. Run date 2026-10-10T02:46:50.596858+00:00 (raw mtime (run date unknown)); lane WK; stored allocation 8,192 bytes.
+Recorded 2026-10-10 from `results/wk-cache-recovery-import-212020.tar.gz`. Run date 2026-10-10T02:46:50.596858+00:00 (raw mtime (run date unknown)); workstream WK; stored allocation 8,192 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is wk cache recovery import 212020. The commands, tables and diagnostics below define the recoverable scope.
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

@@ -4,7 +4,7 @@ Kernel exception metadata describes what a fault does to status, values and cont
 
 ## What happened
 
-The starting lessons cites [7ebc90da](https://github.com/eunomia-bpf/ebpfos/commit/7ebc90da), [87fc5a70](https://github.com/eunomia-bpf/ebpfos/commit/87fc5a70) and [032cd541](https://github.com/eunomia-bpf/ebpfos/commit/032cd541): type 3 reports fault status, type 20 zero-pads a word load whose first word must be readable, and type 9 covers MSR access. The [P KOperation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md) and [user-copy design](../history/idioms/user-copies.md) retain October instruction/section requirements.
+The starting lessons cites [7ebc90da](https://github.com/eunomia-bpf/ebpfos/commit/7ebc90da), [87fc5a70](https://github.com/eunomia-bpf/ebpfos/commit/87fc5a70) and [032cd541](https://github.com/eunomia-bpf/ebpfos/commit/032cd541): type 3 reports fault status, type 20 zero-pads a word load whose first word must be readable, and type 9 covers MSR access. The P KOperation archive and [user-copy design](../history/idioms/user-copies.md) retain October instruction/section requirements.
 
 The 2026-10-10 combined CR3 matcher initially used the MC parser's default
 mode, which returned two instructions while ignoring an attached `__ex_table`

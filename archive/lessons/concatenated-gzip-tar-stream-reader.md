@@ -29,7 +29,7 @@ Ordinary `r:gz` reads the diagnostic correctly but random-access use can repeat 
 
 ## Decision and rule location
 
-The corrected offline audit source is retained under the checkpoint's raw path and documented in its [analysis](../history/wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md). [WK cache writing](../../tools/eval/whole_image/cache.py) retains the separate compressed-record reuse decision. [AGENTS.md](../../AGENTS.md) owns evidence publication; no new safety check or verifier rule is added.
+The corrected offline audit source is retained under the checkpoint's raw path and documented in its [analysis](../history/wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md). [WK cache writing](../../tools/eval/whole_image/cache.py) retains the separate compressed-record reuse decision. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence publication; no new safety check or verifier rule is added.
 
 ## Notice it early
 

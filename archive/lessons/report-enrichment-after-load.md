@@ -6,7 +6,7 @@ A report helper can assume annotations that the normal full-run path supplies bu
 
 On 2026-10-10 [4490334c](https://github.com/eunomia-bpf/ebpfos/commit/4490334c) repaired a bounded WK checkpoint whose publisher raised `KeyError: idiom_candidates` after loading three newly compiled roots. The [original failure](../../results/wk-newly-compiled-stock-20261010/checkpoint.log.gz), [recovered summary/audit](../../results/wk-newly-compiled-stock-20261010/summary.json.gz) and [raw-row replay](../../results/wk-newly-compiled-stock-20261010/raw-row-cluster-control.json.gz) retain the sequence. Recovery reparsed the saved stock triplets and supplied actual candidate labels and the source graph without repeating KVM. Two reusable verdicts matched their parent object keys; the saturated-log verdict remained uncached.
 
-The reporting helper now obtains missing breakdown labels from the existing census, preserves supplied annotations including empty sets, and leaves input rows unchanged. Removing labels from the retained three-root table reproduces the old input shape; the repaired helper produces the published cause/diagnostic/idiom table with no new loads. The [host regression](../../tools/eval/whole_image/test_batch.py) also distinguishes absent annotations from an explicitly empty set. This lane did not repeat these controls.
+The reporting helper now obtains missing breakdown labels from the existing census, preserves supplied annotations including empty sets, and leaves input rows unchanged. Removing labels from the retained three-root table reproduces the old input shape; the repaired helper produces the published cause/diagnostic/idiom table with no new loads. The [host regression](../../tools/eval/whole_image/test_batch.py) also distinguishes absent annotations from an explicitly empty set. This workstream did not repeat these controls.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Enriching every caller before reporting keeps a strict schema but adds coordinat
 
 ## Decision and rule location
 
-[WK reporting](../../tools/eval/whole_image/report.py) owns missing-label handling; [Implementation](../../docs/implementation.md) owns cause-first ranking and the shared full-run path. [AGENTS.md](../../AGENTS.md) owns retention of real load evidence. No new compiler rule or admission condition was added.
+[WK reporting](../../tools/eval/whole_image/report.py) owns missing-label handling; [Implementation](../../docs/implementation.md) owns cause-first ranking and the shared full-run path. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns retention of real load evidence. No new compiler rule or admission condition was added.
 
 ## Notice it early
 

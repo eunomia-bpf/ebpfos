@@ -16,7 +16,7 @@ Separating the operation's return value from the metadata predicate takes a smal
 
 ## Decision and rule location
 
-The [historical command](https://github.com/eunomia-bpf/ebpfos/blob/430dcbcf3f393fa0ab595d9fbb0ff369446b4fa2/cmd/ebpfos-selfhost-stage.c) adopted separate branches and preserved the system error only on the failing query. That local defect is repaired in the archive. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest failure reporting; [design Loading/linking](../../docs/design.md) owns today's compiled image. No stock admission or completed replacement is inferred from the diagnostic change.
+The [historical command](https://github.com/eunomia-bpf/ebpfos/blob/430dcbcf3f393fa0ab595d9fbb0ff369446b4fa2/cmd/ebpfos-selfhost-stage.c) adopted separate branches and preserved the system error only on the failing query. That local defect is repaired in the archive. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failure reporting; [design Loading/linking](../../docs/design.md) owns today's compiled image. No stock admission or completed replacement is inferred from the diagnostic change.
 
 ## Notice it early
 

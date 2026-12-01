@@ -18,4 +18,4 @@ This maintenance changes documentation/storage only. It ran no compiler, verifie
 
 ## Retention
 
-Another lane recorded raw retirement at `394d73252` after evidence publication. M2 did not delete this raw. The analysis and every linked CSV were already pushed at that recorded retirement; the original paths are historical and no rerun is claimed. The shared index records raw availability; companion links are reconciled separately.
+Another workstream recorded raw retirement at `394d73252` after evidence publication. M2 did not delete this raw. The analysis and every linked CSV were already pushed at that recorded retirement; the original paths are historical and no rerun is claimed. The shared index records raw availability; companion links are reconciled separately.

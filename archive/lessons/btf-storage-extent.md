@@ -51,7 +51,7 @@ Preserving the prefix type and exact initialized tail allocation costs encoder/i
 
 ## Decision and rule location
 
-[Design Compilation](../../docs/design.md) uses matching LTO layouts/BTF; [AGENTS.md](../../AGENTS.md) requires the real patched compiler identity.
+[Design Compilation](../../docs/design.md) uses matching LTO layouts/BTF; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires the real patched compiler identity.
 
 The historical initialized-flexible-allocation mismatch is **fixed in its recorded encoding/import scope**, while real flexible-tail access bounds remain **open**. [The producer/recovered scope](../history/data/i-flexible-var-btf-20261005.tar.gz.md) and [today's typed-memory design](../../docs/design.md) keep storage description separate from admitted access.
 

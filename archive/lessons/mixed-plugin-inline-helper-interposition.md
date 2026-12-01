@@ -60,7 +60,7 @@ runtime gain.
 
 ## Decision and rule location
 
-[integer_field_observations.h](../../tools/componentizer/idioms/integer_field_observations.h) and its sole argument-classifier consumer own the separation. [AGENTS.md](../../AGENTS.md) owns accurate source/build/guest attribution; source equality alone does not identify the helper that ran.
+[integer_field_observations.h](../../tools/componentizer/idioms/integer_field_observations.h) and its sole argument-classifier consumer own the separation. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns accurate source/build/guest attribution; source equality alone does not identify the helper that ran.
 
 The CR3 replay's coherent plugin rebuild belongs to its retained compiler
 snapshot, not a new global admission gate. The [combined-site rule](combined-cr3-source-site-contract.md)

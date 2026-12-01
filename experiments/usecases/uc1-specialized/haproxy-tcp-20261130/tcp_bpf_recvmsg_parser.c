@@ -51,7 +51,7 @@ msg_bytes_ready:
 	 * On fin return correct return code to zero.
 	 */
 	if (copied == -EFAULT) {
-		bool is_fin = is_next_msg_fin(psock);
+		bool is_fin = px_next_msg_fin(psock);
 
 		if (is_fin) {
 			copied = 0;
@@ -91,7 +91,7 @@ msg_bytes_ready:
 			goto out;
 		}
 
-		data = tcp_msg_wait_data(sk, psock, timeo);
+		data = px_msg_wait_data(sk, psock, timeo);
 		if (data < 0) {
 			copied = data;
 			goto unlock;

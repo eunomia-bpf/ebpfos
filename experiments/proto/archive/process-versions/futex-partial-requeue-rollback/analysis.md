@@ -59,5 +59,5 @@ One input-device notice split record 7; `analysis.json` records exact removal
 only from parsing view and checks all records. Raw/runner's partial summary
 unchanged; results untracked, image read in place, temporary executable/initramfs
 removed; no batch.
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-futex-partial-requeue-rollback-rounds.md).
+Full report/reproduction.
 [Preservation audit](../../../../../results/docs-cleanup-futex-partial-requeue-rollback-20261010.tar.gz).

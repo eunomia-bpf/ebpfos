@@ -1,6 +1,6 @@
 # i-codegen-result-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/i-codegen-result-20261006.tar.gz`. Run date 2026-10-06 (name); lane I; stored allocation 18,006,016 bytes.
+Recorded 2026-10-10 from `results/i-codegen-result-20261006.tar.gz`. Run date 2026-10-06 (name); workstream I; stored allocation 18,006,016 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

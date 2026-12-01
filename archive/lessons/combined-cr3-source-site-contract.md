@@ -60,7 +60,7 @@ interrupts and task switches are untested. No runtime cost or WK gain is measure
 The scoped rule lives in `matchCombinedReloadCr3Koperation` and its lowering
 in the linked C++ pass; [host controls](../../tools/componentizer/plan/test_asm_reload_pair.py)
 retain the actual contract. [The design](../../docs/design.md) owns source fidelity
-and the KOperation boundary; [AGENTS.md](../../AGENTS.md) owns truthful guest
+and the KOperation boundary; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful guest
 evidence. A test transport is not a revived native component route.
 
 ## Notice it early

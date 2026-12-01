@@ -8,7 +8,7 @@ The BPF fixture uses checked private address encodings, a separately checked wor
 
 Result: **360 original calls / 720 compiled comparisons, zero errors**. Both compiled forms preserve 720 volatile source reads, 260 successful source writes, 3,740 atomic attempts, 3,480 staged writes and 360 explicit barrier events. Every pending/final input byte matches the independently reconstructed write prefix. The uncut control rejects at `infinite loop detected at insn 37`, after 65 processed instructions. The step and 16-call group independently admit at **515 / 598 processed instructions**, unchanged limit 1,000,000; 340/403 BPF instruction slots, 1,784/2,069 JIT bytes. One cut produces **12 words / 96 bytes**, including six spills. Native executes 1,690 back edges, exactly the single-step pending count; the group returns pending 60 times. Maximum pending counts are 31/1.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Retain the source's inode argument and derive `i_version` from consumed IR/BTF. This layout has a 504-byte inode and its eight-byte version at byte **272**, field 34. The fixture places complete inodes at offsets 0/512 within 1,024 private bytes. Its scalar encodings grant no live inode authority.
 2. Phase 0 captures the inode, computes the version address and performs the original **single volatile read**. If its queried bit (bit 0) is set, execute the original explicit full barrier and finish with that sampled version shifted **logically** right by one. Otherwise enter `inode_query_iversion.bb.2` with the sampled even version. No explicit barrier is executed on this path; its atomic supplies the source ordering.

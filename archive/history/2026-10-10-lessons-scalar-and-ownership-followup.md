@@ -87,7 +87,7 @@ files and all 45 design revisions; the delta has no design revision. Its
 128 changed history/idiom paths and 6,387,417,491 expanded bytes including
 design versions are membership/size counts, not a claim that every data cell
 or six gigabytes were freshly read by eye. Complete earlier history/design/
-stopped-lane reading remains in the predecessor chain and H1/H2 reading
+stopped-workstream reading remains in the predecessor chain and H1/H2 reading
 reports. This continuation reads the new bodies and specified prose/patches
 without expanding any earlier assessment's scope.
 
@@ -101,7 +101,7 @@ lesson bodies were read completely only to add their missing index entries.
 Correct bit carries can coexist with lost word updates; a failed exact page
 reference assumption requires baseline changes rather than a holder census;
 passing cursor reduces work while code and some state counts grow. Their
-producing lanes retain prototype, execution and data-analysis responsibility.
+producing workstreams retain prototype, execution and data-analysis responsibility.
 Later draft/publication work stays outside this fixed-source completion scope.
 
 Shared Markdown uses single-line edits and owned staging hunks; exclusive
@@ -124,7 +124,7 @@ The [index publication e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e
 also captured ten concurrently staged SC files and two SC index lines. The
 staged-path assertion detected those paths, but the shell continued after
 its failure and after a whitespace check failure. The following plain commit
-therefore included them. The [shared-checkout lesson](../../docs/dev/lessons/shared-checkout-commits.md)
+therefore included them. The shared-checkout lesson
 records this recurrence separately from the two fixed-source related updates.
 LS's documentation checks do not validate the SC compiler changes or its
 execution claims. Foreign changes were preserved; no main history was reset,

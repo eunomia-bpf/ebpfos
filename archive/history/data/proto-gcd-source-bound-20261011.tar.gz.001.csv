@@ -319,7 +319,7 @@ fit. [Failed attempts and corrected extraction](../history/data/proto-list-tree-
 ## Decision and rule location
 
 The retained comparison source uses `replaceOperandWith` and separate contexts.
-[AGENTS.md](../../AGENTS.md) owns honest failure retention; no new product rule
+[CONTRIBUTING.md](../../../CONTRIBUTING.md) owns honest failure retention; no new product rule
 or verifier extension is needed.
 
 ## Notice it early
@@ -363,7 +363,7 @@ Small bodies reduce code size but need not reduce verifier paths. Source-proven 
 
 ## Decision and rule location
 
-[Design Execution and P3/P4](../design.md) own bounded resumable steps; [AGENTS.md](../../AGENTS.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
+[Design Execution and P3/P4](../design.md) own bounded resumable steps; [CONTRIBUTING.md](../../../CONTRIBUTING.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
 
 ## Notice it early
 
@@ -399,9 +399,9 @@ Preserving the partial phase record permits later diagnosis without repeating so
 
 ## Decision and rule location
 
-The historical worker retained phase outcomes and reused completed phases. [AGENTS.md Execution evidence](../../AGENTS.md) owns real guest/raw result claims; [implementation.md](../implementation.md) owns current work. The phase-recording repair was checked; the original disappearance's cause is **unknown**.
+The historical worker retained phase outcomes and reused completed phases. [CONTRIBUTING.md](../../../CONTRIBUTING.md) owns real guest/raw result claims; [implementation.md](../implementation.md) owns current work. The phase-recording repair was checked; the original disappearance's cause is **unknown**.
 
-The stopped round remained incomplete and its raw archive was retained. Completed earlier-cohort and unchanged-object results stayed separately labeled under [AGENTS.md Execution evidence](../../AGENTS.md) and [Design Measurement](../design.md). The later stopping cause remains unknown; no current-pin execution credit follows. [stopped-round handoff at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/REPIN.md).
+The stopped round remained incomplete and its raw archive was retained. Completed earlier-cohort and unchanged-object results stayed separately labeled under [CONTRIBUTING.md](../../../CONTRIBUTING.md) and [Design Measurement](../design.md). The later stopping cause remains unknown; no current-pin execution credit follows. [stopped-round handoff at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/REPIN.md).
 
 ## Notice it early
 
@@ -1462,7 +1462,7 @@ fit. [Failed attempts and corrected extraction](../history/data/proto-list-tree-
 ## Decision and rule location
 
 The retained comparison source uses `replaceOperandWith` and separate contexts.
-[AGENTS.md](../../AGENTS.md) owns honest failure retention; no new product rule
+[CONTRIBUTING.md](../../../CONTRIBUTING.md) owns honest failure retention; no new product rule
 or verifier extension is needed.
 
 ## Notice it early
@@ -1518,7 +1518,7 @@ Small bodies reduce code size but need not reduce verifier paths. Source-proven 
 
 ## Decision and rule location
 
-[Design Execution and P3/P4](../design.md) own bounded resumable steps; [AGENTS.md](../../AGENTS.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
+[Design Execution and P3/P4](../design.md) own bounded resumable steps; [CONTRIBUTING.md](../../../CONTRIBUTING.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
 
 ## Notice it early
 
@@ -1585,9 +1585,9 @@ Preserving the partial phase record permits later diagnosis without repeating so
 
 ## Decision and rule location
 
-The historical worker retained phase outcomes and reused completed phases. [AGENTS.md Execution evidence](../../AGENTS.md) owns real guest/raw result claims; [implementation.md](../implementation.md) owns current work. The phase-recording repair was checked; the original disappearance's cause is **unknown**.
+The historical worker retained phase outcomes and reused completed phases. [CONTRIBUTING.md](../../../CONTRIBUTING.md) owns real guest/raw result claims; [implementation.md](../implementation.md) owns current work. The phase-recording repair was checked; the original disappearance's cause is **unknown**.
 
-The stopped round remained incomplete and its raw archive was retained. Completed earlier-cohort and unchanged-object results stayed separately labeled under [AGENTS.md Execution evidence](../../AGENTS.md) and [Design Measurement](../design.md). The later stopping cause remains unknown; no current-pin execution credit follows. [stopped-round handoff at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/REPIN.md).
+The stopped round remained incomplete and its raw archive was retained. Completed earlier-cohort and unchanged-object results stayed separately labeled under [CONTRIBUTING.md](../../../CONTRIBUTING.md) and [Design Measurement](../design.md). The later stopping cause remains unknown; no current-pin execution credit follows. [stopped-round handoff at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/REPIN.md).
 
 ## Notice it early
 

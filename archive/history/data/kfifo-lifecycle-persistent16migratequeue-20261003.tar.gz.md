@@ -1,6 +1,6 @@
 # kfifo-lifecycle-persistent16migratequeue-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/kfifo-lifecycle-persistent16migratequeue-20261003.tar.gz`. Run date 2026-10-03 (name); lane KFIFO; stored allocation 5,431,296 bytes.
+Recorded 2026-10-10 from `results/kfifo-lifecycle-persistent16migratequeue-20261003.tar.gz`. Run date 2026-10-03 (name); workstream KFIFO; stored allocation 5,431,296 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

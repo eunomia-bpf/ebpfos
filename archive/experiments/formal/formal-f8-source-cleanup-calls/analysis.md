@@ -85,7 +85,7 @@ callback memory relations remain unresolved. Source protocols retain calls,
 and their existing complete-memory-user restriction is unchanged. Graph cost
 and whole-image gain are unmeasured. No verifier, JIT, runtime checker, kernel,
 tier, budget or ordinary call-path change is made. MEASURE owns coverage and
-program-context parity; the coordinator owns the full suite.
+program-context parity; the maintainer owns the full suite.
 
 Conclusion: one typed C cleanup rule feeds actual implicit calls into the
 existing source call and contract path. Scope exits retain their effects

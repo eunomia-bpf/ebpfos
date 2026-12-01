@@ -7,7 +7,7 @@ This is **zero original-function or BusyBox closure gains**: ordinary callers
 still need compiled continuation propagation and context-preserving completion.
 WK's next containing measurement remains required for acceptance.
 
-The coordinator ranked both functions as blockers of 850 BusyBox-path
+The maintainer ranked both functions as blockers of 850 BusyBox-path
 functions, with overlap, at 53/1,012 closure-complete. Neither belongs in the
 native set for this work. The existing bitmap population/cursor proof runs
 generically during lowering, but cannot bound this array scan: its next word
@@ -114,7 +114,7 @@ that integration. A userspace test-run loop supplies only diagnostic re-entry.
 There is no compiled kernel completion dispatcher in this change, no timing
 claim, no whole-image batch and no original admission credit.
 
-**Annotations added: 0; lane total: 1. New KOperations: 0.** No kernel change,
+**Annotations added: 0; workstream total: 1. New KOperations: 0.** No kernel change,
 verifier weakening, budget increase, destination-nullability promotion or
 new source pointer/field contract. Zone and ring remain native-set entries;
 their replacements and remaining typed-store compiler work remain open.

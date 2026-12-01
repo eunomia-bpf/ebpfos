@@ -27,7 +27,7 @@ and the per-arm raw directories include exports,serial/archive and checks.
 | 03 | 21.810012479 | 14.832292803 | -6.977719676 | 42/43 | 30.08/32.11 |
 | 04 | 21.715357869 | 22.784957402 | +1.069599533 | 33/55 | 29.68/31.96 |
 
-Operator9b2312e512 removes the lane-added agreement and0.5% gates.
+Operator9b2312e512 removes the workstream-added agreement and0.5% gates.
 Median paired difference-0.652358035s is below0 and integrity plus
 publication/restoration checks pass,so this cohort is KEPT. Pair01 and
 pair04 remain slower observations without a veto. Allfive candidate

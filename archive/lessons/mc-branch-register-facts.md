@@ -6,7 +6,7 @@ An instruction descriptor may mark a branch as having unmodeled effects even whe
 
 On 2026-10-10 [37b6cc4d](https://github.com/eunomia-bpf/ebpfos/commit/37b6cc4d) changes `NativeCallerRegisters`: an unprefixed resolved internal direct branch follows its real CFG edges without clearing all GP-register facts. Unknown instructions still clear them. The [configured control](../../tools/componentizer/plan/test_asm_configured_cfg.py) keeps an observed zero-high input through a selected branch and refuses a variant that really writes upper bits. The commit’s eleven host controls and configured-family 1,024 native/eBPF KVM pairs are retained in `results/p-inert-ex-20261010.tar.gz`.
 
-Those comparisons cover the combined configured-CFG repair, not an isolated speedup or per-change admission gain. All 120 image statuses remained unchanged. This lane did not rerun the controls.
+Those comparisons cover the combined configured-CFG repair, not an isolated speedup or per-change admission gain. All 120 image statuses remained unchanged. This workstream did not rerun the controls.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Clearing every unmodeled-effect flag is safe but imprecise for this known branch
 
 ## Decision and rule location
 
-[Design Compilation/P1/P4](../../docs/design.md) owns instruction and caller semantics; [AGENTS.md](../../AGENTS.md) prevents invented context or verifier authority. The existing MC caller analysis retains only facts justified by the real edge.
+[Design Compilation/P1/P4](../../docs/design.md) owns instruction and caller semantics; [CONTRIBUTING.md](../../CONTRIBUTING.md) prevents invented context or verifier authority. The existing MC caller analysis retains only facts justified by the real edge.
 
 ## Notice it early
 

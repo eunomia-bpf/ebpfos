@@ -6,7 +6,7 @@ from source `4763ec117f9db4aba7e743e42619f03a913c18d0` through
 The [adjacent key CSV](2026-10-10-lessons-frames-and-segment-state-followup.csv)
 records scope and documentation checks. Raw review observations remain
 compressed in `results/lessons-frames-and-segment-state-review-20261010/`.
-No compiler, verifier or guest was launched by this lane; these are document
+No compiler, verifier or guest was launched by this workstream; these are document
 and source readings, not additional executions of the producer experiments.
 
 ## Compilation and verification first
@@ -88,12 +88,12 @@ idiom files. Parent history contains 8,047 commits, including 4,989 dated
 October 6 onward; design history contains 45 revisions. Design, AGENTS and
 idioms have no delta change. These counts describe membership. Complete
 project reading follows the predecessor chain, [H1's register](before-2026-10-reading.md)
-and [H2's register](2026-10-01-to-06-reading.md), including stopped lanes and
+and [H2's register](2026-10-01-to-06-reading.md), including stopped workstreams and
 earlier unrelated-workload mappings. H1's later ABI/report qualifications
 remain in their existing short files; H2's availability corrections add no
-execution. Their histories are not reassigned to this lane. Saved numeric
+execution. Their histories are not reassigned to this workstream. Saved numeric
 schema recovery and read-view/sequence retirement in M2 add no guest result
-or missing raw reconstruction. [M2 record](2026-10-10-m2-busybox-set-rounds.md).
+or missing raw reconstruction. M2 record.
 
 Publication membership is frozen separately at
 [a8700d028](https://github.com/eunomia-bpf/ebpfos/commit/a8700d0284141e6ca1899066ada6c7c02e941a74).
@@ -111,7 +111,7 @@ One publication recurrence occurred after the technical review: the LS status
 commit [39a2d17ad](https://github.com/eunomia-bpf/ebpfos/commit/39a2d17ad)
 also captured M2's concurrent row. The ownership assertion failed correctly,
 but the outer shell continued to its dependent commit command. The existing
-[shared-checkout lesson](../../docs/dev/lessons/shared-checkout-commits.md) records this
+shared-checkout lesson records this
 third related update, alongside the two technical updates above. M2's text
 is preserved without claiming that LS audited its later maintenance. The
 corrected operation couples the ownership assertion to the helper through
@@ -129,6 +129,6 @@ admission, execution or switching proof.
 
 Compressed raw retains membership, full delta bodies, changed data analyses,
 primary/patch scope, later index-only readings and actual validation results.
-This analysis and its CSV are pushed before any possible retirement; this lane
-deletes no raw and copies no canonical IR/BTF/image. [AGENTS.md Execution
-evidence](../../AGENTS.md) owns retention and honest execution attribution.
+This analysis and its CSV are pushed before any possible retirement; this workstream
+deletes no raw and copies no canonical IR/BTF/image. [CONTRIBUTING.md Execution
+evidence](../../CONTRIBUTING.md) owns retention and honest execution attribution.

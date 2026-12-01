@@ -51,7 +51,7 @@ outliers and unchanged compressed output remain available.
 
 [Analysis and retained raw path](../../experiments/proto/archive/process-versions/pipe-signal-restart/analysis.md)
 and [24-row CSV](../../experiments/proto/archive/process-versions/pipe-signal-restart/measurements.csv)
-provide the evidence. Lane LS maintains the lesson index.
+provide the evidence. Workstream LS maintains the lesson index.
 
 ## Related lessons
 

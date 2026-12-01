@@ -6,7 +6,7 @@ Static BPF instruction count is a poor estimate of verifier proof cost. Input-co
 
 On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) tested eight fixtures with LLVM 18.1.3/BPF v3 against canonical stock `2d3e88d9f` in KVM. Unconstrained-count, recurrence and sentinel walks (12, 10 and 15 instructions) rejected at 1,000,001 processed instructions. Fixed/clamped counts, right-shifts and bounded retries loaded. Shape fixtures were load-only; accepted cases had named global success, and rejected log tails omitted the named start messages. [The report](../../experiments/proto/archive/loops/loop-shapes/analysis.md) and `results/proto-loop-shapes-20261010/` retain the logs and state statistics.
 
-A separate executed recurrence used resumable steps; its context and timing limits belong to [the execution-context lesson](../../docs/dev/lessons/execution-context.md). This lane reran neither control and gives no source-function admission credit.
+A separate executed recurrence used resumable steps; its context and timing limits belong to [the execution-context lesson](../../docs/dev/lessons/execution-context.md). This workstream reran neither control and gives no source-function admission credit.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Small bodies reduce code size but need not reduce verifier paths. Source-proven 
 
 ## Decision and rule location
 
-[Design Execution and P3/P4](../../docs/design.md) own bounded resumable steps; [AGENTS.md](../../AGENTS.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
+[Design Execution and P3/P4](../../docs/design.md) own bounded resumable steps; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
 
 ## Notice it early
 

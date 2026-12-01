@@ -1,6 +1,6 @@
 # Current-era entry, proof and restart lessons, 2026-10-10
 
-The [small CSV extract](2026-10-10-lessons-entry-and-proof-followup.csv) records retained check counts from `results/lessons-entry-proof-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
+The [small CSV extract](2026-10-10-lessons-entry-and-proof-followup.csv) records retained check counts from `results/lessons-entry-proof-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by CONTRIBUTING.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
 
 This continues [the preceding current-era review](2026-10-10-lessons-current-era-followup.md)
 from `e9c50b04` through
@@ -13,7 +13,7 @@ their lessons are preserved in [the index](../../docs/dev/lessons.md).
 
 ## Review performed
 
-Rechecked Git status first, reread AGENTS.md, design.md, implementation.md
+Rechecked Git status first, reread CONTRIBUTING.md, design.md, implementation.md
 and lessons.md, then reviewed the **37 intervening commits**, their
 corrective diffs and prototype/results descriptions. The complete parent
 chronology through the boundary contains **4,880 commits**, including
@@ -29,10 +29,10 @@ in this delta. The [first project review](2026-10-10-lessons-review.md),
 [ordered review](2026-10-10-lessons-end-state-review.md),
 [earlier continuation](2026-10-10-lessons-current-continuation.md),
 [era collection](2026-10-06-to-now-problems.md) and preceding follow-up
-retain the complete chronology, design pivots and stopped-lane coverage.
+retain the complete chronology, design pivots and stopped-workstream coverage.
 Inventory counts describe review scope, not proof that the compiler works.
 
-This lane ran documentation checks only, without rerunning a compiler,
+This workstream ran documentation checks only, without rerunning a compiler,
 verifier, KVM or application control. No canonical IR, BTF or image was
 copied. Individual records attribute execution to the source commits and
 their actual images; the dirty prototype #63 image is not silently called
@@ -89,7 +89,7 @@ The futex control repeats [interleaved serial records](../lessons/interleaved-se
 only an exact known notice is removed from its parsing view, with raw
 output unchanged and every outlier retained.
 
-The preserved [assembly carry report](2026-10-10-p-asm-files-rounds.md#carry-batch-report-before-condensation)
+The preserved assembly carry report
 repeats the earlier distinction between four newly compiled bodies, zero
 scoped admissions and a successful instruction-family differential. Its
 matching L1 descriptor/image differs from canonical BTF; it adds no new

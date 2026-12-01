@@ -1,6 +1,6 @@
 # m2-i-map-reloc-pinned-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/m2-i-map-reloc-pinned-20261004.tar.gz`. Run date 2026-10-04 (name); lane M2; stored allocation 785,158,144 bytes.
+Recorded 2026-10-10 from `results/m2-i-map-reloc-pinned-20261004.tar.gz`. Run date 2026-10-04 (name); workstream M2; stored allocation 785,158,144 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

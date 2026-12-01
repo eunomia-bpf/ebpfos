@@ -52,7 +52,7 @@ same README and adjacent 728-row CSV; compressed raw is retained.
 
 This is a prototype build fact, not an instruction failure or BPF rejection.
 Use layout that exposes the actual switch control flow before interpreting
-a build result as execution evidence. [AGENTS.md](../../AGENTS.md) owns honest
+a build result as execution evidence. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest
 failure/evidence reporting; no new repository rule or product change is needed.
 
 ## Notice it early

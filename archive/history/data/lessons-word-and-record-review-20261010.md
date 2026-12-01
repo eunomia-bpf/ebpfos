@@ -1,6 +1,6 @@
 # lessons-word-and-record-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-word-and-record-review-20261010`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/lessons-word-and-record-review-20261010`. Run date 2026-10-10 (name); workstream LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This LS source/history review inventories fixed source 556ebcd41a028a78e11f2925a925981f1f4deca9 relative to base 4f9da7aa70f4df8c06d217010c18c8a3d1fd2613. It includes inventory/chronology and selected changed-data paragraphs. The CSV preserves review paths, source identities, counters and text observations. These are review inputs and report checks, not a compiler/verifier experiment or guest execution; later source changes remain outside the named snapshot.
 

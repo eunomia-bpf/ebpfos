@@ -47,7 +47,7 @@ it is not a new generic signature or provenance requirement.
 The explicit archive/member selection lives in
 [prepare-batch.py](../../tools/aot/prepare_batch.py), and byte
 comparison remains in the C++ reader. The fixture above owns the regression
-control. [AGENTS.md](../../AGENTS.md) owns preserving canonical inputs in place.
+control. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns preserving canonical inputs in place.
 
 ## Notice it early
 

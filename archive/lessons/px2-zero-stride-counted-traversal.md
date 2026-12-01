@@ -53,7 +53,7 @@ does not establish less proof work, and equal BPF slot counts do not establish
 equal verification cost. Aggregate counters do not identify an individual
 pruning cause. This is no generic Linux lowering, speed result or WK gain;
 the visit-count and stride semantics differ from the preceding prototype.
-No kernel, budget or bytecode rewrite is involved. [AGENTS.md](../../AGENTS.md)
+No kernel, budget or bytecode rewrite is involved. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 and [design P3/P4/P6](../../docs/design.md) own current requirements.
 
 The analysis cites raw `results/proto-bpf-loop-zero-stride-20261010/`, retaining
@@ -70,7 +70,7 @@ match/input/order. All seven executed sources match the published snapshots.
 
 ## Decision and rule location
 
-No generic Linux lowering was selected. The [prototype](../../experiments/proto/archive/loops/bpf-loop-zero-stride/analysis.md) establishes the finite count/stride case; [design.md](../../docs/design.md#measurement-and-testing), [implementation.md](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster) and [AGENTS.md](../../AGENTS.md) own fidelity, whole-image attribution and the current verifier rules.
+No generic Linux lowering was selected. The [prototype](../../experiments/proto/archive/loops/bpf-loop-zero-stride/analysis.md) establishes the finite count/stride case; [design.md](../../docs/design.md#measurement-and-testing), [implementation.md](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own fidelity, whole-image attribution and the current verifier rules.
 
 ## Notice it early
 

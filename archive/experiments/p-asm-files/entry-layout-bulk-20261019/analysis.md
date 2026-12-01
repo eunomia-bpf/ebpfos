@@ -8,6 +8,6 @@ The entire remaining54-name logical/prototype-layout class was refreshed in one 
 
 Raw:`results/p-entry-layout-bulk-20261019/`;outputs are compressed and canonical inputs borrowed in place. A host-only split-record exploration was withdrawn and contributes no gain ([diagnostics](diagnostics.csv)). PoCs2/4 remain unaccepted.
 
-The read-only shared reader includes this new name and reports3,666 linked names,297 scheduler and162 BusyBox-path entries;other lanes added names concurrently. This step contributes exactly1 new name. [Shared scopes](ledger-scopes.csv),[membership](ledger-membership.csv),[all2,048 API outcomes](api-results.csv).
+The read-only shared reader includes this new name and reports3,666 linked names,297 scheduler and162 BusyBox-path entries;other workstreams added names concurrently. This step contributes exactly1 new name. [Shared scopes](ledger-scopes.csv),[membership](ledger-membership.csv),[all2,048 API outcomes](api-results.csv).
 
 After4de8dfd8a/498525651 analysis and CSV pushes,retired 7939 completed raw/build paths and 131358720 allocated path bytes (not net free space);all275 retained hashes and the1-entry/5-byte-check readback pass. No raw archive remains;canonical inputs untouched. [Retirement](retirement.csv),[readback](retirement-readback.csv). Retain the exact selected sources,available terminal/load/authority triples,the live entry,two proof tools and their31 source dependencies for follow-up;the withdrawn draft and completed host diagnostic are retired.

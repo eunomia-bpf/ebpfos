@@ -43,10 +43,10 @@ have no successful exit record and are not included as passing evidence.
 A later full test attempt passed runtime checks but hit a shared libbpf
 compile failure: its cached exported UAPI lacked BPF_BTF_SOURCE. The
 header was regenerated under the cache lock, without changing another
-lane's source, and the complete suite was rerun. The failed output remains
+workstream's source, and the complete suite was rerun. The failed output remains
 under the same raw directory.
 The next attempt hit an assembly test's stale expectation that an earlier
-pass must reject undefined multiply flags. Its owning lane updated the test
+pass must reject undefined multiply flags. Its owning workstream updated the test
 to require retained assembly for the backend. The focused retry passed, and
 the full suite was repeated. VERIFY3 changed no assembly source.
 
@@ -66,7 +66,7 @@ stack. The compiler frame diagnostic uses extracted code and no inlining;
 it is not a production frame bound. The earlier recursion crash was already
 fixed; this item does not claim to reproduce or fix it again. The retained
 setup image is diagnostic only; no matched admission comparison is claimed.
-This lane ran no whole-image measurement and reports no coverage change.
+This workstream ran no whole-image measurement and reports no coverage change.
 MEASURE owns that result.
 
 Conclusion: the remaining mask-sized liveness copies are removed through

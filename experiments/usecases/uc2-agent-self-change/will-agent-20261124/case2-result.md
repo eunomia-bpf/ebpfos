@@ -79,10 +79,10 @@ Full per-pair control/candidate load and source paths are also embedded in
 | 1683 |  | — | 5.12–9.6 / 6.54–13.43 | not_measured: Trusted receive-path TCP WARN and failed arms,no complete comparison. |
 | 1686 |  | — | 4.19–13.98 / 5.18–16.24 | not_measured: Incomplete W2 publication/build comparison. |
 | 1701 | -7.412504781, -0.198271821, -1.800998916, +0.337703532, -1.474156251 | -1.474156251 | 5.92–7.65 / 4.76–6.93 | not_measured: Candidate scope outside build cgroup and publication.rc1;negative raw build median is not a measured candidate effect. |
-| 1737 | -1.763933123, -1.732868559, +1.625341295, -2.063138531, +0.056271657 | -1.732868559 | 3.7–6.11 / 4.49–5.58 | not_measured: Operator/coordinator correction:rule scope outside build cgroup,candidate never ran in build. |
-| 1739 | +1.266262536, -3.518244112, -1.444456874, +3.569489688, +1.299438428 | +1.266262536 | 4.05–9.19 / 4.15–11.72 | not_measured: Operator/coordinator correction:rule scope outside build cgroup,candidate never ran in build. |
-| 1740 | +0.892476021, +0.031559410, -4.615492193, +0.222881756 | +0.127220583 | 5.49–9.19 / 6.29–11.72 | not_measured: Operator/coordinator correction:candidate never ran in build;failed arms retained. |
-| 1741 | -0.380467809, -0.489534038, -0.514453858 | -0.489534038 | 4.25–20.07 / 4.49–11.57 | not_measured: Operator/coordinator correction:candidate never ran in build;failed arms retained. |
+| 1737 | -1.763933123, -1.732868559, +1.625341295, -2.063138531, +0.056271657 | -1.732868559 | 3.7–6.11 / 4.49–5.58 | not_measured: Operator/maintainer correction:rule scope outside build cgroup,candidate never ran in build. |
+| 1739 | +1.266262536, -3.518244112, -1.444456874, +3.569489688, +1.299438428 | +1.266262536 | 4.05–9.19 / 4.15–11.72 | not_measured: Operator/maintainer correction:rule scope outside build cgroup,candidate never ran in build. |
+| 1740 | +0.892476021, +0.031559410, -4.615492193, +0.222881756 | +0.127220583 | 5.49–9.19 / 6.29–11.72 | not_measured: Operator/maintainer correction:candidate never ran in build;failed arms retained. |
+| 1741 | -0.380467809, -0.489534038, -0.514453858 | -0.489534038 | 4.25–20.07 / 4.49–11.57 | not_measured: Operator/maintainer correction:candidate never ran in build;failed arms retained. |
 | 1742 | -1.778591369, +3.314221268 | +0.767814949 | 11.33–18.41 / 11.82–20.07 | incomplete: Stopped under duplicate startup publication defect;reach unknown,not a negative witness. |
 | 1743 |  | — | 17.43–18.41 / 12.04–14.06 | incomplete: Stopped under duplicate startup publication defect;no complete successful pair. |
 | 1759 | +40.180072104, -2.332510755, -6.700866613, +1.500699520 | -0.415905617 | 6.47–14.06 / 5.57–17.43 | incomplete: Mixed runner/duplicate startup publication;failed arms,not a complete integrity-passing cohort. |
@@ -108,7 +108,7 @@ select results.1624 remains+0.303292494s,reported.
 
 1701 remains not measured:its rule scope is the build sibling and candidate
 publication.rc is1.1737/1739/1740/1741 remain not measured per the
-coordinator correction:candidate bodies did not run in the build scope.
+maintainer correction:candidate bodies did not run in the build scope.
 Stopped1742/1743 remain incomplete under the named publication defect;
 zero registered-program run_cnt is never evidence of no direct calls.
 

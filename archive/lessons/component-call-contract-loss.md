@@ -22,7 +22,7 @@ Repeating name-based binding is easy but can silently change results and bypass 
 
 ## Decision and rule location
 
-[Design Loading and linking, Verification and Safety](../../docs/design.md) own checked typed calls and replaceable boundaries. [AGENTS.md](../../AGENTS.md) forbids hidden native policy. Keep a selected call's contract through optimization and linking, and refuse conflicting later substitutions.
+[Design Loading and linking, Verification and Safety](../../docs/design.md) own checked typed calls and replaceable boundaries. [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids hidden native policy. Keep a selected call's contract through optimization and linking, and refuse conflicting later substitutions.
 
 ## Notice it early
 

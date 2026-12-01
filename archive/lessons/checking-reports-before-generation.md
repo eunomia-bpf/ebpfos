@@ -18,7 +18,7 @@ Comparing stale files is fast but establishes nothing about the generator. Runni
 
 ## Decision and rule location
 
-The historical host check changed dependency order and reported absent input. [AGENTS.md](../../AGENTS.md) owns honest executed checks; [Design measurement](../../docs/design.md) separates inventories from compiled, admitted and running code. No additional compiler/runtime policy follows.
+The historical host check changed dependency order and reported absent input. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest executed checks; [Design measurement](../../docs/design.md) separates inventories from compiled, admitted and running code. No additional compiler/runtime policy follows.
 
 For the saved lifter attempt, preserving the explicit absent-input failure costs little reporting effort and prevents later successful stage counts from overwriting its outcome. Preparing or selecting a genuinely available matching input is required before a comparable rerun; substituting another image or inventing defaults would alter the experiment. There is no measured runtime-speed or Linux/stock-admission effect from this orchestration failure. [Saved attempt and distinct stages](../history/data/p-asm-lifter-20261003.tar.gz.md).
 

@@ -18,4 +18,4 @@ Use the module's existing checked-array allocator when its initialization
 contract fits. Changing the compiler or casting a signed count alone does not
 establish an allocation bound. The report retains the original GCC failure,
 the independent Clang route and the repaired GCC result. Repository execution
-and generic-mechanism requirements remain in [AGENTS.md](../../AGENTS.md).
+and generic-mechanism requirements remain in [CONTRIBUTING.md](../../CONTRIBUTING.md).

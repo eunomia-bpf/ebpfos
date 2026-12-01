@@ -4,9 +4,9 @@
   "causal_parent_commit": "e4de73f54b",
   "central_log": "/workspaces/.agent-state/full-test/20261031T204058Z.log",
   "raw": "results/autobind-l9/cold-lookup-model",
-  "unit_command": "flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py::test_syscall_views_keep_callback_code_independent_of_rule_storage",
+  "unit_command": "flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q runtime/tests/test_generated_operations_kvm.py::test_syscall_views_keep_callback_code_independent_of_rule_storage",
   "kernel": "/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage",
   "btf": "/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux",
   "inputs": "/workspaces/AOTDEMO-inputs, existing recorded overlay-fsync fixture",
-  "kvm_command": "EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs EBPFOS_AOTDEMO_BTF=/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image --kernel-image=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage --guest-results=results/autobind-l9/cold-lookup-model/kvm"
+  "kvm_command": "EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs EBPFOS_AOTDEMO_BTF=/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q --guest runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image --kernel-image=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage --guest-results=results/autobind-l9/cold-lookup-model/kvm"
 }

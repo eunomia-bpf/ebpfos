@@ -40,6 +40,6 @@ Cleanup discards stranded requests, clears containers/entry and destroys the que
 
 [Raw console/build logs, identities, commands and analysis](../../../../../results/px1-work-reopen-20261010a).
 Image read in place; temporary module/initramfs removed.
-[Full record, command and follow-up question](../../../../../archive/history/2026-10-10-proto-work-reopen-race-rounds.md).
+Full record, command and follow-up question.
 [Stale-check lesson](../../../../../archive/lessons/px1-work-reopen-empty-check.md).
 [Preservation audit](../../../../../results/docs-cleanup-work-reopen-race-20261010.tar.gz).

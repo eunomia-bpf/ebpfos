@@ -22,7 +22,7 @@ A source-order assertion cheaply detects a reintroduced ordering reversal, while
 
 ## Decision and rule location
 
-[Design Bootstrap and Execution](../../docs/design.md) owns hardware roots and real IRQ context; [AGENTS.md](../../AGENTS.md) limits kernel changes to L1. IRQ closure remains open.
+[Design Bootstrap and Execution](../../docs/design.md) owns hardware roots and real IRQ context; [CONTRIBUTING.md](../../CONTRIBUTING.md) limits kernel changes to L1. IRQ closure remains open.
 
 ## Notice it early
 

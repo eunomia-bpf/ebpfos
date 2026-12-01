@@ -20,7 +20,7 @@ Matched-C follow-up, 2026-11-03: the archived IR originates in the effects front
 The retained-C preflight reaches 16/17 instructions rather than the previous zero-instruction refusal and visibly retains the added rel_deadline store. This establishes capture-context sensitivity, not a configuration-only cause or a bug catch. Expand the same unchanged-source comparison to all 103 preserved pairs, preserving unavailable roots and actual compiler failures. Saved unit-specific AOT Kbuild commands are used when present; otherwise the saved AOT common Clang configuration and the original unit's KBUILD identity provide a disclosed fallback, without claiming file-specific flag equivalence. Clang's existing VFS overlay preserves the original source pathname so old/new __FILE__ identity is not changed by the copy location. The existing source_type_command adds static declaration retention before ordinary optimization; no new entry wrapper or runtime check is introduced.
 
 
-## Operator direction, 2026-11-03: real-change admission
+## Maintainer direction, 2026-11-03: real-change admission
 
 Stop new constant-return demonstrations. The primary fixed benchmark is all 103 preserved old/new pairs. For every completed repair report post-fix normal-verifier and verifier-plus-differential-effects admission out of 103, gained/lost roots, upstream stops, and separately any pre-fix refusal attributable to the actual defect. A later refusal is not admission. Inspect VERIFY/VABI rankings and reuse their mechanisms; do not run whole-image measurement.
 
@@ -28,10 +28,10 @@ First preserve the completed C-context control: unchanged archived C, correspond
 
 The next path repair supplies the existing constant importer automatically from each compiler unit's own source IR in the existing AOT packager. Source address-insignificance and immutability remain necessary; mutable/address-significant objects keep native bindings. A paired replay uses identical C-context lowered IR, packager binary, image, backend and exporter, differing only in supplying original constants. Current packager adoption is a separate control. Effects run whenever the proposed half verifies, irrespective of its partner's verifier outcome. Retain the reader and comparator binaries per run. No old body executes.
 
-Then adopt the already-published VERIFY/VABI compiler and validator mechanisms under the same full configuration, recording that integration separately. The largest remaining terminal classes determine subsequent generic repair; no function-specific exception or assertion of whole-image gain is allowed. Before a potentially >8GB job, require the operator's 12GB available observation; wait in-turn for job completion.
+Then adopt the already-published VERIFY/VABI compiler and validator mechanisms under the same full configuration, recording that integration separately. The largest remaining terminal classes determine subsequent generic repair; no function-specific exception or assertion of whole-image gain is allowed. Before a potentially >8GB job, require the maintainer's 12GB available observation; wait in-turn for job completion.
 
 
-## 2026-11-03 operator direction: real-change admission
+## 2026-11-03 maintainer direction: real-change admission
 
 Stop new constant-return proposals. The benchmark stays all 103 preserved pairs. Every completed repair records post-fix normal-verifier and verifier-plus-differential-effects admission out of 103, gained/lost roots and upstream stops, separately from pre-fix refusals attributable to the defect. Clearing a first refusal is not admission. VERIFY/VABI own current-task, Native-call, entry-ABI and dynptr mechanisms; reuse those and leave whole-image measurement to MEASURE.
 

@@ -18,7 +18,7 @@ Keeping every occurrence gives all coordinates at high disk/review cost; splitti
 
 ## Decision and rule location
 
-[results-records.py](../../scripts/results-records.py) owns aggregation; [AGENTS.md Execution evidence](../../AGENTS.md) owns small key data and publication before raw deletion. Occurrence counts describe text repetitions, never independent executions. The historical stack failure remains a failure.
+[results-records.py](../../scripts/results-records.py) owns aggregation; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns small key data and publication before raw deletion. Occurrence counts describe text repetitions, never independent executions. The historical stack failure remains a failure.
 
 ## Notice it early
 

@@ -14,11 +14,11 @@ The monitor handled protocol responses but did not convert the underlying socket
 
 ## Options and trade-offs
 
-Letting the exception escape preserves a traceback but loses the planned failure classification. Catching the actual transport errors and retaining the failed operation adds modest orchestration effort and preserves diagnostic scope. Retrying a diagnostic may be useful if the VM remains available; retrying a dead connection cannot reconstruct missing execution. Calling the guest successful because a monitor stopped, or calling a transport loss a verifier rejection, changes the evidence. These choices leave Linux semantics and stock verification unchanged and demonstrate no performance gain. [AGENTS.md execution evidence](../../AGENTS.md#execution-evidence) and [design measurement](../../docs/design.md#measurement-and-testing) require the actual compiled workload observation.
+Letting the exception escape preserves a traceback but loses the planned failure classification. Catching the actual transport errors and retaining the failed operation adds modest orchestration effort and preserves diagnostic scope. Retrying a diagnostic may be useful if the VM remains available; retrying a dead connection cannot reconstruct missing execution. Calling the guest successful because a monitor stopped, or calling a transport loss a verifier rejection, changes the evidence. These choices leave Linux semantics and stock verification unchanged and demonstrate no performance gain. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design measurement](../../docs/design.md#measurement-and-testing) require the actual compiled workload observation.
 
 ## Decision and rule location
 
-The historical monitor gained explicit read/write transport failures. Current evidence rules remain in [AGENTS.md](../../AGENTS.md); no QMP availability gate or product admission rule is added. The source handler defect was repaired, while the underlying VM/connection-loss diagnosis remains open historically.
+The historical monitor gained explicit read/write transport failures. Current evidence rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md); no QMP availability gate or product admission rule is added. The source handler defect was repaired, while the underlying VM/connection-loss diagnosis remains open historically.
 
 ## Notice it early
 

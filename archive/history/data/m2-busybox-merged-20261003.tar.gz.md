@@ -1,12 +1,12 @@
 # m2-busybox-merged-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/m2-busybox-merged-20261003.tar.gz`. Run date 2026-10-03 (name); lane M2; stored allocation 53,215,232 bytes.
+Recorded 2026-10-10 from `results/m2-busybox-merged-20261003.tar.gz`. Run date 2026-10-03 (name); workstream M2; stored allocation 53,215,232 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/history/toolchain-before-end-state/m2-native-field-routes/composed-oracle.md](../../../docs/history/toolchain-before-end-state/m2-native-field-routes/composed-oracle.md):
 
-> The latest prior matching-image set has **163/1,021 BPF objects and 52/1,021 stock-verifier admissions** in results/m2-busybox-merged-20261003/full/coverage.tsv. This run changes those full-set counts by **+0 compiled / +0 verified**: it tests execution through lane R's function route. The full-set trace and LTO IR came from the earlier image; the route image adds generated stubs, so its four real-argument loads are a separate result, not a new 1,021-function census.
+> The latest prior matching-image set has **163/1,021 BPF objects and 52/1,021 stock-verifier admissions** in results/m2-busybox-merged-20261003/full/coverage.tsv. This run changes those full-set counts by **+0 compiled / +0 verified**: it tests execution through workstream R's function route. The full-set trace and LTO IR came from the earlier image; the route image adds generated stubs, so its four real-argument loads are a separate result, not a new 1,021-function census.
 
 Recorded command/input/tool observations:
 

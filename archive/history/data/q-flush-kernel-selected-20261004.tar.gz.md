@@ -1,6 +1,6 @@
 # q-flush-kernel-selected-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/q-flush-kernel-selected-20261004.tar.gz`. Run date 2026-10-04 (name); lane Q; stored allocation 2,879,488 bytes.
+Recorded 2026-10-10 from `results/q-flush-kernel-selected-20261004.tar.gz`. Run date 2026-10-04 (name); workstream Q; stored allocation 2,879,488 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

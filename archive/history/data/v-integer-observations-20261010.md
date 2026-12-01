@@ -1,6 +1,6 @@
 # v-integer-observations-20261010
 
-Recorded 2026-10-10 from `results/v-integer-observations-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/v-integer-observations-20261010`. Run date 2026-10-10 (name); workstream V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This growing run currently captures baseline address/numeric-observation headers and baseline/candidate build commands. The adjacent CSV records preparation and stored input facts; no stock-verifier or KVM execution outcome was present at inspection. Raw remains held for review of subsequent compiler and guest output before retirement.
 

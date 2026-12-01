@@ -8,7 +8,7 @@ On 2026-10-06 [176cca97](https://github.com/eunomia-bpf/ebpfos/commit/176cca97) 
 
 Earlier that day, [44c47edf](https://github.com/eunomia-bpf/ebpfos/commit/44c47edf) found the same missing-information problem in bitfield containers: a naturally aligned eight-byte record nested at byte one of a packed record selected registers although native code passed it in memory. Actual Clang IR and libbpf showed layout-identical natural/packed records with different argument and return ABIs. The old KVM model accepted the argument but the regression stopped before an unsafe substituted call; return divergence was host evidence only. Conservative container-alignment classification retained definite supported cases and refused ambiguity. Nine four-vCPU KVM model cases passed (five positive, four deliberate refusals), with unchanged 985/1,031 coverage and no attributed BusyBox gain. Raw: `results/s-bitfield-native-20261006.tar.gz`; [complete report](https://github.com/eunomia-bpf/ebpfos/blob/44c47edf/experiments/s-composed-perf/README.md#reject-btf-ambiguous-bitfield-call-conventions-2026-10-06).
 
-Native lease/argument bridges are retired. This lane did not repeat the historical controls, and they establish no end-state component admission or speedup.
+Native lease/argument bridges are retired. This workstream did not repeat the historical controls, and they establish no end-state component admission or speedup.
 
 ## Root cause
 
@@ -20,7 +20,7 @@ Trusting size/offset equality is cheap but can misbind a call. Refusing ambiguou
 
 ## Decision and rule location
 
-[Design Compilation and loading/linking](../../docs/design.md) own real type/ABI agreement; Not part of the design removes native bridges. [AGENTS.md](../../AGENTS.md) preserves the historical result without restoring its runtime.
+[Design Compilation and loading/linking](../../docs/design.md) own real type/ABI agreement; Not part of the design removes native bridges. [CONTRIBUTING.md](../../CONTRIBUTING.md) preserves the historical result without restoring its runtime.
 
 ## Notice it early
 

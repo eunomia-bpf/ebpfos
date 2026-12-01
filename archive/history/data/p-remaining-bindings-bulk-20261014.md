@@ -1,6 +1,6 @@
 # p-remaining-bindings-bulk-20261014
 
-Recorded 2026-10-10 from `results/p-remaining-bindings-bulk-20261014`. Run date 2026-10-14 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/p-remaining-bindings-bulk-20261014`. Run date 2026-10-14 (name); workstream P. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p remaining bindings bulk 20261014. The commands, tables and diagnostics below define the recoverable scope.
 

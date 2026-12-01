@@ -15,7 +15,7 @@ place these steps live; this directory holds results, not runners:
 | step | target | implementation |
 |---|---|---|
 | switch the rung and build the image | `image` (`OUT=<records>`) | `tools/aot/tree_steps.sh` under `step_profile` |
-| build only once a measuring lane's marker exists | `rung-build` (`RUNG`, `OUT`, `WAIT_FOR`) | `tools/aot/tree.wait_and_build` |
+| build only once a measuring workstream's marker exists | `rung-build` (`RUNG`, `OUT`, `WAIT_FOR`) | `tools/aot/tree.wait_and_build` |
 | a boot already made, its live transaction | `live-in-window` (`RUNG`) | `tools/aot/tree.live_in_window` |
 
 `experiments/measure/rungs/{wait-and-build,live-in-window}.py` used to sit here

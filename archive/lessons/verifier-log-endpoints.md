@@ -28,7 +28,7 @@ Adding an exit is cheap but cannot supply bounds, lifetime or write authority an
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) requires honest raw failures; [design.md](../../docs/design.md) forbids hiding structure from the verifier. Preserve genuine control-flow diagnostics and label uncertain log endpoints as observations, not proved causes.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest raw failures; [design.md](../../docs/design.md) forbids hiding structure from the verifier. Preserve genuine control-flow diagnostics and label uncertain log endpoints as observations, not proved causes.
 
 ## Notice it early
 

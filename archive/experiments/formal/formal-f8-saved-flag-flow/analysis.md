@@ -78,7 +78,7 @@ ownership. Analysis graph growth follows finite typed scalar state and acyclic
 call composition; its whole-image cost is unmeasured. Complete F8 and whole-image
 admission remain open. No verifier, kernel, runtime checker, tier or ordinary
 call path changes. MEASURE owns program-context parity and coverage; the
-coordinator owns the full suite.
+maintainer owns the full suite.
 
 Conclusion: supported source callers can now establish conditional IRQ
 restoration through typed scalar copies, helper returns/arguments and loops.

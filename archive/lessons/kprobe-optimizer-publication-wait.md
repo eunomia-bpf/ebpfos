@@ -26,4 +26,4 @@ Disabling its optional optimization costs probe overhead but removes that
 background publication path in this setup; no latency claim was measured.
 Increasing a timeout did not repair the dependency. This establishes no
 production switching protocol or arbitrary-race proof. Rules remain in
-[AGENTS.md](../../AGENTS.md) and [Design Safety](../../docs/design.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Safety](../../docs/design.md).

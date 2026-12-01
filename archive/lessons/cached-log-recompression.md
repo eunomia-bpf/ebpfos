@@ -53,7 +53,7 @@ integration preserve raw triplets and named attribution without new loads.
 
 [Cache archive writing](../../tools/eval/whole_image/cache.py) owns this
 host packaging. [Design P9](../../docs/design.md) owns unchanged-result reuse;
-[AGENTS.md](../../AGENTS.md) owns honest evidence. No compiler/verdict key,
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence. No compiler/verdict key,
 body/prototype, verifier rule/limit or acceptance interpretation changes.
 The live snapshot stays frozen; full changed-rule timing remains pending.
 
@@ -151,7 +151,7 @@ to this offline experiment operation.
 own the change. Missing/damaged output falls back to the ordinary producer.
 The active watcher remains frozen; the next snapshot adopts it. The measured
 35.10-minute changed-plugin replay is separate and unchanged by this control.
-[AGENTS.md](../../AGENTS.md) owns truthful clocks and publication before deletion.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful clocks and publication before deletion.
 
 #### Notice it early
 

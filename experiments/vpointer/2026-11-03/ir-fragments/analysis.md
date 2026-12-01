@@ -99,7 +99,7 @@ At the daily control, 2,064 remaining pointer failures divide into 1,000 scalar
 bases, 950 nullable bases and 114 arithmetic/other failures. The existing verifier
 requires a checked writer fact before a component's loaded pointer field becomes
 non-NULL. This repair preserves that rule. VERIFY's native-call contracts and
-the other lanes' classes are not modified. The remaining memory_bounds and
+the other workstreams' classes are not modified. The remaining memory_bounds and
 offset_bounds successors stay explicit.
 
 

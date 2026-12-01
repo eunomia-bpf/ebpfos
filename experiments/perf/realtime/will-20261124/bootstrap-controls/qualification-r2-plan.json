@@ -171,8 +171,8 @@
   "state": "queued behind the item 26 quiet window (1629); all four wait, none started",
   "starter": {
    "why": "1636 sits in the paused heavy group and 1637/1639/1640 in the paused kvm group, so a dependency alone never starts them; the waiter starts each job explicitly, as the coordinator's item26-chain.sh did.",
-   "script": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.sh",
-   "log": "/workspaces/.agent-state/ebpfos-lanes/VERIFY/chain-1636.log",
+   "script": "/workspaces/.state/notes/VERIFY/chain-1636.sh",
+   "log": "/workspaces/.state/notes/VERIFY/chain-1636.log",
    "sequence": "1629 ended 06:21:34; the coordinator's item26-chain2.sh started 1646 (Redis rerun), which ended 06:59:24; the waiter then started 1636 at 07:07:55, and will start 1637, 1639 and 1640 as each predecessor finishes.",
    "state": "1636 running; 1637/1639/1640 queued",
    "status_vocabulary": "pueue JSON reports a finished task as status Done with result Success or Failed inside. A waiter that matches Success|Failed|Killed never sees a finish and stalls. Match Done|missing|Stashed.",

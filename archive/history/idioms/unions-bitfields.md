@@ -271,7 +271,7 @@ standalone public exports remain open. No L1 operation is required here.
 There are now **thirteen confirmed V union/bitfield source functions** in
 their recorded caller contexts. Two of these four exports were already
 proved in U's closures; only the adjuster and data query are new across
-lanes. This is a scoped pointer-alternative pilot, not general union recovery.
+workstreams. This is a scoped pointer-alternative pilot, not general union recovery.
 
 ## Private scalar reload bounds: full-window pilot
 

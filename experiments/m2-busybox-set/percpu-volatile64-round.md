@@ -1,7 +1,7 @@
 # Volatile per-CPU read audit, 2026-10-03
 
 **Correction to `df0bce05`:** its 127→129 compilation claim compared a
-candidate that also contained another lane's in-progress per-CPU add rule
+candidate that also contained another workstream's in-progress per-CPU add rule
 against a control without that rule. The volatile-read change is reverted.
 
 A clean paired 1,021-function matching-image run used Clang/LLVM 18.1.3,

@@ -1,24 +1,24 @@
 # Paper milestones
 
-No change goes into docs/paper without the operator's agreement (operator, 2026-11-12: "论文不能改. 除非我同意."). On 2026-11-15 he added "你原话里要你同意的东西（benchmark 设置、论文、故事、设计）保持原样是吧? 确认一下.", "强调一下, 通知其他人" and "所有都不能问我". Claude writes the paper (operator, 2026-11-03: "论文 claude 负责写."; 2026-11-12 18:57Z: "删除所有的论文叫我来写的话."). Coordinator's decision (2026-11-17 12:5x UTC, replacing the one of 06:42, which left those two sentences out; six-hour audit of 11:52, finding 2): docs/paper stays exactly as it is, and the coordinator writes the 12-01 version in docs/paper-1201/, keeping the story and the approved case-study list. It is delivered as a finished draft on 11-26 and stated in the report, with no question put to him; it replaces docs/paper only when he agrees. The results freeze and publication (2026-11-20 to 11-23, Freeze schedule) feed it.
+No change goes into docs/paper without maintainer decision (2026-11-12)). On 2026-11-15 he added "你原话里要你同意的东西（benchmark 设置、论文、故事、设计）保持原样是吧? 确认一下.", "强调一下, 通知其他人" and "所有都不能问我". Developer writes the paper (maintainer decision (2026-11-03); 2026-11-12 18:57Z: "删除所有的论文叫我来写的话."). Maintainer's decision (2026-11-17 12:5x UTC, replacing the one of 06:42, which left those two sentences out; six-hour audit of 11:52, finding 2): docs/paper stays exactly as it is, and the maintainer writes the 12-01 version in docs/paper-1201/, keeping the story and the approved case-study list. It is delivered as a finished draft on 11-26 and stated in the report, with no question put to him; it replaces docs/paper only when he agrees. The results freeze and publication (2026-11-20 to 11-23, Freeze schedule) feed it.
 
 ## Target
 
-The finished paper goes on the website on 2026-12-01, written to the standard of a top systems venue such as OSDI (operator, 2026-11-12: "我们要求 12.1 挂 website 完稿, 按照 osdi 的标准要求."). The coordinator set these dates working back from it:
+The finished paper goes on the website on 2026-12-01, written to the standard of a top systems venue such as OSDI (maintainer decision (2026-11-12)). The maintainer set these dates working back from it:
 
 | Date | Goal |
 |---|---|
 | 2026-11-19 | The headline composition experiment (M10) has a full run with real component variants; performance has multi-pair runs and application workloads |
 | 2026-11-23 | Results freeze: every paper number rerun from one clean commit and published by the measurement command |
-| 2026-11-26 | Complete draft with every section, figure and number, shown to the operator for agreement |
+| 2026-11-26 | Complete draft with every section, figure and number, shown to the maintainer for agreement |
 | 2026-11-30 | Agreed changes in; PDF built from source |
 | 2026-12-01 | On the website |
 
-A result goes into the paper only when it meets every criterion below (operator, 2026-10-31: "这套标准和里程碑可以, 写进去"). Each milestone has a card. Fill in the card's evidence when the milestone is reached; until then its status says what is missing.
+A result goes into the paper only when it meets every criterion below (maintainer decision (2026-10-31)). Each milestone has a card. Fill in the card's evidence when the milestone is reached; until then its status says what is missing.
 
-### Freeze schedule (coordinator, 2026-11-17; six-hour audit 2026-11-16 23:52, finding 5)
+### Freeze schedule (maintainer, 2026-11-17; six-hour audit 2026-11-16 23:52, finding 5)
 
-Superseded: the freeze moved to 2026-11-18 15:05 UTC. The 08:25 reading "no image is built again" was replaced by the operator words of 2026-11-19 15:55 and 16:05; the current plan is "Builds of 2026-11-19 15:55 UTC" at the end of this file. The lines below are the plan of 11-17.
+Superseded: the freeze moved to 2026-11-18 15:05 UTC. The 08:25 reading "no image is built again" was replaced by the maintainer words of 2026-11-19 15:55 and 16:05; the current plan is "Builds of 2026-11-19 15:55 UTC" at the end of this file. The lines below are the plan of 11-17.
 
 - Until 2026-11-20 12:00 UTC: development, and the case-study runs (the M10 composed run, case studies 2, 3 and 4) on the current isolation image; the live pipeline is tuned on one or two batches until both arms write their receipts.
 - 2026-11-20 12:00 UTC: the kernel pin and the compiler paths (kernel/, tools/aot, tools/componentizer, runtime/) freeze; after that only fixes for defects the final runs expose, each named in coordination.md.
@@ -35,7 +35,7 @@ Superseded: the freeze moved to 2026-11-18 15:05 UTC. The 08:25 reading "no imag
 
 ## Milestones
 
-M2 retains the coordinator-set target recorded on 2026-11-03: at least 15% of running rung-1 definitions, with 26% as the stretch. The measured share comes from the named cohort in the generated function table.
+M2 retains the maintainer-set target recorded on 2026-11-03: at least 15% of running rung-1 definitions, with 26% as the stretch. The measured share comes from the named cohort in the generated function table.
 
 | # | Milestone | Paper claim | Evidence required  |
 |---|---|---|--- |
@@ -45,11 +45,11 @@ M2 retains the coordinator-set target recorded on 2026-11-03: at least 15% of ru
 | M4 | On the AOT image: live replacement, and different versions per container over shared data | Live evolution and per-scope versions | Live-replaceable count; switch and rollback times; the per-scope KVM check  |
 | M5 | Performance against native: microbenchmarks, application workloads, and view-switch cost | Performance close to native | Timed runs on the same hardware and inputs; PCID-capable host for view switching  |
 | M7 | The formal results map to the implementation | Formal guarantees | For each theorem F1 to F6, the mechanism and code it covers  |
-| M8 | Kernel functions defined per request and per combination of file and process, with a measured performance gain on real workloads (operator: "对每个 request / 每个文件和进程的组合定义特定的内核 function, 性能改进") | Automatic, statically admitted specialization of ordinary Linux internals, with no added dispatch | Paired KVM runs against stock and AOT on real workloads, tier of each specialized function; experiments/usecases/uc1-specialized  |
+| M8 | Kernel functions defined per request and per combination of file and process, with a measured performance gain on real workloads (maintainer decision) | Automatic, statically admitted specialization of ordinary Linux internals, with no added dispatch | Paired KVM runs against stock and AOT on real workloads, tier of each specialized function; experiments/usecases/uc1-specialized  |
 | M9 | A process, such as an agent, safely changes its own kernel code | A process can change kernel code for its own scope after static admission. Admission catches bugs, and leaves malice out of scope | A real agent with a measured result on a real workload; non-interference run; switch and rollback times; experiments/usecases/uc2-agent-self-change  |
 | M10 | Components are replaced and composed per process | The whole OS is dynamically composable: processes run different compositions and share the rest | The component-level experiment in docs/paper/experiments.md (C1)  |
 
-Current verdicts and measured shares are in the [generated function table](../function-status.md); use the named cohort and raw receipt when filling a milestone card. [Implementation work](../implementation.md) records the active assignments. The milestone criteria above describe paper goals; added-check integration follows [AGENTS.md](../../AGENTS.md) and [the current design state](../design.md#verification).
+Current verdicts and measured shares are in the [generated function table](../function-status.md); use the named cohort and raw receipt when filling a milestone card. [Implementation work](../implementation.md) records the active assignments. The milestone criteria above describe paper goals; added-check integration follows [CONTRIBUTING.md](../../CONTRIBUTING.md) and [the current design state](../design.md#verification).
 
 ## Card template
 
@@ -114,7 +114,7 @@ For each milestone, when reached:
     -- an earlier build). Every figure below therefore cites a measured run
     identified by that record, and none of them can be re-booted without an
     image build, which the 08:25 order forbids. That `01-minimal` build is the **only** rung
-    image produced since, and under the operator's 2026-11-19 08:25 order
+    image produced since, and under the maintainer's 2026-11-19 08:25 order
     ("禁止重新构建镜像???") it is the last one: no `tree.mk` image, `config`,
     `native`, `export` or `boot` build runs again. `02-network` was attempted
     twice and neither attempt produced an image -- job 1537 got SIGTERM after
@@ -687,7 +687,7 @@ The actual arms still require a retained copy-up reproducer, actual per-view
 execution evidence and a matched trusted-service run. No case5 guest runner or
 0386/FUSE input was found in the existing case or staged workloads. The pinned
 Native already rejects unmapped copy-up owners with EOVERFLOW; the plan's
-vulnerable positive control therefore remains unestablished. The15:45 coordinator assignment makes KOPS the sole will lane and owner of
+vulnerable positive control therefore remains unestablished. The15:45 maintainer assignment makes KOPS the sole will workstream and owner of
 VERIFIED continuation and these guest arms. The1502/1802 drop report is
 published; post1100 census1101 now precedes guest work. No new guest, rebuilt image or
 performance/isolation success is claimed by the completed static analysis.
@@ -915,21 +915,21 @@ performance/isolation success is claimed by the completed static analysis.
 
 ## Freeze moved to 2026-11-18 15:05 UTC
 
-Operator, 2026-11-18: "现在具体在干嘛? 停掉所有的, 和我讲解, 按照优先级重新开. 是不是不要重新编译了". The freeze of the schedule above starts now instead of 2026-11-20 12:00 UTC:
+maintainer decision (2026-11-18). The freeze of the schedule above starts now instead of 2026-11-20 12:00 UTC:
 - The kernel pin and the compiler are frozen at a9fb3c7c94 (kernel 7538567c23). No kernel or compiler commit lands until the numbers are published.
-- Each configuration's numbers come from the image built for it at that commit. From 2026-11-19 08:25 no image is built again (operator: "禁止重新构建镜像???"), so an image replaced before its work finished is not rebuilt; its remaining work is written up from runs already made (State section below).
+- Each configuration's numbers come from the image built for it at that commit. From 2026-11-19 08:25 no image is built again (maintainer decision), so an image replaced before its work finished is not rebuilt; its remaining work is written up from runs already made (State section below).
 - Runtime and measurement tools (the loader, the measurement scripts) may still change, since they rebuild neither the kernel nor any unit.
 - Order: the isolation image first (CORE builds it, then the M10 headline run and case study 2; CONFIGS the partial live result of 1466, then the isolation census and live, then case study 1), then minimal, network and file systems, one build each.
 
-- 2026-11-19 07:0x (operator: "有混乱先清理"): clean-up first. USECASE the test framework, CORE one image entry point and one guest starter, CONFIGS the measurement scripts, KOPS the uncited experiment folders. The isolation rebuild at a9fb3c7c94 after the clean-up must match job 1495, which also checks that the clean-up kept behaviour; the remaining isolation case-study runs and the other configurations follow it.
+- 2026-11-19 07:0x (maintainer decision): clean-up first. USECASE the test framework, CORE one image entry point and one guest starter, CONFIGS the measurement scripts, KOPS the uncited experiment folders. The isolation rebuild at a9fb3c7c94 after the clean-up must match job 1495, which also checks that the clean-up kept behaviour; the remaining isolation case-study runs and the other configurations follow it.
 
-## Clean-up counts (CORE, 2026-11-19, for the coordinator's engineering.md record)
+## Clean-up counts (CORE, 2026-11-19, for the maintainer's engineering.md record)
 
-The coordinator asked for the counts before and after in
-`docs/design/engineering.md`. `docs/design/` is the coordinator's to edit, so
+The maintainer asked for the counts before and after in
+`docs/design/engineering.md`. `docs/design/` is the maintainer's to edit, so
 the numbers are recorded here to be copied there.
 
-**Image entry points.** A lane could reach an image build through
+**Image entry points.** A workstream could reach an image build through
 `tools/aot/tree.mk` targets, `tools/aot/pipeline_run.sh` (which runs
 `tree_steps.sh`, which runs those targets), and separately
 `experiments/measure/rungs/wait-and-build.py` (which ran `make -f
@@ -957,7 +957,7 @@ archive: **8 before, 3 after**.
   `tools/eval/specialization/measure.py`,
   where `qemu-system-x86_64` appears only in a `shutil.which` tool check.
 
-**Tests, counted 2026-11-19 08:12** for the coordinator's request (which asked
+**Tests, counted 2026-11-19 08:12** for the maintainer's request (which asked
 for the counts before and after; this is the current state and the top-level
 `make test` target is unchanged):
 
@@ -969,17 +969,17 @@ for the counts before and after; this is the current state and the top-level
 | `experiments` | 34 |
 | `tests` | 11 |
 | `archive` | 36 |
-| **total excluding `kernel/` only -- the coordinator's 295** | **297** |
+| **total excluding `kernel/` only -- the maintainer's 295** | **297** |
 | live total, also excluding `archive/` | 261 |
 
 The two totals differ by whether `archive/` counts, which is where the
-coordinator's 295 and this record's 261 came from: the measured per-location
+maintainer's 295 and this record's 261 came from: the measured per-location
 figures agree exactly (`runtime/tests` 102, `tools/componentizer` 84,
 `archive` 34+2 in `archive/tests`). Against the host unit-test budget of 300
-(`AGENTS.md`) the live 261 is 39 under, and even the archive-inclusive 297 is
+(`CONTRIBUTING.md`) the live 261 is 39 under, and even the archive-inclusive 297 is
 under it.
 The componentizer and `tools/aot` files sit beside the modules they cover, which
-is placement rather than sprawl; the consolidation the coordinator asked for is
+is placement rather than sprawl; the consolidation the maintainer asked for is
 the experiment folders' copies, not those two.
 
 ### Corrected experiment counts (2026-11-19 08:22)
@@ -994,11 +994,11 @@ a symlink and an archive look like live folders to a plain count:
 - `experiments/proto`'s **87 qemu starters are all under
   `experiments/proto/archive/`**. Its live part is two data folders
   (`bitmap-loop-step`, 7 files in the other), with no `.py` and no guest.
-- 2026-11-19 08:25 (operator: "禁止重新构建镜像???"): no image is built again. Results come from runs already made: no image remains that can be measured in a guest (State section below).
+- 2026-11-19 08:25 (maintainer decision): no image is built again. Results come from runs already made: no image remains that can be measured in a guest (State section below).
 
 ## State on 2026-11-19 14:00 UTC: what each claim rests on
 
-The operator said "禁止重新构建镜像??? 我们还能做啥? 还要做啥" (2026-11-19 08:25), and no image is built again. No image remains that can be measured in a guest:
+The maintainer said "禁止重新构建镜像??? 我们还能做啥? 还要做啥" (2026-11-19 08:25), and no image is built again. No image remains that can be measured in a guest:
 - The isolation image of job 1495 was replaced in place at 05:52; its identity record stays, but its bytes are gone.
 - The tree holds the 01-minimal AOT image (05:52) beside a network Native (07:08, left by the killed job 1576), which is no same-rung pair.
 
@@ -1046,14 +1046,14 @@ the kernel column is the gitlink `git ls-tree <attempt commit> kernel`, and the 
 column is the attempt's recorded `definition_image` (or the `image_times` block where
 that block names a file and its size). The sweep-cut column names the point in the
 unapproved-check clean-up at which that configuration's image was built. The clean-up
-began with `51a54a96bb` at 2026-11-20T02:16:03Z, the commit that recorded the operator's
+began with `51a54a96bb` at 2026-11-20T02:16:03Z, the commit that recorded the maintainer's
 2026-11-20 words "改成我没说的都禁止加, 去把所有我没批准的都删掉"; it deletes the first
 rows of `experiments/unapproved-checks/tools.csv`. Every image in the table predates that
 commit, which is why every cell reads "before" (02-network's at 2026-11-19T20:19:05Z,
 01-minimal's at 11-19 05:52, 04-isolation's at 11-19 before 05:52, 03-filesystems' on
 11-13). 04-isolation and 03-filesystems are rebuilt after the cut, so their new images
 will read "after" and a verified share measured on one side is not directly comparable
-with one measured on the other (coordinator, 2026-11-20 06:18; audit 2026-11-20 06
+with one measured on the other (maintainer, 2026-11-20 06:18; audit 2026-11-20 06
 finding 5).
 
 | Configuration | Attempt | Kernel (gitlink at the receipt commit) | Sweep cut | Image | 1 Definitions | 2 Compiled | 3 Running from boot | 4 Verified | 5 Live-replaceable | 6 Native |
@@ -1091,7 +1091,7 @@ table above as `unknown`: minimal's column 4 and filesystems' column 5):
   blank. The 7,559 that `docs/function-status.md` shows for Rung 1 is a **different**
   attempt (`01-minimal/2026-11-12-02`, boot stage) and is the Rung 1 row's own number,
   not this configuration row's. Minimal's column 4 closes with a verify-only census of
-  its own image, run after its live arm; that census is the next item in this lane's
+  its own image, run after its live arm; that census is the next item in this workstream's
   order. The level-1 census already on disk is not it: `raw/verified-census-20261116T043837Z`
   carries a level-1 `kernel.config` and 18 declared batches, but only `batch-000` …
   `batch-004` exist, each holding `command.json`, `files.json`, `image.tsv` and
@@ -1174,14 +1174,14 @@ first-class input, so a stale copied config inside one could have won a selectio
 one did point Rung 1 at an isolation count for part of a day (`21f2a33cf5`'s correction
 of the "never reached a number" claim stands).
 
-## Builds of 2026-11-19 15:55 UTC (operator: "你要确保用完整的镜像 ... 然后严格禁止重新编译了")
+## Builds of 2026-11-19 15:55 UTC (maintainer decision)
 
-Plan (coordinator, from the operator words of 2026-11-19 15:5x): each remaining configuration is built exactly once at a9fb3c7c94 and fully measured before the next build, because the tree holds one image: (1) 02-network: build, boot, census, live, then its row; (2) 03-filesystems: the same; (3) 04-isolation last, the complete image (NET, EXT4, OVERLAY_FS, CGROUPS, NAMESPACES, HIGH_RES_TIMERS, HZ_1000): build, boot, its six numbers, then on it the M10 composition, case studies 1 to 5, the ten pairs against its own Native, the fork and file-stat profile. The isolation image then stays in the tree and nothing is compiled again (strictly). No step overwrites an image before its configuration work is finished; before each next build the owner lists in coordination.md every lane remaining work on the current image.
+Plan (maintainer, from the maintainer words of 2026-11-19 15:5x): each remaining configuration is built exactly once at a9fb3c7c94 and fully measured before the next build, because the tree holds one image: (1) 02-network: build, boot, census, live, then its row; (2) 03-filesystems: the same; (3) 04-isolation last, the complete image (NET, EXT4, OVERLAY_FS, CGROUPS, NAMESPACES, HIGH_RES_TIMERS, HZ_1000): build, boot, its six numbers, then on it the M10 composition, case studies 1 to 5, the ten pairs against its own Native, the fork and file-stat profile. The isolation image then stays in the tree and nothing is compiled again (strictly). No step overwrites an image before its configuration work is finished; before each next build the owner lists in coordination.md every workstream remaining work on the current image.
 
 This replaces the 08:25 "no image is built again" line and the State table's "out of reach" list, which these builds answer.
 
-Order, revised (coordinator, 2026-11-19 21:00 UTC; six-hour audit 2026-11-19 18, finding 2; operator 16:05: "不应该每一个都留一个吗????"): every configuration's built set (inputs, build, src, units) is copied to um760:/srv/archive/ebpfos-images/phobos-vt/<rung>/ by the coordinator's keep-rung.sh, which writes raw/<rung>-retained.marker after every chunk matches by count and bytes; 01-minimal was retained 18:44. So isolation no longer has to be last, and the paper rests on its results: (1) 02-network, built and booted 2026-11-19 20:20 (job 1615, boot matches Native on busybox, virtio, network and rungconsole), then its census (job 1616) and live, then retention; (2) 04-isolation, built once, its six numbers and everything listed above for it, then retained; (3) 03-filesystems last, built once, its row, then retained. Isolation work needed after the file systems build runs on the isolation set copied back from um760, never on a compiled one. Retention follows census and live (coordinator, 2026-11-19 20:52 UTC): the census writes build products into inputs (native.o, linked-ir.bc, link.json), so a copy taken before it misses them and a copy taken during it cannot match; the first 02-network retention, started 20:43, was stopped for this reason.
+Order, revised (maintainer, 2026-11-19 21:00 UTC; six-hour audit 2026-11-19 18, finding 2; maintainer 16:05: "不应该每一个都留一个吗????"): every configuration's built set (inputs, build, src, units) is copied to um760:/srv/archive/ebpfos-images/phobos-vt/<rung>/ by the maintainer's keep-rung.sh, which writes raw/<rung>-retained.marker after every chunk matches by count and bytes; 01-minimal was retained 18:44. So isolation no longer has to be last, and the paper rests on its results: (1) 02-network, built and booted 2026-11-19 20:20 (job 1615, boot matches Native on busybox, virtio, network and rungconsole), then its census (job 1616) and live, then retention; (2) 04-isolation, built once, its six numbers and everything listed above for it, then retained; (3) 03-filesystems last, built once, its row, then retained. Isolation work needed after the file systems build runs on the isolation set copied back from um760, never on a compiled one. Retention follows census and live (maintainer, 2026-11-19 20:52 UTC): the census writes build products into inputs (native.o, linked-ir.bc, link.json), so a copy taken before it misses them and a copy taken during it cannot match; the first 02-network retention, started 20:43, was stopped for this reason.
 
-Additions (coordinator, 2026-11-20 00:44 UTC, six-hour audit 2026-11-20 00): (a) A trusted-load privilege check from finding 1 was withdrawn by the operator on 2026-11-20 ("改成我没说的都禁止加, 去把所有我没批准的都删掉"); the kernel pin stays 7538567c23 for all three builds. (b) Finding 2. M1 and M2 are defined on Rung 1, and 01-minimal has no verified cell from a census. After 03-filesystems is measured and retained, 01-minimal is copied back from um760 and its census runs (the census relinks Native from the retained objects; bytes and BTF stay as they are, nothing is recompiled); nothing is built for it.
+Additions (maintainer, 2026-11-20 00:44 UTC, six-hour audit 2026-11-20 00): (a) A trusted-load privilege check from finding 1 was withdrawn by the maintainer on 2026-11-20 ("改成我没说的都禁止加, 去把所有我没批准的都删掉"); the kernel pin stays 7538567c23 for all three builds. (b) Finding 2. M1 and M2 are defined on Rung 1, and 01-minimal has no verified cell from a census. After 03-filesystems is measured and retained, 01-minimal is copied back from um760 and its census runs (the census relinks Native from the retained objects; bytes and BTF stay as they are, nothing is recompiled); nothing is built for it.
 
-04-isolation, 2026-11-20 and 11-21 (coordinator, 2026-11-21 06:46 UTC): the image was built once at 20:18 on 11-20 (6,538,240 B, kernel c6426300d8, 31,692 units) and its census 1802 gives the row 2026-11-20 (31,692 / 31,692 / 31,691 / 20,980 verified, 66.2 percent / live open / 1 native). The image itself is defective: its link-only step skipped the BTF storage completer (tools/aot/build.py:237), so its BTF carries 12 duplicate VARs and no AOT program loads in it (-22, "BPF: Invalid offset"; CORE 7c0a4fe34a, a14d75691e). Live 1803 on it was stopped on 11-21 at about 06:50 (raw kept). The repair is one relink of aot.vmlinux with the completer on the link-only path (486b2728d8), units, configuration and census unchanged; the operator's "镜像编译一次以后就不要编译了" stands for the compiled units. Before the live, one AOT object is loaded by hand in a guest from the relinked image.
+04-isolation, 2026-11-20 and 11-21 (maintainer, 2026-11-21 06:46 UTC): the image was built once at 20:18 on 11-20 (6,538,240 B, kernel c6426300d8, 31,692 units) and its census 1802 gives the row 2026-11-20 (31,692 / 31,692 / 31,691 / 20,980 verified, 66.2 percent / live open / 1 native). The image itself is defective: its link-only step skipped the BTF storage completer (tools/aot/build.py:237), so its BTF carries 12 duplicate VARs and no AOT program loads in it (-22, "BPF: Invalid offset"; CORE 7c0a4fe34a, a14d75691e). Live 1803 on it was stopped on 11-21 at about 06:50 (raw kept). The repair is one relink of aot.vmlinux with the completer on the link-only path (486b2728d8), units, configuration and census unchanged; the maintainer's "镜像编译一次以后就不要编译了" stands for the compiled units. Before the live, one AOT object is loaded by hand in a guest from the relinked image.

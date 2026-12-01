@@ -16,7 +16,7 @@ Removing throttling makes the test easier but removes its queue-wake obligation.
 
 ## Decision and rule location
 
-The historical oracle changed its request size and retained both failed runs. [Design compilation and measurement](../../docs/design.md) requires faithful source effects and matching workload evidence; [AGENTS.md](../../AGENTS.md) requires honest KVM results. No runtime rate policy or verifier relaxation follows from this test repair.
+The historical oracle changed its request size and retained both failed runs. [Design compilation and measurement](../../docs/design.md) requires faithful source effects and matching workload evidence; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest KVM results. No runtime rate policy or verifier relaxation follows from this test repair.
 
 ## Notice it early
 

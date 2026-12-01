@@ -40,7 +40,7 @@ the initializer's effects. This prototype joined all DMA before each failure.
 ## Decision and rule location
 
 Report actual initializations independently of user-space command counts.
-[AGENTS.md](../../AGENTS.md) owns honest execution evidence; no product rule,
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution evidence; no product rule,
 kernel path or loader policy changed. The corrected readback control succeeds
 in one initialization; it does not erase or relabel the first run.
 

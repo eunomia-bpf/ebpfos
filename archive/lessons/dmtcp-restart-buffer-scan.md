@@ -16,7 +16,7 @@ Rejecting the unavailable baseline would be honest. A narrowly disclosed `count`
 
 ## Decision and rule location
 
-The historical baseline is labelled patched DMTCP. [AGENTS.md](../../AGENTS.md) owns honest identities and [design](../../docs/design.md) owns the separate native oracle.
+The historical baseline is labelled patched DMTCP. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest identities and [design](../../docs/design.md) owns the separate native oracle.
 
 ## Notice it early
 

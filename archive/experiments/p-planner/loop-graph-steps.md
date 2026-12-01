@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/r-unified-636e-providers-20261005.tar.gz](../../results/r-unified-636e-providers-20261005.tar.gz), [results/p-loop-live-20261006.tar.gz](../../results/p-loop-live-20261006.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#loop-graph-steps).
+Full technical record and rounds.

@@ -5,7 +5,7 @@
 the retained log has the full line. Grouping by a prefix of the short field
 splits one family into several keys, or merges distinct ones.
 
-Seen on 2026-11-17 (VERIFIED lane, census 934 vs 917). `first_diagnostic`
+Seen on 2026-11-17 (VERIFIED workstream, census 934 vs 917). `first_diagnostic`
 for `same insn cannot be used with different pointers (untrusted_ptr_ vs
 untrusted_ptr_...)` was truncated at 60 characters to
 `same insn cannot be used with different pointers (un`. Those 102 rows then

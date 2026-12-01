@@ -16,7 +16,7 @@ A direct DATASEC pointer would cheaply describe the whole section, but this stoc
 
 ## Decision and rule location
 
-[Per-CPU idiom Open/control](../history/idioms/per-cpu-pointers.md) retains the failure explicitly; [AGENTS.md](../../AGENTS.md) prohibits weakening verification.
+[Per-CPU idiom Open/control](../history/idioms/per-cpu-pointers.md) retains the failure explicitly; [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits weakening verification.
 
 ## Notice it early
 

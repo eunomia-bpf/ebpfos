@@ -1,6 +1,6 @@
 # u-modeled-store-20261010
 
-Recorded 2026-10-10 from `results/u-modeled-store-20261010`. Run date 2026-10-10 (name); lane U; stored allocation 106,954,752 bytes.
+Recorded 2026-10-10 from `results/u-modeled-store-20261010`. Run date 2026-10-10 (name); workstream U; stored allocation 106,954,752 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is u modeled store 20261010. The commands, tables and diagnostics below define the recoverable scope.
 

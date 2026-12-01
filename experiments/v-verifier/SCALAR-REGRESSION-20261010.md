@@ -23,7 +23,7 @@ LLVM 18.1.3, BPF v3. Focused verification uses the canonical Linux image.
 Differential execution uses canonical native Linux separately from the existing
 Linux 7.1.8 BPF test image (#108); exact image and compiler hashes are in the CSV.
 WK `wk-20261010T035509Z` had admitted this source in its preceding run and lost
-it here. No lane-local full run was launched; whole-image acceptance remains
+it here. No workstream-local full run was launched; whole-image acceptance remains
 pending WK. Earlier pointer losses that stop before their bodies at verifier
 budgets are not claimed repaired by this scalar rule. Pointer-provenance work
 remains on hold for U's approved typed-pointer control.

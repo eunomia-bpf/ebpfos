@@ -8,7 +8,7 @@ Setup: one actual canonical Linux leaf, transformed in C++ using the existing ge
 
 Result: **1,212 original native calls / 2,424 compiled comparisons, zero errors**, matching **649,048 ordered compiled byte reads**. All returns are non-NULL: count exhaustion returns the end pointer, not NULL. Uncut admission rejects at **8,193 jumps too complex**, after 61,462 processed instructions. Step/group independently admit at **132/195 processed instructions**, unchanged limit **1,000,000**; 101/164 BPF slots and 553/838 JIT bytes. One cut produces **18 words / 144 bytes**, twelve conservative spills, no remaining source loop. The 148,496-byte diagnostic map includes oversized input/trace capacity. One-step pending totals 323,328; group pending 19,992, maxima 8,191/511.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Capture `(string pointer, size_t count, int target)` in words 0/1/2. In `strnchrnul.bb.0`, retain the original **64-bit** zero-count test. Zero count completes with the original string pointer and **no read**. Otherwise `bb.1` truncates the target from i32 to i8 and computes the original cached `string + count` pointer; the actual LLVM GEP has no `inbounds` flag. Initialize the loop's count/pointer PHIs from the captured inputs.
 2. At `bb.2` (original block **8**), read **one byte** at the current pointer. Compare its i8 bits against zero and the saved target byte. Either match returns this current pointer without decrementing the count, advancing the pointer, or reading another byte. Target zero keeps the same NUL exit semantics.

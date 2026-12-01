@@ -1,6 +1,6 @@
 # u-buffer-registration-20261013
 
-Recorded 2026-10-10 from `results/u-buffer-registration-20261013`. Run date 2026-10-13 (name); lane U. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/u-buffer-registration-20261013`. Run date 2026-10-13 (name); workstream U. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is u buffer registration 20261013. The commands, tables and diagnostics below define the recoverable scope.
 

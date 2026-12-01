@@ -16,7 +16,7 @@ Retaining actual format metadata and checking a known site costs instrumentation
 
 ## Decision and rule location
 
-E2 retained the failed sequence and used only the populated trace for counts. [Design Measurement](../../docs/design.md), [source census authority](source-census-authority.md) and [AGENTS.md Execution evidence](../../AGENTS.md) keep observation separate from proof. The observed missing-format setup was repaired; complete ownership/lifetime inference remains **open**. [Whole dated E2 report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/e2-ownership/README.md).
+E2 retained the failed sequence and used only the populated trace for counts. [Design Measurement](../../docs/design.md), [source census authority](source-census-authority.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) keep observation separate from proof. The observed missing-format setup was repaired; complete ownership/lifetime inference remains **open**. [Whole dated E2 report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/e2-ownership/README.md).
 
 ## Notice it early
 

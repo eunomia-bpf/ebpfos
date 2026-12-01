@@ -20,7 +20,7 @@ The linear rule is inexpensive and conservative for the retained disjoint-clobbe
 
 ## Decision and rule location
 
-The historical packer used CFG-based survival together with dominance. Its implementation is retired. [Design Compilation and Verification](../../docs/design.md) owns genuine source value flow and unchanged stock admission; [AGENTS.md](../../AGENTS.md) excludes structure-hiding bytecode repairs. The recorded linear-search defect was repaired in its scope, while faithful full-closure pointer/effect compilation remains **open**. [Source outcome](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3), [provenance obligation](loaded-pointer-is-scalar.md).
+The historical packer used CFG-based survival together with dominance. Its implementation is retired. [Design Compilation and Verification](../../docs/design.md) owns genuine source value flow and unchanged stock admission; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes structure-hiding bytecode repairs. The recorded linear-search defect was repaired in its scope, while faithful full-closure pointer/effect compilation remains **open**. [Source outcome](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3), [provenance obligation](loaded-pointer-is-scalar.md).
 
 ## Notice it early
 

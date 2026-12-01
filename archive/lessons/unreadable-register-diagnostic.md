@@ -18,7 +18,7 @@ Keeping raw logs with an unknown class preserves recovery evidence but leaves fa
 
 ## Decision and rule location
 
-[WK report extraction](../../tools/eval/whole_image/run.py) owns terminal-message and class handling. [AGENTS.md](../../AGENTS.md) owns honest raw failures, while [Design Measurement](../../docs/design.md) owns per-function verdict scope. The committed CSV keeps the old empty field rather than rewriting history as though it had always been reported correctly.
+[WK report extraction](../../tools/eval/whole_image/run.py) owns terminal-message and class handling. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw failures, while [Design Measurement](../../docs/design.md) owns per-function verdict scope. The committed CSV keeps the old empty field rather than rewriting history as though it had always been reported correctly.
 
 ## Notice it early
 

@@ -63,7 +63,7 @@ step must preserve effects and resume state while meeting the unchanged
 stock budget, as required by [Design Execution and Verification](../../docs/design.md).
 
 Increasing the budget or hiding call/loop structure would violate
-[AGENTS.md Safety](../../AGENTS.md). Measuring admitted whole forms costs
+[CONTRIBUTING.md](../../CONTRIBUTING.md). Measuring admitted whole forms costs
 compiler and KVM effort but is required before selecting a product lowering;
 smaller native code supplies no BPF speed or admission estimate here.
 

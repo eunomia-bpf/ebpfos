@@ -13,4 +13,4 @@ the subsequent `number` diagnostic; its partial output is not a result.
 
 [Key CSV](padding-inputs-20261011.csv). Raw query, frozen committed headers,
 outputs and interrupted log: `results/sc-padding-source-20261011.tar.gz`.
-Next priority is APIC read/write driver registration, per the coordinator.
+Next priority is APIC read/write driver registration, per the maintainer.

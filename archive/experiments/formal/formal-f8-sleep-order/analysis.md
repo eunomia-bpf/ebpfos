@@ -42,7 +42,7 @@ real sleep, lock operation or BPF body. Prepared source/control inputs stay in
 | Production plugin and derived-obligation tool build and focused control | Pass |
 
 [Results](results.csv) records raw evidence under `results/verifier-f8-sleep/`.
-The coordinator owns the hourly full suite; this lane runs focused checks.
+The maintainer owns the hourly full suite; this workstream runs focused checks.
 
 Limits: source bindings alone do not prove a task entry's IRQ state. This
 experiment selects an explicit IRQ-enabled certificate to test marker order;

@@ -16,7 +16,7 @@ Exclude probe-permitted changes from this bounded preservation claim while recor
 
 ## Decision and rule location
 
-The historical oracle excluded atime and scoped preservation to pre-existing lower trees. [Design P4 and Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own source effects and explicit bounds.
+The historical oracle excluded atime and scoped preservation to pre-existing lower trees. [Design P4 and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own source effects and explicit bounds.
 
 ## Notice it early
 

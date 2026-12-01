@@ -37,4 +37,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [Saved inline-source analysis and CSV](../../archive/history/data/m2-inline-source-round-20261007.tar.gz.md), `results/m2-inline-source-round-20261007`, `results/m2-inline-source-round-20261007/u-recorded/native-kvm.log`, `results/m2-inline-source-round-20261007/u-recorded/bpf-kvm.log`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#inline-root-closures).
+Full technical record and rounds.

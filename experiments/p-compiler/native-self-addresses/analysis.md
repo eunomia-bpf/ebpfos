@@ -56,7 +56,7 @@ fresh per-CPU run retain ordinary verifier rejection (-13), followed by
 successful trusted-tier load/export. The final retry's pending plan contains
 only the per-CPU body; its manifest includes the cached actual poll export.
 Both resulting objects retain relocations to their original native symbols.
-The shared guest-launch syntax was corrected by its owning lane; COMPILER
+The shared guest-launch syntax was corrected by its owning workstream; COMPILER
 changed no guest-launch implementation. Its failed setup remains evidence,
 with no guest credit. An initial identity-command invocation used an absent
 `python` executable; the completed identity log uses the retained venv.

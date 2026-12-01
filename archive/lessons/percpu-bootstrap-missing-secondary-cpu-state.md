@@ -28,7 +28,7 @@ Packing CPU instances consecutively saves padding but disagrees with the actual 
 
 ## Decision and rule location
 
-The retired frozen generator supplied all four recorded CPUs. [Design P1/P4/P7 and Bootstrap](../../docs/design.md) owns actual compiled initialization and execution contexts; [AGENTS.md Product architecture](../../AGENTS.md) excludes persistent native substitutes. Full compiled allocator execution remains open.
+The retired frozen generator supplied all four recorded CPUs. [Design P1/P4/P7 and Bootstrap](../../docs/design.md) owns actual compiled initialization and execution contexts; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes persistent native substitutes. Full compiled allocator execution remains open.
 
 ## Notice it early
 

@@ -130,6 +130,6 @@ KVM output directories under `results/vabi-callbacks-2026-11-02/`.
 
 Next VABI work is the remaining generic prototype/ABI-shape cases and wider
 variadic-class replay. The exposed native-call, pointer and other successor
-classes stay with their owning lanes; the three static-symbol binding failures
+classes stay with their owning workstreams; the three static-symbol binding failures
 remain explicit input blockers. Rebuildable outputs are removed after the
 paired evidence is retained.

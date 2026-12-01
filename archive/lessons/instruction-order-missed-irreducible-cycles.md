@@ -18,7 +18,7 @@ Natural-loop analysis is useful for a reducible loop with a dominating header, b
 
 ## Decision and rule location
 
-The old packer adopted SCC feedback analysis; its route is retired. [Design Compilation and Execution](../../docs/design.md) requires source-faithful generic compiler rules and complete bounded steps, and [AGENTS.md](../../AGENTS.md) prohibits hiding structure or changing verifier semantics. Layout recognition was repaired historically; full faithful cyclic-closure admission remains **open**. [Contemporary open counts and failed gate](https://github.com/eunomia-bpf/ebpfos/blob/9e72395d2270c41795358acf410047bedecfbf5a/docs/implementation.md).
+The old packer adopted SCC feedback analysis; its route is retired. [Design Compilation and Execution](../../docs/design.md) requires source-faithful generic compiler rules and complete bounded steps, and [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits hiding structure or changing verifier semantics. Layout recognition was repaired historically; full faithful cyclic-closure admission remains **open**. [Contemporary open counts and failed gate](https://github.com/eunomia-bpf/ebpfos/blob/9e72395d2270c41795358acf410047bedecfbf5a/docs/implementation.md).
 
 ## Notice it early
 

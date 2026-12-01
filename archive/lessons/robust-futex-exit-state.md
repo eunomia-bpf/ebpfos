@@ -1,6 +1,6 @@
 # Robust futex exit state
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="px1-robust-futex-bounded-order"></a>
 <a id="px1-robust-futex-bounded-order--a-bounded-owner-death-walk-made-list-order-observable"></a>
@@ -11,7 +11,7 @@ A bounded Linux cleanup walk makes ordered membership part of observable state. 
 <a id="px1-robust-futex-bounded-order--what-happened"></a>
 ## What happened
 
-On 2026-10-10 [379ec0c4](https://github.com/eunomia-bpf/ebpfos/commit/379ec0c4) recorded the following original-Linux control, using GCC 13.3.0 C++17 and QEMU 8.2.2. The [full history report](../history/2026-10-10-proto-robust-futex-list-order-rounds.md) and prototype's linked data records preserve the results; this lane did not rerun it.
+On 2026-10-10 [379ec0c4](https://github.com/eunomia-bpf/ebpfos/commit/379ec0c4) recorded the following original-Linux control, using GCC 13.3.0 C++17 and QEMU 8.2.2. The full history report and prototype's linked data records preserve the results; this workstream did not rerun it.
 
 The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-list-order/analysis.md)
 completed 36 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63;
@@ -110,7 +110,7 @@ on 2026-10-10 ran 32 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63.
 Raw evidence: `results/px1-robust-futex-relocation-20261010a/console.log.gz`;
 the adjacent `analysis.json` checks every full record and measured time.
 Commit `0155fd67855e9549c4fa6a50f9a6d17de5ac4925` records the experiment;
-[the history](../history/2026-10-10-proto-robust-futex-relocation-rounds.md)
+the history
 retains its reproduction. The native compiler was GCC 13.3.0/C++17 and QEMU
 8.2.2; these are native Linux observations, not compiled-eBPF admissions.
 
@@ -208,7 +208,7 @@ A layout migration can keep every robust-list pointer valid while making owner-e
 <a id="px1-robust-futex-mixed-offsets--what-happened"></a>
 ## What happened
 
-On 2026-10-10 commit `67965a1f` records the mixed-layout diagnostic; [the history](../history/2026-10-10-proto-robust-futex-mixed-layouts-rounds.md) preserves its full report.
+On 2026-10-10 commit `67965a1f` records the mixed-layout diagnostic; the history preserves its full report.
 
 The [native KVM prototype](../../experiments/proto/archive/process-versions/robust-futex-mixed-layouts/analysis.md)
 completed 30 cases, six per policy, with

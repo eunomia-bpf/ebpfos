@@ -99,7 +99,7 @@ All15rows retained in stock-preflight-results.csv. PostgreSQL warmup completed0t
 
 ## Stopped job3081: all retained numbers
 
-The coordinator stopped3081. Queue status Killed,receipt returncode1,
+The maintainer stopped3081. Queue status Killed,receipt returncode1,
 151.077300026s between start/end. No matrix arm finished its full report;
 no stock-adjusted,Native,AOT orfive-pair arm began. The first stock boot
 emitted all3segment-end markers and host workers retained12network rows.
@@ -131,7 +131,7 @@ results/stock-scope-stock-shipped-20261130 links it (untracked).
 One cleanup commit removes the added stock-comparison.py launcher and active
 stock-config.json, archives its input bytes, and removes only the stock boot
 binary/argument/clock adapters added to network.py and kvm_guest. Existing
-Native/AOT paths and all other lanes' edits stay intact. The two modules
+Native/AOT paths and all other workstreams' edits stay intact. The two modules
 pass Python syntax compilation. No new guest,compiler orimage operation.
 The BBR creating-socket owner prerequisite remains the published layout gap
 (e07a888f3f); the cancelled comparison supplies no route around it.

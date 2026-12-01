@@ -6,7 +6,7 @@ Per-function stack size alone does not describe a chain’s admission limit, and
 
 On 2026-10-10 [145c193a](https://github.com/eunomia-bpf/ebpfos/commit/145c193a) loaded six raw syscall-tracepoint controls with Clang 18/BPF v3 against unchanged stock `2d3e88d9f` in KVM. Two reachable 320-byte frames admitted without a tail-call branch; the same chain with a visible possible tail call rejected as combined 640 bytes. Two 256-byte frames with that branch still loaded. [The report](../experiments/proto/archive/performance/call-chain-stack/README.md) and `results/proto-call-chain-stack-tail-control-20261010/` retain named accepted globals, stack metadata and the terminal rejection.
 
-The program-array map was empty, but verification still accounted for the possible call. No fixture was attached or executed. This lane did not repeat the loads.
+The program-array map was empty, but verification still accounted for the possible call. No fixture was attached or executed. This workstream did not repeat the loads.
 
 The later [live-value prototype](../../experiments/proto/archive/performance/call-live-values/analysis.md)
 executed spill-heavy callers and exported their exact stock JIT text. Its
@@ -28,7 +28,7 @@ Applying one guessed combined limit is cheap but misclassifies real stock behavi
 
 ## Decision and rule location
 
-[Design Verification/P3/P4](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own unchanged admission and faithful source calls. The control corrects measurement assumptions, not verifier limits.
+[Design Verification/P3/P4](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own unchanged admission and faithful source calls. The control corrects measurement assumptions, not verifier limits.
 
 ## Notice it early
 

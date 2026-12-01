@@ -67,7 +67,7 @@ migration ownership and readiness to the old accessors that must quiesce.
 The reservation adds atomic reserve/release operations and serializes one
 accessor in this fixture; it establishes no general multi-reader/writer
 protocol, ordinary-call cost, source-lock lowering or code retirement.
-Design replacement safety and AGENTS.md retain the requirements; no new
+Design replacement safety and CONTRIBUTING.md retain the requirements; no new
 product or verifier rule is added.
 "
 proto-migration-active-access-20261011-02/shared-doc-bases.json.gz,0,json,appends.docs/lessons/px2-verifier-log-capacity.md,"
@@ -8272,7 +8272,7 @@ migration ownership and readiness to the old accessors that must quiesce.
 The reservation adds atomic reserve/release operations and serializes one
 accessor in this fixture; it establishes no general multi-reader/writer
 protocol, ordinary-call cost, source-lock lowering or code retirement.
-Design replacement safety and AGENTS.md retain the requirements; no new
+Design replacement safety and CONTRIBUTING.md retain the requirements; no new
 product or verifier rule is added.
 "
 proto-migration-active-access-20261011-02/extract.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/proto/migration-active-access/extract.py"", ""--run"", ""results/proto-migration-active-access-20261011-02"", ""--failed-run"", ""results/proto-migration-active-access-20261011-01""], ""rc"": 0}"

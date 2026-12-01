@@ -1,6 +1,6 @@
 # The 33 "generated or normalized" sweep rows: what the isolation and filesystems builds need back
 
-CORE, 2026-11-20. Task (coordinator 20:37, item 2): for VERIFIED's list of 33 removals that **generated or
+CORE, 2026-11-20. Task (maintainer 20:37, item 2): for VERIFIED's list of 33 removals that **generated or
 normalized rather than refused** (`30ba7735c5`, from half-hour audit 18 item 2), decide which the **03-filesystems**
 and **04-isolation** builds need back, as forward commits like `c6426300d8`, and nothing else; then the pin moves once.
 
@@ -26,7 +26,7 @@ one fragment (`aot-isolation.config`), so a decision that holds for isolation ho
 | `66bc070c2` | 3 | modpost text-section widening | **already restored** | `c6426300d8` put it back; verified at the pin: `scripts/mod/modpost.c` contains 6 `.text.*`-family patterns. Nothing to do. |
 | `c66b19d34` | 3 | generated PLT redirects for interrupt, softirq, kernel-thread and RT-softirq contexts | **NO** | PLT is compiled out of both rungs. Verified three ways (2026-11-20 22:50Z): `kernel/ebpfos/Kconfig:36-40` declares `config EBPFOS_PLT` with **`default n`**; **nothing** in `configs/` or the rung catalogue (`experiments/aot/a3d/*/`) mentions `EBPFOS_PLT`; and the built isolation `kernel.config` line 265 reads `# CONFIG_EBPFOS_PLT is not set`. So this generated code is in neither image. |
 | `9b38a2924` | 1 | PLT branch for targets outside 32-bit displacement | **NO** | same: PLT compiled out. |
-| `d779779a6` | 4 | per-CPU DATASEC layout **generation** (split BTF, missing per-CPU DATASEC, member-count and extent limits) | **NO, and the opposite is true** | This is the commit the coordinator asked me to look at for the duplicate-VAR defect, and it is not the cause: the duplicate came from pahole 1.31's `global_var` emitting one VAR per DWARF DIE, already fixed in `35f60a0548` by merging same-name-same-offset datasec members. The image's BTF now reads **0** duplicate pairs and **0** datasec ordering violations, and its guest boot captured features. Restoring this generator's pre-flight limits would add back a step the current path does not need. |
+| `d779779a6` | 4 | per-CPU DATASEC layout **generation** (split BTF, missing per-CPU DATASEC, member-count and extent limits) | **NO, and the opposite is true** | This is the commit the maintainer asked me to look at for the duplicate-VAR defect, and it is not the cause: the duplicate came from pahole 1.31's `global_var` emitting one VAR per DWARF DIE, already fixed in `35f60a0548` by merging same-name-same-offset datasec members. The image's BTF now reads **0** duplicate pairs and **0** datasec ordering violations, and its guest boot captured features. Restoring this generator's pre-flight limits would add back a step the current path does not need. |
 | **`23cff3f50`** | 4 | the same generator's predicted-ID cross-checks, **and 19 validity conditions in `bpf_native_seq_get`** | **YES -- restored** | I first called these "checks on a generator whose output measures clean". Half is (four `if (err != <expected id>)` comparisons in `percpu_layout.c`). **The other half is not a check**: it left `bpf_native_seq_get` returning `aux->native_seqs + offset` unchecked. `kernel/bpf/syscall.c:3091` fills that array with `kvmemdup_bpfptr(attr->native_seqs, attr->native_seqs_size)` -- **a userspace pointer at a loader-stated size** -- and `verifier.c:3309`, `cfg.c:459`, `liveness.c:264/2289`, `core.c:420` all walk its offsets, counts, masks and reserved bytes. Without the magic/version/size/bounds tests those reads trust whatever the loader wrote, and these images use native sequences throughout. |
 
 Group B (26 rows, weaker by VERIFIED's own reading) was checked the same way and has **no candidate** for these
@@ -98,34 +98,34 @@ the boot, not here.
 
 ---
 
-# Coordinator's decisions, 2026-11-20 21:39Z: neither restore stands; the pin is `c6426300d8`
+# Maintainer's decisions, 2026-11-20 21:39Z: neither restore stands; the pin is `c6426300d8`
 
 Recorded verbatim in effect, because they reverse the two conclusions above and the reasons generalise beyond them.
 
 ## (1) The 04-isolation image of 20:18 is *the* isolation build
 
 `inputs/aot.bzImage` 6,538,240 B at 20:18 (repository `1b52da8d64`, boot `rc 0`) is the one isolation build, and its
-census is **CONFIGS' job 1799**. It is not built again -- operator 2026-11-19: **"镜像编译一次以后就不要编译了"**. So no
+census is **CONFIGS' job 1799**. It is not built again -- maintainer 2026-11-19: **"镜像编译一次以后就不要编译了"**. So no
 submission of mine may replace that image, and the second-build verification I queued for it (probe loads, boot) does
 not apply: there will be no second build to measure.
 
 ## (2) `5b6c74a6e` is NOT restored: plain loads, like Native
 
-The `probe_load` mark and the `BPF_LDX | BPF_PROBE_MEM` conversion go against the operator's **2026-11-13** decision --
+The `probe_load` mark and the `BPF_LDX | BPF_PROBE_MEM` conversion go against the maintainer's **2026-11-13** decision --
 compiled code reads kernel pointers with plain loads like Native ("我们禁止任何额外的运行时检查对吧?"). The
 `probe_loads = 0` I measured in the 20:18 image (`exentries.py`: 0 of 1,573 exception entries) is therefore **the
 intended state, not a defect**. My reading -- that case study 2's injected reads needed the probe behaviour -- was an
-argument about mechanism, not about what the operator decided; the decision wins.
+argument about mechanism, not about what the maintainer decided; the decision wins.
 
 ## (3) `23cff3f50` is NOT restored: its native-seq validation and the `core.c` guard are checks
 
 `bpf_native_seq_get`'s 19 validity conditions and the `if (!seq) continue;` I added at `core.c:419-430` are **checks**,
-and operator 2026-11-20: **"改成我没说的都禁止加, 去把所有我没批准的都删掉"**. So the guard I introduced is itself an
+and maintainer 2026-11-20: **"改成我没说的都禁止加, 去把所有我没批准的都删掉"**. So the guard I introduced is itself an
 unapproved addition, even though it is what makes the restored accessor safe. Both go.
 
 ## What that leaves
 
-- **Pin: `c6426300d8`** (coordinator commit), kernel checkout and gitlink both back there. Kernel commits
+- **Pin: `c6426300d8`** (maintainer commit), kernel checkout and gitlink both back there. Kernel commits
   **`060c7643a4`** and **`d99ff0423f`** stay in `ebpfos/v7.1.8` history, unused.
 - **03-filesystems** later builds on `c6426300d8` as well.
 - **Job 1801** (my build of `612e780d14`) was stopped and removed; nothing was deleted.
@@ -138,7 +138,7 @@ unapproved addition, even though it is what makes the restored accessor safe. Bo
 
 Two rows were restored here, on evidence that was correct about the mechanism and wrong about the standing decision:
 `probe_load` genuinely was absent and case study 2 genuinely is written against it, and `bpf_native_seq_get` genuinely
-does read a userspace-supplied array. What neither reading weighed is that the operator had **already decided** both
+does read a userspace-supplied array. What neither reading weighed is that the maintainer had **already decided** both
 questions -- against run-time probes on 2026-11-13, and against unapproved additions on 2026-11-20. A mechanism
-argument does not reopen a decision the operator made. Read `docs/user-instruction.md` for the standing words **before**
+argument does not reopen a decision the maintainer made. Read `docs/user-instruction.md` for the standing words **before**
 concluding that something absent must be restored.

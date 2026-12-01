@@ -20,7 +20,7 @@ Keeping the original path costs more on PASS but avoids the demonstrated workloa
 
 ## Decision and rule location
 
-The namei_ext route was retired. [AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) require evidence for the operation actually measured; these historical numbers do not establish present compiler performance.
+The namei_ext route was retired. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) require evidence for the operation actually measured; these historical numbers do not establish present compiler performance.
 
 ## Notice it early
 

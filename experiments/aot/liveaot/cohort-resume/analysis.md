@@ -6,7 +6,7 @@ native cohort without rebuilding or reconfiguring its native image?
 The actual scoped full-source attempt failed before reading IR because the
 running producer had loaded an older `python -m tools.compiler` invocation.
 That direct-script CLI could not import `componentizer` in module mode. A
-concurrent lane's canonical direct-script invocation fix is already in the
+concurrent workstream's canonical direct-script invocation fix is already in the
 shared tree. The original error and this retry remain in the raw run.
 
 This change adds optional `resume=False` to the existing `rung.rebuild`.
@@ -24,7 +24,7 @@ no compiled-definition, AOT boot or live-replacement coverage count is claimed.
 
 Limits: the full-source CLI was held before starting workers for the shared
 host-link/resource coordination. Actual Source compilation, verifier/JIT
-export, AOT link and matched native workloads remain pending. The operator's
+export, AOT link and matched native workloads remain pending. The maintainer's
 fresh 12-GB minimum applies before each likely heavy stage. No kernel runtime
 or function call path changes in this step.
 

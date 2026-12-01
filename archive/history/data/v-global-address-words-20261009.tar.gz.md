@@ -5,7 +5,7 @@ Raw: `results/v-global-address-words-20261009.tar.gz`.
 [second](v-global-address-words-20261009.tar.gz.002.csv) and
 [third](v-global-address-words-20261009.tar.gz.003.csv) preserve commands,
 source/binary identities, transformations, controls and failures.
-[Original lane history](../2026-10-10-v-verifier-rounds.md) retains the earlier
+Original workstream history retains the earlier
 narrative. This review ran no compiler or guest.
 
 | Rule | Functions newly admitted | Differential test / saved result |

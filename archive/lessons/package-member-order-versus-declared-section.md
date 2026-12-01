@@ -18,7 +18,7 @@ Keeping ordinal lookup is inexpensive but requires a real ordering contract and 
 
 ## Decision and rule location
 
-The stage changed from position to declared section, but the era-end source still shows the mismatched prefix. The historical integration defect remains **open at its recorded scope**; the route itself was retired. Current obligations live in [Design Loading and linking](../../docs/design.md) and [AGENTS.md honest execution evidence](../../AGENTS.md#execution-evidence). No new package identity gate or product policy is added.
+The stage changed from position to declared section, but the era-end source still shows the mismatched prefix. The historical integration defect remains **open at its recorded scope**; the route itself was retired. Current obligations live in [Design Loading and linking](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md). No new package identity gate or product policy is added.
 
 ## Notice it early
 

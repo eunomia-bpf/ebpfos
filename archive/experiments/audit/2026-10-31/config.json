@@ -13,7 +13,7 @@
   "kernel": "Shared kernel submodule inspected; no kernel built or booted",
   "inputs": "/workspaces/AUDIT-inputs/build",
   "raw": "results/audit-20261031",
-  "review": "/workspaces/.agent-state/ebpfos-lanes/AUDIT/review",
+  "review": "/workspaces/.state/notes/AUDIT/review",
   "reserved_owners": {
     "compile_split_and_cache": "UNITS",
     "call_boundary": "VERIFIER",

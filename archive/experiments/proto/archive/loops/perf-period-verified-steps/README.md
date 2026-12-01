@@ -26,7 +26,7 @@ Both guests reuse `.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bz
 
 The native guest executes the original configured LLVM body with the original unlocked x86 CMPXCHG64 and real loads/stores. Its only instruction-site addition is a zero-instruction label. Ptrace stages changes at that instruction and reads the final result and all input words. A separately observed native clone retains the same actual instruction and records ordered effects. It must agree with the original before becoming the event oracle. The compiled guest runs separately and compares the admitted forms with that oracle after every return.
 
-## Exact transformation for lane U
+## Exact transformation for workstream U
 
 The original blocks are renamed `period.bb.0` through `.3` in source order; their bodies are retained in raw `scope.ll.gz`.
 

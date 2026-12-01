@@ -63,7 +63,7 @@ of other writes nor a closed target set. Related:
 [unavailable callee effects](unavailable-callee-effects-keep-bindings-open.md).
 
 The candidate is withheld; product code is unchanged. The primary analysis
-owns its narrow applicability evidence, and [AGENTS.md](../../AGENTS.md)
+owns its narrow applicability evidence, and [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns honest source/host/KVM scope. Complete target and field-write obligations
 remain open rather than being waived by an operand annotation.
 

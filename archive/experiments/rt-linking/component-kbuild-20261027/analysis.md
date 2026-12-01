@@ -80,7 +80,7 @@ isolation, an unresolved included object list, an included compiler-flag list,
 and existing link-unit, named-cohort and object-admission controls. The
 independent graph oracle still checks 2,000 generated graphs. The tests use
 pytest with the current link-unit and native-version readers built into this
-lane's scratch directory.
+workstream's scratch directory.
 
 [Frozen names](frozen-names.csv) retains every one of the old 3,707 and latest
 1,997 names. Stock LLVM symbol names and the new catalog match on each list,
@@ -107,7 +107,7 @@ A test invocation that omitted the shared fixture environment produced 37
 setup errors with 31 tests/seven subtests passing; its raw log is retained.
 The corrected standard setup passed 68 tests. A later standard setup was
 interrupted while rebuilding unrelated helpers; only that owned process tree
-was stopped. The final focused pytest run uses separate lane outputs and passes
+was stopped. The final focused pytest run uses separate workstream outputs and passes
 all 68 tests/seven subtests. No missing fixture, interrupted setup, initial C++17
 warning or accounting diagnostic is labelled a verifier rejection. All raw
 output is retained after push.

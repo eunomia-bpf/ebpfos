@@ -175,4 +175,4 @@ Raw roots: `results/proto-strnchr-rotation-20261014-preflight/`,
 `-preflight-02/`, `-preflight-03/`, and `-01/`, all compressed.
 `--source results/proto-strnchr-rotation-20261014-preflight-03/source.bc.gz`
 reuses the small selected module. Canonical IR/BTF/images stay in place.
-Temporary work directories are removed; no lane build tree is created.
+Temporary work directories are removed; no workstream build tree is created.

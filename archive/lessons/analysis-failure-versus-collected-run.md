@@ -18,7 +18,7 @@ Separate collection and analysis status preserves failures and permits inexpensi
 
 ## Decision and rule location
 
-The historical shared lifecycle became collect, finalize, complete, analyze, report, with staged derived output. [AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own accurate observation and verdict scope; obsolete provenance gates in that old implementation are not reinstated.
+The historical shared lifecycle became collect, finalize, complete, analyze, report, with staged derived output. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own accurate observation and verdict scope; obsolete provenance gates in that old implementation are not reinstated.
 
 ## Notice it early
 

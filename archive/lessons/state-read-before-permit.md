@@ -31,7 +31,7 @@ migration, retirement and arbitrary concurrency remain unmeasured. All storage a
 stayed resident, with one unchanged BTF layout.
 
 The switching obligations belong to [Design Safety](../../docs/design.md), and
-prototype scope belongs to [AGENTS.md](../../AGENTS.md). Related:
+prototype scope belongs to [CONTRIBUTING.md](../../CONTRIBUTING.md). Related:
 [reopening restores comparisons](gate-reopen-restores-comparison.md),
 [closure does not drain callers](px1-entry-gate-existing-sleepers.md).
 

@@ -6,7 +6,7 @@ A report can preserve an aggregate unresolved-write count while omitting the ind
 
 On 2026-10-10 [7188b6d4](https://github.com/eunomia-bpf/ebpfos/commit/7188b6d4) records WK `035509` retaining static and field binding reports, but the field publication contains only counts for 19,377 unassociated writes. APIC and clock targets remain open; counts alone cannot identify the writers. The C++ pass now publishes its existing unassociated rows, field unknown reasons and NULL possibility. [The analysis](../archive/experiments/sc-static-calls/write-sites.md), [three-control CSV](../archive/experiments/sc-static-calls/field-write-sites-20261010.csv) and [WK count extract](../archive/experiments/sc-static-calls/field-write-sites-WK-20261010.csv) retain the scope.
 
-Three existing host compiler controls reproduce discovery's exact write rows (0/2/1), reproduce reason counts and emit byte-identical IR with reporting enabled or disabled. Raw `results/sc-field-write-sites-20261010.tar.gz` retains frozen source, IR/BTF/reports, commands and the initial assertion failure. No target-set or dispatch decision changes, no KVM control runs and no admission gain is measured. This lane did not rerun those checks.
+Three existing host compiler controls reproduce discovery's exact write rows (0/2/1), reproduce reason counts and emit byte-identical IR with reporting enabled or disabled. Raw `results/sc-field-write-sites-20261010.tar.gz` retains frozen source, IR/BTF/reports, commands and the initial assertion failure. No target-set or dispatch decision changes, no KVM control runs and no admission gain is measured. This workstream did not rerun those checks.
 
 ## Root cause
 

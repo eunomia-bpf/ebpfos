@@ -21,7 +21,7 @@ All10 arms completed successfully. Candidates were faster in4/5 pairs.
 Median paired delta is -1.708308873s (-2.610% of median control 65.463567180s).
 Under operator9b2312e512,the median paired difference below0 and the
 passing integrity/publication/restoration checks mean KEEP. Mixed pair
-signs do not veto it. This corrects the lane-added rule behind the earlier
+signs do not veto it. This corrects the workstream-added rule behind the earlier
 withdrawal;raw observations and host load stay unchanged. Globally the
 earliest qualifying completed cohort is1623,recorded in the
 [parent rejudgement](../../case2-cohort-rejudgement.json). No rerun occurs.

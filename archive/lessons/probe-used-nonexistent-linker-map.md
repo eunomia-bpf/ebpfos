@@ -12,11 +12,11 @@ The command guessed an input basename rather than using the canonical path. The 
 
 ## Options and trade-offs
 
-Using the actual canonical path costs little and reads the large inputs in place. Copying or renaming inputs wastes shared disk and can detach the probe from the real image. Treating parse failure as a completed query invents evidence; retaining the producer error and correcting the command preserves scope. This is orchestration work under [AGENTS.md](../../AGENTS.md) and [Design Measurement](../../docs/design.md), with no Linux change, stock relaxation or measured runtime effect.
+Using the actual canonical path costs little and reads the large inputs in place. Copying or renaming inputs wastes shared disk and can detach the probe from the real image. Treating parse failure as a completed query invents evidence; retaining the producer error and correcting the command preserves scope. This is orchestration work under [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Measurement](../../docs/design.md), with no Linux change, stock relaxation or measured runtime effect.
 
 ## Decision and rule location
 
-The reproduction note records `linker.map`; the failed artifact remains evidence of the earlier command. [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns honest outputs and retained analysis/extracts.
+The reproduction note records `linker.map`; the failed artifact remains evidence of the earlier command. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest outputs and retained analysis/extracts.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Weakening the product dominance test might make the control reach its target but
 
 ## Decision and rule location
 
-The fixture supplies its declaration before the checked use; product dominance semantics remain in the C++ source analysis. [AGENTS.md](../../AGENTS.md) owns reporting the actual tested failure. No new product gate or verifier rule follows.
+The fixture supplies its declaration before the checked use; product dominance semantics remain in the C++ source analysis. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns reporting the actual tested failure. No new product gate or verifier rule follows.
 
 ## Notice it early
 

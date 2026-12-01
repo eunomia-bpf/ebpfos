@@ -27,7 +27,7 @@ The existing guest and workload runner launch separate native boots with the sam
 
 ## Limits
 
-This is a native workload control, not an AOT rung 6 link or boot. It proves neither execution of every compiled body nor complete BPF API behavior. MEASURE owns complete source compilation and build-time verification; SECTION owns full-configuration section placement. Neither lane's active pipeline or input files were changed.
+This is a native workload control, not an AOT rung 6 link or boot. It proves neither execution of every compiled body nor complete BPF API behavior. MEASURE owns complete source compilation and build-time verification; SECTION owns full-configuration section placement. Neither workstream's active pipeline or input files were changed.
 
 The source/image cohort remains the existing full-configuration capture. A future export requiring newer kernel repairs must use matching source/image inputs; a separately rebuilt tool guest can change private symbol identities. Ordered AOT boot comparisons still begin with the complete rung 1 image, which remains pending.
 

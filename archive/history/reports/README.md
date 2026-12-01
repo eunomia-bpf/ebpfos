@@ -1,10 +1,10 @@
 # Reports
 
-The coordinator writes these reports from `git log`, the hourly checks and each lane's last report.
+The maintainer writes these reports from `git log`, the hourly checks and each workstream's last report.
 
 - `daily/YYYY-MM-DD.md`: one report per UTC day, written shortly after the day ends. Each lists:
   - the headline numbers;
-  - what each lane landed;
+  - what each workstream landed;
   - incidents;
   - decisions, with the commits that record them;
   - open problems.

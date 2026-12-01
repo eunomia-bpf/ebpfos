@@ -20,7 +20,7 @@ A fresh output tree avoids the stale products but spends disk/build effort. Corr
 
 ## Decision and rule location
 
-[AGENTS.md Git and execution workflow](../../AGENTS.md) owns shared-state protection, credentials and honest evidence. This historical ownership problem was repaired. The [current design](../../docs/design.md) replaces native runtime scaffolding with compiled code. The reusable lesson is to repair the observed generated-file ownership under the actual build user; the old signed fault-test protocol is not an architecture requirement.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns shared-state protection, credentials and honest evidence. This historical ownership problem was repaired. The [current design](../../docs/design.md) replaces native runtime scaffolding with compiled code. The reusable lesson is to repair the observed generated-file ownership under the actual build user; the old signed fault-test protocol is not an architecture requirement.
 
 ## Notice it early
 

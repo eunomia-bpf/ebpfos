@@ -9,5 +9,5 @@ samples leave engagement unknown. Host load1 max7.81 and cumulative vCPU
 wait78952.225276ms, phase order and task/shared-runqueue scope bound causality.
 Run complete, numbers valid; causal/scope benefit hypothesis inconclusive.
 Supporting RQ3/RQ7 evidence, a workload boundary rather than thesis judgment.
-Retain all rows/limitations for coordinator. No metric defect or replay
+Retain all rows/limitations for maintainer. No metric defect or replay
 request; no paper edit.

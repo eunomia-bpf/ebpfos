@@ -37,7 +37,7 @@ Using all 805 failures as comparable would hide missing classifications; droppin
 
 [Design P2/P3](../../docs/design.md) keeps generic idiom designs; [implementation](../../docs/implementation.md) makes the whole-image cluster the priority and defers new censuses.
 
-The historical reporter labeled structural agreement and conditional coverage explicitly and retained every mismatch. [Design Measurement](../../docs/design.md) owns actual compilation and closure outcomes; [AGENTS.md](../../AGENTS.md) owns honest failures. Scoped pilot coverage has its [own lesson](scoped-pilots-versus-family-coverage.md) and does not make a family generally handled. [whole initial census at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/IDIOMS.md), [whole assembly-destination revision at 8a6a710a](https://github.com/eunomia-bpf/ebpfos/blob/8a6a710a8493031db374cd52ed7af18885ccc312/experiments/m2-busybox-set/IDIOMS.md).
+The historical reporter labeled structural agreement and conditional coverage explicitly and retained every mismatch. [Design Measurement](../../docs/design.md) owns actual compilation and closure outcomes; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures. Scoped pilot coverage has its [own lesson](scoped-pilots-versus-family-coverage.md) and does not make a family generally handled. [whole initial census at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/IDIOMS.md), [whole assembly-destination revision at 8a6a710a](https://github.com/eunomia-bpf/ebpfos/blob/8a6a710a8493031db374cd52ed7af18885ccc312/experiments/m2-busybox-set/IDIOMS.md).
 
 ## Notice it early
 

@@ -6,7 +6,7 @@ A compiler can emit more admitted objects when supplied the wrong runtime addres
 
 The [2026-10-06 pointer-read trial](../history/toolchain-before-end-state/v-native-read-trials/BTF-POINTER-READS.md) records a guest variant using the minimal image's address table instead of the composed runtime's actual table. It reported 237 admissions and 35 clean bindings, while 699 executable objects changed and many bodies collapsed to fault returns. `mm_alloc` reproduced the collapse with the candidate pass disabled. Restoring the runtime table reproduced the recorded object byte for byte. All results of the wrong-table variant were excluded; the corrected replay stayed 791 emitted/21 admitted and gave the candidate zero admission gain. Raw: `results/v-btf-pointer-reads-20261006.tar.gz/invalid-runtime-symbol-table/`, with original output, objects and the counterexample.
 
-On October 4–5 Q also excluded an incomplete feature-fold attempt that passed the source `p-table.tsv` where the baseline expected `cut/ready-koperations/lowering-table.tsv`. The saved [exclusion note](../history/data/q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv) names this role mismatch explicitly. The completed census used the actual reference lowering table; the excluded attempt contributes no counts. This is another wrong-table input, but the retained record does **not** establish body collapse or a false admission in that attempt. [Whole recovered analysis](https://github.com/eunomia-bpf/ebpfos/blob/ab192b244a23d8665d483afd9e0b6d01bfef969b/docs/history/data/q-feature-effect-canonical-20261004.tar.gz.md), [dated complete experiment record](../history/2026-10-10-p-planner-kop-opcodes-rounds.md#status-canonical-feature-effect-census-and-abi-debug-scope-repair-2026-10-05).
+On October 4–5 Q also excluded an incomplete feature-fold attempt that passed the source `p-table.tsv` where the baseline expected `cut/ready-koperations/lowering-table.tsv`. The saved [exclusion note](../history/data/q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv) names this role mismatch explicitly. The completed census used the actual reference lowering table; the excluded attempt contributes no counts. This is another wrong-table input, but the retained record does **not** establish body collapse or a false admission in that attempt. [Whole recovered analysis](https://github.com/eunomia-bpf/ebpfos/blob/ab192b244a23d8665d483afd9e0b6d01bfef969b/docs/history/data/q-feature-effect-canonical-20261004.tar.gz.md), dated complete experiment record.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Reusing a convenient table saves preparation effort but can miscompile dispatch 
 
 ## Decision and rule location
 
-[Design Compilation, Loading and linking, and Measurement](../../docs/design.md) require actual compiled dependencies and source-bearing metrics. [AGENTS.md](../../AGENTS.md) requires honest raw failures and limits checks to real safety properties or observed bugs. The excluded historical totals remain evidence of the mistake.
+[Design Compilation, Loading and linking, and Measurement](../../docs/design.md) require actual compiled dependencies and source-bearing metrics. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest raw failures and limits checks to real safety properties or observed bugs. The excluded historical totals remain evidence of the mistake.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Keeping the declared format makes the targeted experiment comparable at little e
 
 ## Decision and rule location
 
-[AGENTS.md honest execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) separate fixture/setup failures from source behavior. These fixture mistakes were repaired.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) separate fixture/setup failures from source behavior. These fixture mistakes were repaired.
 
 ## Notice it early
 

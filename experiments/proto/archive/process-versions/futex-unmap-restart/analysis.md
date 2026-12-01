@@ -56,5 +56,5 @@ read in place; temporary executable/initramfs removed. No whole-image batch ran.
 **Next question:** does requeue preserve a waiter's bitset for selective wakes,
 including when its queue migration is rolled back?
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-futex-unmap-restart-rounds.md).
+Full report/reproduction.
 [Preservation audit](../../../../../results/docs-cleanup-futex-unmap-restart-20261010.tar.gz).

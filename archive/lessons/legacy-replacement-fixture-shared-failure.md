@@ -16,7 +16,7 @@ Retaining matched failed controls prevents a false regression attribution at sma
 
 ## Decision and rule location
 
-The S report preserved both errors and excluded the fixture from passing claims. [AGENTS.md](../../AGENTS.md) owns honest execution limits; [design execution and switching](../../docs/design.md) own current obligations. The native route is retired; this historical fixture’s error remains undiagnosed. [whole S scope-initialization comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/s-composed-perf/README.md).
+The S report preserved both errors and excluded the fixture from passing claims. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution limits; [design execution and switching](../../docs/design.md) own current obligations. The native route is retired; this historical fixture’s error remains undiagnosed. [whole S scope-initialization comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/s-composed-perf/README.md).
 
 ## Notice it early
 

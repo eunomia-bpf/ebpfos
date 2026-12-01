@@ -1,6 +1,6 @@
 # proto-bpf-loop-paired-ordinal-width-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-paired-ordinal-width-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-bpf-loop-paired-ordinal-width-20261010`. Run date 2026-10-10 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This command-ordinal-width run was captured during fixture preparation. Its CSV preserves the available input/build observations; no completed guest result was captured. The growing raw remains held for review of subsequent verdicts and execution output before retirement.
 

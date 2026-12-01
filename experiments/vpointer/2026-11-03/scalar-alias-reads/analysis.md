@@ -43,7 +43,7 @@ KVM batches completed with 2048 MiB guests.
 verified. The other 46 outcomes are unchanged; there is no newly verified loss.
 All 47 exported executable sections are byte-identical between arms. The new
 verified function has no successor rejection. The remaining class members keep
-their recorded causes in `results.csv`; other lanes retain their classes.
+their recorded causes in `results.csv`; other workstreams retain their classes.
 
 ## Validation and limits
 

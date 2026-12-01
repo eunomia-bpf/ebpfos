@@ -28,7 +28,7 @@ read; `abstract/record only` is screening evidence and cannot support a detailed
 absence claim. Full-paper reading and checking a published proof artifact are
 different activities. Missing or inaccessible bodies remain explicit, even when
 an abstract or indexed primary excerpt is available. No paper's reported
-experiment was rerun, and this lane ran no kernel experiment.
+experiment was rerun, and this workstream ran no kernel experiment.
 
 Final reading coverage: 99 entries, comprising 89 partial primary readings,
 eight abstract/record screenings, one full paper (FM 2011 unloading), and one
@@ -260,7 +260,7 @@ premise. At the second-round inspection, the [Lean README](../../formal/README.m
 reports completed core finite/infinite soundness, write confinement, bijective
 layout relocation, conditional recovery, ordering and scoped-resolution proofs
 (FORMAL commits `b0c0888533` and `2d18321adf`). This supersedes the first-round
-snapshot in which these were open. This lane inspected the stated theorem
+snapshot in which these were open. This workstream inspected the stated theorem
 scope; it did not rerun Lean. The model is sequentially consistent, with fixed
 object bindings for their modeled lifetime. Layout transport covers a bijection
 at a quiescent epoch, rather than arbitrary field addition/deletion or a Linux

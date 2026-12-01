@@ -6,7 +6,7 @@ Can an actual compiled syscall dispatcher replace its native body without retain
 
 ## Setup
 
-The matching Linux 7.1.8 native/source capture is `/workspaces/IMAGE-inputs/01-minimal-dynamic-matched`, including the published dynamic native-callee storage fix. Its newly extracted source dispatcher and verifier argument helper have already JITed and exported through the production loader. The focused manifest is linked into a separate control input directory using the ordinary `tools.aot.build --link-only` path and the lane's single KBuild directory.
+The matching Linux 7.1.8 native/source capture is `/workspaces/IMAGE-inputs/01-minimal-dynamic-matched`, including the published dynamic native-callee storage fix. Its newly extracted source dispatcher and verifier argument helper have already JITed and exported through the production loader. The focused manifest is linked into a separate control input directory using the ordinary `tools.aot.build --link-only` path and the workstream's single KBuild directory.
 
 The first actual link stops at `Live native reference to a replaced instruction: .rodata.x64_sys_call`. The original machine switch table has only an ELF section symbol, consists entirely of code-address relocations, and is read only by the displaced native dispatcher. It has no surviving reader after that body is replaced. This is separate from SECTION's source-section placement work.
 

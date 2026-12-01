@@ -71,7 +71,7 @@ behavior. Private object typing/lifetime, writer synchronization, alias/effect
 inference and compiled runtime resumption remain open. No new KOperation,
 native entry, product/kernel change or whole-image batch. Python only
 orchestrates/reports; C++ transforms LLVM and controls libbpf. Canonical IR,
-BTF and images are not copied. All selected workspaces are removed; no lane
+BTF and images are not copied. All selected workspaces are removed; no workstream
 build tree exists. [Measurements](measurements.csv), [expressions](rematerialized.csv),
 [boundaries](boundaries.csv), [record audit](record-audit.csv),
 [code controls](code-control.csv) and [attempts](attempts.csv) accompany

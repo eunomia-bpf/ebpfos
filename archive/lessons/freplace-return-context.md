@@ -34,7 +34,7 @@ the real contract and is prohibited.
 ## Decision and rule location
 
 [Design P3/P4/P5](../../docs/design.md#required-properties) and
-[AGENTS.md](../../AGENTS.md#safety-invariant) own admission, source equality and
+[CONTRIBUTING.md](../../CONTRIBUTING.md) own admission, source equality and
 replacement. Only the prototype changes; no product rule or kernel patch follows.
 
 ## Notice it early

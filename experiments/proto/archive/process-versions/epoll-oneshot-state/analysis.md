@@ -24,4 +24,4 @@ Mutation ranges, microseconds: original DEL/ADD 1.21–6.30, MOD 0.55–0.76; ob
 
 **Open:** no component replacement, BTF migration or retired-code pointer check; sleeping consumers, multiple waiters, aliases and concurrent rearm/read untested. No general migration algorithm established. [Existing lesson](../../../../../archive/lessons/px1-epoll-oneshot-rearm.md).
 
-[Compressed logs/commands/analysis](../../../../../results/px1-epoll-oneshot-state-20261010a); image read in place, temporary executable/initramfs removed. No whole-image batch. [Full report, reproduction and next question](../../../../../archive/history/2026-10-10-proto-epoll-oneshot-state-rounds.md). [Preservation audit](../../../../../results/docs-cleanup-epoll-oneshot-state-20261010.tar.gz).
+[Compressed logs/commands/analysis](../../../../../results/px1-epoll-oneshot-state-20261010a); image read in place, temporary executable/initramfs removed. No whole-image batch. Full report, reproduction and next question. [Preservation audit](../../../../../results/docs-cleanup-epoll-oneshot-state-20261010.tar.gz).

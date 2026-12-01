@@ -8,7 +8,7 @@ Separate KVM guests execute the original native code and stock-verified, JIT-com
 
 Result: **212 native originals / 424 compiled comparisons, zero errors**. Unsplit rejects at 8,193 jumps after 98,315 processed instructions. Step/group objects admit at **2,109 / 2,177 processed instructions**, with the 1,000,000 limit unchanged. The verifier independently checks `filter_type_step` and, for the group, `parser_group_16`. Counts include readers/entry. All **761,294 source reads** across both forms match, with zero source writes. Native has 192,161 actual back edges, exactly matching single-step pending returns. Group pending returns total 11,918; maxima are 6,183 / 386. Six word-loop cuts have zero dynamic edges; the other 27 are exercised.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Capture the type pointer once in word 6 from argument word 0. Words 1–3 are unused, 4 is phase, 5 is the source classification. Preserve the original priority: data marker plus `char` → 2, otherwise data marker plus `cpumask_t` → 6; relative marker plus `char` → 3; bracket plus `char` → 1; exact `char *` or `const char *` → 4; otherwise 0. Source searches use the entire type string. A pending return does not turn an earlier false test into a new search.
 2. Each substring call has five loop cuts. The table names every copied edge. `S` expands to `linux_filter_strstr.bb.` and `M` to `linux_filter_memcmp.bb.`; “self” means that exact block is both latch and header. Finish source reads, updates and PHI stores on the taken edge, set its phase and return pending (0). The diagnostic `source.edge.<phase>` marker precedes the cut. Resume at the named header, preserving the suspended search and caller.

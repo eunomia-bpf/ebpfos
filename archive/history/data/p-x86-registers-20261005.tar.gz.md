@@ -1,6 +1,6 @@
 # p-x86-registers-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/p-x86-registers-20261005.tar.gz`. Run date 2026-10-05 (name); lane P; stored allocation 13,492,224 bytes.
+Recorded 2026-10-10 from `results/p-x86-registers-20261005.tar.gz`. Run date 2026-10-05 (name); workstream P; stored allocation 13,492,224 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

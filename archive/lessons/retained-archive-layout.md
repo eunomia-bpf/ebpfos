@@ -1,6 +1,6 @@
 # Retained archive layout
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="archive-relocation"></a>
 <a id="archive-relocation--archiving-runners-can-break-repository-lookup"></a>
@@ -11,11 +11,11 @@ The recorded failure or scope limit shows why archiving runners can break reposi
 <a id="archive-relocation--what-happened"></a>
 ## What happened
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 the prototype/archive workstream recorded the following evidence. These are its reported observations; this lessons workstream did not rerun the experiment.
 
 Fixed-depth parent lookups point into `archive/history/` after relocation; aliases do not help when a runner resolves its path or changes to its physical directory.
-Retained runners now locate the repository by `AGENTS.md` / git; canonical inputs and original commands remain at their existing paths.
-Evidence: `results/docs-archive-root-20261010.tar.gz` (six old/new-path controls; no census or KVM run); relocation rule: `AGENTS.md`, Git workflow.
+Retained runners now locate the repository by `CONTRIBUTING.md` / git; canonical inputs and original commands remain at their existing paths.
+Evidence: `results/docs-archive-root-20261010.tar.gz` (six old/new-path controls; no census or KVM run); relocation rule: `CONTRIBUTING.md`, Git workflow.
 
 The [October27 evaluation consolidation](../archive/experiments/org-20261027/evaluation/analysis.md) catches a related launch-layout dependency: current census modules become libraries, while the regression framework overlays them into a historical tree that still executes script files. Preserve that historical entry protocol in its generated overlays and retain the shared argument helper. A real host subprocess control verifies that the archived controller enters exactly once; no compiler or KVM rerun is implied. The initial help/report readbacks also retain their fixed-depth scratch-root failures and corrected repository-location setup.
 
@@ -32,7 +32,7 @@ Keeping physical-path assumptions is cheap but breaks archived launchers. Search
 <a id="archive-relocation--decision-and-rule-location"></a>
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+The existing rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
 
 Prototype work is listed in [implementation.md](../../docs/implementation.md); native/host controls do not establish compiled component execution.
 
@@ -55,7 +55,7 @@ inputs. This follow-up repaired navigation; no compiler or KVM run occurred.
 
 On 2026-10-10 the H1 consolidation check found a newly published [data report](../history/data/docs-cleanup-overflow-lesson-index-20261010.tar.gz.md) copied links from an archived lessons index verbatim. Those relative targets now resolved below the data-report directory, and one target named a deleted detailed DMTCP lesson. The report had been published by [b1302b2c](https://github.com/eunomia-bpf/ebpfos/commit/b1302b2c6146ee87fbb6046edec60542fac96bd3). Current lesson links now use the report's actual relative base; the consolidated item links its [immutable original](https://github.com/eunomia-bpf/ebpfos/blob/4505a83a/docs/lessons/dmtcp-shared-result-mapping.md). The [existing CSV](../history/data/docs-cleanup-overflow-lesson-index-20261010.tar.gz.001.csv) retains the original extracted strings unchanged. No raw output was created, deleted or rerun for this navigation repair.
 
-Relocated source excerpts can contain meaningful historical text and unusable live navigation at once. Updating rendered targets costs a small documentation change; retaining immutable originals preserves the old evidence without recreating retired files. Treating every copied relative URL as current breaks navigation, while changing the extracted source records would alter the archival observation. This repair affects report readability, not source semantics, verifier admission or performance; [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns preservation of the actual observations.
+Relocated source excerpts can contain meaningful historical text and unusable live navigation at once. Updating rendered targets costs a small documentation change; retaining immutable originals preserves the old evidence without recreating retired files. Treating every copied relative URL as current breaks navigation, while changing the extracted source records would alter the archival observation. This repair affects report readability, not source semantics, verifier admission or performance; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns preservation of the actual observations.
 
 The same presentation defect recurred in the [reader refresh c5904522](https://github.com/eunomia-bpf/ebpfos/commit/c59045221), after [a69ec0f1](https://github.com/eunomia-bpf/ebpfos/commit/a69ec0f19) had repaired it. The regenerated report again copied the four relative lesson targets, including the consolidated DMTCP item. The H1 committed-link check caught the recurrence; the rendered links were repaired again, and the adjacent CSV's bytes were checked unchanged. Inference: regenerating a report from historical extracted strings can undo a presentation-only repair, so refreshed rendered links need resolving from their actual directory. This remains a navigation fix, with no new execution, data collection or compiler policy. [Affected report](../history/data/docs-cleanup-overflow-lesson-index-20261010.tar.gz.md).
 
@@ -98,7 +98,7 @@ An archive can retain every original file while its member names start below the
 <a id="archive-member-root-versus-filesystem-path--what-happened"></a>
 ## What happened
 
-On 2026-10-10, [630cd336](https://github.com/eunomia-bpf/ebpfos/commit/630cd336fa3a45085e694b58c3fdc88716b5ebea) recorded a first validation lookup with an extra `results/` prefix. KeyError left raw intact. Correcting the lookup to the explicit tar root verified byte equality before raw-directory deletion. The [five-row CSV](../archive/experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) records the 89-file, 2,155,494-byte archive `results/u-typed-pointer-stores-20261010.tar.gz`, earlier pushed analysis/extract commit `2fd4a2c87`, and removal of two rejected lane-owned builds. It reports no canonical input copied or deleted. The original lookup traceback is not reproduced in that CSV; this lesson attributes the failure to its retained retirement record, rather than inventing a fuller diagnostic.
+On 2026-10-10, [630cd336](https://github.com/eunomia-bpf/ebpfos/commit/630cd336fa3a45085e694b58c3fdc88716b5ebea) recorded a first validation lookup with an extra `results/` prefix. KeyError left raw intact. Correcting the lookup to the explicit tar root verified byte equality before raw-directory deletion. The [five-row CSV](../archive/experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) records the 89-file, 2,155,494-byte archive `results/u-typed-pointer-stores-20261010.tar.gz`, earlier pushed analysis/extract commit `2fd4a2c87`, and removal of two rejected workstream-owned builds. It reports no canonical input copied or deleted. The original lookup traceback is not reproduced in that CSV; this lesson attributes the failure to its retained retirement record, rather than inventing a fuller diagnostic.
 
 The same representation trap recurred in WK's [packed-cache readback and adjacent CSV](../history/wk-runs/wk-20261010T110731Z-packed-cache-restore.md). Its first host audit opened `results/wk-20261010T110731Z/compile/0/assembly-requirements.gz`, but the completed compile phase had bundled that payload into `compile.zip` as `0/assembly-requirements.gz`. Raw `packed-cache-restore/audit-first.py.gz` and `audit-first.log.gz` retain the `FileNotFoundError`. Corrected member-relative ZIP reads compare all four arms' 17,056 files against actual parent objects, units and stage logs; no compiler/KVM calls or archive expansion are needed. The evidence was retained until the successful readback and publication.
 
@@ -112,12 +112,12 @@ The recorded filesystem prefix was outside the archive's explicit member root. T
 
 - **Use the original filesystem path unchanged:** convenient, but fails this actual member lookup and cannot establish archival equality.
 - **Expand/copy an archive to recreate the path:** costs shared disk and adds cleanup work without improving compiler semantics or stock admission; it is unnecessary for member validation.
-- **Resolve from the explicit member root and compare retained bytes:** the successful choice preserves evidence without expansion. It costs a small reader correction and byte-validation work, protects this observed evidence-loss risk, and fits [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence). No verifier or kernel performance result follows.
+- **Resolve from the explicit member root and compare retained bytes:** the successful choice preserves evidence without expansion. It costs a small reader correction and byte-validation work, protects this observed evidence-loss risk, and fits [CONTRIBUTING.md](../../CONTRIBUTING.md). No verifier or kernel performance result follows.
 
 <a id="archive-member-root-versus-filesystem-path--decision-and-rule-location"></a>
 ## Decision and rule location
 
-The [retirement record](../archive/experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) owns the corrected lookup outcome. [AGENTS.md](../../AGENTS.md#execution-evidence) owns publication before raw deletion; this lesson adds no identity gate or compiler rule. The unsafe typed-store candidate remains a separate [read-facts lesson](typed-store-read-facts.md).
+The [retirement record](../archive/experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) owns the corrected lookup outcome. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns publication before raw deletion; this lesson adds no identity gate or compiler rule. The unsafe typed-store candidate remains a separate [read-facts lesson](typed-store-read-facts.md).
 
 <a id="archive-member-root-versus-filesystem-path--notice-it-early"></a>
 ## Notice it early
@@ -186,13 +186,13 @@ promoting archive contents into a proof.
 
 The reporting reader streams the observed `guest-logs` archive formats and
 preserves member coordinates. The corrected data analysis cites its extract;
-[AGENTS.md Execution evidence](../../AGENTS.md) owns publication and raw
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns publication and raw
 retirement. No product admission check or compiler rule follows.
 
 <a id="nested-guest-log-archives--notice-it-early"></a>
 ## Notice it early
 
-When reviewing a directory, list its nested guest-log archive before deciding that the console is the complete evidence. Keep the original transport failure alongside the recovered outcomes. [Execution evidence](../../AGENTS.md) owns publication and raw retirement; this lesson adds no admission rule.
+When reviewing a directory, list its nested guest-log archive before deciding that the console is the complete evidence. Keep the original transport failure alongside the recovered outcomes. [Execution evidence](../../CONTRIBUTING.md) owns publication and raw retirement; this lesson adds no admission rule.
 
 Compare selected case/result lines against a separately streamed workload
 member before declaring extraction complete. Distinguish transport recovery,
@@ -262,7 +262,7 @@ Keeping all raw protects recoverability at substantial shared-disk cost. Retaini
 <a id="compact-archive-lost-report-metadata--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[WK retention](../../tools/eval/whole_image/retention.py) owns the compact metadata list, and [WK evidence](../../tools/eval/whole_image/evidence.py) reads live or archived inputs. [AGENTS.md Execution evidence](../../AGENTS.md) owns publication before deletion. Published incomplete observations remain explicitly incomplete after archival.
+[WK retention](../../tools/eval/whole_image/retention.py) owns the compact metadata list, and [WK evidence](../../tools/eval/whole_image/evidence.py) reads live or archived inputs. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns publication before deletion. Published incomplete observations remain explicitly incomplete after archival.
 
 <a id="compact-archive-lost-report-metadata--notice-it-early"></a>
 ## Notice it early
@@ -294,12 +294,12 @@ Inference: archive extraction was treated as unordered retention rather than rep
 <a id="archive-overlay-order--options-and-trade-offs"></a>
 ## Options and trade-offs
 
-Full archives are simpler to restore but duplicate large outputs. Base-plus-delta retention saves disk and requires ordered reconstruction and checks against actual previously recorded objects. A gzip integrity check detects transport damage but cannot detect a valid older payload. The hash comparison here catches an observed substitution bug; it is experiment verification, not a new admission signature or product provenance gate. It preserves source/stock measurements under [AGENTS.md](../../AGENTS.md) and [Design Measurement](../../docs/design.md), with archive effort but no runtime performance claim.
+Full archives are simpler to restore but duplicate large outputs. Base-plus-delta retention saves disk and requires ordered reconstruction and checks against actual previously recorded objects. A gzip integrity check detects transport damage but cannot detect a valid older payload. The hash comparison here catches an observed substitution bug; it is experiment verification, not a new admission signature or product provenance gate. It preserves source/stock measurements under [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Measurement](../../docs/design.md), with archive effort but no runtime performance claim.
 
 <a id="archive-overlay-order--decision-and-rule-location"></a>
 ## Decision and rule location
 
-The reconstruction was corrected before loading. [Implementation disk policy](../../docs/implementation.md) requires compressed raw output and canonical inputs used in place; [AGENTS.md](../../AGENTS.md) requires honest actual compiler/verifier identities. The observed overlay error is repaired.
+The reconstruction was corrected before loading. [Implementation disk policy](../../docs/implementation.md) requires compressed raw output and canonical inputs used in place; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest actual compiler/verifier identities. The observed overlay error is repaired.
 
 <a id="archive-overlay-order--notice-it-early"></a>
 ## Notice it early

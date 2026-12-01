@@ -76,6 +76,6 @@ built stock kernel. Raw:`results/rt-policy-effect-fork-20261018-01/`,at
 Exact source/guest closures,controllers,commands and all observations are in
 `inputs.zip`,`outputs.zip` and`preceding-replay.zip`. Expanded owned duplicates
 retire after this evidence is pushed;canonical inputs and two RT build roots
-remain. No operator or lane was awaited.
+remain. No operator or workstream was awaited.
 
 After `15a5ec80a` was pushed,[retirement](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/retirement.csv) removed 259 completed raw/build files/122,191,872 allocated bytes. Inventory and retained hashes were persisted before deletion. No live reader or foreign path was removed;all12 retained canonical/archive/image paths stay hash-identical and all six replay ZIPs pass CRC. Expanded raw citations above are historical;exact replay archives and two RT build roots remain.

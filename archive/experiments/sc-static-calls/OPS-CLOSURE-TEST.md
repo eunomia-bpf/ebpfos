@@ -33,4 +33,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/sc-object-effects-kvm-20261007`, `results/sc-object-effects-kvm-20261007/`, `results/sc-object-effects-20261007/`, `results/sc-field-effects-kvm-final-20261007/`.
 
-[Full technical record and rounds](../../history/2026-10-10-sc-static-calls-rounds.md#ops-closure-test).
+Full technical record and rounds.

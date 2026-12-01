@@ -1,6 +1,6 @@
 # sc-addressable-effects-20261010
 
-Recorded 2026-10-10 from `results/sc-addressable-effects-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-addressable-effects-20261010`. Run date 2026-10-10 (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc addressable effects 20261010. The commands, tables and diagnostics below define the recoverable scope.
 
@@ -30,4 +30,4 @@ This review streamed the retained raw again after the reader correction. It repl
 
 CSV extracts: [sc-addressable-effects-20261010.001.csv](sc-addressable-effects-20261010.001.csv), [sc-addressable-effects-20261010.002.csv](sc-addressable-effects-20261010.002.csv), [sc-addressable-effects-20261010.003.csv](sc-addressable-effects-20261010.003.csv), [sc-addressable-effects-20261010.004.csv](sc-addressable-effects-20261010.004.csv).
 
-The SC lane subsequently archived the completed comparison. Its [archive analysis](sc-addressable-effects-20261010.tar.gz.md) and adjacent CSVs include the after measurements and controls; this directory record retains the earlier inspection snapshot. Raw availability is recorded in the inventory.
+The SC workstream subsequently archived the completed comparison. Its [archive analysis](sc-addressable-effects-20261010.tar.gz.md) and adjacent CSVs include the after measurements and controls; this directory record retains the earlier inspection snapshot. Raw availability is recorded in the inventory.

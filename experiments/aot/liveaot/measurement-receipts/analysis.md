@@ -47,7 +47,7 @@ per-definition causes. Full real AOT transaction qualification remains pending.
 The additional real KVM receipts under
 `results/live-scope/current-rungs/packed-tiers-qualified/` carry the existing
 compiler-derived `retired_init_text` reason alongside each loaded init copy.
-The scope lane ran the same three KVM tier cases (37.34 seconds); this
+The scope workstream ran the same three KVM tier cases (37.34 seconds); this
 measurement step replays those receipts without a new guest.
 
 A source definition whose every copy is positively loaded and compiler-confirmed

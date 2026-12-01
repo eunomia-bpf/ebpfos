@@ -1,6 +1,6 @@
 # proto-native-dispatch-hot-position-20261010-retry
 
-Recorded 2026-10-10 from `results/proto-native-dispatch-hot-position-20261010-retry`. Run date 2026-10-10 (name); lane PROTO; stored allocation 2,965,504 bytes.
+Recorded 2026-10-10 from `results/proto-native-dispatch-hot-position-20261010-retry`. Run date 2026-10-10 (name); workstream PROTO; stored allocation 2,965,504 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

@@ -68,7 +68,7 @@ Of the 42 functions clearing their pointer rejection, four verify. The remaining
 38 next fail native_call_contract (20), field_authority (12), return_abi (5),
 and one incomplete diagnostic. `__reserve_bp_slot` stays trusted with error -13
 and no terminating diagnostic after instruction 29; it is not counted as verified.
-VERIFY's native-call contracts and the other lanes' rules are unchanged.
+VERIFY's native-call contracts and the other workstreams' rules are unchanged.
 
 | Remaining first rejection | Before | After |
 | --- | ---: | ---: |
@@ -106,7 +106,7 @@ Actual admission claims above come from KVM loads.
 ## Setup limits, follow-up and cleanup
 
 The two preceding argument pilots in `../argument-pilots/` yielded no newly
-verified function, so this step returned to retained globals, the lane's strongest
+verified function, so this step returned to retained globals, the workstream's strongest
 verified-gain mechanism. An external-linkage-only prototype was a no-op on native
 LTO's internal globals. Later source-only/composed-input trials lost existing
 assembly witnesses or their physical types; those partial runs are excluded.

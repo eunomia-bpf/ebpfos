@@ -82,7 +82,7 @@ contracts, complete F8 and whole-image admission remain open. Graph cost is
 unmeasured. Source protocol comparisons require both sides regenerated with
 the same producer. No kernel, verifier, JIT, runtime checker, tier, budget or
 ordinary call-path change is made. MEASURE owns program-context parity and
-coverage; the coordinator owns the full suite.
+coverage; the maintainer owns the full suite.
 
 Conclusion: one source assignment rule retains the value actually stored,
 and source logical edges preserve its sequencing through conditions. Unknown

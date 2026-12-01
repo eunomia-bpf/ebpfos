@@ -12,7 +12,7 @@ job, interface, static callers and remaining duplicate candidates for files in
 `tools/`, `runtime/`, `kernel/kernel/ebpfos/` and `tests/`, plus the root build
 and test entry points. Headers, registries, fixtures and adjacent documentation
 are included. [docs/code-map.md](../../../docs/code-map.md) explains how the modules
-in each area fit together. Neither file assigns code to lanes.
+in each area fit together. Neither file assigns code to workstreams.
 
 Host checks used Python pytest and clang/LLVM 18. The single build directory was
 `/workspaces/onecode-inputs/build`. Real x86-64 KVM runs used the shared guest
@@ -54,7 +54,7 @@ before guest launches. Raw output remains under `results/onecode-20261030/`.
 The CONFORM-016, CONFORM-018 and CONFORM-021 findings overlap the ONECODE helper
 merges and were not submitted twice. Candidate records retain the kept module,
 removed implementation and callers. Decisions and corrected ownership details
-are under `/workspaces/.agent-state/ebpfos-lanes/ONECODE/review/`.
+are under `/workspaces/.state/notes/ONECODE/review/`.
 
 Compile, package, verification, JIT and image-link consolidation remains with
 CLEANUP. The inventory marks its streaming file-hash duplicate accordingly. The short
@@ -133,7 +133,7 @@ measurement command was run by ONECODE.
 
 The approved copies now use the shared implementations, and callers retain
 their existing interfaces and focused behavior. The module inventory and code
-map describe the inspected source structure without code ownership by lane.
+map describe the inspected source structure without code ownership by workstream.
 The focused host and KVM controls pass. The completed shared full run failed
 outside these merges; its raw result is retained rather than reported as a
 pass. The additional compiler run was interrupted. These limits do not change

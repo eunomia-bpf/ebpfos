@@ -42,7 +42,7 @@ performance nor a newly applicable whole-image compiler repair.
 
 The archived control uses a valid 32-bit fragment and retains its refusal
 to supply the complete view. [Design Compilation/Verification](../../docs/design.md)
-owns source descriptions; [AGENTS.md](../../AGENTS.md) owns honest failures
+owns source descriptions; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures
 and source scope. The candidate remains withheld, without new product policy.
 
 ## Notice it early

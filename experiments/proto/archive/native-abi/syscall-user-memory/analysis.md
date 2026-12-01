@@ -47,7 +47,7 @@ lose partial prefixes/uncopied counts and cannot replace arbitrary Linux copies.
 [completed cases with printk-corrupted serial archive](../../../../../results/px3-syscall-user-memory-20261010-02).
 Runner suppresses console chatter/checks archive integrity. Image read in place;
 no canonical IR/BTF/image copy; scratch removed/raw compressed; no whole-image batch.
-[Full record and command](../../../../../archive/history/2026-10-10-proto-syscall-user-memory-rounds.md).
+Full record and command.
 [Prefix lesson](../../../../../archive/lessons/user-copy-partial-prefix.md);
 [residency lesson](../../../../../archive/lessons/user-memory-residency-and-sleeping.md).
 [Preservation audit](../../../../../results/docs-cleanup-syscall-user-memory-20261010.tar.gz).

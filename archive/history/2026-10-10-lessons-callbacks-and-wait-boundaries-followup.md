@@ -78,7 +78,7 @@ separates host success from a failed final BPF guest; repeated
 coverage. The [parameter-debug recovery](data/lk-parameter-debug-20261005.tar.gz.md)
 preserves optional-BTF fallback separately from accurate callable inventory
 and execution through a retired route. Existing producer lessons retain these
-recurrences. [M2's retirement handoff](2026-10-10-m2-busybox-set-rounds.md#call-abi-and-indirect-output-raw-retired--2026-10-10-1854-utc)
+recurrences. M2's retirement handoff
 records publication before deletion; LS deletes no raw.
 
 At this boundary [typed-store landing](data/u-typed-store-landing-20261010.md)

@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-btf-linkage-20261005.tar.xz](../../results/v-btf-linkage-20261005.tar.xz), [results/v-btf-parameter-20261005.tar.xz](../../results/v-btf-parameter-20261005.tar.xz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#btf-native-aliases).
+Full technical record and rounds.

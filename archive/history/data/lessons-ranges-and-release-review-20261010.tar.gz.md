@@ -1,12 +1,12 @@
 # lessons-ranges-and-release-review-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/lessons-ranges-and-release-review-20261010.tar.gz`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/lessons-ranges-and-release-review-20261010.tar.gz`. Run date 2026-10-10 (name); workstream LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
 From [docs/history/2026-10-10-lessons-ranges-and-release-followup.md](../../../docs/history/2026-10-10-lessons-ranges-and-release-followup.md):
 
-> The only new results directory is `results/lessons-ranges-and-release-review-20261010/`. Its eight gzip files retain source inventory, full delta bodies, changed-analysis scope, publication membership, the removal/check repair and documentation checks. Every gzip passes decompression/CRC checks; the adjacent CSV has 35 data rows, LF line endings and remains below 1 MB, with exact file/byte counts retained in it. Analysis and extract are committed and pushed before any retirement. This lane deletes no raw, copies no canonical IR/BTF/image, changes no product/kernel code and launches no compiler or KVM guest. All cited execution is owner-attributed. The fixed-source completed WK headline and held typed-store rollout retain their existing limits; subsequent work remains outside this source review.
+> The only new results directory is `results/lessons-ranges-and-release-review-20261010/`. Its eight gzip files retain source inventory, full delta bodies, changed-analysis scope, publication membership, the removal/check repair and documentation checks. Every gzip passes decompression/CRC checks; the adjacent CSV has 35 data rows, LF line endings and remains below 1 MB, with exact file/byte counts retained in it. Analysis and extract are committed and pushed before any retirement. This workstream deletes no raw, copies no canonical IR/BTF/image, changes no product/kernel code and launches no compiler or KVM guest. All cited execution is owner-attributed. The fixed-source completed WK headline and held typed-store rollout retain their existing limits; subsequent work remains outside this source review.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

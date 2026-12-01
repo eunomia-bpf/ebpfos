@@ -8,7 +8,7 @@
       "RUNG=04-isolation",
       "REV=3f6f716db1e8ced365b62fb84b1fd9a744b9640f",
       "JOBS=16",
-      "PYTHON=/workspaces/.agent-state/full-test/venv/bin/python",
+      "PYTHON=python3",
       "MAKEFILES=/workspaces/repository/verifier/tools/componentizer/effects/kops.mk",
       "KOPS_RUN=register-inline-ancestor-20261117",
       "sh",

@@ -63,7 +63,7 @@ Returning on an unrepresented address cheaply avoids a problematic dereference a
 
 ## Decision and rule location
 
-[Design P3/P4 and Not part of the design](../../../docs/design.md) excludes arena compatibility tiers; [AGENTS.md](../../../AGENTS.md) prohibits type-erasing repairs that hide verifier structure.
+[Design P3/P4 and Not part of the design](../../../docs/design.md) excludes arena compatibility tiers; [CONTRIBUTING.md](../../../CONTRIBUTING.md) prohibits type-erasing repairs that hide verifier structure.
 
 ## Notice it early
 

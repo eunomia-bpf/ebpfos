@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/m2-p-div64-merged-20261004/full-load/coverage.tsv`, `results/q-pointer-tags-20261005/cut-source-bodies.tsv`, `results/q-pointer-tags-20261005/primitive-kvm/`, `results/q-pointer-tags-20261005/canonical-reload/`.
 
-[Full technical record and rounds](../../../history/2026-10-10-p-planner-kop-pointer-tags-rounds.md#status).
+Full technical record and rounds.

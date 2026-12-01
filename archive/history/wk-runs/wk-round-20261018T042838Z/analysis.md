@@ -1,6 +1,6 @@
 # Measurement round: matched verifier movement, checked links and switching costs
 
-**Whole-image linked union2,927→3,035 (+108);213 witnessed (+0).** Fixed committed endpoints`29e4cab34`→`75f45ec1f55734d837969a459af6d926a33a2b0b`. [Every new name/source run](linked-delta.csv),[all secondary cuts](linked-scopes.csv),[context](context.csv). These are checked scoped lane cohorts,not3,035 jointly resident functions;the largest common cohort remains2,518. The new file-entry switching-cost study adds0 linked names.
+**Whole-image linked union2,927→3,035 (+108);213 witnessed (+0).** Fixed committed endpoints`29e4cab34`→`75f45ec1f55734d837969a459af6d926a33a2b0b`. [Every new name/source run](linked-delta.csv),[all secondary cuts](linked-scopes.csv),[context](context.csv). These are checked scoped workstream cohorts,not3,035 jointly resident functions;the largest common cohort remains2,518. The new file-entry switching-cost study adds0 linked names.
 
 Through fixed published batch36,**2,368 matched originals:compiled1325→1418;own-body admitted749→819 (77 gains/7 losses)**. [Every saved first stop/own and load PC](matched-functions.csv),[counts](matched-counts.csv),[admission changes](admission-changes.csv). This combines compiler and entry-preparation changes. The earlier d3897 baseline used prediction interfaces;the e98bb epoch preserves published source interfaces. Canonical inputs,image,configuration and limits agree,but this is not isolated compiler-rule credit. All-eBPF closure remains unmeasured. The active census continues beyond this snapshot.
 

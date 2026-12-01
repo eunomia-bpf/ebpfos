@@ -35,4 +35,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/m2-root-layout-20261003/merged/`, `results/s-busybox-constant-gep-20261003/selected/`, `results/s-busybox-constant-gep-20261003/enrich-full/`, `results/u-busybox-cmpxchg8-20261003/trace/executed-functions.tsv`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#lowered-context-geps).
+Full technical record and rounds.

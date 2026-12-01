@@ -31,7 +31,7 @@ unpublished shadow storage is another trade-off, measured by the earlier
 native rollback prototype; no relative performance was measured here.
 
 [Design replacement safety](../../docs/design.md) owns abstract-state preservation and
-rollback, and [AGENTS.md execution evidence](../../AGENTS.md) owns measured
+rollback, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns measured
 scope. This finding adds no product rule or verifier check. Notice it by
 injecting errors on both sides of journal initialization and checking old
 results and state after reopening access, rather than checking only that the
@@ -62,7 +62,7 @@ account of remaining writes before reopening access. The return-first
 control waits for the actual invocation and retains exclusion until recovery
 finishes. It establishes no cancellation generation protocol, recovery after
 owner death, repeated aborts or general latency bound. Design replacement
-safety and AGENTS.md remain the rule locations; no product rule is added.
+safety and CONTRIBUTING.md remain the rule locations; no product rule is added.
 
 ## A fresh cancellation check still preceded the store
 
@@ -119,7 +119,7 @@ The journal needs no generation word in this fixture; phase transitions add
 ownership states and abort can wait indefinitely for a stuck owner. No
 performance, owner-death recovery, phase reuse or simultaneous normal-access
 protocol is established. This extends the existing recovery lesson; design
-replacement safety and AGENTS.md retain the rules.
+replacement safety and CONTRIBUTING.md retain the rules.
 
 ## Two recovery calls consumed the same valid journal
 
@@ -149,7 +149,7 @@ The measured reservation uses the existing phase word and an atomic transition,
 with deferred competitors; no extra journal storage or performance claim.
 Owner death, phase reuse and general retirement remain open. This extends the
 existing recovery lesson rather than adding a separate rule; design replacement
-safety and AGENTS.md retain the requirements.
+safety and CONTRIBUTING.md retain the requirements.
 
 ## Old cleanup cleared a reused journal's new validity flag
 
@@ -179,7 +179,7 @@ before reopening needs no extra storage here; actual-return ordering also
 works. This measures two migrations on one unchanged object, not arbitrary
 epoch reuse, owner-death recovery or code retirement. No performance or
 production wait bound is established. This extends the same recovery lesson;
-design replacement safety and AGENTS.md retain the rules.
+design replacement safety and CONTRIBUTING.md retain the rules.
 
 ## A current recovery claim applied an earlier attempt's data
 
@@ -209,7 +209,7 @@ than another field. This protects the demonstrated association across ordered
 reuse; it does not establish concurrent journal snapshots, attempt wrap,
 owner-death recovery or general retirement. No performance or production wait
 bound is measured. This extends the existing recovery lesson; design replacement
-safety and AGENTS.md retain the requirements.
+safety and CONTRIBUTING.md retain the requirements.
 
 ## The saved counter and ownership word came from different attempts
 
@@ -240,7 +240,7 @@ data belongs to a later attempt. This needs no extra journal bytes here and
 establishes no general snapshot algorithm or performance result. Arbitrary
 field interleavings, attempt-number wrap, owner death and code retirement
 remain open. This extends the existing recovery lesson; design replacement
-safety and AGENTS.md retain the requirements.
+safety and CONTRIBUTING.md retain the requirements.
 
 
 ## Cancellation accepted a different prepared journal, October 12
@@ -260,7 +260,7 @@ The owner archives finished registration records before reusing the domain.
 This costs one retained journal and preparation storage, with no new ordinary
 source-call operation. The eight-trial differential and layout regression are
 finite private-domain evidence; owner-death recovery, general holders and code
-retirement remain open. Existing design safety and AGENTS.md own the rules.
+retirement remain open. Existing design safety and CONTRIBUTING.md own the rules.
 
 The [complete loaded entry-set migration](../archive/experiments/rt-component-runtime/entry-set-layout-analysis.md)
 extends retained transaction ownership from one descriptor to both entries of

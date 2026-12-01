@@ -24,7 +24,7 @@ An upstream callback helper can be useful when the actual count, callback state 
 
 ## Decision and rule location
 
-The recorded helper attempt was reverted; its unmeasured admission outcome remains historically unresolved. General faithful dynamic memory-operation admission remains **open**. Today's [Design Compilation, Execution and P4](../../docs/design.md) requires generic C++ lowering with all Linux effects preserved, including bounded re-entry where the runtime must finish unbounded source work. [AGENTS.md Safety invariant](../../AGENTS.md) keeps stock analyses and budgets unchanged. This history does not restore the retired Python provider/arena packer or create a new compiler gate. [Recorded withdrawal](https://github.com/eunomia-bpf/ebpfos/commit/328e783c3a1c9d72e0f4d4e6f5c55362e934d5fc).
+The recorded helper attempt was reverted; its unmeasured admission outcome remains historically unresolved. General faithful dynamic memory-operation admission remains **open**. Today's [Design Compilation, Execution and P4](../../docs/design.md) requires generic C++ lowering with all Linux effects preserved, including bounded re-entry where the runtime must finish unbounded source work. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps stock analyses and budgets unchanged. This history does not restore the retired Python provider/arena packer or create a new compiler gate. [Recorded withdrawal](https://github.com/eunomia-bpf/ebpfos/commit/328e783c3a1c9d72e0f4d4e6f5c55362e934d5fc).
 
 ## Notice it early
 

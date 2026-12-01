@@ -47,7 +47,7 @@ does not show component replacement, code retirement, BTF migration or eBPF
 admission. The native flag-changing syscall's 910–2510 ns is not a component
 switch latency.
 
-[Design P4 and restartable waits](../../docs/design.md) own faithful object reads and preserved progress; [AGENTS.md](../../AGENTS.md) owns evidence scope. The prototype retains one writer, one flag changer and unchanged native code/storage. It establishes no old-code reclamation, arbitrary concurrent history, restart reconstruction or product policy. [Recorded source decisions and limits](../../experiments/proto/archive/process-versions/sleeping-pipe-packet-mode/analysis.md).
+[Design P4 and restartable waits](../../docs/design.md) own faithful object reads and preserved progress; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. The prototype retains one writer, one flag changer and unchanged native code/storage. It establishes no old-code reclamation, arbitrary concurrent history, restart reconstruction or product policy. [Recorded source decisions and limits](../../experiments/proto/archive/process-versions/sleeping-pipe-packet-mode/analysis.md).
 
 ## Notice it early
 

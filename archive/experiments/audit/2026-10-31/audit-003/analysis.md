@@ -4,11 +4,11 @@
 
 Can shared test helpers be reused by actual input content, while preventing a later checkout edit or rebuild from replacing a helper already selected by another test?
 
-The operator approved AUDIT-003 and supplied the central failure log `/workspaces/.agent-state/full-test/20261031T0346Z.log`. The repair changes only the existing `tests/toolchain.py` builder, its focused tests and code-map entry.
+The maintainer approved AUDIT-003 and supplied the central failure log `/workspaces/.agent-state/full-test/20261031T0346Z.log`. The repair changes only the existing `tests/toolchain.py` builder, its focused tests and code-map entry.
 
 ## Setup
 
-Used `/workspaces/.agent-state/full-test/venv/bin/python` and clang++-18. Inspected the shared main checkout; pending edits can contribute to preprocessing. A content key describes the captured build inputs, not a claim that the whole checkout is committed or corresponds to one revision.
+Used `python3` and clang++-18. Inspected the shared main checkout; pending edits can contribute to preprocessing. A content key describes the captured build inputs, not a claim that the whole checkout is committed or corresponds to one revision.
 
 The builder hashes compiler identity, build options and relevant environment, linked library bytes, its own implementation and captured preprocessed translation units. Compiler-generated dependency lists supply content-based cache lookup; dependency timestamps no longer decide helper reuse. On a miss, compilation consumes captured `.ii` files and a captured libbpf archive. Published helper paths contain their content keys and remain distinct across versions. A dependency change during preparation prevents the fast-lookup record from associating the captured helper with later live contents; the successful helper itself is still returned. Existing helper and libbpf locks are reused; no new scheduling mechanism is added.
 
@@ -32,7 +32,7 @@ The separate no-debug reproduction retains its source and BPF objects under `/wo
 The requested command was:
 
 ```sh
-/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tools/aot/test_census.py tools/aot/test_recover_constants.py tools/aot/test_results.py tools/aot/test_source_imports.py tools/aot/test_symbols.py
+python3 -m pytest -q tools/aot/test_census.py tools/aot/test_recover_constants.py tools/aot/test_results.py tools/aot/test_source_imports.py tools/aot/test_symbols.py
 ```
 
 Both remaining failures are `test_native_direct_declaration_reaches_backend_without_source_di` in `tools/aot/test_source_imports.py`, for the void and i64 cases. Commit **9e23ad4b02**, `SECTION: describe native assembly declarations through the shared physical ABI writer`, introduced this test. It passes an object without `.BTF` to `native_functions`, whose existing interface enumerates BTF functions. The fresh-helper reproduction and section listing retain this error directly. No source-packager or native-reader change is included in AUDIT-003.

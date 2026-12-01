@@ -2,7 +2,7 @@
 
 This record retains distinct timing cohorts and diagnostic follow-ups. The latest OpenSSL/Git/bzip2 extension and matched cpu-clock sampling are below; results from different cohorts are not pooled.
 
-All ten guest archives completed between 2026-11-02 19:11:28 and 19:16:03 UTC, before the coordinator-declared 19:17-23:57 Workspace pause. The pause creates no guest failures in this cohort. All 170 case rows have rc=0; all 90 comparisons (17 cases plus console per pair) pass. Every complete set retains TSC before/after. Guest archive times, compact outputs and recorded host rusage/load are the execution evidence.
+All ten guest archives completed between 2026-11-02 19:11:28 and 19:16:03 UTC, before the maintainer-declared 19:17-23:57 Workspace pause. The pause creates no guest failures in this cohort. All 170 case rows have rc=0; all 90 comparisons (17 cases plus console per pair) pass. Every complete set retains TSC before/after. Guest archive times, compact outputs and recorded host rusage/load are the execution evidence.
 
 | Case | Native wall median [min,max] s | AOT wall median [min,max] s | Ratio of medians | Median paired ratio | Native user/system median s | AOT user/system median s |
 |---|---:|---:|---:|---:|---:|---:|

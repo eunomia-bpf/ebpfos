@@ -51,5 +51,5 @@ waiters, not arbitrary policies.
 Four exact printk notices split records 19, 23, 24; analysis records their
 removal only from its parsing view, including shutdown notices. Raw unchanged,
 untracked; image read in place; temporary executable/initramfs removed; no batch.
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-futex-unmapped-waiter-rounds.md).
+Full report/reproduction.
 [Preservation audit](../../../../../results/docs-cleanup-futex-unmapped-waiter-20261010.tar.gz).

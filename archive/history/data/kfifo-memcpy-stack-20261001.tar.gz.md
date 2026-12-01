@@ -1,6 +1,6 @@
 # kfifo-memcpy-stack-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/kfifo-memcpy-stack-20261001.tar.gz`. Run date 2026-10-01 (name); lane KFIFO; stored allocation 4,591,616 bytes.
+Recorded 2026-10-10 from `results/kfifo-memcpy-stack-20261001.tar.gz`. Run date 2026-10-01 (name); workstream KFIFO; stored allocation 4,591,616 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

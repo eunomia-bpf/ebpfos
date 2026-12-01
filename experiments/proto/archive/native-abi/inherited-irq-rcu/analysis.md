@@ -46,6 +46,6 @@ context storage, timing and outer protection remain outside compiled functions.
 [Raw compressed build/disassembly, console, seven verifier logs, summary and commands](../../../../../results/px3-inherited-irq-rcu-20261010-01).
 Runner checks archive/negative diagnostics. No canonical IR/BTF/image copies;
 temporary builds removed; verifier unchanged.
-[Full record and reproduction options](../../../../../archive/history/2026-10-10-proto-inherited-irq-rcu-rounds.md).
+Full record and reproduction options.
 [Inherited-protection lesson](../../../../../archive/lessons/inherited-protection-and-local-unlock.md).
 [Preservation audit](../../../../../results/docs-cleanup-inherited-irq-rcu-20261010.tar.gz).

@@ -7,14 +7,14 @@ whose source remains `f92017066aa8152615da341dd6edc55edebd2605`.
 Six missing index lines are added by hand. Two later owner publications are
 included only for indexing at `bf10d9595d97d3c7ea78448e06e64bd1f69a6e57`.
 No lesson/index generator, compiler build, verifier load or guest run is used
-by this review. Other lanes' work remains theirs.
+by this review. Other workstreams' work remains theirs.
 
 The adjacent [key data](2026-10-10-lessons-decoded-and-retried-followup.csv)
 records inventory, reading, publication and documentation-check counts. Raw
 review output is compressed under
 `results/lessons-decoded-and-retried-review-20261010/` and is retained.
 Historical experiment paths cited by lessons identify original runs, rather
-than asserting that another lane's retired raw is still available.
+than asserting that another workstream's retired raw is still available.
 
 ## Source and reading scope
 
@@ -83,7 +83,7 @@ The changed M2 paragraphs retain the completed `110731` baseline: 2,866
 admitted and 2,659 closure-complete of 20,965. Active `132432` is not a completed
 headline. Nested guest comparisons, fixture IDs, terminal debug-type size and
 writable extent remain distinct; historical table recipes are not current
-product generators. [M2 history](2026-10-10-m2-busybox-set-rounds.md),
+product generators. M2 history,
 [headerless tables](../lessons/headerless-result-tables.md),
 [nested guest archives](../lessons/retained-archive-layout.md#nested-guest-log-archives).
 
@@ -124,5 +124,5 @@ The eight compressed audit files pass gzip decoding, and the CSV is below 1 MB.
 
 No canonical IR, BTF or image is copied, and no raw result is deleted. The
 analysis and small CSV are committed and pushed before any future retirement,
-as required by [AGENTS.md](../../AGENTS.md). The index is edited one line at a
+as required by [CONTRIBUTING.md](../../CONTRIBUTING.md). The index is edited one line at a
 time; the removed Markdown-writing helper remains absent.

@@ -1,6 +1,6 @@
 # proto-xattr-resolve-20261014-01.tar.gz
 
-Recorded 2026-10-10 from `results/proto-xattr-resolve-20261014-01.tar.gz`. Run date 2026-10-14 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-xattr-resolve-20261014-01.tar.gz`. Run date 2026-10-14 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -10,7 +10,7 @@ From [experiments/proto/archive/native-abi/xattr-phase-functions/README.md](../.
 > `results/proto-xattr-phases-20261014-01/`, all compressed. The default source
 > is the retained selected extraction from `results/proto-xattr-resolve-20261014-01/source.bc.gz`;
 > `--source` accepts a path to that selected compressed module. This
-> consumed input must remain available. No lane build tree is created.
+> consumed input must remain available. No workstream build tree is created.
 
 Recorded command/input/tool observations:
 

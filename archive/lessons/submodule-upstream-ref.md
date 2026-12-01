@@ -16,7 +16,7 @@ Creating or switching to a matching branch would add repository changes without 
 
 ## Decision and rule location
 
-[AGENTS.md Git workflow](../../AGENTS.md) owns the pinned kernel and kernel-before-parent publication order. The observed ref was used without introducing a branch or another workflow policy. [Design KOperations](../../docs/design.md) owns the kernel change's meaning, separately from this push repair.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns the pinned kernel and kernel-before-parent publication order. The observed ref was used without introducing a branch or another workflow policy. [Design KOperations](../../docs/design.md) owns the kernel change's meaning, separately from this push repair.
 
 ## Notice it early
 
@@ -24,7 +24,7 @@ Inspect the submodule's actual branch and upstream before pushing. Confirm the k
 
 ## Related lessons
 
-[Shared checkout commits](../../docs/dev/lessons/shared-checkout-commits.md), [changed vmlinux](changed-vmlinux.md), [unlocked carry contract](unlocked-bit-carry-contract.md).
+Shared checkout commits, [changed vmlinux](changed-vmlinux.md), [unlocked carry contract](unlocked-bit-carry-contract.md).
 
 ## Cache-control publication recurrence, 2026-10-11
 

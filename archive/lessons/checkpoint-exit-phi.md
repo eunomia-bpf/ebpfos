@@ -37,7 +37,7 @@ Leaving the source loop unchanged avoids the defect but retains its stock proof-
 
 ## Decision and rule location
 
-The loop transformation repaired the actual edges and reran the cohort. [Implementation lane rules](../history/2026-10-25-implementation-before-organization.md) require repairing regressions before new rules; [Design Execution](../../docs/design.md) requires faithful bounded work. The observed PHI bug was repaired; general kernel continuation remains open.
+The loop transformation repaired the actual edges and reran the cohort. [Implementation workstream rules](../history/2026-10-25-implementation-before-organization.md) require repairing regressions before new rules; [Design Execution](../../docs/design.md) requires faithful bounded work. The observed PHI bug was repaired; general kernel continuation remains open.
 
 ## Notice it early
 

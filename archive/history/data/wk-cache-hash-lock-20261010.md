@@ -1,6 +1,6 @@
 # wk-cache-hash-lock-20261010
 
-Recorded 2026-10-10 from `results/wk-cache-hash-lock-20261010`. Run date 2026-10-10 (name); lane WK; stored allocation 20,480 bytes.
+Recorded 2026-10-10 from `results/wk-cache-hash-lock-20261010`. Run date 2026-10-10 (name); workstream WK; stored allocation 20,480 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -13,7 +13,7 @@ From [docs/history/2026-10-10-wk-cache-controls.md](../../../docs/history/2026-1
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

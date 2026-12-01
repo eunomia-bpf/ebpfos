@@ -25,7 +25,7 @@ Widening or wrapping the source signature could alter its ABI and would avoid te
 
 ## Decision and rule location
 
-The [scalar differential driver](../../tools/componentizer/whole_kernel/scalar_test_driver.cpp) accepts integer widths 1–64. [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own original-source comparison and honest setup failures. The diagnostic change adds no product admission condition.
+The [scalar differential driver](../../tools/componentizer/whole_kernel/scalar_test_driver.cpp) accepts integer widths 1–64. [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own original-source comparison and honest setup failures. The diagnostic change adds no product admission condition.
 
 ## Notice it early
 

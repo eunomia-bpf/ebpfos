@@ -19,7 +19,7 @@ An out-of-frame read at -513 rejects. The corrected expectation records stock
 behavior without changing semantics/budgets or treating admission as source
 initialization. Raw: `results/u-locked-bits-20261011/{stack-policy,r3-state}/`.
 
-[574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) records the CAP_PERFMON uninitialized-stack observation preserved in the original index. The [V round archive](../history/2026-10-10-v-verifier-rounds.md) retains actual load contexts and failures. This lesson is scoped to that kernel/privilege configuration; it is not a claim that all programs or kernels admit such reads.
+[574e3516](https://github.com/eunomia-bpf/ebpfos/commit/574e3516) records the CAP_PERFMON uninitialized-stack observation preserved in the original index. The V round archive retains actual load contexts and failures. This lesson is scoped to that kernel/privilege configuration; it is not a claim that all programs or kernels admit such reads.
 
 ## Root cause
 
@@ -40,7 +40,7 @@ Loading with the actual required privileges is honest but must report them. Redu
 
 ## Decision and rule location
 
-[AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) require real verifier identities and raw failures. [Design P4](../../docs/design.md) separately requires faithful lowering.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) require real verifier identities and raw failures. [Design P4](../../docs/design.md) separately requires faithful lowering.
 
 ## Notice it early
 

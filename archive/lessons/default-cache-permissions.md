@@ -16,7 +16,7 @@ Changing a shared home cache’s ownership affects other users and experiments. 
 
 ## Decision and rule location
 
-The historical reruns used local cache/environment paths. [AGENTS.md Git workflow](../../AGENTS.md) protects the shared checkout; [AGENTS.md Execution evidence](../../AGENTS.md) owns honest scope. Host dependency installation remains orchestration, separate from today’s C++ compiler and KVM execution.
+The historical reruns used local cache/environment paths. [CONTRIBUTING.md](../../CONTRIBUTING.md) protects the shared checkout; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest scope. Host dependency installation remains orchestration, separate from today’s C++ compiler and KVM execution.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # Scm rights lifetimes
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="px1-scm-rights-cycle-collection"></a>
 <a id="px1-scm-rights-cycle-collection--losing-the-last-external-descriptor-need-not-schedule-cycle-collection"></a>
@@ -141,7 +141,7 @@ Tracking only the creating task is simple but misses transferred ownership and f
 <a id="px1-scm-rights-cycle-inherited-mapping--decision-and-rule-location"></a>
 ## Decision and rule location
 
-Follow inherited mappings, files and future entries beyond the creating task. [Design Safety, type versions and object-bound views](../../docs/design.md) owns the obligation; [AGENTS.md](../../AGENTS.md) owns the native-versus-compiled evidence boundary. Parent unmap and queue collection do not rebind child operations. Full compiled ownership/migration remains open; the fixture adds no native coexistence route.
+Follow inherited mappings, files and future entries beyond the creating task. [Design Safety, type versions and object-bound views](../../docs/design.md) owns the obligation; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the native-versus-compiled evidence boundary. Parent unmap and queue collection do not rebind child operations. Full compiled ownership/migration remains open; the fixture adds no native coexistence route.
 
 <a id="px1-scm-rights-cycle-inherited-mapping--notice-it-early"></a>
 ## Notice it early
@@ -182,7 +182,7 @@ Waiting only for descriptors and read-body quiescence is cheap but misses future
 <a id="px1-scm-rights-cycle-mapped-reader--decision-and-rule-location"></a>
 ## Decision and rule location
 
-Effect ownership must include retained mapping hooks and their data. Removing queued references neither removes the VMA nor rebinds its methods. [Design Safety, type versions and per-process objects](../../docs/design.md) owns that obligation; [AGENTS.md](../../AGENTS.md) keeps native diagnostic results separate from compiled execution. This identifies a passive owner with no ordinary read-body entry, not a new native takeover route. Compiling and safely replacing the complete source closure remains open.
+Effect ownership must include retained mapping hooks and their data. Removing queued references neither removes the VMA nor rebinds its methods. [Design Safety, type versions and per-process objects](../../docs/design.md) owns that obligation; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps native diagnostic results separate from compiled execution. This identifies a passive owner with no ordinary read-body entry, not a new native takeover route. Compiling and safely replacing the complete source closure remains open.
 
 <a id="px1-scm-rights-cycle-mapped-reader--notice-it-early"></a>
 ## Notice it early
@@ -242,7 +242,7 @@ Treating exec entry or a task-view change as retirement is cheap and loses Linux
 <a id="px1-scm-rights-cycle-mapping-exec--decision-and-rule-location"></a>
 ## Decision and rule location
 
-Retain a mapping's original operations until its actual ownership ends; distinguish successful exec, returned early errors and fatal later errors. [Design Safety and per-process kernels](../../docs/design.md) owns effect removal, type epochs and object-selected methods; [AGENTS.md](../../AGENTS.md) owns faithful compilation and execution claims. This lesson records an obligation, not an implemented compiled effect ledger.
+Retain a mapping's original operations until its actual ownership ends; distinguish successful exec, returned early errors and fatal later errors. [Design Safety and per-process kernels](../../docs/design.md) owns effect removal, type epochs and object-selected methods; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns faithful compilation and execution claims. This lesson records an obligation, not an implemented compiled effect ledger.
 
 <a id="px1-scm-rights-cycle-mapping-exec--notice-it-early"></a>
 ## Notice it early
@@ -750,7 +750,7 @@ effect ledger, even when the enclosing receive reports incomplete ancillary
 delivery. Releasing the queued references cannot retire code still reachable
 through that prefix. This is an obligation under [design Components, data
 and versions](../design.md), not a newly implemented runtime ledger. The
-prototype preserves native Linux as the oracle under [AGENTS.md](../../AGENTS.md).
+prototype preserves native Linux as the oracle under [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 <a id="px1-scm-rights-partial-install--notice-it-early"></a>
 ## Notice it early
@@ -841,7 +841,7 @@ native diagnostic executes no eBPF or replacement; writers and control also
 retain native module code. It is a bounded observation rather than a proof
 for every receive error. [Analysis and retained raw path](../../experiments/proto/archive/process-versions/scm-rights-partial-peek/analysis.md).
 The obligation lives in [design Components, data and versions](../../docs/design.md);
-no eBPF ledger is implemented here. [AGENTS.md](../../AGENTS.md) owns faithful
+no eBPF ledger is implemented here. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns faithful
 execution scope and forbids promoting this native control to a safety proof.
 
 <a id="px1-scm-rights-partial-peek--notice-it-early"></a>
@@ -932,7 +932,7 @@ switching/performance choice. [Analysis and timing limits](../../experiments/pro
 Preserve peek's descriptor installations and queue duplication as separate
 effects under [design Components, data and versions](../../docs/design.md). No eBPF
 ledger or replacement mechanism is implemented by this control.
-[AGENTS.md](../../AGENTS.md) owns native differential evidence and prevents
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns native differential evidence and prevents
 promoting bounded observations to a retirement proof.
 
 <a id="px1-scm-rights-peek-owners--notice-it-early"></a>
@@ -1097,7 +1097,7 @@ coordination, not replacement cost or isolated reference operations.
 
 Keep queued file owners until their actual releases under [design Components,
 data and versions](../design.md). The native control implements no eBPF ledger
-or replacement protocol. [AGENTS.md](../../AGENTS.md) owns honest execution
+or replacement protocol. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution
 scope; complete compiled ownership/drain behavior remains open.
 
 <a id="px1-scm-rights-read-shutdown--notice-it-early"></a>
@@ -1185,7 +1185,7 @@ intervals are diagnostic coordination costs. [Timing/scope](../../experiments/pr
 
 Keep the socket file and queued files as distinct owner relationships under
 [design Components, data and versions](../../docs/design.md). The native prototype
-implements no compiled ledger or replacement protocol. [AGENTS.md](../../AGENTS.md)
+implements no compiled ledger or replacement protocol. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns source fidelity and actual execution evidence; full compiled drainage
 remains open.
 

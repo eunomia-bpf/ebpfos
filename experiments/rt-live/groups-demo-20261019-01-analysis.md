@@ -124,7 +124,7 @@ is recorded by71238d612. Failed guest staging will be retired after this report
 and extract are pushed.
 
 After857aa1dc7 is confirmed pushed,retire12,768 duplicate committed CSV/staging
-entries totaling1,728,036,495 bytes from this lane’s frozen build snapshot and
+entries totaling1,728,036,495 bytes from this workstream’s frozen build snapshot and
 failed guest staging. Keep original serial logs,all active code/image/source
 inputs,and the raw application evidence. Both RT roots are746MiB/877MiB.
 [Retirement summary](../../archive/experiments/rt-live/groups-demo-20261019-01-data/build-retirement.csv);full

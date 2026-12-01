@@ -63,6 +63,6 @@ retain their P7/P8 context obligations; this census invents no replacement
 entry protocol or new KOperation.
 
 Earlier attribution and measurements remain in the
-[technical record](../../archive/history/2026-10-10-p-asm-files-rounds.md#census).
+technical record.
 Current whole-image admission belongs to WK; its later native-boundary loads
 are not measurements of all-eBPF source closure.

@@ -19,4 +19,4 @@ choice and restores the original mappings before caching the ordinary task
 table. Queued work retains its separate snapshot. The repair's KVM retest
 is pending in the same experiment; the failure does not establish a general
 lifetime or paging proof. Repository work and evidence rules remain in
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).

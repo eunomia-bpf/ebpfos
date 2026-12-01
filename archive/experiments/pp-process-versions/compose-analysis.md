@@ -52,7 +52,7 @@ reuses the immutable bindings already owned by those files.
 Each cell has32 windows of1,024 calls through one loaded copy per version.
 View derivation, fd lookup, VMA binding and mm locking precede the timer. These
 are window averages, not syscall costs, individual-call tails or causal
-speedups. Other lanes share the host. Maximum compiled/native window averages
+speedups. Other workstreams share the host. Maximum compiled/native window averages
 are57.462/27.042ns per call. [Costs](compose-data/compose-costs.csv),
 [samples](compose-data/compose-samples.csv).
 

@@ -12,7 +12,7 @@ The source API did not match the selected kernel's register-state representation
 
 ## Options and trade-offs
 
-Reading the pin's actual definitions and offset helpers takes source-review effort and preserves the analysis boundary. Adding a guessed compatibility field or skipping an offset check could change safety semantics. Changing the kernel pin costs another image/configuration comparison without resolving the current rule. This is prototype maintenance, not a runtime optimization or alternate verifier; [AGENTS.md](../../AGENTS.md) and [Design Verification](../../docs/design.md) retain the generic-rule and unchanged-budget limits.
+Reading the pin's actual definitions and offset helpers takes source-review effort and preserves the analysis boundary. Adding a guessed compatibility field or skipping an offset check could change safety semantics. Changing the kernel pin costs another image/configuration comparison without resolving the current rule. This is prototype maintenance, not a runtime optimization or alternate verifier; [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Verification](../../docs/design.md) retain the generic-rule and unchanged-budget limits.
 
 ## Decision and rule location
 

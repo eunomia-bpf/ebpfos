@@ -51,7 +51,7 @@ raise budgets. No end-state implementation or performance gain was measured.
 ## Decision and rule location
 
 The prototype stays outside product code. [Design Compilation and KOperations](../../docs/design.md)
-owns source-faithful machine operations; [AGENTS.md](../../AGENTS.md) owns
+owns source-faithful machine operations; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns
 honest execution evidence. This result exposes a progress requirement, not a
 new verifier extension or authorization for arbitrary addresses. The typed
 extent, word-to-byte units and result ABI still need their existing proofs

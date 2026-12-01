@@ -38,7 +38,7 @@ Only a native C module and static C++17 client were built. QEMU 8.2.2
 vCPUs and 512 MiB. The guest reports Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63, SMP PREEMPT_DYNAMIC, built October 3
 with GCC `Ubuntu 13.3.0-6ubuntu2~24.04.1` and GNU ld 2.42. Host GCC/G++ are
-13.3.0 and ld is 2.42. This lane changed no test-kernel source. No eBPF,
+13.3.0 and ld is 2.42. This workstream changed no test-kernel source. No eBPF,
 verifier admission, component replacement, migration or code reclamation ran.
 
 Each case creates original and replacement reader/writer pairs with distinct

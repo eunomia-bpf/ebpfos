@@ -43,8 +43,8 @@
   },
   "central_regressions": {
     "central_run": "20261031T0346Z",
-    "lit_command": "/workspaces/.agent-state/full-test/venv/bin/python -c 'from lit.main import main; main()' -v tests/compiler/native-context-alignment.test",
-    "retention_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_image_native_retention.py::test_trusted_source_context_defers_target_binding_to_publication'",
+    "lit_command": "python3 -c 'from lit.main import main; main()' -v tests/compiler/native-context-alignment.test",
+    "retention_command": "python3 -m pytest -q 'runtime/tests/test_image_native_retention.py::test_trusted_source_context_defers_target_binding_to_publication'",
     "raw": "results/verifier-call-sleepable",
     "attribution": {
       "alignment": "VERIFIER 4127ab9a92 stale expectation",
@@ -587,7 +587,7 @@
       "log": "results/verifier-callx-context/assigned-empty-union-rerun.log",
       "rc": "results/verifier-callx-context/assigned-empty-union-rerun.rc",
       "guest": "results/test-empty-union-abi-rerun/native_abi/native-entry-stack",
-      "command": "PYTEST_ADDOPTS='-q -m function_check -k test_stack_link' flock --close /workspaces/.agent-state/locks/make-test.lock make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python KERNEL_IMAGE=/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage GUEST_CONFIG=/workspaces/TEST-inputs/verifier-guest-cases.json RUN_ID=test-empty-union-abi-rerun"
+      "command": "PYTEST_ADDOPTS='-q -m function_check -k test_stack_link' flock --close /workspaces/.agent-state/locks/make-test.lock make kvm-test PYTHON=python3 KERNEL_IMAGE=/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage GUEST_CONFIG=/workspaces/TEST-inputs/verifier-guest-cases.json RUN_ID=test-empty-union-abi-rerun"
     }
   },
   "callx_publication_context": {

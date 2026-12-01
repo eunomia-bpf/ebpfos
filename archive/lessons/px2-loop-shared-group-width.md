@@ -76,7 +76,7 @@ Eight-step sharing combines a smaller body and smaller maximum inline tail, but 
 ## Decision and rule location
 
 The [prototype and extracts](../../experiments/proto/archive/loops/loop-shared-group-width/analysis.md) own the bounded placement comparison. [Design Compilation and Performance](../../docs/design.md) own faithful automatic lowering and measured native comparisons.
-[AGENTS.md](../../AGENTS.md) owns unchanged stock admission and real evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock admission and real evidence.
 No whole-kernel speed or WK gain follows. Aggregate checks do not prove every
 input, dynamic store event, fault or concurrent observation.
 

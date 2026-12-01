@@ -20,7 +20,7 @@ Parentheses repair this expression at tiny effort. Continuing to duplicate stock
 
 ## Decision and rule location
 
-[AGENTS.md safety invariant](../../AGENTS.md) prohibits the private verifier; [design P1/P2/P8](../../docs/design.md) requires compiled upstream verifier/JIT code. The old guard bug was repaired before that engine was retired. The local expression problem is closed; complete stock-admitted kernel closure remains **open** in [implementation.md](../../docs/implementation.md), and the separate `.text` -21 is not diagnosed or repaired by this commit. [complete September 20 repair](https://github.com/eunomia-bpf/ebpfos/commit/5d13a1e73128cb1d2445c48888be5a6033ce9b29).
+[CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits the private verifier; [design P1/P2/P8](../../docs/design.md) requires compiled upstream verifier/JIT code. The old guard bug was repaired before that engine was retired. The local expression problem is closed; complete stock-admitted kernel closure remains **open** in [implementation.md](../../docs/implementation.md), and the separate `.text` -21 is not diagnosed or repaired by this commit. [complete September 20 repair](https://github.com/eunomia-bpf/ebpfos/commit/5d13a1e73128cb1d2445c48888be5a6033ce9b29).
 
 ## Notice it early
 

@@ -25,7 +25,7 @@ Updating the report around the actual added cases costs modest orchestration eff
 
 ## Decision and rule location
 
-The historical report included the executed policy cases and retained smoke-scale scope. [AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own accurate run claims.
+The historical report included the executed policy cases and retained smoke-scale scope. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own accurate run claims.
 
 ## Notice it early
 

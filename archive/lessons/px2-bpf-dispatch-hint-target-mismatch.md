@@ -85,7 +85,7 @@ shared baselines, expected final fields, complete inputs/permutations, paired
 summaries and code/proof data. Raw remains compressed at
 `results/proto-bpf-boolean-dispatch-cycles-20261010/`, including the seven
 executed sources, full KVM serial/archive, verifier/code output and separately
-saved post-run inspection. Existing rules live in [AGENTS.md](../../AGENTS.md)
+saved post-run inspection. Existing rules live in [CONTRIBUTING.md](../../CONTRIBUTING.md)
 and [design P4/P6](../../docs/design.md); this adds no product rule.
 
 ## Notice it early

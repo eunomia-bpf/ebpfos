@@ -20,7 +20,7 @@ Ignoring the consumer's disagreement is cheap but can invent or lose a contract.
 
 ## Decision and rule location
 
-The compiler made recovered signatures and parameter nodes consistent and checked emitted BTF plus repeat stability. [Design types/layouts](../../docs/design.md) owns real callable contracts; [AGENTS.md](../../AGENTS.md) owns honest evidence. The reproduced inconsistency was fixed; missing imports and general source closure remain **open**.
+The compiler made recovered signatures and parameter nodes consistent and checked emitted BTF plus repeat stability. [Design types/layouts](../../docs/design.md) owns real callable contracts; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence. The reproduced inconsistency was fixed; missing imports and general source closure remain **open**.
 
 ## Notice it early
 

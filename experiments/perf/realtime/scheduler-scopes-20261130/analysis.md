@@ -27,7 +27,7 @@ Publication tier is reported from actual loaded_programs/execution_tier;
 a trusted load establishes execution, not verification. No result
 selection predicate, quiet-host requirement or unchanged rerun is added.
 
-The coordinator relocated the shared runner to tools/eval/workloads/realtime.py
+The maintainer relocated the shared runner to tools/eval/workloads/realtime.py
 with the prior experiment path retained as a symlink. This step extends that
 same canonical module; it does not create a second runner. Host preparation
 parses four generated shells and resolves 738 staged application/component

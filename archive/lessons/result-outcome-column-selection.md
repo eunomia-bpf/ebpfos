@@ -7,7 +7,7 @@ extract.
 
 ## What happened
 
-On 2026-10-10 [4e81a6f5](https://github.com/eunomia-bpf/ebpfos/commit/4e81a6f5) restored outcome distributions in nine retained M2 table extracts. This lane did not repeat the archive extraction.
+On 2026-10-10 [4e81a6f5](https://github.com/eunomia-bpf/ebpfos/commit/4e81a6f5) restored outcome distributions in nine retained M2 table extracts. This workstream did not repeat the archive extraction.
 
 The retained `results/m2-address-layout-round-20261007.tar.gz` contains a
 1,012-row `per-function.tsv` with `closure_compiled_admitted` and
@@ -46,7 +46,7 @@ The selector change is host reporting work, with no altered Linux behavior, stoc
 The selection lives in [results-records.py](../../scripts/results-records.py).
 Compare named outcome columns against the extracted counters, and check that
 each outcome distribution totals the table's recorded row count. Publication
-and raw retention remain governed by [AGENTS.md](../../AGENTS.md#execution-evidence).
+and raw retention remain governed by [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Notice it early
 

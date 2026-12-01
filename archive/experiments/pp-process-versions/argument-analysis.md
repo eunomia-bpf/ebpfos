@@ -58,7 +58,7 @@ The field policy's callback-plus-loop medians are:
 
 Each cell uses256 windows of1,024 calls and one loaded copy. These window
 averages are not individual-call tails, syscall costs, a causal speedup or a
-measurement of the cold check's cost. The shared host has concurrent lanes.
+measurement of the cold check's cost. The shared host has concurrent workstreams.
 All tails remain in [the cost CSV](argument-data/field-costs.csv).
 The60-byte ordinary caller prefix through its existing callback call remains
 identical, with no added version lookup or accounting instruction. All272

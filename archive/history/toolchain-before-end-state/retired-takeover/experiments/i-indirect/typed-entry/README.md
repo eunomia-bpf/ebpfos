@@ -1,6 +1,6 @@
 # Typed-export loader handoff
 
-Lane I's compiler fixes are `fbf1d53a` (standard `.text` typed export,
+Workstream I's compiler fixes are `fbf1d53a` (standard `.text` typed export,
 stock `fentry/<source>` admission root) and `d02a7f66` (live native-global
 `.ksyms` imports with LLVM-emitted extern BTF). Both preserve actual native
 argument/result types. No verifier change, ELF repair, Linux body rewrite or

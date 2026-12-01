@@ -65,7 +65,7 @@ provides neither faithful execution nor a valid stock-entry alternative.
 
 NMI nesting, cross-CPU concurrency and arbitrary source callbacks remain
 unmeasured. [Design Execution and context typing](../../docs/design.md) own the
-entry contract; [AGENTS.md](../../AGENTS.md) owns honest admission evidence.
+entry contract; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest admission evidence.
 This prototype diagnoses the specific entry/storage pair, without adding
 a product rule or proving all private-stack program types safe.
 

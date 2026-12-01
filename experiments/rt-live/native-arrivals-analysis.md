@@ -16,7 +16,7 @@ entry binding and cold transaction journal, with no per-function adapter.
 
 The original 8,459-entry image lacks the first required typed `seq_vprintf`
 import. RT builds the minimal image integration itself rather than waiting
-for another lane: combine the newer native source/registration with RT's exact
+for another workstream: combine the newer native source/registration with RT's exact
 L1 entry object, direct native bodies and 48 compiler-reserved entry sites.
 The initial aggregate mistakenly retained the old compiled registration
 object: its definition described 8,517 entries, but real KVM reported 8,459.

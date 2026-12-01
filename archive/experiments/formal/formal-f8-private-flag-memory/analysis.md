@@ -83,7 +83,7 @@ remain conservative. It establishes neither bounds nor reference/token
 ownership or lifetime. Complete F8 and whole-image admission remain open.
 Pointer-footprint closure and expanded graphs have unmeasured whole-image
 cost. No verifier, kernel, runtime checker, tier or ordinary call path changes.
-MEASURE owns coverage and program-context parity; the coordinator owns the
+MEASURE owns coverage and program-context parity; the maintainer owns the
 full suite.
 
 Conclusion: one typed source footprint rule now lets supported helper calls

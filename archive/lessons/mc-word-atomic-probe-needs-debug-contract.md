@@ -24,7 +24,7 @@ Retaining partial decisions costs little reporting work and preserves useful dia
 
 ## Decision and rule location
 
-The specific probe-context defect was repaired in the historical C++ classifier and regression. Complete faithful source-effect lowering and closure admission remain **open** under [Design Compilation/Verification](../../docs/design.md) and [implementation](../../docs/implementation.md). [AGENTS.md](../../AGENTS.md) owns honest compiler identities and missing execution evidence. The native/arena route is retired; the host repair earns no eBPF boot or BusyBox execution credit. [Delivered repair](https://github.com/eunomia-bpf/ebpfos/commit/98d9b24bbe040e3b3739cfd399e364c10077b464).
+The specific probe-context defect was repaired in the historical C++ classifier and regression. Complete faithful source-effect lowering and closure admission remain **open** under [Design Compilation/Verification](../../docs/design.md) and [implementation](../../docs/implementation.md). [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest compiler identities and missing execution evidence. The native/arena route is retired; the host repair earns no eBPF boot or BusyBox execution credit. [Delivered repair](https://github.com/eunomia-bpf/ebpfos/commit/98d9b24bbe040e3b3739cfd399e364c10077b464).
 
 ## Notice it early
 

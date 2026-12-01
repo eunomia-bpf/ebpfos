@@ -156,6 +156,6 @@ the CSV contains 35 data rows below 1 MB. Later prototypes are indexed without
 being counted as completed LS structures. These are documentation checks only.
 
 Content batches use explicit paths and commit/push on main; shared documents
-use owned hunks when another lane has pending edits. An initial GitHub pack-write
+use owned hunks when another workstream has pending edits. An initial GitHub pack-write
 failure during the literal batch was followed by a successful push. Analysis
 and CSV are pushed before any possible raw deletion; all review raw is retained.

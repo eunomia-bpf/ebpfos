@@ -39,8 +39,8 @@ observes RSP and updates that local. The current positive guest is Linux
 `7.1.8+ #10 SMP PREEMPT`, built October 30 at 14:56:54 UTC in the existing
 ASMJIT build directory. Its image is
 `/workspaces/asm-inputs/transport/alignstack.bzImage`. This focused image comes
-from the shared kernel checkout with other lanes' pending edits; it is not a
-clean source snapshot. Kernel commit `75dc2045cd` contains only this lane's
+from the shared kernel checkout with other workstreams' pending edits; it is not a
+clean source snapshot. Kernel commit `75dc2045cd` contains only this workstream's
 JIT change. The earlier guest remains the rejection baseline.
 
 The AOT control exports the JIT's objects, finishes their ELF records and links
@@ -76,7 +76,7 @@ MEASURE published the completed matching native24 compiler stage in
 `969b354843`, covering the configured full-LTO and non-LTO source inputs in
 its [compiler-stage report](../../../archive/experiments/measure/rungs/01-minimal-matched-source/2026-10-30/stages/compilation/analysis.md). Source, original native object and export
 guest now use the same captured cohort. This replaces the earlier mixed
-source8/guest23 setup whose private storage suffixes differed. This lane adds
+source8/guest23 setup whose private storage suffixes differed. This workstream adds
 no measurement or coverage numbers; the linked report owns those results.
 Verifier/JIT export and a complete matching AOT image remain separate, unfinished
 stages. The focused KVM controls above retain their recorded guest identities.
@@ -444,10 +444,10 @@ execution credit. Earlier full runs retained imports of concurrently removed sch
 or failed shared host tests. The latter failures pass a focused retry against
 current sources. The earlier compiler test log has no complete final result;
 the completed full invocation failed. It encountered an unused libbpf helper
-after another lane removed its final caller. That helper has since been
+after another workstream removed its final caller. That helper has since been
 removed in the shared tree; focused compiler retries establish the current
 result separately. It also exposed a dangling import and obsolete test during
-coordinator-approved preflight retirement (CONFORM-028). The saved-table
+maintainer-approved preflight retirement (CONFORM-028). The saved-table
 readers now live in their existing consumer, with the retired CLI test
 removed; its focused CLI test passes. The native layout-package control now
 checks that no synthetic padding or reservation globals are added, instead
@@ -459,7 +459,7 @@ current native-callback retries pass (`epoch-no-padding-retry.log` and
 `current-callback-retry.log`); storage and measurement recovery failures
 remain outside this compiler step. The subsequent own full retry was
 interrupted without a final result. Full-suite testing now belongs to the
-coordinator under the updated operator policy below.
+maintainer under the updated operator policy below.
 
 The initial accumulator pressure control overlapped the operand register with
 a clobber and produced an unusable native result. The corrected shared C
@@ -641,17 +641,17 @@ comparison in `results/asm/vector-operands-complete-kvm/`. The new observations
 are in [operand-results.csv](operand-results.csv), using the existing runner's
 CSV option; the earlier [results.csv](results.csv) stays below its file-size
 rule. Superseded compiler-source and old memory-control build outputs under
-this lane's input directory were removed; cited raw results remain intact.
+this workstream's input directory were removed; cited raw results remain intact.
 The [backend-outcome PoC](../../../archive/experiments/p-compiler/c5-backend-outcomes/analysis.md) also records the
 repaired ordinary rejection of unsupported custom operations.
 
-The coordinator owns full repository verification under the operator's updated
-October 30 policy: lanes run focused unit and KVM controls, commit and push;
-the coordinator runs the full suite centrally each hour and routes regressions.
+The maintainer owns full repository verification under the maintainer's updated
+October 30 policy: workstreams run focused unit and KVM controls, commit and push;
+the maintainer runs the full suite centrally each hour and routes regressions.
 The first completed shared run
 after recovery fails on stale integration fixtures and an independent storage
 expectation. Focused fixture repairs pass. The own full retry was interrupted
-without a final receipt, and no further lane full-suite run follows. GitHub
+without a final receipt, and no further workstream full-suite run follows. GitHub
 pushes work again and the earlier root and kernel commits are published. Pull
 still cannot rebase across the shared dirty checkout; current publication logs
 are `results/asm/backend-outcomes-{pull,push,kernel-push}.log`. The earlier

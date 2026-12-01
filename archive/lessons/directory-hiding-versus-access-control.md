@@ -16,7 +16,7 @@ Keeping presentation-only hiding is cheap and useful when no access restriction 
 
 ## Decision and rule location
 
-The historical documentation described readdir hiding without access-control credit. [Design P4](../../docs/design.md) owns Linux behavior; [AGENTS.md Safety invariant/Execution evidence](../../AGENTS.md) owns real safety properties and honest claims.
+The historical documentation described readdir hiding without access-control credit. [Design P4](../../docs/design.md) owns Linux behavior; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real safety properties and honest claims.
 
 ## Notice it early
 

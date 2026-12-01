@@ -18,7 +18,7 @@ Using the installed typed-attribute constructor is small control effort and pres
 
 ## Decision and rule location
 
-The actual construction lives in [test_object_types.cpp](../../tools/componentizer/static_calls/test_object_types.cpp). [AGENTS.md](../../AGENTS.md) owns honest preparation versus execution claims. No new product gate or verifier rule follows.
+The actual construction lives in [test_object_types.cpp](../../tools/componentizer/static_calls/test_object_types.cpp). [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest preparation versus execution claims. No new product gate or verifier rule follows.
 
 ## Notice it early
 

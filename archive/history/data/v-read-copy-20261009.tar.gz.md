@@ -3,7 +3,7 @@
 Raw: `results/v-read-copy-20261009.tar.gz`. Original CSV pages: [v-read-copy-20261009.tar.gz.001.csv](v-read-copy-20261009.tar.gz.001.csv), [v-read-copy-20261009.tar.gz.002.csv](v-read-copy-20261009.tar.gz.002.csv), [v-read-copy-20261009.tar.gz.003.csv](v-read-copy-20261009.tar.gz.003.csv).
 [Named table extract](v-read-copy-20261009.tar.gz.schema.csv) preserves every original schema line,
 source-defined fields and the previous analysis's technical observations.
-[Lane round history](../2026-10-10-v-verifier-rounds.md) retains the sequence.
+Workstream round history retains the sequence.
 This review ran no compiler, verifier or guest.
 
 | Rule | Functions newly admitted | Differential test / saved result |

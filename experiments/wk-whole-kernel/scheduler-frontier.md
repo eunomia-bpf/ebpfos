@@ -2,7 +2,7 @@
 
 **Linked in place:261/827 scheduler;364 whole-image.** Complete source814 compiled/310 own/82 closed leaves **553 compiled but unlinked:351 named rejects/92 unchecked/110 runtime obligations** after six additional logic links/zero trace-forwarders. The frozen source flags stay unchanged. [Current stops/PC/owners](../../archive/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked261/verifier-stops.md),[exact name join and uncompiled rank](../../archive/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-022753-linked261/analysis.md). Current364-cohort KVM observes66 scheduler/154 whole-image fixed-window bodies;0/6 arrivals observed,55 recursion misses. [Actual coverage](../eval/linked364/analysis.md). Per-call costs remainunmeasured.
 
-## One generic class per lane
+## One generic class per workstream
 
 | Lead | Class to take now | Class size | Required boundary |
 |---|---|---:|---|

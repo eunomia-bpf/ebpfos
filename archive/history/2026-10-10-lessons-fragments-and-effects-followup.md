@@ -7,14 +7,14 @@ whose source remains `e5511de6d35547b5889747198b18d875dd0a01a8`.
 Three individual lessons are completed and two related records extended.
 Six index omissions are restored by hand, including four later publications
 read only for indexing at `7f873580f91791496c68aa651cab3cfc47959a83`.
-No compiler, verifier or guest is run by this documentation lane.
+No compiler, verifier or guest is run by this documentation workstream.
 
 Raw documentation output is compressed under
 `results/lessons-fragments-and-effects-review-20261010/` and is retained.
 The adjacent [key CSV](2026-10-10-lessons-fragments-and-effects-followup.csv)
 records inventory, reading, publication and check counts. This analysis and
 extract are pushed before any future raw retirement. Historical raw named
-by other lanes retains its published availability limits.
+by other workstreams retains its published availability limits.
 
 ## Fixed-source reading and full-history coverage
 
@@ -28,7 +28,7 @@ whole-history coverage remains in the preceding review chain and the separate
 This continuation reads all 63 delta commit bodies and the complete prose of
 25 changed data analyses, comprising 264 paragraphs. It reads the complete
 era-owner, M2-history and idiom delta patch; relevant prototype reports and
-lessons; the complete design; repository rules and current lane status; the
+lessons; the complete design; repository rules and current workstream status; the
 global-fragment compiler patch; and changed assembly/cache and attribution
 records. It inventories 95 changed history/idiom paths. No design or idiom
 revision appears in this delta. Data INDEX/RETIREMENT membership is inventory,
@@ -103,7 +103,7 @@ completed WK `110731` join and published schema/retirement records, with active
 nullable-destination counterexample; this review changes no kernel gitlink,
 memory rule, verifier budget or admission headline.
 [SC preparation](data/sc-merge-dispatch-20261010.md),
-[M2 history](2026-10-10-m2-busybox-set-rounds.md),
+M2 history,
 [nullable destination](../lessons/nullable-reload-is-not-a-valid-write-destination.md).
 
 ## Separate publication membership and documentation checks
@@ -131,5 +131,5 @@ indexed once. Four removed structure records are read at historical revisions;
 two absent historical raw paths are recorded without asserting availability.
 Eight compressed review files are decoded for integrity and the CSV stays below
 1 MB. No canonical IR, BTF or image is copied and no raw is deleted.
-The index-writing helper remains removed; [AGENTS.md](../../AGENTS.md) owns
+The index-writing helper remains removed; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns
 evidence publication and the shared-checkout workflow.

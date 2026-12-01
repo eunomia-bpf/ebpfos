@@ -12,4 +12,4 @@ Two real four-vCPU KVM load batches completed. The preserved BusyBox trace used 
 
 The full record preserves identities, lost admissions, subsystem and first-failure tables, actual logs and every raw-evidence path. Open at this checkpoint: unmapped assembly and remaining load failures; no whole eBPF kernel execution was established.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#current).
+Full technical record and rounds.

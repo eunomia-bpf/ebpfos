@@ -57,7 +57,7 @@ Its panic, runner and exact failed initramfs remain in the report's raw path.
 ## Decision and rule location
 
 [Design Execution and Performance](../../docs/design.md) own faithful resumable steps
-and measured runtime cost; [AGENTS.md](../../AGENTS.md) owns execution evidence.
+and measured runtime cost; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence.
 The [native prototype](../experiments/proto/archive/loops/native-record-loop-reentry/README.md) supplies this bounded comparison; it implements no product continuation strategy. Keep paired medians, negative differences, complete workloads and code organization rather than promoting one step size to a rule.
 
 ## Related lessons

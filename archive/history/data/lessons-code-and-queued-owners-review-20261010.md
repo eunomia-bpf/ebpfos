@@ -1,6 +1,6 @@
 # lessons-code-and-queued-owners-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-code-and-queued-owners-review-20261010`. Run date 2026-10-10 (name); lane LESSONS; stored allocation 770,048 bytes.
+Recorded 2026-10-10 from `results/lessons-code-and-queued-owners-review-20261010`. Run date 2026-10-10 (name); workstream LESSONS; stored allocation 770,048 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

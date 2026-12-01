@@ -22,7 +22,7 @@ Valid maximum/maximum-plus-one controls cost little host setup and distinguish t
 
 ## Decision and rule location
 
-[AGENTS.md check hygiene/L1 invariant](../../AGENTS.md) and [design compiled runtime](../../docs/design.md) own real safety bounds. The old package/edge machinery is retired; its constants are not current architecture rules.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design compiled runtime](../../docs/design.md) own real safety bounds. The old package/edge machinery is retired; its constants are not current architecture rules.
 
 ## Notice it early
 

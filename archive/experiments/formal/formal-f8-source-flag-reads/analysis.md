@@ -76,7 +76,7 @@ return IRQ state, even when the original sequence is valid. No saved-state
 ownership, reference lifetime, complete F8 or whole-image admission claim
 follows. The existing Lean targets build without a new correspondence theorem.
 No verifier, kernel, runtime checker, tier or ordinary call path changes.
-MEASURE owns program-context parity and coverage; the coordinator owns the
+MEASURE owns program-context parity and coverage; the maintainer owns the
 full suite.
 
 Conclusion: RFLAGS reads now preserve the recorded context without granting

@@ -1,6 +1,6 @@
 # lessons-contracts-and-pending-state-review-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/lessons-contracts-and-pending-state-review-20261010.tar.gz`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/lessons-contracts-and-pending-state-review-20261010.tar.gz`. Run date 2026-10-10 (name); workstream LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -10,7 +10,7 @@ From [docs/history/2026-10-10-lessons-contracts-and-pending-state-followup.md](.
 > inventory, full delta bodies, changed-analysis reading scope, era-owner patches,
 > publication membership and checks remain untracked and retained. The adjacent
 > CSV extract records
-> small audit counts. This lane ran no compiler or KVM guest, copied no canonical
+> small audit counts. This workstream ran no compiler or KVM guest, copied no canonical
 > IR/BTF/image, changed no product code and deleted no raw. Execution statements
 > below cite each experiment owner's existing evidence.
 

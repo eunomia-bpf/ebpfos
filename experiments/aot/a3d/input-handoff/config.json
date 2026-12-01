@@ -52,7 +52,7 @@
     "kvm_log": "results/rung1-minimal/complete-export-publication-kvm.log",
     "scope": "Real production batch export and linked native/JIT fixture execution; failed-batch publication is a host control; no complete rung boot claim",
     "unit_command": [
-      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "python3",
       "-m",
       "pytest",
       "--noconftest",

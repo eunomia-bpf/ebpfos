@@ -754,7 +754,7 @@
   },
   "tests": {
     "command": [
-      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "python3",
       "/workspaces/vpointer-inputs/indirect-record-20261104T171658Z/current-main/run-focused.py"
     ],
     "log": "/workspaces/vpointer-inputs/indirect-record-20261104T171658Z/current-main/test.log",

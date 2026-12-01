@@ -53,7 +53,7 @@ stated comparison domain; this experiment times no calls.
 The [corrected tables](../history/data/v-pruned-integer-result-20261010.md) own
 the schema repair. The C++ [diagnostic driver](../../tools/componentizer/whole_kernel/scalar_test_driver.cpp)
 applies identical explicit scalar masks in both arms; these are no product
-lowering or restriction on independently checked bodies. [AGENTS.md](../../AGENTS.md)
+lowering or restriction on independently checked bodies. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns honest evidence scope.
 
 ## Notice it early

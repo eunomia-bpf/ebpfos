@@ -44,7 +44,7 @@ fit. [Failed attempts and corrected extraction](../history/data/proto-list-tree-
 ## Decision and rule location
 
 The retained comparison source uses `replaceOperandWith` and separate contexts.
-[AGENTS.md](../../AGENTS.md) owns honest failure retention; no new product rule
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failure retention; no new product rule
 or verifier extension is needed.
 
 ## Notice it early

@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-rcu-read-side-closure-20261007`, [results/v-rcu-read-side-closure-20261007.tar.gz (record)](../../archive/history/data/v-rcu-read-side-closure-20261007.tar.gz.md), `results/v-rcu-section-closure-20261007/`, `results/v-rcu-section-pipeline-tests-20261007/`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-read-side).
+Full technical record and rounds.

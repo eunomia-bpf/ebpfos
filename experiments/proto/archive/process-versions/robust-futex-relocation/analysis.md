@@ -29,4 +29,4 @@ Setup includes clocks, copy/list stores, requeue/empty-source wake check where a
 
 **Evidence:** [logs, identity, commands, analysis](../../../../../results/px1-robust-futex-relocation-20261010a). Stack-depth notice split record 25; analysis removes that exact notice only in parsing view, checks complete records; raw/partial summary unchanged. Existing image read in place; executable/initramfs removed. No whole-image batch.
 
-[Full report and reproduction](../../../../../archive/history/2026-10-10-proto-robust-futex-relocation-rounds.md). [Preservation audit](../../../../../results/docs-cleanup-robust-futex-relocation-20261010.tar.gz).
+Full report and reproduction. [Preservation audit](../../../../../results/docs-cleanup-robust-futex-relocation-20261010.tar.gz).

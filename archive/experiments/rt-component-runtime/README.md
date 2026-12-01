@@ -437,7 +437,7 @@ No new timing study is enabled by default; unsampled
 costs remain unavailable. [Framework-port evidence](../../../experiments/rt-live/framework-port-analysis.md)
 records the global and task migrations, initial failures and remaining gaps.
 
-# Component runtime lane
+# Component runtime workstream
 
 The first component is Linux's windowed min/max tracker:
 `minmax_running_min`, `minmax_running_max`, and `minmax_subwin_update`.
@@ -451,7 +451,7 @@ call these exports. Those callers are absent from the NET-disabled canonical
 configuration; this first test exercises the unchanged functions from a
 compiled test entry, rather than claiming admission of those callers.
 FIFO mutation/allocation and list/tree mutation are still incomplete in
-WK, so they would make this lane depend on remaining compiler work.
+WK, so they would make this workstream depend on remaining compiler work.
 
 Step 1 is measured in [the selection analysis](../../../experiments/rt-component-runtime/selection-analysis.md) and
 [CSV](../../../experiments/rt-component-runtime/selection.csv): 32,768 separate-native/compiled calls, with complete
@@ -809,7 +809,7 @@ The retained before run expects unavailable reactivation against the original
 runtime. Its snapshots preserve that API; the repaired runtime has no mode
 that selects the former behavior.
 
-The next loading step follows the operator's [current native-set plan](../../history/2026-10-28-native-set.md).
+The next loading step follows the maintainer's [current native-set plan](../../history/2026-10-28-native-set.md).
 The C++ ELF linker now leaves `.ksyms` function imports for libbpf/L1 while
 binding ordinary component imports to compatible compiled bodies. The selected
 Linux min/max provider and caller are separate BPF objects; the caller uses
@@ -2993,7 +2993,7 @@ applied transitions and rollback history, with actual entry-byte readbacks.
 `--sample-size N --count-only` enables the common removable observer without a
 timing study. Preparation refusals, native-entry refusals, observed calls and
 new admissions remain separate. Multi-name publication retains the interface's
-multiple switch points described above. This adds no lane-specific linker,
+multiple switch points described above. This adds no workstream-specific linker,
 workload fixture or KVM transport; legacy streaming snapshots retain batch mode.
 
 The generated batch replay marks rollback requests with the host receipt annotation

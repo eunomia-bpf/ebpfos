@@ -64,7 +64,7 @@ Faithful MC/section handling must retain the actual exception context under
 ## Decision and rule location
 
 P withheld the candidate and retained its zero-applicability probe.
-[Implementation lane rules](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster)
+[Implementation workstream rules](../history/2026-10-25-implementation-before-organization.md#current-phase-whole-image-batch-failures-fixed-by-cluster)
 own expected gain from WK rows; [design Compilation](../../docs/design.md) owns
 configured section semantics. Warning/terminal behavior and the remaining
 invalid-opcode context are still compiler obligations, not solved by this

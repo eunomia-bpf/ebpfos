@@ -94,7 +94,7 @@ release that context without splitting any component. Completed groups were
 retained across explicit same-run recovery. Controller interruptions and their
 reasons are in the raw `controller-attempts.json`; they are not compiler
 refusals. The recorded elapsed time is 11036.4 seconds across
-resumed controllers, including retries and concurrent-lane contention. It
+resumed controllers, including retries and concurrent-workstream contention. It
 excludes the initial separate unbounded extraction diagnostic and is not an
 isolated performance measurement.
 

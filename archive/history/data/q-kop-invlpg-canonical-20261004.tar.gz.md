@@ -1,6 +1,6 @@
 # q-kop-invlpg-canonical-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/q-kop-invlpg-canonical-20261004.tar.gz`. Run date 2026-10-04 (name); lane Q; stored allocation 103,919,616 bytes.
+Recorded 2026-10-10 from `results/q-kop-invlpg-canonical-20261004.tar.gz`. Run date 2026-10-04 (name); workstream Q; stored allocation 103,919,616 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

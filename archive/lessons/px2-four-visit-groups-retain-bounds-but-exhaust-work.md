@@ -63,7 +63,7 @@ fit [design Compilation/Verification/Measurement](../../docs/design.md).
 ## Decision and rule location
 
 This remains a prototype fact. [Design](../../docs/design.md) owns faithful compilation
-and the current verifier rules; [AGENTS.md](../../AGENTS.md) owns real execution
+and the current verifier rules; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real execution
 evidence. [The triple lesson](px2-three-visit-countdown-lost-count-relations.md)
 records the preceding count-relation gap. Neither successful native checks nor
 useful scalar bounds establish stock admission or CPU performance.

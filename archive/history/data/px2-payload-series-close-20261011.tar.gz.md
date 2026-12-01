@@ -1,6 +1,6 @@
 # px2-payload-series-close-20261011.tar.gz
 
-Recorded 2026-10-10 from `results/px2-payload-series-close-20261011.tar.gz`. Run date 2026-10-11 (name); lane PX2. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/px2-payload-series-close-20261011.tar.gz`. Run date 2026-10-11 (name); workstream PX2. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px2 payload series close 20261011. The commands, tables and diagnostics below define the recoverable scope.
 

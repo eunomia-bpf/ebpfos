@@ -821,7 +821,7 @@ unpublished shadow storage is another trade-off, measured by the earlier
 native rollback prototype; no relative performance was measured here.
 
 [Design replacement safety](../design.md) owns abstract-state preservation and
-rollback, and [AGENTS.md execution evidence](../../AGENTS.md) owns measured
+rollback, and [CONTRIBUTING.md](../../../CONTRIBUTING.md) owns measured
 scope. This finding adds no product rule or verifier check. Notice it by
 injecting errors on both sides of journal initialization and checking old
 results and state after reopening access, rather than checking only that the
@@ -852,7 +852,7 @@ account of remaining writes before reopening access. The return-first
 control waits for the actual invocation and retains exclusion until recovery
 finishes. It establishes no cancellation generation protocol, recovery after
 owner death, repeated aborts or general latency bound. Design replacement
-safety and AGENTS.md remain the rule locations; no product rule is added.
+safety and CONTRIBUTING.md remain the rule locations; no product rule is added.
 
 ## A fresh cancellation check still preceded the store
 
@@ -909,7 +909,7 @@ The journal needs no generation word in this fixture; phase transitions add
 ownership states and abort can wait indefinitely for a stuck owner. No
 performance, owner-death recovery, phase reuse or simultaneous normal-access
 protocol is established. This extends the existing recovery lesson; design
-replacement safety and AGENTS.md retain the rules.
+replacement safety and CONTRIBUTING.md retain the rules.
 
 ## Two recovery calls consumed the same valid journal
 
@@ -939,7 +939,7 @@ The measured reservation uses the existing phase word and an atomic transition,
 with deferred competitors; no extra journal storage or performance claim.
 Owner death, phase reuse and general retirement remain open. This extends the
 existing recovery lesson rather than adding a separate rule; design replacement
-safety and AGENTS.md retain the requirements.
+safety and CONTRIBUTING.md retain the requirements.
 
 ## Old cleanup cleared a reused journal's new validity flag
 
@@ -969,7 +969,7 @@ before reopening needs no extra storage here; actual-return ordering also
 works. This measures two migrations on one unchanged object, not arbitrary
 epoch reuse, owner-death recovery or code retirement. No performance or
 production wait bound is established. This extends the same recovery lesson;
-design replacement safety and AGENTS.md retain the rules.
+design replacement safety and CONTRIBUTING.md retain the rules.
 "
 proto-migration-journal-reuse-20261011-01/native/layouts.csv.gz,0,json,rows,0
 proto-migration-journal-reuse-20261011-01/native/layouts.csv.gz,0,json,columns.length,6

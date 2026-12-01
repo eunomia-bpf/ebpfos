@@ -2,7 +2,7 @@ snapshot,path,files,bytes
 before,.devcontainer,1,2050
 before,.gitignore,1,69
 before,.gitmodules,1,131
-before,AGENTS.md,1,3656
+before,CONTRIBUTING.md,1,3656
 before,Makefile,1,1614
 before,README.md,1,1470
 before,cmd,3,48655
@@ -20,7 +20,7 @@ before,TOTAL,60605,11403285569
 after,.devcontainer,1,2050
 after,.gitignore,1,69
 after,.gitmodules,1,131
-after,AGENTS.md,1,3656
+after,CONTRIBUTING.md,1,3656
 after,Makefile,1,1614
 after,README.md,1,1470
 after,cmd,3,48655

@@ -79,7 +79,7 @@ initial mixed shared-tree build failed on an incomplete-array `sizeof`; no
 execution from that build is claimed. The data-only build uses the real syscall
 extent. Failed setup and baseline logs remain available. Existing unit binding
 assertions now compare their table/slot/function contract while allowing the
-new offset metadata committed by the verifier lane.
+new offset metadata committed by the verifier workstream.
 
 Limits: the query derives paths from the supplied Source and Native image; it
 does not close unknown indirect targets or supply missing callers. Mutable

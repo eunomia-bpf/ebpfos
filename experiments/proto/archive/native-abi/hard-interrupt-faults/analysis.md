@@ -58,5 +58,5 @@ bytes and JIT disassembly. The admission failure remains in
 [CSV extract](measurements.csv) retains both runs' verdicts and all final
 native/compiled context, count, value and status records.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-hard-interrupt-faults-rounds.md).
+Full report/reproduction.
 [Cleanup audit](../../../../../results/docs-cleanup-hard-interrupt-faults-20261010.tar.gz); [CSV](cleanup-hard-interrupt-faults.csv).

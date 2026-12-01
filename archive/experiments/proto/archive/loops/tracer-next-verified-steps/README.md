@@ -40,7 +40,7 @@ valid 0/1. All source pointers and accesses lie in the allocated fixture.
 Native originals and observed clones match a separate fixture model on
 return and all input bytes.
 
-## Exact transformation for lane U
+## Exact transformation for workstream U
 
 Block numbers describe the source-order labels emitted by `shape.cpp`;
 they do not select a product rule. The sole loop has header
@@ -142,7 +142,7 @@ These are admission/execution results for bounded private observation
 storage. Scalar fixture addresses supply no proof for live typed objects
 or locking. Original admission, closure and BusyBox boot gains are **zero
 measured**. No verifier semantics or budgets change, no KOperation is built,
-and WK remains the only whole-image-run lane.
+and WK remains the only whole-image-run workstream.
 
 ## Reproduce
 

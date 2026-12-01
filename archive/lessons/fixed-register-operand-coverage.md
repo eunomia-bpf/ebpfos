@@ -27,7 +27,7 @@ Retaining the failing fixtures exposes the unsupported forms but prevents the ag
 
 ## Decision and rule location
 
-The historical suite excluded four forms and documented its scope. [Design machine lifting](../../docs/design.md) requires faithful interpretation of configured machine code; [AGENTS.md](../../AGENTS.md) owns honest limitations. **Open:** complete operand-form coverage, inferred from the retained restricted table rather than a new execution result.
+The historical suite excluded four forms and documented its scope. [Design machine lifting](../../docs/design.md) requires faithful interpretation of configured machine code; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest limitations. **Open:** complete operand-form coverage, inferred from the retained restricted table rather than a new execution result.
 
 ## Notice it early
 

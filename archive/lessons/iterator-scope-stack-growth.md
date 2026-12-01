@@ -4,7 +4,7 @@ Discovering additional eligible loops can increase compiler-owned storage enough
 
 ## What happened
 
-On 2026-10-05 [9f37180e](https://github.com/eunomia-bpf/ebpfos/commit/9f37180e) changed traversal from top-level loops to original source leaves. The [bounded-inner-loop report](../history/2026-10-10-p-planner-rounds.md#loop-inner-iterators) records the initial regression: separate iterator slots made `__zap_vma_range` exceed the BPF stack limit. Sharing one slot among disjoint leaf lifetimes, and a second slot only for two simultaneously live large-bound iterators, restored compilation. Seven thousand new native comparisons checked cleanup and non-overlap, alongside existing controls. Matching-image KVM replay stayed 791 emitted/22 admitted; all 22 admitted objects were byte-identical. The 18→19 running difference was an unchanged provider being called, not compiler gain. Raw: `results/p-inner-iterators-20261005.tar.gz`, including the initial failure and final correction.
+On 2026-10-05 [9f37180e](https://github.com/eunomia-bpf/ebpfos/commit/9f37180e) changed traversal from top-level loops to original source leaves. The bounded-inner-loop report records the initial regression: separate iterator slots made `__zap_vma_range` exceed the BPF stack limit. Sharing one slot among disjoint leaf lifetimes, and a second slot only for two simultaneously live large-bound iterators, restored compilation. Seven thousand new native comparisons checked cleanup and non-overlap, alongside existing controls. Matching-image KVM replay stayed 791 emitted/22 admitted; all 22 admitted objects were byte-identical. The 18→19 running difference was an unchanged provider being called, not compiler gain. Raw: `results/p-inner-iterators-20261005.tar.gz`, including the initial failure and final correction.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Keeping only top-level loops avoids the new frame cost but misses useful bounded
 
 ## Decision and rule location
 
-[Design Compilation and Execution](../../docs/design.md) require faithful compiled steps and source effects. [AGENTS.md](../../AGENTS.md) limits execution claims to real KVM evidence. The historical slot repair is a compiler technique, not a new repository rule.
+[Design Compilation and Execution](../../docs/design.md) require faithful compiled steps and source effects. [CONTRIBUTING.md](../../CONTRIBUTING.md) limits execution claims to real KVM evidence. The historical slot repair is a compiler technique, not a new repository rule.
 
 ## Notice it early
 

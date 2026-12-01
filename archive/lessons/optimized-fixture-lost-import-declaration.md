@@ -22,7 +22,7 @@ Preserving a fixture import neither grants pointer authority nor changes what th
 
 ## Decision and rule location
 
-The completed historical fixture retains the subject and keeps the failed preparation separate. This preparation defect is closed by those completed controls; actual compiled linking and publication remain open in [Design Loading and linking](../../docs/design.md). [AGENTS.md Execution evidence](../../AGENTS.md) owns the distinction between host diagnostics and KVM execution. No new product gate or test run is introduced by this review.
+The completed historical fixture retains the subject and keeps the failed preparation separate. This preparation defect is closed by those completed controls; actual compiled linking and publication remain open in [Design Loading and linking](../../docs/design.md). [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the distinction between host diagnostics and KVM execution. No new product gate or test run is introduced by this review.
 
 ## Notice it early
 

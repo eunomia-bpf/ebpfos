@@ -1,6 +1,6 @@
 # Open BusyBox native-boundary records
 
-Operator decision: [Open boundary for BusyBox](../../archive/history/2026-10-28-native-set.md#open-boundary-for-busybox-operator-decision-2026-10-14), `082fbdb88`. This is the boundary-generation step; **the scoped KVM result is pending the matching registered image**. The active whole-image `221458Z` batch retains its compiler, native list, image and limits. Do not queue this image for the full watcher until the scoped result is published.
+Maintainer decision: [Open boundary for BusyBox](../../archive/history/2026-10-28-native-set.md#open-boundary-for-busybox-operator-decision-2026-10-14), `082fbdb88`. This is the boundary-generation step; **the scoped KVM result is pending the matching registered image**. The active whole-image `221458Z` batch retains its compiler, native list, image and limits. Do not queue this image for the full watcher until the scoped result is published.
 
 The registration input is [native-boundary.def](native-boundary.def): **1,480 registration candidates**, generated from completed `wk-20261013T184705Z` verdicts. The measurement sources are the **1,012 executed functions plus 45 admitted support functions** reached through direct calls or closed indirect targets. Recursion stops at an unadmitted callee, which enters the list; every trace function also remains an independent measurement root. No function with recorded own-body admission enters the generated boundary. The prior trace counts are **65 own-body admitted, 60 closure-complete**; no new admission is claimed here.
 

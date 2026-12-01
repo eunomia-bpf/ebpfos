@@ -30,7 +30,7 @@
 
 [PoC8 matched cost/usefulness](../../../experiments/eval/agent-evolution/matched/analysis.md): same monotonic reader,three resident original/proposal pairs,310 matched within-guest fresh calls. Ordinary syscall medians are1.660/1.710/1.140µs native/unchanged/proposed;hot-switch/native-restoration API medians1.75/163.6ms remain separate from steady workload and lifecycle costs. Both boots pass4798 checks. Restoration and the changed call tail remain gaps;no isolated binding price or new component credit.
 
-Earlier bounded [chosen-process agent-evolution loop](../../../experiments/eval/agent-evolution/analysis.md): one ordinary memory predicate without an extension hook, two live processes, a measured keep decision and a resource-budget rollback. Three evaluation boots (native oracle, paired candidate, resource control) retain960,000 mprotect pairs and48 COW checks, plus three earlier diagnostics. This experimental TGID router adds a helper/typed load/branch;general process routing and isolated per-call cost remain open. The unified whole-image in-place count is maintained in the [cross-lane ledger](../../../experiments/wk-whole-kernel/linked-coverage/analysis.md);the earlier2,164 physical peak is diagnostic after native-text withdrawals. [Five research questions](../../../experiments/eval/agent-evolution/research-questions.csv). Coverage epochs now run at most twice daily.
+Earlier bounded [chosen-process agent-evolution loop](../../../experiments/eval/agent-evolution/analysis.md): one ordinary memory predicate without an extension hook, two live processes, a measured keep decision and a resource-budget rollback. Three evaluation boots (native oracle, paired candidate, resource control) retain960,000 mprotect pairs and48 COW checks, plus three earlier diagnostics. This experimental TGID router adds a helper/typed load/branch;general process routing and isolated per-call cost remain open. The unified whole-image in-place count is maintained in the [cross-workstream ledger](../../../experiments/wk-whole-kernel/linked-coverage/analysis.md);the earlier2,164 physical peak is diagnostic after native-text withdrawals. [Five research questions](../../../experiments/eval/agent-evolution/research-questions.csv). Coverage epochs now run at most twice daily.
 
 The [four-boot order control](agent-evolution/order-control/analysis.md) repeats the bounded keep decision in both original-first and candidate-first order:128 windows/2,560,000 protection pairs/128 COW checks/594 passing checks. Control timings remain visible;no per-call cost or new whole-image replacement credit is inferred.
 
@@ -1376,7 +1376,7 @@ JIT bytes and guest outputs: `results/ev-eval-20261016-01/` (untracked).
 | Safety | Invalid memory access and invalid binding rejected; stale update refused; workload failure restores 184 entries and recovery workload passes | [Safety](../../../experiments/eval/safety/analysis.md), [checks](../../../experiments/eval/safety/checks.csv) |
 | Usefulness | Ten optimized versions linked live, 319 fewer root-code bytes; runtime improvement unestablished | [Usefulness](../../../experiments/eval/usefulness/analysis.md), [versions](../../../experiments/eval/usefulness/versions.csv), [code](../../../experiments/eval/usefulness/code.csv) |
 
-The evaluated path is the operator-authorized native boundary and on-demand
+The evaluated path is the maintainer-authorized native boundary and on-demand
 linking stage in [native-set.md](../../docs/native-set.md). This is a partially
 replaced native Linux kernel. The image retains the historical 2,048-subprogram
 cap; upstream's cap is 256. Neither full scheduler execution nor admission with
@@ -1426,7 +1426,7 @@ the CSVs. Load timing includes libbpf and diagnostic-log output; switch timing
 includes request-map update, kernel operation and response readback. Neither
 is relabeled as pure verifier or instruction-patching time. Independent guests,
 small sample counts, source inputs/state, text placement, observer effects and
-other lanes' host activity preclude a causal speedup claim.
+other workstreams' host activity preclude a causal speedup claim.
 
 Owned build scratch is removed after these analyses and CSVs are pushed. Raw
 compressed evidence and small runtime artifacts remain under the cited result
@@ -1440,7 +1440,7 @@ After result commit `43dc44657` was pushed, the owned `ev-eval-20261016-06`
 build tree was removed. [Cleanup extract](../../../experiments/eval/union-cleanup.csv). Raw guest
 logs, sources, all 2,726 actually packaged component/manifest members and
 executed tools remain compressed and were byte-checked before deletion.
-No borrowed image, SDK, runtime input or other lane’s build was removed.
+No borrowed image, SDK, runtime input or other workstream’s build was removed.
 The initial cleanup publication reused the earlier follow-up CSV filename;
 repair commit `9e56abcde` restores that older extract byte-for-byte and names this
 cohort’s extract `union-cleanup.csv`. Both deletion records remain available.
@@ -1452,7 +1452,7 @@ The raw directory retains 1,932 actually packaged component/manifest members,
 174 guest tools, compiler scratch, compiler binaries, executed sources and
 all guest output. Archived members were byte-checked before deletion. The
 reusable candidate remains directly available under `candidate/`; no borrowed
-image, SDK, RT input or other lane's build was removed.
+image, SDK, RT input or other workstream's build was removed.
 
 After result commit `4c8ab2a0a` was pushed, the owned
 `ev-eval-20261016-08` build tree was removed: 4,833 files, 813,618,208 logical
@@ -1461,7 +1461,7 @@ The raw directory retains all guest outputs, failed-attempt serial logs,
 source snapshots and 4,616 actually packaged component/manifest members plus
 144 guest tools and the host build diagnostic. Archived members were
 byte-checked before deletion. No borrowed image, SDK, runtime input, earlier
-EV evidence or other lane's build was removed.
+EV evidence or other workstream's build was removed.
 
 After result commit `815190417` was pushed, the owned
 `ev-eval-20261016-09` build tree was removed: 3,281 files,
@@ -1471,7 +1471,7 @@ the failed descriptor-starved setup and archived-controller replay remain in
 `results/ev-eval-20261016-09/`. Its archives retain 2,593 actually
 packaged component/manifest members and 116 guest tools; each member
 was byte-checked before deletion. No borrowed image, SDK, runtime input,
-earlier EV evidence or other lane's build was removed.
+earlier EV evidence or other workstream's build was removed.
 
 After result commit `c999d6064` was pushed, the owned
 `ev-eval-20261016-10` build tree was removed: 186 files,
@@ -1480,7 +1480,7 @@ bytes. [Cleanup extract](../../../experiments/eval/state-cleanup.csv). The raw d
 KVM outputs, commands, executed sources, 64 actually packaged
 component/manifest members and 88 guest tools. Each archived member
 was byte-checked before deletion. Borrowed image/SDK/runtime inputs,
-earlier evidence and other lanes' builds remain.
+earlier evidence and other workstreams' builds remain.
 
 After result commit `ad988a22d` was pushed, the owned
 `ev-eval-20261016-11` build tree was removed: 5,074 files,
@@ -1490,7 +1490,7 @@ sources remain, including both wrong-image failures and the interrupted long
 threaded trial. Archives retain 4,855 actually packaged component/
 manifest members and 145 guest tools from all14 guests; every member
 was byte-checked before deletion. Borrowed images, SDK, runtime inputs,
-earlier EV evidence and other lanes' builds remain.
+earlier EV evidence and other workstreams' builds remain.
 
 After result commit `be5ccca56` was pushed, the owned
 `ev-eval-20261016-12` build tree was removed: 202 files,
@@ -1500,4 +1500,4 @@ bytes. [Cleanup extract](../../../experiments/eval/single-user-cleanup.csv). Raw
 tools and 10 compiler-input/tool members remain. Each archived
 member was byte-checked before deletion. The reusable candidate remains
 under `results/ev-eval-20261016-12/candidate/`; borrowed images, SDK, runtime
-inputs, earlier evidence and other lanes' builds remain.
+inputs, earlier evidence and other workstreams' builds remain.

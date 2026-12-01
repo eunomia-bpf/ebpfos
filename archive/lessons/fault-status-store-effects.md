@@ -4,7 +4,7 @@ Stock admission and a recovered load value do not identify whether the original 
 
 ## What happened
 
-On 2026-10-10 [081fd009](https://github.com/eunomia-bpf/ebpfos/commit/081fd009) recorded this constructed source-protocol control on dirty Linux #63/Clang 18.1.3 in four-vCPU KVM. This lane did not rerun it.
+On 2026-10-10 [081fd009](https://github.com/eunomia-bpf/ebpfos/commit/081fd009) recorded this constructed source-protocol control on dirty Linux #63/Clang 18.1.3 in four-vCPU KVM. This workstream did not rerun it.
 
 The [fault-dependent store prototype](../../experiments/proto/archive/native-abi/fault-conditional-store/analysis.md)
 tested one native exception load followed by a store only on success. Five

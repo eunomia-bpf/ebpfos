@@ -31,7 +31,7 @@ consistency or code retirement by itself.
 ## Decision and rule location
 
 The explicit target belongs to the prototype controller. [Design P5](../../docs/design.md)
-requires correctly bound replacements; [AGENTS.md](../../AGENTS.md) requires
+requires correctly bound replacements; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires
 honest refusal and execution evidence. No new product gate is introduced.
 
 ## Notice it early

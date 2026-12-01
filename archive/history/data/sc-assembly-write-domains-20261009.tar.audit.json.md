@@ -6,7 +6,7 @@ Reviewed 2026-10-10 from `results/sc-assembly-write-domains-20261009.tar.audit.j
 
 [Saved fields](sc-assembly-write-domains-20261009.tar.audit.json.001.csv) retains every original JSON field: the referenced archive, storage/read measurements, claimed archive hash, CRC/member-completion observations and other recorded audit flags. Synthetic artifact-count fields and retirement metadata are labelled separately. The preceding record used reader inspection version 9.
 
-These are the original lane's archive-audit statements, not an independent revalidation of that archive. No audit invocation or compiler/verifier/guest identity was recovered. No compilation, admission, Linux equivalence, switching or BusyBox result follows from these metadata fields. The JSON field comparison checked reporting completeness only; no new audit or execution was run.
+These are the original workstream's archive-audit statements, not an independent revalidation of that archive. No audit invocation or compiler/verifier/guest identity was recovered. No compilation, admission, Linux equivalence, switching or BusyBox result follows from these metadata fields. The JSON field comparison checked reporting completeness only; no new audit or execution was run.
 
 ## Retention
 

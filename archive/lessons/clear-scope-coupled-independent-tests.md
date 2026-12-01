@@ -16,7 +16,7 @@ Independent registries add setup effort and preserve each cell’s intended isol
 
 ## Decision and rule location
 
-The historical plan separated registries and the mechanism was later retired. [Design Components/P5](../../docs/design.md) owns data ownership and replacement; [AGENTS.md Execution evidence](../../AGENTS.md) owns bounded claims.
+The historical plan separated registries and the mechanism was later retired. [Design Components/P5](../../docs/design.md) owns data ownership and replacement; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded claims.
 
 ## Notice it early
 

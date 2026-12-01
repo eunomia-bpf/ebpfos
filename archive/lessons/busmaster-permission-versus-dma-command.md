@@ -50,7 +50,7 @@ procedure, physical-device guarantee or freed-buffer reclamation result.
 Preserve device permission and command/result semantics independently.
 [Design P4/P8 and Safety](../../docs/design.md) owns faithful machine/device effects
 and retirement; no product rule or kernel path changed.
-[AGENTS.md](../../AGENTS.md) owns execution evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence.
 
 Raw `results/px3-device-busmaster-completion-20261010-01/` remains compressed.
 The linked README and adjacent

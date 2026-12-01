@@ -40,7 +40,7 @@ all three close callbacks before the reader's final release. Native control
 and writer files independently pin module code; callback-counter visibility
 is not a frame-quiescence proof.
 
-The obligation lives in [Design Safety](../../docs/design.md): effect removal and code/data retirement follow actual owners and in-flight calls. [AGENTS.md](../../AGENTS.md) owns semantic fidelity and honest evidence. The fixture observes source behavior; it does not implement the end-state ledger or prove arbitrary VMA lifetime.
+The obligation lives in [Design Safety](../../docs/design.md): effect removal and code/data retirement follow actual owners and in-flight calls. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns semantic fidelity and honest evidence. The fixture observes source behavior; it does not implement the end-state ledger or prove arbitrary VMA lifetime.
 
 ## Notice it early
 

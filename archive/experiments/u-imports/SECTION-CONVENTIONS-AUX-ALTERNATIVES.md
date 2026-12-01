@@ -38,4 +38,4 @@ form inventories, compiler logs, and guest verifier logs are under
 
 Synthetic-entry admission is not live compiled execution. Arena isolation
 is not verification. The remaining alternative forms share an exception
-table or have unknown CPU features; static calls are lane I's work.
+table or have unknown CPU features; static calls are workstream I's work.

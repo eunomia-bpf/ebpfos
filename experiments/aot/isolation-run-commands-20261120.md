@@ -1,9 +1,9 @@
 # Everything that runs on 04-isolation: the exact commands, in order, with dry-run results
 
-Written for the coordinator's 08:50 item 1 and extended at 09:51 item 4: every consumer of the one isolation
+Written for the maintainer's 08:50 item 1 and extended at 09:51 item 4: every consumer of the one isolation
 image, so all of them can be queued right behind the build.
 
-CORE, 2026-11-20 (coordinator 08:50 item 1; extended 09:51 item 4). Every command below consumes the one
+CORE, 2026-11-20 (maintainer 08:50 item 1; extended 09:51 item 4). Every command below consumes the one
 isolation image and nothing else, so all of them queue behind the build. Substitutions:
 `T=/workspaces/store/trees/edit-loop-native`, `REPO=<the repository commit the build ran at>`,
 `KERNEL=<the kernel cut the image was built from>`, `TOOLS=<the tools commit at submission>`.
@@ -20,14 +20,14 @@ isolation image and nothing else, so all of them queue behind the build. Substit
 ## 0. The build (CORE) -- ran, failed, then succeeded on the 21:47 image
 
 ```
-python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 40 --cwd /workspaces/repository \
+python3 -m tools.jobs submit --kvm --workstream CORE --memory-gib 40 --cwd /workspaces/repository \
   env RUNG=04-isolation REV=$REPO JOBS=24 \
   sh /workspaces/repository/tools/aot/pipeline_run.sh $T $T/raw/steps-20261120-isolation-cut-2 \
      config boot
 ```
 Job **1794** at `REV=5b5f4c86c8` / kernel `c6426300d8`: `config` rc 0 / 11 s, **`boot` rc 2 / 452 s**, because the
 guest rejected the image's own vmlinux BTF (duplicate `init_uts_ns` VAR in `.data`; see
-`CORE/cont.md` 17:05/17:12/17:40Z and `coordination.md` 17:20/17:42Z). **No isolation image exists yet**, so
+`CORE/notes.md` 17:05/17:12/17:40Z and `coordination.md` 17:20/17:42Z). **No isolation image exists yet**, so
 everything below is queued work, not runnable work, until that boot succeeds.
 
 ---
@@ -37,14 +37,14 @@ everything below is queued work, not runnable work, until that boot succeeds.
 ```sh
 # census: chains on the build id. RETAINED_ONLY is true, so units are not lowered again;
 # this runs tools.aot.build + tools.aot.census_export with real KVM guests.
-python3 -m tools.jobs submit --kvm --lane CONFIGS --memory-gib 24 --cwd /workspaces/repository \
+python3 -m tools.jobs submit --kvm --workstream CONFIGS --memory-gib 24 --cwd /workspaces/repository \
   --after <build job id> env RUNG=04-isolation JOBS=12 \
   make -f tools/aot/tree.mk T=$T RUNG=04-isolation JOBS=12 verified-census \
        CENSUS_DIR=$T/raw/verified-census-04-isolation-<stamp>
 
 # live: chains on the census. CENSUS= alone sets verdicts and the manifest fallback
 # (tools/aot/tree.py:358-362); RAW_FOLDER is optional (tree.py:332-341).
-python3 -m tools.jobs submit --kvm --lane CONFIGS --memory-gib 40 --cwd /workspaces/repository \
+python3 -m tools.jobs submit --kvm --workstream CONFIGS --memory-gib 40 --cwd /workspaces/repository \
   --after <census job id> env RUNG=04-isolation JOBS=16 \
   make -f tools/aot/tree.mk T=$T RUNG=04-isolation JOBS=16 live-in-window \
        CENSUS=$T/raw/verified-census-04-isolation-<stamp>
@@ -103,7 +103,7 @@ live supplies column 5.
 ## 2. Case study 1 throughput arms (USECASE's prepared commands, `submit_order` 12)
 
 ```sh
-python3 -m tools.jobs submit --kvm --lane USECASE --after <build job id> \
+python3 -m tools.jobs submit --kvm --workstream USECASE --after <build job id> \
   env RUNG=04-isolation REV=$TOOLS JOBS=24 \
   MAKEFILES=/workspaces/repository/experiments/perf/attribution/perf.mk \
   PERF_RUN=20261119-final-isolation-exclusive PERF_PIN_VCPUS=1 \

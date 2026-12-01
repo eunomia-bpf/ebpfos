@@ -16,7 +16,7 @@ Size and establish both soft and hard limits in the actual guest process, then r
 
 ## Decision and rule location
 
-The three-attempt historical protocol closed without a valid five-condition comparison; its old attempt cap is not a current authorization rule. [AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own honest failure scope. A future matched experiment would need adequate actual guest limits.
+The three-attempt historical protocol closed without a valid five-condition comparison; its old attempt cap is not a current authorization rule. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own honest failure scope. A future matched experiment would need adequate actual guest limits.
 
 ## Notice it early
 

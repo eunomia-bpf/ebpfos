@@ -27,11 +27,11 @@ verifier state: the incoming srcu_struct was already non-null. The later loaded
 srcu_usage pointer remains nullable and rejects its dereference. The individual
 CSVs retain actual successor diagnostics, including unchanged failures.
 
-Following the coordinator's two-zero-gain rule, both prototypes are withheld and
+Following the maintainer's two-zero-gain rule, both prototypes are withheld and
 work returns to retained-global provenance, which supplied the largest verified
 gain in the preceding whole-class replay. An additional catalogue check found
 zero class roots referencing the unsupported irq_trigger array fragments, so no
 array-projection change is made. The daily full-class baseline remains 128
 verified from the completed scalar-fragment replay. These pilots neither update
 whole-image M2 nor claim a new full-class admission count. Native-call contracts,
-typed-store rules and other lanes' classes are unchanged.
+typed-store rules and other workstreams' classes are unchanged.

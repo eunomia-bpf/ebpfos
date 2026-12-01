@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/p-stack-calls-20261006.tar.gz](../../results/p-stack-calls-20261006.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#stack-calls).
+Full technical record and rounds.

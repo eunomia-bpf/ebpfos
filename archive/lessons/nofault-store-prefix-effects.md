@@ -44,7 +44,7 @@ README analyzes it, and its neighboring [CSV](../experiments/proto/archive/nativ
 records counts, verdicts, destination snapshots and context checks. The
 earlier `results/px3-nofault-store-prefix-20261010-01/` was only a host link
 failure, analyzed separately there. [Design P4](../../docs/design.md) owns preservation
-of source memory effects; [AGENTS.md](../../AGENTS.md) owns execution scope.
+of source memory effects; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution scope.
 [Linux maccess](../../kernel/mm/maccess.c) and
 [the user helper](../../kernel/kernel/trace/bpf_trace.c) explain the behavior.
 

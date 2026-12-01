@@ -1,6 +1,6 @@
 # v-integer-observations-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/v-integer-observations-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/v-integer-observations-20261010.tar.gz`. Run date 2026-10-10 (name); workstream V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This completed archive follows the earlier preparation directory. Numeric address bits observed only in declared integer fields use the existing scalar argument tail while preserving stores and logical prototypes. The original bpf_image_ksym_init body reproduces its baseline reference-size refusal and independently admits in scoped stock KVM after repair; that Linux diagnostic entry is never executed. Separate native/eBPF fixture guests compare record words through independently safe construct/capture/observe exports. Initial loaded-but-zero-BPF-case attempts, mixed-plugin interference, missing typedef widths and host target-attribute failures remain distinct from the corrected executed run. The CSV also preserves host positive/exclusion, extraction, stale-descriptor and repeat controls. A containing WK admission delta and pointer authority remain unestablished.
 

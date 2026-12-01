@@ -8,7 +8,7 @@ Inspected after `bf36c005` and the kernel/toolchain split in `c2f61029`.
 Two untracked runtime drafts were found after the removal; neither was used
 to publish a unified measurement. Both findings are now resolved:
 `share_route_types.py` was removed, and `unified_cohort.py` was ported to
-orchestration only. M2 did not overwrite another lane's drafts.
+orchestration only. M2 did not overwrite another workstream's drafts.
 
 | Retired draft | Previously observed code production | Deleted dependencies |
 | --- | --- | --- |
@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/r-unified-direct-20261005/summary.json`, `results/r-unified-native-abi-20261005/entries.json`, `results/m2-unified-restoration-20261005/python/`, `results/m2-unified-next-20261005/python/restored.tsv`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#product-python).
+Full technical record and rounds.

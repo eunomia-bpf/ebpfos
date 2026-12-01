@@ -6,7 +6,7 @@ Reading archived evidence in place needs an adapter compatible with sequential s
 
 On 2026-10-10 [f691ca77](https://github.com/eunomia-bpf/ebpfos/commit/f691ca77) recorded this report-orchestration failure and correction.
 
-The data lane's October 10 readback of the October 1 archives used Python
+The data workstream's October 10 readback of the October 1 archives used Python
 3.12 `tarfile.open(..., "r|*")`, which decompresses members sequentially
 without installing images, IR or BTF on disk. Wrapping `extractfile()` in
 `io.TextIOWrapper` stopped complete CSV extraction with:
@@ -38,7 +38,7 @@ costs bounded. Installing extracted archives would add disk cost and risk duplic
 
 The implementation is in
 [results-records.py](../../scripts/results-records.py); retention and
-publication rules remain in [AGENTS.md](../../AGENTS.md). LS owns the lesson
+publication rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). LS owns the lesson
 index; this finding does not add another rule.
 
 ## Notice it early

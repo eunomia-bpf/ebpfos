@@ -94,7 +94,7 @@ work. Static cost increases substantially from eight groups but leaves stock
 budget room. Boundary selection changes admission despite matching generated
 instructions; resource behavior must be measured with actual contracts.
 No pointer-chain/field-authority model, source-level Linux annotation rule,
-lane-U decision or WK gain follows. Next question: where does this static
+workstream-U decision or WK gain follows. Next question: where does this static
 pointer interface first exhaust work beyond its already admitted bound 40?
 
 **Data/raw:** `results/proto-bpf-loop-record-static-at-36-20261010/`.

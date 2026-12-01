@@ -52,7 +52,7 @@ Four of the five shapes would each need a different rule:
 
 1. **`scalar()` from a helper's return** (519): the helper's result is an
    address; only the helper contract can say so. This is the
-   `bpf_per_cpu_ptr`-family contract the lane already has for `_or_null`
+   `bpf_per_cpu_ptr`-family contract the workstream already has for `_or_null`
    arguments, not a verifier relaxation.
 2. **Bounded scalar as an address** (329): the value has a proven range, so
    a range test is possible, but Native ran no test.

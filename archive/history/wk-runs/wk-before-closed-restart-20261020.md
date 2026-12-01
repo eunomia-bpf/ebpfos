@@ -22,7 +22,7 @@ Secondary cuts (intersections of the whole-image union):
 | VFS core fs/*.c | 226/1,684 | ≥31 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
 | BusyBox paths | 164/1,012 | ≥137 witnessed (any wave) | prctl 1.02–1.04× syscall; binding unmeasured |
 
-[One named union](linked-coverage/analysis.md):RT2,481 +1226 distinct scoped lane names;scheduler +29 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
+[One named union](linked-coverage/analysis.md):RT2,481 +1226 distinct scoped workstream names;scheduler +29 logic/0 trace wrappers. Sources/images remain scoped;largest common cohort RT2,481,not the union. Compiled witnesses stay source scoped;instrumented spans are not binding cost.
 <!-- END WK REAL ENTRY -->
 
 Open-boundary whole image: **3,698 own admitted /8,576 compiled /15,104 completed of20,965**;5,861 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T194106Z/analysis.md). Checked native callees;compiled closure/entry execution separate.

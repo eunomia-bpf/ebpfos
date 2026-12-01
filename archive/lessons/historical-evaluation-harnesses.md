@@ -22,7 +22,7 @@ Batching reduces timestamp cost but measures batch means. Independent per-call s
 
 ## Decision and rule location
 
-The historical repairs narrowed quantities, retained negative rows and withheld missing totals. Unmeasured individual-call tails, whole-process totals and extrapolated capacity remain unestablished historical claims; no present performance result is inferred. [Design measurement](../../docs/design.md#measurement-and-testing) and [AGENTS.md execution evidence](../../AGENTS.md#execution-evidence) own today's rule, without making these old harnesses product gates.
+The historical repairs narrowed quantities, retained negative rows and withheld missing totals. Unmeasured individual-call tails, whole-process totals and extrapolated capacity remain unestablished historical claims; no present performance result is inferred. [Design measurement](../../docs/design.md#measurement-and-testing) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own today's rule, without making these old harnesses product gates.
 
 ## Notice it early
 

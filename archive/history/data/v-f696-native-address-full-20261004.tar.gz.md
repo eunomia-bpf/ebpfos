@@ -1,6 +1,6 @@
 # v-f696-native-address-full-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/v-f696-native-address-full-20261004.tar.gz`. Run date 2026-10-04 (name); lane V; stored allocation 213,463,040 bytes.
+Recorded 2026-10-10 from `results/v-f696-native-address-full-20261004.tar.gz`. Run date 2026-10-04 (name); workstream V; stored allocation 213,463,040 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

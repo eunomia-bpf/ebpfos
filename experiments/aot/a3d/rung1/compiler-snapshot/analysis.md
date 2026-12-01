@@ -419,7 +419,7 @@ export/cache and production B continuation consume its separate
 `full-export-line-info` manifest. Source compilation and preparation are
 reused; complete repaired export and boot remain pending.
 
-During that retry, node scratch exceeds the lane limit. The inactive Native32
+During that retry, node scratch exceeds the workstream limit. The inactive Native32
 lowered archive and prebinding compiler inputs move to durable workspace
 storage, with symlinks preserving their original paths. The relocation
 releases 9.90 GiB on the node; IMAGE scratch is then 34 GiB. This preserves

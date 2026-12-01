@@ -42,7 +42,7 @@ counts are not two completed proofs, and no cycles or WK gains are measured.
 
 ## Decision and rule location
 
-[Design compilation and verification](../../docs/design.md) and [AGENTS.md](../../AGENTS.md)
+[Design compilation and verification](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md)
 own source equality and unchanged stock semantics.
 The fixture uses the existing stock `arg:nonnull` declaration tag only for
 calls that actually supply its map-value address. It adds no general Linux

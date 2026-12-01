@@ -1,6 +1,6 @@
 # v-btf-parameter-20261005.tar.xz
 
-Recorded 2026-10-10 from `results/v-btf-parameter-20261005.tar.xz`. Run date 2026-10-05 (name); lane V; stored allocation 747,323,392 bytes.
+Recorded 2026-10-10 from `results/v-btf-parameter-20261005.tar.xz`. Run date 2026-10-05 (name); workstream V; stored allocation 747,323,392 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

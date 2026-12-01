@@ -25,7 +25,7 @@ Helpers cheaply isolate a typing question, but counting their native bodies as c
 
 ## Decision and rule location
 
-[Design P1, KOperations and P7](../../docs/design.md) own the product requirement. [AGENTS.md](../../AGENTS.md) owns honest real identities and prohibits native fallback product paths.
+[Design P1, KOperations and P7](../../docs/design.md) own the product requirement. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest real identities and prohibits native fallback product paths.
 
 ## Notice it early
 

@@ -47,7 +47,7 @@ Pinning the initial object across the signal handler simplifies runtime version 
 
 ## Decision and rule location
 
-[Design Safety and Per-process kernels](../../docs/design.md) own source-faithful restart and object binding. The prototype read method owns its ERESTARTSYS return and waiter cleanup; native Linux owns automatic retry and the fresh `ksys_read` lookup. [AGENTS.md](../../AGENTS.md) owns evidence scope. No product coexistence rule is added.
+[Design Safety and Per-process kernels](../../docs/design.md) own source-faithful restart and object binding. The prototype read method owns its ERESTARTSYS return and waiter cleanup; native Linux owns automatic retry and the fresh `ksys_read` lookup. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. No product coexistence rule is added.
 
 ## Notice it early
 

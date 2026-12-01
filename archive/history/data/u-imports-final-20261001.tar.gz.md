@@ -1,6 +1,6 @@
 # u-imports-final-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/u-imports-final-20261001.tar.gz`. Run date 2026-10-01 (name); lane U. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/u-imports-final-20261001.tar.gz`. Run date 2026-10-01 (name); workstream U. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed analysis describes the experiment and its inputs:
 

@@ -42,7 +42,7 @@ not separately measured builds.
 
 The prototype uses `chain_value` in its [native module](../../experiments/proto/archive/native-abi/xchg-memory-implicit-lock/probe.c).
 [Design Compilation](../../docs/design.md) owns actual source/header context;
-[AGENTS.md Execution evidence](../../AGENTS.md) separates a failed host build
+[CONTRIBUTING.md](../../CONTRIBUTING.md) separates a failed host build
 from a real KVM result. No new naming rule is needed.
 
 The README analyzes `results/px3-xchg-memory-implicit-lock-20261010-01/`

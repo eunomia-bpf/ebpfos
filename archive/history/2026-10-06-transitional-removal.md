@@ -459,7 +459,7 @@ confirmed closure count remains 0/21,462.
 Inventory before removal, 2026-10-07:
 
 - `tools/componentizer/migrate/version_report.py` — Generates a live native eventfd takeover/arena rollback report for a retired route experiment; the independent C++ BTF migration compiler and host test stay.
-- `tools/componentizer/whole_kernel/summarize.py` — Reports the removed synthetic native-caller/arena census as the tool's aggregate result; end-state closure accounting is lane M2's current measurement.
+- `tools/componentizer/whole_kernel/summarize.py` — Reports the removed synthetic native-caller/arena census as the tool's aggregate result; end-state closure accounting is workstream M2's current measurement.
 - `tools/componentizer/whole_kernel/build-libbpf-syscall-probe.sh` — Python patches libbpf source to use the removed native entry flag; use upstream libbpf with a supported test-bed configuration.
 - `tools/componentizer/whole_kernel/README.md: cut/import/address/entry/arena/retry instructions` — Advertises deleted native bindings, native object identity and post-codegen repair; replace with the retained per-function and full-closure extraction interface.
 - `tools/componentizer/whole_kernel/STATUS.md`, `global-baseline.md`, `NATIVE-GLOBALS.md` — Historical native admission/binding reports; move to `archive/history/`, not current tool status or build instructions.
@@ -491,7 +491,7 @@ Completed removal/storage raw directories cited above are now preserved as
 The current field-pilot evidence stays available for the closure join.
 
 The retained section-feature capture orchestration also drops its stale global
-KVM lock, following the coordinator's superseding resource instructions.
+KVM lock, following the maintainer's superseding resource instructions.
 Shell syntax passes; feature capture is not rerun or newly claimed here.
 
 ## Follow-up audit: differential takeover harness
@@ -534,7 +534,7 @@ full byte-stream logs and divergence output, without build executables.
 No kernel source/build changes or new KVM claim accompany this follow-up.
 U's distinct scoped source pilots remain six compiled / six admitted / six
 running (+0); ownership transfer, locking and shared-object authority are still
-open. The current canonical accounting remains lane M2's separate join.
+open. The current canonical accounting remains workstream M2's separate join.
 
 ## Follow-up audit: retained FENTRY admission
 
@@ -543,7 +543,7 @@ Inventory before removal, 2026-10-07:
 - `kernel/kernel/ebpfos/admission.c: ebpfos_check_program tracing/FENTRY alternative` — Admits native-function tracing entries with an attached native BTF signature; remove this alternative while retaining component admission for the existing direct fixture/program contexts.
 - `kernel/kernel/ebpfos/koperation.c: ebpfos_kprog_component_filter tracing/FENTRY alternative` — Grants component KOperations to that retired native-caller tracing route; remove the alternative without changing upstream verifier rules, limits or KOperation instruction semantics.
 - `tools/component-gen/elf_audit.py` — Orphaned retired generator/admission library: produces code through Python with regex inspection of IR and a synthetic ELF/map/tool identity contract; current code production and type analysis are C++ LLVM/libbpf.
-- `tools/componentizer/plan/x86_report_round.py` — Orphaned report for the deleted partial-import/native-entry codegen round; retains the takeover metric and cannot supply complete-closure evidence. Current closure accounting stays in lane M2.
+- `tools/componentizer/plan/x86_report_round.py` — Orphaned report for the deleted partial-import/native-entry codegen round; retains the takeover metric and cannot supply complete-closure evidence. Current closure accounting stays in workstream M2.
 - `tools/componentizer/FOREIGN_HANDLES.md` — Advertises the deleted opaque native-handle lowering, arena compatibility and native network effect route; experiments the report instead of presenting it as a current compiler interface.
 - `tools/componentizer/indirect/README.md` — Documents deleted native identity/import dispatch, ABI packaging and arena runtime fallbacks; experiments the historical report and describe only retained assembly/stack diagnostics.
 - `tools/componentizer/compose/README.md: native boundary and arena workflow` — Sends unresolved linked declarations into a deleted native-import boundary; replace that recipe with complete compiled-closure requirements.
@@ -737,7 +737,7 @@ and switching counts remain zero; all-eBPF boot/BusyBox is untested.
 The dependency audit also finds remaining native performance launchers under
 `archive/history/retired-experiments/s-composed-perf/`, including `check-root-locator.sh`,
 `check-native-drain.sh` and `run-slot-kvm.sh`. Those launchers and the README
-already contain another lane's uncommitted edits. They are left untouched
+already contain another workstream's uncommitted edits. They are left untouched
 under the shared-checkout rule, and cannot run on the current kernel: the
 native route/caller APIs and the drivers they invoke have been removed.
 Their old native benchmark fixtures need a separate removal step; this
@@ -786,7 +786,7 @@ The raw-tracepoint timer is only a test trigger for a directly linked compiled
 body; it substitutes no native function. No native registration, caller slot,
 staged writeback or fallback is needed by these retained diagnostics.
 
-Already modified by another lane, and not overwritten by this removal:
+Already modified by another workstream, and not overwritten by this removal:
 
 - `archive/history/retired-experiments/s-composed-perf/README.md` — Still describes the obsolete native performance routes.
 - `archive/history/retired-experiments/s-composed-perf/build-bench-kernel.sh` — Builds a native route benchmark image.
@@ -801,7 +801,7 @@ Already modified by another lane, and not overwritten by this removal:
 - `archive/history/retired-experiments/s-composed-perf/check-root-locator.sh` — Launches native route root-locator/drain tests.
 - `archive/history/retired-experiments/s-composed-perf/check-gate-kvm.sh` — Its generic gate model stays, but the surrounding image recipe still depends on retired native benchmark generation.
 
-Their uncommitted edits are a shared-checkout constraint under `AGENTS.md`;
+Their uncommitted edits are a shared-checkout constraint under `CONTRIBUTING.md`;
 they are not runnable product paths on the current kernel, and this inventory
 does not claim their deletion. The untracked `runner-env.sh` is also foreign.
 The end-state lifter, idiom passes, complete compiled linking, runtime reference
@@ -1090,7 +1090,7 @@ removals; none is an available end-state compilation or closure-test route.
 - `archive/experiments/i-indirect/fixture-runner.c` — Resolves live native target addresses and checks counted native calls through the removed dispatch mechanism.
 - `archive/experiments/i-indirect/run-fixture-kvm.sh` — Builds and loads the counted-native/static-call dispatch fixture.
 
-The old indirect-lane STATUS/compiler-interface reports and five entry-root
+The old indirect-workstream STATUS/compiler-interface reports and five entry-root
 reports move to history. Retain the C++ component linker and subprogram/scope
 passes, source/BTF global-variable diagnostics, read-only historical reports,
 private compiled-call fixtures and eBPF-to-eBPF runtime reference tests. The
@@ -1210,7 +1210,7 @@ generator remains behind that API. These reference tests are not completed
 Linux source closures or an all-eBPF runtime.
 
 The twelve foreign dirty performance recipes remain a shared-checkout
-constraint under `AGENTS.md` and are not overwritten.
+constraint under `CONTRIBUTING.md` and are not overwritten.
 
 Delivery: three arena adapter files are deleted and the rejection report is
 archived at `toolchain-before-end-state/kfifo-source-closure-pointer.md`.
@@ -1422,7 +1422,7 @@ lifter, section/idiom passes, BTF analyses, compiled linking, compiled runtime
 algorithms, epochs, migration and KOperations remain. Recorded-result report
 scripts remain historical diagnostics; they generate no product code and
 supply no runtime native implementation. The twelve previously inventoried
-foreign dirty performance recipes remain untouched under AGENTS.md.
+foreign dirty performance recipes remain untouched under CONTRIBUTING.md.
 
 Delivery: removed the twenty-line counter reader and its call. The remaining
 C/libbpf harness builds with `-Wall -Wextra -Werror`. Recreating the preceding
@@ -1682,7 +1682,7 @@ Inventory before removal:
 - `archive/experiments/kfifo-lifecycle/persistent_probe.bpf.c`: `GENERATED_BINDING` regions — Same generated bind/commit consumer; remove it, preserving manual reference fixture variants.
 - `archive/experiments/kfifo-descriptor-binding/README.md` — Advertises the retired producer and launcher; experiments unchanged and leave a historical pointer.
 
-Already modified by another lane and preserved under the shared-checkout rule:
+Already modified by another workstream and preserved under the shared-checkout rule:
 
 - `archive/experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh` — Still calls the retired descriptor producer, restores a frozen loader and rewrites BPF ELF sections; its foreign uncommitted edits prevent removal now.
 - `archive/experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c`: `GENERATED_BINDING` regions — Still consume the retired generated header; foreign uncommitted edits prevent changing these regions now.
@@ -1960,12 +1960,12 @@ ten redundant own outputs (135,359,028 bytes) and expanded logs are deleted
 after hash recording and experiments byte verification.
 
 
-## Final stopped-lane cleanup — 2026-10-07
+## Final stopped-workstream cleanup — 2026-10-07
 
-The coordinator explicitly authorizes discarding the stopped S and old kfifo
-lanes' uncommitted edits under `archive/history/retired-experiments/s-composed-perf/` and
+The maintainer explicitly authorizes discarding the stopped S and old kfifo
+workstreams' uncommitted edits under `archive/history/retired-experiments/s-composed-perf/` and
 `archive/experiments/kfifo-ir-capacity/`. The previously recorded shared-checkout
-constraint is resolved for these paths only. No other lane's edits are
+constraint is resolved for these paths only. No other workstream's edits are
 changed. This inventory is published before deletion.
 
 - `archive/history/retired-experiments/s-composed-perf/build-bench-kernel.sh` — Generates a native route benchmark kernel and restores retired native entry support; delete.
@@ -1983,7 +1983,7 @@ changed. This inventory is published before deletion.
 - `archive/history/retired-experiments/s-composed-perf/README.md` — Presents native substitution, slot and fallback recipes as current; replace with the retained compiled-call diagnostics and historical references.
 - `archive/experiments/kfifo-ir-capacity/run-variable-esize-kvm.sh` — Calls the deleted Python descriptor producer, restores a frozen loader and rewrites the BPF object after codegen; delete.
 - `archive/experiments/kfifo-ir-capacity/variable_esize_probe.bpf.c`, `GENERATED_BINDING` regions — Consume the retired generated descriptor binding/commit header; remove these branches, retain the independently written fixture.
-- `archive/experiments/kfifo-ir-capacity/variable_esize_runner.c` — Discard the stopped lane's uncommitted specialization edits; retain the ordinary explicit-loader test driver, with no native route or generated binding.
+- `archive/experiments/kfifo-ir-capacity/variable_esize_runner.c` — Discard the stopped workstream's uncommitted specialization edits; retain the ordinary explicit-loader test driver, with no native route or generated binding.
 
 Keep C++ LLVM MC lifting, section and idiom passes, BTF/source analyses,
 compiled component linking, runtime reference algorithms for compiled calls,
@@ -2002,7 +2002,7 @@ ABI/layout, timing and reference-model diagnostics. The kfifo README records
 the remaining independent manual fixture's limits. The stopped runner's
 uncommitted edits were discarded; its tracked explicit-loader fixture stays.
 There is no remaining foreign-edit constraint on this inventoried removal.
-Other lanes' uncommitted paths remain untouched.
+Other workstreams' uncommitted paths remain untouched.
 
 LLVM18.1.3 compiles all six manual variable-element fixture modes; each bitcode
 is byte-identical to its pre-removal HEAD counterpart. The explicit-loader
@@ -2073,7 +2073,7 @@ tests pass. U compiled/admitted/running stay **71/71/71 (+0 cleanup)**, includin
 bodies; general locking, heap ownership and lifetime references stay zero.
 
 Latest independently committed M2 headline is **92/21,462** (`84b724b3`),
-adding the original copy root in that lane's round. This deletion adds zero;
+adding the original copy root in that workstream's round. This deletion adds zero;
 the new record FIFO proof still awaits independent join. Full subsystem,
 switching, kernel views and all-eBPF boot/BusyBox remain unproved.
 [Latest source closure](../archive/experiments/u-imports/KFIFO-RECORD-CLOSURES.md).

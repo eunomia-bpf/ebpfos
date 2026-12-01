@@ -111,7 +111,7 @@ Config.json records images, source/header captures, actual frontend/link
 commands, source selection and every replay recipe. Raw load receipts are
 under results/vabi-callback-joins-2026-11-04. No separate verifier,
 binding pipeline, manual production annotation or function/type-name rule
-was introduced. Field authority and the Native/provenance lanes remain
+was introduced. Field authority and the Native/provenance workstreams remain
 separate obligations.
 
 Cleanup reclaimed **3403460608 allocated bytes**:

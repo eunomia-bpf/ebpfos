@@ -143,7 +143,7 @@ source progress and includes closing/draining, intentional publication failure,
 retry, copying and observations. The broad interval additionally includes held
 return, cancellation, refusal controls and resumed old work. Ordinary timings
 include entry observations, clocks, scheduling and eBPF test-run transport.
-Concurrent lanes were active. These measurements establish no speed ranking
+Concurrent workstreams were active. These measurements establish no speed ranking
 or isolated zero overhead for real Linux callers. The original providers have
 no switching lookup or accounting call.
 

@@ -20,7 +20,7 @@ Unmapping old views and probing them is a small, direct control for stale addres
 
 ## Decision and rule location
 
-The historical source retains the broad counter label; independent physical release is **historically open**, rather than silently credited or asserted to have failed. Today's [Design Safety and version retirement](../../docs/design.md) owns the compiled lifetime obligation, which remains **open**. [AGENTS.md execution evidence and safety invariant](../../AGENTS.md) requires honest raw scope and forbids promoting bounded observations to proofs. This lesson adds no product provenance gate.
+The historical source retains the broad counter label; independent physical release is **historically open**, rather than silently credited or asserted to have failed. Today's [Design Safety and version retirement](../../docs/design.md) owns the compiled lifetime obligation, which remains **open**. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest raw scope and forbids promoting bounded observations to proofs. This lesson adds no product provenance gate.
 
 ## Notice it early
 

@@ -200,7 +200,7 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/wk-`, `results/wk-subprogram-controls-20261008/`, `results/wk-section-controls-20261008/`, `results/wk-compact-dce-controls-20261007/`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-wk-whole-kernel-rounds.md#readme).
+Full technical record and rounds.
 
 For a measured open BusyBox boundary, give the watcher `--native-preparation-set`
 the baseline definition used by the successful scope, `--native-boundary-data`

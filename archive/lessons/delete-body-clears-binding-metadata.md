@@ -8,7 +8,7 @@ lookup would lose its contract.
 ## What happened
 
 On 2026-10-10 [e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33)
-published SC's repair and controls in a mixed LS commit. The producing lane's
+published SC's repair and controls in a mixed LS commit. The producing workstream's
 [analysis and CSV](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md)
 retain the failed intermediate and completed host tests; LS did not run them.
 

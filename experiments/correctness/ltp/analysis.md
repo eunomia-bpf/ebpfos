@@ -96,7 +96,7 @@ Native arm, **exactly two return codes changed and neither regressed**:
 | `ftruncate04` | `2` (TBROK) | `32` (TCONF) | config now parses; the option it wants, `CONFIG_MANDATORY_FILE_LOCKING`, is genuinely undefined |
 
 The other 212 cases are identical, so the additions cost nothing elsewhere. The
-One standing caveat from the coordinator, 2026-11-14: the verifier totals for
+One standing caveat from the maintainer, 2026-11-14: the verifier totals for
 boots from 2026-11-13 05:58 onward are **provisional** until the post-fix final
 confirmation, so any figure in this file that rests on them is quoted as
 provisional rather than final.

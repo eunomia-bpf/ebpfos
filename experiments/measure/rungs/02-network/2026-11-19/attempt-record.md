@@ -9,7 +9,7 @@ and the generated analysis.
 ## 2026-11-20T02:47:44Z: source exposure during live task 1620
 
 
-The coordinator requested a before/after record at the supplied boundary
+The maintainer requested a before/after record at the supplied boundary
 2026-11-20 02:23 UTC, without rerunning any guest. Read-only host task 1632
 captured the surviving per-batch command and serial-file time observations in
 [batch-timeline-20261120.csv](batch-timeline-20261120.csv). This is a snapshot
@@ -47,7 +47,7 @@ nor a claim that all post-boundary guests executed all removed checks.
 ## 2026-11-20T03:15Z: what is in `build/` and what is in `inputs/` (CORE)
 
 Two compiles were run by hand in the shared build tree while this attempt's live
-transaction was running. The coordinator requires them on record
+transaction was running. The maintainer requires them on record
 (2026-11-20 02:23 UTC), and they decide what the retained `build/` holds.
 
 | What | When | Under which source |
@@ -79,7 +79,7 @@ starts on.
 
 ## 2026-11-20T04:35Z: batches before and after the 02:23 sweep boundary (CONFIGS)
 
-The coordinator (2026-11-20 02:39 UTC) asked for which batches started before and after the
+The maintainer (2026-11-20 02:39 UTC) asked for which batches started before and after the
 02:23 UTC boundary, with the commits; nothing is rerun for it. Counted from the launch record
 each piece leaves (`live/<arm>/<piece>/run-command.json.gz`, written before the guest is
 admitted). Snapshot 2026-11-20T04:38:14Z while live task 1620 is still running: every plan
@@ -143,7 +143,7 @@ What the boundary does and does not separate, checked against what the running p
   before `57512deffb`.
 
 So the boundary splits launches, and the sweep's `tools/eval` edits did not reach the running
-transaction; the divisions are recorded here rather than rerun, as the coordinator directed.
+transaction; the divisions are recorded here rather than rerun, as the maintainer directed.
 
 ## The row's limits, established before the row is written
 
@@ -379,7 +379,7 @@ state, and blank since 2026-11-16 is the regression the export-label change intr
 The live run (job 1620, ended 11-20 05:31) split 25,030 planned definitions into leaf pieces; the
 terminal leaves that could not split further and still failed are 129 pieces naming 129 distinct
 definitions. Each joins as `unknown`, never 0, because a piece without a receipt establishes no
-accepted program. The coordinator asked for the 117 counted at 05:18; the raw holds 129 today, and
+accepted program. The maintainer asked for the 117 counted at 05:18; the raw holds 129 today, and
 the difference is 12 pieces the resume retry (`--resume` in `live-interrupted-000`) recovered. What
 the 129 are, by cause, each read from the piece's own `run/link.rc.gz`, `run/controller.stderr.gz`
 and `run-output.tar.gz:kernel.log`:

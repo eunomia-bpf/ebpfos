@@ -6,5 +6,5 @@ and mappings showed zero readers before deletion.
 
 The run contained602 files, 448053014 logical bytes and
 450093056 allocated file bytes. Derived work had first been
-losslessly archived. Canonical IR, BTF, images and other lanes' results remain
+losslessly archived. Canonical IR, BTF, images and other workstreams' results remain
 in place. Owned `.build` trees remain0. [Small record](cleanup.csv).

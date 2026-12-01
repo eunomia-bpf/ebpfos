@@ -889,7 +889,7 @@ Small bodies reduce code size but need not reduce verifier paths. Source-proven 
 
 ## Decision and rule location
 
-[Design Execution and P3/P4](../design.md) own bounded resumable steps; [AGENTS.md](../../AGENTS.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
+[Design Execution and P3/P4](../design.md) own bounded resumable steps; [CONTRIBUTING.md](../../../CONTRIBUTING.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
 
 ## Notice it early
 

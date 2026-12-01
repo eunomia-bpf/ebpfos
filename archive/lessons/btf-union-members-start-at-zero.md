@@ -44,7 +44,7 @@ The valid overlap control lives in
 the span analysis remains in
 [indirect_calls.h](../../tools/componentizer/static_calls/indirect_calls.h).
 Use the type API's actual representation, and keep setup failure separate
-from the effect verdict. [Evidence scope](../../AGENTS.md).
+from the effect verdict. [Evidence scope](../../CONTRIBUTING.md).
 
 ## Notice it early
 

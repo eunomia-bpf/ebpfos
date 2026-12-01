@@ -75,7 +75,7 @@ KVM serial/archive, emitted verifier logs and public code dumps remain
 compressed under
 `results/proto-bpf-boolean-dispatch-hint-20261010/`; `inspect.py` is a separately
 saved post-run static analysis. The existing no-private-verifier/no-budget-
-increase and execution-evidence rules remain in [AGENTS.md](../../AGENTS.md).
+increase and execution-evidence rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 This adds a finding, not a compiler transformation or product rule.
 
 ## Notice it early

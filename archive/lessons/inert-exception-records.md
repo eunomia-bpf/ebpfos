@@ -6,7 +6,7 @@ Configured alternatives can replace a faulting instruction while leaving its ori
 
 On 2026-10-10 [37b6cc4d](https://github.com/eunomia-bpf/ebpfos/commit/37b6cc4d) stopped importing fault edges for unprefixed configured NOPs and resolved internal direct branches. [The configured CFG controls](../../tools/componentizer/plan/test_asm_configured_cfg.py) test a load replaced by JMP: the selected branch lifts, the original load still requires a fault descriptor, and an active branch to a terminal handler cannot be pruned. `results/p-inert-ex-20261010.tar.gz` retains host controls and 1,024 native/eBPF KVM comparisons with zero differences for the configured family.
 
-The real later faulting REP MOVSQ in `rep_movs_alternative` still needs its descriptor. The repair alone adds no admission; this lane did not rerun it.
+The real later faulting REP MOVSQ in `rep_movs_alternative` still needs its descriptor. The repair alone adds no admission; this workstream did not rerun it.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Importing every table entry is conservative for recovery coverage but can introd
 
 ## Decision and rule location
 
-[Design Compilation/P4](../../docs/design.md) owns configured alternatives and kernel exception conventions; [AGENTS.md](../../AGENTS.md) excludes hiding real structure or failures. The compiler prunes only an actually inert metadata edge, not a reachable handler.
+[Design Compilation/P4](../../docs/design.md) owns configured alternatives and kernel exception conventions; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes hiding real structure or failures. The compiler prunes only an actually inert metadata edge, not a reachable handler.
 
 ## Notice it early
 

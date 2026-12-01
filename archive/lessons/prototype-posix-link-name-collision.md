@@ -50,7 +50,7 @@ runtime improvement. [Recorded failed/passing scopes](../../experiments/proto/ar
 
 ## Decision and rule location
 
-Only the prototype controller changes. [AGENTS.md](../../AGENTS.md) owns
+Only the prototype controller changes. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns
 honest failure and execution attribution; no new product or admission rule.
 
 ## Notice it early

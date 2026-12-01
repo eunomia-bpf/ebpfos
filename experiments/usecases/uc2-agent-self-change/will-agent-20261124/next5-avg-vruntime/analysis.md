@@ -152,7 +152,7 @@ serial,guest archive and raw metrics remain in witness-1768. Debugger pauses
 make all its task times/rates/p99 diagnostic only;no measured gain or first
 kept-gain time is claimed. The standalone site report remains OPEN20.
 
-A single corrected timing cohort is now predeclared under the operator's
+A single corrected timing cohort is now predeclared under the maintainer's
 named-bug exception,not a noise repeat. The specific original1759 defect is
 the generic double publication/shared receipt paths and double hold fixed
 byc6729a4fa5. Actual scripts document the mixed original cohort;1767 and1768

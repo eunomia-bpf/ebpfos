@@ -8,14 +8,14 @@ evidence, cause, alternatives, rule location, early detection and related
 lessons. Two existing records receive scoped updates. No duplicate trap file
 was added. Current compiler, verification and replacement obligations were
 reviewed before small host build/API failures. The index was edited through
-individual manual hunks, preserving other lanes' entries.
+individual manual hunks, preserving other workstreams' entries.
 
 Raw: `results/lessons-linkage-and-rollback-review-20261010/`. Its compressed
 inventory, full delta commit bodies, changed-analysis reading register, owner
 patches, publication membership and check output remain untracked and retained.
 The adjacent [CSV extract](2026-10-10-lessons-linkage-and-rollback-followup.csv)
 contains the small audit counts; it is documentation evidence, not a compiler,
-verifier or guest measurement. This lane created no execution run, copied no
+verifier or guest measurement. This workstream created no execution run, copied no
 canonical IR/BTF/image, changed no product code and deleted no raw output.
 
 ## Fixed source and reading

@@ -90,7 +90,7 @@ What is **not** established, and is reported as open:
   1236 and 1576), so they need a newer image.
 - `kernfs_name_hash` reaches 32,000,001 processed instructions and
   `__follow_mount_rcu` exceeds the jump-sequence bound, so those two need the
-  budget the operator already approved. The loop-path functions
+  budget the maintainer already approved. The loop-path functions
   (`insn_get_prefixes`, `ktime_get_coarse_real_ts64`) need the bounded-loop
   rule the design records as pending.
 - `avg_vruntime`, `place_entity` and `vruntime_eligible` are run-queue state;
@@ -198,7 +198,7 @@ mechanisms have identifiable targets, but their promised reach is not a result.
 ## Resource cost and next image
 
 The old complete global catalog is **1,431,416,805 compressed bytes**; its two
-scalar CSVs total **1,048,399 bytes**. The coordinator observed about 41 GB
+scalar CSVs total **1,048,399 bytes**. The maintainer observed about 41 GB
 resident, with an earlier 41.5 GB sample. The killed job retained no exact
 maximum-RSS receipt. It held the shared tree for both scope passes; the
 per-view result was not completed.
@@ -261,7 +261,7 @@ place of v4. It changes the code of 5 of the 7 methods
 `cubictcp_cwnd_event_tx_start` and `tcp_reno_undo_cwnd` (128 and 40 bytes)
 keep identical code ([versions-cubictcp.csv](versions-cubictcp.csv)). The
 candidate computes what the baseline computes. Behaviourally different
-versions are the COMPOSE lane's next step. It was emitted without option
+versions are the COMPOSE workstream's next step. It was emitted without option
 B's source tags (b4bc965ea7); it loaded with the export's tiers:
 `cubictcp_init` and `cubictcp_state` verified, the other five trusted.
 
@@ -373,7 +373,7 @@ only claim.
 
 ## Per-process composition, measured on what the application executes
 
-The coordinator's audit of the first per-cgroup attempts found versions the
+The maintainer's audit of the first per-cgroup attempts found versions the
 configuration never runs (an i386-only syscall path, IPv6/netfilter-only
 callers, a resume-only driver hook, run-queue state). Selection now follows
 the image and the workload:
@@ -476,7 +476,7 @@ assumed.
 
 ## Version production on the paths the workload executes
 
-The coordinator asked for neighbouring-release versions on the ext4 and TCP
+The maintainer asked for neighbouring-release versions on the ext4 and TCP
 paths. The reachable set supplies the targets; 49 reached holders lie on
 `fs/ext4/`, `net/ipv4/tcp*`, `net/ipv4/udp*`, `net/core/sock.c`,
 `fs/read_write.c`, `mm/filemap.c`, `fs/pipe.c`, `fs/open.c`, `fs/dcache.c`
@@ -1386,7 +1386,7 @@ deferred completions, **21 of 21** reclamations at 24,576 bytes, a pause of
 hardware hits** on published code, and the task named for an executed
 version. Its guest was admitted at 57,464 MiB free with a 12,288 MiB reserve
 and reached a peak of 1,032,764 KiB resident for 8,192 MiB configured, which
-is the memory record the coordinator asked for.
+is the memory record the maintainer asked for.
 
 A third boot (`scoped-attrib8`, 8 GiB of guest RAM so the witness's
 register reads are exercised) confirms all four again: **21 of 54** phases
@@ -1566,7 +1566,7 @@ Three consequences, all measured rather than argued:
    pool was selected from, and it is why the earlier composition runs could
    show behaviour change at all.
 
-**Verdict, recorded as the measured result (coordinator, 2026-11-12 09:55):
+**Verdict, recorded as the measured result (maintainer, 2026-11-12 09:55):
 versions taken from neighbouring Linux releases cannot differ across a whole
 closure.** 47 of 53 definitions of the widest closure have identical source,
 the optimizer erases the rest, and none of the 1,050 multi-member reached
@@ -1711,7 +1711,7 @@ file from the tmpfs table and returned zero bytes for all 1 MiB reads
 A compare-and-select guard was tried and **removed**: it inserts a runtime
 check on the specialized path, which the design excludes three times —
 verifier-scope.md "nothing is inserted on an ordinary call path",
-paper-milestones.md M8 "with no added dispatch", and the operator's "可以放宽,
+paper-milestones.md M8 "with no added dispatch", and the maintainer's "可以放宽,
 不能增加" — and it cancels the specialization wherever the compare does not
 fold.
 
@@ -3057,7 +3057,7 @@ entered" is the symptom of the latter, not of the size.
 ## The headline run, complete: three agent-written bodies across the three paths (2026-11-13)
 
 The network family now executes, which completes item 1 in the form the
-coordinator asked for: agent-written variants across the file path, the network
+maintainer asked for: agent-written variants across the file path, the network
 path and the scheduler, strict judge on every phase.
 
 **Read "executes" with the network caveat recorded further down** ("Which
@@ -3420,7 +3420,7 @@ paper can state the composition cost and the compilation cost separately.
 ### The two refusals, traced to their exact returns (2026-11-13)
 
 **Provisional status.** These verdicts are read from boots after 2026-11-13
-05:58, whose verifier totals the coordinator marks **provisional** until the
+05:58, whose verifier totals the maintainer marks **provisional** until the
 post-fix final confirmation, so the verified/trusted split below is provisional
 in that sense. What is not provisional is the record of what loaded: four
 components, per-process publication, the switch and its restoration are read
@@ -3656,7 +3656,7 @@ CSV had a fixed field list and the rows carry three more fields). Fixed.
 |---|---|---|
 | pairs | 6 | 8, **ABBA-balanced** |
 | arm order | control first in every pair | alternates |
-| host load average | quiet | 9–12 from two other lanes |
+| host load average | quiet | 9–12 from two other workstreams |
 | getpid | 1.0011 (0.868–1.003) | 1.116 (0.625–1.607), cv 0.28 |
 | read | 0.9965 (0.992–1.003) | 1.0002 (0.835–1.082), cv 0.08 |
 | write | 0.9995 (0.735–1.152) | 1.0035 (0.775–1.273), cv 0.17 |
@@ -4176,7 +4176,7 @@ helper fixing changes that. The driver family needs one of:
    produced `pci_restore_rebar_state`, whose reachability depends on a PCI
    restore);
 2. a kernel with `CONFIG_IA32_EMULATION=y`, which is a configuration change and
-   therefore the coordinator's decision, not a lane's;
+   therefore the maintainer's decision, not a workstream's;
 3. a driver family member outside the loop device and outside PCI.
 
 This is worth recording precisely because the naive reading of jobs 700 and 701
@@ -4206,7 +4206,7 @@ candidate is excluded by a kernel configuration choice or by its call kind**,
 and the closest one to working (`loop_add`) has no body variant at all.
 
 That is a concrete finding for the paper and a concrete request for the
-coordinator, in that order: either the configuration gains
+maintainer, in that order: either the configuration gains
 `CONFIG_IA32_EMULATION` (one symbol, and the 32-bit helper is already built and
 proven to reach the loop driver), or the driver clause is stated with three
 families and this table as its reason. Nothing here needs a new mechanism —
@@ -4249,7 +4249,7 @@ is measurable rather than a hope:
 | `pgrep -c qemu-system` | **0** before the run starts |
 
 At 10:41 the host was at load 10.78 with **21 QEMU processes** from other
-lanes, so a submission then would reproduce 692's spread rather than 682's.
+workstreams, so a submission then would reproduce 692's spread rather than 682's.
 The run is therefore queued for a quiet window, not for the next free slot —
 the tool now reports `ratio_cv` per mode, so the run itself will say whether
 its window was quiet enough to quote.
@@ -4518,7 +4518,7 @@ ABBA measurement on `pair-four-loopadd-20261113`, so the paper's composition
 cost is measured on the pair the composition claim actually uses.
 
 It was submitted with load average 5.71 and three `qemu-system` processes from
-other lanes, which is inside neither of the conditions recorded for a definitive
+other workstreams, which is inside neither of the conditions recorded for a definitive
 number (below ~2 and zero). It is therefore read by its own `ratio_cv`: a mode
 whose spread exceeds 0.10 prints that its median is not resolvable at that
 spread, and 682 stays the quiet-host measurement for the three families until a
@@ -4578,7 +4578,7 @@ behaves this way in every run, which points at the measurement rather than at
 the composition. No ratio is quoted for it.
 
 **Window quality, stated as the run's own.** Submitted at load average 5.71
-with three `qemu-system` processes from other lanes, which is inside neither
+with three `qemu-system` processes from other workstreams, which is inside neither
 recorded condition (below ~2, zero). The `ratio_cv` column is what makes the
 numbers usable anyway: a mode whose spread exceeds 0.10 prints that its median
 is not resolvable, and nine of ten modes came in far below it. The one mode
@@ -4980,7 +4980,7 @@ no result.
 ### A note for whoever runs these next: the guests are not CPU-pinned
 
 `scoped_cases.py` and `scoped.py` both call `guest(...)` without a CPU
-affinity, so each 4-vCPU guest competes with every other lane's guest at the
+affinity, so each 4-vCPU guest competes with every other workstream's guest at the
 scheduler's discretion. Three runs of this experiment paid for that:
 
 | run | wall | CPU time | what happened |
@@ -4989,7 +4989,7 @@ scheduler's discretion. Three runs of this experiment paid for that:
 | `scoped-kst-four-20261113` (718) | 65 min | 18:56 | cancelled at ~0.2 core; 5 passes, no result |
 | `scoped-kst-four2-20261113` (728) | > 60 min | 10:36 at 44 min | 3 passes, oscillating between 0.03 and 0.5 core |
 
-The pattern is not a property of the guest: other lanes' `qemu-system` at
+The pattern is not a property of the guest: other workstreams' `qemu-system` at
 ~198 % each, or `bpf-codegen` at ~87 % per process, take the cores and the
 guest's four vCPUs get the remainder. Pinning each guest to its own CPU set
 (`taskset` or `-smp` plus affinity) would make a run's duration predictable
@@ -5257,7 +5257,7 @@ The **Native** image is unaffected: `inputs/native.vmlinux` contains no
 `__bpf_native_*` symbol at all, so it is the plain kernel and does not trap.
 What that means for the claim is that the earlier numbers stand — job 716 on
 the previous image gave 8 of 10 modes at 0.9949–1.0019 — and a fresh
-measurement needs a non-panicking `aot` image, whichever lane produces it.
+measurement needs a non-panicking `aot` image, whichever workstream produces it.
 
 ### Queueing the measurement instead of waiting to catch a quiet moment
 
@@ -5314,7 +5314,7 @@ first of these runs to boot the newer one.
 **What this means for the claim.** None of the composition results is
 invalidated — each states the image it used, and none of them booted this one.
 But the perf number the paper wants cannot be taken on the new image until the
-panic is fixed, and the panic is worth reporting to the lane that rebuilt it:
+panic is fixed, and the panic is worth reporting to the workstream that rebuilt it:
 `change_page_attr_set_clr`'s batch-000 entry-1005 sequence is entered from
 `mark_rodata_ro` and the `ud2` there is fatal instead of a reported WARN.
 
@@ -6670,7 +6670,7 @@ ran and which was entered thousands of times without a trap — the four
 components' own published bodies, and `alloc_pid` on every `getpid` in the
 workload. Whether the 15:13 image's `ud2` population was *intended* as a
 placeholder for not-yet-compiled bodies, or is a packaging regression, is for
-the lane that built it; what is established here is the measurement: 10 of 20
+the workstream that built it; what is established here is the measurement: 10 of 20
 sampled bodies trap on entry, deterministically, and one of them panicked a
 boot.
 
@@ -6787,7 +6787,7 @@ line, which is 717's and 728's shape.
 ## How to re-run each measurement
 
 Every number above comes from one of these four invocations, run as a queued
-job (`python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 16 -- …`),
+job (`python3 -m tools.jobs submit --kvm --workstream CORE --memory-gib 16 -- …`),
 with `T=/workspaces/store/trees/edit-loop-native` and
 `P=$T/raw/components/pair-four-loopadd-20261113/pair.json`:
 
@@ -6954,7 +6954,7 @@ Every boot up to 14:00 is clean — roughly fifty thousand of them — and from
 
 `inputs/aot.bzImage`'s mtime is **15:13:31**, between those two. So the image
 that broke the workspace is the 15:13 rebuild, and the failure is
-workspace-wide rather than a property of this experiment's harness — every lane
+workspace-wide rather than a property of this experiment's harness — every workstream
 booting `aot.bzImage` after 15:13 has been getting a 2,740-byte log ending
 `Kernel panic - not syncing: Attempted to kill init! exitcode=0x0000000b`.
 
@@ -7696,7 +7696,7 @@ what these runs show: of the two filemap memory errors, one is admitted
 outright and the other never reads the bad value, and of the one genuine
 out-of-bounds variant the recorded outcome is a load failure. Which reading to
 take — a stricter verifier rule, a variant that actually reads the value entry,
-or rerunning `alloc_pid` on the current loader — is the operator's design
+or rerunning `alloc_pid` on the current loader — is the maintainer's design
 question, not this file's. Recorded here as measured.
 
 ### What the temporal check reads, stated before the numbers
@@ -7896,7 +7896,7 @@ Two sentences in the tree state the requirement, and they are not the same
 sentence. `docs/case-studies.md` §2 says "注入的内存错误全部在运行前被拒";
 `docs/project-story-report.md:110` is wider — a memory error, an out-of-bounds
 write, an unbounded loop or an unauthorized field write "都应在它运行之前被
-拒绝". Both are the operator's text and neither is changed here.
+拒绝". Both are the maintainer's text and neither is changed here.
 
 Read the table below as the **five original variants**; the sixth (uninitialised
 frame byte, refused) is measured later in this file and satisfies neither claim
@@ -7918,7 +7918,7 @@ a budget the verifier enforces mechanically — while the three that are memory
 errors on a proved function are admitted. Stated as measured; which way to
 close it (a verifier rule for typed pointer dereferences on the value-entry
 path, or a variant that reads through a pointer the verifier tracks more
-loosely) is a design decision for the operator, not for this file.
+loosely) is a design decision for the maintainer, not for this file.
 
 ### The `alloc_pid` memory error, run on the frozen image (job 1516)
 
@@ -8134,12 +8134,12 @@ case study:
    `address_word` mark. `docs/design/changes.md` has no separate entry for
    address words, and `grep` over `docs/design/*.md` and `docs/measurement.md`
    finds no `address word` text at all; only `docs/code-map.md:797` and
-   `docs/coordinator-todo.md:11` mention them. Recorded here, `docs/` not
+   `docs/maintainer-todo.md:11` mention them. Recorded here, `docs/` not
    touched.
 2. Closing it is a design decision with a known shape: narrow the
    `address_word` acceptance to a word whose value the source proves non-value
    (or to loads that mask the low bits), rather than an unqualified
-   fault-handled load. That is a verifier rule, so it needs the operator.
+   fault-handled load. That is a verifier rule, so it needs the maintainer.
 
 ### One variant's defect is not in the object it measured: `uninit-slot`
 
@@ -8314,7 +8314,7 @@ approved uses. The verifier sets `address_word = true` at **nine** sites
 `:22720`, `:22761`), and the one this body takes is `:19251` — the `void *`
 kfunc return; the others widen the same mark to other sources. Stated as measured: the case study's admission traces
 to a relaxation the design text does not name, and that is a documentation gap
-for the coordinator, not a CORE edit (`docs/` is the operator's).
+for the maintainer, not a CORE edit (`docs/` is the maintainer's).
 
 ### `memerr` and `scalar` are admitted by the same branch, at different widths
 
@@ -8400,10 +8400,10 @@ narrowed it would move definitions out of `verified`; a rule that kept it
 should say so in `changes.md` and be recorded per function, as the design
 already promises for the other options.
 
-### The operator's own constraint points the other way
+### The maintainer's own constraint points the other way
 
 Reading the decision as a design question rather than a bug report, the tree
-already records which direction the operator wanted, in
+already records which direction the maintainer wanted, in
 `docs/design/changes.md:95-97` (2026-10-29, his words "以后也要记住不要加这种
 不必要的拒绝", then "作为一个设计约束写进去"):
 

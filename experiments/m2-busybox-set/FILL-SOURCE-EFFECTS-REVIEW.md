@@ -21,7 +21,7 @@ the private C caller, not an established arbitrary kernel entry context.
 
 The replay freezes committed C++ LLVM MC, pointer-state and optimization
 passes, plus the committed C driver. A Clang virtual-file overlay supplies
-that driver at its original path without overwriting another lane's edits.
+that driver at its original path without overwriting another workstream's edits.
 Lifted and final bitcode are byte-identical. Initial object replay differed
 because LLVM BTF line emission reads the source file again, observing the
 edited shared driver. Running the same standard `llc-18` executable with the
@@ -48,4 +48,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [saved analysis and CSV](../../archive/history/data/m2-fill-source-effects-round-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#fill-source-effects-review).
+Full technical record and rounds.

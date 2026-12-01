@@ -122,7 +122,7 @@ There is no native personality call or per-function adapter in this body.
 These are static counts, not executed-path counts or a speed claim; no checked
 read or NULL behavior is removed. The existing kernel task-table selection and
 indirect syscall call remain, as do JIT guards/frame overhead. Per-call median
-and tail are unmeasured under the operator's stop on new timing studies; no
+and tail are unmeasured under the maintainer's stop on new timing studies; no
 zero-cost or within-nanoseconds claim follows.
 [Instruction listing](../../archive/experiments/rt-live/personality-data/instructions.csv),
 [extra-instruction attribution](../../archive/experiments/rt-live/personality-data/extra-instructions.csv),

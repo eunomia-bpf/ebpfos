@@ -1,6 +1,6 @@
 # A short reading list and consolidated lesson records
 
-On 2026-10-10 the coordinator asked for at most thirty current lessons at the
+On 2026-10-10 the maintainer asked for at most thirty current lessons at the
 top of the index, merging records of the same problem without losing content.
 The exact request is retained in [user instructions](../../docs/user-instruction.md#lessons-reading-and-consolidation-2026-10-10).
 Earlier LS work was already committed and pushed; this step changes reading
@@ -59,7 +59,7 @@ diagnostic remain separate failure domains; memory footprint and the reported
 exception address are also different semantic obligations. No new lesson file
 was created by LS in this step.
 
-[AGENTS.md Rule hygiene](../../AGENTS.md#rule-hygiene) remains the sole owner
+[CONTRIBUTING.md](../../CONTRIBUTING.md) remains the sole owner
 of the recurrence guidance: read the shortlist first, update the existing
 lesson for the same problem, create a file only for a genuinely new problem,
 and preserve content during consolidation. The index continues to use hand
@@ -69,11 +69,11 @@ Checks cover all thirteen moved bodies (6,771 words), the original paragraphs
 of all five surviving files, former local links and their new section anchors,
 the 28 shortlist entries, and unique catalog entries. Publication membership
 is fixed at `530d76819513556d5a4755ad74a828997c880f4f`, less the merged sources;
-later lane publications are outside that membership check. The CSV records
+later workstream publications are outside that membership check. The CSV records
 1,279 surviving publication targets and 45 links to moved records. This is a documentation check and a bounded merge review,
 not a fresh complete reading of the remaining catalog or producer histories.
 
-All steps use explicit paths, preserve other lanes' work and are pushed in
+All steps use explicit paths, preserve other workstreams' work and are pushed in
 small commits. LS ran no compiler, verifier or guest, created no results
 directory, copied no canonical input and deleted no raw evidence. Prior review
 analyses, CSVs and retained raw keep their original scopes; rewritten local

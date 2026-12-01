@@ -16,7 +16,7 @@ Whole-device counters preserve actual device behavior but require controlling or
 
 ## Decision and rule location
 
-The historical engine narrowed its observations; native route packages were later retired. [AGENTS.md Execution evidence](../../AGENTS.md) governs honest scope, and [Design Measurement](../../docs/design.md) governs native differential tests. The contamination was repaired for the bounded oracle; wider concurrent network behavior remains unestablished by these runs.
+The historical engine narrowed its observations; native route packages were later retired. [CONTRIBUTING.md](../../CONTRIBUTING.md) governs honest scope, and [Design Measurement](../../docs/design.md) governs native differential tests. The contamination was repaired for the bounded oracle; wider concurrent network behavior remains unestablished by these runs.
 
 ## Notice it early
 

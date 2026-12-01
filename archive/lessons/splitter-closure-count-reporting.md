@@ -16,7 +16,7 @@ Reading the actual selected manifest costs small orchestration work and preserve
 
 ## Decision and rule location
 
-The driver used the splitter's selected result. [Design Measurement and Compilation](../../docs/design.md) owns complete bodies and stage-specific counts; [AGENTS.md](../../AGENTS.md) forbids promoting bounded checks to proof. Complete stock-admitted closure remains **open**. [Whole streamed closure metric](https://github.com/eunomia-bpf/ebpfos/blob/44fcf3b5/experiments/m2-busybox-set/closure-metric.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/44fcf3b5).
+The driver used the splitter's selected result. [Design Measurement and Compilation](../../docs/design.md) owns complete bodies and stage-specific counts; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids promoting bounded checks to proof. Complete stock-admitted closure remains **open**. [Whole streamed closure metric](https://github.com/eunomia-bpf/ebpfos/blob/44fcf3b5/experiments/m2-busybox-set/closure-metric.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/44fcf3b5).
 
 ## Notice it early
 

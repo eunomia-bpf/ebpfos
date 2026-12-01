@@ -64,8 +64,8 @@ are finite native/trusted evidence, not proofs of compilation or kernel
 instruction encoding.
 
 The full root `make test` initially failed: nine field-certificate setup
-errors overlapped this lane's still-changing Lean modules, and two AOT cases
-failed in another lane's unfinished code. All eleven affected tests pass on
+errors overlapped this workstream's still-changing Lean modules, and two AOT cases
+failed in another workstream's unfinished code. All eleven affected tests pass on
 retry after stabilization. The compiler prerequisite then passes through
 `make test --old-file=host-test LIT_JOBS=8`. The original host results,
 complete affected-case retry and compiler remainder are preserved under

@@ -56,7 +56,7 @@ Read-only inputs are simple and incorrect for a clobbering call. Tied outputs an
 
 ## Decision and rule location
 
-The default lowering retains all argument-register clobbers; the existing bit-update instruction family retains inputs only because both its proof and native recipe preserve them. [Design Compilation and KOperations](../../docs/design.md) owns faithful machine lowering; [AGENTS.md Safety invariant](../../AGENTS.md) forbids bytecode repairs that hide structure or weakened verifier rules. General closure-complete source execution remains open.
+The default lowering retains all argument-register clobbers; the existing bit-update instruction family retains inputs only because both its proof and native recipe preserve them. [Design Compilation and KOperations](../../docs/design.md) owns faithful machine lowering; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids bytecode repairs that hide structure or weakened verifier rules. General closure-complete source execution remains open.
 
 ## Notice it early
 

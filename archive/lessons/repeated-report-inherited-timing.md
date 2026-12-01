@@ -61,7 +61,7 @@ cannot substitute for it.
 The existing formatter replaces its generated prior annotation before
 inserting the measured one. The report's compact format lives in
 [implementation Reports](../../docs/implementation.md); measured-versus-synthetic
-evidence lives in [AGENTS.md Execution evidence](../../AGENTS.md).
+evidence lives in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 The queued replay must publish its own analysis and extract when executed.
 No raw retirement or admission gain follows from formatting.
 

@@ -9,7 +9,7 @@ Separate native and compiled KVM runs pass 181 checks. A fresh candidate-cleanup
 regression passes 161. No new WK body-admission gain is claimed.
 
 The new component is a leaf with one original export and its compiled scalar
-helpers. It is the lane's earlier small allocator target, now reached through
+helpers. It is the workstream's earlier small allocator target, now reached through
 its actual Linux entry rather than contained private objects. WK's completed
 open-boundary `20261014T181433Z` admits it with closure;
 [the exact row](allocator-data/wk-selection.csv) is retained. It owns writes to

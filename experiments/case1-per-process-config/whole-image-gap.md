@@ -27,7 +27,7 @@ then marks every entry it never reached as `pipeline_bug` with
 1,848 entries in `batch-000`. Those are not rejections; they were never
 attempted. Nine of the ten `03-` and `04-` batches that stopped early in the
 2026-11-16 whole-image run show the same shape, which is the 5,192 leaves the
-coordinator's audit called "never attempted publication".
+maintainer's audit called "never attempted publication".
 
 The `native` arm of the same batch completes on the same image with
 `link.rc 0`, so the transaction itself is sound; the `aot` arm's own memory

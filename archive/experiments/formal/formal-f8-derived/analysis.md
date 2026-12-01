@@ -55,8 +55,8 @@ moving kernel checkout.
 [Results](results.csv) records the focused verdicts and raw paths. New output
 is retained in `results/verifier-f8-takeover/`. The first source-test retry had
 a missing scratch parent and stopped in setup; the corrected run passes.
-The post-restart full-suite retry stopped without an exit record. The queued full run was stopped under the operator’s updated rule: lanes
-run focused unit/KVM checks and the coordinator runs the full suite centrally.
+The post-restart full-suite retry stopped without an exit record. The queued full run was stopped under the maintainer’s updated rule: workstreams
+run focused unit/KVM checks and the maintainer runs the full suite centrally.
 Neither interrupted run is reported as passing. The restarted container initially lacked user-site Python packages and Clang
 development headers. Dependencies now live directly in the existing virtual
 environment; the focused source and original state-contract retry passes after

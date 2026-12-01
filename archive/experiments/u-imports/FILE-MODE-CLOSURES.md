@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-file-mode-closures-20261007.tar.gz (record)](../../history/data/u-file-mode-closures-20261007.tar.gz.md), `results/u-file-mode-closures-20261007/final`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#file-mode-closures).
+Full technical record and rounds.

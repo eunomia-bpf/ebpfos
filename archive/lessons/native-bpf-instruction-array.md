@@ -42,7 +42,7 @@ claim and no verifier change.
 This is a native prototype loader mistake, not a compiler or verifier failure.
 Use the format's actual union member rather than casting away the diagnostic.
 [The boot probe](../../experiments/proto/archive/native-abi/bootstrap-btf-kfunc/probe.c)
-implements the correction; [AGENTS.md](../../AGENTS.md) owns truthful
+implements the correction; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful
 execution scope and [Design Bootstrap](../../docs/design.md) owns the end-state
 compiled runtime. Native carriers remain diagnostic witnesses.
 

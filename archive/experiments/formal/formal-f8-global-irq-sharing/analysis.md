@@ -65,7 +65,7 @@ save/restore, references, complete lifetime derivation and full F8 remain open.
 The guest runs metadata checks, not source functions or BPF bodies. No verifier,
 program tier, runtime call path or formal theorem changes. No whole-image
 admission or coverage claim is made; MEASURE owns those results and
-program-context parity. The coordinator owns the full suite.
+program-context parity. The maintainer owns the full suite.
 
 Conclusion: IRQ-shared classification now follows known common global storage
 across source contexts. An incomplete effect summary no longer hides its

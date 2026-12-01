@@ -16,7 +16,7 @@ An explicitly narrow class can support useful scoped results with modest impleme
 
 ## Decision and rule location
 
-The old pathname-only route is retired. [Design P2/P4 and Measurement](../../docs/design.md) owns complete source behavior, closure counts and the independent native oracle; [AGENTS.md Execution evidence](../../AGENTS.md) owns honest bounded claims. General closure-complete behavior remains open.
+The old pathname-only route is retired. [Design P2/P4 and Measurement](../../docs/design.md) owns complete source behavior, closure counts and the independent native oracle; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest bounded claims. General closure-complete behavior remains open.
 
 ## Notice it early
 

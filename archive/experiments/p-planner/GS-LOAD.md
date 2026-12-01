@@ -35,4 +35,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/p-asm-lifter-20261004/gs-load/target-cut/`, `results/p-asm-lifter-20261004/gs-load/canonical-cut/`, `results/p-asm-lifter-20261004/gs-load/opcode-residue.tsv`.
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#gs-load).
+Full technical record and rounds.

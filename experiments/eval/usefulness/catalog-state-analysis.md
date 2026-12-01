@@ -16,7 +16,7 @@ other metadata. This is no total-memory estimate.
 [Per-guest resources/outcomes](catalog-state-resources.csv).
 
 The source predicate's guard limits future decisions. It does
-not remove existing VMAs when the operator later lowers the mapping limit.
+not remove existing VMAs when the maintainer later lowers the mapping limit.
 All three revised boots fail allocation under a 37-VMA limit. Restoring
 native code leaves the failure. Ordinary protection pairs repair the known layout and
 restore allocation at the same limit, with sampled data/COW preserved and

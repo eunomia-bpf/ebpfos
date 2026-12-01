@@ -18,7 +18,7 @@ Testing supported retained metadata makes the comparison discriminating at small
 
 ## Decision and rule location
 
-The corrected fixture lives in [test_unit_context.py](../../tools/componentizer/whole_kernel/test_unit_context.py). [Design Compilation](../../docs/design.md) owns faithful source contracts; [AGENTS.md](../../AGENTS.md) owns truthful diagnostic/execution scope. The preserved original failure is not reclassified as a failed Linux compilation.
+The corrected fixture lives in [test_unit_context.py](../../tools/componentizer/whole_kernel/test_unit_context.py). [Design Compilation](../../docs/design.md) owns faithful source contracts; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful diagnostic/execution scope. The preserved original failure is not reclassified as a failed Linux compilation.
 
 ## Notice it early
 

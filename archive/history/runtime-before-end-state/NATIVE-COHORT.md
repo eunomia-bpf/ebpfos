@@ -1025,7 +1025,7 @@ counters, recipes and storage validation are in
 `results/r-unified-636e-providers-20261005.tar.gz`. Large units and objects
 remain archived under `.build/r-636e-route/unified/`; every payload hash was
 checked before expanded files were removed. Six inactive R native-image
-snapshots were likewise archived; other lanes' inputs are preserved.
+snapshots were likewise archived; other workstreams' inputs are preserved.
 
 Next: the largest failure class remains native import authority/effects.
 Use the latest committed C++ assembly/import passes in the next full round;
@@ -1220,7 +1220,7 @@ Raw: `results/r-guest-deadline-20261006.tar.gz` (71 verified payloads,
 verdicts, counters, comparisons, exact command/patch and guest transcripts retained.
 Restored objects and guest build outputs were removed after validation;
 retired the unused older array-variant cut archive (1.96 GB), retaining its
-object archive and small compiler/native inputs for other lanes. The c850 matching992-root
+object archive and small compiler/native inputs for other workstreams. The c850 matching992-root
 round is still building in M2's active variant; this control is not its result.
 Next consume that completed batch for end-to-end composition rather than
 starting another kernel or compiler build of the same cohort.

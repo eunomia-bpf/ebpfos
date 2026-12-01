@@ -43,7 +43,7 @@ this diagnostic change measures no runtime speed or verifier gain.
 retains the failed lift's diagnosis. Its
 [host controls](../../tools/componentizer/plan/test_asm_mc_refusal.py) keep encoded,
 truncated and unknown-entry cases separate. Missing instruction semantics remain
-open; [AGENTS.md](../../AGENTS.md) owns honest failures and unchanged limits.
+open; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures and unchanged limits.
 
 ## Notice it early
 

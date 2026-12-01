@@ -62,7 +62,7 @@ contains counts, final samples, PTE transitions, context and verdicts.
 The first run's failure was the separate
 [SMP callback context assumption](smp-callback-task-context.md), not a memory
 failure. [Design P4/P7/P8](../../docs/design.md) owns source effects, context and machine
-operations; [AGENTS.md](../../AGENTS.md) owns the bounded execution claims.
+operations; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the bounded execution claims.
 
 ## Notice it early
 

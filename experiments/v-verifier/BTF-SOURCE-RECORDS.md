@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-btf-source-records-20261005.tar.gz](../../results/v-btf-source-records-20261005.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#btf-source-records).
+Full technical record and rounds.

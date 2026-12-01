@@ -14,5 +14,5 @@ checks the actual object's layout before transporting a program tag.
 The failed guest is retained under
 `results/u-x2-fields/kvm-consumer/type-authority`; the repaired allocated,
 native-object and authority guests are recorded in
-[the lane CSV](../../experiments/u-verifier/runs.csv). No faulty kernel was
+[the workstream CSV](../../experiments/u-verifier/runs.csv). No faulty kernel was
 published. This fixes a link-time verifier crash; it adds no call-path check.

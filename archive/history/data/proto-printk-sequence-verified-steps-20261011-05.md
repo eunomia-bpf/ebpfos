@@ -1,6 +1,6 @@
 # proto-printk-sequence-verified-steps-20261011-05
 
-Recorded 2026-10-10 from `results/proto-printk-sequence-verified-steps-20261011-05`. Run date 2026-10-11 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-printk-sequence-verified-steps-20261011-05`. Run date 2026-10-11 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

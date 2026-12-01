@@ -1,6 +1,6 @@
 # Prior-work review of the thesis and of piecewise use cases, 2026-11-09
 
-Two independent reviews, each told to find counterexamples in the literature. The coordinator has not reopened every paper. Reading limits are stated in each part.
+Two independent reviews, each told to find counterexamples in the literature. The maintainer has not reopened every paper. Reading limits are stated in each part.
 
 ## Part 1: the thesis
 

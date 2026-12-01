@@ -38,7 +38,7 @@ inspection input, verifier logs, all KVM outputs and setup times, compressed.
 The image remains Linux 7.1.8 #63, GCC 13.3.0/binutils 2.42, SHA256
 `af0d0727a7a349ad748a572d518170f3f7cd8d576e17fcf53aabe1145a167e39`;
 BPF is LLVM 18.1.3/v3. It differs from WK's current image. Temporary work is
-removed, canonical IR/BTF/images are not copied, and no lane build tree is
+removed, canonical IR/BTF/images are not copied, and no workstream build tree is
 retained. A first report used an unsupported re.Match slice and raised
 IndexError after all guests completed; explicit groups repair only reporting,
 with no KVM retry. The retained note identifies this as an observed exception

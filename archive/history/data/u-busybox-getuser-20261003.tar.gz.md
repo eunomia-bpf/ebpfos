@@ -1,6 +1,6 @@
 # u-busybox-getuser-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/u-busybox-getuser-20261003.tar.gz`. Run date 2026-10-03 (name); lane U; stored allocation 43,413,504 bytes.
+Recorded 2026-10-10 from `results/u-busybox-getuser-20261003.tar.gz`. Run date 2026-10-03 (name); workstream U; stored allocation 43,413,504 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -8,7 +8,7 @@ From [archive/experiments/u-imports/BUSYBOX-GET-USER.md](../../archive/experimen
 
 > Raw coverage, source snapshots, BPF objects, and guest logs:
 > `results/u-busybox-getuser-20261003/full/`; saved control:
-> `results/u-busybox-cmpxchg64-20261003/final/`. A separate newer P-lane
+> `results/u-busybox-cmpxchg64-20261003/final/`. A separate newer P-workstream
 > pass stack reached 158 compiled and 22 admitted; it is not this causal
 > control.
 

@@ -105,5 +105,5 @@ separate USECASE follow-ups.
 
 Operator11:24 suspended paper work (b4675a0519). This result updates the
 experiment data and todo19(c) progress only. All draft sections and
-numbers.tex remain unchanged. This finite assessment is complete; the lane
+numbers.tex remain unchanged. This finite assessment is complete; the workstream
 stops until a substantive follow-up delivery arrives.

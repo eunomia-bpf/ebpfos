@@ -164,7 +164,7 @@ the shared kernel checkout remains unchanged as instructed.
 
 ## Setup
 
-There is one checkout/kernel/build/image/base. The coordinator restores the
+There is one checkout/kernel/build/image/base. The maintainer restores the
 c642 final isolation set into the shared edit-loop-native tree and owns its
 04-isolation-restored.marker. At the initial preparation cutoff the marker and
 Native/AOT bzImage/vmlinux were absent. KVM/QEMU and installed host tools are

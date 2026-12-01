@@ -4,7 +4,7 @@ Assembly blocks contain metadata sections as well as call-site instructions. Enc
 
 ## What happened
 
-The 2026-10-05 [opcode archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md), Keep non-text sections out of bound MC sequences, records 21 host controls at `results/q-kop-section-encoding-20261005/`. [Canonical round notes](../history/m2-busybox-set-canonical-round-notes.md) show `_raw_read_lock` and `get_fs_type` compiling without a section pass but failing codegen with an earlier version; that control gained no admissions.
+The 2026-10-05 opcode archive, Keep non-text sections out of bound MC sequences, records 21 host controls at `results/q-kop-section-encoding-20261005/`. [Canonical round notes](../history/m2-busybox-set-canonical-round-notes.md) show `_raw_read_lock` and `get_fs_type` compiling without a section pass but failing codegen with an earlier version; that control gained no admissions.
 
 The [2026-10-05 pass-order report](../history/toolchain-before-end-state/p-loop-native-entries/SECTION-ORDER.md) records a separate CFG defect: the old whole-template alternatives rule replaced three `callbr` edges with two without removing an extra PHI input when destinations coincided. Leaving feature selection and duplicate-edge repair to the earlier section interpreter fixed malformed IR. In the full 1,031-root frozen recipe, `fpu_flush_thread` moved from that lowering failure to a retained callee's RSP constraint; emitted counts stayed 13 and admission was unmeasured. Four hundred thousand native userspace comparisons supplied host semantic diagnostics. Raw: `results/p-section-order-20261005/`. This assigns one authoritative interpreter to the section semantics; deleting directives or suppressing the PHI failure is not equivalent.
 

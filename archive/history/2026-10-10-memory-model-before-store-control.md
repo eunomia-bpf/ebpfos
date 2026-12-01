@@ -1,13 +1,13 @@
 Archived before the generic typed-store control. The current decision and verdicts are in [memory-model.md](../idioms/memory-model.md).
 
-# Memory model — operator decision, 2026-10-10
+# Memory model — maintainer decision, 2026-10-10
 
-**Decision (operator, 2026-10-10): option (b)**, a generic, upstreamable
+**Decision (maintainer, 2026-10-10): option (b)**, a generic, upstreamable
 verifier rule that checks the stored value and its lifetime as well as the
 destination field and the writer's authority. Next: the decisive control
 at the end of this page. If it admits any wrong-value, incompatible-pointee,
 unauthorized or expired-reference store, (b) fails and the question returns
-to the operator.
+to the maintainer.
 
 This approval changes P3's former unchanged-verifier requirement only for the
 generic typed-store check. Budgets stay unchanged. Options (c) and (d) still

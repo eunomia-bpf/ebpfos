@@ -16,7 +16,7 @@ Keep the current file-entry repair's complete112-function inputs,its raw run,
 WK/RT execution images under file-growth and task-sleeping,the reserved-entry
 execution image under link-gap,and the live failed-version ledger under image
 intake. Observed open RT artifacts are independently protected. Canonical data,
-other lanes' results and the shared checkout's uncommitted work are untouched.
+other workstreams' results and the shared checkout's uncommitted work are untouched.
 
 The common linked-coverage reader runs before and after deletion and reports
 the identical3,381-name set. [Readback](readback.csv). This is metadata evidence

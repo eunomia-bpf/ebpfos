@@ -20,7 +20,7 @@ Most versions change no layout: data stays in place and nothing moves. When a ne
 3. **Changed meaning or representation.** The migration epoch runs: quiesce, migrate every live object with the BTF-generated migration, publish every user together, and roll back on failure. For large populations, objects are migrated one at a time on first access, with a version tag.
 4. **Otherwise** the link is refused.
 
-Only steps 2 and 3 do any work at run time. A version that changes no layout adds nothing. A version that adds fields reaches only those fields through the side-table lookup, in the code that touches them. During a migration epoch, the code that touches the migrating type checks the per-object version tag; when every live object is migrated the epoch ends and that code is republished without the check (operator, 2026-10-31). Nothing is added to ordinary calls of unchanged types.
+Only steps 2 and 3 do any work at run time. A version that changes no layout adds nothing. A version that adds fields reaches only those fields through the side-table lookup, in the code that touches them. During a migration epoch, the code that touches the migrating type checks the per-object version tag; when every live object is migrated the epoch ends and that code is republished without the check (maintainer, 2026-10-31). Nothing is added to ordinary calls of unchanged types.
 
 ## Why objects are not copied into maps
 

@@ -40,4 +40,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/p-planner-20261001/build/`, `results/u-imports-auto-20261001/`, `results/u-imports-p-live-20261001/`, `results/u-imports-live-providers-20261001/`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#p-compile-in).
+Full technical record and rounds.

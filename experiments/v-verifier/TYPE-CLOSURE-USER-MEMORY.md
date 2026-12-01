@@ -44,4 +44,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-user-memory-loops-closure-20261007`, [results/v-user-memory-closure-20261007.tar.gz (record)](../../archive/history/data/v-user-memory-closure-20261007.tar.gz.md), [results/v-user-memory-loops-closure-20261007.tar.gz (record)](../../archive/history/data/v-user-memory-loops-closure-20261007.tar.gz.md), `results/v-user-memory-clamp-closure-20261007/`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-user-memory).
+Full technical record and rounds.

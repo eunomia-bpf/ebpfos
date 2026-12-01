@@ -22,7 +22,7 @@ gaps 32.293–32.447 ms overlapping requests and
 There is no per-packet timestamp series: case means and correct byte streams
 cannot rule out a stall within a case. Overlap is temporal evidence, not a
 causal attribution of delay or a bound on lost service. Later fixed jobs run
-after publication. Other-lane VMs shared the host.
+after publication. Other-workstream VMs shared the host.
 
 Stale requests preserve the selected version. Following forced workload
 failure, all four native entry prefixes are restored and both BusyBox and a

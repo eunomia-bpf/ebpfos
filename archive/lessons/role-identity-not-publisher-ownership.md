@@ -18,7 +18,7 @@ Blind republication is convenient but can drop another owner’s live FDs. Refus
 
 ## Decision and rule location
 
-[Design component ownership and replacement](../../docs/design.md) owns real resource holders; [AGENTS.md](../../AGENTS.md) rejects checks without a safety property. The historical initial-loader defect was closed; general compiled replacement remains open.
+[Design component ownership and replacement](../../docs/design.md) owns real resource holders; [CONTRIBUTING.md](../../CONTRIBUTING.md) rejects checks without a safety property. The historical initial-loader defect was closed; general compiled replacement remains open.
 
 ## Notice it early
 

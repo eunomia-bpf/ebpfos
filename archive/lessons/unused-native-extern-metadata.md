@@ -51,7 +51,7 @@ Normal IR optimization followed by removing only declarations without users pres
 
 ## Decision and rule location
 
-The C++ lowering removed only proven unused declarations after ordinary IR cleanup; live and volatile negative controls stayed intact. [Design Compilation](../../docs/design.md), [retained local closure](retained-local-closure.md) and [AGENTS.md](../../AGENTS.md) keep real bodies/dependencies and forbid ELF repair. The false relocation defect was fixed. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/archive/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
+The C++ lowering removed only proven unused declarations after ordinary IR cleanup; live and volatile negative controls stayed intact. [Design Compilation](../../docs/design.md), [retained local closure](retained-local-closure.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) keep real bodies/dependencies and forbid ELF repair. The false relocation defect was fixed. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/archive/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
 ## Notice it early
 

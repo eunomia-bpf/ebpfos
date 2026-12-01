@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/m2-pipe-limit-closures-20261007.tar.gz (record)](../../archive/history/data/m2-pipe-limit-closures-20261007.tar.gz.md), [results/m2-pipe-limit-canonical-load-20261007.tar.gz (record)](../../archive/history/data/m2-pipe-limit-canonical-load-20261007.tar.gz.md), [results/m2-pipe-limit-source-replay-20261007.tar.gz (record)](../../archive/history/data/m2-pipe-limit-source-replay-20261007.tar.gz.md), [results/m2-pipe-limit-round-20261007.tar.gz (record)](../../archive/history/data/m2-pipe-limit-round-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#pipe-limits).
+Full technical record and rounds.

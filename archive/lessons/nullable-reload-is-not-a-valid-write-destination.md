@@ -22,8 +22,8 @@ control” and “Decision”; approval does not make that implementation comple
 [Dated decision and strict retry](../history/idioms/memory-model.md).
 
 - **Retain/check nullable destination facts generically:** could reject this chain while preserving legitimate nullable publication, source addresses and layouts. It needs coordinated read/write analysis and new controls; effort and admission/performance effects remain unmeasured. It is a proposed extension of the checking model, not a landed fix. [Current question](../history/idioms/memory-model.md).
-- **Rely explicitly on preserved Linux source validity for ordinary destinations:** could keep faithful source code without proving every destination from arbitrary bytecode. It narrows the memory-safety claim and requires an operator decision; the existing ordinary-lifetime assumption does not authorize this additional assumption. [Decision boundary](../archive/experiments/u-imports/typed-store-source-views-20261010.md).
-- **Forbid every nullable store or waive destination checks:** the former loses valid nullable Linux fields; the latter cannot support the observed safety property. Blanket representation changes add compiler/runtime effort and alter layouts. Neither fits the current [design verification model](../../docs/design.md#verification) or [AGENTS.md](../../AGENTS.md) authorization.
+- **Rely explicitly on preserved Linux source validity for ordinary destinations:** could keep faithful source code without proving every destination from arbitrary bytecode. It narrows the memory-safety claim and requires an maintainer decision; the existing ordinary-lifetime assumption does not authorize this additional assumption. [Decision boundary](../archive/experiments/u-imports/typed-store-source-views-20261010.md).
+- **Forbid every nullable store or waive destination checks:** the former loses valid nullable Linux fields; the latter cannot support the observed safety property. Blanket representation changes add compiler/runtime effort and alter layouts. Neither fits the current [design verification model](../../docs/design.md#verification) or [CONTRIBUTING.md](../../CONTRIBUTING.md) authorization.
 
 The [SSA-origin correction committed on 2026-10-10](https://github.com/eunomia-bpf/ebpfos/commit/3bca42d8ca8b0dddc4356b26731320fde238c4e8)
 refines candidates without granting a new read fact. Inference from its
@@ -79,7 +79,7 @@ even with non-null metadata. Twenty host controls preserve source bytes and
 distinguish real pointer joins from integer-address joins. Nine canonical core
 bodies retain six integer-address stores and `list_sort`'s NULL write; no fact
 is promoted. LLVM 18 has no `IntToPtrOperator` class: the first build's error is
-retained, and `Operator::getOpcode()` handles instructions and constant
+retained, and `Maintainer::getOpcode()` handles instructions and constant
 expressions. This changes no verifier budget or source instructions.
 
 ## Decision and rule location

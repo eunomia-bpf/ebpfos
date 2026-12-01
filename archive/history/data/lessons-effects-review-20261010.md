@@ -1,12 +1,12 @@
 # lessons-effects-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-effects-review-20261010`. Run date 2026-10-10 (name); lane LESSONS; stored allocation 258,048 bytes.
+Recorded 2026-10-10 from `results/lessons-effects-review-20261010`. Run date 2026-10-10 (name); workstream LESSONS; stored allocation 258,048 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/history/2026-10-10-lessons-effects-and-observation-followup.md](../../../docs/history/2026-10-10-lessons-effects-and-observation-followup.md):
 
-> This review creates `results/lessons-effects-review-20261010/` with compressed source inventory/chronology and documentation-check output. The committed CSV extract, below 1 MB, records its key counts and check verdict. The run shows source-review coverage and document consistency; it contains no compiler or guest execution result. This lane deletes no raw output.
+> This review creates `results/lessons-effects-review-20261010/` with compressed source inventory/chronology and documentation-check output. The committed CSV extract, below 1 MB, records its key counts and check verdict. The run shows source-review coverage and document consistency; it contains no compiler or guest execution result. This workstream deletes no raw output.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

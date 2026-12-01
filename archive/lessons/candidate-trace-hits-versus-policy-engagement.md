@@ -20,7 +20,7 @@ Keeping the candidate witness is cheap and useful for selecting real inputs. Par
 
 ## Decision and rule location
 
-The historical schema and rate were renamed and release credit withheld. [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own claim scope and honest observations.
+The historical schema and rate were renamed and release credit withheld. [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own claim scope and honest observations.
 
 ## Notice it early
 

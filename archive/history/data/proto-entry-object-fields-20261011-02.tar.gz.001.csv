@@ -104,7 +104,7 @@ migration, retirement and arbitrary concurrency remain unmeasured. All storage a
 stayed resident, with one unchanged BTF layout.
 
 The switching obligations belong to [Design Safety](../design.md), and
-prototype scope belongs to [AGENTS.md](../../AGENTS.md). Related:
+prototype scope belongs to [CONTRIBUTING.md](../../../CONTRIBUTING.md). Related:
 [reopening restores comparisons](gate-reopen-restores-comparison.md),
 [closure does not drain callers](px1-entry-gate-existing-sleepers.md).
 
@@ -154,7 +154,7 @@ Renaming the fixture symbol preserves the license section and semantics with neg
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+The existing rule remains in [CONTRIBUTING.md](../../../CONTRIBUTING.md) (honest evidence and prototype scope) and [design.md](../design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
 
 Prototype work is listed in [implementation.md](../implementation.md); native/host controls do not establish compiled component execution.
 

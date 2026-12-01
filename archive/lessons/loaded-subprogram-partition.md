@@ -46,7 +46,7 @@ Requiring a positive adapter for every unit is simple but excludes a root that n
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) prohibits structure-hiding bytecode rewriting; [design P2–P4](../../docs/design.md) owns closure compilation. The old packer is retired; general legal BPF call structure remains open.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits structure-hiding bytecode rewriting; [design P2–P4](../../docs/design.md) owns closure compilation. The old packer is retired; general legal BPF call structure remains open.
 
 ## Notice it early
 

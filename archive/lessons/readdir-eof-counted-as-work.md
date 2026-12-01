@@ -16,7 +16,7 @@ Reopening at EOF retains repeated enumeration with a defined useful-work count, 
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) owns honest patched-source identities and actual observations; [design Measurement](../../docs/design.md) owns comparable source work. These historical native/FUSE/namei tests supply no closure-complete Linux compiler result.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest patched-source identities and actual observations; [design Measurement](../../docs/design.md) owns comparable source work. These historical native/FUSE/namei tests supply no closure-complete Linux compiler result.
 
 ## Notice it early
 

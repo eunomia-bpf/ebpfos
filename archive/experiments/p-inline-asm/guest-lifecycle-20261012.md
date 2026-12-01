@@ -4,7 +4,7 @@ Raw: `results/p-guest-lifecycle-20261012/` (retained as the same-name `.tar.gz`
 after publication). [Key CSV](guest-lifecycle-20261012.csv),
 [launcher inventory](guest-lifecycle-20261012.audit.csv).
 
-The coordinator reported 23 orphaned guests, 28–62 minutes old, about 20 GB
+The maintainer reported 23 orphaned guests, 28–62 minutes old, about 20 GB
 held, and 16 single-process OOM kills in an hour. Those incident counts are
 operator evidence, not independently reproduced here.
 
@@ -22,7 +22,7 @@ The initial controller-death control removed both children, but its expected
 exit status omitted GNU timeout's own SIGKILL exit; the corrected death-only
 control passes. Both initial raw outputs remain.
 
-**Coordinator:** confirmed same ownership gap in U `run-write-closures.py`,
+**Maintainer:** confirmed same ownership gap in U `run-write-closures.py`,
 V `closure_fixture_kvm.py`, `run-assembly-calls.py`,
 `run-scalar-differential.py`, SC `run-closure.py`, `run-ops.py`, and the typed
 memory/store test launchers. These still need the shared launcher.
@@ -32,7 +32,7 @@ rather than representing 237 independently tested failures.
 WK source is fixed, preserving its unrelated recovery edits. Already running
 controllers retain loaded code: WK must adopt this at its next completed
 resume boundary. The final process inventory observed no PPID-1 QEMU and no
-P lifecycle guest; another lane's live WK guest was left alone.
+P lifecycle guest; another workstream's live WK guest was left alone.
 
 The later [consumer repair/CSV](guest-consumers-20261012.md) fixes the named
 U/V/SC paths and three typed-memory/store launchers (ten consumers total).

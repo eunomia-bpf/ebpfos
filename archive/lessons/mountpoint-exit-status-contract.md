@@ -16,7 +16,7 @@ Checking the documented/configured status and actual mount absence costs little.
 
 ## Decision and rule location
 
-The historical guest and finalizer use 32 for this outcome. [AGENTS.md](../../AGENTS.md) owns observed failures and claim scope.
+The historical guest and finalizer use 32 for this outcome. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns observed failures and claim scope.
 
 ## Notice it early
 

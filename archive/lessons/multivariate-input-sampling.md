@@ -38,7 +38,7 @@ The [request-word lesson](differential-request-words-versus-call-arguments.md)
 records the actual input-label repair. This supplies no exhaustive equivalence,
 isolated timing or containing WK credit.
 
-The diagnostic offers a seed stride. [AGENTS.md](../../AGENTS.md) owns honest bounded evidence and [design P4](../../docs/design.md) owns differential comparisons.
+The diagnostic offers a seed stride. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest bounded evidence and [design P4](../../docs/design.md) owns differential comparisons.
 
 The 2026-10-10 [single-word control](../../experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md)
 varies both 64 bit positions and 64 initialized taint words, with 4,096

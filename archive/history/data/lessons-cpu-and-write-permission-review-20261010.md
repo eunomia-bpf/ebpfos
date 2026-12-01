@@ -1,6 +1,6 @@
 # lessons-cpu-and-write-permission-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-cpu-and-write-permission-review-20261010`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/lessons-cpu-and-write-permission-review-20261010`. Run date 2026-10-10 (name); workstream LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This is an LS source/history review artifact. The CSV preserves the retained inventory, source identities and review observations. It is review evidence, with no new compiler, verifier or KVM execution claim; later changes lie outside the captured source snapshot.
 

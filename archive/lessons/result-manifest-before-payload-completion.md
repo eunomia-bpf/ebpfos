@@ -20,7 +20,7 @@ Waiting for the successful producer exit establishes completion of that process.
 
 ## Decision and rule location
 
-The corrected diagnostic waits for the existing final CSV; the raw audit and cited analysis retain that choice. Moving result publication last is an alternative, not a claimed implemented change. [AGENTS.md execution evidence](../../AGENTS.md) owns completed versus partial claims and publication before deletion. After publication, [a560755f](https://github.com/eunomia-bpf/ebpfos/commit/a560755f1454a19b13a4e8d98be63f5f91a952dc) retired only generated comparison units and the private build, retaining compressed scripts/logs and the failed attempt. The active batch was not restarted by this readback.
+The corrected diagnostic waits for the existing final CSV; the raw audit and cited analysis retain that choice. Moving result publication last is an alternative, not a claimed implemented change. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns completed versus partial claims and publication before deletion. After publication, [a560755f](https://github.com/eunomia-bpf/ebpfos/commit/a560755f1454a19b13a4e8d98be63f5f91a952dc) retired only generated comparison units and the private build, retaining compressed scripts/logs and the failed attempt. The active batch was not restarted by this readback.
 
 ## Notice it early
 

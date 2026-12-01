@@ -39,7 +39,7 @@ Leaving the source hint in place preserves Linux semantics and costs little, but
 
 ## Decision and rule location
 
-This remains a diagnostic, with no product lowering rule or whole-image credit. [Design Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own honest executed scope; the prototype and its adjacent CSV retain output and verifier comparisons. Branch weights do not supply termination bounds.
+This remains a diagnostic, with no product lowering rule or whole-image credit. [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own honest executed scope; the prototype and its adjacent CSV retain output and verifier comparisons. Branch weights do not supply termination bounds.
 
 ## Notice it early
 

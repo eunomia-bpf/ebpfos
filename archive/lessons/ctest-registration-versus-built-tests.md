@@ -16,7 +16,7 @@ Building the required target and invoking its actual test directory costs routin
 
 ## Decision and rule location
 
-The historical rerun repaired setup and retained the original not-run log. [AGENTS.md Execution evidence](../../AGENTS.md) owns actual executed claims; [design Measurement](../../docs/design.md) separates host diagnostics from KVM evidence.
+The historical rerun repaired setup and retained the original not-run log. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual executed claims; [design Measurement](../../docs/design.md) separates host diagnostics from KVM evidence.
 
 ## Notice it early
 

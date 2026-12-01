@@ -56,5 +56,5 @@ native build failure from using the classic instruction member instead of
 
 The runner builds only this native test kernel and the four tiny components.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-bootstrap-btf-kfunc-rounds.md).
+Full report/reproduction.
 [Preservation audit](../../../../../results/docs-cleanup-bootstrap-btf-kfunc-20261010.tar.gz).

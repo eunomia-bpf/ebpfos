@@ -24,7 +24,7 @@ Retaining all required positive relations lets a regression reach the real combi
 
 ## Decision and rule location
 
-The reduced file remained explicitly non-runnable diagnostic evidence. [AGENTS.md Execution evidence](../../AGENTS.md) and [Design Measurement](../../docs/design.md) own actual tested inputs and failure scope. No completed standalone reproducer is established by this record.
+The reduced file remained explicitly non-runnable diagnostic evidence. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Measurement](../../docs/design.md) own actual tested inputs and failure scope. No completed standalone reproducer is established by this record.
 
 ## Notice it early
 

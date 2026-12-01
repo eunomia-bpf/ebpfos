@@ -1,6 +1,6 @@
 # p-percpu-index-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/p-percpu-index-20261003.tar.gz`. Run date 2026-10-03 (name); lane P; stored allocation 154,877,952 bytes.
+Recorded 2026-10-10 from `results/p-percpu-index-20261003.tar.gz`. Run date 2026-10-03 (name); workstream P; stored allocation 154,877,952 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

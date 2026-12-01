@@ -78,7 +78,7 @@ kernel header repairs the build input; the failed run and restart reason are
 retained. An invocation of the paper build without the prepared tectonic path
 also failed before compilation; the explicit prepared tool path succeeds.
 The next full suite passed compiler tests, but its host collection aborted
-when another lane added a test during parallel discovery. No host result is
+when another workstream added a test during parallel discovery. No host result is
 claimed for that attempt; the complete suite was restarted.
 
 ## Limits
@@ -100,7 +100,7 @@ Native owner remain the underlying premise. This result does not establish
 global deadlock freedom, all interrupt nesting protocols, termination or an
 automatic promotion of verifier option D. The retained guest image is the
 stated kernel revision, rather than an unexecuted claim about newer changes
-from other lanes. No whole-image measurement was run.
+from other workstreams. No whole-image measurement was run.
 
 V's existing privileged interfaces retain their original obligations when a
 certificate is omitted. Supplying metadata checks a composition after code

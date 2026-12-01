@@ -14,7 +14,7 @@ IMAGE's completed October 30 source compilation reports `unimplemented opcode:
 22` for `perf_trace_initcall_start` and `unimplemented opcode: 21` for
 `perf_callchain_kernel`. Their retained lowered inputs contain depth-zero
 return/frame intrinsics and no bound frame KOperation. This is compiler
-feedback from the completed source run, not a lane census or frozen replay.
+feedback from the completed source run, not a workstream census or frozen replay.
 
 The existing LLVM 18.1.3 BPF target is rebuilt through its normal patch pipeline
 in `/workspaces/asm-inputs/build`. `backend-errors.patch` extends its existing

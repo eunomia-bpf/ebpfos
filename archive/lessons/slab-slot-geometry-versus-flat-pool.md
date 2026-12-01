@@ -22,7 +22,7 @@ A flat pool is easy to generate but changes page identity and allocator indexing
 
 ## Decision and rule location
 
-The frozen diagnostic layout was repaired; that execution route was retired. [Design P1/P4/Bootstrap](../../docs/design.md) owns actual compiled initialization and allocator behavior; [AGENTS.md Product architecture](../../AGENTS.md) excludes persistent native substitutes. Complete allocator bootstrap remains open.
+The frozen diagnostic layout was repaired; that execution route was retired. [Design P1/P4/Bootstrap](../../docs/design.md) owns actual compiled initialization and allocator behavior; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes persistent native substitutes. Complete allocator bootstrap remains open.
 
 ## Notice it early
 

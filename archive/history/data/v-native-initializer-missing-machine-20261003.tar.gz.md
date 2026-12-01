@@ -1,6 +1,6 @@
 # v-native-initializer-missing-machine-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/v-native-initializer-missing-machine-20261003.tar.gz`. Run date 2026-10-03 (name); lane V; stored allocation 37,785,600 bytes.
+Recorded 2026-10-10 from `results/v-native-initializer-missing-machine-20261003.tar.gz`. Run date 2026-10-03 (name); workstream V; stored allocation 37,785,600 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

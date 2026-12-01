@@ -22,7 +22,7 @@ Reader-first execution risks exposing uncommitted bytes. Best-effort asynchronou
 
 ## Decision and rule location
 
-[Design P4/P5 and replacement](../../docs/design.md) owns Linux state, typed exports and atomic replacement; [AGENTS.md](../../AGENTS.md) keeps runtime policy in compiled components and stock verification unchanged. These hand-written native/BPF experiments are retired; their bounded results are not a compiled switching proof.
+[Design P4/P5 and replacement](../../docs/design.md) owns Linux state, typed exports and atomic replacement; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps runtime policy in compiled components and stock verification unchanged. These hand-written native/BPF experiments are retired; their bounded results are not a compiled switching proof.
 
 ## Notice it early
 

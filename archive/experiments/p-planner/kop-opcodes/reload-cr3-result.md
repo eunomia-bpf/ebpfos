@@ -22,7 +22,7 @@ rounds on each vCPU. Raw output, source and lowered IR, BPF object, image,
 config, and image BTF IDs are at
 `results/p-kop-opcodes/reload-cr3-20261004/`. The final guest image SHA-256
 is `bbeb2e2953d092696e27089bd2ddedf09d553854943135d59e6c8742b5b66ccd`.
-The shared kernel checkout had another lane's uncommitted
+The shared kernel checkout had another workstream's uncommitted
 `kernel/ebpfos/function_route.c` while this development image was built;
 `shared-build-state.txt` records a post-build hash of that file, not a frozen
 source snapshot. The KOperation files were committed and pushed separately

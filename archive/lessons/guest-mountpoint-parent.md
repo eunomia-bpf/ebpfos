@@ -18,7 +18,7 @@ Moving the mountpoint under writable guest /tmp costs little; mounting the same 
 
 ## Decision and rule location
 
-The historical mountpoint was relocated while keeping ext4 checks. [AGENTS.md](../../AGENTS.md) owns execution scope.
+The historical mountpoint was relocated while keeping ext4 checks. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution scope.
 
 ## Notice it early
 

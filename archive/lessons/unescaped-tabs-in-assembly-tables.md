@@ -28,7 +28,7 @@ runtime performance, fitting [design Measurement](../../docs/design.md).
 
 The source-defined record is recovered by splitting only the first three tabs. The remaining text stays one example; the adjacent quoted CSV preserves its tabs and the numeric fields. Empty and unparsed opcode diagnostics remain distinct. The source writer and C++ form-probe output are retained as selected diagnostic facts, and original positional extracts remain intact. This targeted correction does not change the generic reader or rerun a compiler or guest.
 
-Use the writer's field contract when the trailing field is free text. Quoted CSV makes that contract explicit without discarding source characters; merely dropping extra cells would lose instruction context. These tables report overlapping source reachability, not mutually exclusive first failures, safety proof or admissions. Evidence/publication rules remain in [AGENTS.md](../../AGENTS.md); compiler meaning remains in [the design](../../docs/design.md). LS owns the lesson index.
+Use the writer's field contract when the trailing field is free text. Quoted CSV makes that contract explicit without discarding source characters; merely dropping extra cells would lose instruction context. These tables report overlapping source reachability, not mutually exclusive first failures, safety proof or admissions. Evidence/publication rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md); compiler meaning remains in [the design](../../docs/design.md). LS owns the lesson index.
 
 ## Notice it early
 

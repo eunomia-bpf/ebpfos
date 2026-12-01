@@ -1,6 +1,6 @@
 # Registration, storage and proof lessons, 2026-10-10
 
-The [small CSV extract](2026-10-10-lessons-registration-and-storage-followup.csv) records retained check counts from `results/lessons-registration-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
+The [small CSV extract](2026-10-10-lessons-registration-and-storage-followup.csv) records retained check counts from `results/lessons-registration-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by CONTRIBUTING.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
 
 This continues [the entry/proof review](2026-10-10-lessons-entry-and-proof-followup.md)
 from `051ba581` through
@@ -13,7 +13,7 @@ index entries remain preserved rather than silently counted as reviewed.
 
 ## Review performed
 
-Rechecked shared Git status first and reread AGENTS.md, design.md,
+Rechecked shared Git status first and reread CONTRIBUTING.md, design.md,
 implementation.md and lessons.md. Reviewed **48 intervening commits**,
 including the preceding review's delivery, their corrective diffs and the
 new prototype and archived round reports. The complete parent chronology
@@ -33,9 +33,9 @@ retains actual loads. The [first full review](2026-10-10-lessons-review.md),
 [era collection](2026-10-06-to-now-problems.md),
 [first era follow-up](2026-10-10-lessons-current-era-followup.md) and entry
 review retain coverage of the original lessons, design pivots and stopped
-lanes. Inventory counts describe source scope, not execution or correctness.
+workstreams. Inventory counts describe source scope, not execution or correctness.
 
-This lane ran documentation checks and read compressed evidence in place;
+This workstream ran documentation checks and read compressed evidence in place;
 it reran no compiler, verifier, KVM or workload control. No canonical IR,
 BTF or image was copied. Claims retain the actual compiler/image identities:
 canonical stock #10 loop fixtures, dirty #63 native futex controls and the

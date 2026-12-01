@@ -1,16 +1,16 @@
-# AUDIT-005: reuse lane outputs and supplied configurations
+# AUDIT-005: reuse workstream outputs and supplied configurations
 
 ## Question
 
-Can the existing build entry points honor a lane's retained inputs without resetting the configuration or writing bpftool into the shared kernel source tree?
+Can the existing build entry points honor a workstream's retained inputs without resetting the configuration or writing bpftool into the shared kernel source tree?
 
 ## Setup
 
-Updated the existing Makefile and the existing full/BusyBox kernel scripts. `make LANE=<lane>` now uses `/workspaces/<lane>-inputs/build`, with IMAGE as the default producer. Explicit `BUILD_ROOT`, `KERNEL_OUT`, `KERNEL_IMAGE`, `LIBBPF_OUT` and `BPFTOOL_OUT` values remain usable; environment overrides are honored. Both kernel targets use the same lane kernel output. bpftool uses its existing out-of-tree OUTPUT support, with its libraries under that output.
+Updated the existing Makefile and the existing full/BusyBox kernel scripts. `make LANE=<workstream>` now uses `/workspaces/<workstream>-inputs/build`, with IMAGE as the default producer. Explicit `BUILD_ROOT`, `KERNEL_OUT`, `KERNEL_IMAGE`, `LIBBPF_OUT` and `BPFTOOL_OUT` values remain usable; environment overrides are honored. Both kernel targets use the same workstream kernel output. bpftool uses its existing out-of-tree OUTPUT support, with its libraries under that output.
 
 A fresh kernel output still initializes the same base and default fragments. A supplied `.config` is retained. Explicit `EXTRA_CONFIG` fragments still merge through Linux's own script. Kbuild's olddefconfig and incremental image targets still run; no private build pipeline, lock or admission policy is added. BusyBox's fresh-config fragment diagnostic is limited to initialization, because an arbitrary supplied configuration need not equal that recipe.
 
-Host tests use real GNU make and the actual `kernel/scripts/kconfig/merge_config.sh` against synthetic Kbuild targets. They check output routing for different lanes, supplied path overrides, one-time base initialization, preservation of an unrelated config value, and application of a later explicit fragment.
+Host tests use real GNU make and the actual `kernel/scripts/kconfig/merge_config.sh` against synthetic Kbuild targets. They check output routing for different workstreams, supplied path overrides, one-time base initialization, preservation of an unrelated config value, and application of a later explicit fragment.
 
 A four-CPU, 2048-MiB KVM guest boots the retained Linux 7.1.8 image at `/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage`. It executes both changed scripts with GNU make, GNU readlink and dash, using the same actual Linux merge script and synthetic Kbuild targets. Raw output is under `results/audit-005/kvm-gnu-shell/`.
 
@@ -32,4 +32,4 @@ Existing configuration content is now authoritative when an output is supplied. 
 
 ## Conclusion
 
-AUDIT-005's existing entry points honor lane-owned/supplied output paths and retain a supplied configuration across builds. Focused host controls and real KVM shell controls pass, with their scope and earlier fixture failures retained.
+AUDIT-005's existing entry points honor workstream-owned/supplied output paths and retain a supplied configuration across builds. Focused host controls and real KVM shell controls pass, with their scope and earlier fixture failures retained.

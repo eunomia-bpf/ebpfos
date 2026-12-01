@@ -19,9 +19,9 @@ unmodified source. Before any execution it must have the normal loader result
 and item 19 site report. A missing symbol, refusal or open obligation remains
 visible; it does not justify new contracts, image changes or a trusted run.
 
-## Publication authority update (coordinator 2026-11-27 18:55 UTC)
+## Publication authority update (maintainer 2026-11-27 18:55 UTC)
 
-Operator: verifier verdicts and site reports never decide publication.
+Maintainer: verifier verdicts and site reports never decide publication.
 Publish the current Redis component in the trusted tier and run the single
 five-pair GET throughput/p99 cohort now,with the median rule written first.
 No verified-first or preflight-success gate is applied. The prior verified
@@ -32,9 +32,9 @@ trusted execution is not ordinary/site safety proof. Earlier verified-first
 sentences below are superseded by this explicit authority. No verifier,
 checker,contract or image changes are needed. Tier is reported,not a gate.
 
-## Current first-number route (coordinator 2026-11-27 18:50 UTC)
+## Current first-number route (maintainer 2026-11-27 18:50 UTC)
 
-The operator asks for a core-story gain rather than another limitation record.
+The maintainer asks for a core-story gain rather than another limitation record.
 The first end-to-end comparison therefore specializes the retained read-only
 GET phase:16-byte keys,the 36-byte single GET frame and 256-byte values in
 264-byte RESP bulk replies. Populate the kernel table with replies actually
@@ -51,7 +51,7 @@ absent keys which remain misses;no benchmark value is fabricated. No writer,expi
 GET phase;the preceding benchmark SET phase writes the snapshot-identical
 payload. This first result does not claim arbitrary concurrent-write support.
 This is a prefetched GET snapshot,not online cache coherence. It is the
-explicit smaller scope requested by the coordinator;online filling and
+explicit smaller scope requested by the maintainer;online filling and
 arbitrary framing wait until the first number exists.
 
 Only tcp_recvmsg and tcp_close are changed in the one existing producer.
@@ -82,7 +82,7 @@ control and candidate. Primary GET throughput;keep for positive median paired
 candidate-minus-control throughput with integrity and publication/restoration
 passing. Report p99 and every paired delta,host load and runqueue wait beside
 it. No all-five,percentage,noisy-host or significance gate;no repeat except
-operator authorization or a named execution bug. Full ordinary/site/entry and
+maintainer authorization or a named execution bug. Full ordinary/site/entry and
 performance results remain pending. Images,kernel,Native,compiler,verifier,
 JIT,benchmark settings and paper stay frozen.
 
@@ -180,7 +180,7 @@ values against Redis's own uncached path, not a constant payload assumption.
 Then submit exactly one five-pair cohort, alternating control and component,
 using the existing Redis command and guest settings. Primary metric: GET
 throughput; retain paired candidate-minus-control differences for it and p99,
-and each arm's host load/vCPU runqueue wait. The operator's median rule applies:
+and each arm's host load/vCPU runqueue wait. The maintainer's median rule applies:
 keep for positive median GET throughput difference with integrity and
 publication/restoration passing; report the p99 median and every pair beside
 it without adding all-five-faster, percentage or host-load gates. If admission

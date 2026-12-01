@@ -61,7 +61,7 @@ There is no timing or ordinary-call overhead conclusion.
   `version_step` on each attachment select `BPF_LINK_CREATE` and allow all
   final changes. This run's BPF code sizes match the final run.
 - `results/proto-active-helper-rebind-20261011-03/`: preparation stops before
-  compilation or KVM because another lane's header archive is absent. The
+  compilation or KVM because another workstream's header archive is absent. The
   headers already extracted by this prototype's second attempt are compressed
   here as `headers-and-build-source.tar.gz`, then reused by the final run.
   This is small build source, not canonical IR, BTF or an image copy.

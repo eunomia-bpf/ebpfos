@@ -1,6 +1,6 @@
 # lk-import-noalias-boundary-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/lk-import-noalias-boundary-20261006.tar.gz`. Run date 2026-10-06 (name); lane LK; stored allocation 131,072 bytes.
+Recorded 2026-10-10 from `results/lk-import-noalias-boundary-20261006.tar.gz`. Run date 2026-10-06 (name); workstream LK; stored allocation 131,072 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

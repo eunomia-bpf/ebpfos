@@ -24,7 +24,7 @@ Keeping the copied IR avoids compiling another source dependency but requires ma
 
 ## Decision and rule location
 
-The historical helper machinery was removed on October 1; this review does not repair or restore that route. The current rule lives in [Design P2–P4, Compilation and Verification](../../docs/design.md): compile unchanged Linux faithfully and admit the actual compiled program. [AGENTS.md](../../AGENTS.md#product-architecture) keeps native Linux as the separate oracle; [Design Compilation](../../docs/design.md) specifies the compiler pipeline. General preservation of configured arithmetic and complete source behavior remains **open** at the scope of [the implementation plan](../../docs/implementation.md); the source-inferred boundary mismatch here is not a new stock-verifier failure. [Retirement evidence](https://github.com/eunomia-bpf/ebpfos/commit/6c54c86127220040998dd9c4a6e83c1cac71313b).
+The historical helper machinery was removed on October 1; this review does not repair or restore that route. The current rule lives in [Design P2–P4, Compilation and Verification](../../docs/design.md): compile unchanged Linux faithfully and admit the actual compiled program. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps native Linux as the separate oracle; [Design Compilation](../../docs/design.md) specifies the compiler pipeline. General preservation of configured arithmetic and complete source behavior remains **open** at the scope of [the implementation plan](../../docs/implementation.md); the source-inferred boundary mismatch here is not a new stock-verifier failure. [Retirement evidence](https://github.com/eunomia-bpf/ebpfos/commit/6c54c86127220040998dd9c4a6e83c1cac71313b).
 
 ## Notice it early
 

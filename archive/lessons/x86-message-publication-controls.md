@@ -32,7 +32,7 @@ that distinguishes the desired memory-model obligation. Inspection of the
 native instructions explains what this control can answer; a source-level
 ordering argument or a suitable architecture/model is still needed for
 general acquire/release fidelity. [Design P4](../../docs/design.md) and
-[AGENTS.md](../../AGENTS.md) retain the existing semantics and honest-evidence
+[CONTRIBUTING.md](../../CONTRIBUTING.md) retain the existing semantics and honest-evidence
 requirements; no new gate follows from zero observations.
 
 A deliberately wrong publication order is cheap and demonstrates detection of that error, but cannot prove all allowed executions or source memory-model fidelity. A source ordering argument and discriminating architectural/model controls need more effort; stronger scratch atomics can add write traffic and contention. Stock admission of the chosen operations establishes neither protocol correctness nor a runtime speedup. Coordinated batch timings include wakeups and scheduling.
@@ -49,6 +49,6 @@ Compare actual native instructions before interpreting a clean weaker control. R
 
 Evidence: compressed `results/px3-message-publication-20261010-03/`, including
 native disassembly and separate four-vCPU KVM runs. Timings include scheduler
-and coordinator work and cannot isolate barrier cost.
+and maintainer work and cannot isolate barrier cost.
 [Worker overlap and weak controls](litmus-negative-controls-and-start.md),
 [backend selection](llvm18-acquire-release-selection.md).

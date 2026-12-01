@@ -16,7 +16,7 @@ Rebuilding the builder at each live result is a small compiler-side repair and k
 
 ## Decision and rule location
 
-The retained private trial uses a new builder for each live result and gathers proofs before destructive mutation. The [shuffle report/CSV](../../experiments/p-asm-files/BATCH.md) owns this repair; the optimization remains withheld, so no current product lowering is asserted. [AGENTS.md](../../AGENTS.md) owns honest failure and execution reporting.
+The retained private trial uses a new builder for each live result and gathers proofs before destructive mutation. The [shuffle report/CSV](../../experiments/p-asm-files/BATCH.md) owns this repair; the optimization remains withheld, so no current product lowering is asserted. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failure and execution reporting.
 
 ## Notice it early
 

@@ -24,7 +24,7 @@ Synchronizing copies is a small repair but leaves recurring drift risk. Deriving
 
 ## Decision and rule location
 
-The old admission path was repaired and retired. [AGENTS.md Rule hygiene and Execution evidence](../../AGENTS.md) keeps one rule owner and disallows redundant identity gates; [design P2/P3](../../docs/design.md) owns actual typed exports.
+The old admission path was repaired and retired. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps one rule owner and disallows redundant identity gates; [design P2/P3](../../docs/design.md) owns actual typed exports.
 
 ## Notice it early
 

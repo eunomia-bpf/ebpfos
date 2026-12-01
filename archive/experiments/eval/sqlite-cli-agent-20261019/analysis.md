@@ -18,7 +18,7 @@ The whole-image batch continues independently atits twice-daily cadence. This re
 
 [Count-unit correction](count-units.csv):the first functional extract called23,040 mapping cycles syscalls. Each cycle hasboth mmap andmunmap,so the corrected total is46,080 syscalls perprimary boot. The raw128-loop output andtiming ratios stay unchanged. The old extract isretained compressed;0 additional KVM/compiler calls.
 
-[Shared-row host controls](publication-controls.csv):six real local-Git controls pass for the cached-index owned-line publisher. Foreign staged/working rows andan unrelated staged file remain;missing owned rows refuse before commit. This resolves the observed shared acceptance-file staging conflict without waiting for another lane orcapturing its draft. These arehost Git controls,not execution evidence.
+[Shared-row host controls](publication-controls.csv):six real local-Git controls pass for the cached-index owned-line publisher. Foreign staged/working rows andan unrelated staged file remain;missing owned rows refuse before commit. This resolves the observed shared acceptance-file staging conflict without waiting for another workstream orcapturing its draft. These arehost Git controls,not execution evidence.
 
 
 

@@ -16,7 +16,7 @@ A fixed count gives exact history size but needs a realistic deadline for the ac
 
 ## Decision and rule location
 
-The historical quota was replaced and then refined into separate history/stress phases. [Design Measurement and P4/P5](../../docs/design.md) owns actual work and ordering; [AGENTS.md Execution evidence](../../AGENTS.md) keeps bounded checks within their scope. The retired experiment’s strict KCSAN result remained negative, as recorded in [sanitizer attribution](sanitizer-window-versus-report-attribution.md).
+The historical quota was replaced and then refined into separate history/stress phases. [Design Measurement and P4/P5](../../docs/design.md) owns actual work and ordering; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps bounded checks within their scope. The retired experiment’s strict KCSAN result remained negative, as recorded in [sanitizer attribution](sanitizer-window-versus-report-attribution.md).
 
 ## Notice it early
 

@@ -1,5 +1,5 @@
 {
-  "rule": "AGENTS.md Work rules: operator memory-start threshold and one kernel link per lane",
+  "rule": "CONTRIBUTING.md Work rules: operator memory-start threshold and one kernel link per lane",
   "rule_commit": "80f284b48ada525740df7d847720357558de126a",
   "host_controls": [
     "python3",

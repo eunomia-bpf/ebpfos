@@ -1,6 +1,6 @@
 # Positioning scan, 2026-10-15
 
-Asked by the operator: "先去查资料分析一下?". The scan is from a web search. Items marked "not verified" were not read in full.
+Asked by maintainer decision. The scan is from a web search. Items marked "not verified" were not read in full.
 
 ## Compiling existing kernel code to eBPF or another safe IR
 

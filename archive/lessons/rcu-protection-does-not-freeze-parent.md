@@ -50,7 +50,7 @@ to observe a new parent. Preserving the appropriate original scope can cost scop
 The measured fixture does not establish arbitrary
 task-parent updates, an entire replacement protocol, NMI/sleepable safety or
 a general reclamation proof. [Design P4/P5/P7](../../docs/design.md) owns source
-semantics, replacement and contexts; [AGENTS.md](../../AGENTS.md) owns honest
+semantics, replacement and contexts; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest
 execution evidence. This lesson adds no product rule or verifier extension.
 
 ## Notice it early

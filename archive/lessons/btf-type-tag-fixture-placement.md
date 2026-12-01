@@ -33,7 +33,7 @@ Inspecting actual compiler-emitted BTF catches this observed fixture defect chea
 
 ## Decision and rule location
 
-The fixture verified a real native tag before recovery. [Design Types and layouts](../../docs/design.md), [pointer-tag versions](btf-pointer-tag-versions.md) and [AGENTS.md evidence rules](../../AGENTS.md) keep emitted contracts distinct from intended annotations. The false fixture coverage was corrected. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
+The fixture verified a real native tag before recovery. [Design Types and layouts](../../docs/design.md), [pointer-tag versions](btf-pointer-tag-versions.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) keep emitted contracts distinct from intended annotations. The false fixture coverage was corrected. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
 
 ## Notice it early
 

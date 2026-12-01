@@ -32,4 +32,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [saved analysis and CSV](../../archive/history/data/m2-population-page-round-20261007.tar.gz.md), `results/m2-population-page-round-20261007`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#population-page-closures).
+Full technical record and rounds.

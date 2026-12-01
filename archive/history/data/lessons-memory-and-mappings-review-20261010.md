@@ -1,12 +1,12 @@
 # lessons-memory-and-mappings-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-memory-and-mappings-review-20261010`. Run date 2026-10-10 (name); lane LESSONS; stored allocation 794,624 bytes.
+Recorded 2026-10-10 from `results/lessons-memory-and-mappings-review-20261010`. Run date 2026-10-10 (name); workstream LESSONS; stored allocation 794,624 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/history/2026-10-10-lessons-memory-and-mappings-followup.md](../../../docs/history/2026-10-10-lessons-memory-and-mappings-followup.md):
 
-> `results/lessons-memory-and-mappings-review-20261010/` retains compressed inventory, full delta commit bodies, checks, historical availability, publication membership and document-check scope. This committed analysis and adjacent CSV precede any future raw deletion; none is deleted here. Validation covers reviewed six-section records, dates/evidence, index summaries/uniqueness/surviving-source membership, local links/anchors and cited exact Git targets. Historical unavailable structures use their recorded revisions; missing raw paths are not asserted available. Concurrent dirty foreign Markdown uses its committed publication version where needed. Final check counts are recorded below and in the CSV. This lane executes documentation/source checks only: no compiler, verifier, KVM or application rerun.
+> `results/lessons-memory-and-mappings-review-20261010/` retains compressed inventory, full delta commit bodies, checks, historical availability, publication membership and document-check scope. This committed analysis and adjacent CSV precede any future raw deletion; none is deleted here. Validation covers reviewed six-section records, dates/evidence, index summaries/uniqueness/surviving-source membership, local links/anchors and cited exact Git targets. Historical unavailable structures use their recorded revisions; missing raw paths are not asserted available. Concurrent dirty foreign Markdown uses its committed publication version where needed. Final check counts are recorded below and in the CSV. This workstream executes documentation/source checks only: no compiler, verifier, KVM or application rerun.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

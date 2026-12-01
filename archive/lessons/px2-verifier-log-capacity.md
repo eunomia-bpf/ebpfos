@@ -123,7 +123,7 @@ The initial saturated return is retained as a failed load rather than an
 executable admission. Raw: `results/u-halving-search-20261011/focused/` and
 `log-retry/`; frozen diagnostic-loader source is alongside them.
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 the prototype/archive workstream recorded the following evidence. These are its reported observations; this lessons workstream did not rerun the experiment.
 
 The 4,096-call `hex_to_bin` timing entry printed its global-function success and
 40,990 processed instructions, but an 8 MB level-2 log filled and the load
@@ -234,15 +234,15 @@ Inference from the [shared-buffer sequence](https://github.com/eunomia-bpf/ebpfo
 
 Verbose logs preserve attribution but cost memory and can cause ENOSPC. A larger buffer or narrower log can suit a one-root performance control with setup effort; WK still requires all named global evidence. Do not raise verifier budgets or infer full load success from an earlier global success. Source semantics/performance measurements remain separate.
 
-Clearing the reused buffer costs a bounded memory write and keeps a no-output refusal distinguishable from an earlier type dump. Separate buffers simplify attribution at extra diagnostic-memory cost; preserving the successful BTF dump separately can retain preparation evidence. Clearing is appropriate between producers after retaining any needed earlier output, not a reason to discard the failed program's own diagnostic. None changes Linux effects, stock checks or measured runtime performance. No allocation/write-cost comparison was run. [Actual buffer consumers and terminal printer](https://github.com/eunomia-bpf/ebpfos/blob/1b38c3823ec3c48e81ffb16e0c54cb13b10da4e5/cmd/ebpfos-upstream-jit-compiler.c), [current honest execution scope](../../AGENTS.md#execution-evidence).
+Clearing the reused buffer costs a bounded memory write and keeps a no-output refusal distinguishable from an earlier type dump. Separate buffers simplify attribution at extra diagnostic-memory cost; preserving the successful BTF dump separately can retain preparation evidence. Clearing is appropriate between producers after retaining any needed earlier output, not a reason to discard the failed program's own diagnostic. None changes Linux effects, stock checks or measured runtime performance. No allocation/write-cost comparison was run. [Actual buffer consumers and terminal printer](https://github.com/eunomia-bpf/ebpfos/blob/1b38c3823ec3c48e81ffb16e0c54cb13b10da4e5/cmd/ebpfos-upstream-jit-compiler.c), [current honest execution scope](../../CONTRIBUTING.md#execution-evidence).
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+The existing rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
 
 Prototype work is listed in [implementation.md](../../docs/implementation.md); native/host controls do not establish compiled component execution.
 
-The September repair preserved the primary and retry errors and reduced redundant serial output; the subsequent real guest demonstrated that distinction. It left the underlying loop-complexity refusal intact and retained only a bounded tail of a saturated log. [AGENTS.md](../../AGENTS.md) and [Design Verification/Measurement](../../docs/design.md) own honest limits and unchanged admission semantics. Full faithful compiled closure remains **open**; recovering this terminal error establishes neither missing per-function verdicts nor stock-admitted execution. [Actual September result](https://github.com/eunomia-bpf/ebpfos/commit/4408fdf4bfd18f2c75cfa094abc7769adbcf209f).
+The September repair preserved the primary and retry errors and reduced redundant serial output; the subsequent real guest demonstrated that distinction. It left the underlying loop-complexity refusal intact and retained only a bounded tail of a saturated log. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Verification/Measurement](../../docs/design.md) own honest limits and unchanged admission semantics. Full faithful compiled closure remains **open**; recovering this terminal error establishes neither missing per-function verdicts nor stock-admitted execution. [Actual September result](https://github.com/eunomia-bpf/ebpfos/commit/4408fdf4bfd18f2c75cfa094abc7769adbcf209f).
 
 ## Notice it early
 

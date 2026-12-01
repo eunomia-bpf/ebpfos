@@ -16,7 +16,7 @@ Proper JSON encoding preserves valid pathnames at modest reporting effort. Restr
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) owns actual failures and useful checks; [design Measurement](../../docs/design.md) owns honest workload and timing scope. These orchestration repairs change neither Linux semantics nor stock verifier acceptance and prove no present product speed.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual failures and useful checks; [design Measurement](../../docs/design.md) owns honest workload and timing scope. These orchestration repairs change neither Linux semantics nor stock verifier acceptance and prove no present product speed.
 
 ## Notice it early
 

@@ -90,7 +90,7 @@ instruction cost nor an end-state performance claim. [Scope and timing](../../ex
 No product or verifier rule was adopted. [Design Compilation and KOperations](../../docs/design.md)
 owns machine preconditions and faithful exceptional semantics; the
 [native prototype and CSV](../../experiments/proto/archive/native-abi/cmpxchg16b-alignment-faults/analysis.md)
-retain the bounded obligation. [AGENTS.md](../../AGENTS.md) requires honest
+retain the bounded obligation. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest
 stock identity and execution scope; no BPF was loaded here.
 
 ## Notice it early

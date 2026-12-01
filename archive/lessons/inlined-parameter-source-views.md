@@ -25,7 +25,7 @@ Following the actual inlined scope preserves retained source meaning with analys
 
 ## Decision and rule location
 
-Only an explicitly inlined parameter from another source subprogram qualified; unsupported expressions and ambiguous layouts stayed unresolved. [Design memory and Compilation](../../docs/design.md), [debug type recovery](debug-type-recovery.md) and [AGENTS.md](../../AGENTS.md) own descriptive facts separately from stock authority. The observed omission was repaired; complete enclosing-object safety remains **open**. [Whole inlined-container report](https://github.com/eunomia-bpf/ebpfos/blob/2eb32452/experiments/v-verifier/BTF-INLINED-CONTAINERS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/e0b6ed10).
+Only an explicitly inlined parameter from another source subprogram qualified; unsupported expressions and ambiguous layouts stayed unresolved. [Design memory and Compilation](../../docs/design.md), [debug type recovery](debug-type-recovery.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own descriptive facts separately from stock authority. The observed omission was repaired; complete enclosing-object safety remains **open**. [Whole inlined-container report](https://github.com/eunomia-bpf/ebpfos/blob/2eb32452/experiments/v-verifier/BTF-INLINED-CONTAINERS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/e0b6ed10).
 
 ## Notice it early
 

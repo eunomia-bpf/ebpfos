@@ -4,7 +4,7 @@ A differential runner can fail because of packaging, permissions, parsing or the
 
 ## What happened
 
-In the 2026-07-29 log, [233688d1](https://github.com/eunomia-bpf/ebpfos/commit/233688d1) repairs the Spindle workload oracle, [6fae06d0](https://github.com/eunomia-bpf/ebpfos/commit/6fae06d0) repairs the source-task pytest adapter, and [3e4e35ba](https://github.com/eunomia-bpf/ebpfos/commit/3e4e35ba) accounts for readdir buffer retries. [The phase record](../history/2026-06-to-09-phases.md) limits reviewed workflow claims. The later [differential README](../history/toolchain-before-end-state/difftest/README.md) compares complete byte streams; [M2 history](../history/2026-10-10-m2-busybox-set-rounds.md) records controls rejecting identical but incorrect states and a BusyBox executable-mode loss before source execution.
+In the 2026-07-29 log, [233688d1](https://github.com/eunomia-bpf/ebpfos/commit/233688d1) repairs the Spindle workload oracle, [6fae06d0](https://github.com/eunomia-bpf/ebpfos/commit/6fae06d0) repairs the source-task pytest adapter, and [3e4e35ba](https://github.com/eunomia-bpf/ebpfos/commit/3e4e35ba) accounts for readdir buffer retries. [The phase record](../history/2026-06-to-09-phases.md) limits reviewed workflow claims. The later [differential README](../history/toolchain-before-end-state/difftest/README.md) compares complete byte streams; M2 history records controls rejecting identical but incorrect states and a BusyBox executable-mode loss before source execution.
 
 The native-route era supplies specific negative controls: [78f18d0b](https://github.com/eunomia-bpf/ebpfos/commit/78f18d0b), 2026-10-02, caught a dummy-net adapter losing the `set_mac` commit; [0dd1d230](https://github.com/eunomia-bpf/ebpfos/commit/0dd1d230), 2026-10-04, rejected a truncated expected BusyBox-output prefix in real KVM. The [differential STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) also says a block test falling back from absent `/dev/ram0` to a plain host file is diagnostic only. Each observation establishes the named control's scope; agreeing partial output or substituting a different device cannot establish the intended full source behavior. These checks catch observed oracle mistakes and add no component admission requirement.
 
@@ -24,7 +24,7 @@ Comparing returns alone is cheap but misses partial writes and stream loss. Inde
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) require real KVM and a separate native differential oracle.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) require real KVM and a separate native differential oracle.
 
 ## Notice it early
 

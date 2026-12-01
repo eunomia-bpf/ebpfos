@@ -45,7 +45,7 @@ Inference from the [scoped comparisons](../../experiments/v-verifier/PACKED-CELL
 retaining the packed shift is compact but leaves this result bounded only by
 255. Using the actual immutable unsigned maximum plus one as an identity
 remainder exposes a stronger invariant without changing any defined result,
-including fallback lanes. Zero folds to zero and a full-width maximum adds
+including fallback workstreams. Zero folds to zero and a full-width maximum adds
 no remainder; this avoids a wrapped zero divisor. It requires initializer
 analysis and additional scalar instructions. The named ACPI body grows from
 26 to 252 root slots and from 24 to 963 processed verifier instructions;

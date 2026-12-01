@@ -16,7 +16,7 @@ Passing the documented selected IR input costs a small orchestration correction 
 
 ## Decision and rule location
 
-The recorded runner passes its required input explicitly. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest setup versus execution claims; [Implementation](../../docs/implementation.md) retains the per-CPU blocker. This host correction adds no admission rule.
+The recorded runner passes its required input explicitly. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest setup versus execution claims; [Implementation](../../docs/implementation.md) retains the per-CPU blocker. This host correction adds no admission rule.
 
 ## Notice it early
 

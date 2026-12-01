@@ -1,8 +1,8 @@
-# `.build/` stale-lane cleanup, 2026-10-13
+# `.build/` stale-workstream cleanup, 2026-10-13
 
-Coordinator directive: `/workspaces` at 87% (17 GB free); `.build/` held 34 GB, of
-which ~17.5 GB sat in lane build trees untouched for over 24 hours. Remove a stale
-lane tree when nothing depends on it: no running process uses it (checked via
+Maintainer directive: `/workspaces` at 87% (17 GB free); `.build/` held 34 GB, of
+which ~17.5 GB sat in workstream build trees untouched for over 24 hours. Remove a stale
+workstream tree when nothing depends on it: no running process uses it (checked via
 `/proc/*/fd` and `/proc/*/cwd`) and no committed analysis needs it as the only copy
 of a result. A build tree is regenerable and its images are identified by hash in the
 analyses. Keep the shared base builds `kernel-x86_64` and `kvm-test-kernel-x86_64`.
@@ -20,7 +20,7 @@ analyses. Keep the shared base builds `kernel-x86_64` and `kvm-test-kernel-x86_6
 
 ## Result
 
-Removed **116** stale lane build trees, freeing **13,114,892,288 B (12.21 GiB)**.
+Removed **116** stale workstream build trees, freeing **13,114,892,288 B (12.21 GiB)**.
 Disk went 87% → 78%. The full list is in
 [build-cleanup-20261013.csv](build-cleanup-20261013.csv).
 

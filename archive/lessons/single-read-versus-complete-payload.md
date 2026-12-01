@@ -16,7 +16,7 @@ Loop through EOF with explicit short-read/error handling and compare full bytes/
 
 ## Decision and rule location
 
-The historical source and policy controllers used complete reads. [Design P4 and Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own the actual byte contract.
+The historical source and policy controllers used complete reads. [Design P4 and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own the actual byte contract.
 
 ## Notice it early
 

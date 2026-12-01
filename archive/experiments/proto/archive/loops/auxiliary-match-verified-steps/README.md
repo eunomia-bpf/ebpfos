@@ -8,7 +8,7 @@ Separate KVM guests execute the original native code and stock-verified, JIT-com
 
 Result: **656 native originals / 1,312 compiled comparisons, zero errors**. Unsplit rejects with `The sequence of 8193 jumps is too complex.` after 65,559 processed instructions. The single-step and 16-step group objects admit at **430 / 493 processed instructions**, with the 1,000,000 limit unchanged. The verifier independently checks `aux_lookup_step` for any arguments; the group object also independently checks `parser_group_16`. These are whole-object counts including readers and entry. All 410,956 source reads across both forms match; source writes are zero. Native executes 171,230 back edges, exactly matching single-step pending returns. The group has 10,424 pending returns; maxima are 2,458 / 153. All four cuts have dynamic coverage.
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Use the consumed IR's record layout. The configured ID record is **48 bytes**: a 40-byte name at offset 0 and driver data at 40. The device record is 464 bytes; `init_name` is at 80, and the embedded kobject's name pointer is at 0. The source first reads `init_name`; only if NULL does it read the kobject name. Capture that selection once. Do not reload those fields when resuming a helper.
 2. Persist words 0/1 for the table/device arguments, 4 for phase, 5 for the returned ID pointer or NULL. Words 6/7 capture arguments, 20 selects the device name, and 29 retains its reload across helpers. Word 13 retains the source's signed `int match_size`, extended to 64 bits after the original pointer subtraction/conversion; calculate it once after the last-dot search. Keep the source conversion, including its narrowing, rather than using a new unsigned length.

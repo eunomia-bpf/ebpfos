@@ -4,7 +4,7 @@ A valid per-CPU pointer can keep naming the old CPU after its holder migrates.
 
 ## What happened
 
-On 2026-10-10 the prototype lane recorded:
+On 2026-10-10 the prototype workstream recorded:
 
 A native KVM control retained a per-CPU pointer, released its preemption-
 disabled region, then migrated to another CPU. Over 64 transitions on four
@@ -14,11 +14,11 @@ Bounds and object lifetime did not preserve “this CPU” semantics.
 
 This is native evidence, not BPF admission or a new product representation.
 Context and per-CPU rules remain in `docs/design.md` P7 and
-`docs/idioms/per-cpu-pointers.md` (owned by lane U).
+`docs/idioms/per-cpu-pointers.md` (owned by workstream U).
 Evidence: `archive/experiments/proto/archive/native-abi/percpu-migration/README.md`, compressed raw
 output in `results/px3-percpu-migration-20261010-02/`.
 
-This lessons lane did not rerun its reported KVM experiment.
+This lessons workstream did not rerun its reported KVM experiment.
 
 ## Root cause
 
@@ -30,7 +30,7 @@ Keeping a pointer across migration is cheap but changes this-CPU semantics. Reac
 
 ## Decision and rule location
 
-[Design Safety and P4/P7](../../docs/design.md) owns the context, whole-call and independent-progress requirements; [AGENTS.md](../../AGENTS.md) owns honest bounded evidence. This native diagnostic adds no product path or verifier rule.
+[Design Safety and P4/P7](../../docs/design.md) owns the context, whole-call and independent-progress requirements; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest bounded evidence. This native diagnostic adds no product path or verifier rule.
 
 ## Notice it early
 

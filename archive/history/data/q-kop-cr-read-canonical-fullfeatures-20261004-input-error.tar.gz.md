@@ -1,6 +1,6 @@
 # q-kop-cr-read-canonical-fullfeatures-20261004-input-error.tar.gz
 
-Recorded 2026-10-10 from `results/q-kop-cr-read-canonical-fullfeatures-20261004-input-error.tar.gz`. Run date 2026-10-04 (name); lane Q; stored allocation 7,352,320 bytes.
+Recorded 2026-10-10 from `results/q-kop-cr-read-canonical-fullfeatures-20261004-input-error.tar.gz`. Run date 2026-10-04 (name); workstream Q; stored allocation 7,352,320 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

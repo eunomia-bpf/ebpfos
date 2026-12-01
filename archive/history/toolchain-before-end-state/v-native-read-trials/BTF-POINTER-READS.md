@@ -49,7 +49,7 @@ actual composed runtime's table. It admitted 237 objects and reported 35 clean
 bindings, but 699 executable objects changed and many bodies collapsed to
 fault returns. `mm_alloc` reproduced the collapse with the pass disabled;
 restoring the actual runtime table reproduced the recorded object byte for
-byte. **All results of that variant are excluded from lane progress.** Its
+byte. **All results of that variant are excluded from workstream progress.** Its
 raw stock/composed output, objects and counterexample are retained under
 `invalid-runtime-symbol-table/`. The corrected full replay is reported below.
 
@@ -138,7 +138,7 @@ Archive SHA-256:
 `1f01fd3f0719fe65071aa9df46188bfbfd47ad68939506f642f39ec99357aec5`.
 All **76,961** archived files match their recorded hashes; gzip
 integrity passes. Archive size: **348,234,396 bytes**. Expanded results and
-this lane's completed `.build/v-btf-pointer-reads` directory are removed.
+this workstream's completed `.build/v-btf-pointer-reads` directory are removed.
 
 **End counts: original last verified 784 / 9 accepted, (a)/(b)/(c) 24/17/734;
 frozen matching 791 / 21 accepted, classes 203/46/521;

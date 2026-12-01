@@ -4,7 +4,7 @@ An overridden compiler pathname can still be rebuilt if Make's dependency graph 
 
 ## What happened
 
-On 2026-09-24 [af40e25c](https://github.com/eunomia-bpf/ebpfos/commit/af40e25c69d4f6bfa9406cd8efbc146de12836c6) changed the successor role-artifact target. Previously it always depended on the phony upstream-JIT-compiler target, even when the operator supplied a compiler path through Make's command line or environment. The [whole historical builder](https://github.com/eunomia-bpf/ebpfos/blob/af40e25c69d4f6bfa9406cd8efbc146de12836c6/scripts/build-upstream-jit-compiler.sh) passes that path directly to the C compiler's output option. Inference from those two source files: an override selected the destination of a rebuild, rather than necessarily preserving an existing executable for the diagnostic.
+On 2026-09-24 [af40e25c](https://github.com/eunomia-bpf/ebpfos/commit/af40e25c69d4f6bfa9406cd8efbc146de12836c6) changed the successor role-artifact target. Previously it always depended on the phony upstream-JIT-compiler target, even when the maintainer supplied a compiler path through Make's command line or environment. The [whole historical builder](https://github.com/eunomia-bpf/ebpfos/blob/af40e25c69d4f6bfa9406cd8efbc146de12836c6/scripts/build-upstream-jit-compiler.sh) passes that path directly to the C compiler's output option. Inference from those two source files: an override selected the destination of a rebuild, rather than necessarily preserving an existing executable for the diagnostic.
 
 The [Makefile at the repair](https://github.com/eunomia-bpf/ebpfos/blob/af40e25c69d4f6bfa9406cd8efbc146de12836c6/Makefile) adds the producer dependency only when the variable's origin is the Makefile, retaining role-request preparation and the executable-file check in every case. Its default is a conditional assignment under the successor build root. The commit contains this dependency change alone: no named overwritten binary, failing build log, negative-control invocation or KVM result is retained with it. This review inspected the source and did not run that builder.
 
@@ -18,7 +18,7 @@ Always rebuilding is convenient for the default producer but can change an expli
 
 ## Decision and rule location
 
-The September target retained its default build while preserving explicit command-line/environment compiler inputs. The successor service is retired; this record does not authorize restoring its executor, generated runtime or post-codegen pipeline. Today's real-input and honest-failure obligations live in [AGENTS.md](../../AGENTS.md#safety-invariant) and [Design Compilation and Measurement](../../docs/design.md). The recorded dependency defect was repaired in its historical scope; there is no evidence here of a current recurrence.
+The September target retained its default build while preserving explicit command-line/environment compiler inputs. The successor service is retired; this record does not authorize restoring its executor, generated runtime or post-codegen pipeline. Today's real-input and honest-failure obligations live in [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Compilation and Measurement](../../docs/design.md). The recorded dependency defect was repaired in its historical scope; there is no evidence here of a current recurrence.
 
 ## Notice it early
 

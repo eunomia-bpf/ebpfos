@@ -41,7 +41,7 @@ budget remaining at 35 but retains far more states; the prior static bound-40
 work is much higher. No general monotonicity or global/static ordering follows.
 Any compiler choice still needs faithful source contracts and actual call facts.
 No cycles, re-entry cost, Linux lowering, pointer chains, field authority,
-lane-U decision or WK gain was measured. Final bounded snapshots establish no
+workstream-U decision or WK gain was measured. Final bounded snapshots establish no
 intermediate-write, fault or concurrent equivalence proof.
 
 Keeping static dispatch retains caller facts and uses less processed work here,
@@ -56,7 +56,7 @@ or runtime speed follows from this one completed comparison.
 ## Decision and rule location
 
 Faithful compilation and stock semantics stay in [design](../../docs/design.md) and
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 The prototype retains both completed verdicts; it selects no product boundary
 or Linux annotation rule. Global/static placement must use actual source call
 facts, not a universal preference inferred from these counts.

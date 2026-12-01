@@ -16,7 +16,7 @@
   "unit": "results/verifier-f8-blocking/unit-final.log",
   "KVM": "results/verifier-f8-blocking/kvm.log",
   "scope": "Source resource-only call summaries with unchanged context/IRQ flags. Existing C checker on generated certificates in KVM; source functions and BPF bodies never execute. External primitive declarations remain Native trust premises. Lean proves union/frame permission algebra, not the compiler implementation. No verifier or coverage claim.",
-  "full_suite": "Coordinator-owned hourly main run under current AGENTS.md",
+  "full_suite": "Coordinator-owned hourly main run under current CONTRIBUTING.md",
   "production_builds": [
     "results/verifier-f8-blocking/build-derived.log"
   ],

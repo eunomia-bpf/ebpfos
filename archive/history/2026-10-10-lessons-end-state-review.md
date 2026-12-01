@@ -4,7 +4,7 @@ This continues [the first review](2026-10-10-lessons-review.md) and
 [the second review](2026-10-10-lessons-review-continuation.md), from
 [220aef4f](https://github.com/eunomia-bpf/ebpfos/commit/220aef4f) through
 [bce656d72f0b10b80adae44ef50228a17ddad818](https://github.com/eunomia-bpf/ebpfos/commit/bce656d72f0b10b80adae44ef50228a17ddad818). The source cutoff
-is frozen because other lanes continue committing in the shared checkout.
+is frozen because other workstreams continue committing in the shared checkout.
 The [grouped index](../../docs/dev/lessons.md) contains **188 complete lesson
 files**, **37 more than the previous delivery**. All 34 starting
 entries remain represented. Delivery commits after the cutoff publish this
@@ -12,8 +12,8 @@ review; source findings after it belong to the next continuation.
 
 ## Scope and order
 
-Rechecked Git status first and reread AGENTS.md, design.md, implementation.md
-and the index. Followed the operator's order: current compilation/lifting,
+Rechecked Git status first and reread CONTRIBUTING.md, design.md, implementation.md
+and the index. Followed the maintainer's order: current compilation/lifting,
 verification, switching, measurement and infrastructure findings first;
 then short individual files for earlier unrelated workloads. The index
 puts compilation first and retains all six requested kinds.
@@ -26,7 +26,7 @@ Markdown history records**, and **30 idiom files**. Read all
 **44 design-file revisions** in the retained history; there is
 no design-file change between these two cutoffs. The initial review's phase
 and design-change tables remain the historical architecture inventory.
-Stopped-lane source, tables and compressed manifest were inspected in Git,
+Stopped-workstream source, tables and compressed manifest were inspected in Git,
 with the manifest expanded only in memory. Archive moves and report
 condensation were checked against their retained history documents.
 
@@ -51,7 +51,7 @@ launching. These short lessons preserve the original modified-kernel or host
 scope and do not reintroduce any retired workload into the current plan.
 
 No canonical IR, BTF or image was copied. No compiler, verifier, KVM or
-application experiment was executed by this lane. Historical observations
+application experiment was executed by this workstream. Historical observations
 are attributed to their commits, reports and raw paths; host dependency
 controls, native KVM, stock load-only checks and actual differential execution
 remain distinct. Root causes inferred from a corrective diff without a raw
@@ -160,13 +160,13 @@ the previous cutoff. The earlier reviews retain the baseline source inventory.
 | Changed source | Relevant lessons |
 | --- | --- |
 | [archive/history/2026-10-10-lessons-review-continuation.md](2026-10-10-lessons-review-continuation.md) | [whole-image-course-correction](../lessons/whole-image-course-correction.md), [transitional-removal](../lessons/transitional-removal.md) |
-| [archive/history/2026-10-10-m2-busybox-set-rounds.md](2026-10-10-m2-busybox-set-rounds.md) | [measurement-identity-drift](../lessons/measurement-identity-drift.md), [source-less-admissions](../lessons/source-less-admissions.md), [whole-image-course-correction](../lessons/whole-image-course-correction.md) |
-| [archive/history/2026-10-10-proto-wait-entry-rebind-rounds.md](2026-10-10-proto-wait-entry-rebind-rounds.md) | [px1-wait-rebind-wakeup-gap](../lessons/px1-wait-rebind-wakeup-gap.md), [px1-wait-entry-initialization](../lessons/px1-wait-entry-initialization.md) |
-| [archive/history/2026-10-10-proto-work-reopen-race-rounds.md](2026-10-10-proto-work-reopen-race-rounds.md) | [px1-work-reopen-empty-check](../lessons/px1-work-reopen-empty-check.md) |
-| [archive/history/2026-10-10-proto-work-request-coalescing-rounds.md](2026-10-10-proto-work-request-coalescing-rounds.md) | [px1-work-enqueue-not-request](../lessons/delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request) |
-| [archive/history/2026-10-10-v-verifier-rounds.md](2026-10-10-v-verifier-rounds.md) | [nested-table-modular-addresses](../lessons/nested-table-modular-addresses.md), [global-verification-attribution](../lessons/global-verification-attribution.md) |
-| [archive/history/2026-10-10-wk-whole-kernel-rounds.md](2026-10-10-wk-whole-kernel-rounds.md) | [global-verification-attribution](../lessons/global-verification-attribution.md), [per-function-compilation](../lessons/per-function-compilation.md), [failure-cause-clustering](../lessons/failure-cause-clustering.md) |
-| [archive/history/README.md](README.md) | [whole-image-course-correction](../lessons/whole-image-course-correction.md), [transitional-removal](../lessons/transitional-removal.md) |
+| archive/history/2026-10-10-m2-busybox-set-rounds.md | [measurement-identity-drift](../lessons/measurement-identity-drift.md), [source-less-admissions](../lessons/source-less-admissions.md), [whole-image-course-correction](../lessons/whole-image-course-correction.md) |
+| archive/history/2026-10-10-proto-wait-entry-rebind-rounds.md | [px1-wait-rebind-wakeup-gap](../lessons/px1-wait-rebind-wakeup-gap.md), [px1-wait-entry-initialization](../lessons/px1-wait-entry-initialization.md) |
+| archive/history/2026-10-10-proto-work-reopen-race-rounds.md | [px1-work-reopen-empty-check](../lessons/px1-work-reopen-empty-check.md) |
+| archive/history/2026-10-10-proto-work-request-coalescing-rounds.md | [px1-work-enqueue-not-request](../lessons/delayed-work-and-queue-retirement.md#px1-work-enqueue-not-request) |
+| archive/history/2026-10-10-v-verifier-rounds.md | [nested-table-modular-addresses](../lessons/nested-table-modular-addresses.md), [global-verification-attribution](../lessons/global-verification-attribution.md) |
+| archive/history/2026-10-10-wk-whole-kernel-rounds.md | [global-verification-attribution](../lessons/global-verification-attribution.md), [per-function-compilation](../lessons/per-function-compilation.md), [failure-cause-clustering](../lessons/failure-cause-clustering.md) |
+| archive/history/README.md | [whole-image-course-correction](../lessons/whole-image-course-correction.md), [transitional-removal](../lessons/transitional-removal.md) |
 | [docs/idioms/constant-tables.md](../idioms/constant-tables.md) | [immutable-table-bounds](../lessons/immutable-table-bounds.md), [nested-table-modular-addresses](../lessons/nested-table-modular-addresses.md) |
 
 ## Validation and limits
@@ -178,10 +178,10 @@ indexed files, 3,106 local links/anchors, 194 Git commit references and 16
 exact historical Git paths. One incorrect historical test-directory link was
 found and corrected. The index covers every lesson tracked at the frozen source
 cutoff. Later committed and uncommitted prototype lessons are outside this
-review; other lanes' edits remain untouched.
+review; other workstreams' edits remain untouched.
 
 These checks validate documentation structure and references, not compiler
 semantics or safety. Raw paths identify historical evidence; present artifact
 availability is not assumed. A probe result is not a whole-image gain,
-performance prediction or general proof. Rules stay in AGENTS.md, design.md,
-implementation.md or the idiom arguments; this lane adds no product policy.
+performance prediction or general proof. Rules stay in CONTRIBUTING.md, design.md,
+implementation.md or the idiom arguments; this workstream adds no product policy.

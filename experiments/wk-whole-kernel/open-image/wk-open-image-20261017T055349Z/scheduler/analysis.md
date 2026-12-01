@@ -6,7 +6,7 @@ Compiler `d3897b148618d797a1f1fd06f23584cb01192fb6`, image `aa8331b8475b57d0676b
 
 Own admissions:235 scheduler logic/42 trace-forwarding wrappers/44 generated tracing/2 initstubs. [Complete kind breakdown](kinds.csv). These are membership counts,not causal gains or new links.
 
-**379 compiled functions lack a checked link in the current lane union:221 named refusals /75 not checked /83 admitted.** Of286 linked scheduler names in the [canonical union](../../../linked-coverage/analysis.md),267 compile in this stricter frozen source context;19 remain linked through previously verified artifacts. [Every join](link-join.csv) uses the same names as the STATUS headline. Different source/entry recipes do not establish a new verifier success or an invalid resident;admission alone adds no execution/cost credit.
+**379 compiled functions lack a checked link in the current workstream union:221 named refusals /75 not checked /83 admitted.** Of286 linked scheduler names in the [canonical union](../../../linked-coverage/analysis.md),267 compile in this stricter frozen source context;19 remain linked through previously verified artifacts. [Every join](link-join.csv) uses the same names as the STATUS headline. Different source/entry recipes do not establish a new verifier success or an invalid resident;admission alone adds no execution/cost credit.
 
 | Normalized cause among compiled/unlinked | Functions | Owner |
 |---|---:|---|
@@ -32,4 +32,4 @@ Raw: `results/wk-open-image-20261017T055349Z/batches/0000/` through `0012/`,with
 
 Historical RT-only refresh against the completed RT2145 batch07 receipts:five additional scheduler logic bindings,zero wrappers. The compiler/verifier census remains unchanged;the86 admitted/unlinked names are not automatically classed as link refusals. [Runtime receipt readback](../../../../../archive/history/wk-runs/wk-runtime-progress-20261015/analysis.md).
 
-The current compiled/unlinked join refreshes with the canonical linked ledger; it includes checked non-RT lane entries without changing any frozen compiler/body/load verdict. Snapshot:`results/wk-open-image-20261017T055349Z/scheduler-link-join.json.gz`;0 new compiler/KVM calls. The [historical86-entry routing probe](../../../../../archive/experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler/runtime-routing/analysis.md) remains separately scoped.
+The current compiled/unlinked join refreshes with the canonical linked ledger; it includes checked non-RT workstream entries without changing any frozen compiler/body/load verdict. Snapshot:`results/wk-open-image-20261017T055349Z/scheduler-link-join.json.gz`;0 new compiler/KVM calls. The [historical86-entry routing probe](../../../../../archive/experiments/wk-whole-kernel/open-image/wk-open-image-20261017T055349Z/scheduler/runtime-routing/analysis.md) remains separately scoped.

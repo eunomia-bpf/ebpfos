@@ -56,7 +56,7 @@ fixture waits and instrumentation supply no runtime-speed comparison.
 
 The corrected client drops only the invalid last-fault condition. The
 published [analysis and extracts](../../experiments/proto/archive/process-versions/mapping-retry-copy/analysis.md)
-retain both attempts; [AGENTS.md Execution evidence](../../AGENTS.md) owns
+retain both attempts; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns
 honest unknowns and native-versus-BPF scope. No product rule follows.
 
 ## Notice it early

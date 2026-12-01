@@ -1,4 +1,4 @@
-# Fold thirteen checked lane arrivals into the single headline
+# Fold thirteen checked workstream arrivals into the single headline
 
 Raw readback: `results/wk-open-image-20261018T152115Z/linked-arrivals-20261018T1754Z.json.gz`. Against pushed WK baseline `2235a1569`, the checked [named union](../../../../experiments/wk-whole-kernel/linked-coverage/analysis.md) grows **3,447→3,460** linked functions, with the historical compiled-entry witness lower bound **261→263**. [Every added original and source run](functions.csv) is retained.
 

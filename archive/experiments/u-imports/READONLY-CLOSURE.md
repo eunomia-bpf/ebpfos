@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/r-unified-6531-20261006.tar.gz](../../results/r-unified-6531-20261006.tar.gz), [results/u-readonly-closure-20261006.tar.gz](../../results/u-readonly-closure-20261006.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#readonly-closure).
+Full technical record and rounds.

@@ -1,6 +1,6 @@
 # lk-cpp-export-owners-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/lk-cpp-export-owners-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 770,048 bytes.
+Recorded 2026-10-10 from `results/lk-cpp-export-owners-20261005.tar.gz`. Run date 2026-10-05 (name); workstream LK; stored allocation 770,048 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

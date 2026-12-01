@@ -4,7 +4,7 @@ Can the existing memory-loop rule lower constant `memmove` operations that
 exceed the BPF backend's inline store capacity, while preserving overlap?
 
 The existing ranked failure table in [C5](../../../../experiments/p-compiler/c5/class-order.csv) assigns
-built-in-function backend errors to the compiler lane. Its retained raw
+built-in-function backend errors to the compiler workstream. Its retained raw
 records include `memmove` rejections. A focused constant-size reproducer
 still fails through the current prepared memory plugin and modified LLVM
 18.1.3 BPF backend with the actual unsupported built-in diagnostic.

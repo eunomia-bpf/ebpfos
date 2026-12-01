@@ -16,7 +16,7 @@ Repeating the silent guest unchanged spends time without restoring evidence. Ena
 
 ## Decision and rule location
 
-The E2 diagnostic enabled serial console and retained the blocker sequence. [AGENTS.md](../../AGENTS.md) owns real KVM evidence; [design native comparison](../../docs/design.md) keeps the oracle separate. The recorded console setup was repaired, without a new compilation claim. [E2 whole era report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/e2-ownership/README.md), [E2 status](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/e2-ownership/STATUS.md).
+The E2 diagnostic enabled serial console and retained the blocker sequence. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real KVM evidence; [design native comparison](../../docs/design.md) keeps the oracle separate. The recorded console setup was repaired, without a new compilation claim. [E2 whole era report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/e2-ownership/README.md), [E2 status](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/e2-ownership/STATUS.md).
 
 ## Notice it early
 

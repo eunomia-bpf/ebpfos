@@ -62,8 +62,8 @@ Their body instruction walks proceed past the former pointer rejection, but
 native entry binding returns EPROTOTYPE. The guest kernel explicitly prints
 `BPF entry '<name>': compiled callable is incompatible` for each. The
 retained verifier rejection field contains only statistics, so the shared
-parser honestly records no_diagnostic; this lane does not relabel it as a
-native_call_contract success/failure or change another lane's classifier.
+parser honestly records no_diagnostic; this workstream does not relabel it as a
+native_call_contract success/failure or change another workstream's classifier.
 The 30 remaining roots retain their pointer rejection. results.csv gives
 every root's before/after class, errno, instruction and diagnostic.
 

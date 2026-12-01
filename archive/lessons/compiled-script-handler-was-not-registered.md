@@ -18,7 +18,7 @@ Calling the actual registration function repairs the missing source effect with 
 
 ## Decision and rule location
 
-The historical adapter added script registration with error propagation. That source omission is repaired; a compiled script-launch witness remains **open** in this evidence. [Design Bootstrap](../../docs/design.md) now requires the complete compiled kernel and runtime, and [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns real KVM claims. The hand-built donor adapter and its Python checks are historical evidence, not today's product implementation. [Contemporary donor design](https://github.com/eunomia-bpf/ebpfos/blob/32e4b9720d9114569b12b582e4c9f2b52a2c28d3/docs/design.md).
+The historical adapter added script registration with error propagation. That source omission is repaired; a compiled script-launch witness remains **open** in this evidence. [Design Bootstrap](../../docs/design.md) now requires the complete compiled kernel and runtime, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real KVM claims. The hand-built donor adapter and its Python checks are historical evidence, not today's product implementation. [Contemporary donor design](https://github.com/eunomia-bpf/ebpfos/blob/32e4b9720d9114569b12b582e4c9f2b52a2c28d3/docs/design.md).
 
 ## Notice it early
 

@@ -65,7 +65,7 @@ can replace the unchanged stock admission obligation.
 [Function-pointer calls](../history/idioms/function-pointer-calls.md) and the
 [C++ analysis](../../tools/componentizer/static_calls/indirect_calls.h) own
 target closure and source effects. [Design Components](../../docs/design.md) owns
-publication of verified dispatch; [AGENTS.md](../../AGENTS.md) owns honest
+publication of verified dispatch; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest
 host-versus-KVM evidence. Two sentinel spans remain unresolved after the later
 already data-only store gains no new credit.
 

@@ -20,7 +20,7 @@ Always using pass output is simple but obscures no-op input changes. Reusing the
 
 ## Decision and rule location
 
-The historical driver retained original `u.bc` on a no-change context pass. [Design compilation and measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) require faithful transformation and honest attribution. This input-preservation defect is fixed in the recorded recipe; full admission remains open. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).
+The historical driver retained original `u.bc` on a no-change context pass. [Design compilation and measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) require faithful transformation and honest attribution. This input-preservation defect is fixed in the recorded recipe; full admission remains open. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).
 
 ## Notice it early
 

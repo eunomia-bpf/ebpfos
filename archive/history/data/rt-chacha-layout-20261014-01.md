@@ -1,6 +1,6 @@
 # rt-chacha-layout-20261014-01
 
-Recorded 2026-10-10 from `results/rt-chacha-layout-20261014-01`. Run date 2026-10-14 (name); lane RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/rt-chacha-layout-20261014-01`. Run date 2026-10-14 (name); workstream RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

@@ -2,7 +2,7 @@
 
 The question is which checks, refusals, gates and limits eBPFOS added beyond
 Linux v7.1.8, and which have an approving operator sentence. The instruction is
-the operator's 2026-11-20 sentence, recorded in `docs/user-instruction.md`:
+the maintainer's 2026-11-20 sentence, recorded in `docs/user-instruction.md`:
 “改成我没说的都禁止加, 去把所有我没批准的都删掉”. A design document,
 case study or audit is not approval.
 
@@ -69,7 +69,7 @@ include through the environment. The wrapper's `image` target receives only
 The upstream `__text_poke` byte-comparison `BUG_ON` was moved to the Native
 backing by the project. Its two-page form was a relocation of upstream behavior,
 not an added eBPFOS refusal. The later `b0019be04` removal is therefore recorded
-as an upstream relaxation under the operator's November14 sentence, rather than
+as an upstream relaxation under the maintainer's November14 sentence, rather than
 as deletion of an unapproved added check. Similarly, changing
 `BPF_REG_FP + 1 != MAX_BPF_REG` to `BPF_REG_FP >= MAX_BPF_REG` relaxes an upstream
 compile assertion and stays.
@@ -150,7 +150,7 @@ object target compiles the product objects and checks the controller's syntax;
 the real KVM run still requires the new guest kernel.
 
 KOperation descriptor null guards, the size-coercion early return, and compiled
-instruction preservation remain. The inventory quotes the operator's November13
+instruction preservation remain. The inventory quotes the maintainer's November13
 inline-assembly instruction for those protections. At the starting kernel,
 `bpf_validate_kop_proof_seq` already returns zero; this sweep makes no additional
 claim that this separate helper validates a proof sequence.
@@ -438,7 +438,7 @@ configuration switch is performed to conceal that limit. Raw failure stays.
 
 The inventory now explicitly names the27 native instruction-proof recognition
 predicates as retained KOperation semantics, alongside the four earlier
-protection rows. Their approval is the operator's November13 instruction
+protection rows. Their approval is the maintainer's November13 instruction
 about inline assembly, not a design/case-study citation. These predicates
 recognize bytes, operand effects, control flow and actual exception/alternative
 semantics for a proof; unsupported forms keep the existing trusted route.
@@ -646,7 +646,7 @@ no approving operator sentence recorded. An arbitrary replacement address
 does not fit that field. Silently truncating it, overwriting following live
 instructions, replacing it with a kernel BUG or reporting successful
 publication without the update would change the operation. The inventory
-keeps this unresolved rather than calling a safety argument operator approval.
+keeps this unresolved rather than calling a safety argument maintainer approval.
 No Native, base, kernel image or configuration was built or switched. A
 labels-only census still needs a matching produced guest kernel; the retained
 November18 image cannot confirm these source removals. Census definitions and
@@ -691,7 +691,7 @@ the upstream nonpointer argument refusal condition to its original tag bits;
 project callback/count/readonly/address/offset annotations no longer expand
 that condition. Upstream pointer-tag validation remains as written.
 
-The coordinator's06:18 decision sets the sweep cut at09:00UTC onNovember20.
+The maintainer's06:18 decision sets the sweep cut at09:00UTC onNovember20.
 The cut is the last kernel commit pushed by then; open CSV entries at the cut
 will be marked `remaining in final image`. Right after the cut, KOPS builds
 the sole verify-only kernel at that pin on will and performs protected boot,
@@ -943,7 +943,7 @@ replaces default vm_ops; it is not the removed eBPFOS exclusivity counter.
 The kallsyms ambiguity/parser failures exist upstream, while the project moved
 their implementation. Native ABI register/memory classification chooses a real
 calling convention. These remain actual operations or upstream behavior; no
-new operator approval is inferred. Existing context BTF tags retain metadata
+new maintainer approval is inferred. Existing context BTF tags retain metadata
 and do not enable another source diagnostic in this deletion step.
 
 Kernel5b6c74a6e deletes a missed ordinary-code runtime guard and its metadata
@@ -1038,7 +1038,7 @@ frozen measurement definitions/defaults are unchanged.
 
 ## 2026-11-20T08:56:53Z: USECASE tools source checkpoint before the 09:00 cut
 
-The operator's deletion sweep asks which local preconditions refuse compilation, metadata, saved observations or measurement reporting without an approving operator sentence. This checkpoint covers the shared source and canonical host toolchain only: kernel7538567c23 stays pinned, and no image/kernel build or KVM guest ran. tools.csv records 841 deleted sites, 70 known pending rows and 3 retained operator-approved KOperation protections. The list remains partial; newly found report and historical-tool gates account for26 additional pending rows beyond the44 remaining migration rows. The 09:00 cut and final-image labels are recorded separately at the actual cut.
+The maintainer's deletion sweep asks which local preconditions refuse compilation, metadata, saved observations or measurement reporting without an approving operator sentence. This checkpoint covers the shared source and canonical host toolchain only: kernel7538567c23 stays pinned, and no image/kernel build or KVM guest ran. tools.csv records 841 deleted sites, 70 known pending rows and 3 retained operator-approved KOperation protections. The list remains partial; newly found report and historical-tool gates account for26 additional pending rows beyond the44 remaining migration rows. The 09:00 cut and final-image labels are recorded separately at the actual cut.
 
 | Host evidence | Result | Limit |
 | --- | --- | --- |

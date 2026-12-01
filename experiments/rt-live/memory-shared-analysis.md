@@ -10,7 +10,7 @@ three memory exports; the other seven bound exports have no execution credit in
 this workload. [Bindings](../../archive/experiments/rt-live/memory-shared-data/compiled-bindings.csv),
 [per-function observations and unmeasured costs](../../archive/experiments/rt-live/memory-shared-data/per-call.csv).
 
-This applies the operator's memory/file-component priority. No scheduler policy
+This applies the maintainer's memory/file-component priority. No scheduler policy
 is changed; the two older priority-query exports remain legacy controls. The
 framework still supports syscall entries rather than arbitrary internal
 per-process entries. The new source is the workload/controller

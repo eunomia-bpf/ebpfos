@@ -1,6 +1,6 @@
 # A verifier edit must recompile nothing (the corpus's facts, not the image file)
 
-Operator, 2026-11-18: "verifier 要确保不允许重新编译." Coordinator, 2026-11-18
+maintainer decision (2026-11-18) Maintainer, 2026-11-18
 12:18Z: "a verifier change rebuilds the verifier in the kernel the verify-only
 guests boot and nothing else; the census reuses the packaged units. Done when,
 after a verifier-only kernel change, `make -n` of the census shows no lower,

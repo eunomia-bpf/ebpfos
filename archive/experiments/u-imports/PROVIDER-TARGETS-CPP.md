@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-provider-cpp-20261005/`, `results/u-provider-guest-table-20261005/`, [results/u-provider-stock-20261005.tar.gz](../../results/u-provider-stock-20261005.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#provider-targets-cpp).
+Full technical record and rounds.

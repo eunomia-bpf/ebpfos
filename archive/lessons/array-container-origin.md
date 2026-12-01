@@ -6,7 +6,7 @@ A source pointer recovered from a record array can identify its enclosing object
 
 On 2026-10-10 commit `6cf944a1e804923aaf30cecdec757821eda34a3f` found the tracepoint registration writer recovering a `tp_probes` header from its first flexible-array element, then storing `rcu_free_old_probes` in its RCU callback. The existing struct/union walk skipped record-array members. Following native array elements recovered two `callback_head.func` producers with compatible BTF prototypes; eight other stores stayed unchanged. `results/sc-hub-source-20261010.tar.gz` retains paired store rows, `delta.json`, compiler-control output, summary and frozen sources. [Controls](../../tools/componentizer/static_calls/test_object_types.cpp).
 
-APIC and clock target sets remained open; no immediate admission gain or KVM differential was claimed. These are source-analysis results, not execution evidence. [SC record](../history/2026-10-10-sc-static-calls-rounds.md), `6cf944a1`.
+APIC and clock target sets remained open; no immediate admission gain or KVM differential was claimed. These are source-analysis results, not execution evidence. SC record, `6cf944a1`.
 
 ## Root cause
 

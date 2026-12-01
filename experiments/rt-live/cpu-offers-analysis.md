@@ -21,7 +21,7 @@ The362 residents still load, switch and restore; no rejected object publishes.
 [actual load logs extracted](../../archive/experiments/rt-live/cpu-offers-data/before/offer-loads.csv).
 
 RT repaired the native join in the existing C++ register exporter, without
-waiting for another lane. One generic rule checks the retained source signature
+waiting for another workstream. One generic rule checks the retained source signature
 against the actual image's complete native prototype and existing per-call
 witness. It parses the existing compiler packet descriptor and proves a private
 static packet, unique initialized slots and no other reader, capture, alias or

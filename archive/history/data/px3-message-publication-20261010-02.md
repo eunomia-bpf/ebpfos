@@ -1,6 +1,6 @@
 # px3-message-publication-20261010-02
 
-Recorded 2026-10-10 from `results/px3-message-publication-20261010-02`. Run date 2026-10-10 (name); lane PX3; stored allocation 77,824 bytes.
+Recorded 2026-10-10 from `results/px3-message-publication-20261010-02`. Run date 2026-10-10 (name); workstream PX3; stored allocation 77,824 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

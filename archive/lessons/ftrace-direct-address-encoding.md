@@ -16,7 +16,7 @@ Aligning generated entries and rejecting this address form preserves the observe
 
 ## Decision and rule location
 
-The generator aligned entries and registration refused the demonstrated invalid form. [Design Execution and Loading and linking](../../docs/design.md) owns today's compiled calls; [AGENTS.md Safety invariant](../../AGENTS.md) forbids a replacement executor or weakened verification. No native ftrace route is retained as the product architecture.
+The generator aligned entries and registration refused the demonstrated invalid form. [Design Execution and Loading and linking](../../docs/design.md) owns today's compiled calls; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids a replacement executor or weakened verification. No native ftrace route is retained as the product architecture.
 
 ## Notice it early
 

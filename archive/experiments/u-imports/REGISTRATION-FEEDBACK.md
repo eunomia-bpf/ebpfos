@@ -27,7 +27,7 @@ include changed. Their required KOperation BTF IDs match the cohort.
 All 18 guest batches exited 0 with 891 complete case markers per arm. The
 two `name_to_int` roots moved beyond kfunc permission and then failed the
 stock verifier's `struct qstr` argument check: the pointed-to struct must
-be scalar or contain only scalar fields. They remain lane V pointer-typing
+be scalar or contain only scalar fields. They remain workstream V pointer-typing
 work, not admissions. Other denied imports still lack ownership or effect
 contracts in the matching BTF; no acquire/release flag was guessed. This
 step moved **0 compiled / 0 admitted / 0 composed** functions. The latest

@@ -6,7 +6,7 @@ cells into each 64-bit constant, selects the word and shifts out the cell.
 The integer limit remains 32 selectable words per load; one-dimensional pointer
 tables retain 32 entries. Nested pointer arrays permit at most 128 cells, selecting
 only their existing constant data addresses or NULL in CFG/PHI form. Adjacent
-equal cells share a branch. The masked lane keeps every shift below 64,
+equal cells share a branch. The masked workstream keeps every shift below 64,
 independently of byte order.
 
 Run this pass before native global binding discards source initializers, and
@@ -49,7 +49,7 @@ records the complete class and its independent native/compiled controls.
 
 Packed integer results retain the initializer's actual unsigned maximum.
 When it is below the type's full range, the compiler emits an identity
-remainder by `maximum + 1`; every packed lane, including fallback lanes,
+remainder by `maximum + 1`; every packed workstream, including fallback workstreams,
 already lies in that range. This changes no defined result and lets the
 verifier bound a subsequent indexed read. Zero folds to zero; a full-width
 maximum adds no remainder. This supplies no fact about mutable initializers.

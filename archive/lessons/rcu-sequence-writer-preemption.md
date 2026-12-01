@@ -18,7 +18,7 @@ A short raw-spinlock publication section preserves non-sleeping readers while re
 
 ## Decision and rule location
 
-[AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) owns actual safety and honest scope; [design Safety and Execution](../../docs/design.md) owns compiled context, lifetime and replacement. The namei implementation was retired; this record supplies no present stock compiler completion.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual safety and honest scope; [design Safety and Execution](../../docs/design.md) owns compiled context, lifetime and replacement. The namei implementation was retired; this record supplies no present stock compiler completion.
 
 ## Notice it early
 

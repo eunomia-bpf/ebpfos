@@ -32,6 +32,6 @@ The later [call-chain stack control](../../../../../archive/experiments/proto/ar
 
 Raw: [results/proto-core-verifier-size-20261010-matched/](../../../../../results/proto-core-verifier-size-20261010-matched.tar.gz) (rows, boundaries, compiler logs and KVM load evidence). The earlier [results/proto-core-verifier-size-20261010/](../../../../../results/proto-core-verifier-size-20261010.tar.gz) is an invalid selection attempt. Full cost qualifications and reproduction commands remain in history.
 
-[Full technical record and rounds](../../../../../archive/history/2026-10-10-proto-core-verifier-size-rounds.md#readme).
+Full technical record and rounds.
 
 [Evidence-link repair audit](../../../../../results/docs-cleanup-core-evidence-links-20261010.tar.gz).

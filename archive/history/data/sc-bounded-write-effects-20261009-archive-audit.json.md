@@ -1,6 +1,6 @@
 # sc-bounded-write-effects-20261009-archive-audit.json
 
-Recorded 2026-10-10 from `results/sc-bounded-write-effects-20261009-archive-audit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/sc-bounded-write-effects-20261009-archive-audit.json`. Run date 2026-10-09 (name); workstream SC; stored allocation 4,096 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc bounded write effects 20261009 archive audit.json. The commands, tables and diagnostics below define the recoverable scope.
 

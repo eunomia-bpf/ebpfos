@@ -20,7 +20,7 @@ Directly executing `rcS` is a small fixture repair that preserves the requested 
 
 ## Decision and rule location
 
-The historical fixture became a direct script workload with an exit expectation, and its substituted host command was removed. That scope was repaired; actual compiled init boot remains **open** under [implementation.md](../../docs/implementation.md). [Design Bootstrap/Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) own the present boot and execution requirements. The old test name does not enlarge the corrected operation's evidence. [Correction](https://github.com/eunomia-bpf/ebpfos/commit/f81a91497bc84d11a0e6ca48c6bc8f6aac1e2db1).
+The historical fixture became a direct script workload with an exit expectation, and its substituted host command was removed. That scope was repaired; actual compiled init boot remains **open** under [implementation.md](../../docs/implementation.md). [Design Bootstrap/Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own the present boot and execution requirements. The old test name does not enlarge the corrected operation's evidence. [Correction](https://github.com/eunomia-bpf/ebpfos/commit/f81a91497bc84d11a0e6ca48c6bc8f6aac1e2db1).
 
 ## Notice it early
 

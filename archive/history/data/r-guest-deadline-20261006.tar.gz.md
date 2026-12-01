@@ -1,6 +1,6 @@
 # r-guest-deadline-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/r-guest-deadline-20261006.tar.gz`. Run date 2026-10-06 (name); lane R; stored allocation 1,146,880 bytes.
+Recorded 2026-10-10 from `results/r-guest-deadline-20261006.tar.gz`. Run date 2026-10-06 (name); workstream R; stored allocation 1,146,880 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -11,7 +11,7 @@ From [docs/history/runtime-before-end-state/NATIVE-COHORT.md](../../../docs/hist
 > verdicts, counters, comparisons, exact command/patch and guest transcripts retained.
 > Restored objects and guest build outputs were removed after validation;
 > retired the unused older array-variant cut archive (1.96 GB), retaining its
-> object archive and small compiler/native inputs for other lanes. The c850 matching992-root
+> object archive and small compiler/native inputs for other workstreams. The c850 matching992-root
 > round is still building in M2's active variant; this control is not its result.
 > Next consume that completed batch for end-to-end composition rather than
 > starting another kernel or compiler build of the same cohort.

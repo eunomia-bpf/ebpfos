@@ -9,7 +9,7 @@
   "raw": "results/autobind-l9/indirect-results",
   "original_input": "unoptimized, matching configured C before Native LLVM passes",
   "positive_source_input": "same changed C with ordinary configured Clang optimization",
-  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-indirect-results RT_NATIVE_OBJTOOL=/workspaces/link-inputs/build/tools/objtool/objtool flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_minimal_components.py::test_native_constant_results_republish_their_callers",
-  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/indirect-results/optimized flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/indirect-results/optimized-kvm",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-indirect-results RT_NATIVE_OBJTOOL=/workspaces/link-inputs/build/tools/objtool/objtool flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q runtime/tests/test_minimal_components.py::test_native_constant_results_republish_their_callers",
+  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/indirect-results/optimized flock --close /workspaces/.agent-state/locks/make-test.lock python3 -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/indirect-results/optimized-kvm",
   "scope": "caller-discovery rule with focused component publication, not complete shared-member publication"
 }

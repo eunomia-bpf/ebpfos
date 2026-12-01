@@ -16,7 +16,7 @@ pending. The profile uses existing code and builds no frozen image/toolchain.
 
 Source/plan65038c261c was pushed before the new guest run. The selected job
 is2049, request /workspaces/store/queue/job-2049/trials/1795783976219930790/request.json.
-Queue lane/group/command match VERIFY/kvm and the planned full-linux profile,
+Queue workstream/group/command match VERIFY/kvm and the planned full-linux profile,
 8GiB memory reference with12GiB inherited AS. The first-profile elapsed-time
 anchor (actual queue start, including setup) is 2026-11-27T12:52:56.768135562Z.
 Raw profile: /workspaces/store/trees/edit-loop-native/raw/usecase-applications/
@@ -480,7 +480,7 @@ It has no prior full-Linux timing group. Prior1533 is an incomplete single pair
 on tools/lib/api, not a full kernel build. The current full Linux workload
 is separately operator-assigned and existing runner has complete profiles/
 cohorts; this comparison adds a different application question rather than
-replaying1533 or coordinator idmap groups. Existing source stays unchanged.
+replaying1533 or maintainer idmap groups. Existing source stays unchanged.
 Current original/candidate BTF both dev*256B,64-bit expiry,bool; actual text
 656/1136B. Retained1510 both ordinary/controlverified0,untruncated,native_sequence;
 sitecandidateOPEN46. No producer or normal/site replay is scheduled.

@@ -16,7 +16,7 @@ Separate `auto` declarations preserve each precise type at negligible source eff
 
 ## Decision and rule location
 
-The separate declarations live in [test_object_types.cpp](../../tools/componentizer/static_calls/test_object_types.cpp). [AGENTS.md](../../AGENTS.md) owns truthful host-build versus guest-result reporting. No new repository gate or verifier rule is needed.
+The separate declarations live in [test_object_types.cpp](../../tools/componentizer/static_calls/test_object_types.cpp). [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful host-build versus guest-result reporting. No new repository gate or verifier rule is needed.
 
 ## Notice it early
 

@@ -10,7 +10,7 @@ data pointers. It now clears `BPF_F_MMAPABLE` on internal maps before creation.
 libbpf still copies their initial contents, then releases its temporary mapping.
 The kernel ownership rule is unchanged, and ordinary calls gain no work.
 `results/v-l5-conversion/guest03` then loads and executes the conversion. The
-[lane CSV](../experiments/v-linking/l5/results.csv) retains the failed load
+[workstream CSV](../experiments/v-linking/l5/results.csv) retains the failed load
 and later tests. Plain integer cells retain their existing sharing rule; this
 repair does not authorize sharing pointer-bearing provider records.
 

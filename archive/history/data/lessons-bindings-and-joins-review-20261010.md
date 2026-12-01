@@ -1,12 +1,12 @@
 # lessons-bindings-and-joins-review-20261010
 
-Recorded 2026-10-10 from `results/lessons-bindings-and-joins-review-20261010`. Run date 2026-10-10 (name); lane LESSONS; stored allocation 503,808 bytes.
+Recorded 2026-10-10 from `results/lessons-bindings-and-joins-review-20261010`. Run date 2026-10-10 (name); workstream LESSONS; stored allocation 503,808 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/history/2026-10-10-lessons-bindings-and-joins-followup.md](../../../docs/history/2026-10-10-lessons-bindings-and-joins-followup.md):
 
-> `results/lessons-bindings-and-joins-review-20261010/` retains compressed source inventory/chronology, documentation-check output and exact historical availability/reference lists. The adjacent CSV, **55 rows / 3,569 bytes**, records the fixed source, original capture and later index check below 1 MB. The original capture occupies its first 34 data rows; later rows have the distinct `post_index_check` record kind. This lane runs documentation checks only; no compiler, verifier, guest or application experiment is rerun. Raw remains retained. Analysis and extract are committed and pushed before any possible cleanup.
+> `results/lessons-bindings-and-joins-review-20261010/` retains compressed source inventory/chronology, documentation-check output and exact historical availability/reference lists. The adjacent CSV, **55 rows / 3,569 bytes**, records the fixed source, original capture and later index check below 1 MB. The original capture occupies its first 34 data rows; later rows have the distinct `post_index_check` record kind. This workstream runs documentation checks only; no compiler, verifier, guest or application experiment is rerun. Raw remains retained. Analysis and extract are committed and pushed before any possible cleanup.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

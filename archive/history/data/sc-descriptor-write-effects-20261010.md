@@ -1,6 +1,6 @@
 # sc-descriptor-write-effects-20261010
 
-Recorded 2026-10-10 from `results/sc-descriptor-write-effects-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-descriptor-write-effects-20261010`. Run date 2026-10-10 (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This snapshot prepares paired C++ assembly-effect queries for cpu_init, cpu_init_exception_handling, page_fault_oops, insn_get_seg_base, ktime_get_with_offset and setup_arch against the canonical IR/BTF read in place. The saved command explicitly excludes callback discovery, a full-image compiler batch and verifier execution. The CSV preserves requested inputs and available build/report facts. No completed query or guest outcome was present at inspection; subsequent output needs review before retirement. These source-effect prerequisites supply no immediate admission gain.
 
@@ -34,4 +34,4 @@ Table format revision: 2.
 
 CSV extracts: [sc-descriptor-write-effects-20261010.001.csv](sc-descriptor-write-effects-20261010.001.csv).
 
-The later [completed archive record](sc-descriptor-write-effects-20261010.tar.gz.md) analyzes subsequently saved outputs. This preparation record does not retrospectively claim those results. Its directory was archived by the owner; the index records absence without freed-space credit from this lane.
+The later [completed archive record](sc-descriptor-write-effects-20261010.tar.gz.md) analyzes subsequently saved outputs. This preparation record does not retrospectively claim those results. Its directory was archived by the owner; the index records absence without freed-space credit from this workstream.

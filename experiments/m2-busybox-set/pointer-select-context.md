@@ -37,4 +37,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/s-busybox-pointer-select-20261003/`, `results/u-busybox-cmpxchg8-20261003/trace/executed-functions.tsv`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#pointer-select-context).
+Full technical record and rounds.

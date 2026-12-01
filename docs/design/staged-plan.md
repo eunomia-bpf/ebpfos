@@ -2,7 +2,7 @@
 
 The [frozen end-state design](../design.md) remains the goal. This page owns
 the delivery stages; [changes.md](changes.md) retains the dated decisions.
-Repository work and evidence rules live in [AGENTS.md](../../AGENTS.md).
+Repository work and evidence rules live in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Delivery order
 
@@ -18,7 +18,7 @@ Repository work and evidence rules live in [AGENTS.md](../../AGENTS.md).
 3. **Grow the verified tier.** Expand independent function proofs and complete
    closures through generic compiler and verifier rules. Changed functions
    also satisfy the differential effects contract. The whole-image failure
-   table determines the work, as specified in AGENTS.md.
+   table determines the work, as specified in CONTRIBUTING.md.
 4. **End state.** All kernel code is verified eBPF except single-instruction
    KOperations. Native and trusted exceptions are zero. KOperation work is
    ordered by what the verified tier needs (2026-11-04).

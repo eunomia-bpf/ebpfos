@@ -3,7 +3,7 @@
 The P x86-IR 37-object source cut is unchanged: exact Clang 18.1.3 Kbuild
 at `results/p-planner-20261001/build/`, with each root directory, `lib/`,
 and `kernel/locking/` compiled in. After native registration records are
-removed, Lane U now inventories every retained LLVM module-assembly
+removed, Workstream U now inventories every retained LLVM module-assembly
 section with executable (`x`) flags. The per-component tables and an
 aggregate `module-assembly.tsv` are under
 `results/u-imports-machine-ir-ref-37-20261002/`.

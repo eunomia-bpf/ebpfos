@@ -1,6 +1,6 @@
 # q-kop-post-prefetcht0-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/q-kop-post-prefetcht0-20261003.tar.gz`. Run date 2026-10-03 (name); lane Q; stored allocation 4,284,416 bytes.
+Recorded 2026-10-10 from `results/q-kop-post-prefetcht0-20261003.tar.gz`. Run date 2026-10-03 (name); workstream Q; stored allocation 4,284,416 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -16,7 +16,7 @@ From [docs/history/2026-10-10-p-planner-kop-opcodes-rounds.md](../../../docs/his
 > executions on each of four vCPUs returned zero without changing the map
 > value. Raw output, including the shared checkout's dirty-path list, is in
 > `results/p-kop-opcodes/prefetcht0-kvm/`. This bounds execution and return
-> behavior; it does not directly measure cache residency. Lane P must select
+> behavior; it does not directly measure cache residency. Workstream P must select
 > the active alternative before binding its memory operand.
 > The exact 999-function rerun at parent `34af019b` used the pinned matching
 > image, IR, bindings, and baseline flags. Its first report said 260 BPF

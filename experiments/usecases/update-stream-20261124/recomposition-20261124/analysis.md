@@ -20,7 +20,7 @@ fails first at missing igrab provider units/0_6888/lowered.bc. This baseline
 uses the original inode provider where candidate input supplies the new
 igrab body,so it needs one additional original directory. The complete
 134-member baseline read set has exactly this one missing directory. It has
-been appended to coordinator/units-request.txt and baseline-required-units.
+been appended to maintainer/units-request.txt and baseline-required-units.
 No original-only success or mismatch classification is claimed before that
 control can complete. Frozen linker/type checks are unchanged.
 

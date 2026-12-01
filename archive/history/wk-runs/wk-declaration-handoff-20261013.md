@@ -22,6 +22,6 @@ existing [native-import lesson](../../lessons/native-imports.md) in its commit.
 WK starts no guest for this readback. The active run keeps recipe
 `80d5401cc09f`, image `11d33b167c3e`, four CPUs/4096 MiB and unchanged limits.
 The sole watcher's next source snapshot picks up this pushed repair after
-the completed audit, along with other lanes' changes. The queued 116-import
+the completed audit, along with other workstreams' changes. The queued 116-import
 image stays unchanged. Full-run own-body and BusyBox admission deltas remain
 pending; existing headlines stay 2,905 closure-complete and 55/1,012 BusyBox paths.

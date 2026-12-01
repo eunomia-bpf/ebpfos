@@ -32,6 +32,6 @@ isolation is not verification.
 
 Raw coverage, source snapshots, BPF objects, and guest logs:
 `results/u-busybox-getuser-20261003/full/`; saved control:
-`results/u-busybox-cmpxchg64-20261003/final/`. A separate newer P-lane
+`results/u-busybox-cmpxchg64-20261003/final/`. A separate newer P-workstream
 pass stack reached 158 compiled and 22 admitted; it is not this causal
 control.

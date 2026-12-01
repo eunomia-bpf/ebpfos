@@ -486,7 +486,7 @@ observer to its existing QEMU launch path.
 
 ## Rebind-alias hypothesis review, 2026-11-28
 
-The coordinator proposed that copy_table could retain old private child-table
+The maintainer proposed that copy_table could retain old private child-table
 frames in the next binding, followed by free_mapping returning those frames
 while next still references them. This remains a hypothesis, not the named
 cause of the allocator failure. The frozen bind already replaces every old
@@ -602,9 +602,9 @@ selected live request confirms VERIFY/kvm,8GiB memory reference,and output
 20261128-verify-ptview-pcp-mutations. Its selected request is retained beside
 2181. Actual mutation history and a causal correction remain pending.
 
-## Mutation observer2182: coordinator stop and retained evidence
+## Mutation observer2182: maintainer stop and retained evidence
 
-The coordinator stopped2182 at07:40:26UTC after2h13m57.953s because console
+The maintainer stopped2182 at07:40:26UTC after2h13m57.953s because console
 activity kept resetting the inactivity timeout. Queue receipt isKilled/1.
 Its recorded QEMU command identifies /var/tmp/realtime-625cc_i1/run-guest,
 whose retained serial.log was recovered byte-for-byte into the run archive.
@@ -635,7 +635,7 @@ performance row was completed.
 The next untimed diagnostic uses existing kernel kmem allocation/free/bulk/
 PCP-drain tracepoints through runtime.measure.native_trace,with existing
 stacktrace triggers and serial retention after bootstrap. It does not pause
-the allocator instruction stream. Per the coordinator's07:40 request,the
+the allocator instruction stream. Per the maintainer's07:40 request,the
 diagnostic process has a600s wall-clock alarm with the existing guest cleanup
 path;console activity does not reset it. This bound applies to diagnostics,
 not to any timed benchmark command. No image,Native,guest component,check,
@@ -877,7 +877,7 @@ bridge is therefore not established. Its precise registration error is not
 yet retained in tracefs error_log;no unsupported cause is assigned. The arm
 continues. At initial inspection the host trace contains108 bytes of startup
 markers and0 publication/lifecycle/page events. This is a prefix observation,
-not a terminal fault,coverage or success result. Local/lane wait-job2237.
+not a terminal fault,coverage or success result. Local/workstream queue-wait2237.
 Case3's original writer,corrected component and scoped timing remain pending.
 
 
@@ -1892,7 +1892,7 @@ VERIFY/kvm/8GiB reference and12GiB address-space limit,with19GiB available
 at submission. Its selected request is the original40-arm scoped command
 with the decision-retention bootstrap.2330/trial1795894855103402129 queues
 the independent ordinary/site replay;2331/trial1795894871690199693 queues
-its review after2330. Actual queue-selected trial paths, lane, group and
+its review after2330. Actual queue-selected trial paths, workstream, group and
 arguments were read back. Startup resources and the prepared cohort are
 retained in component/recording-results/decision-scopes-start-2329;
 growing guest files there are startup snapshots, not final evidence.
@@ -2034,7 +2034,7 @@ remains to be checked; Python syntax parsing passed.
 12GiB address-space bound,starts20:29:17UTC,20GiB available before submit.
 The original recording package,untimed first arm and600s bound are unchanged.
 The four actual staged shells pass sh-n and the staged observer parses.
-Selected request/task path/lane/group/memory were read back. Startup
+Selected request/task path/workstream/group/memory were read back. Startup
 snapshot is retained in recording-results/filtered-write-start-2338;
 final raw still needs retention after completion. No timed arm is submitted.
 
@@ -2079,7 +2079,7 @@ publication path, timed cohort or frozen images.
 
 2341/trial1795898649957766148 selected VERIFY/kvm/8GiB reference with a
 12GiB address-space limit, start20:44:10UTC,17GiB host available before
-submission. The selected command/request/lane/group/memory were read back.
+submission. The selected command/request/workstream/group/memory were read back.
 Four actual shell variants pass sh-n and the staged observer parses. The
 original recording package, first arm and600s diagnostic remain unchanged.
 Prepared seven files are retained in recording-results/independent-filters-prepare;
@@ -2150,7 +2150,7 @@ and software-all-reader-2348. No timed arm or repaired publication is claimed.
 
 2349/trial1795899662940253444 selected VERIFY/kvm/8GiB reference,
 12GiB address-space limit, start21:01:03UTC,22GiB host available before
-submission. Selected task path/request/lane/group/memory are read back.
+submission. Selected task path/request/workstream/group/memory are read back.
 It runs the original untimed first arm and recording package with the
 all-head software observer, not a timed cohort or a changed repair body.
 Prepared commands and startup snapshots are retained in software-all-start-2349;
@@ -2776,7 +2776,7 @@ untimed KVM result.
 with25GiB available before submission. Existing prepare returns0; all four
 actual shells pass sh-n and the staged observer parses with its named owner
 and MAP_POPULATE present. The selected queue command names the exact request;
-lane, group and memory match. It uses the same2390five-root package, original
+workstream, group and memory match. It uses the same2390five-root package, original
 untimed first Native/workloads arm and600s bound, with a fresh raw destination
 20261129-verify-ptview-named-rings. No timed arm is repeated. Actual owner,
 ring reads, pending unlink samples and earlier corruptor remain unresolved.
@@ -2822,7 +2822,7 @@ source syntax alone establishes neither result.
 01:01:20UTC, VERIFY/kvm8GiB reference,12GiB address-space bound and25GiB
 available before submission. Existing prepare returns0, four actual shells
 pass sh-n and the staged observer parses with its mutable filter argument.
-The exact selected request, lane, group and memory were read back. Same2390
+The exact selected request, workstream, group and memory were read back. Same2390
 component, original untimed first arm, seeds and600s bound remain; only the
 observer's named defect and raw destination change. Actual registration,
 process survival, stopped-ring reads and earlier writer remain pending.
@@ -2878,7 +2878,7 @@ snapshot at01:15:56UTC, VERIFY/kvm8GiB reference,12GiB address-space bound,
 actual shells pass sh-n and the staged guest observer parses. Instantiating
 the existing reader on actual Native BTF produces pgd104, task PID1104 and
 comm1568byte offsets. This is host layout evidence, not a successful ring
-read. Actual selected request, lane, group and memory match. Same2390package,
+read. Actual selected request, workstream, group and memory match. Same2390package,
 original untimed first arm, seeds and600s bound remain; no timed arm repeats.
 Selection is anonymous-pgd-start-2421/selection.json. Independent retained
 reader2418 starts01:15:44UTC and is still running at selection; its result
@@ -2966,14 +2966,14 @@ limit,18GiB available before submission. Only the named component and raw
 run destination differ from2391;40plan/four-preview/14shell dry-run passes.
 2436/trial1795916564009840019 independently replays ordinary/site results
 for all six original/candidate roots, never as a publication gate. The
-actual selected requests, lane, group, memory and command were read back.
+actual selected requests, workstream, group, memory and command were read back.
 Selection is head-unlink-scoped-start-2435/selection.json. Neither job's
 startup establishes successful publication, allocator repair, deadline,
 p99, completion interval or TPS. The package stays unchanged while these
 jobs use it; complete compressed raw remains outside Git in the store.
 
 
-Current cause statement,2026-11-29 after the coordinator's01:50 message:
+Current cause statement,2026-11-29 after the maintainer's01:50 message:
 The retained traces establish an already-invalid PCP list before the failing
 root/table allocation, and a concrete stale-head propagation at the first
 removal. In2255, prev!=head with next=head causes list_del to update another
@@ -2994,7 +2994,7 @@ existing dry-run completed before submission:40plans/four previews and
 publication-observation boot. A failed2435 must retain its actual outcome;
 no unchanged failing publication or timing arm is repeated. Further guest
 work requires a named component repair and its existing host preparation,
-as instructed by the coordinator. No further observation replay is queued.
+as instructed by the maintainer. No further observation replay is queued.
 
 2435 ends01:50:33UTC,return1/469.697s,peakPSS1,843,616,768B without
 exceeding its declared8GiB reference. The first00-native-workloads arm
@@ -3123,7 +3123,7 @@ and seven candidates. None of this is executed publication or timing evidence.
 2453/trial1795919454169519122 selects this actual seven-root package for
 the unchanged original40-arm scoped command, VERIFY/kvm8GiB reference with
 12GiB address-space limit,20GiB available before submission. It starts
-02:30:54UTC; selected command/request/lane/group/memory are read back.
+02:30:54UTC; selected command/request/workstream/group/memory are read back.
 2454/trial1795919455295317736 independently queues the14 ordinary/site
 requests with the same resources. Their outputs are respectively
 raw/realtime/20261129-verify-ros2-scopes-shared-data and
@@ -3453,7 +3453,7 @@ and12GiB address-space limit;20GiB was available before submission. Its
 actual live queue command resolves to the exact trial request and unchanged
 original40-arm CLI. The first queue lookup mistakenly selected adjacent2486;
 the subsequent lookup explicitly selects2487and confirms its real request,
-lane,group,memory,cwd and Running state. No execution claim uses2486.
+workstream,group,memory,cwd and Running state. No execution claim uses2486.
 Global bootstrap ready precedes scoped publication and its owner remains
 through guest shutdown. The one package stays fixed while2487reads it.
 No standalone diagnostic guest is repeated. This is the changed component's
@@ -3514,7 +3514,7 @@ previews/14generated shells parse successfully. The plan equals2487's after
 normalizing only its raw output destination.2492/trial1795927662075196788
 starts04:47:42UTC on1b405a0667,VERIFY/kvm8GiB reference and12GiB address-space
 limit;14GiB was available before submission. Its actual live queue command,
-request,lane,group,memory and shared cwd match the original40-arm command.
+request,workstream,group,memory and shared cwd match the original40-arm command.
 The ten-root global bootstrap is ready before scoped publishers, and its
 owner remains until guest shutdown. The one package stays unchanged while
 this reader runs. Small selection is source-export-scoped-start-2492/

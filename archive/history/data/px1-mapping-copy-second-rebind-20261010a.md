@@ -1,6 +1,6 @@
 # px1-mapping-copy-second-rebind-20261010a
 
-Recorded 2026-10-10 from `results/px1-mapping-copy-second-rebind-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/px1-mapping-copy-second-rebind-20261010a`. Run date 2026-10-10 (name); workstream PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This native KVM follow-up replaces the prefix-page mapping with a new reader/layout while the second entered recovery fault sleeps with the original reader-file pin. Cold and prefaulted replacements are compared across unaligned destination offsets and both copy APIs. The saved fields show the original callback owner surviving both unmaps and native recovery subsequently reading the replacement prefix page; reported progress and destination bytes therefore need separate interpretation. The CSV preserves source-owner, replacement-page, fault, byte and timing observations, and the guest reports passing outcomes and balanced final allocation totals. Timings include deliberately scheduled waits. This does not execute BPF, replace machine code or establish general retirement safety. One serial case contains interrupted fields in the generic extract; raw remains held for the completed experiment extraction before retirement.
 

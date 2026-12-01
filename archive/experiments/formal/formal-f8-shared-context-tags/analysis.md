@@ -48,7 +48,7 @@ on certificates produced from the changed source header. It executes no
 source function or BPF body, and no new kernel-image boot is claimed. No
 verifier rule or ordinary call path changes. Complete physical IRQ, reference
 and lifetime derivation, and MEASURE's program-context parity remain open.
-The coordinator owns the hourly full suite; this lane ran focused tests only.
+The maintainer owns the hourly full suite; this workstream ran focused tests only.
 
 Conclusion: shared source duties now survive diagnostic configuration and
 reach the existing context checker without duplicate effects or executable

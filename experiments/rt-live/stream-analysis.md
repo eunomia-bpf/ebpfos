@@ -5,7 +5,7 @@ The count is unchanged. Three successive ready snapshots publish64,61,10 new
 bindings, reaching64→125→135 without removing earlier bindings or waiting for
 the module. Three actual load refusals remain native. Other image modules
 are not rerun. Per-call costs and per-function result/state differentials
-remain unmeasured; the operator stopped new timing studies.
+remain unmeasured; the maintainer stopped new timing studies.
 
 Raw: `results/rt-stream-20261016-01/`. Extract with
 `stream_review.py --run RAW --out EXTRACTS`.

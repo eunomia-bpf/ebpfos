@@ -376,7 +376,7 @@ Its compiler identity is Lean 4.19.0. Raw output is under
 under `results/formal-f1/`, `results/formal-f1-final/`,
 `results/formal-f1-admission/` and `results/formal-f1-composition/`.
 The reusable runtime and source bundles remain under `/workspaces/formal-inputs`.
-The configuration is `config.json`; the lane extract is `formal/results.csv`.
+The configuration is `config.json`; the workstream extract is `formal/results.csv`.
 
 The code adds local own/peer representation obligations and the
 identical-or-independent effect alternative. Existing pairs are reused when

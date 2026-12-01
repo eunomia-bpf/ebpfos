@@ -12,5 +12,5 @@ rejection`, so the file says nothing about why anything was refused.
 classes (the largest, `pointer_provenance`, 4,073 definitions / 157 causes).
 Read its `refusal-histogram.csv` instead.
 
-Marked superseded by CONFIGS, 2026-11-17, on the coordinator's instruction.
+Marked superseded by CONFIGS, 2026-11-17, on the maintainer's instruction.
 The raw output above is unchanged and stays where it is.

@@ -53,7 +53,7 @@ cannot authorize source state transfers from declarations alone. Source entry
 facts, resource identity and opaque Native effects remain premises of the
 resource checker. No verifier rule, program tier or ordinary call-path
 instruction changes. Physical IRQ, reference and complete lifetime derivation
-remain open. MEASURE owns program-context parity and coverage; the coordinator
+remain open. MEASURE owns program-context parity and coverage; the maintainer
 owns the full suite.
 
 Conclusion: retained assumptions now use the precondition contract already

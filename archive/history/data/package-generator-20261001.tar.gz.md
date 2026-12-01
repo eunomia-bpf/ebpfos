@@ -1,6 +1,6 @@
 # package-generator-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/package-generator-20261001.tar.gz`. Run date 2026-10-01 (name); lane PACKAGE; stored allocation 409,534,464 bytes.
+Recorded 2026-10-10 from `results/package-generator-20261001.tar.gz`. Run date 2026-10-01 (name); workstream PACKAGE; stored allocation 409,534,464 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

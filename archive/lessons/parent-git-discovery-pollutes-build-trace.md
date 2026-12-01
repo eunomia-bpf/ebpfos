@@ -16,7 +16,7 @@ A per-command Git discovery ceiling is inexpensive and preserves the intended re
 
 ## Decision and rule location
 
-The historical workload recipes bounded Git discovery. [Design Measurement](../../docs/design.md) owns comparable source and workload conditions; [AGENTS.md Execution evidence](../../AGENTS.md) owns honest raw observations.
+The historical workload recipes bounded Git discovery. [Design Measurement](../../docs/design.md) owns comparable source and workload conditions; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw observations.
 
 ## Notice it early
 

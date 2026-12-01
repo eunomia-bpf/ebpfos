@@ -46,4 +46,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Historical raw paths: `results/m2-module-store-round-20261007.tar.gz` and `results/m2-module-store-round-20261007` (retired after publication). The [preserved analysis and CSV extracts](../../archive/history/data/m2-module-store-round-20261007.tar.gz.md) retain the recorded observations.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#module-store-review).
+Full technical record and rounds.

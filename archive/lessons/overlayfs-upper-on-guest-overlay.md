@@ -16,7 +16,7 @@ A dedicated supported scratch mount resolves setup at modest effort; tmpfs is us
 
 ## Decision and rule location
 
-The historical smoke used guest tmpfs and retained diagnostic scope. [Design P4/Measurement](../../docs/design.md) owns comparable native conditions; [AGENTS.md Execution evidence](../../AGENTS.md) owns actual failures.
+The historical smoke used guest tmpfs and retained diagnostic scope. [Design P4/Measurement](../../docs/design.md) owns comparable native conditions; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual failures.
 
 ## Notice it early
 

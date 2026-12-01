@@ -7,7 +7,7 @@ in Native and 15,724,576 compiled, a factor of 2.09. Every other report in
 this directory measures the ratio and attributes the gap to entry windows and
 register spills; none of them says whether the doubled footprint contributes.
 It is worth closing, because copy volume was the audit's original explanation
-for the gap and this lane has been reporting ratios for a while without
+for the gap and this workstream has been reporting ratios for a while without
 settling it.
 
 ## The workload's working set

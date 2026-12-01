@@ -117,7 +117,7 @@ libbpf: `.build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a`, SHA256
 `d467b35c147eb1c9471d8f9c15d355ef8ec11c95842a6e865e97ac8bb3ae9952`.
 This differs from the preceding #2 image; cross-run timing changes are not
 attributed to the runtime repair. The actual old/new ticket counterexample
-and repair run on the same #6 image. No whole-image batch runs in this lane.
+and repair run on the same #6 image. No whole-image batch runs in this workstream.
 
 The repaired manager processes **10,454 instructions**. The replacement manager
 variants process **11,452/11,453**, and the independent handover **1,404**, under

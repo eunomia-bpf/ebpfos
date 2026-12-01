@@ -51,4 +51,4 @@ owner mutation, PI locking, code replacement or storage reclamation.
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../../../../results/px1-robust-futex-mixed-layouts-20261010a).
 30 records parsed without repair; existing image read in place; executable/initramfs removed; no whole-image batch.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-robust-futex-mixed-layouts-rounds.md). [Audit](../../../../../results/docs-cleanup-robust-futex-mixed-layouts-20261010.tar.gz).
+Full report/reproduction. [Audit](../../../../../results/docs-cleanup-robust-futex-mixed-layouts-20261010.tar.gz).

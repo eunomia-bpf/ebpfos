@@ -36,7 +36,7 @@ the 3,801 `load_infrastructure` rows carry
 94,214 symbols including 16,134 `.str*` and none of the named ones, and a
 random sample of 8 `units/*/lowered.bc` has every `.str` reference absent.
 
-## The verifier's own answer, which is what this lane exists to move
+## The verifier's own answer, which is what this workstream exists to move
 
 | transition | rows |
 |---|---:|
@@ -78,7 +78,7 @@ dereferenced) is `rcu_ptr_or_null_` and refused. `native_rcu_requirements.h`
 is absent from the tree, which I checked.
 
 So the 667 are attributable to `fe61c4b5ac`, one of the four sweep commits the
-coordinator's 09:46 note named as a tightening; the other three are `66bc070c24`
+maintainer's 09:46 note named as a tightening; the other three are `66bc070c24`
 (already restored in `c6426300d8`), `a98d6182b1` and `1312ab3a65`.
 
 ## What remains unexplained

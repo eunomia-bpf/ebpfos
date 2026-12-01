@@ -107,7 +107,7 @@ Keeping a private callee static can retain caller facts that independent global 
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) requires real KVM claims with explicit scope. [Design Compilation and Verification](../../docs/design.md) own actual source interfaces, authority and closure. Synthetic roots remain diagnostic evidence; native entry handoffs and arena compatibility are retired.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) requires real KVM claims with explicit scope. [Design Compilation and Verification](../../docs/design.md) own actual source interfaces, authority and closure. Synthetic roots remain diagnostic evidence; native entry handoffs and arena compatibility are retired.
 
 ## Notice it early
 
@@ -695,7 +695,7 @@ admissions,not actual calls,links or evidence that later failures disappear.
 Applying the same fix to native-entry preparation must use its actual driver binary.
 The retained RT component-driver was an older build of this common source and
 still supplied map pointers:both initial entry arms admit0 of8. An owned toolkit
-substitutes the verified common driver without touching the other lane’s tools.
+substitutes the verified common driver without touching the other workstream’s tools.
 Three final ordinary-entry arms admit/link/restore3 originals;five still refuse
 sleepable-global calls from a non-sleepable context. No context check is removed.
 All48 entry logs and30 entry-word checks remain in the linked study. Source

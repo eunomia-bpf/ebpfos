@@ -87,7 +87,7 @@ correct, and the newest mtime was yesterday's.
 Two wrong conclusions came from reading that as evidence: "the rebuild is
 stalled", and its twin from an earlier turn, "progress is 50 units/s" from
 counting per-pass intermediate `.bc` files, of which a unit holds about ten.
-Both were retracted to the same lane.
+Both were retracted to the same workstream.
 
 Signals that actually track a lowering rebuild, in order of directness:
 

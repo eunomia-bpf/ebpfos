@@ -14,7 +14,7 @@ python3 tools/eval/whole_image/admitted_sources.py \
   --extract .build/wk-whole-kernel/runtime-inputs/scheduler-113914Z
 ```
 
-The units and artifact manifest preserve source names, IDs and hashes for RT's existing loader. Canonical IR/BTF/images remain borrowed. Compiler3737fb8a1 and typed-storage image2ce9c4a2248f both differ from the previous cut; the unchanged limits/configuration do not isolate a causal rule. Real caller ABI, imported native contracts and actual Linux storage obligations still require checking at RT's entry. [All32 regressed first stops and repair lanes](../wk-sched-compiler-refresh-20261015T113914Z/regression-repair-owners.csv) retain cause/instruction comparisons without invented commit causality.
+The units and artifact manifest preserve source names, IDs and hashes for RT's existing loader. Canonical IR/BTF/images remain borrowed. Compiler3737fb8a1 and typed-storage image2ce9c4a2248f both differ from the previous cut; the unchanged limits/configuration do not isolate a causal rule. Real caller ABI, imported native contracts and actual Linux storage obligations still require checking at RT's entry. [All32 regressed first stops and repair workstreams](../wk-sched-compiler-refresh-20261015T113914Z/regression-repair-owners.csv) retain cause/instruction comparisons without invented commit causality.
 
 Raw `results/wk-sched-compiler-refresh-20261015T113914Z/sched/` retains compressed KVM triplets, final-source ZIPs and host audit/enrichment receipts. Generated units/load objects retire after the result analysis/CSV push. This host readback adds no compiler or KVM run.
 

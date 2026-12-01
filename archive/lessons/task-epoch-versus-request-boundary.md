@@ -16,7 +16,7 @@ Atomic rename or a map-word change gives a publication point but cannot alone es
 
 ## Decision and rule location
 
-The universal black-box promise was withdrawn, but the restricted worker/request premise remains unverified in the retained record. [Design Safety/P5 and P4](../../docs/design.md) owns stated call lifetimes and Linux equivalence; [AGENTS.md Execution evidence](../../AGENTS.md) forbids promoting a bounded observation to a proof. General automatic application-request binding remains **open** as a historical proposal, outside the current compiler requirement.
+The universal black-box promise was withdrawn, but the restricted worker/request premise remains unverified in the retained record. [Design Safety/P5 and P4](../../docs/design.md) owns stated call lifetimes and Linux equivalence; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids promoting a bounded observation to a proof. General automatic application-request binding remains **open** as a historical proposal, outside the current compiler requirement.
 
 ## Notice it early
 

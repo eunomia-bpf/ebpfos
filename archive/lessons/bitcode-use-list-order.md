@@ -19,7 +19,7 @@ will load. [Compiled-object CSV](../experiments/compiler/p-verifier-scope-202610
 Use-list order affects later compiler choices even when a pass changes only
 descriptive metadata. Preserving it avoids that observed source of unrelated
 code changes; comparing actual emitted objects still exposes remaining BTF
-changes. [AGENTS.md](../../AGENTS.md) owns evidence and whole-image acceptance;
+changes. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence and whole-image acceptance;
 this lesson adds no new repository rule.
 
 The [October26 E writer continuation/CSVs](../archive/experiments/u-imports/loop-order-20261026/analysis.md) checks the serialized source image as well as the in-memory edit. The preceding E artifact and the explicitly preserving writer both retain all 20,965 detailed LLVM hashes and ordinary SSA use orders, including both frozen lists; no regression is attributed to that cohort. A noncanonical-order fixture does lose its explicit ordering through the old writer while keeping its structural hash, and the preserving writer retains it. Five complete regenerated E objects match the previously KVM-tested objects. These are source/object diagnostics without a new verifier run, whole-image object comparison or admission gain. The old artifact, fixture and raw before/after records remain under `results/u-loop-order-20261026/`.

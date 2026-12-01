@@ -1,6 +1,6 @@
 # Module-cut setup and real KVM registry
 
-**Superseded:** the operator selected the entire scheduler. See [scheduler setup](../wk-scheduler-cut-20261015T052501Z/setup.md) and [interrupted scope counts](superseded.md).
+**Superseded:** the maintainer selected the entire scheduler. See [scheduler setup](../wk-scheduler-cut-20261015T052501Z/setup.md) and [interrupted scope counts](superseded.md).
 
 One scoped run covers all 129 8250, 52 tracefs and 33 pidfs original functions. 8250 stays the default; admission and module selection remain pending. Compiler `1e7540f158012779e740fa7ebdbfe4d34dfa5383` is frozen across all arms. Every inside body is eBPF; outside original bodies and outside/unattributed generated specializations cannot become BPF support. A missing internal callee is a refusal, never a placeholder.
 

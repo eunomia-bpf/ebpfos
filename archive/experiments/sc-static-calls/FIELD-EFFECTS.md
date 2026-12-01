@@ -38,4 +38,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/sc-field-effects-20261007/`.
 
-[Full technical record and rounds](../../history/2026-10-10-sc-static-calls-rounds.md#field-effects).
+Full technical record and rounds.

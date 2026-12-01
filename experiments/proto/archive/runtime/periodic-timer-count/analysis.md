@@ -45,6 +45,6 @@ Other periodic timer semantics may differ. Both algorithms stay in the executabl
 Analysis joins a final record split by an exact kernel stack-depth notice;
 the retained raw console is unchanged. Image read in place; temporary
 executable/initramfs removed; no whole-image batch.
-[Full record, command and rollback follow-up](../../../../../archive/history/2026-10-10-proto-periodic-timer-count-rounds.md).
+Full record, command and rollback follow-up.
 [Expiry-count lesson](../../../../../archive/lessons/px1-periodic-expiry-count.md).
 [Preservation audit](../../../../../results/docs-cleanup-periodic-timer-count-20261010.tar.gz).

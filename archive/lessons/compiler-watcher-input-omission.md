@@ -6,7 +6,7 @@ A correct compiler cache key cannot trigger a rebuild if the change watcher neve
 
 On 2026-10-10 [27cbae8c](https://github.com/eunomia-bpf/ebpfos/commit/27cbae8c) found that `build_all` compiled `tools/ownership/btf_model.cpp` into the real linker, and Clang dependency output included `btf_model.h`, while `source_key` scanned only componentizer C++/headers and WK Python. Changing either ownership file alone therefore never reached the correctly keyed build/preparation cache.
 
-The watcher now includes both used files. A recorded regression changes each independently, confirms unrelated prose leaves the key unchanged, and passes all 72 WK tests. Host evidence: `results/wk-watcher-input-control-20261010/result.json.gz`, actual Clang dependency output and omitted paths; [the frozen report](https://github.com/eunomia-bpf/ebpfos/blob/27cbae8c/experiments/wk-whole-kernel/STATUS.md). The fix takes effect on watcher reload. It did not alter the active frozen batch, stock semantics or measured admissions, and this lesson lane did not rerun the tests.
+The watcher now includes both used files. A recorded regression changes each independently, confirms unrelated prose leaves the key unchanged, and passes all 72 WK tests. Host evidence: `results/wk-watcher-input-control-20261010/result.json.gz`, actual Clang dependency output and omitted paths; [the frozen report](https://github.com/eunomia-bpf/ebpfos/blob/27cbae8c/experiments/wk-whole-kernel/STATUS.md). The fix takes effect on watcher reload. It did not alter the active frozen batch, stock semantics or measured admissions, and this lesson workstream did not rerun the tests.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Hashing every repository file catches these inputs but can rebuild on unrelated 
 
 ## Decision and rule location
 
-[WK source_key](../../tools/eval/whole_image/run.py) now watches the ownership implementation/header used by its build. [Design Measurement](../../docs/design.md) owns content-based compiler and admission reuse; [AGENTS.md](../../AGENTS.md) requires honest frozen-run identities. This repairs the observed omission without adding a runtime identity gate.
+[WK source_key](../../tools/eval/whole_image/run.py) now watches the ownership implementation/header used by its build. [Design Measurement](../../docs/design.md) owns content-based compiler and admission reuse; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest frozen-run identities. This repairs the observed omission without adding a runtime identity gate.
 
 ## Notice it early
 

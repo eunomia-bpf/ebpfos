@@ -16,7 +16,7 @@ Single-CPU testing is simple but hides cross-CPU interference. Per-invocation or
 
 ## Decision and rule location
 
-[Design Execution, P4 and P7](../../docs/design.md) own source context and effect fidelity. [AGENTS.md Execution evidence](../../AGENTS.md) requires honest KVM observations. This lesson adds no runtime gate or blanket per-CPU representation rule.
+[Design Execution, P4 and P7](../../docs/design.md) own source context and effect fidelity. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest KVM observations. This lesson adds no runtime gate or blanket per-CPU representation rule.
 
 ## Notice it early
 

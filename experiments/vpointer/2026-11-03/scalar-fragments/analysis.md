@@ -102,7 +102,7 @@ causes are retained in the config and rejection CSVs.
 
 The next pointer work is incoming-argument and loaded-pointer provenance, including
 the still-scalar incoming `R1` in `bpf_for_each_map_elem`; the bounds successors
-remain explicit. VERIFY's native_call_contract work and the other lanes' classes
+remain explicit. VERIFY's native_call_contract work and the other workstreams' classes
 are not modified here. A separate host-only complete-object ABI-alignment probe
 produced the same 11,020 descriptions and **zero new symbols**. It was withheld;
 no extra kernel or claimed admission gain follows from that probe.

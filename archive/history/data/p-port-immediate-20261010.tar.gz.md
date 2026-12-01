@@ -1,6 +1,6 @@
 # p-port-immediate-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/p-port-immediate-20261010.tar.gz`. Run date 2026-10-10 (name); lane P; stored allocation 2,605,056 bytes.
+Recorded 2026-10-10 from `results/p-port-immediate-20261010.tar.gz`. Run date 2026-10-10 (name); workstream P; stored allocation 2,605,056 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -11,7 +11,7 @@ From [docs/history/2026-10-10-lessons-ports-and-entered-calls-followup.md](../..
 Recorded command/input/tool observations:
 
 - `p-port-immediate-20261010/commands.txt`: Canonical IR/ELF/features are read in place from /workspaces/canonical/20261006-2d3e88d9f. No full input copies.
-- `p-port-immediate-20261010/commands.txt`: LLVM 18.1.3. WK 035509 compiler binaries restored from retained *.gz into the lane build.
+- `p-port-immediate-20261010/commands.txt`: LLVM 18.1.3. WK 035509 compiler binaries restored from retained *.gz into the workstream build.
 - `p-port-immediate-20261010/commands.txt`: Build assembly.so and baseline-inline.so from tools/componentizer/plan/x86_ir_pass.cpp with clang++-18 LLVM18 cxx/ld flags, -O2 -std=c++17 -shared -fPIC; baseline applies retained baseline-vfs.json.
 
 Observed results (source statements, including failed attempts):

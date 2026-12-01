@@ -1,6 +1,6 @@
 # p-stack-calls-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/p-stack-calls-20261006.tar.gz`. Run date 2026-10-06 (name); lane P; stored allocation 210,038,784 bytes.
+Recorded 2026-10-10 from `results/p-stack-calls-20261006.tar.gz`. Run date 2026-10-06 (name); workstream P; stored allocation 210,038,784 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

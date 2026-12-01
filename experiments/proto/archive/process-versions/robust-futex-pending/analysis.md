@@ -27,4 +27,4 @@ Setup medians, us: unlinked stale/rebound/cleared 8.16/4.49/3.21; linked stale/r
 
 **Evidence:** [completed analysis/logs](../../../../../results/px1-robust-futex-pending-20261010b); [failed analysis/logs/pre-fix source](../../../../../results/px1-robust-futex-pending-20261010a). Failed record 26 stack notice removed only from parsing view; completed run needs none. Raw/runner summaries unchanged, logs compressed. Image read in place; executable/initramfs removed; no batch.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-robust-futex-pending-rounds.md). [Audit](../../../../../results/docs-cleanup-robust-futex-pending-20261010.tar.gz).
+Full report/reproduction. [Audit](../../../../../results/docs-cleanup-robust-futex-pending-20261010.tar.gz).

@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/m2-bitmap-write-round-20261007.tar.gz](../../results/m2-bitmap-write-round-20261007.tar.gz), [results/u-bitmap-write-closures-20261007.tar.gz (record)](../../archive/history/data/u-bitmap-write-closures-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#bitmap-writes).
+Full technical record and rounds.

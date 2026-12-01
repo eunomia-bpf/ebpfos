@@ -34,4 +34,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-dynptr-views-2d3e88d-20261007.tar.gz](../../results/v-dynptr-views-2d3e88d-20261007.tar.gz), [results/v-dynptr-views-canonical-20261007.tar.gz (record)](../../archive/history/data/v-dynptr-views-canonical-20261007.tar.gz.md), [results/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz (record)](../../archive/history/data/v-dynptr-views-2d3e88d-20261007-returned-access-control.tar.gz.md), [results/v-dynptr-views-join-20261007.json (record)](../../archive/history/data/v-dynptr-views-join-20261007.json.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-dynptr).
+Full technical record and rounds.

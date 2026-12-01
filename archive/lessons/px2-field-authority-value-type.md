@@ -14,7 +14,7 @@ permission, pointer representation and a live producer remain separate.
 
 ## What happened
 
-On 2026-10-10 the prototype lane recorded the following evidence. This lessons lane did not rerun it.
+On 2026-10-10 the prototype workstream recorded the following evidence. This lessons workstream did not rerun it.
 
 The experimental typed-memory hook admits `*(list->next).prev = 7` when the field
 table grants `list_head.prev`; missing or wrong-field tables reject. The admitted
@@ -36,7 +36,7 @@ Destination-only tables are easy to check but cannot prove typed pointer stores.
 
 ## Decision and rule location
 
-[Design Safety](../../docs/design.md), [the kernel-write idiom](../history/idioms/kernel-writes.md) and [AGENTS.md](../../AGENTS.md) own typed safety and unchanged verifier semantics; the U lane owns the memory-model decision. This negative diagnostic supplies no product acceptance rule.
+[Design Safety](../../docs/design.md), [the kernel-write idiom](../history/idioms/kernel-writes.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own typed safety and unchanged verifier semantics; the U workstream owns the memory-model decision. This negative diagnostic supplies no product acceptance rule.
 
 ## Notice it early
 

@@ -50,7 +50,7 @@ Reusable before sources and frozen names remain under
 `/workspaces/ebpfos-orgc-inputs/`; scratch remains under `/var/tmp/ebpfos-orgc/`.
 The Linux-primitives test was already incomplete in U's working edit; ORGC
 updates only its old build invocation and does not execute or commit that
-unfinished test body. Other lanes' uncommitted files and staged entries are
+unfinished test body. Other workstreams' uncommitted files and staged entries are
 preserved. One unpublished ORGC step is rebased onto newly arrived operator
 commits with a three-way merge of the shared dirty documents; the raw rebase
 receipt records the old/new commit IDs and the merged shared document paths.

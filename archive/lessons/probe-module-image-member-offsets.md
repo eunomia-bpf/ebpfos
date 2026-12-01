@@ -47,7 +47,7 @@ module code. Guessing the offset or suppressing EINVAL is cheap but supplies
 no valid observation. The observer changes no compiled Linux behavior, stock
 admission or product authority, and no performance comparison was measured.
 [Design measurement and function/type safety](../../docs/design.md) require real
-objects and faithful access; [AGENTS.md](../../AGENTS.md) owns evidence and
+objects and faithful access; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence and
 the unchanged verifier.
 
 ## Decision and rule location
@@ -60,7 +60,7 @@ executes correctly. All three runs' saved type listings and neighboring
 retain the exact offset comparison. This changes prototype observation only;
 it supplies no product access authority or stable internal kernel ABI.
 
-The rule remains in [AGENTS.md execution evidence](../../AGENTS.md): report
+The rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md): report
 real identities and raw failures honestly. This prototype-specific repair
 adds no general image signature or project loader ABI.
 

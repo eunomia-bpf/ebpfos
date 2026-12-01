@@ -22,7 +22,7 @@ image's KOperation BTF IDs matched the original image exactly.
 
 The shared kernel source also completed `scripts/build-busybox-kernel.sh`
 with this verifier patch in a separate output directory. That compile ran
-while another lane had unrelated uncommitted kernel files; the KVM evidence
+while another workstream had unrelated uncommitted kernel files; the KVM evidence
 above uses the isolated pinned-source build described here.
 
 A separate guest diagnostic changed one submitted FUNC start for

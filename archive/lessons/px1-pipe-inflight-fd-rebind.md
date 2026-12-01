@@ -51,7 +51,7 @@ Rebinding the fd for later entries preserves the source contract at normal looku
 
 ## Decision and rule location
 
-[Design Safety and Per-process kernels](../../docs/design.md) own source entry, object lifetime and restart boundaries. The prototype records native file release separately from allocation release; Linux's entered read retains its selected file. [AGENTS.md](../../AGENTS.md) owns bounded evidence. No product gate or coexistence route is added.
+[Design Safety and Per-process kernels](../../docs/design.md) own source entry, object lifetime and restart boundaries. The prototype records native file release separately from allocation release; Linux's entered read retains its selected file. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded evidence. No product gate or coexistence route is added.
 
 ## Notice it early
 

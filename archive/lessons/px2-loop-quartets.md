@@ -47,7 +47,7 @@ and context-dependent changes in state counts. Report these separately.
 Grouping real Linux iterations additionally has to preserve intermediate
 stores, faults, callbacks, exits and ordering; matching this final pure
 scalar does not establish that argument. No product rule or WK admission
-gain follows. [AGENTS.md](../../AGENTS.md) and
+gain follows. [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P2–P4 and Measurement](../../docs/design.md) own source preservation,
 unchanged stock limits and evidence scope; LS owns the lesson index.
 
@@ -55,7 +55,7 @@ Grouping two steps has smaller remainder code and more iterations here; four ste
 
 ## Decision and rule location
 
-The prototype records processed instructions, total/peak states, maximum states per instruction and code size separately. [Design Verification/Performance/Measurement](../../docs/design.md) owns the distinct objectives, and [AGENTS.md](../../AGENTS.md) owns bounded claims. No product loop rule was installed.
+The prototype records processed instructions, total/peak states, maximum states per instruction and code size separately. [Design Verification/Performance/Measurement](../../docs/design.md) owns the distinct objectives, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded claims. No product loop rule was installed.
 
 ## Notice it early
 

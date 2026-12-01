@@ -93,7 +93,7 @@ separate barriers. A smaller bound can expose the contract rejection hidden
 by an earlier work limit. Nonnull call sites do not silently change a global
 callee's nullable contract; a stock nonnull tag must follow actual source
 behavior and every caller. This tests no typed pointer-chain, field authority,
-object lifetime, lane-U decision or WK gain. Next question: what verification
+object lifetime, workstream-U decision or WK gain. Next question: what verification
 work does a static dispatcher with this unchanged pointer interface cost at 35?
 
 **Data/raw:** `results/proto-bpf-loop-record-nullable-callee-20261010/`.

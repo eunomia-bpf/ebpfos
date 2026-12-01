@@ -49,7 +49,7 @@ Calling immediately after privilege transfer is simpler and placed return addres
 context. The compiler must preserve the source's distinct machine-state
 transitions before assigning kernel pointer/stack authority to their uses.
 This observation adds no verifier rule or product runtime guard.
-[AGENTS.md](../../AGENTS.md) owns the execution evidence and safety invariant.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns the execution evidence and safety invariant.
 
 ## Scope
 

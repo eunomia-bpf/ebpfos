@@ -16,7 +16,7 @@ Passing the required knobs explicitly is inexpensive and makes the actual worklo
 
 ## Decision and rule location
 
-The historical launcher forwarded the benchmark knobs and the guest recorded its actual values. [Design Measurement](../../docs/design.md) owns comparable experiment conditions; [AGENTS.md Execution evidence](../../AGENTS.md) owns truthful execution claims.
+The historical launcher forwarded the benchmark knobs and the guest recorded its actual values. [Design Measurement](../../docs/design.md) owns comparable experiment conditions; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful execution claims.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # v-koperation-types-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/v-koperation-types-20261006.tar.gz`. Run date 2026-10-06 (name); lane V; stored allocation 447,586,304 bytes.
+Recorded 2026-10-10 from `results/v-koperation-types-20261006.tar.gz`. Run date 2026-10-06 (name); workstream V; stored allocation 447,586,304 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

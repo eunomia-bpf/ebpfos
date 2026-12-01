@@ -16,7 +16,7 @@ automatic binding, reliable ORC unwinding, cgroup selection and the module
 observer. Function tracing stays disabled. The entry link no longer requires
 dynamic ftrace. No compiler entry reservation or NOP padding is added.
 
-The Linux source base is `10101d3fb`, with this lane's changes and concurrent
+The Linux source base is `10101d3fb`, with this workstream's changes and concurrent
 shared-checkout changes. The actual tested overlay is retained at
 `results/liveaot/kernel-tested-overlay.patch`; this is not asserted to be a
 clean source snapshot. The kernel repair is committed as `ec9e70ba08`.
@@ -25,7 +25,7 @@ Actual guest versions, commands, rejected loads and outputs are under
 uses the frozen tools in `/workspaces/IMAGE-inputs/compiler-matched`.
 
 The shared source-capture and compiler commands rebuild the configured
-non-LTO startup class against this lane's native image. The existing
+non-LTO startup class against this workstream's native image. The existing
 verifier-first exporter preserves the normal rejection and retries trusted
 source in the kernel's existing unbound native context. The same rule applies
 to runtime component loading: the load-only caller needs no tracing
@@ -99,7 +99,7 @@ MEASURE handoff: use the existing records, without another counting command.
   callables have null publication evidence here; use their actual table/owner
   evidence rather than treating a loaded program as a published definition.
 - Retired init/exit definitions are boot bodies, not post-boot replacement
-  targets. This lane reports no coverage totals. MEASURE owns number 5 for
+  targets. This workstream reports no coverage totals. MEASURE owns number 5 for
   each path and the extended tested configuration; this does not retroactively
   change the original unsupported startup-image result.
 
@@ -112,7 +112,7 @@ single-mm-user and fixed-mapping restrictions. It is not a general lifetime
 or concurrency proof. Trusted startup instructions retain their stated
 source/compiler trust. Shared private-member updates still depend on the
 existing compiler component/holder records. The full `make test` belongs to
-the central runner and was not run by this lane.
+the central runner and was not run by this workstream.
 
 Conclusion: focused KVM controls replace and roll back the resident component
 entries in both images, with native-equal outputs before, during and after.

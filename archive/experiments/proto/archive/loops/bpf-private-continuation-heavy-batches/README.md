@@ -89,7 +89,7 @@ host scheduling remain correlated/uncontrolled. Changed controller flow/group
 count and placement preclude attributing cross-guest differences solely to batch
 length. Quartiles are descriptive, not confidence intervals or a CPU mechanism.
 Final-state matches establish no volatile history, fault, concurrency, IRQ/RCU,
-field-authority or WK gain. Per coordinator instruction, this ends the timing
+field-authority or WK gain. Per maintainer instruction, this ends the timing
 series; subsequent prototypes address actual core verifier limits, then list/
 tree writer and construction invariants.
 

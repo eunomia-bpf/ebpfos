@@ -38,4 +38,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-rcu-callback-lists-scalar-20261007`, `results/v-rcu-callback-lists-scalar-20261007/closure.o`, `results/v-rcu-callback-lists-canonical-20261007`, `results/v-rcu-callback-lists`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-callback-lists).
+Full technical record and rounds.

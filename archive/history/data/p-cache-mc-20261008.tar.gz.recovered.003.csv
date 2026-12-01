@@ -272,7 +272,7 @@ p-cache-mc-20261008/compiler-source/componentizer/component_link/README.md,55,sa
 p-cache-mc-20261008/compiler-source/componentizer/component_link/README.md,56,saved_text_observation,text,[history](../../../docs/history/toolchain-before-end-state/component_link/README.md).
 p-cache-mc-20261008/compiler-source/componentizer/compose/README.md,1,saved_text_observation,text,# Compiled call linking
 p-cache-mc-20261008/compiler-source/componentizer/compose/README.md,2,saved_text_observation,text,
-p-cache-mc-20261008/compiler-source/componentizer/compose/README.md,3,saved_text_observation,text,"Rules and architecture: [AGENTS.md](../../../AGENTS.md),"
+p-cache-mc-20261008/compiler-source/componentizer/compose/README.md,3,saved_text_observation,text,"Rules and architecture: [CONTRIBUTING.md](../../../CONTRIBUTING.md),"
 p-cache-mc-20261008/compiler-source/componentizer/compose/README.md,4,saved_text_observation,text,[design.md](../../../docs/design.md). Build with `sh build.sh /path/to/link`.
 p-cache-mc-20261008/compiler-source/componentizer/compose/README.md,5,saved_text_observation,text,
 p-cache-mc-20261008/compiler-source/componentizer/compose/README.md,6,saved_text_observation,text,```
@@ -869,7 +869,7 @@ p-cache-mc-20261008/compiler-source/componentizer/idioms/field-write-table.md,37
 p-cache-mc-20261008/compiler-source/componentizer/idioms/field-write-table.md,38,saved_text_observation,text,KVM differential result.
 p-cache-mc-20261008/compiler-source/componentizer/indirect/README.md,1,saved_text_observation,text,# Assembly and call diagnostics
 p-cache-mc-20261008/compiler-source/componentizer/indirect/README.md,2,saved_text_observation,text,
-p-cache-mc-20261008/compiler-source/componentizer/indirect/README.md,3,saved_text_observation,text,"Rules: [AGENTS.md](../../../AGENTS.md), [design](../../../docs/design.md)."
+p-cache-mc-20261008/compiler-source/componentizer/indirect/README.md,3,saved_text_observation,text,"Rules: [CONTRIBUTING.md](../../../CONTRIBUTING.md), [design](../../../docs/design.md)."
 p-cache-mc-20261008/compiler-source/componentizer/indirect/README.md,4,saved_text_observation,text,"The native import, dispatch and arena pipeline was removed. Its former"
 p-cache-mc-20261008/compiler-source/componentizer/indirect/README.md,5,saved_text_observation,text,interface and measurements are [history](../../../docs/history/toolchain-before-end-state/indirect/README.md).
 p-cache-mc-20261008/compiler-source/componentizer/indirect/README.md,6,saved_text_observation,text,

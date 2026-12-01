@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/p-string-stores-20261006.tar.gz](../../results/p-string-stores-20261006.tar.gz), [results/r-unified-6531-20261006.tar.gz](../../results/r-unified-6531-20261006.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#string-stores).
+Full technical record and rounds.

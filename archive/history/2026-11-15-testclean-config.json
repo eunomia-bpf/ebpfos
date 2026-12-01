@@ -6,7 +6,7 @@
       "compile_and_load": {
         "commands": [
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "tools/compiler.py",
             "whole-kernel",
             "compile-source",
@@ -26,7 +26,7 @@
             "/workspaces/VERIFIER-inputs/rung1-current/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census",
             "--census",
@@ -48,7 +48,7 @@
             "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.prepare_image_inputs",
             "--inputs",
@@ -63,7 +63,7 @@
             "2"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census_export",
             "--files",
@@ -98,7 +98,7 @@
       "aot_image": "/workspaces/TEST-inputs/rungs/01-minimal/aot.bzImage",
       "aot_build": [
         [
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "-m",
           "tools.aot.build",
           "--kernel-source",
@@ -125,7 +125,7 @@
       "compile_and_load": {
         "commands": [
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "tools/compiler.py",
             "whole-kernel",
             "compile-source",
@@ -145,7 +145,7 @@
             "/workspaces/rung1-inputs/02-network-current-v6/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census",
             "--census",
@@ -165,7 +165,7 @@
             "/workspaces/IMAGE-inputs/02-network-current-v6/native.vmlinux"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.prepare_image_inputs",
             "--inputs",
@@ -178,7 +178,7 @@
             "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census_export",
             "--files",
@@ -215,7 +215,7 @@
       "aot_image": "/workspaces/TEST-inputs/rungs/02-network/aot.bzImage",
       "aot_build": [
         [
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "-m",
           "tools.aot.build",
           "--kernel-source",
@@ -242,7 +242,7 @@
       "compile_and_load": {
         "commands": [
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "tools/compiler.py",
             "whole-kernel",
             "compile-source",
@@ -262,7 +262,7 @@
             "/var/tmp/ebpfos-source-cache"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census",
             "--census",
@@ -282,7 +282,7 @@
             "/workspaces/rung3-inputs/build/verified-drop/native36-inputs/native.vmlinux"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.prepare_image_inputs",
             "--inputs",
@@ -295,7 +295,7 @@
             "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census_export",
             "--files",
@@ -331,7 +331,7 @@
       "aot_image": "/workspaces/rung3-inputs/image-repaired/aot.bzImage",
       "aot_build": [
         [
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "-m",
           "tools.aot.build",
           "--kernel-source",
@@ -358,7 +358,7 @@
           [
             "env",
             "EBPFOS_WK_CACHE_POLICY=read-only",
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "tools/compiler.py",
             "whole-kernel",
             "compile-source",
@@ -380,7 +380,7 @@
           [
             "env",
             "EBPFOS_WK_CACHE_POLICY=read-only",
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census",
             "--census",
@@ -404,7 +404,7 @@
           [
             "env",
             "EBPFOS_WK_CACHE_POLICY=read-only",
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.prepare_image_inputs",
             "--inputs",
@@ -419,7 +419,7 @@
           [
             "env",
             "EBPFOS_WK_CACHE_POLICY=read-only",
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census_export",
             "--files",
@@ -455,7 +455,7 @@
         [
           "env",
           "MAKEFLAGS=PAHOLE_FLAGS=-j\\ --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs\\ --btf_features=attributes\\ --btf_features=layout\\ --btf_features=global_var",
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "-m",
           "tools.aot.build",
           "--kernel-source",
@@ -480,7 +480,7 @@
       "compile_and_load": {
         "commands": [
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "tools/compiler.py",
             "whole-kernel",
             "compile-source",
@@ -500,7 +500,7 @@
             "/var/tmp/ebpfos-source-cache"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census",
             "--census",
@@ -522,7 +522,7 @@
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.vmlinux"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.prepare_image_inputs",
             "--inputs",
@@ -535,7 +535,7 @@
             "2"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census_export",
             "--files",
@@ -570,7 +570,7 @@
       "aot_image": "/workspaces/TEST-inputs/rungs/05-bpf/aot.bzImage",
       "aot_build": [
         [
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "-m",
           "tools.aot.build",
           "--kernel-source",
@@ -599,7 +599,7 @@
       "compile_and_load": {
         "commands": [
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "tools/compiler.py",
             "whole-kernel",
             "compile-source",
@@ -619,7 +619,7 @@
             "/var/tmp/ebpfos-source-cache"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census",
             "--census",
@@ -641,7 +641,7 @@
             "/workspaces/measure-inputs/staged-rungs/06-full/native.vmlinux"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.prepare_image_inputs",
             "--inputs",
@@ -654,7 +654,7 @@
             "2"
           ],
           [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
+            "python3",
             "-m",
             "tools.aot.census_export",
             "--files",
@@ -689,7 +689,7 @@
       "aot_image": "/workspaces/TEST-inputs/rungs/06-full/aot.bzImage",
       "aot_build": [
         [
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "-m",
           "tools.aot.build",
           "--kernel-source",

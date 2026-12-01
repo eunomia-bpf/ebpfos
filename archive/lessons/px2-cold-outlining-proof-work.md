@@ -56,7 +56,7 @@ Separate the claims: moving storage, reducing proof work, shrinking total
 code and improving latency are different outcomes. This small control adds
 no compiler rule or stock-admission gain for Linux. Compilation and P3/P6
 remain in [design.md](../../docs/design.md); execution evidence in
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Notice it early
 

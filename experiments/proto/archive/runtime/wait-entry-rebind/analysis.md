@@ -39,6 +39,6 @@ admission remain untested. One-waiter-budget ordering is a follow-up question.
 [Passing console/build/identity logs, commands and analysis](../../../../../results/px1-wait-rebind-20261010b);
 [failed setup logs and failure record](../../../../../results/px1-wait-rebind-20261010a).
 Image read in place; temporary module/initramfs removed.
-[Full record and command](../../../../../archive/history/2026-10-10-proto-wait-entry-rebind-rounds.md).
+Full record and command.
 [Initialization lesson](../../../../../archive/lessons/px1-wait-entry-initialization.md).
 [Preservation audit](../../../../../results/docs-cleanup-wait-entry-rebind-20261010.tar.gz).

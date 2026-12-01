@@ -24,7 +24,7 @@ Requiring an explicit alignment attribute on every parameter is simpler but disc
 
 ## Decision and rule location
 
-The historical analysis used actual dominance. [Design P2/P4 and Verification](../../docs/design.md) owns real source facts; [AGENTS.md Safety invariant](../../AGENTS.md) excludes invented authority. Whole allocator-pointer admission remained open.
+The historical analysis used actual dominance. [Design P2/P4 and Verification](../../docs/design.md) owns real source facts; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes invented authority. Whole allocator-pointer admission remained open.
 
 ## Notice it early
 

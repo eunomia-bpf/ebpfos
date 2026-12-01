@@ -66,7 +66,7 @@ migration ownership and readiness to the old accessors that must quiesce.
 The reservation adds atomic reserve/release operations and serializes one
 accessor in this fixture; it establishes no general multi-reader/writer
 protocol, ordinary-call cost, source-lock lowering or code retirement.
-Design replacement safety and AGENTS.md retain the requirements; no new
+Design replacement safety and CONTRIBUTING.md retain the requirements; no new
 product or verifier rule is added.
 "
 proto-migration-access-retry-20261011-01/shared-doc-bases.json.gz,0,json,appends.docs/lessons/migration-claim-versus-ready.md,"
@@ -97,7 +97,7 @@ owned version protects the demonstrated boundary without extra shared bytes.
 It adds selection work on the retry path; no relative performance is measured.
 Multiple readers/writers, repeated failures, version reuse, source locks/RCU,
 automatic lowering and general retirement remain open. This extends the
-existing migration lesson; design replacement safety and AGENTS.md retain
+existing migration lesson; design replacement safety and CONTRIBUTING.md retain
 the requirements, with no new product or verifier rule.
 "
 proto-migration-access-retry-20261011-01/commit.log.gz,20,observation,text,create mode 100644 experiments/proto/migration-access-retry/summary.csv
@@ -9802,7 +9802,7 @@ migration ownership and readiness to the old accessors that must quiesce.
 The reservation adds atomic reserve/release operations and serializes one
 accessor in this fixture; it establishes no general multi-reader/writer
 protocol, ordinary-call cost, source-lock lowering or code retirement.
-Design replacement safety and AGENTS.md retain the requirements; no new
+Design replacement safety and CONTRIBUTING.md retain the requirements; no new
 product or verifier rule is added.
 
 ## A successful access retry retained an earlier field selection
@@ -9832,7 +9832,7 @@ owned version protects the demonstrated boundary without extra shared bytes.
 It adds selection work on the retry path; no relative performance is measured.
 Multiple readers/writers, repeated failures, version reuse, source locks/RCU,
 automatic lowering and general retirement remain open. This extends the
-existing migration lesson; design replacement safety and AGENTS.md retain
+existing migration lesson; design replacement safety and CONTRIBUTING.md retain
 the requirements, with no new product or verifier rule.
 "
 proto-migration-access-retry-20261011-01/extract.log.gz,1,observation,text,"{""argv"": [""python3"", ""experiments/proto/migration-access-retry/extract.py"", ""--run"", ""results/proto-migration-access-retry-20261011-01""], ""rc"": 0}"

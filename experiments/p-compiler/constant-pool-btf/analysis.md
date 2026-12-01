@@ -68,7 +68,7 @@ coverage measurement, full repository test or general verifier proof. Frozen
 backends used for preparation need the new option and patch; historical
 binaries remain intact. Source identity and mutable storage receive no new
 copying permission. Storage-reference compilation remains with its assigned
-lane.
+workstream.
 
 ## Conclusion
 

@@ -27,4 +27,4 @@ calculation disappears. The rule has no function or source-opcode cases.
 Host tests compare 1,024 coupled backward-cursor executions, return pointers,
 stores and guard bytes, including the empty case. They also check the excluded
 forms. These are bounded compiler diagnostics; real stock admission and native
-Linux versus lifted eBPF execution are recorded in the assembly lane.
+Linux versus lifted eBPF execution are recorded in the assembly workstream.

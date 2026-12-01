@@ -8,14 +8,14 @@ Four current lessons are completed, four related records updated and four
 distinct traps given their own files. Eight index omissions are added by hand;
 two later producer publications are read solely for indexing at
 `d818a51da3db8262a5402db512c76a08d41333eb`.
-This documentation lane runs no compiler, verifier or guest.
+This documentation workstream runs no compiler, verifier or guest.
 
 Compressed documentation output remains under
 `results/lessons-continuation-and-results-review-20261010/`.
 The adjacent [key CSV](2026-10-10-lessons-continuation-and-results-followup.csv)
 records inventory, reading, publication and documentation checks. This analysis
 and extract are pushed before any future raw retirement. No canonical IR,
-BTF or image is copied, and no raw from this or another lane is deleted.
+BTF or image is copied, and no raw from this or another workstream is deleted.
 
 ## Fixed-source reading and full-history coverage
 
@@ -32,7 +32,7 @@ This continuation reads all 63 full delta commit bodies, complete prose of
 era-owner/idiom patch. It inventories 128 changed history/idiom paths.
 No design revision appears in the delta; the integer SRet idiom gains its
 private output-storage rule. Repository rules and the complete current design
-are read; current lane status and index locators are scoped reads. The review
+are read; current workstream status and index locators are scoped reads. The review
 reads complete relevant BPF-continuation, SRet, XADD, partial-flags, shared-pipe
 and saved-audit reports; changed source excerpts for the SRet pass, scalar
 driver, extraction and host fixture; and the complete audit-reader/test patch.
@@ -117,13 +117,13 @@ boot or BusyBox claim. [Memory hold](../lessons/nullable-reload-is-not-a-valid-w
 ## Separate publication scope and documentation checks
 
 The publication snapshot has 1,214 lesson files and 1,206 index lines before
-eight manual additions. Six additions are fixed-source or this lane's records:
+eight manual additions. Six additions are fixed-source or this workstream's records:
 SRet, debug tuple indexing, saved cursor, partial flags, decoded audit memory
 and recorder input names. Two later files are read solely for accurate index
 summaries: [fault-path byte conversion](../lessons/byte-conversion-must-follow-successful-faulting-load.md)
 and [packet-pipe queue effects](../lessons/px1-packet-pipe-read-removes-more-than-return.md).
 Their experiments and later compiler/WK work are outside the 63-commit review.
-Every other lane's index line is preserved; no Markdown/index generator is used.
+Every other workstream's index line is preserved; no Markdown/index generator is used.
 
 Checks cover complete lesson structures/date/evidence, unique grouped index
 entries, surviving source/publication membership, local links/anchors and
@@ -138,5 +138,5 @@ use historical paths; one document target is unavailable live and two historical
 raw paths are missing, without being asserted present. All eight retained gzip
 files decode successfully. Exact link, commit and compressed-byte counts are
 in the adjacent CSV.
-[AGENTS.md](../../AGENTS.md) owns existing publication and shared-checkout rules;
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns existing publication and shared-checkout rules;
 the removed index-writing helper stays absent.

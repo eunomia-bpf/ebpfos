@@ -52,7 +52,7 @@ no product compiler lowering or new admission follows from a successful build.
 
 The display-only cast lives in the
 [prototype probe](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/probe.c).
-[AGENTS.md Execution evidence](../../AGENTS.md) owns honest outcome reporting;
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest outcome reporting;
 the later run's PTE facts live in their own lesson rather than being credited
 to the failed build.
 

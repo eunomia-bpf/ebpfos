@@ -18,7 +18,7 @@ Updating the literal count would fix this instance cheaply but repeat the trap o
 
 ## Decision and rule location
 
-[test_koperation_data.py](../../tools/componentizer/plan/test_koperation_data.py) checks nonempty output and exact pinned data. [AGENTS.md Execution evidence](../../AGENTS.md) excludes checks without a real property; [Design Compilation](../../docs/design.md) owns operation semantics. This file records the stale assertion without imposing another count rule.
+[test_koperation_data.py](../../tools/componentizer/plan/test_koperation_data.py) checks nonempty output and exact pinned data. [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes checks without a real property; [Design Compilation](../../docs/design.md) owns operation semantics. This file records the stale assertion without imposing another count rule.
 
 ## Notice it early
 

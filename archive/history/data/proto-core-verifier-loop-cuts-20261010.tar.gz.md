@@ -1,6 +1,6 @@
 # proto-core-verifier-loop-cuts-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/proto-core-verifier-loop-cuts-20261010.tar.gz`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-core-verifier-loop-cuts-20261010.tar.gz`. Run date 2026-10-10 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -12,7 +12,7 @@ From [experiments/proto/archive/loops/core-verifier-loop-cuts/README.md](../../.
 > KVM serial streams and generated work are compressed there. Raw remains
 > until publication; no canonical IR/BTF/image copy, product edit or
 > whole-image compilation batch. The timing series is closed. The next
-> coordinator question is the canonical list/tree writer and construction
+> maintainer question is the canonical list/tree writer and construction
 > invariant study.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.

@@ -8,4 +8,4 @@ The native/eBPF coexistence route is retired. This record does not contribute to
 
 Two targeted failures moved from permission denial to unsupported typed-pointer arguments. The remaining failures were missing extern BTF and read-only fields. An earlier harness attempt returned `EINVAL` for sleepable raw-tracepoint flags. These observations used the development kernel and are not matching-image BusyBox execution.
 
-[Full technical record, raw paths and historical next step](../../history/2026-10-10-u-imports-rounds.md#atomic-raw-hook-report-before-historical-relocation) preserves the original report. Its removed loader is linked at the original source commit; it is not a current recipe. [Preservation/reference audit](../../results/docs-cleanup-u-atomic-history-20261010.tar.gz). [Retirement lesson](../../lessons/transitional-removal.md).
+Full technical record, raw paths and historical next step preserves the original report. Its removed loader is linked at the original source commit; it is not a current recipe. [Preservation/reference audit](../../results/docs-cleanup-u-atomic-history-20261010.tar.gz). [Retirement lesson](../../lessons/transitional-removal.md).

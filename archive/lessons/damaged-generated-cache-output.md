@@ -4,7 +4,7 @@ Generated compiler output can become unusable even when its content key is corre
 
 ## What happened
 
-On 2026-10-10 [b88ad238](https://github.com/eunomia-bpf/ebpfos/commit/b88ad238) recorded the interruption and host repair below. This lane did not repeat the control.
+On 2026-10-10 [b88ad238](https://github.com/eunomia-bpf/ebpfos/commit/b88ad238) recorded the interruption and host repair below. This workstream did not repeat the control.
 
 On October 10, WK's frozen single-plugin replay `033216` completed 21,321 of
 21,322 compile rows before restoring `putname`'s types-stage output failed.
@@ -42,7 +42,7 @@ manual recovery. Recomputing a damaged generated output retains strict
 validation and avoids discarding other unchanged results, at the cost of
 one producer invocation and a small retained fault record. This recovery
 covers command outputs, not arbitrary extraction/source-blob repair.
-[Design P9](../../docs/design.md) owns content reuse; [AGENTS.md](../../AGENTS.md)
+[Design P9](../../docs/design.md) owns content reuse; [CONTRIBUTING.md](../../CONTRIBUTING.md)
 requires raw failure evidence. The regression damages a real cached output,
 checks producer reexecution and repaired bytes, then checks the next reuse.
 
@@ -50,7 +50,7 @@ Accepting empty output would change the compilation input and potentially concea
 
 ## Decision and rule location
 
-[WK cache command-output recovery](../../tools/eval/whole_image/cache.py) owns invalid-byte retention and producer recomputation. [Design P9](../../docs/design.md) owns content reuse, and [AGENTS.md](../../AGENTS.md) owns honest raw failures. This does not establish arbitrary canonical-source recovery or add a product identity gate.
+[WK cache command-output recovery](../../tools/eval/whole_image/cache.py) owns invalid-byte retention and producer recomputation. [Design P9](../../docs/design.md) owns content reuse, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw failures. This does not establish arbitrary canonical-source recovery or add a product identity gate.
 
 ## Notice it early
 

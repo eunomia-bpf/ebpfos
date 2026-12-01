@@ -1,10 +1,10 @@
-# Assembly lane
+# Assembly workstream
 
 Current stage: [open BusyBox native boundary](../../docs/native-set.md). No new
 lifting or KOperations; landed KOperations remain. P registers WK's generated
 frontier in bulk from BTF; SC closes indirect targets; WK measures the callers.
 
-[Generated caller-codec diagnostic/CSV](native-record-callers-20261015.md): four source calls pass ABI rewriting/LLVM verification/BPF codegen; all four KVM loads reject, new admissions 0 and executed pairs 0. Plain UD2 kfunc import is invalid; bpf_throw also lacks configured unwind support. Standalone experimental tool only; production integration withheld. Allocated frame bridges do not satisfy the operator’s new direct-call boundary requirement. P now audits matching-ABI native targets and per-call cost; SC keeps checked indirect dispatch.
+[Generated caller-codec diagnostic/CSV](native-record-callers-20261015.md): four source calls pass ABI rewriting/LLVM verification/BPF codegen; all four KVM loads reject, new admissions 0 and executed pairs 0. Plain UD2 kfunc import is invalid; bpf_throw also lacks configured unwind support. Standalone experimental tool only; production integration withheld. Allocated frame bridges do not satisfy the maintainer’s new direct-call boundary requirement. P now audits matching-ABI native targets and per-call cost; SC keeps checked indirect dispatch.
 
 [Image-owned ABI records/CSVs](native-owned-frames-20261015.md): the four-case
 class PoC now runs as verified BPF, advanced 4/admitted 4/lost 0 within that PoC;
@@ -28,7 +28,7 @@ for L1 checked dispatch; no cast or matching relaxation is supplied.
 [Native nullable results/CSVs](native-nullable-results-20261015.md): 2 interfaces,
 4 call instances, 3 roots: advanced 3, admitted WK pending, lost 0; all 3 newly
 compile. One generic KVM family 8,192 pairs/zero differences; 21 controls.
-Same 5,639-ID image/definition. The next priority is the operator's whole-class
+Same 5,639-ID image/definition. The next priority is the maintainer's whole-class
 BTF adapter generator and extern bindings; SC keeps checked indirect dispatch.
 
 [Stopped RDPMC diagnostics/CSV](rdpmc-20261012.md) are pushed; the unfinished

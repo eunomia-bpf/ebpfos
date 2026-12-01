@@ -9,7 +9,7 @@
     "compile_and_load": {
       "commands": [
         [
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "tools/compiler.py",
           "whole-kernel",
           "compile-source",
@@ -29,7 +29,7 @@
           "/workspaces/VERIFIER-inputs/rung1-current/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
         ],
         [
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "-m",
           "tools.aot.census",
           "--census",
@@ -51,7 +51,7 @@
           "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux"
         ],
         [
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "-m",
           "tools.aot.prepare_image_inputs",
           "--inputs",
@@ -66,7 +66,7 @@
           "2"
         ],
         [
-          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "python3",
           "-m",
           "tools.aot.census_export",
           "--files",
@@ -101,7 +101,7 @@
     "aot_image": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.bzImage",
     "aot_build": [
       [
-        "/workspaces/.agent-state/full-test/venv/bin/python",
+        "python3",
         "-m",
         "tools.aot.build",
         "--kernel-source",

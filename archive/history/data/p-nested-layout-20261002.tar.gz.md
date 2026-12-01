@@ -1,6 +1,6 @@
 # p-nested-layout-20261002.tar.gz
 
-Recorded 2026-10-10 from `results/p-nested-layout-20261002.tar.gz`. Run date 2026-10-02 (name); lane P; stored allocation 708,608 bytes.
+Recorded 2026-10-10 from `results/p-nested-layout-20261002.tar.gz`. Run date 2026-10-02 (name); workstream P; stored allocation 708,608 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

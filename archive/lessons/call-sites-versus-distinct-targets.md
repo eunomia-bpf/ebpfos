@@ -16,7 +16,7 @@ A unique-target set is compact and useful for symbol resolution, but does not me
 
 ## Decision and rule location
 
-The report separated `native_imports` (distinct targets), `native_calls` (emitted sites), and workload observations. [Design Measurement](../../docs/design.md) owns actual compiled execution and native comparisons; [AGENTS.md](../../AGENTS.md) requires honest raw evidence. No product counter or admission gate is added by this reporting correction.
+The report separated `native_imports` (distinct targets), `native_calls` (emitted sites), and workload observations. [Design Measurement](../../docs/design.md) owns actual compiled execution and native comparisons; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest raw evidence. No product counter or admission gate is added by this reporting correction.
 
 ## Notice it early
 

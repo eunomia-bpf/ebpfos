@@ -1,6 +1,6 @@
 # p-gs-clobber-kvm-20261009.tar.gz
 
-Original raw: `results/p-gs-clobber-kvm-20261009.tar.gz` (2026-10-09, lane P).
+Original raw: `results/p-gs-clobber-kvm-20261009.tar.gz` (2026-10-09, workstream P).
 
 Historical bounded indexed-GS differential control: the saved summary reports 1,024 native/eBPF pairs with no differences, stock and canonical stock loads successful, and MOV32/64 reads and writes. Complete array words and unchanged neighbors are the named observables. CPU-storage identity must be closed independently; late-memory and following-alignment cases were disabled. The verifier logs retain the instruction/state diagnostics.
 

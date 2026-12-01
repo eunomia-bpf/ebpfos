@@ -4,7 +4,7 @@ A captured command can legitimately emit no bytes; treating an empty file as mis
 
 ## What happened
 
-On 2026-06-13 [006b05e3](https://github.com/eunomia-bpf/ebpfos/commit/006b05e3) changed the Phase 1 report from `test -s kernel-repo-status.txt` to file-existence checks for both repository status files. This is corrective Makefile evidence; this lane claims no reproduced report run.
+On 2026-06-13 [006b05e3](https://github.com/eunomia-bpf/ebpfos/commit/006b05e3) changed the Phase 1 report from `test -s kernel-repo-status.txt` to file-existence checks for both repository status files. This is corrective Makefile evidence; this workstream claims no reproduced report run.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Checking existence preserves the distinction at negligible effort/cost. Inventin
 
 ## Decision and rule location
 
-The historical report predicate was corrected. [AGENTS.md](../../AGENTS.md) owns accurate raw evidence and useful checks.
+The historical report predicate was corrected. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns accurate raw evidence and useful checks.
 
 ## Notice it early
 

@@ -4,7 +4,7 @@ A hardlink retains another name for the same file, not an independent snapshot. 
 
 ## What happened
 
-The 2026-10-05 [f1c022ab step-scope report](https://github.com/eunomia-bpf/ebpfos/blob/f1c022ab/experiments/v-verifier/BTF-STEP-SCOPES.md) records three initially hardlinked output snapshots overwritten by a trial rebuild. The lane rebuilt them with the frozen final recipe and checked that all three reproduced their pre-trial SHA-256 values. The restored 747-object snapshot matched every prior hash. Raw repair and restoration checks: `results/v-btf-intrinsic-params-20261005.tar.gz`. Restoration is the measured recovery; an intact control throughout the trial is not claimed.
+The 2026-10-05 [f1c022ab step-scope report](https://github.com/eunomia-bpf/ebpfos/blob/f1c022ab/experiments/v-verifier/BTF-STEP-SCOPES.md) records three initially hardlinked output snapshots overwritten by a trial rebuild. The workstream rebuilt them with the frozen final recipe and checked that all three reproduced their pre-trial SHA-256 values. The restored 747-object snapshot matched every prior hash. Raw repair and restoration checks: `results/v-btf-intrinsic-params-20261005.tar.gz`. Restoration is the measured recovery; an intact control throughout the trial is not claimed.
 
 The same report used hardlinks for immutable source cuts in one active build root, and compressed completed logs/results. That use does not justify hardlinking producer-owned writable outputs. Full canonical IR and images remained outside results, as required by shared-disk constraints.
 
@@ -18,7 +18,7 @@ Hardlinking truly immutable small inputs saves disk and is safe while no writer 
 
 ## Decision and rule location
 
-The historical snapshots were restored and compared with pre-trial values. [AGENTS.md](../../AGENTS.md) protects shared work and raw execution evidence; [implementation.md](../../docs/implementation.md) owns disk constraints. This problem requires protecting actual mutable evidence, not copying canonical IR/BTF/images or adding a product identity gate.
+The historical snapshots were restored and compared with pre-trial values. [CONTRIBUTING.md](../../CONTRIBUTING.md) protects shared work and raw execution evidence; [implementation.md](../../docs/implementation.md) owns disk constraints. This problem requires protecting actual mutable evidence, not copying canonical IR/BTF/images or adding a product identity gate.
 
 ## Notice it early
 

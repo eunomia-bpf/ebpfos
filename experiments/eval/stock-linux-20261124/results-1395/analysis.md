@@ -26,7 +26,7 @@ workload executions. No kernel,image,toolchain,component or producer build
 runs: image CC/LD/AR0/0/0,producer0. Only the matching prebuilt overlay
 module is loaded for the compilation data disk; no module is compiled.
 
-The controller creates the restore request at16:40:40, and the coordinator
+The controller creates the restore request at16:40:40, and the maintainer
 restores the sole c642 Native slot. Native-slot-restored-20261124T1642Z.marker
 records byte-identical cmp against the off-Workspace archive. The restored
 slot is5,006,336B and the sole source tree remains c6426300d832. Component

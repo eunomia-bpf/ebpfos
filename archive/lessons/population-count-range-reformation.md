@@ -16,7 +16,7 @@ Keeping the source loop is faithful and retains its known rejection. Exact count
 
 ## Decision and rule location
 
-The candidate is retained as experimental evidence and removed from the product. [Design Compilation and Verification](../../docs/design.md), [Implementation lane rules](../history/2026-10-25-implementation-before-organization.md) and [AGENTS.md](../../AGENTS.md) own faithful generic lowering, measured gains and unchanged stock semantics. The linked analysis retains the exact final recipe and failure scope; early missing-environment/matcher-API errors have an explicit local-logging limit.
+The candidate is retained as experimental evidence and removed from the product. [Design Compilation and Verification](../../docs/design.md), [Implementation workstream rules](../history/2026-10-25-implementation-before-organization.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own faithful generic lowering, measured gains and unchanged stock semantics. The linked analysis retains the exact final recipe and failure scope; early missing-environment/matcher-API errors have an explicit local-logging limit.
 
 ## Notice it early
 

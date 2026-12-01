@@ -123,7 +123,7 @@ extracts reached `origin/main`, the owned expanded build and twelve raw-output
 directories were removed:2,882 files,74,942,228 logical bytes and83,603,456
 summed path-allocated bytes. The latter is an inventory, not a measurement of
 physical disk space freed. No RT build tree remains; shared images and other
-lanes' files were untouched. [Retirement](../../archive/experiments/rt-live/global-refresh-data/retirement.csv)
+workstreams' files were untouched. [Retirement](../../archive/experiments/rt-live/global-refresh-data/retirement.csv)
 and [remaining builds](../../archive/experiments/rt-live/global-refresh-data/remaining-builds.csv) record this.
 
 Both ZIPs passed CRC and unchanged-SHA checks after deletion. Reading directly

@@ -1,7 +1,7 @@
 # A job's arguments are checked before it is submitted
 
 Operations. A queued job that dies in under a second did not fail at its work: it
-failed at its command line. Two lanes lost a slot to this on 2026-11-13, in
+failed at its command line. Two workstreams lost a slot to this on 2026-11-13, in
 different tools, each from an argument that looked plausible.
 
 **CORE, `composed.py`, job 748.** The submission passed the pair *directory*:

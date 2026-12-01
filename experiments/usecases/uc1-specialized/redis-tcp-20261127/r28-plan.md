@@ -32,7 +32,7 @@ withdraw;retain p99 deltas,fast-path hit share,snapshot integrity and actual
 publication/restoration alongside it. Existing integrity/publication must
 succeed for a complete retained result. No minimum-percent,all-pairs-positive,
 quiet-host,zero-noise or site-acceptance gate. No repeat except named bug or
-operator instruction. Same retained workload settings;SET/misses stock.
+maintainer instruction. Same retained workload settings;SET/misses stock.
 No new build disk,image,Native,compiler,verifier,JIT,settings or paper edit.
 
 Chosen source after2113:inet_accept under Redis's existing socket lock
@@ -54,7 +54,7 @@ the loader child before withdrawal so no installed socket callback survives
 the component graphs/maps. Abrupt-kill lifetime is not established;do not
 claim a general persistent-install protocol. Actual emitted callback address
 and real socket execution must be observed,not inferred from publication.
-The next cohort is explicitly GET-only in both arms,as coordinator requests;
+The next cohort is explicitly GET-only in both arms,as maintainer requests;
 keep all other benchmark values and identical stock SET warmup/prefill.
 Existing2097 SET+GET cohort is a different workload and is not rerun.
 

@@ -8,7 +8,7 @@ Replay the complete 4,887-root native-call class with one current-main exporter 
 
 Fresh independent plan review: executable and scientifically adequate, with one required correction: footprint mode rejects GS because the footprint does not retain CPU-instance selection. Place it after complete MC operand/width/address/element validation and before emitter descriptor checks. Actual lowering remains unchanged. No other blocker; no new fixture or unsafe code required.
 
-A falling field-authority count is progress even if no function clears all later barriers. If the target count does not fall, retain the evidence and investigate rather than claim a gain. Scratch is lane-owned and below 15 GB; check free -g before KVM and wait below 12 GB available.
+A falling field-authority count is progress even if no function clears all later barriers. If the target count does not fall, retain the evidence and investigate rather than claim a gain. Scratch is workstream-owned and below 15 GB; check free -g before KVM and wait below 12 GB available.
 
 Resource deviation and follow-up 1: a broad Native48 original-image reader was stopped when shared memory availability fell to2GiB. It receives no result credit. Reuse the existing97-root original native/baseline-lowered context from `results/uc2/real-bugs/call-declaration-activation/original-authority/context.json`, with both arms reading identical units and retaining each root own rows, as the existing terminal-authority mechanism does. This is incomplete-image source evidence and adds no image closure. The full Native49 original-image table comparison remains complete.
 

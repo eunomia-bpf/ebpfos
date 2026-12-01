@@ -1,6 +1,6 @@
 # v-btf-unified-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/v-btf-unified-20261005.tar.gz`. Run date 2026-10-05 (name); lane V; stored allocation 66,813,952 bytes.
+Recorded 2026-10-10 from `results/v-btf-unified-20261005.tar.gz`. Run date 2026-10-05 (name); workstream V; stored allocation 66,813,952 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

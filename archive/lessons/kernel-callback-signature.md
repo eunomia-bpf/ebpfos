@@ -4,7 +4,7 @@ Changing a kernel callback type requires changing every implementation, stored f
 
 ## What happened
 
-On 2026-10-05 kernel [b7ff9a974](https://github.com/eunomia-bpf/ebpfos-linux/commit/b7ff9a974) repaired the preceding `953b1ab38` signature change to `btf_struct_access`. Adding a first `const struct bpf_prog *` argument had updated only verifier.c and sched/ext.c. The kernel commit records incompatible-pointer-type errors in io_uring and networking and updates eight files, including HID, qdisc, TCP congestion control and the netfilter callback pointer plus its forwarding callers. Implementations not needing `prog` mark it unused; forwarding paths pass the real argument. Parent [ea9c25dc](https://github.com/eunomia-bpf/ebpfos/commit/ea9c25dc) repinned the repair and reported a clean coherent build. [6d45b916](https://github.com/eunomia-bpf/ebpfos/commit/6d45b916) separately records nine package KVM differentials with equal outputs on that build, raw package results located below. These are historical native-route controls, not end-state admission or a rerun by this lane.
+On 2026-10-05 kernel [b7ff9a974](https://github.com/eunomia-bpf/ebpfos-linux/commit/b7ff9a974) repaired the preceding `953b1ab38` signature change to `btf_struct_access`. Adding a first `const struct bpf_prog *` argument had updated only verifier.c and sched/ext.c. The kernel commit records incompatible-pointer-type errors in io_uring and networking and updates eight files, including HID, qdisc, TCP congestion control and the netfilter callback pointer plus its forwarding callers. Implementations not needing `prog` mark it unused; forwarding paths pass the real argument. Parent [ea9c25dc](https://github.com/eunomia-bpf/ebpfos/commit/ea9c25dc) repinned the repair and reported a clean coherent build. [6d45b916](https://github.com/eunomia-bpf/ebpfos/commit/6d45b916) separately records nine package KVM differentials with equal outputs on that build, raw package results located below. These are historical native-route controls, not end-state admission or a rerun by this workstream.
 
 The package manifest in [6d45b916](https://github.com/eunomia-bpf/ebpfos/commit/6d45b916) locates those nine guest results under `results/omp-package-differentials-b7ff9a9-20261005/`, one directory per package and seed.
 
@@ -20,7 +20,7 @@ Casting incompatible callbacks or suppressing diagnostics hides a real calling m
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) limits kernel changes and pins the submodule; [design.md](../../docs/design.md) owns the L1 boundary. Fix complete interfaces before measuring the resulting image, and do not credit a host build as kernel execution.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) limits kernel changes and pins the submodule; [design.md](../../docs/design.md) owns the L1 boundary. Fix complete interfaces before measuring the resulting image, and do not credit a host build as kernel execution.
 
 ## Notice it early
 

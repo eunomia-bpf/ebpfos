@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Extend the existing required-memory contract to a bounded store that dominates every return | Pending WK; 33 additional contracts in 31 rejected functions, including 20 beyond the read rule | 2,048 separate-native KVM pairs, zero differences; 1,240 distinct results |
 
-This extends U's shared rule at the coordinator's direction. NULL-sensitive
+This extends U's shared rule at the maintainer's direction. NULL-sensitive
 and conditional stores remain excluded. Only the checked entry requirement
 changes; source instructions, extent, write permission and stored-value checks
 remain intact. No LLVM assumption, kernel change or KOperation is added.

@@ -37,7 +37,7 @@ obligation; no runtime speed follows from the opcode dump. [Design](../../docs/d
 ## Decision and rule location
 
 The [prototype](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/analysis.md)
-withholds fault-handling conclusions from this dump. [AGENTS.md](../../AGENTS.md#execution-evidence)
+withholds fault-handling conclusions from this dump. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns honest observations; the [design](../../docs/design.md) owns actual instruction
 semantics. No product or verifier rule changed.
 

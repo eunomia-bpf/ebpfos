@@ -35,4 +35,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [saved analysis and CSV](../../archive/history/data/m2-bitfield-update-round-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#bitfield-updates).
+Full technical record and rounds.

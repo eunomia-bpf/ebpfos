@@ -228,8 +228,8 @@ The raw blocker sequence was: (1) initial full image link failed on the
 unrelated eBPFOS IRQ symbol; (2) the first KVM run had no serial console;
 (3) the second KVM run had markers but no site records because the format
 section was missing. The third KVM run produced the counts above. This
-sequence is recorded for coordinator review; no further guest workaround is
-being pursued in this lane.
+sequence is recorded for maintainer review; no further guest workaround is
+being pursued in this workstream.
 
 ## Phase 3: wider object sample
 
@@ -240,7 +240,7 @@ used Clang/LLVM 18.1.3, `nice -n 10`, and `-j6`. Raw IR, config, and logs are
 in `results/e2-scale-20261001/`. Each object has a crossing TSV and an ops
 table TSV in [`scale/`](scale); [`summary.tsv`](scale/summary.tsv) is the
 machine-readable summary. The original [`contract.yaml`](contract.yaml)
-retains its `e2-draft-1` format for lane Z, documented in
+retains its `e2-draft-1` format for workstream Z, documented in
 [`tools/ownership/README.md`](../../../../tools/ownership/README.md).
 
 | Object | Owned private struct(s) | Exact crossings | Families | Candidate scoped share | Ops slots resolved / unresolved / table missing |

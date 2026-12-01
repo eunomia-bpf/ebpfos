@@ -18,7 +18,7 @@ Derive the object set from source calls and generated dependencies, then observe
 
 ## Decision and rule location
 
-The historical plan required all 47 declared payload groups. [Design Compilation and Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own real dependency closure and bounded counts.
+The historical plan required all 47 declared payload groups. [Design Compilation and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own real dependency closure and bounded counts.
 
 ## Notice it early
 

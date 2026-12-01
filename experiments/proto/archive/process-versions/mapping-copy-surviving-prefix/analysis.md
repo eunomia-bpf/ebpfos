@@ -44,7 +44,7 @@ The console records PX1_CLIENT cases=64 status=pass, unload totals and
 PX1_EXIT=0, with no WARNING, Oops or kernel BUG. At 4.153822 s it records a
 clocksource watchdog remote-CPU read timeout. It switches to kvm-clock at
 5.556118 s and reports no later switch. All timing outliers remain in CSV.
-Other lanes' guests were running on the shared host during this attempt;
+Other workstreams' guests were running on the shared host during this attempt;
 the timings are observations under that load, without an assigned cause.
 No absence of warnings is promoted to a race or memory-safety proof.
 

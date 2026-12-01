@@ -16,7 +16,7 @@ Dividing the checksum is cheap and invalid for wide values. Retaining a full ret
 
 ## Decision and rule location
 
-The timer retained full-width results and declared-width normalization. [Design Measurement and P4](../../docs/design.md) requires comparison with the same Linux behavior; [AGENTS.md Execution evidence](../../AGENTS.md) keeps host and KVM claims distinct. This is an observation rule, not a runtime admission check.
+The timer retained full-width results and declared-width normalization. [Design Measurement and P4](../../docs/design.md) requires comparison with the same Linux behavior; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps host and KVM claims distinct. This is an observation rule, not a runtime admission check.
 
 ## Notice it early
 

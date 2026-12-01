@@ -24,7 +24,7 @@ values are not compared across phases.
 Raw guest output: `results/m3-vq-rng-live-20261001/guest.log`. The in-Kbuild
 route report is in `image-build.log`; `image-retry.log` records the successful
 image link. The first link hit a full `/workspaces` volume and failed with an
-LLD bus error; moving this lane's isolated build output to `/tmp` provided
+LLD bus error; moving this workstream's isolated build output to `/tmp` provided
 space for the successful retry. Guest kernel:
 `7.1.8-00186-gc09889e943fb-dirty`, built with Ubuntu Clang/LLD 18.1.3.
 Libbpf reported optional BTF metadata rejection (`-EINVAL`, `No type found`)

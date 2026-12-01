@@ -1,10 +1,10 @@
 # Global variable BTF image handoff
 
-Completed lane evidence is now archived losslessly in
+Completed workstream evidence is now archived losslessly in
 `results/i-global-var-btf-20261005.tar.gz` (69 files, about 11 MiB).
 The `results/i-global-var-btf-20261005/...` paths below identify members of
 that archive; extracted copies and obsolete owned builds have been removed.
-R's stock and composed evidence is maintained separately by lane R.
+R's stock and composed evidence is maintained separately by workstream R.
 
 The canonical and native typed-binding builders now use
 `scripts/pahole-globals.sh`, which adds upstream pahole's `global_var` feature
@@ -92,7 +92,7 @@ messages; R then completed composition. Independent I four-vCPU recaptures
 of those exact objects confirm both rejections (`process_echoes` and
 `vma_set_page_prot`), under `results/i-global-var-btf-20261005/recapture/`.
 Full actual stock and composed logs are under
-`results/r-unified-a306-20261005/`; the compact lane summary, candidate and
+`results/r-unified-a306-20261005/`; the compact workstream summary, candidate and
 44-address comparisons are under `results/i-global-var-btf-20261005/`.
 
 Completed-round movement: **730 -> 758 compiled (+28), 12 -> 17 admitted
@@ -475,7 +475,7 @@ round is **compiled +4 / admitted +0 / composed +0 / clean running +0**, to
 verifier rejections prevent an end-to-end increase.
 
 
-## Compound assembly storage (lane I, current step)
+## Compound assembly storage (workstream I, current step)
 
 The full-LTO native metadata pass now describes integer arrays and complete
 integer-only records from the module's genuine debug types. A record must

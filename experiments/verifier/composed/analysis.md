@@ -58,7 +58,7 @@ and its seven real physical runtime-capture allocations; no kernel rebuild
 was needed. Exact commands and raw receipts are in config.json.
 
 This E9 was triggered by own landed code and began more than six hours after
-the previous E9 finished at 09:13 UTC. The operator's six-hour rule overrides
+the previous E9 finished at 09:13 UTC. The maintainer's six-hour rule overrides
 the older two-hour wording in the paper plan. Each KVM batch checks available
 memory. No whole-class run, whole-image measurement or `tools.eval measure`
 was performed. This is selected verifier/load evidence, not Linux root-body
@@ -102,7 +102,7 @@ Validation joins all 275 unique rows to the frozen 250 names and 25 plan targets
 
 This turn reclaimed **483098624 allocated bytes** from completed owned generated Python caches, identical immutable input deduplication and finished private frontend/verdict-cache scratch. Current input paths, final images, native caches and raw receipts remain available. Full cleanup receipt: `/workspaces/vpointer-inputs/composed-20261104T084707Z/cleanup.json`. Raw loads: `results/vpointer-composed-20261104T084707Z/`.
 
-Next continue G exact original/native storage binding, then E enclosing extents and offset bounds. Refresh E9 when another mechanism lands, within the operator's cadence. This landed step changes only the five composed experiment records.
+Next continue G exact original/native storage binding, then E enclosing extents and offset bounds. Refresh E9 when another mechanism lands, within the maintainer's cadence. This landed step changes only the five composed experiment records.
 
 
 ## Previous refresh: 20261104T080446Z
@@ -128,13 +128,13 @@ The changed callback contract frontend and its `image_nonnull_contracts.h` consu
 
 The kernel pin and Native49 configuration are unchanged. The previous fully matched native image, its final source-derived BTF and all **seven** real runtime-capture allocations are reused; no kernel rebuild is needed. Its project source provenance is main `ac4bcf30723f2dbb78187c4185fb372d68b7ac59`, kernel `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9`. The preceding report's production native preparation and earlier reconstruction correction still apply. [config.json](config.json) records compiler changes, reused inputs, exact native provenance, command arguments and all load receipts.
 
-The container was OOM-killed at **2026-11-04 08:13:28 UTC** and automatically restarted at 08:13:29, killing the initial frontend/replay processes before any canonical load. Persistent markers showed no completed frontend link and no completed replay. After the existing environment recovered, memory showed 27 GB available; only this lane's compiler and replay were resumed from the same snapshot, sample, predictions and matched image. The resumed compilation and all five load batches completed. The interruption is retained separately in `interruption.json`; it is not classified as Native, trusted, verifier rejection or verified. No Workspace, credential or service mutation was made.
+The container was OOM-killed at **2026-11-04 08:13:28 UTC** and automatically restarted at 08:13:29, killing the initial frontend/replay processes before any canonical load. Persistent markers showed no completed frontend link and no completed replay. After the existing environment recovered, memory showed 27 GB available; only this workstream's compiler and replay were resumed from the same snapshot, sample, predictions and matched image. The resumed compilation and all five load batches completed. The interruption is retained separately in `interruption.json`; it is not classified as Native, trusted, verifier rejection or verified. No Workspace, credential or service mutation was made.
 
 The first four exporters return 1 due to recorded binding failures; the last returns 0. Each offered root joins exactly to its fresh load row. Binding failures retain `pipeline_bug` rather than being called trusted or Native. Validation covers frozen sample membership and requirement sets, current frontend/type-pass builds, complete source lowering and re-emission, all 271 raw KVM load receipts, unique 275-row joins and the unchanged tier/barrier comparison. The private verdict cache starts empty. This is admission evidence, not execution-equivalence or workload-performance evidence. No `tools.eval measure` or whole-class replay was run.
 
 The producer and collector remain under `/workspaces/vpointer-inputs/composed-20261104T080446Z/`; raw deciding output is under `results/vpointer-composed-20261104T080446Z/`. This turn reclaimed **410918912 allocated bytes** from completed generated dependency files, byte-identical immutable module deduplication and finished private frontend/verdict-cache scratch. The automatic deletion of container-local storage during OOM recovery is **not** counted. All per-function source/load input paths, final images, archives and raw receipts are preserved; no peer scratch was removed.
 
-Next continue G exact original/native storage binding, then E enclosing extents and offset bounds, and repeat E9 after landed mechanisms within the operator's cadence. The G promoted-static binding site is still excluded by LLVM local linkage despite a source-local declaration; committed coordination assigns VERIFY provider contracts elsewhere. This report changes only the composed experiment records; pending G/E code remains unlanded.
+Next continue G exact original/native storage binding, then E enclosing extents and offset bounds, and repeat E9 after landed mechanisms within the maintainer's cadence. The G promoted-static binding site is still excluded by LLVM local linkage despite a source-local declaration; committed coordination assigns VERIFY provider contracts elsewhere. This report changes only the composed experiment records; pending G/E code remains unlanded.
 
 
 ## Previous matched replay: 20261104T060612Z
@@ -191,7 +191,7 @@ Five real KVM batches offer 64, 64, 64, 64 and 15 unique roots, with no duplicat
 
 The producer and collector are retained under `/workspaces/vpointer-inputs/composed-20261104T060612Z/`; raw deciding output is under `results/vpointer-composed-20261104T060612Z/`. The reusable native object archive retains the expensive build inputs. This turn reclaimed **1362604032 allocated bytes** from superseded packaging outputs, completed linker/frontend/verdict-cache scratch, compression of an older generated native IR, and byte-identical immutable input deduplication. All per-function source/load paths, current native IR, final images, active inputs, reusable archives and raw deciding receipts remain; no peer scratch was removed. These are reclaimed allocations, not a concurrent free-space delta.
 
-Only **3 of 20** conditional predictions actually pass. The result still fails the proposed scope-sufficiency expectation and must accompany the forecast in the paper. Next continue G exact original/native binding, then E enclosing-object and offset proof, and repeat E9 after landed mechanisms within the operator's cadence. G/E drafts remain unlanded; this commit changes experiment records only.
+Only **3 of 20** conditional predictions actually pass. The result still fails the proposed scope-sufficiency expectation and must accompany the forecast in the paper. Next continue G exact original/native binding, then E enclosing-object and offset proof, and repeat E9 after landed mechanisms within the maintainer's cadence. G/E drafts remain unlanded; this commit changes experiment records only.
 
 ## Earlier snapshot reports
 
@@ -235,7 +235,7 @@ The comparison scope is still the predeclared `B;E;G;P;R;T;W`. `predicted_mechan
 
 This turn reclaimed **724586496 allocated bytes**: 66076672 bytes from superseded preprocessed outputs, 138604544 bytes by atomically deduplicating 519 byte-identical immutable input files, and 519905280 bytes from finished linker/frontend/verdict-cache scratch. Named source/load inputs, actual native image, native IR, reusable object archive and raw load receipts remain. No peer or queued input was removed. These are allocation counts, not a concurrent filesystem free-space delta.
 
-Next, continue G exact original/native storage binding (including the observed capture gap), then E enclosing-object/offset proof. Repeat E9 after landed mechanisms within the operator's two-hour cadence; use a new committed snapshot and fresh load receipts. The current G/E code remains unlanded pending its own focused tests and target-class comparison.
+Next, continue G exact original/native storage binding (including the observed capture gap), then E enclosing-object/offset proof. Repeat E9 after landed mechanisms within the maintainer's two-hour cadence; use a new committed snapshot and fresh load receipts. The current G/E code remains unlanded pending its own focused tests and target-class comparison.
 
 ### Earlier snapshots (historical reports)
 
@@ -280,6 +280,6 @@ The measured fact is three passing sample functions, not delivery of the propose
 
 The CSVs append snapshots by `run_id`: 275 per-function rows per run, 250 of them sampled functions. Filter a run before counting; repeated functions are not a larger sampled population. `summary.csv` has one row per snapshot, and `config.json` describes the latest. The first complete configuration and report remain in commit `e7dd5d4511342e874bfe2edafa325244629fd4be`. Its earlier 64-load preflight and its cleanup totals are historical and are not counted again here.
 
-This turn reclaimed **143867904 allocated bytes**: 1544192 bytes from compressing superseded setup-failure logs, 659456 bytes from completed frontend/cache scratch, and 141664256 bytes by deduplicating 2464 byte-identical immutable source/load inputs. Atomic hard links preserve all named frozen inputs and their contents. Finished VPOINTER node-local scratch was removed after checking active references; no other lane's scratch was touched. The count is allocated storage reclaimed, not a free-space delta while peers write.
+This turn reclaimed **143867904 allocated bytes**: 1544192 bytes from compressing superseded setup-failure logs, 659456 bytes from completed frontend/cache scratch, and 141664256 bytes by deduplicating 2464 byte-identical immutable source/load inputs. Atomic hard links preserve all named frozen inputs and their contents. Finished VPOINTER node-local scratch was removed after checking active references; no other workstream's scratch was touched. The count is allocated storage reclaimed, not a free-space delta while peers write.
 
-Repeat when mechanisms land, within the operator's two-hour cadence, using a new committed snapshot and fresh load receipts. Reuse unchanged inputs and the matching kernel rather than rebuilding the complete pipeline. Between runs, continue G exact original/native string-storage bindings, then E enclosing/offset proof. The pending E code remains unlanded and needs its focused checks and whole-class comparison. No persistent scheduler is introduced.
+Repeat when mechanisms land, within the maintainer's two-hour cadence, using a new committed snapshot and fresh load receipts. Reuse unchanged inputs and the matching kernel rather than rebuilding the complete pipeline. Between runs, continue G exact original/native string-storage bindings, then E enclosing/offset proof. The pending E code remains unlanded and needs its focused checks and whole-class comparison. No persistent scheduler is introduced.

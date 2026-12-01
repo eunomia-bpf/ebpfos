@@ -42,8 +42,8 @@ allocation extent, lifetime, linked phase or effective non-null read.
 The first-chunk constructor, every-writer phases and allocator restart proof
 remain open; both scoped originals still reject.
 
-Option **(b)** is approved (operator, 2026-10-10). Work continues without an
-operator wait: counterexamples correct the end-state rule, and the operator may
+Option **(b)** is approved (maintainer, 2026-10-10). Work continues without an
+operator wait: counterexamples correct the end-state rule, and the maintainer may
 redirect it. Linux addresses/layouts stay unchanged; the generic upstreamable
 verifier extension adds checks and changes no budget. [Design](../../../docs/design.md#verification).
 
@@ -456,7 +456,7 @@ admissions: the original global function then rejects its typed pointer return.
 
 ## Second extension: kfunc-style contracts for global functions
 
-Approved by the operator on 2026-10-12 ("去做"). Calls between compiled
+Approved by the maintainer on 2026-10-12 ("去做"). Calls between compiled
 global functions may declare the verifier's kfunc argument contracts
 (`__sz` pointer and byte-count pairs, nullable and non-null, trusted,
 acquire and release). The existing kfunc checking code checks every call;

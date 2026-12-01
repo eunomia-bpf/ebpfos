@@ -1,6 +1,6 @@
-# A shared cleanup removed another lane’s route source
+# A shared cleanup removed another workstream’s route source
 
-Cleanup in a shared source checkout can delete code another lane still needs, even when that code is outside the cleanup lane’s current experiment. A successful restoration build does not justify the original deletion.
+Cleanup in a shared source checkout can delete code another workstream still needs, even when that code is outside the cleanup workstream’s current experiment. A successful restoration build does not justify the original deletion.
 
 ## What happened
 
@@ -8,7 +8,7 @@ On 2026-10-01, be6ea729’s E3 status records route source deleted by K cleanup 
 
 ## Root cause
 
-Cleanup ownership did not cover all active users of shared source. Inference: treating another lane’s needed route as disposable coupled unrelated work and required restoration. [Whole E3 repair record](https://github.com/eunomia-bpf/ebpfos/blob/be6ea729/experiments/e3-replace/STATUS.md), [kernel restoration](https://github.com/eunomia-bpf/ebpfos-linux/commit/7dfec6199).
+Cleanup ownership did not cover all active users of shared source. Inference: treating another workstream’s needed route as disposable coupled unrelated work and required restoration. [Whole E3 repair record](https://github.com/eunomia-bpf/ebpfos/blob/be6ea729/experiments/e3-replace/STATUS.md), [kernel restoration](https://github.com/eunomia-bpf/ebpfos-linux/commit/7dfec6199).
 
 ## Options and trade-offs
 
@@ -16,8 +16,8 @@ Broad deletion is quick but can erase authorized concurrent work. Checking actua
 
 ## Decision and rule location
 
-The needed files were restored and the repair pinned before building. [AGENTS.md Git workflow](../../AGENTS.md) now forbids overwriting another agent’s uncommitted work and requires explicit-path commits; coordinated removal of retired product paths remains a separate authorized operation. [Whole E3 repair record](https://github.com/eunomia-bpf/ebpfos/blob/be6ea729/experiments/e3-replace/STATUS.md), [kernel restoration](https://github.com/eunomia-bpf/ebpfos-linux/commit/7dfec6199).
+The needed files were restored and the repair pinned before building. [CONTRIBUTING.md](../../CONTRIBUTING.md) now forbids overwriting another agent’s uncommitted work and requires explicit-path commits; coordinated removal of retired product paths remains a separate authorized operation. [Whole E3 repair record](https://github.com/eunomia-bpf/ebpfos/blob/be6ea729/experiments/e3-replace/STATUS.md), [kernel restoration](https://github.com/eunomia-bpf/ebpfos-linux/commit/7dfec6199).
 
 ## Notice it early
 
-Before cleanup, inspect git status and the committed lane ownership record. Distinguish source needed by another active lane from your own rebuildable output; retain the real failing build rather than blaming a later restored version. [Whole E3 repair record](https://github.com/eunomia-bpf/ebpfos/blob/be6ea729/experiments/e3-replace/STATUS.md), [kernel restoration](https://github.com/eunomia-bpf/ebpfos-linux/commit/7dfec6199).
+Before cleanup, inspect git status and the committed workstream ownership record. Distinguish source needed by another active workstream from your own rebuildable output; retain the real failing build rather than blaming a later restored version. [Whole E3 repair record](https://github.com/eunomia-bpf/ebpfos/blob/be6ea729/experiments/e3-replace/STATUS.md), [kernel restoration](https://github.com/eunomia-bpf/ebpfos-linux/commit/7dfec6199).

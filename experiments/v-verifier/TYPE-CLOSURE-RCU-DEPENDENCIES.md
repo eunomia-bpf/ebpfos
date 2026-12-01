@@ -37,4 +37,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-closure-diagnostics-20261007/final/unit`, `results/v-rcu-linker-storage-verified-20261007/owned-source.bc`, `results/v-closure-diagnostics-20261007/final/rcu.json`, `results/v-closure-diagnostics-20261007/final/rcu.tsv`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-dependencies).
+Full technical record and rounds.

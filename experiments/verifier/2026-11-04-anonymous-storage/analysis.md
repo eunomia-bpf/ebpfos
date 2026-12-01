@@ -45,6 +45,6 @@ All final offered roots join uniquely to 28 raw production load rows. Exporter r
 
 ## Limits and next step
 
-G has fallen again, so continue the remaining anonymous/merged-location obligations before E extents and offsets. A single-location source proof does not establish a pooled literal with several distinct origins; unresolved or ambiguous cases stay visible. No E9 refresh is run. Respect the operator's own-G/E-only, at-most-once-per-six-hours cadence.
+G has fallen again, so continue the remaining anonymous/merged-location obligations before E extents and offsets. A single-location source proof does not establish a pooled literal with several distinct origins; unresolved or ambiguous cases stay visible. No E9 refresh is run. Respect the maintainer's own-G/E-only, at-most-once-per-six-hours cadence.
 
 This turn reclaimed **838586368 allocated bytes**: completed owned caches, duplicate immutable inputs, obsolete fixture filesystems and a superseded expanded IR diagnostic dump. Original source units, final production binaries, final fixture inputs and raw receipts remain. No peer scratch was removed.

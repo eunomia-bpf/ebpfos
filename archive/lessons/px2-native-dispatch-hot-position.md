@@ -89,7 +89,7 @@ Inspecting branch paths is cheap and identifies a concrete control; it cannot pr
 ## Decision and rule location
 
 Retain every contrast and report that this control did not establish a consistent relative change. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-hot-position/analysis.md) records the decision; [Design P2–P4/P6/P9](../../docs/design.md) owns semantics and
-performance; [AGENTS.md](../../AGENTS.md) owns evidence scope. No product or
+performance; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. No product or
 kernel change and no new product check.
 
 ## Notice it early

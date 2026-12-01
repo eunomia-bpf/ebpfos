@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-rcu-ordered-count-barriers-20261007`, `results/v-srcu-read-side-fences-20261007`, `results/v-hardware-fences-readonly-unit-20261007`, [results/v-rcu-fences-archives-20261007.json (record)](../../archive/history/data/v-rcu-fences-archives-20261007.json.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-fences).
+Full technical record and rounds.

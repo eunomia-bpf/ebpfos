@@ -1,6 +1,6 @@
 # u-mandatory-native-inputs-20261015
 
-Recorded 2026-10-10 from `results/u-mandatory-native-inputs-20261015`. Run date 2026-10-15 (name); lane U. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/u-mandatory-native-inputs-20261015`. Run date 2026-10-15 (name); workstream U. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

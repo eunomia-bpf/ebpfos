@@ -20,7 +20,7 @@ The historical contract/capability/schema/migration callback API is retired. Tod
 
 ## Decision and rule location
 
-The old loader retained stage/error after resource rollback. [AGENTS.md](../../AGENTS.md) owns honest failure reporting and [Design Safety](../../docs/design.md) owns failure-before-commit rollback. **Open:** full compiled switching and its real failure paths; simulated epochs and FDs do not close that obligation.
+The old loader retained stage/error after resource rollback. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failure reporting and [Design Safety](../../docs/design.md) owns failure-before-commit rollback. **Open:** full compiled switching and its real failure paths; simulated epochs and FDs do not close that obligation.
 
 ## Notice it early
 

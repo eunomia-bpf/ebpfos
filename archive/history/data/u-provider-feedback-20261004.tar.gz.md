@@ -1,6 +1,6 @@
 # u-provider-feedback-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/u-provider-feedback-20261004.tar.gz`. Run date 2026-10-04 (name); lane U; stored allocation 13,434,880 bytes.
+Recorded 2026-10-10 from `results/u-provider-feedback-20261004.tar.gz`. Run date 2026-10-04 (name); workstream U; stored allocation 13,434,880 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

@@ -1,6 +1,6 @@
 # u-matched-wk-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/u-matched-wk-20261009.tar.gz`. Run date 2026-10-09 (name); lane U; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/u-matched-wk-20261009.tar.gz`. Run date 2026-10-09 (name); workstream U; stored allocation 4,096 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is u matched wk 20261009. The commands, tables and diagnostics below define the recoverable scope.
 
@@ -8,7 +8,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `u-matched-wk-20261009/cancellation.json`: status=cancelled at coordinator request; WK is sole full run
+- `u-matched-wk-20261009/cancellation.json`: status=cancelled at maintainer request; WK is sole full run
 - `u-matched-wk-20261009/cancellation.json`: admission_verdicts=0
 - `u-matched-wk-20261009.tar.gz:artifact-counts`: regular_files=1
 - `u-matched-wk-20261009.tar.gz:artifact-counts`: member_bytes=265

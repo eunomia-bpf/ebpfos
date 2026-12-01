@@ -56,7 +56,7 @@ all source reads stay in the allocation, including malformed/truncated-tail
 diagnostics. Successful parsing does not certify that a synthetic malformed
 fixture is a valid producer encoding.
 
-## Exact transformation for lane U
+## Exact transformation for workstream U
 
 `shape.cpp` labels blocks in source order before inlining; these labels
 describe the measured edge rather than select a product rule. There is one
@@ -169,7 +169,7 @@ resetting time/count would change the result.
 This is admission and execution evidence for private bounded observation
 storage. It supplies no live flexible-array pointer proof, page-lifetime
 proof or original WK admission gain. Original/closure/BusyBox boot gains are
-**zero measured**; WK remains the only whole-image-run lane. No product path,
+**zero measured**; WK remains the only whole-image-run workstream. No product path,
 native-set entry, verifier check or limit changes, and no KOperation is built.
 
 ## Reproduce

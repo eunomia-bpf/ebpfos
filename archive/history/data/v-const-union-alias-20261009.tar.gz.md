@@ -18,7 +18,7 @@ Old `outside` fill and `incoming_followed` pointer-slot exclusions fail identica
 
 The four formerly positional ownership/expected-ID tables match historical `e3a8a9736`/`1f8543dc9`. Zero-only fields differ from owned pointer/count declarations; decimal expected IDs belong to a historical fixture, not this image. Original extracts retain other selected observations. Repeated diagnostics or reused CASE values do not add independent experiment coverage.
 
-This maintenance ran no compiler, stock loader, KVM, whole-image round or fixture and copied no canonical IR/BTF/image. All-eBPF kernel boot and BusyBox remain unestablished here. [Original lane narrative](../2026-10-10-v-verifier-rounds.md).
+This maintenance ran no compiler, stock loader, KVM, whole-image round or fixture and copied no canonical IR/BTF/image. All-eBPF kernel boot and BusyBox remain unestablished here. Original workstream narrative.
 
 ## Retention
 

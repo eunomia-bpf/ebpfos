@@ -20,7 +20,7 @@ Removing source instructions or repairing ELF afterwards would alter or conceal 
 
 ## Decision and rule location
 
-The C++ lifter owns native-attribute cleanup before BPF codegen. [AGENTS.md](../../AGENTS.md) prohibits bytecode hiding and false stage claims; the design owns full source fidelity. General remaining assembly/entry failures stay open.
+The C++ lifter owns native-attribute cleanup before BPF codegen. [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits bytecode hiding and false stage claims; the design owns full source fidelity. General remaining assembly/entry failures stay open.
 
 ## Notice it early
 

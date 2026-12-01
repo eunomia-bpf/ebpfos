@@ -1,6 +1,6 @@
 # P status (2026-10-06)
 
-- Lane: C++ LLVM MC opcode lifting and resumable loop splitting.
+- Workstream: C++ LLVM MC opcode lifting and resumable loop splitting.
 - New: locally balanced IRQ regions with multiple restore guards and work
   conditional on saved IF. Preserve CFG/effects; consume stock IRQ token once.
 - MC PUSHF64/POP64r,CLI,STI; bound flags read where IF is observable.

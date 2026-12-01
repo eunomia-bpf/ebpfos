@@ -52,4 +52,4 @@ first localization attempt received bitcode instead of ELF. The explicit Native
 object rule ends its flags with `-fno-lto` before localization. These failures
 precede program loading and are not verifier verdicts. The build logs and exact
 preparation recipe are retained in `results/v-l5-layout-policy/` and
-`/workspaces/v-inputs/l5-layout-policy/`; the lane CSV records their outcomes.
+`/workspaces/v-inputs/l5-layout-policy/`; the workstream CSV records their outcomes.

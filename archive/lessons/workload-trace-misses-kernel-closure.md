@@ -18,7 +18,7 @@ A narrow workload trace gives inexpensive evidence about actual calls in that wi
 
 ## Decision and rule location
 
-The historical reports retained the lower-bound label and unresolved closure counts. [Design Compilation, Measurement and Progress](../../docs/design.md) now requires actual source dependencies and closure-complete admission before compiled-kernel credit; [AGENTS.md Execution evidence](../../AGENTS.md) owns the scope of real guest claims. Complete compiled boot and BusyBox closure remain **open** in [implementation.md](../../docs/implementation.md). The trace's recorded exclusions are not missing-data recovery problems. [Original census](https://github.com/eunomia-bpf/ebpfos/blob/ae065ac953d241c20b1bc56b75305bef7cce2326/experiments/m2-busybox-set/joined.md).
+The historical reports retained the lower-bound label and unresolved closure counts. [Design Compilation, Measurement and Progress](../../docs/design.md) now requires actual source dependencies and closure-complete admission before compiled-kernel credit; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the scope of real guest claims. Complete compiled boot and BusyBox closure remain **open** in [implementation.md](../../docs/implementation.md). The trace's recorded exclusions are not missing-data recovery problems. [Original census](https://github.com/eunomia-bpf/ebpfos/blob/ae065ac953d241c20b1bc56b75305bef7cce2326/experiments/m2-busybox-set/joined.md).
 
 ## Notice it early
 

@@ -32,4 +32,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/m2-inline-owners-20261007.tar.gz (record)](../../archive/history/data/m2-inline-owners-20261007.tar.gz.md), [results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz (record)](../../archive/history/data/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz.md), [results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz (record)](../../archive/history/data/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz.md), [results/u-queue-init-closures-20261007.tar.gz (record)](../../archive/history/data/u-queue-init-closures-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#inline-roots).
+Full technical record and rounds.

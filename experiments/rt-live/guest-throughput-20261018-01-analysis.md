@@ -6,7 +6,7 @@ Offer all566 retained emitted entries from eight completed boundary-binding
 cohorts through `python3 tools/rt.py batch`. This is a scoped replay of existing
 verified candidates,not a new whole-image compile/verifier batch. Each actual
 load still checks the running image,prototype,native entry and execution
-context. Frozen controller sources exclude another lane's pending launch
+context. Frozen controller sources exclude another workstream's pending launch
 isolation change. All1,132 copied object/authority inputs retain their hashes.
 
 | Guest execution | Candidates | Active together | Refused | Guest wall seconds | Repeat activations/hour | New links/hour |
@@ -81,6 +81,6 @@ roots:7,784 files/130,457,600 summed allocated path bytes (not measured net free
 space). Active23-entry task inputs already live in a separate30MiB owned tree;
 no replay archive is retained. The common reader still accepts both264-entry
 cohorts after raw deletion. Its current source union is3,402/244 witnessed,
-including one additional other-lane publication after the frozen3,401 baseline.
+including one additional other-workstream publication after the frozen3,401 baseline.
 [Retirement](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/retirement.csv),
 [post-deletion readback](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/post-retirement.csv).

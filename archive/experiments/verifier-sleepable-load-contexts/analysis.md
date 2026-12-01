@@ -18,7 +18,7 @@ Setup: x86-64 real KVM, existing guest runner, 2048 MiB guest, Clang/LLVM 18 and
 | Final section/callback unit | Pass, 0.42 s | `unit-checked.log` |
 | Final focused KVM | Pass, 19.88 s | `kvm-final.log`, `kvm-final/` |
 
-Raw output is under `results/verifier-sleepable-load-contexts`. Reusable source inputs, objects, plans, loader and exporter are under `/workspaces/VERIFIER-inputs/build/sleepable-load-context-inputs/checked`; earlier inputs remain alongside them. One lane build directory is retained. No superseded extra build directory or raw result was deleted.
+Raw output is under `results/verifier-sleepable-load-contexts`. Reusable source inputs, objects, plans, loader and exporter are under `/workspaces/VERIFIER-inputs/build/sleepable-load-context-inputs/checked`; earlier inputs remain alongside them. One workstream build directory is retained. No superseded extra build directory or raw result was deleted.
 
 The final guest admits the valid sleepable entries individually, through clones, in a component bundle and through AOT export as verified. Removing sleepability rejects with `sleepable helper bpf_copy_from_user#148 in non-sleepable prog`. Partial native-pointer reads reject with `invalid bpf_context access off=0 size=1`; the normal rejection is retained when the established component loader retries the trusted tier, and AOT records that tier. The retry adds only the tier flag and retains the original context. A malformed field record rejects `EINVAL`, granting no field authority. The existing syscall body and its clones execute their expected result. Tracing and replacement bodies are load/clone/export controls and are never attached or executed; AOT execution is not claimed.
 

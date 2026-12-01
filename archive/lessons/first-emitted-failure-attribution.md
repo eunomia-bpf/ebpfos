@@ -29,7 +29,7 @@ before considering an earlier GS site. Read-only replay of retained compiler
 logs changed 349 labels and 238 owners. `copy_from_kernel_nofault` correctly
 starts at U's typed CPU binding rather than its later exception obligation.
 Raw: `results/p-core-rmw-20261010.tar.gz`; the
-[assembly rounds](../history/2026-10-10-p-asm-files-rounds.md) retain the
+assembly rounds retain the
 report and limits. Forty-eight report tests passed, including reversed
 diagnostic-order controls. No code-generation batch was rerun for these counts.
 
@@ -69,7 +69,7 @@ The relabelled rows establish no speedup or new admission.
 ## Decision and rule location
 
 [WK compiler_cause](../../tools/eval/whole_image/report.py)
-now preserves the first emitted assembly site. [Implementation lane rules](../history/2026-10-25-implementation-before-organization.md)
+now preserves the first emitted assembly site. [Implementation workstream rules](../history/2026-10-25-implementation-before-organization.md)
 owns cause-ranked work and WK's full batch; no new compiler rule or safety
 gate is added by the diagnostic correction.
 

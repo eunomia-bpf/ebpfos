@@ -21,7 +21,7 @@ Read this first; the long file carries the measurements and their derivations.
   sets `CONFIG_EBPFOS_PTVIEW=y` and `CONFIG_EBPFOS_AUTOBIND=y`, and both are
   unset in every other rung, so a `--process-tree` version of a non-syscall
   function is unreachable on minimal, network and filesystems (measured;
-  `scope-on-minimal-image.md` in the CORE lane state).
+  `scope-on-minimal-image.md` in the CORE workstream state).
 - M10's two halves both have receipts, on the 23:40:55 image they were taken
   on (6,554,624 B, job 1459), with the pair unchanged and no package
   rebuilt:
@@ -90,8 +90,8 @@ Read this first; the long file carries the measurements and their derivations.
   (`alloc_pid`, `pid_max[level - i + 1]`) cannot stand in for the claim: job
   1516 shows it failing inside the verifier on an unresolved ksymbol
   (`alloc_pid.__key`, `-ENOENT`) before any memory-error verdict, and
-  `alloc_pid` is trusted in the image anyway. **Decided (coordinator,
-  2026-11-19 20:50) and then withdrawn (coordinator, 2026-11-20 00:43, audit
+  `alloc_pid` is trusted in the image anyway. **Decided (maintainer,
+  2026-11-19 20:50) and then withdrawn (maintainer, 2026-11-20 00:43, audit
   items 3-1 and 4-1):** the 20:50 decision was that case study 2 uses a
   variant whose defect the existing verifier tracks; it is withdrawn because
   choosing an injected variant by whether the verifier catches it changes the
@@ -99,11 +99,11 @@ Read this first; the long file carries the measurements and their derivations.
   with its reason: `memerr` and `scalar` are **accepted** as verified,
   `frame-overrun` is **refused**, and `logic` is **accepted** as the logic
   error. The non-root BPF-token re-run and the trusted-flag `-EPERM`
-  demonstration that the same ruling added are **withdrawn** (coordinator,
+  demonstration that the same ruling added are **withdrawn** (maintainer,
   2026-11-20 01:03 UTC, operator order "改成我没说的都禁止加, 去把所有我没批准
   的都删掉"): the kernel branch went out with them, so the four are reported
   on the image as measured and nothing else is claimed for this case. No new
-  verifier rule is added, so nothing needed the operator's approval under
+  verifier rule is added, so nothing needed the maintainer's approval under
   2026-11-04 ("需要增加的话需要我明确批准").
   **Scoped 2026-11-19:** that ksymbol gap is not a census-wide blocker --
   the string `__key` appears in none of the census's 31,750 rows, so it is a
@@ -204,7 +204,7 @@ writer (`arguments.cpp:288`) fires solely on an argument-scope rewrite.
 
 ## The `address_word` branch: what would have to change for a per-function record
 
-**Decided (coordinator, 2026-11-19 20:50, applying "所有都不能问我" of 2026-11-15):
+**Decided (maintainer, 2026-11-19 20:50, applying "所有都不能问我" of 2026-11-15):
 the branch stays as it is.** The missing per-function record against
 `docs/design/verifier-scope.md:3` is written in this section as a known gap, and
 nothing is compiled for it. That design line promises "Each function records

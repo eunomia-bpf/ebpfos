@@ -1,6 +1,6 @@
 # Eight newly admitted scheduler roots: actual entry preparation
 
-**Linked in place240→240 scheduler,343 total.** WK directly prepares all8 newly own-admitted/unlinked roots from census234507,without waiting for another lane. Nine other own gains already belong to the current RT set. [Eight actual stops](entry-arrival-stops.csv),[counts](entry-arrival-counts.csv),[all716 real selected provider occurrences](entry-arrival-providers.csv).
+**Linked in place240→240 scheduler,343 total.** WK directly prepares all8 newly own-admitted/unlinked roots from census234507,without waiting for another workstream. Nine other own gains already belong to the current RT set. [Eight actual stops](entry-arrival-stops.csv),[counts](entry-arrival-counts.csv),[all716 real selected provider occurrences](entry-arrival-providers.csv).
 
 Every final graph contains82–110 same-run real source units;every selected function has an actual definition. The existing compiled-unit C++ linker,d75ed8e3d snapshot,preserves private generated-helper identity and checked actual interfaces. No stub providers ornative substitutes are introduced. All8 then refuse before code generation/load on **CPU root use needs symbolic source emission(P/U)** against the actual RT8459 image. A freshly built current C++ image linker independently reproduces all8 same refusals. This is a uniform host translation/entry-link refusal,not8 verifier rejections. No candidate reaches a fresh KVM load orentry switch. Primary WK own/closure verdicts andactual failing canonical callees remain intact.
 

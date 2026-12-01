@@ -18,7 +18,7 @@ A unique faithful module/base type relationship preserves debug information and 
 
 ## Decision and rule location
 
-The ambiguous attempt stayed failed; the supported diagnostic used a separately stated configuration. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest configuration and failure reporting; [design.md](../../docs/design.md) owns the compiled end state. Ambiguous distilled type resolution was **not demonstrated fixed**; the native gate mechanism is retired.
+The ambiguous attempt stayed failed; the supported diagnostic used a separately stated configuration. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest configuration and failure reporting; [design.md](../../docs/design.md) owns the compiled end state. Ambiguous distilled type resolution was **not demonstrated fixed**; the native gate mechanism is retired.
 
 ## Notice it early
 

@@ -2,7 +2,7 @@
 
 The phobos-vt container was OOM-killed at 10:49 and 11:10 UTC (restart 7).
 `census-unit` processes hold about 4.3 GiB each; two arms were being packaged
-in parallel beside another lane's units step, and the job list came from a
+in parallel beside another workstream's units step, and the job list came from a
 parent `make -j24`.
 
 ## What was actually unbounded
@@ -35,7 +35,7 @@ in 27.29 seconds, including the actual make concurrency and memory sampler.
 Two arms at once drove available memory to 13 GB, one gigabyte above the
 reserve, so the second arm was stopped and the pair now runs one at a time.
 `tools/common.memory_jobs` computes **9 workers** at 51 GB free, which is the
-"about 10 at once" the coordinator asked for (61 GB total, 12 GB kept free,
+"about 10 at once" the maintainer asked for (61 GB total, 12 GB kept free,
 4.5 GB per unit).
 
 Jobs now also write `memory-after.txt` beside `memory.txt`, so an overrunning

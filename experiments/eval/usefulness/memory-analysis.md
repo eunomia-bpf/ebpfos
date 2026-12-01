@@ -96,4 +96,4 @@ was pushed. Its tools and original component inputs were archived and
 byte-checked; raw guests and both candidates remain. The input-archive
 readback initially used an absolute member name; retrying with tar’s stored
 relative name passes all 400 byte checks (raw `input-archive-readback.json.gz`).
-Borrowed inputs and other lanes’ trees remain.
+Borrowed inputs and other workstreams’ trees remain.

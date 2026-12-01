@@ -16,7 +16,7 @@ Arena compatibility is attractive for pointer arithmetic and prototype execution
 
 ## Decision and rule location
 
-[Design Required properties and Not part of the design](../../docs/design.md) retain generic substrate work and remove arena compatibility tiers. [AGENTS.md](../../AGENTS.md) limits kernel changes to policy-free, upstreamable L1.
+[Design Required properties and Not part of the design](../../docs/design.md) retain generic substrate work and remove arena compatibility tiers. [CONTRIBUTING.md](../../CONTRIBUTING.md) limits kernel changes to policy-free, upstreamable L1.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Fresh per-sample output bases preserve the planned action execution with setup/d
 
 ## Decision and rule location
 
-The historical protocol made sample state and action observations distinct. [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own actual work and matching comparison boundaries.
+The historical protocol made sample state and action observations distinct. [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own actual work and matching comparison boundaries.
 
 ## Notice it early
 

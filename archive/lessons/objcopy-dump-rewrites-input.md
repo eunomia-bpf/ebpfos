@@ -22,6 +22,6 @@ matches. This host correction changes no verified program, loaded graph,
 call-path instruction, execution count or timing claim. The differing old RT
 image stays retained. Existing canonical-source handling lives in
 [canonical inputs](canonical-inputs-tmp.md), with repository ownership rules in
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 The 2026-10-27 [timekeeping execution extraction](../archive/experiments/rt-linking/timekeeping-bindings-20261027/analysis.md) repeated this trap on a native version object. A `.text` dump without an output object changed its hash while preserving its 135,536-byte size. The collector stopped on its before/after comparison. The originally executed `.ko` stayed byte-identical, and the original `.o` was restored from the pre-execution raw build archive. With a distinct scratch output object, both input objects remain unchanged and their 17-byte text sections are identical. `results/rt-timekeeping-bindings-20261027-10/collection-first-failure.json` and the original/corrected collectors preserve the diagnostic failure; [collection CSV](../archive/experiments/rt-linking/timekeeping-bindings-20261027/collection.csv) separates it from KVM execution.

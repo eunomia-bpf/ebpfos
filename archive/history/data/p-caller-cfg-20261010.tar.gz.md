@@ -1,6 +1,6 @@
 # p-caller-cfg-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/p-caller-cfg-20261010.tar.gz`. Run date 2026-10-10 (name); lane P; stored allocation 4,706,304 bytes.
+Recorded 2026-10-10 from `results/p-caller-cfg-20261010.tar.gz`. Run date 2026-10-10 (name); workstream P; stored allocation 4,706,304 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

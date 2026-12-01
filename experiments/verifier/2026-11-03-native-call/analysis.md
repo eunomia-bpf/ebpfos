@@ -131,7 +131,7 @@ Across all **4,873 remaining trusted functions**, the final distribution is:
 The **4,297** remaining Native-contract failures include mutation,
 allocation/release, locking, opaque bodies and other interfaces this reader
 proof does not establish. They remain trusted. Pointer-provenance and ABI
-barriers are exposed as evidence for their owning lanes, not repaired here.
+barriers are exposed as evidence for their owning workstreams, not repaired here.
 No diagnostic is fabricated for a silent verifier refusal.
 
 ## Focused validation and execution evidence
@@ -167,12 +167,12 @@ restarted for this recovery.
 ## Retention, limits and conclusion
 
 Before/candidate compilers used four workers. Memory was checked with
-`free -g`, and the planned heavy phase included the coordinator's 12 GB
+`free -g`, and the planned heavy phase included the maintainer's 12 GB
 availability check. No whole-kernel build was run. Own inactive, already
 recorded Native-sequence build outputs were retired after checking active
 process references: **29,766 files, 16,297,203,624 logical bytes**. The volume
 then had 30 GB free; logical bytes are not physical space reclaimed because
-of hard links and concurrent lanes. Analysis, CSVs, receipts, compiler profiles
+of hard links and concurrent workstreams. Analysis, CSVs, receipts, compiler profiles
 and proof providers were retained. Protected passing/rung-2 inputs were not
 touched. The cleanup receipt is named in the config.
 

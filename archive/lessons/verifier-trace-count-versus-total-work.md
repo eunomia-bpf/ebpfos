@@ -34,7 +34,7 @@ A body-size census is cheap and useful for code-size priorities, with no need to
 
 ## Decision and rule location
 
-The historical “no other component contributes” claim was withdrawn; the same reports retain a dominant copy-region observation. The exact full-work attribution remains historically open in these retained records. [AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) own unchanged budgets and bounded honest claims; [design Measurement](../../docs/design.md) separates source fidelity, stock admission and performance. The September 21 static-size attribution is also limited to emitted layout; its claimed proof-work localization and independent-loadability argument remain historically unestablished. No new rule, checker or runtime gate is introduced by this documentation correction.
+The historical “no other component contributes” claim was withdrawn; the same reports retain a dominant copy-region observation. The exact full-work attribution remains historically open in these retained records. [CONTRIBUTING.md](../../CONTRIBUTING.md) own unchanged budgets and bounded honest claims; [design Measurement](../../docs/design.md) separates source fidelity, stock admission and performance. The September 21 static-size attribution is also limited to emitted layout; its claimed proof-work localization and independent-loadability argument remain historically unestablished. No new rule, checker or runtime gate is introduced by this documentation correction.
 
 ## Notice it early
 

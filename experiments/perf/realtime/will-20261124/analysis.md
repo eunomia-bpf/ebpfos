@@ -29,11 +29,11 @@ The1702 loop directories are appended to units-request.txt (union2137),
 and the recorded component producer1396 is submitted with no image build.
 Stock controller1395 installs only the single Native slot, invokes the
 existing table commands and creates restore-native-slot.request on completion
-or cohort error. The coordinator restores/cmp-checks c642 and writes a fresh
+or cohort error. The maintainer restores/cmp-checks c642 and writes a fresh
 native-slot-restored-UTC marker. Active old-base consumers must finish first.
 No new timed arm, stock boot or completed loop producer is claimed here.
 
-## Two-lane continuation and actual readiness
+## Two-workstream continuation and actual readiness
 
 Coordinator19:32 leaves case3 timing with VERIFY and gives case2/case5/
 W2/W3 to USECASE. Timed-plan.json records the40-arm command with explicit
@@ -61,13 +61,13 @@ No second agent-loop cohort is prepared here. Frozen settings and paper stay.
 
 Job1400 used the November17 link-units binary. The component address-use
 scan predated45e8a21133/e6105123ae; discovery.log stayed at COMPONENT_POOL
-remark-scan from17:22. The coordinator cancelled1400 and stopped its exact
+remark-scan from17:22. The maintainer cancelled1400 and stopped its exact
 reader PID222506 after5h50 of reader time. Its partial outputs remain at
 raw/final-real-components/loop/discovery-1400-old-reader-at-cancel-20261124T2315Z;
 the old binary remains compiler/link-units.20261117 as historical evidence.
 This diagnosis is the known reader implementation,not duration alone.
 
-The coordinator rebuilt only the host reader from34e829dea4: one CXX
+The maintainer rebuilt only the host reader from34e829dea4: one CXX
 object,one link,40s,return0. Raw build.log/README are preserved and mirrored
 here under reader-1530. The earlier phobos2049–2051 comparison matched
 59/59virtio-net component records and found692ext4 components in142s versus
@@ -115,7 +115,7 @@ it is not a substitute loop package and does not count as ROS2 admission.
 Qualification-plan.json names metadata packing and both original shared-
 workload load pilots using the single current Kilted installation. Actual
 candidate files are needed for their full command dry-runs; none are queued
-against placeholders. The four extra coordinator workers announced23:25
+against placeholders. The four extra maintainer workers announced23:25
 own their directories/jobs and also respect the shared quiet marker.
 
 ## Actual baseline package and additional input readset (RQ7)
@@ -131,7 +131,7 @@ All1,484 members of that holder map exactly through the actual baseline
 units.tsv.804 mapped lowered inputs are absent (none has an xz sibling);
 680 exist. reader-1530/syscall-holder-inputs.csv retains every member and
 path. additional-units-request.txt gives exactly804 units/<dir> names,now
-appended to the coordinator restoration request. Existing image/source/
+appended to the maintainer restoration request. Existing image/source/
 Native and the740 emitted siblings stay unchanged. The complete failure
 record and baseline entries/native inventories are gzip-retained here.
 The historical740-object/1,026-entry ROS2 package has the same emitted

@@ -20,7 +20,7 @@ An external memory-map reservation is cheap and already supported the old succes
 
 ## Decision and rule location
 
-The historical early reservation and stage check are **fixed in source** and used by a later retained boot; the absent-reservation collision control remains **historically open**. Today's [Design Bootstrap](../../docs/design.md) and [AGENTS.md execution evidence](../../AGENTS.md#execution-evidence) govern actual compiled initialization and honest execution scope. No donor coexistence mechanism is restored.
+The historical early reservation and stage check are **fixed in source** and used by a later retained boot; the absent-reservation collision control remains **historically open**. Today's [Design Bootstrap](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) govern actual compiled initialization and honest execution scope. No donor coexistence mechanism is restored.
 
 ## Notice it early
 

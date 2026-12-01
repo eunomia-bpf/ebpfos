@@ -12,7 +12,7 @@ Compiler sources are captured from main de4f9c146b6f1713da23ae8109399cac9d54f48c
 
 The separate E6 path attempts all 206 retained C versions with the compiler snapshot captured from main and its effects tools. Its image/BTF remain Native48. Original authority retains all 97 native roots plus 86 successful current original lowerings. Eleven original type stages return124; these are pipeline faults, not safety or defect catches. Neither proposal body supplies original authority. Both arms use the same context and candidate objects. This is current-compiler replay on fixed images, not current-main kernel/verifier composition or a new whole-image share.
 
-Raw output is results/uc2/w-scope-04/ and results/uc2/w-scope-04-e6/. Reusable inputs stay under /workspaces/uc2-inputs; private scratch is /var/tmp/uc2-w-scope, retired after all jobs and review. The SDK-only KVM launch minimum is12GiB per the operator, identical in both arms; it changes scheduling only. No tools.eval measure runs.
+Raw output is results/uc2/w-scope-04/ and results/uc2/w-scope-04-e6/. Reusable inputs stay under /workspaces/uc2-inputs; private scratch is /var/tmp/uc2-w-scope, retired after all jobs and review. The SDK-only KVM launch minimum is12GiB per the maintainer, identical in both arms; it changes scheduling only. No tools.eval measure runs.
 
 ## Results
 
@@ -70,6 +70,6 @@ Admission catches modeled bugs, not malice. Logic errors remain possible, as can
 
 ## Cleanup
 
-Reclaimed **3,144,179,712 allocated bytes** this step:683,192,320 from superseded Workspace outputs and2,460,987,392 from the finished private node scratch. Active process references and retained current input symlinks were checked before removal. No external hardlink blocks were counted. Prior-step cleanup and scratch lost during the container restart receive no credit. Receipts are cleanup.json, cleanup-old-builds.json and cleanup-final.json in the raw run directory. No other lane's scratch or the shared source cache was removed.
+Reclaimed **3,144,179,712 allocated bytes** this step:683,192,320 from superseded Workspace outputs and2,460,987,392 from the finished private node scratch. Active process references and retained current input symlinks were checked before removal. No external hardlink blocks were counted. Prior-step cleanup and scratch lost during the container restart receive no credit. Receipts are cleanup.json, cleanup-old-builds.json and cleanup-final.json in the raw run directory. No other workstream's scratch or the shared source cache was removed.
 
 The recovered scratch occupies2,460,987,392 allocated bytes at retirement, below15GB, and is now absent. Retained UC2 inputs have a conservative17,791,541,248-byte upper bound: the prior step's17GB conservative bound plus both complete current input directories, without subtracting deleted old outputs. A redundant full-input du diagnostic blocked in an old output directory; it was terminated and supplies no new total. Current-directory sizes and the conservative bound remain sufficient to establish the20GB input limit. All scientific jobs have completed.

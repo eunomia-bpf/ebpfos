@@ -16,7 +16,7 @@ Changing or hiding the native declaration would alter the test's Linux build con
 
 ## Decision and rule location
 
-The [native fixture](../../experiments/proto/archive/runtime/notifier-sleeping-unregister/probe.c) owns the private name. [AGENTS.md](../../AGENTS.md) owns reporting builds as diagnostics and real KVM results as execution evidence.
+The [native fixture](../../experiments/proto/archive/runtime/notifier-sleeping-unregister/probe.c) owns the private name. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns reporting builds as diagnostics and real KVM results as execution evidence.
 
 ## Notice it early
 

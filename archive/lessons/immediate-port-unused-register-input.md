@@ -20,7 +20,7 @@ Keeping immediate forms unsupported is honest but loses coverage. Pretending DX 
 
 ## Decision and rule location
 
-The handling lives in [asm_function_lifter.h](../../tools/componentizer/plan/asm_function_lifter.h), with [inline controls](../../tools/componentizer/plan/test_asm_inline_constraints.py) and [port driver](../archive/experiments/p-inline-asm/port_io_driver.c). [Design Compilation/KOperations](../../docs/design.md) owns instruction fidelity and [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and honest scope. Valid decoding alone grants no device/context authority.
+The handling lives in [asm_function_lifter.h](../../tools/componentizer/plan/asm_function_lifter.h), with [inline controls](../../tools/componentizer/plan/test_asm_inline_constraints.py) and [port driver](../archive/experiments/p-inline-asm/port_io_driver.c). [Design Compilation/KOperations](../../docs/design.md) owns instruction fidelity and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics and honest scope. Valid decoding alone grants no device/context authority.
 
 ## Notice it early
 

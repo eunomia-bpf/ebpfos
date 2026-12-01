@@ -105,7 +105,7 @@ These results support investigating retained source field descriptions plus
 value flow for the 155 selected layout-only target candidates. They do not
 provide an all-writer invariant, construction-phase proof, live-reference
 proof or checked annotation. The previous native sorting/poison observations
-still apply. Lane U owns any product rule and its proof obligations.
+still apply. Workstream U owns any product rule and its proof obligations.
 
 ## Attempts, raw evidence and verification
 

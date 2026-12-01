@@ -1,6 +1,6 @@
 # m2-busybox-frontier-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/m2-busybox-frontier-20261001.tar.gz`. Run date 2026-10-01 (name); lane M2; stored allocation 155,648 bytes.
+Recorded 2026-10-10 from `results/m2-busybox-frontier-20261001.tar.gz`. Run date 2026-10-01 (name); workstream M2; stored allocation 155,648 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

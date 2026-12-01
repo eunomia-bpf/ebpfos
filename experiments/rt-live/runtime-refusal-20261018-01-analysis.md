@@ -86,7 +86,7 @@ updated-image-build-through-checked-readback interval is1,016.746s(16.95min),
 about92.1 new links/hour. The latter uses the image driver's actual process-start
 CLOCK_BOOTTIME ticks and the readback completion clock;it includes image build,
 source compilation/admission,preparation and both guests. It excludes prior
-failure diagnosis and implementation work and is not a sustained lane rate.
+failure diagnosis and implementation work and is not a sustained workstream rate.
 All candidate loads and cold checks remain;only the whole-workload differential
 is shared at each switch point. No serial per-function differential or new timing
 study is added. [Guest scope](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/throughput.csv),
@@ -99,17 +99,17 @@ closed. Missing native entries and static linked-caller connections remain
 [separate](../../archive/experiments/rt-live/entry-contract-20261018-01-data/missing-entry-summary.csv) from own-entry
 and witnessed counts.
 
-A final shared-reader refresh initially stopped on an incomplete lane's
+A final shared-reader refresh initially stopped on an incomplete workstream's
 x86_default_set_root_pointer claim. The generic reporting repair withholds such
 names,retains each table's pending/refusal detail,and continues aggregating
 unrelated checked cohorts. It does not add the unreceipted name to evidence.
 One regression injects a bare linked flag for a refused trace callback and
 checks that the name stays out of the ledger while complete cohorts refresh;
 the existing missing-source-analysis regression also passes. RT implemented
-this small shared reporting fix directly instead of waiting for another lane.
+this small shared reporting fix directly instead of waiting for another workstream.
 The refreshed reader confirms3,446 linked/261 witnessed,scheduler299,VFS198 and
 BusyBox166. [Current union](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/current-union.csv),
-[pending claims](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/pending-lane-claims.csv),
+[pending claims](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/pending-workstream-claims.csv),
 [reader controls](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/reader-controls.csv).
 The historical gap join now leaves670 entry checks(argument-zero217),337
 missing native entries,and240 runtime refusals. Later checked names supersede
@@ -122,15 +122,15 @@ files and1,218,322,432 summed allocated path bytes(not net freed). Both current
 RT build roots and raw runs are retired,as are three older inactive execution
 image roots. No RT build tree remains. A check of active process arguments
 found no remaining RT input references at retirement;an earlier check had
-retained another lane's inline-definition input until that work naturally
-finished during this lane's publication. No other lane's build or source was
+retained another workstream's inline-definition input until that work naturally
+finished during this workstream's publication. No other workstream's build or source was
 removed. Keep82,273,261 bytes in69 files under
 `/workspaces/canonical/rt-runtime-refusal-20261018-01/`:the executable/BTF image,
 31-entry native definition,small compiler metadata and61 original source units
 for the next scoped repair. There is no raw replay archive. Compact receipt
 readback after retirement still validates26 entries,130 byte checks and exact
 rollback. The common union reader now reports3,447/261:concurrent U commit
-`52ee14519` contributes one additional accepted name after this lane's3,446
+`52ee14519` contributes one additional accepted name after this workstream's3,446
 batch readback. RT's two repairs contribute28 links and one witnessed name;the
 concurrent addition is not credited to RT. These post-retirement checks are
 host readback,not new execution.

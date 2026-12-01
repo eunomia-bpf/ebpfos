@@ -322,9 +322,9 @@ For these scalar windows, retaining clock/stage labels and source-member counts 
 
 ## Decision and rule location
 
-[Design Performance](../../docs/design.md) compares against the same Linux source; [AGENTS.md](../../AGENTS.md) requires honest real evidence.
+[Design Performance](../../docs/design.md) compares against the same Linux source; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest real evidence.
 
-The [placement report](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members) chose copies for the measured member and retained the unqualified raw samples; no choice for unmeasured members or full-cohort speedup was inferred. [Design Performance](../../docs/design.md) owns the current same-Linux comparison, and [AGENTS.md](../../AGENTS.md) owns honest evidence scope.
+The [placement report](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members) chose copies for the measured member and retained the unqualified raw samples; no choice for unmeasured members or full-cohort speedup was inferred. [Design Performance](../../docs/design.md) owns the current same-Linux comparison, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence scope.
 
 ## Notice it early
 
@@ -427,7 +427,7 @@ RT's matching-image review finds chunk0 native selects HPET while compiled
 selects TSC; all13 executing functions lie in that chunk. The earlier claim
 that both arms selected HPET was wrong. Function-graph durations use
 sched_clock, so timekeeping endpoints alone do not invalidate those
-instrumented observations. They also do not establish the operator's new
+instrumented observations. They also do not establish the maintainer's new
 same-TSC cost requirement; keep that comparison unestablished until the
 actual observation clock is retained for both arms. See
 [the corrected analysis](../../experiments/rt-live/matching-analysis.md).

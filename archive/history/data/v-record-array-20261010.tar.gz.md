@@ -1,6 +1,6 @@
 # v-record-array-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/v-record-array-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/v-record-array-20261010.tar.gz`. Run date 2026-10-10 (name); workstream V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This completed archive follows the earlier host-only preparation record. Scoped stock KVM loads repair the two canonical record-array readers mpc_ioapic_id and mpc_ioapic_addr, whose old objects reproduce negative-offset rejections. Their diagnostic entries were never executed. Separate native/eBPF KVM fixture pairs match the record fields/state through independently safe compiled exports. Host controls preserve excluded pointer/store/partial/dynamic cases, repeat behavior and unchanged native lowering. Earlier wrong prepared-function selections and a loaded fixture with zero BPF executions remain visible; only the corrected emitted-name run supplies the differential observations. Full WK attribution remains pending.
 

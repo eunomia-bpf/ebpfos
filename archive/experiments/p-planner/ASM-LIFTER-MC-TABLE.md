@@ -27,4 +27,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/p-asm-lifter-20261003/full/`, `results/p-asm-lifter-20261003/residue/unlifted-opcodes.tsv`, `results/p-asm-lifter-20261003/canonical-current/`, `results/p-asm-lifter-20261003/`.
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#asm-lifter-mc-table).
+Full technical record and rounds.

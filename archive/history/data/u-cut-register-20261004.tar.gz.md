@@ -8,7 +8,7 @@ The [per-function coverage](u-cut-register-20261004.tar.gz.coverage.csv), [loade
 
 The [denied-target attribute extract](u-cut-register-20261004.tar.gz.attributes.csv) retains complete symbol/attributes/definition records with source-line coordinates. Empty physical separators caused the generic reader's former malformed-row warning; they supply no missing field. The [separator lesson](../../lessons/blank-table-separators-are-not-records.md) records the correction. Earlier observation CSVs remain in the index.
 
-Current assessment: native registration and component-flag permission are historical coexistence mechanisms removed by today's design. These are load-only source-cohort observations; no composed workload was rerun on the registration images, and no runtime-native-call or current WK gain is established. Scalar-return shape does not supply missing effect/lifetime contracts. The producer [full historical report](../2026-10-10-u-imports-rounds.md#cut-kfunc-registration) retains that boundary.
+Current assessment: native registration and component-flag permission are historical coexistence mechanisms removed by today's design. These are load-only source-cohort observations; no composed workload was rerun on the registration images, and no runtime-native-call or current WK gain is established. Scalar-return shape does not supply missing effect/lifetime contracts. The producer full historical report retains that boundary.
 
 Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 

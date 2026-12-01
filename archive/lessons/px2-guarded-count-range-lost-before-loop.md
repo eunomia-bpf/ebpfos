@@ -166,7 +166,7 @@ This changes the private observation adapter, not a product memory contract.
   substituted for Linux's guard without a source-equivalence argument.
 - Add arbitrary caps, runtime fallback or a larger verifier budget. These
   avoid the required proof and conflict with [P3/P4](../../docs/design.md) and
-  [AGENTS.md](../../AGENTS.md). No such fix was used.
+  [CONTRIBUTING.md](../../CONTRIBUTING.md). No such fix was used.
 
 ## Decision and rule location
 

@@ -12,15 +12,15 @@
   "native_scope": "Fresh Native module and Source replay from the same configured C unit; linked module supplies discovery coordinates",
   "compiler": "Clang/LLVM 18.1.3; existing modified upstream LLVM BPF backend",
   "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
-  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-integer-initializers /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_minimal_components.py runtime/tests/test_source_names.py runtime/tests/test_image_source.py tools/componentizer/tests/test_operations_tables.py",
-  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/integer-initializers /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q \"runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]\" --guest --kernel-image /workspaces/link-inputs/linux-dispatch/bzImage --guest-results results/autobind-l9/integer-initializers/compatible-image-kvm",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-integer-initializers python3 -m pytest --noconftest -q runtime/tests/test_minimal_components.py runtime/tests/test_source_names.py runtime/tests/test_image_source.py tools/componentizer/tests/test_operations_tables.py",
+  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/integer-initializers python3 -m pytest -q \"runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]\" --guest --kernel-image /workspaces/link-inputs/linux-dispatch/bzImage --guest-results results/autobind-l9/integer-initializers/compatible-image-kvm",
   "limits": [
     "Focused Source fixture",
     "No arbitrary numeric-address target recovery",
     "Complete L9 and L5 remain unfinished"
   ],
   "status": "focused unit and compatible KVM pass",
-  "mapping_unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_generated_operations_kvm.py -k automatic_pointer_changes_only_copy_immutable_data",
+  "mapping_unit_command": "python3 -m pytest --noconftest -q runtime/tests/test_generated_operations_kvm.py -k automatic_pointer_changes_only_copy_immutable_data",
   "guest_setup": "Use existing pcid/LA57-off CPU and pti=off setup for all cgroup table-image cases",
   "module_makefile": "results/autobind-l9/integer-initializers/module-Makefile",
   "driver": "/workspaces/link-inputs/tools/batch-driver-integer-initializers",

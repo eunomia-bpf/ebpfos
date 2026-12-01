@@ -60,7 +60,7 @@ read-only table mapping and syscall-root behavior. The syscall control's private
 constructor remains trusted after its normal verifier rejection; it is not
 claimed as a verified admission or queue-origin inheritance.
 
-The kernel uses the retained prepared source and the lane's single build root.
+The kernel uses the retained prepared source and the workstream's single build root.
 The changed implementations and every user of the shared entry helper were
 rebuilt. Prototype-only headers retain unrelated prepared objects. The already
 committed native-entry predicate was brought into the prepared header for the

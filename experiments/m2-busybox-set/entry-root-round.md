@@ -14,7 +14,7 @@ and real four-vCPU KVM guests. The saved F, P, U, ABI, machine, splitter,
 machine-table and KOperation-generator source snapshots are byte-identical
 across arms. Both arms disable dead-data pruning to isolate entry binding.
 The candidate used the committed entry-root pass at `2bcaf8a6`. The P source
-snapshot is retained in both raw runs; it includes the P-lane user-access
+snapshot is retained in both raw runs; it includes the P-workstream user-access
 rule tested in its control. Both candidate guests reached `F_GUEST_END` and
 QEMU exited zero.
 

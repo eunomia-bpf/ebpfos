@@ -1,12 +1,12 @@
 # lessons-linked-and-notifier-review-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/lessons-linked-and-notifier-review-20261010.tar.gz`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/lessons-linked-and-notifier-review-20261010.tar.gz`. Run date 2026-10-10 (name); workstream LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
 From [docs/history/2026-10-10-lessons-linked-and-notifier-followup.md](../../../docs/history/2026-10-10-lessons-linked-and-notifier-followup.md):
 
-> Raw is `results/lessons-linked-and-notifier-review-20261010/`: compressed source inventory, full delta bodies, changed-data scope, owner patches, publication membership, historical availability and check recipes/output. This analysis and its adjacent small CSV are committed and pushed before any raw deletion; this lane deletes none. Canonical IR/BTF/images are neither copied nor changed. Later source work remains outside `c808525f`.
+> Raw is `results/lessons-linked-and-notifier-review-20261010/`: compressed source inventory, full delta bodies, changed-data scope, owner patches, publication membership, historical availability and check recipes/output. This analysis and its adjacent small CSV are committed and pushed before any raw deletion; this workstream deletes none. Canonical IR/BTF/images are neither copied nor changed. Later source work remains outside `c808525f`.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

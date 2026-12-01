@@ -1,8 +1,8 @@
 # tools/difftest — differential oracle (pipe, eventfd, block, char, net/veth)
 
 Reusable differential tester for replaceable-component semantics, shared by
-lane Z (`fs/eventfd.c`), lane M1 (`drivers/block/brd.c`), lane M3
-(`drivers/char/mem.c`) and lane M2's netdev track (`drivers/net/{dummy,veth}.c`). One
+workstream Z (`fs/eventfd.c`), workstream M1 (`drivers/block/brd.c`), workstream M3
+(`drivers/char/mem.c`) and workstream M2's netdev track (`drivers/net/{dummy,veth}.c`). One
 deterministic trace is replayed through two
 implementations; the two line-oriented logs are compared byte for byte and
 the first divergence is reported.
@@ -14,12 +14,12 @@ is identical to the Linux log for the same trace.
 
 | Kind | Component under test |
 |---|---|
-| `pipe` | lane C's clean component (adapter: `adapter.h`) |
-| `eventfd` | lane Z's compiled `fs/eventfd.c` (adapter: `eventfd_adapter.h`) |
-| `block` | lane M1's compiled `drivers/block/brd.c` (adapter: `block_adapter.h`) |
-| `char` | lane M3's source-derived `drivers/char/mem.c` devices (adapter: `char_adapter.h`) |
-| `net` | lane M2/M3's compiled `drivers/net/dummy.c` behind a live netdev (adapter: `net_adapter.h`) |
-| `veth` | lane M2/M3's compiled `drivers/net/veth.c` on a private `ve0`/`ve1` pair (adapter: `net_adapter.h`) |
+| `pipe` | workstream C's clean component (adapter: `adapter.h`) |
+| `eventfd` | workstream Z's compiled `fs/eventfd.c` (adapter: `eventfd_adapter.h`) |
+| `block` | workstream M1's compiled `drivers/block/brd.c` (adapter: `block_adapter.h`) |
+| `char` | workstream M3's source-derived `drivers/char/mem.c` devices (adapter: `char_adapter.h`) |
+| `net` | workstream M2/M3's compiled `drivers/net/dummy.c` behind a live netdev (adapter: `net_adapter.h`) |
+| `veth` | workstream M2/M3's compiled `drivers/net/veth.c` on a private `ve0`/`ve1` pair (adapter: `net_adapter.h`) |
 
 Pipe is the phase-1 kind, kept on the same byte-stream comparator.
 
@@ -42,7 +42,7 @@ Pipe is the phase-1 kind, kept on the same byte-stream comparator.
 | `buggy_block_adapter.c` | deliberately wrong: corrupts every 4th page write |
 | `buggy_char_adapter.c` | deliberately wrong: swallows `ENOSPC`, moving lseek, tail fill |
 | `buggy_net_adapter.c` | deliberately wrong: `ndo_set_mac_address` reports success but never commits, so the next get-mac diverges |
-| `{eventfd,block,char}_adapter_example.c` | templates for lanes Z / M1 / M3 |
+| `{eventfd,block,char}_adapter_example.c` | templates for workstreams Z / M1 / M3 |
 | `run.sh` | generate + replay + diff on the host |
 | `check.sh` | comparator self-test (linux-vs-linux passes, buggy fails) |
 | `kvm-run.sh` | same diff across host and a real KVM guest |
@@ -205,7 +205,7 @@ tools/difftest/run.sh net     7 400 linux buggy   # needs a live dummy0
 tools/difftest/run.sh veth    7 400 linux buggy   # needs unshare(CLONE_NEWUSER|CLONE_NEWNET)
 ```
 
-Lane component (`--adapter component`): link an object defining
+Workstream component (`--adapter component`): link an object defining
 `difftest_component_eventfd_adapter()` / `difftest_component_block_adapter()`
 / `difftest_component_char_adapter()` (copy the matching
 `*_adapter_example.c`):
@@ -226,8 +226,8 @@ DIFTTEST_GUEST_STATIC=1 DIFTTEST_COMPONENT_OBJ=my-obj.o \
 guest log against the host `linux` log. `DIFTTEST_TRACE_FILE` replays a
 hand-written trace instead of a generated one; `DIFTTEST_GUEST_ADAPTER`,
 `DIFTTEST_COMPONENT_{SRC,CFLAGS,LDFLAGS,STD}`, `DIFTTEST_GUEST_FILES`
-(`host:guest` pairs), `DIFTTEST_INIT_PRE` and `DIFTTEST_TIMEOUT` let a lane
-supply its own component and guest files (lane M3's
+(`host:guest` pairs), `DIFTTEST_INIT_PRE` and `DIFTTEST_TIMEOUT` let a workstream
+supply its own component and guest files (workstream M3's
 `archive/history/retired-experiments/modules/char/run-difftest-kvm.sh` does exactly this). For
 `block` it loads `brd.ko` (`DIFTTEST_BRD_KO`, default
 `.build/kernel-x86_64/drivers/block/brd.ko`) and drives `/dev/ram0`; the host
@@ -304,7 +304,7 @@ before `bf36c005`).
 - `results/d-difftest-20261001/kvm-block/console.log` — real KVM guest with
   `brd.ko` on `/dev/ram0`, 0 divergences.
 - `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
-  kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
+  kind, workstream M3's source-derived provider vs native `mem.c`: 0 divergences.
   `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
 - `results/omp-package-differentials-48cdc978-20261005/{char,dummy,veth}-s{7,99,1234}/`
   — the current generator's packages (char mask `0xce`, dummy `0x7e`, veth

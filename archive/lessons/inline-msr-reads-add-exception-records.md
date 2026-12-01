@@ -34,7 +34,7 @@ An emitted exception table includes the compiled inline accessors, not just
 the explicitly studied source sites. Inspect the actual entries and their
 source operations before imposing a table-size expectation. This is a
 fixture/toolchain fact; the current execution-evidence rule stays in
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Root cause
 
@@ -59,8 +59,8 @@ compiled performance or verifier gain follows from fixing the auditor.
 ## Decision and rule location
 
 The [corrected host audit and CSV](../experiments/proto/archive/native-abi/fs-selector-fault-recovery/README.md)
-check actual relevant records and report the complete table. [AGENTS.md execution
-evidence](../../AGENTS.md) owns honest failed/successful stage attribution;
+check actual relevant records and report the complete table. [CONTRIBUTING.md execution
+evidence](../../CONTRIBUTING.md) owns honest failed/successful stage attribution;
 this fixture repair adds no product gate.
 
 ## Notice it early

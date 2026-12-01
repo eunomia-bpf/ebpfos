@@ -39,4 +39,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-hchacha-closures-20261007.tar.gz (record)](../../history/data/u-hchacha-closures-20261007.tar.gz.md), `results/u-hchacha-closures-20261007/repeat`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#hchacha-closures).
+Full technical record and rounds.

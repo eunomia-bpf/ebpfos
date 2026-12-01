@@ -19,7 +19,7 @@ text. Later builds reach the separately recorded pointer-ABI and C++ tag
 failures; completed native/eBPF pairs then exercise the migration. Header
 compilation alone establishes no admission or migration preservation.
 
-[AGENTS.md](../../AGENTS.md) owns accurate execution scope and
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns accurate execution scope and
 [Design Compilation](../../docs/design.md) owns C++/libbpf product generation. No new
 workflow gate is needed: compile the generated header through its actual
 consumer include graph and retain the original diagnostic. Keeping one

@@ -1,7 +1,7 @@
 # F4: paper and related work
 
 The in-place transfer paper and supplied positioning update is merged in
-`0674b1d11e1963754a6c8abeb635466ed8b99d52`, integrated with the coordinator's
+`0674b1d11e1963754a6c8abeb635466ed8b99d52`, integrated with the maintainer's
 approved boot design by `a4f15fae3c69185b911261dc72c654a07843262e` before push.
 The paper names static read/write ordering, exact same-heap refinement,
 wrong-order data-loss witnesses, arbitrary finite record field effects,
@@ -34,7 +34,7 @@ all affected-case retries) and new native same-array KVM run passed; only
 paper/docs/guest recipe changed after F3. No old test list or native fixture
 was replayed, and no generated PDF/cache was committed.
 
-Coordinator commits arriving during push were integrated through committed
+Maintainer commits arriving during push were integrated through committed
 trees while preserving pending C5/L2/W4/F4 rows and raw instruction additions.
 Their boot-design changes do not change the frozen formal project or claim
 a boot proof in this paper. The raw proof/paper source recipe is

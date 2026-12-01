@@ -1,6 +1,6 @@
 # px3-cmpxchg-readonly-mismatch-20261010-01
 
-Recorded 2026-10-10 from `results/px3-cmpxchg-readonly-mismatch-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/px3-cmpxchg-readonly-mismatch-20261010-01`. Run date 2026-10-10 (name); workstream PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This native KVM control compares 8-byte and aligned 16-byte compare/exchange on writable and read-only aliases of live mapped storage, with matching and mismatching expected words, in task and actual hard-timer contexts. Ordinary reads work through the read-only alias, but both matching and mismatching exchanges fault there and recover through the exception path. Writable mismatch controls return old memory words; faulted comparisons preserve the input expected words. Memory contents alone therefore do not identify a normal comparison failure. The CSV retains alias/memory/register words, recovered fault/error fields, context, guards and timings. The guest reports no expected-outcome failures. This supplies no BPF admission, concurrent atomicity or general user-copy/exception proof; timings include wrapper and fault recovery.
 

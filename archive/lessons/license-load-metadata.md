@@ -38,7 +38,7 @@ Disabling GlobalDCE preserves unused metadata but also retains unrelated source 
 
 ## Decision and rule location
 
-The linker retained compiler-emitted license data while coalescing constants, and exposed required load data in its public API output. The native slot mechanism is retired; loader-required metadata must still survive normal LLVM emission under [design Compilation and Loading and linking](../../docs/design.md). [AGENTS.md](../../AGENTS.md) requires stock admission of the actual object.
+The linker retained compiler-emitted license data while coalescing constants, and exposed required load data in its public API output. The native slot mechanism is retired; loader-required metadata must still survive normal LLVM emission under [design Compilation and Loading and linking](../../docs/design.md). [CONTRIBUTING.md](../../CONTRIBUTING.md) requires stock admission of the actual object.
 
 ## Notice it early
 

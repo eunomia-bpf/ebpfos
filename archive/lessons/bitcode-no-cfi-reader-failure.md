@@ -4,7 +4,7 @@ An extracted source unit can fail the LLVM bitcode reader before compiler loweri
 
 ## What happened
 
-The 2026-10-05 [completed c58 native round](../history/m2-busybox-unified-rounds.md#2182814c-first-completed-native-unified-oracle-prior-c58-cohort) retained two `Invalid no_cfi record` failures with both producer and reader identifying LLVM 18.1.3. The dd9 round retained three and [the completed October 6 c850 round](../history/m2-busybox-unified-rounds.md#2026-10-06--first-completed-matching992-unified-baseline) still had three. Evidence: `results/m2-repin-5ed-20261005/prior-c58-composed/report/end-to-end.tsv`, `results/m2-stable-clusters-20261005.tar.gz` and `results/m2-unified-c850-20261006.tar.gz`. The [P GS-load record](../history/2026-10-10-p-planner-rounds.md#gs-load) separately reports `alloc_pid` moving past an earlier no_cfi reader failure; that thirteenth extra object was excluded from the twelve objects attributable to GS lifting. The [stack-CALL record](../history/2026-10-10-p-planner-rounds.md#stack-calls) makes the same distinction for its incidental reader improvement. These records establish observed failures and attribution limits, not a diagnosed serialization defect.
+The 2026-10-05 completed c58 native round retained two `Invalid no_cfi record` failures with both producer and reader identifying LLVM 18.1.3. The dd9 round retained three and the completed October 6 c850 round still had three. Evidence: `results/m2-repin-5ed-20261005/prior-c58-composed/report/end-to-end.tsv`, `results/m2-stable-clusters-20261005.tar.gz` and `results/m2-unified-c850-20261006.tar.gz`. The P GS-load record separately reports `alloc_pid` moving past an earlier no_cfi reader failure; that thirteenth extra object was excluded from the twelve objects attributable to GS lifting. The stack-CALL record makes the same distinction for its incidental reader improvement. These records establish observed failures and attribution limits, not a diagnosed serialization defect.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Keeping the unit as an explicit reader failure preserves the complete denominato
 
 ## Decision and rule location
 
-The rounds retained these as lower/reader failures, later grouped as `invalid_no_cfi_record` without changing raw reasons or counts. [AGENTS.md](../../AGENTS.md) owns truthful identities and failures; [Implementation](../../docs/implementation.md) requires complete source compilation. **Open:** diagnosing and repairing the reader failure; no repair is established by the cited era evidence.
+The rounds retained these as lower/reader failures, later grouped as `invalid_no_cfi_record` without changing raw reasons or counts. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful identities and failures; [Implementation](../../docs/implementation.md) requires complete source compilation. **Open:** diagnosing and repairing the reader failure; no repair is established by the cited era evidence.
 
 ## Notice it early
 

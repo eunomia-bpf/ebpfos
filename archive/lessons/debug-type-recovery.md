@@ -4,7 +4,7 @@ Optimization, extraction and ABI packing can discard or misdescribe source debug
 
 ## What happened
 
-The [2026-10-05–06 V archive](../history/2026-10-10-v-verifier-rounds.md) records missing compile-unit roots, old parameter indices, recursive scopes and lost pointer tags. The [two-pipeline report](../history/m2-busybox-two-pipeline-20261005.md) records eighty objects losing BTF with `DICompileUnit not listed in llvm.dbg.cu`. The [I stopped-lane archive](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md) records anonymous parameter BTF and packed ABI repairs. A tag fixture incorrectly placed its attribute after `*`, where Clang ignored it.
+The 2026-10-05–06 V archive records missing compile-unit roots, old parameter indices, recursive scopes and lost pointer tags. The [two-pipeline report](../history/m2-busybox-two-pipeline-20261005.md) records eighty objects losing BTF with `DICompileUnit not listed in llvm.dbg.cu`. The [I stopped-workstream archive](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md) records anonymous parameter BTF and packed ABI repairs. A tag fixture incorrectly placed its attribute after `*`, where Clang ignored it.
 
 The separate [MC probe-context lesson](mc-word-atomic-probe-needs-debug-contract.md) owns the October 4–5 word-XADD inventory abort and compile-unit repair; its host completion supplies no admissions. The interrupted 700-row census had eighty early objects without BTF and ran no guest batches; it was not a full result. On 2026-10-06 [09cdf253](https://github.com/eunomia-bpf/ebpfos/commit/09cdf253) repaired three reproduced nullable-parameter name copies by selecting the original DISubprogram rather than an inlined callee's parameters. These repairs concern metadata ownership and actual ABI, not a permission to create pointer capabilities from names. Raw: `results/m2-probe-debug-20261005/` and the commit's retained host controls.
 
@@ -54,7 +54,7 @@ Preserving/remapping the real module CU roots adds compiler metadata work while 
 
 ## Decision and rule location
 
-[Design Compilation/Verification](../../docs/design.md) uses C++ LLVM and BTF; [AGENTS.md](../../AGENTS.md) requires actual compiler identities and honest failures.
+[Design Compilation/Verification](../../docs/design.md) uses C++ LLVM and BTF; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires actual compiler identities and honest failures.
 
 ## Notice it early
 

@@ -43,7 +43,7 @@ establish neither entry performance nor arbitrary pointer lifetime. [Design](../
 
 The [native control](../../experiments/proto/archive/native-abi/interrupt-rcu-pointers/control.cpp)
 models the wrapper's extra level; the [design](../../docs/design.md) owns typed entry
-contexts and [AGENTS.md](../../AGENTS.md#execution-evidence) owns measured
+contexts and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns measured
 claims. No product compiler or verifier rule resulted.
 
 ## Notice it early

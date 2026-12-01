@@ -1,6 +1,6 @@
 # sc-bounded-write-effects-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/sc-bounded-write-effects-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 33,722,368 bytes.
+Recorded 2026-10-10 from `results/sc-bounded-write-effects-20261009.tar.gz`. Run date 2026-10-09 (name); workstream SC; stored allocation 33,722,368 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc bounded write effects 20261009. The commands, tables and diagnostics below define the recoverable scope.
 

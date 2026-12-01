@@ -13,7 +13,7 @@ The archived recipe links `seq_put_decimal_ull` with WK `151459`'s real dependen
 
 The summary labels the existing repair `480d7d97`; its actual recipe takes the repaired subprograms plugin from the cursor-member archive and links other WK binaries. Both recipe and recorded compiler identity are preserved rather than assuming the label describes every binary.
 
-The archived summary's pending admission is superseded by the [V history](../2026-10-10-v-verifier-rounds.md): completed WK `181325` restores this caller body, but a separate callee, `seq_put_decimal_ull_width`, still rejects nullable memory. No closure gain or core execution follows.
+The archived summary's pending admission is superseded by the V history: completed WK `181325` restores this caller body, but a separate callee, `seq_put_decimal_ull_width`, still rejects nullable memory. No closure gain or core execution follows.
 
 Shared [cursor analysis/source CSV](v-cursor-member-regression-20261009.tar.gz.md) preserves the actual completed paired guest control and its rejected variants, compiler context and out-of-object negative. Its raw has been retired after publication. This sequence archive has no new execution; the shared pair is counted once. Boot/BusyBox, general concurrency and semantic equivalence remain unproved.
 

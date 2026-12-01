@@ -47,7 +47,7 @@ The self interface is concise but supplies no measured NMI delivery in this conf
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md) owns the corrected CPU-addressed request and three-run evidence. [AGENTS.md](../../AGENTS.md) owns honest execution/failure reporting; no product check or new policy is introduced. The unrecognized watchdog option and pre-KVM modpost failure remain recorded rather than silently removed from the experiment's history.
+The [prototype](../../experiments/proto/archive/native-abi/private-stack-nmi/analysis.md) owns the corrected CPU-addressed request and three-run evidence. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution/failure reporting; no product check or new policy is introduced. The unrecognized watchdog option and pre-KVM modpost failure remain recorded rather than silently removed from the experiment's history.
 
 ## Notice it early
 

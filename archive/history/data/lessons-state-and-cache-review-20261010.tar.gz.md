@@ -1,6 +1,6 @@
 # lessons-state-and-cache-review-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/lessons-state-and-cache-review-20261010.tar.gz`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/lessons-state-and-cache-review-20261010.tar.gz`. Run date 2026-10-10 (name); workstream LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

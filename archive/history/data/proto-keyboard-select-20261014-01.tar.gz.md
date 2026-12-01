@@ -1,6 +1,6 @@
 # proto-keyboard-select-20261014-01.tar.gz
 
-Recorded 2026-10-10 from `results/proto-keyboard-select-20261014-01.tar.gz`. Run date 2026-10-14 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-keyboard-select-20261014-01.tar.gz`. Run date 2026-10-14 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -12,7 +12,7 @@ From [experiments/proto/archive/loops/keyboard-selective-loop-cut/README.md](../
 > compressed raw `results/proto-keyboard-select-20261014-preflight/`,
 > `results/proto-keyboard-select-20261014-01/` (incomplete transfer) and
 > `results/proto-keyboard-select-20261014-02/` (complete pair).
-> Both selected workspaces are removed by the runner; no lane `.build` tree is
+> Both selected workspaces are removed by the runner; no workstream `.build` tree is
 > created. Reproduce with `python3 experiments/proto/archive/loops/keyboard-selective-loop-cut/run.py --out results/<fresh-run>`,
 > then `python3 experiments/proto/archive/loops/keyboard-selective-loop-cut/extract.py --raw results/<fresh-run>`.
 

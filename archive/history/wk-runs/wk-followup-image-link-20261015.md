@@ -1,6 +1,6 @@
 # Follow-up image links survive predecessor cleanup
 
-The scheduler queue copied its predecessor's `image` symlink location into the next build. Although both paths initially resolved to U's provider, deleting the pushed predecessor directory would leave the new guest's image link dangling. This conflicts with retiring old lane build trees. The new launcher resolves the existing image before linking it into the next build, so its link targets the actual provider directly. No IR/BTF/image is copied or rebuilt.
+The scheduler queue copied its predecessor's `image` symlink location into the next build. Although both paths initially resolved to U's provider, deleting the pushed predecessor directory would leave the new guest's image link dangling. This conflicts with retiring old workstream build trees. The new launcher resolves the existing image before linking it into the next build, so its link targets the actual provider directly. No IR/BTF/image is copied or rebuilt.
 
 [Controls/readback](wk-followup-image-link-20261015.csv) include a full launch-path host fixture: the old launcher leaves the new image unreadable after predecessor removal; the fixed launcher keeps it readable. Five follow-up tests pass. The test uses explicitly fake image/metadata bytes and a mocked process launch, with zero compiler/KVM calls. Actual read-only inspection confirms that the active scheduler alias resolves to U's provider and bzImage still hashes to2ce9c4a2248f; this is path readback, not a new boot or verification.
 

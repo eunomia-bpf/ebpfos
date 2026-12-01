@@ -85,7 +85,7 @@ The address 28 is not a kernel virtual address and not `__read_mostly`'s
 offset; it is small enough to be a **section-relative offset that lost its
 base**. `ucode_patch_late` is in `.data..read_mostly`, and a unit that sees
 the symbol but not the section base can fold `&p->field` to `field`'s offset.
-That is a hypothesis to test in the lowering lane, against
+That is a hypothesis to test in the lowering workstream, against
 `units/0_110/kernel-globals.json` (which reports only `{"stage": "ready"}`,
 `error: ""`) and the unit's `codegen.stamp`.
 

@@ -34,9 +34,9 @@ is relabelled as a comparison with this new installation.
 
 Loop regeneration1396 uses the recorded existing producer after the1702
 additional original unit directories restore; all are requested in the
-coordinator file and retained alongside this report. New clean Native/AOT
+maintainer file and retained alongside this report. New clean Native/AOT
 qualification receipts precede the serial timed cohort. Stock1395 runs first
 in the one Native slot after current image consumers finish and then signals
-the coordinator's cmp-checked slot restoration service. The correct focused
+the maintainer's cmp-checked slot restoration service. The correct focused
 host test1394 passes, including single-slot restore requests for a failed
 command and an exception; its byte fixtures are not a KVM run.

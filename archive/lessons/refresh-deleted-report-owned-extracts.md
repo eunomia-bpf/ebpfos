@@ -13,7 +13,7 @@ deleted `CORE-035509.csv`, `STATUS-035509-counts.csv` and
 `STATUS-035509-changes.csv` under `archive/experiments/m2-busybox-set/`. CORE and STATUS
 still linked those files. [159a3115](https://github.com/eunomia-bpf/ebpfos/commit/159a3115)
 restored their exact preceding committed bytes while M2 joined the next
-completed WK run. The [retained historical reports](../history/2026-10-10-m2-busybox-set-rounds.md)
+completed WK run. The retained historical reports
 preserve the old tables' meanings and report references.
 
 [702c6f7f](https://github.com/eunomia-bpf/ebpfos/commit/702c6f7f)
@@ -45,13 +45,13 @@ beside the generated analysis. [Observed deletion/restoration](https://github.co
 
 No option changes Linux semantics, stock acceptance or runtime speed. The
 repair protects actual measured evidence required by
-[design Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md), rather than
+[design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md), rather than
 adding a new product gate or provenance checklist.
 
 ## Decision and rule location
 
 [scripts/results-records.py](../../scripts/results-records.py) owns refresh
-selection and relative links. [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence)
+selection and relative links. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns analysis/key-data publication before retirement. The report-owned tables
 were restored; a refresh must preserve their observations or update the
 reports with a real replacement. Retained raw distinguishes this deletion

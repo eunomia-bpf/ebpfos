@@ -45,7 +45,7 @@ Keeping every call avoids this expansion but retains callee verification cost. E
 
 ## Decision and rule location
 
-The [address argument pass](../../tools/componentizer/idioms/address_value_arguments.h) owns late-builtin exclusion after address rewriting; [fixed equality lowering](../../tools/componentizer/idioms/fixed_memory_equality.h) exposes enabled defined/declared targets beforehand. The safety and execution rules remain in [AGENTS.md](../../AGENTS.md). No source effects or verifier limits were weakened.
+The [address argument pass](../../tools/componentizer/idioms/address_value_arguments.h) owns late-builtin exclusion after address rewriting; [fixed equality lowering](../../tools/componentizer/idioms/fixed_memory_equality.h) exposes enabled defined/declared targets beforehand. The safety and execution rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). No source effects or verifier limits were weakened.
 
 ## Notice it early
 

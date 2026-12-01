@@ -1,6 +1,6 @@
 # p-kop-opcodes.tar.gz
 
-Recorded 2026-10-10 from `results/p-kop-opcodes.tar.gz`. Run date 2026-10-05T01:09:29.725090+00:00 (raw mtime (run date unknown)); lane P; stored allocation 18,124,800 bytes.
+Recorded 2026-10-10 from `results/p-kop-opcodes.tar.gz`. Run date 2026-10-05T01:09:29.725090+00:00 (raw mtime (run date unknown)); workstream P; stored allocation 18,124,800 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

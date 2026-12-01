@@ -126,5 +126,5 @@ net reclaimed space. Both archive SHA256 values remain unchanged. Shared
 report replay from the archives reproduces all18 generated CSVs after deletion;
 all22 admission/runtime serial streams remain readable. The checked3,381-name
 union is unchanged. [Retirement receipt](../../archive/experiments/rt-live/unused-marker-data/retirement.csv).
-Remaining RT build trees:0. Canonical images and other lanes' inputs stay in
+Remaining RT build trees:0. Canonical images and other workstreams' inputs stay in
 place.

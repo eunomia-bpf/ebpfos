@@ -53,5 +53,5 @@ sizes and named checks lost to log saturation are blank.
 and comparisons; expanded extractor `extract.py-final.gz`. Evidence retained;
 canonical inputs read in place. No whole-image run.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-paired-byte-counter-rounds.md).
+Full report/reproduction.
 [Cleanup audit](../../../../../results/docs-cleanup-paired-byte-counter-20261010.tar.gz); [CSV](cleanup-paired-byte-counter.csv).

@@ -16,7 +16,7 @@ More real hardware samples may expose failure but cost guest time and guarantee 
 
 ## Decision and rule location
 
-The current family result remains success-path evidence with zero observed failures, under [AGENTS.md execution evidence](../../AGENTS.md#execution-evidence). The [emitter](../../tools/componentizer/plan/asm_function_lifter.h) retains the instruction contract; `802859b7` does not claim the failure-return path was exercised. No verifier rule or product admission check was added.
+The current family result remains success-path evidence with zero observed failures, under [CONTRIBUTING.md](../../CONTRIBUTING.md). The [emitter](../../tools/componentizer/plan/asm_function_lifter.h) retains the instruction contract; `802859b7` does not claim the failure-return path was exercised. No verifier rule or product admission check was added.
 
 ## Notice it early
 

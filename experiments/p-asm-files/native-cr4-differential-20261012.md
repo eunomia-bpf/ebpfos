@@ -29,4 +29,4 @@ Both guests request power-off; this image halts instead, so the existing owned
 launcher reclaims them. The shared transport now also cleans up on exceptions.
 Eight existing host lifecycle checks pass, with no surviving differential guest.
 The [prior harness audit](../p-inline-asm/guest-legacy-20261012.md) still names
-91 prototype launch gaps for the coordinator; no additional orphan is observed.
+91 prototype launch gaps for the maintainer; no additional orphan is observed.

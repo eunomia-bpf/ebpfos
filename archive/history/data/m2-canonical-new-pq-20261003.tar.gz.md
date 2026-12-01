@@ -1,6 +1,6 @@
 # m2-canonical-new-pq-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/m2-canonical-new-pq-20261003.tar.gz`. Run date 2026-10-03 (name); lane M2; stored allocation 149,561,344 bytes.
+Recorded 2026-10-10 from `results/m2-canonical-new-pq-20261003.tar.gz`. Run date 2026-10-03 (name); workstream M2; stored allocation 149,561,344 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

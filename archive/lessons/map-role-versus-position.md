@@ -27,7 +27,7 @@ A fixed index simplifies fixtures but misbinds multi-map programs. Following the
 
 ## Decision and rule location
 
-[Design compiled runtime and Compilation](../../docs/design.md) requires actual component state and source operations; [AGENTS.md](../../AGENTS.md) forbids private caches. Preserve the binding lesson without reviving the old placement interface. The September format-specific defect was repaired; general source-faithful compiled loading remains open. The later October name-based error remains its own dated evidence within this same problem file.
+[Design compiled runtime and Compilation](../../docs/design.md) requires actual component state and source operations; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids private caches. Preserve the binding lesson without reviving the old placement interface. The September format-specific defect was repaired; general source-faithful compiled loading remains open. The later October name-based error remains its own dated evidence within this same problem file.
 
 ## Notice it early
 

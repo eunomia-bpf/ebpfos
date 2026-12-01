@@ -53,7 +53,7 @@ reproduces WK's instruction34 failure. The integrated first-stage recipe emits
 a byte-identical object to the successful after input; the source marker is
 not added during late loop cleanup. No whole-image batch ran.
 
-**Manual annotations added0; lane total1.** The compiler infers **2 original
+**Manual annotations added0; workstream total1.** The compiler infers **2 original
 loop-progress metadata facts** in this scope. No new KOperation or safety
 field annotation. BusyBox counts remain WK's responsibility.
 

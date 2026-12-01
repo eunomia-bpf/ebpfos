@@ -1,6 +1,6 @@
 # Typed byte-aligned indirect register outputs: archived evidence
 
-Raw: `results/p-indirect-outputs-20261008.tar.gz`. [Original key extract](p-indirect-outputs-20261008.tar.gz.key.csv) records selected compiler outcomes. Recovery: [p-indirect-outputs-20261008.tar.gz.schema.001.csv](p-indirect-outputs-20261008.tar.gz.schema.001.csv), [p-indirect-outputs-20261008.tar.gz.schema.002.csv](p-indirect-outputs-20261008.tar.gz.schema.002.csv), [p-indirect-outputs-20261008.tar.gz.schema.003.csv](p-indirect-outputs-20261008.tar.gz.schema.003.csv). It preserves complete small summaries, saved logs and the prior analysis's technical content. [P history](../2026-10-10-p-inline-asm-rounds.md) retains the instruction-family account.
+Raw: `results/p-indirect-outputs-20261008.tar.gz`. [Original key extract](p-indirect-outputs-20261008.tar.gz.key.csv) records selected compiler outcomes. Recovery: [p-indirect-outputs-20261008.tar.gz.schema.001.csv](p-indirect-outputs-20261008.tar.gz.schema.001.csv), [p-indirect-outputs-20261008.tar.gz.schema.002.csv](p-indirect-outputs-20261008.tar.gz.schema.002.csv), [p-indirect-outputs-20261008.tar.gz.schema.003.csv](p-indirect-outputs-20261008.tar.gz.schema.003.csv). It preserves complete small summaries, saved logs and the prior analysis's technical content. P history retains the instruction-family account.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |

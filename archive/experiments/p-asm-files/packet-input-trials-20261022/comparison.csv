@@ -214,4 +214,4 @@ whole_image_first_stops,after:nullable_pointer,,196,Retained baseline has 192; t
 execution,native_eBPF_pairs,0,0,Load/admission experiment only; no original execution or differential claim.,results/p-packet-address-context-20261022/retained-disposition.json
 verifier_scope,configured_image,,Linux 7.1.8 #10,"Existing MAX_SUBPROGS=2048 versus upstream 256; upstream-stock admission remains open. No image, kernel, verifier or budget changes.",results/p-packet-address-context-20261022/before/kvm
 disposition,product_change,,not installed,No verified gain; frozen trial source and binaries retained for diagnosis.,results/p-packet-address-context-20261022/retained-compiler
-publication,separate commit and push,,blocked,Existing .git/index.lock; AGENTS.md requires waiting/retrying. No lock removed.,results/p-packet-address-context-20261022/publication-final.log
+publication,separate commit and push,,blocked,Existing .git/index.lock; CONTRIBUTING.md requires waiting/retrying. No lock removed.,results/p-packet-address-context-20261022/publication-final.log

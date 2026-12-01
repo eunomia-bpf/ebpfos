@@ -4,7 +4,7 @@ A per-function extractor can silently change Linux semantics by internalizing mu
 
 ## What happened
 
-The 2026-10-08 WK baseline limitation is recorded in the original index and the [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md). Its O2 regression checks that a shared read and write survive extraction; the repaired transport/state controls are `results/wk-transport-state-controls-20261008/`. The archive explicitly says the baseline delta includes this measurement repair as well as owner compiler changes.
+The 2026-10-08 WK baseline limitation is recorded in the original index and the WK archive. Its O2 regression checks that a shared read and write survive extraction; the repaired transport/state controls are `results/wk-transport-state-controls-20261008/`. The archive explicitly says the baseline delta includes this measurement repair as well as owner compiler changes.
 
 
 The distinct 2026-10-10 extraction failure that retained a declaration without its storage definition is recorded in [extracted global definition](extracted-global-definition.md).
@@ -19,7 +19,7 @@ Private state makes fixtures compact and can improve generated code, but is inva
 
 ## Decision and rule location
 
-[Design Data stays where it is and P4](../../docs/design.md) preserves original storage; [WK extraction protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) preserves mutable visibility.
+[Design Data stays where it is and P4](../../docs/design.md) preserves original storage; WK extraction protocol preserves mutable visibility.
 
 ## Notice it early
 

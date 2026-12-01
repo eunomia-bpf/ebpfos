@@ -1,6 +1,6 @@
 # u-tagged-fixed-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/u-tagged-fixed-20261006.tar.gz`. Run date 2026-10-06 (name); lane U; stored allocation 14,319,616 bytes.
+Recorded 2026-10-10 from `results/u-tagged-fixed-20261006.tar.gz`. Run date 2026-10-06 (name); workstream U; stored allocation 14,319,616 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

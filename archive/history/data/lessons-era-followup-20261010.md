@@ -1,12 +1,12 @@
 # lessons-era-followup-20261010
 
-Recorded 2026-10-10 from `results/lessons-era-followup-20261010`. Run date 2026-10-10 (name); lane LESSONS; stored allocation 12,288 bytes.
+Recorded 2026-10-10 from `results/lessons-era-followup-20261010`. Run date 2026-10-10 (name); workstream LESSONS; stored allocation 12,288 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
 From [docs/history/2026-10-10-lessons-current-era-followup.md](../../../docs/history/2026-10-10-lessons-current-era-followup.md):
 
-> The small CSV extract records retained check counts from `results/lessons-era-followup-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
+> The small CSV extract records retained check counts from `results/lessons-era-followup-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by CONTRIBUTING.md; it changes no earlier scope or execution claim. The compressed raw log and source inventory remain retained.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

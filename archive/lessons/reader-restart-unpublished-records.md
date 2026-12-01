@@ -4,7 +4,7 @@ An interrupted reporting batch can leave its inventory ahead of the files publis
 
 ## What happened
 
-On 2026-10-10 [d0d47faf](https://github.com/eunomia-bpf/ebpfos/commit/d0d47faf), the data lane interrupted its own archive reader to repair table handling.
+On 2026-10-10 [d0d47faf](https://github.com/eunomia-bpf/ebpfos/commit/d0d47faf), the data workstream interrupted its own archive reader to repair table handling.
 The interrupted batch had written the inventory and 40 complete analyses,
 but had not published all of their files. A later batch preserved those
 inventory rows while publishing different record paths. A check against HEAD
@@ -13,7 +13,7 @@ found 182 referenced analysis/CSV paths missing from that commit.
 The complete local files were recovered and pushed with explicit path
 commits before further cleanup. No raw from that affected group was removed
 on the basis of those missing files: cleanup was held during the table audit,
-and its publication comparison also refused unpublished/staged record paths. The commit's record attributes those observations to the data lane; this lane did not repeat the archive extraction or delete raw.
+and its publication comparison also refused unpublished/staged record paths. The commit's record attributes those observations to the data workstream; this workstream did not repeat the archive extraction or delete raw.
 
 ## Root cause
 
@@ -32,7 +32,7 @@ Restarting only from inventory rows is cheap but can strand unpublished files. R
 ## Decision and rule location
 
 The implementation is [result-record-batches.py](../../scripts/result-record-batches.py).
-The Git and execution-evidence rules remain in [AGENTS.md](../../AGENTS.md);
+The Git and execution-evidence rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md);
 LS owns the lesson index.
 
 ## Notice it early
@@ -41,4 +41,4 @@ Interrupt between local extraction and publication, then compare every inventory
 
 ## Related lessons
 
-[Publication before retention](raw-retention-before-data-publication.md), [headerless tables](headerless-result-tables.md), [shared checkout commits](../../docs/dev/lessons/shared-checkout-commits.md), [outcome-column selection](result-outcome-column-selection.md).
+[Publication before retention](raw-retention-before-data-publication.md), [headerless tables](headerless-result-tables.md), shared checkout commits, [outcome-column selection](result-outcome-column-selection.md).

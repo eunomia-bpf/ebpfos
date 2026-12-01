@@ -55,7 +55,7 @@ boundary preserves [design P9 and Measurement](../../docs/design.md).
 reloads `cache` before `run` after baseline completion, with no live workers.
 The regression is `test_cli_reload_refreshes_cache_policy_before_new_runner`
 in [test_cache.py](../../tools/eval/whole_image/test_cache.py).
-[AGENTS.md](../../AGENTS.md) owns honest operation and execution evidence;
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest operation and execution evidence;
 the linked analysis distinguishes the host control from the active replay.
 
 ## Notice it early

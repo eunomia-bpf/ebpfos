@@ -265,7 +265,7 @@ wrong, and is corrected above.
 
 ## Running it
 
-    python3 -m tools.jobs submit --kvm --lane CORE --memory-gib 6 -- \
+    python3 -m tools.jobs submit --kvm --workstream CORE --memory-gib 6 -- \
       python3 experiments/usecases/agent-self-change/run.py \
       --tree /workspaces/store/trees/edit-loop-native \
       --run agent-ring-NN --repetitions 20

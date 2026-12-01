@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-dynptr-full-access-20261007.tar.gz](../../results/v-dynptr-full-access-20261007.tar.gz), [results/v-dynptr-full-access-20261007-control.tar.gz (record)](../../archive/history/data/v-dynptr-full-access-20261007-control.tar.gz.md), [results/m2-dynptr-access-round-20261007.tar.gz (record)](../../archive/history/data/m2-dynptr-access-round-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#dynptr-access).
+Full technical record and rounds.

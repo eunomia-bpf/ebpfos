@@ -16,7 +16,7 @@ and `-02/` retain execution and exact-object named loads; live input facts remai
 
 On 2026-09-23 [24ebda2c](https://github.com/eunomia-bpf/ebpfos/commit/24ebda2c) corrected the retired successor executor’s signed 32-bit operations. Arithmetic shift changed from `(s64)(u32)value` to `(s64)(s32)(u32)value`; signed comparisons changed from positive widened values to actual `s32` operands. The same commit changes [its historical tests](https://github.com/eunomia-bpf/ebpfos/blob/24ebda2c/tests/target-source-closure/test_target_successor_executor.py).
 
-The repair itself is an inspected source/test correction, not an admission or guest-success result. The [successor retrospective](../history/successor-retrospective.md) records the route’s abandonment; this lane did not run the deleted executor. Later attributed guest observations are distinguished below.
+The repair itself is an inspected source/test correction, not an admission or guest-success result. The [successor retrospective](../history/successor-retrospective.md) records the route’s abandonment; this workstream did not run the deleted executor. Later attributed guest observations are distinguished below.
 
 The complete [24ebda2c patch](https://github.com/eunomia-bpf/ebpfos/commit/24ebda2c14376f35d596dd4f4697a4f71c5f9790) adds two executable host-harness assertions: a signed 32-bit `-1 <= 2` branch must return one instead of taking the path returning 99; arithmetic right shift of the low 32-bit value -2 by one must return `0xffffffff`, zero-extended into the 64-bit result. The source changes more signed comparison forms and both immediate/register shift forms, while these two added controls cover only the chosen register comparison and immediate shift. The patch's one-line body records no passing invocation, timing or verifier verdict. Preserving the signed operation and preserving the ALU32 result's zero-extension are separate requirements.
 
@@ -36,7 +36,7 @@ For the operation itself, signed interpretation must be established at the sourc
 
 ## Decision and rule location
 
-[Design P2/P4](../../docs/design.md) owns width/sign fidelity; [AGENTS.md](../../AGENTS.md) prohibits a project-specific interpreter/JIT. The deleted executor remains historical evidence only.
+[Design P2/P4](../../docs/design.md) owns width/sign fidelity; [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits a project-specific interpreter/JIT. The deleted executor remains historical evidence only.
 
 ## Notice it early
 

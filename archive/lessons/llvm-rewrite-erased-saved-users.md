@@ -24,7 +24,7 @@ Valid LLVM IR and live compiler handles are prerequisites to faithful Linux lowe
 
 ## Decision and rule location
 
-The historical pass moved PHI rebuilding after saved-user replacement. The local ordering defect is repaired in its recorded source scope, with no independent execution claim. Today's [Design Compilation/P4](../../docs/design.md) owns correct LLVM value/CFG transformation and Linux fidelity; [AGENTS.md](../../AGENTS.md) owns honest evidence and the exclusion of the retired bytecode route. No extra repository rule is added. [Historical decision](https://github.com/eunomia-bpf/ebpfos/commit/a263319edf252ca4af62dbf05747d87459d24991).
+The historical pass moved PHI rebuilding after saved-user replacement. The local ordering defect is repaired in its recorded source scope, with no independent execution claim. Today's [Design Compilation/P4](../../docs/design.md) owns correct LLVM value/CFG transformation and Linux fidelity; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence and the exclusion of the retired bytecode route. No extra repository rule is added. [Historical decision](https://github.com/eunomia-bpf/ebpfos/commit/a263319edf252ca4af62dbf05747d87459d24991).
 
 ## Notice it early
 

@@ -45,7 +45,7 @@ also retain candidates that added more opaque effects than they removed.
 ## Decision and rule location
 
 [Design P4 and function-pointer calls](../../docs/design.md) require faithful effects
-and complete target sets; [AGENTS.md](../../AGENTS.md) owns honest failed-test
+and complete target sets; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failed-test
 and execution reporting. This records a deferred host-analysis attempt,
 not a new verifier rule, runtime check or condemnation of later array rules.
 

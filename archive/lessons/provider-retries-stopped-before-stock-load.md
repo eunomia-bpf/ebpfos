@@ -18,7 +18,7 @@ Resolve physical registers and their width aliases from the operand binding, ret
 
 ## Decision and rule location
 
-The October 8 [4e456174 repair](https://github.com/eunomia-bpf/ebpfos/commit/4e4561743d186240edfd30ab6d0d150a9f86b703) replaces the decimal-suffix conversion with a lookup of the operand's actual register spelling across register banks and widths, returning false when absent. This is a source repair to the observed assumption, not a rerun of the October 4 abort. That exception path is removed; exact failed-input replay and complete assembly/source admission remain open. [Design P4/Measurement](../../docs/design.md) and [AGENTS.md execution evidence](../../AGENTS.md) own faithful lowering and honest stage attribution; the retained archive remains historical diagnostic evidence.
+The October 8 [4e456174 repair](https://github.com/eunomia-bpf/ebpfos/commit/4e4561743d186240edfd30ab6d0d150a9f86b703) replaces the decimal-suffix conversion with a lookup of the operand's actual register spelling across register banks and widths, returning false when absent. This is a source repair to the observed assumption, not a rerun of the October 4 abort. That exception path is removed; exact failed-input replay and complete assembly/source admission remain open. [Design P4/Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own faithful lowering and honest stage attribution; the retained archive remains historical diagnostic evidence.
 
 ## Notice it early
 

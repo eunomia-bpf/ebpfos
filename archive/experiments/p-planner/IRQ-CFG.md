@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/p-irq-cfg-20261006.tar.gz](../../results/p-irq-cfg-20261006.tar.gz), [results/m2-unified-e8e-5d580-20261006.tar.gz](../../results/m2-unified-e8e-5d580-20261006.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#irq-cfg).
+Full technical record and rounds.

@@ -22,7 +22,7 @@ For kernel replacement, a reader-ready acknowledgement improves launch coordinat
 
 ## Decision and rule location
 
-The harness recorded readiness, release, start skew and actual common intervals. [Design Performance and Measurement](../../docs/design.md) owns matched native comparisons; [AGENTS.md](../../AGENTS.md) requires honest raw results. No runtime synchronization or provenance gate follows from this test repair.
+The harness recorded readiness, release, start skew and actual common intervals. [Design Performance and Measurement](../../docs/design.md) owns matched native comparisons; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest raw results. No runtime synchronization or provenance gate follows from this test repair.
 
 ## Notice it early
 

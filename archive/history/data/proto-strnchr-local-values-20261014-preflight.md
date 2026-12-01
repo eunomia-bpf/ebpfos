@@ -1,6 +1,6 @@
 # proto-strnchr-local-values-20261014-preflight
 
-Recorded 2026-10-10 from `results/proto-strnchr-local-values-20261014-preflight`. Run date 2026-10-14 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-strnchr-local-values-20261014-preflight`. Run date 2026-10-14 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -9,7 +9,7 @@ From [experiments/proto/archive/loops/strnchr-local-spill-values/README.md](../.
 > Compressed raw: `results/proto-strnchr-local-values-20261014-preflight/` and
 > `-01/`. Both preparations and the first KVM pair pass. `--source` can reuse
 > the small compressed selected module. Canonical IR/BTF/images stay in place.
-> Temporary work directories are removed; no lane build tree is created.
+> Temporary work directories are removed; no workstream build tree is created.
 
 Recorded command/input/tool observations:
 

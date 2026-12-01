@@ -2,7 +2,7 @@
 
 Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
 
-Recorded 2026-10-10 from `results/d-difftest-20261001.tar.gz`. Run date 2026-10-01 (name); lane D; stored allocation 20,955,136 bytes.
+Recorded 2026-10-10 from `results/d-difftest-20261001.tar.gz`. Run date 2026-10-01 (name); workstream D; stored allocation 20,955,136 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -15,7 +15,7 @@ From [docs/history/toolchain-before-end-state/difftest/README.md](../../../docs/
 > - `results/d-difftest-20261001/kvm-block/console.log` — real KVM guest with
 >   `brd.ko` on `/dev/ram0`, 0 divergences.
 > - `results/m3-char-difftest-fix2/difftest/console.log` — real KVM guest, char
->   kind, lane M3's source-derived provider vs native `mem.c`: 0 divergences.
+>   kind, workstream M3's source-derived provider vs native `mem.c`: 0 divergences.
 >   `results/m3-char-difftest-seed99/` is a second seed (99, 500 ops).
 > - `results/omp-package-differentials-48cdc978-20261005/{char,dummy,veth}-s{7,99,1234}/`
 >   — the current generator's packages (char mask `0xce`, dummy `0x7e`, veth

@@ -8,7 +8,7 @@ measurement of it is job 598 (`TREE/raw/steps-edit-to-boot2`), recorded at the
 end of this file. Read that section for the edit-to-boot figure; read the table
 for what each stage costs.
 
-Question (operator, 2026-11-07): after an edit to the kernel or the toolchain,
+Question (maintainer, 2026-11-07): after an edit to the kernel or the toolchain,
 does a boot with the change appear within three minutes?
 
 Setup. The persistent tree's own kernel copy is edited in place — one line,
@@ -111,7 +111,7 @@ and the link chain, nothing else**.
 So: **the kernel built with the edit** (61 references to `pid.c`, `bzImage`
 ready), and the pipeline then failed in the `tools` target on a makefile
 syntax error at `units.mk:71` — a file with uncommitted edits from another
-lane (`git status` shows `tools/aot/units.mk` modified, adding a `touch $@` and
+workstream (`git status` shows `tools/aot/units.mk` modified, adding a `touch $@` and
 a dependency after `lower_unit`). The 235 s is a failure time, **not** an
 edit-to-boot time.
 
@@ -322,7 +322,7 @@ hours, not a slow guest.
 
 Three separate causes were found and fixed on the way to knowing this:
 
-1. **Serial isolation** (operator, 2026-11-13): `run()` recursed into one half
+1. **Serial isolation** (maintainer, 2026-11-13): `run()` recursed into one half
    at a time. A failing batch's halves now go into one `pending` set that a
    single pool drains a level at a time (`isolate_levels`), bounded by memory
    (width 3 here). Proved with a stubbed guest: 12 pieces over two levels in

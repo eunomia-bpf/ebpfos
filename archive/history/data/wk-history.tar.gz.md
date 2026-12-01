@@ -1,6 +1,6 @@
 # wk-history.tar.gz
 
-Recorded 2026-10-10 from `results/wk-history.tar.gz`. Run date 2026-10-10T02:46:29.226411+00:00 (raw mtime (run date unknown)); lane WK; stored allocation 483,745,792 bytes.
+Recorded 2026-10-10 from `results/wk-history.tar.gz`. Run date 2026-10-10T02:46:29.226411+00:00 (raw mtime (run date unknown)); workstream WK; stored allocation 483,745,792 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -31,7 +31,7 @@ From [docs/history/2026-10-10-wk-whole-kernel-rounds.md](../../../docs/history/2
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

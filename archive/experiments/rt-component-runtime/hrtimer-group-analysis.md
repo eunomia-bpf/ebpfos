@@ -177,7 +177,7 @@ newer native frontier is needed by this closed source group.
 
 Preparation includes actual verification in both guests. The broad interval
 excludes preparation and includes held return, refused operations, intentional
-partial publication and retry. Concurrent lanes were active; there is no speed
+partial publication and retry. Concurrent workstreams were active; there is no speed
 ranking or isolated switching-overhead claim.
 
 Each version has 1,249 instruction slots and eleven function records. Final

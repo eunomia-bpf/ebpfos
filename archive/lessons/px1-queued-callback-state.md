@@ -6,7 +6,7 @@ Publishing a new callback does not convert the state already captured by pending
 
 On 2026-10-10 [69b45e3e](https://github.com/eunomia-bpf/ebpfos/commit/69b45e3e) queued 2,000 native jobs behind a blocker in four-vCPU KVM. Both state layouts occupied 24 bytes. Rebinding code alone produced 2,000 wrong results; retaining old registrations or explicitly migrating blocked payloads and registrations preserved every tested value. All RCU grace periods completed with zero callbacks executed; the retained policy still had 2,000 future old-code calls. See [the report](../../experiments/proto/archive/runtime/queued-work-layout/analysis.md) and `results/px1-queued-layout-20261010a/console.log.gz`.
 
-After drain, diagnostic references were released. Both implementations stayed allocated, migration and registry were manual, and neither individual unload, rollback, rearming nor BPF admission was tested. This lane did not repeat the run.
+After drain, diagnostic references were released. Both implementations stayed allocated, migration and registry were manual, and neither individual unload, rollback, rearming nor BPF admission was tested. This workstream did not repeat the run.
 
 The [October 12 compiled allocator input/layout test](../archive/experiments/rt-component-runtime/pcpu-arrivals-analysis.md)
 covers a different pending-work representation: stable scalar arguments and an

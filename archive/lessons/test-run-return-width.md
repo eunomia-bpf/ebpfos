@@ -4,7 +4,7 @@ An experiment can always fail when its observation channel is narrower than the 
 
 ## What happened
 
-On 2026-09-19 [4ec6c54c](https://github.com/eunomia-bpf/ebpfos/commit/4ec6c54c) found that `BPF_PROG_TEST_RUN` exposed a 32-bit `retval` while the probe compared it with `0x1111111111111111`. The repair observes the full word via shared memory and compares retval at its actual width. The final KVM record showed `read64=1111111111111111` and `retval32=11111111`; see `results/arena-echo-corrected-kvm-20260919-v2/`. The original invalid and intermediate records remain in the commit’s cited paths. This lane reran none.
+On 2026-09-19 [4ec6c54c](https://github.com/eunomia-bpf/ebpfos/commit/4ec6c54c) found that `BPF_PROG_TEST_RUN` exposed a 32-bit `retval` while the probe compared it with `0x1111111111111111`. The repair observes the full word via shared memory and compares retval at its actual width. The final KVM record showed `read64=1111111111111111` and `retval32=11111111`; see `results/arena-echo-corrected-kvm-20260919-v2/`. The original invalid and intermediate records remain in the commit’s cited paths. This workstream reran none.
 
 The complete [September probe source](https://github.com/eunomia-bpf/ebpfos/blob/4ec6c54ca5ca9c9af12057423c6a6a1a8191a0ce/tests/may-goto-loop-bound/probe_arena_echo.c) implements both observations from the same P1 load: r0 receives the eight-byte arena word, BPF writes that r0 to word 1, and the test-run ABI supplies its low 32 bits. Userspace first zeros word 1, then checks the copied-back u64 against SENT1 and separately compares `(unsigned)retval` against `(unsigned)SENT1`. Widening the API field into the local `unsigned long v` does not recover discarded bits. P2 separately resets word 0 and checks its full stored sentinel; its defined r0 is not used as a store oracle. These are exact source observations, not a newly executed width control.
 
@@ -26,7 +26,7 @@ Reducing the sentinel alone can hide high-word corruption. Using full-width shar
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns accurate execution claims; the probe owns an oracle matching the actual syscall ABI. [Design Measurement](../../docs/design.md) requires complete observable comparisons.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns accurate execution claims; the probe owns an oracle matching the actual syscall ABI. [Design Measurement](../../docs/design.md) requires complete observable comparisons.
 
 ## Notice it early
 

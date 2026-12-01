@@ -56,7 +56,7 @@ Faithful limb lowering costs emitted instructions and compiler arithmetic work b
 
 ## Decision and rule location
 
-[Design Compilation](../../docs/design.md) owns faithful ordinary arithmetic; [AGENTS.md](../../AGENTS.md) owns unchanged verification and honest scope. Repair the IR operation that causes legalization, then report the next actual load or execution failure.
+[Design Compilation](../../docs/design.md) owns faithful ordinary arithmetic; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verification and honest scope. Repair the IR operation that causes legalization, then report the next actual load or execution failure.
 
 ## Notice it early
 

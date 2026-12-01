@@ -26,7 +26,7 @@ None of these choices changes Linux semantics or what the stock BPF verifier acc
 
 ## Decision and rule location
 
-The cited reports selected new non-PTY attempts and retained failed roots. July's saved stop diagnosis remains unavailable; August supplies a documented diagnosis and subsequent guest progress. [AGENTS.md Execution evidence](../../AGENTS.md) now owns the rule to retain raw failures and publish their analysis/extract before raw deletion. The historical instruction to keep a failed root immutable preserves its verdict; it does not require keeping raw forever after the current publication rule is met. No additional product completion gate is introduced.
+The cited reports selected new non-PTY attempts and retained failed roots. July's saved stop diagnosis remains unavailable; August supplies a documented diagnosis and subsequent guest progress. [CONTRIBUTING.md](../../CONTRIBUTING.md) now owns the rule to retain raw failures and publish their analysis/extract before raw deletion. The historical instruction to keep a failed root immutable preserves its verdict; it does not require keeping raw forever after the current publication rule is met. No additional product completion gate is introduced.
 
 ## Notice it early
 

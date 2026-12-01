@@ -1,6 +1,6 @@
 # Field-hint acceptance window closed without acceptance
 
-The coordinator's15:26 six-hour window ended at21:26 UTC on October17. The actual checkpoint in [checkpoint.csv](checkpoint.csv) is later than that deadline. **PoC#1 did not pass;newly verified functions from field hints0,replaceable-in-place gains from hints0.** This records the failed acceptance window rather than extending it or calling an obligations table a proof.
+The maintainer's15:26 six-hour window ended at21:26 UTC on October17. The actual checkpoint in [checkpoint.csv](checkpoint.csv) is later than that deadline. **PoC#1 did not pass;newly verified functions from field hints0,replaceable-in-place gains from hints0.** This records the failed acceptance window rather than extending it or calling an obligations table a proof.
 
 The real per-CPU RCU update-util family retains NULL removal stores;list fields retain construction and deletion stores. The current whole-source analysis still leaves initialization,unknown destination aliases,bulk/assembly effects,publication,replacement and pointee lifetime open. Its last measured source totals remain0 inferred hints/213 Linux qualifiers/1 proposal,with0 read promotions. Those are the already recorded complete-source results,not a new image sweep. A field permission,NULL guard,source qualifier or nonzero address does not close those obligations.
 

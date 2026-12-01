@@ -1,7 +1,7 @@
 # Direct-entry compiler — I / S interface
 
 The c2f61029 kernel/toolchain split supersedes the legacy frame-entry plan.
-Lane I owns `function_route/route_entry.cpp`: `ebpfos-route-entry` emits the
+Workstream I owns `function_route/route_entry.cpp`: `ebpfos-route-entry` emits the
 selected source function's entry directly in its LLVM module. The entry has
 that function's LLVM argument/result types, native ABI attributes and a C calling
 convention. It calls the intact source body with its original calling

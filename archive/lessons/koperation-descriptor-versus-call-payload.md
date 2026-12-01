@@ -18,7 +18,7 @@ Giving every payload its own descriptor simplifies lookup but enlarges registrat
 
 ## Decision and rule location
 
-The old substrate chose exact per-call requirements retained across expansion/JIT phases. Today's [Design P1/P3/P4](../../docs/design.md) requires each single-instruction KOperation's actual operands, effects and proof/emission correspondence. [AGENTS.md](../../AGENTS.md) forbids redundant identity gates and private verifier/JIT machinery. The whole August [compiler document](https://github.com/eunomia-bpf/ebpfos/blob/75ca5307a3d8286ff2e2c1c603a55c45dda1b14b/docs/component-compiler.md) describes a restricted-provider signing/admission package, not today's automatic unmodified-Linux compiler; its signed masks and native control plane are retired.
+The old substrate chose exact per-call requirements retained across expansion/JIT phases. Today's [Design P1/P3/P4](../../docs/design.md) requires each single-instruction KOperation's actual operands, effects and proof/emission correspondence. [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids redundant identity gates and private verifier/JIT machinery. The whole August [compiler document](https://github.com/eunomia-bpf/ebpfos/blob/75ca5307a3d8286ff2e2c1c603a55c45dda1b14b/docs/component-compiler.md) describes a restricted-provider signing/admission package, not today's automatic unmodified-Linux compiler; its signed masks and native control plane are retired.
 
 ## Notice it early
 

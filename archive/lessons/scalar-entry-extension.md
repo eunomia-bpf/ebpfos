@@ -6,7 +6,7 @@ A narrow source parameter may arrive at independent global verification as an un
 
 On 2026-10-10 [2e0fe919](https://github.com/eunomia-bpf/ebpfos/commit/2e0fe919) traces WK `212020` failures in `inat_get_opcode_attribute` and `inat_get_last_prefix_id` to real `i8 zeroext` formals. LLVM 18 emitted a 32-bit copy instead of a byte mask. Removing extension attributes at independently checked global definitions after optimization caused `r1 &= 255`; the two real functions retained their source prototypes, tables and instruction counts (7/11). Static callers and extern interfaces retained their ABI. See [the idiom](../history/idioms/scalar-entry-extension.md) and `results/v-table-fields-20261010.tar.gz`.
 
-The initial signed-address failure and revised value-only control are retained separately in [the signed-index lesson](signed-index-bounds-folding.md). Whole-image gains remain WK’s measurement; this lane reran none.
+The initial signed-address failure and revised value-only control are retained separately in [the signed-index lesson](signed-index-bounds-folding.md). Whole-image gains remain WK’s measurement; this workstream reran none.
 
 WK `035509` exposed a separate range-flow trap after byte normalization: the checked copy and actual table index diverged in `inat_get_avx_attribute`. [The checked-index lesson](truncated-index-check-copy.md) owns its failed trials, source-width buffer repair, independent original admission and separate generic KVM differential. This recurrence does not mean removing extension attributes alone repairs every emitted register relationship.
 

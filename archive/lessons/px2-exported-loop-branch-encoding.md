@@ -39,7 +39,7 @@ a reporting symbol need not make it the branch operand. Shortening these
 native branches was a fixture correction; no BPF bytecode, verifier, JIT,
 kernel or product compiler was changed. Current P4/P6 obligations stay in
 [design.md](../../docs/design.md), and real execution evidence in
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 Both raw runs remain compressed under
 `results/proto-native-loop-placement-20261010/` and

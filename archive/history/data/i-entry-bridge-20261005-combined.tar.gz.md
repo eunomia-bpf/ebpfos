@@ -1,6 +1,6 @@
 # i-entry-bridge-20261005-combined.tar.gz
 
-Recorded 2026-10-10 from `results/i-entry-bridge-20261005-combined.tar.gz`. Run date 2026-10-05 (name); lane I; stored allocation 13,914,112 bytes.
+Recorded 2026-10-10 from `results/i-entry-bridge-20261005-combined.tar.gz`. Run date 2026-10-05 (name); workstream I; stored allocation 13,914,112 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

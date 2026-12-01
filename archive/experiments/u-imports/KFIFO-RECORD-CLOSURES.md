@@ -38,4 +38,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-kfifo-record-20261007/repeat`, `results/u-kfifo-record-20261007/repeat/native-kvm.log`, `results/u-kfifo-record-20261007/repeat/bpf-kvm.log`, [results/u-kfifo-record-20261007.tar.gz (record)](../../history/data/u-kfifo-record-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#kfifo-record-closures).
+Full technical record and rounds.

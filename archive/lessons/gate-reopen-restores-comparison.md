@@ -29,7 +29,7 @@ while 16 after-permit reads supply new state. Pointer lifetime and layout
 migration remain unmeasured. No epoch
 counter, gate rule or product change is adopted by this prototype. Existing
 switching obligations remain in [Design Safety](../../docs/design.md); prototype
-scope remains in [AGENTS.md](../../AGENTS.md).
+scope remains in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 Related: [closing does not complete admitted calls](px1-entry-gate-existing-sleepers.md),
 [separate binding publication](multi-export-publication-failure.md).

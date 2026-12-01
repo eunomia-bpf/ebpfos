@@ -59,7 +59,7 @@ claim. [Timing scope and retained outliers](../../experiments/proto/archive/nati
 ## Decision and rule location
 
 [Design Compilation and Execution](../../docs/design.md) require faithful instruction
-effects, synchronization and typed memory; [AGENTS.md](../../AGENTS.md) requires
+effects, synchronization and typed memory; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires
 honest unchanged-stock evidence. This native control publishes no compiler
 lowering, new atomic primitive or verifier exception.
 

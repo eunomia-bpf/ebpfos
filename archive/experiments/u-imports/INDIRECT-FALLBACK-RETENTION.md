@@ -2,7 +2,7 @@
 
 The native cut keeps a source body when BTF alone cannot grant a safe native
 kfunc contract. An indirect target is named only in LLVM metadata until
-lane I's dispatch pass runs. An intervening `globaldce` removed BTF-present
+workstream I's dispatch pass runs. An intervening `globaldce` removed BTF-present
 denied targets, so dispatch reconstructed a `.ksyms` native call instead.
 
 The C++ splitter now retains the copied bodies of denied native, missing-BTF,

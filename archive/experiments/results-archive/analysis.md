@@ -2,7 +2,7 @@
 
 ## Question
 
-The coordinator deleted 340 archives from `results/` on 2026-11-02, about 03:10 UTC, and reported them as uncited. The operator had delegated deleting uncited archives. Were they uncited, and can they be recovered?
+The maintainer deleted 340 archives from `results/` on 2026-11-02, about 03:10 UTC, and reported them as uncited. The operator had delegated deleting uncited archives. Were they uncited, and can they be recovered?
 
 ## Setup
 
@@ -24,11 +24,11 @@ The coordinator deleted 340 archives from `results/` on 2026-11-02, about 03:10 
 | Recovered to um760 | 159 | 0.2 |
 | Lost | 181 | 70.4 |
 
-Reading the snapshot layers reached 224 MB/s, but the network from `will` carried only 2.5 to 3.4 MB/s, so the rest needed 6 to 8 more hours with every lane stopped. A Longhorn clone ran at 4 MB/s and was deleted.
+Reading the snapshot layers reached 224 MB/s, but the network from `will` carried only 2.5 to 3.4 MB/s, so the rest needed 6 to 8 more hours with every workstream stopped. A Longhorn clone ran at 4 MB/s and was deleted.
 
 ## Decision
 
-The operator chose on 2026-11-02 to give up the remaining archives and resume the lanes: "A： 现在放弃剩余归档，几分钟内恢复 lane（我的建议）". The Longhorn trim that followed destroyed the snapshot copies. The lanes had been stopped from 19:17 to 23:57 UTC.
+The operator chose on 2026-11-02 to give up the remaining archives and resume the workstreams: "A： 现在放弃剩余归档，几分钟内恢复 workstream（我的建议）". The Longhorn trim that followed destroyed the snapshot copies. The workstreams had been stopped from 19:17 to 23:57 UTC.
 
 ## Limits
 
@@ -38,4 +38,4 @@ The operator chose on 2026-11-02 to give up the remaining archives and resume th
 
 ## Conclusion
 
-The report that these archives were uncited was wrong: 88% of them, and 96% of the bytes, are cited. 181 archives (70.4 GB) are permanently lost by the operator's decision. From now on, large unimportant raw files that can be rebuilt may be deleted directly: "以后实验的不重要的大体积原始文件只要能重复构建生成出来的就可以直接删掉".
+The report that these archives were uncited was wrong: 88% of them, and 96% of the bytes, are cited. 181 archives (70.4 GB) are permanently lost by the maintainer's decision. From now on, large unimportant raw files that can be rebuilt may be deleted directly: "以后实验的不重要的大体积原始文件只要能重复构建生成出来的就可以直接删掉".

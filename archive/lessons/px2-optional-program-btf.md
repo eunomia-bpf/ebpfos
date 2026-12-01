@@ -4,7 +4,7 @@ A loader can recover from optional program-BTF failure and still load an ordinar
 
 ## What happened
 
-On 2026-10-10 the prototype lane recorded the following evidence. This lessons lane did not rerun it.
+On 2026-10-10 the prototype workstream recorded the following evidence. This lessons workstream did not rerun it.
 
 Typed-memory wrappers printed BTF `EINVAL`, then loaded without program BTF.
 Trusted/untrusted-labelled reads consequently used caller-context checks;
@@ -43,9 +43,9 @@ Requiring component metadata for every baseline would conflate a loader diagnost
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns honest verifier identity and failures; [design Safety](../../docs/design.md) owns typed memory safety. The diagnostic report must retain the BTF failure and actual verification mode.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest verifier identity and failures; [design Safety](../../docs/design.md) owns typed memory safety. The diagnostic report must retain the BTF failure and actual verification mode.
 
-LK separated `LK_OBJECT_ADMITTED` from component `LK_ADMITTED` in the [October 4 repair](https://github.com/eunomia-bpf/ebpfos/commit/7b4086ed). [AGENTS.md](../../AGENTS.md) owns honest attribution, and [Design Loading and linking](../../docs/design.md) owns actual admitted entries and members. No historical baseline success is promoted to current execution.
+LK separated `LK_OBJECT_ADMITTED` from component `LK_ADMITTED` in the [October 4 repair](https://github.com/eunomia-bpf/ebpfos/commit/7b4086ed). [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest attribution, and [Design Loading and linking](../../docs/design.md) owns actual admitted entries and members. No historical baseline success is promoted to current execution.
 
 Preserving both the failed-BTF execution and accepted-BTF controls retains the actual stock outcomes without falsely treating them as one proof mode. Names, visibility and final type graphs must describe the real generated ABI; fabricating stronger pointer contracts would change the question rather than repair emission. Those fixes cost compiler/debug-metadata work and establish no runtime-speed comparison or complete current closure. Native imports and arena coexistence in these fixtures are retired; [Design Compilation and Verification](../../docs/design.md) owns genuine emitted typed interfaces. [Recovered scope](../history/data/i-import-abi-20261004.tar.gz.md).
 

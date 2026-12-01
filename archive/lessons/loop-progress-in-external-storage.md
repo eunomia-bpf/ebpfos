@@ -16,7 +16,7 @@ A local ordinal is cheap and valid for this synthetic input because its reused s
 
 ## Decision and rule location
 
-The bounded private-image fixture was admitted in its stated scope; its native effect was later retired. [Design compilation and stock admission](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own full fidelity and unchanged verifier semantics. General queue-drain admission remains open.
+The bounded private-image fixture was admitted in its stated scope; its native effect was later retired. [Design compilation and stock admission](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own full fidelity and unchanged verifier semantics. General queue-drain admission remains open.
 
 ## Notice it early
 

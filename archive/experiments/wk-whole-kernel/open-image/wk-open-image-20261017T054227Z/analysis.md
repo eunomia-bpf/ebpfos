@@ -10,7 +10,7 @@ No execution or compiled-closure result is claimed by this census.
 
 Raw commands: `results/wk-open-image-20261017T054227Z/launch.json.gz`; frozen controller compressed beside it.
 Per-batch actual KVM receipts and audit/CSV are published here as they complete.
-RT consumes the `rt-admitted-NNNN.csv` files immediately; no other lane's result is a prerequisite.
+RT consumes the `rt-admitted-NNNN.csv` files immediately; no other workstream's result is a prerequisite.
 The watcher refreshes against newly committed compiler rules, reusing identical unit and verdict cache entries.
 The prior closed-callee full batch022937 is superseded, with its partial evidence retained.
 

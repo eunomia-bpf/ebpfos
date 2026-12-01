@@ -16,7 +16,7 @@ Building the actual required runtime image permits binding tests but establishes
 
 ## Decision and rule location
 
-The failed composer was retained with zero bound/run counts. [Design compiled runtime and Measurement](../../docs/design.md), [test-run versus execution](test-run-not-execution.md) and [AGENTS.md Execution evidence](../../AGENTS.md) require actual compiled invocation. Full compiled composition remains **open**. [Whole global-import composition failure](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-GLOBAL-IMPORTS.md).
+The failed composer was retained with zero bound/run counts. [Design compiled runtime and Measurement](../../docs/design.md), [test-run versus execution](test-run-not-execution.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) require actual compiled invocation. Full compiled composition remains **open**. [Whole global-import composition failure](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-GLOBAL-IMPORTS.md).
 
 ## Notice it early
 

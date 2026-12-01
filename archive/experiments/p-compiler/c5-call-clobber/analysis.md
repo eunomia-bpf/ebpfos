@@ -1,7 +1,7 @@
 # The sixth native argument across calls — October 29
 
 Does one generic LLVM call-clobber rule preserve the sixth argument and
-retire the two native exceptions reported by the boot lane?
+retire the two native exceptions reported by the boot workstream?
 
 Yes. Fresh old-compiler exports reproduce the NULL store in
 `mas_alloc_cyclic+0x288` through native R9=0. The same two source bodies,

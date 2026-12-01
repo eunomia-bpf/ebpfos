@@ -59,7 +59,7 @@ Keeping the actual option costs no new compiler implementation and preserves Lin
 ## Decision and rule location
 
 This remains a prototype fact under its README. [Design](../../docs/design.md) owns
-faithful Linux semantics and stock admission; [AGENTS.md](../../AGENTS.md) owns
+faithful Linux semantics and stock admission; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns
 execution evidence. Final snapshots do not prove every intermediate volatile
 write, fault or concurrent effect.
 

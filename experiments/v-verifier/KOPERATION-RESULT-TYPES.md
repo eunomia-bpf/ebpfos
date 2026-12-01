@@ -35,4 +35,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-koperation-types-20261006.tar.gz](../../results/v-koperation-types-20261006.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#koperation-result-types).
+Full technical record and rounds.

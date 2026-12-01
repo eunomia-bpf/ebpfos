@@ -23,5 +23,5 @@ Use the BTF type actually selected by the stock loader when interpreting an
 owning slot. Giving a private test type a distinct name costs no runtime check
 and avoids an unrelated native type contract. This is diagnostic setup, not
 a namespace rule for the product's original Linux types, and supplies no
-layout-migration proof. Rules remain in [AGENTS.md](../../AGENTS.md) and
+layout-migration proof. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [Design Verification](../../docs/design.md).

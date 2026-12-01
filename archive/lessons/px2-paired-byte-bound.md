@@ -41,7 +41,7 @@ exit copy or the costly caller arrangement. A source cast is insufficient
 evidence for a different verifier-visible progress representation. Inspect
 optimized IR and emitted registers before attributing an admission or cost
 change to local types. This control adds no product rule or WK gain.
-[AGENTS.md](../../AGENTS.md) and [design P2–P4](../../docs/design.md) own evidence,
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design P2–P4](../../docs/design.md) own evidence,
 semantic preservation and unchanged stock verification; LS owns the index.
 
 The evidence establishes unchanged final forms, not which individual LLVM pass selected the i64 bound. The verifier sees those final forms rather than the cast's source spelling.
@@ -52,7 +52,7 @@ Narrowing the source bound is valid within this representable 0–31 domain and 
 
 ## Decision and rule location
 
-The prototype records source types and optimized widths separately; its CSV retains byte equality and complete proof statistics. [Design Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own measured gain and unchanged stock checking. No product rule resulted.
+The prototype records source types and optimized widths separately; its CSV retains byte equality and complete proof statistics. [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own measured gain and unchanged stock checking. No product rule resulted.
 
 ## Notice it early
 

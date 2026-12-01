@@ -59,7 +59,7 @@ Selecting an internal map by its section expresses this fixture's storage
 role directly. A guessed object prefix or first-map position is brittle;
 equal map size alone does not establish the right contents. This repair is
 prototype setup, not an admission gain. The stock verifier was unchanged.
-[AGENTS.md](../../AGENTS.md) requires that distinction and preserves the
+[CONTRIBUTING.md](../../CONTRIBUTING.md) requires that distinction and preserves the
 original failed evidence; no new product gate follows from this observation.
 
 The section query requires little controller work and preserves the same storage object and initial values. Changing object names or relying on first-map position is more brittle; validating actual content remains necessary. The correction has no measured performance effect and fits [Design C++ tooling with libbpf's C API](../../docs/design.md), without changing source memory or stock semantics.

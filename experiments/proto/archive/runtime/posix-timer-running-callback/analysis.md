@@ -59,5 +59,5 @@ integer nanoseconds. One exact printk interruption was removed only from
 the parsing view; all records/terminal counts checked, raw/summary unchanged.
 [Serial lesson](../../../../../archive/lessons/interleaved-serial-records.md). CSV uses LF.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-posix-timer-running-callback-rounds.md).
+Full report/reproduction.
 [Cleanup audit](../../../../../results/docs-cleanup-posix-timer-running-callback-20261010.tar.gz); [CSV](cleanup-posix-timer-running-callback.csv).

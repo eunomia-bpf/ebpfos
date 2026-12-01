@@ -1,6 +1,6 @@
 # u-tracing-atomic-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/u-tracing-atomic-20261005.tar.gz`. Run date 2026-10-05 (name); lane U; stored allocation 10,108,928 bytes.
+Recorded 2026-10-10 from `results/u-tracing-atomic-20261005.tar.gz`. Run date 2026-10-05 (name); workstream U; stored allocation 10,108,928 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -8,7 +8,7 @@ From [archive/experiments/u-imports/TRACING-ATOMIC.md](../../archive/experiments
 
 > Raw output: `results/u-tracing-atomic-20261005/guest/{baseline,after-final}.log`,
 > `kernel-build.log`, image hashes, and the compiled BPF object. The full image
-> build initially stopped on another lane's uncommitted `typed_entry.c`; after
+> build initially stopped on another workstream's uncommitted `typed_entry.c`; after
 > that file was corrected, the same U kernel build linked and booted. The
 > image includes concurrent shared-checkout work, while the atomic registration
 > itself is committed separately in the kernel branch.

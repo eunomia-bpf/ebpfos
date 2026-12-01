@@ -1,7 +1,7 @@
 # Kbuild final helpers need the native target's linker flags
 
 P C5's native storage repair exposed an image-preparation error, retained in the
-[lane CSV](../../experiments/p-compiler/results.csv) and
+[workstream CSV](../../experiments/p-compiler/results.csv) and
 [configuration](../../experiments/p-compiler/c5/flexible-native-config.json).
 The native image linked and the compiler bound its restored VAR, but KVM stopped
 before Linux serial output. The previously working image still booted. Reading

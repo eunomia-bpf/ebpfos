@@ -7,7 +7,7 @@ replaced and composed per process?" This is a decisive test of independently
 evolving operating-system implementations over shared live Linux objects.
 The strongest competing explanation is that current results only switch
 individual functions, prepared hooks, tunables, or private copies of state.
-A positive result supports the conjunction in the operator's original story;
+A positive result supports the conjunction in the maintainer's original story;
 a failure bounds the implemented mechanism and is reported without changing
 the claim. Catalogs and unit controls are preparation, with no independent
 paper-result claim. The prior-work comparison is
@@ -63,7 +63,7 @@ Every tree job uses the existing queue and pipeline, after the isolation image
 producer, with `RUNG=04-isolation` and an explicit repository revision:
 
 ```
-python3 -m tools.jobs submit --kvm --lane COMPOSE --after 172 -- env RUNG=04-isolation REV=<commit> sh /workspaces/repository/tools/aot/pipeline_run.sh /workspaces/store/trees/edit-loop-native /workspaces/store/trees/edit-loop-native/raw/steps-components config components
+python3 -m tools.jobs submit --kvm --workstream COMPOSE --after 172 -- env RUNG=04-isolation REV=<commit> sh /workspaces/repository/tools/aot/pipeline_run.sh /workspaces/store/trees/edit-loop-native /workspaces/store/trees/edit-loop-native/raw/steps-components config components
 ```
 
 The isolation fragment includes the requested loop block device: inspection on
@@ -270,7 +270,7 @@ The first full-image reader job (221, revision be21fcdf44) ended Killed after
 and zero function components marked eligible. This flag remains discovery
 eligibility, rather than successful live replacement. The task-view report
 was unfinished. The retained global catalog is 1,431,416,805 compressed bytes;
-the two scalar CSVs total 1,048,399 bytes. The coordinator observed 41.5 GB
+the two scalar CSVs total 1,048,399 bytes. The maintainer observed 41.5 GB
 resident memory; the run retained no maximum-RSS receipt, so this is an
 observed lower bound, not a measured peak.
 
@@ -288,7 +288,7 @@ and POSIX getrusage maximum RSS in discovery-resource.txt. The next full-image r
 well below half the node's 61 GB; resource observations remain diagnostics,
 and add no compiler, verifier or runtime admission rule.
 
-The coordinator later confirmed that job 221 was intentionally stopped after
+The maintainer later confirmed that job 221 was intentionally stopped after
 81 minutes of discovery to release the tree. Its input image was the old
 isolation configuration, before rebuild job 224. The 12,402/325 counts above
 are therefore historical diagnostics for that image, not coverage of the

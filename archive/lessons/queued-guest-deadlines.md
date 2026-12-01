@@ -16,7 +16,7 @@ Increasing the outer timeout merely moves the failure and makes genuine hangs sl
 
 ## Decision and rule location
 
-The recorded runner repair changed deadline placement only. [AGENTS.md](../../AGENTS.md) owns truthful execution evidence and shared-resource discipline. The native composition mechanism is retired by [design.md](../../docs/design.md); this lesson applies to current guest orchestration without restoring that mechanism.
+The recorded runner repair changed deadline placement only. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful execution evidence and shared-resource discipline. The native composition mechanism is retired by [design.md](../../docs/design.md); this lesson applies to current guest orchestration without restoring that mechanism.
 
 ## Notice it early
 

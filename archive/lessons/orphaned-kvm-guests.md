@@ -7,7 +7,7 @@ opening it. Both mean that the observed process is gone. The lifecycle test
 handles both exceptions; the actual timeout and parent-death behavior is
 unchanged.
 
-The coordinator's October 12 report identified 23 PPID-1 guests using
+The maintainer's October 12 report identified 23 PPID-1 guests using
 `.build/p-l1-image-852c2c8c4`, holding about 20 GB for 28–62 minutes after
 their controllers exited, alongside 16 single-process OOM kills in an hour.
 The incident counts are inherited operator evidence. The
@@ -40,7 +40,7 @@ The same source gap was found in WK, U, V, SC and typed-memory harnesses;
 the report names remaining consumers. WK source and eighteen P launchers
 adopt the helper. Existing running controllers need to reload the changed
 orchestration at a completed boundary. Inspect actual `/proc/<pid>/cmdline`
-argv and PPID when auditing guests; do not kill other lanes by matching
+argv and PPID when auditing guests; do not kill other workstreams by matching
 script text containing QEMU names.
 
 The [remaining-consumer repair/CSV](../archive/experiments/p-inline-asm/guest-consumers-20261012.md)

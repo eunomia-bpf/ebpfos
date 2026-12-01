@@ -23,7 +23,7 @@ storage handling. There is no new extractor, worker limit, queue or runtime
 instruction.
 
 The extractor uses current shared source/headers and LLVM 18.1.3, captured by the
-existing content-keyed builder and pinned in the lane's one build directory.
+existing content-keyed builder and pinned in the workstream's one build directory.
 The focused matrix compares eager/lazy/default units and manifests byte for
 byte, including direct aliases, callback initializers, pointer results,
 closures, source contracts, text input, assembly and per-CPU forms. A synthetic

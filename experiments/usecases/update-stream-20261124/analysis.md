@@ -1170,7 +1170,7 @@ stays unchanged. Full new raw directory and collector metadata/resources are
 retained beside the incremental tables. No guest replay,producer,frontend
 or image compilation:CC/LD/AR0/0/0. Following the17:42 coordination,the next
 collector runs unattended;its receipt is read at turn start,not used as the
-lane's wait point. Service-side case2 work continues alongside the batches.
+workstream's wait point. Service-side case2 work continues alongside the batches.
 
 ## Twenty-sixth completed guest (RQ2)
 
@@ -1194,7 +1194,7 @@ VERIFY's original nginx entry witness runs for the service candidate.
 
 Unattended successor1890/trial1795716025793807603 is submitted after actual
 dry-run0 and exact request verification from the committed26-arm table.
-It observes one next completion and is not a lane wait point. Primary service
+It observes one next completion and is not a workstream wait point. Primary service
 candidate work continues;no new guest,producer or image work is started by
 the collector. Image CC/LD/AR0/0/0.
 
@@ -1224,13 +1224,13 @@ remain the same population. Full raw directories for both new versions,
 collector1890 and snapshot1901 requests,receipts and resources are retained.
 No guest replay,producer,frontend or image compilation:CC/LD/AR0/0/0.
 The next event collector continues unattended from this committed table;
-the service candidate remains primary and collectors are no lane wait point.
+the service candidate remains primary and collectors are no workstream wait point.
 
 After result publication099b8e9853,successor1904/trial1795721530849958038
 is submitted after actual dry-run0 and exact queued-request verification.
 It observes the next completion beyond the committed28-arm snapshot,
 unattended with1GiB reference/address limit. Service cohort1903 is running;
-neither collector nor either real-fix batch is a lane wait point.
+neither collector nor either real-fix batch is a workstream wait point.
 
 ## Thirtieth completed guest snapshot (RQ2)
 
@@ -1261,7 +1261,7 @@ The30-guest snapshot and service submission are published in3b6c5f315b.
 Successor1906/trial1795721713054469416 is submitted after actual dry-run0
 and exact request verification,1GiB reference/address limit,unattended.
 Its next result is consumed at the next turn start alongside service1903;
-no collector becomes the lane's wait point.
+no collector becomes the workstream's wait point.
 
 ## Thirty-first completed guest: runtime fault (RQ2)
 
@@ -2639,5 +2639,5 @@ stay explicit. A restored binding is separate from actual entry execution,
 composition,queued callbacks and physical retirement. Those obligations
 remain open wherever their evidence is missing. The retained batch collection
 is complete despite its failures;no pending measurement result remains.
-The separate service1903 result stays keep under the operator median rule,
+The separate service1903 result stays keep under the maintainer median rule,
 trusted unverified,timeouts195/106 retained,and is not rejudged here.

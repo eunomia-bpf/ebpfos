@@ -5,7 +5,7 @@ The focused comparison installs only `is_mergeable_anon_vma` from ordinary
 outputs already checked in EV16; the other 271 entries from EV17 remain native.
 The controller, loader and manager are the exact earlier executed binaries,
 recovered from EV17's archived guest inputs. No runtime is rebuilt against
-another lane's changing sources and no whole-image compiler batch runs.
+another workstream's changing sources and no whole-image compiler batch runs.
 
 The four observed guests select this one entry in the named memory worker
 and its fork child during fixed-work phases. They record 12,928,000 entries,

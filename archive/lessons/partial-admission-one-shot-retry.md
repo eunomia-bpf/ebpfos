@@ -24,7 +24,7 @@ In the scalar fixture, keeping the caller handle while reloading only exporter p
 
 ## Decision and rule location
 
-The runtime cleaned every rejected candidate and used new loads for retry. [Design Loading and linking and Safety](../../docs/design.md), [switching rollback](switching-rollback-state.md) and [AGENTS.md](../../AGENTS.md) own failure cleanup and committed epochs. The historical cleanup defect was fixed; complete compiled package switching remains **open**. [Whole runtime replacement record](../history/runtime-before-end-state/README.md), [cleanup commit](https://github.com/eunomia-bpf/ebpfos/commit/aca204b0), [two-role KVM status](https://github.com/eunomia-bpf/ebpfos/blob/9790682825ee84d102f08bd370ab88a335cb2465/runtime/STATUS.md).
+The runtime cleaned every rejected candidate and used new loads for retry. [Design Loading and linking and Safety](../../docs/design.md), [switching rollback](switching-rollback-state.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own failure cleanup and committed epochs. The historical cleanup defect was fixed; complete compiled package switching remains **open**. [Whole runtime replacement record](../history/runtime-before-end-state/README.md), [cleanup commit](https://github.com/eunomia-bpf/ebpfos/commit/aca204b0), [two-role KVM status](https://github.com/eunomia-bpf/ebpfos/blob/9790682825ee84d102f08bd370ab88a335cb2465/runtime/STATUS.md).
 
 ## Notice it early
 

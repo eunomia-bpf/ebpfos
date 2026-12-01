@@ -77,9 +77,9 @@ open. A passing historical control does not qualify the canonical full image.
 Publication note, 2026-11-03: the ten qualified LIVE-owned implementation,
 test, interface-documentation and experiment paths in this step were staged
 explicitly. The first commit encountered a live index lock; while retrying,
-another lane consumed those staged paths into INDEX commit
+another workstream consumed those staged paths into INDEX commit
 `651363522f2d93cc05faa5c49db4174ce198b2cd`. Their contents remain intact. This
-explains the incorrect lane prefix without relabeling that history. No commit
+explains the incorrect workstream prefix without relabeling that history. No commit
 was reset, reverted or rewritten; the following LIVE commit records the
 actual ownership and qualification forward-only. I exposed my staged work
 by using the main shared index during the retry; the existing private-index
@@ -214,7 +214,7 @@ names; 149 resident producer targets, including `entry_prepare`, lack a native
 FUNC identity in both. The final AOT ELF retains its native text symbol.
 This is not a justification to invent a public C ABI or filter these programs:
 compiler-private bodies must participate through their real holder closure.
-That existing compiler mechanism is being repaired by the entry lane. The
+That existing compiler mechanism is being repaired by the entry workstream. The
 complete original producer inputs and full failed transaction remain retained.
 
 Raw evidence is under `results/live-scope/native2/aot-entry-full/aot-entry/run`
@@ -273,7 +273,7 @@ field-authority paragraph in the shared `runtime/link/image.md`, because the
 document patch was taken against HEAD rather than its pre-edit snapshot. This
 was an ownership mistake in documentation only. Its text is retained and its
 actual commit location is disclosed here; history is not rewritten and the
-field-authority implementation was not staged by this lane.
+field-authority implementation was not staged by this workstream.
 
 
 ## REVIEW-045 regression on the real full AOT image
@@ -397,7 +397,7 @@ The completed Native8 scoped-network capture was superseded by the active
 recorded network capture in the same existing Kbuild. Its oracle and feature
 evidence were already pushed in 5a375cacbf103cf1aa816470b32729d51bf35ba7.
 After verifying no live process argument or file descriptor referenced the old
-capture, the lane removed `/workspaces/LIVEAOT-inputs/scoped-rung2`, reclaiming
+capture, the workstream removed `/workspaces/LIVEAOT-inputs/scoped-rung2`, reclaiming
 648,032,256 allocated PVC bytes. Its completed observer SDK, oracle scratch and
 feature-parser replay scratch reclaimed another 704,512 allocated node bytes.
 
@@ -589,7 +589,7 @@ After the published provider-index repair was qualified, Entry wrote Native9's r
 
 This is explicit gross retirement: the replacement had already consumed disk space, so the retired byte count is not a 43,507,712-byte net increase in free volume space. Cumulative gross allocated PVC cleanup becomes 77,121,093,632 bytes; cumulative allocated node cleanup remains 6,182,293,504 bytes. The full retry is held before QEMU launch while available memory is below the required threshold; its existing staged payload is preserved. No Source job or M4 receipt is claimed.
 
-The existing prelaunch memory wait now discovers initial RAM from the actual QEMU command, including nested retained launchers and `size=`/suffixed forms. An initial guest over 8 GiB requires a fresh 12 GiB available reading; guests at or below 8 GiB retain the existing 6 GiB behavior. Hotplug `maxmem` does not change the initial allocation. Both GuestProcess and its fresh exec launcher pass the real argv, so a controller-start observation cannot substitute for the launch-time check after staging. This implements the operator's existing large-job rule without a new slot, cap, memory configuration or blanket 12 GiB threshold.
+The existing prelaunch memory wait now discovers initial RAM from the actual QEMU command, including nested retained launchers and `size=`/suffixed forms. An initial guest over 8 GiB requires a fresh 12 GiB available reading; guests at or below 8 GiB retain the existing 6 GiB behavior. Hotplug `maxmem` does not change the initial allocation. Both GuestProcess and its fresh exec launcher pass the real argv, so a controller-start observation cannot substitute for the launch-time check after staging. This implements the maintainer's existing large-job rule without a new slot, cap, memory configuration or blanket 12 GiB threshold.
 
 The existing lifecycle host item passes four controls and six threshold subtests (pytest 7.84 seconds; complete host command 15.24 seconds), covering small guests, exactly 8 GiB, over 8 GiB, outer Python `-m`, and hotplug capacity. The existing 512 MiB KVM poweroff control passes on LIVE AOT5: guest-ready observed, real poweroff exit zero, no forced host reclamation, with a 9.299-second guest lifecycle (complete test command 18.68 seconds). Raw commands and results are under `results/live-kvm-large-memory-start/`. No second full guest was launched and the preserved paused full transaction was not signalled. The foreign host-command memory-selection and PID-readiness edits remain separately owned and are excluded from this step. This prelaunch check does not establish sufficient memory throughout a shared run or resolve every dynamic global OOM; full-image publication/restoration remains separate.
 
@@ -619,7 +619,7 @@ The existing replacement test now passes the full producer's declared runtime QE
 
 A diagnostic Native2 oracle under strace did not satisfy the TSC contract (97.86 s, `tsc-early` before/after); no workload qualification is credited to that failure, and no cause is assigned to tracing or the memory backend alone. The same configuration without diagnostic tracing passed the existing real Native2 BusyBox/virtio/observer oracle in 17.07 s, with the original clock checks. Raw results are `results/live-scope/native2/shared-ram-native-oracle` and `shared-ram-native-oracle-untraced`. The configured 16,384 MiB size is unchanged and QEMU receives `memory-backend-file` with `share=on`; no preallocation option was added.
 
-The actual trace records a 17,179,869,184-byte `MAP_SHARED|MAP_FIXED` mapping of the temporary regular-file backend. A live observation recorded 23,120 KiB anonymous RSS, 401,100 KiB file RSS and 387,305,472 allocated backing bytes, while the file's logical size was 16 GiB and its link count was zero. The observed mapping is retained in `observed-mappings.json`; the trace confirms the backing file is unlinked and held by the running QEMU. This establishes the resource class and a real native workload result, not a complete replacement transaction or full-input peak. The actual backing inode allocation, existing 5.196 GB input disk and staging footprint remain subject to the lane's 15 GB node-scratch budget during the next same-image complete run. No second transport, archive reader, resource cap or persistent helper was introduced.
+The actual trace records a 17,179,869,184-byte `MAP_SHARED|MAP_FIXED` mapping of the temporary regular-file backend. A live observation recorded 23,120 KiB anonymous RSS, 401,100 KiB file RSS and 387,305,472 allocated backing bytes, while the file's logical size was 16 GiB and its link count was zero. The observed mapping is retained in `observed-mappings.json`; the trace confirms the backing file is unlinked and held by the running QEMU. This establishes the resource class and a real native workload result, not a complete replacement transaction or full-input peak. The actual backing inode allocation, existing 5.196 GB input disk and staging footprint remain subject to the workstream's 15 GB node-scratch budget during the next same-image complete run. No second transport, archive reader, resource cap or persistent helper was introduced.
 
 
 Scope retired the second terminal failed run's node-local input archive, preserving the canonical packed corpus, entries, typed catalog, images and pushed failure receipts. The actual `results/live-scope/native2/corrected-direct-full/input-disk-retirement.json` receipt, written 2026-11-04T05:24:10.245024+00:00, records 5,196,251,136 allocated node bytes reclaimed, 0 PVC bytes, one link and no open references. This archive's allocated retirement is 4,096 bytes smaller than the earlier archive and is counted at its own observed size. Cumulative allocated node retirement becomes 11,378,544,640 bytes; cumulative allocated PVC retirement stays 77,125,124,096 bytes. This cleanup provides no replacement/restoration evidence; the next full transaction remains the owner's pending run.
@@ -676,7 +676,7 @@ this attempt admits no live-replaceable measurement value.
 
 The last actual resource sample, at 08:05:32, had 8,827,944,960 allocated bytes
 in the 16 GiB logical RAM file and 5,196,242,944 allocated bytes in the input
-archive. All inventoried lane node storage totalled 14,040,858,624 bytes,
+archive. All inventoried workstream node storage totalled 14,040,858,624 bytes,
 within the 15 GB budget; available memory was 19 GiB and the old cgroup OOM
 counter was 6. The new container's counter is a different epoch. Automatic
 scratch loss is credited as no cleanup. Typed reads saw the BPF ID allocation
@@ -733,7 +733,7 @@ gitlink remains there until the kernel commit has been pushed successfully.
 
 The operator held complete transactions and guests above 8 GB until the current
 rung 3 and rung 4 both have terminal A receipts in the existing function ledger,
-or the coordinator confirms a second machine. This investigation starts from
+or the maintainer confirms a second machine. This investigation starts from
 the three interrupted complete Native2/AOT5 attempts; it launches no fourth full
 transaction. The source observations and their classification are retained in
 `results/live-scope/current-rungs/retained-memory-summary.json`.
@@ -912,7 +912,7 @@ the previous 632-row Source checkpoint is incomplete and cannot resume alone.
 The retirement selected 274,070 regular files and released **19,195,543,552
 allocated file bytes**, excluding external hardlinks and uncounted directory
 blocks. During that interval volume free space increased from 9,123,753,984 to
-28,435,324,928 bytes (**19,311,570,944 net bytes gained**). Concurrent lane
+28,435,324,928 bytes (**19,311,570,944 net bytes gained**). Concurrent workstream
 activity means net free-space change is distinct from attributed file release.
 After the finite run it was 27,597,660,160 bytes. This adds to the previous
 85,997,686,784 PVC bytes for 105,193,230,336 cumulative explicit allocated file
@@ -948,7 +948,7 @@ For the retained packed finite case, the existing invocation is:
 ```sh
 EBPFOS_LIVEAOT_INPUTS=/workspaces/LIVEAOT-inputs/native2-live/finite-packed \
 EBPFOS_LIVEAOT_CONFIG=experiments/aot/liveaot/current-rungs/finite-aot5.json \
-/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest \
+python3 -m pytest -q --guest \
   --guest-results=results/live-scope/current-rungs/finite-aot5-33-packed-next \
   'runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]'
 ```
@@ -1369,7 +1369,7 @@ status snapshots and comparison are in
 All jobs are terminal and own scratch was removed: 9846784 allocated
 regular-file bytes reclaimed from `/var/tmp`, zero PVC file bytes reclaimed.
 The tested loader replaces the existing durable finite loader; the current
-finite input sets are unchanged. Corrected rung3 remains coordinator-paused
+finite input sets are unchanged. Corrected rung3 remains maintainer-paused
 and rung4 A remains pending, so no complete transaction or guest above 8 GiB
 was started. These 31 physical entries do not establish the M4 C-definition
 count: paired original all-copy evidence and the coherent full transaction
@@ -1697,7 +1697,7 @@ This closes the finite publication/rollback blocker. It does not establish
 all-copy C-definition coverage, a complete-image M4 number, per-scope
 selection on the full rung images, or complete-transaction peak memory. The
 previous retained phase analysis still supplies sampled lower bounds, not a
-true full peak. Corrected A3 remains coordinator-stopped/pending and A4 was
+true full peak. Corrected A3 remains maintainer-stopped/pending and A4 was
 in full admission/export at this step's initial observation; the whole-image
 and above8GiB-guest hold remains in force.
 
@@ -1953,7 +1953,7 @@ The production whole-kernel build-native-linkage command also passes in
 largest child was711888KiB. These are finite host observations, not aggregate
 or guest/full-transaction memory peaks. The retained full-attempt phase-memory
 lower bounds remain unchanged; no complete transaction or guest above8GiB was
-started. Corrected4 now has terminal A; corrected3 remains coordinator-paused,
+started. Corrected4 now has terminal A; corrected3 remains maintainer-paused,
 so the complete-transaction hold remains.
 
 This qualifies a shared native producer fix, not repaired publication on the
@@ -2264,7 +2264,7 @@ not establish the killed transactions true peak.
 The existing positive header-layout/native-reader KVM test passes89.31s on the
 ABI-correct rebuilt native image. It exercises the actual import and current
 field layout. The committed qualification recipe now runs directly without a
-shared test lock, as directed by the operator. The current profile rebuilt
+shared test lock, as directed by the maintainer. The current profile rebuilt
 kop-bindings and assembly after NORULE deleted their stale refusal. The existing
 cache-policy host case also passes0.71s; the supported read-only cache policy
 avoids optional large cache writes without introducing a quota or new check.
@@ -2340,7 +2340,7 @@ Linux's x86 decoder uses GNU typeof. Commit42dc49b571 restores GNU extensions
 for that existing target. The retry exposed uncaptured declared test sources
 outside the fixed capture glob. Commita736722d828 makes the existing tool()
 source loop capture each declared source directly. Both fixes preserve other
-lanes' CMake edits and add no guards. The subsequent retry configures CMake and
+workstreams' CMake edits and add no guards. The subsequent retry configures CMake and
 builds the decoder successfully, then reaches the production AOT linker.
 
 That linker now fails on an additional export named
@@ -2429,7 +2429,7 @@ Next is the complete matching Source/AOT preparation and then one complete
 transaction without the test lock when at least12GB is available. The old full
 Source compilation belonged to a different, refusal-containing Native cohort
 and cannot establish this number. At closure the node reports8GB available;
-no larger job was started below the operator's floor. The full-image and
+no larger job was started below the maintainer's floor. The full-image and
 per-scope results remain pending.
 
 
@@ -2558,7 +2558,7 @@ parent did not exist; creating that data directory allowed the unchanged test
 to run. Raw receipts are under results/live-scope/current-rungs/source-worker-stream.
 The final retry sampled RSS44929024 bytes; the interrupted receipt sampled
 RSS27295744 bytes. These tiny controls do not establish a whole-image peak
-or explain the operator-reported17.7GB Python victims at06:17/06:28UTC.
+or explain the maintainer-reported17.7GB Python victims at06:17/06:28UTC.
 The Workspace cannot read dmesg, and no retained host-PID mapping identifies
 those victims as LIVE. Attribution remains unknown.
 
@@ -2802,6 +2802,6 @@ cohort; that historical record remains available.
 Job 58 stopped before guest launch because test_rung.py evaluated
 recipe['inputs'] even with aot_image already present. The experiment recipe
 now supplies inputs and the unchanged generated boot workload. The tool-side
-setdefault default-expression issue is left with the coordinator. This result
+setdefault default-expression issue is left with the maintainer. This result
 establishes these configured A/B checks, not execution of every compiled body
 or the filesystem/container scope row.

@@ -1,6 +1,6 @@
 # p-guest-lifecycle-20261012.tar.gz
 
-Recorded 2026-10-10 from `results/p-guest-lifecycle-20261012.tar.gz`. Run date 2026-10-12 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/p-guest-lifecycle-20261012.tar.gz`. Run date 2026-10-12 (name); workstream P. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -12,7 +12,7 @@ From [archive/experiments/p-inline-asm/guest-lifecycle-20261012.md](../../archiv
 > after publication). Key CSV,
 > launcher inventory.
 >
-> The coordinator reported 23 orphaned guests, 28–62 minutes old, about 20 GB
+> The maintainer reported 23 orphaned guests, 28–62 minutes old, about 20 GB
 > held, and 16 single-process OOM kills in an hour. Those incident counts are
 > operator evidence, not independently reproduced here.
 

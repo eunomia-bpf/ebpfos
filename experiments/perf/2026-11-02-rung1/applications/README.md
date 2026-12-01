@@ -55,7 +55,7 @@ cp /var/tmp/ebpfos-perf-tool-20261102/perf /workspaces/perf-inputs/2026-11-02-ru
 strip --strip-debug /workspaces/perf-inputs/2026-11-02-rung1/applications/perf
 ```
 
-Delete the rebuildable object tree after the build exits and no reader uses it. Retain small output/rc/clock/counter/trace receipts. The fresh build and all diagnostics occur after the coordinator's pause; the clean application data completed before it. Profiling-capability failures are recorded literally and are not successful application comparisons.
+Delete the rebuildable object tree after the build exits and no reader uses it. Retain small output/rc/clock/counter/trace receipts. The fresh build and all diagnostics occur after the maintainer's pause; the clean application data completed before it. Profiling-capability failures are recorded literally and are not successful application comparisons.
 
 Corpus/oracle/tree regeneration recipe (the retained input directory is the current passing record):
 

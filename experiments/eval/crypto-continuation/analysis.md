@@ -1,6 +1,6 @@
 # Protected cryptographic state on ordinary kernel code
 
-**Eight primary KVM boots complete**, plus the retained initial failed native diagnostic. WK resumed six arms after EV's two-control handoff: no further lane or link was awaited. The real libsodium client performs secretbox encryption/authentication/decryption with persistent protected key, nonce and counter state. It broadens the earlier memory-update client to cryptographic work at64/1024/16384-byte payloads. The existing full-C proposal changes ordinary `mm/vma.c:is_mergeable_anon_vma`, which has no extension hook. The other338 compiled source/authority pairs are unchanged in this339-entry research cohort; it adds0 links to WK's separately measured343-entry runtime.
+**Eight primary KVM boots complete**, plus the retained initial failed native diagnostic. WK resumed six arms after EV's two-control handoff: no further workstream or link was awaited. The real libsodium client performs secretbox encryption/authentication/decryption with persistent protected key, nonce and counter state. It broadens the earlier memory-update client to cryptographic work at64/1024/16384-byte payloads. The existing full-C proposal changes ordinary `mm/vma.c:is_mergeable_anon_vma`, which has no extension hook. The other338 compiled source/authority pairs are unchanged in this339-entry research cohort; it adds0 links to WK's separately measured343-entry runtime.
 
 | OSDI question | Actual result | Small key data |
 |---|---|---|

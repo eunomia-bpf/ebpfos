@@ -46,7 +46,7 @@
       "passes": "ea3520f674^",
       "scope": "TEST supplied baseline attribution; COMPILER did not repeat those baseline runs."
     },
-    "host_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tools/eval/whole_image/test_publication.py tools/eval/whole_image/test_publication_git.py tools/eval/whole_image/test_owned_rows.py",
+    "host_command": "python3 -m pytest -q tools/eval/whole_image/test_publication.py tools/eval/whole_image/test_publication_git.py tools/eval/whole_image/test_owned_rows.py",
     "host_raw": "results/asm/publication-dirty-divergence-reconciliation-unit.log",
     "guest_setup": {
       "files": {

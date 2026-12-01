@@ -1,6 +1,6 @@
 # v-numeric-index-readers-20261011.tar.gz
 
-Recorded 2026-10-10 from `results/v-numeric-index-readers-20261011.tar.gz`. Run date 2026-10-11 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/v-numeric-index-readers-20261011.tar.gz`. Run date 2026-10-11 (name); workstream V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

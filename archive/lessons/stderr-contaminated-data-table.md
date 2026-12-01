@@ -20,7 +20,7 @@ Expanding only existing archive inputs avoids this observed missing-glob diagnos
 
 ## Decision and rule location
 
-The retained orchestration kept diagnostics outside numeric IDs and restored no Python source/IR/ELF generator. [AGENTS.md honest failures](../../AGENTS.md), [Design Compilation and Measurement](../../docs/design.md) and [product generators](product-generators.md) own that boundary. The observed stream contamination was repaired. [Whole canonical handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [Python boundary record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/PRODUCT-PYTHON.md).
+The retained orchestration kept diagnostics outside numeric IDs and restored no Python source/IR/ELF generator. [CONTRIBUTING.md](../../CONTRIBUTING.md), [Design Compilation and Measurement](../../docs/design.md) and [product generators](product-generators.md) own that boundary. The observed stream contamination was repaired. [Whole canonical handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [Python boundary record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/PRODUCT-PYTHON.md).
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # sc-record-instance-effects-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/sc-record-instance-effects-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC; stored allocation 4,730,880 bytes.
+Recorded 2026-10-10 from `results/sc-record-instance-effects-20261010.tar.gz`. Run date 2026-10-10 (name); workstream SC; stored allocation 4,730,880 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc record instance effects 20261010. The commands, tables and diagnostics below define the recoverable scope.
 

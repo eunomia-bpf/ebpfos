@@ -8,7 +8,7 @@ Job1305/trial1795518178697583693 reads the frozen prepared provider map and
 per-unit inputs.json/provider-units records, using32 parallel readers. It
 also includes the pair instrumentation's explicit bpf_trace_vprintk native
 declaration. The request file is written at the requested local location,
-/workspaces/.agent-state/coordinator/units-request.txt, one exact units/<dir>
+/workspaces/.agent-state/maintainer/units-request.txt, one exact units/<dir>
 per line, preserving any earlier requests. No image/compiler/producer runs;
 CC/LD/AR0/0/0 and guest0. Returncode0,0.64s.
 

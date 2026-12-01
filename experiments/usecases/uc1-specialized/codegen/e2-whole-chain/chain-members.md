@@ -1,6 +1,6 @@
 # The chain is seven functions, and the spills are 26, not 76
 
-## An error this lane introduced
+## An error this workstream introduced
 
 Four reports said the read chain pays "76 extra stack stores, 45 of them in
 `filemap_read`", and one note sized a cheaper package as "a shorter inlined
@@ -70,7 +70,7 @@ Changes:
 
 ## The lesson worth recording
 
-Function lists in this lane were written by hand and never checked against
+Function lists in this workstream were written by hand and never checked against
 the entry's own source-origin record. `entries.json` carries the reachable
 set; anything measuring "the chain" should derive it from there. The commands
 in this directory can be given any list, so the fix is which list is passed.

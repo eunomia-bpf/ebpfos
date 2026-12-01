@@ -20,7 +20,7 @@ These alternatives concern valid IR and Linux source retention, with no change t
 
 ## Decision and rule location
 
-The [C++ extraction/linking code](../../tools/componentizer/component_link/link.cpp) excludes source retention globals after selecting members and entries. [Design Compilation](../../docs/design.md) owns source closure, and [AGENTS.md](../../AGENTS.md) owns honest compiler/verifier evidence. The fixture's invalid-linkage problem is repaired; complete compiled Linux closure, stock admission and eBPF BusyBox boot remain open. No new runtime registration rule follows.
+The [C++ extraction/linking code](../../tools/componentizer/component_link/link.cpp) excludes source retention globals after selecting members and entries. [Design Compilation](../../docs/design.md) owns source closure, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest compiler/verifier evidence. The fixture's invalid-linkage problem is repaired; complete compiled Linux closure, stock admission and eBPF BusyBox boot remain open. No new runtime registration rule follows.
 
 ## Notice it early
 

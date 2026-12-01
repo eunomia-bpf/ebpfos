@@ -30,9 +30,9 @@ Injected callbacks cheaply expose FD leaks and stage ordering without perturbing
 
 ## Decision and rule location
 
-[Design P4/P5 and replacement](../../docs/design.md) owns Linux state, typed exports and atomic replacement; [AGENTS.md](../../AGENTS.md) keeps runtime policy in compiled components and stock verification unchanged. These hand-written native/BPF experiments are retired; their bounded results are not a compiled switching proof.
+[Design P4/P5 and replacement](../../docs/design.md) owns Linux state, typed exports and atomic replacement; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps runtime policy in compiled components and stock verification unchanged. These hand-written native/BPF experiments are retired; their bounded results are not a compiled switching proof.
 
-The September transaction marker is bounded here to the properties its runner actually checks. Current atomic replacement remains open in this record; [AGENTS.md Execution evidence](../../AGENTS.md) owns honest executed scope, and [design Replacement](../../docs/design.md) owns coherent publication and old-call lifetime.
+The September transaction marker is bounded here to the properties its runner actually checks. Current atomic replacement remains open in this record; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest executed scope, and [design Replacement](../../docs/design.md) owns coherent publication and old-call lifetime.
 
 ## Notice it early
 

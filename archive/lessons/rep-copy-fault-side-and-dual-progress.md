@@ -52,7 +52,7 @@ implementation or performance gain was measured.
 ## Decision and rule location
 
 The prototype stays under experiments. [Design Compilation and KOperations](../../docs/design.md)
-owns source fidelity; [AGENTS.md](../../AGENTS.md) owns execution evidence.
+owns source fidelity; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence.
 The existing word-to-byte bound, pointer proof and exception-type obligations
 remain in force. This result supplies real read/write fault observations,
 not a new verifier rule or completed kernel compiler lowering.

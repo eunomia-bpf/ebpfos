@@ -18,7 +18,7 @@ The CSV has one ranked source-family row per family, one row per target, and an 
 - Main-module MC inventory exits 0 in 30.421 s, peak RSS 1,363,820 KiB. It sees 32,401 sites, 32,362 decoded sites, 31 MC parse failures and 8 empty-template indirect-constraint failures. PI and extracted network/filesystem target inventories also exit 0. Streaming original-IR collection and target extraction peak at 1,980,840 KiB; the target/PI MC runs peak at 164,652 KiB. These are host diagnostics, not KVM acceptance.
 - Exact asm/constraint strings join the raw inventory and source owners. Validation caught LLVM's escaped backslashes in exception-table macros; the join was corrected, and every one of the seven literal-byte failure forms now matches its exact reported site count.
 
-Raw receipts: `results/kops-20261104-census/` (`inputs.json`, `mc-status.json`, `mc.stderr`, `catalog.*`, `lower-status.json`, `lower.stderr`). Compact reusable data: `/workspaces/kops-inputs/` (`native49-source-mc.json`, `pi-*-mc.json`, `rung*-targets-mc.json`, `literal-mc.json`, `source-sites-*.json.gz`, `definitions.json`, `target-source-bodies.json`, `census-data.json`, `existing-family-map.json`). Original source modules are reused in place. Own generated target BC and scratch are retired after publication; no other lane input is removed.
+Raw receipts: `results/kops-20261104-census/` (`inputs.json`, `mc-status.json`, `mc.stderr`, `catalog.*`, `lower-status.json`, `lower.stderr`). Compact reusable data: `/workspaces/kops-inputs/` (`native49-source-mc.json`, `pi-*-mc.json`, `rung*-targets-mc.json`, `literal-mc.json`, `source-sites-*.json.gz`, `definitions.json`, `target-source-bodies.json`, `census-data.json`, `existing-family-map.json`). Original source modules are reused in place. Own generated target BC and scratch are retired after publication; no other workstream input is removed.
 
 ## Largest families in the rejected class
 
@@ -99,7 +99,7 @@ Thirteen targets originally first reject on `native_sequence`; four first reject
 `census.csv` records source existence and exact module locations, not a per-instance soundness verdict. Width, operand ABI, flags, atomicity, memory/field authority, context, CPU feature, exception continuation, and real image BTF binding remain separate obligations.
 
 - `kernel/kernel/ebpfos/koperation_percpu_reads.h` emits one GS load, including the selected original field offset; `percpu_arithmetic.c`, `percpu_stores.c`, `percpu_xadd.c`, and `percpu_cmpxchg.c` already provide the adjacent families. Extend those modules; do not create a new per-function implementation.
-- `koperation.c`, `locked_bits.c`, and `locked_xchg.c` already cover selected atomic/bit widths and results. Many older `atomic32/64`, XADD and flag-return recipes include argument/result bookkeeping instructions. A family name or descriptor match does not establish the operator's one-emitted-opcode requirement.
+- `koperation.c`, `locked_bits.c`, and `locked_xchg.c` already cover selected atomic/bit widths and results. Many older `atomic32/64`, XADD and flag-return recipes include argument/result bookkeeping instructions. A family name or descriptor match does not establish the maintainer's one-emitted-opcode requirement.
 - `irq_restore_if` emits MOV/TEST/JE/STI (12 bytes); the buffer MOV recipes emit 43-49 bytes including dynamic bounds checks and LFENCE. They cannot be credited as compliant single-instruction KOperations merely because they have that name. `opcode-manifest.tsv` separately exposes source-instruction bytes and emitted native recipes; PUSHF, CLI, STI, CPUID and other recipes also need operation-by-operation review before reuse.
 - A normal or patched CALL belongs to existing typed-call, static-call binding and machine-context lowering. An opaque universal CALL KOperation would not establish its callee protocol. Existing `fault_call` exception annotation is a separate mechanism.
 - Pure bit scans/arithmetic/ordinary memory operations with an eBPF meaning should use the existing compiler. Only effects without that meaning need the per-opcode KOperation proof. Native source bytes remain valid trusted-tier fallback, and normal verifier rejection must preserve that tier.
@@ -112,13 +112,13 @@ To distinguish source incidence from actual residual lowering, a diagnostic ran 
 
 Consequently the CSV gives an auditable source census of the real rejected class, including existing-operation coverage, but does not pretend to identify the independently causal opcode or an exact post-lowering residual count. That attribution and admission delta require the Step 3 production lowering and Step 4 current-main replay. No new KVM acceptance, verified-function gain, full-image `native_sequence` count, or six-number measurement is asserted here. No `tools.eval measure` was run.
 
-## Implementation order and lane separation
+## Implementation order and workstream separation
 
 1. Start vertically with the targets: reuse runtime-constant capture/binding for the patched MOV; bring up existing matching-image operation bindings and audit the GS load/arithmetic families. Their large overlapping class incidence makes them higher value than isolated system opcodes. The census does not require a new per-function annotation or inserted check.
 2. Continue through existing exact-width locked/atomic and UD2 modules as their soundness records and native-vs-KVM tests establish the emitted single instruction. Ordinary bit/branch/arithmetic lowering and native CALL contracts retain their existing modules.
 3. After a family lands, run the authorized current-main class/target replay and report actual native_sequence refusals, newly verified bodies, and the next barrier per target. Source incidences are not promised gains.
 
-Checked VERIFY's source-contract/current-task and sample work (`4c7e314986`, `6b34155724`, `f571ae57a4`), VPOINTER's enclosing/storage changes (`d21e827f75`, `3141033415`) and active composed replay inputs, and ADMIT's original write-scope changes (`c12b1f3236`, `6cf9df8171`). Their existing work remains in place. This commit changes only this analysis and its static CSV; no compiler, verifier, JIT, kernel config, design file or other lane edit is included. It is the requested census-first commit before implementation.
+Checked VERIFY's source-contract/current-task and sample work (`4c7e314986`, `6b34155724`, `f571ae57a4`), VPOINTER's enclosing/storage changes (`d21e827f75`, `3141033415`) and active composed replay inputs, and ADMIT's original write-scope changes (`c12b1f3236`, `6cf9df8171`). Their existing work remains in place. This commit changes only this analysis and its static CSV; no compiler, verifier, JIT, kernel config, design file or other workstream edit is included. It is the requested census-first commit before implementation.
 
 ## Step 3a: retain original runtime-patch dependencies (2026-11-04)
 
@@ -141,7 +141,7 @@ Small results are in [runtime-mov-results.csv](runtime-mov-results.csv). Raw com
 
 The KVM image uses the pre-existing prepared fixture source `/workspaces/ebpfos-p-inputs/c4/record-result-source` and its recorded `/workspaces/ebpfos-p-inputs/c4/record-image/config`, built through `tools/compiler.py whole-kernel build-source-image`. That fixture profile already enables KOperations; this is **not** acceptance of a current-main kernel or a production rung with the option enabled. An initial minimal-profile build failed at BTF generation (`missing original code symbol cpuidle_play_dead`); reusing the matching recorded fixture profile built successfully. System Python lacked pytest; the existing Workspace test venv supplied it. An early fixture string escaping error and an already-updated cached extractor were excluded from the controlled result; the final comparison uses a raw IR string and an explicit pre-change-source build.
 
-Before the kernel build, available memory exceeded 12 GiB. When it later fell below that threshold, only this lane's build processes were paused and resumed after availability recovered; no foreign job was stopped. The lane's completed scratch was below 1 GiB and is removed after publication; reusable inputs are below 0.1 GiB. No other lane's scratch is removed.
+Before the kernel build, available memory exceeded 12 GiB. When it later fell below that threshold, only this workstream's build processes were paused and resumed after availability recovered; no foreign job was stopped. The workstream's completed scratch was below 1 GiB and is removed after publication; reusable inputs are below 0.1 GiB. No other workstream's scratch is removed.
 
 Shared-main validation head was `9cbf87b17e65ed90f75a8cb311123c9aa824e2cb`; compiler builds included the already present shared-tree drafts, while the controlled comparison held those other dependencies fixed. Only the KOPS extraction hunks, its two existing test cases and this record/CSV belong to this change. VERIFY/native-memory-contract hunks in `batch_units.cpp`, ADMIT's staged files and the foreign kernel changes are excluded. VPOINTER's latest E9 record (`348879c0de`) is separate. **Current-main native_sequence count, newly verified functions and all targets' next verifier barriers remain unmeasured until Step 4 replay.** The original 4,956 census must not be reported as a fresh count or a zero-gain result.
 
@@ -158,7 +158,7 @@ The original CALL-family incidence is 1,443 Native49 `native_sequence` roots. In
 
 There is no `__SCT__` operand or `.static_call_sites` record in these CALL sites. The templated IRQ handler operand is not evidence of a static call. Static calls elsewhere in the source and source-graph callees are outside this own-asm classification. This follow-up is source evidence, not a residual census after CPU-feature selection or an E9 load result.
 
-The largest component is therefore the existing preemption CALL boundary, rather than an unimplemented universal CALL opcode descriptor. `native_set/call_declarations.h` already restores a missing registered void(void) declaration only when the original image prototype and RSP transport match; it deliberately leaves machine state, DF, stack, register outputs and memory effects to the normal CALL machinery. `component_link/constant_text_variants.cpp` already reads alternatives/static-call records. Ordinary configured alternatives, typed native-call contracts, uaccess exception continuations and IRQ stack state must be handled by those existing compiler/context modules. A CALL descriptor that ignores its callee effects would not establish the stated semantics. No descriptor, function-specific case, runtime instruction or product configuration is added by this follow-up. The coordinator's requested KOperations-on E9 replay supplies next-barrier evidence separately; no admission is inferred from this source table.
+The largest component is therefore the existing preemption CALL boundary, rather than an unimplemented universal CALL opcode descriptor. `native_set/call_declarations.h` already restores a missing registered void(void) declaration only when the original image prototype and RSP transport match; it deliberately leaves machine state, DF, stack, register outputs and memory effects to the normal CALL machinery. `component_link/constant_text_variants.cpp` already reads alternatives/static-call records. Ordinary configured alternatives, typed native-call contracts, uaccess exception continuations and IRQ stack state must be handled by those existing compiler/context modules. A CALL descriptor that ignores its callee effects would not establish the stated semantics. No descriptor, function-specific case, runtime instruction or product configuration is added by this follow-up. The maintainer's requested KOperations-on E9 replay supplies next-barrier evidence separately; no admission is inferred from this source table.
 
 ## KOperations-on E9 replay (2026-11-04)
 
@@ -224,13 +224,13 @@ An earlier preparation attempt selected the prior frontend-only directory withou
 
 The six new sample binding failures and three target binding failures all name `__ebpfos_captured_runtime_ptr_USER_PTR_MAX`. The new test image has the original USER_PTR_MAX symbol in BSS but lacks the captured cell. The existing storage binder reports **runtime capture is not immutable after boot**, then preserves an address-only relocation; libbpf cannot resolve that capture symbol. Reading the mutable USER_PTR_MAX instead would not establish the patched immediate semantics and is not done. The next capture work must reuse the existing native runtime-constant preparation and its original patch-point capture, rather than granting a mutable-source view or adding a per-function exception. The earlier 4096-comparison capture test used a prepared fixture image that has those native cells; it does not establish their presence in this E9 image.
 
-The remaining target barriers separate naturally into the existing lanes: Native contracts (VERIFY), pointer/storage views (VPOINTER), and field-write authority (ADMIT). This replay supplies their concrete successors; it does not implement competing contracts. Existing legacy KOperation recipes still need the per-operation single-instruction/soundness review identified above. Merely enabling them and obtaining verifier receipts is not that proof.
+The remaining target barriers separate naturally into the existing workstreams: Native contracts (VERIFY), pointer/storage views (VPOINTER), and field-write authority (ADMIT). This replay supplies their concrete successors; it does not implement competing contracts. Existing legacy KOperation recipes still need the per-operation single-instruction/soundness review identified above. Merely enabling them and obtaining verifier receipts is not that proof.
 
 This is the requested bounded E9 replay, **not** a replay of all 4,956 original native-sequence roots or a whole-image six-number measurement. No new whole-class count or `tools.eval measure` result is asserted. Native is zero in this bounded load cohort; the 42 sample and three target binding failures remain pipeline bugs, not trusted or Native successes.
 
 ### Resources and retained evidence
 
-Before the native build, 22 GiB was available. Only this lane's preparation process was paused when shared availability fell, then resumed after at least 12 GiB returned. The final native link's sampled availability stays at or above 12 GiB. Kernel build/preparation takes 3764.384 s and peak child RSS is 3557576 KiB; final replay of the prepared objects takes 261.179 s. Raw logs and deciding compressed receipts remain under `results/kops-e9-20261104/`. Reusable image/compiler/unit inputs are under `/workspaces/kops-inputs/e9-kops-20261104/`. Finished owned native build and temporary source outputs are removed; other lanes' caches, scratch and staged edits are preserved.
+Before the native build, 22 GiB was available. Only this workstream's preparation process was paused when shared availability fell, then resumed after at least 12 GiB returned. The final native link's sampled availability stays at or above 12 GiB. Kernel build/preparation takes 3764.384 s and peak child RSS is 3557576 KiB; final replay of the prepared objects takes 261.179 s. Raw logs and deciding compressed receipts remain under `results/kops-e9-20261104/`. Reusable image/compiler/unit inputs are under `/workspaces/kops-inputs/e9-kops-20261104/`. Finished owned native build and temporary source outputs are removed; other workstreams' caches, scratch and staged edits are preserved.
 
 ### Publication correction
 
@@ -314,7 +314,7 @@ barriers is fully explained by five functions whose old first barrier was
 binding: `devkmsg_read`, `put_timespec64`, `amd_e400_c1e_apic_setup`,
 `environ_read`, `futex_wait_multiple_setup`. The original five survive too.
 The target increase is the newly exposed `cp_new_stat`. These are deeper
-barriers, not newly introduced assembly. The coordinator's earlier KOP-off
+barriers, not newly introduced assembly. The maintainer's earlier KOP-off
 E9 reference was 71 sample and 13 target native-sequence barriers; that is a
 historical checkpoint, not a controlled estimate of one patch's effect.
 
@@ -365,7 +365,7 @@ was OOM-killed at 08:13:28 UTC while the KOPS link had already been paused
 since 08:10:46 UTC. The volatile scratch disappeared; source, compiler and
 logs survived. Existing Workspace bootstrap restored the same LLVM 18.1.3.
 Recovery used standard Kbuild and retained completed native link inputs; no
-Workspace, credential or other lane was restarted by KOPS.
+Workspace, credential or other workstream was restarted by KOPS.
 
 A concurrent, uncommitted native-contract hook appeared in the shared producer
 file while the fix was being prepared. Its working edits were left intact.
@@ -506,7 +506,7 @@ reproduces the error: the original alias reports `same=1`, while the imported
 declarations report `same=0`. The earlier structural/KVM controls did not
 exercise that equality and therefore did not establish this property.
 
-Only this lane's preparation/replay processes were stopped, and their
+Only this workstream's preparation/replay processes were stopped, and their
 intermediate inputs and logs were retained. No canonical E9 load receipt had
 been produced. No native image, Workspace, credential, peer process or peer
 working edit was changed. Whether a peer used this intermediate source
@@ -653,7 +653,7 @@ legacy compound descriptors wholesale is not justified by this result.
 Against the fixed older-image control `74b6e0b3ba`, one binding failure advances:
 `bpf_validate_kop_proof_seq` now loads in the trusted tier and next stops at
 `callx requires a non-NULL trusted BTF function pointer`. This is a composed-main
-measurement; it does not isolate KOPS changes from other lanes' landed work.
+measurement; it does not isolate KOPS changes from other workstreams' landed work.
 
 The exact-main image retained 22,355 real LLVM function definitions in its
 144,165,220-byte paired source module. Assembly input selection uses the
@@ -673,13 +673,13 @@ This step changes compiler transport; no new opcode descriptor was added and
 no new single-opcode conformance claim is made for a legacy descriptor.
 The unsound intermediate alias-declaration change `fa9343068a` was corrected
 forward by `a1259a3772`; final inputs use the correction. Use of that intermediate
-commit by other lanes is unknown.
+commit by other workstreams is unknown.
 
 Raw commands and complete load rows are under
 `results/kops-e9-main-kernel-20261104/`. Actual object/IR load inputs are retained
 under `/workspaces/kops-inputs/e9-call-main-kernel-20261104/loaded-inputs`.
 The three owned scratch trees and superseded extraction/preparation outputs
-were deleted after all owned jobs ended; no other lane's path was removed.
+were deleted after all owned jobs ended; no other workstream's path was removed.
 `e9-call-main-results.csv` gives every function's next barrier and
 `e9-call-main-config.json` records versions, all five receipts and cleanup.
 
@@ -858,7 +858,7 @@ The 271 actual loaded `program.o`/`load.bc` pairs are retained under
 (240,737,484 bytes). The entire owned `/var/tmp` scratch,
 extracted units, intermediate assembly IR and temporary export packages were
 removed after all jobs ended. Total `/workspaces/kops-inputs` is
-8,861,468,493 bytes, below the operator's 15 GB bound.
+8,861,468,493 bytes, below the maintainer's 15 GB bound.
 
 ### Ordinary faulting MOV stores (2026-11-04)
 

@@ -18,7 +18,7 @@ Per-operation hashes keep logs small and catch many errors, including the observ
 
 ## Decision and rule location
 
-The recorded byte-observation limit was repaired by full stream records and seeded payloads. [Design Measurement](../../docs/design.md) owns the separately run native Linux oracle; [AGENTS.md Execution evidence](../../AGENTS.md) owns execution scope and compressed raw evidence with pushed analysis/CSV before deletion. The old route adapters are historical. Full source behavior across untested inputs remains **open**; passing native comparator controls does not establish compiled-component correctness. [Historical repair](https://github.com/eunomia-bpf/ebpfos/commit/86a05f5fe5ef317f3103fdd51cfa3bef53244f73), [oracle boundary lesson](workload-oracle-boundaries.md).
+The recorded byte-observation limit was repaired by full stream records and seeded payloads. [Design Measurement](../../docs/design.md) owns the separately run native Linux oracle; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution scope and compressed raw evidence with pushed analysis/CSV before deletion. The old route adapters are historical. Full source behavior across untested inputs remains **open**; passing native comparator controls does not establish compiled-component correctness. [Historical repair](https://github.com/eunomia-bpf/ebpfos/commit/86a05f5fe5ef317f3103fdd51cfa3bef53244f73), [oracle boundary lesson](workload-oracle-boundaries.md).
 
 ## Notice it early
 

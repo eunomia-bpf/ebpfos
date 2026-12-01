@@ -17,7 +17,7 @@ sequence. CPU 0 waits for all three individual flags with acquire loads, or
 for the mode-5 shared count to reach zero, then snapshots all 24 words.
 
 Writers wait for a separate consumption acknowledgment before common SFENCE,
-a B-alias probe, cleanup INVLPG and another B probe. The coordinator resets
+a B-alias probe, cleanup INVLPG and another B probe. The maintainer resets
 only after all four workers finish. Both pages stay allocated throughout;
 workers are joined, the original PTE restored and all CPUs invalidate before
 unmapping/freeing. Requests use shared flags, with no SMP callback API/IPI.

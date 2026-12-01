@@ -22,7 +22,7 @@ A standalone entry for every member simplifies enumeration but adds unused progr
 
 ## Decision and rule location
 
-The planner separated explicit export lookup from membership/ownership reporting. [Design Components and Loading and linking](../../docs/design.md) own typed exports and actual compiled bindings. [AGENTS.md](../../AGENTS.md) prevents a plan from being reported as execution or authority.
+The planner separated explicit export lookup from membership/ownership reporting. [Design Components and Loading and linking](../../docs/design.md) own typed exports and actual compiled bindings. [CONTRIBUTING.md](../../CONTRIBUTING.md) prevents a plan from being reported as execution or authority.
 
 The [repair](https://github.com/eunomia-bpf/ebpfos/commit/1fa79546) separated entry and member metadata, checked internal members too, and excluded all selected members from legacy providers. [Design Loading and linking](../../docs/design.md) owns the current entry/subprogram distinction; historical route publication is retired.
 

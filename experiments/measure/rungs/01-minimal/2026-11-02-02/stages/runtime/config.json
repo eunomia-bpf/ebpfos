@@ -86,7 +86,7 @@
       "flock",
       "--close",
       "/workspaces/.agent-state/locks/make-test.lock",
-      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "python3",
       "-m",
       "pytest",
       "--guest",

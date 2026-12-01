@@ -18,7 +18,7 @@ Rejoin normal completion or explicitly perform the required cleanup at the new b
 
 ## Decision and rule location
 
-The historical selected path released completed symlink state and added a focused functional case. [Design P4, Execution and Verification](../../docs/design.md) owns source effects/lifetimes; [AGENTS.md Product architecture](../../AGENTS.md) prevents restoring a policy-specific native path.
+The historical selected path released completed symlink state and added a focused functional case. [Design P4, Execution and Verification](../../docs/design.md) owns source effects/lifetimes; [CONTRIBUTING.md](../../CONTRIBUTING.md) prevents restoring a policy-specific native path.
 
 ## Notice it early
 

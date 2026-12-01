@@ -735,9 +735,9 @@ Moving proven original static allocas preserves their source lifetime and costs 
 
 ## Decision and rule location
 
-The lifter used static entry storage. [Design P4 and AGENTS.md safety invariant](../../AGENTS.md) require faithful lowering and unchanged limits. Division-by-zero and quotient-overflow fault cases were outside this control and remain separate obligations; 200,000 defined-domain inputs do not prove them.
+The lifter used static entry storage. [CONTRIBUTING.md](../../../CONTRIBUTING.md) require faithful lowering and unchanged limits. Division-by-zero and quotient-overflow fault cases were outside this control and remain separate obligations; 200,000 defined-domain inputs do not prove them.
 
-The C++ ABI clone preserves original static entry storage and leaves conditional/dynamic allocation in place. [Design Compilation](../design.md) and [AGENTS.md Safety invariant](../../AGENTS.md) own faithful lowering and unchanged stock limits. The placement defect was fixed; full source stack/callee admission remains **open**. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
+The C++ ABI clone preserves original static entry storage and leaves conditional/dynamic allocation in place. [Design Compilation](../design.md) and [CONTRIBUTING.md](../../../CONTRIBUTING.md) own faithful lowering and unchanged stock limits. The placement defect was fixed; full source stack/callee admission remains **open**. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
 
 ## Notice it early
 
@@ -797,7 +797,7 @@ Small bodies reduce code size but need not reduce verifier paths. Source-proven 
 
 ## Decision and rule location
 
-[Design Execution and P3/P4](../design.md) own bounded resumable steps; [AGENTS.md](../../AGENTS.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
+[Design Execution and P3/P4](../design.md) own bounded resumable steps; [CONTRIBUTING.md](../../../CONTRIBUTING.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies.
 
 ## Notice it early
 
@@ -922,7 +922,7 @@ proto-pgdat-inlined-steps-20261011/commit.log.gz,1,json_log_field,rc,0
 proto-pgdat-inlined-steps-20261011/commit.log.gz,18,observation,text,create mode 100644 experiments/proto/pgdat-inlined-steps/native-summary.csv
 proto-pgdat-inlined-steps-20261011/px2-loop-proof-work-before.md.gz,7,observation,text,"On 2026-10-10 [8fb4b341](https://github.com/eunomia-bpf/ebpfos/commit/8fb4b341) tested eight fixtures with LLVM 18.1.3/BPF v3 against canonical stock `2d3e88d9f` in KVM. Unconstrained-count, recurrence and sentinel walks (12, 10 and 15 instructions) rejected at 1,000,001 processed instructions. Fixed/clamped counts, right-shifts and bounded retries loaded. Shape fixtures were load-only; accepted cases had named global success, and rejected log tails omitted the named start messages. [The report](../../experiments/proto/loop-shapes/README.md) and `results/proto-loop-shapes-20261010/` retain the logs and state statistics."
 proto-pgdat-inlined-steps-20261011/px2-loop-proof-work-before.md.gz,17,observation,text,"Small bodies reduce code size but need not reduce verifier paths. Source-proven bounds preserve Linux semantics and can reduce proof effort; imposing an arbitrary cap changes operations. Faithful resumable lowering requires continuation state and context, costs runtime/compiler work, and must pass stock checks for each step. Raising budgets or hiding structure violates the invariant. P3/P4/P9 require distinct proof-cost and execution measurements."
-proto-pgdat-inlined-steps-20261011/px2-loop-proof-work-before.md.gz,21,observation,text,"[Design Execution and P3/P4](../design.md) own bounded resumable steps; [AGENTS.md](../../AGENTS.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies."
+proto-pgdat-inlined-steps-20261011/px2-loop-proof-work-before.md.gz,21,observation,text,"[Design Execution and P3/P4](../design.md) own bounded resumable steps; [CONTRIBUTING.md](../../../CONTRIBUTING.md) keeps verifier semantics and budgets unchanged. The fixtures diagnose shapes, not newly admitted Linux bodies."
 proto-pgdat-inlined-steps-20261011/px2-loop-proof-work-before.md.gz,25,observation,text,"Inspect processed instructions, total states and actual terminal diagnostics, rather than judging verification cost from static instruction count."
 proto-pgdat-inlined-steps-20261011/px2-loop-proof-work-before.md.gz,42,observation,text,infinite at 393/390/200 processed instructions. Unfolding the fast branch admits
 proto-pgdat-inlined-steps-20261011/px2-loop-proof-work-before.md.gz,56,observation,text,"fourteen adjacent CSVs retain successful/rejected checks, the earlier exit-value"

@@ -18,7 +18,7 @@ Hardcoded zeros and first IDs are cheap but reject valid Linux/runtime progress.
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md), [design P4/P5/Measurement](../../docs/design.md). The historical assertions were corrected; compiled replacement remains open.
+[CONTRIBUTING.md](../../CONTRIBUTING.md), [design P4/P5/Measurement](../../docs/design.md). The historical assertions were corrected; compiled replacement remains open.
 
 ## Notice it early
 

@@ -42,7 +42,7 @@ Shared `tools/rt.py batch --interface named --guest-jobs 2 --sample-size 1
 --count-only` loads the one emitted member in KVM and reports every refusal.
 Both guests use4GiB and4 vCPUs. Guest staging/boot/execution/export takes27.388s,
 131.45 new links/hour for that bounded interval;host snapshot/preparation and
-report readback are excluded. This is not sustained lane throughput.
+report readback are excluded. This is not sustained workstream throughput.
 [Interval](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/throughput.csv).
 
 Producer BTF is WK runtime358,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0.
@@ -155,5 +155,5 @@ retired after22 exact reader-table readbacks. Inputs,committed analyses/CSVs
 andpublication receipts remain. The output-only replay commands above now
 require the retired bundles anddescribe the pre-retirement state;no complete
 historical output replay remains for either run. Both RT roots remain below3GB.
-No borrowed SDK,compiler,image orother lane's tree is removed.
+No borrowed SDK,compiler,image orother workstream's tree is removed.
 [Retirement](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/retirement.csv).

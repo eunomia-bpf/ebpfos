@@ -1,6 +1,6 @@
 # v-root-graph-complete999-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/v-root-graph-complete999-20261003.tar.gz`. Run date 2026-10-03 (name); lane V; stored allocation 36,765,696 bytes.
+Recorded 2026-10-10 from `results/v-root-graph-complete999-20261003.tar.gz`. Run date 2026-10-03 (name); workstream V; stored allocation 36,765,696 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

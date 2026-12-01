@@ -967,7 +967,7 @@ rolling nodes remain restricted policy instances. They no longer define the
 general selection model or guarantee 1. Original type/layout compatibility,
 complete queued reference ownership, boundary coverage and fresh epochs
 remain application contracts. Full L6 Linux lifecycle integration is still
-open in its lane; it is not inferred from the new formal model. The paper's
+open in its workstream; it is not inferred from the new formal model. The paper's
 `late-rule-selection.tex` names the new checked statements and these limits.
 
 ## Rule decisions across native graph epochs

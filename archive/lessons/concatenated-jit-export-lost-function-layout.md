@@ -31,7 +31,7 @@ Keeping only concatenated bytes gives a smaller report but loses the real addres
 
 ## Decision and rule location
 
-The historical artifact reader now preserves the observed function layout and refuses inconsistent layouts; runtime publication remained **open in that record**. The native-placement/export route is retired, not a new project JIT or code cache. [AGENTS.md](../../AGENTS.md) requires honest identities and prohibits a private JIT/cache; [design compiled runtime](../../docs/design.md) owns real component calls and lifetime. Current complete compiled closure remains **open** in [implementation.md](../../docs/implementation.md), independent of parsing this old export correctly.
+The historical artifact reader now preserves the observed function layout and refuses inconsistent layouts; runtime publication remained **open in that record**. The native-placement/export route is retired, not a new project JIT or code cache. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest identities and prohibits a private JIT/cache; [design compiled runtime](../../docs/design.md) owns real component calls and lifetime. Current complete compiled closure remains **open** in [implementation.md](../../docs/implementation.md), independent of parsing this old export correctly.
 
 ## Notice it early
 

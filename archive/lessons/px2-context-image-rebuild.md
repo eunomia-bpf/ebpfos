@@ -4,7 +4,7 @@ A context-access rejection can be explained by the actual compiled BTF layout ev
 
 ## What happened
 
-On 2026-10-10 the prototype lane recorded the following evidence. This lessons lane did not rerun it.
+On 2026-10-10 the prototype workstream recorded the following evidence. This lessons workstream did not rerun it.
 
 The typed-memory source gained three context fields just after its object was
 built; the image still had a 32-byte context and rejected offset 40. Rebuilding
@@ -23,7 +23,7 @@ Comparing only current source is cheap but misses build timing. Inspecting the e
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns actual compiler/verifier evidence and disk discipline; the prototype build owns matching context source, object and guest layout.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual compiler/verifier evidence and disk discipline; the prototype build owns matching context source, object and guest layout.
 
 ## Notice it early
 

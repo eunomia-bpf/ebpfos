@@ -22,7 +22,7 @@ warnings and failed follow-up remain in `results/aotlink-a2/native-build.log`
 and `results/aotlink-a2/identity-build.log`.
 
 The change preserves init lifetime and normal checking. It does not establish
-that JIT code booted. [AGENTS.md](../../AGENTS.md) owns the execution-evidence
+that JIT code booted. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the execution-evidence
 rule, and [the AOT tools](../../tools/aot/README.md) describe the link step.
 
 A3b repeats the lifetime problem for definitions optimized out of native

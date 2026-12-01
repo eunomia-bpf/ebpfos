@@ -4,7 +4,7 @@ The resumed ordinary rung1 command stopped in Native compilation before Source
 or A/B. `native-status.json` reports exit1 after502.708seconds. Clang rejects
 `native_parse_sequence` in `kernel/arch/x86/net/bpf_jit_native.h` with
 `-Werror,-Wreturn-type` while building the real `arch/x86/net/bpf_jit_comp.o`.
-This is a normal captured compile failure, not a coordinator pause, OOM or SSH
+This is a normal captured compile failure, not a maintainer pause, OOM or SSH
 transport failure.
 
 Kernel commit `3da74a6f8` removed the final symbol-name refusal but retained its

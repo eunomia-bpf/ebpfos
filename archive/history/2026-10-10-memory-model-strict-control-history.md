@@ -4,7 +4,7 @@ Historical snapshot, not the current rule. [Current model](../idioms/memory-mode
 
 # Memory model — approved rule, destination-validity counterexample
 
-Option **(b)** is approved (operator, 2026-10-10): generic typed pointer stores,
+Option **(b)** is approved (maintainer, 2026-10-10): generic typed pointer stores,
 L1 per-function field authority, unchanged budgets and Linux addresses/layouts.
 The real LRU writer now admits and matches native Linux, but a load-only
 **NULL destination also admits**. The rule is being extended with destination
@@ -121,7 +121,7 @@ guest stops at controller exit 3 and executes no writers. Earlier required
 wrong-value, authority, expired-scope/reference and global-argument negatives
 still reject, but they did not cover this edge.
 
-**Chosen (coordinator, 2026-10-10; operator: do not stop to wait):** extend the
+**Chosen (maintainer, 2026-10-10; maintainer: do not stop to wait):** extend the
 generic model to retain and check nullable destination facts (field nullability
 from all writers in the image, construction phase for exclusively owned objects),
 rather than scoping destination validity to Linux source invariants. Operator

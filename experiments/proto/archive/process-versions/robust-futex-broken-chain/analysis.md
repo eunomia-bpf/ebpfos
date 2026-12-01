@@ -54,4 +54,4 @@ temporary executable/initramfs removed. No batch.
 No BTF migration, PI locking, code replacement or actual storage reclamation.
 
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-robust-futex-broken-chain-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-robust-futex-broken-chain-20261010.tar.gz); [CSV](cleanup-robust-futex-broken-chain.csv).
+Full report/reproduction. [Cleanup audit](../../../../../results/docs-cleanup-robust-futex-broken-chain-20261010.tar.gz); [CSV](cleanup-robust-futex-broken-chain.csv).

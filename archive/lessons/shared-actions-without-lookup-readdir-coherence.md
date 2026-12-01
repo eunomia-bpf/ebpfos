@@ -16,7 +16,7 @@ Test both lookup and enumeration under each acknowledged state, at oracle/instru
 
 ## Decision and rule location
 
-[AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) and [design Verification](../../docs/design.md) own unchanged stock admission and bounded evidence. The historical text assigned coherence to policy and bounded workload checks. Current [design P4/P5 and components](../../docs/design.md) owns full state/effect fidelity.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Verification](../../docs/design.md) own unchanged stock admission and bounded evidence. The historical text assigned coherence to policy and bounded workload checks. Current [design P4/P5 and components](../../docs/design.md) owns full state/effect fidelity.
 
 ## Notice it early
 

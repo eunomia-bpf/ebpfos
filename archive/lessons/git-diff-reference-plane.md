@@ -12,11 +12,11 @@ Git's default diff names the index-to-working-tree comparison. The check implici
 
 ## Options and trade-offs
 
-Comparing with the index is useful when reviewing pending staged changes, but answers a different question from reproducing a committed report. An explicit committed reference tests that intended baseline at negligible additional cost. Clearing the index, resetting files or stashing another lane's work would destroy or disrupt shared work and is unnecessary. This reporting repair improves evidence accuracy without changing Linux fidelity, verifier semantics or runtime performance; it creates no product admission gate.
+Comparing with the index is useful when reviewing pending staged changes, but answers a different question from reproducing a committed report. An explicit committed reference tests that intended baseline at negligible additional cost. Clearing the index, resetting files or stashing another workstream's work would destroy or disrupt shared work and is unnecessary. This reporting repair improves evidence accuracy without changing Linux fidelity, verifier semantics or runtime performance; it creates no product admission gate.
 
 ## Decision and rule location
 
-The historical check explicitly compared against HEAD. [AGENTS.md](../../AGENTS.md) owns explicit-path staging and preservation of concurrent work; [Design measurement](../../docs/design.md) owns honest evidence. The recorded reference-selection defect is **fixed**; each future comparison must still state which revision it measures.
+The historical check explicitly compared against HEAD. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns explicit-path staging and preservation of concurrent work; [Design measurement](../../docs/design.md) owns honest evidence. The recorded reference-selection defect is **fixed**; each future comparison must still state which revision it measures.
 
 ## Notice it early
 

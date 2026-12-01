@@ -49,7 +49,7 @@ and does not establish global compiled-code retirement. See the
 [analysis and CSV](../../experiments/proto/archive/process-versions/pipe-reader-exit/analysis.md) for
 raw evidence, timings, the clock diagnostic and limitations.
 
-[Design Safety](../../docs/design.md) owns calls, effect owners and retirement; [AGENTS.md](../../AGENTS.md) owns bounded execution evidence. The native prototype owns endpoint-release and wait-state observations; no product coexistence mechanism or gate is added.
+[Design Safety](../../docs/design.md) owns calls, effect owners and retirement; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded execution evidence. The native prototype owns endpoint-release and wait-state observations; no product coexistence mechanism or gate is added.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Rebuilding guest hotplug support and choosing a compatible bus costs setup effor
 
 ## Decision and rule location
 
-The historical test used sysfs and stated its scope. [Design components and switching](../../docs/design.md) owns lifecycle/quiescence; [AGENTS.md](../../AGENTS.md) keeps failed setup attempts separate from executed evidence. No new production hotplug check is required by this record.
+The historical test used sysfs and stated its scope. [Design components and switching](../../docs/design.md) owns lifecycle/quiescence; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps failed setup attempts separate from executed evidence. No new production hotplug check is required by this record.
 
 ## Notice it early
 

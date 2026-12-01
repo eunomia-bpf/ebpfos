@@ -20,7 +20,7 @@ Reusing only command text is easy and misses the actual dependency. Supplying th
 
 ## Decision and rule location
 
-The retained `linux-final-commands.json` records the corrected scoped recipe; [implementation lane rules](../history/2026-10-25-implementation-before-organization.md) require touched-function checks through WK's path, while WK owns the full batch. [AGENTS.md](../../AGENTS.md) owns honest execution and in-place canonical inputs. This adds no general environment gate, verifier change or alternate product pipeline.
+The retained `linux-final-commands.json` records the corrected scoped recipe; [implementation workstream rules](../history/2026-10-25-implementation-before-organization.md) require touched-function checks through WK's path, while WK owns the full batch. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution and in-place canonical inputs. This adds no general environment gate, verifier change or alternate product pipeline.
 
 ## Notice it early
 

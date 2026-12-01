@@ -10,7 +10,7 @@ This applies the [eight-function PoC](../typed-kernel-globals-20261015/analysis.
 unchanged to the complete union of three classes in WK's completed
 003254 measurement: 98 map-value arguments, 43 scalar accesses and 40 native
 pointee restrictions. The older roughly290 and117 counts are different
-measurements. The scheduler module is now the operator target; this completed
+measurements. The scheduler module is now the maintainer target; this completed
 BusyBox-class result is published before moving to that cut.
 
 ## Removed instances and remaining causes

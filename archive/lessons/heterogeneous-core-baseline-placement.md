@@ -16,7 +16,7 @@ Use equivalent host core capacity and explicit client/daemon allocation, at meas
 
 ## Decision and rule location
 
-The historical placement plan was corrected and real affinity still had to be verified. [Design Performance and Measurement](../../docs/design.md), [vcpu affinity](vcpu-affinity-control.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own honest hardware scope.
+The historical placement plan was corrected and real affinity still had to be verified. [Design Performance and Measurement](../../docs/design.md), [vcpu affinity](vcpu-affinity-control.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own honest hardware scope.
 
 ## Notice it early
 

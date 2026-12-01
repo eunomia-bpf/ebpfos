@@ -4,7 +4,7 @@ A generated measurement entry can consume the stock verifier's control-flow budg
 
 ## What happened
 
-The completed WK `20261009T212020Z` report retained one own-admission loss, `bpf_prog_ksym_find`, with a 15-instruction compiled body. Its driver reached the stock 8,193-jump limit before that body, so the function was unmeasured and no closure loss was reported. The 2026-10-10 [76df28b5 correction](https://github.com/eunomia-bpf/ebpfos/commit/76df28b5) identified the unmeasured loss; [retained WK rounds](../history/2026-10-10-wk-whole-kernel-rounds.md) and `results/wk-20261009T212020Z/summary.json.gz` preserve the scope. [WK's report at 71eb9723](https://github.com/eunomia-bpf/ebpfos/blob/71eb9723/experiments/wk-whole-kernel/STATUS.md) still carries it. Test entries were never executed; this lessons lane did not rerun verification.
+The completed WK `20261009T212020Z` report retained one own-admission loss, `bpf_prog_ksym_find`, with a 15-instruction compiled body. Its driver reached the stock 8,193-jump limit before that body, so the function was unmeasured and no closure loss was reported. The 2026-10-10 [76df28b5 correction](https://github.com/eunomia-bpf/ebpfos/commit/76df28b5) identified the unmeasured loss; retained WK rounds and `results/wk-20261009T212020Z/summary.json.gz` preserve the scope. [WK's report at 71eb9723](https://github.com/eunomia-bpf/ebpfos/blob/71eb9723/experiments/wk-whole-kernel/STATUS.md) still carries it. Test entries were never executed; this lessons workstream did not rerun verification.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ A uniform richer driver can expose real unknown inputs but adds verification wor
 
 ## Decision and rule location
 
-WK records the named body as unmeasured pending a faithful check. [Design Measurement](../../docs/design.md) owns own-body attribution; [AGENTS.md](../../AGENTS.md) forbids raised budgets or structure-hiding repairs. A general driver improvement remains open.
+WK records the named body as unmeasured pending a faithful check. [Design Measurement](../../docs/design.md) owns own-body attribution; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids raised budgets or structure-hiding repairs. A general driver improvement remains open.
 
 ## Notice it early
 

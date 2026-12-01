@@ -46,4 +46,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw path: `results/m2-copy-round-20261007.tar.gz` (retired after publication). The [preserved analysis and CSV extracts](../../archive/history/data/m2-copy-round-20261007.tar.gz.md) retain its historical observations.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#copy-review).
+Full technical record and rounds.

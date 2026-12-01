@@ -20,7 +20,7 @@ Calling both readers simplifies control flow and issues unnecessary effects. Con
 
 ## Decision and rule location
 
-The historical section pass made fallback conditional. [Design P4 and KOperations](../../docs/design.md) owns faithful source instruction/effect behavior; [AGENTS.md Safety invariant](../../AGENTS.md) preserves stock semantics. General source exception paths and fault recovery remain open.
+The historical section pass made fallback conditional. [Design P4 and KOperations](../../docs/design.md) owns faithful source instruction/effect behavior; [CONTRIBUTING.md](../../CONTRIBUTING.md) preserves stock semantics. General source exception paths and fault recovery remain open.
 
 ## Notice it early
 

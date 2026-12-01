@@ -1,6 +1,6 @@
 # Writing refinement silently narrowed the research goal
 
-A milestone can become a replacement objective when cautious wording and review edits reduce the intended system to the subset already implemented. Evidence limits should constrain reported results while keeping the operator’s actual goal visible.
+A milestone can become a replacement objective when cautious wording and review edits reduce the intended system to the subset already implemented. Evidence limits should constrain reported results while keeping the maintainer’s actual goal visible.
 
 ## What happened
 
@@ -16,8 +16,8 @@ Reporting only executed results preserves honesty but need not discard the inten
 
 ## Decision and rule location
 
-The historical framing was corrected and later superseded by the compiler architecture. [AGENTS.md Product architecture](../../AGENTS.md), [design Goal and What is proven](../../docs/design.md), [implementation.md](../../docs/implementation.md) and the operator quotes retain distinct goal, evidence and next-work roles.
+The historical framing was corrected and later superseded by the compiler architecture. [CONTRIBUTING.md](../../CONTRIBUTING.md), [design Goal and What is proven](../../docs/design.md), [implementation.md](../../docs/implementation.md) and the maintainer quotes retain distinct goal, evidence and next-work roles.
 
 ## Notice it early
 
-Compare every changed goal and completion statement with the operator’s retained words. Mark an unimplemented obligation as pending instead of quietly replacing it with the successful subset.
+Compare every changed goal and completion statement with the maintainer’s retained words. Mark an unimplemented obligation as pending instead of quietly replacing it with the successful subset.

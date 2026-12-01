@@ -16,7 +16,7 @@ Checking NULL alone is small and crashes on the observed legal scalar-map case. 
 
 ## Decision and rule location
 
-The historical scanner ignored invalid field records before dereferencing them, then validated real channel candidates. The native route is retired under [Design Not part of the design](../../docs/design.md). [Design Loading and linking and Safety](../../docs/design.md) owns compatible compiled state and safe publication; [AGENTS.md](../../AGENTS.md) owns the stock-verifier invariant. The observed metadata crash was fixed; no present recurrence is established by this historical review. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#pointer-result-channel-publication-and-faults-2026-10-05).
+The historical scanner ignored invalid field records before dereferencing them, then validated real channel candidates. The native route is retired under [Design Not part of the design](../../docs/design.md). [Design Loading and linking and Safety](../../docs/design.md) owns compatible compiled state and safe publication; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the stock-verifier invariant. The observed metadata crash was fixed; no present recurrence is established by this historical review. [Whole S report at the retained snapshot](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/s-composed-perf/README.md#pointer-result-channel-publication-and-faults-2026-10-05).
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Trusted control-plane assignment can make label meaning enforceable, at provisio
 
 ## Decision and rule location
 
-The reviewed candidate was rejected as a unique trusted enforcement mechanism. [Design What is proven/P4](../../docs/design.md) owns precise guarantees and source behavior; [AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) owns honest claims and excludes checks without a real protected property. No new label, signing or admission mechanism is authorized by this lesson.
+The reviewed candidate was rejected as a unique trusted enforcement mechanism. [Design What is proven/P4](../../docs/design.md) owns precise guarantees and source behavior; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest claims and excludes checks without a real protected property. No new label, signing or admission mechanism is authorized by this lesson.
 
 ## Notice it early
 

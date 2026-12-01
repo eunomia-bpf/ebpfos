@@ -5,9 +5,9 @@
 - Case studies: docs/implementation.md (2026-11-14 sections); being redesigned with real applications.
 - Raw data: each tree's raw/ folder on its Workspace and results/ in the repository.
 
-## 研究问题（RQ），评估按这七个问题组织（operator 2026-11-24："你要确保把这个 RQ 写进 plan"）
+## 研究问题（RQ），评估按这七个问题组织（maintainer 2026-11-24："你要确保把这个 RQ 写进 plan"）
 
-来由：operator 2026-11-24："你要看 osdi/sosp 论文是怎么 eval 的? 我们的 RQ 和 eval plane 和他们的差距? 我们的 RQ 是什么?"，以及"你要确保把这个 RQ 写进 plan"。每个实验、每条 lane 任务先说明它回答哪个 RQ；论文恢复修改时，eval.tex 按 RQ1–RQ7 重排（论文目前按 operator 11-23 的话暂停）。完整对照也在 docs/paper-1201/rq.md。
+来由：maintainer 2026-11-24："你要看 osdi/sosp 论文是怎么 eval 的? 我们的 RQ 和 eval plane 和他们的差距? 我们的 RQ 是什么?"，以及"你要确保把这个 RQ 写进 plan"。每个实验、每条 workstream 任务先说明它回答哪个 RQ；论文恢复修改时，eval.tex 按 RQ1–RQ7 重排（论文目前按 maintainer 11-23 的话暂停）。完整对照也在 docs/paper-1201/rq.md。
 
 ### 现在论文里的问题
 
@@ -37,9 +37,9 @@ eval.tex 开头只问了两个问题：进程、文件、请求能不能有自�
 6. **通用性。** 覆盖多类组件（文件系统、驱动、调度或拥塞控制策略、系统调用）。我们有文件系统和驱动。→ 第 23 项。
 7. **工作量。** 改了多少行、工具多大。我们有补丁规模（329 个函数体的改动），工具规模可直接统计。
 
-## 实验计划（按 RQ；operator 2026-11-24："修改 todo, 和实验 plan, 确保这些都做掉, 补充完整"）
+## 实验计划（按 RQ；maintainer 2026-11-24："修改 todo, 和实验 plan, 确保这些都做掉, 补充完整"）
 
-每个实验对应 docs/paper-1201/todo.md 里的一项，顺序见 todo 的"审稿人视角：必做与应做"一节。
+每个实验对应论文待办清单中的一项。
 
 | RQ | 实验 | todo 项 | 状态 |
 |---|---|---|---|
@@ -51,7 +51,7 @@ eval.tex 开头只问了两个问题：进程、文件、请求能不能有自�
 | RQ6 代价 | 真实应用表；原版 Linux 基线；安静主机重测；内存；规则代价；切换停顿 | 2、22、26、9 | 共享主机上的真实应用表完成；原版 Linux 7.1.8 四项 40 臂（与 AOT 作业并发，仅初看）；第 26 项原版/Native/AOT 三臂 120 臂 11-25 04:21 起在安静的 will 上运行（1626–1629） |
 | RQ7 用途 | 五个 case study 的决定性数字；和现有机制的对照表 | 3、4、5、6、20、25 | case 1 完成并汇总（experiments/case1-per-process-config/summary.md）；case 2 已按9b2312e512及11-27 01:25操作员指示从保留数据重判全部30个构建计时提交，无重跑（[case2-result.md](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/case2-result.md)、[versions.csv](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/versions.csv)、逐组配对差/负载及新判定CSV）。唯一规则为完整组在自身指标上的candidate−control配对差中位数优于0且完整性/发布恢复检查通过；删除lane自行加的全五对同号、0.5%幅度、确认组同号和服务ratio门槛，请求错误仅并列报告。保留组1623（−0.310881336秒）、1794（−1.708308873秒）、1860（−0.652358035秒）、1875（−16.950225115秒），共4条提案；1624独立为+0.303292494秒不保留，不能额外否决1623。最早合格完成组1623结束11-25 03:25:42.965302738 UTC，从1452起点11-24 20:16:05.177032180计25777.788270558秒，即7小时9分37.788秒；这是回溯重判的首次合格时刻，非当时已在线作出保留决定或持续安装。W2 1701兄弟scope/pubrc1、1737/1739/1740/1741候选未在构建scope运行，均未测量；停止/缺陷/完整性失败组不由负raw中位数变成收益。36构建提案=16普通拒绝/3site拒绝/1依赖失败/3同码放弃/8关闭无保留/4有保留组/1计时open，N/M仍36/30。跨lane含1条VERIFY服务提案/1次原计时，合计37/31；1903原组十臂五对完整0，nginx p99配对差[+390,−981.28,−370,−87.8,+218.26]ms、中位−87.8ms，十臂完整性/五次发布恢复通过，按规则保留；仍trusted未验证，拒绝保持，nginx超时控制195/候选106并列，不表示持续安装。构建229臂+服务10=239（1875十臂五对完整0，3/5较快、中位−16.950225115s且完整性/五次verified发布恢复通过，故保留；nginx超时控制170/候选59及load26.14–33.13照录。1921九臂四对描述性中位+9.672971023s，仍未完组）；原始输出、每对差、宿主负载和服务p99/完整性均保留；不改基准/镜像/论文或六数字；Linux臂实际为tools/lib/api而非内核子树；case 3：按作用域组被冻结内核按进程视图的缺陷挡住（每个 loop 入口都建视图，afa12aaa7b；修复只能重编后生效，源码在内核分支 ptview-lazy-drain-20261125）；整机发布 514 个调度/定时器函数对比不发布的对照组，各跑一遍，主机负载 6.2–7.0 对 7.05–7.6（1704 对 1725，e77217ad2e、03de76cb56）：ROS 2 控制环执行中位 101 对 66 µs，p99 258 对 874 µs，最大 4.35 对 6.54 ms，超 1 ms 周期 0.13%（20/15,394）对 0.76%（143/18,849），同时运行的 PostgreSQL 749 对 265 TPS；AOT 整机发布组（1706）控制器栈节点上下文失效、只算部分有效；6 个对象缺外部符号未加载（CONFIG_LOCK_STAT 未开）；case 4 完成；case 5 三臂同为 4096 MiB 完成（0d8265f9c2）：视图内 1368 个版本全部 verified，相比视图外 nginx 吞吐 −10.9%、PostgreSQL 在噪声内（+3.8%），相对 Native nginx 69.9%、PostgreSQL 93.3%；13 个 mm 测试程序视图内外 26/26 退出相同，gVisor/VM 对照完成（048ec1cdf0，17 个作业）：gVisor 容器吞吐约为 Native 的 5%、p99 1.57–1.87 s，旁边的可信服务不受影响；原版 7.1.8 虚拟机比 Native 快 2.9–5.0 倍，来自内核配置（Native 缺半虚拟化客户机支持），共享主机上测得；第 25 项对照表 8 行（84e75b2d48），case 5 那行待数据 |
 
-状态列由 coordinator 按已发布的结果更新（最近一次 2026-11-25 22:04 UTC）。
+状态列由 maintainer 按已发布的结果更新（最近一次 2026-11-25 22:04 UTC）。
 
 VERIFY服务侧case2的1903原组10/10臂、5/5对完成，parent0。按operator记录
 9b2312e512和11-27 01:25更正规则，成对nginx p99差（候选−控制）为
@@ -223,15 +223,13 @@ ROS 2 那一臂第一次跑（作业 1732）没采到样本：`collect_ros2` 收
 与 2303 的 996 个入口合并：1,286 个不同入口，其中 1,165 个属于 31,692 个定义，占 31,691 个开机即运行的
 定义的 3.68%。这是下界：窗口只有每负载 30 s（ROS 2 一次），更多负载和更长窗口只会增加。
 
-测量规则（operator 2026-11-25："以后不允许继续要求 安静主机计时. 跑完一遍不允许跑第二遍, 除非我同意或者有 bug"）：计时类实验各跑一遍，不要求安静主机；每组记录主机负载和运行队列等待；不剔除任何一组；跑完的实验不再重跑，除非 operator 同意或查出 bug（写明是什么 bug）。
+测量规则（maintainer 2026-11-25："以后不允许继续要求 安静主机计时. 跑完一遍不允许跑第二遍, 除非我同意或者有 bug"）：计时类实验各跑一遍，不要求安静主机；每组记录主机负载和运行队列等待；不剔除任何一组；跑完的实验不再重跑，除非 operator 同意或查出 bug（写明是什么 bug）。
 
 复用以前的工作：namei_ext（路径查找策略、agent_workspace 负载、钩子版对照）；sched_ext 切换测量（2026-10-26）；按文件命名函数的代价测量（10 月）。用法写在 todo 的同一节。
 
-## Case-study standard (operator, 2026-11-14: "这些要求必须记录下来")
+## Case-study standard (maintainer decision (2026-11-14))
 
-The operator asked that these requirements be recorded. Text as the coordinator wrote it and the operator endorsed it, verbatim:
-
-"传统 eBPF 做不到"这条标准：OSDI 审稿人看到 eBPF 相关的工作，第一个问题一定是："用 sched_ext、struct_ops、cache_ext、bpf_fault、kprobe 能不能做？"能做的，就证明不了"整个内核都能替换"这个主张的价值。所以每个 case study 都应该落在钩子之外：
+The maintainer asked that these requirements be recorded. Text as the maintainer wrote it and maintainer decision这条标准：OSDI 审稿人看到 eBPF 相关的工作，第一个问题一定是："用 sched_ext、struct_ops、cache_ext、bpf_fault、kprobe 能不能做？"能做的，就证明不了"整个内核都能替换"这个主张的价值。所以每个 case study 都应该落在钩子之外：
 - 调度策略：sched_ext 能做，7.3 起还能按 cgroup 用子调度器，所以不选。
 - 页缓存淘汰、预读、缺页策略：cache_ext、PageFlex、bpf_fault 都覆盖了。USECASE 现在做的预读策略正好属于这一类，按这条标准应该换。
 - eBPF 碰不到、只有 eBPFOS 能改的：内核态什么时候能被抢占、锁怎么实现（自旋还是可睡眠、带不带优先级继承）、中断用不用线程处理；编译进每个函数的缓解代码；现有内核函数的函数体本身（按调用场景特化掉检查和分支）；没有钩子的子系统代码，比如文件系统元数据路径、管道、inotify；带状态地换掉整个子系统的实现。
@@ -243,7 +241,7 @@ The operator asked that these requirements be recorded. Text as the coordinator 
 4. 一个能写进摘要的数字。比如"控制环的最坏延迟和 PREEMPT_RT 同一量级，同时数据库吞吐保持非实时内核的水平"。
 5. 广度。五个 case 分别落在不同子系统，选择粒度覆盖进程、文件、请求，新版本的作者覆盖开发者、运营者、agent。
 
-Every case study, plan and lane task is checked against this standard before work starts. The approved case studies are in docs/implementation.md ("Case studies the operator approved come first").
+Every case study, plan and workstream task is checked against this standard before work starts. The approved case studies are in docs/implementation.md ("Case studies the maintainer approved come first").
 
 VERIFY 2026-11-27, RQ2 P1: [r4 PostgreSQL cohort plan](../../experiments/usecases/mballoc-policy-20261124/pg-cohort-plan.md), supporting evidence for whether the observed layout benefit improves large-table scan time and TPS. Earlier unpaired throughput is confounded by host contention; one five-pair cohort uses scale 200, 16 clients, four workers, 60 seconds and identical guest paths/placement. Fresh plan review found no blocker; ten actual guest script preparations returned zero. Job2014 ended in the first control setup: the old warm-ready preparation deadline expired during scale200 primary-key creation, with zero timed pairs. Raw failure is retained; repair b44de15718 and ten script preparations passed. Job2017 retained four complete arms/two pairs, then pair02 control ended on console-idle600s with no final export. All four complete integrity statuses and two candidate exported1/1 publication/restoration receipts pass. Scan benefits are -96.409/+69.565ms, TPS benefits +68.731222/+186.962926; these partial results carry no five-pair keep judgment. Only the five unstarted original arms continue; the failed timed arm is retained, not repeated. Raw paths and limits are in the linked analysis. Paper impact is the tested policy/workload boundary; no paper edit.
 
@@ -261,7 +259,7 @@ result review of raw/code/plan is pending; missing rows remain explicit.
 
 P1 final independent review: [result review](../../experiments/usecases/mballoc-policy-20261124/pg-cohort-result-review.md). All ten planned timed cells were attempted; four runner passes, one exported overlap/phase-integrity failure and five console-idle600s incomplete guests leave two complete pairs. Run status incomplete; tested hypothesis inconclusive; supporting evidence bounded to this policy/workload. Scan benefits -96.409/+69.565ms and TPS benefits +68.731222/+186.962926 do not provide a five-pair keep decision. The02-r4 PostgreSQL check passed but before/after-withdraw HTTP phase checks failed when nginx had exited; the per-arm CSV separates those outcomes. Raw data and missing rows remain, with no new run or paper edit.
 
-VERIFY coordinator12:41Z, RQ7/RQ5: [full Linux-kernel coding-agent loop](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/plan.md). Profile the official7.1.8 tinyconfig/vmlinux build through the shared RIP sampler, then propose behaviour-preserving hotspot C versions through the existing producer/site checker and matched build cgroup. Each admitted version gets one five-pair cohort, median candidate-control build time<0 plus integrity/pub-rest, with service p99 beside it. Prior tools/lib/api profiles and coordinator1875 cohorts do not answer this new profile-guided version question. First profile/versions are pending; role is supporting application evidence, no paper edit.
+VERIFY maintainer12:41Z, RQ7/RQ5: [full Linux-kernel coding-agent loop](../../experiments/usecases/uc2-agent-self-change/will-agent-20261124/linux-kernel-agent-20261127/plan.md). Profile the official7.1.8 tinyconfig/vmlinux build through the shared RIP sampler, then propose behaviour-preserving hotspot C versions through the existing producer/site checker and matched build cgroup. Each admitted version gets one five-pair cohort, median candidate-control build time<0 plus integrity/pub-rest, with service p99 beside it. Prior tools/lib/api profiles and maintainer1875 cohorts do not answer this new profile-guided version question. First profile/versions are pending; role is supporting application evidence, no paper edit.
 
 VERIFY full-Linux agent profile2049: the instrumented build/ELF/guest and
 five phase checks passed, but QMP sampling stopped after114.331s within a

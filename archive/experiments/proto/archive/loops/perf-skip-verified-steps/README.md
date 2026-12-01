@@ -8,7 +8,7 @@ Setup: extract this one actual function from canonical LLVM 18.1.3 IR in place. 
 
 Final result, raw `results/proto-perf-skip-20261014-02/`: unsplit fails E2BIG after 1,000,001 processed instructions, limit 1,000,000. The step verifies at 440 instructions and a group of 16 at 498. Both independently verify `perf_skip_step`; the group has a separate named success. All 960 native cases and 1,920 compiled comparisons match, including 205,560 ordered accesses / 122,136 writes, with zero measured errors. Single-step pending returns exactly match 9,678 independently recovered native back edges; group pending returns total 522. Maximum pending returns are 66/4. [Measurements](measurements.csv), [coverage](coverage.csv), [analysis](analysis.md).
 
-Exact transformation for lane U:
+Exact transformation for workstream U:
 
 1. Capture handle and unsigned 32-bit requested length once. Preserve prefix loads of `handle->size` at byte 24 and `handle->addr` at byte 40. Header `perf_output_skip.bb.1` selects current address, available size and remaining length through three PHIs.
 2. Keep each iteration intact: subtract `min(available, remaining)` and write advanced address and reduced size. On exhaustion, read `handle->rb` at byte 8 and page at byte 48, write `page+1`, read `rb->nr_pages` at byte 24, write the masked page, load `rb->data_pages[page]` at byte 272, and write selected address and size 4096. Preserve both page writes in order.

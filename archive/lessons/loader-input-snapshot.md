@@ -18,7 +18,7 @@ A mapping reduces copy cost but retains backing-file mutation hazards. A private
 
 ## Decision and rule location
 
-[Design compiled loader/P8](../../docs/design.md) owns ordinary load preparation; [AGENTS.md](../../AGENTS.md) prohibits redundant gates. Stable parser input protects a real safety property without authorizing the retired private loader. The [contemporary design](https://github.com/eunomia-bpf/ebpfos/blob/5226f327f512f210c6fa0e37e20a0f1d4a09097b/docs/design.md) still used native Linux migration scaffolding. Today this lesson applies to the compiled loader using the libbpf C API; it does not restore that architecture or add an admission identity gate.
+[Design compiled loader/P8](../../docs/design.md) owns ordinary load preparation; [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits redundant gates. Stable parser input protects a real safety property without authorizing the retired private loader. The [contemporary design](https://github.com/eunomia-bpf/ebpfos/blob/5226f327f512f210c6fa0e37e20a0f1d4a09097b/docs/design.md) still used native Linux migration scaffolding. Today this lesson applies to the compiled loader using the libbpf C API; it does not restore that architecture or add an admission identity gate.
 
 ## Notice it early
 

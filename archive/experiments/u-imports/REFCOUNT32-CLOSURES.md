@@ -38,4 +38,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-refcount32-closures-20261007.tar.gz](../../results/u-refcount32-closures-20261007.tar.gz), `results/u-refcount32-closures-20261007/repeat`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#refcount32-closures).
+Full technical record and rounds.

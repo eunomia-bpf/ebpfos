@@ -1,6 +1,6 @@
 # sc-port-memory-effects-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/sc-port-memory-effects-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC; stored allocation 532,480 bytes.
+Recorded 2026-10-10 from `results/sc-port-memory-effects-20261010.tar.gz`. Run date 2026-10-10 (name); workstream SC; stored allocation 532,480 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

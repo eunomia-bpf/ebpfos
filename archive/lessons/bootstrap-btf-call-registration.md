@@ -67,7 +67,7 @@ rule, analysis or budget. Exact source/compiler identity, overlay and compressed
 serial evidence are in
 `results/px3-bootstrap-btf-kfunc-20261010-02/`.
 All nine admitted executions preserved IRQ/preemption state; invalid scopes
-never executed. The [history report](../history/2026-10-10-proto-bootstrap-btf-kfunc-rounds.md)
+never executed. The history report
 retains the full controls. Initial native build failure remains in run `-01`.
 
 The port-I/O MC rule encountered the same distinction on 2026-10-10 in [23a0c901](https://github.com/eunomia-bpf/ebpfos/commit/23a0c901).
@@ -111,7 +111,7 @@ unsuitable for latency comparisons; no bootstrap speed claim is made.
 ## Decision and rule location
 
 [Design Bootstrap and context typing](../../docs/design.md) owns the end-state
-handoff and compiled runtime; [AGENTS.md](../../AGENTS.md) keeps stock
+handoff and compiled runtime; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps stock
 semantics unchanged. Registration remains in place in this diagnostic.
 Native multi-instruction RCU witnesses are not KOperations. Complete
 bootstrap dependencies and an all-eBPF verifier/JIT remain unestablished.

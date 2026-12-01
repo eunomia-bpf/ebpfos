@@ -16,7 +16,7 @@ P's earlier codegen object exactly. Raw source, object, and comparison bytes:
 `results/u-imports-unused-entry-20261002/`.
 
 A real four-vCPU, 2-GiB KVM guest ran Linux
-`7.1.8-00213-gf22125085ecf`, built with GCC 13.3.0. The existing Lane F
+`7.1.8-00213-gf22125085ecf`, built with GCC 13.3.0. The existing Workstream F
 libbpf loader submitted `ops_provider` to the stock verifier; its log reports
 `processed 7 insns` and `LOAD_RESULT 0`. The object BTF failed optional load
 with `-22`; libbpf then loaded the program without that BTF. Raw console:

@@ -17,7 +17,7 @@ variadic definition without a live `va_start`. The source is the retained
 October 29 own-function image, ranked in the compiler claim table. Every
 member is attempted; [functions.csv](functions.csv) records its original
 failure, new compiler result, load result and JIT size. WK owns the complete
-image census; this lane does not replay its frozen admission lists.
+image census; this workstream does not replay its frozen admission lists.
 
 The compiler is the upstream LLVM BPF 18.1.3 target rebuilt against Ubuntu
 LLVM 18.1.3, with the repository's native ABI patches and the new
@@ -35,7 +35,7 @@ and [va_start lowering](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.3
 The KVM image is Linux 7.1.8 #18, built with Ubuntu Clang/LLD 18.1.3 from the
 retained P C4 source family, whose recorded base is `9d50604beaa1aaa55eedb350ae78161bc4bb2de4`.
 It includes P's native inputs, the already-merged trusted native variadic-call
-preparation from `3e21b9052`, and this lane's trusted incoming-frame preparation
+preparation from `3e21b9052`, and this workstream's trusted incoming-frame preparation
 in kernel commit `62307d9cd22c3e7b1998f4ab7f6af5bb329c27a8`. It is a modified kernel,
 not an unmodified upstream verifier. This is not an execution claim for every
 other change at the current kernel checkout's HEAD. Exact paths, stages and

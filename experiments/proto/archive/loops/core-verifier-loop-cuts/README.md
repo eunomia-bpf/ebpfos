@@ -46,7 +46,7 @@ the key data, together 35,941 bytes. Compiler inputs/outputs, stock logs,
 KVM serial streams and generated work are compressed there. Raw remains
 until publication; no canonical IR/BTF/image copy, product edit or
 whole-image compilation batch. The timing series is closed. The next
-coordinator question is the canonical list/tree writer and construction
+maintainer question is the canonical list/tree writer and construction
 invariant study.
 
 Reproduce with an available WK compiler and prepared image:

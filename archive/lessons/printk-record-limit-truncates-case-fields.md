@@ -74,7 +74,7 @@ aggregate counters, parsed numeric prefixes and a zero guest exit cannot
 substitute for the measurements that were not retained.
 The concrete writer and extractor live beside the
 [prototype README](../../experiments/proto/archive/native-abi/bextr-start-length-domain/analysis.md);
-[AGENTS.md](../../AGENTS.md) owns raw and CSV publication requirements.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns raw and CSV publication requirements.
 
 ## Notice it early
 

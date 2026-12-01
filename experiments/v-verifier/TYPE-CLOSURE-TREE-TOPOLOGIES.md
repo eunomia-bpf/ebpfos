@@ -33,4 +33,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-tree-next-expanded-words-2d3e88d-20261007`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-tree-topologies).
+Full technical record and rounds.

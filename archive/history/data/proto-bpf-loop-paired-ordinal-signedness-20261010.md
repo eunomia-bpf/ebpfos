@@ -1,6 +1,6 @@
 # proto-bpf-loop-paired-ordinal-signedness-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-paired-ordinal-signedness-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-bpf-loop-paired-ordinal-signedness-20261010`. Run date 2026-10-10 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This completed stock KVM fixture compares unsigned and signed 32-bit command ordinals in odd-first paired circular traversals at bounds 31/32/33, retaining 64-bit captured counts. The guarded command domain stays nonnegative and its final increment avoids signed overflow. Each variant admits and bounded native/BPF/oracle outputs agree; the signed forms consume less verifier work in these captured pairs. The CSV preserves the actual verdicts, limits, code and input facts. No general source-loop bound, current Linux admission or whole-image gain follows.
 

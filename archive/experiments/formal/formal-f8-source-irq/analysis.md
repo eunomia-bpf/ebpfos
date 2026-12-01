@@ -77,7 +77,7 @@ instruction-shadow behavior. Saved flags/restore, physical reference/lifetime
 derivation and complete F8 remain open. Existing Lean models check without a
 new source/MC correspondence theorem. No verifier rule, tier, kernel code or
 ordinary call path changes. MEASURE owns program-context parity and coverage;
-the coordinator owns the full suite.
+the maintainer owns the full suite.
 
 Conclusion: the shared source pipeline can now derive single-instruction
 IRQ disable/enable effects and retain their order across calls and control

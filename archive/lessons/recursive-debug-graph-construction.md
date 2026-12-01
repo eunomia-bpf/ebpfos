@@ -18,7 +18,7 @@ Treating a cycle as void is cheap but loses Linux's actual callable type. Mergin
 
 ## Decision and rule location
 
-The importer completed distinct native records and recursive prototypes through LLVM metadata APIs. [Design Compilation](../../docs/design.md) owns type retention; [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics and honest failures. The construction bugs were repaired in the tested graphs; general pointer safety remains **open**.
+The importer completed distinct native records and recursive prototypes through LLVM metadata APIs. [Design Compilation](../../docs/design.md) owns type retention; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics and honest failures. The construction bugs were repaired in the tested graphs; general pointer safety remains **open**.
 
 ## Notice it early
 

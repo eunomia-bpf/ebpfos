@@ -1,6 +1,6 @@
-# Opcode KOperation interface for lane P
+# Opcode KOperation interface for workstream P
 
-Lane P passes the bound LLVM `MCInst` opcode name, concrete operand encoding,
+Workstream P passes the bound LLVM `MCInst` opcode name, concrete operand encoding,
 LLVM IR call signature, and register/operand bindings after section conventions
 are resolved. The KOperation generator accepts one opcode recipe only when it
 has a verifier-visible eBPF proof, a native ABI, and matching semantics. It
@@ -28,7 +28,7 @@ and a host feature guard. The typed service and CPU guard still receive
 explicit review.
 The manifest also records the exact BTF function name and call ABI to use for
 lowering each ready opcode, its source-side proof requirement, and the reviewed
-host feature guard. Lane P resolves that function's ID from the target image,
+host feature guard. Workstream P resolves that function's ID from the target image,
 checks the source requirement before lowering, and preserves the operand
 bindings described below. The manifest's concrete encoding is the descriptor
 ABI exemplar; a source instruction with different register allocation must
@@ -80,11 +80,11 @@ declared proof call, registers it in the ordinary verifier's kfunc table, and
 then restores the native opcode sequence after verifier acceptance. The
 generated native sequence is `rdtsc; shlq $32,%rdx; orq %rdx,%rax`; it returns
 the same raw 64-bit TSC value as the typed service. The normal verifier checks
-the proof call's BTF prototype and program type. Lane P can read the KOperation
+the proof call's BTF prototype and program type. Workstream P can read the KOperation
 BTF ID from the target image and lower the opcode to a no-argument `u64` call;
 split the result into EAX and EDX for the original asm output constraints.
 `RDTSCP` uses the same typed-effect interface with one verifier checked `u32 *`
-output for TSC_AUX; lane P binds that pointer, splits the returned counter into
+output for TSC_AUX; workstream P binds that pointer, splits the returned counter into
 EAX and EDX, and binds TSC_AUX to ECX. Both opcodes use one descriptor each.
 
 `RDSEED64r` has a separate `u64(u8 *success)` typed effect. The bound MC
@@ -96,27 +96,27 @@ The descriptor is available only when `X86_FEATURE_RDSEED` is present.
 
 `CPUID` has one descriptor with a typed `(u32 leaf, u32 subleaf, u64 *out)`
 contract. The return packs `EBX:EAX`; the checked eight-byte output packs
-`EDX:ECX`. Lane P splits those words into the four original register outputs.
+`EDX:ECX`. Workstream P splits those words into the four original register outputs.
 The generated native sequence saves and restores RBX and emits the exact MC
 `CPUID` bytes between the argument and result moves.
 
 `CLFLUSH`, `CLFLUSHOPT`, and `CLWB` each have a typed `(u8 *ptr)` contract, so
 the stock verifier checks an addressable byte at the line address. Each
 generated native sequence emits its bound instruction bytes and returns zero.
-L1 checks the relevant CPU feature before emitting it. Lane P can bind a
+L1 checks the relevant CPU feature before emitting it. Workstream P can bind a
 memory operand to this pointer when the original instruction addresses
 verifier visible memory.
 
 `PREFETCHT0` uses the same checked `u8 *` address ABI and emits its exact
 cache-hint opcode followed by a zero return. The source form occurs inside an
-alternative-instruction section, so lane P must first select the active
+alternative-instruction section, so workstream P must first select the active
 variant and then bind its memory operand. The hint has no functional program
 effect, as described by Intel's Software Developer's Manual, Volume 1,
 section 10.4.6.3.
 
 `PREFETCHW` is the other variant of that measured alternative. It has its own
 encoding (`0f0d0f`), `u8 *` checked address ABI, and CPU guard matching the
-kernel's `X86_FEATURE_3DNOWPREFETCH` selection. Lane P must use the selected
+kernel's `X86_FEATURE_3DNOWPREFETCH` selection. Workstream P must use the selected
 alternative's opcode and preserve its memory operand; it cannot replace an
 unselected `PREFETCHW` on a CPU without the feature. The generated JIT sequence
 emits `prefetchw (%rdi)` followed by zero return. The operation is a cache hint
@@ -125,7 +125,7 @@ without functional program effect ([Intel SDM Volume 2B, PREFETCHW](https://www.
 `INVLPG` takes a `u64` linear address and emits the bound TLB invalidation
 followed by zero return. The instruction does not load the addressed byte;
 the stock verifier checks the scalar argument and the KOperation's native
-encoding. Lane P can pass the source asm's `i64` address without inventing
+encoding. Workstream P can pass the source asm's `i64` address without inventing
 pointer provenance. A noncanonical address is a no-op under the x86 INVLPG
 contract ([Intel SDM Volume 2](https://cdrdv2-public.intel.com/774492/325383-sdm-vol-2abcd.pdf));
 the four-vCPU probe includes one such address. `INVLPGB` and `INVPCID` have
@@ -142,7 +142,7 @@ or accepting the old pointer ABI.
 `PUSHF64` has one typed `u64()` KOperation. Its generated native sequence is
 the MC `pushfq` byte followed by `popq %rax`, matching the kernel's
 `native_save_fl()` operation and leaving the physical JIT stack balanced.
-The proof calls a typed RFLAGS read service. Lane P must write the returned
+The proof calls a typed RFLAGS read service. Workstream P must write the returned
 value to its modeled stack at the original `pushf` position; a standalone
 `pushf` stack effect is not covered by the KOperation alone.
 The compiler can directly bind a source sequence of exactly MC `PUSHF64`
@@ -163,7 +163,7 @@ The descriptors are registered for TC and sleepable syscall programs; both
 program types passed the four-vCPU oracle. A syscall program must request
 `BPF_F_SLEEPABLE` and cannot call a sleeping operation inside the saved
 IRQ region.
-Lane P may lower only a source save/disable and matching restore region whose
+Workstream P may lower only a source save/disable and matching restore region whose
 data flow gives it that same stack token. The existing standalone `PUSHF64`
 read does not create the token. A bare `cli`, `popf` with arbitrary flags, or
 `sti` is not covered by this pair.
@@ -208,7 +208,7 @@ The POPF64 probe began with IF enabled, so it does not test IF-clear entry.
 The `MOV64rc` CR3 recipe and `READ_CR0`, `READ_CR2`, `READ_CR4` recipes bind
 `mov %crN,%rax` to the respective `0f20c0`, `0f20d0`, `0f20d8`, and `0f20e0`
 encodings. Each has a separate typed `u64()` read service and its MC instruction
-as the entire native sequence. Lane P must match both the MC opcode and concrete
+as the entire native sequence. Workstream P must match both the MC opcode and concrete
 encoding, bind the destination RAX result to the original output operand, and
 retain any source form's control-register binding. No generic `MOV64rc` rule
 may treat another control-register number as CR3. CR writes remain unready.

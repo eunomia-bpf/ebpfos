@@ -71,7 +71,7 @@ The full standalone preparation check waits the entire requested1800seconds (05:
 
 Full standalone preparation finishes with exit0 in2372.848342s (observed2026-11-03 06:14:08UTC). Its actual complete entries provide the provider mapping, with native function names derived from the matching Native36 ELF. standalone-retained-metadata.json preserves the completed CSV, pool/export metadata and image table before composition replaces them. No KVM admission or boot result follows from this host preparation.
 
-After both standalone processes end, free -g reports26GiB available. This satisfies the coordinator requirement to wait when less than12GiB is available before a job likely to exceed8GiB. Full provider composition starts as280048, using the existing census command, qualified callback packager, all actual providers/native symbols and default jobs. full-composition-owner.json and compile-03-filesystems/1-status.json own the phase. RUNG2 has one active whole-kernel job; binding, full KVM export and B/A remain pending.
+After both standalone processes end, free -g reports26GiB available. This satisfies the maintainer requirement to wait when less than12GiB is available before a job likely to exceed8GiB. Full provider composition starts as280048, using the existing census command, qualified callback packager, all actual providers/native symbols and default jobs. full-composition-owner.json and compile-03-filesystems/1-status.json own the phase. RUNG2 has one active whole-kernel job; binding, full KVM export and B/A remain pending.
 
 The full composition check waits the entire requested1800seconds (2026-11-03 06:17:26-06:47:26UTC); original owner280048 remains active with no final receipt. Its workers are still processing new packages. Before launch26GiB RAM was available; the later observation has22GiB available. full-composition-blocking-check.json and full-composition-resource-observation.json retain the observations. This is pending work, not a timeout or compiler verdict.
 
@@ -146,7 +146,7 @@ The cleanup preserves candidates sharing bound-object identities or open
 file descriptors, all bound outputs, results and the Source IR archive.
 bound-rebuildable-retention.json will record completion. At09:45,
 available RAM is6GiB; export-memory-check.json owns the in-turn wait for
-the coordinator requirement of at least12GiB before the next heavy job.
+the maintainer requirement of at least12GiB before the next heavy job.
 No export guest or second whole-kernel job has started.
 
 Ended-input retirement completes09:59:26UTC. The initial per-file
@@ -165,7 +165,7 @@ composition and binding commands before an intentional compiler rebuild.
 The in-turn memory wait finishes09:51:08 with23GiB available after
 330.095338s. A later fresh prelaunch check finds8GiB and launches no
 guest. At10:03:42, the next fresh check has13GiB available, satisfying
-the coordinator requirement. The sole full KVM export starts as983363
+the maintainer requirement. The sole full KVM export starts as983363
 with the canonical stage4 command and qualified8192MiB export setting.
 export-owner.json and compile-03-filesystems/4-status.json own the phase.
 No partial batch, host binding result or running process is an A/B pass;
@@ -206,10 +206,10 @@ No Workspace/node/service restart or configuration mutation is issued.
 
 The initial0-byte cleanup record covers the protected input-tree review.
 A later ownership cross-check of the shared transport output identifies
-superseded auxiliary console transcripts from this lane's completed
+superseded auxiliary console transcripts from this workstream's completed
 rung2 guests outside those roots. These are reproducible by replaying
 retained input/command recipes; byte-identical reconstruction is not an
-operator requirement. With no current/cited reference or open reader,
+maintainer requirement. With no current/cited reference or open reader,
 the old auxiliary logs are retired. Original caller transcripts,
 receipt.json metadata, all active rung3 data and current config/script
 inputs remain. Validation confirms every retired path is absent and its

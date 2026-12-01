@@ -14,9 +14,9 @@
   "fixture": "runtime/tests/operations_entry_fixture.c with V_OPS_SHARED_TEXT_TEST; existing module-init control",
   "fixture_flags": "/workspaces/link-inputs/shared-text/Makefile",
   "source_command": "results/autobind-l9/shared-text/module-source-commands.json",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_entry_link_kvm.py::test_shared_cold_text_ownership",
-  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/shared-text /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/shared-text/bzImage --guest-results results/autobind-l9/shared-text/image-kvm",
-  "legacy_kvm_command": "RT_DYNAMIC_OPERATIONS_INPUTS=/workspaces/link-inputs/dynamic-holders /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[dynamic]' --guest --kernel-image /workspaces/link-inputs/shared-text/bzImage --guest-results results/autobind-l9/shared-text/legacy-entry-kvm",
+  "unit_command": "python3 -m pytest --noconftest -q runtime/tests/test_entry_link_kvm.py::test_shared_cold_text_ownership",
+  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/shared-text python3 -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/shared-text/bzImage --guest-results results/autobind-l9/shared-text/image-kvm",
+  "legacy_kvm_command": "RT_DYNAMIC_OPERATIONS_INPUTS=/workspaces/link-inputs/dynamic-holders python3 -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[dynamic]' --guest --kernel-image /workspaces/link-inputs/shared-text/bzImage --guest-results results/autobind-l9/shared-text/legacy-entry-kvm",
   "compiler_convention": "/workspaces/link-inputs/reader-inputs; retained compatible loader/driver",
   "status": "Focused unit and real KVM controls pass",
   "limits": [

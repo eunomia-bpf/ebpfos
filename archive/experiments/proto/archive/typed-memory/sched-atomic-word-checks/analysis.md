@@ -42,7 +42,7 @@ orchestration parser expected `sites` where the existing array pass emits
 `accesses`; all four C++ passes had completed normally. Their unchanged saved
 outputs were parsed correctly, with no load from the failed parse. Sequential
 preparation was interrupted to resume completed records with four jobs; no
-other lane's process was stopped. The15 actual ABI refusals retain their
+other workstream's process was stopped. The15 actual ABI refusals retain their
 complete link logs and the identical baseline causes. These setup events add
 no body or execution credit. Individual check prices remain separately scoped
 to the completed fixtures; no combined scheduler-body timing was performed.

@@ -84,7 +84,7 @@ Kernel **0243138642ac** was pushed to its tracked `ebpfos/v7.1.8` ref before
 the parent gitlink. The first push accidentally created remote `main`; the
 commit was then pushed to the tracked ref and only the accidental ref was
 removed with an exact expected-value lease. Final remote state is retained
-in the compressed repair record. Uncommitted verifier work from another lane
+in the compressed repair record. Uncommitted verifier work from another workstream
 was left untouched and is absent from both measured images.
 
 LLVM **18.1.3**, canonical configuration **758a32380d2a** byte-identical to the

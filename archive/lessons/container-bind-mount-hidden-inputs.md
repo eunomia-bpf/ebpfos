@@ -16,7 +16,7 @@ Bind mounts are useful for development but cannot establish image completeness. 
 
 ## Decision and rule location
 
-[AGENTS.md Git workflow and Execution evidence](../../AGENTS.md) owns verified delivery and actual execution; [design Bootstrap](../../docs/design.md) owns the real load environment. The historical Docker omission was repaired.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns verified delivery and actual execution; [design Bootstrap](../../docs/design.md) owns the real load environment. The historical Docker omission was repaired.
 
 ## Notice it early
 

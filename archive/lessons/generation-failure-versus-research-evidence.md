@@ -16,7 +16,7 @@ Recording the missing perspective preserves uncertainty at little effort. Retryi
 
 ## Decision and rule location
 
-The attribution was withdrawn in the retained reconsideration; the underlying output failure remains unresolved. [AGENTS.md Safety invariant and Rule hygiene](../../AGENTS.md) owns honest failures and historical records; [Design Measurement](../../docs/design.md) owns actual compiler/admission evidence. This lesson introduces no requirement to add review agents or retry gates.
+The attribution was withdrawn in the retained reconsideration; the underlying output failure remains unresolved. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures and historical records; [Design Measurement](../../docs/design.md) owns actual compiler/admission evidence. This lesson introduces no requirement to add review agents or retry gates.
 
 ## Notice it early
 

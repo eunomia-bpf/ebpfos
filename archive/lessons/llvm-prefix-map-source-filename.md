@@ -48,11 +48,11 @@ paths when a source relocation changes a supposedly reproducible object.
 EXTRACT's W2 execution build uses the same overlay method for private copies
 of already published verifier changes and the entry-load repair. Changing an
 overlay's external contents does not necessarily invalidate a kernel object:
-the dependency file retains the original source name. Invalidate that lane's
+the dependency file retains the original source name. Invalidate that workstream's
 affected scratch object before rebuilding, and inspect the rebuilt object for
 the changed call. The interrupted attempt remains in
 `results/extract/kernel-entry-build.log`; the rebuilt result is recorded in
-`results/extract/kernel-entry-build-v2.log`. Shared source and other lanes'
+`results/extract/kernel-entry-build-v2.log`. Shared source and other workstreams'
 objects must stay intact.
 
 ## Related lessons

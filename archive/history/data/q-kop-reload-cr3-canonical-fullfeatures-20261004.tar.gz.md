@@ -1,6 +1,6 @@
 # q-kop-reload-cr3-canonical-fullfeatures-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/q-kop-reload-cr3-canonical-fullfeatures-20261004.tar.gz`. Run date 2026-10-04 (name); lane Q; stored allocation 213,925,888 bytes.
+Recorded 2026-10-10 from `results/q-kop-reload-cr3-canonical-fullfeatures-20261004.tar.gz`. Run date 2026-10-04 (name); workstream Q; stored allocation 213,925,888 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

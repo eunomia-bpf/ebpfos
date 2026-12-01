@@ -37,6 +37,6 @@ Raw: [public](../../results/v-pure-results-20261010.tar.gz),
 [private returns](../../results/v-register-results-20261010.tar.gz),
 [packed diagnostic](../../results/v-packed-read-checkpoint-20261010.tar.gz),
 [frozen](../../results/v-frozen-pointer-reads-20261010.tar.gz).
-[Full report/rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#immutable-field-report-before-condensation).
+Full report/rounds.
 [Preservation audit](../../results/docs-cleanup-v-immutable-field-report-20261010.tar.gz).
 [Cleanup CSV](cleanup-v-immutable-field-report.csv).

@@ -1,6 +1,6 @@
 # 评估的研究问题（RQ）和 OSDI/SOSP 做法的对照
 
-operator 2026-11-24："你要看 osdi/sosp 论文是怎么 eval 的? 我们的 RQ 和 eval plane 和他们的差距? 我们的 RQ 是什么?"
+maintainer 2026-11-24："你要看 osdi/sosp 论文是怎么 eval 的? 我们的 RQ 和 eval plane 和他们的差距? 我们的 RQ 是什么?"
 
 ## 现在论文里的问题
 

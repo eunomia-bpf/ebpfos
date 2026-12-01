@@ -34,7 +34,7 @@ Raw output is under `results/verifier-rung1-self/`; command/build/test logs use 
 
 The JIT now resolves a sole entry's function address through its existing fixup path, and the retained rung-1 failing body exports in a focused real KVM run. Safety verification still rejects the unsupported callback cycle and the actual source body; the source-trusted tier retains its stated source/compiler premise. No verifier check is loosened.
 
-The complete matching rung-1 export and native/AOT boot comparison remain unfinished. The original #32 image has not been rebuilt with this fix, and this experiment does not execute `do_restart_poll`, an exported AOT body or a complete rung AOT image. IMAGE/TEST must consume the repair in the matching rung-1 inputs before proceeding up the ladder. Unfinished pointer-record ABI and planner review work remains deferred to the operator's rung-load/boot priority.
+The complete matching rung-1 export and native/AOT boot comparison remain unfinished. The original #32 image has not been rebuilt with this fix, and this experiment does not execute `do_restart_poll`, an exported AOT body or a complete rung AOT image. IMAGE/TEST must consume the repair in the matching rung-1 inputs before proceeding up the ladder. Unfinished pointer-record ABI and planner review work remains deferred to the maintainer's rung-load/boot priority.
 
 ## Direct recursive calls (2026-11-01)
 

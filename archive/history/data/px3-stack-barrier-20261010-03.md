@@ -1,6 +1,6 @@
 # px3-stack-barrier-20261010-03
 
-Recorded 2026-10-10 from `results/px3-stack-barrier-20261010-03`. Run date 2026-10-10 (name); lane PX3; stored allocation 290,816 bytes.
+Recorded 2026-10-10 from `results/px3-stack-barrier-20261010-03`. Run date 2026-10-10 (name); workstream PX3; stored allocation 290,816 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 stack barrier 20261010 03. The commands, tables and diagnostics below define the recoverable scope.
 

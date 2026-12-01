@@ -1,6 +1,6 @@
 # r-unified-export-text-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/r-unified-export-text-20261005.tar.gz`. Run date 2026-10-05 (name); lane R; stored allocation 30,248,960 bytes.
+Recorded 2026-10-10 from `results/r-unified-export-text-20261005.tar.gz`. Run date 2026-10-05 (name); workstream R; stored allocation 30,248,960 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -9,7 +9,7 @@ From [docs/history/runtime-before-end-state/UNIFIED.md](../../../docs/history/ru
 > Raw `results/r-unified-export-text-20261005/` contains complete compiler
 > outcomes, paired comparison, effective recipe/revision, program-entry JSON,
 > host-open table/summary and original diagnostics. Finished large logs are
-> `.log.gz`. Shared cut inputs stay in place because another lane reads them.
+> `.log.gz`. Shared cut inputs stay in place because another workstream reads them.
 > The 784 exact ELF outputs are retained as a 217 MiB build archive; `tar -d`
 > compared it with the loose outputs before they were removed for disk space.
 > Restore them before any subsequent object audit or guest launch:

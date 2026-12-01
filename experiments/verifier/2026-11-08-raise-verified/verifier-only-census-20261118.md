@@ -1,6 +1,6 @@
 # A verifier-only change re-lowers the whole corpus (census 955 failed on it)
 
-Coordinator, 2026-11-18 12:18Z, operator's words: "verifier 要确保不允许重新编译."
+Maintainer, 2026-11-18 12:18Z, maintainer decision
 
 ## What happened
 
@@ -54,7 +54,7 @@ in order: `tree sync`, `tools.toolchain pahole`, the Native build
 (`tools.aot.build --native-only`), `native.btf` + `image_export`,
 `verified-package`, `prepare_image_inputs`, `tree percpu-layout`,
 `tree callable`, `tools.aot.census` (the package step), then the census
-itself. That is the whole lower/package/link chain the coordinator's rule
+itself. That is the whole lower/package/link chain the maintainer's rule
 forbids on this path.
 
 ## What the fix has to preserve

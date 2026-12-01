@@ -130,7 +130,7 @@ source-function admission gain or runtime-code repair is claimed.
 All guests use retained L1 Linux 7.1.8 #6 SMP PREEMPT, four CPUs and 1 GiB,
 Clang/LLD 18.1.3, image SHA256
 `533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784`.
-Image, canonical IR/BTF and libbpf archive are read in place. This lane runs no
+Image, canonical IR/BTF and libbpf archive are read in place. This workstream runs no
 whole-image batch and adds no KOperation or native route.
 
 | Primary phase | Native median | Compiled median | Samples |

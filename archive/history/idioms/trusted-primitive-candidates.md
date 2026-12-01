@@ -1,6 +1,6 @@
 # Trusted primitive candidates
 
-Lane OM2 ([implementation.md:46](../../../docs/implementation.md)). This file catalogues the
+Workstream OM2 ([implementation.md:46](../../../docs/implementation.md)). This file catalogues the
 runtime operations in the minimal BusyBox configuration whose safety rests on a
 global invariant no single function states, and whose smallest usable contract
 is a typed entry the caller already holds.
@@ -806,12 +806,12 @@ Cohort shapes and where their target sets come from:
   (`arch/x86/include/asm/smp.h:90`), `clock->read(clock)`
   (`kernel/time/timekeeping.c:299`, `struct clocksource` method).
 
-Lane SC owns the typed lowering: [DISCOVERY.md](../../archive/experiments/sc-static-calls/DISCOVERY.md)
+Workstream SC owns the typed lowering: [DISCOVERY.md](../../archive/experiments/sc-static-calls/DISCOVERY.md)
 (374 keys / 602 call sites / 104 source update sites discovered from canonical
 IR and BTF), [MEASUREMENT.md](../../archive/experiments/sc-static-calls/MEASUREMENT.md)
 (53 functions still unresolved after adding target dependencies),
 [CLOSURE-TEST.md](../../archive/experiments/sc-static-calls/CLOSURE-TEST.md) (both
-selections admitted, 1,024 cases match). Lane I (`archive/experiments/i-indirect/`)
+selections admitted, 1,024 cases match). Workstream I (`archive/experiments/i-indirect/`)
 covers the non-static indirect edges.
 
 ### Smallest contract
@@ -923,7 +923,7 @@ they need a distinct primitive.
 | Lock acquisition/release | `spin_lock`, `mutex_lock`, `down_read/write`, `bit_spin_lock` | guarded object outlives the region; release on every path; sleepable context for sleeping modes | 3,163 acquire / 2,400 release sites |
 | Sequenced global state | `read_seqcount_begin/retry`, `mount_lock`, `or_softirq_pending`, `set_irq_regs` | published sequence + retry; per-CPU bitmask under local IRQ-off | `mount_lock` 3 roots; `timekeeper_data` 41 writes |
 | Lazy TLB / FPU ownership | `kthread_use_mm`, `fpregs_activate`, `fpregs_state_valid` | per-CPU owner word paired with a task field; switch path is sole writer | 7 cohort writes to `fpu_fpregs_owner_ctx` |
-| Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | compiled: target set of `T.f` from stores + effect ledger; single member → direct call | 211 sites in 138 roots; lane SC 374 keys / 602 sites |
+| Dynamic dispatch | ops-table / VFS method / stored callback indirect calls | compiled: target set of `T.f` from stores + effect ledger; single member → direct call | 211 sites in 138 roots; workstream SC 374 keys / 602 sites |
 | Unbounded loops | `cmpxchg` retry, `read_seqretry`, `find_next_bit`, `bit_spin_lock` | termination: the competing writer/bit eventually releases | 552 sites in 264 roots |
 | Unproven RCU loads | `READ_ONCE` pointer loads flagged with RCU evidence | the read-side validity window for this load | 119 sites in 51 roots |
 | Allocation escape | fresh allocation stored only into an unresolved field | typed allocation entry travels with the stored field | 102 sites in 28 roots |

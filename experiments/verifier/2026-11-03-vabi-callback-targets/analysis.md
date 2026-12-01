@@ -43,7 +43,7 @@ The paired real KVM test passes 36 loads: 16 deciding controls plus malformed-ob
 
 This step preserves typed targets and modeled argument/publication checks; it does not close erased void-pointer registrations, mutable global callback target sets, unmodeled module lifetime or indirect provider effects. The conditional 21% reachability scope is not delivered by this result. No claim of baseline-wide preservation is made beyond the fixed cohort and focused controls.
 
-V and this C step produced no new canonical admission. Following the coordinator's gain rule, the next repair switches to T: returned-value ABI and provenance, while the open C protocols remain explicit dependencies. Native-call contracts and pointer provenance remain with their owners.
+V and this C step produced no new canonical admission. Following the maintainer's gain rule, the next repair switches to T: returned-value ABI and provenance, while the open C protocols remain explicit dependencies. Native-call contracts and pointer provenance remain with their owners.
 
 Reclaimed **802086912 allocated bytes** since switching to C: 3526656 from superseded variadic trial outputs, 14331904 from consumed preprocessing, and 784228352 from the completed kernel build and superseded trial image. Live file users were checked. Frozen IR, source/native inputs, both final kernels and BTF images, prepared objects/frames/pools, compiler binaries, receipts and summaries remain. This excludes the earlier variadic cleanup already recorded in that experiment.
 

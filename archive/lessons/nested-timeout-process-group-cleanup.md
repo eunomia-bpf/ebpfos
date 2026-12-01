@@ -12,11 +12,11 @@ The report identifies the nested process-group boundary, not an unresponsive ver
 
 ## Options and trade-offs
 
-Owning the actual guest process or matching its exact batch argument avoids killing another lane's QEMU, with orchestration effort. Broad process-name killing is cheap and unsafe in the shared checkout. A process-group design can work if nested timeout behavior is accounted for. These choices protect resource ownership and evidence; they affect neither Linux semantics nor stock admission and supply no runtime speedup. [Complete parameter-graph report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-PARAMETER-GRAPHS.md).
+Owning the actual guest process or matching its exact batch argument avoids killing another workstream's QEMU, with orchestration effort. Broad process-name killing is cheap and unsafe in the shared checkout. A process-group design can work if nested timeout behavior is accounted for. These choices protect resource ownership and evidence; they affect neither Linux semantics nor stock admission and supply no runtime speedup. [Complete parameter-graph report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-PARAMETER-GRAPHS.md).
 
 ## Decision and rule location
 
-The historical harness cleaned only its own completed guest. [AGENTS.md shared-work and execution rules](../../AGENTS.md) and [Design Measurement](../../docs/design.md) retain actual completed case evidence separately from shutdown. The observed process leak was repaired. [Complete parameter-graph report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-PARAMETER-GRAPHS.md).
+The historical harness cleaned only its own completed guest. [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Measurement](../../docs/design.md) retain actual completed case evidence separately from shutdown. The observed process leak was repaired. [Complete parameter-graph report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-PARAMETER-GRAPHS.md).
 
 ## Notice it early
 

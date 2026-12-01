@@ -16,7 +16,7 @@ Counting every substring is simple but wrong for prefixed instructions and multi
 
 ## Decision and rule location
 
-The fixture counter consumes complete sequences. [AGENTS.md](../../AGENTS.md) owns truthful execution claims and [design machine operations](../../docs/design.md) requires actual instruction semantics. The counting defect is fixed in its fixture; general machine lifting/admission remains open. [whole opcode record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/p-planner/kop-opcodes/STATUS.md), [5e43287d](https://github.com/eunomia-bpf/ebpfos/commit/5e43287d).
+The fixture counter consumes complete sequences. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful execution claims and [design machine operations](../../docs/design.md) requires actual instruction semantics. The counting defect is fixed in its fixture; general machine lifting/admission remains open. [whole opcode record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/p-planner/kop-opcodes/STATUS.md), [5e43287d](https://github.com/eunomia-bpf/ebpfos/commit/5e43287d).
 
 ## Notice it early
 

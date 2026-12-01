@@ -16,7 +16,7 @@ Reusing HEAD is cheap and useful when it is the actual starting text, but cannot
 
 ## Decision and rule location
 
-The historical review disclosed its weaker fallback, and the next writing cycle used an entry baseline. [AGENTS.md Execution evidence and Rule hygiene](../../AGENTS.md) owns accurate evidence and its canonical locations. This historical process defect was repaired; no runtime snapshot or product provenance mechanism is required.
+The historical review disclosed its weaker fallback, and the next writing cycle used an entry baseline. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns accurate evidence and its canonical locations. This historical process defect was repaired; no runtime snapshot or product provenance mechanism is required.
 
 ## Notice it early
 

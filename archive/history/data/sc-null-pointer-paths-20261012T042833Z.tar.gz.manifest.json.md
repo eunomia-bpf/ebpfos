@@ -1,6 +1,6 @@
 # sc-null-pointer-paths-20261012T042833Z.tar.gz.manifest.json
 
-Recorded 2026-10-10 from `results/sc-null-pointer-paths-20261012T042833Z.tar.gz.manifest.json`. Run date 2026-10-12T04:28:33Z (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-null-pointer-paths-20261012T042833Z.tar.gz.manifest.json`. Run date 2026-10-12T04:28:33Z (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc null pointer paths 20261012T042833Z.tar.gz.manifest.json. The commands, tables and diagnostics below define the recoverable scope.
 

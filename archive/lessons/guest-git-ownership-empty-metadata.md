@@ -16,7 +16,7 @@ Capturing the required build fact on the host avoids guest Git and costs little 
 
 ## Decision and rule location
 
-[AGENTS.md Rule hygiene and Execution evidence](../../AGENTS.md) owns one rule location and actual execution claims; [design Measurement](../../docs/design.md) owns native comparison and compiled execution. The historical namei runners were retired, so these repairs do not complete the present compiler.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns one rule location and actual execution claims; [design Measurement](../../docs/design.md) owns native comparison and compiled execution. The historical namei runners were retired, so these repairs do not complete the present compiler.
 
 ## Notice it early
 

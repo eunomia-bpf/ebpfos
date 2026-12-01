@@ -51,7 +51,7 @@ Treating the unlocked record or newest acknowledgment as completion is cheap and
 No verifier, JIT or product code changed. This is no proof of shootdown
 ordering, reclamation or component retirement; no page was freed early and
 no mapping changed. [Design P4/P5/P7/P8](../../docs/design.md) owns faithful effects,
-captured holders, context and hardware operations; [AGENTS.md](../../AGENTS.md)
+captured holders, context and hardware operations; [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns bounded execution evidence. The result adds no admission gate or native
 runtime mechanism to the product.
 

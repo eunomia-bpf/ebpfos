@@ -71,7 +71,7 @@ matrix-site-config.json selects the remaining75 actual function entries
 through existing loader maps,excluding MS031. Existing CLI dry-run reports
 one plan,75 entries and zero unavailable inputs. The unchanged item19
 verify-only path uses6144MiB/4vCPU/4loadworkers/60s and verbose level15,as in
-the real preflight. Run through tools.jobs --kvm --lane VERIFY:
+the real preflight. Run through tools.jobs --kvm --workstream VERIFY:
 `prlimit --as=12884901888 -- python3 -m verifier.tools.componentizer.effects.sites replay --config experiments/usecases/uc2-agent-self-change/memory-safety-fixes-20261127/matrix-site-config.json --tree /workspaces/store/trees/edit-loop-native --out /workspaces/store/trees/edit-loop-native/raw/memory-safety-fixes-20261127/matrix-sites --image native`.
 
 Production logs/metadata and queue receipts are retained in producer-2094;

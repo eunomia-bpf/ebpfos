@@ -6,7 +6,7 @@ actual context refusals from the preceding completed BusyBox intake; this step
 adds no scheduler name. [Class before/after](../../archive/experiments/rt-live/context8459-data/class-before-after.csv),
 [modules](../../archive/experiments/rt-live/context8459-data/modules.csv), [all functions and cost cells](../../archive/experiments/rt-live/context8459-data/functions.csv).
 Per-call medians/tails, individual execution hits and per-function differentials
-remain unmeasured. New timing samples:0, following the operator's stop.
+remain unmeasured. New timing samples:0, following the maintainer's stop.
 
 One generic L1 rule fixes this entire runtime-owned class. Previously,
 entry_context scanned every loaded subprogram, including __wk_load_component.

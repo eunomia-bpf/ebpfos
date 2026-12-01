@@ -84,7 +84,7 @@ without establishing a changed sharing penalty. An unpredictable complete-
 record shuffle is a further control, not an inference from these results.
 No Linux-function speed, WK gain or general placement policy follows.
 [Design P2–P4/P6/P9](../../docs/design.md) owns source semantics and placement;
-[AGENTS.md](../../AGENTS.md) owns stock verification and execution evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns stock verification and execution evidence.
 This is measurement effort with no product or kernel change.
 
 Inlining avoids group calls at repeated-text cost; sharing reduces text but
@@ -101,7 +101,7 @@ scope](../../experiments/proto/archive/loops/loop-caller-order/analysis.md).
 
 Keep input order and the paired comparison explicit under [design
 Performance/P2–P4/P6/P9](../design.md). No general placement policy or source
-reordering rule is selected. [AGENTS.md](../../AGENTS.md) owns unchanged stock
+reordering rule is selected. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock
 limits and real evidence; these toy loads supply no whole-image gain.
 
 ## Notice it early

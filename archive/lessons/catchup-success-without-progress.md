@@ -16,7 +16,7 @@ Always returning success simplifies callers but can mask lack of progress. Repor
 
 ## Decision and rule location
 
-The historical ioctl was repaired and later retired. [Design Execution/P5](../../docs/design.md) owns faithful continuation and replacement; [AGENTS.md](../../AGENTS.md) owns bounded evidence. Compiled-runtime migration remains open.
+The historical ioctl was repaired and later retired. [Design Execution/P5](../../docs/design.md) owns faithful continuation and replacement; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded evidence. Compiled-runtime migration remains open.
 
 ## Notice it early
 

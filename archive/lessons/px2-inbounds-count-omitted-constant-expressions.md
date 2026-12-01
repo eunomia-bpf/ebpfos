@@ -52,7 +52,7 @@ result. Keeping the evidence scope faithful fits [Design P2/P4/P9](../../docs/de
 ## Decision and rule location
 
 The correction stays in the prototype's [extractor](../../experiments/proto/archive/loops/bpf-loop-paired-kernel-command-pointer/inspect-loops.py)
-and reports. [AGENTS.md](../../AGENTS.md) owns honest evidence scope;
+and reports. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence scope;
 [Design](../../docs/design.md) owns faithful arithmetic and pointer semantics.
 
 ## Notice it early

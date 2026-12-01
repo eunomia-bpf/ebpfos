@@ -97,7 +97,7 @@ The retained stock source derives an ordinary global pointer as a generic
 whole-record memory argument which may be null. It does not turn these source
 qualifiers into field ownership. That source fact describes a later check;
 this KVM failure precedes independent callee verification. No typed native
-pointer-chain reads, stores or lane-U decision are tested here.
+pointer-chain reads, stores or workstream-U decision are tested here.
 
 The initial host BTF reader returned 6 after treating a `void *` pointee's type
 zero as a concrete type. Handling that sentinel produces all 12 function rows;

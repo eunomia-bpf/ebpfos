@@ -16,7 +16,7 @@ Computing the identifier once and passing it explicitly is cheap and retains the
 
 ## Decision and rule location
 
-The old Make run ID was fixed to one invocation value. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest raw evidence and [design Measurement](../../docs/design.md) owns coherent experiment inputs/results.
+The old Make run ID was fixed to one invocation value. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw evidence and [design Measurement](../../docs/design.md) owns coherent experiment inputs/results.
 
 ## Notice it early
 

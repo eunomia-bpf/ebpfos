@@ -45,7 +45,7 @@ The existing argument-result KVM check passed on the candidate (12 actual loads,
 
 Memory was checked before the large kernel build, and only one VABI kernel build ran. The completed kernel image, BTF image and config were copied to durable inputs before retiring the build tree. Long-lived terminal loss did not stop that build; its surviving owner was checked rather than duplicated.
 
-I initially applied the 12 GiB start threshold to every replay, although the operator's condition is jobs expected above 8 GiB. The idle wait issued no loads and was retired. This selected replay uses one 2048 MiB guest and an 8679360-byte prepared payload, so it ran through the shared launcher's existing 6 GiB guard. That guard was preserved. The completed focused check was not rerun or counted twice. No other lane's job, scratch or runtime configuration was changed.
+I initially applied the 12 GiB start threshold to every replay, although the maintainer's condition is jobs expected above 8 GiB. The idle wait issued no loads and was retired. This selected replay uses one 2048 MiB guest and an 8679360-byte prepared payload, so it ran through the shared launcher's existing 6 GiB guard. That guard was preserved. The completed focused check was not rerun or counted twice. No other workstream's job, scratch or runtime configuration was changed.
 
 Removed the completed owned kernel build and remaining /var/tmp/vabi-subobject scratch after checking process references and prepared-input dependencies. **Manually reclaimed this turn: 782209024 allocated bytes** (769810432 build tree plus 12398592 remaining scratch). Earlier-turn cleanup is excluded. Raw deciding receipts and named reusable inputs remain; reusable VABI inputs stay below 15 GiB.
 

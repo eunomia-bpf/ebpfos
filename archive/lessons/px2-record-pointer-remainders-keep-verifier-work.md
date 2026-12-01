@@ -60,7 +60,7 @@ is the same path-base issue described in
 ## Decision and rule location
 
 Faithful compilation and stock semantics stay in [design](../../docs/design.md) and
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 The prototype records the measured 35/36 transition without introducing a
 compiler rule or claiming a pruning explanation.
 

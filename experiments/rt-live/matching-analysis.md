@@ -4,7 +4,7 @@
 two scheduler functions; zero bounded differentials fail.** 79 entry objects
 verify and 76 publish/switch. Peak simultaneous replacement is one. 63 published
 entries receive no calls. This round increases preparation coverage and repairs
-the execution image; it does not establish the operator's simultaneous batch
+the execution image; it does not establish the maintainer's simultaneous batch
 or direct-call target. The preceding image exercised 17 functions/four scheduler
 entries. [Execution changes](../../archive/experiments/rt-live/matching-data/execution-change.csv) retain the four
 losses here: two verifier refusals, one stale instruction binding and one

@@ -16,7 +16,7 @@ An implicit adjacent directory is convenient but fails when reports are chained.
 
 ## Decision and rule location
 
-The scanner made its slice input explicit and rejected missing directories. [AGENTS.md](../../AGENTS.md) owns honest evidence and shared-workspace handling; [Design Measurement](../../docs/design.md) owns reporting actual compiler outcomes. This is an input-error check justified by a demonstrated false result, not a new product admission gate.
+The scanner made its slice input explicit and rejected missing directories. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence and shared-workspace handling; [Design Measurement](../../docs/design.md) owns reporting actual compiler outcomes. This is an input-error check justified by a demonstrated false result, not a new product admission gate.
 
 ## Notice it early
 

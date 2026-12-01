@@ -40,7 +40,7 @@ the retained X1 source snapshot (base `68cb0e922365567ec2f82fedc4838c947dc14912`
 plus its recorded patch), with the X2 verifier changes. Its source, config,
 vmlinux and bzImage remain in `/workspaces/u-inputs/x2-fields/kernel`.
 The merged kernel rule is `a2e8ab4439d6549636e5ed99aaf8265c2f4e0a26`; this names the landed rule,
-not an execution claim for every concurrent lane's kernel change. Compiler
+not an execution claim for every concurrent workstream's kernel change. Compiler
 steps are `cd3e40e57e` and `05713c03d3` (LLVM/Clang 18).
 
 Failures remain visible in the raw directories: a missing include, an

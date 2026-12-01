@@ -39,7 +39,7 @@ performance improvement is claimed by the syntax controls.
 
 The source range implementation uses the declaring LLVM header's API in
 [indirect_calls.h](../../tools/componentizer/static_calls/indirect_calls.h).
-[AGENTS.md](../../AGENTS.md) owns truthful diagnostic and execution scope;
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns truthful diagnostic and execution scope;
 this build failure introduces no separate project rule.
 
 ## Notice it early

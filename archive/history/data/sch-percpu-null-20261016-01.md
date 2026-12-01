@@ -1,6 +1,6 @@
 # sch-percpu-null-20261016-01
 
-Recorded 2026-10-10 from `results/sch-percpu-null-20261016-01`. Run date 2026-10-16 (name); lane SCH. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sch-percpu-null-20261016-01`. Run date 2026-10-16 (name); workstream SCH. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sch percpu null 20261016 01. The commands, tables and diagnostics below define the recoverable scope.
 

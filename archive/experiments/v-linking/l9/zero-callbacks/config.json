@@ -12,8 +12,8 @@
   "driver": "/workspaces/link-inputs/tools/batch-driver-integer-initializers",
   "retained_compiler_convention": "/workspaces/link-inputs/reader-inputs",
   "before_unit": "results/autobind-l9/zero-callbacks/before-unit.log",
-  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-zero-callbacks /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_minimal_components.py::test_zero_length_callback_views_use_only_their_holder_allocation runtime/tests/test_minimal_components.py::test_embedded_flexible_members_do_not_claim_later_callback_fields runtime/tests/test_minimal_components.py::test_flexible_callback_initializers_use_the_allocated_storage runtime/tests/test_binding_points.py",
-  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/zero-callbacks /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/native-flexible-initializers/bzImage --guest-results results/autobind-l9/zero-callbacks/image-kvm",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-zero-callbacks python3 -m pytest --noconftest -q runtime/tests/test_minimal_components.py::test_zero_length_callback_views_use_only_their_holder_allocation runtime/tests/test_minimal_components.py::test_embedded_flexible_members_do_not_claim_later_callback_fields runtime/tests/test_minimal_components.py::test_flexible_callback_initializers_use_the_allocated_storage runtime/tests/test_binding_points.py",
+  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/zero-callbacks python3 -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/native-flexible-initializers/bzImage --guest-results results/autobind-l9/zero-callbacks/image-kvm",
   "status": "focused units and real KVM pass",
   "limits": [
     "Concrete initialized storage required; no dynamic capacity inference",

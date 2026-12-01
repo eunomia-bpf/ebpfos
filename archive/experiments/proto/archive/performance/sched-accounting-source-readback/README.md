@@ -1,6 +1,6 @@
 # Accounting source readback; timing cancelled
 
-Question prepared before the operator changed direction: would two constant
+Question prepared before the maintainer changed direction: would two constant
 counter addresses avoid dynamic address work in idle-time accounting?
 
 Setup/result: source IR extraction only. No compiler transformation, verifier

@@ -50,5 +50,5 @@ The prior emitted-opcode residue is
 `results/p-asm-lifter-20261004/gs-load/opcode-residue.tsv`.
 This step clears its `XCHG64rm` row (2 sites / 2 roots → 0); the earlier
 ADD32mi step cleared its four-root ADD32 row. Current unlifted root count is
-54. CLI, STI and PUSHF are lane Q's control/flag forms; four SHR32 roots
+54. CLI, STI and PUSHF are workstream Q's control/flag forms; four SHR32 roots
 carry runtime metadata sections and remain with U's section pass.

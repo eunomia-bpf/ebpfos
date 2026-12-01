@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Original fourteen U loop/store repairs | **No new delta.** Completed WK `073245Z` retains twelve named-body admissions and closures; `init_cea_offsets` and `nr_processes` still reject for unbounded map offsets. | Earlier regression effects retained; no new execution. |
 | Existing RETURNADDR lowering with matching image descriptors | **No new delta.** Completed WK has 104 opcode-22 failures; active compilation has 107. Core `stop_one_cpu`, `__kmalloc_cache_noprof`, `__kmalloc_cache_node_noprof` still stop there. Frozen canonical BTF lacks their descriptors. | Existing frame control only; no source-PC differential or new run. |
-| Typed memory / original per-CPU layout | **Held.** Candidate admits a NULL-store/reload write destination; never executed. No compiler binding or kernel rule lands pending operator decision. | Real LRU **64/64** topology/effect matches separate original native IR; that positive does not resolve the destination counterexample. |
+| Typed memory / original per-CPU layout | **Held.** Candidate admits a NULL-store/reload write destination; never executed. No compiler binding or kernel rule lands pending maintainer decision. | Real LRU **64/64** topology/effect matches separate original native IR; that positive does not resolve the destination counterexample. |
 
 [31-row CSV](wk-regression-checkpoint-20261010.csv) reads only WK saved rows,
 not a new batch. The original fourteen names come from

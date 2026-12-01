@@ -10,4 +10,4 @@ Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
 
-The owning LS lane has now published its [completed assessment](../2026-10-10-lessons-fragments-and-effects-followup.md) and [key CSV](../2026-10-10-lessons-fragments-and-effects-followup.csv). They resolve this preparation hold at the named source boundary; later work remains outside it.
+The owning LS workstream has now published its [completed assessment](../2026-10-10-lessons-fragments-and-effects-followup.md) and [key CSV](../2026-10-10-lessons-fragments-and-effects-followup.csv). They resolve this preparation hold at the named source boundary; later work remains outside it.

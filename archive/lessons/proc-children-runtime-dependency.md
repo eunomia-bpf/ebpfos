@@ -22,7 +22,7 @@ Using the intended guest configuration costs an image build but preserves the re
 
 ## Decision and rule location
 
-The V2 protocol closed without a successful formal result. The precise runtime error remained unlogged. [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) require the actual workload boundary and honest failure scope.
+The V2 protocol closed without a successful formal result. The precise runtime error remained unlogged. [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) require the actual workload boundary and honest failure scope.
 
 ## Notice it early
 

@@ -60,9 +60,9 @@
       "/workspaces/asm-inputs/build/address-constant-uses/do_restart_poll/load.bc"
     ]
   ],
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_source_imports.py",
+  "unit_command": "python3 -m pytest -q --noconftest tools/aot/test_source_imports.py",
   "export_command": [
-    "/workspaces/.agent-state/full-test/venv/bin/python",
+    "python3",
     "-m",
     "tools.aot.export",
     "--files",

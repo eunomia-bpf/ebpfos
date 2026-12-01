@@ -12,7 +12,7 @@
   ],
   "host_source": "packed-host-source.tar.gz",
   "format": "atomic per-loader gzip tar triplets; raw bytes streamed through existing result parser; compressed logs retained until application; cache writes after full archive decode",
-  "memory_policy": "AGENTS.md operator rule; wait for MemAvailable floor of 6 GiB before guest start, including fresh launchers used by older controllers",
+  "memory_policy": "CONTRIBUTING.md operator rule; wait for MemAvailable floor of 6 GiB before guest start, including fresh launchers used by older controllers",
   "compiler_changed": false,
   "loader_binary_changed": false,
   "verifier_log_capacity_changed": false,

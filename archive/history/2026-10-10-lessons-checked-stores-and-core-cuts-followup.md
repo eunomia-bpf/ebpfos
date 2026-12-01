@@ -15,7 +15,7 @@ and implementation were read as full chronological deltas. INDEX received a
 changed name/size/status projection, not a whole-ledger or raw re-audit. Kernel
 `094d11884`'s body and complete seven-file patch, and the libbpf field binder
 and controls, were read. Design is unchanged; its current body was reread.
-Earlier stopped-lane, H1/H2, design-revision and LS coverage remains inherited
+Earlier stopped-workstream, H1/H2, design-revision and LS coverage remains inherited
 through the linked predecessor chain.
 
 At this source history contains 14,653 paths, including 3,707 Markdown files;
@@ -97,7 +97,7 @@ log is not an inferred failure. [Fault-store recovery](data/p-stores-20261009.ta
 preserves matching valid-destination cases, with fault recovery and concurrent
 ordering untested. Repeated cohorts add no independent coverage. Existing
 producer lessons retain those traps; the removed native routes remain removed.
-[M2 handoff](2026-10-10-m2-busybox-set-rounds.md#pointer-join-retirement-and-store-record-preparation--2026-10-10-1905-utc)
+M2 handoff
 records raw retirement and the shared-index refresh repair. LS deletes no raw.
 
 All five edited lessons have six sections and retain every original nonheading

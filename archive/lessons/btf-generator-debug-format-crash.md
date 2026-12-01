@@ -37,7 +37,7 @@ Retaining BTF fits today's [typed compilation and memory model](../../docs/desig
 
 ## Decision and rule location
 
-The historical build used DWARF4 with BTF retained. The exact pahole defect remains historically open. The [then-current design](https://github.com/eunomia-bpf/ebpfos/blob/b3f3e45085a4fb80c8c0e2dee41a041040d10fe8/docs/phase1_design.md) was a native VFS extension with an eBPF policy, so its reported smoke boot must not be counted as today’s compiled Linux kernel or a stock-verifier admission result. [AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) own unchanged admission semantics and real tool identities; [design P4/Measurement](../../docs/design.md) owns configured source/toolchain evidence.
+The historical build used DWARF4 with BTF retained. The exact pahole defect remains historically open. The [then-current design](https://github.com/eunomia-bpf/ebpfos/blob/b3f3e45085a4fb80c8c0e2dee41a041040d10fe8/docs/phase1_design.md) was a native VFS extension with an eBPF policy, so its reported smoke boot must not be counted as today’s compiled Linux kernel or a stock-verifier admission result. [CONTRIBUTING.md](../../CONTRIBUTING.md) own unchanged admission semantics and real tool identities; [design P4/Measurement](../../docs/design.md) owns configured source/toolchain evidence.
 
 ## Notice it early
 

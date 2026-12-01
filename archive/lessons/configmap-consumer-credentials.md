@@ -16,7 +16,7 @@ Deriving one non-root per-run UID/GID, clearing groups, reading both 0600/0400 p
 
 ## Decision and rule location
 
-The historical C/Go consumers and finalizer use the derived identity; [AGENTS.md](../../AGENTS.md) owns evidence scope.
+The historical C/Go consumers and finalizer use the derived identity; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope.
 
 ## Notice it early
 

@@ -64,7 +64,7 @@ retain every batch, first stale snapshots, CPU/mapping data, zero guest exit,
 watchdog notice and the original archive-decoder failure. Exact shutdown
 insertion removal recovered the archive with full gzip checksum validation;
 original console and recovery metadata remain. No guest was rerun.
-[AGENTS.md](../../AGENTS.md) owns execution evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence.
 
 ## Notice it early
 

@@ -11,6 +11,6 @@ register-indirect machine call. The full `make test` run passes 1,553 host tests
 and 346 compiler tests, with five host skips and 201 unsupported compiler cases.
 The initial focused lit invocation failed to expand an environment variable;
 an explicit plugin substitution fixes it. Raw output is in `results/p-c2/`,
-with [config](config.json) and the [lane CSV](../results.csv). This establishes
+with [config](config.json) and the [workstream CSV](../results.csv). This establishes
 the compiler and execution rule, not a new Linux-function admission total or a
 whole-image count of static member verification; WK owns the milestone census.

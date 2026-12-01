@@ -34,13 +34,13 @@ The published 744 would therefore change after input regeneration and a fresh ex
 
 ## Resource handling
 
-The relink used the existing /workspaces/rung3-inputs/build/kbuild directory. The native-entry rebuild waits for at least 12 GB available before starting; it does not compete with another whole-kernel job from this lane. Only selected retained IR members were restored. The completed plugin-build scratch released 9,465,856 allocated bytes (cleanup.json); the reusable plugin remains on the Workspace volume. Foreign scratch and all retained passing records are preserved. An initial selected-IR archive read failed on a tar hardlink after successful BTF encoding; the corrected hardlink-aware restoration completed successfully (restore-inputs-status.json).
+The relink used the existing /workspaces/rung3-inputs/build/kbuild directory. The native-entry rebuild waits for at least 12 GB available before starting; it does not compete with another whole-kernel job from this workstream. Only selected retained IR members were restored. The completed plugin-build scratch released 9,465,856 allocated bytes (cleanup.json); the reusable plugin remains on the Workspace volume. Foreign scratch and all retained passing records are preserved. An initial selected-IR archive read failed on a tar hardlink after successful BTF encoding; the corrected hardlink-aware restoration completed successfully (restore-inputs-status.json).
 
 Final cleanup released 192712704 allocated bytes in total: the completed plugin-build scratch, export caches, and completed Kbuild .tmp_vmlinux intermediates. No open file descriptor referred to a removed path. Final kernel images, original passing inputs, selected Source, verifier logs and receipts remain. See cleanup.json.
 
 ## Complete repaired cohort replay (2026-11-04)
 
-The coordinator requested complete regenerated A and B after the focused repair.
+The maintainer requested complete regenerated A and B after the focused repair.
 The canonical recipe is results/rung3-filesystems/verified-drop/rebuild/function-check.json.
 It freshly lowers retained Native36 source with global-variable BTF, then uses
 the existing census, binding and complete export tools with qualified matched
@@ -57,7 +57,7 @@ full-export-matched-jit and original AOT50 remain. Reclaimed allocated bytes:
 583880704, with per-path values in the new raw cleanup.json.
 MEASURE must republish from the repaired complete manifest after terminal A/B.
 Its existing published numbers are unchanged. The requested recovery comparison
-against the coordinator's 1448 lost definitions follows that regenerated cohort.
+against the maintainer's 1448 lost definitions follows that regenerated cohort.
 
 The inherited recipe's explicit provider map was found to name retired old
 load.bc files before Source started. That input-copy attempt was intentionally
@@ -65,7 +65,7 @@ terminated (A -15, 514.686478 seconds), and its receipts are retained. The repla
 now uses the shared census module's automatic provider derivation from this
 fresh cohort, matching the current rung4 route. It does not import archived
 providers. Sole replacement owner812620 starts at03:34:36 UTC. The original
-published CSVs reproduce exactly the coordinator's 1448-function lost set;
+published CSVs reproduce exactly the maintainer's 1448-function lost set;
 lost-baseline.csv retains those identities for the requested recovery comparison.
 
 Fresh Source exposed a second omitted prerequisite: no matching-native
@@ -166,7 +166,7 @@ available on the Workspace volume. IMAGE's corrected rung4 manifest/image are
 also absent, so no duplicate rung4 producer or rung5 guest was launched.
 
 Raw continuation-20261104T044106Z.json closes this check. Regenerated complete
-KVM export/A, production link/B, the coordinator's1448-definition recovery result
+KVM export/A, production link/B, the maintainer's1448-definition recovery result
 and MEASURE republication remain pending. The accepted original rung3 A/B and
 the published numbers remain unchanged.
 
@@ -253,7 +253,7 @@ compiler libraries were available again. The same canonical controller command
 resumed as9108 with26GiB available, reusing the successful Source0 receipt;
 its fresh A interpreter uses the current per-stage memory check. No Workspace
 restart, host reset, new configuration, duplicate Source or foreign workload
-mutation was performed by this lane. Raw infrastructure-interruption-20261104T081328Z.json,
+mutation was performed by this workstream. Raw infrastructure-interruption-20261104T081328Z.json,
 owner-after-oom-20261104T0819.json and the archived interrupted stage logs
 retain this recovery. Complete regenerated export/A, link/B, exact1448
 recovery and MEASURE handoff remain pending.
@@ -299,7 +299,7 @@ object paths resolve to the same files as the manifest inputs. These are
 not reclaimable duplicates and were preserved. No additional bytes were
 reclaimed this turn; current queued IR and foreign scratch remain.
 Workspace free space fell during this check and then rose without a cleanup
-by this lane; final free space is27017052160 bytes, with
+by this workstream; final free space is27017052160 bytes, with
 22GiB memory available. The postcheck records worker
 state and I/O pressure. Complete corrected A/B, exact1448 recovery, MEASURE
 handoff and rung5 remain pending. Raw continuation-20261104T093511Z.json.
@@ -321,10 +321,10 @@ IMAGE's corrected rung4 manifest/image remain absent, so rung5 waits.
 Original accepted rung3 A/B and MEASURE's published numbers are unchanged.
 Raw continuation-20261104T101141Z.json retains the observations and postcheck.
 
-At11:10 UTC the coordinator deliberately SIGSTOPped the corrected replay for
+At11:10 UTC the maintainer deliberately SIGSTOPped the corrected replay for
 Workspace disk pressure. This is not a crash or an A/B failure. The copied
-pause receipt records every listed PID in State T. This lane sends no SIGCONT;
-the coordinator owns resumption after at least40GB free, with rung4 first.
+pause receipt records every listed PID in State T. This workstream sends no SIGCONT;
+the maintainer owns resumption after at least40GB free, with rung4 first.
 
 The paused tree contains8215478272 allocated bytes of prepared program.o and
 18375901184 bytes of load.bc. The passing rung3's final prepared objects
@@ -336,7 +336,7 @@ load-IR footprint, or7672954880 bytes more than the paused tree.
 Thus plan for about26.3GB (26336874496 bytes)
 of additional live output before the next consumer boundary.
 This is an estimate, not an upper bound or a total-I/O measurement: the old
-df delta can include other-lane activity, bound and unbound object sizes can
+df delta can include other-workstream activity, bound and unbound object sizes can
 differ, and corrected BTF/imports can change output sizes. Binding re-emits
 objects and may write more bytes than its net space growth.
 The passing composition completed before its first Source-IR retirement;
@@ -373,10 +373,10 @@ cgroup records no OOM kill since recovery. Source0 remains accepted.
 No terminal preparation/A/B receipt or corrected manifest/image exists yet.
 Final available memory is24GiB and Workspace free space
 is35971145728 bytes. No bytes were reclaimed this turn; volume changes
-are not attributed to this lane. All queued inputs remain.
+are not attributed to this workstream. All queued inputs remain.
 Complete corrected A/B, exact1448 recovery and MEASURE handoff remain pending.
 IMAGE corrected rung4 manifest/image remain absent, so rung5 waits.
 Original accepted rung3 A/B and published measurement are unchanged.
-Raw coordinator-pause-watch-20261104T124432Z.json and external-resumption-20261104T1247.json retain the evidence.
+Raw maintainer-pause-watch-20261104T124432Z.json and external-resumption-20261104T1247.json retain the evidence.
 
-After consumed-payload retirement faef246cd8 (recorded in the rung2 analysis), the same controller 9108/A 9118 resumed externally. The post-retirement blocking check lasted 1800.008881s. Fresh whole-cohort preparation exits 0/37702.762701s elapsed, including coordinator pauses; binding IDs exit 0/0.069341s. Pool binding 1089186 is active. Source0 remains accepted and no compiler/backend/engine input changed during cleanup. This is host preparation progress; full matched KVM export, corrected A/B, the exact 1448 recovery comparison and MEASURE handoff remain pending. Original accepted Native36/AOT50 and its published measurement facts remain. No current prepared LLVM input was retired; load.bc is still consumed by pool binding. Raw results/rung3-filesystems/verified-drop/rebuild/post-retirement-watch-20261104T181942Z.json, compile-03-filesystems/1-status.json and 2-status.json.
+After consumed-payload retirement faef246cd8 (recorded in the rung2 analysis), the same controller 9108/A 9118 resumed externally. The post-retirement blocking check lasted 1800.008881s. Fresh whole-cohort preparation exits 0/37702.762701s elapsed, including maintainer pauses; binding IDs exit 0/0.069341s. Pool binding 1089186 is active. Source0 remains accepted and no compiler/backend/engine input changed during cleanup. This is host preparation progress; full matched KVM export, corrected A/B, the exact 1448 recovery comparison and MEASURE handoff remain pending. Original accepted Native36/AOT50 and its published measurement facts remain. No current prepared LLVM input was retired; load.bc is still consumed by pool binding. Raw results/rung3-filesystems/verified-drop/rebuild/post-retirement-watch-20261104T181942Z.json, compile-03-filesystems/1-status.json and 2-status.json.

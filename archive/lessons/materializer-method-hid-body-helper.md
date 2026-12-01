@@ -18,7 +18,7 @@ Explicitly qualifying the file-scope helper would preserve both interfaces at sm
 
 ## Decision and rule location
 
-The distinct helper name and required override live in [batch_units.cpp](../../tools/componentizer/whole_kernel/batch_units.cpp). Faithful selected-body preparation remains under [Design Compilation](../../docs/design.md); [AGENTS.md](../../AGENTS.md) owns honest failed-build and execution reporting. No new gate or verifier rule is needed.
+The distinct helper name and required override live in [batch_units.cpp](../../tools/componentizer/whole_kernel/batch_units.cpp). Faithful selected-body preparation remains under [Design Compilation](../../docs/design.md); [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failed-build and execution reporting. No new gate or verifier rule is needed.
 
 ## Notice it early
 

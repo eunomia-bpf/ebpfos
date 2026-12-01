@@ -16,7 +16,7 @@ Weakening an access-alignment assumption to a supported divisor preserves the or
 
 ## Decision and rule location
 
-[Design Compilation and P4](../../docs/design.md) require target-independent source semantics and complete copy/fault/ordering behavior. [AGENTS.md](../../AGENTS.md) prohibits verifier changes and bytecode repairs. The recorded alignment workaround belongs in compiler lowering, not a runtime check.
+[Design Compilation and P4](../../docs/design.md) require target-independent source semantics and complete copy/fault/ordering behavior. [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits verifier changes and bytecode repairs. The recorded alignment workaround belongs in compiler lowering, not a runtime check.
 
 ## Notice it early
 

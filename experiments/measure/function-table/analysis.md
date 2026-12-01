@@ -29,7 +29,7 @@ only among undated legacy receipts; the focused regression is retained in
 TEST's November5 scope handoff exposed a second selection bug: grouping solely
 by test name let a terminated corrected replay replace the retained accepted
 Native36/AOT50 A. The configuration now selects that accepted receipt, and
-records coordinator cancellation as separate cohort lifecycle metadata. The
+records maintainer cancellation as separate cohort lifecycle metadata. The
 older wrapper and nested signal receipts are retained as attempts, not a new
 canonical KVM failure. Exact archived rung1/2 JSON receipts are imported without
 unpacking build payloads. The retained component-container check and finite
@@ -38,7 +38,7 @@ or full-source per-view acceptance. [Cohort/scope regression](../../../results/m
 checks these joins, canonical selection, explicit cancellation, missing
 metadata and archive-cache refresh. No KVM execution is repeated.
 
-The operator's performance/table correction extends this same reader, with
+The maintainer's performance/table correction extends this same reader, with
 no new measurement or guest run. The performance row links retained rung1
 application, rung2 native/AOT and scoped use-case timing/comparison artifacts,
 and identifies missing function-check metadata instead of inventing a pass.

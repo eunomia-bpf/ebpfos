@@ -21,7 +21,7 @@ Limits: installed eBPF from boot is image placement, not a call witness for ever
 
 The saved diagnostic join is in [diagnostics.json](diagnostics.json) and the bounded diagnostic CSV parts. It reruns no compiler or guest and establishes no causal delta.
 
-Conclusion: This attempt does not establish running-image coverage; the failed stage remains with its owning lane.
+Conclusion: This attempt does not establish running-image coverage; the failed stage remains with its owning workstream.
 
 The normal Kbuild link failed with `ERROR: modpost: Section mismatches detected.` The [reference extract](section-mismatches.csv) records 103 warnings, all with a new or changed caller/reference compared with the retained native object; it does not establish a per-function compiler failure. Examples are generated initcall stubs in permanent `.text` calling `.init.text`, plus compiler-generated argument-specialized helpers. No KVM boot or workload comparison was started. AOTALL and WK have the complete failure class; no linker check was disabled.
 

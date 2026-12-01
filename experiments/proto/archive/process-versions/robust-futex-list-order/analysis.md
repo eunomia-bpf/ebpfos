@@ -48,4 +48,4 @@ No whole-image batch, BTF migration, PI lock, compiled component, concurrent
 owner mutation or memory reclamation.
 
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-robust-futex-list-order-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-robust-futex-list-order-20261010.tar.gz); [CSV](cleanup-robust-futex-list-order.csv).
+Full report/reproduction. [Cleanup audit](../../../../../results/docs-cleanup-robust-futex-list-order-20261010.tar.gz); [CSV](cleanup-robust-futex-list-order.csv).

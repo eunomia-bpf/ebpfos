@@ -2,7 +2,7 @@
 
 The Clang 18.1.3 x86-IR input for P's 37 codegen objects retains executable
 `.static_call.text` sections. LLVM global DCE does not follow their textual
-relocations to C definitions. Lane U now finds exact C definition names in
+relocations to C definitions. Workstream U now finds exact C definition names in
 those executable sections and keeps them as closure roots through provider
 slicing and P lowering. Native registration and annotation sections remain
 outside this rule; the executable assembly itself is retained for P's

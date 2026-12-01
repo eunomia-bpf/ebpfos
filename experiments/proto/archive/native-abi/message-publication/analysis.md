@@ -7,7 +7,7 @@ four-vCPU KVM guests; Linux `7.1.8-00269-gb809cfaaf37b-dirty`, build #63,
 configuration/current headers. Clang 18.1.3, BPF `-mcpu=v3`, existing libbpf.
 
 Two pinned workers publish `data=1; ready=1` and read ready before data;
-two add atomic traffic. Native coordinator resets/starts workers, with
+two add atomic traffic. Native maintainer resets/starts workers, with
 synchronization outside message operations. Data/ready/barrier scratch use
 separate 64-byte regions. Each variant runs 10,000 trials: not-ready,
 published, or stale (ready 1/data 0). Native uses `smp_store_release`/
@@ -48,7 +48,7 @@ architectures. Scheduling/synchronization remain native prototype code.
 [passed native trials with shutdown-printk archive corruption](../../../../../results/px3-message-publication-20261010-02).
 Final runner saves kernel logs/silences printk after measurements before export.
 Raw compressed; no canonical IR/BTF/image copies.
-[Full record and kernel options](../../../../../archive/history/2026-10-10-proto-message-publication-rounds.md).
+Full record and kernel options.
 [Compiler-selection lesson](../../../../../archive/lessons/llvm18-acquire-release-selection.md);
 [x86-control lesson](../../../../../archive/lessons/x86-message-publication-controls.md).
 [Preservation audit](../../../../../results/docs-cleanup-message-publication-20261010.tar.gz).

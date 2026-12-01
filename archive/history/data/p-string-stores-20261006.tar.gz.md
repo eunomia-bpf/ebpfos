@@ -1,6 +1,6 @@
 # p-string-stores-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/p-string-stores-20261006.tar.gz`. Run date 2026-10-06 (name); lane P; stored allocation 210,567,168 bytes.
+Recorded 2026-10-10 from `results/p-string-stores-20261006.tar.gz`. Run date 2026-10-06 (name); workstream P; stored allocation 210,567,168 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

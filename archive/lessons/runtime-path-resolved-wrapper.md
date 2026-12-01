@@ -18,7 +18,7 @@ Relying on PATH is convenient but may choose wrappers or incompatible installati
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own actual tested scope. The old path-view implementation was retired; this is historical evidence rather than present compiler completion.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own actual tested scope. The old path-view implementation was retired; this is historical evidence rather than present compiler completion.
 
 ## Notice it early
 

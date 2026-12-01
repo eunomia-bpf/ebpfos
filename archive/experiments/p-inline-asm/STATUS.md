@@ -16,4 +16,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/p-inline-batch-20261008.tar.gz (record)](../../history/data/p-inline-batch-20261008.tar.gz.md), [results/p-inline-family-final-20261008.tar.gz (record)](../../history/data/p-inline-family-final-20261008.tar.gz.md), [results/p-inline-metadata-20261008.tar.gz (record)](../../history/data/p-inline-metadata-20261008.tar.gz.md), [results/p-inline-atomic-kvm-20261008.tar.gz (record)](../../history/data/p-inline-atomic-kvm-20261008.tar.gz.md).
 
-[Full technical record and rounds](../../history/2026-10-10-p-inline-asm-rounds.md#status).
+Full technical record and rounds.

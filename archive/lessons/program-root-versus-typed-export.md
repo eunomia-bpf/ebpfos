@@ -26,7 +26,7 @@ Using distinct load roots and typed exports permits multiple source entries and 
 
 ## Decision and rule location
 
-The historical runtime selected checked marked typed helpers and refused invalid markers. That native mechanism is retired. Today's [design Loading and linking](../../docs/design.md) binds actual compatible compiled exports and publishes their complete replacement; [AGENTS.md](../../AGENTS.md) requires real execution evidence. General compiled linking/publication remains open.
+The historical runtime selected checked marked typed helpers and refused invalid markers. That native mechanism is retired. Today's [design Loading and linking](../../docs/design.md) binds actual compatible compiled exports and publishes their complete replacement; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires real execution evidence. General compiled linking/publication remains open.
 
 ## Notice it early
 

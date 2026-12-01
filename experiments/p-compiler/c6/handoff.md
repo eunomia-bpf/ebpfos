@@ -67,7 +67,7 @@ its raw object diagnostic was not executed. New runner extracts are in
 
 Storage references now belong to STORAGE. After inline-assembly integration,
 COMPILER works remaining actual backend failure classes using MEASURE records;
-no storage changes, coverage run or temporary-agent STOP are part of this lane.
+no storage changes, coverage run or temporary-agent STOP are part of this workstream.
 
 Storage-fault recovery rebuilt the same producer from the intact pinned source
 cache. The fresh native/JIT comparison is `results/asm/backend-outcomes-kvm/`.
@@ -78,8 +78,8 @@ The own full-suite retry in
 `results/asm/make-test-backend-outcomes-recovery2.log` was interrupted without a
 final receipt. Under the updated October 30 operator rule, run focused unit and
 KVM controls before committing and pushing; do not run or wait for the full
-suite. The coordinator runs it centrally each hour and routes regressions to
-their originating lane, which fixes them first. Host controls ran during shared
+suite. The maintainer runs it centrally each hour and routes regressions to
+their originating workstream, which fixes them first. Host controls ran during shared
 pipeline consolidation; that common command module has since landed as
 `08f70a567c`. Whole-image acceptance still belongs to MEASURE.
 
@@ -291,7 +291,7 @@ trusted/verified, with no native JIT refusal or transport failure; raw
 `results/section/dynamic-callee-export-outcomes.log`. This is SECTION's supplied
 integration evidence, not a new COMPILER population run. The next full link
 fails on unresolved `__aot_pool_configured_*` symbols; storage/link integration
-remains with its assigned lane. Full native/AOT image workload parity is still
+remains with its assigned workstream. Full native/AOT image workload parity is still
 open. Existing focused unit and native/JIT/AOT KVM controls retain their scope.
 
 Approved AUDIT-001 is repaired in the existing backend and binding modules.

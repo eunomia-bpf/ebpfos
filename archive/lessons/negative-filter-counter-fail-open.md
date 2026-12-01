@@ -18,7 +18,7 @@ Saturating to nonzero preserves applicable dispatch at the cost of retaining ext
 
 ## Decision and rule location
 
-[AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) owns actual safety and honest scope; [design Safety and Execution](../../docs/design.md) owns compiled context, lifetime and replacement. The namei implementation was retired; this record supplies no present stock compiler completion. Exceptional arithmetic injection and generic cgroup OOM-purge controls remain open historical evidence gaps in the [July 27 implementation](https://github.com/eunomia-bpf/ebpfos/blob/205e73af/docs/tmp/2026-07-27-namei-ext-global-parent-fast-path-implementation.md); they are not current compiler failures. Preserve source owner/lifetime behavior when compiling it, rather than adopting this optional native filter as the current runtime architecture.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual safety and honest scope; [design Safety and Execution](../../docs/design.md) owns compiled context, lifetime and replacement. The namei implementation was retired; this record supplies no present stock compiler completion. Exceptional arithmetic injection and generic cgroup OOM-purge controls remain open historical evidence gaps in the [July 27 implementation](https://github.com/eunomia-bpf/ebpfos/blob/205e73af/docs/tmp/2026-07-27-namei-ext-global-parent-fast-path-implementation.md); they are not current compiler failures. Preserve source owner/lifetime behavior when compiling it, rather than adopting this optional native filter as the current runtime architecture.
 
 ## Notice it early
 

@@ -1,4 +1,4 @@
-# Official PREEMPT_RT 7.1.8 kernel for the case 3 comparison (coordinator 2026-11-27)
+# Official PREEMPT_RT 7.1.8 kernel for the case 3 comparison (maintainer 2026-11-27)
 
 Source: Debian trixie-backports, linux-signed-amd64 / linux 7.1.8-1~bpo13+1, flavour rt-amd64.
 - linux-binary-7.1.8+deb13-rt-amd64 (vmlinuz): https://deb.debian.org/debian/pool/main/l/linux-signed-amd64/ , SHA256 matches the trixie-backports Packages index (2e8b55d0...).

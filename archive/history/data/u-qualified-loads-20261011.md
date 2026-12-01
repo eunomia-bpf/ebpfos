@@ -1,6 +1,6 @@
 # u-qualified-loads-20261011
 
-Recorded 2026-10-10 from `results/u-qualified-loads-20261011`. Run date 2026-10-11 (name); lane U. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/u-qualified-loads-20261011`. Run date 2026-10-11 (name); workstream U. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

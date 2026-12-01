@@ -82,8 +82,8 @@ It has no `--version` option; its raw refusal is retained in
 passes and source inputs are in [source-recipe.json](source-recipe.json).
 The KVM image and BTF are preserved in
 `/workspaces/wk-inputs/w4-paths/recursive-kernel/`, built from the retained W2
-source plus the trusted-context/hook preparation and this lane's recursion
-fix. This does not claim to boot every other lane's current kernel changes.
+source plus the trusted-context/hook preparation and this workstream's recursion
+fix. This does not claim to boot every other workstream's current kernel changes.
 [config.json](config.json) records the source, build and final binding inputs;
 [workloads.json](workloads.json) records the executed transaction and cases.
 Kernel fix `3fa2161b67cd` was pushed before parent `69fa488ea4`; source/compiler

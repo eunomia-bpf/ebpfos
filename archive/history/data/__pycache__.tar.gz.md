@@ -1,6 +1,6 @@
 # __pycache__.tar.gz
 
-Recorded 2026-10-10 from `results/__pycache__.tar.gz`. Run date 2026-10-09T20:47:14.701494+00:00 (raw mtime (run date unknown)); lane __PYCACHE__.TAR.GZ; stored allocation 8,192 bytes.
+Recorded 2026-10-10 from `results/__pycache__.tar.gz`. Run date 2026-10-09T20:47:14.701494+00:00 (raw mtime (run date unknown)); workstream __PYCACHE__.TAR.GZ; stored allocation 8,192 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is __pycache__. The commands, tables and diagnostics below define the recoverable scope.
 

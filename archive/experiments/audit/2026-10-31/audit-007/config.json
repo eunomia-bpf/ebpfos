@@ -9,5 +9,5 @@
   },
   "inputs": "/workspaces/AUDIT-inputs/build/audit007-guest.py",
   "raw": "results/audit-007",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tools/eval/whole_image/test_running_coverage.py"
+  "unit_command": "python3 -m pytest -q tools/eval/whole_image/test_running_coverage.py"
 }

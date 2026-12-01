@@ -20,7 +20,7 @@ Updating the constant formula is inexpensive but requires every later body chang
 
 ## Decision and rule location
 
-The retired synthetic generator's stride is repaired in source and accompanied by the recorded fixed placement controls. The exact old mis-targeted load outcome remains historically **open**. [Design Compilation](../../docs/design.md) owns today's C++/LLVM pipeline; [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns actual guest scope. The [map-role lesson](map-role-versus-position.md) separately covers the same patch's three-map binding repair.
+The retired synthetic generator's stride is repaired in source and accompanied by the recorded fixed placement controls. The exact old mis-targeted load outcome remains historically **open**. [Design Compilation](../../docs/design.md) owns today's C++/LLVM pipeline; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual guest scope. The [map-role lesson](map-role-versus-position.md) separately covers the same patch's three-map binding repair.
 
 ## Notice it early
 

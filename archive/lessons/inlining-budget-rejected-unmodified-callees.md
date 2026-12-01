@@ -20,7 +20,7 @@ Keeping a truthful count and applying the budget only to transformed calls prese
 
 ## Decision and rule location
 
-The historical patch added optional selective inlining together with the narrower consumers. No repair or executed over-budget case is established by the inspected evidence; that outcome remains historically **open**. The route is retired under [Design Not part of the design](../../docs/design.md#not-part-of-the-design). [Design Compilation/P2/P4/P9](../../docs/design.md) owns generic source-faithful compiler choices, and [AGENTS.md](../../AGENTS.md#safety-invariant) owns honest failure scope and unchanged verifier semantics. Correcting a producer/consumer description would recover preparation coverage, without closing nested effects, call depth or full stock admission.
+The historical patch added optional selective inlining together with the narrower consumers. No repair or executed over-budget case is established by the inspected evidence; that outcome remains historically **open**. The route is retired under [Design Not part of the design](../../docs/design.md#not-part-of-the-design). [Design Compilation/P2/P4/P9](../../docs/design.md) owns generic source-faithful compiler choices, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failure scope and unchanged verifier semantics. Correcting a producer/consumer description would recover preparation coverage, without closing nested effects, call depth or full stock admission.
 
 ## Notice it early
 

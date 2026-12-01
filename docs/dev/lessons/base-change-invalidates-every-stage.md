@@ -11,7 +11,7 @@ Found 2026-11-14, jobs 839 and 841.
 stage's environment carries `EBPFOS_TYPE_BTF` or `EBPFOS_NATIVE_BUILD_TREE`
 from it (codegen takes it as `--type-btf`).
 
-So when another lane relinked the base at 09:21, only `kernel-globals` and its
+So when another workstream relinked the base at 09:21, only `kernel-globals` and its
 successors re-ran. Every other stage's `lowered.bc` kept the previous base's
 type information, and the link produced an image that booted and then could not
 load a single component:

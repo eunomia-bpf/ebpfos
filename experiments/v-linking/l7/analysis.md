@@ -66,7 +66,7 @@ Inputs are under `/workspaces/handle-inputs`; the [config](config.json) and
 L6's protected source snapshot, based on `b0fb7a37caa5`, plus these handle
 changes and the required configuration. Kernel build 15 and the module use
 Clang/LLVM/LLD 18.1.3 and the retained pahole 1.31 encoder; the module disables
-LTO. This image does not claim execution of other lanes' concurrent changes.
+LTO. This image does not claim execution of other workstreams' concurrent changes.
 
 The rule is verified eBPF. The kernel, control owner and two selected method
 bodies are source-built Native staged exceptions. The file alternative is

@@ -22,7 +22,7 @@ The tagged program loads through the normal verifier and executes against
 the native producer/consumer oracle. The plain arm does not load in this
 run. No rule was added or restored to obtain the result; the test and loader
 were not changed. This is an integrated post-deletion verification check,
-not qualification of each intervening lane commit.
+not qualification of each intervening workstream commit.
 
 Limits: the image is retained from the owner build, while host tools use the
 shared working sources. Foreign drafts remain explicit in the receipt. The

@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-percpu-update-initial-2d3e88d-20261007.tar.gz (record)](../../archive/history/data/v-percpu-update-initial-2d3e88d-20261007.tar.gz.md), [results/v-percpu-update-canonical-admission-2d3e88d-20261007.tar.gz (record)](../../archive/history/data/v-percpu-update-canonical-admission-2d3e88d-20261007.tar.gz.md), [results/v-percpu-update-baseline-2d3e88d-20261007.tar.gz (record)](../../archive/history/data/v-percpu-update-baseline-2d3e88d-20261007.tar.gz.md), [results/v-private-global-update-width-final-unit-20261007.tar.gz (record)](../../archive/history/data/v-private-global-update-width-final-unit-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-percpu-update).
+Full technical record and rounds.

@@ -4,7 +4,7 @@ poweroff -f can halt a minimal Linux guest while leaving QEMU running. Waiting o
 
 ## What happened
 
-The 2026-10-10 [KOperation prototype](../../experiments/proto/archive/native-abi/koperation-instructions/analysis.md) and [contract lesson](koperation-scalar-and-irq-token.md), raw `results/px3-koperations-20261010-01/`, record stopping the runner at the completed serial artifact marker. [WK transport history](../history/2026-10-10-wk-whole-kernel-rounds.md) separately records host-controlled shutdown after WK_COMPLETE to avoid interleaved/truncated output. These are distinct runs using the same principle.
+The 2026-10-10 [KOperation prototype](../../experiments/proto/archive/native-abi/koperation-instructions/analysis.md) and [contract lesson](koperation-scalar-and-irq-token.md), raw `results/px3-koperations-20261010-01/`, record stopping the runner at the completed serial artifact marker. WK transport history separately records host-controlled shutdown after WK_COMPLETE to avoid interleaved/truncated output. These are distinct runs using the same principle.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Waiting for process exit is simple but may hang after successful work. Killing e
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) requires real raw output; the prototype and WK runners own their transport completion behavior.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) requires real raw output; the prototype and WK runners own their transport completion behavior.
 
 ## Notice it early
 

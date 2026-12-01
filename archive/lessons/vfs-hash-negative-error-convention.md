@@ -24,7 +24,7 @@ Stock verifier type and bounds checks do not prove functional equivalence of the
 
 ## Decision and rule location
 
-The historical component and final-open redirects adopted `< 0`; their specific positive-return execution control remains unrecorded in the cited evidence. The native extension is retired. [Design P4 and What is proven](../../docs/design.md) owns source fidelity separately from verifier safety; [AGENTS.md Safety invariant and Execution evidence](../../AGENTS.md) owns honest compiler/kernel identities and observed failures. General faithful callback compilation remains open; this historical source repair is no present closure admission.
+The historical component and final-open redirects adopted `< 0`; their specific positive-return execution control remains unrecorded in the cited evidence. The native extension is retired. [Design P4 and What is proven](../../docs/design.md) owns source fidelity separately from verifier safety; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest compiler/kernel identities and observed failures. General faithful callback compilation remains open; this historical source repair is no present closure admission.
 
 ## Notice it early
 

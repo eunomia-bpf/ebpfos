@@ -6,7 +6,7 @@ A verified constant-return function can acquire an external machine-code target 
 
 On 2026-10-10 [dd85033f](https://github.com/eunomia-bpf/ebpfos/commit/dd85033f) recorded a two-instruction BPF component producing 31 JIT bytes in the mitigation-enabled guest. The measured final target was `retbleed_return_thunk`; copying the exact text to an early guest without that binding produced `KVM_EXIT_SHUTDOWN` (exit 8). A different image without mitigations emitted a self-contained 27-byte RET version. [The linking report](../experiments/proto/archive/native-abi/bootstrap-jit-linking/README.md) retains the real image/build identity and `results/px3-bootstrap-linking-20261010-02/` exact bytes, runtime address, symbol and raw failure.
 
-The earlier [b20b7e5b](https://github.com/eunomia-bpf/ebpfos/commit/b20b7e5b), 2026-09-19, had already found a RETHUNK omission while testing placed JIT text: the first run reached the middle of `call_depth_return_thunk` with the intended result in RAX. Its later bounded placement result is historical evidence, not a permitted product text rewriter. This documentation lane reran neither experiment.
+The earlier [b20b7e5b](https://github.com/eunomia-bpf/ebpfos/commit/b20b7e5b), 2026-09-19, had already found a RETHUNK omission while testing placed JIT text: the first run reached the middle of `call_depth_return_thunk` with the intended result in RAX. Its later bounded placement result is historical evidence, not a permitted product text rewriter. This documentation workstream reran neither experiment.
 
 The [whole retained placement README](https://github.com/eunomia-bpf/ebpfos/blob/576616097509c7ac365c150e34476e694f218d14/tests/jit-placement-execution/README.md) makes the earlier failure explicit: CONFIG_MITIGATION_RETHUNK emitted an epilogue jump to kernel text, and moving it without rebinding entered an INT3 in the middle of call_depth_return_thunk although RAX already held the correct result. The corrected four-vCPU KVM fixture at `results/jit-placement-execution-kvm-20260919/` reported 100 bytes, four relocations, two exception entries and normal return/witness 16,385/4,001; its wild arena access recovered with return/witness 1/1. This was a modified-kernel live-JIT-copy experiment, not Linux fault-equivalence or current loader evidence. The [October 1 K delta](https://github.com/eunomia-bpf/ebpfos/blob/554d10ef3b23855b2509b8b05cb8946f600d1532/configs/KERNEL-DELTA.md) records removal of that placement/relocation/fault path. The September execution is entered at retirement, not redated as a new October run.
 
@@ -24,7 +24,7 @@ Rebinding the epilogue in that diagnostic repaired a real emitted dependency but
 
 ## Decision and rule location
 
-[Design Bootstrap and P1/P8/P9](../../docs/design.md) own the complete handoff dependency; [AGENTS.md](../../AGENTS.md) prohibits a project-specific JIT/cache and weakening admission. The diagnostic identifies a dependency, not an implemented relocatable loader.
+[Design Bootstrap and P1/P8/P9](../../docs/design.md) own the complete handoff dependency; [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits a project-specific JIT/cache and weakening admission. The diagnostic identifies a dependency, not an implemented relocatable loader.
 
 ## Notice it early
 

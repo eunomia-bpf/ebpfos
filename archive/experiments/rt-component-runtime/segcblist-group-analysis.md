@@ -156,4 +156,4 @@ existing read-only contract; it does not recover arbitrary stored-pointer
 write authority. No RCU layout migration is claimed here: the preceding
 ChaCha container migration is the completed layout step. Applying the runtime
 to actual admitted BusyBox caller groups and their checked native imports
-remains the route toward the operator's 80% execution-path goal.
+remains the route toward the maintainer's 80% execution-path goal.

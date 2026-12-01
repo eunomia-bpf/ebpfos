@@ -6,7 +6,7 @@ on `origin/main`, removed `results/proto-sched-placement-linked-cost-20261015-01
 The committed analysis cites the entire result directory, including host
 failures. Every source/CSV/analysis matched the pushed commit before removal.
 A process command/cwd/open-file scan found zero active readers. Only this
-owned result tree was removed; canonical IR, BTF, images and other lanes’
+owned result tree was removed; canonical IR, BTF, images and other workstreams’
 results/builds were untouched. Owned `.build` trees remaining: **0**.
 
 The README, short analysis, exact C++ transformations, native/source audits,

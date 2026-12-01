@@ -133,7 +133,7 @@ permission proof. One existing BTF pointer-chain control (`list_sort` instructio
 cannot replace original BTF roots and typed load paths. Other inline frames,
 non-dominating descriptions, unhandled embedded layouts and missing value
 descriptions remain gaps. Source field identity still does not prove a stored
-value live, non-null or authorized. Lane U owns the product decision.
+value live, non-null or authorized. Workstream U owns the product decision.
 
 Raw: `results/proto-debug-list-tree-field-identity-20261010/`; complete and partial
 attempts are preserved separately, with adjacent nine CSV extracts totalling

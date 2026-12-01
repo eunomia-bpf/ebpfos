@@ -12,11 +12,11 @@ The reader had identified the inner table suffix but required `not compressed` t
 
 ## Options and trade-offs
 
-Keeping preview extraction bounds some work but can lose available table observations. Expanding every member to disk increases shared storage pressure and is unnecessary. Streaming nested gzip into the complete parser costs decompression/parser work while preserving row accounting without copying canonical inputs. Compact aggregates still need explicit schema and outcome roles; complete reading does not make an inventory an admission result. Large JSON remains separately bounded and unsupported/malformed data stays explicit. Linux fidelity, unchanged stock acceptance and runtime cost are unaffected; faithful compact evidence fits [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md).
+Keeping preview extraction bounds some work but can lose available table observations. Expanding every member to disk increases shared storage pressure and is unnecessary. Streaming nested gzip into the complete parser costs decompression/parser work while preserving row accounting without copying canonical inputs. Compact aggregates still need explicit schema and outcome roles; complete reading does not make an inventory an admission result. Large JSON remains separately bounded and unsupported/malformed data stays explicit. Linux fidelity, unchanged stock acceptance and runtime cost are unaffected; faithful compact evidence fits [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Decision and rule location
 
-[results-records.py](../../scripts/results-records.py) owns archive-member routing and table extraction; [result-record-batches.py](../../scripts/result-record-batches.py) coordinates rereads. [AGENTS.md](../../AGENTS.md) owns analysis/CSV publication before raw deletion. Retained raw permits a reread; already removed raw cannot be asserted available.
+[results-records.py](../../scripts/results-records.py) owns archive-member routing and table extraction; [result-record-batches.py](../../scripts/result-record-batches.py) coordinates rereads. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns analysis/CSV publication before raw deletion. Retained raw permits a reread; already removed raw cannot be asserted available.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # sc-described-pointer-reads-20261014
 
-Recorded 2026-10-10 from `results/sc-described-pointer-reads-20261014`. Run date 2026-10-14 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/sc-described-pointer-reads-20261014`. Run date 2026-10-14 (name); workstream SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc described pointer reads 20261014. The commands, tables and diagnostics below define the recoverable scope.
 

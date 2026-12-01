@@ -6,7 +6,7 @@ This host assembly-input comparison uses canonical `20261006-2d3e88d9f` linked I
 
 The generic extracts retain catalog coverage and source definitions. The [scoped verdicts](p-assembly-inputs-20261010.tar.gz.stock.csv) distinguish code-generation stack failures, libbpf extern-BTF failures and attempted stock rejection. No selected function is admitted: crypto pointers lose the required non-null proof; memory aliases retain unresolved original externs or unsupported entry types. Host catalog lifting improves, while original admission remains unchanged. The completed host control log passes.
 
-This arrival has no differential execution of those Linux bodies and no whole-image gain. The precise later guest input details remain with the owning lane; raw is held until that scope is documented.
+This arrival has no differential execution of those Linux bodies and no whole-image gain. The precise later guest input details remain with the owning workstream; raw is held until that scope is documented.
 
 Key-data format revision: 2.
 

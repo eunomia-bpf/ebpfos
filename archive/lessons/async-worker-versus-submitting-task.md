@@ -16,7 +16,7 @@ A process-wide view is cheap and may suffice when all submitted work shares one 
 
 ## Decision and rule location
 
-The old hook and candidate integrations were retired without a retained general async-view solution. [Design P4/P7, Components and execution](../../docs/design.md) owns source effects and real contexts; [AGENTS.md Product architecture](../../AGENTS.md) owns compiling the runtime itself. The proposed external request binding remains **open**, rather than a completed current feature.
+The old hook and candidate integrations were retired without a retained general async-view solution. [Design P4/P7, Components and execution](../../docs/design.md) owns source effects and real contexts; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns compiling the runtime itself. The proposed external request binding remains **open**, rather than a completed current feature.
 
 ## Notice it early
 

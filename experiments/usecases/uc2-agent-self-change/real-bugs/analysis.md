@@ -4,7 +4,7 @@
 
 For the change study's existing 100-fix collection, does normal static admission refuse the pre-fix implementation, admit its matched post-fix implementation, and distinguish the actual defect? Which bug kinds are refused or remain admitted on the UC2 path?
 
-The operator's 2026-11-03 threat model is **bug detection, not protection against malicious authors**. Logic mistakes remain possible after verification, as do locking and lifetime mistakes outside the modeled contracts. No unsafe code was authored, mutated into new variants, requested from a model, published, or invoked for this study. All pre-fix code is existing archived Linux material.
+The maintainer's 2026-11-03 threat model is **bug detection, not protection against malicious authors**. Logic mistakes remain possible after verification, as do locking and lifetime mistakes outside the modeled contracts. No unsafe code was authored, mutated into new variants, requested from a model, published, or invoked for this study. All pre-fix code is existing archived Linux material.
 
 **Preserved-IR baseline result:** all 103 preserved function pairs were attempted, with zero defect-attributed old-refused/new-admitted pairs. Most outcomes expose import, contract and representation limitations that also reject fixed code. The actual pre-fix `ring_buffer_iter_dropped` logic bug passes the normal verifier; the subsequent effects checker refuses both regression and fix directions. This is useful boundary evidence, not a bug-catch rate or successful fix-deployment result.
 
@@ -152,7 +152,7 @@ There are **zero defect-attributed verifier catches**. Separately, one normally 
 
 Focused actual-input host controls confirm frozen-packager compatibility, source-local precedence over a conflicting catalog, native binding for the mutable lock-class key, and normal reuse reaching refresh-imports. The first control oracle incorrectly expected package.json to be an object/log field; correcting it to its existing argv-list format passes without changing product behavior. An interrupted production attempt and an argparse attempt during shared-checkout refresh have no completion receipts and are excluded. The final reviewer checks all183 cells, executable identities, markers, controls and counts and reports no remaining code blocker. Core repair adb37b2a21 is pushed.
 
-VERIFY's passing-cohort order is native_sequence 4,956, native_call_contract 4,887, then pointer provenance 3,471. This lane reuses its current-task and source-reader proofs rather than introducing another importer or granting native writers broader permissions. A matching current compiler/full-config integration control now activates the existing source-reader input and still admits only pair 87; it changes compiler, source context and validator together, so it is not an isolated mechanism-gain claim. The earlier VABI SDK had no consumer for the explicit reader input. Three later mixed-plugin replays crashed before export and are excluded from all verifier counts. Running each pass separately succeeded; a coherent five-pass type group then passed the same crashing input and the complete source compiler preflight.
+VERIFY's passing-cohort order is native_sequence 4,956, native_call_contract 4,887, then pointer provenance 3,471. This workstream reuses its current-task and source-reader proofs rather than introducing another importer or granting native writers broader permissions. A matching current compiler/full-config integration control now activates the existing source-reader input and still admits only pair 87; it changes compiler, source context and validator together, so it is not an isolated mechanism-gain claim. The earlier VABI SDK had no consumer for the explicit reader input. Three later mixed-plugin replays crashed before export and are excluded from all verifier counts. Running each pass separately succeeded; a coherent five-pass type group then passed the same crashing input and the complete source compiler preflight.
 
 The memory requirement applies before heavy jobs. One earlier replay mistakenly continued after free reported 11 GiB; only its own tree was paused and resumed at 14.1 GiB. The matched phases below recorded free memory and waited for 12 GiB before compilation. No foreign process or Workspace was stopped.
 
@@ -182,7 +182,7 @@ Only pair 87 admits on both halves. Its fixed proposal passes effects and its ol
 
 ### Validation and limits
 
-The real-C futex control restores __preempt_count's genuine source debug type, removes all declaration witnesses from the extracted unit, and preserves the executable root body (llvm-diff rc 0). The existing extraction regression checks pass against the frozen SDK; a later live variadic expectation belongs to another lane and is absent from that snapshot. Existing per-CPU instruction/effect controls pass 558 assertions. Four unchanged upstream selftests remain refused in the current KVM validator: out-of-bounds stack write, uninitialized R2, uninitialized return R0 and invalid R15. The historical ten-control getter diagnostic expects an obsolete helper absent from the current image; its retired fixtures and historical receipt are not claimed as a current pass.
+The real-C futex control restores __preempt_count's genuine source debug type, removes all declaration witnesses from the extracted unit, and preserves the executable root body (llvm-diff rc 0). The existing extraction regression checks pass against the frozen SDK; a later live variadic expectation belongs to another workstream and is absent from that snapshot. Existing per-CPU instruction/effect controls pass 558 assertions. Four unchanged upstream selftests remain refused in the current KVM validator: out-of-bounds stack write, uninitialized R2, uninitialized return R0 and invalid R15. The historical ten-control getter diagnostic expects an obsolete helper absent from the current image; its retired fixtures and historical receipt are not claimed as a current pass.
 
 Both matrices complete with 183 packaged versions, verified controls before/after, launch return 0, end markers and no recorded kernel warning. Every manifest explicitly requests verified tier. No pre-fix body is published or executed. Independent review checks all 206 rows, every raw receipt, identical packaging arguments/native inventories, compiler deltas and effects identities. The small tables are in repairs.csv and repair-pairs.csv; exact context and excluded attempts are in repair-config.json.
 
@@ -207,7 +207,7 @@ negative controls and all raw verdict logs remain available.
 
 The small extract is `storage-cleanup.csv`; the raw receipt is
 `results/uc2/storage-cleanup-20261103.json`. These are filesystem allocation bytes,
-not the shared volume's before/after free-space delta. Other lanes changed the volume
+not the shared volume's before/after free-space delta. Other workstreams changed the volume
 concurrently. No admission result changed. Rebuilding either deleted directory requires
 rerunning its historical compilation/profile assembly; it is not a current replay input.
 
@@ -324,7 +324,7 @@ compiler, source projection and incomplete-fix limits above still apply.
 VERIFY's existing passing-cohort ranking identifies native sequences and
 native contracts as the large classes; its later reachable-share study also
 identifies original write scope and pointer capability as dependencies, not
-measured gains. This lane reuses its mechanisms. These two repairs remove real
+measured gains. This workstream reuses its mechanisms. These two repairs remove real
 pipeline omissions but deliver **zero final admission gain** in this benchmark.
 No increase in whole-image verified share is established. The objective of
 admitting more real kernel changes remains open; the next repair must target
@@ -333,7 +333,7 @@ proposals or a weaker admission policy.
 
 The final retained UC2 inputs occupy **11,471,947,188 apparent bytes**, below
 20 GB. All three cohort guests and the later original-storage diagnostic
-commands have finished; no UC2 build or guest is left running. Other lanes'
+commands have finished; no UC2 build or guest is left running. Other workstreams'
 active guests are not stopped or counted as UC2 jobs.
 
 The next pointer-class investigation already distinguishes a concrete storage
@@ -451,7 +451,7 @@ current-setup.json keeps its failure separately from the retained image cohort.
 
 Job 80 at main a15b5ee651 restored partial-export collection: the joined result
 retains seven individual failures rather than losing the complete batch.
-The compiled image was still the previously linked one. Coordinator main
+The compiled image was still the previously linked one. Maintainer main
 24e0270778 now pins kernel 12ee885372, which models missing native-stack
 argument state as unknown rather than dereferencing unallocated slots.
 The next current replay will use an incrementally updated, matching image pair

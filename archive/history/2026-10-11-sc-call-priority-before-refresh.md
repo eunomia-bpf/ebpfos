@@ -180,7 +180,7 @@ Source checks: `results/sc-integer-address-erasure-20261010.tar.gz`
 Earlier immutable-array specialization and compiler controls: [STATUS.md](../archive/experiments/sc-static-calls/STATUS.md),
 `results/sc-private-callback-dependencies-20261009.tar.gz`.
 
-[Full report](2026-10-10-sc-static-calls-rounds.md#callback-producer-priority-before-condensation). [Audit](../../results/docs-cleanup-sc-callback-producer-priority-20261010.tar.gz).
+Full report. [Audit](../../results/docs-cleanup-sc-callback-producer-priority-20261010.tar.gz).
 [Cleanup CSV](../archive/experiments/sc-static-calls/cleanup-sc-callback-producer-priority.csv).
 
 The [lowered-footprint correction](../archive/experiments/sc-static-calls/LOWERED-FOOTPRINTS-20261011.md) retains

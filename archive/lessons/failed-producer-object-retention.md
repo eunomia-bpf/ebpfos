@@ -25,7 +25,7 @@ Keeping logs alone minimizes storage but loses the exact input needed for later 
 
 ## Decision and rule location
 
-[The assembly family runner](../archive/experiments/p-inline-asm/run-family.py) preserves its actual producer output on failure. [AGENTS.md Execution evidence](../../AGENTS.md) owns failure honesty, compression and publication before deletion. The already missing first object remains unavailable.
+[The assembly family runner](../archive/experiments/p-inline-asm/run-family.py) preserves its actual producer output on failure. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns failure honesty, compression and publication before deletion. The already missing first object remains unavailable.
 
 ## Notice it early
 

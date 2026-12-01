@@ -4,7 +4,7 @@ A detached worker that disappears without recording its phase and exit status le
 
 ## What happened
 
-On 2026-10-06 [4b8b168e](https://github.com/eunomia-bpf/ebpfos/commit/4b8b168e) and the [c850 durable-worker record](../history/m2-busybox-unified-rounds.md) retain the earlier 1,017-root/a402 worker's disappearance while queued, with no exit marker. Cause was explicitly unestablished; no function compilation or new guest result was claimed. Actual preparation diagnostics and interruption record remained in `results/m2-unified-a402-20261006.tar.gz`.
+On 2026-10-06 [4b8b168e](https://github.com/eunomia-bpf/ebpfos/commit/4b8b168e) and the c850 durable-worker record retain the earlier 1,017-root/a402 worker's disappearance while queued, with no exit marker. Cause was explicitly unestablished; no function compilation or new guest result was claimed. Actual preparation diagnostics and interruption record remained in `results/m2-unified-a402-20261006.tar.gz`.
 
 The replacement `run-pin-round.py` recorded argv arrays, persistent phase PIDs and exit codes, and resumed completed phases. Its detached worker survived the tool session; native and measurement phases exited zero. A host failure/resume check recorded exit seven then zero and skipped the already completed phase. Raw new pin evidence: `results/m2-repin-c850-20261006.tar.gz`. Those host checks validate orchestration, not kernel execution or complete source compilation.
 
@@ -24,9 +24,9 @@ Preserving the partial phase record permits later diagnosis without repeating so
 
 ## Decision and rule location
 
-The historical worker retained phase outcomes and reused completed phases. [AGENTS.md Execution evidence](../../AGENTS.md) owns real guest/raw result claims; [implementation.md](../../docs/implementation.md) owns current work. The phase-recording repair was checked; the original disappearance's cause is **unknown**.
+The historical worker retained phase outcomes and reused completed phases. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real guest/raw result claims; [implementation.md](../../docs/implementation.md) owns current work. The phase-recording repair was checked; the original disappearance's cause is **unknown**.
 
-The stopped round remained incomplete and its raw archive was retained. Completed earlier-cohort and unchanged-object results stayed separately labeled under [AGENTS.md Execution evidence](../../AGENTS.md) and [Design Measurement](../../docs/design.md). The later stopping cause remains unknown; no current-pin execution credit follows. [stopped-round handoff at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/REPIN.md).
+The stopped round remained incomplete and its raw archive was retained. Completed earlier-cohort and unchanged-object results stayed separately labeled under [CONTRIBUTING.md](../../CONTRIBUTING.md) and [Design Measurement](../../docs/design.md). The later stopping cause remains unknown; no current-pin execution credit follows. [stopped-round handoff at de8da77e](https://github.com/eunomia-bpf/ebpfos/blob/de8da77e66e094747dd23ad4817bcf9ba948a68f/experiments/m2-busybox-set/REPIN.md).
 
 ## Notice it early
 

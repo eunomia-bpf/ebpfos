@@ -21,7 +21,7 @@ The [emitter patch](https://github.com/eunomia-bpf/ebpfos/blob/fdd7586d/tools/co
 
 ## Decision and rule location
 
-The rule lives in the [MC lifter](https://github.com/eunomia-bpf/ebpfos/blob/fdd7586d/tools/componentizer/plan/asm_function_lifter.h) and [KOperation recipes](https://github.com/eunomia-bpf/ebpfos/blob/fdd7586d/tools/componentizer/plan/koperation_data.h); [design.md](../../docs/design.md#compilation) owns instruction-faithful compilation and [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics. WK admission remains pending in the cited report; this lesson adds no product rule or execution claim.
+The rule lives in the [MC lifter](https://github.com/eunomia-bpf/ebpfos/blob/fdd7586d/tools/componentizer/plan/asm_function_lifter.h) and [KOperation recipes](https://github.com/eunomia-bpf/ebpfos/blob/fdd7586d/tools/componentizer/plan/koperation_data.h); [design.md](../../docs/design.md#compilation) owns instruction-faithful compilation and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics. WK admission remains pending in the cited report; this lesson adds no product rule or execution claim.
 
 ## Notice it early
 

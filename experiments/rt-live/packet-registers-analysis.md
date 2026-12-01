@@ -8,7 +8,7 @@ pcpu_next_md_free_region. This runtime preparation rule adds no scheduler name.
 [modules](../../archive/experiments/rt-live/packet-registers-data/modules.csv), [intake](../../archive/experiments/rt-live/packet-registers-data/intake.csv),
 [every function and per-call cost cell](../../archive/experiments/rt-live/packet-registers-data/functions.csv).
 Individual execution hits, per-function differential counts and median/tail
-costs remain unmeasured. New timing samples:0,following the operator's stop.
+costs remain unmeasured. New timing samples:0,following the maintainer's stop.
 
 The completed BusyBox intake had four originals refused by register_entry's
 compiler_packet_remains gate. Actual old-selector replay on the current ELF

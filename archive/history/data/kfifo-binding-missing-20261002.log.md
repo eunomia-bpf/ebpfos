@@ -1,6 +1,6 @@
 # kfifo-binding-missing-20261002.log
 
-Recorded 2026-10-10 from `results/kfifo-binding-missing-20261002.log`. Run date 2026-10-02 (name); lane KFIFO; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/kfifo-binding-missing-20261002.log`. Run date 2026-10-02 (name); workstream KFIFO; stored allocation 4,096 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

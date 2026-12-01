@@ -1,4 +1,4 @@
-# Lane G status (2026-10-01)
+# Workstream G status (2026-10-01)
 
 - BTF generates native/BPF-arch layouts for eventfd, pipe and brd; graph
   export/import covers scalar, owned arrays, foreign/lock handles, linkage

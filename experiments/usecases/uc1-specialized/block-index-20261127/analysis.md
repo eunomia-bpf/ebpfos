@@ -5,7 +5,7 @@ a five-level lookup for the process using its dedicated data disk, without
 sending intermediate nodes back through that process, while other disks keep
 the image function?
 
-The coordinator's November 27 05:42 task refers to the operator's application
+The maintainer's November 27 05:42 task refers to the maintainer's application
 question recorded in 7b18ac8363 and approved case study 1. This experiment uses
 the existing Native image and virtio block device. It builds only a userspace
 reader in the one shared workload output. Kernel, image, Native, toolchain,
@@ -115,7 +115,7 @@ scope path is available; it does not consume the five-pair cohort meanwhile.
 
 ## Dedicated disk object route, November 27 06:15
 
-The coordinator directs this continuation to case study 1 per object using the
+The maintainer directs this continuation to case study 1 per object using the
 existing operations API, and asks for the exact missing field if that route
 cannot reach the callback. The process-view result above remains historical.
 The new candidate owner is the dedicated data disk's `struct request_queue`;
@@ -192,14 +192,14 @@ virtblk_done is instead the virtqueue.callback field supplied during virtqueue
 discovery; replacing blk_mq_ops.complete would target virtblk_request_done.
 The driver's polling path also has direct completion calls; the O_DIRECT
 pread workload here does not request polling, and this record establishes no
-coverage of that separate path. The coordinator's conditional outcome is thus
+coverage of that separate path. The maintainer's conditional outcome is thus
 recorded with exact object/field and evidence. The frozen image stays intact;
 ordinary/site, changed entry, publication/restoration and the five-pair cohort
 remain unmeasured. No throughput benefit is claimed.
 
 ## io_uring task-work route, November 27 06:42
 
-The coordinator directs the third route to case study 1 per process: use
+The maintainer directs the third route to case study 1 per process: use
 io_uring deferred/cooperative task-work completion, then select the completion
 entry from a real io_uring reader record. The control and candidate would use
 the same io_uring reader, with the plain O_DIRECT lookup retained as the value
@@ -231,7 +231,7 @@ image or a new task is the next external input for this route.
 
 ## Closed record, November 27 (VERIFY)
 
-The coordinator requested closure of the block-completion lookup record with
+The maintainer requested closure of the block-completion lookup record with
 three named limits. Existing evidence above closes this investigation in the
 frozen image:
 

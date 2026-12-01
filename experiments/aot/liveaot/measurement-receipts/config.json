@@ -1,7 +1,7 @@
 {
   "module": "tools.eval.measure",
   "raw": "results/live-aot-receipts/kvm-qualified",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m unittest tools.eval.test_measure",
+  "unit_command": "python3 -m unittest tools.eval.test_measure",
   "source_kvm_commit": "e3a20a88e8",
   "scope": "Receipt joins only; no whole-image coverage measurement or new KVM run",
   "retirement_raw": "results/live-scope/current-rungs/packed-tiers-qualified"

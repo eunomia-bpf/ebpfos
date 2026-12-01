@@ -12,7 +12,7 @@ Commit ed58eef9d7 extends the existing `tools/kvm_guest/memory.py` transport. Th
 
 The bulk control uses the same completed first-batch files, pools, before kernel and export driver, four vCPUs and 4096 MiB. The fresh repeat explicitly uses an initially empty experiment cache. Its earlier repeat hit the shared verdict cache and is recorded separately as a host collection, not a new KVM measurement. Native before/after controls use the retained workload-control configuration, two 2048-MiB guests and all seven existing process/file workloads plus the existing virtio-console byte stream.
 
-The launcher reads fresh transport code between guests. While the full controller was running, I edited that code before committing it; fresh launches could consume the draft. I paused my controller and preserved the attempts, then committed and pushed before the positive native controls and fresh bulk repeat. The full controller was terminated after its existing exporter reported the unrelated capture-symbol setup failures below. No other lane's process was stopped.
+The launcher reads fresh transport code between guests. While the full controller was running, I edited that code before committing it; fresh launches could consume the draft. I paused my controller and preserved the attempts, then committed and pushed before the positive native controls and fresh bulk repeat. The full controller was terminated after its existing exporter reported the unrelated capture-symbol setup failures below. No other workstream's process was stopped.
 
 ## Results
 

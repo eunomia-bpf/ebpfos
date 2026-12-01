@@ -26,4 +26,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/m2-btf-trial-20261002/`, `results/m2-busybox-btf-normalized-20261002/trace`, `results/m2-busybox-btf-normalized-20261002`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#btf-normalized).
+Full technical record and rounds.

@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-btf-record-access-20261005.tar.gz](../../results/v-btf-record-access-20261005.tar.gz), [results/v-btf-intrinsic-params-20261005.tar.gz](../../results/v-btf-intrinsic-params-20261005.tar.gz), [results/v-btf-record-access-20261005-archive-check.json](../../results/v-btf-record-access-20261005-archive-check.json).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#btf-kfunc-marker).
+Full technical record and rounds.

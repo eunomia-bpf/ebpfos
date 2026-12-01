@@ -119,7 +119,7 @@ A source change of the pinned kernel sat in the shared checkout from
 `d06df76c9`, then `checkout --detach c6426300d8`). It is kept as the kernel
 branch `ptview-lazy-drain-20261125`.
 
-What read it: nothing that produces a product. During that window this lane
+What read it: nothing that produces a product. During that window this workstream
 **built no image, ran no producer and queued no job**; the only commands were
 source reads, the disassembly of `inputs/native.vmlinux` (a file built
 2026-11-20) and host `nm`/`objdump`/`gcc -fsyntax-only`. So no image and no

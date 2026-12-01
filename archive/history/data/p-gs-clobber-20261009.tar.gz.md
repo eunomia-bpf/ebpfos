@@ -1,6 +1,6 @@
 # p-gs-clobber-20261009.tar.gz
 
-Original raw: `results/p-gs-clobber-20261009.tar.gz` (2026-10-09, lane P).
+Original raw: `results/p-gs-clobber-20261009.tar.gz` (2026-10-09, workstream P).
 
 Historical GS memory-clobber host/control work with Ubuntu Clang 18.1.3. The baseline `test_gs_load_preserves_requested_memory_clobbers` failed (`0 != 2`, one failure). Candidate host data explicitly left execution unmeasured. Saved MC deltas have no entering or leaving opcode entries; removed PHI/assumption and lock-RMW trials record zero image opcode/function gains. The initially invalid negative fixture was corrected, as retained in the original trial summary.
 

@@ -28,7 +28,7 @@ Checking the actual direct-leaf relationship catches a mismatched operation whil
 
 ## Decision and rule location
 
-The historical idle clause accepts known conventions while the state clause retains its specific load requirement; the mistaken dispatch claim was withdrawn. The executor was unchanged. Current [Design Compilation/Verification](../../docs/design.md) owns faithful typed instruction lowering, and [AGENTS.md Safety invariant](../../AGENTS.md#safety-invariant) excludes the private executor route. Complete stock-admitted boot remains **open** in [implementation.md](../../docs/implementation.md). [Repair](https://github.com/eunomia-bpf/ebpfos/commit/32b99aa169b9733f24c55873a3ea88f0ccd477ba).
+The historical idle clause accepts known conventions while the state clause retains its specific load requirement; the mistaken dispatch claim was withdrawn. The executor was unchanged. Current [Design Compilation/Verification](../../docs/design.md) owns faithful typed instruction lowering, and [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes the private executor route. Complete stock-admitted boot remains **open** in [implementation.md](../../docs/implementation.md). [Repair](https://github.com/eunomia-bpf/ebpfos/commit/32b99aa169b9733f24c55873a3ea88f0ccd477ba).
 
 The follow-up repaired runner and stage expectations too, and kept the downstream bootstrap failure visible. The source-defined operation/width relationship is the retained lesson; the old runtime and its ABI gates are retired. The coincident current-task address correction is covered in the existing [address-representation lesson](address-representation-substitution.md). [September 20 follow-up](https://github.com/eunomia-bpf/ebpfos/commit/0c044d32e5d0837c8e3778dff84a8f045adc742d).
 

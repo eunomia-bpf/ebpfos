@@ -16,7 +16,7 @@ Separate enumeration status and membership preserve Linux errno and namespace ob
 
 ## Decision and rule location
 
-The historical runner records all directory errors and requires successful hidden-state enumeration. [Design Measurement](../../docs/design.md), [AGENTS.md Execution evidence](../../AGENTS.md) and [directory hiding versus access control](directory-hiding-versus-access-control.md) own the claim boundary.
+The historical runner records all directory errors and requires successful hidden-state enumeration. [Design Measurement](../../docs/design.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) and [directory hiding versus access control](directory-hiding-versus-access-control.md) own the claim boundary.
 
 ## Notice it early
 

@@ -62,7 +62,7 @@ predict BPF admission or the cheapest implementation.
 The prototype establishes requirements for future lowering under
 [Design Compilation](../../docs/design.md). No BZHI compiler rule was measured here;
 the stock verifier and its budgets remain unchanged under
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 These are requirements for future lowering, not evidence of an existing
 compiler defect. Memory operands, overlapping registers, other processors

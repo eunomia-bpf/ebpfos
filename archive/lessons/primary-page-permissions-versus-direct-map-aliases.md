@@ -18,7 +18,7 @@ Checking only primary pages is cheap but leaves alternate views unspecified. Mir
 
 ## Decision and rule location
 
-The historical generated direct-map obligation is **fixed in source** and a retained bounded boot used that kernel. Alias-permission mutation coverage remains **historically open**; complete typed boot and source-faithful memory remain **open today** under [Design Bootstrap and memory](../../docs/design.md). [AGENTS.md safety invariant](../../AGENTS.md#safety-invariant) excludes restoring the private executor or using a mapping check to bypass stock admission.
+The historical generated direct-map obligation is **fixed in source** and a retained bounded boot used that kernel. Alias-permission mutation coverage remains **historically open**; complete typed boot and source-faithful memory remain **open today** under [Design Bootstrap and memory](../../docs/design.md). [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes restoring the private executor or using a mapping check to bypass stock admission.
 
 ## Notice it early
 

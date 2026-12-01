@@ -16,7 +16,7 @@ Omitting that argument retained direct-file and exact row checks at trivial effo
 
 ## Decision and rule location
 
-The historical collector invocation was fixed. Current execution scope lives in [AGENTS.md](../../AGENTS.md).
+The historical collector invocation was fixed. Current execution scope lives in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Notice it early
 

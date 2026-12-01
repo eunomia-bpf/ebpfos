@@ -26,7 +26,7 @@ The native guest executes the actual configured source body with both original L
 
 Both real four-vCPU guests reuse `.build/wk-typed-store-20261014T092314Z/image/arch/x86/boot/bzImage`, SHA-256 `2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd`, Linux 7.1.8 #6, LLVM/LLD 18.1.3. This is WK `093522Z`'s typed-pointer checker image, not historical `221458Z`'s image. Existing approved generic verifier extensions remain; no kernel/verifier/JIT change occurs. Ordinary sleepable syscall programs use the normal kernel verifier and JIT.
 
-## Exact transformation for lane U
+## Exact transformation for workstream U
 
 The four original blocks are renamed `dumpable.bb.0` through `.3` in source order. Raw `scope.ll.gz`, `machine.bc.gz` and `shape-1.log.gz` retain each stage.
 

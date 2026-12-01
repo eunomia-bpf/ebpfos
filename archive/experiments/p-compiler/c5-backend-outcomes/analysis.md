@@ -72,7 +72,7 @@ to generated functions and makes no compiler-admission claim.
 | Shared integration fixture repairs | Pass; current export tables, source recipe and pipeline dependency supplied | `backend-outcomes-integration-retry.log` |
 | First full shared run after restart | Fails on stale fixtures and the independent storage-symbol expectation | `../storage-symbols/make-test-post-crash-venv.log` |
 | Own full-suite retry before policy change | Interrupted without a final receipt; no completion credit | `make-test-backend-outcomes-recovery2.log` |
-| Full-suite ownership after policy change | Coordinator runs centrally; lane starts no further full suite | `full-test-policy-stop.json` |
+| Full-suite ownership after policy change | Maintainer runs centrally; workstream starts no further full suite | `full-test-policy-stop.json` |
 
 [results.csv](results.csv) records the focused verdicts. The existing C6 CSV
 also receives the shared native/JIT comparison output. One initial module
@@ -81,10 +81,10 @@ successfully. The raw output preserves that attempt.
 
 The earlier own queued run lost its process without an exit receipt; its empty
 log supplies no completion evidence. A fresh locked run was started, then the
-turn was interrupted before its final receipt. Under the operator's updated
-October 30 policy, lanes run focused unit and KVM controls before committing
-and pushing; the coordinator runs the full suite centrally each hour and sends
-caused regressions to their originating lane. No lane full-suite retry follows.
+turn was interrupted before its final receipt. Under the maintainer's updated
+October 30 policy, workstreams run focused unit and KVM controls before committing
+and pushing; the maintainer runs the full suite centrally each hour and sends
+caused regressions to their originating workstream. No workstream full-suite retry follows.
 
 The first completed full shared run exposed fixture omissions after existing
 producer changes. The AOT collection controls now supply their load-result
@@ -113,7 +113,7 @@ diagnostic paths retain their existing behavior.
 The execution evidence is a finite trusted-tier comparison of supported
 inline assembly. It is not a proof of arbitrary assembly, verifier acceptance
 or configured-image gain. MEASURE alone owns whole-image acceptance. The
-coordinator owns full repository validation under the updated test policy.
+maintainer owns full repository validation under the updated test policy.
 
 The host controls used the shared working tree during command-boundary
 consolidation. That common module move to `runtime/link/pipeline.py` has since

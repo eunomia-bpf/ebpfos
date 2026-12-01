@@ -18,7 +18,7 @@ Keeping source widths avoids a new range argument. Narrowing a proven local rang
 
 ## Decision and rule location
 
-No product pass, verifier rule, budget or WK gain resulted. `b83df693` records a bounded diagnostic under [AGENTS.md execution evidence](../../AGENTS.md#execution-evidence); [the design](../../docs/design.md) retains the real Linux semantics and function safety obligations.
+No product pass, verifier rule, budget or WK gain resulted. `b83df693` records a bounded diagnostic under [CONTRIBUTING.md](../../CONTRIBUTING.md); [the design](../../docs/design.md) retains the real Linux semantics and function safety obligations.
 
 ## Notice it early
 
@@ -40,7 +40,7 @@ A smaller source counter type can reduce native instruction size without reducin
 
 ## What happened
 
-On 2026-10-10 [2fc4c436](https://github.com/eunomia-bpf/ebpfos/commit/2fc4c436) recorded this control; this lane did not rerun it.
+On 2026-10-10 [2fc4c436](https://github.com/eunomia-bpf/ebpfos/commit/2fc4c436) recorded this control; this workstream did not rerun it.
 
 [Prototype and analysis](../../experiments/proto/archive/native-abi/paired-counter-width/analysis.md),
 [eight-row CSV](../../experiments/proto/archive/native-abi/paired-counter-width/results.csv), raw

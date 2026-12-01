@@ -131,7 +131,7 @@ not typed live uprobe authority, RCU/reference lifetime or legal kernel-context
 re-entry. These are selected source executions, not BusyBox execution,
 replacement or boot. Current original-root admission gain is zero established;
 WK must measure any integration. No checker change, new KOperation, product
-rule, whole-image run or lane build tree is introduced.
+rule, whole-image run or workstream build tree is introduced.
 
 [Short analysis](analysis.md), [measurements](measurements.csv),
 [boundaries](boundaries.csv), [saved state](saved-state.csv),

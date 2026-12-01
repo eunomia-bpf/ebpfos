@@ -58,7 +58,7 @@ not modify syscall fields or the original exporter control.
 
 USECASE runs on phobos-vt, where the five retained candidate maps exist.
 For each arm (native and aot), use the following command first with --dry-run,
-then through the existing queue (--kvm --lane USECASE --memory-gib 12):
+then through the existing queue (--kvm --workstream USECASE --memory-gib 12):
 ```
 python3 -m verifier.tools.componentizer.effects.sites replay --config experiments/obligations/site-provenance-20261123/config.json --out /workspaces/store/trees/edit-loop-native/raw/site-provenance-20261123 --image native
 ```

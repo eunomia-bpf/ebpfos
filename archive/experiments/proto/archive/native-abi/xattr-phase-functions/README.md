@@ -166,4 +166,4 @@ Raw: `results/proto-xattr-phases-20261014-preflight/` and
 `results/proto-xattr-phases-20261014-01/`, all compressed. The default source
 is the retained selected extraction from `results/proto-xattr-resolve-20261014-01/source.bc.gz`;
 `--source` accepts a path to that selected compressed module. This
-consumed input must remain available. No lane build tree is created.
+consumed input must remain available. No workstream build tree is created.

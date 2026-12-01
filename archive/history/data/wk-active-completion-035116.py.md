@@ -1,12 +1,12 @@
 # wk-active-completion-035116.py
 
-Recorded 2026-10-10 from `results/wk-active-completion-035116.py`. Run date 2026-10-09T05:13:43.273518+00:00 (raw mtime (run date unknown)); lane WK; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/wk-active-completion-035116.py`. Run date 2026-10-09T05:13:43.273518+00:00 (raw mtime (run date unknown)); workstream WK; stored allocation 4,096 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is wk active completion 035116.py. The commands, tables and diagnostics below define the recoverable scope.
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

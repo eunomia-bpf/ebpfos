@@ -86,7 +86,7 @@ Mapping the full enabled area supports these controls but would invent availabil
 
 ## Decision and rule location
 
-No product memory rule was introduced. [Design Architecture](../../docs/design.md#architecture) owns machine-effect fidelity; the standard and compacted records remain bounded evidence under [AGENTS.md](../../AGENTS.md).
+No product memory rule was introduced. [Design Architecture](../../docs/design.md#architecture) owns machine-effect fidelity; the standard and compacted records remain bounded evidence under [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Notice it early
 

@@ -32,7 +32,7 @@ Keeping the kernel override preserves its original environment but makes this li
 
 ## Decision and rule location
 
-The separate oracle preparation owns its host ABI adjustment. [Design P4](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own faithful source comparison and honest failed setup.
+The separate oracle preparation owns its host ABI adjustment. [Design P4](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own faithful source comparison and honest failed setup.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Preserving each operation’s declared error result costs little and retains Lin
 
 ## Decision and rule location
 
-The historical runner returned saved helper errors. [Design P4/Compilation](../../docs/design.md) owns source semantics; [AGENTS.md](../../AGENTS.md) owns raw failure reporting.
+The historical runner returned saved helper errors. [Design P4/Compilation](../../docs/design.md) owns source semantics; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns raw failure reporting.
 
 ## Notice it early
 

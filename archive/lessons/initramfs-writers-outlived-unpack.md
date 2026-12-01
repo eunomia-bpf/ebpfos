@@ -18,7 +18,7 @@ Preserving Linux's two release steps keeps its task-work/delayed-work behavior a
 
 ## Decision and rule location
 
-The historical adapter restored both cleanup calls before exec, fixing the inspected sequence in source. Its actual execution and exact historical failure remain **open** in this evidence. [Design Compilation/Bootstrap](../../docs/design.md) owns the full initialization and asynchronous-work closure; [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) keeps source corrections distinct from KVM results. This does not propose retaining the retired donor adapter.
+The historical adapter restored both cleanup calls before exec, fixing the inspected sequence in source. Its actual execution and exact historical failure remain **open** in this evidence. [Design Compilation/Bootstrap](../../docs/design.md) owns the full initialization and asynchronous-work closure; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps source corrections distinct from KVM results. This does not propose retaining the retired donor adapter.
 
 ## Notice it early
 

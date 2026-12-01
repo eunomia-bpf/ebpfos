@@ -113,7 +113,7 @@ This adds versions of an already counted function and zero linked names. The
 common cohort remains2,477 (2,432 outside L1,45 L1), scheduler272 and canonical
 BusyBox149/1,012. The independently committed union is read back with its source
 commit in [headline scopes](data/linked-headline.csv); it is not one active
-cohort and other lanes' additions are not attributed to this policy.
+cohort and other workstreams' additions are not attributed to this policy.
 
 Raw: results/rt-policy-conflict-20261017-01/. The three primary guests are
 native-cost, compiled-cost and functional-final. The calibration and earlier
@@ -347,7 +347,7 @@ The demonstration headline gains one bounded memory-component usefulness case:
 two process groups,two versions of one already-linked function. Linked-name
 gain is0. The current named union is read back with source commit/time in
 [headline scopes](data/profile-confirm-linked-headline.csv);it is not one jointly
-resident cohort,and other lanes' names are not credited to this step. Scheduler
+resident cohort,and other workstreams' names are not credited to this step. Scheduler
 algorithm conflict and the broader compatibility goals remain open.
 
 Raw:results/rt-policy-conflict-20261017-01/kvm/{native-confirm,compiled-confirm-1,

@@ -311,7 +311,7 @@ phase two protects prepared fields while permitting this retry. This measures
 one failed recovery and one retry, not repeated-failure progress, concurrent
 recovery, owner death or call-frame/code retirement.
 
-## Series summary and closure (coordinator, 2026-10-11)
+## Series summary and closure (maintainer, 2026-10-11)
 
 The payload-ownership/recovery series is stopped. The current
 [recovery retry](../../experiments/proto/archive/runtime/migration-access-recovery-retry/README.md)
@@ -355,4 +355,4 @@ transformation under unchanged stock limits with separately run native Linux.
 The next family is `_parse_integer_limit`, the highest measured failure in the
 recorded `175901Z` graph (12,390 compiled callers; overlapping reach, not an
 isolated closure-gain estimate). Earlier watermark/GCD/XArray steps already have
-execution records; they are not repeated merely to restart the lane.
+execution records; they are not repeated merely to restart the workstream.

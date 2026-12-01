@@ -16,7 +16,7 @@ A bounded real program with actual inputs, entry context and stock log can ident
 
 ## Decision and rule location
 
-The blanket historical judgment is unverified in the retained record and remains **open** as a diagnosis, not a current architectural restriction. [AGENTS.md Safety invariant](../../AGENTS.md) fixes unchanged stock semantics and limits; [Design Compilation/P3/P4](../../docs/design.md) owns real faithful lowerings and their proof arguments. Today’s rules do not authorize changing the checker to test this hypothesis.
+The blanket historical judgment is unverified in the retained record and remains **open** as a diagnosis, not a current architectural restriction. [CONTRIBUTING.md](../../CONTRIBUTING.md) fixes unchanged stock semantics and limits; [Design Compilation/P3/P4](../../docs/design.md) owns real faithful lowerings and their proof arguments. Today’s rules do not authorize changing the checker to test this hypothesis.
 
 ## Notice it early
 

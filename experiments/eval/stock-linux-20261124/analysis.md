@@ -104,7 +104,7 @@ historical preparation; commands.json table_commands now reuse the exact
 original per-application/compilation measurements in single-image mode.
 Four actual CLI/shell dry-runs return0;1392 focused host test passes. A stock
 boot and whole cohort are pending the single-slot transition between current
-runs and the coordinator's external-archive restoration path. Direct will
+runs and the maintainer's external-archive restoration path. Direct will
 SSH remains unavailable; no second base or replacement workload is created.
 
 ## Completed stock table and restored Native slot
@@ -116,5 +116,5 @@ Medians are nginx43550.24requests/s,p993.835ms;PostgreSQL3469.4805175TPS,
 p9922.4435ms;Redis GET37343.395/SET31577.1requests/s;libbpf6.2060187345s.
 AOT1331 overlaps the first part; this is not quiet-host timing or an isolated
 cost ratio. All40 actual releases are stock7.1.8-070108-generic. The existing
-coordinator service restores c642 by16:42,verified by cmp. Image CC/LD/AR
+maintainer service restores c642 by16:42,verified by cmp. Image CC/LD/AR
 remain0/0/0; the ten userland builds are the compilation workload only.

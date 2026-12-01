@@ -115,4 +115,4 @@ source lock/RCU discipline, generated continuations, real workqueue drain,
 whole-call quiescence and code retirement remain open. Counts are diagnostics,
 not a product per-call charge. No compiler, kernel or verifier rule changes.
 
-The first publication scope check stopped before staging after a concurrent edit to another lane’s TODO row. Once that edit was committed, the publication was rebuilt against the current TODO, preserving it and changing only PX2’s row. The measurements and execution attempts are unchanged. Raw scope/preparation records and the concurrent diff are retained alongside the guest evidence.
+The first publication scope check stopped before staging after a concurrent edit to another workstream’s TODO row. Once that edit was committed, the publication was rebuilt against the current TODO, preserving it and changing only PX2’s row. The measurements and execution attempts are unchanged. Raw scope/preparation records and the concurrent diff are retained alongside the guest evidence.

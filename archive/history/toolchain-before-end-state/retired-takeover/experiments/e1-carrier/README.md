@@ -249,7 +249,7 @@ remain outside the experiment. Arena-SFI is isolation, not verification.
 
 ## Reproduction
 
-The follow-on handle-scoped IRQ-safe scalar service for lane Z is documented
+The follow-on handle-scoped IRQ-safe scalar service for workstream Z is documented
 in `LOCKED_SECTION.md`. Its KVM KUnit and BPF admission evidence is separate
 from the pipe differential result above.
 

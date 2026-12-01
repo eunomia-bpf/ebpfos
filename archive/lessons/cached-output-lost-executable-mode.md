@@ -4,7 +4,7 @@ Byte-for-byte restoration of a host compiler tool does not restore its executabl
 
 ## What happened
 
-On 2026-10-10 [b88ad238](https://github.com/eunomia-bpf/ebpfos/commit/b88ad238) recorded the failed driver restoration and host repairs below. This lane did not rerun them.
+On 2026-10-10 [b88ad238](https://github.com/eunomia-bpf/ebpfos/commit/b88ad238) recorded the failed driver restoration and host repairs below. This workstream did not rerun them.
 
 On October 10, WK's warm build restored the measurement driver with mode
 0644. Its SHA256 `846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f`
@@ -33,7 +33,7 @@ not a Linux entry or admission measurement.
 Recompiling every warm build would avoid restoration but repeat work. Saving
 output modes adds a small metadata field while retaining content reuse; the
 legacy fallback is limited to compiler build records. [Design P9](../../docs/design.md)
-owns incremental compilation, and [AGENTS.md](../../AGENTS.md) owns honest
+owns incremental compilation, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest
 execution scope. Compare bytes and actually execute the restored tool when
 testing build-cache reuse.
 
@@ -41,7 +41,7 @@ Blindly making every restored output executable would impose a property absent f
 
 ## Decision and rule location
 
-[WK cache outputs](../../tools/eval/whole_image/cache.py) own mode recording/restoration, covered by [cache regressions](../../tools/eval/whole_image/test_cache.py). [Design P9](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own incremental work and honest scope. No product permissions or verifier rule changed.
+[WK cache outputs](../../tools/eval/whole_image/cache.py) own mode recording/restoration, covered by [cache regressions](../../tools/eval/whole_image/test_cache.py). [Design P9](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own incremental work and honest scope. No product permissions or verifier rule changed.
 
 ## Notice it early
 

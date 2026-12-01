@@ -1,6 +1,6 @@
 # sc-returned-write-domains-20261009-archive-driver.log
 
-Recorded 2026-10-10 from `results/sc-returned-write-domains-20261009-archive-driver.log`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/sc-returned-write-domains-20261009-archive-driver.log`. Run date 2026-10-09 (name); workstream SC; stored allocation 4,096 bytes.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc returned write domains 20261009 archive driver.log. The commands, tables and diagnostics below define the recoverable scope.
 

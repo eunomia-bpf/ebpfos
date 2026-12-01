@@ -45,7 +45,7 @@ final fixture/harness share [one structure](shared.h).
 [Passing raw compiler/stack/JIT diagnostics, KVM logs and timing samples](../../../../../results/proto-call-live-values-shared-20261010)
 (about 1.8 MiB); [initial setup failure](../../../../../results/proto-call-live-values-20261010).
 Canonical inputs read in place.
-[Full record and command](../../../../../archive/history/2026-10-10-proto-call-live-values-rounds.md).
+Full record and command.
 [Spill lesson](../../../../../archive/lessons/px2-call-live-value-spills.md);
 [global-layout lesson](../../../../../archive/lessons/px2-global-map-layout.md).
 [Preservation audit](../../../../../results/docs-cleanup-call-live-values-20261010.tar.gz).

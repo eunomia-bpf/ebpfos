@@ -24,7 +24,7 @@ Keeping one LLVM version avoids this interface boundary but may lack required BP
 
 ## Decision and rule location
 
-The historical build used the upstream reader upgrade. [Design Compilation/P2/P4](../../docs/design.md) owns faithful generic lowering; [AGENTS.md Safety invariant](../../AGENTS.md) excludes semantic substitution. Loaded Linux-pointer admission remained open.
+The historical build used the upstream reader upgrade. [Design Compilation/P2/P4](../../docs/design.md) owns faithful generic lowering; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes semantic substitution. Loaded Linux-pointer admission remained open.
 
 ## Notice it early
 

@@ -39,9 +39,9 @@ Moving proven original static allocas preserves their source lifetime and costs 
 
 ## Decision and rule location
 
-The lifter used static entry storage. [Design P4 and AGENTS.md safety invariant](../../AGENTS.md) require faithful lowering and unchanged limits. Division-by-zero and quotient-overflow fault cases were outside this control and remain separate obligations; 200,000 defined-domain inputs do not prove them.
+The lifter used static entry storage. [CONTRIBUTING.md](../../CONTRIBUTING.md) require faithful lowering and unchanged limits. Division-by-zero and quotient-overflow fault cases were outside this control and remain separate obligations; 200,000 defined-domain inputs do not prove them.
 
-The C++ ABI clone preserves original static entry storage and leaves conditional/dynamic allocation in place. [Design Compilation](../../docs/design.md) and [AGENTS.md Safety invariant](../../AGENTS.md) own faithful lowering and unchanged stock limits. The placement defect was fixed; full source stack/callee admission remains **open**. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
+The C++ ABI clone preserves original static entry storage and leaves conditional/dynamic allocation in place. [Design Compilation](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own faithful lowering and unchanged stock limits. The placement defect was fixed; full source stack/callee admission remains **open**. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
 
 ## Notice it early
 

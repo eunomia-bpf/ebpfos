@@ -16,7 +16,7 @@ Keeping result deletion explicit preserves evidence at modest orchestration effo
 
 ## Decision and rule location
 
-The historical targets separated build cleanup from result deletion. [AGENTS.md Execution evidence](../../AGENTS.md) owns raw observations, and the user’s shared-disk instruction requires compressed outputs.
+The historical targets separated build cleanup from result deletion. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns raw observations, and the user’s shared-disk instruction requires compressed outputs.
 
 ## Notice it early
 

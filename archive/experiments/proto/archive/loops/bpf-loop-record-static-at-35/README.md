@@ -86,7 +86,7 @@ bound while keeping many more states. Global verification is not guaranteed
 to minimize every resource even when its contract admits the program. Measure
 work and state counts separately, and inspect physical arguments before
 comparing boundaries. No pointer-chain/field-authority model, source-level
-Linux annotation rule, lane-U decision or WK gain follows. Next question:
+Linux annotation rule, workstream-U decision or WK gain follows. Next question:
 what does the static pointer form cost at the next full-group bound, 36?
 
 **Data/raw:** `results/proto-bpf-loop-record-static-at-35-20261010/`.

@@ -20,7 +20,7 @@ The focused native slot could exercise a scalar body cheaply, but retained a nat
 
 ## Decision and rule location
 
-The historical loader used `bpf_obj_get_info_by_fd` for the loaded program's map IDs, then `bpf_map_get_fd_by_id` to supply precisely those resources. The observed selection defect is **fixed in that loader**; its native coexistence slot and seal are **retired** under [Design Not part of the design](../../docs/design.md). The present compiled loader still needs accurate resource descriptions under [Design Loading and linking](../../docs/design.md); [AGENTS.md](../../AGENTS.md) owns honest admission/execution scope. This lesson introduces no new resource gate or identity policy.
+The historical loader used `bpf_obj_get_info_by_fd` for the loaded program's map IDs, then `bpf_map_get_fd_by_id` to supply precisely those resources. The observed selection defect is **fixed in that loader**; its native coexistence slot and seal are **retired** under [Design Not part of the design](../../docs/design.md). The present compiled loader still needs accurate resource descriptions under [Design Loading and linking](../../docs/design.md); [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest admission/execution scope. This lesson introduces no new resource gate or identity policy.
 
 ## Notice it early
 

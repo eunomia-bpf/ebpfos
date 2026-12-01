@@ -1,6 +1,6 @@
 # proto-admitted-call-cost-20261015-01
 
-Recorded 2026-10-10 from `results/proto-admitted-call-cost-20261015-01`. Run date 2026-10-15 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-admitted-call-cost-20261015-01`. Run date 2026-10-15 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto admitted call cost 20261015 01. The commands, tables and diagnostics below define the recoverable scope.
 

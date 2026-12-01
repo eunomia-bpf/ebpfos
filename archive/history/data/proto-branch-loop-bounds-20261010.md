@@ -1,6 +1,6 @@
 # proto-branch-loop-bounds-20261010
 
-Recorded 2026-10-10 from `results/proto-branch-loop-bounds-20261010`. Run date 2026-10-10 (name); lane PROTO; stored allocation 2,998,272 bytes.
+Recorded 2026-10-10 from `results/proto-branch-loop-bounds-20261010`. Run date 2026-10-10 (name); workstream PROTO; stored allocation 2,998,272 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

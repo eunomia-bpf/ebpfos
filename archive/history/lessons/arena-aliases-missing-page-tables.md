@@ -18,7 +18,7 @@ Waiting longer cannot repair a halted CPU. Installing required mappings repairs 
 
 ## Decision and rule location
 
-[Design boot handoff and typed component memory](../../../docs/design.md), [AGENTS.md execution evidence](../../../AGENTS.md), and [address representation substitution](../../lessons/address-representation-substitution.md) own the current constraints. The retired donor/arena generator is historical.
+[Design boot handoff and typed component memory](../../../docs/design.md), [CONTRIBUTING.md](../../../CONTRIBUTING.md), and [address representation substitution](../../lessons/address-representation-substitution.md) own the current constraints. The retired donor/arena generator is historical.
 
 ## Notice it early
 

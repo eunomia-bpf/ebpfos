@@ -17,7 +17,7 @@ operation/call target, final diagnostic and processed/limit counts. It starts
 from actual global validation or root-context initialization. Earlier static
 disassembly and declaration warnings cannot be substituted for the final
 checked path; absence of checked instructions stays blank. This supplies
-runtime failure evidence without waiting for another lane's breakdown. It is
+runtime failure evidence without waiting for another workstream's breakdown. It is
 postprocessing only: no load, admission, binding, quiescence or rollback policy
 changes. [Common reader](ondemand_collect.py),
 [37 readback controls](../../archive/experiments/rt-live/pointee-logic-data/reader-controls.csv).

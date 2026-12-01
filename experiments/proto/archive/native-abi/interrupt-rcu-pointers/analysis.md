@@ -52,4 +52,4 @@ The public bytecode dump normalizes probe-load modes, so it cannot by itself
 identify exception handling.
 
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-interrupt-rcu-pointers-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-interrupt-rcu-pointers-20261010.tar.gz); [CSV](cleanup-interrupt-rcu-pointers.csv).
+Full report/reproduction. [Cleanup audit](../../../../../results/docs-cleanup-interrupt-rcu-pointers-20261010.tar.gz); [CSV](cleanup-interrupt-rcu-pointers.csv).

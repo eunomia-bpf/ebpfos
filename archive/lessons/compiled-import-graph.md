@@ -24,7 +24,7 @@ The historical full-manifest diagnostic was useful for candidate planning but co
 
 ## Decision and rule location
 
-The C++ collection planner separated its checked compiled graph from full-manifest diagnostics. [Design Loading and linking](../../docs/design.md) owns actual compiled bindings; [AGENTS.md](../../AGENTS.md) forbids turning planning counts into execution claims. Historical native stub-first transport is retired.
+The C++ collection planner separated its checked compiled graph from full-manifest diagnostics. [Design Loading and linking](../../docs/design.md) owns actual compiled bindings; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids turning planning counts into execution claims. Historical native stub-first transport is retired.
 
 The [C++ planner](https://github.com/eunomia-bpf/ebpfos/commit/c31cd247) accepted explicit provider availability while retaining full-manifest diagnostics and refusing bad available contracts. This was planning, not installed L1 bindings. [Design Loading and linking](../../docs/design.md) now requires real verified compiled targets; the historical native alternative is retired.
 

@@ -1,6 +1,6 @@
 # q-kop-ready-canonical-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/q-kop-ready-canonical-20261004.tar.gz`. Run date 2026-10-04 (name); lane Q; stored allocation 90,214,400 bytes.
+Recorded 2026-10-10 from `results/q-kop-ready-canonical-20261004.tar.gz`. Run date 2026-10-04 (name); workstream Q; stored allocation 90,214,400 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

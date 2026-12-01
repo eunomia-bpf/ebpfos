@@ -51,7 +51,7 @@ not establish that only one plugin affected the experiment.
 ## Options and trade-offs
 
 Rebuilding the live catalog follows current source changes but cannot isolate
-a plugin when other lanes modify that producer. Freezing every catalog source
+a plugin when other workstreams modify that producer. Freezing every catalog source
 and raw asset would duplicate preparation and expand snapshot maintenance.
 The completed baseline already retains its generated prepared IR in the
 content-addressed output cache. Restoring that derived input preserves the
@@ -72,7 +72,7 @@ compact retention preserves the reference. Missing/damaged output or changed
 canonical context fails rather than falling back to a live producer. The
 future stock/L1 comparison still prepares against its matching changed image
 and descriptor BTF. [Design P9](../../docs/design.md) owns content-addressed reuse;
-[AGENTS.md](../../AGENTS.md) owns honest measurement and canonical disk policy.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest measurement and canonical disk policy.
 
 The actual host control restores the 141,270,996-byte generated input in
 1.643995 seconds and independently reads back all 21,309 inventory rows in

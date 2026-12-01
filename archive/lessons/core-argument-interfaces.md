@@ -186,7 +186,7 @@ a completed rewrite, or the source scope needs the owned epoch. Existing raw
 opaque users and complete source/population intake remain owner contracts. This
 check protects shared layout compatibility and makes no program-tier decision.
 
-The [lane CSV](../experiments/v-linking/l5/results.csv) retains these failures,
+The [workstream CSV](../experiments/v-linking/l5/results.csv) retains these failures,
 the final Native/verified KVM pair and the scoped compiler controls. This is
 field-offset relocation, not a general population, migration or alias proof.
 

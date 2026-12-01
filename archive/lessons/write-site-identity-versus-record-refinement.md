@@ -12,4 +12,4 @@ Identity fields must follow the actual producer and observation scope. Comparing
 
 ## Scope and rule location
 
-This is a historical host reporting repair, with no new admission or differential execution. Current evidence rules remain in [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence). APIC/clock-source obligations, actual stock admission and native/BPF execution stay separate from a more accurate effect report.
+This is a historical host reporting repair, with no new admission or differential execution. Current evidence rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). APIC/clock-source obligations, actual stock admission and native/BPF execution stay separate from a more accurate effect report.

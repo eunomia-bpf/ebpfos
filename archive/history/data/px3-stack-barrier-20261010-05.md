@@ -1,6 +1,6 @@
 # px3-stack-barrier-20261010-05
 
-Recorded 2026-10-10 from `results/px3-stack-barrier-20261010-05`. Run date 2026-10-10 (name); lane PX3; stored allocation 311,296 bytes.
+Recorded 2026-10-10 from `results/px3-stack-barrier-20261010-05`. Run date 2026-10-10 (name); workstream PX3; stored allocation 311,296 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

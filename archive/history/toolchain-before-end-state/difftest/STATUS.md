@@ -1,10 +1,10 @@
-# Lane D — differential oracle (pipe, eventfd, block, char, net/veth)
+# Workstream D — differential oracle (pipe, eventfd, block, char, net/veth)
 
 Outcome: reusable differential tester in `tools/difftest/` for six trace
-kinds — `pipe` (lane C), `eventfd` (lane Z, compiled `fs/eventfd.c`),
-`block` (lane M1, compiled `drivers/block/brd.c`), `char` (lane M3,
+kinds — `pipe` (workstream C), `eventfd` (workstream Z, compiled `fs/eventfd.c`),
+`block` (workstream M1, compiled `drivers/block/brd.c`), `char` (workstream M3,
 source-derived `drivers/char/mem.c` nodes `/dev/{null,zero,full}`), `net`
-(lane M2/M3, live `dummy0` netdev) and `veth` (`net` on a private `ve0`/`ve1`
+(workstream M2/M3, live `dummy0` netdev) and `veth` (`net` on a private `ve0`/`ve1`
 pair). One seeded trace is replayed through two adapters, the full byte stream
 is compared, and the first divergence is reported.
 
@@ -28,7 +28,7 @@ What works:
   readv/writev of 1 B..24 KiB, `EBADF`, `/dev/full` `ENOSPC` and lseek.
 - Component path: `{eventfd,block,char}_adapter_example.c` plus
   `DIFTTEST_COMPONENT_OBJ`; knobs (`DIFTTEST_TRACE_FILE`,
-  `DIFTTEST_GUEST_FILES`, `DIFTTEST_COMPONENT_*`) let lane M3 drive its
+  `DIFTTEST_GUEST_FILES`, `DIFTTEST_COMPONENT_*`) let workstream M3 drive its
   verifier-loaded provider (`archive/history/retired-experiments/modules/{char,net}/run-difftest-kvm.sh`).
 - `run-package-differentials.sh`: the repeatable step behind the manifest —
   regenerates the fixture packages with the current generator
@@ -41,7 +41,7 @@ What works:
   mask fails that row (`DIFTTEST_PACKAGES_FAIL char: regenerated mask 0xce !=
   manifest 0xcf`) while the others still run.
 
-Char differential (real KVM, lane M3 provider vs native mem.c): seed 7/300
+Char differential (real KVM, workstream M3 provider vs native mem.c): seed 7/300
 ops and seed 99/500 ops, both 0 divergences (`DIFTTEST_KVM_PASS`) —
 `results/m3-char-difftest-{fix2,seed99}/difftest/console.log`.
 One divergence found (readv total > 16384 B on `/dev/full` returned only
@@ -49,7 +49,7 @@ One divergence found (readv total > 16384 B on `/dev/full` returned only
 read budget was `steps = 4` pages with a 16384-byte clamp. Raised to 16 pages
 / 65536 B; `mem.c` fills whole requests, so it now matches.
 
-Generated-package differential (lane M3, same driver): the char package
+Generated-package differential (workstream M3, same driver): the char package
 emitted by `tools/componentizer/package/build.py` from `drivers/char/mem.c`
 (`null_fops+zero_fops+full_fops`, mask `0xce`) reproduces the same defect —
 its `wrapper.py` still carried the pre-fix `steps = 4` / 16384-byte clamp, so
@@ -60,7 +60,7 @@ seed 1234/800 (`DIFTTEST_KVM_PASS`, `GUEST_LINUX_RC=0`):
 `results/omp-char-generated-20261001T192509Z/{run2,run3,run4}/difftest/console.log`.
 Run 1 (pre-fix, divergence) is kept as raw evidence at `.../difftest/`.
 
-Net differential (real KVM, lane M3 generated dummy provider vs native
+Net differential (real KVM, workstream M3 generated dummy provider vs native
 `dummy0`): the `net` kind drives a live netdev through the netdev route
 (`/dev/ebpfos-netdev-route`) using the shared engine in `net_adapter.h`
 (`dt_net_*`), so linux/buggy/component adapters differ only in the operation
@@ -78,7 +78,7 @@ package-generic at `...T022311Z`. `component=405 linux=0 faults=0 mask=0xfe`
 route dispatched every operation to the component, so the 0 divergences are
 not a native fallback.
 
-Generated-package veth differential (real KVM, lane M3 generated veth
+Generated-package veth differential (real KVM, workstream M3 generated veth
 provider vs native `ve0`): the `veth` trace opens a private `ve0`/`ve1` pair
 in the throwaway namespace (rtnetlink `RTM_NEWLINK`/`VETH_INFO_PEER`), leaves
 the peer down and address-free so received frames do not loop back, and

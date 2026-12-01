@@ -58,7 +58,7 @@ retain every batch, first stale samples, mapping/CPU metadata, successful
 exit and the clock-watchdog timeout. Original compressed archives remain;
 their checksum passes. Native GCC 13.3.0/Linux #63 executed no BPF verifier,
 JIT or compiled component. No freed-page reuse, generic minimum fence,
-multi-target completion or reclamation proof follows. [AGENTS.md](../../AGENTS.md)
+multi-target completion or reclamation proof follows. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns evidence; batch durations include coordination and scheduling.
 
 ## Notice it early

@@ -1,6 +1,6 @@
 # m2-v-static-stack-pinned-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/m2-v-static-stack-pinned-20261004.tar.gz`. Run date 2026-10-04 (name); lane M2; stored allocation 519,028,736 bytes.
+Recorded 2026-10-10 from `results/m2-v-static-stack-pinned-20261004.tar.gz`. Run date 2026-10-04 (name); workstream M2; stored allocation 519,028,736 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

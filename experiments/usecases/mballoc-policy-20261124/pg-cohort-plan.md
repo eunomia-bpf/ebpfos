@@ -46,7 +46,7 @@ actual scripts and paths before submission; the first pair is part of the
 cohort, not a discarded pilot. No image/component compilation or added checks.
 
 Command: `sh experiments/usecases/mballoc-policy-20261124/run-pg-cohort.sh`
-via tools.jobs submit --kvm --lane VERIFY, memory reference 8 GiB, inherited
+via tools.jobs submit --kvm --workstream VERIFY, memory reference 8 GiB, inherited
 address-space limit 12 GiB. Raw disks/status/extent outputs:
 /workspaces/store/trees/edit-loop-native/raw/mballoc-r4-pg-cohort-readyfix-20261127.
 Guest archives, standard switch metrics and host contention:

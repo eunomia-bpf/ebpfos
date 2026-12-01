@@ -33,7 +33,7 @@ allocation bound and rejected before verification; retained evidence is
 `undersized-proof-registration/bpf-verifier.log`. Registration now consumes
 the generated proof length, preserving one for existing recipes. The bound
 must describe the memory allocated before instantiation, not merely the
-length checked afterward. [AGENTS.md](../../AGENTS.md) owns verifier safety and
+length checked afterward. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns verifier safety and
 execution reporting; this lesson adds no separate gate.
 
 Reading the packed base field with a BPF eight-byte load rejected initialized

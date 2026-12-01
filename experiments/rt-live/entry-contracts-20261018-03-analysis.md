@@ -116,7 +116,7 @@ links and no additional runtime workload pair; it does not extend the earlier
 nine-entry execution claim. Raw receipts are in `remaining/` under the same
 run. [All five outcomes](../../archive/experiments/rt-live/entry-contracts-20261018-03-data/remaining-wrapper-outcomes.csv).
 
-At 2026-10-18 21:18 UTC the operator restarts RT's compatibility PoC with a
+At 2026-10-18 21:18 UTC the maintainer restarts RT's compatibility PoC with a
 six-hour deadline of 2026-10-19 03:18 UTC. The next work is two different
 implementations of an already-linked component, with concurrent process groups,
 shared state and checked compatibility/refusal; complete pipe and allocation

@@ -23,7 +23,7 @@ to the other denominator. No valid matched comparison shows a live version
 exceeding its own Native threshold; the original-body file-lifetime controls
 supply correctness evidence only.
 
-Under the coordinator's November 19 08:28 instruction the isolation image
+Under the maintainer's November 19 08:28 instruction the isolation image
 is not rebuilt. Its nineteen planned readers are closed without execution;
 the current minimal compiled image and network Native cannot replace that
 comparison. Earlier suggestions below to change the base describe historical

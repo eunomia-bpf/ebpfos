@@ -36,7 +36,7 @@ The prepared guest is SECTION's Linux 7.1.8 #280, built October 31 at
 execution use real KVM with 2048 MiB. The retained source profile is
 `/workspaces/UNITS-inputs/compiler`, and the BPF emitter is
 `/workspaces/asm-inputs/build/bpf-codegen`, modified upstream LLVM 18.1.3.
-Current batch and standalone tools are pinned under the lane's sole
+Current batch and standalone tools are pinned under the workstream's sole
 `/workspaces/asm-inputs/build/register-entry/native-boundary`. The tools use
 current shared source; the guest, profile and backend are prepared inputs,
 not a clean current-HEAD build. No kernel image or backend rebuild was needed.

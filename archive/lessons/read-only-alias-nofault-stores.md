@@ -53,7 +53,7 @@ records 768 native/compiled case rows among 784 total records (113,362 bytes), f
 mapping permissions and verdicts. Per-call counters verify all 16 repetitions
 behind each final sample. Compressed logs retain native and admitted compiled
 instructions. [Design P4/P8](../../docs/design.md) owns source memory effects and
-machine entry; [AGENTS.md](../../AGENTS.md) owns evidence scope. The fixture
+machine entry; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. The fixture
 uses existing `vmap` and exception-table APIs without modifying the kernel.
 
 ## Notice it early

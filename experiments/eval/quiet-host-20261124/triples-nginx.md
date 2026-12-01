@@ -1,6 +1,6 @@
 # Item 26 quiet table: nginx (job 1626, complete)
 
-Coordinator ran the item 26 chain from 2026-11-25 04:21 UTC, holding
+Maintainer ran the item 26 chain from 2026-11-25 04:21 UTC, holding
 `quiet.lock` throughout. This file records the first of its four commands.
 Job 1626 finished `Success` at 04:42:45 UTC after ten stock → Native → AoT
 cycles, thirty arms.

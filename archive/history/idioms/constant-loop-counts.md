@@ -273,7 +273,7 @@ scalar-operation records plus148 complete calls against separate native Linux.
 
 This is a scalar induction-variable transformation keyed by IR and an existing
 compiler analysis. It has no function-name cases or assembly-text matching.
-Its execution coverage is recorded in the assembly lane's
+Its execution coverage is recorded in the assembly workstream's
 [status](../../../experiments/p-asm-files/STATUS.md); host tests alone are compiler
 diagnostics, not kernel admission or an equivalence proof.
 

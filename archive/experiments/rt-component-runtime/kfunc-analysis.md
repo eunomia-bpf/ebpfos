@@ -7,7 +7,7 @@ A kernel import that also has a compiled definition refuses. The standard
 libbpf linker preserves kernel relocations and resolves compiled calls directly;
 there is no runtime symbol lookup or native fallback.
 
-This follows the operator's [current native-set stage](../../docs/native-set.md).
+This follows the maintainer's [current native-set stage](../../docs/native-set.md).
 The existing architecture documents retain their wording. The next priority is
 the failures exposed by that set, but WK's completed expanded failure table was
 still pending when this step was selected. This experiment addresses a measured

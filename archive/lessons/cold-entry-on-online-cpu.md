@@ -26,9 +26,9 @@ Reading the enum from the matching image avoids guessing a configuration-depende
 
 ## Decision and rule location
 
-[Design Bootstrap/P8](../../docs/design.md) owns a one-time handoff and compiled runtime dependencies; [AGENTS.md](../../AGENTS.md) excludes the old executor. Complete boot remains open.
+[Design Bootstrap/P8](../../docs/design.md) owns a one-time handoff and compiled runtime dependencies; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes the old executor. Complete boot remains open.
 
-The September repairs bind the probe input and remove the online-CPU replay; they do not complete compiled bootstrap or adopt the executor as today's runtime. [AGENTS.md](../../AGENTS.md) retires that route, and [Design Bootstrap/Execution](../../docs/design.md) owns the source-faithful current implementation. Correct CPU phase, actual dependency objects and compiled idle/IRQ execution remain **open**. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/76c266a64fab94ba1a6da98679bc53981c1dac3e), [unaccepted workload frontier](https://github.com/eunomia-bpf/ebpfos/blob/0f37f229a3f0aa0facb4bd18e761566faffb1c86/results/selfhost-successor-busybox-echo-kvm-76c-x1/diagnosis.txt).
+The September repairs bind the probe input and remove the online-CPU replay; they do not complete compiled bootstrap or adopt the executor as today's runtime. [CONTRIBUTING.md](../../CONTRIBUTING.md) retires that route, and [Design Bootstrap/Execution](../../docs/design.md) owns the source-faithful current implementation. Correct CPU phase, actual dependency objects and compiled idle/IRQ execution remain **open**. [Repair](https://github.com/eunomia-bpf/ebpfos/commit/76c266a64fab94ba1a6da98679bc53981c1dac3e), [unaccepted workload frontier](https://github.com/eunomia-bpf/ebpfos/blob/0f37f229a3f0aa0facb4bd18e761566faffb1c86/results/selfhost-successor-busybox-echo-kvm-76c-x1/diagnosis.txt).
 
 ## Notice it early
 

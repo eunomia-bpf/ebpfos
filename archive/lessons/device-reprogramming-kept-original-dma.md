@@ -61,7 +61,7 @@ device contract cannot supply Linux fidelity or a measured speedup.
 Source device semantics determine completion and stop effects. The prototype
 changed no product rule and kept both destinations live until every transfer
 finished. [Design P4/P8 and Safety](../../docs/design.md) owns faithful effects and
-retirement; [AGENTS.md](../../AGENTS.md) owns actual execution evidence.
+retirement; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual execution evidence.
 
 Raw `results/px3-device-inflight-reprogram-20261010-01/` remains compressed.
 The linked README and adjacent
@@ -70,7 +70,7 @@ retain every case, register/DMA data, context counts, CPU identity, zero guest
 exit and the original decoder error. Exact shutdown-insertion removal recovered
 a separate archive with full gzip checksum validation; original console and
 recovery metadata remain. No guest was rerun. Native Linux #63, GCC 13.3.0,
-QEMU 8.2.2 / AMD EPYC 7R12. [AGENTS.md](../../AGENTS.md) owns execution evidence.
+QEMU 8.2.2 / AMD EPYC 7R12. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence.
 
 ## Notice it early
 

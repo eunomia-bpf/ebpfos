@@ -16,7 +16,7 @@ Zero inline capacity avoids reserving a large record inside every vector and per
 
 ## Decision and rule location
 
-The private shuffle trial explicitly chooses zero inline elements. [Its report and CSV](../../experiments/p-asm-files/BATCH.md) own the repair; the optimization is withheld and no product-wide container policy is added. [AGENTS.md](../../AGENTS.md) keeps host builds distinct from KVM evidence.
+The private shuffle trial explicitly chooses zero inline elements. [Its report and CSV](../../experiments/p-asm-files/BATCH.md) own the repair; the optimization is withheld and no product-wide container policy is added. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps host builds distinct from KVM evidence.
 
 ## Notice it early
 

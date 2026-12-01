@@ -47,7 +47,7 @@ Metadata-based decoding costs reader maintenance and no product instructions. Li
 
 ## Decision and rule location
 
-Only the prototype reader changed. [AGENTS.md](../../AGENTS.md) owns honest
+Only the prototype reader changed. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest
 execution evidence and unchanged verifier input/semantics;
 [Design Measurement](../../docs/design.md) owns admission reporting. This adds
 no product check or gate.

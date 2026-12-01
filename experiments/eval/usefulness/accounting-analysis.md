@@ -1,6 +1,6 @@
 # A live kernel-accounting improvement with an application-level benefit
 
-Raw: `results/ev-eval-20261016-02/`. This lane applies PX2's already checked
+Raw: `results/ev-eval-20261016-02/`. This workstream applies PX2's already checked
 64-round division recognizer to the actual retained `cputime_adjust`
 component, preserves its whole module and metadata, then emits BPF with
 llc 18.1.3. [The C++ transformation](optimize.cpp) takes the function as an

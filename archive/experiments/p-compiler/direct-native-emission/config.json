@@ -1,8 +1,8 @@
 {
   "question": "Omit the redundant default assembly-requirements reporting roundtrip while retaining actual compiler/verifier/JIT decisions and existing frozen recipes.",
   "implementation": "tools/eval/whole_image/run.py:stages removes only the assembly-requirements default row. The explicit named pass and FROZEN_STAGES behavior remain unchanged.",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tools/eval/whole_image/test_optimizer_cache.py tools/eval/whole_image/test_pipeline.py",
-  "source_command_control": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_compile_class.py::test_current_stages_compile_the_source_set_with_its_own_native_layout",
+  "unit_command": "python3 -m pytest -q tools/eval/whole_image/test_optimizer_cache.py tools/eval/whole_image/test_pipeline.py",
+  "source_command_control": "python3 -m pytest -q --noconftest tools/aot/test_compile_class.py::test_current_stages_compile_the_source_set_with_its_own_native_layout",
   "fixture_source": [
     "runtime/tests/fixtures/inlineasm_cases.h",
     "runtime/tests/fixtures/inlineasm_alignstack.ll"
@@ -30,9 +30,9 @@
     "implementation": "asm_inline_requirements.h reuses existingKoperationMetadata for both refusal queries; existing shared helper accepts const Instruction&. No duplicate lookup implementation or new pass.",
     "plugin": "/workspaces/asm-inputs/build/assembly-diagnostic-metadata/assembly.so",
     "build": "tests.toolchain.build(plan/x86_ir_pass.cpp,plugin=True); existing tools.aot.reemit.pin into the lane build. Current shared dependencies/LLVM18.1.3, not clean-source isolation.",
-    "before_command": "ASM_INLINE_PLUGIN=/workspaces/IMAGE-inputs/compiler-20261031-lazy/assembly.so /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/componentizer/plan/test_asm_inline_constraints.py::InlineConstraints::test_required_lowering_reports_linux_faults_before_bpf_codegen",
-    "unit_command": "ASM_INLINE_PLUGIN=/workspaces/asm-inputs/build/assembly-diagnostic-metadata/assembly.so /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/componentizer/plan/test_asm_inline_constraints.py::InlineConstraints::test_required_lowering_reports_linux_faults_before_bpf_codegen",
-    "consumer_command": "ASM_INLINE_PLUGIN=/workspaces/asm-inputs/build/assembly-diagnostic-metadata/assembly.so /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/componentizer/plan/test_asm_inline_constraints.py::InlineConstraints::test_source_direction_fact_survives_only_marked_koperations",
+    "before_command": "ASM_INLINE_PLUGIN=/workspaces/IMAGE-inputs/compiler-20261031-lazy/assembly.so python3 -m pytest -q --noconftest tools/componentizer/plan/test_asm_inline_constraints.py::InlineConstraints::test_required_lowering_reports_linux_faults_before_bpf_codegen",
+    "unit_command": "ASM_INLINE_PLUGIN=/workspaces/asm-inputs/build/assembly-diagnostic-metadata/assembly.so python3 -m pytest -q --noconftest tools/componentizer/plan/test_asm_inline_constraints.py::InlineConstraints::test_required_lowering_reports_linux_faults_before_bpf_codegen",
+    "consumer_command": "ASM_INLINE_PLUGIN=/workspaces/asm-inputs/build/assembly-diagnostic-metadata/assembly.so python3 -m pytest -q --noconftest tools/componentizer/plan/test_asm_inline_constraints.py::InlineConstraints::test_source_direction_fact_survives_only_marked_koperations",
     "test_scope": "Extend the existing diagnostic method with byte assertions and absent/unrelated/present metadata cases. No new unit item. Existing refusal contents and KOperation behavior retained.",
     "identity_input": "/workspaces/asm-inputs/build/direct-native-emission/inputs/bpf.bc",
     "identity_scope": "Use the rebuilt plugin for opt verify versus p-x86-require-lowered,verify, then retained BPF backend. Complete bitcode AND complete emitted ELF now byte-identical. Checked ELF exactly matches existing prepared inputs/compiled.bpf.o used in the fresh KVM rerun.",

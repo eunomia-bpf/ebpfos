@@ -41,7 +41,7 @@ Using the actual instruction dump before normalization preserves the comparison 
 ## Decision and rule location
 
 The correction stays in this prototype's [extractor](../../experiments/proto/archive/loops/bpf-loop-paired-overflow-flags/inspect-loops.py).
-[AGENTS.md](../../AGENTS.md) owns honest execution reporting; no verifier,
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution reporting; no verifier,
 compiler or product transformation was changed.
 
 ## Notice it early

@@ -1,6 +1,6 @@
 # i-native-identity-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/i-native-identity-20261005.tar.gz`. Run date 2026-10-05 (name); lane I; stored allocation 17,960,960 bytes.
+Recorded 2026-10-10 from `results/i-native-identity-20261005.tar.gz`. Run date 2026-10-05 (name); workstream I; stored allocation 17,960,960 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

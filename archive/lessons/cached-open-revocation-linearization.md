@@ -20,7 +20,7 @@ Serialize the complete authorization/commit interval with acknowledgement using 
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own actual matched scope. The historical FUSE baseline synchronized its open completion with withdrawal. Current [design Execution and switching](../../docs/design.md) owns admitted in-flight work and effect retirement.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own actual matched scope. The historical FUSE baseline synchronized its open completion with withdrawal. Current [design Execution and switching](../../docs/design.md) owns admitted in-flight work and effect retirement.
 
 ## Notice it early
 

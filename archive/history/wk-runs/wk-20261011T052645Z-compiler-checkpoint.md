@@ -8,7 +8,7 @@ The saved setup/compile-phase cache clock is 2210.599456s, excluding later sourc
 
 Normalized compiler causes rank by cause alone; the complete partition stays in raw. Dependency reach is a separate overlapping source-graph diagnosis, not a verifier verdict or predicted admission gain: 10984 compiled originals reach an uncompiled callee; 10743 reach an unavailable body/binding. The top 25 named blockers are in the CSV, full ranking in compressed raw. Fifteen leading counts match independent reverse-edge searches; all 5063 failed terminal stages match raw exits and normalized diagnostics. This observer makes zero new compiler/KVM calls and leaves parent rows untouched.
 
-Observer calculation before table serialization/publication: 51.834000s, distinct from the parent's setup/compile clock. Compressed raw remains; no active load object, intermediate unit, canonical IR/BTF/image or other lane's payload is copied or deleted. The [latest whole-image status](../../../experiments/wk-whole-kernel/STATUS.md) retains the completed admission/closure headline until a full named-subprogram audit finishes.
+Observer calculation before table serialization/publication: 51.834000s, distinct from the parent's setup/compile clock. Compressed raw remains; no active load object, intermediate unit, canonical IR/BTF/image or other workstream's payload is copied or deleted. The [latest whole-image status](../../../experiments/wk-whole-kernel/STATUS.md) retains the completed admission/closure headline until a full named-subprogram audit finishes.
 
 | Normalized compiler cause | Original functions | Owner |
 |---|---:|---|

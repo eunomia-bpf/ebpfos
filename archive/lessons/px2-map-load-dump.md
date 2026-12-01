@@ -43,7 +43,7 @@ The diagnostic records full equality as false, lists actual changed slots
 and separately compares bytes outside the recorded data relocations.
 It changes no object or verifier input. That qualified comparison can
 identify unexpected changes outside relocations; it does not by itself
-validate map identity or all runtime accesses. [AGENTS.md](../../AGENTS.md)
+validate map identity or all runtime accesses. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns honest evidence scope and unchanged stock verification. No product
 check or code rewriting was added. [The prototype audit](../../experiments/proto/archive/loops/loop-volatile-grouping/audit.py) records emitted/dumped bytes and relocation coordinates; the stock kernel owns the public representation.
 

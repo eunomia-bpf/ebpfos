@@ -18,7 +18,7 @@ Rejecting a missing/failed native JIT preserves the machine-operation contract a
 
 ## Decision and rule location
 
-The historical implementation chose rejection when JIT is required but unavailable. Today's [Design Compilation/Bootstrap](../../docs/design.md) places machine-operation emission in the normal JIT and compiles the verifier/JIT themselves; [AGENTS.md](../../AGENTS.md) excludes a project-specific interpreter, JIT or cache. This records a real selection contract without adopting August's native control-plane architecture. [Historical design](https://github.com/eunomia-bpf/ebpfos/blob/3b28f2608401027d0b965970961722a625d0e40c/docs/design.md).
+The historical implementation chose rejection when JIT is required but unavailable. Today's [Design Compilation/Bootstrap](../../docs/design.md) places machine-operation emission in the normal JIT and compiles the verifier/JIT themselves; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes a project-specific interpreter, JIT or cache. This records a real selection contract without adopting August's native control-plane architecture. [Historical design](https://github.com/eunomia-bpf/ebpfos/blob/3b28f2608401027d0b965970961722a625d0e40c/docs/design.md).
 
 ## Notice it early
 

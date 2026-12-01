@@ -3,7 +3,7 @@
 ## Question
 
 E5 asks whether selection can really work per process and per file, with peers
-unaffected and the cost reported. The operator's use case is a kernel function
+unaffected and the cost reported. The maintainer's use case is a kernel function
 per file and process combination. This measures the two scopes this image
 already implements, each with a peer that keeps the original path.
 
@@ -54,7 +54,7 @@ application execution and are paid once per published handle, not per call.
 ## What the numbers say
 
 **The peer is unaffected, and it pays the image cost only.** Specialized peer
-against stock peer is 1.0657, the same order as the 1.0512 this lane measured
+against stock peer is 1.0657, the same order as the 1.0512 this workstream measured
 for the single-process case; against the generic peer it is 1.0035, i.e. the
 two compiled arms' peers are indistinguishable. A peer that never enters the
 cgroup takes the original Linux path in every arm.
@@ -63,7 +63,7 @@ cgroup takes the original Linux path in every arm.
 the selected process is 0.9985 against its own concurrently running peer,
 [0.9831, 1.0933]. In a generic boot the same comparison is 1.1306
 [1.0868, 1.1324]: the generic chain is *slower* than the peer, which is the
-entry-window cost this lane attributed in the previous report. Publishing the
+entry-window cost this workstream attributed in the previous report. Publishing the
 specialized chain removes that penalty and lands level with the peer - it does
 not get ahead of stock, because stock is also level with the peer while
 avoiding the support image.

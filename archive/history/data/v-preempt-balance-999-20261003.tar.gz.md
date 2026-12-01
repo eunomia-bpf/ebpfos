@@ -1,6 +1,6 @@
 # v-preempt-balance-999-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/v-preempt-balance-999-20261003.tar.gz`. Run date 2026-10-03 (name); lane V; stored allocation 54,398,976 bytes.
+Recorded 2026-10-10 from `results/v-preempt-balance-999-20261003.tar.gz`. Run date 2026-10-03 (name); workstream V; stored allocation 54,398,976 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

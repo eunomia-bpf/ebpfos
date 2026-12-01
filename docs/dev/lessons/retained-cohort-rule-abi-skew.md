@@ -73,7 +73,7 @@ BTF FUNC does not establish that the body was retired. Do not drop the entry,
 mark it table-only, invent a target ID, or accept a transaction that never
 published it. The image producer must preserve the source function contracts
 for the native entries it publishes. REPRO owns that image-generation path;
-the function lane retains this failure until a matching image can execute it.
+the function workstream retains this failure until a matching image can execute it.
 
 Evidence: `results/function-runtime-20261106/native50-current-loader` and its
 generated Runtime path receipt in `docs/function-status.md`. The native oracle
@@ -198,7 +198,7 @@ physical frame layout. Raw evidence remains in
 results/function-ftrace-empty-core/kvm-core-callers.
 
 Those synthetic invalid-contract and context-refusal controls still demand
-the checks removed by the operator on November 4. They are disconnected
+the checks removed by the maintainer on November 4. They are disconnected
 from the active native ABI function checks. The ordinary C execution,
 publication, rollback and scoped syscall result comparisons remain; the
 syscall observer now also records its actual return value. A function pass

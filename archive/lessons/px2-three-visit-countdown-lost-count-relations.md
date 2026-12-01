@@ -68,7 +68,7 @@ the intended Linux and stock-admission obligations in [design P2/P4](../../docs/
 ## Decision and rule location
 
 Keep this as a prototype fact. [Design](../../docs/design.md) owns faithful compiler
-lowerings and the current verifier rules; [AGENTS.md](../../AGENTS.md) owns real
+lowerings and the current verifier rules; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real
 execution evidence. Do not infer admission or performance from fewer source
 iterations, smaller processed counters after rejection, or matching native checks.
 

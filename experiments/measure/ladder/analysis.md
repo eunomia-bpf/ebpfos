@@ -94,7 +94,7 @@ command and output remain under `results/measure-full-native-kvm-20261030/`.
 | Focused input, resume and command/CLI unit controls | Pass |
 | Six summary metrics with native causes retained per definition | Pass in unit control |
 | Retained v9 native/AOT comparison through shared image-workloads CLI, followed by final-ELF tier reader | Pass |
-| Full make test | Coordinator owns central validation; lane job cancelled under the new operator policy |
+| Full make test | Maintainer owns central validation; workstream job cancelled under the new operator policy |
 | Focused measurement/CLI controls after environment recovery | Pass |
 
 [runs.csv](runs.csv) retains verdicts, timings and raw output locations.
@@ -109,7 +109,7 @@ The full test failure is retained in
 `results/measure-development/make-test-current.log`: the shared tool called
 `nativeEntryLandingPadBytes` without its current declaration during setup.
 Its subsequent retry was interrupted without an exit receipt when the
-Workspace restarted after the operator-reported storage fault at 07:38 UTC.
+Workspace restarted after the maintainer-reported storage fault at 07:38 UTC.
 The old processes are absent; that run supplies no completion verdict.
 Its original output remains under
 `results/measure-development/make-test-inputs-retry*`, with the interruption
@@ -128,7 +128,7 @@ live in the reusable environment `/workspaces/measure-inputs/test-python`,
 installed from the same declared requirements. Focused module-intake controls
 pass there. This changes test setup only.
 
-The operator then assigned full-suite runs to the coordinator. MEASURE's
+The operator then assigned full-suite runs to the maintainer. MEASURE's
 remaining queued full-test process group was cancelled, with the retirement
 record in `results/measure-development/make-test-module-intake-retirement.json`.
 The changed reader passes focused unit tests and a real KVM control using the
@@ -186,7 +186,7 @@ now passes the paired workloads, but no full source compiler receipt set has
 been supplied for the minimal rung. The native-only
 control establishes no AOT execution, verifier admission,
 live replacement or coverage. The retained v9 pair is a command control, not a
-current ladder result. Full-suite success is not claimed by this lane.
+current ladder result. Full-suite success is not claimed by this workstream.
 
 The first startup-class AOT image arrived at 09:50 and was measured with the
 same default command, using its actual startup compiler receipts and every
@@ -594,7 +594,7 @@ new coverage totals. The active older controller retains its loaded code;
 future invocations use the corrected sequential lifecycle. Its completed
 outputs will continue to be retired at their published stage boundary.
 
-At 06:47 UTC, the operator requested immediate retirement of superseded
+At 06:47 UTC, the maintainer requested immediate retirement of superseded
 MEASURE build products during disk pressure. The old network Kbuild tree
 was already captured into the active rung inputs. Its remaining derived
 objects, intermediate links and caches were removed, retaining its configuration,
@@ -604,7 +604,7 @@ controller's export arguments. The physical build directory now occupies
 The removal retired 1,171,828,736 allocated bytes (1.09 GiB), including the
 small node pip cache. During the workspace deletions, measured free space
 increased by 1,173,762,048 bytes; concurrent writers explain the difference.
-Workspace usage was already 81% before this lane's deletion after other lanes'
+Workspace usage was already 81% before this workstream's deletion after other workstreams'
 retirement, and remains 81% afterward. The active network compiler's source,
 IR, native capture and partially compiled outputs remain intact. Its partial
 receipt continued updating, and the retained objtool hash is unchanged.
@@ -623,7 +623,7 @@ verification and ordered full-source boots remain open. Runtime totals await
 the missing workload-stderr evidence.
 No compiler, verifier, JIT, link or runtime mechanism is changed here.
 
-The operator's October 31 UNITS handoff changes the remaining source
+The maintainer's October 31 UNITS handoff changes the remaining source
 preparation recipe to `/workspaces/UNITS-inputs/compiler`, 16 CPU-affinity
 workers and the existing command's default `/var/tmp/ebpfos-source-cache`.
 UNITS records focused instruction comparisons and real KVM cache controls
@@ -631,7 +631,7 @@ in [its analysis](../../../archive/experiments/units/analysis.md). Its network d
 completed rung and supplies no MEASURE coverage values. This recipe retains
 each fresh rung's own native ELF and all configured modules. At handoff,
 the old network partial receipt contained about 94% of the extracted work
-items, so the operator's near-completion exception retains that command.
+items, so the maintainer's near-completion exception retains that command.
 Those partial records are scheduling evidence, not a numerical stage. The
 old controller has cached its recipe and must be replaced at the network
 boundary before the updated remaining-rung settings can take effect.
@@ -686,7 +686,7 @@ The failure is handed to IMAGE through this committed report.
 
 The cached controller immediately entered filesystem compilation with its
 old two-worker recipe. That superseded attempt and its controller were
-terminated for the operator-authorized UNITS transition. The process
+terminated for the maintainer-authorized UNITS transition. The process
 receipt is `results/measure-development/units-controller-transition.json`;
 its original inputs and logs are retained in
 `filesystem-interrupted-oldrecipe-inputs.tar.gz` beside that receipt. This
@@ -818,7 +818,7 @@ outcomes, inventory, raw diagnostics and the stable objtool remain retained.
 No restart, retry, new pipeline, test or cleanup was performed. The remaining
 ladder and ordered boot comparisons are unfinished.
 
-The operator's subsequent disk-pressure cleanup removed the remaining four
+The maintainer's subsequent disk-pressure cleanup removed the remaining four
 native-preparation helper binaries (`lto-sections.so` and
 `namespace-private-bodies`) from the already-retired minimal/network rungs.
 Their retirement markers remain, and no active command referenced these
@@ -852,7 +852,7 @@ The config comparison and storage observation are retained in
 `results/measure-development/lazy-recovery-recipe.json`, with focused output
 in `lazy-recovery-recipe-unit.log`. The prior unfinished filesystem tree alone
 occupies about 33 GiB, exceeding the current roughly26 GiB workspace headroom.
-Starting another retained full extraction under the operator's disk-pressure
+Starting another retained full extraction under the maintainer's disk-pressure
 request would compete with inputs that must remain. The recipe is prepared;
 execution is deferred for storage capacity. No new gate, worker limit,
 framework or mechanism change was added. These preparations establish no

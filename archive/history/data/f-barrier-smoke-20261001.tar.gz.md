@@ -1,6 +1,6 @@
 # f-barrier-smoke-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/f-barrier-smoke-20261001.tar.gz`. Run date 2026-10-01 (name); lane F; stored allocation 8,531,968 bytes.
+Recorded 2026-10-10 from `results/f-barrier-smoke-20261001.tar.gz`. Run date 2026-10-01 (name); workstream F; stored allocation 8,531,968 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

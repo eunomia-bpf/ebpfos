@@ -16,7 +16,7 @@ stops cannot remain cached after the repair; the running snapshot stays on
 its recorded old protocol until its completed boundary. Raw:
 `results/wk-guest-sysfs-20261011/`. Source entries are never executed.
 
-On 2026-10-10 the prototype lane recorded the following evidence. This lessons lane did not rerun it.
+On 2026-10-10 the prototype workstream recorded the following evidence. This lessons workstream did not rerun it.
 
 The typed-memory calibration loader could not find `/sys/kernel/btf/vmlinux`
 until the initramfs mounted sysfs; the image already had BTF. Evidence:
@@ -42,7 +42,7 @@ Rebuilding the kernel is expensive and would not repair an unmounted filesystem.
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns honest raw failures; the prototype runner owns guest mounting before calibration. [Design Safety](../../docs/design.md) still requires actual typed memory safety.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw failures; the prototype runner owns guest mounting before calibration. [Design Safety](../../docs/design.md) still requires actual typed memory safety.
 
 ## Notice it early
 

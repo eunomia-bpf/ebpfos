@@ -15,7 +15,7 @@ UUID/GUID admission still awaits WK's containing full run.
 
 On 2026-10-10 [779078b2](https://github.com/eunomia-bpf/ebpfos/commit/779078b2) recorded an overflow differential control whose optimized switch formed constant-table reads through pointer selects. The existing table pass did not fold those reads, and the stock verifier rejected the address bounds. The failed attempt remains in `results/v-overflow-results-20261010.tar.gz`, `differential-corner/`, alongside the final control. The [frozen rule report](https://github.com/eunomia-bpf/ebpfos/blob/779078b2/experiments/v-verifier/WHOLE-IMAGE.md) explicitly leaves selected-pointer bounds open.
 
-The final input builder constructs its signed-minimum corner with one scalar branch. Its unchanged multiplication exports remain global: 4,096 separate native/BPF KVM pairs match six output words, including 64 minimum × −1 cases. That isolates multiplication; it does not repair or validate the failed table-address lowering. The expanded [V history](../history/2026-10-10-v-verifier-rounds.md) preserves the rule table and failed controls.
+The final input builder constructs its signed-minimum corner with one scalar branch. Its unchanged multiplication exports remain global: 4,096 separate native/BPF KVM pairs match six output words, including 64 minimum × −1 cases. That isolates multiplication; it does not repair or validate the failed table-address lowering. The expanded V history preserves the rule table and failed controls.
 
 ## Root cause
 

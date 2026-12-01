@@ -1,6 +1,6 @@
 # rt-dcache-group-20261014-03
 
-Recorded 2026-10-10 from `results/rt-dcache-group-20261014-03`. Run date 2026-10-14 (name); lane RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/rt-dcache-group-20261014-03`. Run date 2026-10-14 (name); workstream RT. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is rt dcache group 20261014 03. The commands, tables and diagnostics below define the recoverable scope.
 

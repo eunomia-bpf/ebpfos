@@ -17,7 +17,7 @@ Which limitation stated in a 2020–2026 OSDI, SOSP, EuroSys, ASPLOS or ATC
 paper becomes false under the frozen eBPFOS design, and does that change
 enable something existing systems cannot already largely provide?
 
-The operator's final instruction changes the method: start with published
+The maintainer's final instruction changes the method: start with published
 limitations, rather than inventing more names for live patching, specialization
 or kernel views. Earlier suggestions are retained below as rejected comparisons,
 not a growing list of proposed paper contributions.
@@ -41,7 +41,7 @@ specific remaining restriction, with a way to disprove the proposed advantage.
 
 ## Priority: fine choices of code, and a process proposing its own changes
 
-Groups 1 and 2 are the operator's preferred family. **Group 1** chooses code
+Groups 1 and 2 are the maintainer's preferred family. **Group 1** chooses code
 at fine grain; **group 2** lets a process propose its own bounded changes.
 The order below favors concrete
 workloads and a clear implementation difference, not a claim of novelty. The
@@ -190,7 +190,7 @@ tests than another claim that Linux cannot be customized.
 
 ## Surviving use cases
 
-**None is established at the operator's strict standard by this review.**
+**None is established at the maintainer's strict standard by this review.**
 That is a negative research finding, not a claim that the whole combination
 is uninteresting. The evidence supports a potential compiler/verifier/linker
 and proof contribution. It does not support inventing four to six exclusive
@@ -367,7 +367,7 @@ claim remains subject to the existing paper milestones and measurement rules.
 
 ## Limits and conclusion
 
-This review gives priority to the operator's fine-grained selection and
+This review gives priority to the maintainer's fine-grained selection and
 bounded self-change ideas, compares the requested third group, and supplies
 primary-paper restrictions across the five requested venues. It builds and
 executes nothing and changes no design or paper source.

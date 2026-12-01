@@ -148,7 +148,7 @@ retains all three leading `widen_string` writes and the `string_nocheck` byte
 write as unknown. A cursor/end comparison bounds an address but does not
 identify every enclosing native storage view; a character-pointer prototype
 cannot exclude callback overlap. No primitive-pointer exemption or admission
-gain follows. The four-body query completes; the operator interrupts a later
+gain follows. The four-body query completes; the maintainer interrupts a later
 `number` diagnostic, whose partial log is retained without a result claim in
 `results/sc-padding-source-20261011.tar.gz`. APIC driver registration takes
 priority over further writer probes.
@@ -239,7 +239,7 @@ narrow-exchange rule's two compilation gains and pending WK admissions remain
 separate. This repeats the existing expected-gain lesson rather than adding
 a new gate or changing a source precondition.
 
-The 2026-10-09 original lessons list U [252a3441](https://github.com/eunomia-bpf/ebpfos/commit/252a3441), [e780e908](https://github.com/eunomia-bpf/ebpfos/commit/e780e908), [9f3f8ed2](https://github.com/eunomia-bpf/ebpfos/commit/9f3f8ed2) and [840e833a](https://github.com/eunomia-bpf/ebpfos/commit/840e833a), each with zero gain. [U history](../history/2026-10-10-u-imports-rounds.md) retains failed bitmap, effect-loop and GS candidates and separates targeted admissions from pending WK deltas.
+The 2026-10-09 original lessons list U [252a3441](https://github.com/eunomia-bpf/ebpfos/commit/252a3441), [e780e908](https://github.com/eunomia-bpf/ebpfos/commit/e780e908), [9f3f8ed2](https://github.com/eunomia-bpf/ebpfos/commit/9f3f8ed2) and [840e833a](https://github.com/eunomia-bpf/ebpfos/commit/840e833a), each with zero gain. U history retains failed bitmap, effect-loop and GS candidates and separates targeted admissions from pending WK deltas.
 
 The [2026-10-06 pointer-join trial](../history/toolchain-before-end-state/v-native-read-trials/BTF-POINTER-JOINS.md), [7c3965fe](https://github.com/eunomia-bpf/ebpfos/commit/7c3965fe), propagated agreeing native pointer descriptions through PHI/select joins. None of the 84 scalar-failure targets gained an eligible read; every paired object was byte-identical and every target still rejected. Full paired KVM stayed 790 emitted/22 admitted; the unchanged admitted providers' 20→21 observed executions were workload variation. One freshly extracted unit differed for an uncharacterized reason, so both arms explicitly used the retained unit. Raw: `results/v-pointer-merges-6531-20261006.tar.gz`. This earlier example shows why a successful host rule needs an applicable measured target before rollout, and why reused versus fresh source must be reported honestly.
 
@@ -383,7 +383,7 @@ Typed native imports avoided private snapshots and repaired one historical linke
 
 ## Decision and rule location
 
-[Implementation lane rules](../history/2026-10-25-implementation-before-organization.md) follows the coordinator's October 15 progress criterion: derive the affected group from WK rows, then land a sound rule when the scoped check shows no losses and advances functions past that class. Report "advanced N, admitted M, lost 0" even when M is zero; a later instruction or different first cause is measurable progress. [Design Measurement](../../docs/design.md) still requires honest compiler/verifier identities and appropriate fidelity evidence.
+[Implementation workstream rules](../history/2026-10-25-implementation-before-organization.md) follows the maintainer's October 15 progress criterion: derive the affected group from WK rows, then land a sound rule when the scoped check shows no losses and advances functions past that class. Report "advanced N, admitted M, lost 0" even when M is zero; a later instruction or different first cause is measurable progress. [Design Measurement](../../docs/design.md) still requires honest compiler/verifier identities and appropriate fidelity evidence.
 
 ## Notice it early
 

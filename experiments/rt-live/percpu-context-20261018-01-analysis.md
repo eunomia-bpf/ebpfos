@@ -78,7 +78,7 @@ about1,150 unique new links/hour within that stage only. The measured updated
 image-build-through-checked-readback interval is911.385s(15.19min),43.45 unique
 new links/hour. It includes image construction,source compilation/admission,
 preparation and both guests;it excludes prior diagnosis and implementation.
-Neither number is a sustained lane rate or per-call timing. All current-image
+Neither number is a sustained workstream rate or per-call timing. All current-image
 loads and cold checks remain;the whole-workload differential is shared at each
 switch point rather than running a separate guest for every function.
 [Guest stage](../../archive/experiments/rt-live/percpu-context-20261018-01-data/throughput.csv),

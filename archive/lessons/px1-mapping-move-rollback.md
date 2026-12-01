@@ -51,7 +51,7 @@ transaction implementation or frame quiescence was tested. LS owns the index.
 
 ## Decision and rule location
 
-[Design Safety](../../docs/design.md) owns abstract-state preservation and reversal before epoch commit; its requirement is stronger than this syscall's recorded error recovery. [AGENTS.md](../../AGENTS.md) owns evidence scope. The lesson establishes no broken Linux rollback promise or completed replacement protocol. Fourteen repeated unload-summary CSV fields represent one run. [Analysis](../../experiments/proto/archive/process-versions/mapping-move-rollback/analysis.md).
+[Design Safety](../../docs/design.md) owns abstract-state preservation and reversal before epoch commit; its requirement is stronger than this syscall's recorded error recovery. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. The lesson establishes no broken Linux rollback promise or completed replacement protocol. Fourteen repeated unload-summary CSV fields represent one run. [Analysis](../../experiments/proto/archive/process-versions/mapping-move-rollback/analysis.md).
 
 ## Notice it early
 

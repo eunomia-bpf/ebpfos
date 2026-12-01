@@ -6,7 +6,7 @@ and is the number to quote.
 
 ## Question and the number
 
-The operator's first use case asks for a kernel function specific to a
+The maintainer's first use case asks for a kernel function specific to a
 file and process combination, with a performance improvement. This report
 answers with one paired ratio: a compiler-generated private `__x64_sys_pread64`
 chain, published for one cgroup over a long-lived descriptor to a hot tmpfs
@@ -283,7 +283,7 @@ saved source type and therefore loses this origin. The proposed generic
 relaxation is to retain the same full-width component read's address origin
 when the existing probe_scalar flag is true, as well as when the saved source
 is untrusted. All width/copy negative controls remain. Kernel/probe changes
-remain with VERIFIED under the coordinator's 07:40 instruction; these runs
+remain with VERIFIED under the maintainer's 07:40 instruction; these runs
 establish a reproduced refusal and its traced condition, not a validated fix.
 
 

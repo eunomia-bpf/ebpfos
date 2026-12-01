@@ -18,7 +18,7 @@ Enabling the tracer would change the measured kernel. Paired kprobe/kretprobe in
 
 ## Decision and rule location
 
-The historical litmus changed instrumentation; [AGENTS.md](../../AGENTS.md) owns honest failed attachment and [design](../../docs/design.md) excludes transitional replacement routes.
+The historical litmus changed instrumentation; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failed attachment and [design](../../docs/design.md) excludes transitional replacement routes.
 
 ## Notice it early
 

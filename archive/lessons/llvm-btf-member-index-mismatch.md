@@ -26,7 +26,7 @@ stock admission gain. Source-exact write authority remains required by
 
 ## Decision and rule location
 
-The historical join uses a unique layout/offset/type result rather than shared field numbers. Actual field writes and all layout users remain required by [Design](../../docs/design.md); [AGENTS.md](../../AGENTS.md) owns unchanged stock verification. The recorded index defect was repaired, while exclusive ownership and compiled-provider safety remain open. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/52ddb957/experiments/m3-components/STATUS.md), [source repair and shifted-index control](https://github.com/eunomia-bpf/ebpfos/commit/52ddb957), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/52ddb957/experiments/m3-components/README.md).
+The historical join uses a unique layout/offset/type result rather than shared field numbers. Actual field writes and all layout users remain required by [Design](../../docs/design.md); [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock verification. The recorded index defect was repaired, while exclusive ownership and compiled-provider safety remain open. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/52ddb957/experiments/m3-components/STATUS.md), [source repair and shifted-index control](https://github.com/eunomia-bpf/ebpfos/commit/52ddb957), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/52ddb957/experiments/m3-components/README.md).
 
 ## Notice it early
 

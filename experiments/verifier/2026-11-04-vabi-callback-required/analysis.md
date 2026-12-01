@@ -55,4 +55,4 @@ Both frontend binaries share captured source drafts, archived preprocessing and 
 
 Stay on C because the target refusal count fell. Next is the remaining direct target/registration protocol, including the seven erased traceiter slots. The pci_real_dma_dev Native contract remains with VERIFY. Preserve the successor pointer/ownership checks and do not follow deeper callback target chains.
 
-Reclaimed **24010752 allocated bytes** of completed owned preprocessing, unit tools, guest and cache scratch after checking live process references. No other lane's scratch or queued inputs were removed. Frozen lowered inputs, frontend binaries, preprocessing archives, prepared objects, recipes and raw receipts remain; no prior-turn cleanup is counted again.
+Reclaimed **24010752 allocated bytes** of completed owned preprocessing, unit tools, guest and cache scratch after checking live process references. No other workstream's scratch or queued inputs were removed. Frozen lowered inputs, frontend binaries, preprocessing archives, prepared objects, recipes and raw receipts remain; no prior-turn cleanup is counted again.

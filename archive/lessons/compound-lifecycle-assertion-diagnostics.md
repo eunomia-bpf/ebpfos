@@ -16,7 +16,7 @@ Logging the already observed hold and drain durations costs small fixture effort
 
 ## Decision and rule location
 
-The historical fixture retained the assertion and added raw duration diagnostics. The earlier failed condition remains **open as an unestablished diagnosis**, rather than a known runtime bug. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest raw failures; [Design Safety and Measurement](../../docs/design.md) owns call lifetime and bounded claims. No new admission gate or production hook follows. [Whole contemporaneous report](https://github.com/eunomia-bpf/ebpfos/blob/6479978a/experiments/s-composed-perf/README.md#declared-typed-pointer-return-channel-2026-10-05), [commit and fixture diff](https://github.com/eunomia-bpf/ebpfos/commit/6479978a).
+The historical fixture retained the assertion and added raw duration diagnostics. The earlier failed condition remains **open as an unestablished diagnosis**, rather than a known runtime bug. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest raw failures; [Design Safety and Measurement](../../docs/design.md) owns call lifetime and bounded claims. No new admission gate or production hook follows. [Whole contemporaneous report](https://github.com/eunomia-bpf/ebpfos/blob/6479978a/experiments/s-composed-perf/README.md#declared-typed-pointer-return-channel-2026-10-05), [commit and fixture diff](https://github.com/eunomia-bpf/ebpfos/commit/6479978a).
 
 ## Notice it early
 

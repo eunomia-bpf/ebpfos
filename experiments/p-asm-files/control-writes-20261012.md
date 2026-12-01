@@ -12,4 +12,4 @@ Raw: `results/p-control-writes-20261012/` (compressed after publication); [key C
 
 Failed preparation and corrected outcomes remain in raw logs: mixed headers, the wrong prefix expectation ([Intel specification](https://cdrdv2-public.intel.com/868141/253667-089-sdm-vol-2b.pdf)), interrupted build, stale tools and missing libbpf includes. Published reader fix `a57ae64b2` handles CR4's two records.
 
-Coordinator: six U/V/SC controllers still have raw `Popen` plus idle guest loops (`guest-source-audit.json`; [prior audit](trap-record-transport-20261012.md)). P guests have 300-second limits, parent ownership and power-off/cleanup; none remain running. Canonical assets were read in place.
+Maintainer: six U/V/SC controllers still have raw `Popen` plus idle guest loops (`guest-source-audit.json`; [prior audit](trap-record-transport-20261012.md)). P guests have 300-second limits, parent ownership and power-off/cleanup; none remain running. Canonical assets were read in place.

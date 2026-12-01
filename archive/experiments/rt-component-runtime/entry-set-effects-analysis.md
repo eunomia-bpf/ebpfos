@@ -140,7 +140,7 @@ includes the repeated-inverse control, observations and bootstrap close.
 Ordinary measurements include boundary reservation/transition/completion,
 test-run and map transport, diagnostic target checks and both source calls.
 They measure this full test boundary, rather than a bare compiler call. Linux
-source bodies contain no switching lookup, counter or copy. Other lanes run on
+source bodies contain no switching lookup, counter or copy. Other workstreams run on
 the shared host; these samples establish neither a causal speed advantage nor
 zero added ordinary-call cost.
 

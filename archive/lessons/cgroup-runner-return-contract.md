@@ -26,7 +26,7 @@ The [whole functional fixture](https://github.com/eunomia-bpf/ebpfos/blob/b3f3e4
 
 ## Decision and rule location
 
-The historical action runner handled the convention explicitly and was later retired. [design P1/P2/P6](../../docs/design.md) owns faithful source contracts and [AGENTS.md Product architecture](../../AGENTS.md) owns compiled kernel/runtime behavior.
+The historical action runner handled the convention explicitly and was later retired. [design P1/P2/P6](../../docs/design.md) owns faithful source contracts and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns compiled kernel/runtime behavior.
 
 ## Notice it early
 

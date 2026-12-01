@@ -6,7 +6,7 @@ Machine-code placement is incomplete if the emitted faulting instructions move w
 
 On 2026-09-19 [a003dab5](https://github.com/eunomia-bpf/ebpfos/commit/a003dab5) withdrew the claim that two relocations were enough for entry. It added exported exception entries, rebinding each fault address while retaining fixup/data encodings, and accounted for arena-base width and per-CPU operands. Raw `results/upstream-jit-faultfixups-kvm-20260919/` recorded two relocations and one exception entry. [b20b7e5b](https://github.com/eunomia-bpf/ebpfos/commit/b20b7e5b) then executed placed code in KVM with four rebound operands/two rebuilt fixups: normal result/effect matched and an unmapped arena read recovered with zero at the moved address.
 
-These used historical modified kernels and retired artifact/placement code. The [phase record](../history/2026-06-to-09-phases.md) gives their bounded scope. This lane did not rerun them, and the arena recovery result is not Linux fault-equivalence evidence.
+These used historical modified kernels and retired artifact/placement code. The [phase record](../history/2026-06-to-09-phases.md) gives their bounded scope. This workstream did not rerun them, and the arena recovery result is not Linux fault-equivalence evidence.
 
 On September 23 kernel [f12a4291](https://github.com/eunomia-bpf/ebpfos-linux/commit/f12a42915afc14e393f5f8efa0327e31d865fb76) separated the fault-region lookup from the placement service under CONFIG_EBPFOS_JIT_FAULT_REGIONS. It also moved `ex_handler_bpf()` from the x86 JIT source into the x86 memory fault code, selected by CONFIG_X86_BPF_EXTABLE when either the JIT or placed-fault recovery is built. The shared header retains the packed instruction length, destination register and arena-access encoding; the handler still clears a load destination, skips the faulting instruction and reports an arena violation. Parent [6b955bec](https://github.com/eunomia-bpf/ebpfos/commit/6b955becc644d44df178094f7426e407d1fa1f76) pins that kernel and enables the lookup in the successor fragment and resolved-configuration checks, without enabling the donor runtime. These complete patches contain no new build log or faulting KVM result.
 
@@ -40,7 +40,7 @@ Keeping the entire donor JIT/placement service enabled would supply these consum
 
 ## Decision and rule location
 
-[Design Compilation and Bootstrap](../../docs/design.md) own exception conventions and emitted-code availability; [AGENTS.md](../../AGENTS.md) excludes the retired private code/cache route and requires honest raw failures.
+[Design Compilation and Bootstrap](../../docs/design.md) own exception conventions and emitted-code availability; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes the retired private code/cache route and requires honest raw failures.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # v-btf-d93-context-20261005.tar.xz
 
-Recorded 2026-10-10 from `results/v-btf-d93-context-20261005.tar.xz`. Run date 2026-10-05 (name); lane V; stored allocation 59,793,408 bytes.
+Recorded 2026-10-10 from `results/v-btf-d93-context-20261005.tar.xz`. Run date 2026-10-05 (name); workstream V; stored allocation 59,793,408 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

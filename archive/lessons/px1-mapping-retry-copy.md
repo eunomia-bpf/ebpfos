@@ -80,7 +80,7 @@ no BPF variant or comparative performance was tested in this publication.
 
 The result is native behavior evidence, not a restart or migration rule.
 [Design Safety and Memory](../../docs/design.md) owns preserved state and source
-effects; [AGENTS.md Execution evidence](../../AGENTS.md) owns the two raw
+effects; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the two raw
 attempts and extracts. Code/module owners were independently retained and
 all live storage was released only after callbacks finished. No code
 retirement, eBPF admission or product change was demonstrated.

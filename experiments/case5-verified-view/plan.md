@@ -73,7 +73,7 @@ terminating diagnostic:
 | 17 | rejected | `value -N makes trusted_ptr_ pointer be out of bounds` |
 | 13 | rejected | `R# max value is outside of the allowed memory range` |
 
-Two of these are already diagnosed in this lane and are next in the class
+Two of these are already diagnosed in this workstream and are next in the class
 order: the `untrusted_ptr_or_null_` shape (the 608-row image-wide family that
 grew +48 in census 950) and the address-mark gap that `rb_erase` shows
 (`r5 = *(u64 *)(r1+0)` reads an `unsigned long` field inside a field view, so

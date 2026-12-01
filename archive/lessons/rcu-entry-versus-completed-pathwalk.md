@@ -16,7 +16,7 @@ An entry-branch observation is cheap and establishes entry mode. Observing legit
 
 ## Decision and rule location
 
-The historical paper wording was corrected and selected-target mechanism retired. [Design P4/P5 and Measurement](../../docs/design.md) owns faithful source contexts and limited evidence; [AGENTS.md Safety invariant](../../AGENTS.md) forbids overstating bounded checks.
+The historical paper wording was corrected and selected-target mechanism retired. [Design P4/P5 and Measurement](../../docs/design.md) owns faithful source contexts and limited evidence; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids overstating bounded checks.
 
 ## Notice it early
 

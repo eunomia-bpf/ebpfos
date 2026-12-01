@@ -95,7 +95,7 @@ Adding a numeric hint is cheap but requires checking whether profile metadata an
 ## Decision and rule location
 
 Report discarded metadata and unchanged unlinked code rather than a hint benefit, keeping every paired site/window contrast. The [analysis](../../experiments/proto/archive/dispatch/native-dispatch-probability/analysis.md) owns this control's scope; [Design P2–P4/P6/P9](../../docs/design.md) owns semantics and performance;
-[AGENTS.md](../../AGENTS.md) owns evidence scope. No product/kernel change or
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence scope. No product/kernel change or
 new product gate.
 
 ## Notice it early

@@ -39,4 +39,4 @@ An initial erased-body unit assertion incorrectly expected a missing IR definiti
 
 ## Conclusion
 
-Original compiler input now supplies a generic holder rule for fixed results copied into Native callers, including transitive callers and erased source bodies. The focused verified KVM replacement and rollback work without changing original table addresses or Native entry bytes. L9 remains open: reused-work enqueue inheritance, complete escape release, mutable-holder coherence, the current direct-entry ABI and complete binding-point publication are not solved here. L5 remains next in the lane’s stated order.
+Original compiler input now supplies a generic holder rule for fixed results copied into Native callers, including transitive callers and erased source bodies. The focused verified KVM replacement and rollback work without changing original table addresses or Native entry bytes. L9 remains open: reused-work enqueue inheritance, complete escape release, mutable-holder coherence, the current direct-entry ABI and complete binding-point publication are not solved here. L5 remains next in the workstream’s stated order.

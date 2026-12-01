@@ -1,12 +1,12 @@
 # wk-typed-store-image-abcf8e9b6
 
-Recorded 2026-10-10 from `results/wk-typed-store-image-abcf8e9b6`. Run date 2026-10-11T12:33:52.826268+00:00 (raw mtime (run date unknown)); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/wk-typed-store-image-abcf8e9b6`. Run date 2026-10-11T12:33:52.826268+00:00 (raw mtime (run date unknown)); workstream WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is wk typed store image abcf8e9b6. The commands, tables and diagnostics below define the recoverable scope.
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

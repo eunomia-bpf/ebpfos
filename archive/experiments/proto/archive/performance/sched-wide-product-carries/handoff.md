@@ -49,7 +49,7 @@ execution count. The direct source call has the existing ENDBR+JMP prefix;
 there is no per-call activation lookup/lock/argument adapter to delete here.
 Native lock/unlock calls are source operations, not dispatcher overhead.
 
-All lanes: the borrowed image's historical2048 cap prevents claiming an
+All workstreams: the borrowed image's historical2048 cap prevents claiming an
 upstream256-limit replay. No limits/checks were changed. The few-nanosecond
 performance goal remains open. See the instruction ledger rather than adding
 historical timing deltas across different objects or instruction sets.

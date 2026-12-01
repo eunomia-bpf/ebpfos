@@ -16,7 +16,7 @@ Always taking the overlap winner is cheap and gives more assignments, but loses 
 
 ## Decision and rule location
 
-The historical generator reports conflicting typed targets instead of selecting the overlap owner. [Design Components, data and versions](../../docs/design.md) owns field ownership and typed boundaries; [AGENTS.md](../../AGENTS.md) owns unchanged stock semantics and source fidelity. The recorded selection defect was repaired; alias, lifetime, synchronization and compiled-provider ownership remain open. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/fc1578bf/experiments/m3-components/STATUS.md), [source repair and conflicting-target control](https://github.com/eunomia-bpf/ebpfos/commit/fc1578bf), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/fc1578bf/experiments/m3-components/README.md).
+The historical generator reports conflicting typed targets instead of selecting the overlap owner. [Design Components, data and versions](../../docs/design.md) owns field ownership and typed boundaries; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock semantics and source fidelity. The recorded selection defect was repaired; alias, lifetime, synchronization and compiled-provider ownership remain open. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/fc1578bf/experiments/m3-components/STATUS.md), [source repair and conflicting-target control](https://github.com/eunomia-bpf/ebpfos/commit/fc1578bf), [whole README contract](https://github.com/eunomia-bpf/ebpfos/blob/fc1578bf/experiments/m3-components/README.md).
 
 ## Notice it early
 

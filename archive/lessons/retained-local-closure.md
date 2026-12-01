@@ -22,7 +22,7 @@ Following both real call edges and unresolved records recovers dependencies alre
 
 ## Decision and rule location
 
-The C++ linker retained required bodies, traversed their calls and emitted entries only for selected exports. [Design Compilation and Loading and linking](../../docs/design.md) own compiled closure and actual exports. [AGENTS.md](../../AGENTS.md) excludes native fallback as the current solution and requires honest partial results.
+The C++ linker retained required bodies, traversed their calls and emitted entries only for selected exports. [Design Compilation and Loading and linking](../../docs/design.md) own compiled closure and actual exports. [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes native fallback as the current solution and requires honest partial results.
 
 ## Notice it early
 

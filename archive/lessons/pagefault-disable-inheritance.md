@@ -42,7 +42,7 @@ A single context flag is easy but conflates explicit nesting, atomic context and
 
 ## Decision and rule location
 
-Linux's [uaccess scope definitions](../../kernel/include/linux/uaccess.h) and [nofault copy](../../kernel/mm/maccess.c) define the source operations. [Design Execution/P7](../../docs/design.md) owns inherited contexts, and [AGENTS.md](../../AGENTS.md) owns measured scope. This prototype added no product rule.
+Linux's [uaccess scope definitions](../../kernel/include/linux/uaccess.h) and [nofault copy](../../kernel/mm/maccess.c) define the source operations. [Design Execution/P7](../../docs/design.md) owns inherited contexts, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns measured scope. This prototype added no product rule.
 
 ## Notice it early
 

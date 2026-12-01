@@ -25,7 +25,7 @@ Inspect source object uses and lifetime relative to cut edges separately from
 SSA spill users. Preserve original static allocation placement and address
 identity; see [fixed storage](static-helper-scratch-allocation.md). A structural
 construction repair would still need its own verifier and semantic evidence.
-[AGENTS.md](../../AGENTS.md) owns unchanged limits and honest execution scope.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged limits and honest execution scope.
 
 U's [construction repair/CSV](../archive/experiments/u-imports/prefix-locals-20261013.md)
 keeps a fixed source object separate from demoted values only after checking

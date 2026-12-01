@@ -6,7 +6,7 @@ A pointer-coherence experiment can test the wrong address if it converts the map
 
 On 2026-09-19 [4ec6c54c](https://github.com/eunomia-bpf/ebpfos/commit/4ec6c54c) corrected two arena echo programs that applied `BPF_ADDR_SPACE_CAST` immediately after `BPF_PSEUDO_MAP_FD`. They instead loaded the explicit arena base before conversion. After separate oracle repairs, KVM observed both sent 64-bit words correctly. The commit withdrew the earlier incoherence interpretation.
 
-The invalid run remains `results/arena-echo-20260919/`; intermediate and corrected results are `results/arena-echo-corrected-kvm-20260919/` and `results/arena-echo-corrected-kvm-20260919-v2/`. These are historical arena-storage-kernel controls, not current stock typed-memory evidence; this lane did not repeat them.
+The invalid run remains `results/arena-echo-20260919/`; intermediate and corrected results are `results/arena-echo-corrected-kvm-20260919/` and `results/arena-echo-corrected-kvm-20260919-v2/`. These are historical arena-storage-kernel controls, not current stock typed-memory evidence; this workstream did not repeat them.
 
 The complete [repaired probe](https://github.com/eunomia-bpf/ebpfos/blob/4ec6c54ca5ca9c9af12057423c6a6a1a8191a0ce/tests/may-goto-loop-bound/probe_arena_echo.c) creates a one-page mmapable ARENA map with `map_extra = 1UL << 44`, maps 4096 bytes shared at that base, then constructs the same numeric base in each BPF program. The map-immediate load remains first, but a separate two-word `LD_IMM64 https://github.com/eunomia-bpf/ebpfos/blob/4ec6c54ca5ca9c9af12057423c6a6a1a8191a0ce/` overwrites r1 before the address-space cast. The [intermediate verifier trace](https://github.com/eunomia-bpf/ebpfos/blob/4ec6c54ca5ca9c9af12057423c6a6a1a8191a0ce/results/arena-echo-corrected-kvm-20260919/stdout.txt) confirms the actual sequence: r1 is initially `map_ptr`, then `0x100000000000`, then `arena`. The presence of a map instruction therefore does not make its register the intended mapped address; origin must be traced at the cast itself.
 
@@ -22,7 +22,7 @@ Blaming arena coherence avoids harness inspection but leaves the failed observat
 
 ## Decision and rule location
 
-The diagnostic source owns its actual test address; [AGENTS.md](../../../AGENTS.md) owns withdrawn erroneous interpretations and truthful verifier identity. [Design Verification](../../../docs/design.md) still requires typed static safety.
+The diagnostic source owns its actual test address; [CONTRIBUTING.md](../../../CONTRIBUTING.md) owns withdrawn erroneous interpretations and truthful verifier identity. [Design Verification](../../../docs/design.md) still requires typed static safety.
 
 ## Notice it early
 

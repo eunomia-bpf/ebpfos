@@ -77,7 +77,7 @@ only after this analysis andits CSV extracts are pushed.
 
 The generic quoted-identifier selector was already present as shared P work.
 RT independently checks andadopts it in the frozen framework,andlands the
-reviewed source/tests with attribution instead of depending on another lane's
+reviewed source/tests with attribution instead of depending on another workstream's
 run. Both quoted andbare identifiers are recognized in function,alias and
 argument-contract records. Only the selected root's native binding andrelated
 native aliases/contracts are removed;unrelated lines andtheir original line

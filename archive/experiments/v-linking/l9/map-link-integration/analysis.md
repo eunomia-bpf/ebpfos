@@ -24,7 +24,7 @@ The existing operations KVM check uses a freshly linked image loader and the pre
 | Actual shared creator and publication in KVM | Caller and getter verify; selected table/direct result is 337, restored result is 37, other method remains 49 | `kvm-rerun.log`, `kvm-rerun/image/run/constant-result-image.json.gz` |
 | Mapping rollback and identity | Selected table/code mappings restore; original table address and native entry bytes stay intact; module unload succeeds | Same guest directory, selected/restored check extracts |
 
-The host checks complete in 13.24 seconds and the KVM check in 9.28 seconds. TEST independently reported that the original shared-map symbol failures pass. No full suite was run by this lane.
+The host checks complete in 13.24 seconds and the KVM check in 9.28 seconds. TEST independently reported that the original shared-map symbol failures pass. No full suite was run by this workstream.
 
 ## Limits
 

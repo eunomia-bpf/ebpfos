@@ -1,6 +1,6 @@
 # v-btf-definition-nodes-20261005.tar.xz
 
-Recorded 2026-10-10 from `results/v-btf-definition-nodes-20261005.tar.xz`. Run date 2026-10-05 (name); lane V; stored allocation 57,954,304 bytes.
+Recorded 2026-10-10 from `results/v-btf-definition-nodes-20261005.tar.xz`. Run date 2026-10-05 (name); workstream V; stored allocation 57,954,304 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

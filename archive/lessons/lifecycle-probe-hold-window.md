@@ -18,7 +18,7 @@ Weakening the drain threshold would remove the observed requirement. A longer bl
 
 ## Decision and rule location
 
-[Design component switching](../../docs/design.md) owns quiescence and code/data retirement; [AGENTS.md](../../AGENTS.md) owns honest claims from KVM evidence. The historical decision retained explicit test release and original production capture, without adding production hooks or relaxing assertions.
+[Design component switching](../../docs/design.md) owns quiescence and code/data retirement; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest claims from KVM evidence. The historical decision retained explicit test release and original production capture, without adding production hooks or relaxing assertions.
 
 ## Notice it early
 

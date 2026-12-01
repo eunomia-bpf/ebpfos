@@ -4,7 +4,7 @@ Creating a module object in an orchestration process does not make its functions
 
 ## What happened
 
-On 2026-10-10 the data lane called `result-record-batches.py` through
+On 2026-10-10 the data workstream called `result-record-batches.py` through
 `importlib.util.module_from_spec` in an inline orchestration script. Inventory
 publication succeeded, but `ProcessPoolExecutor` rejected `inspect_one` with
 `_pickle.PicklingError: ... import of module 'batches' failed`. The temporary
@@ -27,11 +27,11 @@ Using the existing command-line entry point is the chosen small orchestration re
 ## Decision and rule location
 
 Repository publication and retention rules remain in
-[AGENTS.md](../../AGENTS.md); Python remains report orchestration under [design Compilation](../../docs/design.md), not product lowering. The report runner's normal CLI completed the recorded batch. No new product check or admission gate is added.
+[CONTRIBUTING.md](../../CONTRIBUTING.md); Python remains report orchestration under [design Compilation](../../docs/design.md), not product lowering. The report runner's normal CLI completed the recorded batch. No new product check or admission gate is added.
 
 ## Notice it early
 
-Test worker submission before treating inventory publication as completed inspection. Keep published inventory, inspected evidence and eligible raw retirement separate, and retain a worker import failure as a host failure. A proposed one-item dynamic-import control would test the registration path; this lane ran no such control. [Recorded failure scope](https://github.com/eunomia-bpf/ebpfos/blob/3fddfa36/docs/lessons/report-worker-module-import.md).
+Test worker submission before treating inventory publication as completed inspection. Keep published inventory, inspected evidence and eligible raw retirement separate, and retain a worker import failure as a host failure. A proposed one-item dynamic-import control would test the registration path; this workstream ran no such control. [Recorded failure scope](https://github.com/eunomia-bpf/ebpfos/blob/3fddfa36/docs/lessons/report-worker-module-import.md).
 
 ## Related lessons
 

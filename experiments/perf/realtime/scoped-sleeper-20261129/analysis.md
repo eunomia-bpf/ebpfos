@@ -2,7 +2,7 @@
 
 Question: can a scoped timer-start version reduce delayed control-loop
 completion without changing ROS2 commands, timing definitions or the image?
-The 2026-11-29 11:05 coordinator assignment authorizes one scoped cohort
+The 2026-11-29 11:05 maintainer assignment authorizes one scoped cohort
 using the original1640 set after a host dry run.
 
 Selection and expected effect: when a user sleeper's deadline is already
@@ -105,7 +105,7 @@ and preparation receipts are retained beside producer-summary-2643.json.
 2650/trial1795952692252903383 starts11:44:52UTC on2a2e0910a8,
 VERIFY/kvm8GiB reference with12GiB address-space limit;26GiB is available
 before submission. The actual Running task command names that exact request,
-lane,group and working directory. This is the sole new implementation
+workstream,group and working directory. This is the sole new implementation
 cohort: the same original40plans and commands, new two-root loop version,
 and unchanged bootstrap/map-create holders. Both packages stay fixed until
 the job ends. No guest result, branch hit or performance improvement is
@@ -209,7 +209,7 @@ control load; old/new loop findings remain explicit rather than removed.
 The named-defect corrective cohort2780/trial1795974956486205983 starts
 17:55:58UTC on adeef425d4,VERIFY/kvm8GiB reference and12GiB address-space
 limit;26GiB is available before submission. Actual selected command,
-request,lane,group and cwd match. It runs the original40plans with the
+request,workstream,group and cwd match. It runs the original40plans with the
 corrected compact package and unchanged timer code,global bootstrap,
 map-create holders,4vCPU4096MiB guest,commands and timing definitions.
 There is no quiet-host condition or workload reduction. Both packages stay
@@ -264,7 +264,7 @@ reuse of the28completed rows before executing the original remaining arms.
 
 2905/trial1795993461112521546 starts23:04:21UTC,VERIFY/kvm8GiB reference
 and12GiB address-space limit;27GiB was available before submission. The
-actual selected request,command,lane,group and cwd match. It resumes the
+actual selected request,command,workstream,group and cwd match. It resumes the
 same original cohort after07-aot-process with the unchanged packed timer
 component,bootstrap,images and commands. Before any new result the runner
 has restored29CSV rows:all28completed rows match every field of the
@@ -274,7 +274,7 @@ retained prefix,not another execution of it. The remaining11arms and final
 timing comparison are pending. Its request and
 [selection](continuation-selection-2905.json) are retained here.
 
-The coordinator's23:21/23:25notification identifies node DiskPressure and
+The maintainer's23:21/23:25notification identifies node DiskPressure and
 kubelet eviction at21:17UTC,pod recovery22:39. This supplies the named
 infrastructure cause of the interruption; the observed new task invocation
 starts22:55. Its reference to2650does not match that job's retained17:38

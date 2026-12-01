@@ -16,7 +16,7 @@ A supported stock exception facility can express nonlocal failure cheaply, but d
 
 ## Decision and rule location
 
-[Design P3/P4 and Compilation](../../docs/design.md) require unchanged stock semantics and source fault behavior. [AGENTS.md](../../AGENTS.md) requires actual compiler/verifier identities and prohibits private execution engines and structure-hiding object repairs. The historical private status ABI is evidence, not an architectural requirement.
+[Design P3/P4 and Compilation](../../docs/design.md) require unchanged stock semantics and source fault behavior. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires actual compiler/verifier identities and prohibits private execution engines and structure-hiding object repairs. The historical private status ABI is evidence, not an architectural requirement.
 
 ## Notice it early
 

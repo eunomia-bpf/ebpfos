@@ -16,7 +16,7 @@ Keeping unknown effects is conservative and may block target closure. Classifyin
 
 ## Decision and rule location
 
-[MC source-effect analysis](../../tools/componentizer/indirect_calls/asm_control_effects.h) owns classification; [Design Compilation](../../docs/design.md) owns configured section semantics and closed target sets. The rule describes effects and implements neither MSR execution nor exception recovery. [AGENTS.md](../../AGENTS.md) keeps the stock safety/evidence boundary.
+[MC source-effect analysis](../../tools/componentizer/indirect_calls/asm_control_effects.h) owns classification; [Design Compilation](../../docs/design.md) owns configured section semantics and closed target sets. The rule describes effects and implements neither MSR execution nor exception recovery. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps the stock safety/evidence boundary.
 
 ## Notice it early
 

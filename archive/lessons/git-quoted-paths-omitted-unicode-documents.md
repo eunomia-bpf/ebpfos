@@ -4,7 +4,7 @@ A Git filename listing can contain quoted escape sequences rather than literal p
 
 ## What happened
 
-On 2026-10-10 this pre-October lessons lane initially accounted for 932 literal Markdown paths while the complete era contained 940. Git’s default quoted display hid eight Chinese-named review documents, all committed in [3022791a](https://github.com/eunomia-bpf/ebpfos/commit/3022791a). The final comparison with core.quotepath=false found the eight omissions; the lane read them all in full and incorporated their findings before completion. [Coverage analysis](../history/before-2026-10-reading.md) and its [940-row register](../history/before-2026-10-reading.csv) retain the scope, nine identical archive copies and complete path coverage. This is an observed reading omission, not a compiler or kernel failure.
+On 2026-10-10 this pre-October lessons workstream initially accounted for 932 literal Markdown paths while the complete era contained 940. Git’s default quoted display hid eight Chinese-named review documents, all committed in [3022791a](https://github.com/eunomia-bpf/ebpfos/commit/3022791a). The final comparison with core.quotepath=false found the eight omissions; the workstream read them all in full and incorporated their findings before completion. [Coverage analysis](../history/before-2026-10-reading.md) and its [940-row register](../history/before-2026-10-reading.csv) retain the scope, nine identical archive copies and complete path coverage. This is an observed reading omission, not a compiler or kernel failure.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ For this known filename set, disabling quoted display allows exact Unicode paths
 
 ## Decision and rule location
 
-The missing documents were read, and the era collection was extended before closing the lane. [AGENTS.md Rule hygiene and Execution evidence](../../AGENTS.md) owns complete, honest history and bounded claims; the coverage record documents this specific repair. No private verifier, new runtime gate or duplicate rule owner is introduced.
+The missing documents were read, and the era collection was extended before closing the workstream. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns complete, honest history and bounded claims; the coverage record documents this specific repair. No private verifier, new runtime gate or duplicate rule owner is introduced.
 
 ## Notice it early
 

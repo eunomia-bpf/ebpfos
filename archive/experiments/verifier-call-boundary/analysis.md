@@ -23,7 +23,7 @@ existing `typed_kernel_globals.cpp` binder against this image's BTF.
 Reusable bitcode, objects, modules, source layouts, baseline compiler/image
 and guest inputs are under
 `/workspaces/VERIFIER-inputs/build/call-boundary-inputs`. Raw output is retained
-under `results/verifier-call-boundary/`. The canonical lane build directory
+under `results/verifier-call-boundary/`. The canonical workstream build directory
 is reused; compiler scratch is under `/var/tmp/VERIFIER/`.
 
 The module's original native targets return zero or perform no write. The
@@ -114,7 +114,7 @@ initialized by this rule.
 
 The extended existing native-stack fixture runs in Linux 7.1.8+ #11,
 SHA256 `31a098778bdc7581e162713e05465e1e5cfba6fdad2b1142e709d63bb471ddb7`,
-with the same compiler above. Inputs remain in the single lane build under
+with the same compiler above. Inputs remain in the single workstream build under
 `call-varargs-inputs`; raw output is `results/verifier-call-varargs/`.
 The earlier direct-entry and legacy receipts above used image #9.
 
@@ -204,7 +204,7 @@ could supply context. Sleepable function programs now defer that caller-context
 check to publication. Both bound and unbound loads pass, and all real binding
 paths retain the full callable/context checks.
 
-The final Linux 7.1.8+ #14 image is the same canonical lane image, SHA256
+The final Linux 7.1.8+ #14 image is the same canonical workstream image, SHA256
 `fe9a9b889d39fd264219db3bc385d3157caf265067712ddee6f892c466bd803f`.
 The compiler binary above is unchanged. Reusable inputs are under
 `/workspaces/VERIFIER-inputs/build/call-sleepable-inputs`, and raw results are
@@ -335,7 +335,7 @@ caller execute the published body, and native fallback is checked before
 publication and after removal. Logical BTF retains integer types of size 16,
 not a replacement record or reduced prototype.
 
-Linux 7.1.8+ #17 is built in the same lane directory; bzImage SHA256 is
+Linux 7.1.8+ #17 is built in the same workstream directory; bzImage SHA256 is
 `5af5ec0c4d7d281e93db6f8ac7dde97615edc89f92e9ae18cb2a6dc3271a8bf6`.
 The LLVM backend is unchanged. Inputs are
 `/workspaces/VERIFIER-inputs/build/int128-inputs`, with raw output under
@@ -626,7 +626,7 @@ object after the frontend learns additional ABI type metadata?
 The assigned isolated test reproduces `source_declaration_type_differs` for
 unchanged C: the new frontend added `bpf:abi-align` only to the reconstructed
 witness, while the old native object had no such annotation. The failure came
-from this lane’s alignment producer. The strict nominal and physical ABI
+from this workstream’s alignment producer. The strict nominal and physical ABI
 comparisons correctly exposed the producer disagreement.
 
 The existing frontend now preserves the retained native job’s metadata mode
@@ -2544,7 +2544,7 @@ before its producer repair was ready. Its Native body lacked the memory contract
 control rejected at load instead of its intended link obligation. That actual
 failure remains in `results/test-20261031T224034Z/`; it is not attributed to the
 published fixture-capture change. To clear the assigned committed step, this
-lane saved all its later provider/header/unit edits outside the checkout,
+workstream saved all its later provider/header/unit edits outside the checkout,
 restored their exact baseline bytes, and ran the requested locked
 `make kvm-test` with `RUN_ID=test-coherent-fixture-rerun`, matching #46 image/SDK
 and the declared C4 encoder. Its terminal status is retained separately and its
@@ -2658,8 +2658,8 @@ ordering mistake when a negative leaf type was added after its record;
 that fixture is corrected before final checks. The originally queued KVM
 invocation was cancelled while still waiting behind the central host/lit suite,
 with no test child started (`kvm-first.rc` is -15,
-`queued-cancelled.log`). The lane's authorized focused guest then ran directly
-with lane-owned inputs and sufficient available memory. The central suite and
+`queued-cancelled.log`). The workstream's authorized focused guest then ran directly
+with workstream-owned inputs and sufficient available memory. The central suite and
 its lock were left intact. No cancelled or host-only invocation supports an
 execution claim.
 
@@ -2682,7 +2682,7 @@ remain rejected. The single call-boundary task continues.
 
 ## Limits
 
-This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's
+This is a completed direct-entry/INTEGER-MEMORY ABI step within the maintainer's
 single call-boundary task. Typed variadic-tail contracts and broader native caller-context evidence
 remain open. Recorded native sleepability now propagates automatically; actual
 sleepable task entries are supported. Pointer results retain existing
@@ -2768,7 +2768,7 @@ source shapes still reach the ordinary backend decision.
 A redundant VERIFIER preparation was also stopped after IMAGE's ownership
 handoff showed its existing preparation was reusable. Both own interruption
 receipts remain raw; no additional full-rung job remains active from this
-lane. The immutable final producer is
+workstream. The immutable final producer is
 `/workspaces/VERIFIER-inputs/rung1-current/bpf-codegen-frame-asm-63ca7ad53abe0021`,
 SHA256 `63ca7ad53abe0021100cdb7c743a397ec2398297e7e30bffd6e8c601a8d66f1e`.
 The existing atomic producer publication repair preserves that inode across
@@ -2833,7 +2833,7 @@ set; no second Source or full-image job is started by this report. IMAGE owns
 canonical future recipe integration now that actual B passed. F8 and other
 unassigned work remain paused.
 
-At the coordinator's node-storage request, VERIFIER removed 4.28 GB of its own
+At the maintainer's node-storage request, VERIFIER removed 4.28 GB of its own
 superseded scratch without moving it into the workspace. The small ledger
 `results/verifier-node-cleanup-20261101/cleanup.json` accounts for exclusive
 physical blocks and outside hardlinks. Active Source/preparation/export,

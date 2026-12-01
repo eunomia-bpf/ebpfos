@@ -121,7 +121,7 @@ Each attempt is retained in [results.csv](results.csv).
 The workload has 128 alternating rounds and 512 concurrent updates per scope,
 per mode, on each object. These are finite stress cases, not a proof of all
 schedules. The Lean statements quantify over arbitrary finite and infinite
-histories under their stated premises. Timings in the lane CSV measure the
+histories under their stated premises. Timings in the workstream CSV measure the
 guest harness, not method performance. `workload_method_steps` excludes the
 two retained-data rollback updates.
 
@@ -139,7 +139,7 @@ initialization before publication and exact cross-scope visibility; run
 Native bodies and shared objects.
 
 The initial full test run failed on an earlier collected F7 header-compilation
-control and expectations being changed by concurrent lanes. The current
+control and expectations being changed by concurrent workstreams. The current
 focused recovery passed. The earlier fresh full run passed in `results/formal-f7/make-test-2.log`.
 The continuation's full run passes in
 `results/formal-f7-distinct/make-test.log`; its focused C/Python, Lean and paper

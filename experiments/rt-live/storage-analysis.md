@@ -255,7 +255,7 @@ by already-pushed analyses and CSVs: **3397689344 allocated bytes**.
 is retained. This supersedes earlier raw-availability statements for those
 paths, including historical inventory entries; the committed analyses and
 extracts remain. Three archives without an exact committed analysis citation
-are retained under the operator's no-uncited-deletion instruction. The current
+are retained under the maintainer's no-uncited-deletion instruction. The current
 whole-storage run remains active; no borrowed, canonical or foreign output is
 removed. Together with this round's build cleanup, 3508477952 allocated
 bytes were removed.

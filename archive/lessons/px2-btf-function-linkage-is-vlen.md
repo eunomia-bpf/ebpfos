@@ -45,7 +45,7 @@ budgets. The accessor approach fits [design's C++/libbpf boundary](../../docs/de
 
 Use the declared libbpf API after checking BTF kind. Read kernel internal helper
 names in their own headers before carrying them into userspace code.
-[Design](../../docs/design.md) owns the C++/libbpf interface; [AGENTS.md](../../AGENTS.md)
+[Design](../../docs/design.md) owns the C++/libbpf interface; [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns retaining real failures and publishing their analysis and extracts.
 
 ## Notice it early

@@ -280,7 +280,7 @@ emission/full linked publication remain open. See LK STATUS and
 `results/lk-cohort-cpp-20261005.tar.gz`. Deleted producers remain absent;
 existing own build reused and completed results compressed.
 
-Rules: [AGENTS.md](../../AGENTS.md). LK owns
+Rules: [CONTRIBUTING.md](../../../../CONTRIBUTING.md). LK owns
 `tools/componentizer/component_link/` and this experiment directory.
 
 **R/I/P/V unified helper handoff (2026-10-05):** the only link failure in R's
@@ -502,7 +502,7 @@ imports, members and dependency/SCC order. Raw
 Current M2 997-root / 4bce end-to-end remains unmeasured; R's recorded 5ed
 11/993 clean running result is separate. General L1 import emission remains
 open. The diagnostic image was built before concurrent null-argument API
-work; those working-tree changes were left to their lane and are not part
+work; those working-tree changes were left to their workstream and are not part
 of LK's kernel commit or this execution claim.
 
 **P/S/R entry-only handoff (2026-10-05):** LK's C++ layout census now counts

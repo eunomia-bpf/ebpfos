@@ -45,4 +45,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-busybox-cmpxchg8-20261003/trace/executed-functions.tsv`, `results/u-busybox-cmpxchg8-20261003/candidate/`, `results/s-busybox-counter-fields-20261003/`, `results/s-busybox-counter-fields-20261003/paired.py`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#percpu-counter-fields).
+Full technical record and rounds.

@@ -16,7 +16,7 @@ Node equality is fast within an unchanged metadata graph but rejects equivalent 
 
 ## Decision and rule location
 
-The C++ pass compared actual referenced struct shape and dispatch identity. [Design Types and layouts and Compilation](../../docs/design.md) owns source type/version compatibility; [AGENTS.md](../../AGENTS.md) requires honest stock-admission scope. Complete compiled context and lifetime handling remains open.
+The C++ pass compared actual referenced struct shape and dispatch identity. [Design Types and layouts and Compilation](../../docs/design.md) owns source type/version compatibility; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest stock-admission scope. Complete compiled context and lifetime handling remains open.
 
 ## Notice it early
 

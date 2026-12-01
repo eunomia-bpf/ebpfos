@@ -1,6 +1,6 @@
 # m2-stable-clusters-20261005.tar.gz
 
-Recorded 2026-10-10 from `results/m2-stable-clusters-20261005.tar.gz`. Run date 2026-10-05 (name); lane M2; stored allocation 4,071,424 bytes.
+Recorded 2026-10-10 from `results/m2-stable-clusters-20261005.tar.gz`. Run date 2026-10-05 (name); workstream M2; stored allocation 4,071,424 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -16,7 +16,7 @@ From [docs/history/2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/20
 > stage total, stock admission and composed count. Compiled/admitted/running
 > movement0/0/0. Raw results/m2-stable-clusters-20261005.tar.gz keeps the original
 > completed KVM evidence, before/after reports and exact replay commands.
-> Lane I's fresh full current-cohort round is building its instrumented native
+> Workstream I's fresh full current-cohort round is building its instrumented native
 > image; it is not yet an admission/composed measurement. Kernel dd9 is unchanged.
 
 Recorded command/input/tool observations:

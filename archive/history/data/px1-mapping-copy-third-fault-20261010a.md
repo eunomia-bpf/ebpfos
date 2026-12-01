@@ -1,6 +1,6 @@
 # px1-mapping-copy-third-fault-20261010a
 
-Recorded 2026-10-10 from `results/px1-mapping-copy-third-fault-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/px1-mapping-copy-third-fault-20261010a`. Run date 2026-10-10 (name); workstream PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This native KVM control extends mapped-source copying across repeated sleeping faults, unmapping/rebinding and a third fault. The client compares copy_from_user and its no-tail-zeroing form with offsets, prefix lengths and mapped object versions; it records returned progress, destination snapshots, fault-time references, mapping lifetimes and cleanup. The saved client reports pass and guest exit zero, while the native module reports balanced object/page/pin cleanup. These are native carrier observations, not compiled-component replacement, BPF admission or a switching proof. Kernel notices interrupt some serial data fields; this CSV retains the original fragments rather than claiming complete reconstruction. Raw stays held until a published parsing view resolves those key-data fragments.
 

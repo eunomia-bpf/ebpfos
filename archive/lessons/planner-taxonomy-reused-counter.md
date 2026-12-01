@@ -24,7 +24,7 @@ Separating reason and edge counters costs a small reporting change and no per-ca
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns analysis and extract publication before raw retirement. The historical native-import planner is retired under [the current design](../../docs/design.md#not-part-of-the-design). This reporting recovery supplies no current compilation, verifier or execution gain.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns analysis and extract publication before raw retirement. The historical native-import planner is retired under [the current design](../../docs/design.md#not-part-of-the-design). This reporting recovery supplies no current compilation, verifier or execution gain.
 
 The mislabeled historical writer was fixed; source-faithful complete compilation remains open in [the implementation plan](../../docs/implementation.md), inferred from the current milestone rather than from the printed zero. [October 1 repair](https://github.com/eunomia-bpf/ebpfos/commit/1f970917c52379cf37f56e68ae8c7b9fd1a1846e).
 

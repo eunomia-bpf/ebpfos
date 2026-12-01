@@ -16,7 +16,7 @@ Defining a useful repeated term once can shorten the design without losing its p
 
 ## Decision and rule location
 
-The historical prose was clarified. [Design](../../docs/design.md) owns today’s compiler and OS architecture; [AGENTS.md Rule hygiene and Safety invariant](../../AGENTS.md) owns one rule location and accurate claims. This is a recurring communication problem, not a reason to add a new policy or glossary gate.
+The historical prose was clarified. [Design](../../docs/design.md) owns today’s compiler and OS architecture; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns one rule location and accurate claims. This is a recurring communication problem, not a reason to add a new policy or glossary gate.
 
 ## Notice it early
 

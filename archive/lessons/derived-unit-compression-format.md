@@ -37,7 +37,7 @@ no verifier rule. Adding explicit format detection could improve a future
 runner, with maintenance work, but guessing from filename alone would remain
 fragile. Copying canonical IR to work around this error would waste shared
 disk and would not fix decoding. [Design P4 Measurement](../../docs/design.md) needs
-actual guest comparisons, and [AGENTS.md](../../AGENTS.md) separates setup
+actual guest comparisons, and [CONTRIBUTING.md](../../CONTRIBUTING.md) separates setup
 from execution. No runtime-performance claim follows from this format fix.
 
 ## Decision and rule location

@@ -145,7 +145,7 @@ five retained new artifact triples, compiler source/binaries/reproduction
 receipts, selected source archive and refused-input handoff archive. Initial197
 CSVs remain committed; its deleted raw is not reused for a new claim. All200
 ELF/field/final-IR inputs still exist. Two RT build roots remain for the active
-cohort, borrowed SDK/provider and images; shared lane builds and the retained
+cohort, borrowed SDK/provider and images; shared workstream builds and the retained
 U/V forwarding-refusal handoff are untouched.
 
 The following [224-entry combined switch](union-analysis.md) keeps every200

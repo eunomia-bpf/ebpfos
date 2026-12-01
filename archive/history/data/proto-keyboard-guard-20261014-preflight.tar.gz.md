@@ -1,6 +1,6 @@
 # proto-keyboard-guard-20261014-preflight.tar.gz
 
-Recorded 2026-10-10 from `results/proto-keyboard-guard-20261014-preflight.tar.gz`. Run date 2026-10-14 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-keyboard-guard-20261014-preflight.tar.gz`. Run date 2026-10-14 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -10,7 +10,7 @@ From [experiments/proto/archive/native-abi/keyboard-word-index-guard/README.md](
 > accesses, records and
 > attempts accompany compressed raw
 > `results/proto-keyboard-guard-20261014-preflight/` and `-01/`. Selected
-> workspaces are removed by the runner; no lane `.build` tree is created.
+> workspaces are removed by the runner; no workstream `.build` tree is created.
 > Reproduce with `python3 experiments/proto/archive/native-abi/keyboard-word-index-guard/run.py --out results/<fresh-run>`,
 > then `python3 experiments/proto/archive/native-abi/keyboard-word-index-guard/extract.py --raw results/<fresh-run>`.
 

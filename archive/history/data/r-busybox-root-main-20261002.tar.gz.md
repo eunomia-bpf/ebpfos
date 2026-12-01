@@ -1,6 +1,6 @@
 # r-busybox-root-main-20261002.tar.gz
 
-Recorded 2026-10-10 from `results/r-busybox-root-main-20261002.tar.gz`. Run date 2026-10-02 (name); lane R; stored allocation 8,855,552 bytes.
+Recorded 2026-10-10 from `results/r-busybox-root-main-20261002.tar.gz`. Run date 2026-10-02 (name); workstream R; stored allocation 8,855,552 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

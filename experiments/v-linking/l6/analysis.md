@@ -71,7 +71,7 @@ build 13 uses protected baseline `b0fb7a37caa505845fe548608a0abc83352ab0d2` plus
 LATEBIND source overlay, Clang/LLVM/LLD 18.1.3 and kernel pahole 1.25. The fixture
 uses the retained V-prepared pahole 1.31 encoder and `-fno-lto`; its split BTF
 matches that image. The controller uses Clang 18.1.3. Config and raw logs record
-the build flags. This does not claim execution of other lanes' concurrent kernel
+the build flags. This does not claim execution of other workstreams' concurrent kernel
 changes.
 
 Rules are verified eBPF. The complete owner module, including its callback

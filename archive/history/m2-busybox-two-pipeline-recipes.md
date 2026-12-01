@@ -23,7 +23,7 @@ arguments, followed by a fresh raw output directory. Pin `M2_PASS_REVISION`,
 `M2_DRIVER_REVISION` and `M2_ROOT_REVISION` to one committed revision for a
 reproducible round. Set `M2_CUT_NATIVE_CALLEES=0` for the whole-closure
 comparison; the first closure baseline pinned all three revisions to
-`b691a797`. An optional `M2_TYPED_DISPATCH_PLUGIN` selects a built lane I
+`b691a797`. An optional `M2_TYPED_DISPATCH_PLUGIN` selects a built workstream I
 pass; the cut otherwise builds it from `M2_PASS_REVISION`.
 
 The current manifest supplies all 16 KOperation IDs discovered in this image
@@ -109,7 +109,7 @@ rows and four-vCPU guest completion before comparing subsystem counts and
 first failures. The rerun uses the saved IR/image, not the traced BusyBox
 image; `current.md` describes the comparison and its limits.
 
-For the canonical matching-image set, set `M2_TYPED_DISPATCH_PLUGIN` to lane I's
+For the canonical matching-image set, set `M2_TYPED_DISPATCH_PLUGIN` to workstream I's
 built pass and `M2_NATIVE_ADDRESSES` to the native symbol-address table for
 that exact guest image before invoking `run-current.sh`. This selects the
 typed-dispatch adapter before the ordinary ABI pass for both the initial and

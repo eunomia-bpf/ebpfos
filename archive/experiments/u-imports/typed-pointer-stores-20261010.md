@@ -4,7 +4,7 @@
 admits with valid BTF and writer authority, although stock reads classify this
 field as a never-NULL RCU pointer. Verifier: **7 processed instructions** and
 `Func#1 ('writer') is safe for any args that match its prototype`. Never executed.
-Per the coordinator's instruction, the question returns to the operator. The
+Per the maintainer's instruction, the question returns to the maintainer. The
 failed diagnostic patch is removed from the kernel checkout; no gitlink change
 or compiler rollout. No narrow contract is newly introduced or subsumed.
 
@@ -66,4 +66,4 @@ After `2fd4a2c87` pushed the analysis and three key-data extracts, the raw archi
 was checked byte-for-byte, then the raw directory and both rejected own builds
 were removed. The initial archive lookup wrongly included `results/` outside
 its explicit member root; `KeyError` prevented deletion, and the corrected
-relative lookup passed. No canonical file or another lane’s build was removed.
+relative lookup passed. No canonical file or another workstream’s build was removed.

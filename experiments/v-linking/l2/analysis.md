@@ -13,7 +13,7 @@ parent `94b4c8cdd28fb755b451d067e5c700e4269da3ff` after kernel
 `results/v-l2-bindings/guest04-current/` exercises two components, three entry
 programs and four native targets, including joined update, pin/reopen, detach and
 retirement. Its scalar programs are verified; this is not a whole-image verifier
-claim. Earlier compilation, BTF and retirement failures remain in the lane CSV.
+claim. Earlier compilation, BTF and retirement failures remain in the workstream CSV.
 
 [P C4](../../p-compiler/c4/analysis.md) has now completed the required x86 native
 argument/result ABI. [WK W2](../../wk-whole-kernel/w2/analysis.md) consumes the

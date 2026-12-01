@@ -26,7 +26,7 @@ Explicit word expansion makes the emitted access count easy to describe and avoi
 
 ## Decision and rule location
 
-The historical exact stack/non-stack paths restored LLVM memory intrinsics; the older compiler and packaging route are retired. The current rule lives in [Design Compilation and P4](../../docs/design.md): preserve the whole source operation, then prove its actual storage and pointee obligations. [AGENTS.md](../../AGENTS.md) keeps execution scope honest and stock semantics unchanged. Faithful memory-copy lowering across the real kernel closure remains **open**; the bounded operation result does not close general pointer publication, allocation lifetime or BusyBox admission. [Recorded limits](https://github.com/eunomia-bpf/ebpfos/blob/871b83bc5aba8468eb7fd3400a8869c3b6fc7b28/results/llvm-stack-copy-preservation-20260908-v70/review.md).
+The historical exact stack/non-stack paths restored LLVM memory intrinsics; the older compiler and packaging route are retired. The current rule lives in [Design Compilation and P4](../../docs/design.md): preserve the whole source operation, then prove its actual storage and pointee obligations. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps execution scope honest and stock semantics unchanged. Faithful memory-copy lowering across the real kernel closure remains **open**; the bounded operation result does not close general pointer publication, allocation lifetime or BusyBox admission. [Recorded limits](https://github.com/eunomia-bpf/ebpfos/blob/871b83bc5aba8468eb7fd3400a8869c3b6fc7b28/results/llvm-stack-copy-preservation-20260908-v70/review.md).
 
 ## Notice it early
 

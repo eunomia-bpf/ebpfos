@@ -1,6 +1,6 @@
 # v-varargs-fixed-20261010.tar.gz
 
-Recorded from `results/v-varargs-fixed-20261010.tar.gz`; date 2026-10-10; lane V. Storage, age and current raw availability are in the [inventory](INDEX.md).
+Recorded from `results/v-varargs-fixed-20261010.tar.gz`; date 2026-10-10; workstream V. Storage, age and current raw availability are in the [inventory](INDEX.md).
 
 The completed archive contains host controls, separate native/eBPF KVM fixture results and scoped before/after Linux compilation checks. [The experiment report](../../../experiments/v-verifier/VARARGS-FIXED-SCALARS-20261010.md) and its [verdict CSV](../../../experiments/v-verifier/VARARGS-FIXED-SCALARS-20261010.csv) describe fixed integer arguments sharing the existing native variadic frame while pointer arguments retain their registers and call-local lifetime. LLVM 18.1.3/BPF v3 is recorded; the native canonical guest and test-run Linux 7.1.8 #108 boot separately.
 

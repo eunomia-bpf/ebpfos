@@ -23,7 +23,7 @@ Keeping a small copied formula is easy initially but duplicates Linux configurat
 
 ## Decision and rule location
 
-The historical formula was removed; the frozen-runtime path was retired. [Design Compilation, Bootstrap and P4](../../docs/design.md) owns actual source definitions and initialization; [AGENTS.md Product architecture](../../AGENTS.md) owns compiled kernel semantics. General allocator bootstrap and lifetime remain open.
+The historical formula was removed; the frozen-runtime path was retired. [Design Compilation, Bootstrap and P4](../../docs/design.md) owns actual source definitions and initialization; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns compiled kernel semantics. General allocator bootstrap and lifetime remain open.
 
 ## Notice it early
 

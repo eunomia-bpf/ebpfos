@@ -13,7 +13,7 @@
   "backend_identity": "Prepared modified upstream LLVM 18.1.3; no backend rebuild for this repair",
   "cpu": "host",
   "memory_mib": 2048,
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_source_imports.py::test_native_function_address_needs_no_callable_debug_prototype tools/aot/test_source_imports.py::test_native_import_debug_name_matches_elf",
+  "unit_command": "python3 -m pytest -q --noconftest tools/aot/test_source_imports.py::test_native_function_address_needs_no_callable_debug_prototype tools/aot/test_source_imports.py::test_native_import_debug_name_matches_elf",
   "original_prepared": "/var/tmp/IMAGE/function-check-resumed/test_rung_source_compiles_and_0/build/prepared",
   "cases": {
     "do_restart_poll": {
@@ -45,7 +45,7 @@
     "program-ready.o"
   ],
   "export_command": [
-    "/workspaces/.agent-state/full-test/venv/bin/python",
+    "python3",
     "-m",
     "tools.aot.export",
     "--files",
@@ -74,5 +74,5 @@
     "120"
   ],
   "cache_scope": "Final retry freshly loads/exports pcpu_get_vm_areas. do_restart_poll reuses identical successful actual first KVM export through the existing shared verdict cache.",
-  "related_unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_source_imports.py"
+  "related_unit_command": "python3 -m pytest -q --noconftest tools/aot/test_source_imports.py"
 }

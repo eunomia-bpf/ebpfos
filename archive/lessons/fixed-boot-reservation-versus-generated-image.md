@@ -16,7 +16,7 @@ Keeping a generous constant is cheap and consumes memory even for small images; 
 
 ## Decision and rule location
 
-The historical runner derives capacity from actual bytes in both paths; that literal defect is **fixed in source**, with execution unrecorded here. [Design Bootstrap](../../docs/design.md) owns today's full boot prerequisites, and [AGENTS.md execution evidence](../../AGENTS.md#execution-evidence) keeps host preparation distinct from real KVM execution. No new arbitrary capacity or safety gate is proposed.
+The historical runner derives capacity from actual bytes in both paths; that literal defect is **fixed in source**, with execution unrecorded here. [Design Bootstrap](../../docs/design.md) owns today's full boot prerequisites, and [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps host preparation distinct from real KVM execution. No new arbitrary capacity or safety gate is proposed.
 
 ## Notice it early
 

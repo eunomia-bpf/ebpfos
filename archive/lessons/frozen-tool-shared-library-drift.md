@@ -14,9 +14,9 @@ The [October 20 pointer-result replay/CSV](../experiments/p-asm-files/pointer-re
 
 The 2026-10-05 [I Step 40 record](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md) identifies R's `.build/r-dd9-route/compiler/pahole` resolving `libdwarves` from `.build/m2-canonical-de109/pahole-build/`, whose source predates incomplete-array completion. It directs subsequent links to the current encoder build and preservation of its shared-library dependencies. The same report retains the completed 1,062-root round at 791 compiled, 19 admitted/bound and 16 clean running; the variable fix cleared three paired resolution barriers but added no admitted or clean-running function. Raw compiler/image inputs and logs: `results/i-array-unified-20261005.tar.gz` and `results/i-array-unified-sources-20261005.tar.gz`. [Native-global metadata documentation](../history/toolchain-before-end-state/whole-kernel/NATIVE-GLOBALS.md) records pahole v1.31 plus the project metadata patch, rather than calling it unmodified upstream output.
 
-The same 2026-10-05 [M2 636e refresh](../history/m2-busybox-unified-rounds.md) records the implemented retention repair: the supplied encoder selected adjacent private libraries, and host `ldd` resolved all three. Image and IR links used retained native metadata `498d8caf` and the equivalent relocatable encoder wrapper. Native BTF had 9,517 VARs/ten DATASECs; no separate full-BTF load fixture was claimed for that pin. Actual boot, feature and stock-load guests remained the execution evidence. Raw: `results/m2-repin-636e-20261005.tar.gz`, including the older-library diagnosis, actual commands, frozen inputs and guest logs. This strengthens the dependency repair evidence without assigning it an isolated source-admission gain.
+The same 2026-10-05 M2 636e refresh records the implemented retention repair: the supplied encoder selected adjacent private libraries, and host `ldd` resolved all three. Image and IR links used retained native metadata `498d8caf` and the equivalent relocatable encoder wrapper. Native BTF had 9,517 VARs/ten DATASECs; no separate full-BTF load fixture was claimed for that pin. Actual boot, feature and stock-load guests remained the execution evidence. Raw: `results/m2-repin-636e-20261005.tar.gz`, including the older-library diagnosis, actual commands, frozen inputs and guest logs. This strengthens the dependency repair evidence without assigning it an isolated source-admission gain.
 
-The exact coordinator repair is [da798a01](https://github.com/eunomia-bpf/ebpfos/commit/da798a01141684b093d01b198247cf9081ee3493): `refresh-pin.py` prepended the explicitly supplied pahole's directory to `LD_LIBRARY_PATH`. Its [contemporary full round record](https://github.com/eunomia-bpf/ebpfos/blob/da798a01141684b093d01b198247cf9081ee3493/docs/history/m2-busybox-unified-rounds.md) distinguishes the implemented binary selection from that round's equivalent private wrapper. All 761 unchanged objects were stock-loaded on the new image: 18 admitted, three BTF-resolution failures and 740 verifier/load failures, with every source-cohort verdict identical to the preceding array-image control. This validates the reported control, not a binary-versus-wrapper performance comparison or a new composed run.
+The exact maintainer repair is [da798a01](https://github.com/eunomia-bpf/ebpfos/commit/da798a01141684b093d01b198247cf9081ee3493): `refresh-pin.py` prepended the explicitly supplied pahole's directory to `LD_LIBRARY_PATH`. Its [contemporary full round record](https://github.com/eunomia-bpf/ebpfos/blob/da798a01141684b093d01b198247cf9081ee3493/docs/history/m2-busybox-unified-rounds.md) distinguishes the implemented binary selection from that round's equivalent private wrapper. All 761 unchanged objects were stock-loaded on the new image: 18 admitted, three BTF-resolution failures and 740 verifier/load failures, with every source-cohort verdict identical to the preceding array-image control. This validates the reported control, not a binary-versus-wrapper performance comparison or a new composed run.
 
 ## Root cause
 
@@ -28,7 +28,7 @@ Copying an executable alone is cheap and incomplete. Retaining its actual compat
 
 ## Decision and rule location
 
-The historical handoff selected the current encoder and its dependencies. [AGENTS.md](../../AGENTS.md) requires real compiler identities; [Design measurement](../../docs/design.md) requires matching inputs for attribution. [Implementation](../../docs/implementation.md) owns shared-disk retention. This is experiment dependency management, not a product provenance gate.
+The historical handoff selected the current encoder and its dependencies. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires real compiler identities; [Design measurement](../../docs/design.md) requires matching inputs for attribution. [Implementation](../../docs/implementation.md) owns shared-disk retention. This is experiment dependency management, not a product provenance gate.
 
 ## Notice it early
 
@@ -52,7 +52,7 @@ pahole path was gone; Kbuild synced `PAHOLE_VERSION` to zero and disabled BTF,
 then completed the host image without reporting a failed build. The binding
 tool exposed the absent BTF before any KVM run. Preserve that host-only attempt,
 restore the saved configuration and retain the canonical global-VAR encoder
-and its dependencies in the owning lane's durable inputs. System pahole 1.25
+and its dependencies in the owning workstream's durable inputs. System pahole 1.25
 does not provide the recorded feature recipe. Host link success remains separate
 from matching-engine qualification and whole-image acceptance.
 

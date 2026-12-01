@@ -20,7 +20,7 @@ Existing integer-register controls still pass.
 
 Canonical stock/native Linux 7.1.8 #10; separate eBPF execution on Linux
 7.1.8-00303-g48cdc9785170 #108. LLVM 18.1.3/BPF v3; verifier rules and limits
-unchanged. No full-image run or RTC execution was performed by this lane.
+unchanged. No full-image run or RTC execution was performed by this workstream.
 [Key CSV](INTEGER-SRET-ABI-20261010.csv). Raw:
 `results/v-sret-results-20261010.tar.gz`, including stock logs, both sampled
 corpora, build failures, corrected recipes and host diagnostics. Archive hash

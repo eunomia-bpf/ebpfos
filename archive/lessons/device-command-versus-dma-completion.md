@@ -64,7 +64,7 @@ physical-device claim follows from EDU's intentional timer.
 
 Retain source-defined device completion separately from MMIO and CPU fences.
 [Design P4/P8](../../docs/design.md) owns faithful machine effects;
-[AGENTS.md Execution evidence](../../AGENTS.md) owns this native observation's
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns this native observation's
 scope. No product/compiler/verifier change or buffer-retirement rule landed.
 
 Raw `results/px3-device-doorbell-completion-20261010-01/` remains compressed;
@@ -74,7 +74,7 @@ retain every case, actual device/DMA addresses, CPU identity, zero guest exit
 and the original archive-decoder error. Exact shutdown-insertion removal
 recovered a separate archive with full gzip checksum validation; original
 console and recovery metadata remain. No guest was rerun. Native Linux #63,
-GCC 13.3.0, QEMU 8.2.2 / AMD EPYC 7R12; [AGENTS.md](../../AGENTS.md)
+GCC 13.3.0, QEMU 8.2.2 / AMD EPYC 7R12; [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns execution evidence.
 
 ## Notice it early

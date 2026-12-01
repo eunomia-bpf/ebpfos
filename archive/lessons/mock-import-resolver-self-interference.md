@@ -16,7 +16,7 @@ Patching string targets is convenient but fragile after replacing their resolver
 
 ## Decision and rule location
 
-[WK's cache tests](../../tools/eval/whole_image/test_cache.py) own fixture arrangement; [the replay helper](../../tools/eval/whole_image/single_pass_benchmark.py) owns the active state transfer. [AGENTS.md](../../AGENTS.md) owns evidence honesty. No product check, gate or general import prohibition follows.
+[WK's cache tests](../../tools/eval/whole_image/test_cache.py) own fixture arrangement; [the replay helper](../../tools/eval/whole_image/single_pass_benchmark.py) owns the active state transfer. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns evidence honesty. No product check, gate or general import prohibition follows.
 
 ## Notice it early
 

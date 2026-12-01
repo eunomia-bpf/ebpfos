@@ -38,7 +38,7 @@ Value-flow census now excludes select conditions and GEP indexes from allocation
 
 **Scalar-field pilot complete:** [design](../idioms/kernel-writes.md), [report](../../experiments/m2-busybox-set/WRITE-PILOTS.md):2 emitted, admissions0→2, running0→2;4+42=46 compiled calls,zero fallback,equal BusyBox output,divergence−1 in four-vCPU KVM. No/wrong-width grants reject both. Existing L1; explicit reviewed pilot authority, not automatic ownership. Globals/per-CPU writes unproven. Raw `results/m2-write-pilots-20261006.tar.gz` (666 files /46,121,450 bytes, all archive payloads compared before scratch retirement).
 
-**Coverage refresh:**6 current observed sets complete (+2 former load rejections), scoped to paired proven pilots; U locking and V's single container/bitfield examples remain below the paired threshold. Raw `results/m2-write-design-final-20261006.tar.gz`; five report tests pass. No broad rollout. Latest whole-cohort counts unchanged:839 emitted/26 admitted/23 running on previous cohort. Arena compat isolates, not verifies. [Pin handoff](../../experiments/m2-busybox-set/REPIN.md); [history](m2-busybox-unified-rounds.md).
+**Coverage refresh:**6 current observed sets complete (+2 former load rejections), scoped to paired proven pilots; U locking and V's single container/bitfield examples remain below the paired threshold. Raw `results/m2-write-design-final-20261006.tar.gz`; five report tests pass. No broad rollout. Latest whole-cohort counts unchanged:839 emitted/26 admitted/23 running on previous cohort. Arena compat isolates, not verifies. [Pin handoff](../../experiments/m2-busybox-set/REPIN.md); history.
 <!-- UNIFIED_ROUND_END -->
 
 # Kernel idiom census

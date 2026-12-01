@@ -53,7 +53,7 @@ For a load, an exact known allocation plus a complete effective-address argument
 
 ## Decision and rule location
 
-The September matcher and element-zero projection are retired. Their same-record observation was not a complete allocation rule; today's [design Compilation/Verification and component ownership](../../docs/design.md) requires source-faithful addresses and actual object authority. Complete source-derived dynamic array admission remains **open**, alongside the later member-bound obligations. [Historical implementation](https://github.com/eunomia-bpf/ebpfos/commit/149b0cfd8d3e1c6ea53ad6a00a2a2278385cce90), [current safety invariant](../../AGENTS.md).
+The September matcher and element-zero projection are retired. Their same-record observation was not a complete allocation rule; today's [design Compilation/Verification and component ownership](../../docs/design.md) requires source-faithful addresses and actual object authority. Complete source-derived dynamic array admission remains **open**, alongside the later member-bound obligations. [Historical implementation](https://github.com/eunomia-bpf/ebpfos/commit/149b0cfd8d3e1c6ea53ad6a00a2a2278385cce90), [current safety invariant](../../CONTRIBUTING.md).
 
 The [function-pointer idiom](../history/idioms/function-pointer-calls.md) and [C++ analysis](../../tools/componentizer/static_calls/indirect_calls.h) own source-bound requirements. [Design Components](../../docs/design.md) owns closed verified dispatch.
 

@@ -4,7 +4,7 @@ A source range that fits in a byte does not guarantee that BPF code generation p
 
 ## What happened
 
-On 2026-10-10 [8b98e50e](https://github.com/eunomia-bpf/ebpfos/commit/8b98e50e) retained the admitted controls and all failed byte-counter loads below. This lane did not rerun them.
+On 2026-10-10 [8b98e50e](https://github.com/eunomia-bpf/ebpfos/commit/8b98e50e) retained the admitted controls and all failed byte-counter loads below. This workstream did not rerun them.
 
 [Prototype and analysis](../../experiments/proto/archive/native-abi/paired-byte-counter/analysis.md),
 [eight-row CSV](../../experiments/proto/archive/native-abi/paired-byte-counter/results.csv), raw
@@ -58,7 +58,7 @@ Retaining the 32-bit internal counter preserved source work and admitted in all 
 
 ## Decision and rule location
 
-The [prototype](../../experiments/proto/archive/native-abi/paired-byte-counter/analysis.md) remains a negative control, with no product narrowing rule or WK credit. [Design Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own failed-load scope and unchanged stock semantics.
+The [prototype](../../experiments/proto/archive/native-abi/paired-byte-counter/analysis.md) remains a negative control, with no product narrowing rule or WK credit. [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own failed-load scope and unchanged stock semantics.
 
 ## Notice it early
 
@@ -137,7 +137,7 @@ Changing direction is valid for this closed pure recurrence but does not isolate
 
 ## Decision and rule location
 
-The prototype records source and optimized widths separately. [Design Compilation/Measurement](../../docs/design.md) owns faithful lowering and admission scope, and [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics. There is no product rewrite from this control.
+The prototype records source and optimized widths separately. [Design Compilation/Measurement](../../docs/design.md) owns faithful lowering and admission scope, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics. There is no product rewrite from this control.
 
 <a id="px2-paired-byte-up-counter-notice-it-early"></a>
 

@@ -17,6 +17,6 @@ fixture omitted the production always-inline step; both failures remain raw.
 The tested kernel is base `155aced8be10f22078bc44285dc2dd63e58945c6` plus the
 C3 patch, with Clang/LLVM 18.1.3. Raw output is `results/p-c3/`, reusable inputs
 are under `/workspaces/ebpfos-p-inputs/c3/`, and [config](config.json),
-[KVM decisions](kvm.csv) and the [lane CSV](../results.csv) retain the extract.
+[KVM decisions](kvm.csv) and the [workstream CSV](../results.csv) retain the extract.
 No new whole-image Linux count or whole-image static-member count is claimed;
 WK owns the milestone census.

@@ -13,9 +13,9 @@
   "disk": "/workspaces/link-inputs/scoped-callers/dispatch-view/lower.img",
   "controller_command": "results/autobind-l9/real-rule-scopes/controller-command.json",
   "image_loader_command": "results/autobind-l9/real-rule-scopes/image-link-command.json",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules",
-  "kvm_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/real-rule-scopes /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_autobind_kvm.py::test_autobind[source_scopes]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/real-rule-scopes/kvm",
-  "regression_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/real-rule-scopes /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_autobind_kvm.py::test_autobind[source_dispatch]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/real-rule-scopes/regression",
+  "unit_command": "python3 -m pytest --noconftest -q runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules",
+  "kvm_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/real-rule-scopes python3 -m pytest -q 'runtime/tests/test_autobind_kvm.py::test_autobind[source_scopes]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/real-rule-scopes/kvm",
+  "regression_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/real-rule-scopes python3 -m pytest -q 'runtime/tests/test_autobind_kvm.py::test_autobind[source_dispatch]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/real-rule-scopes/regression",
   "status": "Focused unit, independent-scope KVM and original workload KVM pass",
   "tier": "Actual memory-contract and native-sequence refusals retain trusted eBPF execution",
   "limits": [

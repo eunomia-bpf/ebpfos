@@ -30,6 +30,6 @@ Arena compat isolation is not verification.
 
 Raw coverage, source snapshots, BPF objects, and guest logs:
 `results/u-busybox-prune-20261003/full/`; saved control:
-`results/u-busybox-getuser-20261003/full/`. A separate newer P-lane
+`results/u-busybox-getuser-20261003/full/`. A separate newer P-workstream
 pass stack reached 163 compiled and 23 admitted; that is not this paired
 control.

@@ -16,7 +16,7 @@ Reading only a new scalar is simple and tests candidate addressing. Checking old
 
 ## Decision and rule location
 
-The fixture gained an explicit copied-state observation. [AGENTS.md Execution evidence](../../AGENTS.md) owns measured scope; [Design Safety](../../docs/design.md) owns abstract-state preservation. Successful candidate probing and native abort retention remain separate from publication of a replacement provider and complete compiled migration, which remain open. [Original whole trial](https://github.com/eunomia-bpf/ebpfos/blob/599dde51/experiments/m3-components/VERSIONED-UPGRADE.md), [copied-state repair](https://github.com/eunomia-bpf/ebpfos/commit/3a47f500), [corrected whole trial](https://github.com/eunomia-bpf/ebpfos/blob/3a47f500/experiments/m3-components/VERSIONED-UPGRADE.md).
+The fixture gained an explicit copied-state observation. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns measured scope; [Design Safety](../../docs/design.md) owns abstract-state preservation. Successful candidate probing and native abort retention remain separate from publication of a replacement provider and complete compiled migration, which remain open. [Original whole trial](https://github.com/eunomia-bpf/ebpfos/blob/599dde51/experiments/m3-components/VERSIONED-UPGRADE.md), [copied-state repair](https://github.com/eunomia-bpf/ebpfos/commit/3a47f500), [corrected whole trial](https://github.com/eunomia-bpf/ebpfos/blob/3a47f500/experiments/m3-components/VERSIONED-UPGRADE.md).
 
 ## Notice it early
 

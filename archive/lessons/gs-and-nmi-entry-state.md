@@ -1,6 +1,6 @@
 # Gs and nmi entry state
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="swapgs-active-base-state"></a>
 <a id="swapgs-active-base-state--kernel-privilege-did-not-identify-the-active-gs-base"></a>
@@ -26,7 +26,7 @@ or permit dereferencing a returned scalar GS value. Private calls from
 
 On 2026-10-10 [92d811e2](https://github.com/eunomia-bpf/ebpfos/commit/92d811e2) ran a minimal ring-0 KVM guest with two mapped self-pointer slots. Sixty-four native SWAPGS instructions alternated GS reads between the bases with zero mismatches; CPL stayed zero and the final base matched the initial one. [The report](../experiments/proto/archive/native-abi/swapgs-entry-state/README.md) and `results/px3-swapgs-20261010-01/` retain instruction, build and disassembly logs.
 
-Nine warm batches measured a median 48.807 virtual TSC ticks per pair. These are neither core cycles nor product JIT costs. The control ran no BPF verifier and injected no real interrupt or NMI; this lane did not repeat it.
+Nine warm batches measured a median 48.807 virtual TSC ticks per pair. These are neither core cycles nor product JIT costs. The control ran no BPF verifier and injected no real interrupt or NMI; this workstream did not repeat it.
 
 <a id="swapgs-active-base-state--root-cause"></a>
 ## Root cause
@@ -41,7 +41,7 @@ Inferring GS ownership from CPL is cheap but fails this control. Explicit active
 <a id="swapgs-active-base-state--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Design P7/P8](../../docs/design.md) owns entry/context correctness; [AGENTS.md](../../AGENTS.md) requires truthful machine and verifier evidence. The prototype demonstrates the need for active-state reasoning without adding an admission policy.
+[Design P7/P8](../../docs/design.md) owns entry/context correctness; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires truthful machine and verifier evidence. The prototype demonstrates the need for active-state reasoning without adding an admission policy.
 
 <a id="swapgs-active-base-state--notice-it-early"></a>
 ## Notice it early
@@ -103,7 +103,7 @@ proposed universal GS predicate, an implementation of Linux's paranoid entry,
 or a verifier workaround. A correct entry must also restore the original
 state so the interrupted sequence resumes with the base it expects.
 [Design P4/P7/P8](../../docs/design.md) owns faithful machine/context semantics;
-[AGENTS.md](../../AGENTS.md) owns execution evidence and safety rules.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution evidence and safety rules.
 
 <a id="nmi-interrupted-gs-owner--options-and-trade-offs"></a>
 ## Options and trade-offs
@@ -113,7 +113,7 @@ Saved privilege is cheap to inspect but missed the other GS owner in 64 measured
 <a id="nmi-interrupted-gs-owner--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Design Execution/Bootstrap](../../docs/design.md) owns hardware-entry context and KOperation semantics; [AGENTS.md](../../AGENTS.md) owns unchanged stock verification and evidence scope. The observed native control requires active GS state and restoration, not a new product guard or trusted pointer cast.
+[Design Execution/Bootstrap](../../docs/design.md) owns hardware-entry context and KOperation semantics; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged stock verification and evidence scope. The observed native control requires active GS state and restoration, not a new product guard or trusted pointer cast.
 
 <a id="nmi-interrupted-gs-owner--notice-it-early"></a>
 ## Notice it early
@@ -195,7 +195,7 @@ or a proof that arbitrary stack/root changes are safe. The two positive
 changes are tested together; stage distinctions expose the independent root
 and stack errors without establishing every possible transition ordering.
 [Design P4/P7/P8](../../docs/design.md) owns faithful entry/context semantics;
-[AGENTS.md](../../AGENTS.md) owns the safety invariant and execution evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns the safety invariant and execution evidence.
 No new product admission rule or runtime gate is added.
 
 <a id="nmi-partial-entry-stack-and-root--scope-and-evidence"></a>
@@ -220,7 +220,7 @@ GS-only normalization is small and leaves the observed root/stack errors. Switch
 <a id="nmi-partial-entry-stack-and-root--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Design Execution and Bootstrap](../../docs/design.md) own typed hardware entry and faithful machine state; [AGENTS.md](../../AGENTS.md) owns actual execution evidence. The prototype owns its explicit known-base/root/IST fixture. No new product rule, native coexistence mechanism or gate is added; compiled entry, private BPF stack and recursive-NMI handling remain open.
+[Design Execution and Bootstrap](../../docs/design.md) own typed hardware entry and faithful machine state; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual execution evidence. The prototype owns its explicit known-base/root/IST fixture. No new product rule, native coexistence mechanism or gate is added; compiled entry, private BPF stack and recursive-NMI handling remain open.
 
 <a id="nmi-partial-entry-stack-and-root--notice-it-early"></a>
 ## Notice it early
@@ -278,7 +278,7 @@ rather than infer a non-nesting lifetime from an NMI entry or clear IF.
 The separated-storage variant answers this two-level question; it does not
 provide a complete protocol for deeper nesting or Linux entry behavior.
 [Design P4/P7/P8](../../docs/design.md) owns faithful entry and context semantics;
-[AGENTS.md](../../AGENTS.md) owns safety and execution evidence. No verifier
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns safety and execution evidence. No verifier
 change, product gate or native runtime mechanism is introduced.
 
 Both modes switch to a separate reporting stack and halt before attempting
@@ -303,7 +303,7 @@ Reusing a fixed IST top is simple and corrupts live outer state in the measured 
 <a id="nmi-exception-return-live-stack--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Design Execution and Bootstrap](../../docs/design.md) own faithful hardware entry and compiled context semantics. The prototype owns its explicit UD2 recovery, two stack tops and reporting halt; [AGENTS.md](../../AGENTS.md) owns bounded evidence. Ordinary queued-NMI non-nesting cannot be generalized across exception returns. No product gate or coexistence mechanism follows.
+[Design Execution and Bootstrap](../../docs/design.md) own faithful hardware entry and compiled context semantics. The prototype owns its explicit UD2 recovery, two stack tops and reporting halt; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded evidence. Ordinary queued-NMI non-nesting cannot be generalized across exception returns. No product gate or coexistence mechanism follows.
 
 <a id="nmi-exception-return-live-stack--notice-it-early"></a>
 ## Notice it early

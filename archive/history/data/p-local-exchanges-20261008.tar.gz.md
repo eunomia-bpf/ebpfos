@@ -10,7 +10,7 @@ Raw: `results/p-local-exchanges-20261008.tar.gz`. [Original key extract](p-local
 
 The saved canonical-source comparison resolves assembly sites but does not measure whole-image admission. Its separate LFENCE-image comparison has different counts and remains a distinct cohort. The selected stock check rejects `perf_swevent_set_period`, `pt_update_head` and `task_clock_event_update` on nullable-pointer access/arithmetic. `rb_move_tail` stops at the global pointer-return ABI before its own-body check; it is unchecked, not a named-body rejection. Real dependency loads were deferred. Complete saved summaries and actual compressed stock records remain in the linked CSVs.
 
-The initial family codegen fails; its empty final controller log is not evidence of successful execution. The [historical P account](../2026-10-10-p-inline-asm-rounds.md) cites the separate family oracle. This archive's LLVM 18.1.3/head `1b232238` and `.build/u-endstate-kernel` image/BTF/plugin identities remain in CSV; they are not today's WK guest. Host controls, replay compilation and fewer native-assembly sites do not establish boot, BusyBox or source equivalence.
+The initial family codegen fails; its empty final controller log is not evidence of successful execution. The historical P account cites the separate family oracle. This archive's LLVM 18.1.3/head `1b232238` and `.build/u-endstate-kernel` image/BTF/plugin identities remain in CSV; they are not today's WK guest. Host controls, replay compilation and fewer native-assembly sites do not establish boot, BusyBox or source equivalence.
 
 ## Table meaning and retention
 

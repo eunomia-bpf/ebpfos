@@ -18,7 +18,7 @@ Keeping the first fixture would retain a valid execution comparison but provide 
 
 ## Decision and rule location
 
-The corrected fixture lives in [caller_register_driver.c](../archive/experiments/p-inline-asm/caller_register_driver.c); decoded register-definition facts live in [asm_caller_registers.h](../../tools/componentizer/plan/asm_caller_registers.h). [Design Compilation](../../docs/design.md) owns instruction fidelity and [AGENTS.md](../../AGENTS.md) owns honest execution scope. Both controls and failed attempts remain evidence; the correction adds no runtime check or admission gate. [Published analysis](../../experiments/p-asm-files/BATCH.md).
+The corrected fixture lives in [caller_register_driver.c](../archive/experiments/p-inline-asm/caller_register_driver.c); decoded register-definition facts live in [asm_caller_registers.h](../../tools/componentizer/plan/asm_caller_registers.h). [Design Compilation](../../docs/design.md) owns instruction fidelity and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution scope. Both controls and failed attempts remain evidence; the correction adds no runtime check or admission gate. [Published analysis](../../experiments/p-asm-files/BATCH.md).
 
 ## Notice it early
 

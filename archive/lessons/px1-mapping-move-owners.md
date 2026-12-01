@@ -38,7 +38,7 @@ Remembering the initial address is cheap but misses relocation and split remnant
 
 ## Decision and rule location
 
-Effect removal must follow the relocated owner, not only an original numeric address or one successful close/unmap. [Design Safety](../../docs/design.md) owns the effect ledger and retirement protocol; [AGENTS.md](../../AGENTS.md) owns source fidelity and evidence. This is an observed obligation, not an implemented compiled ledger.
+Effect removal must follow the relocated owner, not only an original numeric address or one successful close/unmap. [Design Safety](../../docs/design.md) owns the effect ledger and retirement protocol; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns source fidelity and evidence. This is an observed obligation, not an implemented compiled ledger.
 
 ## Notice it early
 

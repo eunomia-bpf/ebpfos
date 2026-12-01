@@ -27,7 +27,7 @@ binding uses a retained native linkage name independently of debug locations,
 aliases, section flags and extent. It does not require equal storage
 representations or grant a typed memory view.
 
-The operator's design check also found preparation stops outside the source
+The maintainer's design check also found preparation stops outside the source
 importer. The retained-refresh stops were deleted in `f0ba302396`; fresh
 extent and dangling-variable-annotation stops were deleted separately in
 `586c26452b`, before the further native-name mechanism. Both paths now omit
@@ -156,8 +156,8 @@ outcome was recovered. Empty interrupted logs supply no verdict. Completed
 KVM evidence survived, and the current focused unit and KVM controls passed
 again before publication. An earlier full suite exposed the old private-pool
 assertion and shared fixture metadata drift. The storage regression is fixed.
-Under the operator's updated rule, the lane's queued full retry was stopped;
-the coordinator now owns full-suite validation centrally. No full-suite pass
+Under the maintainer's updated rule, the workstream's queued full retry was stopped;
+the maintainer now owns full-suite validation centrally. No full-suite pass
 is claimed here.
 
 The later weighted KVM control exposed an orphaned native function-static
@@ -269,7 +269,7 @@ result. Remaining superseded STORAGE kernel objects were removed; the sole
 build directory retains current fixture inputs, prepared images and tools,
 while all raw results remain intact.
 
-The operator's storage design check traced the encoder's listed omissions
+The maintainer's storage design check traced the encoder's listed omissions
 through production preparation and import. The pahole extension skips an
 allocated VAR description for computed/split values, TLS, unsuitable sections,
 aliases and incompatible extents; that skip does not reject a function.

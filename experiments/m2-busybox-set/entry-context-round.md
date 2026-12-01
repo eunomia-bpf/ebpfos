@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-busybox-ipi-20261003/trace-final/executed-functions.tsv`, `results/s-busybox-entry-context-20261003/`, `results/p-current-20261003/full/`, `results/s-busybox-entry-context-20261003/paired.py`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#entry-context-round).
+Full technical record and rounds.

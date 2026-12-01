@@ -4,7 +4,7 @@ An external coding-session classifier interrupted legitimate compiler and kernel
 
 ## What happened
 
-The starting lessons records an agent session flagged as a cybersecurity risk and recommends plain compiler descriptions and a fresh session. The inherited report is retained in [the review record](../history/2026-10-10-lessons-review.md); no raw classifier transcript, session ID or reproduction is available to this lane. Historical documents do use that wording, including [abandoned paths](../history/2026-10-01-abandoned-paths.md), but that alone does not prove a particular classifier cause.
+The starting lessons records an agent session flagged as a cybersecurity risk and recommends plain compiler descriptions and a fresh session. The inherited report is retained in [the review record](../history/2026-10-10-lessons-review.md); no raw classifier transcript, session ID or reproduction is available to this workstream. Historical documents do use that wording, including [abandoned paths](../history/2026-10-01-abandoned-paths.md), but that alone does not prove a particular classifier cause.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Accurate compiler, verification, linking and OS terms make the authorized work i
 
 ## Decision and rule location
 
-The current operator request asks for plain compiler and OS descriptions; [AGENTS.md](../../AGENTS.md) requires honest identities and failures. No new product rule is added.
+The current operator request asks for plain compiler and OS descriptions; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest identities and failures. No new product rule is added.
 
 ## Notice it early
 

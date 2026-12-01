@@ -1,6 +1,6 @@
 # v-aborted-union-scalar-design-switch-20261006.tar.gz
 
-Recorded 2026-10-10 from `results/v-aborted-union-scalar-design-switch-20261006.tar.gz`. Run date 2026-10-06 (name); lane V; stored allocation 77,824 bytes.
+Recorded 2026-10-10 from `results/v-aborted-union-scalar-design-switch-20261006.tar.gz`. Run date 2026-10-06 (name); workstream V; stored allocation 77,824 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -18,7 +18,7 @@ Observed results (source statements, including failed attempts):
 
 - `v-union-scalar-reads-6531-20261006/recorded-build.tsv`: counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}=4
 - `v-union-scalar-reads-6531-20261006/recorded-build.tsv`: counts.reason.<inline asm>:1:2: error: invalid register/token name=28
-- `v-union-scalar-reads-6531-20261006/ABORTED.json`: reason=Coordinator design-before-rollout phase supersedes broad error-message retry
+- `v-union-scalar-reads-6531-20261006/ABORTED.json`: reason=Maintainer design-before-rollout phase supersedes broad error-message retry
 - `v-union-scalar-reads-6531-20261006/candidate-config.json`: whole_steps[0].passes=ebpfos-indirect-candidates,ebpfos-module-asm-return,verify
 - `v-union-scalar-reads-6531-20261006/candidate-config.json`: pre_entry_steps[0].passes=ebpfos-btf-types,verify
 - `v-union-scalar-reads-6531-20261006/union-scalar-tests.log`: 1 error generated.

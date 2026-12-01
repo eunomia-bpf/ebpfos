@@ -5,7 +5,7 @@ from source `60ba6245403cd2a1b9049c9210621e55051517f6` through
 [5130ffb45510a3beaf1c2a2108cb90192a710625](https://github.com/eunomia-bpf/ebpfos/commit/5130ffb45510a3beaf1c2a2108cb90192a710625).
 The [adjacent key CSV](2026-10-10-lessons-extraction-and-state-followup.csv)
 records reading scope and documentation checks. Compressed review observations
-remain in `results/lessons-extraction-and-state-review-20261010/`. This lane
+remain in `results/lessons-extraction-and-state-review-20261010/`. This workstream
 launched no compiler, verifier or guest; cited executions belong to the
 producer experiments. The two explicitly named later occupied-pipe documents
 below supplement this fixed source audit without extending it to all later work.
@@ -127,10 +127,10 @@ Source membership contains 14,077 history files, 3,629 history Markdown files,
 45 design revisions. Design, AGENTS and idioms have no source delta. These
 counts describe membership, not fresh whole-document readings. Complete older
 coverage follows the predecessor chain, [H1's register](before-2026-10-reading.md)
-and [H2's register](2026-10-01-to-06-reading.md), including stopped lanes and
+and [H2's register](2026-10-01-to-06-reading.md), including stopped workstreams and
 short earlier-workload files. Later H1 source-contract qualifications and H2
 import/signature recovery remain their own evidence, not LS guest execution.
-[M2](2026-10-10-m2-busybox-set-rounds.md) preserves completed metrics and
+M2 preserves completed metrics and
 publication-before-retirement scope. Saved cache, storage-write and signature
 archives retain matching-image/partial-inspector/host-only limits; recovered
 schemas and absent raw do not become current stock or boot results.
@@ -165,6 +165,6 @@ documentation checks, not source-equivalence, admission or switching proofs.
 Compressed raw retains membership, complete delta bodies, changed analyses,
 primary/patch scope, supplemental and later index-only readings, and actual
 checks. This report and its small CSV are pushed before possible retirement;
-LS deletes no raw and copies no canonical IR/BTF/image. [AGENTS.md Execution
-evidence](../../AGENTS.md) owns retention and honest attribution. Shared-file
+LS deletes no raw and copies no canonical IR/BTF/image. [CONTRIBUTING.md Execution
+evidence](../../CONTRIBUTING.md) owns retention and honest attribution. Shared-file
 commits use explicit paths and checked ownership assertions before staging.

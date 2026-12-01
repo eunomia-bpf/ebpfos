@@ -18,7 +18,7 @@ Adding actual source prerequisites is a small repair that preserves compilation 
 
 ## Decision and rule location
 
-The historical archive dependency graph was repaired. [AGENTS.md Git workflow](../../AGENTS.md) protects shared outputs; [design Measurement](../../docs/design.md) owns matching compiler inputs and reuse.
+The historical archive dependency graph was repaired. [CONTRIBUTING.md](../../CONTRIBUTING.md) protects shared outputs; [design Measurement](../../docs/design.md) owns matching compiler inputs and reuse.
 
 ## Notice it early
 

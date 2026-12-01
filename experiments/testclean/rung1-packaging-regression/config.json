@@ -83,7 +83,7 @@
         "/workspaces/repository/results/test-20261101T004859Z/0_1909/program.o"
       ],
       [
-        "/workspaces/.agent-state/full-test/venv/bin/python",
+        "python3",
         "-m",
         "tools.aot.export",
         "--files",
@@ -142,7 +142,7 @@
       }
     },
     "boot_command": [
-      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "python3",
       "-m",
       "tools.eval",
       "image-workloads",

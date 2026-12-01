@@ -48,4 +48,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded evidence: [M2 run analysis and key data](../../archive/history/data/m2-assembly-calls-review-20261007.tar.gz.md) (raw removed after publication), [results/v-asm-calls-kvm-20261007.tar.gz](../../results/v-asm-calls-kvm-20261007.tar.gz), historical run `results/m2-assembly-calls-review-20261007`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#assembly-call-review).
+Full technical record and rounds.

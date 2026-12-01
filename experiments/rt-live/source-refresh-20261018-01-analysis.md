@@ -126,7 +126,7 @@ prototype/layout/field guards remain unchanged in this step.
 
 The final source command takes197.572s,including preparation and its three
 boots;its runtime guest pair takes33.924s. New linked/hour is0 in both scopes.
-Repeated44-link revalidation rates are not headline growth or sustained lane
+Repeated44-link revalidation rates are not headline growth or sustained workstream
 throughput. Earlier image rebuilding and diagnosis are outside those intervals.
 [Guest interval](../../archive/experiments/rt-live/source-refresh-20261018-01-data/throughput.csv),
 [command interval](../../archive/experiments/rt-live/source-refresh-20261018-01-data/integration-throughput.csv).

@@ -15,7 +15,7 @@ Open: admission of the common core, missing source bodies/bindings and complete 
 
 The full former README below retains every command, report link, measurement distinction and historical reproduction detail. Current execution/admission evidence is linked from STATUS; no new runtime result is claimed by this documentation cleanup.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#readme).
+Full technical record and rounds.
 
 ## Recorded cohort and one control run
 

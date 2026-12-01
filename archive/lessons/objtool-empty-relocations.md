@@ -16,4 +16,4 @@ pointer-result ABI failure during proc setup, recorded in the A3 runs CSV.
 
 Treat an empty ELF section as an empty sequence. A non-null result from a
 zero-length allocation is not its first record. The repository's evidence
-and change rules remain in [AGENTS.md](../../AGENTS.md).
+and change rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md).

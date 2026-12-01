@@ -136,12 +136,12 @@ kernel. Composition with all later kernel changes is not claimed.
 No whole-kernel build, design edit or tools.eval measure is run.
 
 At turn start no VABI scratch or running job remained, so there was no
-safe old scratch to reclaim. Named durable inputs and other lanes'
+safe old scratch to reclaim. Named durable inputs and other workstreams'
 scratch were preserved. After this turn's jobs finish, remove only its
 completed rebuildable scratch, after checking process references.
 Reclaimed this turn: **39956480 allocated bytes**,
 including completed scratch and an unused archive copied from the preceding step.
-Previous deletions and other lanes' storage are not counted.
+Previous deletions and other workstreams' storage are not counted.
 
 Continue C for direct calls only. The seven E9 erased void-pointer
 tracepoint slots still require a source-derived producer/registration

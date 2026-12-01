@@ -1,6 +1,6 @@
 # wk-module-readiness-20261015
 
-Recorded 2026-10-10 from `results/wk-module-readiness-20261015`. Run date 2026-10-15 (name); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/wk-module-readiness-20261015`. Run date 2026-10-15 (name); workstream WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -10,7 +10,7 @@ From [docs/history/wk-runs/wk-module-readiness-20261015/analysis.md](../../../do
 
 Recorded command/input/tool observations:
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed workstream report`.
 
 No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
 

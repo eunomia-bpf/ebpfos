@@ -5,7 +5,7 @@ After measurement, analysis, small CSVs and the U/V/P/RT handoff were pushed as
 The current raw run and the older pushed callback-layout diagnostic were
 physically removed, freeing 1,101,520,896 allocated bytes (1.03 GiB).
 [Exact paths and pushed citations](retirement.csv). No own `.build` trees
-remain; other lanes' build trees and outputs were untouched.
+remain; other workstreams' build trees and outputs were untouched.
 
 Every removed result had an analysis and CSV on origin/main. Open readers and
 working directories were checked before deletion. Current-run input copies,

@@ -6,7 +6,7 @@ on `origin/main`, removed `results/proto-sched-initializer-loop-cost-20261015-01
 Every source/analysis/CSV matched the pushed commit before removal. The
 committed analysis cites both native/BPF cohorts, the refusal and diagnostic
 re-emission. A command/cwd/open-file process scan found zero active readers.
-No canonical IR, BTF, image or another lane’s result/build was removed.
+No canonical IR, BTF, image or another workstream’s result/build was removed.
 Owned `.build` trees remaining: **0**.
 
 Exact compiler code, data extracts, tails, type/source audits and reproduction

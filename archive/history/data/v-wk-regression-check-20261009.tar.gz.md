@@ -1,6 +1,6 @@
 # v-wk-regression-check-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/v-wk-regression-check-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 12,845,056 bytes.
+Recorded 2026-10-10 from `results/v-wk-regression-check-20261009.tar.gz`. Run date 2026-10-09 (name); workstream V; stored allocation 12,845,056 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

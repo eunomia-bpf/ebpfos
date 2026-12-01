@@ -61,7 +61,7 @@ proposed next control at this source revision, not a measured result here.
 ## Decision and rule location
 
 This remains a prototype observation. [Design](../../docs/design.md) owns faithful
-source semantics and stock admission; [AGENTS.md](../../AGENTS.md) owns execution
+source semantics and stock admission; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns execution
 evidence. Final snapshots do not prove intermediate writes, faults or concurrency.
 
 ## Notice it early

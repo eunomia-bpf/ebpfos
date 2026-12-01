@@ -52,5 +52,5 @@ remain untested.
 [callbacks.csv](callbacks.csv): 60 invocations/13 columns/3,998 bytes.
 Integer counts/nanoseconds, signed entry offsets, LF; all records checked, raw unchanged.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-posix-timer-periodic-callbacks-rounds.md).
+Full report/reproduction.
 [Cleanup audit](../../../../../results/docs-cleanup-posix-timer-periodic-callbacks-20261010.tar.gz); [CSV](cleanup-posix-timer-periodic-callbacks.csv).

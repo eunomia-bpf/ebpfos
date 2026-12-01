@@ -27,5 +27,5 @@ The [numeric-record controls/CSV](../experiments/p-asm-files/numeric-record-read
 Inspect emitted BTF at a pointer interface rather than inferring it from
 spelling or warnings. This is one compiler-version/declaration control, not a
 generic lowering, a reason to suppress warnings, or a product generator.
-[Design Compilation](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own the
+[Design Compilation](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own the
 compiler and evidence rules.

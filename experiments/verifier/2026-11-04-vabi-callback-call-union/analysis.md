@@ -120,7 +120,7 @@ scratch remains.
 
 The current canonical first-rejection count has stopped falling. After this
 landed step, switch away from callback-input refinements to the remaining
-direct callback binding/context protocols, checking lane ownership again.
+direct callback binding/context protocols, checking workstream ownership again.
 Keep the Native successor with VERIFY. Do not infer callable provenance from
 an erased cast, nonnull fields from consumer use, or target safety from this
 input proof; no ordinary-path checks or wrappers were introduced.

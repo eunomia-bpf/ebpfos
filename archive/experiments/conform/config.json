@@ -1,9 +1,9 @@
 {
   "lane": "CONFORM",
   "question": "Which implementation paths contradict the current design and repository rules, and can approved contradictions be removed without changing Linux behavior?",
-  "review_candidates": "/workspaces/.agent-state/ebpfos-lanes/CONFORM/review/candidates.csv",
-  "review_approvals": "/workspaces/.agent-state/ebpfos-lanes/CONFORM/review/approved.txt",
-  "review_done": "/workspaces/.agent-state/ebpfos-lanes/CONFORM/review/done.csv",
+  "review_candidates": "/workspaces/.state/notes/CONFORM/review/candidates.csv",
+  "review_approvals": "/workspaces/.state/notes/CONFORM/review/approved.txt",
+  "review_done": "/workspaces/.state/notes/CONFORM/review/done.csv",
   "build_directory": "/workspaces/conform-inputs",
   "raw_results": "results/conform-*",
   "checks": {

@@ -18,7 +18,7 @@
   "unit": "results/verifier-f8-sleep/production-final.log",
   "KVM": "results/verifier-f8-sleep/kvm-final.log",
   "scope": "Current source-derived metadata and the actual C checker. Known IRQ-enabled task certificate; no unsafe source function or BPF body executes. No verifier change or coverage measurement.",
-  "full_suite": "Coordinator-owned hourly main run under current AGENTS.md",
+  "full_suite": "Coordinator-owned hourly main run under current CONTRIBUTING.md",
   "production_builds": [
     "results/verifier-f8-sleep/build-contexts-final.log",
     "results/verifier-f8-sleep/build-derived.log"

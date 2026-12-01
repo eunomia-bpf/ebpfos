@@ -18,7 +18,7 @@ Requiring one register is cheap but misses this actual field walk. Dropping all 
 
 ## Decision and rule location
 
-The nonzero-field matcher was repaired in its historical scope; the entire projection route is retired. [Design Compilation/Verification](../../docs/design.md) and [AGENTS.md Safety invariant](../../AGENTS.md) own actual source values and stock admission. General faithful traversal and cyclic-closure completion remain **open**. [Contemporary verdict and remaining scope](https://github.com/eunomia-bpf/ebpfos/blob/8204bd7b8c572534b3c3913fba1c5bde55332f47/docs/implementation.md).
+The nonzero-field matcher was repaired in its historical scope; the entire projection route is retired. [Design Compilation/Verification](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own actual source values and stock admission. General faithful traversal and cyclic-closure completion remain **open**. [Contemporary verdict and remaining scope](https://github.com/eunomia-bpf/ebpfos/blob/8204bd7b8c572534b3c3913fba1c5bde55332f47/docs/implementation.md).
 
 ## Notice it early
 

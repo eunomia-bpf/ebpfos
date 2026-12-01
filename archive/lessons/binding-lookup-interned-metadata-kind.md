@@ -19,7 +19,7 @@ recovery is established.
 
 On 2026-10-10 [e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33)
 published the SC repair and host controls in LS's mixed staged-file commit;
-that publication is not LS execution of those tests. The producing lane's
+that publication is not LS execution of those tests. The producing workstream's
 [analysis and CSV](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md)
 retain the original discovery failure and subsequent successful controls.
 
@@ -103,7 +103,7 @@ and present. Retain the original failure beside the successful control.
 
 [Binding contract loss](delete-body-clears-binding-metadata.md),
 [unchanged instruction counts do not establish unchanged IR](noop-bitcode-roundtrip.md),
-[shared publication](../../docs/dev/lessons/shared-checkout-commits.md).
+shared publication.
 
 ## Area source-effect metadata recurrence, 2026-10-11
 

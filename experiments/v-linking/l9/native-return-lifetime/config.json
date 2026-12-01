@@ -12,10 +12,10 @@
   "kernel_command": "results/autobind-l9/native-return-lifetime/kernel-build-command.txt",
   "module_command": "results/autobind-l9/native-return-lifetime/module-command.json",
   "controller_command": "results/autobind-l9/native-return-lifetime/controller-command.json",
-  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_entry_link_kvm.py::test_native_code_results_outlive_the_returning_frame",
-  "kvm_command": "RT_NATIVE_RETURN_INPUTS=/workspaces/link-inputs/native-return-lifetime /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py::test_native_return_lifetime --guest --kernel-image /workspaces/link-inputs/native-return-lifetime/bzImage --guest-results results/autobind-l9/native-return-lifetime/final-kvm",
+  "unit_command": "python3 -m pytest --noconftest -q runtime/tests/test_entry_link_kvm.py::test_native_code_results_outlive_the_returning_frame",
+  "kvm_command": "RT_NATIVE_RETURN_INPUTS=/workspaces/link-inputs/native-return-lifetime python3 -m pytest -q runtime/tests/test_generated_operations_kvm.py::test_native_return_lifetime --guest --kernel-image /workspaces/link-inputs/native-return-lifetime/bzImage --guest-results results/autobind-l9/native-return-lifetime/final-kvm",
   "before_command": "Same focused test with RT_NATIVE_RETURN_EXPECT_RETIRED=1 and the retained #61 kernel; raw before-opaque-kvm",
-  "regression_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/core-work-scopes /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_autobind_kvm.py::test_autobind[source_work_scopes]' --guest --kernel-image /workspaces/link-inputs/native-return-lifetime/bzImage --guest-results results/autobind-l9/native-return-lifetime/real-path-regression",
+  "regression_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/core-work-scopes python3 -m pytest -q 'runtime/tests/test_autobind_kvm.py::test_autobind[source_work_scopes]' --guest --kernel-image /workspaces/link-inputs/native-return-lifetime/bzImage --guest-results results/autobind-l9/native-return-lifetime/real-path-regression",
   "scope": "Staged unverified Native program lifetime plumbing; no backend eligibility or Native-retention claim for emittable production functions",
   "status": "Old-kernel premature provider unload reproduced without freed-code invocation; patched callback survives rollback, fresh constructor is Native, scalar retires, real-path regression passes",
   "limits": [

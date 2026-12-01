@@ -1,6 +1,6 @@
 # v-buffer-contract-20261012
 
-Recorded 2026-10-10 from `results/v-buffer-contract-20261012`. Run date 2026-10-12 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/v-buffer-contract-20261012`. Run date 2026-10-12 (name); workstream V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

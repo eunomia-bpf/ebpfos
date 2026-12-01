@@ -20,7 +20,7 @@ Hardlinking applets avoids copying the large executable and preserves normal Lin
 
 ## Decision and rule location
 
-The historical fixture retains hardlinks; the no-archive-bytes statement is corrected here by explicit source arithmetic. No historical overflow is claimed, and the exact reported final-image measurement is not independently reproduced. [Design Bootstrap](../../docs/design.md) owns complete boot inputs, [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns actual run claims, and [the fixed-reservation lesson](fixed-boot-reservation-versus-generated-image.md) records the actual capacity calculation. Full compiled boot remains **open** in [implementation.md](../../docs/implementation.md).
+The historical fixture retains hardlinks; the no-archive-bytes statement is corrected here by explicit source arithmetic. No historical overflow is claimed, and the exact reported final-image measurement is not independently reproduced. [Design Bootstrap](../../docs/design.md) owns complete boot inputs, [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual run claims, and [the fixed-reservation lesson](fixed-boot-reservation-versus-generated-image.md) records the actual capacity calculation. Full compiled boot remains **open** in [implementation.md](../../docs/implementation.md).
 
 ## Notice it early
 

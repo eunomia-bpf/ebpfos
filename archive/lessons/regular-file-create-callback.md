@@ -16,7 +16,7 @@ Requiring `.mknod` was simple but wrong. Following the actual Linux call path an
 
 ## Decision and rule location
 
-The historical runner corrected its counter requirement. Current evidence scope lives in [AGENTS.md](../../AGENTS.md) and [design Measurement](../../docs/design.md).
+The historical runner corrected its counter requirement. Current evidence scope lives in [CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md).
 
 ## Notice it early
 

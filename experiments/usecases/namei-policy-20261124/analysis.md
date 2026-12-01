@@ -160,7 +160,7 @@ Observed (serial and worker logs, windows.csv: `measurement-1561/`):
 
 In the guest the version passed the kernel verifier at publication and the
 libbpf build completed correctly under it. These are not timing results:
-will's load average was 25-35 on 16 CPUs from other lanes' guests during
+will's load average was 25-35 on 16 CPUs from other workstreams' guests during
 the run; USECASE's 1527 image arm on the same workload took 28.54 s with
 nginx 16,224 req/s and pgbench 809.6 tps. The image arm then returned 1:
 "guest console inactive for 600s" after its build, with redis.csv holding
@@ -172,7 +172,7 @@ the same host load, the original arm without any package, so the stall is
 not attributed to the version. pair-01 had just booted; at 00:31 we killed
 1561 (pueue kill, then the exact leftover runner/guest pids 1047934,
 1158252, 1159121, 1159122, 1159138 of this job) to return will's CPUs to
-the other lanes, since a run under this load yields no valid timing.
+the other workstreams, since a run under this load yields no valid timing.
 Result: the version was published verified to the build cgroup and a real
 build completed under it; no task-time ratio, service-tail ratio or
 withdrawal observation exists.

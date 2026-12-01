@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-type-closures-repeat`, [results/v-type-closures-2d3e88d-20261006.tar.gz](../../results/v-type-closures-2d3e88d-20261006.tar.gz), [results/v-container-closure-2d3e88d-20261006.tar.gz](../../results/v-container-closure-2d3e88d-20261006.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-lists).
+Full technical record and rounds.

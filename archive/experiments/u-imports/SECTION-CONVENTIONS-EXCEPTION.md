@@ -37,4 +37,4 @@ the previous focused KVM run is in `results/u-sections-20261003/ex-focused/`.
 
 Remaining exception-table work includes fault-tolerant stores, multi-entry
 forms, register fixups, and other extable types. The canonical image disables
-`CONFIG_JUMP_LABEL` and `CONFIG_BUG`; static calls belong to lane I.
+`CONFIG_JUMP_LABEL` and `CONFIG_BUG`; static calls belong to workstream I.

@@ -4,7 +4,7 @@ A compiler can reject a valid source instruction by requiring alignment the inst
 
 ## What happened
 
-On 2026-10-08 [52cfe45b](https://github.com/eunomia-bpf/ebpfos/commit/52cfe45b) removed natural-alignment requirements from local unlocked 32/64-bit XADD and CMPXCHG lifting. The instruction descriptors check the actual read/write span. The [P archive](../history/2026-10-10-p-inline-asm-rounds.md) retains the accepted global-storage differential in `results/p-local-arithmetic-global-kvm-20261008.tar.gz`, the local-exchange differential in `results/p-local-exchanges-kvm-20261008.tar.gz`, and the packed-stack rejection in `results/p-local-arithmetic-packed-kvm-20261008.tar.gz`: `misaligned stack access off -15+0 size 8`. The stock verifier was unchanged. The first exchange image lacked descriptors, a separate failure retained in `results/p-local-exchanges-missing-descriptor-20261008.tar.gz`.
+On 2026-10-08 [52cfe45b](https://github.com/eunomia-bpf/ebpfos/commit/52cfe45b) removed natural-alignment requirements from local unlocked 32/64-bit XADD and CMPXCHG lifting. The instruction descriptors check the actual read/write span. The P archive retains the accepted global-storage differential in `results/p-local-arithmetic-global-kvm-20261008.tar.gz`, the local-exchange differential in `results/p-local-exchanges-kvm-20261008.tar.gz`, and the packed-stack rejection in `results/p-local-arithmetic-packed-kvm-20261008.tar.gz`: `misaligned stack access off -15+0 size 8`. The stock verifier was unchanged. The first exchange image lacked descriptors, a separate failure retained in `results/p-local-exchanges-missing-descriptor-20261008.tar.gz`.
 
 ## Checked byte offsets can lose atomic alignment
 

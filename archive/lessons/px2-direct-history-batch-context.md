@@ -43,7 +43,7 @@ Holding the callee and scratch fixed removes some confounds cheaply, but does no
 
 ## Decision and rule location
 
-[Design Measurement](../../docs/design.md) owns native comparisons and measured performance claims. The [retained full report](../history/2026-10-10-proto-native-direct-history-rounds.md) describes complete batches and within-mode paired comparisons. No product dispatch or verifier rule changed.
+[Design Measurement](../../docs/design.md) owns native comparisons and measured performance claims. The retained full report describes complete batches and within-mode paired comparisons. No product dispatch or verifier rule changed.
 
 ## Notice it early
 

@@ -13,7 +13,7 @@ like any other and can go stale. Read-only; no experiment rerun, no rebuild.
 | group | macros | result |
 |---|---:|---|
 | `\Real*` (final application table, includes `\RealBuild*`) | 47 | all reproduce from `nginx-1950`, `postgres-1951`, `redis-1952` pairs, meminfo, and `compilation-2094` summary |
-| `\Quiet*` | 24 | compile/library from job 1629; nginx/pg/redis from the cohorts this lane ran |
+| `\Quiet*` | 24 | compile/library from job 1629; nginx/pg/redis from the cohorts this workstream ran |
 | `\Site*` | 24 | all consistent; the OOM count is 7 children + the tracer; 12 numerical checks |
 | `\Rule*` | 9 | 102 transactions (all rc 0), 6 arms, load 8.25–11.01, six rates |
 | `\Option*` | 9 | recomputed independently from `combinations.csv`; 2089 + 9 = 2098 |
@@ -25,7 +25,7 @@ like any other and can go stale. Read-only; no experiment rerun, no rebuild.
 
 Three defects found, all fixed:
 
-1. **A real LaTeX defect of this lane's own making**: nine macros were named
+1. **A real LaTeX defect of this workstream's own making**: nine macros were named
    `\Ext4Switch…` and `\Ext4Upstream…`. A TeX control word is letters only, so
    `\Ext4UpstreamHttpThroughput` parses as `\Ext` followed by the text
    `4UpstreamHttpThroughput`, and the paper would not have compiled. Renamed to

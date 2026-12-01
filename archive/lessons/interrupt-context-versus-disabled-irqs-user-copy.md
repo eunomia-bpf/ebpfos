@@ -20,7 +20,7 @@ Reusing the helper is compact and stock-admissible for these task observations, 
 
 ## Decision and rule location
 
-[Design Execution contexts](../../docs/design.md) owns task/interrupt/NMI distinctions and [user-copy idiom](../history/idioms/user-copies.md) owns byte/error preservation. Linux's helper contract remains in [bpf_trace.c](../../kernel/kernel/trace/bpf_trace.c); the prototype changes no product, helper or verifier policy. The existing [kernel-destination lesson](user-write-helper-kernel-destination.md) is a different address-space mismatch. [AGENTS.md](../../AGENTS.md) owns actual execution attribution.
+[Design Execution contexts](../../docs/design.md) owns task/interrupt/NMI distinctions and [user-copy idiom](../history/idioms/user-copies.md) owns byte/error preservation. Linux's helper contract remains in [bpf_trace.c](../../kernel/kernel/trace/bpf_trace.c); the prototype changes no product, helper or verifier policy. The existing [kernel-destination lesson](user-write-helper-kernel-destination.md) is a different address-space mismatch. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns actual execution attribution.
 
 ## Notice it early
 

@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-tagged-source-join-20261007.tar.gz (record)](../../archive/history/data/v-tagged-source-join-20261007.tar.gz.md), `results/v-tagged-units-repeat`, `results/v-tagged-private-units-repeat`, `results/v-tagged-readers-repeat`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-tags).
+Full technical record and rounds.

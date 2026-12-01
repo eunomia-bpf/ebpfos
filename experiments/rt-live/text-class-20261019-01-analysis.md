@@ -56,7 +56,7 @@ PoC5 and the broader mutable-worker/IRQ/lifetime compatibility scope ofPoC6
 remain unaccepted. Complete pipe/allocation units remain unaccepted. The
 bounded distinct getgroups implementation result is unchanged. The next scoped
 class is the17 current runtime missing-registration refusals;no waiting on
-another lane or weakening an entry contract is a repair. Completed owned
+another workstream or weakening an entry contract is a repair. Completed owned
 intermediates/raw retire after this analysis andits extracts are pushed.
 
 Publication:the pre-admission audit/shared tool builder is pushed in df61b10c1.

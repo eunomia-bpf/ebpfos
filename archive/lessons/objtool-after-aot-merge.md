@@ -19,7 +19,7 @@ unresolved call relocations in its dynamic output. Reusing the existing
 target's relocation table fixes the executed call without changing code.
 
 The failures and repairs are in `results/aotlink-a2/metadata-*.log` and
-`focused-objtool*.log`. [AGENTS.md](../../AGENTS.md) owns the evidence and
+`focused-objtool*.log`. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the evidence and
 static-checking rules; [the AOT tools](../../tools/aot/README.md) own this link.
 
 The larger October 29 A2 link exposed native `.discard.annotate_insn` entries

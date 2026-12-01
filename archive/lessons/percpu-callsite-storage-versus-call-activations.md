@@ -20,7 +20,7 @@ Keeping temporary storage in each call frame preserves source activation lifetim
 
 ## Decision and rule location
 
-The historical compiler chose per-CPU portal and caller globals. The claim of preserved nesting remains unestablished for overlapping activations; no dedicated successful control was recovered in these patches. Today's [Design Compilation and component field ownership](../../docs/design.md) requires source-faithful lifetime lowering, with the runtime itself compiled. [AGENTS.md safety invariant](../../AGENTS.md) keeps stock budgets unchanged. This lesson records the open compiler obligation rather than authorizing the retired private executor or extra native storage policy.
+The historical compiler chose per-CPU portal and caller globals. The claim of preserved nesting remains unestablished for overlapping activations; no dedicated successful control was recovered in these patches. Today's [Design Compilation and component field ownership](../../docs/design.md) requires source-faithful lifetime lowering, with the runtime itself compiled. [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps stock budgets unchanged. This lesson records the open compiler obligation rather than authorizing the retired private executor or extra native storage policy.
 
 ## Notice it early
 

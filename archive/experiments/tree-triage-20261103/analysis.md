@@ -2,7 +2,7 @@
 
 ## Question and setup
 
-Which drafts can enter reproducible main without taking active lanes' work?
+Which drafts can enter reproducible main without taking active workstreams' work?
 This inspection runs in the original yunwei356/ebpfos-dev shared checkout.
 The initial observation was main at 2f6a2eedad. No branch, worktree, clone,
 design edit, whole-image run or coverage measurement is made by TREE.
@@ -50,10 +50,10 @@ REVIEW-053/056/057/054 are excluded from duplicate implementation.
 
 ## Limits
 
-The tree is not clean while active lane drafts remain. Focused host passes do
+The tree is not clean while active workstream drafts remain. Focused host passes do
 not establish a clean-commit rung result. Existing raw records may have been
-retired by other lanes; absence is recorded rather than replaced by invented
-execution. Final numbers still need the owning rung/measurement lane to run
+retired by other workstreams; absence is recorded rather than replaced by invented
+execution. Final numbers still need the owning rung/measurement workstream to run
 from one clean commit after the owner handoffs close.
 
 ## Source population dependency closure
@@ -69,7 +69,7 @@ staging the recent LINK caller edits. Historical source-populations results
 record Native and verified KVM passes on 2026-10-30. Its prepared layout-inputs
 and source image are absent today; TREE claims no fresh KVM execution and no
 whole-image or live-heap result. The same real KVM test/preparation sources are
-retained for the owning lane's existing mechanism path.
+retained for the owning workstream's existing mechanism path.
 
 ## Kernel linker draft already consumed by rung builds
 
@@ -158,7 +158,7 @@ their deletion and no additional tests or modules are added.
 
 The transient stale staged test entries observed after TESTCUT have cleared
 through the owner path without TREE altering any foreign index entry. The
-current working-tree difference is back to the active lanes' recent drafts.
+current working-tree difference is back to the active workstreams' recent drafts.
 
 ## Further retired compiler fixtures
 
@@ -215,13 +215,13 @@ The two old controller expectations now require -EOPNOTSUPP while retaining
 the errno EOPNOTSUPP checks. fba3b4efa4 pushes that two-line fixture repair
 separately; every existing KVM check still executes.
 
-Heavy compilation/linking followed the operator's memory condition. The
+Heavy compilation/linking followed the maintainer's memory condition. The
 existing TREE process paused only its own make schedulers when shared memory
-fell below12GiB, then resumed at20GiB; no other lane was interrupted. All build
+fell below12GiB, then resumed at20GiB; no other workstream was interrupted. All build
 and fixture outputs are private scratch, not new retained runtime configuration.
 Concurrent CODEGEN JIT draft bytes are recorded. This focused result does not
 establish a clean-commit final measurement or validate AUTOBIND=y's old cache
-assertion; final numbers still require owner commits and the measurement lane.
+assertion; final numbers still require owner commits and the measurement workstream.
 
 ## REVIEW-058 completed with the same real fixture
 
@@ -287,12 +287,12 @@ The Workspace and compiled cache survived. Older complete image artifacts
 remain the prior058 result and are not evidence for the new decoder.
 
 Only TREE's own make schedulers were paused/resumed as memory changed; no
-other lane process or resource setting was altered. One same-command cached
+other workstream process or resource setting was altered. One same-command cached
 link retry began after a fresh17GiB headroom observation. Initial and retry
 logs remain separate. An absent optional /usr/bin/time launcher started no
 build; it was removed without installing anything or changing compiler flags.
 
-Resource-owning lanes: please use this same-window evidence when coordinating
+Resource-owning workstreams: please use this same-window evidence when coordinating
 ongoing heavy work; no new concurrency policy or forced interruption is added.
 Final decoder execution and pin remain pending until the new build and KVM
 actually complete. This record does not promote the previous image or a
@@ -330,7 +330,7 @@ substituted for these. This is focused shared-tree evidence with concurrent
 CODEGEN draft captured, not clean-commit final measurement.
 
 TESTCUT d5724826bb supersedes REVIEW-039 by removing the duplicate guest
-test (the helper-only source still exists), and059 by removing its old file. Other recent lane drafts remain owned and protected.
+test (the helper-only source still exists), and059 by removing its old file. Other recent workstream drafts remain owned and protected.
 
 ## Final observation and handoff
 
@@ -359,9 +359,9 @@ used by passing rungs; final numbers must then come from one clean commit.
 Focused host/KVM passes here are not final whole-image or coverage acceptance.
 
 
-## Coordinator follow-up: REVIEW-047/048/049/055
+## Maintainer follow-up: REVIEW-047/048/049/055
 
-The coordinator approved these four candidates after the initial triage. LIVE owns
+The maintainer approved these four candidates after the initial triage. LIVE owns
 045, 046 and 050; TREE leaves them alone. TESTCUT has stopped. This follow-up
 preserves the existing collected cases and the 300-host-test ceiling.
 
@@ -431,7 +431,7 @@ Python-driver paths in tests/compiler/cases.json, collected 230 host cases. The
 compiler directory contains 57 lit cases, giving 287 total, below 300. The raw
 collection header originally mislabeled the ignored-driver count as 57; that
 explanatory header is corrected to 47 (pytest output is unchanged). Relative to
-the operator's 286 baseline, the extra case is the preserved VERIFIER
+the maintainer's 286 baseline, the extra case is the preserved VERIFIER
 `test_variable_parameter_extents_preserve_entry_effects` draft. None of the three
 landed candidates adds a collected case or changes lit registrations. The full
 suite was not run, and this count is not a claim that all tests pass.
@@ -447,11 +447,11 @@ execution is claimed.
 The fresh status snapshot expands untracked directories and includes dirty kernel
 sources: 137 files, all modified within 24 hours, with no newly old orphan. Each
 path's mtime, last path commit and owner inference is appended to decisions.csv.
-Recent mtime is the operator's preservation boundary, not proof of original draft
+Recent mtime is the maintainer's preservation boundary, not proof of original draft
 age. Where current authorship cannot be established, the recorded last path owner
 is historical evidence, explicitly distinct from a confirmed current writer.
 PERF, REPRO and paper artifacts use their owning path; remaining owners should
-commit their validated drafts through their own lanes. TREE does not alter these
+commit their validated drafts through their own workstreams. TREE does not alter these
 recent foreign files or claim that the shared checkout is clean.
 
 REVIEW-005: the old /var/tmp/orgt-test-tools/whole_kernel-split no longer exists.
@@ -496,7 +496,7 @@ unrelated KVM run was added. Raw reachability and input metadata:
 results/tree-triage-20261103/deadcode-followup/.
 
 
-REVIEW-042 landed as 8d9d509b6f using the coordinator-approved saved-export
+REVIEW-042 landed as 8d9d509b6f using the maintainer-approved saved-export
 alternative. Current jit.finish calls merge_native, which consumes the actual
 native payload and marks its section kind zero. Final relinking now retires the
 transport section by its whole name regardless of legacy PROGBITS contents.
@@ -686,7 +686,7 @@ allocated bytes (about 1.10 GiB). Small configs, source/LLVM inputs, expected ID
 actual module BTF, commands, failure and passing guest receipts remain under
 results/tree-triage-20261103/review-019/. Shared callback-context inputs and all
 foreign builds remain. No TREE jobs are left running; owned implementation paths
-are committed and pushed. The final source state still contains foreign lane drafts.
+are committed and pushed. The final source state still contains foreign workstream drafts.
 
 
 The next TREE continuation refresh at 2026-11-03 15:44 UTC finds 135 expanded
@@ -789,7 +789,7 @@ metadata must also be resolved. A concrete preservation decision is
 component_link/test_native_argument_requirements.cpp: REVIEW-019 actually used
 its 24 header controls in this session. It remains a current manual validator
 despite old mtime and no registration. Further candidate checks include those
-actual current-lane command inputs; no registration-only deletion rule is adopted.
+actual current-workstream command inputs; no registration-only deletion rule is adopted.
 
 Two closed standalone groups landed: b2316a7752 removes record_writer_fixture,
 record_writer_runner, scalar_object_fixture and scalar_object_readers (four
@@ -836,7 +836,7 @@ b4dfc3dea6 removes runtime/tests/fixture_driver.h, 54 lines and 2199 bytes.
 The sole fixtureCases template has no current include/instantiation. Its eight
 experiment client includes/calls were removed in 3bb6ad911b; the advertised
 tools/rt.py run command is absent from the current catalog. Actual known recipe
-and active-lane metadata searches found no caller. The source was rechecked
+and active-workstream metadata searches found no caller. The source was rechecked
 clean HEAD-equal and old immediately before deletion. Independent template/source
 review passed; no new test or runtime execution is claimed. Raw:
 deadcode-fixture-boundary/.
@@ -857,7 +857,7 @@ duplicates and historical status references, rather than 146 unique active
 producers; traversal visited 218 paths, read 205 text recipes/scripts and skipped
 thirteen large non-producer catalogs/outcomes/export manifests. The exact list and
 skip limits are retained under deadcode-production/current-recipe-*.txt. Latest
-plain active-lane command logs and processes were also checked. The C++ agent
+plain active-workstream command logs and processes were also checked. The C++ agent
 reuses those same 205 files for its thirteen deleted harnesses; no concrete
 selected regeneration recipe requiring them was found. Generic emitted root/packet
 names alone are not unique producer identity. This is a conservative known-recipe
@@ -875,7 +875,7 @@ beyond 063 was present at the last queue refresh.
 
 
 The remaining cold standalone-main frontier was checked against working and
-indexed full/bare/dash aliases, paired Python drivers, current lane commands,
+indexed full/bare/dash aliases, paired Python drivers, current workstream commands,
 205 selected canonical recipes and active processes. Historical CSV provenance
 was distinguished from executable callers; ambiguous bodies, manual validators
 and generation counterparts remain. No registered test or implementation API
@@ -892,7 +892,7 @@ b8ee0c7843 removes the cold-scalar-abi group: 4 files, 363 lines, 20781 bytes; p
 
 a16c00daf9 removes the pointer-source group: 6 files, 270 lines, 14953 bytes; proof in `results/tree-triage-20261103/deadcode-remaining/groups/pointer-source.json`. No registered test removed.
 
-New coordinator approvals at 2026-11-03T17:58:56.159438+00:00: REVIEW-062 explicitly transfers the coherent scoped-function flag retirement to TREE; its ten source/client paths were clean before editing, the unrelated kernel function_entry_slots.h draft remains untouched. Existing component-version host controls pass six cases; fresh-kernel KVM is still pending. REVIEW-064 overlaps LIVE source_bindings.h drafts; LIVE should place the transparent anonymous-path helper beside its owning ordinal minting and call it from binding_domains. BACKLOG-003 overlaps LINK section-metadata KVM drafts; LINK should connect device-table symbol choice to actual prepared inputs/current recipe, preserving the device-table KVM coverage. These are concrete approved owner handoffs, not permission requests. BACKLOG-001/002 are under current VERIFY-overlap inspection; BACKLOG-004 uses the existing native-slot module and existing tests.
+New maintainer approvals at 2026-11-03T17:58:56.159438+00:00: REVIEW-062 explicitly transfers the coherent scoped-function flag retirement to TREE; its ten source/client paths were clean before editing, the unrelated kernel function_entry_slots.h draft remains untouched. Existing component-version host controls pass six cases; fresh-kernel KVM is still pending. REVIEW-064 overlaps LIVE source_bindings.h drafts; LIVE should place the transparent anonymous-path helper beside its owning ordinal minting and call it from binding_domains. BACKLOG-003 overlaps LINK section-metadata KVM drafts; LINK should connect device-table symbol choice to actual prepared inputs/current recipe, preserving the device-table KVM coverage. These are concrete approved owner handoffs, not permission requests. BACKLOG-001/002 are under current VERIFY-overlap inspection; BACKLOG-004 uses the existing native-slot module and existing tests.
 
 8a463f28d5 removes asm-frames: 3 files, 323 lines, 19641 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/asm-frames.json`.
 
@@ -981,12 +981,12 @@ The remaining production-source frontier is closed through seven source-only com
 These21 files total1757 lines/93325 bytes. Nine have exact TESTCUT deleted
 source-build/catalog/Python/lit callers; two named LLVM parsing-only passes lost
 the old whole_kernel/run.py build/pipeline in de120ad550. Ten other standalone
-commands have current-negative source/config/manual/canonical/lane/process closure;
+commands have current-negative source/config/manual/canonical/workstream/process closure;
 no deleted caller is invented for them. The scans distinguish actual invocations
 from dated experiment prose, command outputs listing archives, raw source grep
 results and unrelated guest CSV labels. Full/bare/dash paths, actual named pass
 selectors and untracked current source were included. The bounded known corpus
-contains205 canonical text recipes and1104 selected lane text records, not every
+contains205 canonical text recipes and1104 selected workstream text records, not every
 possible external archive. Current code-map has no exact removed-module rows.
 
 f242c5bba0 then removes178 lines/10568 bytes from record_calls.h after its sole
@@ -1054,10 +1054,10 @@ does not claim a verifier/KVM execution or change production behavior.
 System Python lacks pytest in this invocation. The existing TEST virtualenv
 completes collection without modification:232 host nodes plus58 lit files
 (both configured suffixes), total290<=300. One registered unit is added under
-the coordinator's explicit restoration approval. Only TREE's3,864,831-byte
+the maintainer's explicit restoration approval. Only TREE's3,864,831-byte
 private /var/tmp/tree-review073 output is removed after jobs finish and active
-path checks pass; TEST's virtualenv and every other lane's scratch stay intact.
-Per the coordinator's new cadence, this commit lands only REVIEW-073 and ends
+path checks pass; TEST's virtualenv and every other workstream's scratch stay intact.
+Per the maintainer's new cadence, this commit lands only REVIEW-073 and ends
 the turn. Other approved rows remain for subsequent turns.
 
 BACKLOG-007 puts Linux's export-record section identity in the existing
@@ -1066,7 +1066,7 @@ streamer and both native-version ELF checks call it. All three predicates still
 mean exact .export_symbol equality; null-section behavior, SHF_ALLOC, section
 size/isText and initcall/static-call/tracepoint exceptions remain unchanged.
 All three paths were clean before editing. The shared header's recent REORG
-commit has no pending draft; the coordinator explicitly assigned this row to
+commit has no pending draft; the maintainer explicitly assigned this row to
 TREE, and no LIVE-owned path is changed. Two required includes and the shared
 predicate add six net production lines, with no new runtime path or test node.
 
@@ -1083,12 +1083,12 @@ extractor; the build and source-equivalence checks are reported separately.
 Independent review of the exact frozen three-file diff passes with no blockers.
 
 Available memory is checked via free -g immediately before the guest and must
-meet the operator's12GiB requirement. Raw outputs, exact guest files/launch and
+meet the maintainer's12GiB requirement. Raw outputs, exact guest files/launch and
 frozen patch remain under results/tree-triage-20261103/backlog007. After every
 job completes and no active path users remain, only this row's private
 /var/tmp/tree-backlog007 directory is deleted; cleanup.json records its size.
-No other lane's scratch is removed. This row adds zero registered tests; the
-preceding REVIEW-073 collection remains290. Per coordinator cadence, this
+No other workstream's scratch is removed. This row adds zero registered tests; the
+preceding REVIEW-073 collection remains290. Per maintainer cadence, this
 commit lands only BACKLOG-007 and ends the turn.
 
 REVIEW-067 reuses component_link::sourceRecords in object_roots::description,
@@ -1124,9 +1124,9 @@ input bitcode/C, guest files, logs and frozen patch remain under review067/.
 free -g is read immediately before the guest, waiting for12GiB available when
 necessary. After all jobs finish and active-path checks find no user, only this
 row's /var/tmp/tree-review067 scratch is deleted; cleanup.json records the size.
-Other lanes' scratch, prepared inputs and TEST virtualenv remain untouched.
+Other workstreams' scratch, prepared inputs and TEST virtualenv remain untouched.
 This row adds zero registered tests; the preceding collection remains290.
-Per coordinator cadence, this commit lands only REVIEW-067 and ends the turn.
+Per maintainer cadence, this commit lands only REVIEW-067 and ends the turn.
 
 
 ### REVIEW-065: one Boolean debug representation rule
@@ -1234,7 +1234,7 @@ stack/frame registers, mapped GPRs, aligned frames and vector/x87 cases. This
 is the existing trusted native-sequence execution path: ordinary-tier refusals
 remain, and no whole-image result, new static admission or arbitrary Linux
 workload result is claimed. KVM waited inside the turn while shared available
-memory was below 12 GB and starts after a 14 GB observation; another lane's
+memory was below 12 GB and starts after a 14 GB observation; another workstream's
 large guest and scratch were left untouched.
 
 Fresh final collection remains 232 host pytest plus 58 lit, total 290. This row
@@ -1365,7 +1365,7 @@ terminal. No foreign scratch is removed.
 
 Corrected rung3 A is still stopped/pending and rung4 A is active. Their shared
 census/export/source_imports/whole_image/runtime-aot producer paths are left
-unchanged under the operator's freeze. Next candidates remain the approved
+unchanged under the maintainer's freeze. Next candidates remain the approved
 missing-check rows083-086, followed by092/093 and duplicates when eligible.
 
 ## REVIEW-086: register the live assembly-effect and union-span checks
@@ -1438,7 +1438,7 @@ instruction execution, new whole-image acceptance or six-number measurement.
 
 Collection passes232 host pytest plus60 lit, total292. This adds one lit case,
 restores196 historical harness lines plus3 RUN lines, and changes no production
-file. A broad read-only whitespace diagnostic encountered another lane's dirty
+file. A broad read-only whitespace diagnostic encountered another workstream's dirty
 tools/aot/test_census.py EOF blank line; it is left untouched. The focused
 owned-path diff check passes. Protected census/export/source_imports/
 whole_image/runtime-aot producer code remains deferred while corrected rung3 A
@@ -1489,7 +1489,7 @@ Raw commands, source inputs and guest receipts remain only under
 analysis/CSV extract is pushed, then are retired. All own jobs are terminal and
 private use is below15GiB; no large output grows the near-full /workspaces volume.
 No foreign scratch is removed. Next missing-check row is083, then092/093 and
-eligible duplicates under the operator's order.
+eligible duplicates under the maintainer's order.
 
 ## REVIEW-083: restore original source-address and writer checks
 
@@ -1576,7 +1576,7 @@ gaps still propagate to unknown. This step removes only the measure-side
 re-evaluation proposed by092 and does not claim the producer's retention policy
 is gone. Return that remaining producer policy to LIVE through the commit;
 no running source producer is edited. Corrected rung3 A is pending while rung4
-A/B pass, so the operator's protected producer paths remain deferred.
+A/B pass, so the maintainer's protected producer paths remain deferred.
 
 Focused before/after, all19 host cases, actual KVM and code-scope self-review
 pass. Production net -2 lines; no new test method or registration. Collection
@@ -1629,7 +1629,7 @@ Private logs, Python payload and KVM receipts stay under
 /var/tmp/tree-review093 until the analysis and CSV extract are pushed, then
 are retired. Own jobs are terminal; no large /workspaces output or foreign
 scratch removal. Next is the smallest eligible approved duplicate row;
-frozen producers and other lanes' dirty files remain deferred.
+frozen producers and other workstreams' dirty files remain deferred.
 
 REVIEW-093 publication correction:97c47c55ef normalized one historical
 REVIEW-065 results-row CRLF while updating the owned CSV. A forward-only
@@ -1771,7 +1771,7 @@ guest markers and parameter decorations are exactly preserved; no new host
 case and prior observed budget294 is not increased. No full make test or
 full collection replay. Source-scope self-review and focused diff-check pass.
 Corrected rung3 A still has no terminal receipt in the observed functions.md;
-protected producer rows remain deferred and other lanes' drafts untouched.
+protected producer rows remain deferred and other workstreams' drafts untouched.
 
 Private compilers' outputs, diagnostics and KVM receipts stay under
 /var/tmp/tree-backlog033 until this analysis and CSV extract are pushed, then
@@ -1795,7 +1795,7 @@ tests/test_build_scripts.py gives3 passed/1 deselected in1.31s. After deletion,
 the complete file gives3 passed in1.23s. The retained function and decorator
 ASTs are exactly identical. They exercise both scripts' fresh config, retained
 config, explicit EXTRA_CONFIG, unchanged no-extra repeat, one base defconfig,
-image output, lane roots and environment overrides.
+image output, workstream roots and environment overrides.
 
 Net -47 test lines; no production, build-script or configuration change.
 No new host test; the removed case is guest-marked, so the prior observed294
@@ -1851,7 +1851,7 @@ shared predicate replaces both local expressions with calls. No test source
 or registration changes; no new host case and prior observed budget294 is
 not increased. Only the two clean headers and TREE's existing records are
 submitted. Corrected rung3 A remains pending in the observed functions.md,
-so protected producer rows stay deferred; other lanes' drafts are preserved.
+so protected producer rows stay deferred; other workstreams' drafts are preserved.
 
 Private failed/passing diagnostics, built tools and guest receipts remain
 under /var/tmp/tree-review094 until this analysis and CSV extract are pushed,
@@ -1899,7 +1899,7 @@ under tools/runtime/tests. Production net -3 lines, no test/registration change
 and prior observed host budget294 is not increased. Only the two clean
 nominated headers and TREE's existing records are submitted. Corrected rung3
 A remains pending in the observed functions.md; protected producer rows and
-other lanes' dirty files remain deferred.
+other workstreams' dirty files remain deferred.
 
 All own jobs terminal. Private diagnostics, snapshots, tool outputs and guest
 receipts remain under /var/tmp/tree-review095 until this analysis and CSV
@@ -1940,11 +1940,11 @@ No new module, test, config, limit or registration; prior observed host budget
 294 is not increased by this row. Only the two clean nominated headers and
 TREE's existing records are submitted. No full make test or whole-image run.
 
-The current functions.md records corrected rung3 cancelled by coordinator,
+The current functions.md records corrected rung3 cancelled by maintainer,
 with retained Native36/AOT50 A/B standing; rung4 A/B remains passed. Cancellation
 is not claimed as a new corrected A pass. This step touches none of the
-operator's originally protected producer paths; those rows remain for later
-status/ownership checks. Other lanes' dirty files are untouched.
+maintainer's originally protected producer paths; those rows remain for later
+status/ownership checks. Other workstreams' dirty files are untouched.
 
 Own jobs are terminal. Private sources, logs, captured tools and guest receipts
 stay under /var/tmp/tree-review089 until this analysis and CSV extract are
@@ -1964,7 +1964,7 @@ integration, program refusal or test registration is introduced.
 Trimming must not turn a previously accepted whitespace-only line into a new
 empty-list rejection. The three line-based consumers therefore drop their
 empty-set refusal; their existing stream-error handling remains. This is a
-relaxation under the operator's no-new-check direction. The disconnected
+relaxation under the maintainer's no-new-check direction. The disconnected
 `task_routes.cpp` source uses the same reader, but is not certified buildable:
 its pre-existing include of `effects/source_effects_core.h` fails after NORULE
 moved that checker into `verifier/` in e86f963212. No build, test or current
@@ -1974,7 +1974,7 @@ checker or connect verifier/ to repair that retired source.
 Code and the experiment-only driver/fixtures were committed before execution
 (a9d4d365f5, 3a1688b7d2 and d6a893598d); the retry uses the committed
 `review091.py`, `review091.cpp` and `review091.ll` beside this analysis.
-Generated outputs stayed under the lane's `/var/tmp/tree-review091` data root.
+Generated outputs stayed under the workstream's `/var/tmp/tree-review091` data root.
 The shared builder `tests.toolchain.build` built the actual callers; no private
 compiler recipe or inline experiment job was used.
 
@@ -1999,7 +1999,7 @@ The LLVM fixture deliberately has no eligible ABI rewrite: the actual CLI
 runs establish successful empty-inventory handling and valid bitcode, not a
 new ABI transformation result. The KVM run executes metadata/compiler tools;
 it is not a BPF load, kernel publication, whole-image A/B result or measurement.
-No registered pytest/lit case was added. Other lanes' drafts, protected AOT
+No registered pytest/lit case was added. Other workstreams' drafts, protected AOT
 producer paths, design files and NORULE deletions remain untouched. Raw outputs
 may retire after this extract is published; the committed driver reproduces
 the focused check through the existing builders and guest module.
@@ -2161,7 +2161,7 @@ uses the existing BusyBox cmp to compare all original rows. After data has31
 rows, before24; every new row ends in1. Both numeric fields are preserved even
 with empty name fields and zero or128-bit constants, so the getter adds no
 hidden name/range policy. No inline experiment program or scratch script is
-used; generated data remains in the lane's private root.
+used; generated data remains in the workstream's private root.
 
 This qualifies metadata field reading and the existing Native binding/address
 matrix in a real guest. It is not a BPF load, JIT execution, whole-image A/B
@@ -2224,7 +2224,7 @@ The approved duplicate still exists in both image build scripts: output-root
 selection/normalization, fresh base configuration, base fragments versus only
 explicit EXTRA_CONFIG on reuse, and olddefconfig. Source5e9d65be35 moves that
 one policy to a sourced helper in the existing tools/aot module. The row's
-suggested scripts/kernel-config.sh location is adapted to the operator's
+suggested scripts/kernel-config.sh location is adapted to the maintainer's
 current reusable-code-under-tools/runtime instruction. Both entry scripts call
 it with their original base and fragments. The helper returns the existing OUT
 and fresh state; BusyBox's original fresh-config warning remains in its caller.
@@ -2242,7 +2242,7 @@ The KVM driver stages the actual shell scripts, actual upstream merge_config,
 actual GNU utilities and the committed fixture. Each version executes ten real
 script calls across the two bases, preservation of a caller-added option,
 explicit fragment merge, no-extra reuse, relative output normalization and
-lane-derived default roots. Eight configuration/call-record products compare
+workstream-derived default roots. Eight configuration/call-record products compare
 byte-for-byte across the old and shared implementations.
 
 | Focused result | Observation |
@@ -2399,7 +2399,7 @@ Reproduce with the existing host component test under --noconftest, then the
 committed section runner --mode after --test component and a private --output.
 Before/after roots under /var/tmp/tree-review098 retain separate actual outcomes
 and raw guest receipts. Their data may retire after this extract is pushed;
-retained SECTION inputs and other lanes' scratch stay untouched.
+retained SECTION inputs and other workstreams' scratch stay untouched.
 
 ## BACKLOG-038: native function-provider assembly separation
 
@@ -2457,7 +2457,7 @@ private EBPFOS_TEST_TOOLS root. Its docstring now describes selection without
 claiming that no KVM regression was added. Each long guest job is invoked
 separately; only completed runs with actual receipts are reported. Raw data is
 under /var/tmp/tree-backlog038 and may retire after this extract is pushed.
-Retained inputs and other lanes' scratch stay in place. No full make test,
+Retained inputs and other workstreams' scratch stay in place. No full make test,
 Source replay, kernel build or measurement is run.
 
 ### BACKLOG-019 — one BPF instruction-length walk

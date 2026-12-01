@@ -2,7 +2,7 @@
 
 Source baseline: parent gitlink `kernel` = `2400d1dfff70` (Linux 7.1.8
 lineage). All `kernel/...:line` references below refer to that pinned commit,
-not the concurrently changing submodule checkout. The operator's target is
+not the concurrently changing submodule checkout. The maintainer's target is
 [zero native C](user-instruction.md); the current, smaller acceptance bar is
 [L1–L3 component takeover](design.md) with measured verifier and KVM results
 ([algorithm](algorithm.md), [implementation](implementation.md)). **Assumption**
@@ -185,7 +185,7 @@ PC/SP and machine root can leave donor text/data.
 1. Donor Linux boots on the target x86_64 KVM/virtio machine and provides its
    upstream BPF verifier/JIT, memory allocator, hardware drivers and root
    executor. Inventory live functions, entries, state and machine effects;
-   classification alone is not execution evidence ([operator requirements](user-instruction.md)).
+   classification alone is not execution evidence ([maintainer requirements](user-instruction.md)).
 2. Compile unchanged Linux C to canonical BPF by the common LLVM passes;
    resolve imports by transitive C compilation, existing typed exports,
    KOperations, then counted transitional donor wrappers. Verify **every

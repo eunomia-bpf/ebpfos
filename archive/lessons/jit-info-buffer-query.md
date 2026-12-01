@@ -14,7 +14,7 @@ The [complete repaired `program_info` wrapper](https://github.com/eunomia-bpf/eb
 
 The [whole September 8 task record at 206f9faf](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c0f330eed51a8807a3f99d/docs/implementation.md) distinguishes the preceding v51 EFAULT, repaired v52 export and subsequent v53 layout-table/reader work. The [retained host summary](https://github.com/eunomia-bpf/ebpfos/blob/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b/results/section-call-repair-20260908T0215/summary.json) and [test log](https://github.com/eunomia-bpf/ebpfos/blob/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b/results/section-call-repair-20260908T0215/focused-tests.log) record 41 focused tests after the separate section-call repair; they are not 41 executions of the info-query failure. The v52 [status](https://github.com/eunomia-bpf/ebpfos/blob/0c0023ee66b1dd1cbc03cc3fe8bc87339a7b8f3b/results/upstream-jit-busybox-compiler-20260908-artifact-export-v52/status.txt) and whole serial retain an export pass, its artifact length/hash and donor assistance. This follow-up did not recover a v51 failing syscall log or execute a mock, host driver or guest. The [function-layout lesson](concatenated-jit-export-lost-function-layout.md) owns the separate export-description problem; repairing query buffers did not repair source closure or make concatenated native bytes publishable.
 
-On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+On 2026-10-10 the prototype/archive workstream recorded the following evidence. These are its reported observations; this lessons workstream did not rerun the experiment.
 
 A first `bpf_obj_get_info_by_fd` query returns translated and JIT lengths. If
 that same struct is reused with only a JIT buffer supplied, its nonzero
@@ -26,7 +26,7 @@ needed; this is API usage in the isolated prototype.
 Evidence: failed setup in `results/px3-bootstrap-20261010-01/`; successful
 query and KVM execution in `-02/`,
 `experiments/proto/archive/native-abi/bootstrap-precompiled/export.cpp`. Prototype scope remains
-in `AGENTS.md`.
+in `CONTRIBUTING.md`.
 
 The same API error occurred on 2026-10-05: [f5ed34d4](https://github.com/eunomia-bpf/ebpfos/commit/f5ed34d4) repaired the diagnostic program-map query by constructing a fresh `bpf_prog_info` requesting only map IDs, rather than retaining JIT output lengths from the first query. Its committed `bridge-run.c` preserves the exact separate structs. The associated four-vCPU KVM suite exercised two diagnostic providers in 8,000 ordinary compiled calls with no ordinary fallback or load/bind failure; it claimed zero BusyBox gain. Raw: `results/s-generated-bridge-20261005.tar.gz`. This earlier recurrence concerns stale in/out fields regardless of which optional buffer the caller wants; the native bridge itself is retired today.
 
@@ -50,7 +50,7 @@ Reusing structs saves a small amount of code but preserves unwanted in/out field
 
 ## Decision and rule location
 
-The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy. The September wrapper adopted fresh requests for owned buffers and the old exporter was retired; complete source-faithful compiled loading remains open. A successful query establishes the requested metadata/bytes, not verifier admission of omitted Linux code or live execution of the exported bytes. [Historical task scope](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c0f330eed51a8807a3f99d/docs/implementation.md).
+The existing rule remains in [CONTRIBUTING.md](../../CONTRIBUTING.md) (honest evidence and prototype scope) and [design.md](../../docs/design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy. The September wrapper adopted fresh requests for owned buffers and the old exporter was retired; complete source-faithful compiled loading remains open. A successful query establishes the requested metadata/bytes, not verifier admission of omitted Linux code or live execution of the exported bytes. [Historical task scope](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c0f330eed51a8807a3f99d/docs/implementation.md).
 
 Prototype work is listed in [implementation.md](../../docs/implementation.md); native/host controls do not establish compiled component execution.
 

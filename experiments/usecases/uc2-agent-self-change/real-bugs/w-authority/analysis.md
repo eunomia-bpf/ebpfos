@@ -33,7 +33,7 @@ All four unchanged upstream BPF selftests remain refused by the actual verifier:
 
 Admission catches modeled bugs, not malice. Logic errors can remain admitted; locking and lifetime defects beyond the model can also remain admitted. A rejection due to an import, contract, ABI or representation limit is not a defect catch. Trusted/JIT export is not safe admission. Pair-relative effects are not proof that every historical fix applies cleanly to the running image. The pairs are projected C changes under the retained configuration, not clean historical kernel builds.
 
-The two benchmarks use different retained images, held fixed within each comparison. Their absolute counts and other lanes' class gains are not additive. This is no new whole-image verified-share measurement, and tools.eval measure was not run. Job durations are not steady-state or proposal-to-active costs.
+The two benchmarks use different retained images, held fixed within each comparison. Their absolute counts and other workstreams' class gains are not additive. This is no new whole-image verified-share measurement, and tools.eval measure was not run. Job durations are not steady-state or proposal-to-active costs.
 
 The focused host transport control passes (1 test, 6.02 seconds). No test function or unsafe source is added. Superseded owned link intermediates, cache fixtures and the completed source diagnostic reclaimed 525,721,600 allocated bytes (535,506,921 logical bytes). Current images, named inputs and active jobs were preserved.
 

@@ -48,5 +48,5 @@ exact executed sources/runner, optimized IR, objects/symbols/disassembly, caller
 byte comparisons, loader builds, KVM serial/archive, complete verifier logs,
 every native comparison/summary. Canonical image/library read in place;
 no IR/BTF/image copy or whole-image batch.
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-repeated-loop-calls-rounds.md).
+Full report/reproduction.
 [Preservation audit](../../../../../results/docs-cleanup-repeated-loop-calls-20261010.tar.gz).

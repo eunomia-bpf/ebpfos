@@ -9,7 +9,7 @@ The frozen runtime includes9afbd655f. Source hashes match the pinned kernel;
 old configured Kbuild flags and the source frontend are recorded in raw receipts.
 An attached setup was interrupted before a source command or guest; the resumed
 setup preserves it and uses the preceding pushed3552-name frozen baseline,
-not a fresh census of concurrent lane changes.
+not a fresh census of concurrent workstream changes.
 
 All65 names use the public `tools/rt.py source --component-closure --through run`
 interface. **39 compile,12 completely admit,7 prepare,5 link.** Pipe accounts

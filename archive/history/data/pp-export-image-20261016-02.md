@@ -1,6 +1,6 @@
 # pp-export-image-20261016-02
 
-Recorded 2026-10-10 from `results/pp-export-image-20261016-02`. Run date 2026-10-16 (name); lane PP. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/pp-export-image-20261016-02`. Run date 2026-10-16 (name); workstream PP. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 
@@ -9,7 +9,7 @@ From [archive/experiments/pp-process-versions/exports-analysis.md](../../archive
 > The image adds the revised diagnostic consumer and header to the retained
 > native aggregate, freezing RT's previously published service sources. It
 > excludes concurrent newer entry-service changes and uses a retained C++ type
-> appender instead of another lane's live edits. All74,648 old seed records stay
+> appender instead of another workstream's live edits. All74,648 old seed records stay
 > identical; final linking changes four old DATASEC coordinates. All272 emitted
 > shared objects and write tables remain byte-identical after rebasing;11 source
 > bitcode files and all native entry addresses differ. Native function IDs remain

@@ -4,7 +4,7 @@ A memory-ordering test that never allows the weak outcome cannot distinguish a c
 
 ## What happened
 
-On 2026-10-10 [4f230e61](https://github.com/eunomia-bpf/ebpfos/commit/4f230e61) recorded the prototype lane’s result:
+On 2026-10-10 [4f230e61](https://github.com/eunomia-bpf/ebpfos/commit/4f230e61) recorded the prototype workstream’s result:
 
 The wake-only four-vCPU test observed no lost increments and no weak
 store-buffering outcomes, even without barriers. A common worker start
@@ -31,7 +31,7 @@ Wake-only tests are low effort and can falsely reassure. A common start plus a g
 
 ## Decision and rule location
 
-[Design P4/P7](../../docs/design.md) owns memory ordering and contexts; [AGENTS.md](../../AGENTS.md) keeps bounded observations distinct from proofs. This is a prototype control, not a new verifier or runtime rule.
+[Design P4/P7](../../docs/design.md) owns memory ordering and contexts; [CONTRIBUTING.md](../../CONTRIBUTING.md) keeps bounded observations distinct from proofs. This is a prototype control, not a new verifier or runtime rule.
 
 ## Notice it early
 

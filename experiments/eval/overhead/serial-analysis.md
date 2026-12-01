@@ -16,7 +16,7 @@ percentiles. The whole-session timer also includes process launch, termios,
 logging and cleanup. [Cases](serial-cases.csv), [case ratios](serial-case-ratios.csv).
 The Python host byte echo is orchestration; the benchmark is C. Emulated UART,
 interrupt delivery and host scheduling contribute substantially. Concurrent
-other-lane VMs were present on the shared host. These results are not a physical
+other-workstream VMs were present on the shared host. These results are not a physical
 UART benchmark, isolated CPU-throughput cost or a universal compiler penalty.
 
 A separate native/compiled pair adds the removable reservoir observer from

@@ -6,7 +6,7 @@ A Python entrypoint running as __main__ and a helper importing its file by modul
 
 On 2026-10-10 [0c524a8f](https://github.com/eunomia-bpf/ebpfos/commit/0c524a8f) found that WK’s timing helper imported a second `run` module with `CACHE = None`. It returned without consuming the queued single-pass marker. The repair passes the active module and resolves the existing watcher’s one-argument call to the matching `__main__`, retaining the in-flight compiler snapshot. Evidence: `results/wk-20261010T001808Z/benchmark-entrypoint-control.json.gz` and `test_cli_benchmark_uses_live_main_cache_instead_of_second_import` in [test_cache.py](../../tools/eval/whole_image/test_cache.py).
 
-This was a Python orchestration control. It establishes neither KVM admission nor completed whole-image timing; this lane did not rerun it.
+This was a Python orchestration control. It establishes neither KVM admission nor completed whole-image timing; this workstream did not rerun it.
 
 On 2026-10-10 [6e34a786](https://github.com/eunomia-bpf/ebpfos/commit/6e34a786), the terminal compilation cache was added while the sole CLI still held its earlier `compile_all` function. The replay helper now reloads orchestration only after the baseline completes, explicitly transfers the live cache/snapshot to the fresh runner, and transfers its final cache state back even on failure. Frozen compiler artifacts and pass order remain the replay inputs. Host coverage is `test_completed_cli_hands_snapshot_to_fresh_runner_and_recovers_its_state`; actual baseline-to-replay handoff remains pending. [Analysis/CSV](../history/wk-runs/wk-20261010T035509Z-terminal-reuse.md) and `results/wk-20261010T035509Z/terminal-compile-reuse/tests.txt.gz` retain 90 passing tests.
 
@@ -29,7 +29,7 @@ Importing the runner by name is convenient but duplicates state for a CLI entryp
 
 ## Decision and rule location
 
-The WK orchestration helper owns the live runner handoff; [AGENTS.md](../../AGENTS.md) owns honest evidence and resource discipline. [Design Measurement](../../docs/design.md) requires actual incremental operations and durations.
+The WK orchestration helper owns the live runner handoff; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence and resource discipline. [Design Measurement](../../docs/design.md) requires actual incremental operations and durations.
 
 ## Notice it early
 

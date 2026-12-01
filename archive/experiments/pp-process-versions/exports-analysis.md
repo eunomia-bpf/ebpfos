@@ -50,7 +50,7 @@ VMA-field policy, private unaligned/aligned medians are2.734/2.734ns compiled
 versus3.340/3.340ns native; shared medians are2.734/3.037ns versus3.037/3.037ns.
 Each cell has128 windows of1,024 calls through one loaded copy, including
 the loop. These are not individual-call tails, syscall costs or causal
-speedups; other lanes share the host. Native/compiled maximum window averages
+speedups; other workstreams share the host. Native/compiled maximum window averages
 are34.669/39.845ns. [All windows](exports-data/fork-samples.csv),
 [costs](exports-data/fork-costs.csv). The ordinary `__split_vma` prefix through
 its callback remains60 identical bytes: zero added version-selection instructions.
@@ -65,7 +65,7 @@ header inputs remain in `results/pp-export-prepare-20261016-01/`.
 The image adds the revised diagnostic consumer and header to the retained
 native aggregate, freezing RT's previously published service sources. It
 excludes concurrent newer entry-service changes and uses a retained C++ type
-appender instead of another lane's live edits. All74,648 old seed records stay
+appender instead of another workstream's live edits. All74,648 old seed records stay
 identical; final linking changes four old DATASEC coordinates. All272 emitted
 shared objects and write tables remain byte-identical after rebasing;11 source
 bitcode files and all native entry addresses differ. Native function IDs remain

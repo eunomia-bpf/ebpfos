@@ -34,4 +34,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/p-next-20261006.tar.gz](../../results/p-next-20261006.tar.gz).
 
-[Full technical record and rounds](../../history/2026-10-10-p-planner-rounds.md#irq-regions).
+Full technical record and rounds.

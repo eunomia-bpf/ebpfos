@@ -84,11 +84,11 @@ The required authority existed at the wrong stage: a post-load descriptor was un
 
 - Keeping candidates as diagnostic metadata preserved the real read-only failures and cost little, but admitted no additional Linux source. This was the measured result, with no runtime performance claim. [Updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/archive/experiments/u-imports/FIELD-DECLARATIONS.md).
 - Installing the union would be easy but erase write separation. Accepting a post-load descriptor cannot repair an earlier verification decision. Neither option preserves the required safety property. [Initial report](https://github.com/eunomia-bpf/ebpfos/blob/fc01fef4fc1e/archive/experiments/u-imports/FIELD-DECLARATIONS.md).
-- Supplying source-derived, function-specific authority before verification requires compiler and load-interface work. Inference: this preserves Linux's actual write set without per-call copying, but it still needs typed pointer, extent and lifetime checks; merely passing `bpf_prog` proves none of them. Today's [function/type safety units and memory model](../../docs/design.md) require those checks, with only the approved generic typed-pointer-store extension and unchanged budgets. The old callback experiment supplies no authorization to restore a project-specific verifier or native takeover route. [AGENTS.md](../../AGENTS.md).
+- Supplying source-derived, function-specific authority before verification requires compiler and load-interface work. Inference: this preserves Linux's actual write set without per-call copying, but it still needs typed pointer, extent and lifetime checks; merely passing `bpf_prog` proves none of them. Today's [function/type safety units and memory model](../../docs/design.md) require those checks, with only the approved generic typed-pointer-store extension and unchanged budgets. The old callback experiment supplies no authorization to restore a project-specific verifier or native takeover route. [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Decision and rule location
 
-The historical lane withheld field grants and published a zero admission delta. [Updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/archive/experiments/u-imports/FIELD-DECLARATIONS.md). Today's [Design, Components, data and versions](../../docs/design.md) assigns each function exactly its source write set, and [the memory-model decision](../history/idioms/memory-model.md) owns typed-store enforcement. Native coexistence and its descriptor scheme were retired in [the October 6 removal](../history/2026-10-06-transitional-removal.md). The historical timing defect does not establish completed enforcement of today's function-specific rule; that remains an implementation obligation rather than a measured result of these reports.
+The historical workstream withheld field grants and published a zero admission delta. [Updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/archive/experiments/u-imports/FIELD-DECLARATIONS.md). Today's [Design, Components, data and versions](../../docs/design.md) assigns each function exactly its source write set, and [the memory-model decision](../history/idioms/memory-model.md) owns typed-store enforcement. Native coexistence and its descriptor scheme were retired in [the October 6 removal](../history/2026-10-06-transitional-removal.md). The historical timing defect does not establish completed enforcement of today's function-specific rule; that remains an implementation obligation rather than a measured result of these reports.
 
 The implemented binder resolves final function records rather than assuming
 source enumeration equals linked subprogram order. That costs load preparation
@@ -164,7 +164,7 @@ canonical `account_guest_time` selected cpustat[8]/[9] through a constant PHI
 and an optimized scalar GEP; its first store rejected at offset 72.
 
 The write-table pass now retains those exact source destinations: RMW width,
-fixed u64 lanes and explicit constant PHI/select alternatives. It creates no
+fixed u64 workstreams and explicit constant PHI/select alternatives. It creates no
 stored-value or non-null fact, changes no executable index and grants nothing
 for unknown scalar stepping. L1 still checks actual bounds, owner and value.
 The source global independently admits with 1,024 separate-native matches;

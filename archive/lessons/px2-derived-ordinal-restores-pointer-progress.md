@@ -171,7 +171,7 @@ Keeping the actual unsigned source and wrap behavior is faithful and requires no
 ## Decision and rule location
 
 This remains a prototype observation. [Design](../../docs/design.md) owns faithful
-source semantics and stock admission; [AGENTS.md](../../AGENTS.md) owns real
+source semantics and stock admission; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns real
 execution evidence. The measured domain supplies no general Linux rewrite or
 proof of every intermediate write, fault or concurrent behavior.
 

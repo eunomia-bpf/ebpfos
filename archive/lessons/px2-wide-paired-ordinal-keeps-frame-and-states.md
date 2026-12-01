@@ -50,7 +50,7 @@ The 32-bit form keeps smaller JIT/native entries here; the 64-bit form saves six
 
 ## Decision and rule location
 
-Neither width became a product preference. The [prototype README](../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/README.md) owns its bounded comparison; [Design](../../docs/design.md) owns faithful compilation and stock admission, and [AGENTS.md](../../AGENTS.md) owns honest execution scope. The million-instruction verifier limit remains unchanged.
+Neither width became a product preference. The [prototype README](../experiments/proto/archive/loops/bpf-loop-paired-ordinal-width/README.md) owns its bounded comparison; [Design](../../docs/design.md) owns faithful compilation and stock admission, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution scope. The million-instruction verifier limit remains unchanged.
 
 ## Notice it early
 

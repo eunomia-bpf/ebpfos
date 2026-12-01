@@ -23,4 +23,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded evidence: [local-layout run analysis and CSV](../../archive/history/data/m2-local-layouts-20261007.tar.gz.md), [results/m2-code-copy-census-20261007.tar.gz](../../results/m2-code-copy-census-20261007.tar.gz), [results/m2-switching-design-20261006.tar.gz](../../results/m2-switching-design-20261006.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#partition).
+Full technical record and rounds.

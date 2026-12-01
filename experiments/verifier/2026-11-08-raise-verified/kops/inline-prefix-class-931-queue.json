@@ -12,7 +12,7 @@
       "RUNG=04-isolation",
       "REV=fadf498dfbfadb57d63e374cebe91062d5cb7d1d",
       "JOBS=16",
-      "PYTHON=/workspaces/.agent-state/full-test/venv/bin/python",
+      "PYTHON=python3",
       "MAKEFILES=/workspaces/repository/verifier/tools/componentizer/effects/kops.mk",
       "KOPS_RUN=register-inline-prefix-views-20261117",
       "KOPS_OPERATION_INPUTS=/workspaces/store/trees/edit-loop-native/raw/kops-definition-subset-register-call-result-c-descriptions-20261117/verification",

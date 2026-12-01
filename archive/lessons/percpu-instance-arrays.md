@@ -4,7 +4,7 @@ Replacing Linux’s per-CPU section with separate arrays for each variable chang
 
 ## What happened
 
-The 2026-10-09 [U archive](../history/2026-10-10-u-imports-rounds.md) and [per-CPU design](../history/idioms/per-cpu-pointers.md) record retirement of 93 objects and 277 sites in [a6bd9913](https://github.com/eunomia-bpf/ebpfos/commit/a6bd9913). The original lesson identifies the contradiction with “data stays where it is.” Raw `results/u-percpu-base-20261009.tar.gz` records the subsequent stock section-base controls, not an admitted replacement representation.
+The 2026-10-09 U archive and [per-CPU design](../history/idioms/per-cpu-pointers.md) record retirement of 93 objects and 277 sites in [a6bd9913](https://github.com/eunomia-bpf/ebpfos/commit/a6bd9913). The original lesson identifies the contradiction with “data stays where it is.” Raw `results/u-percpu-base-20261009.tar.gz` records the subsequent stock section-base controls, not an admitted replacement representation.
 
 ## Root cause
 

@@ -20,7 +20,7 @@ Copying bytes is fast but unsafe with missing dependencies. Refusing an undescri
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) prohibits project JITs and code caches; [design L1 substrate](../../docs/design.md) uses normal BPF loading. The historical refusal fixed the observed placement panic without completing the successor kernel.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits project JITs and code caches; [design L1 substrate](../../docs/design.md) uses normal BPF loading. The historical refusal fixed the observed placement panic without completing the successor kernel.
 
 ## Notice it early
 

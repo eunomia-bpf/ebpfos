@@ -28,7 +28,7 @@ The source and module commands, Native disassembly, reader build command and pos
 | Optimized Source, focused caller-holder KVM | Caller and private getter verify, return 337 while selected and 37 after rollback; the other method stays 49 | `optimized-kvm.log`, positive guest receipt |
 | Mapping and identity | Table/code views restore, original table address and Native bytes remain intact, module unload succeeds | `optimized-kvm/image/run/` check extracts |
 
-The current-reader host run completes in 7.97 seconds and the positive KVM run in 9.05 seconds. No full suite or coverage command was run by this lane.
+The current-reader host run completes in 7.97 seconds and the positive KVM run in 9.05 seconds. No full suite or coverage command was run by this workstream.
 
 ## Limits
 

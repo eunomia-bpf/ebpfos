@@ -16,7 +16,7 @@ A conservative RCU parent registry can reject irrelevant components early, addin
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) requires actual observations and rejects unnecessary gates; [design Performance and Measurement](../../docs/design.md) owns same-source native comparison. The retired VFS hook is not today’s component architecture or stock compilation evidence.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) requires actual observations and rejects unnecessary gates; [design Performance and Measurement](../../docs/design.md) owns same-source native comparison. The retired VFS hook is not today’s component architecture or stock compilation evidence.
 
 ## Notice it early
 

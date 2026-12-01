@@ -52,5 +52,5 @@ Two input-device notices split record 4; watchdog splits record 27.
 `analysis.json` records exact removal only from parsing view and checks all
 32 complete records; raw/runner's partial summary unchanged. Results untracked;
 image read in place; temporary executable/initramfs removed; no batch.
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-futex-requeue-bitset-rounds.md).
+Full report/reproduction.
 [Preservation audit](../../../../../results/docs-cleanup-futex-requeue-bitset-20261010.tar.gz).

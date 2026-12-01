@@ -104,7 +104,7 @@ Queue receipt:
 /workspaces/store/queue/job-3139/trials/1796085632216211512/receipt.json.
 config.json records the command inputs and host-preparation output path.
 
-## Coordinator follow-up: synchronous placement
+## Maintainer follow-up: synchronous placement
 
 The2026-12-01T01:05UTC task authorizes a wakeup-placement experiment after
 the initial profile-only conclusion. This supersedes stopping at candidate
@@ -252,7 +252,7 @@ Keep the same function body and add standard noinline/used attributes so the
 requested out-of-line publication root is retained. No runtime condition,
 kernel/image change, ABI change or verifier change is introduced.
 Preserve3157 output; repaired preparation uses producer-direct-queue-entry.
-The coordinator's direct-queueing cohort will compare this one entry against
+The maintainer's direct-queueing cohort will compare this one entry against
 Native with the3155 runner/load. The3155 placement results stay unchanged.
 
 Retained-entry producer3160 completed0 and generated exactly1bound entry,

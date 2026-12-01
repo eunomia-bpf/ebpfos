@@ -90,7 +90,7 @@ Requiring the raw MOV initializer rule produces false failures for this source A
 
 ## Decision and rule location
 
-The [native probe](../experiments/proto/archive/native-abi/nested-pagefault-scopes/probe.c) owns the corrected control's status/data oracle. [Linux maccess](../../kernel/mm/maccess.c) and [the BPF helper](../../kernel/include/linux/bpf.h) define different source effects. [Design P4/Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own faithful comparisons and retained failures. No product substitution was added.
+The [native probe](../experiments/proto/archive/native-abi/nested-pagefault-scopes/probe.c) owns the corrected control's status/data oracle. [Linux maccess](../../kernel/mm/maccess.c) and [the BPF helper](../../kernel/include/linux/bpf.h) define different source effects. [Design P4/Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own faithful comparisons and retained failures. No product substitution was added.
 
 ## Notice it early
 

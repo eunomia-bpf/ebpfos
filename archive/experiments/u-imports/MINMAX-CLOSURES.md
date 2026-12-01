@@ -34,4 +34,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-minmax-closures-20261007.tar.gz](../../results/u-minmax-closures-20261007.tar.gz), `results/u-minmax-closures-20261007/repeat`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#minmax-closures).
+Full technical record and rounds.

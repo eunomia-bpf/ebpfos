@@ -27,7 +27,7 @@ started leaves none.
 
 ## Why it matters
 
-Acting on the label cost this lane a round of resubmissions that would have
+Acting on the label cost this workstream a round of resubmissions that would have
 duplicated a running 68-minute build. The correct sequence after a dependency
 fails is: read each dependent's `worker.log`, and only resubmit the empty ones.
 
@@ -46,7 +46,7 @@ The same retained inputs can be exported again after the real receipt arrives.
 ## A submitted job is not a started job
 
 Measured 2026-11-25. `tools.jobs submit` returned ids 1619 and 1620 with
-receipt paths, and a minute later the lane's own status read still showed
+receipt paths, and a minute later the workstream's own status read still showed
 nothing. `pueue group --json` showed `kvm: Paused`, so the queue had accepted
 both and started neither: 1619 sat in `Queued`, and 1620 did not even appear
 as queued but as `Stashed`, because a submit into a paused group stashes
@@ -59,9 +59,9 @@ paused, read `pueue/state.json` for the id, then start that id alone:
     pueue -c /workspaces/store/queue/pueue.yml enqueue <id>   # only if Stashed
     pueue -c /workspaces/store/queue/pueue.yml start <id>
 
-Starting one id leaves the rest of the group stopped, which is what a lane
-wants when other lanes' work is deliberately held. Never `start --group kvm`
-to get one job moving: it also releases every job every lane has parked there.
+Starting one id leaves the rest of the group stopped, which is what a workstream
+wants when other workstreams' work is deliberately held. Never `start --group kvm`
+to get one job moving: it also releases every job every workstream has parked there.
 
 ## `start` on a stashed dependent runs it now; `enqueue` makes it wait
 
@@ -73,7 +73,7 @@ Measured 2026-11-25. A job submitted with `--after` into a **paused** group is
 
 `start` on a stashed task bypasses the dependency. Job 1634 was submitted with
 `--after 1629` to begin only when job 1629 ended; `start` launched it at once,
-during another lane's quiet window. Killing the task left a surviving child
+during another workstream's quiet window. Killing the task left a surviving child
 (`prepare.py` still running), so the kill and the child kill are both needed:
 
     pueue -c ... kill 1634 ; pkill -f 'component-composition/prepare.py'
@@ -88,7 +88,7 @@ that no worker process exists.
 Measured 2026-11-25, same day as the entry above. Jobs 1636 (heavy) and
 1637/1639/1640 (kvm) were `Queued` with correct dependencies, and their
 groups were `Paused`. When 1629 in kvm ended, 1628 started because the
-coordinator's chain explicitly runs `pueue start <id>` for each next job; a
+maintainer's chain explicitly runs `pueue start <id>` for each next job; a
 job that only waits on a dependency and whose group is paused never starts.
 
 So "queued with `--after N`, group paused" is safe from running early but also

@@ -18,7 +18,7 @@ Exact word comparison is simple but invalid here. Checking defined relationships
 
 ## Decision and rule location
 
-The [family runner](../archive/experiments/p-inline-asm/run-family.py) compares semantic relationships and retains availability observations. The [MC emitter](../../tools/componentizer/plan/asm_function_lifter.h) owns instruction semantics; [AGENTS.md](../../AGENTS.md#execution-evidence) owns honest execution claims. The separate [failure-coverage lesson](random-failure-unobserved.md) records what this sample did not exercise.
+The [family runner](../archive/experiments/p-inline-asm/run-family.py) compares semantic relationships and retains availability observations. The [MC emitter](../../tools/componentizer/plan/asm_function_lifter.h) owns instruction semantics; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest execution claims. The separate [failure-coverage lesson](random-failure-unobserved.md) records what this sample did not exercise.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # proto-bpf-loop-paired-unmasked-width-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-paired-unmasked-width-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-bpf-loop-paired-unmasked-width-20261010`. Run date 2026-10-10 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This completed stock KVM fixture compares 64-bit and 32-bit unmasked command ordinals while retaining 64-bit captured counts, odd-first paired countdown visits and bounds 31/32/33. Every variant admits and its bounded native/BPF/oracle comparisons agree. The narrower-ordinal forms consume more verifier work in the captured pairs. The CSV preserves parameters, verdicts, unchanged verifier limits, work and code facts separately; these fixture inputs give no general Linux traversal bound, whole-image gain or correctness proof.
 

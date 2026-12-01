@@ -4,11 +4,11 @@ A new capability can be architecturally sound while being premature implementati
 
 ## What happened
 
-[2b4ae4d7](https://github.com/eunomia-bpf/ebpfos/commit/2b4ae4d7), dated 2026-10-07, added P10, task and object binding points, and three levels of per-process variation. The same day [ce08e6a5](https://github.com/eunomia-bpf/ebpfos/commit/ce08e6a5) put the core first. The [M2 closure history](../m2-closure-measurement-rounds.md) records zero complete subsystem and view-switching executions. [Design Per-process kernels](../../../docs/design.md) retains the goal, while [implementation](../../../docs/implementation.md) defers it.
+[2b4ae4d7](https://github.com/eunomia-bpf/ebpfos/commit/2b4ae4d7), dated 2026-10-07, added P10, task and object binding points, and three levels of per-process variation. The same day [ce08e6a5](https://github.com/eunomia-bpf/ebpfos/commit/ce08e6a5) put the core first. The M2 closure history records zero complete subsystem and view-switching executions. [Design Per-process kernels](../../../docs/design.md) retains the goal, while [implementation](../../../docs/implementation.md) defers it.
 
 ## Root cause
 
-Inference: a coordinator design extension expanded the proof and test agenda independently of the actual compiler bottleneck. This is a sequencing lesson, not evidence that kernel views are impossible.
+Inference: a maintainer design extension expanded the proof and test agenda independently of the actual compiler bottleneck. This is a sequencing lesson, not evidence that kernel views are impossible.
 
 ## Options and trade-offs
 

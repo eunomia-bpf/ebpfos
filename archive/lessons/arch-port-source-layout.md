@@ -24,7 +24,7 @@ Borrowing generated files saves bootstrap work but leaves unproved architecture 
 
 ## Decision and rule location
 
-[Design Compilation and Not part of the design](../../docs/design.md) own the configured-source compiler path and removal of native coexistence. [AGENTS.md](../../AGENTS.md) requires faithful Linux compilation and actual admission/execution evidence. The historical preference was conditional on measurements; today's rule does not revive that port or count its narrow demonstrations as end-state closure.
+[Design Compilation and Not part of the design](../../docs/design.md) own the configured-source compiler path and removal of native coexistence. [CONTRIBUTING.md](../../CONTRIBUTING.md) requires faithful Linux compilation and actual admission/execution evidence. The historical preference was conditional on measurements; today's rule does not revive that port or count its narrow demonstrations as end-state closure.
 
 ## Notice it early
 

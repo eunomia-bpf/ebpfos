@@ -1,6 +1,6 @@
 # lk-component-linker-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/lk-component-linker-20261004.tar.gz`. Run date 2026-10-04 (name); lane LK; stored allocation 1,433,600 bytes.
+Recorded 2026-10-10 from `results/lk-component-linker-20261004.tar.gz`. Run date 2026-10-04 (name); workstream LK; stored allocation 1,433,600 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

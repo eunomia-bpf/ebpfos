@@ -5,7 +5,7 @@ completed census. It has 20,965 original functions and 629 compiler helpers;
 16,830 originals and 524 helpers compiled. The ranked, disjoint first compiler
 failures are in `compiler-failures.csv`. The largest classes are typed CPU/context
 storage (2,011 units) and unresolved indirect calls (1,870). P owns the
-whole-function native boundary and option C; this lane does not change them.
+whole-function native boundary and option C; this workstream does not change them.
 
 `sites-*.csv` records every explicit stop, declined lowering and refusal-status
 candidate found by the shared source audit, including C++ headers and Python
@@ -15,7 +15,7 @@ These lexical candidate rows are deliberately broader than process refusals;
 shared diagnostic literals can match several rows, so their counts must not be
 summed. `latent_blocks=not_measured` preserves failures masked by earlier stops.
 The inventory is not a claim that all alternative compiler paths were executed.
-The exact source snapshot is under the configured durable lane input directory.
+The exact source snapshot is under the configured durable workstream input directory.
 
 The three requested Python audits (`audit_call_abi`, `audit_externs`,
 `audit_invalid_access`) read saved failures and write reports. They do not call
@@ -62,7 +62,7 @@ replay. No KVM load, execution, admission gain or headline change is claimed.
 Raw evidence is `results/orgr-nonnull-20261027/`: paired build commands, eight
 complete pass-pair CSVs and their logs, the initially interrupted serial replay,
 and host controls. Production compiler inputs and tools remain in the durable
-lane input directory from config. Six NULL/nullable/offset controls retain
+workstream input directory from config. Six NULL/nullable/offset controls retain
 identical instructions and contracts; a literal NULL that previously aborts the
 pass now emits a BPF object. The first codegen control accidentally included an
 unrelated fixture's x86 `nop`; extracting the actual NULL caller and callee

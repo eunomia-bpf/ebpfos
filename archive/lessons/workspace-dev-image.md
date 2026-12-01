@@ -12,11 +12,11 @@ Inference: cleanup was based on repository use alone and omitted the Coder Works
 
 ## Options and trade-offs
 
-Deleting unused files reduces old workflow influence, but removing bound startup configuration incurs long rebuild/recovery cost. Retaining the actual binding while simplifying unrelated extras costs little and preserves availability. Changing external Workspace configuration requires the genuine external authorization in AGENTS.md. None of this changes Linux semantics or stock verifier behavior; it protects the experiment infrastructure.
+Deleting unused files reduces old workflow influence, but removing bound startup configuration incurs long rebuild/recovery cost. Retaining the actual binding while simplifying unrelated extras costs little and preserves availability. Changing external Workspace configuration requires the genuine external authorization in CONTRIBUTING.md. None of this changes Linux semantics or stock verifier behavior; it protects the experiment infrastructure.
 
 ## Decision and rule location
 
-[AGENTS.md Precedence](../../AGENTS.md) distinguishes genuine external constraints; the explicit binding fact remains in [abandoned paths](../history/2026-10-01-abandoned-paths.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md) distinguishes genuine external constraints; the explicit binding fact remains in [abandoned paths](../history/2026-10-01-abandoned-paths.md).
 
 ## Notice it early
 

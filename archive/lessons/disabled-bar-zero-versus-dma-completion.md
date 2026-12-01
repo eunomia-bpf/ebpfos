@@ -48,7 +48,7 @@ device ownership or successful cancellation.
 
 Preserve the source's CPU-register and DMA ownership conditions separately.
 [Design P4/P8 and Safety](../../docs/design.md) owns faithful effects and retirement;
-no product rule or kernel path changed. [AGENTS.md](../../AGENTS.md) owns
+no product rule or kernel path changed. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns
 execution evidence. No BPF compiler/verifier/JIT ran and no freed buffer was used.
 
 Raw `results/px3-device-bar-decoding-dma-20261010-01/` and

@@ -1,6 +1,6 @@
 # proto-bpf-loop-paired-command-pointer-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-paired-command-pointer-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-bpf-loop-paired-command-pointer-20261010`. Run date 2026-10-10 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 This command-pointer fixture snapshot preserves the selected source/input and build observations. No completed guest-result document was present at inspection; later outcome review remains required before retirement.
 

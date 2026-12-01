@@ -24,11 +24,11 @@ Likewise, delayed lookup does not make a shared output tree immutable or hold a 
 
 ## Decision and rule location
 
-The historical Make variable is deferred. The unused parse-time query is repaired in source; no guest execution outcome is supplied by this commit. Current real identity reporting lives in [AGENTS.md](../../AGENTS.md).
+The historical Make variable is deferred. The unused parse-time query is repaired in source; no guest execution outcome is supplied by this commit. Current real identity reporting lives in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Notice it early
 
-Distinguish parse-time from recipe-time shell execution; inspect which target actually consumes the variable. If a later diagnostic is run, compare a guest-only target with a host build-identity target under the real guest owner, retaining any lookup error. That is a proposed early comparison derived from the source, not a test executed by this lane.
+Distinguish parse-time from recipe-time shell execution; inspect which target actually consumes the variable. If a later diagnostic is run, compare a guest-only target with a host build-identity target under the real guest owner, retaining any lookup error. That is a proposed early comparison derived from the source, not a test executed by this workstream.
 
 ## Related lessons
 

@@ -52,5 +52,5 @@ serial/archive, full verifier logs, translated BPF, comparisons and audit.
 The expanded CSV extractor is also saved as `extract.py-final.gz`.
 Compressed evidence retained; canonical image/library read in place. No whole-image run.
 
-[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-paired-counter-width-rounds.md).
+Full report/reproduction.
 [Cleanup audit](../../../../../results/docs-cleanup-paired-counter-width-20261010.tar.gz); [CSV](cleanup-paired-counter-width.csv).

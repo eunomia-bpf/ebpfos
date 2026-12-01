@@ -1,6 +1,6 @@
 # Source units carry the debug types their code uses (2026-11-08)
 
-Operator, 2026-11-07 23:55Z: "13038 个单元变化这个要先修, 不要等 B."
+Maintainer, 2026-11-07 23:55Z: "13038 个单元变化这个要先修, 不要等 B."
 
 ## What changed 13,038 units
 

@@ -24,7 +24,7 @@ For an exact operand query, use the complete pair. For an instruction-only query
 
 ## Decision and rule location
 
-[AGENTS.md honest evidence](../../AGENTS.md), [design Measurement/P4](../../docs/design.md), [address representation substitution](address-representation-substitution.md). The diagnostic bug was corrected; broad arena casting is retired.
+[CONTRIBUTING.md](../../CONTRIBUTING.md), [design Measurement/P4](../../docs/design.md), [address representation substitution](address-representation-substitution.md). The diagnostic bug was corrected; broad arena casting is retired.
 
 ## Notice it early
 

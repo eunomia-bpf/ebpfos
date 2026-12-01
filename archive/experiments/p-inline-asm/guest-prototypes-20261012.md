@@ -9,7 +9,7 @@ Raw: `results/p-prototype-guests-20261012/` (compressed, retained).
 | Adopt the existing owned guest launcher throughout the remaining prototype cohort | 0; harness repair | 91 modified paths pass syntax/timeout checks; eight host lifecycle checks and six actual consumer collection controls pass |
 
 Of the earlier 91 prototype findings, 90 are repaired and one was already
-repaired by another lane. Original 120–1,200-second deadlines now also bound
+repaired by another workstream. Original 120–1,200-second deadlines now also bound
 the guest independently. Twelve controllers gain exception cleanup; twenty
 completion sleep loops request power-off. Existing launcher shutdown grants
 power-off grace and escalates through the process group. A separately found
@@ -23,4 +23,4 @@ WK's compiler reader and retired initramfs `cpio`, not QEMU launches. This
 closes the named prototype cohort; it is not a dynamic audit of all harnesses.
 Initial test extraction selected an outer temporary-directory block, and an
 initial source search omitted its explicit path; both failed diagnostics and
-the corrected checks remain compressed. No other lane's running guest was touched.
+the corrected checks remain compressed. No other workstream's running guest was touched.

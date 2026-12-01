@@ -1,6 +1,6 @@
 # Delayed work and queue retirement
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="px1-delayed-work-disable-depth"></a>
 <a id="px1-delayed-work-disable-depth--a-false-disable-still-acquired-a-hold"></a>
@@ -131,7 +131,7 @@ code reclamation, automatic ledger discovery and BTF migration remain untested.
 <a id="px1-delayed-work-timer-stage--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Linux workqueue.c](../../kernel/kernel/workqueue.c) owns delayed timer submission and destruction prerequisites. [Design Safety/P5](../../docs/design.md) owns effect retirement, and [AGENTS.md](../../AGENTS.md) owns bounded native evidence. The separate [flush Boolean lesson](flush-return-versus-work-completion.md) records a corrected source-based oracle assumption; it claims no observed false-return failure.
+[Linux workqueue.c](../../kernel/kernel/workqueue.c) owns delayed timer submission and destruction prerequisites. [Design Safety/P5](../../docs/design.md) owns effect retirement, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded native evidence. The separate [flush Boolean lesson](flush-return-versus-work-completion.md) records a corrected source-based oracle assumption; it claims no observed false-return failure.
 
 <a id="px1-delayed-work-timer-stage--notice-it-early"></a>
 ## Notice it early
@@ -284,7 +284,7 @@ The return value of queue_work describes whether an invocation was scheduled, no
 
 On 2026-10-10 [d8e8334f](https://github.com/eunomia-bpf/ebpfos/commit/d8e8334f) submitted 4,096 distinct native requests while a work item was pending and another 4,096 while disabled. Every enqueue returned false. A policy storing only requests whose enqueue succeeded lost all 8,192; four cases retaining requests in an independent FIFO delivered all 32,768 IDs/payloads exactly once after pending-item cancellation and callback rebinding. See [the report](../../experiments/proto/archive/runtime/work-request-coalescing/analysis.md) and `results/px1-work-requests-20261010a/console.log.gz`.
 
-All producers joined before reopening; the diagnostic explicitly supplied its request registry and retained both code bodies. Concurrent reopening, overflow/backpressure, layout migration and BPF admission were not tested. Single-run times describe this setup, not ordinary call cost or latency bounds. This lane did not repeat it.
+All producers joined before reopening; the diagnostic explicitly supplied its request registry and retained both code bodies. Concurrent reopening, overflow/backpressure, layout migration and BPF admission were not tested. Single-run times describe this setup, not ordinary call cost or latency bounds. This workstream did not repeat it.
 
 <a id="px1-work-enqueue-not-request--root-cause"></a>
 ## Root cause
@@ -299,7 +299,7 @@ Keeping only successful enqueues is simple and wrong for the test’s distinct-r
 <a id="px1-work-enqueue-not-request--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Design Safety](../../docs/design.md) owns abstract-state and effect-ledger preservation; [AGENTS.md](../../AGENTS.md) owns bounded native evidence. The diagnostic adds no product mechanism or blanket request-retention rule.
+[Design Safety](../../docs/design.md) owns abstract-state and effect-ledger preservation; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded native evidence. The diagnostic adds no product mechanism or blanket request-retention rule.
 
 <a id="px1-work-enqueue-not-request--notice-it-early"></a>
 ## Notice it early
@@ -365,7 +365,7 @@ and [work generation lesson](px1-work-flush-generations.md) under
 <a id="px1-timer-shutdown-leaves-work--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Linux timer.c](../../kernel/kernel/time/timer.c) and [workqueue.c](../../kernel/kernel/workqueue.c) define source shutdown/destruction ordering. [Design Safety/P5](../../docs/design.md) owns effect reversal and whole-call retirement; [AGENTS.md](../../AGENTS.md) owns native/compiled evidence scope. Automatic discovery of every producer remains open.
+[Linux timer.c](../../kernel/kernel/time/timer.c) and [workqueue.c](../../kernel/kernel/workqueue.c) define source shutdown/destruction ordering. [Design Safety/P5](../../docs/design.md) owns effect reversal and whole-call retirement; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns native/compiled evidence scope. Automatic discovery of every producer remains open.
 
 <a id="px1-timer-shutdown-leaves-work--notice-it-early"></a>
 ## Notice it early
@@ -443,7 +443,7 @@ and no eBPF replacement or code retirement was tested. LS owns the index.
 <a id="px1-mapping-failed-work--decision-and-rule-location"></a>
 ## Decision and rule location
 
-[Design Safety effect ledger](../../docs/design.md) owns registration/inverse and captured-version obligations; [AGENTS.md](../../AGENTS.md) owns bounded execution evidence. This deliberately incomplete native callback inverse is a control, not a product fix or an accusation about every driver. The writer/control descriptors retain allocation/code, and final flushing adds a join beyond counters. Eighteen repeated unload-summary fields record one run. [Primary analysis](../../experiments/proto/archive/process-versions/mapping-failed-work/analysis.md).
+[Design Safety effect ledger](../../docs/design.md) owns registration/inverse and captured-version obligations; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded execution evidence. This deliberately incomplete native callback inverse is a control, not a product fix or an accusation about every driver. The writer/control descriptors retain allocation/code, and final flushing adds a join beyond counters. Eighteen repeated unload-summary fields record one run. [Primary analysis](../../experiments/proto/archive/process-versions/mapping-failed-work/analysis.md).
 
 <a id="px1-mapping-failed-work--notice-it-early"></a>
 ## Notice it early

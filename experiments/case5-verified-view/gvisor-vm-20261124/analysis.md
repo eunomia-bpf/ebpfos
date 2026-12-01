@@ -45,7 +45,7 @@ Container throughput/p99, the trusted service relative to Native, memory.
   were removed again (one kernel per Workspace); `stock-sha256.txt` and
   `stock-CHECKSUMS.txt` hold the hashes, and `gvisor_vm.py --arm vm-stock`
   needs them re-fetched to the default path before another run.
-- Host: will, 16 CPUs, concurrent with other lanes' guests and the AOT
+- Host: will, 16 CPUs, concurrent with other workstreams' guests and the AOT
   census. These guests' vCPUs are pinned to host CPUs 0-3 (`pinning.json`).
   Host load and the summed vCPU run-queue wait in each window are in
   [results.csv](results.csv) (from `*/contention.json`): absolute numbers
@@ -114,7 +114,7 @@ gVisor `runsc ps` shows nginx as sandbox pid 1 plus 4 workers, and
   the master, 452 KiB; the stock VM master and one worker, 1,500 KiB.)
 - Whole-guest qemu peak RSS: 539,332 KiB (gVisor), 556,484 KiB (stock VM),
   454,140 KiB (Native control 1548), 453,044 KiB (1463). A VM per container costs one more such guest
-  (2048 MiB configured here), which this lane cannot run beside the trusted
+  (2048 MiB configured here), which this workstream cannot run beside the trusted
   guest under the one-guest rule.
 - gVisor startup under this contention: `runsc create` 23:36:49.76, sandbox
   boot 23:36:55.68, systrap platform 23:36:57.34, nginx answered on the third
@@ -161,8 +161,8 @@ gVisor `runsc ps` shows nginx as sandbox pid 1 plus 4 workers, and
 
 ## Remaining
 
-- All 17 jobs listed in driver.log ended Success. driver2.sh was stopped at 00:23 UTC because /workspaces fell to 23 GB free (others' data; this lane holds about 300 MB), so round 06 has gVisor and Native control only.
-- Every window ran beside other lanes' guests and the AOT census on will (stock guests report 69-80 % steal); a quiet-lock cohort would give absolute numbers without that contention.
+- All 17 jobs listed in driver.log ended Success. driver2.sh was stopped at 00:23 UTC because /workspaces fell to 23 GB free (others' data; this workstream holds about 300 MB), so round 06 has gVisor and Native control only.
+- Every window ran beside other workstreams' guests and the AOT census on will (stock guests report 69-80 % steal); a quiet-lock cohort would give absolute numbers without that contention.
 - gVisor netstack (`--network=sandbox`, needs `ip`/`iptables` in the guest) and the KVM platform were not run.
 - Two-guest VM deployment (container VM beside a trusted-service VM).
 - Same-host comparison with the verified-view inside arm: USECASE's will

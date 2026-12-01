@@ -27,7 +27,7 @@ Labeling every non-admission as rejected is cheap and overstates checked coverag
 
 ## Decision and rule location
 
-The [test extractor](https://github.com/eunomia-bpf/ebpfos/blob/27bc0e186dc81e692ddec2a5ae613d04780a5d5a/tests/typed-pointer-stores/report.py) owns the distinct verdict. [AGENTS.md Execution evidence](../../AGENTS.md) owns honest observed/unexecuted claims; [memory-model decision](../history/idioms/memory-model.md) retains both tested negatives and unresolved valid publication. This is reporting, not another admission gate.
+The [test extractor](https://github.com/eunomia-bpf/ebpfos/blob/27bc0e186dc81e692ddec2a5ae613d04780a5d5a/tests/typed-pointer-stores/report.py) owns the distinct verdict. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest observed/unexecuted claims; [memory-model decision](../history/idioms/memory-model.md) retains both tested negatives and unresolved valid publication. This is reporting, not another admission gate.
 
 ## Notice it early
 

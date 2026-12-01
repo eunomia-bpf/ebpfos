@@ -90,7 +90,7 @@ Real composition loads/binds the unchanged **22** admitted objects, exercises
 **21 clean providers**, executes **4,386 compiled calls / zero fallbacks**,
 and produces successful BusyBox output equal to native.
 `tracefs_d_revalidate` is not exercised. None of the 84 changed targets runs;
-the lane's compiled-and-composed gain is **zero**.
+the workstream's compiled-and-composed gain is **zero**.
 
 Both form audits cover **790 objects / 2,639 functions / 790 published exits /
 50 KOperation sidecars**, with zero indirect-call forms, reserved-register

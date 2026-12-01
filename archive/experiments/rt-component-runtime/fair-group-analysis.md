@@ -140,7 +140,7 @@ from this change. No new native frontier is needed by these two functions.
 
 Preparation includes actual candidate verification in both guests. The broad
 closed-entry interval excludes preparation but includes held return, refused
-operations, intentionally failed publication and retry. Concurrent lanes and
+operations, intentionally failed publication and retry. Concurrent workstreams and
 guest scheduling affect these timings; no speed ranking is inferred.
 
 The two component versions have 564/565 instruction slots and eleven function

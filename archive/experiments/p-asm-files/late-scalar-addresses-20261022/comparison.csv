@@ -131,4 +131,4 @@ controls,existing_link_semantics,,2049,Host diagnostics only; private helper ide
 normal_link,retained_bank_ELF_reproduction,,3,Both recovered roots and the prior admitted control reproduce the exact measured ELF from the original unit bank.,results/p-address-scalar-context-20261022/normal-link-check.json
 verifier_scope,canonical_coverage,,Linux 7.1.8 #10,"Legacy MAX_SUBPROGS=2048 versus upstream 256; upstream-stock admission remains open. No kernel, verifier or budget changes.",results/p-address-scalar-context-20261022/after
 verifier_scope,execution_image,,entry-site-image-20261019,Separate KVM execution image; the capability function is compiled for matching BTF. No native Linux function is substituted for compiled code.,results/p-address-scalar-context-20261022/sampling-l1/command.json
-publication,commit and push,,blocked,Existing .git/index.lock; AGENTS.md requires waiting and retrying. No lock removed.,results/p-address-scalar-context-20261022/publication-final.log
+publication,commit and push,,blocked,Existing .git/index.lock; CONTRIBUTING.md requires waiting and retrying. No lock removed.,results/p-address-scalar-context-20261022/publication-final.log

@@ -1,6 +1,6 @@
 # v-loaded-address-joins-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/v-loaded-address-joins-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 9,728,000 bytes.
+Recorded 2026-10-10 from `results/v-loaded-address-joins-20261009.tar.gz`. Run date 2026-10-09 (name); workstream V; stored allocation 9,728,000 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

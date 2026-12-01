@@ -87,7 +87,7 @@ one 8-byte pointer to const/volatile 24-byte `Input`, integer return and linkage
 control, all three optimized definitions retain a physical pointer parameter;
 [signatures](optimized-signature.csv). Thus this static/global code comparison
 has no constant-argument specialization. No native typed-pointer chains,
-field write authority or lane-U decision is tested.
+field write authority or workstream-U decision is tested.
 
 **What it teaches:** The nonnull contract solves the isolated callee-read
 problem but does not reduce this loop caller's verification work. Callee

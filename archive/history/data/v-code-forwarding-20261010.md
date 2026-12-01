@@ -1,6 +1,6 @@
 # v-code-forwarding-20261010
 
-Recorded 2026-10-10 from `results/v-code-forwarding-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/v-code-forwarding-20261010`. Run date 2026-10-10 (name); workstream V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v code forwarding 20261010. The commands, tables and diagnostics below define the recoverable scope.
 
@@ -45,4 +45,4 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 CSV extracts: [v-code-forwarding-20261010.001.csv](v-code-forwarding-20261010.001.csv), [v-code-forwarding-20261010.002.csv](v-code-forwarding-20261010.002.csv).
 
-The V lane subsequently archived the completed experiment. Its [archive record](v-code-forwarding-20261010.tar.gz.md) includes the later native/eBPF fixture and Linux compilation diagnostics; this directory record keeps its earlier inspection snapshot. Current raw availability is recorded in the inventory.
+The V workstream subsequently archived the completed experiment. Its [archive record](v-code-forwarding-20261010.tar.gz.md) includes the later native/eBPF fixture and Linux compilation diagnostics; this directory record keeps its earlier inspection snapshot. Current raw availability is recorded in the inventory.

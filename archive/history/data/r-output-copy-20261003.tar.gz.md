@@ -1,6 +1,6 @@
 # r-output-copy-20261003.tar.gz
 
-Recorded 2026-10-10 from `results/r-output-copy-20261003.tar.gz`. Run date 2026-10-03 (name); lane R; stored allocation 118,784 bytes.
+Recorded 2026-10-10 from `results/r-output-copy-20261003.tar.gz`. Run date 2026-10-03 (name); workstream R; stored allocation 118,784 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

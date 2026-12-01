@@ -31,7 +31,7 @@ Appending a return is small but creates an impossible successor and changes the 
 
 ## Decision and rule location
 
-The source-return trial was removed; valid no-return calls stayed terminal. [AGENTS.md Safety invariant](../../AGENTS.md) prohibits hiding bytecode structure, and [Design Verification](../../docs/design.md) retains stock semantics. The observed wrong turn was resolved; complete trap/fault compilation remains **open**.
+The source-return trial was removed; valid no-return calls stayed terminal. [CONTRIBUTING.md](../../CONTRIBUTING.md) prohibits hiding bytecode structure, and [Design Verification](../../docs/design.md) retains stock semantics. The observed wrong turn was resolved; complete trap/fault compilation remains **open**.
 
 The current restricted compiler rule lives in
 [source-unreachable exits](../history/idioms/unreachable-exits.md). It distinguishes

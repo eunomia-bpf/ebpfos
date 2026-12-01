@@ -16,7 +16,7 @@ Use the actual Linux record layout and validate each record length and name boun
 
 ## Decision and rule location
 
-The historical shared transaction used the field offset. [Design Types and layouts, P4 and Measurement](../../docs/design.md) and [AGENTS.md Product architecture](../../AGENTS.md) own original Linux memory semantics and honest diagnostics.
+The historical shared transaction used the field offset. [Design Types and layouts, P4 and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own original Linux memory semantics and honest diagnostics.
 
 ## Notice it early
 

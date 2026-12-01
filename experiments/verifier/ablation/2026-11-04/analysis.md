@@ -122,7 +122,7 @@ All configured targets remain trusted. There are no target binding failures in t
 
 The focused existing C++ fixture passes original-body/alias/own-span/stop-at-call/forwarded-mutation controls. The three export collector cases pass, including diagnostic quarantine. The final diagnostic image builds; every offered root joins to its raw load; all diagnostic object CSVs are empty and no diagnostic tier is verified. Commands, source deltas, per-batch receipts and Native premises are in config.json and body-review.csv.
 
-The incorrectly resumed production provider replay was stopped on the operator's correction. No production-contract commit was made. Its owned uncommitted source changes were withdrawn, and its rebuildable scratch was removed; small cancellation/unit receipts remain. Only E10 diagnostic changes are proposed here. Other lanes' dirty work, passing rung-1 inputs and rung-2 inputs are retained.
+The incorrectly resumed production provider replay was stopped on the maintainer's correction. No production-contract commit was made. Its owned uncommitted source changes were withdrawn, and its rebuildable scratch was removed; small cancellation/unit receipts remain. Only E10 diagnostic changes are proposed here. Other workstreams' dirty work, passing rung-1 inputs and rung-2 inputs are retained.
 
 Measured cleanup removed **3,618,779,136 allocated file bytes** from owned inactive closure/trial/provider outputs and restored caches. This is allocated file storage, not a net concurrent free-space delta. The completed Native build, packaging and focused-unit scratch trees were removed after their readers exited; the prepared image, original source IR and receipts remain. Peak scratch stayed below the 15-GB bound.
 

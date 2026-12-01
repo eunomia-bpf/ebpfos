@@ -21,7 +21,7 @@ bodies. Raw:`results/v-entry-offsets-20261019/`.
 
 ## What happened
 
-The 2026-10-05 [explicit-relocation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md), raw `results/q-kop-explicit-reloc-20261005/`, records canonical/development comparison: syscall test-run returned `-524` with CONFIG_NET=n after admission. The [inline archive](../history/2026-10-10-p-inline-asm-rounds.md) and [U history](../history/2026-10-10-u-imports-rounds.md) retain later canonical load successes and alternate matching-L1 execution attempts without reclassifying the unsupported result.
+The 2026-10-05 explicit-relocation archive, raw `results/q-kop-explicit-reloc-20261005/`, records canonical/development comparison: syscall test-run returned `-524` with CONFIG_NET=n after admission. The inline archive and U history retain later canonical load successes and alternate matching-L1 execution attempts without reclassifying the unsupported result.
 
 The [earlier I record, Step 2](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md) dates the same boundary to 2026-10-03: the canonical Clang image admitted its fixture but returned -524 on invocation. A separate existing GCC-built full-config image executed five nested diagnostic cases; its successful execution was explicitly a different-image fixture result and supplied no canonical composed gain. Raw: `results/i-indirect-20261003/fixture-kvm-status-live/guest.log` and `fixture-nested-kvm/guest.log`.
 
@@ -65,7 +65,7 @@ Counting load as execution is easy but false. Enabling a different guest configu
 An opt-in test-run can cheaply expose wrong scalar results after load, but a 32-bit return comparison cannot establish the full 64-bit Linux result domain. A component frame can carry a 64-bit output and caller continuation at additional wrapper/runtime effort; the recorded two-input conversion covers those specific values, not every input or lifetime effect. A different NET-enabled image permits the diagnostic while retaining an explicitly different checker/driver subject. These choices provide bounded execution evidence without changing today's stock target or demonstrating performance. [Driver patch](https://github.com/eunomia-bpf/ebpfos/commit/1aa7fd41873d03118b32b8c8629ef1ecd581a790), [conversion test](https://github.com/eunomia-bpf/ebpfos/commit/756df51cfddba893a3f28971d43e50a283e3dc6d), [Design Measurement](../../docs/design.md).
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) requires real KVM output; [design Measurement](../../docs/design.md) separates admission and differential execution.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) requires real KVM output; [design Measurement](../../docs/design.md) separates admission and differential execution.
 
 ## Notice it early
 

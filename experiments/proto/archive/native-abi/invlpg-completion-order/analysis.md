@@ -17,7 +17,7 @@ Direct-alias stores deliberately keep targeting A regardless of whether its
 old virtual translation survives. There is no call, clock read or locked
 operation between the tested stores/invalidation and completion publication.
 After the reader finishes, CPU 1 drains stores with SFENCE, probes the alias,
-performs a common cleanup INVLPG, and probes B again. The coordinator restores
+performs a common cleanup INVLPG, and probes B again. The maintainer restores
 the A PTE before each trial. Both pages remain allocated until all workers
 exit; all CPUs invalidate the restored alias before unmapping and freeing.
 

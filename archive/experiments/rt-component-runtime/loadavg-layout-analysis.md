@@ -181,7 +181,7 @@ is at most 333571 bytes. Compressed untracked raw roots:
 
 Work archives retain the actual executed binaries. The transitive C++ source
 snapshot is contemporaneous; it does not supersede archived binaries when
-other lanes edit shared headers. Expanded failed work is removed only after
+other workstreams edit shared headers. Expanded failed work is removed only after
 analysis and extracts are pushed and archive contents pass byte comparison.
 Canonical IR, BTF and images are read in place and never copied.
 

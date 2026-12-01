@@ -39,4 +39,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-masked-write-closures-20261007.tar.gz](../../results/u-masked-write-closures-20261007.tar.gz), `results/u-masked-write-closures-20261007`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#masked-write-closures).
+Full technical record and rounds.

@@ -41,4 +41,4 @@ of13 extra bindings. Native/compiled comparisons use the same current image
 within each new pair. The existing single-entry memory policy keeps its own
 matching older image. Both remain partial native Linux with the inherited
 2,048-subprogram cap and unchanged million-instruction limit. No whole-image
-batch, kernel rebuild or verifier/JIT rule change runs in this lane.
+batch, kernel rebuild or verifier/JIT rule change runs in this workstream.

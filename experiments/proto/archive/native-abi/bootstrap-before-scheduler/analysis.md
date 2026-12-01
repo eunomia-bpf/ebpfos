@@ -27,7 +27,7 @@ BPF JIT. This fixture disables project runtime/KOperation options, full Clang
 LTO and debug information/BTF. The build uses a small source overlay with
 symlinks; the fixture does not edit the shared kernel submodule, and its image
 is read in place. The first build began with a clean base checkout. During a
-follow-up, live edits in another lane exposed a compiler-input race; the final
+follow-up, live edits in another workstream exposed a compiler-input race; the final
 retry snapshots the seven observed mutable BPF source/header files from the
 base commit, retaining their directory layout. Other native source stays
 linked in place; this is not a claim that all build inputs were frozen.

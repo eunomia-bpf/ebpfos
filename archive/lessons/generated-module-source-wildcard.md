@@ -16,7 +16,7 @@ Removing only identified generated products is a small repair that preserves sou
 
 ## Decision and rule location
 
-The recorded artifact pollution was repaired; no upstream Makefile fix is established here. [AGENTS.md Git workflow](../../AGENTS.md) protects shared work, while [design Measurement](../../docs/design.md) owns source/oracle fidelity.
+The recorded artifact pollution was repaired; no upstream Makefile fix is established here. [CONTRIBUTING.md](../../CONTRIBUTING.md) protects shared work, while [design Measurement](../../docs/design.md) owns source/oracle fidelity.
 
 ## Notice it early
 

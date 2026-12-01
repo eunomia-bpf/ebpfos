@@ -55,7 +55,7 @@ Raw: `results/px3-nofault-tlb-transitions-20261010-01/` (original failure) and
 `results/px3-nofault-tlb-transitions-20261010-02/` (corrected pass). The prototype
 README analyzes both and its neighboring [CSV](../experiments/proto/archive/native-abi/nofault-tlb-transitions/measurements.csv)
 retains the CPU-3 cells, all counts and final verdicts. [Design P7](../../docs/design.md)
-owns entry context and [AGENTS.md](../../AGENTS.md) owns honest failed-run scope.
+owns entry context and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failed-run scope.
 Do not classify entry solely by the registration API's name or target CPU.
 
 ## Notice it early

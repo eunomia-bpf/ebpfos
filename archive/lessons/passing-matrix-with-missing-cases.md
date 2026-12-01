@@ -28,10 +28,10 @@ Checking the actual required operations and terminal outcomes is inexpensive and
 
 ## Decision and rule location
 
-Historical semantic-case coverage was repaired, with independent source-oracle limits retained. [AGENTS.md Execution evidence](../../AGENTS.md) owns checks for real observed bugs; [design Measurement and What is proven](../../docs/design.md) own completion scope.
+Historical semantic-case coverage was repaired, with independent source-oracle limits retained. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns checks for real observed bugs; [design Measurement and What is proven](../../docs/design.md) own completion scope.
 
 ## Notice it early
 
-Compare the operator's exact executable/arguments with the declared set before counting passing rows. Keep host command execution, monitor fixture acceptance and actual guest execution distinct. The September missing echo case is established by the [before/after fixture](https://github.com/eunomia-bpf/ebpfos/commit/e7ff380e96a3f77265512a9338c308eb6ebbb813), without an invented guest success.
+Compare the maintainer's exact executable/arguments with the declared set before counting passing rows. Keep host command execution, monitor fixture acceptance and actual guest execution distinct. The September missing echo case is established by the [before/after fixture](https://github.com/eunomia-bpf/ebpfos/commit/e7ff380e96a3f77265512a9338c308eb6ebbb813), without an invented guest success.
 
 Compare the intended operations with emitted results, not just the number of failures. A missing required semantic outcome needs an incomplete verdict even when every available row passes.

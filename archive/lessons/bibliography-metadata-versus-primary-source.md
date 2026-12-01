@@ -18,7 +18,7 @@ Checking active claims against their actual papers costs reading effort but pres
 
 ## Decision and rule location
 
-The historical active metadata and claim wording were corrected. [AGENTS.md Safety invariant and Rule hygiene](../../AGENTS.md) owns honest evidence and history placement; [Design Measurement](../../docs/design.md) owns present executed claims. No citation annotation or external metadata service becomes a product admission gate.
+The historical active metadata and claim wording were corrected. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence and history placement; [Design Measurement](../../docs/design.md) owns present executed claims. No citation annotation or external metadata service becomes a product admission gate.
 
 ## Notice it early
 

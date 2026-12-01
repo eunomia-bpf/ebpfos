@@ -10,7 +10,7 @@ not establish a performance gain or verifier proof.
 ## Initial preparation and subsequent corrections
 
 Initial question: compare a complete upstream CUBIC implementation under live
-nginx/Redis traffic. The coordinator later selected QEMU periodic buffering
+nginx/Redis traffic. The maintainer later selected QEMU periodic buffering
 and the executable comparison uses nginx task/cgroup view; socket-owner
 isolation and Redis immunity are not assumed.
 
@@ -35,7 +35,7 @@ No direction of gain is assumed and no unchanged replay is requested.
 
 Resource dependency: frozen guest CONFIG_NET_SCHED is unset. Workspace
 unshare -n /usr/sbin/tc qdisc show returns Operation not permitted. A
-coordinator-provided isolated host netem path is required before the actual
+maintainer-provided isolated host netem path is required before the actual
 guest cohort. Source/component preparation continues independently; no
 shared host interface is changed and no guest/network configuration is
 silently substituted. No TCP guest has run yet.
@@ -99,13 +99,13 @@ p99 measurements. Raw preparation and dry scripts are under
 The remaining resource dependency is actual packet-path netem. QEMU's
 current usernet forwarding terminates TCP; shaping only host-forwarded
 loopback connections does not establish20 ms on guest TCP acknowledgements.
-The coordinator must supply an isolated actual guest-packet shaping path
+The maintainer must supply an isolated actual guest-packet shaping path
 and its parameters (for example, an established TAP path). Integrate that
 transport in the existing runner, observe qdisc statistics and guest TCP
 RTT/algorithm selection, then run the one4-vCPU/4096-MiB cohort. Do not
 interpret this prepared usernet dry script as an executed netem experiment.
 
-## Coordinator packet-path decision and current plan (14:30 UTC)
+## Maintainer packet-path decision and current plan (14:30 UTC)
 
 RQ2 verbatim: 整个子系统能在应用运行时换成另一个上游实现并回滚吗？带来什么差别、代价？
 RQ3 connection: 两个进程能在同一个内核上同时跑不同组合吗？粒度能到文件、请求吗？
@@ -120,7 +120,7 @@ result bounds the tested implementation/services; a crash, missing executed
 scope observation or indistinguishable mechanism stays explicit and does
 not become a thesis-wide judgment. No result is removed by a direction test.
 
-The coordinator replaces the earlier requested tc/netem resource with
+The maintainer replaces the earlier requested tc/netem resource with
 QEMU's own filter-buffer, queue=all, between each guest NIC and usernet.
 This is periodic buffering, not netem's constant delay/rate/loss model.
 Official QEMU documentation/source describe the interval in microseconds
@@ -238,7 +238,7 @@ claims the still-missing lifecycle/state transition is implemented.
 
 ## Task-view plan deviation before the CUBIC cohort
 
-The object-only condition was a lane choice, not a coordinator-required CLI.
+The object-only condition was a workstream choice, not a maintainer-required CLI.
 Use the existing nginx task/cgroup view with the complete six-field table.
 The final plan review finds this bounded comparison executable and useful:
 it measures real service rates under that policy without claiming all
@@ -392,7 +392,7 @@ Same payloads,20ms buffering,30s windows, data checks/deadlines and untimed
 post-drain witness; prior3017 failed rows are retained. The exact named
 repair is full map packaging plus the omitted approved L1 bootstrap.
 
-BBR line is reported to coordinator after three distinct blockers:
+BBR line is reported to maintainer after three distinct blockers:
 3018 no operations map -> population-22;3020 missing private member units;
 3027 full-map creationEPERM. No new BBR run is added after that sequence.
 The shared permission diagnosis does not solve BBR fresh-state/socket
@@ -464,19 +464,19 @@ observations, and explicit end-to-end failure. No unchanged replay follows.
 
 ## BBR socket initialization route (16:30)
 
-The coordinator replaced the old table-overlay route with a version of tcp_init_congestion_control that chooses the component-owned upstream BBR table by the socket cgroup. All 17 BBR bodies plus the initialization function are retained; only the initialization entry is a Native publication target. The table and every code/storage owner remain live until VM shutdown. Each measured phase opens fresh connections; nginx starts inside nginx-selected before creating its listeners, while Redis stays outside. The image and the 20 ms periodic NIC filters are unchanged. An independent plan review requested actual accepted-socket algorithm evidence for both services and confirmed that retaining owners through shutdown covers asynchronous retirement. The function can also be called during explicit algorithm reinitialization; this workload requests no such switch.
+The maintainer replaced the old table-overlay route with a version of tcp_init_congestion_control that chooses the component-owned upstream BBR table by the socket cgroup. All 17 BBR bodies plus the initialization function are retained; only the initialization entry is a Native publication target. The table and every code/storage owner remain live until VM shutdown. Each measured phase opens fresh connections; nginx starts inside nginx-selected before creating its listeners, while Redis stays outside. The image and the 20 ms periodic NIC filters are unchanged. An independent plan review requested actual accepted-socket algorithm evidence for both services and confirmed that retaining owners through shutdown covers asynchronous retirement. The function can also be called during explicit algorithm reinitialization; this workload requests no such switch.
 
 Producer3046 returned1 before compilation: direct script execution omitted the repository from Python import search (ModuleNotFoundError runtime). The corrected module invocation is a named launch fix, with the failed request and receipt retained.
 
 Producer3048 returned1 before compilation because the extraction expected an EXPORT_SYMBOL_GPL line absent from this frozen source. Extraction now ends at the actual function closing brace; upstream body retained verbatim. Both preparation launch failures remain recorded; neither loaded a component or ran a TCP oracle.
 
-Producer3049 returned1 at the first C frontend in1.929 s: sock_cgroup_ptr is not declared. This is the first compilation attempt, after the two launch/extraction failures above. The frozen configuration omits CONFIG_SOCK_CGROUP_DATA (CGROUP_BPF/NET_PRIO/NET_CLASSID all unset). Native BTF confirms sock_cgroup_data has size0 and0members. Its alloc/clone/free inline bodies are empty, so no creating-socket cgroup was stored. A task-cgroup test at TCP init would select RX softirq context rather than the creating socket, and a port predicate would change the requested scope. Neither substitution was made. Implementing this exact route requires a coordinator decision on a creation-time owner source under the frozen-image/no-manual-hook rules; no guest run was submitted. socket-cgroup-config.json records the actual Native layout. The existing standalone17-member BBR object remains available, and the new preparation script records the requested18-member candidate.
+Producer3049 returned1 at the first C frontend in1.929 s: sock_cgroup_ptr is not declared. This is the first compilation attempt, after the two launch/extraction failures above. The frozen configuration omits CONFIG_SOCK_CGROUP_DATA (CGROUP_BPF/NET_PRIO/NET_CLASSID all unset). Native BTF confirms sock_cgroup_data has size0 and0members. Its alloc/clone/free inline bodies are empty, so no creating-socket cgroup was stored. A task-cgroup test at TCP init would select RX softirq context rather than the creating socket, and a port predicate would change the requested scope. Neither substitution was made. Implementing this exact route requires a maintainer decision on a creation-time owner source under the frozen-image/no-manual-hook rules; no guest run was submitted. socket-cgroup-config.json records the actual Native layout. The existing standalone17-member BBR object remains available, and the new preparation script records the requested18-member candidate.
 
-A read-only follow-up examined existing CONFIG_MEMCG=y as a possible retained owner. Fresh independent review found the ordinary TCP ordering does not support it: sk_clone_lock explicitly clears child sk_memcg (sock.c2543-2545), inet_csk_clone_lock does not inherit it, and __inet_accept assigns memcg only at application accept (af_inet.c761-765), after tcp_init_transfer/tcp_init_congestion_control (tcp_input.c6723-6726). mem_cgroup_sk_inherit is used by MPTCP, not ordinary TCP here. This alternative was not compiled, published or timed; no memory controller or kernel setting changed. The actual creating-socket owner source at the required init entry still needs a coordinator route.
+A read-only follow-up examined existing CONFIG_MEMCG=y as a possible retained owner. Fresh independent review found the ordinary TCP ordering does not support it: sk_clone_lock explicitly clears child sk_memcg (sock.c2543-2545), inet_csk_clone_lock does not inherit it, and __inet_accept assigns memcg only at application accept (af_inet.c761-765), after tcp_init_transfer/tcp_init_congestion_control (tcp_input.c6723-6726). mem_cgroup_sk_inherit is used by MPTCP, not ordinary TCP here. This alternative was not compiled, published or timed; no memory controller or kernel setting changed. The actual creating-socket owner source at the required init entry still needs a maintainer route.
 
 ## 17:30 socket-id map route: current Native recheck
 
-The new coordinator route requests a global tcp_init_congestion_control
+The new maintainer route requests a global tcp_init_congestion_control
 version comparing the socket cgroup ID with a map-provided nginx cgroup ID.
 Rechecked the actual Native ELF and current configuration before another
 producer or guest run. Kernel remains c6426300d83284b1a41d6fc039ca20944912e017.
@@ -502,12 +502,12 @@ prerequisite under the current frozen image, despite the new map-driven
 policy selection.0 new producer jobs,0 BBR loads and0 timed guest runs were
 submitted for this recheck. No socket hook, owner registry, task/port scope
 substitute, verifier change or image rebuild was introduced. The exact
-route needs a coordinator decision on an available owner source or the
+route needs a maintainer decision on an available owner source or the
 frozen-image boundary. Existing CUBIC and scheduler results remain published.
 
 ## 19:25 route: socket local port
 
-The coordinator now explicitly authorizes matching the socket local TCP port
+The maintainer now explicitly authorizes matching the socket local TCP port
 instead of the absent creating-cgroup field. Publish tcp_init_congestion_control
 globally; compare inet_sport in network byte order with the component's
 map-backed target8080. A matching new socket gets a fresh component-owned
@@ -573,7 +573,7 @@ compile without errors. Discovery retains two tcp_init groups:the complete
 body in this appended BBR TU. Both raw groups remain in selected.json. No
 candidate was loaded and no BBR execution is inferred from this metadata.
 
-Use the existing explicit entry_bindings input for the coordinator-named
+Use the existing explicit entry_bindings input for the maintainer-named
 Native tcp_init_congestion_control target. The candidate's C prototype is
 from frozen tcp.h,its Native ABI was prepared,andthe actual resident symbol
 is ffffffff8175a790,size79. bbr-port-component.json records this explicit
@@ -667,14 +667,14 @@ Components.write references ExitStack while its import was removed by current
 foreign cleanup edits. No compiled entries,publication orguest attempt
 resulted. Request,receipt andfulltraceback retained. The shared path is
 foreign-dirty;not modified by VERIFY. Sent the actualfailure to the RENAME
-lane owning the active cleanup. Resume the existing producer after its fix,
+workstream owning the active cleanup. Resume the existing producer after its fix,
 without a monkeypatch ornewtoolchain. Independent review confirms the10-root/
 1Native-binding input;its minorprivate-membersoverlap is now synchronized.
 This is a host producer failure,not another TCP oracle run.
 
 ## Bounded bbr task, 2026-12-01
 
-Shared ExitStack import restored by coordinator. Resumed composition3143
+Shared ExitStack import restored by maintainer. Resumed composition3143
 completed0in1.961949178s with10loadentries/1texttarget/9load-onlycallbacks,
 0Nativefallbackand0producerfailures. Binding3144completed0in1.726917858s;
 package3146completed0in0.431408452s. Allthreeuseexistingproducerandfrozen

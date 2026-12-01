@@ -72,4 +72,4 @@ open. [Measurements](measurements.csv), [records](record-audit.csv),
 [attempts](attempts.csv) are extracted by [extract.py](extract.py); each CSV is
 below 1 MB. Raw is compressed, with large guest payloads compressed before
 transfer; `.gz.gz` needs two decompressions. Both final temporary workspaces
-are removed and no lane `.build` tree is created.
+are removed and no workstream `.build` tree is created.

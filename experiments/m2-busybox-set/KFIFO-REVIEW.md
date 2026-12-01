@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [Saved byte-FIFO analysis and CSV](../../archive/history/data/m2-kfifo-round-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#kfifo-review).
+Full technical record and rounds.

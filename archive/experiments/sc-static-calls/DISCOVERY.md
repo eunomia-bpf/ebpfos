@@ -12,4 +12,4 @@ Mutable memory, parameter/memory flows, cycles and dynamic registration remain o
 
 Raw: [results/sc-registration-effects-20261007.tar.gz](../../results/sc-registration-effects-20261007.tar.gz), member `sc-registration-effects-20261007/discovery.json`; it retains every key, candidate, field, source position and registration/update flow. The full explanation and key table remain in history.
 
-[Full technical record and rounds](../../history/2026-10-10-sc-static-calls-rounds.md#discovery).
+Full technical record and rounds.

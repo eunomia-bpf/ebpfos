@@ -17,7 +17,7 @@
   "unit": "results/verifier-f8-aliases/unit-types.log",
   "KVM": "results/verifier-f8-aliases/kvm-types.log",
   "scope": "Clang use/escape and CFG initializer dominance facts, shared resource binder and existing C metadata checker. External primitive effects remain Native trust premises. Guest executes generated-certificate checks, not source functions or BPF bodies. No verifier change, new formal theorem or coverage claim.",
-  "full_suite": "Coordinator-owned hourly main run under current AGENTS.md",
+  "full_suite": "Coordinator-owned hourly main run under current CONTRIBUTING.md",
   "production_builds": [
     "results/verifier-f8-aliases/build-contexts-types.log",
     "results/verifier-f8-aliases/build-derived-types.log"

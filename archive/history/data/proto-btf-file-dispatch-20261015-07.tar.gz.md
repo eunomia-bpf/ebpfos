@@ -1,6 +1,6 @@
 # proto-btf-file-dispatch-20261015-07.tar.gz
 
-Recorded 2026-10-10 from `results/proto-btf-file-dispatch-20261015-07.tar.gz`. Run date 2026-10-15 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-btf-file-dispatch-20261015-07.tar.gz`. Run date 2026-10-15 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto btf file dispatch 20261015 07. The commands, tables and diagnostics below define the recoverable scope.
 

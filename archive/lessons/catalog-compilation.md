@@ -246,7 +246,7 @@
 - [An empty compiler barrier was implemented as a runtime operation](compiler-barrier-runtime-call.md) — An unnecessary call led to a depth bridge and larger ABI; generator depth reduction supplied no admission, while retaining LLVM ordering removed the boundary.
 - [A source-unit cut omitted methods implemented in other source units](planner-local-cut-omitted-external-entries.md) — Operations-table methods required their actual external definitions and remaining dependencies.
 - [Whole closures hid local compiler progress](per-function-compilation.md) — Per-function units expose failures while complete callee closure remains a separate requirement.
-- [An agent translation loop changed the compilation problem](agent-rewriting-versus-unmodified-compilation.md) — A brief design proposal used per-component source rewriting and oracle coverage; the operator required generic compilation of unchanged Linux.
+- [An agent translation loop changed the compilation problem](agent-rewriting-versus-unmodified-compilation.md) — A brief design proposal used per-component source rewriting and oracle coverage; the maintainer required generic compilation of unchanged Linux.
 - [Synthetic entry memory](synthetic-entry-memory.md) — NULL and bounded map inputs test a fixture contract, not the actual Linux object closure.
 - [Separate census and execution pipelines produced incomparable counts](two-pipelines.md) — One compiler path needed to carry the same source object through measurement.
 - [Passing source pilots did not prove the whole idiom family](scoped-pilots-versus-family-coverage.md) — A shared candidate label did not extend tested operation, entry or callee contracts to other functions.

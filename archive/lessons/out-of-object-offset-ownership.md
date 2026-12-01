@@ -16,7 +16,7 @@ Keeping all exact offsets is easy but supplies false object-write evidence. Sile
 
 ## Decision and rule location
 
-The historical inventory retained out-of-object observations as diagnostics and removed them from object ownership. [Design Components, data and versions and Safety](../../docs/design.md) owns actual field writes and type safety; [AGENTS.md](../../AGENTS.md) owns honest limitations. This bounds filter was implemented; attribution of unsupported source views and complete ownership remain open. Historical Python discovery is not today's C++ product path. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/STATUS.md), [source repair and old/new extent control](https://github.com/eunomia-bpf/ebpfos/commit/71a138e6), [whole README](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/README.md).
+The historical inventory retained out-of-object observations as diagnostics and removed them from object ownership. [Design Components, data and versions and Safety](../../docs/design.md) owns actual field writes and type safety; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest limitations. This bounds filter was implemented; attribution of unsupported source views and complete ownership remain open. Historical Python discovery is not today's C++ product path. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/STATUS.md), [source repair and old/new extent control](https://github.com/eunomia-bpf/ebpfos/commit/71a138e6), [whole README](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/README.md).
 
 ## Notice it early
 

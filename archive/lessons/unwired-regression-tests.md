@@ -22,7 +22,7 @@ Restoring an old scratch path would hide the dependency and can run a different 
 
 ## Decision and rule location
 
-[AGENTS.md](../../AGENTS.md) owns observed-bug checks and honest validation; [design.md](../../docs/design.md) owns C++ production with Python orchestration/tests. The recorded decision connected existing differentials to actual builds and invocations, without creating a new admission gate.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns observed-bug checks and honest validation; [design.md](../../docs/design.md) owns C++ production with Python orchestration/tests. The recorded decision connected existing differentials to actual builds and invocations, without creating a new admission gate.
 
 ## Notice it early
 

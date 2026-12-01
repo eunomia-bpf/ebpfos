@@ -147,4 +147,4 @@ ran in this step. This remains compatible code-only publication. Joint
 publication of dependency cycles, complete source-effect discovery,
 all-user live layout migration, arbitrary saved frames and physical code
 reclamation remain open. No new RT build tree is retained; the active L1
-input tree is the lane's sole build tree.
+input tree is the workstream's sole build tree.

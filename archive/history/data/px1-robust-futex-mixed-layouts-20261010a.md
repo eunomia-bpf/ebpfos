@@ -1,6 +1,6 @@
 # px1-robust-futex-mixed-layouts-20261010a
 
-Recorded 2026-10-10 from `results/px1-robust-futex-mixed-layouts-20261010a`. Run date 2026-10-10 (name); lane PX1; stored allocation 73,728 bytes.
+Recorded 2026-10-10 from `results/px1-robust-futex-mixed-layouts-20261010a`. Run date 2026-10-10 (name); workstream PX1; stored allocation 73,728 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

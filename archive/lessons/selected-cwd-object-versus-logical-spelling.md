@@ -16,7 +16,7 @@ Object-identity comparisons preserve the actual Linux selection semantics with s
 
 ## Decision and rule location
 
-The historical oracle was repaired and the bounded source-task workflow passed. [Design Measurement](../../docs/design.md) owns the native Linux oracle; [AGENTS.md Execution evidence](../../AGENTS.md) prevents claiming unrecorded values.
+The historical oracle was repaired and the bounded source-task workflow passed. [Design Measurement](../../docs/design.md) owns the native Linux oracle; [CONTRIBUTING.md](../../CONTRIBUTING.md) prevents claiming unrecorded values.
 
 ## Notice it early
 

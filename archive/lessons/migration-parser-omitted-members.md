@@ -16,7 +16,7 @@ Rejecting unsupported members costs little and preserves an honest boundary, whi
 
 ## Decision and rule location
 
-The historical reader refused incomplete layouts. [Design type versions and Safety](../../docs/design.md) requires migration of every live object with preserved abstract state; [AGENTS.md](../../AGENTS.md) excludes regex product generators. The Python control is evidence, not a product migration implementation. See also [state layout versus meaning](state-layout-versus-meaning.md). [Repair](https://github.com/eunomia-bpf/ebpfos/commit/c7c1f1d3), [whole lifecycle record](../history/toolchain-before-end-state/kfifo-lifecycle/README.md), [repaired reader](https://github.com/eunomia-bpf/ebpfos/blob/c7c1f1d3/experiments/kfifo-lifecycle/generate-layout-migration.py).
+The historical reader refused incomplete layouts. [Design type versions and Safety](../../docs/design.md) requires migration of every live object with preserved abstract state; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes regex product generators. The Python control is evidence, not a product migration implementation. See also [state layout versus meaning](state-layout-versus-meaning.md). [Repair](https://github.com/eunomia-bpf/ebpfos/commit/c7c1f1d3), [whole lifecycle record](../history/toolchain-before-end-state/kfifo-lifecycle/README.md), [repaired reader](https://github.com/eunomia-bpf/ebpfos/blob/c7c1f1d3/experiments/kfifo-lifecycle/generate-layout-migration.py).
 
 ## Notice it early
 

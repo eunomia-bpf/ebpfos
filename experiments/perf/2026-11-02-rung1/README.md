@@ -57,6 +57,6 @@ python3 -m tools.eval.ptview_pcid --inputs /workspaces/perf-inputs/2026-11-02-ru
 
 Use fresh raw paths/CSV when replaying because the existing extractor appends. The successful runs' `pytest.log` records four passing tests each. Exact micro/read windows, checks and capability readbacks remain as compressed per-file exports. The system-Python failed attempt is retained separately. `results.csv` includes actual trial windows from these runs; its prototype image labels are deliberately distinct from native/AOT rung-1 labels.
 
-The [larger application and batch-attribution follow-up](applications/analysis.md) reuses these frozen images, records five further native/AOT pairs and independent diagnostics, and qualifies the coordinator-declared pause window. Its results do not overwrite this historical cohort.
+The [larger application and batch-attribution follow-up](applications/analysis.md) reuses these frozen images, records five further native/AOT pairs and independent diagnostics, and qualifies the maintainer-declared pause window. Its results do not overwrite this historical cohort.
 
 After the current rung-2 B passed, the [separate network comparison](../2026-11-03-rung2/analysis.md) reused the prepared network cases on Native42/AOT45. Its results are not pooled with rung 1.

@@ -1,6 +1,6 @@
 # WK: committed generic L1 image preparation
 
-Raw: `results/wk-typed-store-image-c6e040983/`; [host build/configuration/queue CSV](wk-typed-store-image-c6e040983.csv). Generic kernel pin `c6e040983ae7445c41a843e78d60922802e74cea` is built from its committed archive into `.build/wk-typed-store-c6e040983/image`. The committed archive excludes any uncommitted checkout changes without overwriting another lane. Canonical IR/BTF/images are referenced in place and never copied. Only canonical configuration is copied. LLVM 18 and the existing upstream-global-function pahole build use the usual Kbuild recipes, with 4 jobs. This is a host build, not execution evidence.
+Raw: `results/wk-typed-store-image-c6e040983/`; [host build/configuration/queue CSV](wk-typed-store-image-c6e040983.csv). Generic kernel pin `c6e040983ae7445c41a843e78d60922802e74cea` is built from its committed archive into `.build/wk-typed-store-c6e040983/image`. The committed archive excludes any uncommitted checkout changes without overwriting another workstream. Canonical IR/BTF/images are referenced in place and never copied. Only canonical configuration is copied. LLVM 18 and the existing upstream-global-function pahole build use the usual Kbuild recipes, with 4 jobs. This is a host build, not execution evidence.
 
 State: **built**; queue installed: **True**. Elapsed current host attempt: 403.880s (excluding interruption and any earlier attempt). Actual configuration difference: `{}`. Failure, if any: `none`.
 

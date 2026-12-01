@@ -51,7 +51,7 @@ complete input object, saved registers and IRQ state, and retires the module.
 [results.csv](results.csv) retains the unsuccessful controls as well. The existing
 [C6 CSV](../c6/results.csv) holds the raw comparison extract. Normal verification
 rejects the fixture's native sequence; trusted load actually JITs and executes
-it. No full `make test` was run by this lane under the current operator policy.
+it. No full `make test` was run by this workstream under the current operator policy.
 
 ## Limits
 
@@ -71,5 +71,5 @@ limits. Storage stays with STORAGE. MEASURE owns configured-image acceptance.
 Native-accepted stack/frame source no longer aborts at the BPF named-register
 hook. Focused object controls and the real KVM native comparison pass using the
 existing register ABI, with unsupported names still isolated as compiler
-failures. The coordinator owns central regression checks and MEASURE owns
+failures. The maintainer owns central regression checks and MEASURE owns
 whole-image acceptance.

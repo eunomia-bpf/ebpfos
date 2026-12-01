@@ -16,7 +16,7 @@ A common payload oracle enables a precise narrow comparison with modest filterin
 
 ## Decision and rule location
 
-The historical claim became payload bytes, modes and visible-name membership, with exclusions explicit. [Design P4 and Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own honest comparison scope.
+The historical claim became payload bytes, modes and visible-name membership, with exclusions explicit. [Design P4 and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own honest comparison scope.
 
 ## Notice it early
 

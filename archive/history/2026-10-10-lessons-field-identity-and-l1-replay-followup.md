@@ -10,7 +10,7 @@ was read as changed name/size/status projections. The 149 changed paths are
 an inventory, not a claim of independent inspection of every source or CSV.
 Design was reread and has no delta; no idiom or kernel pin changes here.
 
-Earlier first-commit history, stopped lanes and design/idiom readings remain
+Earlier first-commit history, stopped workstreams and design/idiom readings remain
 in the [preceding review](2026-10-10-lessons-phases-and-producer-drains-followup.md)
 and its H1/H2/LS predecessors. This continuation does not claim fresh readings
 of all historical revisions or every lesson in the catalog.
@@ -67,7 +67,7 @@ reject, moving from an allocation-bound stop to jump complexity. A later
 producer result is outside this fixed review; it cannot be inserted into
 the earlier capture's outcome. [Dated trial scope](data/v-packed-cell-bounds-20261010.md).
 
-Producer compression, Kbuild cleanup and data-lane raw retirement remain
-their actions. This lane created no results directory, copied no canonical
+Producer compression, Kbuild cleanup and data-workstream raw retirement remain
+their actions. This workstream created no results directory, copied no canonical
 IR/BTF/image, deleted no raw and ran no compiler, verifier or KVM experiment.
 Later concurrent publications belong to the next source interval.

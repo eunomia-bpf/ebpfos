@@ -4,7 +4,7 @@ A repin runner can resolve its retained library and destination to the same file
 
 ## What happened
 
-The 2026-10-06 repin round in [M2 history](../history/2026-10-10-m2-busybox-set-rounds.md) records the initial Python `SameFileError` and the skip for an already-retained library. Raw `results/m2-repin-2d3e88d-20261006.tar.gz` retains 86 files/12,032,107 bytes and the diagnosis. This is an orchestration failure, not stock admission or execution.
+The 2026-10-06 repin round in M2 history records the initial Python `SameFileError` and the skip for an already-retained library. Raw `results/m2-repin-2d3e88d-20261006.tar.gz` retains 86 files/12,032,107 bytes and the diagnosis. This is an orchestration failure, not stock admission or execution.
 
 ## Root cause
 
@@ -16,7 +16,7 @@ Always copying is simple but fails for identical files and wastes space. Skippin
 
 ## Decision and rule location
 
-[AGENTS.md execution evidence](../../AGENTS.md) requires honest run scope; the orchestration implementation and [historical repin record](../history/2026-10-10-m2-busybox-set-rounds.md) own this tool fact.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest run scope; the orchestration implementation and historical repin record own this tool fact.
 
 ## Notice it early
 

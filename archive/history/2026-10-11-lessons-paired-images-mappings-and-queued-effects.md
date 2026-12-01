@@ -11,10 +11,10 @@ lesson updates were read as chronological deltas. Data inventory inspection
 projects 29 changed run names, allocated bytes and raw statuses; it does
 not claim a fresh reading of every retained-data record.
 
-[AGENTS.md](../../AGENTS.md), the [Must read list](../../docs/dev/lessons.md#must-read),
-[design](../../docs/design.md) and the current phase/lane table were read first.
+[CONTRIBUTING.md](../../CONTRIBUTING.md), the [Must read list](../../docs/dev/lessons.md#must-read),
+[design](../../docs/design.md) and the current phase/workstream table were read first.
 There are no product source, kernel gitlink, design or idiom changes in this
-fixed interval. Earlier eras, stopped-lane experiments and design pivots
+fixed interval. Earlier eras, stopped-workstream experiments and design pivots
 remain inherited through [H1](before-2026-10-reading.md),
 [H2](2026-10-01-to-06-reading.md) and the
 [October 6–10 coverage chain](2026-10-06-to-now-problems.md).
@@ -114,12 +114,12 @@ former narrative is preserved in adjacent `analysis-history.csv`, while
 new summaries keep host diagnostics separate from family guest observations
 and leave missing invocations/identities unknown. Existing lessons already
 cover these problems. Retirement/publication ledger statuses are storage
-records, not new execution evidence; this lane deletes no raw.
+records, not new execution evidence; this workstream deletes no raw.
 
 Six existing lesson files retain every original non-heading line in order;
 all required sections, 142 local paths and ten anchors pass documentation
-checks. Index changes are hand edits, retaining other lanes' entries and
-28 Must read records. The key CSV is LF and below 1 MB. This lane creates
+checks. Index changes are hand edits, retaining other workstreams' entries and
+28 Must read records. The key CSV is LF and below 1 MB. This workstream creates
 no lesson or results directory, reruns no compiler/verifier/KVM experiment,
 copies no canonical IR/BTF/image and deletes no raw output. These checks
 validate documentation, not source equivalence or a safety proof.

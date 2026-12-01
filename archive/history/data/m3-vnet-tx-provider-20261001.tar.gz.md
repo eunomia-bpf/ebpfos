@@ -1,6 +1,6 @@
 # m3-vnet-tx-provider-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/m3-vnet-tx-provider-20261001.tar.gz`. Run date 2026-10-01 (name); lane M3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/m3-vnet-tx-provider-20261001.tar.gz`. Run date 2026-10-01 (name); workstream M3. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed document records experiment context and inputs:
 

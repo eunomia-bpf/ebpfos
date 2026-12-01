@@ -35,7 +35,7 @@ catches this observed mismatch without inventing a broader identity gate.
 Preparation caching is useful for unchanged canonical extraction and BPF
 compilation, but it cannot make a changed oracle's old executable current.
 
-The repair lives in [the published test runner](https://github.com/eunomia-bpf/ebpfos/blob/ad4b9007/tests/typed-pointer-stores/run.py). [Design P4 and Measurement](../../docs/design.md) owns separate native comparisons; [AGENTS.md](../../AGENTS.md) owns honest retained evidence. No product admission gate or verifier change was added.
+The repair lives in [the published test runner](https://github.com/eunomia-bpf/ebpfos/blob/ad4b9007/tests/typed-pointer-stores/run.py). [Design P4 and Measurement](../../docs/design.md) owns separate native comparisons; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest retained evidence. No product admission gate or verifier change was added.
 
 ## Notice it early
 

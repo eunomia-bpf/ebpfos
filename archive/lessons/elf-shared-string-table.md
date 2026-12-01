@@ -14,4 +14,4 @@ Raw failed and repaired controls are under `results/aotlink-a2/`.
 
 This is string storage aliasing, distinct from the section identity issue in
 [elf-section-name-versus-index.md](elf-section-name-versus-index.md).
-The faithful linking and evidence rules remain in [AGENTS.md](../../AGENTS.md).
+The faithful linking and evidence rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md).

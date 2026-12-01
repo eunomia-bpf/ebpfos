@@ -49,7 +49,7 @@ speed gain. Reliable evidence supports [design Measurement](../../docs/design.md
 ## Decision and rule location
 
 The prototype runner now requires `LOGS_END` before accepting the export and
-keeps the existing full gzip check. [AGENTS.md Execution evidence](../../AGENTS.md)
+keeps the existing full gzip check. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 owns the evidence requirement. These checks catch an observed transport bug;
 they add no compiler, admission or provenance gate. The incomplete run stays
 reported alongside the successful run, with no unsupported execution totals.

@@ -34,4 +34,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-reference-closures-20261007/final/`, `results/u-reference-closures-20261007/host-contracts.log`, `results/u-reference-closures-20261007/final`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#counter-closures).
+Full technical record and rounds.

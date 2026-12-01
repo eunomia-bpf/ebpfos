@@ -4,7 +4,7 @@ A bounded event model or symbolic lemma check can reveal protocol defects, but c
 
 ## What happened
 
-The 2026-10-07 [M2 closure history](../history/m2-closure-measurement-rounds.md) records an event diagnostic with 1,061 states/3,050 transitions and a conditional preservation argument with Z3 5.1.0: sixteen UNSAT queries and ten SAT missing-premise controls. Raw `results/m2-switching-preservation-20261007.tar.gz`; complete subsystem/KVM switches stayed zero. [Current switching obligations](../history/idioms/component-switching.md) freezes the expanded model until core admission and lists missing compiled runtime, weak-memory and liveness premises.
+The 2026-10-07 M2 closure history records an event diagnostic with 1,061 states/3,050 transitions and a conditional preservation argument with Z3 5.1.0: sixteen UNSAT queries and ten SAT missing-premise controls. Raw `results/m2-switching-preservation-20261007.tar.gz`; complete subsystem/KVM switches stayed zero. [Current switching obligations](../history/idioms/component-switching.md) freezes the expanded model until core admission and lists missing compiled runtime, weak-memory and liveness premises.
 
 The 2026-08-20 [cold-restore model result](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-cold-restore-formal-result.md) checked two writes, one call and three epochs (2,796 distinct states), explicitly excluding fairness, cryptographic correspondence, C refinement and crash durability. The 08-21 [private-conversion model](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-private-conversion-model-result.md) checked 119,716 states and 24 premise-removal mutants but likewise established no real adapter or KVM execution. These are useful bounded counterexample searches, not proofs of compiled Linux replacement.
 
@@ -26,7 +26,7 @@ Finite models are low-cost ways to find counterexamples but cover only their sta
 
 ## Decision and rule location
 
-[Implementation Current phase](../history/2026-10-25-implementation-before-organization.md) defers model expansion; [AGENTS.md](../../AGENTS.md) forbids turning bounded checks into proof claims. [Design What is proven](../../docs/design.md) states the intended proof categories.
+[Implementation Current phase](../history/2026-10-25-implementation-before-organization.md) defers model expansion; [CONTRIBUTING.md](../../CONTRIBUTING.md) forbids turning bounded checks into proof claims. [Design What is proven](../../docs/design.md) states the intended proof categories.
 
 ## Notice it early
 

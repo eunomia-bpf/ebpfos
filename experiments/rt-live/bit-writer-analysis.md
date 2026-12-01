@@ -80,7 +80,7 @@ nested complete workload cohorts as scoped hit witnesses;it keeps the latest
 joint2,518 cohort for residency. Its existing acceptance checks still require
 native comparison,normal/forced restoration and actual target bytes. Two reader
 regressions retain that distinction. RT supplied this minimal reader piece
-rather than waiting for another lane.
+rather than waiting for another workstream.
 
 Static [code readback](../../archive/experiments/rt-live/image-intake-data/batch-38/code-counts.csv) retains the
 62-instruction/222-byte JIT root,21-instruction/85-byte native root,three aligned

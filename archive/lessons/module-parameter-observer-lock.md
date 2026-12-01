@@ -27,11 +27,11 @@ Its removal callback sleeps while the same module mutex protects `ready` and
 `results/v-l5-lifetime/guest-sysfs-lock/` records that attempt. Invoking the
 absent-ID removal through a procfs diagnostic avoids the parameter mutex while
 keeping the real old removal frame available to the journal's stack check.
-The [lane CSV](../experiments/v-linking/l5/results.csv) records the final
+The [workstream CSV](../experiments/v-linking/l5/results.csv) records the final
 Native/verified pair separately; this does not prove general concurrent free.
 
 Before making a test callback sleep, inspect the locks held by its caller and
 by every progress/release control. A module-parameter getter is not an
 unlocked observation endpoint. No Linux function or ordinary call-path check
 was changed to repair this test. Evidence and scope rules remain in
-[AGENTS.md](../../AGENTS.md).
+[CONTRIBUTING.md](../../CONTRIBUTING.md).

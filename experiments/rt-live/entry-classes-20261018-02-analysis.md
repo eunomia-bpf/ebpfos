@@ -5,7 +5,7 @@ Raw: `results/rt-entry-classes-20261018-02/`.
 **Two complete refusal classes add 34 checked links: 3,478 → 3,501 → 3,512.**
 These are unions of scoped KVM cohorts, not one jointly active whole image.
 The first 23-link result landed in `34b9bfd07`. The later shared readback is
-**3,545**, including 33 separate P-lane additions from `9b98522b4`; RT adds 34.
+**3,545**, including 33 separate P-workstream additions from `9b98522b4`; RT adds 34.
 [Current scopes](../../archive/experiments/rt-live/entry-classes-20261018-02-data/current-scopes.csv),
 [concurrent additions](../../archive/experiments/rt-live/entry-classes-20261018-02-data/concurrent-additions.csv).
 No whole-image compilation or

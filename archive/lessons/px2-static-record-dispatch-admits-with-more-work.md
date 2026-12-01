@@ -75,7 +75,7 @@ mask is inserted into Linux. The next static rejection boundary remains unmeasur
 
 Keep this as a prototype fact. [Design](../../docs/design.md) owns faithful compilation,
 static caller-context versus global verification and unchanged limits;
-[AGENTS.md](../../AGENTS.md) owns real execution evidence. No generic lowering
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns real execution evidence. No generic lowering
 or WK fix follows. [The preceding outlining lesson](px2-global-record-dispatch-admits-with-more-stack.md)
 records why the earlier inline/global pair did not isolate linkage;
 [the repeated-loop lesson](px2-repeated-loop-proof-work.md) records the same

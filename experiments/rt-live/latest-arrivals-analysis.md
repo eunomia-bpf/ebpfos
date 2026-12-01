@@ -52,4 +52,4 @@ After `38755c98a` was pushed,retirement removes2,028 expanded files and
 19,587,072 summed allocated path bytes,not measured net free space. Shared
 report replay from the checked archives reproduces every table after deletion.
 [Receipt](../../archive/experiments/rt-live/latest-arrivals-data/retirement.csv). Only the separate active
-compiler-repair build remains;no canonical/other-lane inputs are removed.
+compiler-repair build remains;no canonical/other-workstream inputs are removed.

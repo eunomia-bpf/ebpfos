@@ -109,7 +109,7 @@ choosing placement from measured costs; text savings alone are insufficient.
 The prototype's saved permutations, matched pairs and unfiltered samples
 retain the actual workload. No compiler placement rule was selected.
 [Design P2–P4/P6/P9](../../docs/design.md) owns compiler semantics/performance;
-[AGENTS.md](../../AGENTS.md) owns stock verification and honest execution
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns stock verification and honest execution
 scope. No product or kernel code changed; this is a separate warmup-history
 trap, rather than a new compiler rule.
 

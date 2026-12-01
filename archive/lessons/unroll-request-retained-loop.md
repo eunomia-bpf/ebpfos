@@ -29,7 +29,7 @@ Forcing unrolling adds compiler effort and code size and may worsen verifier wor
 
 ## Decision and rule location
 
-The prototype retains actual build warnings, bytecode and stock logs. [Design Verification/Measurement](../../docs/design.md) owns real code/admission claims, and [AGENTS.md](../../AGENTS.md) owns honest failure and scope reporting. The accepted bounded loop needs no repair merely because a source hint was not honored.
+The prototype retains actual build warnings, bytecode and stock logs. [Design Verification/Measurement](../../docs/design.md) owns real code/admission claims, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failure and scope reporting. The accepted bounded loop needs no repair merely because a source hint was not honored.
 
 ## Notice it early
 

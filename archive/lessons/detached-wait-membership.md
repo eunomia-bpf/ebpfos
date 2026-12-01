@@ -16,7 +16,7 @@ Checking the detached node is cheap but tests the wrong invariant. Traversing/ch
 
 ## Decision and rule location
 
-[Design Safety effect ledger](../../docs/design.md) owns complete retirement. This check is a prototype oracle repair under [AGENTS.md](../../AGENTS.md), not new product policy.
+[Design Safety effect ledger](../../docs/design.md) owns complete retirement. This check is a prototype oracle repair under [CONTRIBUTING.md](../../CONTRIBUTING.md), not new product policy.
 
 ## Notice it early
 

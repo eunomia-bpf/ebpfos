@@ -16,13 +16,13 @@ The selected-text extract omitted recognizable unittest/model completion lines. 
 
 ## Options and trade-offs
 
-Keeping an explicit unresolved extract is honest but leaves available evidence unread. Inferring success from a filename or archive presence fabricates evidence. Rereading retained raw recovers the original fields with small analysis effort and eight compact records; it does not reconstruct missing commands or tool identities. Adding a generic recognized-summary rule could prevent recurrence, but needs failure/partial-run controls and is not established by this commit. All choices leave Linux fidelity, stock acceptance and runtime cost unchanged. Distinguishing host models from execution/proof fits [Design Measurement](../../docs/design.md) and [AGENTS.md](../../AGENTS.md).
+Keeping an explicit unresolved extract is honest but leaves available evidence unread. Inferring success from a filename or archive presence fabricates evidence. Rereading retained raw recovers the original fields with small analysis effort and eight compact records; it does not reconstruct missing commands or tool identities. Adding a generic recognized-summary rule could prevent recurrence, but needs failure/partial-run controls and is not established by this commit. All choices leave Linux fidelity, stock acceptance and runtime cost unchanged. Distinguishing host models from execution/proof fits [Design Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Decision and rule location
 
 The later generic summary selection lives in [results-records.py](../../scripts/results-records.py); compact rereads retain original member/line coordinates and actual earlier failures. [Capped late-member omission](extract-cap-hides-later-members.md) is a separate coverage problem, not a host-verdict meaning.
 
-The cited retained-data analysis owns this repair; [AGENTS.md Execution evidence](../../AGENTS.md) owns honest scope and raw retention. The 1,061 event, 17 interleaving and 5,138 reference states are bounded model summaries, not proofs or KVM observations. Unknown invocation/image identity remains unknown.
+The cited retained-data analysis owns this repair; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest scope and raw retention. The 1,061 event, 17 interleaving and 5,138 reference states are bounded model summaries, not proofs or KVM observations. Unknown invocation/image identity remains unknown.
 
 ## Notice it early
 

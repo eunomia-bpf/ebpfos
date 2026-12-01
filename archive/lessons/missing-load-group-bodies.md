@@ -29,7 +29,7 @@ Loading only the root is small but cannot satisfy BPF_PROG_LOAD's required actua
 
 ## Decision and rule location
 
-[Design Measurement](../../docs/design.md) separates own-body checks from closure completeness; [AGENTS.md](../../AGENTS.md) requires honest raw failures. These rows remain unmeasured until their actual named checks run. Available-body grouping and unresolved closures remain WK work.
+[Design Measurement](../../docs/design.md) separates own-body checks from closure completeness; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest raw failures. These rows remain unmeasured until their actual named checks run. Available-body grouping and unresolved closures remain WK work.
 
 ## Notice it early
 

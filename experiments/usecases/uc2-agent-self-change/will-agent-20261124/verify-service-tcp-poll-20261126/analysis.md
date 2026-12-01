@@ -54,8 +54,8 @@ CC/LD/AR0/0/0. These are retained KVM measurements;no new code tests are needed.
 The current plan uses the median of paired nginx p99 differences
 (candidate minus control,in ms). Keep when that median is below0 and
 integrity/publication/restoration checks pass. Request errors and timeouts
-are reported beside the verdict. This replaces the lane-written ratio
-thresholds under operator record9b2312e512 and the01:25 UTC coordinator
+are reported beside the verdict. This replaces the workstream-written ratio
+thresholds under operator record9b2312e512 and the01:25 UTC maintainer
 instruction on2026-11-27. The initial plan timestamp predates the runs;this
 rule correction does not. The original five-pair cohort completed once.
 Actual nginx entry evidence precedes C;candidate entry evidence precedes
@@ -157,7 +157,7 @@ exact request verification and23GiB host availability. It uses the unchanged
 AOT image,2GiB/4vCPU,existing auto-tier loader and application workload.
 Candidate entry,final service checks and restoration are not yet observed.
 The five-pair cohort has not run;no kept gain or verified-safe gain exists.
-Image CC/LD/AR0/0/0. Background collector1890 remains unattended,not a lane
+Image CC/LD/AR0/0/0. Background collector1890 remains unattended,not a workstream
 wait point;its next receipt is consumed alongside primary work.
 
 Candidate1895 now records nginx PID/TGID152 stopped at actual program6
@@ -213,7 +213,7 @@ request verified,and its own queue ID started. cohort-request.json and
 cohort-submission.json preserve the command and scope. The existing runner
 keeps2GiB/4vCPU,nginx scope and sibling libbpf build,without a debugger.
 No cohort result or kept gain exists yet. Collector1904 continues unattended
-from the committed28-guest real-fix snapshot and is no lane wait point.
+from the committed28-guest real-fix snapshot and is no workstream wait point.
 
 The first timing control,pair-00-image,has now completed0. The original
 runner's windows.csv records nginx1566.45requests/s,p991120.0ms;Redis
@@ -252,7 +252,7 @@ progress-through-pair-00-upstream.json. The first control remains intact.
 The primary nginx candidate/control p99 ratio is1.3482142857142858,
 a390ms increase. Candidate timeouts are16 and connect/read/write/HTTP
 errors0. The earlier conclusion that this pair prevents a keep used a
-lane-written gate and is superseded by9b2312e512. One positive paired
+workstream-written gate and is superseded by9b2312e512. One positive paired
 difference does not determine the complete cohort median;the verdict
 remains pending,with these request errors retained. This does not attribute the regression or timeouts
 causally to the changed body. Host contention is retained,not excluded.

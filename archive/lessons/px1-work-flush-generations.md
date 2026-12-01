@@ -6,7 +6,7 @@ Successful queue flushing does not establish that a self-rearming callback has n
 
 On 2026-10-10 [dcdb1818](https://github.com/eunomia-bpf/ebpfos/commit/dcdb1818) held an old callback before tail enqueue in native KVM. The queue flush completed while the next invocation was still running. In eight other cases, `disable_work_sync` prevented the tail enqueue, drained the active callback and rejected an external enqueue. Explicit state migration and enable/queue under new code preserved id, flags and count across 64 new invocations per case. See [the report](../../experiments/proto/archive/runtime/rearming-work-migration/analysis.md) and `results/px1-rearming-work-20261010a/console.log.gz`.
 
-The measured 11–24 ms drain includes a deliberate 10 ms hold and is no cancellation latency bound. Both implementations stayed mapped. This lane did not repeat the experiment.
+The measured 11–24 ms drain includes a deliberate 10 ms hold and is no cancellation latency bound. Both implementations stayed mapped. This workstream did not repeat the experiment.
 
 ## Root cause
 

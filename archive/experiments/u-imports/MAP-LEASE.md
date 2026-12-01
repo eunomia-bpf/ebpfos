@@ -34,7 +34,7 @@ admitted 12 with the new loader versus zero with the old loader; the full
 paired result is the claim above. Raw guest logs, both decision tables,
 archive hashes, and build logs are under `results/u-map-lease-20261004/`.
 
-An earlier full control used a shared libbpf archive that another lane
+An earlier full control used a shared libbpf archive that another workstream
 rebuilt between guest batches; its 869/213 count is diagnostic and excluded
 from the paired comparison. The prior U cut's 868/176 result remains a
 separate object selection. The latest separate composed route remains 23

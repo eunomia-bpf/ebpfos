@@ -28,7 +28,7 @@ Generate the report with one command whose failure is propagated, simplifying qu
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own actual outcomes and bounded claims. The historical report recipe was repaired and exercised by a later fresh run. [Raw collection and analysis](analysis-failure-versus-collected-run.md) separates valid guest evidence from fallible derived presentation.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own actual outcomes and bounded claims. The historical report recipe was repaired and exercised by a later fresh run. [Raw collection and analysis](analysis-failure-versus-collected-run.md) separates valid guest evidence from fallible derived presentation.
 
 ## Notice it early
 

@@ -1,6 +1,6 @@
 # LOCK BTS/BTR64: saved host comparison
 
-Raw run: `results/p-locked-bits-kop-20261009.tar.gz` (2026-10-09, lane P).
+Raw run: `results/p-locked-bits-kop-20261009.tar.gz` (2026-10-09, workstream P).
 CSV pages preserve frozen source keys, build/lift/codegen commands, versions,
 BTF controls, machine-operation comparisons, deltas, failures and WK handoff:
 [1](p-locked-bits-kop-20261009.tar.gz.001.csv),

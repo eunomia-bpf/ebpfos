@@ -41,7 +41,7 @@ Treating moved translations as transferred ownership is inexpensive and misses t
 
 ## Decision and rule location
 
-[Design Safety and object-selected views](../../docs/design.md) owns retirement following all surviving owners. The prototype's equal-size eligible mappings expose that obligation; source restrictions are not negative tests, and no broader mapping or reclamation theorem follows. [AGENTS.md](../../AGENTS.md) owns faithful source and execution scope.
+[Design Safety and object-selected views](../../docs/design.md) owns retirement following all surviving owners. The prototype's equal-size eligible mappings expose that obligation; source restrictions are not negative tests, and no broader mapping or reclamation theorem follows. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns faithful source and execution scope.
 
 ## Notice it early
 

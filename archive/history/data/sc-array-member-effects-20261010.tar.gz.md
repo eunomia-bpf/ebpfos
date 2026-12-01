@@ -1,6 +1,6 @@
 # sc-array-member-effects-20261010.tar.gz
 
-Recorded 2026-10-10 from `results/sc-array-member-effects-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC; stored allocation 4,374,528 bytes.
+Recorded 2026-10-10 from `results/sc-array-member-effects-20261010.tar.gz`. Run date 2026-10-10 (name); workstream SC; stored allocation 4,374,528 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

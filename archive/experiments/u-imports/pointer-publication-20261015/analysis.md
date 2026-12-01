@@ -88,7 +88,7 @@ admission is inferred from that hash check.
 
 A concurrent, unused pass registration had also entered the private candidate
 source copy. The final source is rebuilt directly from the frozen revision
-plus only U's argument-rule hunks; the other lane's live edit remains untouched.
+plus only U's argument-rule hunks; the other workstream's live edit remains untouched.
 The final object reproduction and archives use that isolated source.
 
 Raw evidence remains compressed in `results/u-pointer-publication-20261015/`:

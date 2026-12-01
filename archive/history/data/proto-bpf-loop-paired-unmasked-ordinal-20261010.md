@@ -1,8 +1,8 @@
 # proto-bpf-loop-paired-unmasked-ordinal-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-paired-unmasked-ordinal-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-bpf-loop-paired-unmasked-ordinal-20261010`. Run date 2026-10-10 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
-This completed stock KVM fixture compares advancing volatile command pointers with unmasked unsigned-long command ordinals in odd-first, paired-countdown circular traversals at bounds 31/32/33. The captured results report admission for every variant and matching bounded native/BPF/oracle batches. The CSV preserves load verdicts, verifier work, compiled-code facts and input scope separately. These branch-based fixture results establish neither a general Linux traversal bound nor WK admission gain; source spelling alone does not explain the measured proof work. This lane reads saved output only.
+This completed stock KVM fixture compares advancing volatile command pointers with unmasked unsigned-long command ordinals in odd-first, paired-countdown circular traversals at bounds 31/32/33. The captured results report admission for every variant and matching bounded native/BPF/oracle batches. The CSV preserves load verdicts, verifier work, compiled-code facts and input scope separately. These branch-based fixture results establish neither a general Linux traversal bound nor WK admission gain; source spelling alone does not explain the measured proof work. This workstream reads saved output only.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

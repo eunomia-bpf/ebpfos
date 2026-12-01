@@ -46,7 +46,7 @@
     "raw": "results/test-20261101T005651Z",
     "kernel": "Linux 7.1.8+ #49",
     "command": [
-      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "python3",
       "-m",
       "tools.aot.export",
       "--files",
@@ -108,7 +108,7 @@
       "/workspaces/asm-inputs/build/boot-self-calls/0_1635/program.o"
     ],
     "bindings_command": [
-      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "python3",
       "-m",
       "tools.aot.prepare_image_inputs",
       "--inputs",
@@ -123,7 +123,7 @@
       "1"
     ],
     "export_command": [
-      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "python3",
       "-m",
       "tools.aot.export",
       "--files",

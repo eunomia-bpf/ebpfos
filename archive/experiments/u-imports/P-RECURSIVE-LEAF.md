@@ -32,4 +32,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-imports-recursive-leaves-20261002/`, `results/u-imports-multi-root-20261002/`, `results/u-imports-two-deps-20261002/promotions.tsv`, `results/u-imports-two-deps-20261002/coverage-reconciled.tsv`.
 
-[Full technical record and rounds](../../history/2026-10-10-u-imports-rounds.md#p-recursive-leaf).
+Full technical record and rounds.

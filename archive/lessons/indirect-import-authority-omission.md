@@ -16,7 +16,7 @@ Ignoring declarations reduces manifest size and may permit incomplete cuts. Reco
 
 ## Decision and rule location
 
-The C++ cut retained indirect declarations and kept static-call trampolines under their key-resolution rules. [Design Calls through function pointers](../../docs/design.md) owns closed target sets, and [AGENTS.md](../../AGENTS.md) owns honest missing-source barriers. The manifest omission was fixed; complete callback closure remains open. [C++ cut authority](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/CUT-AUTHORITY-CPP.md), [4dbf8904](https://github.com/eunomia-bpf/ebpfos/commit/4dbf8904).
+The C++ cut retained indirect declarations and kept static-call trampolines under their key-resolution rules. [Design Calls through function pointers](../../docs/design.md) owns closed target sets, and [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest missing-source barriers. The manifest omission was fixed; complete callback closure remains open. [C++ cut authority](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/CUT-AUTHORITY-CPP.md), [4dbf8904](https://github.com/eunomia-bpf/ebpfos/commit/4dbf8904).
 
 ## Notice it early
 

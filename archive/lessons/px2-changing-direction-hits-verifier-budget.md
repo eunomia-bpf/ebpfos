@@ -75,7 +75,7 @@ Compiler arithmetic width, control flow and call layout must all be inspected
 before generalizing the result. This is a prototype fact, not a product
 lowering, kernel rewrite or WK gain. Circular starts, input layout and updates
 also differ from the preceding prototype; cross-prototype counters cannot
-isolate changing direction alone. [AGENTS.md](../../AGENTS.md) and
+isolate changing direction alone. [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P3/P4/P6](../../docs/design.md) own current requirements.
 
 The analysis cites raw `results/proto-bpf-loop-changing-direction-20261010/`,
@@ -98,12 +98,12 @@ All seven executed sources match the published snapshots.
 - Reduce the maximum visit count. That is a possible diagnostic, not an
   established result here; arbitrarily capping a Linux traversal changes its
   behavior. Raising the budget or concealing control flow in rewritten bytecode
-  violates [the safety invariant](../../AGENTS.md).
+  violates [the safety invariant](../../CONTRIBUTING.md).
 
 ## Decision and rule location
 
 Retain both verdicts as a bounded prototype fact, without a product lowering or
-WK gain. [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics;
+WK gain. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged verifier semantics;
 [design P3/P4/P6](../../docs/design.md) owns static proof and source preservation.
 The [prototype analysis](../../experiments/proto/archive/loops/bpf-loop-changing-direction/analysis.md),
 [admission CSV](../../experiments/proto/archive/loops/bpf-loop-changing-direction/admission.csv)

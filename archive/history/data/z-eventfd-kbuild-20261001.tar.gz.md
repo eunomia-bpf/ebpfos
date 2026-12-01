@@ -1,6 +1,6 @@
 # z-eventfd-kbuild-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/z-eventfd-kbuild-20261001.tar.gz`. Run date 2026-10-01 (name); lane Z; stored allocation 2,269,184 bytes.
+Recorded 2026-10-10 from `results/z-eventfd-kbuild-20261001.tar.gz`. Run date 2026-10-01 (name); workstream Z; stored allocation 2,269,184 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
 

@@ -45,7 +45,7 @@ changes rather than a Linux or BPF compiler repair.
 
 Inspect build diagnostics alongside executed observations; preserve the
 actual machine-state transitions when making a control explicit.
-[AGENTS.md Execution evidence](../../AGENTS.md) owns honest evidence;
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest evidence;
 [Design P4/P7/P8](../../docs/design.md) owns faithful machine effects. No product,
 kernel or verifier path changed. The prototype parser now extracts the
 observed build warnings into its CSV; no admission gate was added.

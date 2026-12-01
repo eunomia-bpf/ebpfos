@@ -1,6 +1,6 @@
 # v-record-array-20261010
 
-Recorded 2026-10-10 from `results/v-record-array-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/v-record-array-20261010`. Run date 2026-10-10 (name); workstream V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The captured results currently cover host controls for bounded private record-array indexing: positive/excluded function accounting, repeated-pass behavior, unchanged native IR and bounded native/host comparisons. These are host diagnostics only; no stock-verifier or KVM execution result was present at this inspection. This growing run remains retained for review of subsequent outputs before raw retirement.
 

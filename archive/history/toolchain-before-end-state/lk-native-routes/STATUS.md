@@ -1462,7 +1462,7 @@ rebind succeeds, **0 fallbacks / 0 active invocations** at the checks. Execution
 uses frozen stock Linux **7.1.8 #59**, image SHA-256
 `4f4fa1185cb9e29c67a90b277817a7be9bae076d0011af5d8648003c6a487c52`, and the
 committed `428600c3` oracle. The initial execution harness failed argument
-validation after another lane changed the shared runner; no provider ran in
+validation after another workstream changed the shared runner; no provider ran in
 that attempt. Raw `results/lk-pointer-link-20261005/` retains it, both admission
 controls, final execution and `summary.json`. Large BTF reports are compressed
 losslessly. Multiple pointer entries still need distinct compiler-owned result
@@ -1728,7 +1728,7 @@ The state refusals are correct: copying `sigqueue_cachep`, `init_mm`, etc. into
 separate BPF data maps would change Linux object identity.
 
 `link.cpp` now runs an optional standard LLVM per-unit pipeline in memory before
-duplicate-state checks and merging. `--unit-pass-plugin` loads the owning lane's
+duplicate-state checks and merging. `--unit-pass-plugin` loads the owning workstream's
 C++ compiler plugin; `--unit-passes` selects its normal LLVM pipeline. Applying
 I's `d02a7f66` native-global pass converts the matching live objects into typed
 `.ksyms` declarations before assembly. Input units stay unchanged; unbound

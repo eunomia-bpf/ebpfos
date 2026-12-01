@@ -16,7 +16,7 @@ Rejecting an unknown kind is cheap and preserves the experiment's Linux workload
 
 ## Decision and rule location
 
-The old generator failed unknown kinds. Today's [Measurement and Verification](../../docs/design.md) and [execution-evidence rule](../../AGENTS.md) require real observations for the claimed workload. This records an observed false-pass mechanism, not a reason to revive the retired manifest gates or native routes.
+The old generator failed unknown kinds. Today's [Measurement and Verification](../../docs/design.md) and [execution-evidence rule](../../CONTRIBUTING.md) require real observations for the claimed workload. This records an observed false-pass mechanism, not a reason to revive the retired manifest gates or native routes.
 
 ## Notice it early
 

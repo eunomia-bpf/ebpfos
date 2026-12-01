@@ -18,7 +18,7 @@ Using the documented literal is a small local repair and retains the existing en
 
 ## Decision and rule location
 
-The historical implementation chose the same numeric marker with an explanatory comment. That source defect is repaired; a fresh execution witness is unreported, and complete compiled Linux IRQ behavior remains **open**. [Design P1/P7/P8](../../docs/design.md#required-properties) owns instruction lifting, real context and hardware entry; [AGENTS.md](../../AGENTS.md#safety-invariant) owns honest build and execution scope. No additional gate or repository rule is needed. [Pinned repair](https://github.com/eunomia-bpf/ebpfos/commit/6b955becc644d44df178094f7426e407d1fa1f76).
+The historical implementation chose the same numeric marker with an explanatory comment. That source defect is repaired; a fresh execution witness is unreported, and complete compiled Linux IRQ behavior remains **open**. [Design P1/P7/P8](../../docs/design.md#required-properties) owns instruction lifting, real context and hardware entry; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest build and execution scope. No additional gate or repository rule is needed. [Pinned repair](https://github.com/eunomia-bpf/ebpfos/commit/6b955becc644d44df178094f7426e407d1fa1f76).
 
 ## Notice it early
 

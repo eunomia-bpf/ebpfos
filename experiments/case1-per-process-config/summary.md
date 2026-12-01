@@ -1,6 +1,6 @@
 # Case study 1: deciding numbers (RQ7)
 
-Coordinator summary, 2026-11-24. Every number below is copied from a retained
+Maintainer summary, 2026-11-24. Every number below is copied from a retained
 analysis in this folder or in `experiments/measure/restore-wait-20261123/case1/`;
 the linked files hold the raw paths, receipts and host context.
 

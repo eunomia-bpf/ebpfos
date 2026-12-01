@@ -14,11 +14,11 @@ The cold Native publication gate accepts only zero-offset identity results whose
 
 The paired replay attempts all 66 canonical roots originally classified `return_abi` on the passing Native49/AOT51 cohort. Selection comes from the recorded classified input, not from the functions this repair happened to describe. The frozen original source and Native49 type image are unchanged. Selected extraction, current census, production code generation, preparation and the shared KVM loader are used; no whole-image build or `tools.eval measure` ran.
 
-[config.json](config.json) records the selected inputs, retained compiler pair, images, config and raw receipts. The current-main replay base is `3141033415d1d3d3c83f82564b35a98f869a1c4d`; kernel parent is `8207414f749aa4cf9f175aedc17ae03c624d1c5c`. Other lanes advanced main during this experiment. This is a paired class replay on that shared current-main context, not a new complete rung or six-number measurement.
+[config.json](config.json) records the selected inputs, retained compiler pair, images, config and raw receipts. The current-main replay base is `3141033415d1d3d3c83f82564b35a98f869a1c4d`; kernel parent is `8207414f749aa4cf9f175aedc17ae03c624d1c5c`. Other workstreams advanced main during this experiment. This is a paired class replay on that shared current-main context, not a new complete rung or six-number measurement.
 
 The source-resume recipe is the existing historical selected-extraction path at `b57832db7f0ec0c68e31843e0528c4bf5b42c2a9`, with the current shared runner and frozen lowering environment. Both production frontend binaries link the existing LLVM BPF backend. The pre-repair binary survived the container restart; its transient preprocessed source did not. Prepared objects, frontend binaries, kernel images, type images and all deciding load receipts are retained.
 
-The tested shared kernel tree also contained preserved peer edits to `kernel/ebpfos/function_entry_slots.h` and `scripts/Makefile.btf`. They are excluded from this lane's commit. This qualification matters for reproducing the exact tested build. The final source edit after successful execution only reformatted the cold publication block.
+The tested shared kernel tree also contained preserved peer edits to `kernel/ebpfos/function_entry_slots.h` and `scripts/Makefile.btf`. They are excluded from this workstream's commit. This qualification matters for reproducing the exact tested build. The final source edit after successful execution only reformatted the cold publication block.
 
 ## Whole-class result
 
@@ -59,6 +59,6 @@ T's remaining returned views and storage must compose with pointer/enclosing-sco
 
 All owned builds, tests and replay jobs finished. A container restart at 22:21:54 UTC interrupted earlier attempts; Kubernetes recorded Error/exit 1, not a confirmed OOM reason. Existing Workspace recovery completed without a new service, resource change, reboot or credential mutation. Interrupted runs are not credited. Memory was checked before the heavy work, and kernel jobs were serialized.
 
-Removed completed owned scratch `/var/tmp/vabi-return` after checking process references and prepared-input dependencies. This reclaimed 804708352 allocated bytes; an earlier completed owned scratch removal in this turn reclaimed 32768 bytes. **Total manually reclaimed this turn: 804741120 bytes.** Restart-lost files and earlier-turn cleanup are excluded. Reusable VABI inputs total 8.2 GiB, below 15 GiB; deciding receipts and named inputs remain. No other lane's scratch was removed.
+Removed completed owned scratch `/var/tmp/vabi-return` after checking process references and prepared-input dependencies. This reclaimed 804708352 allocated bytes; an earlier completed owned scratch removal in this turn reclaimed 32768 bytes. **Total manually reclaimed this turn: 804741120 bytes.** Restart-lost files and earlier-turn cleanup are excluded. Reusable VABI inputs total 8.2 GiB, below 15 GiB; deciding receipts and named inputs remain. No other workstream's scratch was removed.
 
 Published kernel implementation: `24aa2544afaef02ed26423131d099904ef644b19`, pushed before the parent gitlink.

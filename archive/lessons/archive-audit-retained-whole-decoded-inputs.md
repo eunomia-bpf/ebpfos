@@ -6,7 +6,7 @@ An offline verifier audit can consume gigabytes even when its required unit is o
 
 On 2026-10-10 [0f5025eba](https://github.com/eunomia-bpf/ebpfos/commit/0f5025eba635b6da2fa5e5cbf1ee5c1dc1461f21) published the [full saved-stock audit comparison and CSV](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md). Its input is completed `110731`, with 20,965 original and 328 auxiliary outcomes. Both host arms reproduce 13,896 compiled, 2,866 own-body admitted and 2,659 closure-complete, all 14,023 loads in nine archives and the six-round closure fixed point. All 42,069 actual raw members, containing 2,958,640,455 decoded payload bytes, match by name, size and bytes/hash. Retired load objects are absent, so this is saved-key/raw equality rather than a new object-body byte audit.
 
-Peak process RSS is 6,879,800 KiB for the previous reader and 4,655,080 KiB for the streaming reader, a 2.122-GiB reduction. Full instrumented clocks are 82.482899 and 83.064021 seconds. This one sequential pair runs amid other lanes' activity; warmup and host contention limit speed attribution. It establishes no speedup, changed-rule latency or admission gain. Raw `results/wk-20261010T132432Z/stream-audit-control/` retains sources, full member tables, failed and corrected comparison attempts and host tests. No compiler or new KVM call occurs. [Same analysis/CSV](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md).
+Peak process RSS is 6,879,800 KiB for the previous reader and 4,655,080 KiB for the streaming reader, a 2.122-GiB reduction. Full instrumented clocks are 82.482899 and 83.064021 seconds. This one sequential pair runs amid other workstreams' activity; warmup and host contention limit speed attribution. It establishes no speedup, changed-rule latency or admission gain. Raw `results/wk-20261010T132432Z/stream-audit-control/` retains sources, full member tables, failed and corrected comparison attempts and host tests. No compiler or new KVM call occurs. [Same analysis/CSV](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md).
 
 ## Root cause
 
@@ -57,7 +57,7 @@ few-minute whole-image target. [Complete saved-input comparison/CSV](../history/
 
 ## Decision and rule location
 
-Streaming is shared by WK's offline audit and report. The first control retains 53 passing batch tests; the report extension retains 116 passing WK host tests, including interleaved/incomplete triplets, concatenated gzip boundaries and corrupt/truncated footers. Those controls and full saved-run equality supply host evidence, not fresh KVM execution. [AGENTS.md](../../AGENTS.md) owns the existing raw-retention and honest-scope rule; no new verifier gate is added.
+Streaming is shared by WK's offline audit and report. The first control retains 53 passing batch tests; the report extension retains 116 passing WK host tests, including interleaved/incomplete triplets, concatenated gzip boundaries and corrupt/truncated footers. Those controls and full saved-run equality supply host evidence, not fresh KVM execution. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the existing raw-retention and honest-scope rule; no new verifier gate is added.
 
 ## Notice it early
 

@@ -2,7 +2,7 @@
 
 ## Question and setup
 
-The coordinator corrected the baseline: the November 1 01:50 image predates
+The maintainer corrected the baseline: the November 1 01:50 image predates
 the rung-1 pass. The passing cohort is **Native49/AOT51**, measured by NUMS as
 **2,042 verified C definitions out of 21,236**. The older image's 849 verified /
 20,585 trusted / 461 native partition is historical and uses a different
@@ -148,7 +148,7 @@ A compact native-provider artifact removes repeated whole-image IR parsing:
 existing llvm-extract/strip passes retain the same helper body and storage
 binding. A control produces byte-identical transformed bitcode with full IR
 and that provider. It changes neither the running image/BTF nor function
-selection. Rebuildable owned outputs were retired under the operator's cleanup
+selection. Rebuildable owned outputs were retired under the maintainer's cleanup
 authorization: 2,207,699,060 bytes initially and 1,499,691,864 bytes after the
 invalid partial attempt. Analysis, CSVs, receipts, rejection logs and the
 protected passing/rung-2 inputs were retained.
@@ -234,7 +234,7 @@ The register_initialization class comes first. A focused level-5 replay shows th
 
 ## Earlier replay attempts
 
-The baseline here is the operator's exact old artifact path, not the later
+The baseline here is the maintainer's exact old artifact path, not the later
 Native49/AOT51 cohort retained under VERIFIER-inputs. No newer cohort replaces
 the table's baseline. A new main-kernel build matches the old source
 configuration after preserving the old disabled entry-link feature.
@@ -255,7 +255,7 @@ control has completed a fresh KVM export through that path.
 ## Matched version-transition replay
 
 The later Native49 image has matching prepared compiler inputs already retained
-by the NUMS lane. A physical copy of the 5,488 register-class root inputs and
+by the NUMS workstream. A physical copy of the 5,488 register-class root inputs and
 constant pools is owned here under `/workspaces/verify-inputs/matched-register/`.
 No shared owner inputs were edited. Existing source-identity tooling maps all
 5,488 C roots by normalized source file, source function and compilation unit;
@@ -289,7 +289,7 @@ not a list of known successes. Per-root old and new causes are in
 
 The fresh KVM guest takes 13.22 seconds and yields all 64 load records and
 69 exported manifest rows. Source/runtime changes already present on main
-supply the generic C-entry repair; this lane adds no duplicate per-function
+supply the generic C-entry repair; this workstream adds no duplicate per-function
 rule or annotation. This version-transition result establishes a real
 movement within the largest class, but does not isolate the contribution
 of one prior kernel commit or estimate all 5,669 old function rows. The whole-class results below are now complete. Detailed output is retained in
@@ -300,7 +300,7 @@ Superseded legacy reconstruction inputs have been retired after preserving
 the original archive, mappings and successful three-root control. Three
 control source symlinks were materialized before deletion; active process
 arguments were checked. The receipt is
-`results/verify-2026-11-02/input-retirement.json`. No shared lane inputs were
+`results/verify-2026-11-02/input-retirement.json`. No shared workstream inputs were
 deleted.
 
 
@@ -377,7 +377,7 @@ and performs no new load. The detailed join is retained at
 receipts are listed in the adjacent JSON and [config.json](config.json).
 
 This validates the existing generic entry-contract repair already present
-on main. This lane does not add a duplicate semantic rule. Source identity
+on main. This workstream does not add a duplicate semantic rule. Source identity
 is preserved by the normalized declaration join, but source/runtime versions
 changed and three verifier-internal helper prototypes changed; this is not
 isolated causal credit for a single patch. No all-image verified share or
@@ -405,7 +405,7 @@ The two disjoint original classes account for **1,032 newly verified function
 identities** in this version-transition replay. This does not update an
 all-image count: original verified functions, other trusted classes, aliases
 and source/runtime changes outside these cohorts have not been remeasured.
-The NUMS lane retains ownership of the six image numbers. The typed-store
+The NUMS workstream retains ownership of the six image numbers. The typed-store
 rule and tier decision are unchanged, and no function-specific rule or
 annotation was introduced to obtain these counts.
 

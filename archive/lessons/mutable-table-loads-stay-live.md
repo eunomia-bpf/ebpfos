@@ -19,11 +19,11 @@ slots, but their admission and execution remained unmeasured.
 `results/v-finite-loads-20261010.tar.gz` retains `summary.json`, the baseline
 verifier failure, fixed differential and host controls. Its host summary
 records 352 matching pairs, four mutable updates, all four supported widths
-and eleven exclusion controls. The [preserved type report](../history/2026-10-10-v-verifier-rounds.md)
-retains the recipe; WK full-image gain remains pending. This lane read the
+and eleven exclusion controls. The preserved type report
+retains the recipe; WK full-image gain remains pending. This workstream read the
 archive in place and reran none of those controls.
 
-On 2026-10-10 commit `dbee6e038814edbfa3919b75ba40fe59de9e394f` extended this same rule to fixed scalar record fields. `ktime_get_ntp_seconds` and `ntp_tick_length` both changed from seven to four slots; NTP independently admitted in the focused check. The varied-update control matched 4,096 separate native/BPF pairs, with two exports independently verified and 266 processed instructions; host controls matched 5,200 pairs over 100 updates. The original NTP comparison exercised its zero-initialized field only, so the varied-update control supplied the missing mutation coverage. Raw: `results/v-core-offsets-20261010.tar.gz`; [type report](../history/2026-10-10-v-verifier-rounds.md). The [record-stride counterexample](record-stride-wrap.md) remains unlowered.
+On 2026-10-10 commit `dbee6e038814edbfa3919b75ba40fe59de9e394f` extended this same rule to fixed scalar record fields. `ktime_get_ntp_seconds` and `ntp_tick_length` both changed from seven to four slots; NTP independently admitted in the focused check. The varied-update control matched 4,096 separate native/BPF pairs, with two exports independently verified and 266 processed instructions; host controls matched 5,200 pairs over 100 updates. The original NTP comparison exercised its zero-initialized field only, so the varied-update control supplied the missing mutation coverage. Raw: `results/v-core-offsets-20261010.tar.gz`; type report. The [record-stride counterexample](record-stride-wrap.md) remains unlowered.
 
 ## Root cause
 

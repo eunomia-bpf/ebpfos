@@ -54,7 +54,7 @@ No compiler/kernel/verifier/JIT/budget/hot-path/KOperation change occurs.
 It establishes neither per-process TTY policy versions nor general PoCs5/6;
 their earlier closed,unaccepted status stays. Per-process effect composition
 and usefulness retain their own [separate evidence](policy-conflict/effects-analysis.md).
-No whole-image compiler/admission batch ran and no lane was awaited.
+No whole-image compiler/admission batch ran and no workstream was awaited.
 
 Raw:`results/rt-tty-callers-20261018-01/`,final arms at
 `{native,compiled,failure}/`,failed native at`native-failed/`,diagnostic at`probe/`.

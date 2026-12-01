@@ -70,6 +70,41 @@ failures and tests you could not run. Update the user guide or example when
 the public command or behavior changes. Preserve existing result data and
 distinguish verified, trusted, and native execution in any result you report.
 
-When you work in a shared checkout, stage only your own paths and preserve
-other contributors' edits. The project's internal coordination instructions
-describe that environment; you do not need it to send a pull request.
+When several people work in one checkout, stage only your own paths and
+preserve other contributors' edits.
+
+## Project conventions
+
+- **Design.** [docs/design.md](docs/design.md) is the baseline. Change it only
+  through a dated entry in [docs/design/changes.md](docs/design/changes.md),
+  editing just the sentences the change affects.
+- **Verifier and compiler.** Change the upstream verifier, JIT and LLVM; do not
+  connect a separate project-specific verifier, interpreter or JIT to the
+  pipeline. Nothing runs on the call path that the original Linux function did
+  not run; checks happen at link time.
+- **Classes, not functions.** Take failure classes from the whole-image failure
+  table, largest first, and fix each class with one generic rule. Do not fix
+  function by function.
+- **One implementation.** Before writing code, find the module in `tools/` or
+  `runtime/` that already does the job and extend it. Update
+  [docs/code-map.md](docs/code-map.md) when you add, move or merge a module.
+- **Scripts are code.** Reusable steps live in `tools/` or `runtime/`; a step
+  only one experiment needs lives in `experiments/<name>/`, committed before it
+  runs.
+- **Builds.** Each configuration has one persistent build tree that make
+  updates in place. Toolchain scripts never delete build outputs to force a
+  rebuild. Submit heavy work with `python3 -m tools.jobs submit` (see
+  [tools/README.md](tools/README.md)).
+- **Identity.** Do not add digests of your own for identity, caching, naming or
+  provenance; paths, names, make timestamps and git identify things.
+- **Resources.** Before a job that may use more than 8 GB, check `free -g`; run
+  one kernel link at a time; keep scratch under `/var/tmp`.
+- **Experiments.** An experiment directory holds a config, a results CSV and an
+  `analysis.md` with the question, setup, results table, limits and conclusion.
+  Execution claims need a real KVM run with raw output under `results/<run>/`.
+  Report coverage only as the six numbers of
+  [docs/measurement.md](docs/measurement.md).
+- **Tests.** Keep host unit tests focused (at most 300), with one KVM function
+  check per needed function, listed in [docs/testing.md](docs/testing.md).
+- **Safety.** Never print process environments or credentials in diagnostics.
+  Raw data is never deleted; move it.

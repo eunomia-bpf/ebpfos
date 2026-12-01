@@ -9,5 +9,5 @@ empty AOT export,pass,results/cleanup-pipeline/kvm-landed-pipeline.log; results/
 older guest input attempts,fail,results/cleanup-pipeline/kvm-retry; results/cleanup-pipeline/kvm-current,kernel API and module layout mismatch; matching inputs supersede them
 first post-restart full suite,fail,results/storage-symbols/make-test-post-crash-venv.log,stale integration fixtures; shared repairs committed in eb8b828a06
 focused integration repair run,fail,results/cleanup-pipeline/post-crash-suite-repairs.log,pipeline fixtures passed; separate native-symbol fixture still failed at that attempt
-full suite,central,AGENTS.md,coordinator hourly run; no lane full-suite run or wait
+full suite,central,CONTRIBUTING.md,coordinator hourly run; no lane full-suite run or wait
 historical archives,deferred,/workspaces/cleanup-inputs/deferred,original tracked files restored; interrupted rt-live draft not usable

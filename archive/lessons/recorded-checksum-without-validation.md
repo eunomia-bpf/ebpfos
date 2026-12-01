@@ -16,7 +16,7 @@ Comparing the pinned downloaded archive with its declared expected digest is ine
 
 ## Decision and rule location
 
-Historical extraction compared expected and observed archive hashes. [Design Measurement](../../docs/design.md) owns source and experiment identity; [AGENTS.md Execution evidence](../../AGENTS.md) limits checks to real safety properties or observed bugs.
+Historical extraction compared expected and observed archive hashes. [Design Measurement](../../docs/design.md) owns source and experiment identity; [CONTRIBUTING.md](../../CONTRIBUTING.md) limits checks to real safety properties or observed bugs.
 
 ## Notice it early
 

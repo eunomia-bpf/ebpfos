@@ -10,7 +10,7 @@ NULL into `task_struct.group_leader` (7 processed instructions; never executed).
 Stock `BTF_TYPE_SAFE_RCU(struct task_struct)` describes that field as never NULL.
 Ordinary BTF pointer syntax did not carry this restriction, so a store check
 using only that syntax contradicted the existing read typing. Implementation
-stopped and the question returned to the operator. [Matrix and CSVs](../archive/experiments/u-imports/typed-pointer-stores-20261010.md);
+stopped and the question returned to the maintainer. [Matrix and CSVs](../archive/experiments/u-imports/typed-pointer-stores-20261010.md);
 raw `results/u-typed-pointer-stores-20261010.tar.gz` retains the exact verifier log.
 
 The candidate uses four-vCPU KVM, LLVM 18.1.3, pahole 1.31 and Linux image #34 built from kernel `286c34d8` with the archived diagnostic patch. The program has usable BTF and independently checked global writer authority. Its one-row [counterexample extract](../archive/experiments/u-imports/typed-pointer-stores-nullability-20261010.csv) records actual admission and zero executions. Valid loaded-pointer insertion and the independently checked real LRU writer still reject because persistent destination lifetime/publication is unmodeled. Separately, 64/64 valid `device_is_bound` reads match native/candidate guests; no pointer writer or list topology is executed. [Identities, 33-case matrix and separate read comparison](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
@@ -33,7 +33,7 @@ Using only ordinary BTF is inexpensive and demonstrably insufficient here. Shari
 
 ## Decision and rule location
 
-The initial failed candidate and overconservative renewed diagnostic are removed. The later corrected diagnostic retains required read-side negatives and executes ordinary insertion, but is also removed with actual union-subobject typing unresolved. Approval remains distinct from a valid implementation. [Memory-model decision](../history/idioms/memory-model.md) owns the current gap, [implementation U](../../docs/implementation.md) holds rollout, and [AGENTS.md](../../AGENTS.md) limits authorization. No unsafe program executes, kernel gitlink changes or product rollout follows. [Initial failure](../archive/experiments/u-imports/typed-pointer-stores-20261010.md), [renewed restriction](../archive/experiments/u-imports/typed-store-read-facts-20261010.md), [corrected boundary](../archive/experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
+The initial failed candidate and overconservative renewed diagnostic are removed. The later corrected diagnostic retains required read-side negatives and executes ordinary insertion, but is also removed with actual union-subobject typing unresolved. Approval remains distinct from a valid implementation. [Memory-model decision](../history/idioms/memory-model.md) owns the current gap, [implementation U](../../docs/implementation.md) holds rollout, and [CONTRIBUTING.md](../../CONTRIBUTING.md) limits authorization. No unsafe program executes, kernel gitlink changes or product rollout follows. [Initial failure](../archive/experiments/u-imports/typed-pointer-stores-20261010.md), [renewed restriction](../archive/experiments/u-imports/typed-store-read-facts-20261010.md), [corrected boundary](../archive/experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
 
 ## Notice it early
 

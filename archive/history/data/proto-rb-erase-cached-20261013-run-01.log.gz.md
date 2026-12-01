@@ -1,6 +1,6 @@
 # proto-rb-erase-cached-20261013-run-01.log.gz
 
-Recorded 2026-10-10 from `results/proto-rb-erase-cached-20261013-run-01.log.gz`. Run date 2026-10-13 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded 2026-10-10 from `results/proto-rb-erase-cached-20261013-run-01.log.gz`. Run date 2026-10-13 (name); workstream PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto rb erase cached 20261013 run 01.log.gz. The commands, tables and diagnostics below define the recoverable scope.
 

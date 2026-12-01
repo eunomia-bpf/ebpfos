@@ -133,7 +133,7 @@ the rest of the function is the original text.
 | 4 | image, upstream | 45.387 | 46.687 | +1.299 | 8.71 / 11.72 |
 
 Image median 45.387 s, loader-held median 46.687 s, median delta +1.266 s; the
-held arm faster in 2 of 5. Another lane's guest (VERIFY's job 1740) shared the
+held arm faster in 2 of 5. Another workstream's guest (VERIFY's job 1740) shared the
 host through this cohort, so load1 sat at 8.7-11.7 in four of the five pairs,
 against 4.0-5.3 in A. Recorded, not a reason to discard or rerun.
 

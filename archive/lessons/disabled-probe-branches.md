@@ -16,7 +16,7 @@ Keeping conditional probes is convenient but measures their repeated tests. Stoc
 
 ## Decision and rule location
 
-The experiment used observed NOP patching, separated ordinary/profile loops and labelled the changed baseline as a correction. [Design Performance and Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) own honest performance scope; the probes and native route were experimental and are retired.
+The experiment used observed NOP patching, separated ordinary/profile loops and labelled the changed baseline as a correction. [Design Performance and Measurement](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own honest performance scope; the probes and native route were experimental and are retired.
 
 ## Notice it early
 

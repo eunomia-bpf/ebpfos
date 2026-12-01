@@ -26,7 +26,7 @@ The compatibility trade-off is to use the kernel's ordinary structure-size
 protocol instead of a version or identity check. The final existing-image
 replays exercise both old and new cgroup-info layouts; they do not establish
 operations-map execution on the blocked new image. Repository execution
-requirements remain in [AGENTS.md](../../AGENTS.md).
+requirements remain in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 The P frame-address guest hit the inverse form in `bpf_prog_info`: its first
 query filled several array counts, but its second request allocated only JIT

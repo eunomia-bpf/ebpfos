@@ -28,4 +28,4 @@ pre-correction catalogs and make output remain under
 is incomplete; a false completeness bit without a reason hid this error until
 the readback.
 
-Current work and safety rules remain in [AGENTS.md](../../AGENTS.md).
+Current work and safety rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md).

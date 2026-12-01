@@ -20,4 +20,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [pipe-view data record](../../archive/history/data/m2-pipe-views-20261007.tar.gz.md), [results/m2-byte-read-round-20261007.tar.gz](../../results/m2-byte-read-round-20261007.tar.gz), `results/m2-pipe-views-recheck`.
 
-[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#views).
+Full technical record and rounds.

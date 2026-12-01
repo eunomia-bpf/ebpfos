@@ -87,7 +87,7 @@ The existing direct binding shape is unchanged; no per-call branch, table
 lookup, reference operation or switch lock is added by the carry change.
 The short form adds only its two scalar width tests inside the body.
 
-This lane publishes zero real entries. Your 87-entry publication readback is
+This workstream publishes zero real entries. Your 87-entry publication readback is
 separate from these body timings. Whole-call epochs, a drain outside the call
 path and the rollback journal remain RT's work; an empty stop-machine
 publication point alone does not prove old-call completion. Keep installed

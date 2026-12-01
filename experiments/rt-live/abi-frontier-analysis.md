@@ -9,7 +9,7 @@ remain, with their artifact triples and entry sites unchanged.
 RT selects all13 own-admitted scheduler functions in the completed WK234507
 ABI/emission classes:12 native-entry ABI selection refusals and cpupri_find's
 opaque emission refusal. This is a scoped runtime cut, with no whole-image batch
-or wait for another lane. The first replay retains all13 real failures. Its
+or wait for another workstream. The first replay retains all13 real failures. Its
 register exporter predates the already committed residual-packet rule and still
 refuses cpupri_find with compiler_packet_remains. Reusing the tested exporter
 from RT's packet-registers step removes that stale compiler gate. This is reuse

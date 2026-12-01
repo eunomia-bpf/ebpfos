@@ -48,6 +48,6 @@ old code stays mapped until module unload. Switching obligations remain frozen.
 
 [Raw console/build logs, identities, commands and analysis](../../../../../results/px1-rearming-rollback-20261010a).
 Existing kernel image read in place; temporary module/initramfs removed.
-[Full original and command](../../../../../archive/history/2026-10-10-proto-rearming-work-rollback-rounds.md).
+Full original and command.
 [Pending-work lesson](../../../../../archive/lessons/px1-rollback-pending-work.md).
 [Preservation evidence](../../../../../results/docs-cleanup-rearming-work-rollback-20261010.tar.gz).

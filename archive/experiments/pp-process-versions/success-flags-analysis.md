@@ -24,7 +24,7 @@ just as restoration already does. The descriptor and its flags are installed
 in one syscall before calling `apply`; a separate post-publication `fcntl`
 would leave a changed policy visible to that callback. Preparation, ownership,
 serialization, error recovery and ordinary bound method calls are unchanged.
-This is one generic cold-path repair built by RT without waiting for another lane.
+This is one generic cold-path repair built by RT without waiting for another workstream.
 
 Process entry intentionally makes the initial selected view inheritable, as
 specified by `function_view_process.h`. Later application changes to that

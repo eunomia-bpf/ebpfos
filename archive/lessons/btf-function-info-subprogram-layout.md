@@ -18,7 +18,7 @@ Removing generic function alignment is easy to try but needs a complete emitted-
 
 ## Decision and rule location
 
-The candidate was withdrawn, with no isolated repair established. [AGENTS.md Safety invariant](../../AGENTS.md) owns unchanged checks and honest failures; [Design Compilation](../../docs/design.md) owns final code and metadata emission. The historical diagnosis remains unresolved, and complete compiled-closure admission remains **open** in [implementation.md](../../docs/implementation.md); neither matching starts nor completed log transport supplies that result. [October 3 decision](https://github.com/eunomia-bpf/ebpfos/blob/8f6cd71e47d1a5fc214d8d2db50fada21e3693b9/experiments/m3-busybox-set/STATUS.md).
+The candidate was withdrawn, with no isolated repair established. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns unchanged checks and honest failures; [Design Compilation](../../docs/design.md) owns final code and metadata emission. The historical diagnosis remains unresolved, and complete compiled-closure admission remains **open** in [implementation.md](../../docs/implementation.md); neither matching starts nor completed log transport supplies that result. [October 3 decision](https://github.com/eunomia-bpf/ebpfos/blob/8f6cd71e47d1a5fc214d8d2db50fada21e3693b9/experiments/m3-busybox-set/STATUS.md).
 
 ## Notice it early
 

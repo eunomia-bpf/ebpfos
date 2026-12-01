@@ -6,7 +6,7 @@ Rollback can keep the old code and every post-drain state byte yet still lose so
 
 On 2026-10-10 [a0c636c5](https://github.com/eunomia-bpf/ebpfos/commit/a0c636c5) disabled a self-rearming native work item in KVM, allowed one logical step to finish, and injected failure in unpublished migration storage. Preserving old bytes/binding and merely enabling left 63 steps unfinished. Nine aborts that also queued one resumption completed all 64 steps exactly once across three field-write failure positions. See [the report](../../experiments/proto/archive/runtime/rearming-work-rollback/analysis.md) and `results/px1-rearming-rollback-20261010a/console.log.gz`.
 
-A stale-snapshot negative control duplicated one effect despite ending at count 64; that recurrence of the existing snapshot trap is recorded in [its lesson](switching-rollback-state.md). The test knew one successor was suppressed and had no other producer. This lane reran none of the native cases.
+A stale-snapshot negative control duplicated one effect despite ending at count 64; that recurrence of the existing snapshot trap is recorded in [its lesson](switching-rollback-state.md). The test knew one successor was suppressed and had no other producer. This workstream reran none of the native cases.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Merely re-enabling is inexpensive but loses the tested pending progress. Explici
 
 ## Decision and rule location
 
-[Design Safety](../../docs/design.md) owns rollback and effect-ledger reversal; [AGENTS.md](../../AGENTS.md) owns bounded evidence. The native diagnostic adds the pending-progress obligation without a new product mechanism.
+[Design Safety](../../docs/design.md) owns rollback and effect-ledger reversal; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns bounded evidence. The native diagnostic adds the pending-progress obligation without a new product mechanism.
 
 ## Notice it early
 

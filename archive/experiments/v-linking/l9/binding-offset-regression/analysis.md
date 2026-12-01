@@ -4,7 +4,7 @@ Question: does the minimal-component assertion accept the binding metadata that
 caused the reported central-test failure while still checking the actual field
 locations?
 
-Setup: the operator's focused pytest command and central test environment,
+Setup: the maintainer's focused pytest command and central test environment,
 Clang/LLVM 18, and the existing minimal-component source, reader and packager.
 The reported central run predates `ef22577cfa7`, which changed the stale whole-row
 comparisons to select the expected identity fields. Current main already
@@ -21,7 +21,7 @@ Source scope have the same limitations recorded in the scoped-caller PoC.
 
 | Focused check | Result | Raw evidence |
 |---|---|---|
-| Operator's exact single-test command | Pass | `results/autobind-l9/central-binding-offset/reported-unit.log` |
+| Maintainer's exact single-test command | Pass | `results/autobind-l9/central-binding-offset/reported-unit.log` |
 | Same unit with the retained scoped reader | Pass | `results/autobind-l9/central-binding-offset/focused-unit.log` |
 | Real Source dispatch, Native peer and rollback | Pass | `results/autobind-l9/central-binding-offset/dispatch-kvm/source_dispatch` |
 

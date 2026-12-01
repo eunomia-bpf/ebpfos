@@ -19,7 +19,7 @@ slice functions**. Raw output: `results/m3-slice-or16-20261003/slice/`.
 
 The new effect was not exercised by that guest: `ksys_write` still stops in
 preflight, so no new slice object calls it. A full link of the kernel image
-with the effect was attempted, but another lane's uncommitted function-route
+with the effect was attempted, but another workstream's uncommitted function-route
 header and generated stub disagree on the result pointer type. The kernel
 service object itself compiled successfully. No composed BusyBox execution
 claim follows from this synthetic-entry loader run.

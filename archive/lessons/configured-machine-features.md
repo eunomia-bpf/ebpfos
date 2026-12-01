@@ -4,7 +4,7 @@ A Linux assembly body may depend on boot CPU features. Comparing or lowering the
 
 ## What happened
 
-[Canonical round notes](../history/m2-busybox-set-canonical-round-notes.md) record feature-aware section repair in October. The [opcode archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md) retains OSPKE=0 specialization and unknown/dynamic-query exclusions. The [file-assembly archive](../history/2026-10-10-p-asm-files-rounds.md) records a KVM CPU rejecting the original AVX512 oracle with an illegal instruction. The instruction’s compiled form alone was therefore not a paired execution result.
+[Canonical round notes](../history/m2-busybox-set-canonical-round-notes.md) record feature-aware section repair in October. The opcode archive retains OSPKE=0 specialization and unknown/dynamic-query exclusions. The file-assembly archive records a KVM CPU rejecting the original AVX512 oracle with an illegal instruction. The instruction’s compiled form alone was therefore not a paired execution result.
 
 Caller-register analysis missed 11 configured `rep_stos_alternative` CALLs; configured-only analysis then lost an inactive `__clear_pages_unrolled` prototype proof.
 Retaining both proofs gives one lifted-body gain and no losses; BPF aggregate-return codegen remains open. The rule remains Design P1/P4.

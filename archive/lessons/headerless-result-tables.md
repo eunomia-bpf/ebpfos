@@ -17,7 +17,7 @@ of its corrected analysis and extract.
 
 ## What happened
 
-On 2026-10-10 [49a899ed](https://github.com/eunomia-bpf/ebpfos/commit/49a899ed) recorded the first-row mistake and reader correction below. [11b72e0a](https://github.com/eunomia-bpf/ebpfos/commit/11b72e0a) records the 198-table/59-run audit snapshot. The [retained data index](../history/data/INDEX.md) links each run's analysis, extract and applicable header-audit CSV; this lane repeated no experiments extraction or guest run.
+On 2026-10-10 [49a899ed](https://github.com/eunomia-bpf/ebpfos/commit/49a899ed) recorded the first-row mistake and reader correction below. [11b72e0a](https://github.com/eunomia-bpf/ebpfos/commit/11b72e0a) records the 198-table/59-run audit snapshot. The [retained data index](../history/data/INDEX.md) links each run's analysis, extract and applicable header-audit CSV; this workstream repeated no experiments extraction or guest run.
 
 During the October 10 data review, the extract from
 `results/p-atomic8-20261002.tar.gz` represented the first row of
@@ -51,7 +51,7 @@ Positional retention is less convenient and preserves the actual cells. Reconstr
 ## Decision and rule location
 The report reader is [results-records.py](../../scripts/results-records.py).
 The publication-before-deletion rule remains in
-[AGENTS.md](../../AGENTS.md); LS owns the lesson index.
+[CONTRIBUTING.md](../../CONTRIBUTING.md); LS owns the lesson index.
 
 The initial audit corrected 198 confirmed headerless tables in 59 runs. In
 38 of those runs, raw had already been removed after the earlier records were

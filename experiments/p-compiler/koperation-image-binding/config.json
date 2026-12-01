@@ -1,6 +1,6 @@
 {
   "question": "Can target-image KOperation IDs and payload fields be bound in the shared LLVM compiler instead of editing emitted BPF instructions in Python?",
-  "approval": "AUDIT-001 in /workspaces/.agent-state/ebpfos-lanes/AUDIT/review/approved.txt",
+  "approval": "AUDIT-001 in /workspaces/.state/notes/AUDIT/review/approved.txt",
   "compiler": "/workspaces/asm-inputs/build/bpf-codegen",
   "compiler_identity": "Modified upstream LLVM BPF target, LLVM 18.1.3; existing target rebuilt with current shared headers, not a clean source snapshot.",
   "kernel_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",

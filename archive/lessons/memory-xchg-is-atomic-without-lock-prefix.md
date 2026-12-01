@@ -59,7 +59,7 @@ upper bits, guards and contexts pass in the final run. Original diagnostics
 and all compressed raw remain retained; timing outlier causes are untraced.
 
 [Design Compilation and Execution](../../docs/design.md) require preservation of
-instruction effects and typed writable storage; [AGENTS.md](../../AGENTS.md)
+instruction effects and typed writable storage; [CONTRIBUTING.md](../../CONTRIBUTING.md)
 keeps stock semantics unchanged. This prototype publishes no product lowering
 or new exception.
 

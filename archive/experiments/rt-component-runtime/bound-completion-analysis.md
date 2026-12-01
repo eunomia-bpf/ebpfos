@@ -127,7 +127,7 @@ All guests use the retained L1 Linux 7.1.8 #6 SMP PREEMPT image, Clang/LLD
 `533673dfcfd09222788d78df9a89c26be907a3f54cdc4035ebb87675d705c784`.
 The project LLVM pipeline compiles runtime C; the C++ boundary uses libbpf's C
 API. The image, canonical IR/BTF and library are read in place. No whole-image
-batch runs in this lane.
+batch runs in this workstream.
 
 Primary native/compiled traces record 8,056/8,446 Linux allocator calls, including
 4,656/5,003 BusyBox calls, with no recorded `LOST`. Those kernel workload calls

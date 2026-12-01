@@ -38,7 +38,7 @@ retain input/metadata recovery, zero scoped original admissions and separate
 family execution. Exact linked body recovery here does not solve either
 additional input obligation.
 
-The census held paths whose build lifetime ended before the consuming lane.
+The census held paths whose build lifetime ended before the consuming workstream.
 The recorded linked address/size and retained image supplied an alternative
 source for the same assembled body. The recovery invokes the existing
 section-aware MC/CFG path, including alternatives and exception/jump tables;
@@ -64,7 +64,7 @@ The fallback lives in
 [asm_file_batch.h](../../tools/componentizer/plan/asm_file_batch.h), with
 [missing/corrupt/out-of-image controls](../../tools/componentizer/plan/test_asm_file_batch.py).
 [Implementation](../../docs/implementation.md) owns durable canonical inputs and the
-whole-image comparison; [AGENTS.md](../../AGENTS.md) owns honest scope and
+whole-image comparison; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest scope and
 shared-disk handling. A corrupt existing object retains its error rather
 than silently selecting another source.
 

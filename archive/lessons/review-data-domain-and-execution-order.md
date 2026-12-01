@@ -22,7 +22,7 @@ Following the immediate through the call's actual arguments and resolved IR cost
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence and Rule hygiene](../../AGENTS.md) owns factual bounded review; [design Measurement](../../docs/design.md) owns independent semantic outcomes. Historical reviewers withdrew the false findings and retained real failures. Current compiler decisions need their actual source and measured failure cluster.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) owns factual bounded review; [design Measurement](../../docs/design.md) owns independent semantic outcomes. Historical reviewers withdrew the false findings and retained real failures. Current compiler decisions need their actual source and measured failure cluster.
 
 ## Notice it early
 

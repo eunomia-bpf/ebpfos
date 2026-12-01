@@ -30,7 +30,7 @@ evidence that M3 has established ownership of `task_struct.flags`.
 
 Raw evidence: `results/u-tracing-authority-20261005/` (C++ reports, generated
 declaration, kernel build, both guest logs and image hash). The guest image
-was built from the shared kernel checkout while other lanes had uncommitted
+was built from the shared kernel checkout while other workstreams had uncommitted
 changes; the targeted kernel files were compiled and committed separately.
 The latest typed-export cohort has **784/1,031 host-opened compiler objects**
 and no stock guest admission measurement yet. The older raw-slot checkpoint

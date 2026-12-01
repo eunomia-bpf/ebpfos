@@ -32,7 +32,7 @@ field permission changes.
 This uses the latest completed **1,006-root 6531 cohort**, compiler baseline
 `db39f5fc`, and durable runtime
 `/workspaces/canonical/20261006-6531fb1b5/unified-db39f5fc/`.
-It differs from the coordinator's earlier 110 container / 67 scalar snapshot:
+It differs from the maintainer's earlier 110 container / 67 scalar snapshot:
 the completed baseline has **120 container / 76 scalar first failures**.
 Stock Linux 7.1.8 and LLVM 18.1.3; image SHA-256:
 `f248441b52a08157a1e35a3b71d771d5e106ed5cc3c0fa2a0db0ed0f7a1277f4`.
@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/v-container-6531-20261006.tar.gz](../../results/v-container-6531-20261006.tar.gz).
 
-[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#btf-callable-linkage).
+Full technical record and rounds.

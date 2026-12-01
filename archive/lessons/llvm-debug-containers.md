@@ -1,6 +1,6 @@
 # Llvm debug containers
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [CONTRIBUTING.md](../../CONTRIBUTING.md). The [lesson index](../../docs/dev/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="llvm-debug-annotation-operand-shape"></a>
 <a id="llvm-debug-annotation-operand-shape--an-annotation-iterator-assumed-the-wrong-llvm-metadata-operand-kind"></a>
@@ -50,7 +50,7 @@ Reading actual operand kinds preserves annotations with modest LLVM API effort. 
 <a id="llvm-debug-annotation-operand-shape--decision-and-rule-location"></a>
 ## Decision and rule location
 
-The C++ pass used raw metadata traversal and retained the tagged repeat test. [Design Compilation](../../docs/design.md) and [AGENTS.md](../../AGENTS.md) own real LLVM failures and preserved source contracts. The observed traversal failure was fixed. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
+The C++ pass used raw metadata traversal and retained the tagged repeat test. [Design Compilation](../../docs/design.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md) own real LLVM failures and preserved source contracts. The observed traversal failure was fixed. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
 
 <a id="llvm-debug-annotation-operand-shape--notice-it-early"></a>
 ## Notice it early
@@ -220,7 +220,7 @@ Indexed tuple access expresses this skipped-first-element copy with little effor
 <a id="llvm-debug-tuple-iterator-not-random-access--decision-and-rule-location"></a>
 ## Decision and rule location
 
-The indexed copy lives in [the C++ integer-result pass](../../tools/componentizer/idioms/integer_result_abi.h). [AGENTS.md](../../AGENTS.md) owns honest host-versus-guest evidence; no additional gate or product rule is added.
+The indexed copy lives in [the C++ integer-result pass](../../tools/componentizer/idioms/integer_result_abi.h). [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest host-versus-guest evidence; no additional gate or product rule is added.
 
 <a id="llvm-debug-tuple-iterator-not-random-access--notice-it-early"></a>
 ## Notice it early

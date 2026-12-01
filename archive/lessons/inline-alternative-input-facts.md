@@ -6,7 +6,7 @@ A configured alternative can replace an assembly call with ordinary instructions
 
 On 2026-10-10 [ff6f59e7](https://github.com/eunomia-bpf/ebpfos/commit/ff6f59e7) binds native MC register facts to the source inline-call site independently of assembly-body lifting or rebinding. `clear_page`'s actual native caller executes XOR EAX before the site; the configured SHR/REP STOSQ alternative therefore receives a proved zero high half. The [P table](../../experiments/p-asm-files/BATCH.md) and [key CSV](../../experiments/p-asm-files/call-registers-20261010.csv) record its original body newly compiling to 17 BPF instructions. Missing `init_top_pgt` BTF stops its load before any stock-verifier attempt; this is no own-body admission.
 
-Twelve host CFG controls include partial definitions, nonzero high halves and an undefined incoming edge; two register controls retain unsupported inputs. The configured live-input arithmetic control admits on the canonical guest at 40 processed instructions but executes no case there because syscall test-run returns -524. Separate native and test-run-enabled matching L1 guests execute 1,024 matching pairs. The 120-function MC inventory remains 34 lifted/47 aliases/39 unavailable, with 75 bound native inline sites and no lost lifted body. Raw: `results/p-call-registers-20261010.tar.gz`. This lane did not rerun these observations.
+Twelve host CFG controls include partial definitions, nonzero high halves and an undefined incoming edge; two register controls retain unsupported inputs. The configured live-input arithmetic control admits on the canonical guest at 40 processed instructions but executes no case there because syscall test-run returns -524. Separate native and test-run-enabled matching L1 guests execute 1,024 matching pairs. The 120-function MC inventory remains 34 lifted/47 aliases/39 unavailable, with 75 bound native inline sites and no lost lifted body. Raw: `results/p-call-registers-20261010.tar.gz`. This workstream did not rerun these observations.
 
 ## Root cause
 
@@ -18,7 +18,7 @@ Assuming zero high halves for all narrow operands is cheap and changes Linux ass
 
 ## Decision and rule location
 
-[`bindNativeInlineRegisters`](../../tools/componentizer/plan/asm_file_batch.h) attaches proved banks to source calls; [the inline lifter](../../tools/componentizer/plan/asm_inline_lifter.h) consumes them. [Native caller analysis](../../tools/componentizer/plan/asm_caller_registers.h) owns the actual register dataflow. [Design Compilation](../../docs/design.md) owns faithful instruction inputs; [AGENTS.md](../../AGENTS.md) owns measured scope and verifier semantics.
+[`bindNativeInlineRegisters`](../../tools/componentizer/plan/asm_file_batch.h) attaches proved banks to source calls; [the inline lifter](../../tools/componentizer/plan/asm_inline_lifter.h) consumes them. [Native caller analysis](../../tools/componentizer/plan/asm_caller_registers.h) owns the actual register dataflow. [Design Compilation](../../docs/design.md) owns faithful instruction inputs; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns measured scope and verifier semantics.
 
 ## Notice it early
 

@@ -16,7 +16,7 @@ Place the actual intended first operation immediately after acknowledgment, at s
 
 ## Decision and rule location
 
-The historical runner ordered its immediate oracle before the old state observation. [Design Execution and Measurement](../../docs/design.md), [AGENTS.md Execution evidence](../../AGENTS.md) and [protocol phase state](protocol-oracle-phase-state.md) own the actual transition boundary.
+The historical runner ordered its immediate oracle before the old state observation. [Design Execution and Measurement](../../docs/design.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) and [protocol phase state](protocol-oracle-phase-state.md) own the actual transition boundary.
 
 ## Notice it early
 

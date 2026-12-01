@@ -21,7 +21,7 @@ Explicitly propagate each stage status or arrange the subshell outside the condi
 
 ## Decision and rule location
 
-[AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../../docs/design.md) own honest bounded observations. The historical host matrix repaired its status handling; no extra product admission condition follows. The source implements the reported host-stage repair; general KVM admission, sanitizer conclusions and compiled BusyBox execution were not established by that injection. The [whole contemporary implementation document](https://github.com/eunomia-bpf/ebpfos/blob/1c76c014ac6d838928d1cd7ee5f152d560929cce/docs/implementation.md) already distinguished host diagnostics from modified-kernel execution. No new root, failure marker or signature check is proposed here.
+[CONTRIBUTING.md](../../CONTRIBUTING.md) and [design Measurement](../../docs/design.md) own honest bounded observations. The historical host matrix repaired its status handling; no extra product admission condition follows. The source implements the reported host-stage repair; general KVM admission, sanitizer conclusions and compiled BusyBox execution were not established by that injection. The [whole contemporary implementation document](https://github.com/eunomia-bpf/ebpfos/blob/1c76c014ac6d838928d1cd7ee5f152d560929cce/docs/implementation.md) already distinguished host diagnostics from modified-kernel execution. No new root, failure marker or signature check is proposed here.
 
 ## Notice it early
 

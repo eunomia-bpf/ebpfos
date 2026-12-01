@@ -16,7 +16,7 @@ Blocking all InlineAsm is cheap but loses valid candidates. Dropping every empty
 
 ## Decision and rule location
 
-The detector and published baseline were corrected. [Design Compilation](../../docs/design.md) distinguishes instruction lifting from kernel/compiler conventions; [AGENTS.md](../../AGENTS.md) requires honest failures. The specific false preflight was repaired.
+The detector and published baseline were corrected. [Design Compilation](../../docs/design.md) distinguishes instruction lifting from kernel/compiler conventions; [CONTRIBUTING.md](../../CONTRIBUTING.md) requires honest failures. The specific false preflight was repaired.
 
 ## Notice it early
 

@@ -22,7 +22,7 @@ Inlining a pure consumer can expose the actual arithmetic to stock checking, wit
 
 ## Decision and rule location
 
-The historical compiler emitted the reconstructed numeric token and left KVM confirmation pending. The route was retired in [6c54c861](https://github.com/eunomia-bpf/ebpfos/commit/6c54c86127220040998dd9c4a6e83c1cac71313b). Today's [Design P4 and Verification](../../docs/design.md) owns faithful source observations and stock pointer authority; [AGENTS.md](../../AGENTS.md) excludes private verification and bytecode repair. General source-faithful address hashing and its complete wait/wake closure remain **open**; the fixture supplies no composed execution proof.
+The historical compiler emitted the reconstructed numeric token and left KVM confirmation pending. The route was retired in [6c54c861](https://github.com/eunomia-bpf/ebpfos/commit/6c54c86127220040998dd9c4a6e83c1cac71313b). Today's [Design P4 and Verification](../../docs/design.md) owns faithful source observations and stock pointer authority; [CONTRIBUTING.md](../../CONTRIBUTING.md) excludes private verification and bytecode repair. General source-faithful address hashing and its complete wait/wake closure remain **open**; the fixture supplies no composed execution proof.
 
 ## Notice it early
 

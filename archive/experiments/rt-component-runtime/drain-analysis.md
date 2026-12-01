@@ -83,5 +83,5 @@ plan-row patch attempt stages nothing; V's concurrent `cb32a35c1` then
 captures that RT row before the retry. Committed readback confirms the row
 and its open integration scope. Raw `publication-plan-commit.diff.gz` and
 `publication-plan.log.gz` retain the actual capture and empty retry; the
-[existing shared-checkout lesson](../../../docs/dev/lessons/shared-checkout-commits.md)
+existing shared-checkout lesson
 records the recurrence. RT validates its row, not V's buffer measurements.

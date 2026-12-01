@@ -44,5 +44,5 @@ setup ordering, not admission of arbitrary Linux owners.
 The original L8 controls cover four-level, non-PCID, non-PTI operation;
 [L8b](../../experiments/v-linking/l8-pcid/analysis.md) adds PTI-on controls.
 They supply neither a general Linux mm-lifetime proof nor support for mutable
-kernel mapping paths. [AGENTS.md](../../AGENTS.md) owns the existing execution
+kernel mapping paths. [CONTRIBUTING.md](../../CONTRIBUTING.md) owns the existing execution
 evidence and call-path rules; no additional publication gate is introduced.

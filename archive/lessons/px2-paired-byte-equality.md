@@ -51,7 +51,7 @@ adds code and highly uneven caller-context proof cost. A source width or
 an admitted global alone cannot predict static verification cost. Inspect
 optimized IR, actual progress/exit registers and representative caller
 bounds together. This is a prototype finding, with no product rule or WK
-credit. [AGENTS.md](../../AGENTS.md) and
+credit. [CONTRIBUTING.md](../../CONTRIBUTING.md) and
 [design P2–P4 and Measurement](../../docs/design.md) own unchanged stock semantics,
 semantic preservation and evidence scope; LS owns the lesson index.
 
@@ -59,7 +59,7 @@ Replacing `<` with `!=` in arbitrary Linux can change behavior if progress skips
 
 ## Decision and rule location
 
-The prototype keeps the final forms and each caller arrangement in its CSV. [Design Verification/Measurement](../../docs/design.md) owns real stock admission and cost accounting; [AGENTS.md](../../AGENTS.md) owns honest failures and limits. No product rule was installed.
+The prototype keeps the final forms and each caller arrangement in its CSV. [Design Verification/Measurement](../../docs/design.md) owns real stock admission and cost accounting; [CONTRIBUTING.md](../../CONTRIBUTING.md) owns honest failures and limits. No product rule was installed.
 
 ## Notice it early
 

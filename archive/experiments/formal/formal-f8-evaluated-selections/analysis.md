@@ -21,7 +21,7 @@ Setup: LLVM/Clang 18 and the existing production `build-native-contexts` command
 | Final source/context units | Pass, 33.14 s | `unit.log` |
 | Final real KVM IRQ/resource metadata checks | Pass, 18.87 s | `kvm.log`, `kvm/` |
 
-Raw output remains under `results/verifier-f8-evaluated-selections`. Reusable baseline and final source, facts, types, derived certificates, ordinary/observed LLVM and final guest checker sources/binaries remain under `/workspaces/VERIFIER-inputs/build/f8-selection-inputs`. `final-facts.json` extracts selected use classification, resource/lifetime duties and scalar controls. Tools were replaced in place; no superseded extra lane build directory or raw result was deleted. Final focused checks completed before commit.
+Raw output remains under `results/verifier-f8-evaluated-selections`. Reusable baseline and final source, facts, types, derived certificates, ordinary/observed LLVM and final guest checker sources/binaries remain under `/workspaces/VERIFIER-inputs/build/f8-selection-inputs`. `final-facts.json` extracts selected use classification, resource/lifetime duties and scalar controls. Tools were replaced in place; no superseded extra workstream build directory or raw result was deleted. Final focused checks completed before commit.
 
 KVM executes the unchanged C metadata checker only. It does not execute source/Native/BPF selection, assignment, counter, IRQ, cleanup or lock bodies, physical flags/CLI/STI, AOT code or a new eBPF verifier endpoint. Absence of a certificate for loaded/escaped pointers is a host source assertion. There is no kernel/gitlink, runtime checker, verifier/JIT, tier, budget or ordinary call-path change.
 

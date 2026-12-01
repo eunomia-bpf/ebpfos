@@ -4,7 +4,7 @@ LLVM can emit BPF indirect-call instructions for kernel function pointers, but t
 
 ## October 27: field-typed callx
 
-The operator's [new call rule](../../docs/design/compilation.md#indirect-calls-stay-indirect-calls-supplement-2026-10-27) supersedes target dispatch for option C. LLVM 18 already emits opcode 0x8d; support also needs the kernel opcode whitelist, preservation of the field's BTF prototype, verifier argument/result handling, liveness and the x86 JIT. The [P paired experiment](../experiments/compiler/p-callx-20261027/analysis.md) retains the initial whitelist refusal and every guest's raw result. A completed guest transport does not establish a passing load or execution: inspect the probe exit status and verifier output. The older dispatch records below describe the stock target and retain their original scope.
+The maintainer's [new call rule](../../docs/design/compilation.md#indirect-calls-stay-indirect-calls-supplement-2026-10-27) supersedes target dispatch for option C. LLVM 18 already emits opcode 0x8d; support also needs the kernel opcode whitelist, preservation of the field's BTF prototype, verifier argument/result handling, liveness and the x86 JIT. The [P paired experiment](../experiments/compiler/p-callx-20261027/analysis.md) retains the initial whitelist refusal and every guest's raw result. A completed guest transport does not establish a passing load or execution: inspect the probe exit status and verifier output. The older dispatch records below describe the stock target and retain their original scope.
 
 ## What happened
 
@@ -16,7 +16,7 @@ the canonical caller byte-identical; a matched stock scalar-helper read remains
 eligible. The helper's closure obligation remains. Host controls pass; WK
 admission and execution remain pending.
 
-[9cb775e1](https://github.com/eunomia-bpf/ebpfos/commit/9cb775e1) records opcode `0x8d` (`callx`) and the stock unknown-opcode failure. [3ef891ec](https://github.com/eunomia-bpf/ebpfos/commit/3ef891ec) on 2026-10-07 specifies dispatch over traced field targets. The [function-pointer idiom](../history/idioms/function-pointer-calls.md) and [SC indirect archive](../history/2026-10-10-sc-static-calls-rounds.md) record stores, initializer and registration analysis, including unresolved flows.
+[9cb775e1](https://github.com/eunomia-bpf/ebpfos/commit/9cb775e1) records opcode `0x8d` (`callx`) and the stock unknown-opcode failure. [3ef891ec](https://github.com/eunomia-bpf/ebpfos/commit/3ef891ec) on 2026-10-07 specifies dispatch over traced field targets. The [function-pointer idiom](../history/idioms/function-pointer-calls.md) and SC indirect archive record stores, initializer and registration analysis, including unresolved flows.
 
 The [2026-10-03 I dispatch record](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md), Steps 1–3, predates the later SC diagnosis: twelve canonical first failures were already `callx`. Dispatch removed them, but Step 1 admitted none of those twelve; later target ABI packing exposed another ordering defect, repaired by dispatching before packing. The 999-root sets included 60,770 candidate edges and a maximum 1,368-member open signature. These were static candidates, not executed or proven reachable targets. Raw: `results/i-indirect-20261003/step{1,2,3}/`; native candidate routes were subsequently retired. This preserves the early verifier fact without treating broad prototype matching as today's field-target closure.
 
@@ -386,7 +386,7 @@ withheld. Raw: `results/sc-immutable-domains-20261015/evidence.tar.gz`.
 ## Checked native dispatch and physical ABI, 2026-10-15
 
 The [class PoC/CSV](../archive/experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
-uses typed L1 calls under the operator's open boundary, without emitting BPF
+uses typed L1 calls under the maintainer's open boundary, without emitting BPF
 callx or claiming closed source targets. BTF alone omits LLVM fastcc and can
 retain eliminated formals: the native catalog checks actual definitions and
 refuses both controls, weak bodies and flagged original kfuncs. Kernel object
@@ -735,7 +735,7 @@ The class advances1; the actual registered-image check also advances1, with
 all55 prior calls/7 reference results unchanged in39 affected functions.
 The1,676 LLVM controls include that refusal and the prior indexed/storage groups.
 Control preparation also needs `llvm::cast<GEPOperator>` for an instruction
-(the operator facade is not a C++ base class) and an explicit int64 count for
+(the maintainer facade is not a C++ base class) and an explicit int64 count for
 DIBuilder's zero subrange overload. Initial failed commands and final evidence:
 `results/sc-callback-gaps-20261015/evidence.tar.gz`. No KVM or admission claim.
 

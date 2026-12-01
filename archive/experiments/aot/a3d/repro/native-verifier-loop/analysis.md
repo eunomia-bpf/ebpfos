@@ -5,7 +5,7 @@ seconds. Clang reports `expected statement` at the closing brace of
 `prepare_trusted_kernel` while building `kernel/bpf/verifier.o`. The retained
 actual `verifier.i` establishes the input at that moment: removal of a refusal
 body left an outer trusted-stack-size `if` containing a `for` with no statement.
-This is a real C syntax failure, not a coordinator pause, resource failure or
+This is a real C syntax failure, not a maintainer pause, resource failure or
 verifier outcome. The earlier Native-sequence return-path repair compiled
 successfully in this same retry.
 
@@ -13,7 +13,7 @@ Kernel fix `ff8a800de20571e40b0d2f5cdd7de7bebb854fca` removes only the four-line
 empty if/comment/for block. No removed check is restored. A frozen standard Git
 patch between the live pre-edit and post-edit bytes was committed through the
 existing `owned_rows.commit_selected(..., patch_edits=...)` implementation.
-The kernel file contained other lanes' large dirty changes; those remain dirty,
+The kernel file contained other workstreams' large dirty changes; those remain dirty,
 and are absent from this four-line commit. The kernel commit was pushed normally
 before the parent records its exact gitlink.
 
@@ -41,5 +41,5 @@ This proves the actual C compilation barrier is repaired. It does not establish
 kernel boot, completed Source, or A/B verdicts. The ordinary existing rung command
 was retried incrementally with `--jobs8`, without a blind `--resume` shortcut,
 after observing24GiB available. Its terminal A/B remains the acceptance target.
-Root-main evidence publication is pending the coordinator-owned conflict in four
-protected foreign staged files; this lane does not edit or resolve those files.
+Root-main evidence publication is pending the maintainer-owned conflict in four
+protected foreign staged files; this workstream does not edit or resolve those files.
