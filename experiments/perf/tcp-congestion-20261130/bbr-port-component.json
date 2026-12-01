@@ -60,22 +60,13 @@
       "owned_types_complete": false,
       "private_members": [
         "bbr_check_probe_rtt_done",
-        "bbr_cwnd_event_tx_start",
-        "bbr_get_info",
-        "bbr_init",
         "bbr_init_pacing_rate_from_rtt",
         "bbr_lt_bw_interval_done",
         "bbr_lt_bw_sampling",
-        "bbr_main",
-        "bbr_min_tso_segs",
         "bbr_packets_in_net_at_edt",
         "bbr_quantization_budget",
         "bbr_reset_probe_bw_mode",
-        "bbr_set_pacing_rate",
-        "bbr_set_state",
-        "bbr_sndbuf_expand",
-        "bbr_ssthresh",
-        "bbr_undo_cwnd"
+        "bbr_set_pacing_rate"
       ],
       "replaceable": false,
       "root_function": "tcp_init_congestion_control",

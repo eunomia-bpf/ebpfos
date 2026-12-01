@@ -49,3 +49,12 @@ kernel change or repetition requested.
 Reviewer bbr_port_plan_review confirmed inet_csk_clone_lock copies the accepted local port as htons(ireq->ir_num), network-order targetbytes1f90 correct; bothNIC nginx8080matches,Redis6379outside. Fresh TCP state avoids reinterpreting initialized CUBIC data; original init remainder unchanged. Explicit algorithm reinitialization remains a possible caller, not requested here. Requires all9callbacks, unusedtablefieldsNULL andbuilt-in ownerNULL (not BPF_MODULE_OWNER);actual `.rodata` mapread must be verified after emission. constvolatile declaration alone is not proof. Whole-version retention must include Source storage allocation owner aswellas allcallableprograms. Use existing retained-command holder to VMshutdown. Actual BBR andoutsideCubic socket observations remain separate frompublication. Scope isport policy,notcgroup/creator isolation;fixedorder/sharedhost/newconnections allreported. No matrix defect or extra repeat required.
 
 Implementation follow-up: reviewer verified16newclientsperphase,latecompletion issue-window assignment,per-SET WAIT andlast-successful-key merge,globalpub andwhole-version holderincludingcoldallocationprogram. Snapshotatmeasurement-done occursaftertiming;inspectJSONerrors+acceptedpeerrows,notlistenerCubicorrc0alone. Net125-line adapter growth mostlyphaseorchestration/observer/holderwiring plusoldblockindent;no lifecycle/testframework ornewkernelgate. Revieweridentifiedlegacytimeline/drainandaggregate late_completions semantics;freshbinsnowrebuiltfromrawdone stamps+actualspans,aggregateexplicitlylabelledandper-windowlatecountsadded.
+
+2026-12-01 load-only callable follow-up (bbr_port_plan_review): the actual
+9Source initializer names plus tcp_init make10loadroots;only tcp_init has
+Native entry_bindings. Existing compiled_entry_records/image.prepare/image-link
+marks the other9table-only anddoesnot replace CUBIC slots. Shared object and
+Source storage are correct;actualJITinitializerresolution andholdercoverage
+remain guest observations. Removed the9newentriesfromprivate_members so the
+input catalog consistently describes8private helperbodies. No new kernel,
+Native orlifetime mechanism was requested.

@@ -661,3 +661,13 @@ runtime/kernel/compilerchange. New raw composition-callables output retains
 the original3135 package andallfailure artifacts. The same Native image and
 compiler remain frozen. Updated3scommand hostdry passes;independent plan
 follow-up reviews the load-only interface andlifetime before realactivation.
+
+Composition3138 failed1 in0.492634865s before compilation: shared
+Components.write references ExitStack while its import was removed by current
+foreign cleanup edits. No compiled entries,publication orguest attempt
+resulted. Request,receipt andfulltraceback retained. The shared path is
+foreign-dirty;not modified by VERIFY. Sent the actualfailure to the RENAME
+lane owning the active cleanup. Resume the existing producer after its fix,
+without a monkeypatch ornewtoolchain. Independent review confirms the10-root/
+1Native-binding input;its minorprivate-membersoverlap is now synchronized.
+This is a host producer failure,not another TCP oracle run.
