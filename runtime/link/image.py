@@ -22,6 +22,7 @@ from tools.aot.elf import rename_repeated_sections
 from tools.aot.frames import frames
 from tools.aot.outputs import point,retained_gzip_path,open_retained_gzip
 from .components import source_identity
+from .live_entries import require_live_entries
 from .pipeline import codegen_flags, emit, run, stage
 
 
@@ -410,6 +411,13 @@ def pack_object(path, destination, *, compress=True,exported_functions=None,symb
 
 
 def prepare(entries, out, *, frame_reader=frames, pack_objects=False, component_catalog=None,native_image=None):
+    if native_image is not None:
+        # The one place every publication's entry list meets the image:
+        # a target the image never reaches would replace code that never runs.
+        require_live_entries(
+            [e['target'] for e in entries
+             if e.get('text_target', True) and not retired_init_text(e.get('source_sections', []))],
+            native_image, Path(native_image).with_name('linked-ir.opt.yaml'))
     with stage(out, 'image-prepare'):
         if component_catalog is not None:
             entries = source_copies(entries, component_catalog)

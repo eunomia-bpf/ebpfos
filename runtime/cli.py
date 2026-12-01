@@ -213,13 +213,18 @@ def build(args):
         raise ValueError('expected an existing file.c:function')
     bundle = Bundle(args.bundle)
     catalog = args.catalog or bundle.path('catalog')
-    component, matches = None, 0
+    component, matches, holders = None, 0, []
     for row in iter_components(catalog):
+        if function in row['members'] and function not in row['entry_points']:
+            holders.append(row['id'])
         selected = row['id'] == args.component if args.component else function in row['entry_points']
         if selected:
             component, matches = row, matches+1
             if args.component:
                 break
+    if not matches and holders and not args.component:
+        raise ValueError(function+' has no entry of its own in the image; it is a private member of '
+                         +', '.join(holders[:5])+'; publish a version of one of them (--component)')
     if matches != 1:
         raise ValueError('function selects '+str(matches)+' components; select --component')
     if function not in component['members']:

@@ -109,7 +109,7 @@ def main():
     bind(entries,resolver,bound,codegen=compiler/'bpf-codegen',bind_pools=True,
         original_entries=original_entries)
     entries=json.loads((bound/'entries.json').read_text())
-    package(entries,args.out/'package')
+    package(entries,args.out/'package',native_image=image)
     record.update(package=str(args.out/'package'),changed_source=str(changed),
         overlay=str(overlay),entries=entries)
     (args.out/'preparation.json').write_text(json.dumps(record,indent=2)+'\n')
