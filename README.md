@@ -55,6 +55,8 @@ The packaged archive is 1,592,592,262 bytes with 10 members. Its local
 example check has run, but publication at the default
 [release download](https://github.com/eunomia-bpf/ebpfos/releases/latest/download/ebpfos-x86_64.tar.gz)
 is still outstanding: the latest-release API returned 404 on 2026-12-01.
+The bundle is attached to each release as `ebpfos-x86_64.tar.gz`
+(`tools/release/publish.sh <tag>` uploads it with `gh release create`).
 For a supplied copy of `ebpfos-x86_64.tar.gz`, set `BUNDLE_URL` to its HTTPS
 URL or an absolute `file:///.../ebpfos-x86_64.tar.gz` URL before running:
 
