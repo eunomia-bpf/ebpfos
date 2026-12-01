@@ -1,0 +1,31 @@
+{
+  "command": [
+    "prlimit",
+    "--as=12884901888",
+    "--",
+    "python3",
+    "experiments/obligations/loader-side/callback-release-20261124/root-closures-20261201/read.py",
+    "--workers",
+    "4",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-root-closures-20261201/full"
+  ],
+  "lane": "USECASE",
+  "group": "kvm",
+  "memory_reference_gib": 12.0,
+  "address_space_limit_bytes": 12884901888,
+  "source_commit": "464c34c1bb",
+  "job": 2539,
+  "trial": "1796089971882237616",
+  "receipt": "/workspaces/store/queue/job-2539/trials/1796089971882237616/receipt.json",
+  "cli_dry_run": 0,
+  "entries": 842,
+  "objects_present": 842,
+  "workers": 4,
+  "host_only": true,
+  "new_guest": false,
+  "new_compilation": false,
+  "out": "/workspaces/store/trees/edit-loop-native/raw/ext4-root-closures-20261201/full",
+  "results_pending": true,
+  "worker_cc_ld_ar_lines": null
+}
