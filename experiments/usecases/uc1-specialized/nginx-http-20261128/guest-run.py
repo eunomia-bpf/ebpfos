@@ -89,7 +89,7 @@ def service_measure(result,runner,name,seconds=SECONDS):
  before=guest_cpu();net_before=net_counters();tracer=None
  if TRACE:
   import stall_trace,threading
-  tracer=threading.Thread(target=stall_trace.window,args=(1.5,1.0,OUT));tracer.start()
+  tracer=threading.Thread(target=stall_trace.window,args=(3.0,1.0,OUT));tracer.start()
  with open('/dev/console','w')as stream:stream.write('CASE_REALTIME_START\n')
  started=time.monotonic()
  if PEER:
