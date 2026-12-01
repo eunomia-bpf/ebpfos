@@ -235,8 +235,8 @@ def segment_windows(args,result,marker,*,lib=None,link=-1,policies=(),functions=
     callback_child=None
     for index in range(args.switches+1):
         sequence=getattr(args,'global_then_cgroup',False)
-        selected=index if sequence and lib is not None else index%2 if lib is not None else 0
-        variant=('image','global','scoped')[index]if sequence else'upstream'if selected else'image'
+        selected=(0,1,2,0)[index] if sequence and lib is not None else index%2 if lib is not None else 0
+        variant=('image','global','scoped','image')[index]if sequence else'upstream'if selected else'image'
         memory(('before-update'if lib is not None else'before-control-boundary')if index else'initial',index,variant)
         if index:
             if lib is not None:
@@ -576,7 +576,7 @@ def entry_segments(args):
         for kind,selection in choices:
             fd=checked(lib.rt_cgroup_rule_program(scope,selection,None,0)if kind=='cgroup'else lib.rt_kernel_rule_query_program(None,0,selection,None,0),'selection policy')
             opened.append(fd);policies.append(fd)
-        if sequence:result['selection_scope']=dict(cgroup=None,cgroup_id=None,scoped_predicate_cgroup=str(args.selection_cgroup),scoped_predicate_cgroup_id=os.fstat(scope).st_ino,policy_sequence=['image','global','scoped'])
+        if sequence:result['selection_scope']=dict(cgroup=None,cgroup_id=None,scoped_predicate_cgroup=str(args.selection_cgroup),scoped_predicate_cgroup_id=os.fstat(scope).st_ino,policy_sequence=['image','global','scoped','image'])
         switch_marker(args,marker,'prepared_graph_begin',0,'image')
         link=checked(lib.rt_kernel_rule_link(policies[0],C.byref(version),1,0 if sequence else scope),'prepared graph')
         switch_marker(args,marker,'prepared_graph_end',0,'image')

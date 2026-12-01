@@ -183,27 +183,32 @@ def steal(raw,name):
         if line.startswith('cpu '):
             v=[int(x) for x in line.split()[1:]];return v[7] if len(v)>7 else None
 
+def window_services(a,w,zero):
+    """Per-service rows of one window, with its raw folder, start and per-service end times."""
+    raw=a.out/'run'/w
+    folder=a.out/'metrics'/w;folder.mkdir(parents=True,exist_ok=True)
+    link=folder/'run'
+    if not link.exists():link.symlink_to(raw.resolve(),target_is_directory=True)
+    start=uptime(raw,'time-start');ends={s:uptime(raw,'time-'+s+'-end') for s in ('pg','nginx','redis')}
+    before=interrupts(read(raw,'interrupts-start'))
+    services=[]
+    p=base.report(folder)
+    services.append(dict(service='postgres',operation='SELECT',requests=p['transactions'],rate=p['tps'],p50_ms=p['p50_ms'],p99_ms=p['p99_ms'],errors=p['failed_transactions']+p['malformed_log_rows'],rc=p['benchmark_rc'],end='pg'))
+    n=pg.nginx_metrics(raw)
+    services.append(dict(service='nginx',operation='HTTP',requests=n['requests'],rate=n['rate'],p50_ms=n['p50_ms'],p99_ms=n['p99_ms'],errors=n['errors'],rc=n['command_rc'],end='nginx'))
+    for op,r in parse_redis(raw).items():
+        services.append(dict(service='redis',operation=op.upper(),requests=r['requests'],rate=r['rate'],p50_ms=r['p50_ms'],p99_ms=r['p99_ms'],p99_max_ms=r['p99_max_ms'],errors=r['errors'],rc=r['rc'],rounds=r['rounds'],end='redis'))
+    for s in services:
+        after=interrupts(read(raw,'interrupts-'+s['end']+'-end'))
+        for name in ('CAL','RES'):
+            d=after[name]-before[name];s[name.lower()+'_delta']=d;s[name.lower()+'_per_request']=d/s['requests'] if s['requests'] else None
+        s['window']=w;s['seconds']=ends[s['end']]-start
+    return services,raw,start,ends
+
 def report(a):
     rows=[];windows={};zero=uptime(a.out/'run','time-zero')
     for w in a.windows:
-        raw=a.out/'run'/w
-        folder=a.out/'metrics'/w;folder.mkdir(parents=True,exist_ok=True)
-        link=folder/'run'
-        if not link.exists():link.symlink_to(raw.resolve(),target_is_directory=True)
-        start=uptime(raw,'time-start');ends={s:uptime(raw,'time-'+s+'-end') for s in ('pg','nginx','redis')}
-        before=interrupts(read(raw,'interrupts-start'))
-        services=[]
-        p=base.report(folder)
-        services.append(dict(service='postgres',operation='SELECT',requests=p['transactions'],rate=p['tps'],p50_ms=p['p50_ms'],p99_ms=p['p99_ms'],errors=p['failed_transactions']+p['malformed_log_rows'],rc=p['benchmark_rc'],end='pg'))
-        n=pg.nginx_metrics(raw)
-        services.append(dict(service='nginx',operation='HTTP',requests=n['requests'],rate=n['rate'],p50_ms=n['p50_ms'],p99_ms=n['p99_ms'],errors=n['errors'],rc=n['command_rc'],end='nginx'))
-        for op,r in parse_redis(raw).items():
-            services.append(dict(service='redis',operation=op.upper(),requests=r['requests'],rate=r['rate'],p50_ms=r['p50_ms'],p99_ms=r['p99_ms'],p99_max_ms=r['p99_max_ms'],errors=r['errors'],rc=r['rc'],rounds=r['rounds'],end='redis'))
-        for s in services:
-            after=interrupts(read(raw,'interrupts-'+s['end']+'-end'))
-            for name in ('CAL','RES'):
-                d=after[name]-before[name];s[name.lower()+'_delta']=d;s[name.lower()+'_per_request']=d/s['requests'] if s['requests'] else None
-            s['window']=w;s['seconds']=ends[s['end']]-start
+        services,raw,start,ends=window_services(a,w,zero)
         rows+=services
         pubs={}
         for key,cgroup in SPECS[w][0]:

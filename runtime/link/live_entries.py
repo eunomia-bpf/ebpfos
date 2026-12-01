@@ -125,23 +125,30 @@ class Image:
             hit(base+int(index), short[int(words[index])])
 
 
-def require_live_entries(targets, image, records=None):
-    """Raise ValueError naming the holder of each target without a live entry."""
+def refused_entries(targets, image, records=None):
+    """Map each target without a live entry to the reason it is refused."""
     names = sorted(set(targets))
     binary = Image(image)
     live = binary.referenced(names)
     dead = [name for name in names if name not in live]
     if not dead:
-        return
+        return {}
     callers = inline_callers(records) if records and Path(records).is_file() else {}
     candidates = {name: upward(name, callers) for name in dead}
     live |= binary.referenced(sorted(set().union(*candidates.values())))
-    refused = []
+    refused = {}
     for name in dead:
         holders = sorted(candidates[name] & live)
         if holders:
-            refused.append(f"{name} is inlined into {', '.join(holders)}; publish a version of {' or '.join(holders)}")
+            refused[name] = f"{name} is inlined into {', '.join(holders)}; publish a version of {' or '.join(holders)}"
         else:
-            refused.append(f"{name} has no live entry in the image (no call or address reference to its body) "
-                           "and no inline holder is recorded")
-    raise ValueError('; '.join(refused))
+            refused[name] = (f"{name} has no live entry in the image (no call or address reference to its body) "
+                             "and no inline holder is recorded")
+    return refused
+
+
+def require_live_entries(targets, image, records=None):
+    """Raise ValueError naming the holder of each target without a live entry."""
+    refused = refused_entries(targets, image, records)
+    if refused:
+        raise ValueError('; '.join(refused.values()))
