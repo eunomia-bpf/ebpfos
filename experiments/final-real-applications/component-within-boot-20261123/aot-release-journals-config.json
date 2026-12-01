@@ -1,0 +1,77 @@
+{
+  "command": [
+    "python3",
+    "tools/eval/workloads/network.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--applications",
+    "/workspaces/store/apps/static",
+    "--run",
+    "20261201-ext4-aot-release-journals",
+    "--image",
+    "aot",
+    "--package",
+    "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394",
+    "--map-create-package",
+    "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+    "--within-boot-switches",
+    "10",
+    "--segment-seconds",
+    "30",
+    "--workload-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/e4/disk.raw",
+    "--build-data-disk",
+    "/workspaces/store/trees/edit-loop-native/inputs/workloads/userland-data/workload-data.ext4",
+    "--capture-loader",
+    "--capture-jit-program",
+    "ext4_alloc_inode",
+    "--capture-jit-program",
+    "ext4_destroy_inode",
+    "--capture-release-trace-offset",
+    "72",
+    "--callback-witness",
+    "--bootstrap-package",
+    "/workspaces/store/trees/edit-loop-native/raw/release-2294-aot-binding-20261130",
+    "--capture-jit-program",
+    "entry_alloc",
+    "--capture-work-function",
+    "retained_entry_release_work",
+    "--capture-work-function",
+    "retained_entry_retire_work"
+  ],
+  "source_observation_job": 2528,
+  "previous_aot_private_worker_job": 2523,
+  "scope": "AOT counterpart of the new raw work/queue-entry journal population; no new performance comparison, code generation or retry to improve application outcomes",
+  "memory_mib": 2048,
+  "guest_vcpus": 4,
+  "host_cpus": "0-3",
+  "segments": 11,
+  "segment_seconds": 30,
+  "updates": 10,
+  "candidate_userspace_fd_holder": false,
+  "new_compilation": false,
+  "new_guest": true,
+  "validation": {
+    "cli_dry_run": 0,
+    "generated_busybox_shell": 0,
+    "launch_bytes": 13578,
+    "runtime_inputs": [
+      {
+        "package": "/workspaces/store/trees/edit-loop-native/raw/ext4-aot-runtime-inputs-2394",
+        "runtime_files": 1687,
+        "missing": []
+      },
+      {
+        "package": "/workspaces/store/trees/edit-loop-native/raw/case4-map-create-syscall-20261123/aot",
+        "runtime_files": 5,
+        "missing": []
+      },
+      {
+        "package": "/workspaces/store/trees/edit-loop-native/raw/release-2294-aot-binding-20261130",
+        "runtime_files": 5,
+        "missing": []
+      }
+    ],
+    "journal_layout_capture_commands": 3
+  }
+}
