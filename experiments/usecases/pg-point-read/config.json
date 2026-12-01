@@ -11,7 +11,7 @@
   "kernel_version": "7.1.8",
   "kernel_checkout_commit": "c6426300d83284b1a41d6fc039ca20944912e017",
   "image_build": false,
-  "component_produced": false,
+  "component_produced": true,
   "comparison_cohort_run": false,
   "postgres_version": "16.4",
   "transport": "127.0.0.1 TCP",
@@ -46,6 +46,43 @@
     "host_shell_rc": 0,
     "output": "/workspaces/store/trees/edit-loop-native/raw/pg-point-read/host-preparation"
   },
-  "decision": "No single defensible scoped function selected from this mixed profile",
-  "next_candidate": "sock_def_readable wakeup to scheduler remote-reschedule IPI path"
+  "decision": "Scoped select_task_rq_fair synchronous-wakeup placement cohort",
+  "next_candidate": "sock_def_readable wakeup to scheduler remote-reschedule IPI path",
+  "placement": {
+    "coordinator": "2026-12-01T01:05UTC",
+    "diagnostic_job": 3150,
+    "producer_job": 3151,
+    "function": "select_task_rq_fair",
+    "source": "kernel/sched/fair.c",
+    "recipe": "kernel/sched/.fair.o.cmd",
+    "patch": "placement.patch",
+    "scope": "current waker cgroup /sys/fs/cgroup/postgres-point-read",
+    "policy": "preserve WF_CURRENT_CPU; synchronous wakee on allowed waker CPU; otherwise idle allowed previous CPU; frozen fallback",
+    "one_same_guest_cohort": [
+      "Native",
+      "Native+component"
+    ],
+    "rip_sampling": false,
+    "per_window": {
+      "warmup_seconds": 5,
+      "measurement_seconds": 30,
+      "clients": 16,
+      "threads": 4,
+      "scale": 1,
+      "seed": 42,
+      "select_only": true,
+      "mode": "prepared",
+      "transport": "TCP127.0.0.1"
+    },
+    "ipi_metric": "sum CAL and RES deltas over four guest CPUs per completed transaction",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/pg-point-read",
+    "producer_returncode": 0,
+    "package_entries": 1,
+    "cohort_host_preparation": {
+      "files": 734,
+      "shell_rc": 0,
+      "guest": false
+    }
+  },
+  "initial_profile_decision": "No single defensible scoped function selected from this mixed profile"
 }

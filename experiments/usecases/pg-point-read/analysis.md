@@ -103,3 +103,50 @@ pinning and host observations remain under
 Queue receipt:
 /workspaces/store/queue/job-3139/trials/1796085632216211512/receipt.json.
 config.json records the command inputs and host-preparation output path.
+
+## Coordinator follow-up: synchronous placement
+
+The2026-12-01T01:05UTC task authorizes a wakeup-placement experiment after
+the initial profile-only conclusion. This supersedes stopping at candidate
+selection; the earlier measurements and limitations remain unchanged.
+
+Retained job3139 has no scheduler trace. One1s Native trace diagnostic3150
+(returncode0) uses existing sched_waking/sched_wakeup/ipi_send_cpu events.
+It completed12876transactions,14921.101028TPS,p500.119ms,p9911.143ms,
+failed0. These instrumented short-run values are not cohort performance.
+
+The rounded uptime bounds19.25..20.40s contain15475sched_waking events and
+4318IPI-send events. pgbench→postgres has9923waking events; postgres→pgbench
+has5404. A preceding sched_waking on the same source CPU with the same waker
+PID associates3183/1054ttwu_queue_wakelist IPIs with those two directions.
+This is temporal context association, not a complete nested-stack proof.
+The IPI event records destination CPU, callsite ttwu_queue_wakelist and
+callback generic_smp_call_function_single_interrupt. Examples include
+pgbench CPU2→postgres CPU3 and postgres CPU0→pgbench CPU2. Additional
+wakeup_preempt/background IPIs remain in trace-summary.csv; association with
+an earlier wake does not make on_each_cpu_cond_mask a wakeup IPI.
+All four trace buffers report overrun0,commit-overrun0,dropped-events0.
+Uptime endpoint rounding and setup events limit exact timed-edge assignment.
+
+Choose select_task_rq_fair to keep a synchronous wakee on an affinity-allowed
+waker CPU rather than merely exchange a wakelist CAL for a remote RES.
+The7added C lines preserve record_wakee, explicit WF_CURRENT_CPU preference
+and all remaining frozen fallback decisions. Core select_task_rq still owns
+migration-disabled and is_cpu_allowed/fallback handling.
+The existing current-cgroup selector changes PostgreSQL-origin decisions,
+including backend→client, while client-origin backend wakeups stay Native.
+This is waker-context policy, not wakee-cgroup selection.
+
+Fresh plan review found no scientific/correctness blocker. Host trace
+preparation passed726files/shell0; producer dry run passed with frozen
+fair.c and existing source.py. Producer3151 is queued; no loaded-tier or
+cohort performance claim exists yet. The existing runner's five-second
+warmup is integrated preflight for each30-second window. Fixed order, shared
+guest and all-guest CAL/RES accounting remain explicit limitations.
+
+Producer3151 completed0: forward patch projection0, existing producer emits
+one select_task_rq_fair entry. The frozen kernel/image were not rebuilt.
+Actual-package cohort host preparation passes734files and shell0; both
+per-arm scripts and outer script parse successfully. Formal cohort uses
+one boot and two30s windows, without sampling/tracing. Actual runtime loading
+and application results remain pending.

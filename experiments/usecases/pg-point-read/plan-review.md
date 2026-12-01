@@ -15,3 +15,11 @@ The adapter reuses shared payload/execution and metrics instead of another
 application implementation; no test/fixture bloat. Cohort publication,
 per-window logs and interrupt endpoints must be implemented before claiming
 cohort host preparation. Optional extra replicas/controls are not blockers.
+
+Implementation follow-up: no blocking defect in placement.patch or the
+completed cohort path. Per-arm logs, warmups and interrupt endpoints are
+separate; client remains outside the selected cgroup. Approximately130
+runner lines reuse existing execution/metrics, with no test/fixture bloat.
+The review requested checking actual loaded tier, publication/restoration
+errors and nonmissing CAL/RES endpoints before reporting completion; these
+existing result fields are now included in the completion check.
