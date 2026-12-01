@@ -1,0 +1,19 @@
+{
+  "offsets": {
+    "entry_set.count": 376,
+    "entry_set.code_count": 328,
+    "entry_set.active": 380,
+    "entry_set.published": 388,
+    "entry_set.programs": 312,
+    "entry_set.code_programs": 320,
+    "entry_set.release_work": 64,
+    "delayed_work.work": 0,
+    "bpf_prog.aux": 80,
+    "bpf_prog_aux.id": 44,
+    "bpf_prog_aux.refcnt": 0,
+    "task_struct.mm": 984,
+    "task_struct.active_mm": 992
+  },
+  "work_function_offset": 24,
+  "image": "native"
+}

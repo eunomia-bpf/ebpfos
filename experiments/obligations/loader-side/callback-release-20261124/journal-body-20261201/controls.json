@@ -1,0 +1,91 @@
+{
+  "controls": [
+    {
+      "name": "zero",
+      "synthetic": true,
+      "passed": true,
+      "reads": [
+        [
+          65536,
+          389
+        ]
+      ],
+      "declared_slots": [
+        0,
+        0
+      ],
+      "unique_programs": 0
+    },
+    {
+      "name": "paired-null-and-shared",
+      "synthetic": true,
+      "passed": true,
+      "reads": [
+        [
+          65536,
+          389
+        ],
+        [
+          131072,
+          32
+        ],
+        [
+          196608,
+          8
+        ],
+        [
+          262224,
+          8
+        ],
+        [
+          327680,
+          48
+        ]
+      ],
+      "declared_slots": [
+        4,
+        1
+      ],
+      "unique_programs": 1
+    },
+    {
+      "name": "partial-final-packet",
+      "synthetic": true,
+      "passed": true,
+      "reads": [
+        [
+          65536,
+          389
+        ],
+        [
+          196608,
+          1024
+        ],
+        [
+          197632,
+          8
+        ],
+        [
+          262224,
+          8
+        ],
+        [
+          327680,
+          48
+        ]
+      ],
+      "declared_slots": [
+        0,
+        129
+      ],
+      "unique_programs": 1
+    }
+  ],
+  "ast_sources": 2,
+  "compilation": {
+    "CC": 0,
+    "LD": 0,
+    "AR": 0
+  },
+  "scope": "Synthetic byte-protocol controls only; no kernel, application, lease or lifetime observation"
+}

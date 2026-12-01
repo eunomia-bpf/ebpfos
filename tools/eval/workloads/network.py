@@ -1398,6 +1398,7 @@ def main():
     parser.add_argument('--load-verified-tiers',action='store_true',help='explicit item24 arm: stock-verifier loads for manifest verified entries; receipt records actual execution tiers')
     parser.add_argument('--capture-jit-program',action='append',default=[],help='diagnostic JIT/function inventories mirrored to serial for these program names')
     parser.add_argument('--capture-work-function',action='append',default=[],help='observe these exported JIT functions with stock workqueue events')
+    parser.add_argument('--capture-journal-body',action='store_true',help='untimed first private release-worker entry: read its BTF journal and declared program reference arrays')
     parser.add_argument('--capture-release-trace-offset',type=int,help='diagnostic release kprobes using the retained BTF byte offset of bpf_prog.bpf_func')
     parser.add_argument('--rules', type=int, default=1)
     parser.add_argument('--switch-rounds', type=int, default=3)
@@ -1546,7 +1547,8 @@ def main():
                                            out,files,script,name='bootstrap',keep_published=True)
     (out/'launch.sh').write_text(script)
     subprocess.run(['/bin/busybox','sh','-n'],input=script,text=True,check=True)
-    record_inputs(a.tree,out,a.guest_vcpus,extra=[Path(__file__),out/'launch.sh',*files.values()])
+    record_inputs(a.tree,out,a.guest_vcpus,extra=[Path(__file__),out/'launch.sh',*files.values(),
+        *([ROOT/'tools/eval/composition/journal_memory.py']if getattr(a,'capture_journal_body',False)else[])])
     ports={}
     for name in ['selected','peer','redis','replica']:
         port=free_port()
@@ -1577,6 +1579,7 @@ def main():
         if a.filter_buffer_us:
             options+=['-object',f'filter-buffer,id=buffer-{side},netdev={side},queue=all,interval={a.filter_buffer_us}']
     observer_jit=None
+    journal_armed=False
     m10_scopes={}
     witness_directory=tempfile.TemporaryDirectory(prefix='nic-body-',dir='/var/tmp') if a.witness else None
     if a.witness:
@@ -1588,6 +1591,16 @@ def main():
         offsets=struct_members(a.tree/'inputs/native.vmlinux',dict(task_struct=['comm','pid','tgid']))
         observer_jit.task_context=dict(percpu_offset=current_task_offset(a.tree,a.image),
             **{field+'_offset':offsets['task_struct.'+field] for field in ('comm','pid','tgid')})
+        if getattr(a,'capture_journal_body',False):
+            from tools.eval.composition.journal_memory import observe_journal_hit
+            layout=dict(image=a.image,work_function_offset=struct_members(
+                a.tree/'inputs'/(a.image+'.vmlinux'),dict(work_struct=['func']))['work_struct.func'],
+                offsets=struct_members(a.tree/'inputs'/(a.image+'.vmlinux'),
+                    dict(entry_set=['count','code_count','active','published','programs','code_programs','release_work'],
+                         delayed_work=['work'],bpf_prog=['aux'],bpf_prog_aux=['id','refcnt'],
+                         task_struct=['mm','active_mm'])))
+            (out/'journal-body-layout.json').write_text(json.dumps(layout,indent=2)+'\n')
+            observer_jit.on_hit=lambda observer,row:observe_journal_hit(observer,row,layout)
         if congestion:
             sock_offsets=congestion['socket_btf_offsets']
             def congestion_hit(observer,row):
@@ -1636,7 +1649,7 @@ def main():
         options+=['-gdb',f'unix:{observer_jit.path},server=on,wait=off']
     processes=[]; state={}; seen=bytearray(); phase_bytes=bytearray();phase_events=[];stream_progress={}; pinned=[];thread=None; stop=threading.Event();started=threading.Event()
     def callback(process,data):
-        nonlocal thread,diagnostic_worker
+        nonlocal thread,diagnostic_worker,journal_armed
         if a.within_boot_switches and not pinned:
             from tools.kvm_guest.memory import pin_vcpus
             pinned.extend(pin_vcpus(qmp,list(range(a.guest_vcpus))));(out/'pinning.json').write_text(json.dumps(pinned,indent=2)+'\n')
@@ -1644,6 +1657,21 @@ def main():
         phase_bytes.extend(data)
         while b'\n' in phase_bytes:
             line,_,tail=phase_bytes.partition(b'\n');phase_bytes[:]=tail
+            if observer_jit and getattr(a,'capture_journal_body',False) and not journal_armed and line.startswith(b'LOADER_JIT_FUNCTIONS\t'):
+                try:
+                    metadata=json.loads(line.partition(b'\t')[2])
+                    target=next((row for row in metadata.get('functions',())
+                                 if row.get('function')=='retained_entry_release_work'),None)
+                    if target:
+                        journal_armed=True
+                        observer_jit.begin(['0','release-journal',str(target['program_id']),
+                            format(target['address'],'x'),str(target['length']),'btf_function','0'])
+                        observer_jit.row.update(journal_arm_metadata=metadata,
+                            controller_pid_known=False,journal_arm_source='LOADER_JIT_FUNCTIONS',
+                            observation_population='untimed diagnostic, not another performance estimate')
+                        observer_jit.save()
+                except Exception as error:
+                    (out/'journal-body-arm-error.json').write_text(json.dumps(dict(error=repr(error)))+'\n')
             if line.startswith(b'CS2_SEGMENT '):
                 fields=line.decode().split()
                 phase_events.append(dict(phase='segment_'+fields[1],segment=int(fields[2]),variant=fields[3],
@@ -1699,7 +1727,15 @@ def main():
             elif line.startswith(b'CS2_UPGRADE_DONE'):
                 if a.within_boot_switches:phase_events.append(dict(phase='upgrade_done',host_monotonic=time.monotonic()))
                 if observer_jit:
-                    observer_jit.close()
+                    if getattr(a,'capture_journal_body',False):
+                        try:
+                            if observer_jit.rows:
+                                observer_jit.end();observer_jit.close()
+                            elif observer_jit.sock:
+                                observer_jit.sock.close()
+                        except Exception as error:
+                            (out/'journal-body-close-error.json').write_text(json.dumps(dict(error=repr(error)))+'\n')
+                    else:observer_jit.close()
                 process.stdin.write(b'CS2_UPGRADE_COMPLETE\n');process.stdin.flush()
         if thread is None and b'CS2_NETWORK_READY' in seen:
             started.set()
