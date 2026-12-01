@@ -17,3 +17,27 @@ queued_spin_lock_slowpath 970, 35.25 / 799, 29.38; ? 229, 8.32 / 260, 9.56; __de
 native_apic_mem_eoi 96, 3.49 / 103, 3.79; ___slab_alloc 124, 4.51 / 94, 3.46; default_idle 91, 3.31 / 42, 1.54.
 Largest AOT minus Native sample counts: mas_wr_store_entry 5 / 23, skb_defer_free_flush 5 / 16, mas_prev_slot 0 / 9,
 asm_exc_page_fault 9 / 17, kernel_init_pages 14 / 21, tcp_recvmsg_locked 5 / 11.
+
+# AOT cost, step 2: component version of task_rule_resolve on the AOT image
+
+Version: task_rule_resolve.c (kernel/ebpfos/rule_tasks.c, entry task_rule_resolve, called through the 472 resolve_N stubs; one live entry in the Native
+and AOT images). A task whose decision supplies no system-call table of its own dispatches through sys_call_table itself: no per-task table is
+allocated or copied. Built by prepare.sh (source.py --image aot), package under edit-loop-native/raw/aot-cost-20261201/version/package, tier `auto`.
+Publication (image-link, global, `--jit-metadata --load-verified-tiers`) is in each aot arm's publication.json: loaded_programs verified 1 trusted 0,
+445 instructions, verifier processed 34,071 instructions, linked 1, restored 1, returncode 0. Wiring: --package of applications.py, syscalls.py, ltp.py,
+kselftest.py (aot arm only); the aot arm runs its whole launch as the child of the image-link.
+
+Runs (code commit named; every run stays):
+- 3378 (code 7a91c72734): nginx, 1 pair, Native vs AOT+version: requests cost ratio 1.2295, p99 ratio 0.9109.
+- 3382 (code b5459a0efe): LTP 158 binaries of the fork, exec, stat, socket, wait, pipe, exit families (checkout b603b3a875, build by ltp-subset.py),
+  Native vs AOT+version: 158 compared, 158 identical, 0 differing, 0 unpaired. kselftest.py carries the same --package; no kselftest run was made.
+- 3384 (code f2db840ce5): nginx, 10 pairs requested, 8 pairs completed: requests cost ratios 1.3658 1.2140 1.1937 1.2365 1.2180 1.3208 1.3274 1.1956,
+  median 1.2272 (min 1.1937, max 1.3658); p99 median 1.1045 (min 0.7951, max 1.2682). The job returned 1 at pair 8: the toolchain image-link file
+  changed at 20:43:52Z while the cohort ran (applications.py input check). Fixed in 474316bc92 (the arm stages a copy of image-link).
+- 3355, 3358, 3359: profile-nginx.sh stopped at the kernel checkout of --wait-for (fixed in 962e471eb0). 3385, 3397: not run (dependency 3384/3396).
+  3396: stopped, inputs/workloads/syscall-bench absent (fixed: run-syscalls.sh without --prepared-tools). 3400: stopped, inputs/workloads/e4/fio absent
+  (fixed in 6c6c9b801f: fio files only when USE_FIO).
+- 3401 (code 6c6c9b801f): syscall-bench, 1 cycle, Native vs AOT+version, ns per operation, ratio: exec 1,539,256 / 1,370,240 = 0.890; file-stat 592.1 / 789.0 = 1.333;
+  socket 854.9 / 1,323.9 = 1.549; file-write 1.349; pipe 1.364; read 1.221; write 1.169; getpid 1.127; mmap 1.241; file-fault 2.275; kv 1.040.
+- 3402 (code 6c6c9b801f): syscall-bench, 10 cycles; 3403: nginx 10 pairs after 3402 (queued, results follow in this file).
+Earlier nginx without the version: 1.1424 (job 1950, 10 pairs), 1.2378 (job 3363, 2 pairs, 1.2424 and 1.2333).
