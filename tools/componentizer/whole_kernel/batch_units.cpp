@@ -620,8 +620,8 @@ int main(int argc, char **argv) {
     // LLVMContext even after the extracted module has been destroyed.
     // Match recursive direct-call extraction while using the same source-aware
     // materializer as individual units. Function values passed as callbacks
-    // remain declarations, with their actual source prototypes intact. They
-    // still need a separately compiled/verified provider at the import boundary.
+    // keep their local definitions and actual source prototypes; externs keep
+    // their genuine declarations.
     SmallVector<Function *, 16> bodies{&root};
     SmallPtrSet<Function *, 16> seen{&root};
     // A terminating recursion copy is part of this compiler product, not an
