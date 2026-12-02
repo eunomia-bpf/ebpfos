@@ -1,0 +1,76 @@
+[
+  {
+    "arm": "native",
+    "files": [
+      {
+        "file": "nginx.requests.csv.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "redis-get.requests.csv.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "redis-set.requests.csv.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "switchpause-pgbench.200.1.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "switchpause-pgbench.200.2.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "switchpause-pgbench.200.3.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "switchpause-pgbench.200.gz.gz",
+        "decoded_prefix_lines": 3
+      }
+    ],
+    "uart_selected_lines": 1,
+    "uart_lines": [
+      "141:C 02 Dec 2026 14:31:28.911 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect."
+    ]
+  },
+  {
+    "arm": "native-component",
+    "files": [
+      {
+        "file": "nginx.requests.csv.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "redis-get.requests.csv.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "redis-set.requests.csv.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "switchpause-pgbench.256.1.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "switchpause-pgbench.256.2.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "switchpause-pgbench.256.3.gz.gz",
+        "decoded_prefix_lines": 3
+      },
+      {
+        "file": "switchpause-pgbench.256.gz.gz",
+        "decoded_prefix_lines": 3
+      }
+    ],
+    "uart_selected_lines": 1,
+    "uart_lines": [
+      "142:C 02 Dec 2026 14:58:56.858 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect."
+    ]
+  }
+]

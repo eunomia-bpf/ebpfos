@@ -1,4 +1,5 @@
 """Read all exported client records and the existing standalone M10 checker."""
+import argparse
 from array import array
 from bisect import bisect_right
 from concurrent.futures import ProcessPoolExecutor
@@ -36,7 +37,7 @@ def lines(path):
     # The KVM collector gzip-wraps even a client file already ending in .gz.
     with gzip.open(path, 'rb') as outer:
         if str(path).endswith('.gz.gz'):
-            with gzip.GzipFile(fileobj=outer) as inner, io.TextIOWrapper(inner) as text:
+            with gzip.GzipFile(fileobj=outer, mode='rb') as inner, io.TextIOWrapper(inner) as text:
                 yield from text
         else:
             with io.TextIOWrapper(outer) as text:
@@ -175,20 +176,48 @@ def service(task):
                 official=official)
 
 
+def serial_diagnostics(path):
+    selected = []
+    if not path.exists():
+        return selected
+    framing_line = False
+    archive_end = None
+    with gzip.open(path, 'rt', errors='replace') as stream:
+        for line in stream:
+            if line.startswith('WK_HOST_EXPORT_COMPAT '):
+                framing_line = True
+                continue
+            if framing_line:
+                archive_end = line.rstrip().removesuffix('_BEGIN') + '_END'
+                framing_line = False
+                continue
+            if archive_end is not None:
+                if line.rstrip() == archive_end:
+                    archive_end = None
+                continue
+            if re.search(r'WARNING|BUG:|kernel BUG at|Oops|Kernel panic', line):
+                selected.append(line.rstrip('\n'))
+    return selected
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, help='write offline outputs here while retaining the input run')
+    args = parser.parse_args()
     cfg = json.loads((HERE/'config.json').read_text())
     root = Path(cfg['raw'])
+    destination = args.out or root
+    destination.mkdir(parents=True, exist_ok=True)
     tasks, images = [], {}
     for image in ('native','native-component'):
         source = root/'cohort'/image
         raw = source/'run'
-        out = source/'metrics'
+        out = destination/'cohort'/image/'metrics'
         out.mkdir(parents=True,exist_ok=True)
         for name in ('database','nginx','redis-set','redis-get'):
             tasks.append((image,name,str(raw),str(out),cfg))
         serial = source/'run-serial.log.gz'
-        text = gzip.decompress(serial.read_bytes()).decode(errors='replace') if serial.exists() else ''
-        diagnostics = [line for line in text.splitlines() if re.search(r'WARNING|BUG:|kernel BUG at|Oops|Kernel panic',line)]
+        diagnostics = serial_diagnostics(serial)
         (out/'serial-diagnostics.txt').write_text('\n'.join(diagnostics)+'\n')
         memories = jsonl(raw,'memory.jsonl')
         fields = ['image','event','index','selection','monotonic_ns','MemTotal','MemAvailable','Slab','VmallocUsed']
@@ -224,16 +253,16 @@ def main():
     parts = raw/'witness.trace-parts.json.gz'
     m10 = None
     if parts.exists():
-        out = root/'cohort/native-component/m10'
+        out = destination/'cohort/native-component/m10'
         command = [sys.executable,str(ROOT/'verifier/tools/componentizer/effects/switch_records.py'),
                    '--input',str(parts),'--trace-stats',str(raw/'trace-stats/after'),'--expected-cpus','4','--out',str(out)]
-        with (root/'m10-reader.log').open('w') as log:
+        with (destination/'m10-reader.log').open('w') as log:
             result = subprocess.run(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
         m10 = dict(command=command,returncode=result.returncode,
                    summary=json.loads((out/'summary.json').read_text()) if (out/'summary.json').exists() else None,
                    scope='existing instrumented filemap_splice_read/splice_folio_into_pipe A/B pair in nginx cgroup under the concurrent application load; not a scheduler-wide proof')
     report = dict(images=images,services=services,m10=m10)
-    (root/'result.json').write_text(json.dumps(report,indent=2)+'\n')
+    (destination/'result.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(dict(images={key:{field:value.get(field) for field in ('driver_rc','transitions','successful_updates','serial_diagnostic_lines','memory_samples')} for key,value in images.items()},
                           services=services,m10=None if m10 is None else dict(returncode=m10['returncode'],summary=m10['summary']))),flush=True)
 

@@ -218,3 +218,23 @@ virtio-serial-file for both arms. No kernel or sysctl change is made.
 The remaining command is offline postprocessing of these existing exports.
 Neither guest window, application clients, main switches nor M10 control
 loop will be run again.
+
+## Offline reader change after job 3431
+
+summarize.py now passes mode='rb' to the inner gzip.GzipFile. Serial
+selection skips the host archive block from WK_HOST_EXPORT_COMPAT through
+the derived framing end line, then resumes scanning subsequent UART lines.
+The original 5/38 selected lines remain in job-3431/. The updated scan of
+the same two serial artifacts selected 1/1 lines, both the retained Redis
+WARNING text.
+
+Python compilation returned 0. Prefix decoding of each of the 14 existing
+double-gzip client files read 3 lines, 42 lines total. These are decoded
+prefix-line counts, not complete request denominators. The check's per-file
+outputs are retained in job-3431/gzip-mode-prefix-check.json.
+
+The remaining command is summarize.py --out
+/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-gzip-mode-20261202.
+It reads the same job-3431 exports and writes separate offline metrics,
+M10 reader outputs and result.json. It invokes no guest, application client,
+component producer or switch controller.
