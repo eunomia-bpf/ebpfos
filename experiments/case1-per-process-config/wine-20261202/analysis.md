@@ -15,7 +15,7 @@ Setup: kernel c6426300d8; retained Native at /workspaces/store/trees/edit-loop-n
 
 The existing 2026-11-23 Wine registry records contain 16 workers, 16,384 matched registry values and zero import/query errors across both machine settings and scoped settings. The page-zero probe in that workload is a separate Linux ctypes mmap call. Those records remain unchanged.
 
-Source observations: Wine 9.0's Wine64 preloader reserves its first DOS range at 0x10000. Its DOS allocator attempts page zero but can return a range starting at 4096 after that mapping fails. Wine 9.0 dispatches DOS executables to DOSBox. A custom PE64 allocator test is not an unchanged Wine test or a legacy application; no such test is used as the application's cohort input here. The application field remains null.
+Source observations: Wine 9.0's Wine64 preloader reserves its first DOS range at 0x10000. Its DOS allocator attempts page zero but can return a range starting at 4096 after that mapping fails. Wine 9.0 dispatches DOS executables to DOSBox. A custom PE64 allocator test is not an unchanged Wine test or a legacy application; no such test is used as the application's cohort input here. That preparation record preceded application selection.
 
 Sources:
 
@@ -24,4 +24,30 @@ Sources:
 - https://github.com/wine-mirror/wine/blob/wine-9.0/dlls/krnl386.exe16/dosmem.c
 - https://github.com/wine-mirror/wine/blob/wine-9.0/programs/winevdm/winevdm.c
 
-Preparation command is in config.json; host-dry-run.json retains the producer's preparation preview. Next: read the queued preparation's worker.log and receipt.json, record the installed Wine package versions, select a Windows application with its published source/version, and run machine/scoped preflight before the single seven-boot-per-arm cohort. The program's exit/output check, peer mmap result during publication, publication/restoration entry counts and load tiers are recorded per boot.
+Preparation command is in config.json; host-dry-run.json retains the producer's preparation preview. Job3418 returned0 and produced a4294967296-byte workload volume,4689 installed files and424 source files. The application is the unchanged x64/7za.exe member of the publisher's7z1604-extra.7z. The machine minimum is explicitly8388608bytes for this application comparison, and the peer requests4194304bytes as its mapping address. This comparison does not measure page-zero, DOS/Win16 or the default4096-byte setting. Next: machine/scoped application preflight, then the single seven-boot-per-arm cohort. The program's exit/output check, peer mmap result during publication, publication/restoration entry counts and load tiers are recorded per boot.
+
+
+## Application input and command
+
+7-Zip16.04 x64 standalone console, published2016-10-04. Download: https://www.7-zip.org/a/7z1604-extra.7z ; source: https://www.7-zip.org/a/7z1604-src.7z ; member:x64/7za.exe. The preparation helper extracts the member with the prebuilt Linux7zz23.01 from https://www.7-zip.org/a/7z2301-linux-x64.tar.xz . No application is compiled or modified.
+
+| PE observation | Value |
+|---|---:|
+| File bytes | 1075712 |
+| Machine | 34404 |
+| ImageBase | 4194304 |
+| Characteristics | 35 |
+| Base relocation directory RVA | 0 |
+| Base relocation directory bytes | 0 |
+| Configured machine mmap_min_addr | 8388608 |
+| Peer requested mapping address | 4194304 |
+
+Each boot initializes one Wine prefix at4096, records seed/wineserver wait exit statuses, then sets the machine minimum to8388608 before the application. The selected process launches Windows7za.exe to create a7z archive, test it, and extract its contents to stdout for byte comparison. The input is4096 repetitions of `case1-wine-7zip-16.04\n`. The first two operations check the program's `Everything is Ok` output; extraction checks every byte. A separately started unprivileged peer waits for the selected wrapper's signal and acknowledges its mapping observation before the wrapper exits and the scoped publication is restored. New Wine processes launch from that wrapper after the seed server wait has returned.
+
+Host dry run: both generated shells parsed,21 staged files per arm,4vCPU,2048MiB,0 guest boots. Raw Windows stdout/stderr and per-operation statuses are retained per boot. Failure attribution is limited to the recorded stderr; the experiment does not assume which startup mapping produced an error.
+
+```sh
+python3 -m tools.eval.scopes.runner --tree /workspaces/store/trees/edit-loop-native --raw /workspaces/repository/results/case1-wine-20261202-preflight --image native --arms machine-off,process-on --boots 1 --wine-data-disk /workspaces/store/apps/wine-20261202/workload-data.ext4 --wine-config experiments/case1-per-process-config/wine-20261202/config.json wine
+```
+
+The cohort uses the same command with `--boots 7` and a new raw directory `results/case1-wine-20261202-cohort`. Each cohort arm runs once. Its boot rows contain application exit/output checks, peer address/result/errno, publication/restoration entries and the loader's tier counts.

@@ -7,12 +7,25 @@
   "distribution": "Ubuntu 24.04 noble",
   "wine_package": "wine64",
   "wine_archive_candidate": "9.0~repack-4build3",
-  "application": null,
-  "arms": ["machine-off", "process-on"],
+  "application": "7-Zip 16.04 x64 standalone console",
+  "arms": [
+    "machine-off",
+    "process-on"
+  ],
   "boots_per_arm": 7,
   "scope": "process tree",
-  "peer": "page-zero mmap while the scoped publication is active",
+  "peer": "mmap at 4194304 after selected process starts, acknowledged before restoration",
   "kernel_build": false,
   "boot_image_build": false,
-  "prepare_command": "python3 -m tools.kvm_guest.data_disk --out /workspaces/store/apps/wine-20261202 --wine"
+  "prepare_command": "python3 -m tools.kvm_guest.data_disk --out /workspaces/store/apps/wine-20261202 --wine",
+  "program": "/workspaces/store/apps/wine-20261202/application/windows-1604/x64/7za.exe",
+  "application_input": "/workspaces/store/apps/wine-20261202/application",
+  "windows_archive": "https://www.7-zip.org/a/7z1604-extra.7z",
+  "source_archive": "https://www.7-zip.org/a/7z1604-src.7z",
+  "extraction_tool_archive": "https://www.7-zip.org/a/7z2301-linux-x64.tar.xz",
+  "archive_member": "x64/7za.exe",
+  "machine_mmap_min_addr": 8388608,
+  "peer_address": 4194304,
+  "cpus": 4,
+  "guest_memory_mib": 2048
 }
