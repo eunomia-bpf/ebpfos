@@ -23,7 +23,7 @@ def declaration(text, name):
     while depth:
         depth += (text[end] == '{') - (text[end] == '}')
         end += 1
-    return text[begin:end+1]
+    return text[begin:text.index(';', end)+1]
 
 
 def main():
