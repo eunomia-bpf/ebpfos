@@ -1,0 +1,30 @@
+[
+  {
+    "workload": "nginx",
+    "returncode": 0,
+    "application_files": 650,
+    "guest_memory_mib": 2048,
+    "guest_vcpus": 4
+  },
+  {
+    "workload": "postgres",
+    "returncode": 0,
+    "application_files": 1370,
+    "guest_memory_mib": 2048,
+    "guest_vcpus": 4
+  },
+  {
+    "workload": "redis",
+    "returncode": 0,
+    "application_files": 650,
+    "guest_memory_mib": 2048,
+    "guest_vcpus": 4
+  },
+  {
+    "workload": "llvm",
+    "returncode": 0,
+    "application_files": 0,
+    "guest_memory_mib": 2048,
+    "guest_vcpus": 4
+  }
+]

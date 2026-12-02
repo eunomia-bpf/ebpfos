@@ -1,0 +1,113 @@
+{
+  "kernel": "c6426300d8",
+  "rung": "04-isolation",
+  "pairs": 1,
+  "guest_memory_mib": 2048,
+  "guest_vcpus": 4,
+  "workloads": [
+    {
+      "workload": "nginx",
+      "command": [
+        "/usr/bin/python3",
+        "tools/eval/workloads/applications.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "bpfstats-20261202-nginx",
+        "--pairs",
+        "1",
+        "--apps",
+        "nginx",
+        "--database",
+        "postgres",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--duration",
+        "30",
+        "--warmup",
+        "5",
+        "--redis-requests",
+        "1000000"
+      ],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/bpfstats-20261202-nginx"
+    },
+    {
+      "workload": "postgres",
+      "command": [
+        "/usr/bin/python3",
+        "tools/eval/workloads/applications.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "bpfstats-20261202-postgres",
+        "--pairs",
+        "1",
+        "--apps",
+        "database",
+        "--database",
+        "postgres",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--duration",
+        "30",
+        "--warmup",
+        "5",
+        "--redis-requests",
+        "1000000"
+      ],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/bpfstats-20261202-postgres"
+    },
+    {
+      "workload": "redis",
+      "command": [
+        "/usr/bin/python3",
+        "tools/eval/workloads/applications.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--run",
+        "bpfstats-20261202-redis",
+        "--pairs",
+        "1",
+        "--apps",
+        "redis",
+        "--database",
+        "postgres",
+        "--applications",
+        "/workspaces/store/apps/static",
+        "--duration",
+        "30",
+        "--warmup",
+        "5",
+        "--redis-requests",
+        "1000000"
+      ],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/bpfstats-20261202-redis"
+    },
+    {
+      "workload": "llvm",
+      "command": [
+        "/usr/bin/python3",
+        "tools/eval/workloads/compilation.py",
+        "--tree",
+        "/workspaces/store/trees/edit-loop-native",
+        "--disk",
+        "/workspaces/store/llvm-build-workload-20261127/workload-data.ext4",
+        "--out",
+        "/workspaces/store/trees/edit-loop-native/raw/bpfstats-20261202-llvm",
+        "--workload",
+        "llvm",
+        "--pairs",
+        "1"
+      ],
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/bpfstats-20261202-llvm"
+    }
+  ],
+  "census_definitions": 31692,
+  "running_definitions": 31691,
+  "stats": "kernel.bpf_stats_enabled=1; BPF_PROG_GET_NEXT_ID/GET_FD_BY_ID/OBJ_GET_INFO_BY_FD",
+  "mapping": "export manifest program name truncated to 15 bytes; unique function candidates",
+  "counter_reduction": "maximum cumulative run_cnt and run_time_ns per program in each guest",
+  "window": "application setup, warmup, measurement and teardown; compilation setup and build",
+  "total_executed_definitions": null,
+  "scope": "registered BPF programs; static AOT bodies and direct calls may not be enumerated or counted"
+}
