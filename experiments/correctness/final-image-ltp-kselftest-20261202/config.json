@@ -1,0 +1,44 @@
+{
+  "kernel": "c6426300d8",
+  "rung": "04-isolation",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "guest_mib": 2048,
+  "guest_vcpus": 4,
+  "queue_group": "kvm",
+  "arms": [
+    "native",
+    "aot"
+  ],
+  "input_root": "/workspaces/store/trees/edit-loop-native/inputs/correctness/final-image-20261202",
+  "ltp_source": "/workspaces/store/aotcost/ltp-src",
+  "ltp_source_commit": "b603b3a875a9122123a3ed978217c26c1b83da26",
+  "suites": {
+    "ltp": {
+      "items": 214,
+      "list_source": "experiments/correctness/ltp/final-20261122/results.csv",
+      "timeout_seconds": 60,
+      "runner": "tools/eval/correctness/ltp.py",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/final-image-ltp-20261202"
+    },
+    "kselftest": {
+      "items": 125,
+      "list_source": "experiments/correctness/kselftest/final-20261122/results.csv",
+      "timeout_seconds": 40,
+      "runner": "tools/eval/correctness/kselftest.py",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/final-image-kselftest-20261202"
+    }
+  },
+  "images": {
+    "native": {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "bytes": 5006336,
+      "mtime": "2026-11-24T16:42:10.625406+00:00"
+    },
+    "aot": {
+      "path": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "bytes": 6685696,
+      "mtime": "2026-11-21T07:14:55+00:00"
+    }
+  },
+  "input_preparation": "Original 214/125 lists; retained binary paths absent. Build test executables with existing correctness builders; retain selected names. No kernel or image build."
+}
