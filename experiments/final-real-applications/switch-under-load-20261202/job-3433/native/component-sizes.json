@@ -1,0 +1,1796 @@
+{
+  "fair": {
+    "objects": [
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-0.o",
+        "stored_bytes": 9632,
+        "elf_bytes": 9632,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/arch_asym_cpu_priority",
+            "bytes": 24,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 24,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-1.o",
+        "stored_bytes": 65360,
+        "elf_bytes": 65360,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/can_migrate_task",
+            "bytes": 1240,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 22,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1240,
+        "allocated_data_bytes": 26
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-10.o",
+        "stored_bytes": 36368,
+        "elf_bytes": 36368,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/cpu_util",
+            "bytes": 840,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 840,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-11.o",
+        "stored_bytes": 60480,
+        "elf_bytes": 60480,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/pick_next_task_fair",
+            "bytes": 240,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 22,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 240,
+        "allocated_data_bytes": 26
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-12.o",
+        "stored_bytes": 82312,
+        "elf_bytes": 82312,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/pick_task_fair",
+            "bytes": 3592,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 22,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 3592,
+        "allocated_data_bytes": 26
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-13.o",
+        "stored_bytes": 54080,
+        "elf_bytes": 54080,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/fair_server_pick_task",
+            "bytes": 24,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 24,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-14.o",
+        "stored_bytes": 49496,
+        "elf_bytes": 49496,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 248,
+            "flags": 6
+          },
+          {
+            "name": "component/update_group_capacity",
+            "bytes": 1160,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1408,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-15.o",
+        "stored_bytes": 39176,
+        "elf_bytes": 39176,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/sched_balance_trigger",
+            "bytes": 152,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 152,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-16.o",
+        "stored_bytes": 87392,
+        "elf_bytes": 87392,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 800,
+            "flags": 6
+          },
+          {
+            "name": "component/enqueue_task_fair",
+            "bytes": 2664,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 22,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 3464,
+        "allocated_data_bytes": 26
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-17.o",
+        "stored_bytes": 63480,
+        "elf_bytes": 63480,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/dequeue_task_fair",
+            "bytes": 544,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 544,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-18.o",
+        "stored_bytes": 59928,
+        "elf_bytes": 59928,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/yield_task_fair",
+            "bytes": 320,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 320,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-19.o",
+        "stored_bytes": 57576,
+        "elf_bytes": 57576,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/yield_to_task_fair",
+            "bytes": 112,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 112,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-2.o",
+        "stored_bytes": 59272,
+        "elf_bytes": 59272,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/detach_task",
+            "bytes": 192,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 21,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 192,
+        "allocated_data_bytes": 25
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-20.o",
+        "stored_bytes": 65128,
+        "elf_bytes": 65128,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/wakeup_preempt_fair",
+            "bytes": 1104,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1104,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-21.o",
+        "stored_bytes": 43528,
+        "elf_bytes": 43528,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/put_prev_task_fair",
+            "bytes": 1144,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 42,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1144,
+        "allocated_data_bytes": 46
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-22.o",
+        "stored_bytes": 80808,
+        "elf_bytes": 80808,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/set_next_task_fair",
+            "bytes": 2320,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 42,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 2320,
+        "allocated_data_bytes": 46
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-23.o",
+        "stored_bytes": 90960,
+        "elf_bytes": 90960,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/select_task_rq_fair",
+            "bytes": 9368,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 9368,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-24.o",
+        "stored_bytes": 13632,
+        "elf_bytes": 13632,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/avg_vruntime",
+            "bytes": 520,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 520,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-25.o",
+        "stored_bytes": 33144,
+        "elf_bytes": 33144,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/migrate_task_rq_fair",
+            "bytes": 64,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 64,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-26.o",
+        "stored_bytes": 49528,
+        "elf_bytes": 49528,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/set_cpus_allowed_fair",
+            "bytes": 40,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 40,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-27.o",
+        "stored_bytes": 12232,
+        "elf_bytes": 12232,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/rq_online_fair",
+            "bytes": 272,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 272,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-28.o",
+        "stored_bytes": 12232,
+        "elf_bytes": 12232,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/rq_offline_fair",
+            "bytes": 272,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 272,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-29.o",
+        "stored_bytes": 69440,
+        "elf_bytes": 69440,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/task_tick_fair",
+            "bytes": 1472,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 22,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1472,
+        "allocated_data_bytes": 26
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-3.o",
+        "stored_bytes": 12832,
+        "elf_bytes": 12832,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/sched_use_asym_prio",
+            "bytes": 360,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 360,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-30.o",
+        "stored_bytes": 48896,
+        "elf_bytes": 48896,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/task_fork_fair",
+            "bytes": 16,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 16,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-31.o",
+        "stored_bytes": 56568,
+        "elf_bytes": 56568,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/task_dead_fair",
+            "bytes": 264,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 264,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-32.o",
+        "stored_bytes": 57160,
+        "elf_bytes": 57160,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/switching_from_fair",
+            "bytes": 40,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 40,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-33.o",
+        "stored_bytes": 41848,
+        "elf_bytes": 41848,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/switched_from_fair",
+            "bytes": 1152,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 22,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1152,
+        "allocated_data_bytes": 26
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-34.o",
+        "stored_bytes": 62280,
+        "elf_bytes": 62280,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/switched_to_fair",
+            "bytes": 312,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 21,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 312,
+        "allocated_data_bytes": 25
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-35.o",
+        "stored_bytes": 58104,
+        "elf_bytes": 58104,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/prio_changed_fair",
+            "bytes": 112,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 112,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-36.o",
+        "stored_bytes": 42184,
+        "elf_bytes": 42184,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/reweight_task_fair",
+            "bytes": 1840,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1840,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-37.o",
+        "stored_bytes": 37232,
+        "elf_bytes": 37232,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/get_rr_interval_fair",
+            "bytes": 48,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 48,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-38.o",
+        "stored_bytes": 38032,
+        "elf_bytes": 38032,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/update_curr_fair",
+            "bytes": 72,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 72,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-39.o",
+        "stored_bytes": 15528,
+        "elf_bytes": 15528,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/print_cfs_stats",
+            "bytes": 192,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 192,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-4.o",
+        "stored_bytes": 42688,
+        "elf_bytes": 42688,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/post_init_entity_util_avg",
+            "bytes": 520,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 22,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 520,
+        "allocated_data_bytes": 26
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-40.o",
+        "stored_bytes": 12328,
+        "elf_bytes": 12328,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/entity_lag",
+            "bytes": 224,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 224,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-41.o",
+        "stored_bytes": 13368,
+        "elf_bytes": 13368,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/vruntime_eligible",
+            "bytes": 608,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 608,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-42.o",
+        "stored_bytes": 11984,
+        "elf_bytes": 11984,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/min_vruntime_cb_rotate",
+            "bytes": 336,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 336,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-43.o",
+        "stored_bytes": 26728,
+        "elf_bytes": 26728,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/__enqueue_entity",
+            "bytes": 2008,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 21,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 2008,
+        "allocated_data_bytes": 25
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-44.o",
+        "stored_bytes": 22888,
+        "elf_bytes": 22888,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/__dequeue_entity",
+            "bytes": 1944,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1944,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-45.o",
+        "stored_bytes": 12552,
+        "elf_bytes": 12552,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/update_protect_slice",
+            "bytes": 208,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 208,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-46.o",
+        "stored_bytes": 13816,
+        "elf_bytes": 13816,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/update_deadline",
+            "bytes": 208,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 208,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-47.o",
+        "stored_bytes": 44208,
+        "elf_bytes": 44208,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/update_curr",
+            "bytes": 384,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 384,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-48.o",
+        "stored_bytes": 15688,
+        "elf_bytes": 15688,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/update_cfs_rq_load_avg",
+            "bytes": 824,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 824,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-49.o",
+        "stored_bytes": 21056,
+        "elf_bytes": 21056,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/attach_entity_load_avg",
+            "bytes": 912,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 912,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-5.o",
+        "stored_bytes": 15016,
+        "elf_bytes": 15016,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/need_active_balance",
+            "bytes": 552,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 552,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-50.o",
+        "stored_bytes": 20544,
+        "elf_bytes": 20544,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/detach_entity_load_avg",
+            "bytes": 976,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 976,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-51.o",
+        "stored_bytes": 27112,
+        "elf_bytes": 27112,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/update_load_avg",
+            "bytes": 1632,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 22,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1632,
+        "allocated_data_bytes": 26
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-52.o",
+        "stored_bytes": 14416,
+        "elf_bytes": 14416,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/remove_entity_load_avg",
+            "bytes": 352,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 352,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-53.o",
+        "stored_bytes": 18976,
+        "elf_bytes": 18976,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/place_entity",
+            "bytes": 864,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 21,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 864,
+        "allocated_data_bytes": 25
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-54.o",
+        "stored_bytes": 58808,
+        "elf_bytes": 58808,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/pick_next_entity",
+            "bytes": 960,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 21,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 960,
+        "allocated_data_bytes": 25
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-55.o",
+        "stored_bytes": 60888,
+        "elf_bytes": 60888,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/hrtick_start_fair",
+            "bytes": 208,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 21,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 208,
+        "allocated_data_bytes": 25
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-56.o",
+        "stored_bytes": 34224,
+        "elf_bytes": 34224,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/choose_idle_cpu",
+            "bytes": 264,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 264,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-57.o",
+        "stored_bytes": 27760,
+        "elf_bytes": 27760,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/requeue_delayed_entity",
+            "bytes": 1576,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 42,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1576,
+        "allocated_data_bytes": 46
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-58.o",
+        "stored_bytes": 96168,
+        "elf_bytes": 96168,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 800,
+            "flags": 6
+          },
+          {
+            "name": "component/dequeue_entities",
+            "bytes": 3432,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 42,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 4232,
+        "allocated_data_bytes": 46
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-59.o",
+        "stored_bytes": 59136,
+        "elf_bytes": 59136,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/sched_balance_find_dst_cpu",
+            "bytes": 5960,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 5960,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-6.o",
+        "stored_bytes": 139312,
+        "elf_bytes": 139312,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 3536,
+            "flags": 6
+          },
+          {
+            "name": "component/sched_balance_rq",
+            "bytes": 9816,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 42,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 13352,
+        "allocated_data_bytes": 46
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-60.o",
+        "stored_bytes": 37792,
+        "elf_bytes": 37792,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/select_idle_core",
+            "bytes": 848,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 848,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-61.o",
+        "stored_bytes": 36192,
+        "elf_bytes": 36192,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/set_task_max_allowed_capacity",
+            "bytes": 264,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 264,
+        "allocated_data_bytes": 4
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-62.o",
+        "stored_bytes": 35976,
+        "elf_bytes": 35976,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/set_next_buddy",
+            "bytes": 120,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 21,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 120,
+        "allocated_data_bytes": 25
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-63.o",
+        "stored_bytes": 42288,
+        "elf_bytes": 42288,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/preempt_sync",
+            "bytes": 200,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 42,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 200,
+        "allocated_data_bytes": 46
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-7.o",
+        "stored_bytes": 73688,
+        "elf_bytes": 73688,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/active_load_balance_cpu_stop",
+            "bytes": 1456,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 42,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 1456,
+        "allocated_data_bytes": 46
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-8.o",
+        "stored_bytes": 52368,
+        "elf_bytes": 52368,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/update_se",
+            "bytes": 552,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 22,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 552,
+        "allocated_data_bytes": 26
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2/package/object-9.o",
+        "stored_bytes": 41224,
+        "elf_bytes": 41224,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/__update_idle_core",
+            "bytes": 568,
+            "flags": 6
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 568,
+        "allocated_data_bytes": 4
+      }
+    ],
+    "object_count": 64,
+    "plan_rows": 64,
+    "allocated_code_bytes": 76248,
+    "allocated_data_bytes": 895,
+    "boundary": "ELF SHF_ALLOC sections; runtime JIT and map observations are recorded separately"
+  },
+  "m10-A": {
+    "objects": [
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124/A/native/object-0.o.gz",
+        "stored_bytes": 7138,
+        "elf_bytes": 24752,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/splice_folio_into_pipe",
+            "bytes": 736,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 70,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 736,
+        "allocated_data_bytes": 74
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124/A/native/object-1.o.gz",
+        "stored_bytes": 25279,
+        "elf_bytes": 108520,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 920,
+            "flags": 6
+          },
+          {
+            "name": "component/filemap_splice_read",
+            "bytes": 8384,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 139,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 9304,
+        "allocated_data_bytes": 143
+      }
+    ],
+    "object_count": 2,
+    "plan_rows": 2,
+    "allocated_code_bytes": 10040,
+    "allocated_data_bytes": 217,
+    "boundary": "ELF SHF_ALLOC sections; runtime JIT and map observations are recorded separately"
+  },
+  "m10-B": {
+    "objects": [
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124/B/native/object-0.o.gz",
+        "stored_bytes": 7137,
+        "elf_bytes": 24752,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 0,
+            "flags": 6
+          },
+          {
+            "name": "component/splice_folio_into_pipe",
+            "bytes": 736,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 70,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 736,
+        "allocated_data_bytes": 74
+      },
+      {
+        "path": "/workspaces/store/trees/edit-loop-native/raw/m10-high-frequency-will-20261124/B/native/object-1.o.gz",
+        "stored_bytes": 25280,
+        "elf_bytes": 108520,
+        "sections": [
+          {
+            "name": ".text",
+            "bytes": 920,
+            "flags": 6
+          },
+          {
+            "name": "component/filemap_splice_read",
+            "bytes": 8384,
+            "flags": 6
+          },
+          {
+            "name": ".rodata.str1.1",
+            "bytes": 139,
+            "flags": 50
+          },
+          {
+            "name": "license",
+            "bytes": 4,
+            "flags": 2
+          }
+        ],
+        "allocated_code_bytes": 9304,
+        "allocated_data_bytes": 143
+      }
+    ],
+    "object_count": 2,
+    "plan_rows": 2,
+    "allocated_code_bytes": 10040,
+    "allocated_data_bytes": 217,
+    "boundary": "ELF SHF_ALLOC sections; runtime JIT and map observations are recorded separately"
+  }
+}

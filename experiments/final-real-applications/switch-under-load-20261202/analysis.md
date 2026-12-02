@@ -242,3 +242,7 @@ component producer or switch controller.
 ## Offline continuation submission
 
 Job 3433 reads source job 3431. Reader commit e1dfac805325fd24ebfb7e566e247b72f5f1ae5a was pushed before submission. Command: python3 experiments/final-real-applications/switch-under-load-20261202/summarize.py --out /workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-gzip-mode-20261202. Receipt: /workspaces/store/queue/job-3433/trials/1796230897667782324/receipt.json. Output: /workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-gzip-mode-20261202. Guest boots, application launches and policy updates scheduled by this command: 0, 0, 0.
+
+## Job 3433 output
+
+Job 3433 returned 0 on reader commit e1dfac805325fd24ebfb7e566e247b72f5f1ae5a. Source guest job 3431 used f9ef488cd6e49641e606fbe43fa0672255238e7c. job-3433/ retains its full result.json, worker output, receipt, 100 ms tables, per-switch tables, memory rows and client outputs. Its M10 child returned 1 with ModuleNotFoundError: No module named runtime; its summary is null. That traceback remains in job-3433/m10-reader.log. The reader call now uses the same existing parser as a Python module from the repository root.

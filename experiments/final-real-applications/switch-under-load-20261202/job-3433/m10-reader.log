@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspaces/repository/verifier/tools/componentizer/effects/switch_records.py", line 305, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspaces/repository/verifier/tools/componentizer/effects/switch_records.py", line 288, in main
+    result=assess(heapq.merge(*streams,key=lambda row:row.get('time_ns',0)),streamed=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/verifier/tools/componentizer/effects/switch_records.py", line 89, in assess
+    for _,event in records:
+  File "/usr/lib/python3.12/heapq.py", line 375, in merge
+    value = next()
+            ^^^^^^
+  File "/workspaces/repository/verifier/tools/componentizer/effects/switch_records.py", line 233, in read_records
+    from runtime.measure.native_trace import events,trace_text
+ModuleNotFoundError: No module named 'runtime'

@@ -1,0 +1,14 @@
+{
+  "native": {
+    "near_seconds": 0.0,
+    "away_seconds": 410.0,
+    "whole_seconds": 410.0,
+    "intervals": 0
+  },
+  "native-component": {
+    "near_seconds": 40.134311695,
+    "away_seconds": 369.865688305,
+    "whole_seconds": 410.0,
+    "intervals": 200
+  }
+}

@@ -254,7 +254,7 @@ def main():
     m10 = None
     if parts.exists():
         out = destination/'cohort/native-component/m10'
-        command = [sys.executable,str(ROOT/'verifier/tools/componentizer/effects/switch_records.py'),
+        command = [sys.executable,'-m','verifier.tools.componentizer.effects.switch_records',
                    '--input',str(parts),'--trace-stats',str(raw/'trace-stats/after'),'--expected-cpus','4','--out',str(out)]
         with (destination/'m10-reader.log').open('w') as log:
             result = subprocess.run(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)

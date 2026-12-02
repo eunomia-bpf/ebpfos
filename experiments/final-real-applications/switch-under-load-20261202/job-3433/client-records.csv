@@ -1,0 +1,9 @@
+arm,service,records,measured_requests,malformed_rows,latency_missing_rows,before_start,after_end,parsed_status_errors,client_returncode,official
+native,database,121584,121456,0,0,0,128,0,0,"{""socket_errors"": null, ""completed_transactions"": 121584, ""failed_transactions"": 0}"
+native,nginx,6161414,6127625,19242,0,6276,8271,165,0,"{""socket_errors"": [0, 0, 0, 32], ""completed_requests"": 6161414}"
+native,redis-set,886137,885497,0,0,0,640,0,0,"{""socket_errors"": null, ""end_records"": [""SWITCHPAUSE_REDIS_END completion_ns=463087302058 issued=886167 finished=886137 outstanding=30""]}"
+native,redis-get,886461,885792,0,0,0,669,0,0,"{""socket_errors"": null, ""end_records"": [""SWITCHPAUSE_REDIS_END completion_ns=463094397603 issued=886490 finished=886461 outstanding=29""]}"
+native-component,database,140807,140673,0,0,0,134,0,0,"{""socket_errors"": null, ""completed_transactions"": 140807, ""failed_transactions"": 0}"
+native-component,nginx,6575912,6539102,21048,0,6661,9101,199,0,"{""socket_errors"": null, ""completed_requests"": 6575910}"
+native-component,redis-set,1035852,1035206,0,0,0,646,0,0,"{""socket_errors"": null, ""end_records"": [""SWITCHPAUSE_REDIS_END completion_ns=467606872446 issued=1035883 finished=1035852 outstanding=31""]}"
+native-component,redis-get,1037862,1037357,0,0,0,505,0,0,"{""socket_errors"": null, ""end_records"": [""SWITCHPAUSE_REDIS_END completion_ns=467603697901 issued=1037891 finished=1037862 outstanding=29""]}"
