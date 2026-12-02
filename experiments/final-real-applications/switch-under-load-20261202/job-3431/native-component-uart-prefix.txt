@@ -1,0 +1,23 @@
+c[?7l[2J[0mSeaBIOS (version 1.16.3-debian-1.16.3-2)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+BEFCAD30+BEF0AD30 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM...
+c[?7l[2JCASE_APPLICATIONS_START
+loading	object-0.o.gz
+loaded	map_create	trusted	7	12890
+functions	verified	1	trusted	0	native	0	pipeline_bugs	0	refused	0
+linked	1
+functions	verified	1	trusted	0	native	0	pipeline_bugs	0	refused	0
+142:C 02 Dec 2026 14:58:56.858 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+CASE_REALTIME_START
+CASE_REALTIME_END
+restored	1
+functions	verified	1	trusted	0	native	0	pipeline_bugs	0	refused	0
+RAM export open: No such file or directory
+RT_VIRTIO_BEGIN 492125069
+RT_VIRTIO_END
+RT_RAM_OK

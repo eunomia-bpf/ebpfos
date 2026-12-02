@@ -1,0 +1,10 @@
+{
+  "job": 3431,
+  "code_commit": "f9ef488cd6e49641e606fbe43fa0672255238e7c",
+  "root": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202",
+  "worker": "/workspaces/store/queue/job-3431/trials/1796221821850032388/worker.log",
+  "stopped": "summarize.py:39, lines(), gzip.GzipFile(fileobj=outer)",
+  "error": "AttributeError: 'int' object has no attribute 'startswith'",
+  "result_json_present": false,
+  "m10_decoded_summary_present": false
+}

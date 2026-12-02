@@ -168,3 +168,53 @@ Job 3430 (clients): python3 experiments/final-real-applications/switch-under-loa
 Job 3431 (cohort): python3 experiments/final-real-applications/switch-under-load-20261202/run.py. Receipt /workspaces/store/queue/job-3431/trials/1796221821850032388/receipt.json. Dependencies ['3430'].
 
 The KVM job runs exactly one Native memory boot followed by exactly one Native-plus-component cohort. The configured measured windows are 410 seconds each, with 200 main policy updates at two-second absolute deadlines in the component cohort and 4000 M10 updates in its own recorded interval. These are submitted settings, not observed guest results.
+
+## Job 3431 exported records and postprocessing exception
+
+Code/configuration commit f9ef488cd6e49641e606fbe43fa0672255238e7c.
+Job 3430 receipt returncode 0. Job 3431 receipt returncode 1; queue start
+2026-12-02T14:30:26.050639033Z, end 2026-12-02T15:08:48.028895453Z.
+The worker printed execute_returned true for both arms, then the traceback:
+
+    summarize.py:39: with gzip.GzipFile(fileobj=outer) as inner, io.TextIOWrapper(inner) as text:
+    AttributeError: 'int' object has no attribute 'startswith'
+
+The caller run.py exited after summarize.py returned 1. result.json and
+the decoded M10 summary were absent when these records were collected.
+
+| Exported observation | native | native-component |
+|---|---:|---:|
+| Scheduled measurement seconds | 410 | 410 |
+| Launch / driver returncode | 0 / 0 | 0 / 0 |
+| PostgreSQL / nginx / Redis SET / Redis GET returncode | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+| Client gzip returncode, nginx / Redis SET / Redis GET | 0 / 0 / 0 | 0 / 0 / 0 |
+| Main publication / restoration records | 0 / 0 | 100 / 100 |
+| Main update returncode 0 | 0 | 200 |
+| M10 controller transitions / returncode | absent | 4000 / 0 |
+| Memory records | 203 | 406 |
+| Request/transaction series files | 7 | 7 |
+| Series stored bytes | 59165300 | 64769375 |
+| pg_amcheck / nginx byte-check returncode | 0 / 0 | 0 / 0 |
+| Redis checked / bad lengths | 50 / 0 | 50 / 0 |
+| Redis DBSIZE | 99986 | 99996 |
+| Original serial matcher selected lines | 5 | 38 |
+
+[job-3431/windows.csv](job-3431/windows.csv) retains job id and code commit.
+The directory also retains both queue receipts, worker traceback, process
+outputs, memory tables, all 200 transition rows, original serial matcher
+outputs and the UART prefix before WK_HOST_EXPORT_COMPAT. series.csv lists
+all 14 compressed raw series paths and byte sizes in the persistent raw
+root. Raw paths, result-file presence and stop location are in raw-paths.json.
+
+The serial artifact contains WK_HOST_EXPORT_COMPAT (archive framing on host;
+not UART data), then RT_COMPONENT_RESULTS_BEGIN and the archive text.
+tools/kvm_guest/memory.py:239 emits that marker. The original matcher
+selected one Redis WARNING line per arm and 4/37 archive-text lines after
+that marker; the complete selected lines are retained compressed here.
+The UART-prefix files retain the Redis warning, RAM export open message,
+RT_VIRTIO_BEGIN/END and RT_RAM_OK output. Export metadata reports channel
+virtio-serial-file for both arms. No kernel or sysctl change is made.
+
+The remaining command is offline postprocessing of these existing exports.
+Neither guest window, application clients, main switches nor M10 control
+loop will be run again.

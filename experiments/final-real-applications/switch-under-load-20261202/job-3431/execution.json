@@ -1,0 +1,24 @@
+[
+  {
+    "image": "native",
+    "files": 1541,
+    "shell_rc": 0,
+    "vcpus": 4,
+    "memory_mib": 6144,
+    "seconds": 410,
+    "out": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/cohort/native",
+    "guest": true,
+    "execute_returned": true
+  },
+  {
+    "image": "native-component",
+    "files": 1547,
+    "shell_rc": 0,
+    "vcpus": 4,
+    "memory_mib": 6144,
+    "seconds": 410,
+    "out": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/cohort/native-component",
+    "guest": true,
+    "execute_returned": true
+  }
+]

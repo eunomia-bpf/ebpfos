@@ -1,0 +1,52 @@
+{"image": "native", "files": 1541, "shell_rc": 0, "vcpus": 4, "memory_mib": 6144, "seconds": 410, "out": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/cohort/native", "guest": true, "execute_returned": true}
+{"image": "native-component", "files": 1547, "shell_rc": 0, "vcpus": 4, "memory_mib": 6144, "seconds": 410, "out": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/cohort/native-component", "guest": true, "execute_returned": true}
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 263, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 212, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/workspaces/repository/experiments/final-real-applications/switch-under-load-20261202/summarize.py", line 97, in service
+    for line in lines(path):
+  File "/workspaces/repository/experiments/final-real-applications/switch-under-load-20261202/summarize.py", line 39, in lines
+    with gzip.GzipFile(fileobj=outer) as inner, io.TextIOWrapper(inner) as text:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/gzip.py", line 204, in __init__
+    if mode.startswith('r'):
+       ^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'startswith'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspaces/repository/experiments/final-real-applications/switch-under-load-20261202/summarize.py", line 242, in <module>
+    main()
+  File "/workspaces/repository/experiments/final-real-applications/switch-under-load-20261202/summarize.py", line 222, in main
+    services = list(pool.map(service,tasks))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+AttributeError: 'int' object has no attribute 'startswith'
+Traceback (most recent call last):
+  File "/workspaces/repository/experiments/final-real-applications/switch-under-load-20261202/run.py", line 182, in <module>
+    main()
+  File "/workspaces/repository/experiments/final-real-applications/switch-under-load-20261202/run.py", line 174, in main
+    subprocess.run([sys.executable, str(HERE/'summarize.py')], check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/experiments/final-real-applications/switch-under-load-20261202/summarize.py']' returned non-zero exit status 1.

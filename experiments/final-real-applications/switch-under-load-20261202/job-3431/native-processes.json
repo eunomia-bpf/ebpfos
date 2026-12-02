@@ -1,0 +1,132 @@
+{
+  "driver.json": {
+    "image": "native",
+    "children": {
+      "database": 0,
+      "nginx": 0,
+      "redis-set": 0,
+      "redis-get": 0
+    },
+    "fair_returncode": null,
+    "schedule": {
+      "start_ns": 52890600813,
+      "end_ns": 462890600813,
+      "image": "native",
+      "client_names": [
+        "database",
+        "nginx",
+        "redis-set",
+        "redis-get"
+      ]
+    }
+  },
+  "start.json": {
+    "start_ns": 52890600813,
+    "end_ns": 462890600813,
+    "image": "native",
+    "client_names": [
+      "database",
+      "nginx",
+      "redis-set",
+      "redis-get"
+    ]
+  },
+  "database-process.json": {
+    "command": [
+      "pgbench",
+      "--random-seed=42",
+      "-n",
+      "-M",
+      "prepared",
+      "-c16",
+      "-j4",
+      "-T410",
+      "-r",
+      "-l",
+      "--log-prefix=/data/switchpause-pgbench",
+      "-h",
+      "127.0.0.1",
+      "-U",
+      "postgres",
+      "postgres"
+    ],
+    "spawn_begin_ns": 52894531930,
+    "completed_ns": 463207624306,
+    "returncode": 0,
+    "gzip_returncode": null
+  },
+  "nginx-process.json": {
+    "command": [
+      "wrk",
+      "--latency",
+      "-t4",
+      "-c32",
+      "-d410s",
+      "http://127.0.0.1:8080/"
+    ],
+    "spawn_begin_ns": 52892436851,
+    "completed_ns": 463120171810,
+    "returncode": 0,
+    "gzip_returncode": 0
+  },
+  "redis-set-process.json": {
+    "command": [
+      "redis-benchmark",
+      "-h",
+      "127.0.0.1",
+      "-p",
+      "6379",
+      "--threads",
+      "4",
+      "--seed",
+      "42",
+      "-t",
+      "set",
+      "-n",
+      "2000000000",
+      "-c",
+      "32",
+      "-P",
+      "1",
+      "-r",
+      "100000",
+      "-d",
+      "256",
+      "--csv"
+    ],
+    "spawn_begin_ns": 52892420451,
+    "completed_ns": 463123192430,
+    "returncode": 0,
+    "gzip_returncode": 0
+  },
+  "redis-get-process.json": {
+    "command": [
+      "redis-benchmark",
+      "-h",
+      "127.0.0.1",
+      "-p",
+      "6379",
+      "--threads",
+      "4",
+      "--seed",
+      "42",
+      "-t",
+      "get",
+      "-n",
+      "2000000000",
+      "-c",
+      "32",
+      "-P",
+      "1",
+      "-r",
+      "100000",
+      "-d",
+      "256",
+      "--csv"
+    ],
+    "spawn_begin_ns": 52892695277,
+    "completed_ns": 463131676796,
+    "returncode": 0,
+    "gzip_returncode": 0
+  }
+}

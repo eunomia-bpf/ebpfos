@@ -1,0 +1,51 @@
+{
+  "code_commit": "f9ef488cd6e49641e606fbe43fa0672255238e7c",
+  "receipts": {
+    "3430": {
+      "job": "3430",
+      "key": "job-3430",
+      "snapshot": null,
+      "task": "switchpause",
+      "queue": {
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-3430/trials/1796221818402266010/request.json --home /workspaces/store/queue",
+        "path": "/workspaces/repository",
+        "group": "heavy",
+        "priority": 0,
+        "status": {
+          "Done": {
+            "enqueued_at": "2026-12-02T14:30:21.244892722Z",
+            "start": "2026-12-02T14:30:21.360238080Z",
+            "end": "2026-12-02T14:30:24.445259928Z",
+            "result": "Success"
+          }
+        }
+      },
+      "ended": 1796221827.1408894,
+      "returncode": 0
+    },
+    "3431": {
+      "job": "3431",
+      "key": "job-3431",
+      "snapshot": null,
+      "task": "switchpause",
+      "queue": {
+        "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-3431/trials/1796221821850032388/request.json --home /workspaces/store/queue",
+        "path": "/workspaces/repository",
+        "group": "kvm",
+        "priority": 0,
+        "status": {
+          "Done": {
+            "enqueued_at": "2026-12-02T14:30:22.503685643Z",
+            "start": "2026-12-02T14:30:26.050639033Z",
+            "end": "2026-12-02T15:08:48.028895453Z",
+            "result": {
+              "Failed": 1
+            }
+          }
+        }
+      },
+      "ended": 1796224128.5669148,
+      "returncode": 1
+    }
+  }
+}
