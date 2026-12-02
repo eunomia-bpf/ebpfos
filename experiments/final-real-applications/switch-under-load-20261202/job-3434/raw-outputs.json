@@ -1,0 +1,42 @@
+{
+  "cohort_job": 3431,
+  "cohort_commit": "f9ef488cd6e49641e606fbe43fa0672255238e7c",
+  "application_reader_job": 3433,
+  "application_reader_commit": "e1dfac805325fd24ebfb7e566e247b72f5f1ae5a",
+  "m10_reader_job": 3434,
+  "m10_reader_commit": "8ee0877ae61a12e37284ea5d46da898e7ad27eac",
+  "outputs": {
+    "version-counts.json": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202/version-counts.json",
+      "bytes": 100
+    },
+    "unfinished_work_rows.jsonl": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202/unfinished_work_rows.jsonl",
+      "bytes": 0
+    },
+    "counts.csv": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202/counts.csv",
+      "bytes": 616
+    },
+    "switches.jsonl": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202/switches.jsonl",
+      "bytes": 682827
+    },
+    "operations.jsonl": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202/operations.jsonl",
+      "bytes": 244836339
+    },
+    "gaps.jsonl": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202/gaps.jsonl",
+      "bytes": 0
+    },
+    "summary.json": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202/summary.json",
+      "bytes": 3294
+    },
+    "work_completions.jsonl": {
+      "path": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202/work_completions.jsonl",
+      "bytes": 83319606
+    }
+  }
+}

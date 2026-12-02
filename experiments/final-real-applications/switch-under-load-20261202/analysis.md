@@ -246,3 +246,7 @@ Job 3433 reads source job 3431. Reader commit e1dfac805325fd24ebfb7e566e247b72f5
 ## Job 3433 output
 
 Job 3433 returned 0 on reader commit e1dfac805325fd24ebfb7e566e247b72f5f1ae5a. Source guest job 3431 used f9ef488cd6e49641e606fbe43fa0672255238e7c. job-3433/ retains its full result.json, worker output, receipt, 100 ms tables, per-switch tables, memory rows and client outputs. Its M10 child returned 1 with ModuleNotFoundError: No module named runtime; its summary is null. That traceback remains in job-3433/m10-reader.log. The reader call now uses the same existing parser as a Python module from the repository root.
+
+## Full tables for jobs 3431 and 3433
+
+[results-3431-3433.md](results-3431-3433.md) records complete latency/throughput, error, publication/restoration, serial and memory tables with source commits. job-3433/ retains all 100 ms and per-switch tables. The original M10 import traceback remains recorded. Offline module-reader job3434 returned0 on 8ee0877ae61a12e37284ea5d46da898e7ad27eac and decoded the same job3431 trace:4000 updates,1223127 complete paired operations,0 mixed,1 orphan outer exit,1 orphan work end,4 CPU loss sum0; its outputs are in job-3434/. No new guest or cohort was run.

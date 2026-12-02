@@ -1,0 +1,30 @@
+{
+  "job": "3434",
+  "source_job": 3431,
+  "prior_reader_job": 3433,
+  "code_commit": "8ee0877ae61a12e37284ea5d46da898e7ad27eac",
+  "receipt": "/workspaces/store/queue/job-3434/trials/1796231430426713462/receipt.json",
+  "request": "/workspaces/store/queue/job-3434/trials/1796231430426713462/request.json",
+  "command": [
+    "python3",
+    "-m",
+    "verifier.tools.componentizer.effects.switch_records",
+    "--input",
+    "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/cohort/native-component/run/witness.trace-parts.json.gz",
+    "--trace-stats",
+    "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/cohort/native-component/run/trace-stats/after",
+    "--expected-cpus",
+    "4",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202"
+  ],
+  "out": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-m10-module-20261202",
+  "guest_boots": 0,
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-12-02T17:10:31.028157171Z",
+      "start": "2026-12-02T17:10:31.150432639Z"
+    }
+  },
+  "queue_command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-3434/trials/1796231430426713462/request.json --home /workspaces/store/queue"
+}
