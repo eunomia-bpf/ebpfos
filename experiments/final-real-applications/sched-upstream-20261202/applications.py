@@ -106,7 +106,9 @@ def correctness_report(a):
                 ready_for_cohort=clients and publication and read('loader.rc')=='0' and read('launch.rc')=='0' and not warnings,
                 runtime_note='Trusted/compat isolation does not establish static verification; loaded tiers are in the publication receipt.')
     (a.out/'correctness-result.json').write_text(json.dumps(result,indent=2)+'\n')
-    print(json.dumps(result),flush=True)
+    shown={k:v for k,v in result.items() if k!='publication'}
+    shown['publication']={k:pub.get(k) for k in ('returncode','linked_entries','restored_entries','linked_operations','restored_operations','publication_attempted','publication_error','restoration_error','loaded_programs')} if pub else None
+    print(json.dumps(shown),flush=True)
     return result['ready_for_cohort']
 
 
@@ -115,9 +117,10 @@ def main():
     p.add_argument('phase',choices=('correctness','cohort'))
     p.add_argument('--prepare-only',action='store_true')
     p.add_argument('--summarize',action='store_true')
+    p.add_argument('--out',type=Path)
     args=p.parse_args()
     cfg=json.loads((HERE/'config.json').read_text());tree=Path(cfg['tree'])
-    a=SimpleNamespace(tree=tree,out=Path(cfg['raw'])/args.phase,
+    a=SimpleNamespace(tree=tree,out=args.out or (Path(cfg['correctness_raw']) if args.phase=='correctness' else Path(cfg['raw'])/args.phase),
         package=Path(cfg['component_raw'])/'package',
         dependency=tree/'raw/case4-map-create-register-abi-20261123/native',
         disk=tree/'inputs/workloads/compilation/workload-data.ext4',
@@ -127,7 +130,12 @@ def main():
         entries=json.loads((a.package/'entries.json').read_text())
         require_live_entries([e['target'] for e in entries if e.get('text_target',True)
             and not retired_init_text(e.get('source_sections',[]))],a.tree/'inputs/native.vmlinux',a.tree/'inputs/linked-ir.opt.yaml')
-        return original_live(a)
+        mapped=original_live(a)
+        # The shared ext4 runner terminates empty tables with a newline; the
+        # loader's operations parser treats that as a row. Preserve zero rows.
+        operations=Path(mapped['operations.tsv'])
+        if not operations.read_text().strip():operations.write_text('')
+        return mapped
     shared.live_package=live_package
     original_script=shared.guest_script
     if args.phase=='correctness':
@@ -146,7 +154,7 @@ def main():
             live_entries=json.loads((a.out/'live-entries.json').read_text())['refused'])))
         return
     if args.phase=='cohort':
-        check=json.loads((Path(cfg['raw'])/'correctness/correctness-result.json').read_text())
+        check=json.loads((Path(cfg['correctness_raw'])/'correctness-result.json').read_text())
         if not check['ready_for_cohort']:raise RuntimeError('Recorded correctness checks are not complete')
     extra=[o.replace('readonly=on','snapshot=on') for o in shared.disk_args(a.disk)]
     with (a.out/'serial.log').open('wb') as serial:
