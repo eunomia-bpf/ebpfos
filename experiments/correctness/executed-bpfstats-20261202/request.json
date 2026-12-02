@@ -1,0 +1,1 @@
+{"command": ["python3", "experiments/correctness/executed-bpfstats-20261202/run.py", "--commit", "802d00d7122705dd8e1c5908a384b094ef7205c2"], "cwd": "/workspaces/repository", "task": "bpfstats", "group": "kvm", "priority": 0, "memory_gib": 12.0, "queue_id": "3422", "key": "job-3422", "cleanup": true, "scratch": "/var/tmp/ebpfos/job-3422"}

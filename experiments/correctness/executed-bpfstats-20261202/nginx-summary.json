@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "nginx.p99",
+    "pairs": 1,
+    "unit": "ms",
+    "request_error_pairs": 0,
+    "cost_ratio_median": 0.6966475878986099,
+    "cost_ratio_min": 0.6966475878986099,
+    "cost_ratio_max": 0.6966475878986099
+  },
+  {
+    "mode": "nginx.requests",
+    "pairs": 1,
+    "unit": "requests/s",
+    "request_error_pairs": 0,
+    "cost_ratio_median": 1.2415994537900772,
+    "cost_ratio_min": 1.2415994537900772,
+    "cost_ratio_max": 1.2415994537900772
+  }
+]

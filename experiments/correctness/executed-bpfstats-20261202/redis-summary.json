@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "redis.get",
+    "pairs": 1,
+    "unit": "requests/s",
+    "request_error_pairs": 0,
+    "cost_ratio_median": 1.0918286847281558,
+    "cost_ratio_min": 1.0918286847281558,
+    "cost_ratio_max": 1.0918286847281558
+  },
+  {
+    "mode": "redis.get.p99",
+    "pairs": 1,
+    "unit": "ms",
+    "request_error_pairs": 0,
+    "cost_ratio_median": 1.135734795092665,
+    "cost_ratio_min": 1.135734795092665,
+    "cost_ratio_max": 1.135734795092665
+  },
+  {
+    "mode": "redis.set",
+    "pairs": 1,
+    "unit": "requests/s",
+    "request_error_pairs": 0,
+    "cost_ratio_median": 1.07874181939772,
+    "cost_ratio_min": 1.07874181939772,
+    "cost_ratio_max": 1.07874181939772
+  },
+  {
+    "mode": "redis.set.p99",
+    "pairs": 1,
+    "unit": "ms",
+    "request_error_pairs": 0,
+    "cost_ratio_median": 1.0361990950226245,
+    "cost_ratio_min": 1.0361990950226245,
+    "cost_ratio_max": 1.0361990950226245
+  }
+]

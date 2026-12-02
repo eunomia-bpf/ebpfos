@@ -1,0 +1,21 @@
+{
+  "workload": "nginx",
+  "image": "aot",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/attribution/bpfstats-20261202-nginx/cycle0/aot/aot",
+  "snapshots": 31,
+  "registered_programs": 0,
+  "positive_programs": 0,
+  "run_cnt": 0,
+  "run_time_ns": 0,
+  "positive_named_definitions": 0,
+  "positive_running_definitions": 0,
+  "running_definitions": 31691,
+  "observed_running_share": 0.0,
+  "total_executed_definitions": null,
+  "ambiguous_positive_programs": [],
+  "enumeration_errors": [],
+  "status": {
+    "bpf-stats-enable.rc": "0",
+    "program-counts.rc": "0"
+  }
+}

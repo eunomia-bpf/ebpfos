@@ -1,0 +1,26 @@
+{
+  "nginx.requests": {
+    "value": 30171.55,
+    "unit": "requests/s",
+    "rate": true,
+    "errors": {
+      "connect_errors": 0,
+      "read_errors": 0,
+      "write_errors": 0,
+      "timeouts": 0,
+      "http_errors": 0
+    }
+  },
+  "nginx.p99": {
+    "value": 8.52,
+    "unit": "ms",
+    "rate": false,
+    "errors": {
+      "connect_errors": 0,
+      "read_errors": 0,
+      "write_errors": 0,
+      "timeouts": 0,
+      "http_errors": 0
+    }
+  }
+}

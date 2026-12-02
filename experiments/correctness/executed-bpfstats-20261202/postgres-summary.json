@@ -1,0 +1,29 @@
+[
+  {
+    "mode": "postgres.latency",
+    "pairs": 1,
+    "unit": "ms",
+    "request_error_pairs": 0,
+    "cost_ratio_median": 1.0676043020919512,
+    "cost_ratio_min": 1.0676043020919512,
+    "cost_ratio_max": 1.0676043020919512
+  },
+  {
+    "mode": "postgres.p99",
+    "pairs": 1,
+    "unit": "ms",
+    "request_error_pairs": 0,
+    "cost_ratio_median": 1.0870488879563576,
+    "cost_ratio_min": 1.0870488879563576,
+    "cost_ratio_max": 1.0870488879563576
+  },
+  {
+    "mode": "postgres.transactions",
+    "pairs": 1,
+    "unit": "transactions/s",
+    "request_error_pairs": 0,
+    "cost_ratio_median": 1.0675314390552202,
+    "cost_ratio_min": 1.0675314390552202,
+    "cost_ratio_max": 1.0675314390552202
+  }
+]

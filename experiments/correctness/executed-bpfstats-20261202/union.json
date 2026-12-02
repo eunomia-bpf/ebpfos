@@ -1,0 +1,20 @@
+{
+  "native": {
+    "workloads_with_snapshots": 4,
+    "positive_named_definitions": 0,
+    "positive_running_definitions": 0,
+    "running_definitions": 31691,
+    "observed_running_share": 0.0,
+    "all_workloads_have_snapshots": true,
+    "total_executed_definitions": null
+  },
+  "aot": {
+    "workloads_with_snapshots": 4,
+    "positive_named_definitions": 0,
+    "positive_running_definitions": 0,
+    "running_definitions": 31691,
+    "observed_running_share": 0.0,
+    "all_workloads_have_snapshots": true,
+    "total_executed_definitions": null
+  }
+}

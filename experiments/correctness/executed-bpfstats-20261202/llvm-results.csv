@@ -1,0 +1,3 @@
+cycle,image,returncode,wall_ns,library_bytes,elf_returncode,raw
+0,native,0,253240680368,9835288,0,/workspaces/store/trees/edit-loop-native/raw/bpfstats-20261202-llvm/cycle-00/native
+0,aot,0,252514076794,9835288,0,/workspaces/store/trees/edit-loop-native/raw/bpfstats-20261202-llvm/cycle-00/aot

@@ -1,0 +1,170 @@
+{
+  "command": [
+    [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/cmake",
+      "-S",
+      "/src/llvm/llvm",
+      "-B",
+      "/build/llvm",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DLLVM_INCLUDE_TESTS=OFF",
+      "-DLLVM_INCLUDE_EXAMPLES=OFF",
+      "-DLLVM_INCLUDE_BENCHMARKS=OFF",
+      "-DLLVM_INCLUDE_DOCS=OFF"
+    ],
+    [
+      "/bin/busybox",
+      "chroot",
+      "/guestroot",
+      "/usr/bin/cmake",
+      "--build",
+      "/build/llvm",
+      "--target",
+      "LLVMCore",
+      "--parallel",
+      "4"
+    ]
+  ],
+  "workload": "llvm",
+  "lease_ms": null,
+  "lease_result": null,
+  "returncode": 0,
+  "wall_ns": 252514076794,
+  "child_user_seconds": 751.454935,
+  "child_system_seconds": 143.324469,
+  "maximum_child_rss_kib": 645924,
+  "library_bytes": 9835288,
+  "elf_returncode": 0,
+  "validation_returncode": 0,
+  "host": {
+    "scope": "guest marker window; visible host process namespace; no outlier exclusion",
+    "guest_cpu_counters": {
+      "cpu0": {
+        "delta_ticks": [
+          18502,
+          0,
+          3035,
+          1835,
+          466,
+          0,
+          6,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      },
+      "cpu1": {
+        "delta_ticks": [
+          18223,
+          0,
+          3388,
+          1817,
+          301,
+          0,
+          6,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      },
+      "cpu2": {
+        "delta_ticks": [
+          17926,
+          0,
+          3568,
+          2496,
+          219,
+          0,
+          26,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      },
+      "cpu3": {
+        "delta_ticks": [
+          18196,
+          0,
+          3115,
+          2540,
+          181,
+          0,
+          8,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      },
+      "cpu": {
+        "delta_ticks": [
+          72847,
+          0,
+          13107,
+          8688,
+          1169,
+          0,
+          48,
+          0
+        ],
+        "steal_ticks": 0,
+        "steal_fraction": 0.0
+      }
+    },
+    "host_samples": 217,
+    "host_load1_max": 12.97,
+    "host_window_seconds": 253.168784404,
+    "host_vcpu_scheduler_deltas": [
+      {
+        "vcpu": 0,
+        "tid": 1804619,
+        "runtime_ns": 232906469814,
+        "runqueue_wait_ns": 351369080,
+        "timeslices": 28360,
+        "sampled_span_seconds": 253.168784404,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 253.168784404,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 1,
+        "tid": 1804620,
+        "runtime_ns": 233834068122,
+        "runqueue_wait_ns": 263482640,
+        "timeslices": 24111,
+        "sampled_span_seconds": 253.168784404,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 253.168784404,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 2,
+        "tid": 1804621,
+        "runtime_ns": 228005051693,
+        "runqueue_wait_ns": 299181740,
+        "timeslices": 30463,
+        "sampled_span_seconds": 253.168784404,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 253.168784404,
+        "final_window_sample_readable": true
+      },
+      {
+        "vcpu": 3,
+        "tid": 1804622,
+        "runtime_ns": 228788520644,
+        "runqueue_wait_ns": 272660730,
+        "timeslices": 32880,
+        "sampled_span_seconds": 253.168784404,
+        "first_sample_offset_seconds": 0.0,
+        "last_sample_offset_seconds": 253.168784404,
+        "final_window_sample_readable": true
+      }
+    ],
+    "host_vcpu_runqueue_wait_ms": 1186.69419
+  },
+  "image": "aot"
+}

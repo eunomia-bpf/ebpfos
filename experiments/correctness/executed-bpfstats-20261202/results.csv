@@ -1,0 +1,9 @@
+workload,image,snapshots,registered_programs,positive_programs,run_cnt,run_time_ns,positive_named_definitions,positive_running_definitions,running_definitions,observed_running_share,total_executed_definitions
+nginx,native,32,0,0,0,0,0,0,31691,0.0,
+nginx,aot,31,0,0,0,0,0,0,31691,0.0,
+postgres,native,39,0,0,0,0,0,0,31691,0.0,
+postgres,aot,37,0,0,0,0,0,0,31691,0.0,
+redis,native,69,0,0,0,0,0,0,31691,0.0,
+redis,aot,74,0,0,0,0,0,0,31691,0.0,
+llvm,native,227,0,0,0,0,0,0,31691,0.0,
+llvm,aot,220,0,0,0,0,0,0,31691,0.0,
