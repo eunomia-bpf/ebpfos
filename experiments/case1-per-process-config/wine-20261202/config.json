@@ -1,0 +1,18 @@
+{
+  "kernel": "c6426300d8",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "image": "native",
+  "workload_input": "/workspaces/store/apps/wine-20261202",
+  "producer": "tools.kvm_guest.data_disk",
+  "distribution": "Ubuntu 24.04 noble",
+  "wine_package": "wine64",
+  "wine_archive_candidate": "9.0~repack-4build3",
+  "application": null,
+  "arms": ["machine-off", "process-on"],
+  "boots_per_arm": 7,
+  "scope": "process tree",
+  "peer": "page-zero mmap while the scoped publication is active",
+  "kernel_build": false,
+  "boot_image_build": false,
+  "prepare_command": "python3 -m tools.kvm_guest.data_disk --out /workspaces/store/apps/wine-20261202 --wine"
+}
