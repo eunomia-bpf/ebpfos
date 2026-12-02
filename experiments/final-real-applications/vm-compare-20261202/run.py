@@ -43,10 +43,11 @@ def launch(config, postgres, neighbours, warmup=True):
         # The Native reboot reopens the same data snapshot; no initdb or pgbench -i there.
         for index, line in enumerate(lines):
             if "su -s /bin/sh -c 'initdb" in line or line.startswith('pgbench -i '):
-                lines[index] = 'if [ ! -e /data/pg/prepared ]; then '+line+'; fi'
+                marker = '/data/pg/data/PG_VERSION' if "'initdb" in line else '/data/pg/prepared'
+                lines[index] = 'if [ ! -e '+marker+' ]; then '+line+'; fi'
         setup = '\n'.join(lines)+'\n'
         warm = next(line for line in setup.splitlines() if line.startswith('pgbench ') and '/output/database-warm.txt' in line)
-        setup = setup.replace(warm, '$bb touch /data/pg/prepared\n/usr/bin/python3.12 /vm-guest.py --service-ready\n'+(warm if warmup else ''))
+        setup = setup.replace(warm, '$bb touch /data/pg/prepared\n$bb sync\n/usr/bin/python3.12 /vm-guest.py --service-ready\n'+(warm if warmup else ''))
         script += setup
     else:
         script += '/usr/bin/python3.12 /vm-guest.py --service-ready\n'
@@ -101,9 +102,10 @@ class Boot:
         self.buffer += data
         while b'\n' in self.buffer:
             line, self.buffer = self.buffer.split(b'\n', 1)
-            if not line.startswith(b'VMCOMPARE '):
+            position = line.find(b'VMCOMPARE ')
+            if position < 0:
                 continue
-            event = json.loads(line[len(b'VMCOMPARE '):])
+            event = json.loads(line[position+len(b'VMCOMPARE '):])
             event['host_monotonic'] = time.monotonic()
             event['host_boottime'] = time.clock_gettime(time.CLOCK_BOOTTIME)
             self.events.append(event)
@@ -142,7 +144,7 @@ class Boot:
 
 def sample_qemus(boots, stop, path):
     ticks = os.sysconf('SC_CLK_TCK')
-    with path.open('w') as output:
+    with path.open('a') as output:
         while not stop.is_set():
             sampled_at = time.clock_gettime(time.CLOCK_BOOTTIME)
             sampled_monotonic = time.monotonic()
@@ -180,9 +182,11 @@ def one_window(config, pool, boots, out, variant, pair, measurements):
         while port in ports.values():
             port = net.free_port()
         ports[name] = port
-    out.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=True)
     disk = out/'postgres.qcow2'
-    subprocess.run(['qemu-img', 'create', '-q', '-f', 'qcow2', '-F', 'raw', '-b', config['data_disk'], str(disk)], check=True)
+    continuing = disk.exists()
+    if not continuing:
+        subprocess.run(['qemu-img', 'create', '-q', '-f', 'qcow2', '-F', 'raw', '-b', config['data_disk'], str(disk)], check=True)
     def start(name, size, postgres, neighbours, **kwargs):
         boot = Boot(config, out/name, size, postgres, neighbours, disk=disk if postgres else None,
                     ports=ports if neighbours else None, **kwargs)
@@ -197,6 +201,13 @@ def one_window(config, pool, boots, out, variant, pair, measurements):
         measurements.append(dict(pair=pair, variant=variant, metric='setting_change_seconds',
             value=(change['publication_monotonic_ns']-change['publication_begin_monotonic_ns'])/1e9,
             raw=str(pg.out)))
+    elif continuing:
+        neighbours = start('neighbours-continuation', config['B']['neighbours'], False, True, cpu_offset=4)
+        pg = start('postgres-on-continuation', config['B']['postgres'], True, False, enabled=True)
+        neighbours.wait('ready')
+        pg.wait('ready')
+        measurements.append(dict(pair=pair, variant=variant, metric='setting_change_seconds', value=None,
+            raw=str(pg.out), observation='first setting-change attempt has no service-ready endpoint; continuation records boot time separately'))
     else:
         pg_off = start('postgres-off', config['B']['postgres'], True, False, warmup=False)
         neighbours = start('neighbours', config['B']['neighbours'], False, True, cpu_offset=4)
@@ -299,11 +310,18 @@ def main():
         parser.error('--run-commit names the pushed revision used for submission')
     subprocess.run(['taskset', '-cp', config['host_cpus'], str(os.getpid())], check=True)
     out = Path(config['raw'])
-    out.mkdir(parents=True, exist_ok=False)
+    out.mkdir(parents=True, exist_ok=True)
     write_json(out/'config.json', config)
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
-    write_json(out/'run.json', dict(submitted_commit=args.run_commit, checkout_commit=commit, command=sys.argv, started_ns=time.time_ns()))
+    write_json(out/('run-'+args.run_commit[:10]+'.json'), dict(submitted_commit=args.run_commit, checkout_commit=commit, command=sys.argv, started_ns=time.time_ns()))
     boots, measurements = [], []
+    previous = out/'results.csv'
+    if previous.exists():
+        with previous.open() as stream:
+            measurements = [row for row in csv.DictReader(stream) if not row['metric'].startswith('qemu_window_')]
+        initial_commit = json.loads((out/'run.json').read_text())['submitted_commit']
+        for row in measurements:
+            row.setdefault('run_commit', initial_commit)
     stop = threading.Event()
     sampler = threading.Thread(target=sample_qemus, args=(boots, stop, out/'qemu-rss.jsonl'))
     sampler.start()
@@ -311,7 +329,11 @@ def main():
         with ThreadPoolExecutor(max_workers=2) as pool:
             for pair in range(config['pairs']):
                 for variant in ('A', 'B'):
+                    if (out/f'{pair}-{variant}'/'window.json').exists():
+                        continue
                     one_window(config, pool, boots, out/f'{pair}-{variant}', variant, pair, measurements)
+                    for row in measurements:
+                        row.setdefault('run_commit', args.run_commit)
                     csv_rows(out/'results.csv', measurements)
     finally:
         stop.set()
@@ -346,6 +368,8 @@ def main():
                 values = list(totals.values())
                 measurements.append(dict(pair=pair, variant=variant, metric='qemu_window_total_rss_kib',
                     value=statistics.mean(values) if values else None, peak=max(values) if values else None, samples=len(values)))
+        for row in measurements:
+            row.setdefault('run_commit', args.run_commit)
         csv_rows(out/'results.csv', measurements)
 
 

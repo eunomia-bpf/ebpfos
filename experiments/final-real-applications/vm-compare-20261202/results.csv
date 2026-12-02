@@ -1,0 +1,17 @@
+pair,variant,metric,value,raw,segment,observed,requested_seconds,seconds,host_load1_begin,host_load1_end,vcpu_wait_ms,readable_vcpus,begin_host_ns,end_host_ns,host_load1_max,host_samples,application,side,requests,throughput,p99_ms,median_ms,max_ms,completions_after_end,guest_seconds,qemu_start_boottime,host_ready_boottime,mean,samples,peak
+0,A,setting_change_seconds,0.353165685,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-A/all,,,,,,,,,,,,,,,,,,,,,,,,,,
+0,A,application,,,0,True,30.0,30.034523583948612,,,,0,10695633153416160,10695663187939744,7.96,25,http,selected,38592,1284.9213303528068,9.729583,2.5718935,1190.324891,4,,,,,,
+0,A,application,,,0,True,30.0,30.034523583948612,,,,0,10695633153416160,10695663187939744,7.96,25,http,peer,35198,1171.918039639254,11.788336,2.8588645,270.369202,4,,,,,,
+0,A,application,,,0,True,30.0,30.034523583948612,,,,0,10695633153416160,10695663187939744,7.96,25,redis,selected,35227,1172.8835951580204,18.287811,2.38037,243.711665,4,,,,,,
+0,A,application,,,0,True,30.0,30.034523583948612,,,,0,10695633153416160,10695663187939744,7.96,25,redis-get,selected,35419,1179.2762385926114,18.19692,2.354199,239.280832,4,,,,,,
+0,A,application,,,0,True,30.0,30.459604281,,,,0,10695633153416160,10695663187939744,7.96,25,postgres,selected,276803,9087.544192839805,105.029,21.017,1534.308,,,,,,,
+0,A,boot_service_ready_seconds,13.138882102444768,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-A/all,,,,,,,,,,,,,,,,,,,,,8.617310599,10695606.94,10695620.078882102,,,
+0,A,qemu_lifetime_rss_kib,1037996,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-A/all,,,,,,,,,,,,,,,,,,,,,,,,797089.2252252252,111,
+0,B,boot_service_ready_seconds,,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres-off,,,,,,,,,,,,,,,,,,,,,,10695670.52,,,,
+0,B,qemu_lifetime_rss_kib,353412,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres-off,,,,,,,,,,,,,,,,,,,,,,,,224959.45454545456,22,
+0,B,boot_service_ready_seconds,6.605061434209347,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/neighbours,,,,,,,,,,,,,,,,,,,,,3.679689574,10695670.42,10695677.025061434,,,
+0,B,qemu_lifetime_rss_kib,228688,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/neighbours,,,,,,,,,,,,,,,,,,,,,,,,226391.7088948787,371,
+0,B,boot_service_ready_seconds,,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres-on,,,,,,,,,,,,,,,,,,,,,,10695684.93,,,,
+0,B,qemu_lifetime_rss_kib,2165464,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres-on,,,,,,,,,,,,,,,,,,,,,,,,1198467.822222222,90,
+0,A,qemu_window_rss_kib,981304.9454545454,/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-A/all,,,,,,,,,,,,,,,,,,,,,,,,,55,1037724
+0,A,qemu_window_total_rss_kib,981304.9454545454,,,,,,,,,,,,,,,,,,,,,,,,,,55,1037724

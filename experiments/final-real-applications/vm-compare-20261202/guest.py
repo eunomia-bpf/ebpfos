@@ -75,7 +75,7 @@ def main():
                 Path('/output/publication-release').touch()
                 Path('/output/publication.rc').write_text(str(publisher.wait()))
             if args.postgres:
-                status = subprocess.run(['su', '-s', '/bin/sh', '-c',
+                status = subprocess.run(['/bin/busybox', 'su', '-s', '/bin/sh', '-c',
                     'pg_ctl -D /data/pg/data -m fast -w stop', 'postgres'],
                     stdout=open('/output/database-stop.txt', 'wb'), stderr=subprocess.STDOUT)
                 Path('/output/database-stop.rc').write_text(str(status.returncode))
