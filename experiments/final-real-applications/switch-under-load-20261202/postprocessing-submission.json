@@ -1,0 +1,23 @@
+{
+  "job": "3433",
+  "source_job": 3431,
+  "source_code_commit": "f9ef488cd6e49641e606fbe43fa0672255238e7c",
+  "code_commit": "e1dfac805325fd24ebfb7e566e247b72f5f1ae5a",
+  "receipt": "/workspaces/store/queue/job-3433/trials/1796230897667782324/receipt.json",
+  "request": "/workspaces/store/queue/job-3433/trials/1796230897667782324/request.json",
+  "command": [
+    "python3",
+    "experiments/final-real-applications/switch-under-load-20261202/summarize.py",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-gzip-mode-20261202"
+  ],
+  "out": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-gzip-mode-20261202",
+  "guest_boots": 0,
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-12-02T17:01:38.458396472Z",
+      "start": "2026-12-02T17:01:38.582669472Z"
+    }
+  },
+  "queue_command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-3433/trials/1796230897667782324/request.json --home /workspaces/store/queue"
+}

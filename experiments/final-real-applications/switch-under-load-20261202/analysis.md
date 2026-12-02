@@ -238,3 +238,7 @@ The remaining command is summarize.py --out
 It reads the same job-3431 exports and writes separate offline metrics,
 M10 reader outputs and result.json. It invokes no guest, application client,
 component producer or switch controller.
+
+## Offline continuation submission
+
+Job 3433 reads source job 3431. Reader commit e1dfac805325fd24ebfb7e566e247b72f5f1ae5a was pushed before submission. Command: python3 experiments/final-real-applications/switch-under-load-20261202/summarize.py --out /workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-gzip-mode-20261202. Receipt: /workspaces/store/queue/job-3433/trials/1796230897667782324/receipt.json. Output: /workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/postprocessing-gzip-mode-20261202. Guest boots, application launches and policy updates scheduled by this command: 0, 0, 0.
