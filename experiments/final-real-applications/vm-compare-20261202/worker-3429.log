@@ -1,0 +1,15 @@
+pid 1839594's current affinity list: 0-15
+pid 1839594's new affinity list: 0-15
+CS2 owned replica PID 1841139
+CS2 owned replica PID 1842222
+CS2 owned replica PID 1850445
+CS2 owned replica PID 1851748
+CS2 owned replica PID 1854361
+Traceback (most recent call last):
+  File "/workspaces/repository/experiments/final-real-applications/vm-compare-20261202/run.py", line 377, in <module>
+    main()
+  File "/workspaces/repository/experiments/final-real-applications/vm-compare-20261202/run.py", line 334, in main
+    one_window(config, pool, boots, out/f'{pair}-{variant}', variant, pair, measurements)
+  File "/workspaces/repository/experiments/final-real-applications/vm-compare-20261202/run.py", line 248, in one_window
+    raise RuntimeError(state.get('error', 'client startup ended'))
+RuntimeError: ConnectionRefusedError(111, 'Connection refused')

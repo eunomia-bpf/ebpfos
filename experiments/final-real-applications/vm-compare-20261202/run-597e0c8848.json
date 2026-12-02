@@ -1,0 +1,10 @@
+{
+  "submitted_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+  "checkout_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+  "command": [
+    "experiments/final-real-applications/vm-compare-20261202/run.py",
+    "--run-commit",
+    "597e0c884848d0a41e2f5126b2d6c91be1a918ce"
+  ],
+  "started_ns": 1796221533515847145
+}

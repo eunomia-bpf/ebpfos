@@ -1,0 +1,1467 @@
+[
+  {
+    "job": "3426",
+    "trial": "1796220283995561279",
+    "run_commit": "5d869bb3cd7f925d3bf304806eba4faacd31cd20",
+    "window": "0-A",
+    "boot": "all",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-A/all",
+    "host_boot_to_service_seconds": "13.138882102444768",
+    "guest_service_seconds": "8.617310599",
+    "serial_service_seconds": 8.617310599,
+    "lifetime_mean_rss_kib": "797089.2252252252",
+    "lifetime_peak_rss_kib": "1037996",
+    "lifetime_samples": "111",
+    "window_mean_rss_kib": "981304.9454545454",
+    "window_peak_rss_kib": "1037724",
+    "window_samples": "55",
+    "launch_rc": "1",
+    "pgbench_rc": "0",
+    "amcheck_rc": "0",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "8",
+        "-m",
+        "4096",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-nknyqydx/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-A/postgres.qcow2",
+        "-netdev",
+        "user,id=selected,net=10.71.0.0/24,hostfwd=tcp:127.0.0.1:55313-10.71.0.15:8080,hostfwd=tcp:127.0.0.1:41433-10.71.0.15:6379",
+        "-device",
+        "virtio-net-pci,netdev=selected,mac=52:54:00:71:00:01",
+        "-netdev",
+        "user,id=peer,net=10.72.0.0/24,hostfwd=tcp:127.0.0.1:39599-10.72.0.15:8080",
+        "-device",
+        "virtio-net-pci,netdev=peer,mac=52:54:00:72:00:01",
+        "-qmp",
+        "unix:/var/tmp/vmc-nknyqydx/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 8617310599,
+        "realtime_ns": 1796220299617313589
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 14409215654,
+        "realtime_ns": 1796220305409216774
+      },
+      {
+        "event": "setting_ready",
+        "monotonic_ns": 15066329195,
+        "realtime_ns": 1796220306066331085,
+        "publication_monotonic_ns": 15061137484,
+        "publication_realtime_ns": 1796220306061138234,
+        "publication_begin_monotonic_ns": 14707971799,
+        "publication_publisher_returncode": null
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 21268516345,
+        "realtime_ns": 1796220312268518395
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 51728120626,
+        "realtime_ns": 1796220342728122676
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 8617310599,
+        "realtime_ns": 1796220299617313589,
+        "host_monotonic": 10695620.078877673,
+        "host_boottime": 10695620.078882102
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 14409215654,
+        "realtime_ns": 1796220305409216774,
+        "host_monotonic": 10695626.097061425,
+        "host_boottime": 10695626.097064076
+      },
+      {
+        "event": "setting_ready",
+        "monotonic_ns": 15066329195,
+        "realtime_ns": 1796220306066331085,
+        "publication_monotonic_ns": 15061137484,
+        "publication_realtime_ns": 1796220306061138234,
+        "publication_begin_monotonic_ns": 14707971799,
+        "publication_publisher_returncode": null,
+        "host_monotonic": 10695626.59853917,
+        "host_boottime": 10695626.59854036
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 21268516345,
+        "realtime_ns": 1796220312268518395,
+        "host_monotonic": 10695633.15341616,
+        "host_boottime": 10695633.15341771
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 51728120626,
+        "realtime_ns": 1796220342728122676,
+        "host_monotonic": 10695663.187939744,
+        "host_boottime": 10695663.187942114
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0\n",
+      "controller.stderr": "cat: can't open '/proc/112/task/112/children': No such file or directory\ncat: can't open '/proc/118/task/118/children': No such file or directory\nTraceback (most recent call last):\n  File \"/vm-guest.py\", line 89, in <module>\n    main()\n  File \"/vm-guest.py\", line 78, in main\n    status = subprocess.run(['su', '-s', '/bin/sh', '-c',\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'su'\n",
+      "database-init.txt": "The files belonging to this database system will be owned by user \"postgres\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C\".\nThe default database encoding has accordingly been set to \"SQL_ASCII\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\nfixing permissions on existing directory /data/pg/data ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... UTC\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... sh: locale: not found\n2026-12-02 14:04:56.323 UTC [181] WARNING:  no usable system locales were found\nok\nsyncing data to disk ... ok\n\nSuccess. You can now start the database server using:\n\n    pg_ctl -D /data/pg/data -l logfile start\n\n",
+      "database-start.txt": "waiting for server to start.... done\nserver started\n",
+      "database-stop.rc": null,
+      "publication.rc": "0",
+      "publication-time.json": "{\"monotonic_ns\": 15061137484, \"realtime_ns\": 1796220306061138234, \"begin_monotonic_ns\": 14707971799, \"publisher_returncode\": null}",
+      "publication.json": "{\"linked_operations\":0,\"restored_operations\":0,\"returncode\":0,\"linked_entries\":2,\"restored_entries\":2,\"loaded_programs\":{\"verified\":0,\"trusted\":2},\"publication_attempted\":true,\"publication_error\":0,\"restoration_error\":0,\"operations_tables\":[],\"functions\":[{\"function\":\"kfree\",\"tier\":\"verified\",\"copies\":[{\"load\":{\"target\":\"kfree\",\"object\":\"object-1.o\",\"load_error\":0,\"program\":\"kfree\",\"program_id\":7,\"target_btf_id\":89015,\"target_binding\":{\"error\":0},\"publication\":{\"mechanism\":\"kernel_rule\",\"published\":true,\"restored\":true},\"tier\":\"verified\",\"execution_tier\":\"trusted\",\"context\":{\"program_type\":26,\"attach_type\":59,\"flags\":3072,\"attach_btf_id\":0},\"verified_error\":0,\"rejection\":null,\"verifier_log\":\"trusted kernel tier: no resident native target; no entry binding\\u000atrusted kernel tier: safety proof skipped\\u000averification time 94330 usec\\u000astack depth 8+0+8\\u000aprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\\u000a\",\"load_rejection\":null,\"native_error\":0,\"native_rejection\":null},\"scope_record\":{\"source_origins\":{\"kfree\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6519,\"linkage_name\":\"\",\"name\":\"kfree\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/atomic.h\",\"line\":17,\"linkage_name\":\"\",\"name\":\"arch_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":199,\"linkage_name\":\"\",\"name\":\"constant_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/page_64.h\",\"line\":23,\"linkage_name\":\"\",\"name\":\"__phys_addr_nodebug\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":78,\"linkage_name\":\"\",\"name\":\"__preempt_count_add\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":93,\"linkage_name\":\"\",\"name\":\"__preempt_count_dec_and_test\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h\",\"line\":455,\"linkage_name\":\"\",\"name\":\"raw_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/jump_label.h\",\"line\":246,\"linkage_name\":\"\",\"name\":\"static_key_count\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/memcontrol.h\",\"line\":1744,\"linkage_name\":\"\",\"name\":\"memcg_kmem_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1719,\"linkage_name\":\"\",\"name\":\"folio_large_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1743,\"linkage_name\":\"\",\"name\":\"compound_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"_compound_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1056,\"linkage_name\":\"\",\"name\":\"PageLargeKmalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1056,\"linkage_name\":\"\",\"name\":\"__ClearPageLargeKmalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/vmstat.h\",\"line\":525,\"linkage_name\":\"\",\"name\":\"mod_lruvec_page_state\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":97,\"linkage_name\":\"\",\"name\":\"trace_kfree\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":132,\"linkage_name\":\"\",\"name\":\"page_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":558,\"linkage_name\":\"\",\"name\":\"slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":556,\"linkage_name\":\"\",\"name\":\"freeptr_outside_object\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":565,\"linkage_name\":\"\",\"name\":\"get_info_end\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":608,\"linkage_name\":\"\",\"name\":\"slab_test_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":748,\"linkage_name\":\"\",\"name\":\"get_orig_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2448,\"linkage_name\":\"\",\"name\":\"memcg_slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2581,\"linkage_name\":\"\",\"name\":\"slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5486,\"linkage_name\":\"\",\"name\":\"__slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5657,\"linkage_name\":\"\",\"name\":\"__pcs_replace_full_main\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5780,\"linkage_name\":\"free_to_pcs\",\"name\":\"free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5976,\"linkage_name\":\"\",\"name\":\"can_free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6219,\"linkage_name\":\"slab_free\",\"name\":\"slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6446,\"linkage_name\":\"free_large_kmalloc\",\"name\":\"free_large_kmalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":48,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]},\"__do_trace_kfree\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":97,\"linkage_name\":\"\",\"name\":\"__do_trace_kfree\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":218,\"linkage_name\":\"\",\"name\":\"variable_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":647,\"linkage_name\":\"\",\"name\":\"cpumask_test_cpu\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":1229,\"linkage_name\":\"\",\"name\":\"cpu_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":380,\"linkage_name\":\"\",\"name\":\"srcu_read_lock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":527,\"linkage_name\":\"\",\"name\":\"srcu_read_unlock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_constructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_destructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":638,\"linkage_name\":\"\",\"name\":\"__class_srcu_fast_notrace_constructor_attrs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":289,\"linkage_name\":\"\",\"name\":\"__srcu_read_lock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":313,\"linkage_name\":\"\",\"name\":\"__srcu_read_unlock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":0,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]},\"free_to_partial_list\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5413,\"linkage_name\":\"\",\"name\":\"free_to_partial_list\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":52,\"linkage_name\":\"\",\"name\":\"arch_set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":72,\"linkage_name\":\"\",\"name\":\"arch_clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":92,\"linkage_name\":\"\",\"name\":\"arch___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":199,\"linkage_name\":\"\",\"name\":\"constant_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/current.h\",\"line\":20,\"linkage_name\":\"\",\"name\":\"get_current\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":26,\"linkage_name\":\"\",\"name\":\"set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":39,\"linkage_name\":\"\",\"name\":\"clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":42,\"linkage_name\":\"\",\"name\":\"___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":189,\"linkage_name\":\"\",\"name\":\"list_add_tail\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"__list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":244,\"linkage_name\":\"\",\"name\":\"__list_del_entry\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":258,\"linkage_name\":\"\",\"name\":\"list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1719,\"linkage_name\":\"\",\"name\":\"folio_large_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1743,\"linkage_name\":\"\",\"name\":\"compound_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1761,\"linkage_name\":\"\",\"name\":\"folio_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3010,\"linkage_name\":\"\",\"name\":\"lowmem_page_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3021,\"linkage_name\":\"\",\"name\":\"folio_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":841,\"linkage_name\":\"\",\"name\":\"folio_test_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":862,\"linkage_name\":\"\",\"name\":\"folio_test_large\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1040,\"linkage_name\":\"\",\"name\":\"__ClearPageSlab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/spinlock.h\",\"line\":405,\"linkage_name\":\"\",\"name\":\"spin_unlock_irqrestore\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/swap.h\",\"line\":168,\"linkage_name\":\"\",\"name\":\"mm_account_reclaimed_pages\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":151,\"linkage_name\":\"\",\"name\":\"slab_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":171,\"linkage_name\":\"\",\"name\":\"slab_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":176,\"linkage_name\":\"\",\"name\":\"slab_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":558,\"linkage_name\":\"\",\"name\":\"slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":441,\"linkage_name\":\"\",\"name\":\"get_node\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":504,\"linkage_name\":\"\",\"name\":\"freelist_ptr_encode\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":541,\"linkage_name\":\"\",\"name\":\"set_freepointer\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":618,\"linkage_name\":\"\",\"name\":\"__slab_clear_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":815,\"linkage_name\":\"\",\"name\":\"obj_exts_in_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2207,\"linkage_name\":\"\",\"name\":\"free_slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3400,\"linkage_name\":\"\",\"name\":\"unaccount_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3502,\"linkage_name\":\"__free_slab\",\"name\":\"__free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3535,\"linkage_name\":\"free_slab\",\"name\":\"free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3562,\"linkage_name\":\"\",\"name\":\"slab_set_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3567,\"linkage_name\":\"\",\"name\":\"slab_clear_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3576,\"linkage_name\":\"\",\"name\":\"__add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3586,\"linkage_name\":\"\",\"name\":\"add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3593,\"linkage_name\":\"\",\"name\":\"remove_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":2,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]}}}}]},{\"function\":\"kmem_cache_free\",\"tier\":\"verified\",\"copies\":[{\"load\":{\"target\":\"kmem_cache_free\",\"object\":\"object-0.o\",\"load_error\":0,\"program\":\"kmem_cache_free\",\"program_id\":10,\"target_btf_id\":89129,\"target_binding\":{\"error\":0},\"publication\":{\"mechanism\":\"kernel_rule\",\"published\":true,\"restored\":true},\"tier\":\"verified\",\"execution_tier\":\"trusted\",\"context\":{\"program_type\":26,\"attach_type\":59,\"flags\":3072,\"attach_btf_id\":0},\"verified_error\":0,\"rejection\":null,\"verifier_log\":\"trusted kernel tier: no resident native target; no entry binding\\u000atrusted kernel tier: safety proof skipped\\u000averification time 1273 usec\\u000astack depth 8+0\\u000aprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\\u000a\",\"load_rejection\":null,\"native_error\":0,\"native_rejection\":null},\"scope_record\":{\"source_origins\":{\"kmem_cache_free\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6332,\"linkage_name\":\"\",\"name\":\"kmem_cache_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/atomic.h\",\"line\":17,\"linkage_name\":\"\",\"name\":\"arch_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":52,\"linkage_name\":\"\",\"name\":\"arch_set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":72,\"linkage_name\":\"\",\"name\":\"arch_clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":92,\"linkage_name\":\"\",\"name\":\"arch___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":199,\"linkage_name\":\"\",\"name\":\"constant_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/current.h\",\"line\":20,\"linkage_name\":\"\",\"name\":\"get_current\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/page_64.h\",\"line\":23,\"linkage_name\":\"\",\"name\":\"__phys_addr_nodebug\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":78,\"linkage_name\":\"\",\"name\":\"__preempt_count_add\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":93,\"linkage_name\":\"\",\"name\":\"__preempt_count_dec_and_test\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":26,\"linkage_name\":\"\",\"name\":\"set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":39,\"linkage_name\":\"\",\"name\":\"clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":42,\"linkage_name\":\"\",\"name\":\"___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h\",\"line\":455,\"linkage_name\":\"\",\"name\":\"raw_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/jump_label.h\",\"line\":246,\"linkage_name\":\"\",\"name\":\"static_key_count\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":189,\"linkage_name\":\"\",\"name\":\"list_add_tail\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"__list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":244,\"linkage_name\":\"\",\"name\":\"__list_del_entry\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":258,\"linkage_name\":\"\",\"name\":\"list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/memcontrol.h\",\"line\":1744,\"linkage_name\":\"\",\"name\":\"memcg_kmem_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1719,\"linkage_name\":\"\",\"name\":\"folio_large_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1743,\"linkage_name\":\"\",\"name\":\"compound_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1761,\"linkage_name\":\"\",\"name\":\"folio_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3010,\"linkage_name\":\"\",\"name\":\"lowmem_page_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3021,\"linkage_name\":\"\",\"name\":\"folio_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"_compound_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":841,\"linkage_name\":\"\",\"name\":\"folio_test_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":862,\"linkage_name\":\"\",\"name\":\"folio_test_large\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1040,\"linkage_name\":\"\",\"name\":\"__ClearPageSlab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/spinlock.h\",\"line\":405,\"linkage_name\":\"\",\"name\":\"spin_unlock_irqrestore\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/swap.h\",\"line\":168,\"linkage_name\":\"\",\"name\":\"mm_account_reclaimed_pages\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":117,\"linkage_name\":\"\",\"name\":\"trace_kmem_cache_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":132,\"linkage_name\":\"\",\"name\":\"page_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":151,\"linkage_name\":\"\",\"name\":\"slab_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":166,\"linkage_name\":\"\",\"name\":\"virt_to_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":171,\"linkage_name\":\"\",\"name\":\"slab_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":176,\"linkage_name\":\"\",\"name\":\"slab_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":558,\"linkage_name\":\"\",\"name\":\"slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":441,\"linkage_name\":\"\",\"name\":\"get_node\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":504,\"linkage_name\":\"\",\"name\":\"freelist_ptr_encode\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":541,\"linkage_name\":\"\",\"name\":\"set_freepointer\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":556,\"linkage_name\":\"\",\"name\":\"freeptr_outside_object\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":565,\"linkage_name\":\"\",\"name\":\"get_info_end\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":608,\"linkage_name\":\"\",\"name\":\"slab_test_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":618,\"linkage_name\":\"\",\"name\":\"__slab_clear_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":748,\"linkage_name\":\"\",\"name\":\"get_orig_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":815,\"linkage_name\":\"\",\"name\":\"obj_exts_in_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2207,\"linkage_name\":\"\",\"name\":\"free_slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2448,\"linkage_name\":\"\",\"name\":\"memcg_slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2581,\"linkage_name\":\"\",\"name\":\"slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3400,\"linkage_name\":\"\",\"name\":\"unaccount_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3502,\"linkage_name\":\"__free_slab\",\"name\":\"__free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3535,\"linkage_name\":\"free_slab\",\"name\":\"free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3562,\"linkage_name\":\"\",\"name\":\"slab_set_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3567,\"linkage_name\":\"\",\"name\":\"slab_clear_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3576,\"linkage_name\":\"\",\"name\":\"__add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3586,\"linkage_name\":\"\",\"name\":\"add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3593,\"linkage_name\":\"\",\"name\":\"remove_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5413,\"linkage_name\":\"free_to_partial_list\",\"name\":\"free_to_partial_list\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5486,\"linkage_name\":\"\",\"name\":\"__slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5657,\"linkage_name\":\"\",\"name\":\"__pcs_replace_full_main\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5780,\"linkage_name\":\"free_to_pcs\",\"name\":\"free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5976,\"linkage_name\":\"\",\"name\":\"can_free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6219,\"linkage_name\":\"slab_free\",\"name\":\"slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":49,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]},\"__do_trace_kmem_cache_free\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":117,\"linkage_name\":\"\",\"name\":\"__do_trace_kmem_cache_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":218,\"linkage_name\":\"\",\"name\":\"variable_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":647,\"linkage_name\":\"\",\"name\":\"cpumask_test_cpu\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":1229,\"linkage_name\":\"\",\"name\":\"cpu_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":380,\"linkage_name\":\"\",\"name\":\"srcu_read_lock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":527,\"linkage_name\":\"\",\"name\":\"srcu_read_unlock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_constructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_destructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":638,\"linkage_name\":\"\",\"name\":\"__class_srcu_fast_notrace_constructor_attrs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":289,\"linkage_name\":\"\",\"name\":\"__srcu_read_lock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":313,\"linkage_name\":\"\",\"name\":\"__srcu_read_unlock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":0,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]}}}}]}],\"function_counts\":{\"verified\":2,\"trusted\":0,\"native\":0},\"refused\":0,\"pipeline_bugs\":0}\n"
+    }
+  },
+  {
+    "job": "3426",
+    "trial": "1796220283995561279",
+    "run_commit": "5d869bb3cd7f925d3bf304806eba4faacd31cd20",
+    "window": "0-B",
+    "boot": "neighbours",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/neighbours",
+    "host_boot_to_service_seconds": "6.605061434209347",
+    "guest_service_seconds": "3.679689574",
+    "serial_service_seconds": 3.679689574,
+    "lifetime_mean_rss_kib": "226391.7088948787",
+    "lifetime_peak_rss_kib": "228688",
+    "lifetime_samples": "371",
+    "window_mean_rss_kib": "",
+    "window_peak_rss_kib": "",
+    "window_samples": "",
+    "launch_rc": "",
+    "pgbench_rc": "",
+    "amcheck_rc": "",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-pv7i8qc8/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-netdev",
+        "user,id=selected,net=10.71.0.0/24,hostfwd=tcp:127.0.0.1:36501-10.71.0.15:8080,hostfwd=tcp:127.0.0.1:59855-10.71.0.15:6379",
+        "-device",
+        "virtio-net-pci,netdev=selected,mac=52:54:00:71:00:01",
+        "-netdev",
+        "user,id=peer,net=10.72.0.0/24,hostfwd=tcp:127.0.0.1:46881-10.72.0.15:8080",
+        "-device",
+        "virtio-net-pci,netdev=peer,mac=52:54:00:72:00:01",
+        "-qmp",
+        "unix:/var/tmp/vmc-pv7i8qc8/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 3679689574,
+        "realtime_ns": 1796220356679690724
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 3974074734,
+        "realtime_ns": 1796220356974075824
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 3679689574,
+        "realtime_ns": 1796220356679690724,
+        "host_monotonic": 10695677.025053114,
+        "host_boottime": 10695677.025061434
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 3974074734,
+        "realtime_ns": 1796220356974075824,
+        "host_monotonic": 10695677.526939709,
+        "host_boottime": 10695677.52694228
+      }
+    ],
+    "guest_files": {
+      "cmdline": null,
+      "controller.stderr": null,
+      "database-init.txt": null,
+      "database-start.txt": null,
+      "database-stop.rc": null,
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "0-B",
+    "boot": "neighbours-continuation",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/neighbours-continuation",
+    "host_boot_to_service_seconds": "5.633306549862027",
+    "guest_service_seconds": "2.980608285",
+    "serial_service_seconds": 2.980608285,
+    "lifetime_mean_rss_kib": "226179.08379888267",
+    "lifetime_peak_rss_kib": "238504",
+    "lifetime_samples": "179",
+    "window_mean_rss_kib": "234482.27450980392",
+    "window_peak_rss_kib": "238504",
+    "window_samples": "51",
+    "launch_rc": "0",
+    "pgbench_rc": "",
+    "amcheck_rc": "",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-epvuj512/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-netdev",
+        "user,id=selected,net=10.71.0.0/24,hostfwd=tcp:127.0.0.1:54261-10.71.0.15:8080,hostfwd=tcp:127.0.0.1:59725-10.71.0.15:6379",
+        "-device",
+        "virtio-net-pci,netdev=selected,mac=52:54:00:71:00:01",
+        "-netdev",
+        "user,id=peer,net=10.72.0.0/24,hostfwd=tcp:127.0.0.1:39139-10.72.0.15:8080",
+        "-device",
+        "virtio-net-pci,netdev=peer,mac=52:54:00:72:00:01",
+        "-qmp",
+        "unix:/var/tmp/vmc-epvuj512/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 2980608285,
+        "realtime_ns": 1796221590980609305
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 3027258598,
+        "realtime_ns": 1796221591027259478
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 94956407002,
+        "realtime_ns": 1796221682956456554
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 2980608285,
+        "realtime_ns": 1796221590980609305,
+        "host_monotonic": 10696910.88330217,
+        "host_boottime": 10696910.88330655
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 3027258598,
+        "realtime_ns": 1796221591027259478,
+        "host_monotonic": 10696911.385046674,
+        "host_boottime": 10696911.385049764
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 94956407002,
+        "realtime_ns": 1796221682956456554,
+        "host_monotonic": 10697003.0114559,
+        "host_boottime": 10697003.01145761
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0\n",
+      "controller.stderr": "cat: can't open '/proc/82/task/82/children': No such file or directory\ncat: can't open '/proc/88/task/88/children': No such file or directory\ncat: can't open '/proc/82/task/82/children': No such file or directory\ncat: can't open '/proc/88/task/88/children': No such file or directory\n",
+      "database-init.txt": null,
+      "database-start.txt": null,
+      "database-stop.rc": null,
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3426",
+    "trial": "1796220283995561279",
+    "run_commit": "5d869bb3cd7f925d3bf304806eba4faacd31cd20",
+    "window": "0-B",
+    "boot": "postgres-off",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres-off",
+    "host_boot_to_service_seconds": "",
+    "guest_service_seconds": "",
+    "serial_service_seconds": 8.606782598,
+    "lifetime_mean_rss_kib": "224959.45454545456",
+    "lifetime_peak_rss_kib": "353412",
+    "lifetime_samples": "22",
+    "window_mean_rss_kib": "",
+    "window_peak_rss_kib": "",
+    "window_samples": "",
+    "launch_rc": "1",
+    "pgbench_rc": "",
+    "amcheck_rc": "",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-mi_c6h73/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres.qcow2",
+        "-qmp",
+        "unix:/var/tmp/vmc-mi_c6h73/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 8606782598,
+        "realtime_ns": 1796220361606783978
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 8718655154,
+        "realtime_ns": 1796220361718656244
+      }
+    ],
+    "events": [
+      {
+        "event": "ready",
+        "monotonic_ns": 8718655154,
+        "realtime_ns": 1796220361718656244,
+        "host_monotonic": 10695682.273240043,
+        "host_boottime": 10695682.273243112
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0\n",
+      "controller.stderr": "Traceback (most recent call last):\n  File \"/vm-guest.py\", line 89, in <module>\n    main()\n  File \"/vm-guest.py\", line 78, in main\n    status = subprocess.run(['su', '-s', '/bin/sh', '-c',\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'su'\n",
+      "database-init.txt": "The files belonging to this database system will be owned by user \"postgres\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C\".\nThe default database encoding has accordingly been set to \"SQL_ASCII\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\nfixing permissions on existing directory /data/pg/data ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... UTC\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... sh: locale: not found\n2026-12-02 14:05:58.468 UTC [99] WARNING:  no usable system locales were found\nok\nsyncing data to disk ... ok\n\nSuccess. You can now start the database server using:\n\n    pg_ctl -D /data/pg/data -l logfile start\n\n",
+      "database-start.txt": "waiting for server to start.... done\nserver started\n",
+      "database-stop.rc": null,
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3426",
+    "trial": "1796220283995561279",
+    "run_commit": "5d869bb3cd7f925d3bf304806eba4faacd31cd20",
+    "window": "0-B",
+    "boot": "postgres-on",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres-on",
+    "host_boot_to_service_seconds": "",
+    "guest_service_seconds": "",
+    "serial_service_seconds": "",
+    "lifetime_mean_rss_kib": "1198467.822222222",
+    "lifetime_peak_rss_kib": "2165464",
+    "lifetime_samples": "90",
+    "window_mean_rss_kib": "",
+    "window_peak_rss_kib": "",
+    "window_samples": "",
+    "launch_rc": "1",
+    "pgbench_rc": "",
+    "amcheck_rc": "",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-5fr84eb2/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=1",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres.qcow2",
+        "-qmp",
+        "unix:/var/tmp/vmc-5fr84eb2/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [],
+    "events": [],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=1\n",
+      "controller.stderr": "",
+      "database-init.txt": "The files belonging to this database system will be owned by user \"postgres\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C\".\nThe default database encoding has accordingly been set to \"SQL_ASCII\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\ninitdb: error: directory \"/data/pg/data\" exists but is not empty\ninitdb: hint: If you want to create a new database system, either remove or empty the directory \"/data/pg/data\" or run initdb with an argument other than \"/data/pg/data\".\n",
+      "database-start.txt": null,
+      "database-stop.rc": null,
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "0-B",
+    "boot": "postgres-on-continuation",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres-on-continuation",
+    "host_boot_to_service_seconds": "50.654795311391354",
+    "guest_service_seconds": "5.479811776",
+    "serial_service_seconds": 5.479811776,
+    "lifetime_mean_rss_kib": "1684343.005780347",
+    "lifetime_peak_rss_kib": "2172844",
+    "lifetime_samples": "173",
+    "window_mean_rss_kib": "2169064.31372549",
+    "window_peak_rss_kib": "2169096",
+    "window_samples": "51",
+    "launch_rc": "0",
+    "pgbench_rc": "0",
+    "amcheck_rc": "0",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-v9ipc6u2/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=1",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres.qcow2",
+        "-qmp",
+        "unix:/var/tmp/vmc-v9ipc6u2/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 5479811776,
+        "realtime_ns": 1796221639479812786
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 10700242897,
+        "realtime_ns": 1796221644700243827
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 17040574569,
+        "realtime_ns": 1796221651040577059
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 47170283140,
+        "realtime_ns": 1796221681170286490
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 49853306349,
+        "realtime_ns": 1796221683853308029
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 5479811776,
+        "realtime_ns": 1796221639479812786,
+        "host_monotonic": 10696959.384793593,
+        "host_boottime": 10696959.384795312
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 10700242897,
+        "realtime_ns": 1796221644700243827,
+        "host_monotonic": 10696964.899892956,
+        "host_boottime": 10696964.899895037
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 17040574569,
+        "realtime_ns": 1796221651040577059,
+        "host_monotonic": 10696970.981218856,
+        "host_boottime": 10696970.981220886
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 47170283140,
+        "realtime_ns": 1796221681170286490,
+        "host_monotonic": 10697001.357285395,
+        "host_boottime": 10697001.357287126
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 49853306349,
+        "realtime_ns": 1796221683853308029,
+        "host_monotonic": 10697004.009312276,
+        "host_boottime": 10697004.009313675
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=1\n",
+      "controller.stderr": "",
+      "database-init.txt": null,
+      "database-start.txt": "pg_ctl: another server might be running; trying to start server anyway\nwaiting for server to start..... done\nserver started\n",
+      "database-stop.rc": "0",
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "1-A",
+    "boot": "all",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/1-A/all",
+    "host_boot_to_service_seconds": "14.138192426413298",
+    "guest_service_seconds": "8.5814591",
+    "serial_service_seconds": 8.5814591,
+    "lifetime_mean_rss_kib": "767925.6896551724",
+    "lifetime_peak_rss_kib": "1027624",
+    "lifetime_samples": "116",
+    "window_mean_rss_kib": "957142.1428571428",
+    "window_peak_rss_kib": "1023424",
+    "window_samples": "56",
+    "launch_rc": "0",
+    "pgbench_rc": "0",
+    "amcheck_rc": "0",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "8",
+        "-m",
+        "4096",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-h6igr_vd/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/1-A/postgres.qcow2",
+        "-netdev",
+        "user,id=selected,net=10.71.0.0/24,hostfwd=tcp:127.0.0.1:57915-10.71.0.15:8080,hostfwd=tcp:127.0.0.1:42753-10.71.0.15:6379",
+        "-device",
+        "virtio-net-pci,netdev=selected,mac=52:54:00:71:00:01",
+        "-netdev",
+        "user,id=peer,net=10.72.0.0/24,hostfwd=tcp:127.0.0.1:35631-10.72.0.15:8080",
+        "-device",
+        "virtio-net-pci,netdev=peer,mac=52:54:00:72:00:01",
+        "-qmp",
+        "unix:/var/tmp/vmc-h6igr_vd/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 8581459100,
+        "realtime_ns": 1796221702581460790
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 15963333206,
+        "realtime_ns": 1796221709963334476
+      },
+      {
+        "event": "setting_ready",
+        "monotonic_ns": 16784759247,
+        "realtime_ns": 1796221710784760917,
+        "publication_monotonic_ns": 16780115314,
+        "publication_realtime_ns": 1796221710780116234,
+        "publication_begin_monotonic_ns": 16477502439,
+        "publication_publisher_returncode": null
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 22208739960,
+        "realtime_ns": 1796221716208741570
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 52508714227,
+        "realtime_ns": 1796221746508718728
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 55587731802,
+        "realtime_ns": 1796221749587733422
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 8581459100,
+        "realtime_ns": 1796221702581460790,
+        "host_monotonic": 10697022.288190007,
+        "host_boottime": 10697022.288192427
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 15963333206,
+        "realtime_ns": 1796221709963334476,
+        "host_monotonic": 10697029.902934335,
+        "host_boottime": 10697029.902936187
+      },
+      {
+        "event": "setting_ready",
+        "monotonic_ns": 16784759247,
+        "realtime_ns": 1796221710784760917,
+        "publication_monotonic_ns": 16780115314,
+        "publication_realtime_ns": 1796221710780116234,
+        "publication_begin_monotonic_ns": 16477502439,
+        "publication_publisher_returncode": null,
+        "host_monotonic": 10697030.404568756,
+        "host_boottime": 10697030.404571574
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 22208739960,
+        "realtime_ns": 1796221716208741570,
+        "host_monotonic": 10697035.92441759,
+        "host_boottime": 10697035.92441917
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 52508714227,
+        "realtime_ns": 1796221746508718728,
+        "host_monotonic": 10697066.239709867,
+        "host_boottime": 10697066.239712449
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 55587731802,
+        "realtime_ns": 1796221749587733422,
+        "host_monotonic": 10697069.259547314,
+        "host_boottime": 10697069.259549575
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0\n",
+      "controller.stderr": "cat: can't open '/proc/112/task/112/children': No such file or directory\ncat: can't open '/proc/118/task/118/children': No such file or directory\ncat: can't open '/proc/112/task/112/children': No such file or directory\ncat: can't open '/proc/118/task/118/children': No such file or directory\n",
+      "database-init.txt": "The files belonging to this database system will be owned by user \"postgres\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C\".\nThe default database encoding has accordingly been set to \"SQL_ASCII\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\nfixing permissions on existing directory /data/pg/data ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... UTC\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... sh: locale: not found\n2026-12-02 14:28:19.448 UTC [186] WARNING:  no usable system locales were found\nok\nsyncing data to disk ... ok\n\nSuccess. You can now start the database server using:\n\n    pg_ctl -D /data/pg/data -l logfile start\n\n",
+      "database-start.txt": "waiting for server to start.... done\nserver started\n",
+      "database-stop.rc": "0",
+      "publication.rc": "0",
+      "publication-time.json": "{\"monotonic_ns\": 16780115314, \"realtime_ns\": 1796221710780116234, \"begin_monotonic_ns\": 16477502439, \"publisher_returncode\": null}",
+      "publication.json": "{\"linked_operations\":0,\"restored_operations\":0,\"returncode\":0,\"linked_entries\":2,\"restored_entries\":2,\"loaded_programs\":{\"verified\":0,\"trusted\":2},\"publication_attempted\":true,\"publication_error\":0,\"restoration_error\":0,\"operations_tables\":[],\"functions\":[{\"function\":\"kfree\",\"tier\":\"verified\",\"copies\":[{\"load\":{\"target\":\"kfree\",\"object\":\"object-1.o\",\"load_error\":0,\"program\":\"kfree\",\"program_id\":7,\"target_btf_id\":89015,\"target_binding\":{\"error\":0},\"publication\":{\"mechanism\":\"kernel_rule\",\"published\":true,\"restored\":true},\"tier\":\"verified\",\"execution_tier\":\"trusted\",\"context\":{\"program_type\":26,\"attach_type\":59,\"flags\":3072,\"attach_btf_id\":0},\"verified_error\":0,\"rejection\":null,\"verifier_log\":\"trusted kernel tier: no resident native target; no entry binding\\u000atrusted kernel tier: safety proof skipped\\u000averification time 54499 usec\\u000astack depth 8+0+8\\u000aprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\\u000a\",\"load_rejection\":null,\"native_error\":0,\"native_rejection\":null},\"scope_record\":{\"source_origins\":{\"kfree\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6519,\"linkage_name\":\"\",\"name\":\"kfree\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/atomic.h\",\"line\":17,\"linkage_name\":\"\",\"name\":\"arch_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":199,\"linkage_name\":\"\",\"name\":\"constant_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/page_64.h\",\"line\":23,\"linkage_name\":\"\",\"name\":\"__phys_addr_nodebug\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":78,\"linkage_name\":\"\",\"name\":\"__preempt_count_add\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":93,\"linkage_name\":\"\",\"name\":\"__preempt_count_dec_and_test\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h\",\"line\":455,\"linkage_name\":\"\",\"name\":\"raw_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/jump_label.h\",\"line\":246,\"linkage_name\":\"\",\"name\":\"static_key_count\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/memcontrol.h\",\"line\":1744,\"linkage_name\":\"\",\"name\":\"memcg_kmem_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1719,\"linkage_name\":\"\",\"name\":\"folio_large_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1743,\"linkage_name\":\"\",\"name\":\"compound_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"_compound_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1056,\"linkage_name\":\"\",\"name\":\"PageLargeKmalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1056,\"linkage_name\":\"\",\"name\":\"__ClearPageLargeKmalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/vmstat.h\",\"line\":525,\"linkage_name\":\"\",\"name\":\"mod_lruvec_page_state\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":97,\"linkage_name\":\"\",\"name\":\"trace_kfree\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":132,\"linkage_name\":\"\",\"name\":\"page_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":558,\"linkage_name\":\"\",\"name\":\"slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":556,\"linkage_name\":\"\",\"name\":\"freeptr_outside_object\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":565,\"linkage_name\":\"\",\"name\":\"get_info_end\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":608,\"linkage_name\":\"\",\"name\":\"slab_test_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":748,\"linkage_name\":\"\",\"name\":\"get_orig_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2448,\"linkage_name\":\"\",\"name\":\"memcg_slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2581,\"linkage_name\":\"\",\"name\":\"slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5486,\"linkage_name\":\"\",\"name\":\"__slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5657,\"linkage_name\":\"\",\"name\":\"__pcs_replace_full_main\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5780,\"linkage_name\":\"free_to_pcs\",\"name\":\"free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5976,\"linkage_name\":\"\",\"name\":\"can_free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6219,\"linkage_name\":\"slab_free\",\"name\":\"slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6446,\"linkage_name\":\"free_large_kmalloc\",\"name\":\"free_large_kmalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":48,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]},\"__do_trace_kfree\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":97,\"linkage_name\":\"\",\"name\":\"__do_trace_kfree\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":218,\"linkage_name\":\"\",\"name\":\"variable_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":647,\"linkage_name\":\"\",\"name\":\"cpumask_test_cpu\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":1229,\"linkage_name\":\"\",\"name\":\"cpu_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":380,\"linkage_name\":\"\",\"name\":\"srcu_read_lock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":527,\"linkage_name\":\"\",\"name\":\"srcu_read_unlock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_constructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_destructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":638,\"linkage_name\":\"\",\"name\":\"__class_srcu_fast_notrace_constructor_attrs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":289,\"linkage_name\":\"\",\"name\":\"__srcu_read_lock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":313,\"linkage_name\":\"\",\"name\":\"__srcu_read_unlock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":0,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]},\"free_to_partial_list\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5413,\"linkage_name\":\"\",\"name\":\"free_to_partial_list\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":52,\"linkage_name\":\"\",\"name\":\"arch_set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":72,\"linkage_name\":\"\",\"name\":\"arch_clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":92,\"linkage_name\":\"\",\"name\":\"arch___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":199,\"linkage_name\":\"\",\"name\":\"constant_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/current.h\",\"line\":20,\"linkage_name\":\"\",\"name\":\"get_current\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":26,\"linkage_name\":\"\",\"name\":\"set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":39,\"linkage_name\":\"\",\"name\":\"clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":42,\"linkage_name\":\"\",\"name\":\"___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":189,\"linkage_name\":\"\",\"name\":\"list_add_tail\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"__list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":244,\"linkage_name\":\"\",\"name\":\"__list_del_entry\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":258,\"linkage_name\":\"\",\"name\":\"list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1719,\"linkage_name\":\"\",\"name\":\"folio_large_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1743,\"linkage_name\":\"\",\"name\":\"compound_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1761,\"linkage_name\":\"\",\"name\":\"folio_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3010,\"linkage_name\":\"\",\"name\":\"lowmem_page_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3021,\"linkage_name\":\"\",\"name\":\"folio_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":841,\"linkage_name\":\"\",\"name\":\"folio_test_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":862,\"linkage_name\":\"\",\"name\":\"folio_test_large\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1040,\"linkage_name\":\"\",\"name\":\"__ClearPageSlab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/spinlock.h\",\"line\":405,\"linkage_name\":\"\",\"name\":\"spin_unlock_irqrestore\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/swap.h\",\"line\":168,\"linkage_name\":\"\",\"name\":\"mm_account_reclaimed_pages\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":151,\"linkage_name\":\"\",\"name\":\"slab_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":171,\"linkage_name\":\"\",\"name\":\"slab_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":176,\"linkage_name\":\"\",\"name\":\"slab_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":558,\"linkage_name\":\"\",\"name\":\"slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":441,\"linkage_name\":\"\",\"name\":\"get_node\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":504,\"linkage_name\":\"\",\"name\":\"freelist_ptr_encode\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":541,\"linkage_name\":\"\",\"name\":\"set_freepointer\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":618,\"linkage_name\":\"\",\"name\":\"__slab_clear_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":815,\"linkage_name\":\"\",\"name\":\"obj_exts_in_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2207,\"linkage_name\":\"\",\"name\":\"free_slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3400,\"linkage_name\":\"\",\"name\":\"unaccount_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3502,\"linkage_name\":\"__free_slab\",\"name\":\"__free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3535,\"linkage_name\":\"free_slab\",\"name\":\"free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3562,\"linkage_name\":\"\",\"name\":\"slab_set_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3567,\"linkage_name\":\"\",\"name\":\"slab_clear_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3576,\"linkage_name\":\"\",\"name\":\"__add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3586,\"linkage_name\":\"\",\"name\":\"add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3593,\"linkage_name\":\"\",\"name\":\"remove_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":2,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]}}}}]},{\"function\":\"kmem_cache_free\",\"tier\":\"verified\",\"copies\":[{\"load\":{\"target\":\"kmem_cache_free\",\"object\":\"object-0.o\",\"load_error\":0,\"program\":\"kmem_cache_free\",\"program_id\":10,\"target_btf_id\":89129,\"target_binding\":{\"error\":0},\"publication\":{\"mechanism\":\"kernel_rule\",\"published\":true,\"restored\":true},\"tier\":\"verified\",\"execution_tier\":\"trusted\",\"context\":{\"program_type\":26,\"attach_type\":59,\"flags\":3072,\"attach_btf_id\":0},\"verified_error\":0,\"rejection\":null,\"verifier_log\":\"trusted kernel tier: no resident native target; no entry binding\\u000atrusted kernel tier: safety proof skipped\\u000averification time 1310 usec\\u000astack depth 8+0\\u000aprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\\u000a\",\"load_rejection\":null,\"native_error\":0,\"native_rejection\":null},\"scope_record\":{\"source_origins\":{\"kmem_cache_free\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6332,\"linkage_name\":\"\",\"name\":\"kmem_cache_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/atomic.h\",\"line\":17,\"linkage_name\":\"\",\"name\":\"arch_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":52,\"linkage_name\":\"\",\"name\":\"arch_set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":72,\"linkage_name\":\"\",\"name\":\"arch_clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":92,\"linkage_name\":\"\",\"name\":\"arch___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":199,\"linkage_name\":\"\",\"name\":\"constant_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/current.h\",\"line\":20,\"linkage_name\":\"\",\"name\":\"get_current\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/page_64.h\",\"line\":23,\"linkage_name\":\"\",\"name\":\"__phys_addr_nodebug\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":78,\"linkage_name\":\"\",\"name\":\"__preempt_count_add\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":93,\"linkage_name\":\"\",\"name\":\"__preempt_count_dec_and_test\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":26,\"linkage_name\":\"\",\"name\":\"set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":39,\"linkage_name\":\"\",\"name\":\"clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":42,\"linkage_name\":\"\",\"name\":\"___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h\",\"line\":455,\"linkage_name\":\"\",\"name\":\"raw_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/jump_label.h\",\"line\":246,\"linkage_name\":\"\",\"name\":\"static_key_count\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":189,\"linkage_name\":\"\",\"name\":\"list_add_tail\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"__list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":244,\"linkage_name\":\"\",\"name\":\"__list_del_entry\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":258,\"linkage_name\":\"\",\"name\":\"list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/memcontrol.h\",\"line\":1744,\"linkage_name\":\"\",\"name\":\"memcg_kmem_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1719,\"linkage_name\":\"\",\"name\":\"folio_large_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1743,\"linkage_name\":\"\",\"name\":\"compound_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1761,\"linkage_name\":\"\",\"name\":\"folio_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3010,\"linkage_name\":\"\",\"name\":\"lowmem_page_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3021,\"linkage_name\":\"\",\"name\":\"folio_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"_compound_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":841,\"linkage_name\":\"\",\"name\":\"folio_test_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":862,\"linkage_name\":\"\",\"name\":\"folio_test_large\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1040,\"linkage_name\":\"\",\"name\":\"__ClearPageSlab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/spinlock.h\",\"line\":405,\"linkage_name\":\"\",\"name\":\"spin_unlock_irqrestore\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/swap.h\",\"line\":168,\"linkage_name\":\"\",\"name\":\"mm_account_reclaimed_pages\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":117,\"linkage_name\":\"\",\"name\":\"trace_kmem_cache_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":132,\"linkage_name\":\"\",\"name\":\"page_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":151,\"linkage_name\":\"\",\"name\":\"slab_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":166,\"linkage_name\":\"\",\"name\":\"virt_to_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":171,\"linkage_name\":\"\",\"name\":\"slab_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":176,\"linkage_name\":\"\",\"name\":\"slab_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":558,\"linkage_name\":\"\",\"name\":\"slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":441,\"linkage_name\":\"\",\"name\":\"get_node\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":504,\"linkage_name\":\"\",\"name\":\"freelist_ptr_encode\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":541,\"linkage_name\":\"\",\"name\":\"set_freepointer\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":556,\"linkage_name\":\"\",\"name\":\"freeptr_outside_object\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":565,\"linkage_name\":\"\",\"name\":\"get_info_end\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":608,\"linkage_name\":\"\",\"name\":\"slab_test_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":618,\"linkage_name\":\"\",\"name\":\"__slab_clear_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":748,\"linkage_name\":\"\",\"name\":\"get_orig_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":815,\"linkage_name\":\"\",\"name\":\"obj_exts_in_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2207,\"linkage_name\":\"\",\"name\":\"free_slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2448,\"linkage_name\":\"\",\"name\":\"memcg_slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2581,\"linkage_name\":\"\",\"name\":\"slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3400,\"linkage_name\":\"\",\"name\":\"unaccount_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3502,\"linkage_name\":\"__free_slab\",\"name\":\"__free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3535,\"linkage_name\":\"free_slab\",\"name\":\"free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3562,\"linkage_name\":\"\",\"name\":\"slab_set_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3567,\"linkage_name\":\"\",\"name\":\"slab_clear_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3576,\"linkage_name\":\"\",\"name\":\"__add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3586,\"linkage_name\":\"\",\"name\":\"add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3593,\"linkage_name\":\"\",\"name\":\"remove_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5413,\"linkage_name\":\"free_to_partial_list\",\"name\":\"free_to_partial_list\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5486,\"linkage_name\":\"\",\"name\":\"__slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5657,\"linkage_name\":\"\",\"name\":\"__pcs_replace_full_main\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5780,\"linkage_name\":\"free_to_pcs\",\"name\":\"free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5976,\"linkage_name\":\"\",\"name\":\"can_free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6219,\"linkage_name\":\"slab_free\",\"name\":\"slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":49,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]},\"__do_trace_kmem_cache_free\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":117,\"linkage_name\":\"\",\"name\":\"__do_trace_kmem_cache_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":218,\"linkage_name\":\"\",\"name\":\"variable_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":647,\"linkage_name\":\"\",\"name\":\"cpumask_test_cpu\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":1229,\"linkage_name\":\"\",\"name\":\"cpu_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":380,\"linkage_name\":\"\",\"name\":\"srcu_read_lock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":527,\"linkage_name\":\"\",\"name\":\"srcu_read_unlock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_constructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_destructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":638,\"linkage_name\":\"\",\"name\":\"__class_srcu_fast_notrace_constructor_attrs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":289,\"linkage_name\":\"\",\"name\":\"__srcu_read_lock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":313,\"linkage_name\":\"\",\"name\":\"__srcu_read_unlock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":0,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]}}}}]}],\"function_counts\":{\"verified\":2,\"trusted\":0,\"native\":0},\"refused\":0,\"pipeline_bugs\":0}\n"
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "1-B",
+    "boot": "neighbours",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/1-B/neighbours",
+    "host_boot_to_service_seconds": "8.115014839917421",
+    "guest_service_seconds": "4.291729001",
+    "serial_service_seconds": 4.291729001,
+    "lifetime_mean_rss_kib": "233654.05323193915",
+    "lifetime_peak_rss_kib": "242448",
+    "lifetime_samples": "263",
+    "window_mean_rss_kib": "241905.6326530612",
+    "window_peak_rss_kib": "242448",
+    "window_samples": "49",
+    "launch_rc": "0",
+    "pgbench_rc": "",
+    "amcheck_rc": "",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-pi0db4am/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-netdev",
+        "user,id=selected,net=10.71.0.0/24,hostfwd=tcp:127.0.0.1:55831-10.71.0.15:8080,hostfwd=tcp:127.0.0.1:38073-10.71.0.15:6379",
+        "-device",
+        "virtio-net-pci,netdev=selected,mac=52:54:00:71:00:01",
+        "-netdev",
+        "user,id=peer,net=10.72.0.0/24,hostfwd=tcp:127.0.0.1:44191-10.72.0.15:8080",
+        "-device",
+        "virtio-net-pci,netdev=peer,mac=52:54:00:72:00:01",
+        "-qmp",
+        "unix:/var/tmp/vmc-pi0db4am/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 4291729001,
+        "realtime_ns": 1796221761291730581
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 4339082715,
+        "realtime_ns": 1796221761339083455
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 140398098770,
+        "realtime_ns": 1796221897398206422
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 4291729001,
+        "realtime_ns": 1796221761291730581,
+        "host_monotonic": 10697081.86499918,
+        "host_boottime": 10697081.86501484
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 4339082715,
+        "realtime_ns": 1796221761339083455,
+        "host_monotonic": 10697081.865329567,
+        "host_boottime": 10697081.865330277
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 140398098770,
+        "realtime_ns": 1796221897398206422,
+        "host_monotonic": 10697217.867779473,
+        "host_boottime": 10697217.867781522
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0\n",
+      "controller.stderr": "cat: can't open '/proc/83/task/83/children': No such file or directory\ncat: can't open '/proc/89/task/89/children': No such file or directory\ncat: can't open '/proc/83/task/83/children': No such file or directory\ncat: can't open '/proc/89/task/89/children': No such file or directory\n",
+      "database-init.txt": null,
+      "database-start.txt": null,
+      "database-stop.rc": null,
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "1-B",
+    "boot": "postgres-off",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/1-B/postgres-off",
+    "host_boot_to_service_seconds": "22.174163796007633",
+    "guest_service_seconds": "18.469887575",
+    "serial_service_seconds": 18.469887575,
+    "lifetime_mean_rss_kib": "259737.36170212767",
+    "lifetime_peak_rss_kib": "333708",
+    "lifetime_samples": "47",
+    "window_mean_rss_kib": "",
+    "window_peak_rss_kib": "",
+    "window_samples": "",
+    "launch_rc": "0",
+    "pgbench_rc": "",
+    "amcheck_rc": "",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-ugsdlldz/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/1-B/postgres.qcow2",
+        "-qmp",
+        "unix:/var/tmp/vmc-ugsdlldz/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 18469887575,
+        "realtime_ns": 1796221775469888865
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 18662799989,
+        "realtime_ns": 1796221775662800799
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 20759874249,
+        "realtime_ns": 1796221777759876699
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 18469887575,
+        "realtime_ns": 1796221775469888865,
+        "host_monotonic": 10697096.014160996,
+        "host_boottime": 10697096.014163796
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 18662799989,
+        "realtime_ns": 1796221775662800799,
+        "host_monotonic": 10697096.014525874,
+        "host_boottime": 10697096.014526503
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 20759874249,
+        "realtime_ns": 1796221777759876699,
+        "host_monotonic": 10697098.01980469,
+        "host_boottime": 10697098.01980661
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0\n",
+      "controller.stderr": "",
+      "database-init.txt": "The files belonging to this database system will be owned by user \"postgres\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C\".\nThe default database encoding has accordingly been set to \"SQL_ASCII\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\nfixing permissions on existing directory /data/pg/data ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... UTC\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... sh: locale: not found\n2026-12-02 14:29:21.972 UTC [97] WARNING:  no usable system locales were found\nok\nsyncing data to disk ... ok\n\nSuccess. You can now start the database server using:\n\n    pg_ctl -D /data/pg/data -l logfile start\n\n",
+      "database-start.txt": "waiting for server to start.... done\nserver started\n",
+      "database-stop.rc": "0",
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "1-B",
+    "boot": "postgres-on",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/1-B/postgres-on",
+    "host_boot_to_service_seconds": "66.78868106752634",
+    "guest_service_seconds": "6.268833083",
+    "serial_service_seconds": 6.268833083,
+    "lifetime_mean_rss_kib": "1649428.5953488373",
+    "lifetime_peak_rss_kib": "2175672",
+    "lifetime_samples": "215",
+    "window_mean_rss_kib": "2167153.8775510206",
+    "window_peak_rss_kib": "2167188",
+    "window_samples": "49",
+    "launch_rc": "0",
+    "pgbench_rc": "0",
+    "amcheck_rc": "0",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-c_v5_nxp/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=1",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/1-B/postgres.qcow2",
+        "-qmp",
+        "unix:/var/tmp/vmc-c_v5_nxp/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 6268833083,
+        "realtime_ns": 1796221846268834973
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 14875075813,
+        "realtime_ns": 1796221854875076503
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 24217097517,
+        "realtime_ns": 1796221864217099537
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 54656122691,
+        "realtime_ns": 1796221894656124821
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 58850265642,
+        "realtime_ns": 1796221898850267222
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 6268833083,
+        "realtime_ns": 1796221846268834973,
+        "host_monotonic": 10697167.318677768,
+        "host_boottime": 10697167.318681067
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 14875075813,
+        "realtime_ns": 1796221854875076503,
+        "host_monotonic": 10697175.849717226,
+        "host_boottime": 10697175.849718966
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 24217097517,
+        "realtime_ns": 1796221864217099537,
+        "host_monotonic": 10697185.465210982,
+        "host_boottime": 10697185.465212462
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 54656122691,
+        "realtime_ns": 1796221894656124821,
+        "host_monotonic": 10697215.861914195,
+        "host_boottime": 10697215.861915445
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 58850265642,
+        "realtime_ns": 1796221898850267222,
+        "host_monotonic": 10697219.916848028,
+        "host_boottime": 10697219.916850507
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=1\n",
+      "controller.stderr": "",
+      "database-init.txt": null,
+      "database-start.txt": "waiting for server to start..... done\nserver started\n",
+      "database-stop.rc": "0",
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "2-A",
+    "boot": "all",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/2-A/all",
+    "host_boot_to_service_seconds": "38.65517674945295",
+    "guest_service_seconds": "19.273534025",
+    "serial_service_seconds": 19.273534025,
+    "lifetime_mean_rss_kib": "617231.6774193548",
+    "lifetime_peak_rss_kib": "945568",
+    "lifetime_samples": "186",
+    "window_mean_rss_kib": "900481.220338983",
+    "window_peak_rss_kib": "944496",
+    "window_samples": "59",
+    "launch_rc": "0",
+    "pgbench_rc": "0",
+    "amcheck_rc": "0",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "8",
+        "-m",
+        "4096",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-gkr3cej5/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/2-A/postgres.qcow2",
+        "-netdev",
+        "user,id=selected,net=10.71.0.0/24,hostfwd=tcp:127.0.0.1:33593-10.71.0.15:8080,hostfwd=tcp:127.0.0.1:59301-10.71.0.15:6379",
+        "-device",
+        "virtio-net-pci,netdev=selected,mac=52:54:00:71:00:01",
+        "-netdev",
+        "user,id=peer,net=10.72.0.0/24,hostfwd=tcp:127.0.0.1:42805-10.72.0.15:8080",
+        "-device",
+        "virtio-net-pci,netdev=peer,mac=52:54:00:72:00:01",
+        "-qmp",
+        "unix:/var/tmp/vmc-gkr3cej5/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 19273534025,
+        "realtime_ns": 1796221942273536045
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 33438196376,
+        "realtime_ns": 1796221956438197486
+      },
+      {
+        "event": "setting_ready",
+        "monotonic_ns": 34653502169,
+        "realtime_ns": 1796221957653503949,
+        "publication_monotonic_ns": 34647433568,
+        "publication_realtime_ns": 1796221957647434908,
+        "publication_begin_monotonic_ns": 33619547098,
+        "publication_publisher_returncode": null
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 42097972531,
+        "realtime_ns": 1796221965097974882
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 72218164924,
+        "realtime_ns": 1796221995218166644
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 75253409120,
+        "realtime_ns": 1796221998253410740
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 19273534025,
+        "realtime_ns": 1796221942273536045,
+        "host_monotonic": 10697263.09517448,
+        "host_boottime": 10697263.095176749
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 33438196376,
+        "realtime_ns": 1796221956438197486,
+        "host_monotonic": 10697277.13612503,
+        "host_boottime": 10697277.13613034
+      },
+      {
+        "event": "setting_ready",
+        "monotonic_ns": 34653502169,
+        "realtime_ns": 1796221957653503949,
+        "publication_monotonic_ns": 34647433568,
+        "publication_realtime_ns": 1796221957647434908,
+        "publication_begin_monotonic_ns": 33619547098,
+        "publication_publisher_returncode": null,
+        "host_monotonic": 10697278.640539655,
+        "host_boottime": 10697278.640542654
+      },
+      {
+        "event": "window_begin",
+        "monotonic_ns": 42097972531,
+        "realtime_ns": 1796221965097974882,
+        "host_monotonic": 10697285.7559951,
+        "host_boottime": 10697285.75601543
+      },
+      {
+        "event": "window_end",
+        "monotonic_ns": 72218164924,
+        "realtime_ns": 1796221995218166644,
+        "host_monotonic": 10697316.050782036,
+        "host_boottime": 10697316.050783684
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 75253409120,
+        "realtime_ns": 1796221998253410740,
+        "host_monotonic": 10697319.1159428,
+        "host_boottime": 10697319.115945501
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0\n",
+      "controller.stderr": "cat: can't open '/proc/114/task/114/children': No such file or directory\ncat: can't open '/proc/120/task/120/children': No such file or directory\ncat: can't open '/proc/114/task/114/children': No such file or directory\ncat: can't open '/proc/120/task/120/children': No such file or directory\n",
+      "database-init.txt": "The files belonging to this database system will be owned by user \"postgres\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C\".\nThe default database encoding has accordingly been set to \"SQL_ASCII\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\nfixing permissions on existing directory /data/pg/data ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... UTC\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... sh: locale: not found\n2026-12-02 14:32:11.380 UTC [184] WARNING:  no usable system locales were found\nok\nsyncing data to disk ... ok\n\nSuccess. You can now start the database server using:\n\n    pg_ctl -D /data/pg/data -l logfile start\n\n",
+      "database-start.txt": "waiting for server to start..... done\nserver started\n",
+      "database-stop.rc": "0",
+      "publication.rc": "0",
+      "publication-time.json": "{\"monotonic_ns\": 34647433568, \"realtime_ns\": 1796221957647434908, \"begin_monotonic_ns\": 33619547098, \"publisher_returncode\": null}",
+      "publication.json": "{\"linked_operations\":0,\"restored_operations\":0,\"returncode\":0,\"linked_entries\":2,\"restored_entries\":2,\"loaded_programs\":{\"verified\":0,\"trusted\":2},\"publication_attempted\":true,\"publication_error\":0,\"restoration_error\":0,\"operations_tables\":[],\"functions\":[{\"function\":\"kfree\",\"tier\":\"verified\",\"copies\":[{\"load\":{\"target\":\"kfree\",\"object\":\"object-1.o\",\"load_error\":0,\"program\":\"kfree\",\"program_id\":7,\"target_btf_id\":89015,\"target_binding\":{\"error\":0},\"publication\":{\"mechanism\":\"kernel_rule\",\"published\":true,\"restored\":true},\"tier\":\"verified\",\"execution_tier\":\"trusted\",\"context\":{\"program_type\":26,\"attach_type\":59,\"flags\":3072,\"attach_btf_id\":0},\"verified_error\":0,\"rejection\":null,\"verifier_log\":\"trusted kernel tier: no resident native target; no entry binding\\u000atrusted kernel tier: safety proof skipped\\u000averification time 172477 usec\\u000astack depth 8+0+8\\u000aprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\\u000a\",\"load_rejection\":null,\"native_error\":0,\"native_rejection\":null},\"scope_record\":{\"source_origins\":{\"kfree\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6519,\"linkage_name\":\"\",\"name\":\"kfree\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/atomic.h\",\"line\":17,\"linkage_name\":\"\",\"name\":\"arch_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":199,\"linkage_name\":\"\",\"name\":\"constant_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/page_64.h\",\"line\":23,\"linkage_name\":\"\",\"name\":\"__phys_addr_nodebug\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":78,\"linkage_name\":\"\",\"name\":\"__preempt_count_add\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":93,\"linkage_name\":\"\",\"name\":\"__preempt_count_dec_and_test\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h\",\"line\":455,\"linkage_name\":\"\",\"name\":\"raw_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/jump_label.h\",\"line\":246,\"linkage_name\":\"\",\"name\":\"static_key_count\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/memcontrol.h\",\"line\":1744,\"linkage_name\":\"\",\"name\":\"memcg_kmem_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1719,\"linkage_name\":\"\",\"name\":\"folio_large_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1743,\"linkage_name\":\"\",\"name\":\"compound_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"_compound_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1056,\"linkage_name\":\"\",\"name\":\"PageLargeKmalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1056,\"linkage_name\":\"\",\"name\":\"__ClearPageLargeKmalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/vmstat.h\",\"line\":525,\"linkage_name\":\"\",\"name\":\"mod_lruvec_page_state\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":97,\"linkage_name\":\"\",\"name\":\"trace_kfree\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":132,\"linkage_name\":\"\",\"name\":\"page_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":558,\"linkage_name\":\"\",\"name\":\"slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":556,\"linkage_name\":\"\",\"name\":\"freeptr_outside_object\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":565,\"linkage_name\":\"\",\"name\":\"get_info_end\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":608,\"linkage_name\":\"\",\"name\":\"slab_test_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":748,\"linkage_name\":\"\",\"name\":\"get_orig_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2448,\"linkage_name\":\"\",\"name\":\"memcg_slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2581,\"linkage_name\":\"\",\"name\":\"slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5486,\"linkage_name\":\"\",\"name\":\"__slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5657,\"linkage_name\":\"\",\"name\":\"__pcs_replace_full_main\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5780,\"linkage_name\":\"free_to_pcs\",\"name\":\"free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5976,\"linkage_name\":\"\",\"name\":\"can_free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6219,\"linkage_name\":\"slab_free\",\"name\":\"slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6446,\"linkage_name\":\"free_large_kmalloc\",\"name\":\"free_large_kmalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":48,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]},\"__do_trace_kfree\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":97,\"linkage_name\":\"\",\"name\":\"__do_trace_kfree\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":218,\"linkage_name\":\"\",\"name\":\"variable_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":647,\"linkage_name\":\"\",\"name\":\"cpumask_test_cpu\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":1229,\"linkage_name\":\"\",\"name\":\"cpu_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":380,\"linkage_name\":\"\",\"name\":\"srcu_read_lock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":527,\"linkage_name\":\"\",\"name\":\"srcu_read_unlock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_constructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_destructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":638,\"linkage_name\":\"\",\"name\":\"__class_srcu_fast_notrace_constructor_attrs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":289,\"linkage_name\":\"\",\"name\":\"__srcu_read_lock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":313,\"linkage_name\":\"\",\"name\":\"__srcu_read_unlock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":0,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]},\"free_to_partial_list\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5413,\"linkage_name\":\"\",\"name\":\"free_to_partial_list\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":52,\"linkage_name\":\"\",\"name\":\"arch_set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":72,\"linkage_name\":\"\",\"name\":\"arch_clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":92,\"linkage_name\":\"\",\"name\":\"arch___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":199,\"linkage_name\":\"\",\"name\":\"constant_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/current.h\",\"line\":20,\"linkage_name\":\"\",\"name\":\"get_current\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":26,\"linkage_name\":\"\",\"name\":\"set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":39,\"linkage_name\":\"\",\"name\":\"clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":42,\"linkage_name\":\"\",\"name\":\"___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":189,\"linkage_name\":\"\",\"name\":\"list_add_tail\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"__list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":244,\"linkage_name\":\"\",\"name\":\"__list_del_entry\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":258,\"linkage_name\":\"\",\"name\":\"list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1719,\"linkage_name\":\"\",\"name\":\"folio_large_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1743,\"linkage_name\":\"\",\"name\":\"compound_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1761,\"linkage_name\":\"\",\"name\":\"folio_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3010,\"linkage_name\":\"\",\"name\":\"lowmem_page_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3021,\"linkage_name\":\"\",\"name\":\"folio_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":841,\"linkage_name\":\"\",\"name\":\"folio_test_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":862,\"linkage_name\":\"\",\"name\":\"folio_test_large\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1040,\"linkage_name\":\"\",\"name\":\"__ClearPageSlab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/spinlock.h\",\"line\":405,\"linkage_name\":\"\",\"name\":\"spin_unlock_irqrestore\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/swap.h\",\"line\":168,\"linkage_name\":\"\",\"name\":\"mm_account_reclaimed_pages\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":151,\"linkage_name\":\"\",\"name\":\"slab_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":171,\"linkage_name\":\"\",\"name\":\"slab_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":176,\"linkage_name\":\"\",\"name\":\"slab_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":558,\"linkage_name\":\"\",\"name\":\"slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":441,\"linkage_name\":\"\",\"name\":\"get_node\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":504,\"linkage_name\":\"\",\"name\":\"freelist_ptr_encode\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":541,\"linkage_name\":\"\",\"name\":\"set_freepointer\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":618,\"linkage_name\":\"\",\"name\":\"__slab_clear_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":815,\"linkage_name\":\"\",\"name\":\"obj_exts_in_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2207,\"linkage_name\":\"\",\"name\":\"free_slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3400,\"linkage_name\":\"\",\"name\":\"unaccount_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3502,\"linkage_name\":\"__free_slab\",\"name\":\"__free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3535,\"linkage_name\":\"free_slab\",\"name\":\"free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3562,\"linkage_name\":\"\",\"name\":\"slab_set_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3567,\"linkage_name\":\"\",\"name\":\"slab_clear_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3576,\"linkage_name\":\"\",\"name\":\"__add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3586,\"linkage_name\":\"\",\"name\":\"add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3593,\"linkage_name\":\"\",\"name\":\"remove_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":2,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]}}}}]},{\"function\":\"kmem_cache_free\",\"tier\":\"verified\",\"copies\":[{\"load\":{\"target\":\"kmem_cache_free\",\"object\":\"object-0.o\",\"load_error\":0,\"program\":\"kmem_cache_free\",\"program_id\":10,\"target_btf_id\":89129,\"target_binding\":{\"error\":0},\"publication\":{\"mechanism\":\"kernel_rule\",\"published\":true,\"restored\":true},\"tier\":\"verified\",\"execution_tier\":\"trusted\",\"context\":{\"program_type\":26,\"attach_type\":59,\"flags\":3072,\"attach_btf_id\":0},\"verified_error\":0,\"rejection\":null,\"verifier_log\":\"trusted kernel tier: no resident native target; no entry binding\\u000atrusted kernel tier: safety proof skipped\\u000averification time 1716 usec\\u000astack depth 8+0\\u000aprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\\u000a\",\"load_rejection\":null,\"native_error\":0,\"native_rejection\":null},\"scope_record\":{\"source_origins\":{\"kmem_cache_free\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6332,\"linkage_name\":\"\",\"name\":\"kmem_cache_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/atomic.h\",\"line\":17,\"linkage_name\":\"\",\"name\":\"arch_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":52,\"linkage_name\":\"\",\"name\":\"arch_set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":72,\"linkage_name\":\"\",\"name\":\"arch_clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":92,\"linkage_name\":\"\",\"name\":\"arch___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":199,\"linkage_name\":\"\",\"name\":\"constant_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/current.h\",\"line\":20,\"linkage_name\":\"\",\"name\":\"get_current\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/page_64.h\",\"line\":23,\"linkage_name\":\"\",\"name\":\"__phys_addr_nodebug\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":78,\"linkage_name\":\"\",\"name\":\"__preempt_count_add\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/preempt.h\",\"line\":93,\"linkage_name\":\"\",\"name\":\"__preempt_count_dec_and_test\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":26,\"linkage_name\":\"\",\"name\":\"set_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-atomic.h\",\"line\":39,\"linkage_name\":\"\",\"name\":\"clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":42,\"linkage_name\":\"\",\"name\":\"___clear_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/atomic/atomic-arch-fallback.h\",\"line\":455,\"linkage_name\":\"\",\"name\":\"raw_atomic_read\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/jump_label.h\",\"line\":246,\"linkage_name\":\"\",\"name\":\"static_key_count\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":189,\"linkage_name\":\"\",\"name\":\"list_add_tail\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"__list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":244,\"linkage_name\":\"\",\"name\":\"__list_del_entry\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/list.h\",\"line\":258,\"linkage_name\":\"\",\"name\":\"list_del\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/memcontrol.h\",\"line\":1744,\"linkage_name\":\"\",\"name\":\"memcg_kmem_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1719,\"linkage_name\":\"\",\"name\":\"folio_large_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1743,\"linkage_name\":\"\",\"name\":\"compound_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":1761,\"linkage_name\":\"\",\"name\":\"folio_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3010,\"linkage_name\":\"\",\"name\":\"lowmem_page_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/mm.h\",\"line\":3021,\"linkage_name\":\"\",\"name\":\"folio_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":224,\"linkage_name\":\"\",\"name\":\"_compound_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":841,\"linkage_name\":\"\",\"name\":\"folio_test_head\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":862,\"linkage_name\":\"\",\"name\":\"folio_test_large\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/page-flags.h\",\"line\":1040,\"linkage_name\":\"\",\"name\":\"__ClearPageSlab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/spinlock.h\",\"line\":405,\"linkage_name\":\"\",\"name\":\"spin_unlock_irqrestore\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/swap.h\",\"line\":168,\"linkage_name\":\"\",\"name\":\"mm_account_reclaimed_pages\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":117,\"linkage_name\":\"\",\"name\":\"trace_kmem_cache_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":132,\"linkage_name\":\"\",\"name\":\"page_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":151,\"linkage_name\":\"\",\"name\":\"slab_address\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":166,\"linkage_name\":\"\",\"name\":\"virt_to_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":171,\"linkage_name\":\"\",\"name\":\"slab_order\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":176,\"linkage_name\":\"\",\"name\":\"slab_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slab.h\",\"line\":558,\"linkage_name\":\"\",\"name\":\"slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":441,\"linkage_name\":\"\",\"name\":\"get_node\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":504,\"linkage_name\":\"\",\"name\":\"freelist_ptr_encode\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":541,\"linkage_name\":\"\",\"name\":\"set_freepointer\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":556,\"linkage_name\":\"\",\"name\":\"freeptr_outside_object\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":565,\"linkage_name\":\"\",\"name\":\"get_info_end\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":608,\"linkage_name\":\"\",\"name\":\"slab_test_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":618,\"linkage_name\":\"\",\"name\":\"__slab_clear_pfmemalloc\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":748,\"linkage_name\":\"\",\"name\":\"get_orig_size\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":815,\"linkage_name\":\"\",\"name\":\"obj_exts_in_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2207,\"linkage_name\":\"\",\"name\":\"free_slab_obj_exts\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2448,\"linkage_name\":\"\",\"name\":\"memcg_slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":2581,\"linkage_name\":\"\",\"name\":\"slab_free_hook\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3400,\"linkage_name\":\"\",\"name\":\"unaccount_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3502,\"linkage_name\":\"__free_slab\",\"name\":\"__free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3535,\"linkage_name\":\"free_slab\",\"name\":\"free_slab\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3562,\"linkage_name\":\"\",\"name\":\"slab_set_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3567,\"linkage_name\":\"\",\"name\":\"slab_clear_node_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3576,\"linkage_name\":\"\",\"name\":\"__add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3586,\"linkage_name\":\"\",\"name\":\"add_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":3593,\"linkage_name\":\"\",\"name\":\"remove_partial\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5413,\"linkage_name\":\"free_to_partial_list\",\"name\":\"free_to_partial_list\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5486,\"linkage_name\":\"\",\"name\":\"__slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5657,\"linkage_name\":\"\",\"name\":\"__pcs_replace_full_main\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5780,\"linkage_name\":\"free_to_pcs\",\"name\":\"free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":5976,\"linkage_name\":\"\",\"name\":\"can_free_to_pcs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/mm/slub.c\",\"line\":6219,\"linkage_name\":\"slab_free\",\"name\":\"slab_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":49,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]},\"__do_trace_kmem_cache_free\":{\"compiler_generated\":false,\"definition\":{\"file\":\"/ebpfos/source/include/trace/events/kmem.h\",\"line\":117,\"linkage_name\":\"\",\"name\":\"__do_trace_kmem_cache_free\",\"unit\":\"/ebpfos/source/mm/slub.c\"},\"inlined\":[{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":218,\"linkage_name\":\"\",\"name\":\"variable_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/arch/x86/include/asm/bitops.h\",\"line\":230,\"linkage_name\":\"\",\"name\":\"arch_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/asm-generic/bitops/instrumented-non-atomic.h\",\"line\":139,\"linkage_name\":\"\",\"name\":\"_test_bit\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":647,\"linkage_name\":\"\",\"name\":\"cpumask_test_cpu\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/cpumask.h\",\"line\":1229,\"linkage_name\":\"\",\"name\":\"cpu_online\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":380,\"linkage_name\":\"\",\"name\":\"srcu_read_lock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":527,\"linkage_name\":\"\",\"name\":\"srcu_read_unlock_fast_notrace\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_constructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":634,\"linkage_name\":\"\",\"name\":\"class_srcu_fast_notrace_destructor\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcu.h\",\"line\":638,\"linkage_name\":\"\",\"name\":\"__class_srcu_fast_notrace_constructor_attrs\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":289,\"linkage_name\":\"\",\"name\":\"__srcu_read_lock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"},{\"file\":\"/ebpfos/source/include/linux/srcutree.h\",\"line\":313,\"linkage_name\":\"\",\"name\":\"__srcu_read_unlock_fast\",\"unit\":\"/ebpfos/source/mm/slub.c\"}],\"instructions_without_location\":0,\"locations_without_source_scope\":0,\"outlined_source_gaps\":null,\"source_owners\":[]}}}}]}],\"function_counts\":{\"verified\":2,\"trusted\":0,\"native\":0},\"refused\":0,\"pipeline_bugs\":0}\n"
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "2-B",
+    "boot": "neighbours",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/2-B/neighbours",
+    "host_boot_to_service_seconds": "11.078144613653421",
+    "guest_service_seconds": "5.104907838",
+    "serial_service_seconds": 5.104907838,
+    "lifetime_mean_rss_kib": "232959.34564643799",
+    "lifetime_peak_rss_kib": "237664",
+    "lifetime_samples": "379",
+    "window_mean_rss_kib": "",
+    "window_peak_rss_kib": "",
+    "window_samples": "",
+    "launch_rc": "",
+    "pgbench_rc": "",
+    "amcheck_rc": "",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-owb70pee/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-netdev",
+        "user,id=selected,net=10.71.0.0/24,hostfwd=tcp:127.0.0.1:41805-10.71.0.15:8080,hostfwd=tcp:127.0.0.1:54541-10.71.0.15:6379",
+        "-device",
+        "virtio-net-pci,netdev=selected,mac=52:54:00:71:00:01",
+        "-netdev",
+        "user,id=peer,net=10.72.0.0/24,hostfwd=tcp:127.0.0.1:60225-10.72.0.15:8080",
+        "-device",
+        "virtio-net-pci,netdev=peer,mac=52:54:00:72:00:01",
+        "-qmp",
+        "unix:/var/tmp/vmc-owb70pee/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 5104907838,
+        "realtime_ns": 1796222014104908638
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 5156517663,
+        "realtime_ns": 1796222014156518503
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 5104907838,
+        "realtime_ns": 1796222014104908638,
+        "host_monotonic": 10697334.308143115,
+        "host_boottime": 10697334.308144614
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 5156517663,
+        "realtime_ns": 1796222014156518503,
+        "host_monotonic": 10697334.308320679,
+        "host_boottime": 10697334.308321107
+      }
+    ],
+    "guest_files": {
+      "cmdline": null,
+      "controller.stderr": null,
+      "database-init.txt": null,
+      "database-start.txt": null,
+      "database-stop.rc": null,
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "2-B",
+    "boot": "postgres-off",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/2-B/postgres-off",
+    "host_boot_to_service_seconds": "28.303869012743235",
+    "guest_service_seconds": "16.930806248",
+    "serial_service_seconds": 16.930806248,
+    "lifetime_mean_rss_kib": "204793.40350877194",
+    "lifetime_peak_rss_kib": "341524",
+    "lifetime_samples": "57",
+    "window_mean_rss_kib": "",
+    "window_peak_rss_kib": "",
+    "window_samples": "",
+    "launch_rc": "0",
+    "pgbench_rc": "",
+    "amcheck_rc": "",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-zqilrgci/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/2-B/postgres.qcow2",
+        "-qmp",
+        "unix:/var/tmp/vmc-zqilrgci/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 16930806248,
+        "realtime_ns": 1796222030930808888
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 17242178828,
+        "realtime_ns": 1796222031242179868
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 18332118535,
+        "realtime_ns": 1796222032332120645
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 16930806248,
+        "realtime_ns": 1796222030930808888,
+        "host_monotonic": 10697351.683866505,
+        "host_boottime": 10697351.683869014
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 17242178828,
+        "realtime_ns": 1796222031242179868,
+        "host_monotonic": 10697352.185389422,
+        "host_boottime": 10697352.185391331
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 18332118535,
+        "realtime_ns": 1796222032332120645,
+        "host_monotonic": 10697353.1881491,
+        "host_boottime": 10697353.18815105
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=0\n",
+      "controller.stderr": "",
+      "database-init.txt": "The files belonging to this database system will be owned by user \"postgres\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C\".\nThe default database encoding has accordingly been set to \"SQL_ASCII\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are disabled.\n\nfixing permissions on existing directory /data/pg/data ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... posix\nselecting default max_connections ... 100\nselecting default shared_buffers ... 128MB\nselecting default time zone ... UTC\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... sh: locale: not found\n2026-12-02 14:33:43.067 UTC [100] WARNING:  no usable system locales were found\nok\nsyncing data to disk ... ok\n\nSuccess. You can now start the database server using:\n\n    pg_ctl -D /data/pg/data -l logfile start\n\n",
+      "database-start.txt": "waiting for server to start.... done\nserver started\n",
+      "database-stop.rc": "0",
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  },
+  {
+    "job": "3429",
+    "trial": "1796221513346581775",
+    "run_commit": "597e0c884848d0a41e2f5126b2d6c91be1a918ce",
+    "window": "2-B",
+    "boot": "postgres-on",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/2-B/postgres-on",
+    "host_boot_to_service_seconds": "167.15665628574789",
+    "guest_service_seconds": "10.254558746",
+    "serial_service_seconds": 10.254558746,
+    "lifetime_mean_rss_kib": "1267889.5857988165",
+    "lifetime_peak_rss_kib": "2167448",
+    "lifetime_samples": "338",
+    "window_mean_rss_kib": "",
+    "window_peak_rss_kib": "",
+    "window_samples": "",
+    "launch_rc": "0",
+    "pgbench_rc": "",
+    "amcheck_rc": "",
+    "command": {
+      "argv": [
+        "qemu-system-x86_64",
+        "-enable-kvm",
+        "-cpu",
+        "host",
+        "-smp",
+        "4",
+        "-m",
+        "2048",
+        "-kernel",
+        "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+        "-initrd",
+        "/var/tmp/vmc-14lzc_qc/guest-guest/initramfs.gz",
+        "-append",
+        "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=1",
+        "-nographic",
+        "-no-reboot",
+        "-drive",
+        "if=virtio,format=qcow2,cache=none,file=/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/2-B/postgres.qcow2",
+        "-qmp",
+        "unix:/var/tmp/vmc-14lzc_qc/qmp,server=on,wait=off"
+      ],
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+    },
+    "serial_markers": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 10254558746,
+        "realtime_ns": 1796222202254560286
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 17477384824,
+        "realtime_ns": 1796222209477385944
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 18966800661,
+        "realtime_ns": 1796222210966802661
+      }
+    ],
+    "events": [
+      {
+        "event": "service_ready",
+        "monotonic_ns": 10254558746,
+        "realtime_ns": 1796222202254560286,
+        "host_monotonic": 10697522.796653556,
+        "host_boottime": 10697522.796656286
+      },
+      {
+        "event": "ready",
+        "monotonic_ns": 17477384824,
+        "realtime_ns": 1796222209477385944,
+        "host_monotonic": 10697530.318898024,
+        "host_boottime": 10697530.318899784
+      },
+      {
+        "event": "finished",
+        "monotonic_ns": 18966800661,
+        "realtime_ns": 1796222210966802661,
+        "host_monotonic": 10697531.824870337,
+        "host_boottime": 10697531.824872866
+      }
+    ],
+    "guest_files": {
+      "cmdline": "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs init_on_free=1\n",
+      "controller.stderr": "",
+      "database-init.txt": null,
+      "database-start.txt": "waiting for server to start..... done\nserver started\n",
+      "database-stop.rc": "0",
+      "publication.rc": null,
+      "publication-time.json": null,
+      "publication.json": null
+    }
+  }
+]

@@ -1,0 +1,14 @@
+pid 1823898's current affinity list: 0-15
+pid 1823898's new affinity list: 0-15
+CS2 owned replica PID 1824800
+Traceback (most recent call last):
+  File "/workspaces/repository/experiments/final-real-applications/vm-compare-20261202/run.py", line 353, in <module>
+    main()
+  File "/workspaces/repository/experiments/final-real-applications/vm-compare-20261202/run.py", line 314, in main
+    one_window(config, pool, boots, out/f'{pair}-{variant}', variant, pair, measurements)
+  File "/workspaces/repository/experiments/final-real-applications/vm-compare-20261202/run.py", line 209, in one_window
+    ready = pg.wait('service_ready')
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/repository/experiments/final-real-applications/vm-compare-20261202/run.py", line 119, in wait
+    raise RuntimeError(str(self.out)+': no '+event)
+RuntimeError: /workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort/0-B/postgres-on: no service_ready
