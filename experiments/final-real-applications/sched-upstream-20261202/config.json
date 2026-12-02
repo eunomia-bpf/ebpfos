@@ -6,7 +6,7 @@
     "v7.2"
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream",
-  "stage": "single four-window cohort after correctness 3407",
+  "stage": "cohort 3408 returned 1 with kernel panic",
   "image_build": false,
   "guest": false,
   "planned_applications": [
@@ -723,5 +723,7 @@
     ],
     "selected_service": "nginx",
     "selected_cgroup": "/sys/fs/cgroup/nginx-wakeup"
-  }
+  },
+  "cohort_job": 3408,
+  "cohort_commit": "ffa93e945688919e9201e121dcd297a8446fc69a"
 }

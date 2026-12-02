@@ -1,5 +1,7 @@
 # Upstream fair-class release selection and run-queue layouts
 
+Current result: correctness job 3407 returned 0 with 62 entries published/restored, zero client errors and zero WARNING/BUG/Oops diagnostic matches in its exported kernel log. The single formal cohort, job 3408 on ffa93e9456, returned 1 after BUG/Oops and kernel panic at bpf_operations_set_put+0xa/0x40. Its four-window application outputs were not exported. The full observed result and absent fields are recorded below and in applications.csv; no cohort was repeated.
+
 Task sched-upstream, paper item 1. The requested comparison is a complete upstream fair class replacing the frozen Native implementation while PostgreSQL, Redis and nginx remain running, followed by one original / machine-wide / service-cgroup / original cohort. Step 1 says to record an exact layout difference and stop when the selected release does not keep the image's run-queue and sched_entity layouts. The initial run stopped there; the coordinator subsequently authorized the frozen-header adaptation recorded in [adaptations.md](adaptations.md).
 
 Frozen kernel: c6426300d83284b1a41d6fc039ca20944912e017, Linux 7.1.8. Image: /workspaces/store/trees/edit-loop-native/inputs/native.vmlinux. No kernel, image, verifier, loader or producer was changed. At the initial layout stop, no component had been produced, no guest had been started and no timing cohort had been submitted. The later component and correctness work is recorded under the coordinator continuation and adaptations.md.
@@ -100,3 +102,60 @@ Code 5d358f6185d003b8c4e1c6e822cd9905518095ad; job 3407; trial 17962060377459498
 The complete serial log has 0 WARNING/BUG/Oops matches. The package's 62 text targets were accepted by live_entries.py with 0 refusals. nginx is selected for the scoped window from its completed body checks, without a rate/latency-based choice. The measured publication control interval is 35217197914 ns; final detach is 476460 ns. They are loader control intervals, not application pause measurements. Raw stdout also retains program_id_lookup results: 62 return 0 and the two non-text-only programs return -2 after detach; no retirement claim is made.
 
 The single formal cohort command is python3 experiments/final-real-applications/sched-upstream-20261202/applications.py cohort. It reuses ext4_together.py: one Native guest, 4 vCPUs, 2048 MiB, host CPUs 0–3, the existing snapshot-backed workload-data.ext4 disk, PostgreSQL/Redis/nginx servers at once, a original / b machine-wide component / c component selected for /sys/fs/cgroup/nginx-wakeup / d original. The existing runner supplies 5-second warmup and 40-second measured windows (75-second controller segments), PostgreSQL c16/j4, HTTP wrk t4/c32 and Redis 32 clients. Config, code and scripts are pushed before submission. Every output remains, and this cohort runs once.
+
+
+## Formal cohort job 3408
+
+Command: `python3 experiments/final-real-applications/sched-upstream-20261202/applications.py cohort`. Code/configuration commit ffa93e945688919e9201e121dcd297a8446fc69a was pushed before submission. Job 3408, trial 1796206408023274938; Pueue start 2026-12-02T10:13:30.514994510Z, end 2026-12-02T10:16:32.303920836Z, return code 1. Raw directory: /workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort. Foreground Pueue waits were used; no second cohort was submitted.
+
+The retained run-command.json.gz records Native bzImage, 4 vCPUs, 2048 MiB, QEMU KVM/host CPU and the existing workload-data.ext4 input with snapshot=on. pinning.json records vCPU 0/1/2/3 on host CPU 0/1/2/3 respectively. run-memory.json.gz records free_mib_before 22450, reserve_mib 12288, guest_mib 3072, waited_seconds 0, peak_rss_kib 789508 and configured_ram_mib 2048. host-contention.jsonl retains 131 measured samples. No placement/contention cause is inferred.
+
+The full run-serial.log.gz records the retained map_create dependency loaded trusted (program id 7, JIT length 12890) with linked 1, followed by CASE_REALTIME_START. It then records:
+
+```text
+BUG: unable to handle page fault for address: 00000000c0000000
+#PF: supervisor write access in kernel mode
+#PF: error_code(0x0002) - not-present page
+Oops: Oops: 0002 [#1] SMP
+CPU: 1 UID: 0 PID: 133 Comm: nginx
+RIP: 0010:bpf_operations_set_put+0xa/0x40
+RDI: 00000000c0000000
+Call Trace:
+ <IRQ>
+ operations_owner_rcu+0x2a/0x40
+ rcu_core+0x281/0x520
+ handle_softirqs+0xe5/0x2d0
+ do_softirq+0x3a/0x50
+ </IRQ>
+Kernel panic - not syncing: Fatal exception in interrupt
+```
+
+The full register dump, task stack, flags, kernel version and code bytes remain in the compressed serial file (4154 bytes decoded). The callback serial.log has 855 bytes and omits the final fault chunk; the canonical QEMU transcript above supplies that tail. The serial records 1 BUG line, 1 Oops line and 1 Kernel panic line. The root cause and active selection/window at the fault are not determined by the retained output. No cause is assigned to a particular scheduler statement, host condition or service cgroup.
+
+The guest did not emit RT_COMPONENT_COMPLETE. The worker raised `RuntimeError: run guest incomplete`. No run-output.tar.gz, exported run/ directory, image-link receipt, controller markers or fair-result.json exists for this cohort. Therefore no per-window requests/s, p50, p99, completed count, client-error count, CAL/request, RES/request, per-window host metrics, data-check result, scheduler publication/restoration count or switch interval was exported. Empty cells in applications.csv mean not exported, not zero; each planned window remains listed.
+
+| Planned window | PostgreSQL TPS / p99 ms | nginx requests/s / p99 ms | Redis SET requests/s / p99 ms | Redis GET requests/s / p99 ms | Client/data/publication result |
+|---|---|---|---|---|---|
+| a original | not exported | not exported | not exported | not exported | not exported |
+| b machine-wide fair component | not exported | not exported | not exported | not exported | not exported |
+| c fair component for nginx cgroup | not exported | not exported | not exported | not exported | not exported |
+| d original | not exported | not exported | not exported | not exported | not exported |
+
+This one cohort supplies the recorded kernel fault and no exported application comparison. No rate is reconstructed from host samples or elapsed time. Kernel, image, verifier and Native remain frozen. The next technical investigation is the recorded operations-owner RCU path and its pointer; the available stack alone does not establish where that pointer originated. No second performance cohort was submitted.
+
+## Serial comparison for all three application runs
+
+The same diagnostic search was applied to the complete QEMU transcripts and available exported kernel logs for jobs 3406, 3407 and 3408. The expression is WARNING: / BUG: / Oops: / Kernel panic. Each transcript also has one Redis user-process `# WARNING Memory overcommit must be enabled!` message; no sysctl was changed.
+
+| Job | Full serial decoded bytes | Kernel diagnostic lines in serial | Exported kernel-log bytes | Kernel diagnostic lines in kernel log | Redis overcommit warning lines |
+|---|---:|---:|---:|---:|---:|
+| 3406 | 40201 | 0 | 14125 | 0 | 1 |
+| 3407 | 51717 | 0 | 14057 | 0 | 1 |
+| 3408 | 4154 | 3 | not exported | not exported | 1 |
+
+The 3407 counts and tier distinctions above are unchanged. applications.csv retains the 3406/3407 correctness groups and all four planned 3408 windows with job id and code commit. Raw logs remain at their separate paths; none of these runs is removed.
+
+
+## Producer definition records
+
+The proposed translation unit produced 126 lowering records in raw/sched-upstream/component-v7.2/component/compiled/compilation.json, with stage counts {"compiled": 126}. That file retains each definition name and its producer result. The bound entry list has 64 entries and 64 unique targets; package/functions.tsv has 64 member rows. These are distinct stages from the 614 requested names in config.json. The final Native-bound package has 62 text targets and 0 operations-table rows. Actual 3407 loading/publication numbers, including the trusted execution tier, are recorded separately above.
