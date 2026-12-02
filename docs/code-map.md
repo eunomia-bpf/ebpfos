@@ -2611,3 +2611,5 @@ The existing realtime will-20261124/component/prepare.py --base-package retains 
 The existing tools.aot.bind_koperations CLI accepts a frozen target image through TargetBindings, restored entry-object paths and a retained single-module LLVM input (including gzip). It invokes the same binding, BPF emission, pool and packaging implementation; it does not rerun the C frontend or build an image.
 
 The HAProxy experiment prepare.py composes its tcp.c roots and tcp_bpf_recvmsg_parser through tools.eval.composition.source and runtime.link.image, producing one package for the existing nginx.py workload controller. Its guest adapter retains partial final-response bytes alongside the existing HTTP oracle.
+
+The switch-under-load-20261202 experiment's prepare.py observes requests in the existing upstream Redis/wrk clients and rebinds job 3417's retained fair component through bind_koperations and runtime.link.image for the frozen AOT image; it builds no kernel or image and starts no guest.

@@ -1,0 +1,38 @@
+{
+  "kernel": "c6426300d83284b1a41d6fc039ca20944912e017",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202",
+  "applications": "/workspaces/store/apps/static",
+  "component": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2",
+  "component_reference_job": 3417,
+  "main_image": "aot",
+  "native_memory_image": "native",
+  "switches": 200,
+  "switch_interval_seconds": 2,
+  "measurement_seconds": 410,
+  "switch_window_ms": 100,
+  "throughput_bin_ms": 100,
+  "percentiles": [
+    50,
+    95,
+    99,
+    99.9
+  ],
+  "percentile_method": "nearest rank; ceil(p*n/100)-1",
+  "classification": "completion timestamps inside a transition bracket or within 100 ms of either edge; away means outside their union",
+  "redis_pipeline": 1,
+  "wrk_pipeline": 1,
+  "cohort_runs": 1,
+  "image_build": false,
+  "redis_operations": [
+    "SET",
+    "GET"
+  ],
+  "redis_operation_processes": "one independent redis-benchmark process per operation",
+  "redis_deadline_poll_ms": 250,
+  "latency_definitions": {
+    "redis": "upstream first-read latency; monotonic completion timestamp is recorded separately",
+    "wrk": "upstream per-connection response-complete latency; pipeline 1",
+    "postgres": "upstream pgbench transaction latency"
+  }
+}

@@ -1,0 +1,4 @@
+stage,host_invocation,python_syntax_rc,redis_make_n_rc,wrk_make_n_rc,component_entries,text_entries,retained_ir_files,guest_boots
+host-preparation,14-dry.sh,0,0,0,64,62,64,0
+host-preparation,15-dry.sh,0,0,0,64,62,64,0
+host-preparation,16-record.sh,0,0,0,64,62,64,0
