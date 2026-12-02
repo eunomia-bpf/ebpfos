@@ -55,9 +55,10 @@ def main():
     (a.out/'declarations.patch').write_text(diff)
     record['sched_entity_declaration_equal'] = declaration((ROOT/'kernel/include/linux/sched.h').read_text(),
         'sched_entity') == declaration(upstream['include/linux/sched.h'],'sched_entity')
-    # Only these two declarations differ for the enabled rq config. Their
-    # nested dependencies use the frozen types. Other upstream header changes
-    # are retained above and are not silently installed into the image.
+    # Isolate the upstream rq and nested dl_rq declaration changes. Other
+    # nested dependencies use frozen types; this is a counterexample to
+    # unchanged layout, not a full release ABI comparison. The upstream
+    # headers are retained above and never installed into the image.
     probe = '#include "sched.h"\n'
     for n in ['dl_rq','rq']:
         text = declaration(changed,n)

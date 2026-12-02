@@ -1,0 +1,65 @@
+--- image/dl_rq
++++ v7.2/dl_rq
+@@ -17,6 +17,7 @@
+ 
+ 	bool			overloaded;
+ 
++	struct sched_dl_entity	*curr;
+ 	/*
+ 	 * Tasks on this rq that can be pushed away. They are kept in
+ 	 * an rb-tree, ordered by tasks' deadlines, with caching
+--- image/rq
++++ v7.2/rq
+@@ -57,6 +57,12 @@
+ 	struct scx_rq		scx;
+ 	struct sched_dl_entity	ext_server;
+ #endif
++#ifdef CONFIG_SCHED_CACHE
++	raw_spinlock_t		cpu_epoch_lock ____cacheline_aligned;
++	u64			cpu_runtime;
++	unsigned long		cpu_epoch;
++	unsigned long		cpu_epoch_next;
++#endif
+ 
+ 	struct sched_dl_entity	fair_server;
+ 
+@@ -69,6 +75,12 @@
+ #ifdef CONFIG_NUMA_BALANCING
+ 	unsigned int		numa_migrate_on;
+ #endif
++
++#ifdef CONFIG_SCHED_CACHE
++	unsigned int		nr_pref_llc_running;
++	unsigned int		nr_llc_running;
++#endif
++
+ 	/*
+ 	 * This is part of a global counter where only the total sum
+ 	 * over all CPUs matters. A task can increase this counter on
+--- image/sched_class
++++ v7.2/sched_class
+@@ -43,23 +43,12 @@
+ 	/*
+ 	 * schedule/pick_next_task/prev_balance: rq->lock
+ 	 */
+-	int (*balance)(struct rq *rq, struct task_struct *prev, struct rq_flags *rf);
++	int (*balance)(struct rq *rq, struct rq_flags *rf);
+ 
+ 	/*
+ 	 * schedule/pick_next_task: rq->lock
+ 	 */
+ 	struct task_struct *(*pick_task)(struct rq *rq, struct rq_flags *rf);
+-	/*
+-	 * Optional! When implemented pick_next_task() should be equivalent to:
+-	 *
+-	 *   next = pick_task();
+-	 *   if (next) {
+-	 *       put_prev_task(prev);
+-	 *       set_next_task_first(next);
+-	 *   }
+-	 */
+-	struct task_struct *(*pick_next_task)(struct rq *rq, struct task_struct *prev,
+-					      struct rq_flags *rf);
+ 
+ 	/*
+ 	 * sched_change:
