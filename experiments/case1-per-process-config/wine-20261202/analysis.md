@@ -67,3 +67,25 @@ Code81c4515c18, trial1796212836883989560, worker returncode0. Both boot rows rec
 Each serial transcript prints CASE_REALTIME_START followed by `guest console inactive for 600s`. Program exit/output, peer mmap and publication/restoration/tier fields are absent from the recovered files; no zeros are substituted for those fields.
 
 Host readelf observation on the retained input's usr/bin/python3.12: ELF Type EXEC, first LOAD virtual address0x400000. The job3419 launch command sets8388608 before invoking setpriv followed by Python. The next preflight moves the uid change into the loaded Python controller: setgroups([]), setgid(65534), setuid(65534), before Wine execution or the peer mmap. Wine64 and wineserver64 are PIE executables. The application, input bytes, machine setting, component, peer request, kernel and boot image are unchanged. This is a new preflight directory; the two job3419 boot directories remain.
+
+
+## Preflight job3420
+
+Code4c0ef091f0, trial1796214498845835963, worker returncode0,2boots. Per-boot and per-operation numbers are in [preflight-3420/results.csv](preflight-3420/results.csv). Both boot records name the retained Native image,4vCPU and2048MiB. Machine readbacks before/after the application are8388608/8388608 in both boots; application and peer UIDs are65534. Both seed exit statuses and both seed wineserver wait statuses are0.
+
+| Arm | Archive/test/extract exit statuses | Output checks | Extracted bytes | Extracted byte match | Peer mapped/errno | Published/restored entries | Actual verified/trusted programs |
+|---|---|---|---:|---:|---|---|---|
+| machine-off | 24/24/24 | 0/0/0 | 0 | 0 | 0/1 | 0/0 | 0/0 |
+| process-on | 0/0/0 | 1/1/1 | 90112 | 1 | 0/1 | 1/1 | 0/1 |
+
+Machine-arm stderr (71bytes for each of the3commands) is preserved as emitted:
+
+```text
+wine: failed to create main module for L"Z:\\7za.exe", status c0000018
+```
+
+Scoped archive and test stdout both contain `Everything is Ok`; the archive is250bytes, its input90112bytes. Extraction stdout is90112bytes and equals every byte of the source pattern. All3scoped stderr streams contain0bytes. The peer requests4194304 in both boots. Its start/finish timestamps lie between the selected wrapper's start/finish timestamps in both records; the peer acknowledgment precedes wrapper exit and restoration.
+
+The scoped publication receipt records returncode0, publication_error0, restoration_error0, linked_entries1 and restored_entries1. Its loaded_programs is verified0/trusted1, and the loaded copy records execution_tier=trusted. The receipt also retains the separate function label tier=verified and function_counts.verified=1. The table reports the actual execution/load tier; the verifier log includes `trusted kernel tier: safety proof skipped` and processed0instructions. These observations do not establish a normal-verifier proof.
+
+The original program stdout/stderr, QEMU arguments and full publication receipt are retained alongside each arm's wine-results.json in preflight-3420. The2job3419 boot records remain beside these2new boot records. The cohort command keeps the same application, input, machine setting, component and image, with7boots per arm and a new raw directory.

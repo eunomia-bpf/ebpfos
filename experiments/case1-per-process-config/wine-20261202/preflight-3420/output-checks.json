@@ -1,0 +1,14 @@
+[
+  {
+    "arm": "machine-off",
+    "extracted_bytes": 0,
+    "extracted_byte_match": 0,
+    "peer_within_selected": 1
+  },
+  {
+    "arm": "process-on",
+    "extracted_bytes": 90112,
+    "extracted_byte_match": 1,
+    "peer_within_selected": 1
+  }
+]
