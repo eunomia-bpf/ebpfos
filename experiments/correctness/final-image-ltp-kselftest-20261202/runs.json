@@ -1,0 +1,61 @@
+{
+  "pre_run_commit": "7705edbe7da311bf3a828f4d68f80a0ab72ccb11",
+  "jobs": {
+    "ltp": {
+      "job": "3427",
+      "receipt": "/workspaces/store/queue/job-3427/trials/1796220441256933439/receipt.json",
+      "request": "/workspaces/store/queue/job-3427/trials/1796220441256933439/request.json",
+      "spec": {
+        "command": [
+          "python3",
+          "experiments/correctness/final-image-ltp-kselftest-20261202/run.py",
+          "ltp"
+        ],
+        "cwd": "/workspaces/repository",
+        "task": "testsfinal",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 12.0,
+        "queue_id": "3427",
+        "key": "job-3427",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-3427"
+      },
+      "items": 214,
+      "guest_mib": 2048,
+      "guest_vcpus": 4,
+      "arms": [
+        "native",
+        "aot"
+      ]
+    },
+    "kselftest": {
+      "job": "3428",
+      "receipt": "/workspaces/store/queue/job-3428/trials/1796220442334055795/receipt.json",
+      "request": "/workspaces/store/queue/job-3428/trials/1796220442334055795/request.json",
+      "spec": {
+        "command": [
+          "python3",
+          "experiments/correctness/final-image-ltp-kselftest-20261202/run.py",
+          "kselftest"
+        ],
+        "cwd": "/workspaces/repository",
+        "task": "testsfinal",
+        "group": "kvm",
+        "priority": 0,
+        "memory_gib": 12.0,
+        "queue_id": "3428",
+        "key": "job-3428",
+        "cleanup": true,
+        "scratch": "/var/tmp/ebpfos/job-3428"
+      },
+      "items": 125,
+      "guest_mib": 2048,
+      "guest_vcpus": 4,
+      "arms": [
+        "native",
+        "aot"
+      ]
+    }
+  }
+}
