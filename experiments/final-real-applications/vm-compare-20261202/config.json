@@ -1,0 +1,17 @@
+{
+  "kernel": "c6426300d8",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "applications": "/workspaces/store/apps/static",
+  "package": "/workspaces/store/trees/edit-loop-native/raw/slab-free-zeroing-20261130/package",
+  "data_disk": "/workspaces/store/trees/edit-loop-native/inputs/workloads/compilation/workload-data.ext4",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/vm-compare-20261202/cohort",
+  "pairs": 3,
+  "segment_seconds": 30,
+  "host_cpus": "0-15",
+  "A": {"all": {"vcpus": 8, "memory_mib": 4096}},
+  "B": {"postgres": {"vcpus": 4, "memory_mib": 2048}, "neighbours": {"vcpus": 4, "memory_mib": 2048}},
+  "postgres_clients": 256,
+  "postgres_threads": 8,
+  "postgres_workload": "simple-update",
+  "selection_cgroup": "/sys/fs/cgroup/database"
+}

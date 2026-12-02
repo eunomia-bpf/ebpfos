@@ -193,7 +193,7 @@ def within_boot_results(out,clients,events,switches,requested_seconds=30):
                 p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image and upstream and image['p99_ms']and upstream['p99_ms']is not None else None))
     for name,data in [('segments',rows),('adjacent-pairs',pairs)]:
         with(out/(name+'.csv')).open('w')as stream:
-            writer=csv.DictWriter(stream,fieldnames=list(data[0]));writer.writeheader();writer.writerows(data)
+            writer=csv.DictWriter(stream,fieldnames=list(data[0])if data else["pair"]);writer.writeheader();writer.writerows(data)
     summary=dict(planned_segments=switches+1,observed_complete_segments=sum('begin'in r and'end'in r for r in windows.values()),
         planned_adjacent_pairs=switches,ratios={},scope='Adjacent pairs share segments; not independent replicates. Requests are assigned by issue time and late completions retained. Host-received UART boundaries have scheduling uncertainty.')
     for kind,side in series:
@@ -301,7 +301,7 @@ def within_boot_guest_results(out,events,*,include_build=True):
                 p99_upstream_over_image=upstream['p99_ms']/image['p99_ms']if image and upstream and image['p99_ms']and upstream['p99_ms']is not None else None,
                 median_upstream_over_image=upstream['median_ms']/image['median_ms']if image and upstream and image['median_ms']and upstream['median_ms']is not None else None))
     with(out/'guest-adjacent-pairs.csv').open('w')as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(pairs[0]));writer.writeheader();writer.writerows(pairs)
+        writer=csv.DictWriter(stream,fieldnames=list(pairs[0])if pairs else["pair"]);writer.writeheader();writer.writerows(pairs)
     (out/'guest-segment-observations.json').write_text(json.dumps(dict(parse_errors=parse_errors,
         transaction_logs=[p.name for p in logs],missing_log_populations=[key for key,value in available.items()if not value],
         assignment='pgbench logged realtime timestamps; builds by guest monotonic start, entire task duration retained',
