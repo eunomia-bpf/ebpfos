@@ -17,13 +17,7 @@ from runtime.link.image import retired_init_text
 CHECK=r'''set +e
 out=/output/$1
 mkdir -p $out
-( n=0; bad=0
-for i in $(seq 1 20); do
-  answer=$(psql -X -A -t -h 127.0.0.1 -U postgres -d postgres -c 'SELECT count(*) FROM pgbench_accounts' 2>>$out/postgres.stderr)
-  rc=$?; n=$((n+1)); [ "$rc" = 0 ] && [ "$answer" = 100000 ] || bad=$((bad+1))
-done
-echo "$n $bad" > $out/postgres-counts
-[ "$bad" = 0 ] ) & p=$!
+( pgbench -n -M prepared -c4 -j4 -t5 -f /correctness.sql -h 127.0.0.1 -U postgres postgres > $out/postgres.txt 2>$out/postgres.stderr ) & p=$!
 ( n=0; bad=0
 for i in $(seq 1 20); do
   /bin/busybox wget -q -O /tmp/http-check http://127.0.0.1:8080/ 2>>$out/nginx.stderr
@@ -62,7 +56,8 @@ def correctness_script(a,files):
     setup+='mkdir -p /sys/fs/cgroup/nginx-wakeup /sys/fs/cgroup/redis-wakeup /sys/fs/bpf /tmp/ref\n'
     setup+=ng[0].replace('/tmp/nginx','/data/nginx')+rd[0].replace('/tmp/redis','/data/redis')
     setup+='/bin/busybox cp /data/nginx/html/index.html /tmp/ref/index.html\n/bin/busybox mount -t bpf bpf /sys/fs/bpf\n'
-    files.update(shared.application_files(a.applications,('database',),'postgres',postgres_tools=('psql','pg_amcheck')))
+    sql=a.out/'correctness.sql';sql.write_text('SELECT 1 / (count(*) = 100000)::integer FROM pgbench_accounts;\n')
+    files['correctness.sql']=sql
     path=a.out/'check-all.sh';path.write_text(CHECK);files['check-all.sh']=path
     subprocess.run(['sh','-n',str(path)],check=True)
     body='''
@@ -92,6 +87,10 @@ def correctness_report(a):
     rounds={}
     for window in ('before','global','restored'):
         counts={name:read(window+'/'+name+'-counts').split() for name in ('postgres','nginx','redis')}
+        pgtext=read(window+'/postgres.txt')
+        done=re.search(r'number of transactions actually processed:\s*(\d+)',pgtext)
+        failed=re.search(r'number of failed transactions:\s*(\d+)',pgtext)
+        counts['postgres']=[done[1],failed[1]] if done and failed else []
         rounds[window]=dict(counts=counts,client_rc={n:read(window+'/'+n+'.rc') for n in counts},
                             pg_amcheck_rc=read(window+'/pg-check.rc'))
     pub=shared.jread(run,'publication.json')

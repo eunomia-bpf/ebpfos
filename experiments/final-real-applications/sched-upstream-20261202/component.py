@@ -44,7 +44,7 @@ def main():
     rows=(package/'operations.tsv').read_text().splitlines()
     result=dict(package=str(package),entries=len(entries),text_targets=len(targets),
                 operations=len(rows),missing_requested_entries=sorted(set(cfg['entries'])-{e['target'] for e in entries}),requested_tiers=dict(Counter(e.get('tier','unrecorded') for e in entries)),
-                live_entries_refused=0,functions=sorted({e['function'] for e in entries}))
+                live_entries_refused=0,functions=sorted({e['target'] for e in entries}))
     (out/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result),flush=True)
 
