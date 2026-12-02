@@ -1,0 +1,73 @@
+--- a/v7.2/kernel/sched/fair.c
++++ b/proposed/kernel/sched/fair.c
+@@ -8424,7 +8424,7 @@
+ {
+ 	struct sched_domain_shared *sds;
+ 
+-	sds = rcu_dereference_all(per_cpu(sd_balance_shared, cpu));
++	sds = rcu_dereference_all(per_cpu(sd_llc_shared, cpu));
+ 	if (sds)
+ 		WRITE_ONCE(sds->has_idle_cores, val);
+ }
+@@ -8433,7 +8433,7 @@
+ {
+ 	struct sched_domain_shared *sds;
+ 
+-	sds = rcu_dereference_all(per_cpu(sd_balance_shared, cpu));
++	sds = rcu_dereference_all(per_cpu(sd_llc_shared, cpu));
+ 	if (sds)
+ 		return READ_ONCE(sds->has_idle_cores);
+ 
+@@ -9911,7 +9911,7 @@
+ 	resched_curr_lazy(rq);
+ }
+ 
+-struct task_struct *pick_task_fair(struct rq *rq, struct rq_flags *rf)
++static struct task_struct *pick_task_fair(struct rq *rq, struct rq_flags *rf)
+ 	__must_hold(__rq_lockp(rq))
+ {
+ 	struct sched_entity *se;
+@@ -9944,7 +9944,7 @@
+ 	return p;
+ 
+ idle:
+-	if (sched_core_enabled(rq))
++	if (!rf || sched_core_enabled(rq))
+ 		return NULL;
+ 
+ 	new_tasks = sched_balance_newidle(rq, rf);
+@@ -9953,6 +9953,17 @@
+ 	if (new_tasks > 0)
+ 		goto again;
+ 	return NULL;
++}
++
++/* Frozen sched_class interface: selection plus previous/next accounting. */
++struct task_struct *
++pick_next_task_fair(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
++{
++	struct task_struct *p = pick_task_fair(rq, rf);
++
++	if (p && p != RETRY_TASK)
++		put_prev_set_next_task(rq, prev, p);
++	return p;
+ }
+ 
+ static struct task_struct *
+@@ -14011,7 +14022,7 @@
+ 		goto out;
+ 	}
+ 
+-	sds = rcu_dereference_all(per_cpu(sd_balance_shared, cpu));
++	sds = rcu_dereference_all(per_cpu(sd_llc_shared, cpu));
+ 	if (sds) {
+ 		/*
+ 		 * If there is an imbalance between LLC domains (IOW we could
+@@ -15363,6 +15374,7 @@
+ 	.wakeup_preempt		= wakeup_preempt_fair,
+ 
+ 	.pick_task		= pick_task_fair,
++	.pick_next_task		= pick_next_task_fair,
+ 	.put_prev_task		= put_prev_task_fair,
+ 	.set_next_task          = set_next_task_fair,
+ 

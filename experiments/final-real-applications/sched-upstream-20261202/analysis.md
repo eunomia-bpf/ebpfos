@@ -1,6 +1,6 @@
 # Upstream fair-class release selection and run-queue layouts
 
-Task sched-upstream, paper item 1. The requested comparison is a complete upstream fair class replacing the frozen Native implementation while PostgreSQL, Redis and nginx remain running, followed by one original / machine-wide / service-cgroup / original cohort. Step 1 says to record an exact layout difference and stop when the selected release does not keep the image's run-queue and sched_entity layouts. This record stops there.
+Task sched-upstream, paper item 1. The requested comparison is a complete upstream fair class replacing the frozen Native implementation while PostgreSQL, Redis and nginx remain running, followed by one original / machine-wide / service-cgroup / original cohort. Step 1 says to record an exact layout difference and stop when the selected release does not keep the image's run-queue and sched_entity layouts. The initial run stopped there; the coordinator subsequently authorized the frozen-header adaptation recorded in [adaptations.md](adaptations.md).
 
 Frozen kernel: c6426300d83284b1a41d6fc039ca20944912e017, Linux 7.1.8. Image: /workspaces/store/trees/edit-loop-native/inputs/native.vmlinux. No kernel, image, verifier, loader or producer was changed. No component was produced, no guest was started and no timing cohort was submitted. Definitions, entry links, operation tables, tiers, publication/restoration errors and application numbers have not been measured for a scheduler component.
 
@@ -71,3 +71,8 @@ Use --prepare-only for the host preparation command; --release v7.2 selects the 
 ## Boundary and next step
 
 The requested unchanged-layout condition is not met by the examined v7.2-rc1/v7.2 rq declarations. The examined v7.1 stable successors have identical fair.c. Work stops at step 1 as requested. Steps 2–4, whole-fair component production, live_entries.py target acceptance, guest correctness and the four-window application cohort have not run. There is no queued job to wait for. The coordinator receives the exact layout difference; proceeding requires a different upstream candidate that keeps the frozen layouts or a revised task boundary. This record makes no claim about application effects or about every upstream release.
+
+
+## Coordinator continuation: v7.2 logic with frozen layouts
+
+The coordinator authorized compiling v7.2 kernel/sched/fair.c over the frozen 7.1.8 headers, adapting only missing or changed statements and recording each one. The initial layout observations above remain. [adaptations.md](adaptations.md) lists the 11 changes, proposal line numbers, source locations and reasons. The host adapted syntax check and producer dry run each returned 0. The next operation is queued production through the existing source.py pipeline. Component, publication and application counts are pending; the four-window cohort has not been submitted.
