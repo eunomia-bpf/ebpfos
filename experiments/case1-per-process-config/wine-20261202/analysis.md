@@ -4,6 +4,8 @@ Question: run a Windows program that accesses memory below the machine's mmap_mi
 
 Setup: kernel c6426300d8; retained Native at /workspaces/store/trees/edit-loop-native/inputs/native.bzImage. Wine is a distribution userland dependency in a workload data volume produced by tools.kvm_guest.data_disk. No boot image or kernel is built. The comparison is Native and Native plus the existing cap_mmap_addr component. The planned cohort is seven boots per arm, once, after a real application preflight.
 
+Preparation observations before job3419:
+
 | Observed item | Value |
 |---|---:|
 | Ubuntu wine64 archive candidate | 9.0~repack-4build3 |
@@ -51,3 +53,17 @@ python3 -m tools.eval.scopes.runner --tree /workspaces/store/trees/edit-loop-nat
 ```
 
 The cohort uses the same command with `--boots 7` and a new raw directory `results/case1-wine-20261202-cohort`. Each cohort arm runs once. Its boot rows contain application exit/output checks, peer address/result/errno, publication/restoration entries and the loader's tier counts.
+
+
+## Preflight job3419
+
+Code81c4515c18, trial1796212836883989560, worker returncode0. Both boot rows record `RuntimeError: run guest incomplete`. Their raw directories and exception text are retained in [preflight-3419/results.csv](preflight-3419/results.csv); the two serial transcripts are beside it. No boot is removed.
+
+| Arm | Boots attempted | Console inactivity seconds | Recovered application JSON files | Recovered peer JSON files | Recovered publication JSON files |
+|---|---:|---:|---:|---:|---:|
+| machine-off | 1 | 600 | 0 | 0 | 0 |
+| process-on | 1 | 600 | 0 | 0 | 0 |
+
+Each serial transcript prints CASE_REALTIME_START followed by `guest console inactive for 600s`. Program exit/output, peer mmap and publication/restoration/tier fields are absent from the recovered files; no zeros are substituted for those fields.
+
+Host readelf observation on the retained input's usr/bin/python3.12: ELF Type EXEC, first LOAD virtual address0x400000. The job3419 launch command sets8388608 before invoking setpriv followed by Python. The next preflight moves the uid change into the loaded Python controller: setgroups([]), setgid(65534), setuid(65534), before Wine execution or the peer mmap. Wine64 and wineserver64 are PIE executables. The application, input bytes, machine setting, component, peer request, kernel and boot image are unchanged. This is a new preflight directory; the two job3419 boot directories remain.

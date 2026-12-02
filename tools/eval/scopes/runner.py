@@ -611,8 +611,9 @@ def wine_arm(tree, raw, arm, image, disk, plan, dry_run=False):
     files['7za.exe']=Path(plan['program'])
     files['image-link']=LOADER
     files.update(staged_files(tree,json.loads((HERE/'config.json').read_text())))
-    command=('/bin/busybox chroot /guestroot /usr/bin/setpriv --reuid=65534 --regid=65534 '
-        '--clear-groups /usr/bin/python3 /wine-workload.py ')
+    # Python is ET_EXEC at4MiB in this input. Start the controller before
+    # dropping its uid; wine.guest drops uid before Wine or the peer mmap.
+    command='/bin/busybox chroot /guestroot /usr/bin/python3 /wine-workload.py '
     selected=command+'selected'
     if ARMS[arm]['bind']=='process':
         selected='/bin/busybox sh -c '+__import__('shlex').quote(
@@ -731,7 +732,7 @@ def main():
                 rows.append(row);print(json.dumps(row),flush=True)
                 fields=list(dict.fromkeys(key for item in rows for key in item))
                 with (raw/'results.csv').open('w',newline='') as stream:
-                    writer=csv.DictWriter(stream,fields);writer.writeheader();writer.writerows(rows)
+                    writer=csv.DictWriter(stream,fields,lineterminator=chr(10));writer.writeheader();writer.writerows(rows)
         return
     if args.phase == 'debug-root':
         debug_root(tree,raw,args.debug_root)

@@ -1,0 +1,3 @@
+arm,boot,raw,exception_type,exception_text
+machine-off,boot-00,/workspaces/repository/results/case1-wine-20261202-preflight/machine-off/boot-00,RuntimeError,run guest incomplete
+process-on,boot-00,/workspaces/repository/results/case1-wine-20261202-preflight/process-on/boot-00,RuntimeError,run guest incomplete

@@ -43,6 +43,8 @@ def save(name,value):
 
 
 def guest(label,address):
+    if os.getuid()==0:
+        os.setgroups([]);os.setgid(65534);os.setuid(65534)
     OUTPUT.mkdir(exist_ok=True)
     if label=='peer':
         (OUTPUT/'peer.ready').touch()
