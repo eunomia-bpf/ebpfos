@@ -9,8 +9,8 @@ exec python3 -m tools.aot.census_export \
   --accepted-census "$tree/raw/verified-census-03-filesystems-20261121T2141Z" \
   --sample-interval 10 \
   --verifier-log-level 15 \
-  --files "$tree/inputs/prepared/export/files.json" \
-  --constant-pools "$tree/inputs/prepared/pools.json" \
+  --files "$tree/raw/options-fs-inputs-20261202/files.json" \
+  --constant-pools "$tree/raw/options-fs-inputs-20261202/pools.json" \
   --driver "$tree/inputs/exporter/image_export" \
   --kernel-image "$tree/inputs/native.bzImage" \
   --run "$out/guests" \
