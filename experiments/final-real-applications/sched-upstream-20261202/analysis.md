@@ -159,3 +159,36 @@ The 3407 counts and tier distinctions above are unchanged. applications.csv reta
 ## Producer definition records
 
 The proposed translation unit produced 126 lowering records in raw/sched-upstream/component-v7.2/component/compiled/compilation.json, with stage counts {"compiled": 126}. That file retains each definition name and its producer result. The bound entry list has 64 entries and 64 unique targets; package/functions.tsv has 64 member rows. These are distinct stages from the 614 requested names in config.json. The final Native-bound package has 62 text targets and 0 operations-table rows. Actual 3407 loading/publication numbers, including the trusted execution tier, are recorded separately above.
+
+
+## Subset runs
+
+Code: 2eb4cb886a50fed61cfa9ddcb01e21136f7cbae7. Kernel c6426300d83284b1a41d6fc039ca20944912e017, Native image and workload disk unchanged. Each queued run used applications.py subset, the existing four-window controller and service setup, with finite clients instead of measured clients. Window order: a Native, b machine-wide component, c component for /sys/fs/cgroup/nginx-wakeup, d Native. The generated controller segment is 70 seconds (5 + 40 + 25); the earlier description of 75 seconds above does not match the generated command. No application throughput or latency is measured by these checks.
+
+Only image.tsv and functions.tsv rows are filtered. Both non-text members, cpu_util and update_cfs_rq_load_avg, remain in every package. operations.tsv has 0 rows and retains the source bytes. The two 62-target packages have image.tsv, functions.tsv and operations.tsv byte-identical to the existing source package. All eight host prepare-only commands returned 0 before submission, with 0 live-entry refusals.
+
+Raw root S = /workspaces/store/trees/edit-loop-native/raw/sched-upstream/subset-runs. Each subset directory holds subset.json, subset-result.json, run-serial.log.gz and exported run/ files. S/submissions.jsonl retains every job's request, trial path and function names. The diagnostic expression applied to the full QEMU transcript is WARNING: / BUG: / Oops: / Kernel panic; the Redis user-process overcommit message is excluded.
+
+| Job | Subset | Text targets | Published/restored entries | Loaded verified/trusted | Queue/loader rc | RT_COMPONENT_COMPLETE count | Serial diagnostic lines | Serial bytes |
+|---|---|---:|---:|---:|---|---:|---:|---:|
+| 3409 | half-0 | 31 | 31/31 | 0/33 | 0/0 | 1 | 0 | 63349 |
+| 3410 | half-1 | 31 | 31/31 | 0/33 | 0/0 | 1 | 0 | 63089 |
+| 3411 | half-0-0 | 15 | 15/15 | 0/17 | 0/0 | 1 | 0 | 47909 |
+| 3412 | half-0-1 | 16 | 16/16 | 0/18 | 0/0 | 1 | 0 | 47289 |
+| 3413 | half-1-0 | 15 | 15/15 | 0/17 | 0/0 | 1 | 0 | 49565 |
+| 3414 | half-1-1 | 16 | 16/16 | 0/18 | 0/0 | 1 | 0 | 47477 |
+| 3415 | full-0 | 62 | 62/62 | 0/64 | 0/0 | 1 | 0 | 95262 |
+| 3416 | full-1 | 62 | 62/62 | 0/64 | 0/0 | 1 | 0 | 95178 |
+
+For every job and each of its four windows (32 windows total): PostgreSQL completed/errors 20/0, HTTP 20/0, Redis 40/0; client rc PG/HTTP/Redis 0/0/0; window launch rc 0; pg_amcheck rc 0; nginx byte comparison rc 0; Redis checked/bad 20/0 and DBSIZE 20. Guest launch rc 0, publication/restoration errors 0/0 and ended-before-window-finished count 0 in every run. Loaded trusted/compat execution supplies isolation, not static verification.
+
+Function sets (lexicographic split):
+
+- half-0-0: `__dequeue_entity`, `__enqueue_entity`, `__update_idle_core`, `active_load_balance_cpu_stop`, `arch_asym_cpu_priority`, `attach_entity_load_avg`, `avg_vruntime`, `can_migrate_task`, `choose_idle_cpu`, `dequeue_entities`, `dequeue_task_fair`, `detach_entity_load_avg`, `detach_task`, `enqueue_task_fair`, `entity_lag`.
+- half-0-1: `fair_server_pick_task`, `get_rr_interval_fair`, `hrtick_start_fair`, `migrate_task_rq_fair`, `min_vruntime_cb_rotate`, `need_active_balance`, `pick_next_entity`, `pick_next_task_fair`, `pick_task_fair`, `place_entity`, `post_init_entity_util_avg`, `preempt_sync`, `print_cfs_stats`, `prio_changed_fair`, `put_prev_task_fair`, `remove_entity_load_avg`.
+- half-1-0: `requeue_delayed_entity`, `reweight_task_fair`, `rq_offline_fair`, `rq_online_fair`, `sched_balance_find_dst_cpu`, `sched_balance_rq`, `sched_balance_trigger`, `sched_use_asym_prio`, `select_idle_core`, `select_task_rq_fair`, `set_cpus_allowed_fair`, `set_next_buddy`, `set_next_task_fair`, `set_task_max_allowed_capacity`, `switched_from_fair`.
+- half-1-1: `switched_to_fair`, `switching_from_fair`, `task_dead_fair`, `task_fork_fair`, `task_tick_fair`, `update_curr`, `update_curr_fair`, `update_deadline`, `update_group_capacity`, `update_load_avg`, `update_protect_slice`, `update_se`, `vruntime_eligible`, `wakeup_preempt_fair`, `yield_task_fair`, `yield_to_task_fair`.
+
+3409 half-0 = half-0-0 union half-0-1. 3410 half-1 = half-1-0 union half-1-1. 3415 full-0 and 3416 full-1 each contain all four listed sets, 62 text targets, 64 image rows and 64 function rows; omitted functions: 0.
+
+Eight runs emitted completion markers; halt count 0. No function or small group was isolated. Job 3408 on ffa93e945688919e9201e121dcd297a8446fc69a remains recorded above with 1 BUG, 1 Oops and 1 Kernel panic line, no completion marker and no exported application windows. The coordinator subsequently requested one timed four-window cohort using the complete package after these eight check runs; the original 3408 output and all eight check outputs remain.
