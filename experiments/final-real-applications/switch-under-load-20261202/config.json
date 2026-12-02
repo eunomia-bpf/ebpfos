@@ -5,7 +5,7 @@
   "applications": "/workspaces/store/apps/static",
   "component": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2",
   "component_reference_job": 3417,
-  "main_image": "aot",
+  "main_image": "native",
   "native_memory_image": "native",
   "switches": 200,
   "switch_interval_seconds": 2,
@@ -34,5 +34,9 @@
     "redis": "upstream first-read latency; monotonic completion timestamp is recorded separately",
     "wrk": "upstream per-connection response-complete latency; pipeline 1",
     "postgres": "upstream pgbench transaction latency"
-  }
+  },
+  "cohort_arm": "native-component",
+  "guest_vcpus": 4,
+  "guest_memory_mib": 6144,
+  "first_switch_offset_seconds": 5
 }

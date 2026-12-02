@@ -7,24 +7,33 @@ No application cohort has been submitted at this preparation step.
 
 ## Inputs and comparison
 
-Kernel c6426300d83284b1a41d6fc039ca20944912e017 remains frozen. The main
-observation targets inputs/aot.bzImage in the existing edit-loop-native tree.
-Its fair component is the complete v7.2 component from job 3417, rebound from
-the retained producer output to inputs/aot.vmlinux by bind_koperations and
-packed by runtime.link.image. There is no kernel, image, verifier or Native
-build. The Native memory comparison uses the same application's observed
-clients and the frozen inputs/native.bzImage in one separate boot.
+Kernel c6426300d83284b1a41d6fc039ca20944912e017 remains frozen. Both arms
+boot inputs/native.bzImage in the existing edit-loop-native tree, as required
+by Native versus Native plus the component. The native arm loads no experiment
+component. The native-component arm uses the complete original Native package
+from job 3417 and the original Native M10 A/B packages. The existing Native
+map_create dependency component remains in that arm. There is no kernel,
+image, verifier or Native build.
 
+Job 3424 returned 0. Its two client compilations returned 0/0; its AOT
+component preparation retained 64 records, including 62 text entries and
+64 IR inputs. preparation-3424.json preserves that receipt and output,
+including reported source commit 08f0b24c4a01bff9a5eb672794f2339190437ada.
+The initial AOT choice was an agent assumption; the task explicitly asks for
+Native versus Native plus component. The AOT binding remains recorded but is
+not used by this cohort. prepare.py now locates the existing Native package;
+it no longer rebinds a component.
 This is supporting evidence for the question of what running applications
 observe during a switch. Existing 87 ms publication and 4,000-switch records
 do not contain this concurrent application time series. Results can supply
 application pause distributions and memory deltas, or leave those quantities
 unrecorded when the guest/client output is absent. No paper is edited.
 
-The planned cohort is one guest with PostgreSQL pgbench, Redis SET/GET through
+The planned component cohort is one guest with PostgreSQL pgbench, Redis SET/GET through
 independent redis-benchmark processes, and nginx through wrk. The target is
 200 alternating publication/restoration boundaries at 2 s absolute monotonic
-deadlines, within a 410 s measured window. Requests are assigned by completion
+deadlines from second 5 through second 403, within a 410 s measured window.
+Both boots use four vCPUs, 6144 MiB and the same application client configuration. Requests are assigned by completion
 time to transition brackets expanded by 100 ms on both sides, or to the
 complement. Overlapping switch windows form a union for pooled statistics;
 per-switch rows retain their own denominators. Throughput bins are 100 ms.
@@ -37,8 +46,10 @@ boot supplies the no-component memory observation.
 prepare.py adds observations to upstream Redis 7.2.5 and wrk 4.2.0 sources in
 the existing shared application build trees. Existing source files and
 standard client binaries are not overwritten. Only the observed client
-translation units and their executable targets are added. Both image arms
-must use these same binaries, with pipeline 1.
+translation units and their executable targets are added. Both Native arms
+use these same binaries, with pipeline 1. Each thread writes records of at
+most 4096 buffered bytes to a shared client log FD. The parent streams that
+pipe through gzip; the gzip status and client status are separate observations.
 
 Each completed Redis reply records its upstream first-read latency plus a
 separate CLOCK_MONOTONIC completion timestamp and reply error flag. An error
@@ -85,18 +96,65 @@ The existing M10 checker observes the instrumented filemap_splice_read /
 splice_folio_into_pipe pair. Running that existing checker during the same
 applications can report its observed operation/mixed/unfinished/loss counts;
 it cannot establish that every scheduler operation uses one version. Policy
-update counts alone are not operation version checks. The guest runner and
-choice of an observable check still need to be completed before submission.
+update counts alone are not operation version checks. The guest adapter reuses the existing A/B packages and controller, followed
+by the existing standalone switch_records.py reader. It creates no probe
+workload. Its M10 window starts at second 5 and uses 2000 cycles with 20 ms
+holds, as in the original 4000-update checks.
 
-Next: inspect the queued preparation receipt and actual client/component
-outputs; complete the concurrent runner adapter, barrier, absolute switch
-deadlines, pgbench clock join and original M10 collection. Record MemTotal,
-MemAvailable, Slab and VmallocUsed before load, after load before selection,
-after selection and after restoration; record actual JIT code and data-map
-sizes separately from memlock. Keep serial WARNING/BUG/Oops lines verbatim.
-Pass the guest host-side prepare-only path, commit and push its code/config,
-then submit the single measured cohort and the one Native memory boot.
+## Runner and host preparation
 
-## Queued preparation
+run.py reuses ext4_together.py's application setup, file staging, map_create
+dependency wrapper and KVM executor. guest.py supplies the common client
+barrier and absolute update schedule through the existing entry_segments
+staging/retention/teardown implementation. PostgreSQL uses the default
+TPC-B-like transaction (no -S), matching job 3417. Redis SET and GET are
+separate standard benchmark processes. All client processes record actual
+spawn/completion clocks and return codes.
 
-Code/configuration commit dbdfcc12bac552718f99be65f5fa4ff94610c4f4 was pushed before job 3424 was submitted. Command: python3 experiments/final-real-applications/switch-under-load-20261202/prepare.py. Receipt: /workspaces/store/queue/job-3424/trials/1796220064469668144/receipt.json. This job compiles the observed clients and binds/packs the retained fair component for AOT. It starts zero guests. Continue from its receipt and preparation outputs before completing the guest runner.
+The frozen source kernel/kernel/ebpfos/kernel_rule.c:111 snapshots each
+rule's generation and evaluates its own program; rule_views at line 210
+collects all selected views before ebpfos_ptview_compose. The fair and M10
+target sets are disjoint. This source observation does not substitute for
+the guest's link/update return codes. The generated nginx configuration
+uses sendfile on and serves the existing 4096-byte page. M10's actual
+complete/mixture/unfinished/loss counts remain to be recorded.
+
+summarize.py retains each client's raw requests, all 100 ms bins, one
+percentile row per actual switch window, pooled near/away distributions,
+client/gzip statuses, official benchmark output counts, all transition
+durations and lateness, and memory fields. PostgreSQL completion clocks
+join pgbench wall timestamps to bracketed wall/monotonic samples by linear
+interpolation; bracket widths remain in the raw evidence. Requests outside
+the common interval remain raw and are separately counted. No missing
+latency is filled in.
+
+The memory records distinguish warmed applications before load, M10 loaded
+before fair load, loaded graph before first selection, before/after each
+of 200 updates, application completion and inventories after restoration.
+Native retains 200 corresponding memory/clock boundary observations with
+zero policy updates. JIT bytes, ELF SHF_ALLOC code/data, map logical payload
+capacity and memlock are separate fields. Fair, M10 A/B and map_create ELF
+sizes are recorded separately; shared objects are not summed across packages.
+
+| Host invocation | Arm | Files | Shell rc | vCPUs | MiB | Planned seconds | Guest boots |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 27-native.sh | native | 1541 | 0 | 4 | 6144 | 410 | 0 |
+| 27-native.sh | native-component | 1547 | 0 | 4 | 6144 | 410 | 0 |
+| 29-read.sh | native | 1541 | 0 | 4 | 6144 | 410 | 0 |
+| 29-read.sh | native-component | 1547 | 0 | 4 | 6144 | 410 | 0 |
+
+The fresh plan reviewer identified graph composition, the actual nginx
+sendfile path, clock bracket retention, separate gzip/client statuses,
+unfinished operations and memory accounting as execution concerns. The
+source and generated-configuration observations above address the setup;
+the guest must still supply its actual counts. Compat/trusted execution
+supplies isolation, not static verification. Finite M10 observations do
+not establish a universal scheduler consistency or callback-inheritance proof.
+
+Next: commit and push these scripts, rebuild only the observed clients for
+the streaming FD, pass host prepare-only, then submit one KVM job containing
+the single Native memory boot followed by the single Native-plus-component
+cohort. Run no second cohort. Keep raw output under the configured persistent
+root, and commit the resulting tables after the queued job is resumed.
+
+The 200 publication/restoration durations are policy-update syscall brackets on a resident graph. The initial loader receipt records its separate bootstrap load. Neither duration is an all-CPU quiescent pause measurement; the client traces provide the application observations.

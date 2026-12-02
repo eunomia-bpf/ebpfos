@@ -1,6 +1,6 @@
-"""Prepare observed upstream clients and bind the retained fair component to AOT.
+"""Prepare observed upstream clients and locate the retained Native fair component.
 
-Only application objects and component objects are compiled. The existing
+Only application client objects are compiled. The existing
 application build trees, source producer outputs, binding and packing are reused.
 No guest, kernel build, image build or performance run is performed here.
 """
@@ -74,6 +74,8 @@ redis-benchmark-switchpause.o: redis-benchmark-switchpause.c
 obj/wrk-switchpause.o: src/wrk-switchpause.c
 \t$(CC) $(CFLAGS) -Isrc -c -o $@ $<
 '''
+    redis_mk = redis_mk.replace('redis-benchmark-switchpause.c\n', 'redis-benchmark-switchpause.c ' + str(HERE/'request_log.h') + '\n')
+    wrk_mk = wrk_mk.replace('src/wrk-switchpause.c\n', 'src/wrk-switchpause.c ' + str(HERE/'request_log.h') + '\n')
     inputs = [(redis / 'redis-benchmark-switchpause.c', redis_changed),
               (wrk / 'src/wrk-switchpause.c', wrk_changed),
               (redis / 'switchpause.mk', redis_mk), (wrk / 'switchpause.mk', wrk_mk)]
@@ -106,39 +108,16 @@ obj/wrk-switchpause.o: src/wrk-switchpause.c
 
 
 def component_inputs(cfg, dry_run):
-    from tools.aot.bind_koperations import TargetBindings, prepare as bind
-    from runtime.link.image import prepare as package
-    tree = Path(cfg['tree'])
-    source = Path(cfg['component'])
-    out = Path(cfg['raw']) / 'component-aot'
-    entries = json.loads((source / 'component/prepared/entries.json').read_text())
-    targets = json.loads((source / 'bound/entries.json').read_text())
-    wanted = {(e['target'], e['program']) for e in targets}
-    entries = [e for e in entries if (e['target'], e['program']) in wanted]
-    observed = {(e['target'], e['program']) for e in entries}
-    if observed != wanted:
-        raise ValueError('retained producer entries missing: ' + str(sorted(wanted - observed)))
-    image = tree / 'inputs/aot.vmlinux'
+    package = Path(cfg['component']) / 'package'
+    entries = json.loads((package/'entries.json').read_text())
+    files = json.loads((package/'files.json').read_text())
+    for source in files.values():
+        Path(source).stat()
+    image = Path(cfg['tree']) / 'inputs/native.vmlinux'
     image.stat()
-    # Binding consumes each existing load.bc; restoring compression does not
-    # compile another frontend unit or copy a kernel source tree.
-    irs = sorted({Path(e.get('load_ir') or e.get('ir') or str(Path(e['object']).parent / 'load.bc')) for e in entries})
-    for path in irs:
-        if not path.exists() and not path.with_name(path.name + '.gz').exists():
-            raise FileNotFoundError(path)
-    info = dict(image=str(image), source=str(source), entries=len(entries),
-                text_entries=sum(e.get('text_target', True) for e in entries), retained_ir_files=len(irs), out=str(out))
-    if dry_run: return info
-    # The binding API restores the IR and object inputs through its existing
-    # retained-output machinery, and packs the resulting component normally.
-    resolver = TargetBindings(image, census=tree / 'compiler/census-unit', ids=tree / 'compiler/koperation-ids')
-    originals = json.loads((source / 'component/original/prepared/entries.json').read_text())
-    bind(entries, resolver, out / 'bound', codegen=tree / 'compiler/bpf-codegen',
-         bind_pools=True, original_entries=originals, jobs=len(os.sched_getaffinity(0)))
-    bound = json.loads((out / 'bound/entries.json').read_text())
-    package(bound, out / 'package', native_image=image, pack_objects=True)
-    (out / 'package/entries.json').write_text(json.dumps(bound, indent=2) + '\n')
-    return info
+    return dict(image=str(image), source=str(package), entries=len(entries),
+                text_entries=sum(e.get('text_target', True) for e in entries),
+                existing_package=True, component_build=False)
 
 
 def main():

@@ -1,0 +1,77 @@
+{
+  "receipt": {
+    "job": "3424",
+    "key": "job-3424",
+    "snapshot": null,
+    "task": "switchpause",
+    "queue": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-3424/trials/1796220064469668144/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "heavy",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-12-02T14:01:05.072304217Z",
+          "start": "2026-12-02T14:01:05.203031338Z",
+          "end": "2026-12-02T14:01:26.273384626Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1796220086.7045457,
+    "returncode": 0
+  },
+  "prepared": {
+    "dry_run": false,
+    "guest": false,
+    "image_build": false,
+    "clients": [
+      {
+        "client": "redis",
+        "cwd": "/workspaces/store/apps/static/_build/redis-7.2.5/src",
+        "command": [
+          "make",
+          "-f",
+          "Makefile",
+          "-f",
+          "switchpause.mk",
+          "-j16",
+          "MALLOC=libc",
+          "CFLAGS=-isystem /workspaces/store/apps/static/_build/uapi",
+          "LDFLAGS=-static -no-pie",
+          "redis-benchmark-switchpause"
+        ],
+        "returncode": 0
+      },
+      {
+        "client": "wrk",
+        "cwd": "/workspaces/store/apps/static/_build/wrk-4.2.0",
+        "command": [
+          "make",
+          "-f",
+          "Makefile",
+          "-f",
+          "switchpause.mk",
+          "-j16",
+          "VER=4.2.0",
+          "wrk-switchpause"
+        ],
+        "returncode": 0
+      }
+    ],
+    "binaries": {
+      "redis-benchmark": "/workspaces/store/apps/static/_build/redis-7.2.5/src/redis-benchmark-switchpause",
+      "wrk": "/workspaces/store/apps/static/_build/wrk-4.2.0/wrk-switchpause"
+    },
+    "component": {
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+      "source": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2",
+      "entries": 64,
+      "text_entries": 62,
+      "retained_ir_files": 64,
+      "out": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/component-aot"
+    },
+    "code_commit": "08f0b24c4a01bff9a5eb672794f2339190437ada",
+    "raw": "/workspaces/store/trees/edit-loop-native/raw/switch-under-load-20261202/preparation/1796220065313148456"
+  }
+}
