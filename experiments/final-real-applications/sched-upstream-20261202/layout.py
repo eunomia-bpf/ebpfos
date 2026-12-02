@@ -85,8 +85,8 @@ def main():
         (a.out/(label+'.txt')).write_text(q.stdout)
         (a.out/(label+'.stderr')).write_text(q.stderr)
         return dict(label=label,returncode=q.returncode,command=cmd)
-    tasks = [(n,a.tree/'inputs/native.vmlinux',n,'btf') for n in ['rq','dl_rq','cfs_rq','sched_entity','sched_class']]
-    tasks += [(n,obj,n,'dwarf') for n in ['rq','dl_rq','release_rq','release_dl_rq']]
+    tasks = [('image-'+n,a.tree/'inputs/native.vmlinux',n,'btf') for n in ['rq','dl_rq','cfs_rq','sched_entity','sched_class']]
+    tasks += [('probe-'+n,obj,n,'dwarf') for n in ['rq','dl_rq','release_rq','release_dl_rq']]
     record['dumps'] = list(ThreadPoolExecutor().map(dump,tasks))
     (a.out/'result.json').write_text(json.dumps(record,indent=2)+'\n')
     print(json.dumps(dict(release=a.release,compile_rc=proc.returncode,dumps=record['dumps'])))
