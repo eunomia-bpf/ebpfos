@@ -1,5 +1,6 @@
-"""Untimed application checks, then the shared four-window application runner."""
+"""Application checks and four-window cohorts with optional text-target subsets."""
 import argparse
+import gzip
 import importlib.util
 import json
 from pathlib import Path
@@ -112,13 +113,50 @@ def correctness_report(a):
     return result['ready_for_cohort']
 
 
+def subset_report(a):
+    run=a.out/'run'
+    read=lambda name:shared.pg.read(run,name).strip()
+    transcript=a.out/'run-serial.log.gz'
+    serial=gzip.decompress(transcript.read_bytes()).decode(errors='replace') if transcript.exists() else (a.out/'serial.log').read_text(errors='replace')
+    diagnostics=[line for line in serial.splitlines() if re.search(r'\b(?:WARNING:|BUG:|Oops:|Kernel panic)',line)]
+    windows={}
+    for w in shared.LETTERS:
+        pgtext=read(w+'/postgres.txt')
+        done=re.search(r'number of transactions actually processed:\s*(\d+)',pgtext)
+        failed=re.search(r'number of failed transactions:\s*(\d+)',pgtext)
+        windows[w]=dict(postgres=[int(done[1]),int(failed[1])] if done and failed else None,
+            nginx=read(w+'/nginx-counts').split() or None,redis=read(w+'/redis-counts').split() or None,
+            client_rc={n:read(w+'/'+n+'.rc') or None for n in ('postgres','nginx','redis')},
+            launch_rc=read(w+'/launch.rc') or None,pg_amcheck_rc=read(w+'/pg-check.rc') or None,
+            nginx_bytes_rc=read(w+'/nginx-bytes.rc') or None,
+            redis_values_checked_bad=read(w+'/redis-values.txt').split() or None,
+            redis_dbsize=read(w+'/redis-dbsize.txt') or None,
+            ended_before_window_finished=bool(read(w+'/ended-before-window-finished')))
+    result=dict(subset=json.loads((a.out/'subset.json').read_text()),
+        complete='RT_COMPONENT_COMPLETE' in serial,serial_diagnostic_lines=len(diagnostics),
+        serial_diagnostics=diagnostics,windows=windows,loader_rc=read('loader.rc') or None,
+        launch_rc=read('launch.rc') or None,publication=shared.jread(run,'tx-1-1.json'),
+        controller=shared.jread(run,'segment-controller.json'),retained=shared.jread(run,'retained-version.json'),
+        markers=read('markers-final.txt').splitlines())
+    (a.out/'subset-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps(result),flush=True)
+    return result['complete'] and result['loader_rc']=='0' and all(
+        r['launch_rc']=='0' and r['pg_amcheck_rc']=='0' and r['nginx_bytes_rc']=='0'
+        and all(v=='0' for v in r['client_rc'].values())
+        and all(r[n] and int(r[n][0])>0 and int(r[n][1])==0 for n in ('postgres','nginx','redis'))
+        for r in windows.values())
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('phase',choices=('correctness','cohort'))
+    p.add_argument('phase',choices=('correctness','cohort','subset'))
     p.add_argument('--prepare-only',action='store_true')
     p.add_argument('--summarize',action='store_true')
     p.add_argument('--out',type=Path)
+    p.add_argument('--functions',nargs='+',help='text targets retained from the existing package')
     args=p.parse_args()
+    if args.phase=='subset' and (not args.functions or not args.out):p.error('subset needs --functions and --out')
+    if args.functions and (not args.out or args.phase=='correctness'):p.error('--functions needs --out and subset/cohort')
     cfg=json.loads((HERE/'config.json').read_text());tree=Path(cfg['tree'])
     a=SimpleNamespace(tree=tree,out=args.out or (Path(cfg['correctness_raw']) if args.phase=='correctness' else Path(cfg['raw'])/args.phase),
         package=Path(cfg['component_raw'])/'package',
@@ -135,6 +173,22 @@ def main():
         # loader's operations parser treats that as a row. Preserve zero rows.
         operations=Path(mapped['operations.tsv'])
         if not operations.read_text().strip():operations.write_text('')
+        if args.functions:
+            targets={e['target'] for e in entries if e.get('text_target',True)}
+            selected=set(args.functions)
+            unknown=selected-targets
+            if unknown:raise ValueError('Unknown text targets: '+', '.join(sorted(unknown)))
+            image=Path(mapped['image.tsv'])
+            rows=image.read_text().splitlines()
+            kept=[r for r in rows if r.split('\t')[1] not in targets-selected]
+            objects={r.split('\t')[0] for r in kept}
+            image.write_text('\n'.join(kept)+'\n')
+            functions=Path(mapped['functions.tsv'])
+            members=[r for r in functions.read_text().splitlines() if r.split('\t')[1] in objects]
+            functions.write_text('\n'.join(members)+'\n')
+            (a.out/'subset.json').write_text(json.dumps(dict(functions=sorted(selected),
+                omitted=sorted(targets-selected),text_targets=len(selected),image_rows=len(kept),
+                function_rows=len(members),operations_rows=len(Path(mapped['operations.tsv']).read_text().splitlines())),indent=2)+'\n')
         return mapped
     shared.live_package=live_package
     original_script=shared.guest_script
@@ -142,10 +196,16 @@ def main():
         shared.guest_script=correctness_script
     else:
         def cohort_script(a,files):
-            return original_script(a,files).replace('ext4/upstream-native-2470','fair/v7.2-frozen-8384aa133a')
+            script=original_script(a,files).replace('ext4/upstream-native-2470','fair/v7.2-frozen-8384aa133a')
+            if args.phase=='subset':
+                sql=a.out/'correctness.sql';sql.write_text('SELECT 1 / (count(*) = 100000)::integer FROM pgbench_accounts;\n')
+                files['correctness.sql']=sql
+                Path(files['win.sh']).write_text(CHECK)
+                subprocess.run(['sh','-n',str(files['win.sh'])],check=True)
+            return script
         shared.guest_script=cohort_script
     if args.summarize:
-        ok=correctness_report(a) if args.phase=='correctness' else shared.report(a)
+        ok=correctness_report(a) if args.phase=='correctness' else subset_report(a) if args.phase=='subset' else shared.report(a)
         if not ok:raise SystemExit(1)
         return
     files,script=shared.prepare(a)
@@ -158,11 +218,15 @@ def main():
         if not check['ready_for_cohort']:raise RuntimeError('Recorded correctness checks are not complete')
     extra=[o.replace('readonly=on','snapshot=on') for o in shared.disk_args(a.disk)]
     with (a.out/'serial.log').open('wb') as serial:
-        shared.execute(a.tree,a.out,'native',dict(host_cpus=[0,1,2,3],threads=4,
-            guest_memory_mib=2048,extra_qemu_args=extra),a.seconds if args.phase=='cohort' else 0,
-            files,script,sampled=False,timeout_seconds=2400,
-            serial_observer=lambda process,data:serial.write(data))
-    ok=correctness_report(a) if args.phase=='correctness' else shared.report(a)
+        try:
+            shared.execute(a.tree,a.out,'native',dict(host_cpus=[0,1,2,3],threads=4,
+                guest_memory_mib=2048,extra_qemu_args=extra),a.seconds if args.phase=='cohort' else 0,
+                files,script,sampled=False,timeout_seconds=2400,
+                serial_observer=lambda process,data:serial.write(data))
+        finally:
+            serial.flush()
+            if args.phase=='subset':subset_ok=subset_report(a)
+    ok=correctness_report(a) if args.phase=='correctness' else subset_ok if args.phase=='subset' else shared.report(a)
     if args.phase=='cohort':
         result=json.loads((a.out/'ext4-result.json').read_text())
         serial=(a.out/'serial.log').read_text(errors='replace')
