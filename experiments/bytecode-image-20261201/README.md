@@ -83,3 +83,28 @@ Raw output: edit-loop-native/raw/bytecode-image-3391-20261201.
 ## Job 3398: whole-image run after the loader change
 
 Submitted 2026-12-01 21:06:55 UTC as `publish-image.sh BUNDLE PLAN WORK` (this folder; the command of job 3309: `ebpfos vm --image native --memory 7168 --idle-timeout 3600 --publish-image PLAN --command 'sh image-check.sh'`), repository commit 7edd9db32f, bundle rootfs with the loader of commit dc19d9cd1d, same plan as 3309.
+
+## Job 3398: whole image with the verifier load in a disposable child (loader dc19d9cd1d, repository 7edd9db32f)
+
+Same command and plan as 3309; guest 7,168 MiB configured (8,192 MiB reserved on the host, peak host RSS 7,808,092 KiB). Start 2026-12-01 21:07:31 UTC.
+
+| Shard | Seconds since boot at shard end | MemAvailable kB | Slab kB |
+|---|---:|---:|---:|
+| 000 | 2,817.80 | 5,664,088 | 138,656 |
+| 001 | 5,849.70 | 5,198,552 | 204,268 |
+| 002 | 8,304.70 | 5,068,840 | 271,372 |
+| 003 | 11,522.27 | 4,619,888 | 338,220 |
+| 004 | 14,573.66 | 4,125,368 | 404,272 |
+| 005 | 17,584.21 | 3,930,196 | 474,732 |
+| 006 | 20,933.97 | 3,527,864 | 545,316 |
+| 007 | 24,127.86 | 3,229,244 | 619,760 |
+| 008 | 27,110.10 | 2,920,548 | 691,248 |
+| 009 | 29,729.36 | 2,487,188 | 759,296 |
+| 010 | 32,184.16 | 2,068,360 | 824,172 |
+| 011 | 34,980.18 | 1,464,176 | 933,288 |
+| 012 | 37,379.15 | 903,452 | 1,043,940 |
+| 013 | 39,149.47 | 275,976 | 1,157,064 |
+| 014 | 39,821.66 | 63,960 | 1,209,736 |
+| 015 | 40,193.36 | 61,624 | 1,230,352 |
+
+After shard 015 the guest serial log records "Kernel panic - not syncing: System is deadlocked on memory"; the command reports "vm guest incomplete" and returns 1 (queue entry result 0). Shards 016-018, the restore step, hello and Redis did not run in this job. Raw: /workspaces/.agent-state/ebpfos-lanes/bytecode/pub.log and pub-out/.

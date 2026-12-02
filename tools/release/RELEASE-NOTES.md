@@ -123,3 +123,5 @@ BusyBox (GPL-2.0), Python 3.12 and clang/LLVM 18 from Ubuntu; their sources come
 
 Build the pinned kernel with `configs/isolation-kernel.config` and the toolchain in
 `.devcontainer/Dockerfile`, then follow `tools/aot/README.md` (`make kernel-image RUNG=04-isolation`).
+
+Bytecode whole image, job 3398 (loader verifying in a disposable child, dc19d9cd1d): shards 000-015 published in 40,193.36 s; guest MemAvailable 5,664,088 kB after shard 000 and 61,624 kB after shard 015 (Slab 138,656 to 1,230,352 kB); the guest then logged "Kernel panic - not syncing: System is deadlocked on memory" and the command returned 1. Details: experiments/bytecode-image-20261201/README.md.
