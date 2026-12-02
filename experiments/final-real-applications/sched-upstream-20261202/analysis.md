@@ -2,7 +2,7 @@
 
 Task sched-upstream, paper item 1. The requested comparison is a complete upstream fair class replacing the frozen Native implementation while PostgreSQL, Redis and nginx remain running, followed by one original / machine-wide / service-cgroup / original cohort. Step 1 says to record an exact layout difference and stop when the selected release does not keep the image's run-queue and sched_entity layouts. The initial run stopped there; the coordinator subsequently authorized the frozen-header adaptation recorded in [adaptations.md](adaptations.md).
 
-Frozen kernel: c6426300d83284b1a41d6fc039ca20944912e017, Linux 7.1.8. Image: /workspaces/store/trees/edit-loop-native/inputs/native.vmlinux. No kernel, image, verifier, loader or producer was changed. No component was produced, no guest was started and no timing cohort was submitted. Definitions, entry links, operation tables, tiers, publication/restoration errors and application numbers have not been measured for a scheduler component.
+Frozen kernel: c6426300d83284b1a41d6fc039ca20944912e017, Linux 7.1.8. Image: /workspaces/store/trees/edit-loop-native/inputs/native.vmlinux. No kernel, image, verifier, loader or producer was changed. At the initial layout stop, no component had been produced, no guest had been started and no timing cohort had been submitted. The later component and correctness work is recorded under the coordinator continuation and adaptations.md.
 
 ## Release source observations
 
@@ -68,7 +68,7 @@ python3 experiments/final-real-applications/sched-upstream-20261202/layout.py \
 
 Use --prepare-only for the host preparation command; --release v7.2 selects the other examined declaration set. preparation.json records the complete compiler command, source URLs, kernel commit and build flags. result.json records every pahole command and return code. Source declarations and all layout text remain in each raw directory; results.csv carries each numeric comparison with code commit and host-shell job identity.
 
-## Boundary and next step
+## Initial layout boundary
 
 The requested unchanged-layout condition is not met by the examined v7.2-rc1/v7.2 rq declarations. The examined v7.1 stable successors have identical fair.c. Work stops at step 1 as requested. Steps 2–4, whole-fair component production, live_entries.py target acceptance, guest correctness and the four-window application cohort have not run. There is no queued job to wait for. The coordinator receives the exact layout difference; proceeding requires a different upstream candidate that keeps the frozen layouts or a revised task boundary. This record makes no claim about application effects or about every upstream release.
 
@@ -76,3 +76,12 @@ The requested unchanged-layout condition is not met by the examined v7.2-rc1/v7.
 ## Coordinator continuation: v7.2 logic with frozen layouts
 
 The coordinator authorized compiling v7.2 kernel/sched/fair.c over the frozen 7.1.8 headers, adapting only missing or changed statements and recording each one. The initial layout observations above remain. [adaptations.md](adaptations.md) lists the 11 changes, proposal line numbers, source locations and reasons. The host adapted syntax check and producer dry run each returned 0. The next operation is queued production through the existing source.py pipeline. Component, publication and application counts are pending; the four-window cohort has not been submitted.
+
+
+## Continuation checkpoint: correctness job 3407
+
+Commits 8384aa133a (complete fair.c proposal with 11 adaptations), bb4f01808b (application runner and bound metadata), bab37d8a90 (finite SQL client checks), and 5d358f6185 (zero-row operations-table staging) were committed and pushed on their exact origin/main parents. Job 3405 produced the source package, then returned 1 in the summary wrapper as recorded in adaptations.md. The package metadata follow-up records 64 entries, 62 text targets, 0 operation-table rows, 64 requested auto tiers and 0 live-entry refusals. This is not a loaded or verified-tier count.
+
+Correctness job 3406, code bab37d8a90, returned 1; publication was not attempted, image-link return -22, loaded/published/restored programs or entries 0. Before and after image-link exit, each application check group completed PostgreSQL 20, HTTP 20 and Redis 40 operations, each with 0 errors; both pg_amcheck rc were 0. Serial WARNING/BUG/Oops matches were 0. Its complete output remains at raw/sched-upstream/correctness. The global check group did not execute. adaptations.md records the blank row inserted into the empty operations table and the correction without a loader/kernel change.
+
+Host correctness and cohort preparation after the table correction each returned 0, files 1534 and live-entry refusals 0. Correctness job 3407 was submitted on 5d358f6185d003b8c4e1c6e822cd9905518095ad, trial 1796206037745949892; request command is python3 experiments/final-real-applications/sched-upstream-20261202/applications.py correctness. Its new raw directory is /workspaces/store/trees/edit-loop-native/raw/sched-upstream/correctness-2. The queue reports Running. No formal application cohort has been submitted. The next step depends on this job's publication/restoration, client and serial results; only afterward does the single planned four-window cohort run. Full commands and retained output paths are in the same record directory.
