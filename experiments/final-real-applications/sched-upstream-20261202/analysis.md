@@ -85,3 +85,18 @@ Commits 8384aa133a (complete fair.c proposal with 11 adaptations), bb4f01808b (a
 Correctness job 3406, code bab37d8a90, returned 1; publication was not attempted, image-link return -22, loaded/published/restored programs or entries 0. Before and after image-link exit, each application check group completed PostgreSQL 20, HTTP 20 and Redis 40 operations, each with 0 errors; both pg_amcheck rc were 0. Serial WARNING/BUG/Oops matches were 0. Its complete output remains at raw/sched-upstream/correctness. The global check group did not execute. adaptations.md records the blank row inserted into the empty operations table and the correction without a loader/kernel change.
 
 Host correctness and cohort preparation after the table correction each returned 0, files 1534 and live-entry refusals 0. Correctness job 3407 was submitted on 5d358f6185d003b8c4e1c6e822cd9905518095ad, trial 1796206037745949892; request command is python3 experiments/final-real-applications/sched-upstream-20261202/applications.py correctness. Its new raw directory is /workspaces/store/trees/edit-loop-native/raw/sched-upstream/correctness-2. The queue reports Running. No formal application cohort has been submitted. The next step depends on this job's publication/restoration, client and serial results; only afterward does the single planned four-window cohort run. Full commands and retained output paths are in the same record directory.
+
+
+## Correctness job 3407: recorded checks
+
+Code 5d358f6185d003b8c4e1c6e822cd9905518095ad; job 3407; trial 1796206037745949892; raw /workspaces/store/trees/edit-loop-native/raw/sched-upstream/correctness-2. Queue receipt return code 0, guest launch 0, loader 0. Published/restored entries 62/62, operations 0/0, publication/restoration errors 0/0, refused 0, pipeline_bugs 0. Actual loaded tier: verified 0, trusted 64. The receipt's separate function_counts says verified 64/trusted 0; it is not the runtime loaded tier. Trusted/compat execution provides isolation and does not establish static verification.
+
+| Correctness phase | PostgreSQL completed/errors | HTTP completed/errors | Redis completed/errors | pg_amcheck rc | Client rc (PG/HTTP/Redis) |
+|---|---:|---:|---:|---:|---|
+| before publication | 20/0 | 20/0 | 40/0 | 0 | 0/0/0 |
+| published machine-wide | 20/0 | 20/0 | 40/0 | 0 | 0/0/0 |
+| restored | 20/0 | 20/0 | 40/0 | 0 | 0/0/0 |
+
+The complete serial log has 0 WARNING/BUG/Oops matches. The package's 62 text targets were accepted by live_entries.py with 0 refusals. nginx is selected for the scoped window from its completed body checks, without a rate/latency-based choice. The measured publication control interval is 35217197914 ns; final detach is 476460 ns. They are loader control intervals, not application pause measurements. Raw stdout also retains program_id_lookup results: 62 return 0 and the two non-text-only programs return -2 after detach; no retirement claim is made.
+
+The single formal cohort command is python3 experiments/final-real-applications/sched-upstream-20261202/applications.py cohort. It reuses ext4_together.py: one Native guest, 4 vCPUs, 2048 MiB, host CPUs 0–3, the existing snapshot-backed workload-data.ext4 disk, PostgreSQL/Redis/nginx servers at once, a original / b machine-wide component / c component selected for /sys/fs/cgroup/nginx-wakeup / d original. The existing runner supplies 5-second warmup and 40-second measured windows (75-second controller segments), PostgreSQL c16/j4, HTTP wrk t4/c32 and Redis 32 clients. Config, code and scripts are pushed before submission. Every output remains, and this cohort runs once.

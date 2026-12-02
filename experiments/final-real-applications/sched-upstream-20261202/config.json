@@ -6,7 +6,7 @@
     "v7.2"
   ],
   "raw": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream",
-  "stage": "v7.2 fair.c over frozen headers",
+  "stage": "single four-window cohort after correctness 3407",
   "image_build": false,
   "guest": false,
   "planned_applications": [
@@ -707,5 +707,21 @@
   ],
   "component_raw": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/component-v7.2",
   "adapted_statements_and_declarations": 11,
-  "correctness_raw": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/correctness-2"
+  "correctness_raw": "/workspaces/store/trees/edit-loop-native/raw/sched-upstream/correctness-2",
+  "correctness_job": 3407,
+  "cohort": {
+    "seconds": 40,
+    "warmup_seconds": 5,
+    "segment_seconds": 75,
+    "guest_vcpus": 4,
+    "memory_mib": 2048,
+    "host_cpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "selected_service": "nginx",
+    "selected_cgroup": "/sys/fs/cgroup/nginx-wakeup"
+  }
 }
