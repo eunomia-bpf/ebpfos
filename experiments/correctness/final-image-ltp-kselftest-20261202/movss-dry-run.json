@@ -1,0 +1,43 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "/workspaces/repository/experiments/correctness/final-image-ltp-kselftest-20261202/movss-prepare.py",
+    "dry-run"
+  ],
+  "commit": "93c5e9c2d36e1d3ee915fad597995c797f7b5e13",
+  "component": {
+    "id": "movss-native",
+    "members": [
+      "hw_breakpoint_exceptions_notify"
+    ],
+    "entry_points": [
+      "hw_breakpoint_exceptions_notify"
+    ],
+    "entry_bindings": [
+      {
+        "function": "hw_breakpoint_exceptions_notify",
+        "target": "hw_breakpoint_exceptions_notify"
+      }
+    ]
+  },
+  "source": {
+    "source_tree": "/workspaces/repository/kernel",
+    "build": "/workspaces/store/trees/edit-loop-native/build",
+    "module": "movss_native",
+    "codegen": "/workspaces/store/trees/edit-loop-native/compiler/bpf-codegen",
+    "pahole": "/workspaces/store/trees/edit-loop-native/pahole",
+    "translation_units": [
+      {
+        "source": "/workspaces/repository/kernel/arch/x86/kernel/hw_breakpoint.c",
+        "recipe": "/workspaces/store/trees/edit-loop-native/build/arch/x86/kernel/.hw_breakpoint.o.cmd"
+      }
+    ]
+  },
+  "output": "/workspaces/store/trees/edit-loop-native/inputs/correctness/final-image-20261202/movss-native",
+  "guest_runs": 0,
+  "missing": [],
+  "recipe_commands": 1,
+  "source_definitions": 1,
+  "image_build": false,
+  "guest": false
+}

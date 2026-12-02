@@ -74,3 +74,22 @@
 | Parameters and test input preparation | [config.json](config.json) |
 | Original 214-item list | [ltp-items.txt](ltp-items.txt) |
 | Original 125-item list | [kselftest-items.txt](kselftest-items.txt) |
+
+## x86__mov_ss_trap_64
+
+| Job | Arm | rc | Output bytes | EFLAGS.RF=0 lines | EFLAGS.RF=1 lines | Output |
+| ---: | --- | ---: | ---: | ---: | ---: | --- |
+| 3428 | Native | 0 | 964 | 6 | 1 | [gzip](movss-3428-native.out.gz) |
+| 3428 | AOT | 143 | 53272678 | 1268383 | 0 | [gzip](movss-3428-aot.out.gz) |
+
+| Record | File |
+| --- | --- |
+| Definition/section/object mapping | [CSV](movss-definitions.csv) |
+| Native component preparation | [script](movss-prepare.py) |
+| Host dry run, guest executions 0 | [JSON](movss-dry-run.json) |
+
+| Source | Definition | Statement |
+| --- | --- | --- |
+| arch/x86/kernel/hw_breakpoint.c:563 | hw_breakpoint_handler | args->regs->flags \|= X86_EFLAGS_RF |
+| arch/x86/kernel/hw_breakpoint.c:587 | hw_breakpoint_exceptions_notify | return hw_breakpoint_handler(data) |
+
