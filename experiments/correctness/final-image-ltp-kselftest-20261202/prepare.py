@@ -23,6 +23,7 @@ def prepare(suite):
         found = {p.name:p for p in binaries}
         destination = inputs/suite/'ltp'
     else:
+        kselftest.TARGETS = sorted({name.split('__', 1)[0] for name in names})
         binaries = kselftest.build()
         found = {kselftest.label(p):p for p in binaries}
         destination = inputs/suite/'kst'
@@ -36,8 +37,9 @@ def prepare(suite):
     print(json.dumps(record),flush=True)
     return not missing
 
-with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-    ready = list(pool.map(prepare, ['ltp','kselftest']))
+suites = sys.argv[1:] or ['ltp', 'kselftest']
+with concurrent.futures.ThreadPoolExecutor(max_workers=len(suites)) as pool:
+    ready = list(pool.map(prepare, suites))
 if not all(ready):
     raise SystemExit(1)
 subprocess.run([sys.executable,str(HERE/'run.py'),'dry-run'],cwd=ROOT,check=True)
