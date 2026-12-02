@@ -1,0 +1,23 @@
+{
+  "job": "3423",
+  "receipt": "/workspaces/store/queue/job-3423/trials/1796219705321207561/receipt.json",
+  "phase": "test-executable preparation and host dry run",
+  "command": [
+    "python3",
+    "-m",
+    "tools.jobs",
+    "submit",
+    "--heavy",
+    "--memory-gib",
+    "12",
+    "--task",
+    "testsfinal",
+    "--",
+    "python3",
+    "experiments/correctness/final-image-ltp-kselftest-20261202/prepare.py"
+  ],
+  "request": "/workspaces/store/queue/job-3423/trials/1796219705321207561/request.json",
+  "code_commit": "4115c66298bb6e9c888678575b7333094f5f69cb",
+  "group": "heavy",
+  "guest_jobs_submitted": 0
+}
