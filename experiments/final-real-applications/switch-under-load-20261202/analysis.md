@@ -158,3 +158,13 @@ cohort. Run no second cohort. Keep raw output under the configured persistent
 root, and commit the resulting tables after the queued job is resumed.
 
 The 200 publication/restoration durations are policy-update syscall brackets on a resident graph. The initial loader receipt records its separate bootstrap load. Neither duration is an all-CPU quiescent pause measurement; the client traces provide the application observations.
+
+## Cohort submission
+
+Code/configuration f9ef488cd6e49641e606fbe43fa0672255238e7c was pushed before submission. The post-commit host dry run (36-host.sh) returned 0 for Redis/wrk make previews and both guest shell preparations; Native files 1541, Native-plus-component files 1547, four vCPUs and 6144 MiB per boot.
+
+Job 3430 (clients): python3 experiments/final-real-applications/switch-under-load-20261202/prepare.py. Receipt /workspaces/store/queue/job-3430/trials/1796221818402266010/receipt.json. Dependencies [].
+
+Job 3431 (cohort): python3 experiments/final-real-applications/switch-under-load-20261202/run.py. Receipt /workspaces/store/queue/job-3431/trials/1796221821850032388/receipt.json. Dependencies ['3430'].
+
+The KVM job runs exactly one Native memory boot followed by exactly one Native-plus-component cohort. The configured measured windows are 410 seconds each, with 200 main policy updates at two-second absolute deadlines in the component cohort and 4000 M10 updates in its own recorded interval. These are submitted settings, not observed guest results.
