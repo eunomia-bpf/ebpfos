@@ -1,0 +1,128 @@
+{
+  "commit": "2c43bb60605d69288264cb75cb0a4c8a0ff1024c",
+  "command": [
+    "/usr/bin/python3",
+    "tools/eval/correctness/kselftest.py",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--out",
+    "/workspaces/store/trees/edit-loop-native/raw/final-image-kselftest-20261202",
+    "--cases",
+    "/workspaces/store/trees/edit-loop-native/inputs/correctness/final-image-20261202/kselftest",
+    "--timeout",
+    "40",
+    "--arms",
+    "native,aot"
+  ],
+  "runner_returncode": 0,
+  "job": "3428",
+  "trial": "1796220442334055795",
+  "guests": {
+    "native": {
+      "output_archive": "/workspaces/store/trees/edit-loop-native/raw/final-image-kselftest-20261202/native/run-output.tar.gz",
+      "archive_bytes": 50737,
+      "command": {
+        "argv": [
+          "qemu-system-x86_64",
+          "-enable-kvm",
+          "-cpu",
+          "host",
+          "-smp",
+          "4",
+          "-m",
+          "2048",
+          "-kernel",
+          "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+          "-initrd",
+          "/workspaces/store/trees/edit-loop-native/raw/final-image-kselftest-20261202/work-native/run-guest/initramfs.gz",
+          "-append",
+          "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs",
+          "-nographic",
+          "-no-reboot"
+        ],
+        "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage"
+      },
+      "memory": {
+        "free_mib_before": 21734,
+        "reserve_mib": 12288,
+        "guest_mib": 3072,
+        "waited_seconds": 0,
+        "peak_rss_kib": 533140,
+        "configured_ram_mib": 2048
+      }
+    },
+    "aot": {
+      "output_archive": "/workspaces/store/trees/edit-loop-native/raw/final-image-kselftest-20261202/aot/run-output.tar.gz",
+      "archive_bytes": 209158,
+      "command": {
+        "argv": [
+          "qemu-system-x86_64",
+          "-enable-kvm",
+          "-cpu",
+          "host",
+          "-smp",
+          "4",
+          "-m",
+          "2048",
+          "-kernel",
+          "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+          "-initrd",
+          "/workspaces/store/trees/edit-loop-native/raw/final-image-kselftest-20261202/work-aot/run-guest/initramfs.gz",
+          "-append",
+          "console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs",
+          "-nographic",
+          "-no-reboot"
+        ],
+        "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage"
+      },
+      "memory": {
+        "free_mib_before": 22599,
+        "reserve_mib": 12288,
+        "guest_mib": 3072,
+        "waited_seconds": 0,
+        "peak_rss_kib": 551988,
+        "configured_ram_mib": 2048
+      }
+    }
+  },
+  "checked_return_codes": 250,
+  "checked_verdict_lists": 250,
+  "request": {
+    "command": [
+      "python3",
+      "experiments/correctness/final-image-ltp-kselftest-20261202/run.py",
+      "kselftest"
+    ],
+    "cwd": "/workspaces/repository",
+    "task": "testsfinal",
+    "group": "kvm",
+    "priority": 0,
+    "memory_gib": 12.0,
+    "queue_id": "3428",
+    "key": "job-3428",
+    "cleanup": true,
+    "scratch": "/var/tmp/ebpfos/job-3428"
+  },
+  "receipt": {
+    "job": "3428",
+    "key": "job-3428",
+    "snapshot": null,
+    "task": "testsfinal",
+    "queue": {
+      "command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-3428/trials/1796220442334055795/request.json --home /workspaces/store/queue",
+      "path": "/workspaces/repository",
+      "group": "kvm",
+      "priority": 0,
+      "status": {
+        "Done": {
+          "enqueued_at": "2026-12-02T14:07:22.929458977Z",
+          "start": "2026-12-02T14:08:59.515180641Z",
+          "end": "2026-12-02T14:27:24.787763978Z",
+          "result": "Success"
+        }
+      }
+    },
+    "ended": 1796221645.2582898,
+    "returncode": 0
+  }
+}

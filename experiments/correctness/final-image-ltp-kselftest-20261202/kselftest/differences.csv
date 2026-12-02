@@ -1,0 +1,2 @@
+test,native_rc,aot_rc,native_lines,aot_lines,compared,same,only_native,only_aot,job,trial,commit
+x86__mov_ss_trap_64,0,143,0,0,True,False,,,3428,1796220442334055795,2c43bb60605d69288264cb75cb0a4c8a0ff1024c

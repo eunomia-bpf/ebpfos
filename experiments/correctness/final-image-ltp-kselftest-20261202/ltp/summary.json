@@ -1,0 +1,40 @@
+{
+  "suite": "ltp",
+  "items": 214,
+  "compared": 214,
+  "same": 214,
+  "different": 0,
+  "unpaired": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/final-image-ltp-20261202",
+  "native": {
+    "status_counts": {
+      "pass": 199,
+      "fail": 8,
+      "skip": 7
+    },
+    "exit_counts": {
+      "0": 199,
+      "2": 6,
+      "32": 7,
+      "1": 1,
+      "139": 1
+    }
+  },
+  "aot": {
+    "status_counts": {
+      "pass": 199,
+      "fail": 8,
+      "skip": 7
+    },
+    "exit_counts": {
+      "0": 199,
+      "2": 6,
+      "32": 7,
+      "1": 1,
+      "139": 1
+    }
+  },
+  "job": "3427",
+  "trial": "1796220441256933439",
+  "commit": "7705edbe7da311bf3a828f4d68f80a0ab72ccb11"
+}

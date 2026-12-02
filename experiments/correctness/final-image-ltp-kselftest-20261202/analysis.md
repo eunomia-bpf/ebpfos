@@ -1,22 +1,76 @@
-# Final-image LTP and kselftest
+# Final-image LTP and kselftest, 2026-12-02
 
-Question: what does each original LTP/kselftest item report on the frozen 04-isolation AOT image and its Native kernel?
+| Suite | Job | Execution commit | Items | Native pass | Native fail | Native skip | AOT pass | AOT fail | AOT skip | Same | Different | Unpaired |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| kselftest | 3428 | 2c43bb60605d69288264cb75cb0a4c8a0ff1024c | 125 | 69 | 50 | 6 | 68 | 51 | 6 | 124 | 1 | 0 |
+| LTP | 3427 | 7705edbe7da311bf3a828f4d68f80a0ab72ccb11 | 214 | 199 | 8 | 7 | 199 | 8 | 7 | 214 | 0 | 0 |
 
-Kernel gitlink: c6426300d83284b1a41d6fc039ca20944912e017. Configuration and observed image sizes/mtimes are in config.json. The existing correctness runners use 2,048 MiB and four vCPUs, with 60 seconds per LTP item and 40 seconds per kselftest item. Both comparison jobs use the kvm queue class. Each suite runs once on Native and once on AOT. No kernel, image, verifier or Native build is requested.
+| Suite | Item | Job | Native status | Native rc | AOT status | AOT rc | Native verdict lines | AOT verdict lines |
+| --- | --- | ---: | --- | ---: | --- | ---: | ---: | ---: |
+| kselftest | x86__mov_ss_trap_64 | 3428 | pass | 0 | fail | 143 | 0 | 0 |
 
-| Suite | Original list | Guest arms executed in this step |
-| --- | ---: | ---: |
-| LTP | 214 | 0 |
-| kselftest | 125 | 0 |
+| Suite | rc | Native items | AOT items |
+| --- | ---: | ---: | ---: |
+| kselftest | 0 | 69 | 68 |
+| kselftest | 1 | 37 | 37 |
+| kselftest | 4 | 6 | 6 |
+| kselftest | 134 | 1 | 1 |
+| kselftest | 139 | 3 | 3 |
+| kselftest | 143 | 9 | 10 |
+| LTP | 0 | 199 | 199 |
+| LTP | 1 | 1 | 1 |
+| LTP | 2 | 6 | 6 |
+| LTP | 32 | 7 | 7 |
+| LTP | 139 | 1 | 1 |
 
-The item files are extracted directly from the corresponding final-20261122/results.csv records cited in docs/evaluation/paper-numbers.md. Existing runners compare exit codes and their existing normalized verdict lines. LTP compares the multiset of verdict lines; kselftest compares its verdict list. The resulting per-item CSV also labels exit 0 as pass, LTP exit 32 / kselftest exit 4 as skip, other recorded exits as fail, and an absent exit as missing. Exit codes and raw verdicts remain available independently of these labels. These item labels do not count individual TAP/LTP subtests.
+| Suite | pass rc | skip rc | fail rc |
+| --- | --- | --- | --- |
+| kselftest | 0 | 4 | 1, 134, 139, 143 |
+| LTP | 0 | 32 | 1, 2, 139 |
 
-Input preparation observations: the first LTP host dry run reports FileNotFoundError for raw/ltp-20261113c/work-native/run-guest/fs/ltp. The first kselftest host dry run reports an absent raw/kselftest-20261111b/work-native/run-guest/fast-initramfs.gz, gzip return 1 and cpio premature end of archive. No guest started. SSH to um760 port 22 reports Connection timed out. Original item lists remain tracked. Job 3382 uses a separate 158-item LTP set; its images.json records the same AOT and Native image sizes/mtimes observed in config.json.
+| Parameter | LTP | kselftest |
+| --- | --- | --- |
+| Kernel gitlink | c6426300d83284b1a41d6fc039ca20944912e017 | c6426300d83284b1a41d6fc039ca20944912e017 |
+| Rung | 04-isolation | 04-isolation |
+| Queue class | kvm | kvm |
+| Trial | 1796220441256933439 | 1796220442334055795 |
+| Native executions | 1 | 1 |
+| AOT executions | 1 | 1 |
+| QEMU RAM MiB | 2048 | 2048 |
+| QEMU vCPUs | 4 | 4 |
+| Per-item timeout seconds | 60 | 40 |
+| Queue return code | 0 | 0 |
+| Runner return code | 0 | 0 |
+| Compared items | 214 | 125 |
+| Archive return codes checked | 428 | 250 |
+| Archive verdict lists checked | 428 | 250 |
 
-prepare.py uses the existing test-program builders and selects the original 214/125 names. It reuses their /var/tmp/core-ltp and /var/tmp/core-kst output paths, stores selected executable inputs under the shared tree's inputs/correctness/final-image-20261202, and records any missing names. The LTP source commit is in config.json. These are newly built test executables; identity with the unavailable earlier executables is not recorded. Host dry runs follow preparation; no guest is submitted until those finish.
+| Image | Recorded bytes | Recorded mtime |
+| --- | ---: | --- |
+| Native | 5006336 | 2026-11-24T16:42:10+00:00 |
+| AOT | 6685696 | 2026-11-21T07:14:55+00:00 |
 
-Next: read the preparation job's worker.log, receipt.json, *-preparation.json and *-dry-run.json. Commit preparation observations, then submit run.py ltp and run.py kselftest with --kvm --task testsfinal. After completion, retain both jobs' ids, requests, receipts, execution commits, per-item CSVs, counts, differences and raw archive paths here, and commit/push the results. No full-suite execution has been recorded in this directory yet.
+| Suite | Per-item CSV | Differences CSV | Counts | Execution, queue receipts, commands, guest records |
+| --- | --- | --- | --- | --- |
+| kselftest | [125 items](kselftest/results.csv) | [1 item](kselftest/differences.csv) | [summary](kselftest/summary.json) | [execution](kselftest/execution.json) |
+| LTP | [214 items](ltp/results.csv) | [0 items](ltp/differences.csv) | [summary](ltp/summary.json) | [execution](ltp/execution.json) |
 
-Preparation job 3423 / trial 1796219705321207561 returned 1. LTP built 214 and selected 214/214. Kselftest built 92 and selected 92/125, leaving 33 names in exec, memfd and timers. Its worker.log and per-suite preparation JSON retain the missing names. No guest ran. The next preparation command selects the kselftest build targets from the original item list and prepares only kselftest, retaining the LTP executables from 3423.
+| Suite | Raw directory | Native archive bytes | AOT archive bytes |
+| --- | --- | ---: | ---: |
+| kselftest | /workspaces/store/trees/edit-loop-native/raw/final-image-kselftest-20261202 | 50737 | 209158 |
+| LTP | /workspaces/store/trees/edit-loop-native/raw/final-image-ltp-20261202 | 38923 | 38906 |
 
-Preparation job 3425 / trial 1796220183233509120 returned 0 on preparation code c77068bbc8d522e4e2fd2648671db0c010e42a5f. Kselftest built and selected 125/125 with 0 missing. LTP selected inputs remain 214/214 from job 3423. Both host dry runs returned 0 with shell syntax rc 0, build=false and guest=false. preparation.json retains both jobs, their logs and receipts, selected-input counts, dry-run records, image observations and planned run commands. The next queued commands each run Native once and AOT once using the existing runners, 2,048 MiB and four vCPUs. Guest outcomes remain unrecorded at this step.
+| Preparation job | Return code | LTP selected | kselftest selected | kselftest missing | LTP host dry-run rc | kselftest host dry-run rc |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3423 | 1 | 214 | 92 | 33 | | |
+| 3425 | 0 | 214 | 125 | 0 | 0 | 0 |
+
+| Record | File |
+| --- | --- |
+| Aggregate counts | [summary.csv](summary.csv) |
+| All differing items | [differences.csv](differences.csv) |
+| Preparation | [preparation.json](preparation.json) |
+| Run submissions | [runs.json](runs.json) |
+| Parameters and test input preparation | [config.json](config.json) |
+| Original 214-item list | [ltp-items.txt](ltp-items.txt) |
+| Original 125-item list | [kselftest-items.txt](kselftest-items.txt) |

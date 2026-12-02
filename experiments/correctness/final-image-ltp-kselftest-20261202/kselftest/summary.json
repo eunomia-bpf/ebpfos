@@ -1,0 +1,42 @@
+{
+  "suite": "kselftest",
+  "items": 125,
+  "compared": 125,
+  "same": 124,
+  "different": 1,
+  "unpaired": 0,
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/final-image-kselftest-20261202",
+  "native": {
+    "status_counts": {
+      "pass": 69,
+      "fail": 50,
+      "skip": 6
+    },
+    "exit_counts": {
+      "0": 69,
+      "1": 37,
+      "4": 6,
+      "134": 1,
+      "143": 9,
+      "139": 3
+    }
+  },
+  "aot": {
+    "status_counts": {
+      "pass": 68,
+      "fail": 51,
+      "skip": 6
+    },
+    "exit_counts": {
+      "0": 68,
+      "1": 37,
+      "4": 6,
+      "134": 1,
+      "143": 10,
+      "139": 3
+    }
+  },
+  "job": "3428",
+  "trial": "1796220442334055795",
+  "commit": "2c43bb60605d69288264cb75cb0a4c8a0ff1024c"
+}
