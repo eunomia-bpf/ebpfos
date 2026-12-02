@@ -33,3 +33,19 @@ job,commit,phase,service,completed,errors,requests_per_second,p50_ms,p99_ms,clie
 3408,ffa93e945688919e9201e121dcd297a8446fc69a,d original,nginx,,,,,,,,not_exported,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort
 3408,ffa93e945688919e9201e121dcd297a8446fc69a,d original,redis SET,,,,,,,,not_exported,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort
 3408,ffa93e945688919e9201e121dcd297a8446fc69a,d original,redis GET,,,,,,,,not_exported,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,a image,postgres,17118.0,0,429.953011,27.262,174.939,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,a image,nginx,759371,0,18943.36,1.59,6.8,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,a image,redis SET,90000,0,4218.6176310368855,6.6994444444444445,16.623,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,a image,redis GET,90000,0,4843.6574827388185,5.462111111111111,16.372333333333334,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,b global,postgres,16194.0,0,405.149872,29.21,177.659,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,b global,nginx,747626,0,18650.5,1.62,6.65,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,b global,redis SET,90000,0,4122.389955710697,6.6932222222222215,17.30655555555556,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,b global,redis GET,90000,0,4777.070245268738,5.689666666666667,15.493222222222222,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,c scoped to nginx cgroup,postgres,16423.0,0,410.503418,29.052,169.189,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,c scoped to nginx cgroup,nginx,749319,0,18693.35,1.61,6.72,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,c scoped to nginx cgroup,redis SET,90000,0,4318.616846565301,6.456777777777777,16.715444444444444,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,c scoped to nginx cgroup,redis GET,90000,0,4715.003326182076,5.979444444444444,15.581222222222221,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,d image,postgres,15751.0,0,393.757222,29.526,180.363,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,d image,nginx,797456,0,19889.26,1.49,6.58,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,d image,redis SET,90000,0,4189.551567465996,6.563444444444444,17.490555555555556,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
+3417,7d6b2f5a20b770d8a3b6a2954225fe4decdb9a5c,d image,redis GET,90000,0,4846.525744720356,5.586555555555556,14.819444444444445,0,0,recorded,/workspaces/store/trees/edit-loop-native/raw/sched-upstream/cohort-after-subsets
