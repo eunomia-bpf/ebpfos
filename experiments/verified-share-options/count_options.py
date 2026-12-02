@@ -2,7 +2,7 @@
 """Count, per configuration, how many verified functions rely on options A-F.
 
 Reads only existing retained logs; runs nothing.
-  python3 experiments/verified-share-options/count_options.py
+  python3 experiments/verified-share-options/count_options.py [CSV_DIRECTORY]
 Inputs:
   - experiments/verifier/census-option-reliance-20261122/04-log15/verified-*.csv
     (per verified entry: option notes from the fixed verbose log, level 15, job 1971)
@@ -40,7 +40,8 @@ def census_levels(path):
 
 
 def sample_rows():
-    d = os.path.join(REPO, "experiments/verifier/census-option-reliance-20261122/04-log15")
+    d = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(
+        REPO, "experiments/verifier/census-option-reliance-20261122/04-log15")
     rows = []
     for p in sorted(glob.glob(os.path.join(d, "verified-*.csv"))):
         with open(p, newline="") as f:
@@ -68,7 +69,8 @@ def main():
     for label, path in CENSUS:
         print("  %-28s %s" % (label, dict(census_levels(path))))
     rows = sample_rows()
-    print("\nOption records exist for the 04-isolation 1802 every-tenth sample (job 1971, log level 15): %d verified entries" % len(rows))
+    label = sys.argv[1] if len(sys.argv) > 1 else "04-isolation 1802 sample, job 1971"
+    print("\nOption records (%s, log level 15): %d verified entries" % (label, len(rows)))
     for col, title in (("observed_program_options", "named use anywhere in the loaded program"),
                        ("observed_entry_options", "named use in the entry itself")):
         cnt, none, dist = table(rows, col)
