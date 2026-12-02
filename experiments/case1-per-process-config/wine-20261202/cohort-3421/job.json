@@ -1,0 +1,28 @@
+{
+  "job": 3421,
+  "trial": "1796215000685235966",
+  "run_commit": "00bed7f9d64f852774cebcdbc4d435d593326f90",
+  "returncode": 0,
+  "command": [
+    "python3",
+    "-m",
+    "tools.eval.scopes.runner",
+    "--tree",
+    "/workspaces/store/trees/edit-loop-native",
+    "--raw",
+    "/workspaces/repository/results/case1-wine-20261202-cohort",
+    "--image",
+    "native",
+    "--arms",
+    "machine-off,process-on",
+    "--boots",
+    "7",
+    "--wine-data-disk",
+    "/workspaces/store/apps/wine-20261202/workload-data.ext4",
+    "--wine-config",
+    "experiments/case1-per-process-config/wine-20261202/config.json",
+    "wine"
+  ],
+  "cwd": "/workspaces/repository",
+  "boots": 14
+}

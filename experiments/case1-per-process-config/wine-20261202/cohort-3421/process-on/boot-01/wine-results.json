@@ -1,0 +1,133 @@
+{
+  "seed": {
+    "returncode": 0,
+    "server_wait_returncode": 0
+  },
+  "peer": {
+    "uid": 65534,
+    "requested_address": 4194304,
+    "mapped": 0,
+    "address": 18446744073709551615,
+    "errno": 1,
+    "started_ns": 34079273928,
+    "finished_ns": 34079513453
+  },
+  "selected": {
+    "uid": 65534,
+    "pid": 199,
+    "ppid": 198,
+    "operations": [
+      {
+        "arguments": [
+          "a",
+          "-t7z",
+          "-mx=1",
+          "-mmt=4",
+          "-y",
+          "Z:\\tmp\\case1.7z",
+          "Z:\\tmp\\case1-input.txt"
+        ],
+        "program_pid": 200,
+        "returncode": 0,
+        "output_check": 1,
+        "stdout_bytes": 269,
+        "stderr_bytes": 0,
+        "wall_ns": 2492828267
+      },
+      {
+        "arguments": [
+          "t",
+          "Z:\\tmp\\case1.7z"
+        ],
+        "program_pid": 267,
+        "returncode": 0,
+        "output_check": 1,
+        "stdout_bytes": 354,
+        "stderr_bytes": 0,
+        "wall_ns": 2553947219
+      },
+      {
+        "arguments": [
+          "x",
+          "-so",
+          "Z:\\tmp\\case1.7z"
+        ],
+        "program_pid": 335,
+        "returncode": 0,
+        "output_check": 1,
+        "stdout_bytes": 90112,
+        "stderr_bytes": 0,
+        "wall_ns": 2459554188
+      }
+    ],
+    "program_exit_status": 0,
+    "output_check": 1,
+    "input_bytes": 90112,
+    "server_wait_returncode": 0,
+    "started_ns": 34071565942,
+    "finished_ns": 41579444321
+  },
+  "publication": {
+    "linked_operations": 0,
+    "restored_operations": 0,
+    "returncode": 0,
+    "linked_entries": 1,
+    "restored_entries": 1,
+    "loaded_programs": {
+      "verified": 0,
+      "trusted": 1
+    },
+    "publication_attempted": true,
+    "publication_error": 0,
+    "restoration_error": 0,
+    "operations_tables": [],
+    "functions": [
+      {
+        "function": "cap_mmap_addr",
+        "tier": "verified",
+        "copies": [
+          {
+            "load": {
+              "target": "cap_mmap_addr",
+              "object": "object-0.o",
+              "load_error": 0,
+              "program": "cap_mmap_addr",
+              "program_id": 5,
+              "target_btf_id": 75751,
+              "target_binding": {
+                "error": 0
+              },
+              "publication": {
+                "mechanism": "kernel_rule",
+                "published": true,
+                "restored": true
+              },
+              "tier": "verified",
+              "execution_tier": "trusted",
+              "context": {
+                "program_type": 26,
+                "attach_type": 59,
+                "flags": 3072,
+                "attach_btf_id": 0
+              },
+              "verified_error": 0,
+              "rejection": null,
+              "verifier_log": "trusted kernel tier: no resident native target; no entry binding\ntrusted kernel tier: safety proof skipped\nverification time 335 usec\nstack depth 0\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+              "load_rejection": null,
+              "native_error": 0,
+              "native_rejection": null
+            },
+            "scope_record": null
+          }
+        ]
+      }
+    ],
+    "function_counts": {
+      "verified": 1,
+      "trusted": 0,
+      "native": 0
+    },
+    "refused": 0,
+    "pipeline_bugs": 0
+  }
+}

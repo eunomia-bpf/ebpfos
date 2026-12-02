@@ -89,3 +89,41 @@ Scoped archive and test stdout both contain `Everything is Ok`; the archive is25
 The scoped publication receipt records returncode0, publication_error0, restoration_error0, linked_entries1 and restored_entries1. Its loaded_programs is verified0/trusted1, and the loaded copy records execution_tier=trusted. The receipt also retains the separate function label tier=verified and function_counts.verified=1. The table reports the actual execution/load tier; the verifier log includes `trusted kernel tier: safety proof skipped` and processed0instructions. These observations do not establish a normal-verifier proof.
 
 The original program stdout/stderr, QEMU arguments and full publication receipt are retained alongside each arm's wine-results.json in preflight-3420. The2job3419 boot records remain beside these2new boot records. The cohort command keeps the same application, input, machine setting, component and image, with7boots per arm and a new raw directory.
+
+
+## Cohort job3421
+
+Job3421, trial1796215000685235966, submitted commit00bed7f9d64f852774cebcdbc4d435d593326f90, worker returncode0. The single cohort contains14boots:7machine-off and7process-on. [cohort-3421/results.csv](cohort-3421/results.csv) records every boot with job/trial/run_commit, command statuses, output checks, mapping result/errno, publication/restoration counts, actual tiers and raw paths. [cohort-3421/job.json](cohort-3421/job.json) retains the submitted command. Each arm/boot directory retains its original Windows stdout/stderr, wine-results.json and QEMU arguments; the scoped directories also retain publication.json.gz.
+
+All14QEMU argument records select the retained Native image, enable KVM, use4vCPU and2048MiB. The14machine readbacks before/after remain8388608/8388608. The14selected and14peer UIDs are65534. All14seed exits,14seed server-wait exits and14selected server-wait exits are0. The Windows input is90112bytes per boot. The peer requests4194304 in all14boots.
+
+| Arm | Boot | Archive/test/extract exits | Output checks | Extracted bytes | Peer mapped/errno | Published/restored entries | Actual verified/trusted |
+|---|---|---|---|---:|---|---|---|
+| machine-off | boot-00 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-01 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-02 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-03 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-04 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-05 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| machine-off | boot-06 | 24/24/24 | 0/0/0 | 0 | 0/1 | 0/0 | —/— |
+| process-on | boot-00 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-01 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-02 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-03 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-04 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-05 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+| process-on | boot-06 | 0/0/0 | 1/1/1 | 90112 | 0/1 | 1/1 | 0/1 |
+
+The machine arm does not invoke publication; its0/0entry counts are the unbound control, and its tier fields remain empty in the CSV. The21machine-arm commands return24 and their output checks are0. The21scoped commands return0 and their output checks are1. Each of the7scoped extraction streams contains90112bytes equal to the complete input pattern, totaling630784extracted bytes. All42command statuses agree between the boot CSV and guest JSON; the raw output checks are retained for all42commands.
+
+Machine-arm stderr is retained without rewriting. The first boot/first command emits:
+
+```text
+wine: failed to create main module for L"Z:\\7za.exe", status c0000018
+```
+
+All14peer mappings return mapped0/errno1. The14peer start/finish intervals lie within their selected wrappers' intervals. Each scoped peer acknowledgment occurs before wrapper exit; the loader restores after wrapper exit. Each of7scoped receipts records publication_returncode0, publication_error0, restoration_error0, linked_entries1, restored_entries1 and loaded_programs verified0/trusted1. Across the7scoped boots:7entry publications,7entry restorations,0verified and7trusted program loads. Each loaded copy records execution_tier=trusted; the receipt's separate function label remains tier=verified. The verifier log records safety proof skipped and processed0instructions. These are trusted execution counts, not normal-verifier proof counts.
+
+The job3419 and3420records remain. This is one14boot cohort with no rerun. The recorded machine setting is8388608 and the Windows ImageBase4194304; these observations do not cover the default4096setting, page zero or DOS/Win16. No throughput or performance ratio is reported.
+
+The14selected_boot_image observations are identical: Native path /workspaces/store/trees/edit-loop-native/inputs/native.bzImage,5006336bytes,mtime_ns1795538530625405583. [Result reconciliation](cohort-3421/result-review.md) records14/14boot rows,42/42command statuses compared,0omitted boots and0artifact byte differences. The recorded CSV also retains the boot image size and mtime per boot.

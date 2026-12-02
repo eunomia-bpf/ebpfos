@@ -2,4 +2,4 @@ job,trial,phase,commit,receipt,returncode
 3418,1796212112142487494,userland-prepare,b1be815b41,/workspaces/store/queue/job-3418/trials/1796212112142487494/receipt.json,0
 3419,1796212836883989560,application-preflight,81c4515c18,/workspaces/store/queue/job-3419/trials/1796212836883989560/receipt.json,0
 3420,1796214498845835963,application-preflight-uid,4c0ef091f0,/workspaces/store/queue/job-3420/trials/1796214498845835963/receipt.json,0
-3421,1796215000685235966,application-cohort-7-per-arm,00bed7f9d6,/workspaces/store/queue/job-3421/trials/1796215000685235966/receipt.json,
+3421,1796215000685235966,application-cohort-7-per-arm,00bed7f9d6,/workspaces/store/queue/job-3421/trials/1796215000685235966/receipt.json,0
