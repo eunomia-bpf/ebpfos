@@ -1,0 +1,19 @@
+{
+  "job": "3424",
+  "receipt": "/workspaces/store/queue/job-3424/trials/1796220064469668144/receipt.json",
+  "request": "/workspaces/store/queue/job-3424/trials/1796220064469668144/request.json",
+  "command": [
+    "python3",
+    "experiments/final-real-applications/switch-under-load-20261202/prepare.py"
+  ],
+  "code_commit": "dbdfcc12bac552718f99be65f5fa4ff94610c4f4",
+  "guest": false,
+  "image_build": false,
+  "queue_status": {
+    "Running": {
+      "enqueued_at": "2026-12-02T14:01:05.072304217Z",
+      "start": "2026-12-02T14:01:05.203031338Z"
+    }
+  },
+  "queue_command": "/usr/bin/python3 -m tools.jobs run /workspaces/store/queue/job-3424/trials/1796220064469668144/request.json --home /workspaces/store/queue"
+}

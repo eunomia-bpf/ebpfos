@@ -96,3 +96,7 @@ after selection and after restoration; record actual JIT code and data-map
 sizes separately from memlock. Keep serial WARNING/BUG/Oops lines verbatim.
 Pass the guest host-side prepare-only path, commit and push its code/config,
 then submit the single measured cohort and the one Native memory boot.
+
+## Queued preparation
+
+Code/configuration commit dbdfcc12bac552718f99be65f5fa4ff94610c4f4 was pushed before job 3424 was submitted. Command: python3 experiments/final-real-applications/switch-under-load-20261202/prepare.py. Receipt: /workspaces/store/queue/job-3424/trials/1796220064469668144/receipt.json. This job compiles the observed clients and binds/packs the retained fair component for AOT. It starts zero guests. Continue from its receipt and preparation outputs before completing the guest runner.
