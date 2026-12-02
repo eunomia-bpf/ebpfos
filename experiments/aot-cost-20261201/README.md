@@ -45,3 +45,12 @@ Runs (code commit named; every run stays):
   The driver has no fork mode in this run. Recorded values before the version: exec 1.17, file stat 1.22, socket 1.17 (job 1460 family).
 - 3403 (code 6c6c9b801f, run 20261201-aotcost-nginx-10pairs-r3): nginx 10 pairs, queued after 3402; raw output edit-loop-native/raw/attribution/20261201-aotcost-nginx-10pairs-r3; its table follows in this file when it ends.
 Earlier nginx without the version: 1.1424 (job 1950, 10 pairs), 1.2378 (job 3363, 2 pairs, 1.2424 and 1.2333).
+
+## Job 3403: nginx, 10 alternating pairs, AOT with the task_rule_resolve version
+
+Code 6c6c9b801f; run 20261201-aotcost-nginx-10pairs-r3; raw edit-loop-native/raw/attribution/20261201-aotcost-nginx-10pairs-r3 (pairs.csv, summary.json); queue result 0.
+
+| Metric | Pairs | Median AOT/Native cost ratio | Min | Max | Pairs with request errors |
+|---|---:|---:|---:|---:|---:|
+| nginx requests/s | 10 | 1.2037 | 1.0369 | 1.3089 | 0 |
+| nginx p99 ms | 10 | 0.9761 | 0.3678 | 1.3118 | 0 |
